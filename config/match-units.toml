@@ -22641,17 +22641,17 @@ source = "src/characters/IkuObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_IkuObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete manual JP1.06a632C30 source for29 actions/default. First whole comparison precedes controls; full target34524. Shared812/852 ground continuation retains two independent first height calls and one actual shared later call. Nonexact34748 SHA52ee04c5; natural target frame0x258 and all25 table dimensions/199 remap bytes.; docs/IKU_OBJECT_UPDATE_2026_10_25.md."
+notes = "JP1.06a IkuObject slot28 update 0x00632C30; nonexact MI typed-view rewrite in progress. docs/IKU_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-iku-object-update.functions]]
 address = "0x00632C30"
 symbol_base = "?update_action_state@IkuObjectUpdateView@th105@@UAEXXZ"
 rel32_targets = [
-    "?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ=0x004351C0",
-    "?advance_phase_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z=0x0064CD00",
-    "?advance_state_six_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z=0x004963A0",
+    "?advance_frame@IkuObjectUpdateView@th105@@QAEEXZ=0x004351C0",
+    "?advance_phase@IkuObjectUpdateView@th105@@QAEEH@Z=0x0064CD00",
+    "?advance_six@IkuObjectUpdateView@th105@@QAEEH@Z=0x004963A0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
-    "?dispatch_character_wave_handle@IkuObjectUpdateView@th105@@QAEXI@Z=0x0045C030",
+    "?dispatch_character_wave_handle@IkuUpdateFighterView@th105@@QAEXI@Z=0x0045C030",
     "?emit_fighter_effect_433cc0@IkuObjectUpdateView@th105@@QAEXHMMHH@Z=0x00435240",
     "?emit_repeated@IkuObjectUpdateView@th105@@QAEEHHH@Z=0x005575C0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
@@ -22659,17 +22659,18 @@ rel32_targets = [
     "?position_relative@IkuObjectUpdateView@th105@@QAEPAXHH@Z=0x005B0400",
     "?publish_bounds@IkuObjectUpdateView@th105@@QAEXHHHHFFF@Z=0x004FC710",
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-    "?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z=0x00435160",
+    "?set_components@IkuUpdateMotionView@th105@@QAEXMM@Z=0x00435160",
     "?set_secondary_alpha@IkuObjectUpdateView@th105@@QAEXE@Z=0x00496370",
     "?set_secondary_flags@IkuObjectUpdateView@th105@@QAEXEE@Z=0x00632C10",
     "?set_sprite_uv_size@IkuObjectUpdateView@th105@@QAEXMM@Z=0x00435520",
-    "?spawn_parented@IkuObjectUpdateView@th105@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
-    "?spawn_unparented@IkuObjectUpdateView@th105@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?spawn_parented@IkuObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
+    "?spawn_unparented@IkuObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
     "?sqrt_float_value@th105@@YAMM@Z=0x00478DD0",
     "?stage_surface_height@IkuObjectUpdateView@th105@@QAEMXZ=0x00435D60",
     "?turn_heading@IkuObjectUpdateView@th105@@QAEXMMM@Z=0x004E0BF0",
     "?update_ping_pong_motion@IkuObjectUpdateView@th105@@QAEXXZ=0x0053CBC0",
     "__ftol2_sse=0x0068A1A0",
+    "?stage_surface_height@IkuUpdateFighterView@th105@@QAEMXZ=0x00435D60",
 ]
 dir32_targets = [
     "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
@@ -22789,7 +22790,7 @@ source = "src/characters/YukariObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_YukariObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete manual JP1.06a58DB80 source for32 actions/default. First full comparison precedes controls; target34800. Retains actual float width rounding and independent812 trig calculations with shared final spawn. Native argument epochs restore frame0x260 and all ten qword stack widths/relative offsets. Local float return carriers have full provider m32-return evidence. Actual800/816 and852/856 frame joins retained;920 has its independent frame exit. Raw x87 transfers correct52 source bit-copy hypotheses. All24 direct-callee physical counts and45 virtual calls agree, without acceptance. Nonexact34628 SHA0330e417; first+31.; docs/YUKARI_OBJECT_UPDATE_2026_10_25.md."
+notes = "JP1.06a YukariObject slot28 update 0x0058DB80; nonexact by two jne targets (6 bytes) choosing between identical retire copies; callable 33972 and 34800 payload otherwise match. docs/YUKARI_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-yukari-object-update.functions]]
 address = "0x0058DB80"
@@ -22973,7 +22974,7 @@ source = "src/characters/YuyukoObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_YuyukoObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete28-action/default manual JP1.06a56F700 source; first full comparison retained before controls. Complete target35060 owns16 tables and seven remaps. Native815 x87 associations and inclusive guards retain two virtual exits. Nonexact34928 SHAc97edd07; natural frame0x238.; docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md."
+notes = "Complete JP1.06a YuyukoObject slot28 update 0x0056F700; 34278 callable / 35060 payload canonical exact (16 tables) on the MI typed view. docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-yuyuko-object-update.functions]]
 address = "0x0056F700"

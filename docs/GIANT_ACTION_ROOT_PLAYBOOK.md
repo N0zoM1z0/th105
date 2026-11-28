@@ -470,13 +470,13 @@ under `build/object-update-work/` alongside per-case `diff_*.py` tools, plus
 | Alice | `0x004FCAB0` | 37,269 | `0x348` | 40 | Parked on `main` (`f795970a`): 38/40 exact owners, 99.95% bytes (`849` `G_owner`/`G_act` priority swap) |
 | Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | On `main`: MI rewrite at `27,868 B` (`-6 B`, 14/28 `+0 B`), blocked on `sub esp, 0x48` vs `0x40` (LTCG array/qword overlap) |
 | Yuyuko | `0x0056F700` | 34,278 | `0x238` | 46 | **Exact** (35,060 B payload; [note](YUYUKO_OBJECT_UPDATE_2026_10_25.md)) |
-| Yukari | `0x0058DB80` | 33,972 | `0x260` | 48 | **Priority next** — zero `0xf0 -> 0xf8`, uncolored stack (48 slots) |
-| Iku | `0x00632C30` | 33,617 | `0x258` | 48 | **Priority next** — zero `0xf0 -> 0xf8`, uncolored stack (48 slots) |
+| Yukari | `0x0058DB80` | 33,972 | `0x260` | 48 | On `main`: 6 bytes from exact (two retire-copy jump targets; [note](YUKARI_OBJECT_UPDATE_2026_10_25.md)) |
+| Iku | `0x00632C30` | 33,617 | `0x258` | 48 | On `main`: typed rewrite in progress (~305 hunks; [note](IKU_OBJECT_UPDATE_2026_10_25.md)) |
 | Patchouli | `0x00520890` | 50,649 | `0x3e0` | 80 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (80 slots) |
 | Reimu | `0x00496540` | 39,853 | `0x438` | 77 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (77 slots) |
 | Tenshi | `0x0064CD50` | 41,001 | `0x2a8` | 53 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (53 slots) |
-| Suika | `0x005AE190` | 34,535 | — | 0 | Later — check `0xf0 -> 0xf8` / frame structure |
-| Reisen | `0x005C9970` | 40,500 | `0x08`+ | 54 | Later — has `0xf0 -> 0xf8` sites |
+| Suika | `0x005B0460` | 52,190 | — | — | Later — untouched offset-macro source |
+| Udonge (Reisen) | `0x005D46C0` | 42,688 | — | — | Later — untouched offset-macro source; reported `0xf0 -> 0xf8` sites |
 
 ### Key breakthroughs proven on `RemiliaObject` (`0x00557690`) through `KomachiObject` (`0x005F9420`)
 
@@ -488,6 +488,17 @@ the global register allocation by 151 hunks. Third, write spawn bursts as
 `for (int count = 0; count < N; ++count)` loops; the countdown `do`/`while` form
 flipped two unrelated x87 `fadd` operand orders. Details are in the
 [Yuyuko note](YUYUKO_OBJECT_UPDATE_2026_10_25.md).
+
+Yukari added four more rules (see its [note](YUKARI_OBJECT_UPDATE_2026_10_25.md)):
+
+- Owner fields that VC8 treats as non-aliasing are arrays (`float[4]` at
+  `0x7ac`).
+- A return block the target places below the normal path is written as
+  `if (ok) { ... } else { ...; return; }`.
+- Some small `switch (g_match_identifier)` blocks are written in reverse
+  case order.
+- VC8 assigns packet arrays to stack slots in first-use order, not
+  declaration order.
 
 0. **Use the real multiple-inheritance `CObjectBase` (`+0x330`) + `AttackBase` (`+0x000`) hierarchy and `CObjectBase::retire()`.**
    In TH10.5 (`src/characters/CharacterObject.hpp`), every CharacterObject inherits

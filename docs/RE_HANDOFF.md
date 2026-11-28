@@ -167,6 +167,16 @@ All reusable compiler rules and iteration tooling for giant switch roots live in
 
 ## Recent Object `+0x28` update root checkpoints (nonexact, no exact credit)
 
+- **YukariObject `0x0058DB80`** (`exact-first-yukari-object-update`, on `main`):
+  **6 bytes from exact.** Size, instructions, registers and the 34,800-byte
+  payload tables match. The only difference is two `jne` targets choosing
+  between two identical retire copies (`0x0058DE8A` vs `0x0058DC26`) in
+  851/854 seq 4. See the [Yukari note](YUKARI_OBJECT_UPDATE_2026_10_25.md).
+- **IkuObject `0x00632C30`** (`exact-first-iku-object-update`, on `main`): MI
+  typed-view rewrite in progress, about 305 constant-normalized hunks. The
+  next step is the packet-array first-use slot mapping; see the
+  [Iku note](IKU_OBJECT_UPDATE_2026_10_25.md).
+
 Four near-exact MI + typed-view patches are preserved cleanly under
 `build/object-update-work/` (all verified `git apply --check` clean against
 `main`, accompanied by `diff_{youmu,sakuya,aya,marisa,komachi}.py`), and
@@ -205,17 +215,26 @@ Choose the next high-value target cluster from the canonical ledgers and verify
 each function with strict zero-difference comparison before granting exact
 credit:
 
-- **Remaining clean standalone `/O2` Roster Object `+0x28` update roots** —
-  prioritize roots with **zero `0xf0 -> 0xf8` anomalies AND uncolored
-  `float[3]` stacks** (no LTCG array/qword overlap like Komachi):
-  1. `YukariObject` (`0x0058DB80`, 33,972 B, `sub esp, 0x260`, 48 array slots)
-  2. `IkuObject` (`0x00632C30`, 33,617 B, `sub esp, 0x258`, 48 array slots)
-  3. `PatchouliObject` (`0x00520890`, 50,649 B, `sub esp, 0x3e0`), `ReimuObject`
-     (`0x00496540`, 39,853 B, `sub esp, 0x438`), `TenshiObject` (`0x0064CD50`,
-     41,001 B, `sub esp, 0x2a8`)
-  Apply the MI `CObjectBase::retire()` + typed-view checklist in
-  [Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons)
-  and [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md).
+- **Roster Object `+0x28` update roots.** Work them in this order:
+  1. Close Yukari's last 6 bytes.
+  2. Finish Iku.
+  3. Convert the untouched offset-macro roots: `PatchouliObject`
+     (`0x00520890`), `ReimuObject` (`0x00496540`), `TenshiObject`
+     (`0x0064CD50`), `UdongeObject` (`0x005D46C0`) and `SuikaObject`
+     (`0x005B0460`).
+
+  The workflow that closed Yuyuko and Yukari:
+  - Convert macros mechanically with
+    `build/object-update-work/tools/convert2.py` and a per-root field map
+    (`yukari_map.py` and `iku_map.py` are examples). Reformat with `pretty.py`.
+  - Diff per case with `casediff.py`. `REGNORM=1` normalizes registers;
+    `CONSTNORM=1` also hides constant-register coloring. Check real jump
+    targets with `rawdiff.py`.
+  - Derive the `switch_payload` contract with `payload_contract.py`. Check its
+    map sizes against the validator, since alignment padding can end in
+    `00`.
+  - Apply the [Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons)
+    checklist. A build takes about 4 seconds, so try one edit per build.
 - **Remaining Fighter input-policy (`+0x50`) and control roots** (check for raw
   `char *` offset macros and out-of-order/goto cases per
   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md)).
