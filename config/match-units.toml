@@ -23070,6 +23070,34 @@ dir32_targets = [
     "__real@c4160000=_yuyuko_object_update_006c4f50",
 ]
 
+[units.exact-first-yuyuko-object-update.functions.switch_payload]
+size = 35060
+sha256 = "606cd3d61fb4798f134297a76237c045d28ee45f215f9be95bfdb1984b24d7de"
+alignment_hex = "8bff"
+load_offset = 35
+jump_offset = 42
+table_offset = 34280
+table_entries = 29
+map_offset = 34396
+map_size = 199
+additional_tables = [
+    { table_offset = 34596, jump_offset = 85, table_entries = 5, alignment_hex = "90", map_offset = 34616, map_size = 20, load_offset = 78 },
+    { table_offset = 34636, jump_offset = 1266, table_entries = 6, alignment_hex = "" },
+    { table_offset = 34660, jump_offset = 4386, table_entries = 6, alignment_hex = "", map_offset = 34684, map_size = 15, load_offset = 4379 },
+    { table_offset = 34700, jump_offset = 6370, table_entries = 6, alignment_hex = "90" },
+    { table_offset = 34724, jump_offset = 8443, table_entries = 8, alignment_hex = "", map_offset = 34756, map_size = 17, load_offset = 8436 },
+    { table_offset = 34776, jump_offset = 15588, table_entries = 12, alignment_hex = "8d4900" },
+    { table_offset = 34824, jump_offset = 16826, table_entries = 3, alignment_hex = "", map_offset = 34836, map_size = 12, load_offset = 16819 },
+    { table_offset = 34848, jump_offset = 18364, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34868, jump_offset = 20076, table_entries = 3, alignment_hex = "", map_offset = 34880, map_size = 12, load_offset = 20069 },
+    { table_offset = 34892, jump_offset = 20869, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34908, jump_offset = 22259, table_entries = 10, alignment_hex = "" },
+    { table_offset = 34948, jump_offset = 26578, table_entries = 7, alignment_hex = "", map_offset = 34976, map_size = 16, load_offset = 26571 },
+    { table_offset = 34992, jump_offset = 28723, table_entries = 6, alignment_hex = "" },
+    { table_offset = 35016, jump_offset = 30330, table_entries = 6, alignment_hex = "" },
+    { table_offset = 35040, jump_offset = 33210, table_entries = 5, alignment_hex = "" },
+]
+
 [units.exact-first-tenshi-object-update]
 kind = "probe"
 source = "src/characters/TenshiObjectUpdate.cpp"

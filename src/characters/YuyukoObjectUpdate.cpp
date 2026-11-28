@@ -33,11 +33,10 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (field_180 != 0 || time_counter_144 >= 120) {
                 retire();
-                int count = 4;
-                do {
+                for (int count = 0; count < 4; ++count) {
                     PACKET(p288, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(800, 1, p288);
-                } while (--count != 0);
+                }
                 return;
             }
             if (scale_x_11c < 1.0) {
@@ -82,11 +81,10 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (field_180 != 0 || time_counter_144 >= 60) {
                 retire();
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p456, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e-8));
                     SPAWN(800, 1, p456);
-                } while (--count != 0);
+                }
                 return;
             }
             params_340[1] *= D(0.92f);
@@ -157,8 +155,7 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (time_counter_144%5 == 0) {
                 PACKET(p120, 0, 0, 4);
-                unsigned int facing = static_cast<unsigned char>(facing_104);
-                spawn_unparented(801, (RND(70)-35.0)+x_ec, (RND(70)-35.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p120), 3);
+                spawn_unparented(801, (RND(70)-35.0)+x_ec, (RND(70)-35.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p120), 3);
             }
             if (word_364 == 0) {
                 params_340[1] -= 0.5;
@@ -222,11 +219,10 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (field_180 != 0 || time_counter_144 >= 180) {
                 retire();
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p432, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(810, 1, p432);
-                } while (--count != 0);
+                }
                 return;
             }
             params_340[1] += D(0.2f);
@@ -257,8 +253,7 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (time_counter_144%3 == 0) {
                 PACKET(p216, 0, 0, 13);
-                unsigned int facing = static_cast<unsigned char>(facing_104);
-                spawn_unparented(810, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p216), 3);
+                spawn_unparented(810, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p216), 3);
             }
             if (x_ec >= g_update_right || x_ec <= g_update_left || y_f0 >= g_update_top) {
                 retire();
@@ -319,11 +314,10 @@ void YuyukoObjectUpdateView::update_action_state()
             if (word_366 == 0) {
                 word_366 = 1;
                 ++related_34c->word_366;
-                int count = 8;
-                do {
+                for (int count = 0; count < 8; ++count) {
                     PACKET(p384, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(811, 1, p384);
-                } while (--count != 0);
+                }
             }
             velocity_y_f8 = velocity_x_f4 = 0;
             SCALE(scale_x_11c*D(0.95f));
@@ -363,10 +357,9 @@ void YuyukoObjectUpdateView::update_action_state()
             break;
         case 12:
             if (owner_348->action_id_13c > 49 && owner_348->action_id_13c < 150) {
-                int count = 4;
-                do {
+                for (int count = 0; count < 4; ++count) {
                     emit_fighter_effect_433cc0(201, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1);
-                } while (--count != 0);
+                }
                 {
                     retire();
                     return;
@@ -374,8 +367,7 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (time_counter_144%3 == 0) {
                 PACKET(p192, 0, 0, 13);
-                unsigned int facing = static_cast<unsigned char>(facing_104);
-                spawn_unparented(811, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p192), 3);
+                spawn_unparented(811, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p192), 3);
             }
             if (!(x_ec >= g_update_right || x_ec <= g_update_left || y_f0 >= g_update_top)) {
                 MOVE();
@@ -422,16 +414,14 @@ void YuyukoObjectUpdateView::update_action_state()
                 p540[1] = 0;
                 p540[2] = owner_348->byte_60c >= 4 ? 5.0f : owner_348->byte_60c >= 3 ? 4.0f : 1.0f;
                 SPAWN(812, 1, p540);
-                int count = 2;
-                do {
+                for (int count = 0; count < 2; ++count) {
                     PACKET(p540, RND(360), RND(50)*D(0.1f)+5.0, 2);
                     SPAWN(812, 1, p540);
-                } while (--count != 0);
-                count = 2;
-                do {
+                }
+                for (int count = 0; count < 2; ++count) {
                     PACKET(p540, RND(360), RND(150)*D(0.1f)+5.0, 3);
                     SPAWN(812, 1, p540);
-                } while (--count != 0);
+                }
                 {
                     retire();
                     return;
@@ -594,11 +584,10 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (field_180 != 0 || time_counter_144 >= 180) {
                 retire();
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p96, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(816, 1, p96);
-                } while (--count != 0);
+                }
                 return;
             }
             params_340[1] -= D(0.02f);
@@ -744,10 +733,9 @@ void YuyukoObjectUpdateView::update_action_state()
         }
         if (sequence_index_13e == 1) {
             if (owner_348->action_id_13c > 49 && owner_348->action_id_13c < 150) {
-                int count = 4;
-                do {
+                for (int count = 0; count < 4; ++count) {
                     emit_fighter_effect_433cc0(201, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1);
-                } while (--count != 0);
+                }
                 {
                     retire();
                     return;
@@ -761,8 +749,7 @@ void YuyukoObjectUpdateView::update_action_state()
             y_f0 = lookup_orientation_sine_quantized_abs(static_cast<float>(word_36c*4)+params_340[0])*params_340[1]+field_374;
             if (time_counter_144%3 == 0) {
                 PACKET(p336, 0, 0, 3);
-                unsigned int facing = static_cast<unsigned char>(facing_104);
-                spawn_unparented(820, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p336), 3);
+                spawn_unparented(820, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p336), 3);
             }
             advance_six(0);
             if (field_180 != 0 && ++word_364 >= 20) {
@@ -804,10 +791,9 @@ void YuyukoObjectUpdateView::update_action_state()
         }
         if (sequence_index_13e == 5) {
             if (owner_348->action_id_13c > 49 && owner_348->action_id_13c < 150) {
-                int count = 4;
-                do {
+                for (int count = 0; count < 4; ++count) {
                     emit_fighter_effect_433cc0(201, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1);
-                } while (--count != 0);
+                }
                 {
                     retire();
                     return;
@@ -818,8 +804,7 @@ void YuyukoObjectUpdateView::update_action_state()
             y_f0 = lookup_orientation_sine_quantized_abs(static_cast<float>(word_36c*4)+params_340[0])*params_340[1]+field_374;
             if (time_counter_144%3 == 0) {
                 PACKET(p168, 0, 0, 3);
-                unsigned int facing = static_cast<unsigned char>(facing_104);
-                spawn_unparented(820, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p168), 3);
+                spawn_unparented(820, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p168), 3);
             }
             advance_six(0);
             if (field_180 != 0 && ++word_364 >= 20) {
@@ -1115,8 +1100,7 @@ void YuyukoObjectUpdateView::update_action_state()
             if (word_364 == 0) {
                 if (time_counter_144%2 == 0) {
                     PACKET(p480, 0, 0, 11);
-                    unsigned int facing = static_cast<unsigned char>(facing_104);
-                    spawn_unparented(848, (RND(60)+x_ec)-30.0, (RND(60)+y_f0)-30.0, facing, 1, reinterpret_cast<const unsigned*>(p480), 3);
+                    spawn_unparented(848, (RND(60)+x_ec)-30.0, (RND(60)+y_f0)-30.0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p480), 3);
                 }
                 facing_104 = static_cast<unsigned char>(owner_348->facing_104);
                 velocity_x_f4 -= 2.0;
@@ -1173,11 +1157,10 @@ void YuyukoObjectUpdateView::update_action_state()
         case 3:
             if (time_counter_144 >= 90) {
                 retire();
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p144, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(850, 1, p144);
-                } while (--count != 0);
+                }
                 return;
             }
             params_340[0] += field_370;
@@ -1380,11 +1363,10 @@ void YuyukoObjectUpdateView::update_action_state()
                 params_340[1] += D(0.3f);
                 if (byte_184 <= 0) {
                     retire();
-                    int count = 3;
-                    do {
+                    for (int count = 0; count < 3; ++count) {
                         PACKET(p420, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                         SPAWN(853, 1, p420);
-                    } while (--count != 0);
+                    }
                     return;
                 }
                 if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
@@ -1482,8 +1464,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 if (owner_348->word_174 <= 0 || target_170->word_174 <= 0) word_364 = 2;
                 if (time_counter_144%4 == 0 && time_counter_144 >= 20) {
                     PACKET(p516, -60.0-RND(60), static_cast<float>(RND(120)*D(0.1f))+10.0, 1);
-                    unsigned int facing = static_cast<unsigned char>(facing_104);
-                    spawn_unparented(854, (x_ec+100.0)-RND(200), y_f0, facing, 1, reinterpret_cast<const unsigned*>(p516), 3);
+                    spawn_unparented(854, (x_ec+100.0)-RND(200), y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p516), 3);
                     PACKET(p516, static_cast<float>(static_cast<unsigned>(selector_random_roll(6)+time_counter_144*5)), 25, 3);
                     if (p516[0] >= 0.0 && p516[0] <= 180.0f) SPAWN(854, 1, p516);
                     else SPAWN(854, -1, p516);
@@ -1567,16 +1548,14 @@ void YuyukoObjectUpdateView::update_action_state()
                     byte_33c = angle < -180 ? 1 : -1;
                 }
                 if (time_counter_144 >= params_340[1] || related_34c->word_364 == 1) {
-                    int count = 6;
-                    do {
+                    for (int count = 0; count < 6; ++count) {
                         PACKET(p504, RND(360), RND(50)*D(0.1f)+5.0, 5);
                         SPAWN(855, 1, p504);
-                    } while (--count != 0);
-                    count = 8;
-                    do {
+                    }
+                    for (int count = 0; count < 8; ++count) {
                         PACKET(p504, RND(360), RND(125)*D(0.1f)+5.0, 6);
                         SPAWN(855, 1, p504);
-                    } while (--count != 0);
+                    }
                     {
                         retire();
                         return;
@@ -1600,11 +1579,10 @@ void YuyukoObjectUpdateView::update_action_state()
                     SPAWN(855, 1, p528);
                     p528[2] = 8;
                     SPAWN(855, 1, p528);
-                    int count = 16;
-                    do {
+                    for (int count = 0; count < 16; ++count) {
                         PACKET(p528, RND(360), RND(25)+7.0, 9);
                         SPAWN(855, 1, p528);
-                    } while (--count != 0);
+                    }
                     {
                         retire();
                         return;
@@ -1664,20 +1642,18 @@ void YuyukoObjectUpdateView::update_action_state()
         if (sequence_index_13e <= 3) {
             if (owner_348->word_174 <= 0) {
                 retire();
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p324, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(856, 1, p324);
-                } while (--count != 0);
+                }
                 return;
             }
             if (field_180 != 0 || time_counter_144 >= 180) {
                 retire();
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p300, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(856, 1, p300);
-                } while (--count != 0);
+                }
                 return;
             }
             params_340[1] += D(0.2f);
@@ -1708,8 +1684,7 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (time_counter_144%3 == 0) {
                 PACKET(p276, 0, 0, 13);
-                unsigned int facing = static_cast<unsigned char>(facing_104);
-                spawn_unparented(856, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p276), 3);
+                spawn_unparented(856, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p276), 3);
             }
             if (x_ec >= g_update_right || x_ec <= g_update_left || y_f0 >= g_update_top) {
                 retire();
@@ -1754,11 +1729,10 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (field_180 != 0 || time_counter_144 >= 180) {
                 retire();
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p228, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(857, 1, p228);
-                } while (--count != 0);
+                }
                 return;
             }
             params_340[1] -= D(0.02f);
@@ -1859,8 +1833,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 advance_six(0);
                 if (time_counter_144%3 == 0) {
                     PACKET(p204, 0, 0, 3);
-                    unsigned int facing = static_cast<unsigned char>(facing_104);
-                    spawn_unparented(858, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p204), 3);
+                    spawn_unparented(858, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p204), 3);
                 }
                 if (field_180 != 0 && ++word_366 >= 10) {
                     word_366 = 0;
@@ -1930,8 +1903,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 }
                 if (time_counter_144%6 == 0) {
                     PACKET(p180, 0, 0, 3);
-                    unsigned int facing = static_cast<unsigned char>(facing_104);
-                    spawn_unparented(900, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p180), 3);
+                    spawn_unparented(900, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p180), 3);
                 }
                 break;
             case 1:
@@ -1962,8 +1934,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 }
                 if (time_counter_144%6 == 0) {
                     PACKET(p156, 0, 0, 3);
-                    unsigned int facing = static_cast<unsigned char>(facing_104);
-                    spawn_unparented(900, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p156), 3);
+                    spawn_unparented(900, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p156), 3);
                 }
                 break;
             case 2:
@@ -1984,7 +1955,7 @@ void YuyukoObjectUpdateView::update_action_state()
                         word_364 = 1;
                     }
                 }
-                if (word_364 == 1 && (owner_348->action_id_13c != 710 || owner_348->sequence_index_13e > 1)) word_364 = 2;
+                if (word_364 == 1 && (owner_348->action_id_13c != 710 || owner_348->sequence_index_13e >= 2)) word_364 = 2;
                 if (word_364 == 2) {
                     SCALE(scale_x_11c*D(0.95f));
                     FADE(13, 13);
@@ -2014,8 +1985,7 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (time_counter_144%7 == 0) {
                 PACKET(p132, 0, 0, 3);
-                unsigned int facing = static_cast<unsigned char>(facing_104);
-                spawn_unparented(901, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, facing, -1, reinterpret_cast<const unsigned*>(p132), 3);
+                spawn_unparented(901, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p132), 3);
             }
             if (x_ec >= g_update_right || x_ec <= g_update_left || y_f0 >= g_update_top || y_f0 <= 0.0) {
                 if (x_ec >= g_update_right || x_ec <= g_update_left) velocity_x_f4 = -velocity_x_f4;
@@ -2071,11 +2041,10 @@ void YuyukoObjectUpdateView::update_action_state()
         }
         if (sequence_index_13e <= 3) {
             if (owner_348->word_174 <= 0) {
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p84, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(902, 1, p84);
-                } while (--count != 0);
+                }
                 {
                     retire();
                     return;
@@ -2083,11 +2052,10 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (field_180 != 0) {
                 retire();
-                int count = 3;
-                do {
+                for (int count = 0; count < 3; ++count) {
                     PACKET(p60, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index_13e+4));
                     SPAWN(902, 1, p60);
-                } while (--count != 0);
+                }
                 return;
             }
             params_340[1] += D(0.05f);

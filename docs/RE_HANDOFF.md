@@ -7,7 +7,16 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current ledger totals.
 
-## Latest milestone: first Roster Object `+0x28` update root exact (`RemiliaObject` `0x00557690`)
+## Latest milestone: `YuyukoObject` `+0x28` update root exact (`0x0056F700`)
+
+`exact-first-yuyuko-object-update` reproduces all 34,278 callable bytes and the
+complete 35,060-byte payload (16 tables). The old offset-macro source was
+rewritten on the Remilia MI typed view. Three rules carried most of the gain:
+positive-polarity fades, no local copies of `facing_104` or `params_340`, and
+`for` spawn bursts. See the [Yuyuko note](YUYUKO_OBJECT_UPDATE_2026_10_25.md);
+apply the same checklist to the remaining Object `+0x28` roots below.
+
+## Previous milestone: first Roster Object `+0x28` update root exact (`RemiliaObject` `0x00557690`)
 
 `RemiliaObject_update_action_state` (`0x00557690`, unit `exact-first-remilia-object-update`)
 is the first Roster Object primary-vtable `+0x28` update root in JP TH10.5 v1.06a
@@ -199,10 +208,9 @@ credit:
 - **Remaining clean standalone `/O2` Roster Object `+0x28` update roots** —
   prioritize roots with **zero `0xf0 -> 0xf8` anomalies AND uncolored
   `float[3]` stacks** (no LTCG array/qword overlap like Komachi):
-  1. `YuyukoObject` (`0x0056F700`, 34,278 B, `sub esp, 0x238`, 46 array slots)
-  2. `YukariObject` (`0x0058DB80`, 33,972 B, `sub esp, 0x260`, 48 array slots)
-  3. `IkuObject` (`0x00632C30`, 33,617 B, `sub esp, 0x258`, 48 array slots)
-  4. `PatchouliObject` (`0x00520890`, 50,649 B, `sub esp, 0x3e0`), `ReimuObject`
+  1. `YukariObject` (`0x0058DB80`, 33,972 B, `sub esp, 0x260`, 48 array slots)
+  2. `IkuObject` (`0x00632C30`, 33,617 B, `sub esp, 0x258`, 48 array slots)
+  3. `PatchouliObject` (`0x00520890`, 50,649 B, `sub esp, 0x3e0`), `ReimuObject`
      (`0x00496540`, 39,853 B, `sub esp, 0x438`), `TenshiObject` (`0x0064CD50`,
      41,001 B, `sub esp, 0x2a8`)
   Apply the MI `CObjectBase::retire()` + typed-view checklist in
