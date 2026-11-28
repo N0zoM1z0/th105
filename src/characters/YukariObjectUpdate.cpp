@@ -377,7 +377,7 @@ void YukariObjectUpdateView::update_action_state()
                 MOVE();
                 advance_six(0);
                 if (time_counter_144 >= 4 && word_364 == 0) {
-                    if (word_36c == 0) word_36c = (byte_184 != 0)+1;
+                    if (word_36c == 0) word_36c = byte_184 != 0 ? 2 : 1;
                     byte_184 = 0;
                     params_340[1] *= 0.25;
                     if (params_340[1] <= 0.01f) {
@@ -590,11 +590,7 @@ void YukariObjectUpdateView::update_action_state()
                 if (word_366 == 0) {
                     params_340[1] = 1;
                     ++word_366;
-                    STEP();
-                    if (advance_frame()) retire();
-                    return;
-                }
-                if (++word_366 >= 10) {
+                } else if (++word_366 >= 10) {
                     field_180 = 0;
                     word_366 = 0;
                 }
@@ -612,7 +608,7 @@ void YukariObjectUpdateView::update_action_state()
         case 0:
         case 1:
         case 2:
-            if (sequence_index_13e < 2 && emit_repeated(0, 2, 8)) {
+            if (sequence_index_13e <= 1 && emit_repeated(0, 2, 8)) {
                 retire();
                 return;
             }
@@ -630,9 +626,9 @@ void YukariObjectUpdateView::update_action_state()
                     byte_184 = 1;
                     ++owner_348->word_7a6;
                     if (owner_348->byte_606 >= 4) ++owner_348->word_7a6;
-                    if (owner_348->word_7a6 > 13) owner_348->word_7a6 = 13;
+                    if (owner_348->word_7a6 >= 14) owner_348->word_7a6 = 13;
                 }
-                if ((owner_348->byte_606+4)*15 <= time_counter_144) {
+                if (time_counter_144 >= (owner_348->byte_606+4)*15) {
                     next_sequence_block();
                     return;
                 }
@@ -646,7 +642,7 @@ void YukariObjectUpdateView::update_action_state()
             }
             break;
         case 3:
-            if (word_364 < 2 && emit_repeated(0, 2, 8)) {
+            if (word_364 <= 1 && emit_repeated(0, 2, 8)) {
                 owner_348->word_7a6 = 0;
                 {
                     retire();
@@ -663,14 +659,15 @@ void YukariObjectUpdateView::update_action_state()
                 }
             }
             if (word_364 == 1 && time_counter_144%5 == 0) {
-                if (owner_348->word_7a6 < 1) {
+                if (owner_348->word_7a6 >= 1) {
+                    owner_348->dispatch_character_wave_handle(1);
+                    PACKET(p12, RND(360), 12, 7);
+                    SPAWN(820, 1, p12);
+                    --owner_348->word_7a6;
+                } else {
                     word_364 = 2;
                     return;
                 }
-                owner_348->dispatch_character_wave_handle(1);
-                PACKET(p12, RND(360), 12, 7);
-                SPAWN(820, 1, p12);
-                --owner_348->word_7a6;
             }
             if (word_364 == 2) {
                 scale_x_11c *= D(0.85f);
@@ -764,19 +761,19 @@ void YukariObjectUpdateView::update_action_state()
                     return;
                 }
                 if (params_340[1] == 1.0) {
-                    params_340[0] = -atan2_degrees(owner_348->field_7b8-y_f0, facing_104*(owner_348->field_7b0-x_ec));
-                    owner_348->field_7ac = x_ec;
-                    owner_348->field_7b4 = y_f0;
+                    params_340[0] = -atan2_degrees(owner_348->bridge_7ac[3]-y_f0, facing_104*(owner_348->bridge_7ac[1]-x_ec));
+                    owner_348->bridge_7ac[0] = x_ec;
+                    owner_348->bridge_7ac[2] = y_f0;
                 }
                 if (params_340[1] == 2.0f) {
-                    params_340[0] = -atan2_degrees(owner_348->field_7b4-y_f0, facing_104*(owner_348->field_7ac-x_ec));
-                    owner_348->field_7b0 = x_ec;
-                    owner_348->field_7b8 = y_f0;
+                    params_340[0] = -atan2_degrees(owner_348->bridge_7ac[2]-y_f0, facing_104*(owner_348->bridge_7ac[0]-x_ec));
+                    owner_348->bridge_7ac[1] = x_ec;
+                    owner_348->bridge_7ac[3] = y_f0;
                 }
-                if (square_float_value(owner_348->field_7b4-owner_348->field_7b8)+square_float_value(owner_348->field_7ac-owner_348->field_7b0) <= square_int_value(10)) {
+                if (square_float_value(owner_348->bridge_7ac[2]-owner_348->bridge_7ac[3])+square_float_value(owner_348->bridge_7ac[0]-owner_348->bridge_7ac[1]) <= square_int_value(10)) {
                     if (params_340[1] == 2.0f) {
                         PACKET(p72, 0, 0, 2);
-                        spawn_unparented(821, (owner_348->field_7b0+x_ec)*0.5, (owner_348->field_7b8+y_f0)*0.5, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p72), 3);
+                        spawn_unparented(821, (owner_348->bridge_7ac[1]+x_ec)*0.5, (owner_348->bridge_7ac[3]+y_f0)*0.5, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p72), 3);
                         owner_348->word_7bc = 0;
                         owner_348->dispatch_character_wave_handle(20);
                         {
@@ -2156,14 +2153,7 @@ void YukariObjectUpdateView::update_action_state()
         switch (sequence_index_13e) {
         case 0:
             {
-                if (time_counter_144 < 60) {
-                    scale_y_120 = field_370*(1.0-field_374);
-                    field_374 *= D(0.95f);
-                    if (time_counter_144 >= 15) {
-                        scale_x_11c = field_370*(1.0-field_378);
-                        field_378 *= D(0.95f);
-                    }
-                } else {
+                if (time_counter_144 >= 60) {
                     if (target_170->x_ec-x_ec > 0.0) facing_104 = 1;
                     else facing_104 = -1;
                     if (time_counter_144 == 60) {
@@ -2175,6 +2165,13 @@ void YukariObjectUpdateView::update_action_state()
                     }
                     SCALE(scale_x_11c*D(0.95f));
                     FADE(6, 6);
+                } else {
+                    scale_y_120 = field_370*(1.0-field_374);
+                    field_374 *= D(0.95f);
+                    if (time_counter_144 >= 15) {
+                        scale_x_11c = field_370*(1.0-field_378);
+                        field_378 *= D(0.95f);
+                    }
                 }
             }
             break;
@@ -2219,17 +2216,10 @@ void YukariObjectUpdateView::update_action_state()
                     SPAWN(930, 1, p156);
                 }
                 switch (g_match_identifier) {
-                case 0:
-                    if (time_counter_144 == 50) {
-                        PACKET(p472, RND(360), 80.0-static_cast<float>(time_counter_144), 1);
-                        spawn_unparented(930, lookup_orientation_cosine_quantized_abs(180.0f-p472[0])*1280.0*facing_104+x_ec, lookup_orientation_sine_quantized_abs(180.0f-p472[0])*1280.0+y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p472), 3);
-                        owner_348->dispatch_character_wave_handle(22);
-                    }
-                    break;
-                case 1:
-                    if (time_counter_144 == 45 || time_counter_144 == 50) {
-                        PACKET(p496, RND(360), 80.0-static_cast<float>(time_counter_144), 1);
-                        spawn_unparented(930, lookup_orientation_cosine_quantized_abs(180.0f-p496[0])*1280.0*facing_104+x_ec, lookup_orientation_sine_quantized_abs(180.0f-p496[0])*1280.0+y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p496), 3);
+                case 3:
+                    if (time_counter_144 == 40 || time_counter_144 == 45 || time_counter_144 == 50) {
+                        PACKET(p424, RND(360), 80.0-static_cast<float>(time_counter_144), 1);
+                        spawn_unparented(930, lookup_orientation_cosine_quantized_abs(180.0f-p424[0])*1280.0*facing_104+x_ec, lookup_orientation_sine_quantized_abs(180.0f-p424[0])*1280.0+y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p424), 3);
                         owner_348->dispatch_character_wave_handle(22);
                     }
                     break;
@@ -2240,10 +2230,17 @@ void YukariObjectUpdateView::update_action_state()
                         owner_348->dispatch_character_wave_handle(22);
                     }
                     break;
-                case 3:
-                    if (time_counter_144 == 40 || time_counter_144 == 45 || time_counter_144 == 50) {
-                        PACKET(p424, RND(360), 80.0-static_cast<float>(time_counter_144), 1);
-                        spawn_unparented(930, lookup_orientation_cosine_quantized_abs(180.0f-p424[0])*1280.0*facing_104+x_ec, lookup_orientation_sine_quantized_abs(180.0f-p424[0])*1280.0+y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p424), 3);
+                case 1:
+                    if (time_counter_144 == 45 || time_counter_144 == 50) {
+                        PACKET(p496, RND(360), 80.0-static_cast<float>(time_counter_144), 1);
+                        spawn_unparented(930, lookup_orientation_cosine_quantized_abs(180.0f-p496[0])*1280.0*facing_104+x_ec, lookup_orientation_sine_quantized_abs(180.0f-p496[0])*1280.0+y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p496), 3);
+                        owner_348->dispatch_character_wave_handle(22);
+                    }
+                    break;
+                case 0:
+                    if (time_counter_144 == 50) {
+                        PACKET(p472, RND(360), 80.0-static_cast<float>(time_counter_144), 1);
+                        spawn_unparented(930, lookup_orientation_cosine_quantized_abs(180.0f-p472[0])*1280.0*facing_104+x_ec, lookup_orientation_sine_quantized_abs(180.0f-p472[0])*1280.0+y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p472), 3);
                         owner_348->dispatch_character_wave_handle(22);
                     }
                     break;
@@ -2380,20 +2377,20 @@ void YukariObjectUpdateView::update_action_state()
             }
             {
                 int counter = time_counter_144;
-                if (counter > 29) {
+                if (counter >= 30) {
                     int interval;
                     switch (g_match_identifier) {
-                    case 0:
-                        interval = 20;
-                        break;
-                    case 1:
-                        interval = 10;
+                    case 3:
+                        interval = 6;
                         break;
                     case 2:
                         interval = 8;
                         break;
-                    case 3:
-                        interval = 6;
+                    case 1:
+                        interval = 10;
+                        break;
+                    case 0:
+                        interval = 20;
                         break;
                     }
                     if (counter%interval == 0) {
@@ -2505,18 +2502,15 @@ void YukariObjectUpdateView::update_action_state()
         if (sequence_index_13e == 0) y_f0 = owner_348->y_f0;
         if (sequence_index_13e < 3) x_ec = owner_348->x_ec;
         owner_348->word_7a4 = 1;
-        if (owner_348->sequence_index_13e == 0) {
-            short owner_action = owner_348->action_id_13c;
-            if (owner_348->frame_index_140 == 0 && ((owner_action > 69 && owner_action < 89) || owner_action == 181 || owner_action == 180 || owner_action == 145)) {
-                retire();
-                owner_348->word_7a4 = 0;
-                return;
-            }
-            if (owner_348->frame_index_140 == 0 && owner_348->action_id_13c > 99 && owner_348->action_id_13c < 112) {
-                retire();
-                owner_348->word_7a4 = 0;
-                return;
-            }
+        if (owner_348->sequence_index_13e == 0 && owner_348->frame_index_140 == 0 && ((owner_348->action_id_13c >= 70 && owner_348->action_id_13c <= 88) || owner_348->action_id_13c == 181 || owner_348->action_id_13c == 180 || owner_348->action_id_13c == 145)) {
+            retire();
+            owner_348->word_7a4 = 0;
+            return;
+        }
+        if (owner_348->sequence_index_13e == 0 && owner_348->frame_index_140 == 0 && owner_348->action_id_13c >= 100 && owner_348->action_id_13c <= 111) {
+            retire();
+            owner_348->word_7a4 = 0;
+            return;
         }
         if (sequence_index_13e == 0 && (owner_348->action_id_13c == 96 || owner_348->action_id_13c == 97) && owner_348->sequence_index_13e == 3) {
             next_sequence_block();

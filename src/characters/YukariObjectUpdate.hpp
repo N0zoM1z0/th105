@@ -80,10 +80,7 @@ public:
     short word_7a6;
     unsigned char byte_7a8;
     unsigned char pad_7a9[0x3];
-    float field_7ac;
-    float field_7b0;
-    float field_7b4;
-    float field_7b8;
+    float bridge_7ac[4];
     short word_7bc;
 };
 
@@ -217,10 +214,7 @@ YUKARI_UPD_CHECK(YukariUpdateOwnerView, byte_751, 0x751);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, word_7a4, 0x7a4);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, word_7a6, 0x7a6);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, byte_7a8, 0x7a8);
-YUKARI_UPD_CHECK(YukariUpdateOwnerView, field_7ac, 0x7ac);
-YUKARI_UPD_CHECK(YukariUpdateOwnerView, field_7b0, 0x7b0);
-YUKARI_UPD_CHECK(YukariUpdateOwnerView, field_7b4, 0x7b4);
-YUKARI_UPD_CHECK(YukariUpdateOwnerView, field_7b8, 0x7b8);
+YUKARI_UPD_CHECK(YukariUpdateOwnerView, bridge_7ac, 0x7ac);
 YUKARI_UPD_CHECK(YukariUpdateOwnerView, word_7bc, 0x7bc);
 
 typedef char Check_YukariLifetimeBase_size[sizeof(YukariLifetimeBase) == 0x08 ? 1 : -1];

@@ -22935,6 +22935,38 @@ dir32_targets = [
     "__real@c4020000=_yukari_object_update_006c4250",
 ]
 
+[units.exact-first-yukari-object-update.functions.switch_payload]
+size = 34800
+sha256 = "d809538c763402e688b3a7ebf53c58ab67ebec0ac5e552b745495947c334ee64"
+alignment_hex = ""
+load_offset = 35
+jump_offset = 42
+table_offset = 33972
+table_entries = 33
+map_offset = 34104
+map_size = 200
+additional_tables = [
+    { table_offset = 34304, jump_offset = 78, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34320, jump_offset = 812, table_entries = 9, alignment_hex = "" },
+    { table_offset = 34356, jump_offset = 3123, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34376, jump_offset = 5152, table_entries = 6, alignment_hex = "" },
+    { table_offset = 34400, jump_offset = 7836, table_entries = 9, alignment_hex = "" },
+    { table_offset = 34436, jump_offset = 9180, table_entries = 7, alignment_hex = "" },
+    { table_offset = 34464, jump_offset = 12157, table_entries = 12, alignment_hex = "" },
+    { table_offset = 34512, jump_offset = 13632, table_entries = 7, alignment_hex = "" },
+    { table_offset = 34540, jump_offset = 15020, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34560, jump_offset = 16767, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34580, jump_offset = 18121, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34600, jump_offset = 19162, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34620, jump_offset = 22718, table_entries = 6, alignment_hex = "" },
+    { table_offset = 34644, jump_offset = 24398, table_entries = 6, alignment_hex = "" },
+    { table_offset = 34668, jump_offset = 25712, table_entries = 14, alignment_hex = "" },
+    { table_offset = 34724, jump_offset = 29147, table_entries = 6, alignment_hex = "" },
+    { table_offset = 34748, jump_offset = 29315, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34764, jump_offset = 31299, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34784, jump_offset = 31690, table_entries = 4, alignment_hex = "" },
+]
+
 [units.exact-first-yuyuko-object-update]
 kind = "probe"
 source = "src/characters/YuyukoObjectUpdate.cpp"
