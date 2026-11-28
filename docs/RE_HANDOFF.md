@@ -158,19 +158,37 @@ All reusable compiler rules and iteration tooling for giant switch roots live in
 
 ## Recent Object `+0x28` update root checkpoints (nonexact, no exact credit)
 
+Four near-exact MI + typed-view patches are preserved cleanly under
+`build/object-update-work/` (all verified `git apply --check` clean against
+`main`, accompanied by `diff_{youmu,sakuya,aya,marisa,komachi}.py`), and
+`KomachiObject` is updated directly on `main`:
+
+- **YoumuObject `0x0053CEA0`** (`build/object-update-work/youmu-2hunk.patch`,
+  25,944 B callable / 26,576 B payload): dropped from 494 hunks to **2 hunks /
+  `+14 B`** (**28/29 cases exact**, 99.95% bytes). Sole remaining diff is `case
+  930 c4` (`+0x628c`) not tail-merging into `case 901 c3/c4` due to
+  `c2.dll:0x10B306C0` full-block `CanFoldBranch` skipping `saved_bytes`.
+- **KomachiObject `0x005F9420`** (`exact-first-komachi-object-update`, on
+  `main`): MI typed-view rewrite in
+  [KomachiObjectUpdate.hpp](../src/characters/KomachiObjectUpdate.hpp) and
+  [KomachiObjectUpdate.cpp](../src/characters/KomachiObjectUpdate.cpp) dropped
+  callable size from `29,072 B` to `27,868 B` (`-6 B` vs `27,874 B` target;
+  section tail `28,512 B` vs `28,520 B`; 14/28 cases `+0 B`, 7 cases 0 non-ESP
+  hunks). Parked at `sub esp, 0x48` vs `0x40`: minimal VC8 SP1 probes proved
+  standalone `/O2` never overlaps function-scope address-taken `float[3]` arrays
+  with `qword` spills, whereas `/GL` + `/LTCG` with a visible non-escaping
+  `spawn_unparented` does. See [Komachi note](KOMACHI_OBJECT_UPDATE_2026_10_25.md).
+- **SakuyaObject `0x004E0D30`** (`build/object-update-work/sakuya-5hunk.patch`,
+  28,985 B): 5 hunks (includes 2 `0xf0 -> 0xf8` sites).
+- **AyaObject `0x0061A290`** (`build/object-update-work/aya-11hunk.patch`,
+  19,522 B): 11 hunks (down from `18/34` / `+196 B`; has `0xf0 -> 0xf8` sites).
+- **MarisaObject `0x004BBE00`** (`build/object-update-work/marisa-35hunk.patch`,
+  48,771 B): 35 hunks / `+7 B` (19 `fld`/`fadd` operand swaps + `0xf0 -> 0xf8`).
 - **AliceObject `0x004FCAB0`** (`gpt-web-alice-object-vslot28-full-root`, commit
   `f795970a`): clean typed view [AliceObjectUpdate.hpp](../src/characters/AliceObjectUpdate.hpp)
-  and [AliceObjectUpdate.cpp](../src/characters/AliceObjectUpdate.cpp), exact
-  63,248-byte section tail, 63,218/63,248 bytes matching (99.95%), 38/40 exact
-  owners, first mismatch `+21,593` (`0x00501F09`). See
-  [AliceObject note](ALICE_OBJECT_UPDATE_2026_10_28.md).
-- **AyaObject `0x0061A290`** (`gpt-web-aya-object-vslot28-full-root`): typed
-  `AnimationSpriteState` BGRA fields and `unsigned char` direction on
-  `0x00435240` lifted [AyaObjectActionState.cpp](../src/characters/AyaObjectActionState.cpp)
-  from 3/34 to **18/34** exact owners (28/34 at `+0` byte delta; remaining
-  `+196 B` is `actions:861` not cascading `TryTailMerge` into `actions:826` in
-  the full 34-case switch). See [Aya evidence](AYA_EVIDENCE.md) and the new
-  [Object `+0x28` playbook section](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
+  and [AliceObjectUpdate.cpp](../src/characters/AliceObjectUpdate.cpp), 38/40
+  exact owners, 63,218/63,248 bytes (99.95%), first mismatch `+21,593`
+  (`0x00501F09`). See [AliceObject note](ALICE_OBJECT_UPDATE_2026_10_28.md).
 
 ## Next useful action
 
@@ -178,12 +196,18 @@ Choose the next high-value target cluster from the canonical ledgers and verify
 each function with strict zero-difference comparison before granting exact
 credit:
 
-- **Remaining 14 Roster Object `+0x28` update roots** (now unblocked by
-  `RemiliaObject` `0x00557690`'s exact multiple-inheritance `CObjectBase::retire()`
-  + typed-view recipe: start with smaller/closer roots like `AyaObject`
-  `0x0061A290`, `YoumuObject` `0x0053CEA0`, `KomachiObject` `0x005F9420`,
-  `SakuyaObject` `0x004E0D30`, and revisit `AliceObject` `0x004FCAB0`) — follow
-  [Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
+- **Remaining clean standalone `/O2` Roster Object `+0x28` update roots** —
+  prioritize roots with **zero `0xf0 -> 0xf8` anomalies AND uncolored
+  `float[3]` stacks** (no LTCG array/qword overlap like Komachi):
+  1. `YuyukoObject` (`0x0056F700`, 34,278 B, `sub esp, 0x238`, 46 array slots)
+  2. `YukariObject` (`0x0058DB80`, 33,972 B, `sub esp, 0x260`, 48 array slots)
+  3. `IkuObject` (`0x00632C30`, 33,617 B, `sub esp, 0x258`, 48 array slots)
+  4. `PatchouliObject` (`0x00520890`, 50,649 B, `sub esp, 0x3e0`), `ReimuObject`
+     (`0x00496540`, 39,853 B, `sub esp, 0x438`), `TenshiObject` (`0x0064CD50`,
+     41,001 B, `sub esp, 0x2a8`)
+  Apply the MI `CObjectBase::retire()` + typed-view checklist in
+  [Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons)
+  and [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md).
 - **Remaining Fighter input-policy (`+0x50`) and control roots** (check for raw
   `char *` offset macros and out-of-order/goto cases per
   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md)).

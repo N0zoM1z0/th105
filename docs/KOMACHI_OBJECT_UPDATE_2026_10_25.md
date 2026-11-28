@@ -482,3 +482,36 @@ Komachi's full target payload is 28,520 bytes and the first difference remains
 +8, so this resolves provider identities without adding authored exact credit.
 
 No origin pin or pending input-migration file is changed by this work.
+
+## MI typed-view rewrite and LTCG stack-overlap finding (2026-11-28)
+
+[KomachiObjectUpdate.hpp](../src/characters/KomachiObjectUpdate.hpp) and
+[KomachiObjectUpdate.cpp](../src/characters/KomachiObjectUpdate.cpp) now use
+the verified multiple-inheritance layout (`KomachiLifetimeBase` at `+0x330`
+with `__forceinline void retire()`, `KomachiAttackBase` at `+0x000..+0x330`,
+`KomachiUpdateMotionView`, `KomachiUpdateOwnerView`), `offsetof` checks,
+`unsigned char` facing on `spawn_unparented`, `signed char byte_33c`, positive
+fade polarity (`FADE_GE`/`FADE_GT`), and direct call arguments with no `AT(...)`
+macros, pointer-copy locals, or synthetic `goto` labels.
+
+Under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` (`exact-first-komachi-object-update`):
+
+- Callable code dropped from `29,072 B` to `27,868 B` vs `27,874 B` target
+  (`-6 B`; complete section tail `28,512 B` vs `28,520 B`, zero relocation
+  failures).
+- 14 of 28 outer cases match target size at `+0 B`, and 7 cases (`800`, `811`,
+  `817`, `820`, `980`, `990`, `default`) have zero non-stack-offset instruction
+  differences (143 remaining non-stack-offset hunks across the whole root).
+- The remaining frame residual (`sub esp, 0x48` vs target `0x40` at `+8`) is
+  now explained: target places `motion_packet` at `-12` and overlaps
+  `request_packet` (`-32`), `burst_packet` (`-48`), and `trail_packet` (`-64`)
+  directly on top of the three compiler `qword` spill slots (`-32`, `-48`,
+  `-64`). Minimal VC8 SP1 probes confirm that standalone `/O2` never overlaps
+  function-scope address-taken `float[3]` arrays with `qword` spills (because
+  an external `spawn_unparented` may escape the pointer), whereas `/GL` +
+  `/LTCG` with a visible non-escaping callee does overlap them at the exact same
+  stack slot. Block-scoped arrays under standalone `/O2` collapse into fewer
+  slots (`sub esp, 0x30` / `0x38`) and do not separate the four semantic groups
+  (`10 / 16 / 29 / 8` sites). Reproducing Komachi's `0x40` frame cleanly likely
+  requires a linked `/LTCG` unit exposing `spawn_unparented` (`0x0064CCB0`), so
+  Komachi is parked here in favor of uncolored-stack Object `+0x28` roots.

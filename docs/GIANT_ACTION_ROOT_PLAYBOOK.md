@@ -454,14 +454,31 @@ SP1 `c2.dll` rules (full proofs in
 ## 7. Roster Object `+0x28` Update Roots: Reusable Workflow & Lessons
 
 `RemiliaObject_update_action_state` (`0x00557690`, 17,793 B callable / 18,388 B
-12-table payload, `exact-first-remilia-object-update`) is now **100% canonically
-exact** (29/29 owners, zero byte differences), joining the near-complete checkpoints
-[AliceObjectUpdate.cpp](../src/characters/AliceObjectUpdate.cpp) (`0x004FCAB0`,
-63,248 B, 38/40 exact owners / 99.95% bytes, commit `f795970a`) and
-[AyaObjectActionState.cpp](../src/characters/AyaObjectActionState.cpp)
-(`0x0061A290`, 20,000 B, 18/34 exact owners, 28/34 `+0` owners).
+12-table payload, `exact-first-remilia-object-update`) is **100% canonically
+exact** (29/29 owners, zero byte differences). Subsequent MI + typed-view passes
+produced five additional near-exact checkpoints (four preserved as clean patches
+under `build/object-update-work/` alongside per-case `diff_*.py` tools, plus
+`KomachiObject` committed directly on `main`):
 
-### Key breakthrough proven on `RemiliaObject` (`0x00557690`, 1/15 exact)
+| Character | Address | Callable B | Target `sub esp` | LEA slots | Status / remaining blocker |
+| --- | --- | ---: | --- | ---: | --- |
+| Remilia | `0x00557690` | 17,793 | `0x20` | 2 | **Exact** (`e8c10302`, 18,388 B payload) |
+| Youmu | `0x0053CEA0` | 25,944 | `0x48` | 2 | Parked `youmu-2hunk.patch`: **28/29 cases exact**, 2 hunks / `+14 B` (`case 930 c4` vs `901 c3/c4` `TryTailMerge`) |
+| Sakuya | `0x004E0D30` | 28,985 | `0xd0` | 13 | Parked `sakuya-5hunk.patch`: 5 hunks (includes 2 `0xf0 -> 0xf8` sites) |
+| Aya | `0x0061A290` | 19,522 | `0x20` | 1 | Parked `aya-11hunk.patch`: 11 hunks (down from `18/34` / `+196 B`; has `0xf0 -> 0xf8` sites) |
+| Marisa | `0x004BBE00` | 48,771 | `0x340` | 66 | Parked `marisa-35hunk.patch`: 35 hunks / `+7 B` (19 `fld`/`fadd` operand swaps + `0xf0 -> 0xf8` sites) |
+| Alice | `0x004FCAB0` | 37,269 | `0x348` | 40 | Parked on `main` (`f795970a`): 38/40 exact owners, 99.95% bytes (`849` `G_owner`/`G_act` priority swap) |
+| Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | On `main`: MI rewrite at `27,868 B` (`-6 B`, 14/28 `+0 B`), blocked on `sub esp, 0x48` vs `0x40` (LTCG array/qword overlap) |
+| Yuyuko | `0x0056F700` | 34,278 | `0x238` | 46 | **Priority next** — zero `0xf0 -> 0xf8`, uncolored stack (46 slots) |
+| Yukari | `0x0058DB80` | 33,972 | `0x260` | 48 | **Priority next** — zero `0xf0 -> 0xf8`, uncolored stack (48 slots) |
+| Iku | `0x00632C30` | 33,617 | `0x258` | 48 | **Priority next** — zero `0xf0 -> 0xf8`, uncolored stack (48 slots) |
+| Patchouli | `0x00520890` | 50,649 | `0x3e0` | 80 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (80 slots) |
+| Reimu | `0x00496540` | 39,853 | `0x438` | 77 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (77 slots) |
+| Tenshi | `0x0064CD50` | 41,001 | `0x2a8` | 53 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (53 slots) |
+| Suika | `0x005AE190` | 34,535 | — | 0 | Later — check `0xf0 -> 0xf8` / frame structure |
+| Reisen | `0x005C9970` | 40,500 | `0x08`+ | 54 | Later — has `0xf0 -> 0xf8` sites |
+
+### Key breakthroughs proven on `RemiliaObject` (`0x00557690`) through `KomachiObject` (`0x005F9420`)
 
 0. **Use the real multiple-inheritance `CObjectBase` (`+0x330`) + `AttackBase` (`+0x000`) hierarchy and `CObjectBase::retire()`.**
    In TH10.5 (`src/characters/CharacterObject.hpp`), every CharacterObject inherits
@@ -477,9 +494,42 @@ exact** (29/29 owners, zero byte differences), joining the near-complete checkpo
      `fld [esi+0x380]; fadd [esi+0xf4]` in `815`.
    - Also check BGRA fade store order (`color_a`, `color_g`, `color_b` vs `color_a`,
      `color_b`, `color_g`) and use positive `if (alpha >= N) { ... } else { retire(); return; }`
-     on the last switch arm (`826 case 5/7`, `854 case 7`, `901 case 0/1/5/6/8`,
-     `903 case 7`) so `FgOrderBlocks` hosts the post-switch footer behind the exact
-     target case and lets `TryTailMerge` fold sibling tails automatically.
+     (`>` for `<= N` / `jbe`) on tail-merged cases so `FgOrderBlocks` hosts the
+     post-switch footer behind the exact target case and lets `TryTailMerge` fold
+     sibling tails automatically.
+1. **Eliminate VC8 LICM `qword` spills on `float count` loop bounds (Youmu `0x0053CEA0`).**
+   Under VC8 `/O2`, `for (float n = 0; n < count; n += 1.0)` and `for (int n = 0;
+   n < count; ++n)` hoist `(double)count` into a `qword` stack spill (`fst qword`)
+   and compare with `fcom qword; test ah, 5; jnp`. Rewriting as
+   `float n = 0; if (0.0 < count) { do { ... n += 1.0; } while (n < count); }`
+   (and `int n = 0; if (0.0 < count) { do { ... ++n; } while (n < count); }`)
+   emits exact `fcom qword [0.0]; test ah, 0x41; jne` + `fcomp`/`fcompp; test ah,
+   0x41; je` with zero `qword` spill.
+2. **Use `signed char` for `-1` byte fields (`byte_17c`, `byte_33c`) and `signed char layer`.**
+   Assigning `255` to an `unsigned char` field creates a global `0xff` constant in
+   `c2.dll` that steals `bl` from `ebx = 2` across multiple cases and breaks tail
+   merges. Declaring `signed char` and assigning `-1` shares `0xffffffff` with
+   `retire()` (dropping Youmu from 23 to 5 hunks in one edit). Likewise,
+   `spawn_unparented(..., unsigned char facing, signed char layer, ...)` with
+   `static_cast<signed char>(2 * (cond) - 1)` emits exact `add al, al; sub al, 1`.
+3. **Match array scope & size to VC8 stack coloring — and recognize LTCG array/qword overlap.**
+   - Block-scoped arrays (`float fragments[3]` inside a case/if block, while
+     `float payload[5]` stays at function scope) overlap compiler `qword` temps
+     under standalone `/O2` (`Remilia` `-32`, `Youmu` `-40` shrinking `0x50 -> 0x48`).
+   - Function-scope address-taken arrays NEVER overlap `qword` spills under
+     standalone `/O2` (external `spawn_unparented` may escape the pointer), whereas
+     `/GL` + `/LTCG` with a visible non-escaping callee DOES overlap them
+     (explaining `Komachi`'s `sub esp, 0x40` vs standalone `0x48`).
+   - Roots with dozens of uncolored `float[3]` slots (`Yuyuko` `0x238`, `Yukari`
+     `0x260`, `Iku` `0x258`, `Patchouli` `0x3e0`, `Reimu` `0x438`, `Tenshi` `0x2a8`)
+     do not suffer from that LTCG overlap and are the cleanest standalone `/O2`
+     targets next.
+4. **Account for `c2.dll:0x10B306C0` / `0x10B307E0` (`TailMergeLabel` / `TryTailMerge`) full-block mechanics.**
+   Partial-block merges require `matched_cost + max(A->saved_bytes, B->saved_bytes) > 20`;
+   full-block matches (`CanFoldBranch` at `0x10B30D90`) bypass `> 20` AND skip
+   updating `saved_bytes`; when `swapped == 1`, `TailMergeLabel` restarts from the
+   head of the label's predecessor list (`0x10B307BF`). This explains Youmu's sole
+   remaining 2-hunk (`+14 B`) residual in `case 930 c4`.
 
 ### How Object `+0x28` roots differ from Fighter `+0x28` roots
 

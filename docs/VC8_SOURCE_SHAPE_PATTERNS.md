@@ -1017,7 +1017,7 @@ priority (`c2.dll:0x10B104B0..0x10B114EA`) in `AliceObject` `0x004FCAB0`
   See [AliceObject update note](ALICE_OBJECT_UPDATE_2026_10_28.md).
 
 **`char *` aliasing, `TryTailMerge` host polarity, and `0x10B321E8` `0x64` cap
-in `AyaObject` `0x0061A290` (18/34 exact owners, 28/34 `+0` owners, 2026-11-28):**
+in `AyaObject` `0x0061A290` (parked `aya-11hunk.patch`, 2026-11-28):**
 - Accessing BGRA color channels through `reinterpret_cast<unsigned char *>(this)[0x113]`
   acts as a `char *` aliasing barrier on `this` in VC8, blocking CSE of
   `sequence_index_13e` into `cx` across `801`/`807`/`820`/`821`/`853`/`854` and
@@ -1162,3 +1162,34 @@ in `AyaObject` `0x0061A290` (18/34 exact owners, 28/34 `+0` owners, 2026-11-28):
   char *>` aliasing barriers on `this`, (2) no artificial `float *` field-cache
   locals across calls, and (3) natural ascending numeric `case` order with zero
   artificial cross-case `goto`s.
+
+**Roster Object `+0x28` patterns proven on `YoumuObject` (`0x0053CEA0`, 28/29
+cases exact / 2 hunks) and `KomachiObject` (`0x005F9420`, 2026-11-28):**
+- **Preventing VC8 LICM `fst qword` promotion of `float count` loop bounds:**
+  `for (float n = 0; n < count; n += 1.0)` and `for (int n = 0; n < count; ++n)`
+  hoist `(double)count` to a `qword` stack spill. Rewriting as
+  `float n = 0; if (0.0 < count) { do { ... n += 1.0; } while (n < count); }`
+  (and the matching `int n` form) emits `fcom qword [0.0]; test ah, 0x41; jne` +
+  `fcomp`/`fcompp; test ah, 0x41; je` with zero `qword` spill.
+- **`signed char` `-1` byte fields share `0xffffffff` with `retire()`:**
+  Assigning `255` to `unsigned char byte_17c`/`byte_33c` creates a global `0xff`
+  constant in `c2.dll` that steals `bl` from `ebx = 2` and breaks sibling tail
+  merges. Declaring `signed char` and assigning `-1` shares `0xffffffff` with
+  `add [esi+0x330], -1` (Youmu 23 -> 5 hunks). Declaring `signed char layer` on
+  `spawn_unparented` with `static_cast<signed char>(2 * (cond) - 1)` emits exact
+  `add al, al; sub al, 1`.
+- **`c2.dll:0x10B306C0` (`TailMergeLabel`) `CanFoldBranch` vs `saved_bytes`:**
+  Full-block matches (`0x10B30D90`) bypass the `> 20` byte threshold and skip
+  updating `saved_bytes`; when `swapped == 1`, `TailMergeLabel` restarts from
+  the head of the label's predecessor list (`0x10B307BF`).
+- **Standalone `/O2` vs `/GL /LTCG` function-scope array + `qword` overlap
+  (`KomachiObject` `0x005F9420`):**
+  Minimal VC8 SP1 probes confirm standalone `/O2` never overlaps function-scope
+  address-taken `float[3]` arrays with compiler `qword` spill slots (external
+  `spawn_unparented` may escape the pointer), while `/GL` + `/LTCG` with a
+  visible non-escaping callee does overlap them (`sub esp, 0x40` with packets at
+  `-12, -32, -48, -64` overlapping three `qword`s vs standalone `0x48`). Block-
+  scoped arrays (`float fragments[3]` inside a block) *do* overlap `qword`s under
+  standalone `/O2` (`Remilia` `-32`, `Youmu` `-40`). See
+  [Komachi update note](KOMACHI_OBJECT_UPDATE_2026_10_25.md) and
+  [Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
