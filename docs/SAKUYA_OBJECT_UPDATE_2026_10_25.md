@@ -1077,3 +1077,21 @@ That checkpoint emitted 29,492 bytes with 742 relocations, SHA256
 The target envelope is 29,476 bytes. The first difference is at the
 primary default branch, `0x004E0D55`. Both 803 alpha paths and the
 200-byte primary remap still agree.
+
+## Typed motion helper, goto removal, and 4-hunk reduction (2026-11-30)
+
+Applying the typed-view cleanup (`SakuyaMotionView::is_outside_wide`, `signed
+char spawn_field_33c`, positive fade polarities, and removal of all synthetic
+`goto` labels across `815`/`853`/`859`/`901`/`998`) and using `if/else` in
+`case 901 c4` (matching `case 815 c2`) reduces `0x004E0D30` to **31/34 cases
+exact** (4 real hunks + prolog remap offset = 5 total hunks, `29,070` vs
+`28,985` callable bytes):
+
+- `case 815`: `0x4e3502` (`fld [esi+0x370]; fadd [ecx+4]` swap) and `0x4e37ed`
+  (`fld [esi+0xf0]; fadd [esi+0xf8]` swap).
+- `case 901`: `case 901 c4` now matches target cleanly; sole remaining diff in
+  `901` is `case 901 c1` (`+85 B`), whose 61-byte body is byte-identical to
+  `case 859 c3` (`al`) yet not tail-merged at `0x4e1d97`.
+- `case 999`: `0x4e7d9f` (`fld [esi+0xf0]; fadd [esi+0xf8]` swap).
+
+Still nonexact; no exact credit is claimed.

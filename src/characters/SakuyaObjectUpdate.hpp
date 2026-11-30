@@ -4,6 +4,17 @@
 
 namespace th105 {
 // Pointer-only ABI views, not complete allocations.
+class SakuyaMotionView {
+public:
+ unsigned char pad_000[0xe8];
+ float x_e8;
+ float y_ec;
+ float vx_f0;
+ float vy_f4;
+ __forceinline bool is_outside_wide() const {
+  return x_e8 > 1680.0 || x_e8 < -400.0 || y_ec > 1000.0 || y_ec < -160.0f;
+ }
+};
 class SakuyaObjectUpdateView {
 public:
  virtual void slot00();virtual void slot04();virtual void slot08();
@@ -59,7 +70,7 @@ public:
  unsigned char unknown_188[0x1a8];
  int lifetime_330;
  unsigned char unknown_334[0x8];
- unsigned char spawn_field_33c;
+ signed char spawn_field_33c;
  unsigned char unknown_33d[0x3];
  float *parameters_340;
  short field_344;
