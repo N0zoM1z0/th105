@@ -23178,31 +23178,33 @@ source = "src/characters/TenshiObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_TenshiObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete28-action/default manual JP1.06a64CD50 source; first whole comparison retained. Target41984 owns28 tables/one199-byte remap. Selected full42508 SHA8b9f620a; natural aligned frame2B0 versus2A8. Provider-proven local int-facing view/native801 cosine transfer;16 request inputs pass (old byte view fails4);825 return consumption passes8. All per-action call censuses agree; physical frame-call sharing differs. Selector-zero/default900 initialization remains an observed ambiguity.; docs/TENSHI_OBJECT_UPDATE_2026_10_25.md."
+notes = "Complete JP1.06a TenshiObject slot28 update 0x0064CD50; 41001 callable (40993 reachable + 8 internal alignment) / 41984 payload canonical exact (28 tables; 195 words; 199 index bytes) on the MI typed view. docs/TENSHI_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-tenshi-object-update.functions]]
 address = "0x0064CD50"
 symbol_base = "?update_action_state@TenshiObjectUpdateView@th105@@UAEXXZ"
 rel32_targets = [
-    "?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ=0x004351C0",
-    "?advance_phase_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z=0x0064CD00",
-    "?advance_state_six_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z=0x004963A0",
+    "?advance_frame@TenshiObjectUpdateView@th105@@QAEEXZ=0x004351C0",
+    "?advance_phase@TenshiObjectUpdateView@th105@@QAEEH@Z=0x0064CD00",
+    "?advance_six@TenshiObjectUpdateView@th105@@QAEEH@Z=0x004963A0",
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
-    "?dispatch_character_wave_handle@TenshiObjectUpdateView@th105@@QAEXI@Z=0x0045C030",
+    "?dispatch_character_wave_handle@TenshiUpdateFighterView@th105@@QAEXI@Z=0x0045C030",
     "?emit_repeated@TenshiObjectUpdateView@th105@@QAEEHHH@Z=0x005575C0",
-    "?fill_stage_surface_range@th105@@YGXMMM@Z=0x00434EE0",
+    "?fill_stage_surface_range@TenshiSurfaceView@th105@@QAEXMMM@Z=0x00434EE0",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?position_relative@TenshiObjectUpdateView@th105@@QAEPAXHH@Z=0x005B0400",
     "?publish_layout_scalar@TenshiObjectUpdateView@th105@@QAEXM@Z=0x004359D0",
+    "?publish_layout_scalar@TenshiUpdateFighterView@th105@@QAEXM@Z=0x004359D0",
     "?release_auxiliary@TenshiObjectUpdateView@th105@@QAEXXZ=0x00520860",
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-    "?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z=0x00435160",
-    "?spawn_parented@TenshiObjectUpdateView@th105@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
-    "?spawn_unparented@TenshiObjectUpdateView@th105@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?set_components@TenshiUpdateMotionView@th105@@QAEXMM@Z=0x00435160",
+    "?spawn_parented@TenshiObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
+    "?spawn_unparented@TenshiObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
     "?square_float_value@th105@@YAMM@Z=0x00406580",
     "?stage_surface_height@TenshiObjectUpdateView@th105@@QAEMXZ=0x00435D60",
-    "?subscript@TenshiSequenceSlotsView@th105@@QAEPAXI@Z=0x004399C0",
+    "?stage_surface_height@TenshiUpdateFighterView@th105@@QAEMXZ=0x00435D60",
+    "?subscript@TenshiSequenceSlotsView@th105@@QAEPAFI@Z=0x004399C0",
     "?turn_heading@TenshiObjectUpdateView@th105@@QAEXMMM@Z=0x004E0BF0",
     "?update_ping_pong_motion@TenshiObjectUpdateView@th105@@QAEXXZ=0x0053CBC0",
     "__ftol2_sse=0x0068A1A0",
@@ -23327,6 +23329,46 @@ dir32_targets = [
     "__real@c2b40000=_tenshi_object_update_006c3d88",
     "__real@c38c0000=_tenshi_object_update_006c5d00",
     "__real@c3960000=_tenshi_object_update_006c4204",
+]
+
+[units.exact-first-tenshi-object-update.functions.switch_payload]
+size = 41984
+sha256 = "44fedf398c8bfbf882959b4a8d33f15217a8a4ddca02cdbcb695fd330af82fc4"
+alignment_hex = "8d4900"
+load_offset = 41
+jump_offset = 48
+table_offset = 41004
+table_entries = 29
+map_offset = 41120
+map_size = 199
+additional_tables = [
+    { table_offset = 41320, jump_offset = 87, table_entries = 6, alignment_hex = "90" },
+    { table_offset = 41344, jump_offset = 1302, table_entries = 5, alignment_hex = "" },
+    { table_offset = 41364, jump_offset = 3193, table_entries = 7, alignment_hex = "" },
+    { table_offset = 41392, jump_offset = 4687, table_entries = 5, alignment_hex = "" },
+    { table_offset = 41412, jump_offset = 5218, table_entries = 8, alignment_hex = "" },
+    { table_offset = 41444, jump_offset = 6285, table_entries = 5, alignment_hex = "" },
+    { table_offset = 41464, jump_offset = 8864, table_entries = 6, alignment_hex = "" },
+    { table_offset = 41488, jump_offset = 10916, table_entries = 8, alignment_hex = "" },
+    { table_offset = 41520, jump_offset = 13758, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41536, jump_offset = 14826, table_entries = 7, alignment_hex = "" },
+    { table_offset = 41564, jump_offset = 16030, table_entries = 6, alignment_hex = "" },
+    { table_offset = 41588, jump_offset = 16941, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41604, jump_offset = 17402, table_entries = 7, alignment_hex = "" },
+    { table_offset = 41632, jump_offset = 20220, table_entries = 9, alignment_hex = "" },
+    { table_offset = 41668, jump_offset = 22701, table_entries = 5, alignment_hex = "" },
+    { table_offset = 41688, jump_offset = 23467, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41704, jump_offset = 23877, table_entries = 6, alignment_hex = "" },
+    { table_offset = 41728, jump_offset = 24898, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41744, jump_offset = 25847, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41760, jump_offset = 26712, table_entries = 11, alignment_hex = "" },
+    { table_offset = 41804, jump_offset = 28755, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41820, jump_offset = 29877, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41836, jump_offset = 30538, table_entries = 19, alignment_hex = "" },
+    { table_offset = 41912, jump_offset = 30865, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41928, jump_offset = 31131, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41944, jump_offset = 35408, table_entries = 4, alignment_hex = "" },
+    { table_offset = 41960, jump_offset = 39702, table_entries = 6, alignment_hex = "" },
 ]
 
 [units.exact-first-alice-fighter-update]

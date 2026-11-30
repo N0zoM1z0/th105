@@ -474,7 +474,7 @@ under `build/object-update-work/` alongside per-case `diff_*.py` tools, plus
 | Iku | `0x00632C30` | 33,617 | `0x258` | 48 | **Exact** (34,524 B payload, 25 tables; [note](IKU_OBJECT_UPDATE_2026_10_25.md)) |
 | Patchouli | `0x00520890` | 50,649 | `0x3e0` | 80 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (80 slots) |
 | Reimu | `0x00496540` | 39,853 | `0x438` | 77 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (77 slots) |
-| Tenshi | `0x0064CD50` | 41,001 | `0x2a8` | 53 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (53 slots) |
+| Tenshi | `0x0064CD50` | 41,001 | `0x2a8` | 53 | **Exact** (41,984 B payload, 28 tables; [note](TENSHI_OBJECT_UPDATE_2026_10_25.md)) |
 | Suika | `0x005B0460` | 52,190 | — | — | Next tier — untouched offset-macro source |
 | Udonge (Reisen) | `0x005D46C0` | 42,688 | — | — | Harder tier — untouched offset-macro source; reported `0xf0 -> 0xf8` sites |
 
@@ -484,11 +484,11 @@ The 15 roots split cleanly into two tiers under standalone VC8 SP1 `/O2`:
 
 1. **Standalone-solvable tier** — zero `0xf0 -> 0xf8` sites and uncolored stack
    frames (or Remilia's block-scoped fragment arrays):
-   - **Exact (4/15):** Remilia (`0x00557690`), Yuyuko (`0x0056F700`), Yukari
-     (`0x0058DB80`), Iku (`0x00632C30`).
-   - **Next targets (4):** Patchouli (`0x00520890`), Reimu (`0x00496540`),
-     Tenshi (`0x0064CD50`), Suika (`0x005B0460`). Apply the MI typed-view +
-     zero-alias-local + `FADE`/`FADEGT` checklist below directly.
+   - **Exact (5/15):** Remilia (`0x00557690`), Yuyuko (`0x0056F700`), Yukari
+     (`0x0058DB80`), Iku (`0x00632C30`), Tenshi (`0x0064CD50`).
+   - **Next targets (3):** Patchouli (`0x00520890`), Reimu (`0x00496540`),
+     Suika (`0x005B0460`). Apply the MI typed-view + zero-alias-local +
+     `FADE`/`FADEGT` checklist below directly.
 2. **Harder LTCG / `0xf0 -> 0xf8` / allocator-tie tier (7):**
    - Komachi (`0x005F9420`, LTCG function-scope array/`qword` overlap `0x48` vs
      `0x40`), Sakuya (`0x004E0D30`), Aya (`0x0061A290`), Marisa (`0x004BBE00`),
@@ -542,6 +542,25 @@ added four more rules:
 - Bind `double scale = scale_x_11c; SCALE(scale + field_370);` to preserve
   `fld [esi+0x11c]; fadd [esi+0x370]` when VC8's global commutative order
   prefers `[esi+0x370]` first.
+
+Tenshi (`0x0064CD50`, 41,001 / 41,984 B exact; [note](TENSHI_OBJECT_UPDATE_2026_10_25.md))
+added four more rules:
+
+- Check oversized packet slots used as loop scratch (`float p584[4]` in `801
+  seq 4`, passing count 3 while storing loop angle in `p584[3]`) whenever
+  standalone `sub esp` is 8 bytes larger than target and leaves an alignment
+  gap.
+- Dispatch `0x00434EE0` (`fill_stage_surface_range`) as `__thiscall` on the
+  `+0x130` subobject (`surface_130`), not `__stdcall`, and expose fixed owner
+  arrays (`terrain_y_7a4[8]`, `pillar_x_7c4[12]`, `pillar_y_7f4[12]`).
+- Converting all counted/float loops to natural `for` loops and removing
+  synthetic alias locals (`double y = y_f0`, `float heading = ...`) tips
+  `StackPack`'s cumulative `-672 <-> -680` bucket weights across the entire
+  function at once (505 -> 12 raw hunks in one pass).
+- Writing `case 900 c1` as `if (word_364 == 0) { ... } else { SCALE(*0.95f);
+  FADE(10, 10); } break;` instead of fallthrough raises the shared rounding
+  temp's reference count into `esp+0x20` while preventing a false tail-merge
+  in `900 c3`.
 
 When a residual resists black-box trials (such as `HoistEnterLoads` in Iku or
 `CanFoldBranch` in Yukari), trace `c2.dll` directly inside Wine with

@@ -1,10 +1,42 @@
-# Tenshi Object update boundary and resume point, 2026-10-25
+# Tenshi Object update boundary and canonical exact match, 2026-10-25
 
-**Complete source-present/nonexact candidate.** Root 64CD50 now has a durable
-mapping, a complete 28-action/default source, an isolated VC8 unit and a public
-whole-payload audit. The first complete body was compared before controls.
-No exact row or byte credit was added. Original nominal types and original TU
-ownership remain unknown; pointer-only views must never be instantiated.
+**Canonical exact match (`exact-first-tenshi-object-update`).** Root `0x0064CD50`
+(`TenshiObject_update_action_state`) matches all **41,001** callable code bytes
+(40,993 reachable + 8 internal alignment bytes, SHA-256
+`d5ed24f23b4e6e385588593fe81b5e9ec83bd77c402fa7a3d387412823e571b2`) and the
+complete **41,984**-byte 28-table switch payload (`[0x0064CD50, 0x00657150)`,
+983 metadata bytes: 28 tables, 195 destination words, 199 remap bytes, SHA-256
+`44fedf398c8bfbf882959b4a8d33f15217a8a4ddca02cdbcb695fd330af82fc4`) under
+standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
+
+```bash
+WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-tenshi-object-update --compare --json
+```
+
+Key source properties that closed the root on the MI typed view
+([TenshiObjectUpdate.hpp](../src/characters/TenshiObjectUpdate.hpp),
+[TenshiObjectUpdate.cpp](../src/characters/TenshiObjectUpdate.cpp)):
+
+- **MI `TenshiLifetimeBase` (`+0x330` `retire()`) + `TenshiAttackBase` (`+0x000`)**
+  with **`TenshiSurfaceView::fill_stage_surface_range(float, float, float)`**
+  as `__thiscall` on `+0x130` (`0x00434EE0`) and typed owner arrays
+  `terrain_y_7a4[8]`, `pillar_x_7c4[12]`, `pillar_y_7f4[12]` plus `switch
+  (sequence_index_13e)` in `960`/`961`/`962` and one shared `float fill_x`.
+- **`float p584[4]` in `case 801 seq 4`** (`p584[3]` holds the loop angle while
+  `p584[0..2]` are passed with count 3), closing the 4-byte stack gap and
+  snapping `sub esp` from `0x2b0` to exact `0x2a8` and all 53 packet slots.
+- **Natural `for` loops, zero synthetic alias locals, and `if/else` layer
+  spawns** across the 28 actions (snapping the `-672 <-> -680` scalar/qword
+  bucket order), splitting `case 848` `547/548` vs `414/415` so `CONST(3)`
+  takes `edi`, and writing `case 900 c1` as `if (word_364 == 0) ... else ...
+  break;` to raise the `SCALE(*0.95f)` rounding temp weight into `esp+0x20`
+  and prevent false tail-merge in `900 c3`.
+
+`scripts/coff_switch_payload.py` allowlists `lea ebx, [ebp + disp]` scheduled
+between `cmp` and `ja` (`case 848`) and volatile `edx` CFG register bounds
+(clobbered by any call, matching `case 851`).
+
+Historical boundary and ABI notes follow below.
 
 ## Target observations
 

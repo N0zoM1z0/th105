@@ -582,6 +582,60 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unsupported instruction between switch selector load and dispatch'):
             payload.inspect(bad, bad, address, code_size, bad_contract, relocs)
 
+    def test_scheduled_lea_ebx_from_ebp_and_volatile_edx_bound(self):
+        # Tenshi object848 schedules lea ebx, [ebp+2] between cmp eax, edi and ja.
+        lea_cmp = bytes.fromhex('90 bf01000000 3bc7 8d5d02')
+        body, address, size, contract, relocs = fixture(compare=lea_cmp)
+        payload.inspect(body, body, address, size, contract, relocs)
+        # Negative: lea writing selector eax (8d 45 02) or using non-ebp base (8d 58 02) must fail closed.
+        for bad_lea in ('8d4502', '8d5802'):
+            bad, updated = changed(body, contract, 8, bytes.fromhex(bad_lea))
+            with self.subTest(bad_lea=bad_lea), self.assertRaisesRegex(
+                    ValueError, 'unsupported instruction between compact-switch bound and guard'):
+                payload.inspect(bad, bad, address, size, updated, relocs)
+
+        # Tenshi object851 reuses volatile edx=bound across an intervening branch.
+        address = 0x401000
+        code = (
+            bytes.fromhex('ba01000000 85c9 740c 3bc2 7708 ff2485')
+            + struct.pack('<I', address + 24)
+            + bytes.fromhex('c3c3')
+        )
+        body2 = code + bytes.fromhex('8bff') + struct.pack('<II', address + 20, address + 21)
+        contract2 = dict(
+            size=len(body2),
+            sha256=hashlib.sha256(body2).hexdigest(),
+            alignment_hex='8bff',
+            table_offset=24,
+            table_entries=2,
+            jump_offset=13,
+        )
+        relocs2 = [(16, 6, '$TABLE'), (24, 6, '$CASE0'), (28, 6, '$CASE1')]
+        report2 = payload.inspect(body2, body2, address, len(code), contract2, relocs2)
+        self.assertEqual(report2['reachable_code_bytes'], len(code))
+
+        # Negative: out-of-span CALL clobbers volatile edx before cmp eax, edx.
+        # @0: ba 01 00 00 00 (5B); @5: e8 00 10 00 00 (call +0x1000, 5B);
+        # @10: 3b c2 (2B); @12: 77 08 (ja @22, 2B); @14: ff 24 85 <table@24> (7B);
+        # @21: c3 (1B); @22: c3 (1B); @23: 90 (1B align)
+        code_clobber = (
+            bytes.fromhex('ba01000000 e800100000 3bc2 7708 ff2485')
+            + struct.pack('<I', address + 24)
+            + bytes.fromhex('c3c3')
+        )
+        body3 = code_clobber + b'\x90' + struct.pack('<II', address + 21, address + 22)
+        contract3 = dict(
+            size=len(body3),
+            sha256=hashlib.sha256(body3).hexdigest(),
+            alignment_hex='90',
+            table_offset=24,
+            table_entries=2,
+            jump_offset=14,
+        )
+        relocs3 = [(17, 6, '$TABLE'), (24, 6, '$CASE0'), (28, 6, '$CASE1')]
+        with self.assertRaisesRegex(ValueError, 'compact switch register bound lacks a reaching constant'):
+            payload.inspect(body3, body3, address, len(code_clobber), contract3, relocs3)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -7,7 +7,37 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current ledger totals.
 
-## Latest milestone: `YukariObject` `+0x28` update root exact (`0x0058DB80`) — 4/15 exact
+## Latest milestone: `TenshiObject` `+0x28` update root exact (`0x0064CD50`) — 5/15 exact
+
+`TenshiObject_update_action_state` (`0x0064CD50`, unit
+`exact-first-tenshi-object-update`) is now canonically exact under standalone
+VC8 SP1 `/O2 /GS- /GR /EHsc /MT`, bringing Roster Object `+0x28` roots to
+**5/15 exact** (Remilia, Yuyuko, Iku, Yukari, Tenshi):
+
+- **Callable code** `[0x0064CD50, 0x00656D79)`: **41,001** bytes (40,993
+  reachable + 8 internal alignment bytes), SHA-256
+  `d5ed24f23b4e6e385588593fe81b5e9ec83bd77c402fa7a3d387412823e571b2`.
+- **Complete 28-table switch payload** `[0x0064CD50, 0x00657150)`: **41,984**
+  bytes (983 metadata bytes: 28 tables, 195 destination words, 199 remap bytes),
+  SHA-256 `44fedf398c8bfbf882959b4a8d33f15217a8a4ddca02cdbcb695fd330af82fc4`.
+
+```bash
+WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-tenshi-object-update --compare --json
+```
+
+Key fixes: MI `TenshiLifetimeBase`/`TenshiAttackBase` with
+`TenshiSurfaceView::fill_stage_surface_range` (`0x00434EE0`, `+0x130`
+`__thiscall`), typed owner arrays (`terrain_y_7a4[8]`, `pillar_x_7c4[12]`,
+`pillar_y_7f4[12]`), `float p584[4]` in `801 seq 4` (snapping `sub esp` from
+`0x2b0` to `0x2a8` and all 53 packet slots), natural `for` loops with zero
+synthetic alias locals, and `case 900 c1` `if/else` (raising the `SCALE(*0.95f)`
+rounding temp into `esp+0x20`). `scripts/coff_switch_payload.py` allowlists
+`lea ebx, [ebp + disp]` between `cmp` and `ja` and volatile `edx` CFG register
+bounds (verified by `tests/test_coff_switch_payload.py`). See the
+[Tenshi note](TENSHI_OBJECT_UPDATE_2026_10_25.md) and
+[Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
+
+## Previous milestone: `YukariObject` `+0x28` update root exact (`0x0058DB80`) — 4/15 exact
 
 `YukariObject_update_action_state` (`0x0058DB80`, unit
 `exact-first-yukari-object-update`) is now canonically exact under standalone

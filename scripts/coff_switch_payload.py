@@ -29,6 +29,10 @@ NONVOLATILE_ALIASES = {
     x.X86_REG_ESI: {x.X86_REG_ESI, x.X86_REG_SI},
     x.X86_REG_EDI: {x.X86_REG_EDI, x.X86_REG_DI},
 }
+VOLATILE_BOUND_ALIASES = {
+    x.X86_REG_EDX: {x.X86_REG_EDX, x.X86_REG_DX, x.X86_REG_DL, x.X86_REG_DH},
+}
+REGISTER_BOUND_ALIASES = {**NONVOLATILE_ALIASES, **VOLATILE_BOUND_ALIASES}
 
 
 def is_absolute_double_load(inst):
@@ -105,14 +109,15 @@ def validate_contract(contract, code_size):
 def inspect_register_bound(ins, bound_index, expected):
     bound = ins[bound_index]
     reg = bound.operands[1].reg
-    aliases = NONVOLATILE_ALIASES.get(reg)
+    aliases = REGISTER_BOUND_ALIASES.get(reg)
+    is_volatile = reg in VOLATILE_BOUND_ALIASES
     code_end = ins[-1].address + ins[-1].size
     if aliases and reg != bound.operands[0].reg:
         for index in range(bound_index - 1, -1, -1):
             inst = ins[index]
             if (inst.group(capstone.CS_GRP_JUMP) or inst.group(capstone.CS_GRP_RET)
                     or (inst.group(capstone.CS_GRP_CALL)
-                        and (inst.operands[0].type != x.X86_OP_IMM
+                        and (is_volatile or inst.operands[0].type != x.X86_OP_IMM
                              or ins[0].address <= inst.operands[0].imm < code_end))):
                 return None
             if aliases.isdisjoint(inst.regs_access()[1]):
@@ -120,7 +125,8 @@ def inspect_register_bound(ins, bound_index, expected):
             if (inst.mnemonic == 'mov' and inst.operands[0].type == x.X86_OP_REG
                     and inst.operands[0].reg == reg and inst.operands[1].type == x.X86_OP_IMM
                     and inst.operands[1].imm == expected):
-                # Direct out-of-span calls preserve the nonvolatile bound register.
+                # Direct out-of-span calls preserve nonvolatile bound registers;
+                # volatile bounds are clobbered by any call.
                 # Reject explicit entries that bypass the defining MOV.
                 return {step.address for step in ins[index + 1:bound_index + 1]}
             break
@@ -128,13 +134,14 @@ def inspect_register_bound(ins, bound_index, expected):
 
 
 def verify_cfg_register_bound(address, code_size, by, dispatches, tail_jumps, bound_addr, reg, expected):
-    aliases = NONVOLATILE_ALIASES.get(reg)
+    aliases = REGISTER_BOUND_ALIASES.get(reg)
     if not aliases:
         raise ValueError('compact switch register bound lacks a reaching constant')
     code_end = address + code_size
-    # Track nonvolatile constants together: Alice derives EBX=4 from EBP=8
-    # with LEA before the switch guard. Calls preserve these registers.
-    registers = tuple(NONVOLATILE_ALIASES)
+    # Track bound register constants together: Alice derives EBX=4 from EBP=8
+    # with LEA before the switch guard, and Tenshi reuses EDX=5 across a guard.
+    # Out-of-span calls preserve nonvolatile registers and clobber volatile ones.
+    registers = tuple(REGISTER_BOUND_ALIASES)
     unknown = {r: 'TOP' for r in registers}
     in_state = {address: unknown}
     worklist = [address]
@@ -164,9 +171,12 @@ def verify_cfg_register_bound(address, code_size, by, dispatches, tail_jumps, bo
         if inst.group(capstone.CS_GRP_CALL):
             if inst.operands[0].type == x.X86_OP_IMM and address <= inst.operands[0].imm < code_end:
                 out_val = unknown
+            else:
+                for volatile_reg in VOLATILE_BOUND_ALIASES:
+                    out_val[volatile_reg] = 'TOP'
         else:
             written = inst.regs_access()[1]
-            for register, register_aliases in NONVOLATILE_ALIASES.items():
+            for register, register_aliases in REGISTER_BOUND_ALIASES.items():
                 if register_aliases.isdisjoint(written):
                     continue
                 value = 'TOP'
@@ -295,10 +305,13 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
                 bound_index -= 1
                 continue
         if (store.mnemonic == 'lea' and dest.type == x.X86_OP_REG
-                and dest.reg == x.X86_REG_EBP and selector != x.X86_REG_EBP
+                and selector != dest.reg
                 and store.operands[1].type == x.X86_OP_MEM
-                and store.operands[1].mem.base in (x.X86_REG_EBX, x.X86_REG_ECX, x.X86_REG_EDI)
-                and not store.operands[1].mem.index and not store.operands[1].mem.segment):
+                and not store.operands[1].mem.index and not store.operands[1].mem.segment
+                and ((dest.reg == x.X86_REG_EBP
+                      and store.operands[1].mem.base in (x.X86_REG_EBX, x.X86_REG_ECX, x.X86_REG_EDI))
+                     or (dest.reg == x.X86_REG_EBX
+                         and store.operands[1].mem.base == x.X86_REG_EBP))):
             scheduled.append(store)
             bound_index -= 1
             continue
