@@ -503,3 +503,21 @@ fixtures justify retaining the current source, not whole-function equivalence.
 A fresh complete payload comparison still reports 27,024 candidate bytes against
 26,576 native bytes, with first mismatch +34. No source, ledger or exact-credit
 change follows.
+
+## MI typed-view rewrite and 2-hunk reduction (2026-11-30)
+
+Applying the checked MI typed-view rewrite (`YoumuObjectActionState.hpp`/`.cpp`,
+`signed char` `-1` fields, block-scoped `float fragments[3]` recovering frame
+`0x48`) reduces `0x0053CEA0` to **29/30 cases exact** (`25,958` vs `25,944`
+callable bytes, `+14 B`, 2 hunks in `case 930 c4` plus the shifted remap offset
+in the prolog).
+
+Sole remaining diff: `case 930 c4` (`0x0054312C`) does not tail-merge its
+14-byte `color_a_113 >= 10` tail (`mov al, [esi+0x113]; cmp al, 0xa; jb
+0x53d955`) into `case 901 c3/c4` (`0x00541750`) because `c2.dll:0x10B307E0`
+(`TryTailMerge`) requires `matched_cost + max(saved_bytes) > 20` on partial
+blocks, and full-block folding of `sub al, 0xa` into `0x53dff3` bypasses
+updating `saved_bytes`. Splitting `case 901 c3` and `c4` proves `case 930`
+immediately hits 0 hunks once `901 c3` acquires `saved_bytes`, at the cost of a
+partial `case 901 c3/c4` float-temp split (`+32 B`). Still nonexact; no exact
+credit is claimed.
