@@ -66,25 +66,6 @@ public:
         int copied_words, int copied_word_count);
 };
 
-// Source grouping hypothesis: keep the real4963A0 body visible to496540.
-// The helper remains independently canonical; original TU ownership is unknown.
-unsigned char CharacterObjectRuntime::advance_state_six_counter_conditional(
-    int limit)
-{
-    if (phase_state_180 != 6) {
-        goto return_zero;
-    }
-    ++state_six_counter_384;
-    if (limit <= 0 || state_six_counter_384 < limit) {
-        ++phase_index_184;
-        phase_state_180 = 0;
-        goto return_zero;
-    }
-    return 1;
-
-return_zero:
-    return 0;
-}
 
 // Ordinary local exits preserve observed state330 write-before-x87-pop paths.
 
@@ -94,19 +75,20 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
 {
     th105::ReimuObjectActionStateStagingView &_root_state =
         *reinterpret_cast<th105::ReimuObjectActionStateStagingView *>(this);
-    float health_packet[3];
-    float exhausted_packet[3];
     switch (_root_state.action_13c) {
     case 800:
-        if (_root_state.phase_state_180 == 5 || (_root_state.sequence_13e == 0 &&
+        if (_root_state.phase_state_180 == 5) {
+            --_root_state.state_330;
+            return;
+        }
+        if (_root_state.sequence_13e == 0 &&
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
-                    emit_repeated_effects_for_owner_state(0, 0, 3))) {
+                    emit_repeated_effects_for_owner_state(0, 0, 3)) {
             --_root_state.state_330;
             return;
         }
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 0) {
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
-                replace_secondary_animation(993, 10.0f, 10, 1, 2);
+            _root_state.replace_secondary_animation(993, 10.0f, 10, 1, 2);
             _root_state.phase_index_184 = 1;
             _root_state.state_364 = 0;
         }
@@ -119,7 +101,7 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             effect_000.reset_zero_128 = reinterpret_cast<float *>(copied_words_340)[0];
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(
-                    _root_state.state_364 * static_cast<double>(0.1f) + reinterpret_cast<float *>(copied_words_340)[1]));
+                    reinterpret_cast<float *>(copied_words_340)[1] + _root_state.state_364 * static_cast<double>(0.1f)));
         }
         if (_root_state.sequence_13e < 2) {
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
@@ -128,22 +110,24 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
         if (_root_state.sequence_13e == 1) {
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c * static_cast<double>(0.65f));
-            if (_root_state.alpha_113 < 5) {
+            if (_root_state.alpha_113 >= 5) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 5);
+            } else {
                 _root_state.alpha_113 = 0;
                 --_root_state.state_330;
                 return;
             }
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 5);
         }
         if (_root_state.sequence_13e == 2) {
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.4f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.4f));
-            if (_root_state.alpha_113 < 25) {
+            if (_root_state.alpha_113 >= 25) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 25);
+            } else {
                 _root_state.alpha_113 = 0;
                 --_root_state.state_330;
                 return;
             }
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 25);
         }
         if (_root_state.phase_state_180 != 0 && _root_state.sequence_13e == 0) {
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->release_secondary_animation_renderer();
@@ -165,19 +149,16 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
             --_root_state.state_330;
         return;
 
-// Shared early retirement path for action 800's sequence-1/2 fade exits.
-clear_alpha_and_retire:
-    _root_state.alpha_113 = 0;
-retire:
-    --_root_state.state_330;
-    return;
 
     case 801:
         if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec > 1000.0 || effect_000.object_y_0ec < -240.0 ||
                 _root_state.phase_state_180 == 5 || (_root_state.sequence_13e < 2 &&
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                         emit_repeated_effects_for_owner_state(0, 3, 8)))
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 18.0);
         switch (_root_state.sequence_13e) {
         case 0:
@@ -236,25 +217,25 @@ retire:
         case 2:
             effect_000.motion_0f0.velocity_x = 0.0f;
             effect_000.motion_0f0.velocity_y = effect_000.motion_0f0.velocity_x;
-            if (_root_state.alpha_113 < 10) {
-                _root_state.alpha_113 = 0;
-                --_root_state.state_330;
-            } else {
+            if (_root_state.alpha_113 >= 10) {
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.15f));
                 effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.15f));
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
             }
             break;
         case 3:
             effect_000.motion_0f0.velocity_x = 0.0f;
             effect_000.motion_0f0.velocity_y = effect_000.motion_0f0.velocity_x;
-            if (_root_state.alpha_113 < 15) {
-                _root_state.alpha_113 = 0;
-                --_root_state.state_330;
-            } else {
+            if (_root_state.alpha_113 >= 15) {
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
                 effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.1f));
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
             }
             break;
         }
@@ -263,22 +244,24 @@ retire:
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
-            goto retire_801_811;
+            {
+            --_root_state.state_330;
+            return;
+        }
         return;
 
-retire_801_811:
-        --_root_state.state_330;
-        return;
 
     case 804:
         if (_root_state.phase_state_180 == 5 || (_root_state.sequence_13e < 2 &&
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 5)))
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.sequence_13e == 0) {
             if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0) {
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
-                    replace_secondary_animation(993, 4.0f, 30, 1, 2);
+                _root_state.replace_secondary_animation(993, 4.0f, 30, 1, 2);
                 _root_state.state_364 = 0;
             }
             effect_000.reset_zero_128 = reinterpret_cast<float *>(copied_words_340)[0];
@@ -306,8 +289,7 @@ retire_801_811:
         }
         if (_root_state.sequence_13e == 1) {
             if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0) {
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
-                    replace_secondary_animation(993, 4.0f, 30, 1, 2);
+                _root_state.replace_secondary_animation(993, 4.0f, 30, 1, 2);
                 _root_state.state_364 = 0;
             }
             effect_000.reset_zero_128 = reinterpret_cast<float *>(copied_words_340)[0];
@@ -339,16 +321,23 @@ retire_801_811:
             if (effect_000.object_y_0ec + effect_000.motion_0f0.velocity_y < 0.0)
                 effect_000.motion_0f0.velocity_y = -effect_000.motion_0f0.velocity_y;
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 40.0);
-            if (_root_state.alpha_113 < 5)
-                goto clear_alpha_and_retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 5);
+            if (_root_state.alpha_113 >= 5) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 5);
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
+                return;
+            }
         }
         if (_root_state.sequence_13e < 2) {
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
             effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
         }
         if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec > 1000.0 || effect_000.object_y_0ec < -120.0)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
@@ -360,7 +349,10 @@ retire_801_811:
                     emit_repeated_effects_for_owner_state(0, 3, 10)) ||
                 (_root_state.sequence_13e == 1 && reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 0)))
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.sequence_13e == 0 || _root_state.sequence_13e == 1) {
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 10.0);
             if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(20))
@@ -372,7 +364,10 @@ retire_801_811:
                 if (effect_000.motion_0f0.velocity_x < 1.5f) {
                     effect_000.motion_0f0.velocity_x = 1.5f;
                     if (_root_state.alpha_113 <= 15)
-                        goto retire;
+                        {
+            --_root_state.state_330;
+            return;
+        }
                     _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
                     _root_state.phase_index_184 = 0;
                 }
@@ -383,13 +378,19 @@ retire_801_811:
 advance_and_retire_on_completion:
         if (!reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             return;
-        goto retire;
+        {
+            --_root_state.state_330;
+            return;
+        }
 
     case 808:
         if (_root_state.sequence_13e == 0) {
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(1, 2, 5))
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             effect_000.motion_0f0.velocity_y = 5.0f;
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 5.0);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
@@ -406,31 +407,44 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(copied), 3);
             }
             if (_root_state.counter_144 > 10) {
-                if (_root_state.alpha_113 <= 15)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
-                _root_state.phase_index_184 = 0;
+                if (_root_state.alpha_113 > 15) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
+                    _root_state.phase_index_184 = 0;
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
         }
         if (_root_state.sequence_13e == 1) {
             effect_000.motion_0f0.velocity_y = 3.0f;
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 5.0);
             if (_root_state.counter_144 > 10) {
-                if (_root_state.alpha_113 <= 15)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
-                _root_state.phase_index_184 = 0;
+                if (_root_state.alpha_113 > 15) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
+                    _root_state.phase_index_184 = 0;
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
         }
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 810:
         if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec > 1000.0 || effect_000.object_y_0ec < -240.0 ||
                 _root_state.phase_state_180 == 5 || (_root_state.sequence_13e < 3 &&
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                         emit_repeated_effects_for_owner_state(0, 2, 8)))
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 18.0);
         if (_root_state.sequence_13e == 0) {
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
@@ -462,7 +476,10 @@ advance_and_retire_on_completion:
                 if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(20))
                     _root_state.phase_index_184 = 0;
                 if (_root_state.phase_index_184 == 0 || _root_state.phase_state_180 == 4)
-                    goto select_sequence_three;
+                    {
+            select_sequence(3);
+            return;
+        }
                 if (_root_state.state_368 > 5) {
                     _root_state.state_368 = 0;
                     _root_state.phase_state_180 = 0;
@@ -488,37 +505,40 @@ advance_and_retire_on_completion:
                 if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(20))
                     _root_state.phase_index_184 = 0;
                 if (_root_state.phase_index_184 == 0 || _root_state.phase_state_180 == 4)
-                    goto select_sequence_three;
+                    {
+            select_sequence(3);
+            return;
+        }
                 if (_root_state.state_368 > 5) {
                     _root_state.state_368 = 0;
                     _root_state.phase_state_180 = 0;
                 }
             }
-            if (_root_state.counter_144 > 60 || static_cast<signed char>(_root_state.phase_index_184) < 1)
+            if (_root_state.counter_144 > 60 || static_cast<signed char>(_root_state.phase_index_184) <= 0)
                 next_sequence_block();
         }
         if (_root_state.sequence_13e == 3) {
             effect_000.motion_0f0.velocity_x = 0.0f;
             effect_000.motion_0f0.velocity_y = effect_000.motion_0f0.velocity_x;
-            if (_root_state.alpha_113 < 10) {
-                _root_state.alpha_113 = 0;
-                --_root_state.state_330;
-            } else {
+            if (_root_state.alpha_113 >= 10) {
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.15f));
                 effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.15f));
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
             }
         }
         if (_root_state.sequence_13e == 4) {
             effect_000.motion_0f0.velocity_x = 0.0f;
             effect_000.motion_0f0.velocity_y = effect_000.motion_0f0.velocity_x;
-            if (_root_state.alpha_113 < 15) {
-                _root_state.alpha_113 = 0;
-                --_root_state.state_330;
-            } else {
+            if (_root_state.alpha_113 >= 15) {
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
                 effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.1f));
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
             }
         }
         effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
@@ -531,14 +551,19 @@ advance_and_retire_on_completion:
 
     case 811:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.sequence_13e == 0) {
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 1, 4))
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 0) {
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
-                    replace_secondary_animation(990, 20.0f, 10, 1, 2);
+                _root_state.replace_secondary_animation(990, 20.0f, 10, 1, 2);
                 _root_state.phase_index_184 = 1;
                 _root_state.state_364 = 0;
             }
@@ -585,12 +610,18 @@ advance_and_retire_on_completion:
         }
         if (_root_state.sequence_13e == 1) {
             if (!_root_state.parent_object_34c)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             effect_000.reset_zero_128 = _root_state.parent_object_34c->parameters_340[0];
             effect_000.object_x_0e8 = _root_state.parent_object_34c->x_ec;
             effect_000.object_y_0ec = _root_state.parent_object_34c->y_f0;
             if (_root_state.parent_object_34c->sequence_13e == 2)
-                goto retire_801_811;
+                {
+            --_root_state.state_330;
+            return;
+        }
         }
         if (_root_state.sequence_13e == 2) {
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] - 1.5);
@@ -603,28 +634,37 @@ advance_and_retire_on_completion:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.01f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c * static_cast<double>(0.85f));
             if (effect_000.reset_one_11c < 0.02f)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
         }
         if (_root_state.sequence_13e == 3) {
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.02f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
-            if (_root_state.channel_111 < 40) {
-                _root_state.channel_111 = 0;
-                if (_root_state.alpha_113 < 40)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 40);
-            } else {
+            if (_root_state.channel_111 >= 40) {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 40);
+            } else {
+                _root_state.channel_111 = 0;
+                if (_root_state.alpha_113 >= 40) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 40);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
         }
         if (_root_state.sequence_13e == 4) {
-            if (_root_state.channel_111 < 40) {
-                _root_state.channel_111 = 0;
-                if (_root_state.alpha_113 < 40)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 40);
-            } else {
+            if (_root_state.channel_111 >= 40) {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 40);
+            } else {
+                _root_state.channel_111 = 0;
+                if (_root_state.alpha_113 >= 40) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 40);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
         }
         if (_root_state.sequence_13e == 5) {
@@ -634,30 +674,35 @@ advance_and_retire_on_completion:
             effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.02f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c * static_cast<double>(0.95f));
-            if (_root_state.alpha_113 <= 10)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 > 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
         }
         if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec > 1000.0 || effect_000.object_y_0ec < -120.0)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
-        if (_root_state.sequence_13e == 2 && _root_state.counter_144 == 0 &&
-                _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0)
+        if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
             --_root_state.state_330;
         return;
 
     case 812: {
-        register int five = 5;
-        register int one = 1;
-        register int retire_delta = -1;
         if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec > 1000.0 || effect_000.object_y_0ec < -240.0 ||
-                _root_state.phase_state_180 == five || (_root_state.sequence_13e <= one &&
+                _root_state.phase_state_180 == 5 || (_root_state.sequence_13e <= 1 &&
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                         emit_repeated_effects_for_owner_state(0, 2, 8)) ||
                 (_root_state.sequence_13e == 2 && reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     emit_repeated_effects_for_owner_state(0, 0, 4)))
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 18.0);
         switch (_root_state.sequence_13e) {
         case 0:
@@ -671,18 +716,19 @@ advance_and_retire_on_completion:
                 effect_000.reset_one_11c = effect_000.reset_one_118;
                 next_sequence_block();
             }
-            goto move_with_facing_velocity_812;
+            effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
+            effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
             break;
         case 1:
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] - 1.5);
             if (reinterpret_cast<float *>(copied_words_340)[1] <= 0.0) {
                 reinterpret_cast<float *>(copied_words_340)[1] = 0.0f;
-                _root_state.state_364 = static_cast<short>(_root_state.state_364 + one);
+                _root_state.state_364 = static_cast<short>(_root_state.state_364 + 1);
                 if (_root_state.counter_144 % 3 == 0) {
                     float copied[3] = {effect_000.reset_zero_128, 0.0f, 3.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                         spawn_unparented_related_object(812, effect_000.object_x_0e8, effect_000.object_y_0ec,
-                            static_cast<unsigned char>(effect_000.object_facing_100), one,
+                            static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                 }
                 if (_root_state.state_364 > 3) {
@@ -692,7 +738,7 @@ advance_and_retire_on_completion:
                     copied[2] = 3.0f;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                         spawn_unparented_related_object(812, effect_000.object_x_0e8, effect_000.object_y_0ec,
-                            static_cast<unsigned char>(effect_000.object_facing_100), one,
+                            static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                     for (float sector = 0.0f; sector < 8.0f; sector = static_cast<float>(sector + 1.0)) {
                         copied[0] = reinterpret_cast<float *>(copied_words_340)[0];
@@ -701,10 +747,10 @@ advance_and_retire_on_completion:
                         copied[3] = static_cast<float>(sector * 45.0 + copied[0]);
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                             spawn_unparented_related_object(812, effect_000.object_x_0e8, effect_000.object_y_0ec,
-                                static_cast<unsigned char>(effect_000.object_facing_100), one,
+                                static_cast<unsigned char>(effect_000.object_facing_100), 1,
                                 reinterpret_cast<const unsigned *>(copied), 4);
                     }
-                    _root_state.state_330 += retire_delta;
+                    --_root_state.state_330;
                     return;
                 }
             }
@@ -712,16 +758,20 @@ advance_and_retire_on_completion:
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(30);
             if (_root_state.phase_state_180 != 0)
-                goto select_sequence_three;
-            goto move_with_facing_velocity_812;
+                {
+            select_sequence(3);
+            return;
+        }
+            effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
+            effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
             break;
         case 2:
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] + 0.5);
-            if (_root_state.counter_144 % five == 0) {
+            if (_root_state.counter_144 % 5 == 0) {
                 float copied[3] = {effect_000.reset_zero_128, 0.0f, 4.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
                     spawn_unparented_related_object(812, effect_000.object_x_0e8, effect_000.object_y_0ec,
-                        static_cast<unsigned char>(effect_000.object_facing_100), one,
+                        static_cast<unsigned char>(effect_000.object_facing_100), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
@@ -738,7 +788,8 @@ advance_and_retire_on_completion:
                 select_sequence(3);
                 return;
             }
-            goto move_with_facing_velocity_812;
+            effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
+            effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
             break;
         case 3: case 4:
             if (_root_state.alpha_113 >= 15) {
@@ -747,32 +798,33 @@ advance_and_retire_on_completion:
                 effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.1f));
             } else {
                 _root_state.alpha_113 = 0;
-                _root_state.state_330 += retire_delta;
+                --_root_state.state_330;
             }
-            goto advance_812;
+            break;
         }
-        goto advance_812;
-move_with_facing_velocity_812:
-        effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
-        effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
-advance_812:
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            _root_state.state_330 += retire_delta;
+            --_root_state.state_330;
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
-            _root_state.state_330 += retire_delta;
+            --_root_state.state_330;
         return;
     }
 
     case 815:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.sequence_13e == 0 && _root_state.counter_144 == 15) {
             float copied[3] = {0.0f, 0.0f, 4.0f};
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->
                 spawn_owned_object_via_manager(815, effect_000.object_x_0e8, effect_000.object_y_0ec,
                     static_cast<unsigned char>(effect_000.object_facing_100), 1, reinterpret_cast<int>(copied), 3);
             reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(5);
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         }
         if (_root_state.sequence_13e == 1) {
             effect_000.reset_one_118 = static_cast<float>(lookup_orientation_cosine_quantized_abs(
@@ -780,7 +832,11 @@ advance_812:
             effect_000.reset_one_11c = static_cast<float>(lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(_root_state.counter_144 * 3.0)) * static_cast<double>(0.1f) + effect_000.reset_one_11c);
             if (_root_state.alpha_113 < 15)
-                goto clear_alpha_and_retire;
+                {
+            _root_state.alpha_113 = 0;
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
         }
         if (_root_state.sequence_13e == 2 && _root_state.counter_144 == 15) {
@@ -795,15 +851,22 @@ advance_812:
         }
         if ((_root_state.sequence_13e == 3 && (_root_state.counter_144 > 120 || _root_state.phase_index_184 == 0)) || _root_state.sequence_13e == 4) {
             _root_state.phase_index_184 = 0;
-            if (_root_state.alpha_113 < 10)
-                goto clear_alpha_and_retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
+                return;
+            }
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
         }
         if (_root_state.sequence_13e == 3) {
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(1, 5, 10))
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
             if (static_cast<signed char>(_root_state.phase_index_184) > 0) {
                 if (_root_state.phase_state_180 == 4 || _root_state.phase_state_180 == 8)
@@ -824,7 +887,10 @@ advance_812:
                     static_cast<unsigned char>(effect_000.object_facing_100), 1, reinterpret_cast<int>(copied), 3);
         }
         if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec > 1000.0 || effect_000.object_y_0ec < -120.0)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
@@ -833,11 +899,17 @@ advance_812:
 
     case 816:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         switch (_root_state.sequence_13e) {
         case 0:
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 1, 5))
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             if (_root_state.state_364 == 0) {
                 effect_000.motion_0f0.velocity_x = static_cast<float>(effect_000.motion_0f0.velocity_x + 2.5);
                 if (_root_state.counter_144 % 3 == 0) {
@@ -848,7 +920,7 @@ advance_812:
                 }
                 if (effect_000.motion_0f0.velocity_x > -1.0f)
                     effect_000.motion_0f0.velocity_x = -1.0f;
-                _root_state.alpha_113 = _root_state.alpha_113 <= 235 ? static_cast<unsigned char>(_root_state.alpha_113 + 20) : 255;
+                if (_root_state.alpha_113 <= 235) _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 + 20); else _root_state.alpha_113 = 255;
                 if (_root_state.alpha_113 == 255) {
                     _root_state.phase_index_184 = 1;
                     _root_state.state_364 = 1;
@@ -862,7 +934,9 @@ advance_812:
                 if (_root_state.phase_state_180 == 1 ||
                         (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 525 &&
                          *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 526) ||
-                        *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 3)
+                        ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 525 ||
+                          *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 526) &&
+                         *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 3))
                     _root_state.phase_index_184 = 0;
                 reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
             }
@@ -876,14 +950,20 @@ advance_812:
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
                 if (_root_state.alpha_113 < 40)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 40);
             }
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
             break;
         case 4:
             if (reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 1, 5))
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             if (_root_state.state_364 == 0) {
                 if (effect_000.motion_0f0.velocity_y < 0.0f) {
                     effect_000.motion_0f0.velocity_y = static_cast<float>(effect_000.motion_0f0.velocity_y + 2.5);
@@ -901,7 +981,7 @@ advance_812:
                         816, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
-                _root_state.alpha_113 = _root_state.alpha_113 <= 235 ? static_cast<unsigned char>(_root_state.alpha_113 + 20) : 255;
+                if (_root_state.alpha_113 <= 235) _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 + 20); else _root_state.alpha_113 = 255;
                 if (_root_state.alpha_113 == 255) {
                     _root_state.phase_index_184 = 1;
                     _root_state.state_364 = 1;
@@ -922,7 +1002,9 @@ advance_812:
                 if (_root_state.phase_state_180 == 1 ||
                         (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 525 &&
                          *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 526) ||
-                        *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 3)
+                        ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 525 ||
+                          *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 526) &&
+                         *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 3))
                     _root_state.phase_index_184 = 0;
                 reinterpret_cast<CharacterObjectRuntime *>(this)->advance_phase_counter_conditional(0);
             }
@@ -936,7 +1018,10 @@ advance_812:
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
                 if (_root_state.alpha_113 < 40)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 40);
             }
             effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
@@ -944,27 +1029,42 @@ advance_812:
         case 2: case 6:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.02f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.02f));
-            if (_root_state.alpha_113 < 10)
-                goto clear_alpha_and_retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
+                return;
+            }
             break;
         case 3: case 7:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.01f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.01f));
-            if (_root_state.alpha_113 < 10)
-                goto clear_alpha_and_retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
+                return;
+            }
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
             break;
         }
-        goto advance_with_sequence_four_retirement;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 4)
+                --_root_state.state_330;
+            return;
+        }
 
     case 817: {
-        register int one = 1;
-        register int zero = 0;
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         switch (_root_state.sequence_13e) {
         case 0: {
             if (_root_state.counter_144 >= 30) {
@@ -984,11 +1084,11 @@ advance_812:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
                             817, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                    } while (--remaining != zero);
+                    } while (--remaining != 0);
                     return;
                 }
                 const int remainder = _root_state.counter_144 % 30;
-                if (remainder == zero || remainder == 2 || remainder == 4) {
+                if (remainder == 0 || remainder == 2 || remainder == 4) {
                     float copied[3];
                     copied[0] = static_cast<float>(45.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(270))));
                     copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(40)));
@@ -999,26 +1099,35 @@ advance_812:
                         817,
                         static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                         static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
-                        static_cast<unsigned char>(effect_000.object_facing_100), one, reinterpret_cast<int>(copied), 3);
+                        static_cast<unsigned char>(effect_000.object_facing_100), 1, reinterpret_cast<int>(copied), 3);
                 }
             }
 
             if (_root_state.counter_144 >= (static_cast<int>(*reinterpret_cast<signed char *>(_root_state.fighter_owner_348 + 0x60d)) + 3) * 60)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             if ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 530 ||
                     *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 531) &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == zero)
-                goto retire;
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 0)
+                {
+            --_root_state.state_330;
+            return;
+        }
             break;
         }
         case 1:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + 0.5);
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + 0.5);
             if (_root_state.channel_112 < 20) {
-                if (_root_state.alpha_113 < 20)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
-                _root_state.channel_111 = _root_state.channel_112 = static_cast<unsigned char>(zero);
+                if (_root_state.alpha_113 >= 20) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
+                _root_state.channel_111 = _root_state.channel_112 = static_cast<unsigned char>(0);
             } else {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
@@ -1030,16 +1139,22 @@ advance_812:
             effect_000.reset_one_118 = static_cast<float>(jitter + 1.0);
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (!_root_state.parent_object_34c)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             effect_000.object_x_0e8 = _root_state.parent_object_34c->x_ec;
             effect_000.object_y_0ec = _root_state.parent_object_34c->y_f0;
-            if (_root_state.parent_object_34c->sequence_13e != zero && _root_state.parent_object_34c->sequence_13e != 9)
-                goto retire;
+            if (_root_state.parent_object_34c->sequence_13e != 0 && _root_state.parent_object_34c->sequence_13e != 9)
+                {
+            --_root_state.state_330;
+            return;
+        }
             break;
         }
         case 3: {
-            if (_root_state.counter_144 == zero && _root_state.frame_timer_142 == zero && _root_state.frame_140 == zero && _root_state.sequence_13e == 3)
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->replace_secondary_animation(992, 4.0f, 60, 1, 2);
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 3)
+                _root_state.replace_secondary_animation(992, 4.0f, 60, 1, 2);
             reinterpret_cast<float *>(copied_words_340)[0] += static_cast<float>(
                 static_cast<unsigned int>(selector_random_roll(360)) - 180u);
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(60)) + 40u);
@@ -1047,7 +1162,10 @@ advance_812:
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->set_secondary_animation_alpha(static_cast<unsigned char>(this->state_370));
             if (!(this->state_370 >= 5.0f))
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             this->state_370 = static_cast<float>(this->state_370 - 5.0);
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
             effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
@@ -1055,28 +1173,31 @@ advance_812:
         }
         case 4:
             if (!_root_state.parent_object_34c)
-                goto retire;
-            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(zero);
-            if (_root_state.phase_state_180 != zero) {
+                {
+            --_root_state.state_330;
+            return;
+        }
+            reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
+            if (_root_state.phase_state_180 != 0) {
                 ++_root_state.state_364;
                 if (_root_state.state_364 >= 6) {
-                    _root_state.state_364 = static_cast<short>(zero);
-                    _root_state.phase_state_180 = zero;
+                    _root_state.state_364 = static_cast<short>(0);
+                    _root_state.phase_state_180 = 0;
                 }
             }
-            if (static_cast<signed char>(_root_state.phase_index_184) > zero && _root_state.parent_object_34c->state_364 != 1) {
+            if (static_cast<signed char>(_root_state.phase_index_184) > 0 && _root_state.parent_object_34c->state_364 != 1) {
                 const float jitter = static_cast<float>(
                     static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.01f));
                 effect_000.reset_one_118 = static_cast<float>(jitter + 1.0);
                 effect_000.reset_one_11c = effect_000.reset_one_118;
             } else {
-                _root_state.phase_index_184 = static_cast<unsigned char>(zero);
+                _root_state.phase_index_184 = static_cast<unsigned char>(0);
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * static_cast<double>(0.9f));
                 effect_000.reset_one_11c += this->state_370;
                 this->state_370 = static_cast<float>(this->state_370 - static_cast<double>(0.1f));
                 if (this->state_370 < 0.0f)
                     this->state_370 = 0.0f;
-                _root_state.alpha_113 = _root_state.alpha_113 < 10 ? 0 : static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                if (_root_state.alpha_113 >= 10) _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10); else _root_state.alpha_113 = 0;
             }
             break;
         case 6: case 7: {
@@ -1084,28 +1205,30 @@ advance_812:
                 static_cast<float>(static_cast<unsigned int>(selector_random_roll(10))) * static_cast<double>(0.01f));
             effect_000.reset_one_118 = static_cast<float>(jitter + 1.0);
             effect_000.reset_one_11c = effect_000.reset_one_118;
-            if (_root_state.counter_144 < 40) {
+            if (_root_state.counter_144 >= 40) {
+                _root_state.state_364 = 1;
+                if (_root_state.counter_144 >= 55) {
+                    if (_root_state.alpha_113 < 20) {
+                        --_root_state.state_330;
+                        return;
+                    }
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
+                    _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
+                }
+            } else {
                 if (_root_state.counter_144 % 10 == 0) {
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(16);
                     float copied[3] = {0.0f, 0.0f, 1.0f};
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->spawn_owned_object_via_manager(
                         817, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), -1, reinterpret_cast<int>(copied), 3);
                 }
-            } else {
-                _root_state.state_364 = 1;
-                if (_root_state.counter_144 >= 55) {
-                    if (_root_state.alpha_113 < 20)
-                        goto retire;
-                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
-                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
-                    _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
-                }
             }
             break;
         }
         case 8: {
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.9f));
-            effect_000.reset_zero_128 += this->state_374;
+            effect_000.reset_zero_128 = this->state_374 + effect_000.reset_zero_128;
             this->state_374 = static_cast<float>(this->state_374 * static_cast<double>(0.98f));
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
@@ -1115,9 +1238,12 @@ advance_812:
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - static_cast<unsigned char>(this->state_370));
             } else {
                 if (_root_state.alpha_113 < decrement)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - decrement);
-                _root_state.channel_111 = _root_state.channel_112 = static_cast<unsigned char>(zero);
+                _root_state.channel_111 = _root_state.channel_112 = static_cast<unsigned char>(0);
             }
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
             effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
@@ -1145,11 +1271,11 @@ advance_812:
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
                             817, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                    } while (--remaining != zero);
+                    } while (--remaining != 0);
                     return;
                 }
                 const int remainder = _root_state.counter_144 % 30;
-                if (remainder == zero || remainder == 2 || remainder == 4) {
+                if (remainder == 0 || remainder == 2 || remainder == 4) {
                     float copied[3];
                     copied[0] = static_cast<float>(45.0 - static_cast<float>(static_cast<unsigned int>(selector_random_roll(270))));
                     copied[1] = static_cast<float>(static_cast<unsigned int>(selector_random_roll(40)));
@@ -1160,25 +1286,31 @@ advance_812:
                         817,
                         static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                         static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(100)))),
-                        static_cast<unsigned char>(effect_000.object_facing_100), one, reinterpret_cast<int>(copied), 3);
+                        static_cast<unsigned char>(effect_000.object_facing_100), 1, reinterpret_cast<int>(copied), 3);
                 }
             }
 
             if (_root_state.counter_144 >= (static_cast<int>(*reinterpret_cast<signed char *>(_root_state.fighter_owner_348 + 0x60d)) + 3) * 60)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             if ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 530 ||
                     *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 531) &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == zero)
-                goto retire;
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 0)
+                {
+            --_root_state.state_330;
+            return;
+        }
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
             break;
         }
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
-        if (_root_state.counter_144 == zero && _root_state.frame_timer_142 == zero && _root_state.frame_140 == zero && _root_state.sequence_13e == 1)
+        if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 1)
             --_root_state.state_330;
-        if (_root_state.counter_144 == zero && _root_state.frame_timer_142 == zero && _root_state.frame_140 == zero && _root_state.sequence_13e == 2)
+        if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
             --_root_state.state_330;
         return;
 
@@ -1187,9 +1319,12 @@ advance_812:
     case 821:
         if (_root_state.phase_state_180 == 5 || (_root_state.sequence_13e == 0 &&
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->emit_repeated_effects_for_owner_state(0, 0, 3)))
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 0) {
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->replace_secondary_animation(993, 4.0f, 5, 1, 2);
+            _root_state.replace_secondary_animation(993, 4.0f, 5, 1, 2);
             _root_state.phase_index_184 = 1;
             _root_state.state_364 = 0;
         }
@@ -1234,16 +1369,24 @@ advance_812:
         if (_root_state.sequence_13e == 1) {
             effect_000.motion_0f0.velocity_y = static_cast<float>(effect_000.motion_0f0.velocity_y - 0.25);
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 35.0);
-            if (_root_state.alpha_113 < 5)
-                goto clear_alpha_and_retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 5);
+            if (_root_state.alpha_113 >= 5) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 5);
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
+                return;
+            }
         }
         if (_root_state.sequence_13e == 2) {
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.02f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.02f));
-            if (_root_state.alpha_113 < 10)
-                goto clear_alpha_and_retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                _root_state.alpha_113 = 0;
+                --_root_state.state_330;
+                return;
+            }
         }
         if (_root_state.sequence_13e == 3) {
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 - 35.0);
@@ -1272,7 +1415,10 @@ advance_812:
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 10.0);
         }
         if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec > 1000.0 || effect_000.object_y_0ec < -120.0)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
@@ -1283,7 +1429,10 @@ advance_812:
         float packet_822_health[4];
         float packet_822_phase[4];
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         switch (_root_state.sequence_13e) {
         case 0:
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0) {
@@ -1308,7 +1457,7 @@ advance_812:
                     reinterpret_cast<float *>(copied_words_340)[1] = 0.5f;
                 if (_root_state.counter_144 >= 15)
                     _root_state.phase_index_184 = 0;
-                if (reinterpret_cast<float *>(copied_words_340)[3] <= _root_state.counter_144) {
+                if (_root_state.counter_144 >= reinterpret_cast<float *>(copied_words_340)[3]) {
                     reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     next_sequence_frame();
                     _root_state.phase_index_184 = 1;
@@ -1329,7 +1478,7 @@ advance_812:
             }
             if (_root_state.frame_140 == 1) {
                 if (_root_state.frame_timer_142 == 0)
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->replace_secondary_animation(992, 10.0f, 10, 1, 2);
+                    _root_state.replace_secondary_animation(992, 10.0f, 10, 1, 2);
                 if (_root_state.phase_state_180 != 0) {
                     packet_822_phase[0] = 0.0f;
                     packet_822_phase[1] = 0.0f;
@@ -1352,12 +1501,18 @@ advance_812:
                 reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                     set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
                 if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec < -400.0 || effect_000.object_y_0ec > 1080.0)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
             }
             break;
         case 1:
             if (!_root_state.parent_object_34c)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             effect_000.object_x_0e8 = _root_state.parent_object_34c->x_ec;
             effect_000.object_y_0ec = _root_state.parent_object_34c->y_f0;
             effect_000.reset_zero_128 = _root_state.parent_object_34c->heading_12c;
@@ -1370,24 +1525,28 @@ advance_812:
                 _root_state.alpha_113 = 255;
             break;
         case 2:
-            effect_000.reset_one_118 = static_cast<float>(
-                effect_000.reset_one_118 - static_cast<double>(0.05f));
-            goto action_822_sequence_2_3_fade;
-        case 3: {
-            float updated_reset = effect_000.reset_one_118;
-            updated_reset += static_cast<double>(0.2f);
-            effect_000.reset_one_118 = updated_reset;
-            effect_000.reset_one_11c = updated_reset;
-            goto action_822_sequence_2_3_fade_after_publish;
-        }
-action_822_sequence_2_3_fade:
+            effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 - static_cast<double>(0.05f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
-action_822_sequence_2_3_fade_after_publish:
-            if (_root_state.alpha_113 < 20)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
-            _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
-            _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
+            if (_root_state.alpha_113 >= 20) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+                _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
+                _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
+            break;
+        case 3:
+            effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.2f));
+            effect_000.reset_one_11c = effect_000.reset_one_118;
+            if (_root_state.alpha_113 >= 20) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+                _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
+                _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
             break;
         case 4:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
@@ -1403,12 +1562,12 @@ action_822_sequence_2_3_fade_after_publish:
                 const double origin_y = effect_000.object_y_0ec + 100.0;
                 const double origin_x = effect_000.object_x_0e8 + 100.0;
                 // Actual arguments retain VC8's metadata/direction/Y/X preparation order.
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                _root_state.spawn_unparented_related_object(
                     822,
                     static_cast<float>(origin_x - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
                     static_cast<float>(origin_y - static_cast<float>(static_cast<unsigned int>(selector_random_roll(200)))),
-                    static_cast<unsigned char>(1 - 2 * (static_cast<unsigned int>(selector_random_roll(100)) > 50u)),
-                    1, reinterpret_cast<const unsigned *>(copied), 4);
+                    static_cast<char>(1 - 2 * (static_cast<unsigned int>(selector_random_roll(100)) > 50u)),
+                    1, copied, 4);
             }
             if (this->state_370 > 0.0f) {
                 this->state_370 = static_cast<float>(this->state_370 - static_cast<double>(0.1f));
@@ -1433,7 +1592,10 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * static_cast<double>(0.99f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.005f));
             if (_root_state.alpha_113 < 4)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 4);
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 4);
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 4);
@@ -1452,16 +1614,30 @@ action_822_sequence_2_3_fade_after_publish:
     }
 
     case 825: {
-        const short owner_action = *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c);
         if (_root_state.sequence_13e == 0) {
-            if (owner_action != 560 && owner_action != 561 && owner_action != 565 && owner_action != 566 && owner_action != 614)
-                goto retire;
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 560 &&
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 561 &&
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 565 &&
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 566 &&
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 614) {
+                --_root_state.state_330;
+                return;
+            }
             effect_000.object_x_0e8 = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec);
             effect_000.object_y_0ec = *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0);
         }
-        if (_root_state.sequence_13e == 1 && owner_action != 614 && owner_action != 565 && owner_action != 566)
-            goto retire;
-        if (owner_action != 560 && owner_action != 561 && owner_action != 565 && owner_action != 566 && owner_action != 614)
+        if (_root_state.sequence_13e == 1 &&
+                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 614 &&
+                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 565 &&
+                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 566) {
+            --_root_state.state_330;
+            return;
+        }
+        if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 560 &&
+                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 561 &&
+                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 565 &&
+                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 566 &&
+                *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 614)
             return;
         if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x186) != 0)
             return;
@@ -1472,7 +1648,13 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c * static_cast<double>(0.85f));
         }
-        goto advance_with_sequence_one_retirement;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 1)
+                --_root_state.state_330;
+            return;
+        }
     }
 
     case 848:
@@ -1482,7 +1664,10 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 302 ||
                     *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) == 0)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             break;
         case 3:
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 6.0);
@@ -1494,44 +1679,71 @@ action_822_sequence_2_3_fade_after_publish:
                         848, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
-                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 306 ||
-                        (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 0 &&
-                         *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) == 0) ||
-                        *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 2) {
+                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 306) {
+                    _root_state.state_364 = 1;
+                    return;
+                }
+                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 0 &&
+                        *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) == 0) {
+                    _root_state.state_364 = 1;
+                    return;
+                }
+                if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 2) {
                     _root_state.state_364 = 1;
                     return;
                 }
             } else {
-                if (_root_state.alpha_113 < 20)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+                if (_root_state.alpha_113 >= 20) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
             break;
         case 4:
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 - 5.0);
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.05f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
-            if (_root_state.alpha_113 < 20)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+            if (_root_state.alpha_113 >= 20) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
             break;
         case 5:
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 308)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             reinterpret_cast<CharacterObjectEffectEmitter *>(this)->position_relative_to_owner_offsets(0, 0);
             break;
         }
         if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x186) != 0)
             return;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            goto retire;
-        if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && (_root_state.sequence_13e == 2 || _root_state.sequence_13e == 6))
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
+        if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2) {
+            --_root_state.state_330;
+            return;
+        }
+        if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 6) {
+            --_root_state.state_330;
+            return;
+        }
         return;
 
     case 850:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.phase_state_180 == 6) {
             _root_state.phase_state_180 = 0;
             _root_state.phase_index_184 = 1;
@@ -1569,8 +1781,8 @@ action_822_sequence_2_3_fade_after_publish:
             if (effect_000.reset_one_118 > 1.0f) {
                 effect_000.reset_one_118 = 1.0f;
                 effect_000.reset_one_11c = 1.0f;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->replace_secondary_animation(
-                    static_cast<unsigned short>(993 - _root_state.sequence_13e), 40.0f, 15, 1, 2);
+                _root_state.replace_secondary_animation(
+                    993 - _root_state.sequence_13e, 40.0f, 15, 1, 2);
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], static_cast<float>(_root_state.state_366 * static_cast<double>(0.01f)));
@@ -1599,8 +1811,15 @@ action_822_sequence_2_3_fade_after_publish:
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
         effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 10.0);
         if (effect_000.object_x_0e8 > 1480.0 || effect_000.object_x_0e8 < -200.0 || effect_000.object_y_0ec > 1580.0 || effect_000.object_y_0ec < -640.0)
-            goto retire;
-        goto advance_and_retire_on_completion;
+            {
+            --_root_state.state_330;
+            return;
+        }
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 851:
         if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 604) {
@@ -1625,7 +1844,10 @@ action_822_sequence_2_3_fade_after_publish:
                 _root_state.phase_index_184 = 0;
                 _root_state.state_368 = static_cast<short>(_root_state.state_368 + 4);
                 if (_root_state.state_368 > 90)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * 0.75);
             }
         }
@@ -1634,11 +1856,18 @@ action_822_sequence_2_3_fade_after_publish:
                 static_cast<float>(_root_state.counter_144 * 3.0)) * static_cast<double>(0.05f) + effect_000.reset_one_118);
             effect_000.reset_one_11c = static_cast<float>(lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(_root_state.counter_144 * 3.0)) * static_cast<double>(0.05f) + effect_000.reset_one_11c);
-            if (_root_state.alpha_113 <= 10)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 > 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
         }
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 852:
         if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 609) {
@@ -1646,8 +1875,10 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.object_y_0ec = static_cast<float>(*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 93.0);
         }
         if (_root_state.sequence_13e < 2) {
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 609 ||
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) > 1 || _root_state.phase_index_184 == 0) {
+            if ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 609 &&
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) > 1) ||
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 609 ||
+                    _root_state.phase_index_184 == 0) {
                 *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) = 1;
                 effect_000.reset_one_118 = 3.0f;
                 effect_000.reset_one_11c = 3.0f;
@@ -1677,30 +1908,42 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * static_cast<double>(0.8f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c * static_cast<double>(0.8f));
             if (_root_state.alpha_113 < 15)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
         }
         if (_root_state.sequence_13e == 3) {
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + static_cast<double>(0.1f));
-            if (_root_state.alpha_113 < 20)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+            if (_root_state.alpha_113 >= 20) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 3)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         return;
 
     case 853:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
         if (_root_state.frame_timer_142 == 0 && _root_state.frame_140 == 1) {
             _root_state.phase_state_180 = 0;
-            reinterpret_cast<CharacterObjectEffectEmitter *>(this)->replace_secondary_animation(
-                static_cast<unsigned short>(993 - _root_state.sequence_13e), 40.0f, 15, 1, 2);
+            _root_state.replace_secondary_animation(
+                993 - _root_state.sequence_13e, 40.0f, 15, 1, 2);
         }
         if (_root_state.phase_state_180 != 0 && _root_state.frame_140 < 2) {
             publish_battle_layout_scalar(2.0f);
@@ -1767,12 +2010,22 @@ action_822_sequence_2_3_fade_after_publish:
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
         effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 10.0);
         if (effect_000.object_x_0e8 > 1680.0 || effect_000.object_x_0e8 < -400.0 || effect_000.object_y_0ec > 1480.0 || effect_000.object_y_0ec < -520.0)
-            goto retire;
-        goto advance_and_retire_on_completion;
+            {
+            --_root_state.state_330;
+            return;
+        }
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 854:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.phase_state_180 == 6) {
             _root_state.phase_state_180 = 0;
             _root_state.phase_index_184 = 1;
@@ -1796,8 +2049,8 @@ action_822_sequence_2_3_fade_after_publish:
                 effect_000.reset_one_11c = 1.0f;
                 _root_state.frame_timer_142 = 0;
                 _root_state.frame_140 = 1;
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->replace_secondary_animation(
-                    static_cast<unsigned short>(993 - _root_state.sequence_13e), 40.0f, 15, 1, 2);
+                _root_state.replace_secondary_animation(
+                    993 - _root_state.sequence_13e, 40.0f, 15, 1, 2);
             }
         }
         if (_root_state.frame_140 < 2) {
@@ -1824,12 +2077,22 @@ action_822_sequence_2_3_fade_after_publish:
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
         effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 10.0);
         if (effect_000.object_x_0e8 > 1480.0 || effect_000.object_x_0e8 < -200.0 || effect_000.object_y_0ec > 1280.0 || effect_000.object_y_0ec < -320.0)
-            goto retire;
-        goto advance_and_retire_on_completion;
+            {
+            --_root_state.state_330;
+            return;
+        }
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 855:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.phase_state_180 == 6)
             _root_state.phase_state_180 = 0;
         _root_state.state_36a = static_cast<short>(_root_state.state_36a + 5);
@@ -1866,7 +2129,10 @@ action_822_sequence_2_3_fade_after_publish:
         if (_root_state.state_364 == 2) {
             _root_state.phase_index_184 = 0;
             if (_root_state.alpha_113 < 8)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 8);
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 8);
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 8);
@@ -1877,7 +2143,11 @@ action_822_sequence_2_3_fade_after_publish:
             --_root_state.state_330;
             return;
         }
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 856:
         if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 606) {
@@ -1903,7 +2173,10 @@ action_822_sequence_2_3_fade_after_publish:
                 _root_state.phase_index_184 = 0;
                 _root_state.state_368 = static_cast<short>(_root_state.state_368 + 4);
                 if (_root_state.state_368 > 90)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * 0.75);
             }
         }
@@ -1912,15 +2185,25 @@ action_822_sequence_2_3_fade_after_publish:
                 static_cast<float>(_root_state.counter_144 * 3.0)) * static_cast<double>(0.05f) + effect_000.reset_one_118);
             effect_000.reset_one_11c = static_cast<float>(lookup_orientation_cosine_quantized_abs(
                 static_cast<float>(_root_state.counter_144 * 3.0)) * static_cast<double>(0.05f) + effect_000.reset_one_11c);
-            if (_root_state.alpha_113 <= 10)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 > 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
         }
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 858:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (_root_state.phase_state_180 == 6) {
             _root_state.phase_state_180 = 0;
             _root_state.phase_index_184 = static_cast<unsigned char>(_root_state.phase_index_184 + 1);
@@ -1945,7 +2228,7 @@ action_822_sequence_2_3_fade_after_publish:
                     _root_state.counter_144 = 0;
                     return;
                 }
-                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->replace_secondary_animation(992, 60.0f, 20, 1, 2);
+                _root_state.replace_secondary_animation(992, 60.0f, 20, 1, 2);
             }
             if ((effect_000.object_x_0e8 > 1260.0f && effect_000.object_facing_100 == 1) || (effect_000.object_x_0e8 < 20.0f && effect_000.object_facing_100 == -1)) {
                 effect_000.object_facing_100 = static_cast<signed char>(-effect_000.object_facing_100);
@@ -1961,7 +2244,10 @@ action_822_sequence_2_3_fade_after_publish:
                 effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c - static_cast<double>(0.1f));
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
                 if (effect_000.reset_one_118 < 0.0f)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
             }
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
             effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
@@ -1969,7 +2255,10 @@ action_822_sequence_2_3_fade_after_publish:
         }
         if (_root_state.sequence_13e == 1) {
             if (_root_state.alpha_113 < 12)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 12);
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 12);
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 12);
@@ -1977,14 +2266,20 @@ action_822_sequence_2_3_fade_after_publish:
         if (_root_state.sequence_13e == 2) {
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + 0.25);
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + 0.25);
-            if (_root_state.alpha_113 < 20)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+            if (_root_state.alpha_113 >= 20) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
         }
         if (effect_000.object_x_0e8 > 1480.0 || effect_000.object_x_0e8 < -200.0 || effect_000.object_y_0ec > 1280.0 || effect_000.object_y_0ec < -320.0)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
         if (_root_state.sequence_13e == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 1)
@@ -2018,8 +2313,15 @@ action_822_sequence_2_3_fade_after_publish:
         effect_000.object_x_0e8 = static_cast<float>(static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x + effect_000.object_x_0e8);
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
         if (effect_000.object_x_0e8 > 1680.0 || effect_000.object_x_0e8 < -400.0)
-            goto retire;
-        goto advance_and_retire_on_completion;
+            {
+            --_root_state.state_330;
+            return;
+        }
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 860: {
         const double pulse = lookup_orientation_sine_quantized_abs(
@@ -2027,9 +2329,20 @@ action_822_sequence_2_3_fade_after_publish:
         effect_000.reset_one_118 = static_cast<float>(pulse * 2.0 + 1.0);
         effect_000.reset_one_11c = effect_000.reset_one_118;
         if (_root_state.alpha_113 < 25)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 25);
-        goto advance_with_sequence_retirement;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 1)
+                --_root_state.state_330;
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
+                --_root_state.state_330;
+            return;
+        }
     }
     case 861: {
         const float *const parameters = reinterpret_cast<float *>(copied_words_340);
@@ -2040,11 +2353,22 @@ action_822_sequence_2_3_fade_after_publish:
         effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
         effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c * static_cast<double>(0.8f));
         if (_root_state.alpha_113 < 10)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
         effect_000.object_x_0e8 = static_cast<float>(static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x + effect_000.object_x_0e8);
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
-        goto advance_with_sequence_retirement;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 1)
+                --_root_state.state_330;
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
+                --_root_state.state_330;
+            return;
+        }
     }
     case 866:
         if (_root_state.phase_state_180 != 0) {
@@ -2059,11 +2383,10 @@ action_822_sequence_2_3_fade_after_publish:
             case 0: {
                 const unsigned char *const owner = _root_state.fighter_owner_348;
                 if (*reinterpret_cast<const short *>(owner + 0x13c) == 616) {
-                    const short owner_sequence = *reinterpret_cast<const short *>(owner + 0x13e);
-                    if (owner_sequence <= 2) {
+                    if (*reinterpret_cast<const short *>(owner + 0x13e) <= 2) {
                         effect_000.object_x_0e8 = *reinterpret_cast<const float *>(owner + 0xec);
-                    } else if (owner_sequence <= 5) {
-                        if (owner_sequence == 3 && *reinterpret_cast<const short *>(owner + 0x140) == 1 &&
+                    } else if (*reinterpret_cast<const short *>(owner + 0x13e) >= 3 && *reinterpret_cast<const short *>(owner + 0x13e) <= 5) {
+                        if (*reinterpret_cast<const short *>(owner + 0x13e) == 3 && *reinterpret_cast<const short *>(owner + 0x140) == 1 &&
                                 *reinterpret_cast<const short *>(owner + 0x142) == 0) {
                             effect_000.reset_one_118 = 1.05f;
                             effect_000.reset_one_11c = 0.95f;
@@ -2103,7 +2426,10 @@ action_822_sequence_2_3_fade_after_publish:
             }
             case 1:
                 if (_root_state.alpha_113 < 10)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
@@ -2121,19 +2447,26 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
             effect_000.object_y_0ec = static_cast<float>(effect_000.motion_0f0.velocity_y * static_cast<double>(0.2f) + effect_000.object_y_0ec);
             if (_root_state.alpha_113 < 5)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 5);
         }
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 869: {
-        register int five = 5;
         float packet_869_sequence[3];
         float packet_869_owner[3];
-        if (_root_state.phase_state_180 == five)
-            goto retire;
-        if (_root_state.sequence_13e > five)
-            goto advance_and_retire_on_completion;
+        if (_root_state.phase_state_180 == 5)
+            {
+            --_root_state.state_330;
+            return;
+        }
         switch (_root_state.sequence_13e) {
         case 0:
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 669) {
@@ -2147,10 +2480,9 @@ action_822_sequence_2_3_fade_after_publish:
                     this->state_370 = 1.0f;
                 effect_000.reset_zero_128 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(_root_state.counter_144 * 4.0)) * this->state_374);
-                const float *const parameters = reinterpret_cast<float *>(copied_words_340);
-                effect_000.object_x_0e8 = static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0]) * parameters[1] +
+                effect_000.object_x_0e8 = static_cast<float>(lookup_orientation_cosine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) * reinterpret_cast<float *>(copied_words_340)[1] +
                     *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec));
-                effect_000.object_y_0ec = static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0]) * reinterpret_cast<float *>(copied_words_340)[1] * this->state_370 +
+                effect_000.object_y_0ec = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) * reinterpret_cast<float *>(copied_words_340)[1] * this->state_370 +
                     (*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0));
                 if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) >= 2) {
                     packet_869_sequence[0] = 0.0f;
@@ -2169,13 +2501,12 @@ action_822_sequence_2_3_fade_after_publish:
                     reinterpret_cast<float *>(copied_words_340)[0] + this->state_37c;
                 effect_000.reset_zero_128 = static_cast<float>(lookup_orientation_sine_quantized_abs(
                     static_cast<float>(_root_state.counter_144 * 4.0)) * this->state_374);
-                const float *const parameters = reinterpret_cast<float *>(copied_words_340);
-                effect_000.object_x_0e8 = static_cast<float>(lookup_orientation_cosine_quantized_abs(-parameters[0]) * parameters[1] +
+                effect_000.object_x_0e8 = static_cast<float>(lookup_orientation_cosine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) * reinterpret_cast<float *>(copied_words_340)[1] +
                     *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec));
-                effect_000.object_y_0ec = static_cast<float>(lookup_orientation_sine_quantized_abs(-parameters[0]) * reinterpret_cast<float *>(copied_words_340)[1] * this->state_370 +
+                effect_000.object_y_0ec = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) * reinterpret_cast<float *>(copied_words_340)[1] * this->state_370 +
                     (*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0));
                 if (lookup_orientation_sine_quantized_abs(reinterpret_cast<float *>(copied_words_340)[0]) < 0.0)
-                    _root_state.direction_33c = 255;
+                    _root_state.direction_33c = -1;
                 else
                     _root_state.direction_33c = 1;
                 reinterpret_cast<float *>(copied_words_340)[1] += this->state_378;
@@ -2183,7 +2514,7 @@ action_822_sequence_2_3_fade_after_publish:
                 if (this->state_378 < 0.0f)
                     this->state_378 = 0.0f;
             }
-            if (_root_state.state_364 == 0 && reinterpret_cast<float *>(copied_words_340)[3] < *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x7ca)) {
+            if (_root_state.state_364 == 0 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x7ca) > reinterpret_cast<float *>(copied_words_340)[3]) {
                 _root_state.state_364 = 1;
                 float copied[3] = {0.0f, 0.0f, 1.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_parented_related_object(
@@ -2210,7 +2541,10 @@ action_822_sequence_2_3_fade_after_publish:
             break;
         case 1:
             if (!_root_state.parent_object_34c)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             effect_000.object_x_0e8 = _root_state.parent_object_34c->x_ec;
             effect_000.object_y_0ec = _root_state.parent_object_34c->y_f0;
             _root_state.alpha_113 = static_cast<unsigned char>(lookup_orientation_sine_quantized_abs(
@@ -2224,7 +2558,10 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.15f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.alpha_113 < 15)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
             _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 15);
             _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 15);
@@ -2241,9 +2578,12 @@ action_822_sequence_2_3_fade_after_publish:
         case 4:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + 0.5);
             effect_000.reset_one_11c = effect_000.reset_one_118;
-            if (_root_state.alpha_113 < 10)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
             break;
         case 5:
             effect_000.reset_zero_128 += this->state_370;
@@ -2251,16 +2591,22 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.15f));
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c * static_cast<double>(0.97f));
             if (_root_state.counter_144 < 15 || _root_state.alpha_113 < 15)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 15);
             break;
         }
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     }
 
     case 900: {
-        CharacterObjectEffectEmitter *const emitter = reinterpret_cast<CharacterObjectEffectEmitter *>(this);
         float dead_sequence_zero[3];
         float completed_sequence_zero[4];
         float dead_sequence_one[3];
@@ -2270,7 +2616,7 @@ action_822_sequence_2_3_fade_after_publish:
                 dead_sequence_zero[0] = 0.0f;
                 dead_sequence_zero[1] = 0.0f;
                 dead_sequence_zero[2] = 2.0f;
-                emitter->spawn_unparented_related_object(
+                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     900, effect_000.object_x_0e8, effect_000.object_y_0ec,
                     static_cast<unsigned char>(effect_000.object_facing_100), 1,
                     reinterpret_cast<const unsigned *>(dead_sequence_zero), 3);
@@ -2294,7 +2640,7 @@ action_822_sequence_2_3_fade_after_publish:
                     completed_sequence_zero[3] = 15.0f;
                 else if (match_identifier == 0)
                     completed_sequence_zero[3] = 8.0f;
-                emitter->spawn_unparented_related_object(
+                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     900, effect_000.object_x_0e8, effect_000.object_y_0ec,
                     static_cast<unsigned char>(effect_000.object_facing_100), 1,
                     reinterpret_cast<const unsigned *>(completed_sequence_zero), 4);
@@ -2307,7 +2653,7 @@ action_822_sequence_2_3_fade_after_publish:
                 dead_sequence_one[0] = 0.0f;
                 dead_sequence_one[1] = 0.0f;
                 dead_sequence_one[2] = 2.0f;
-                emitter->spawn_unparented_related_object(
+                reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     900, effect_000.object_x_0e8, effect_000.object_y_0ec,
                     static_cast<unsigned char>(effect_000.object_facing_100), 1,
                     reinterpret_cast<const unsigned *>(dead_sequence_one), 3);
@@ -2318,14 +2664,20 @@ action_822_sequence_2_3_fade_after_publish:
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
             if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec < -200.0 || effect_000.object_y_0ec > 900.0)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             break;
         case 2:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * static_cast<double>(0.9f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.counter_144 >= 5) {
                 if (_root_state.alpha_113 < 10)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                 _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
@@ -2333,7 +2685,10 @@ action_822_sequence_2_3_fade_after_publish:
             break;
         case 3:
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             if (_root_state.counter_144 % 6 == 0) {
                 float copied[3] = {reinterpret_cast<float *>(copied_words_340)[0], 0.0f, 1.0f};
                 const float radius = static_cast<float>(this->state_370 * 40.0);
@@ -2360,25 +2715,32 @@ action_822_sequence_2_3_fade_after_publish:
                 this->state_370 = static_cast<float>(this->state_370 + 1.0);
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(0);
             }
-            if (reinterpret_cast<float *>(copied_words_340)[3] <= this->state_370)
-                goto retire;
+            if (this->state_370 >= reinterpret_cast<float *>(copied_words_340)[3])
+                {
+            --_root_state.state_330;
+            return;
+        }
             break;
         }
         effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     }
 
     case 901: {
-        register int retire_delta = -1;
         switch (_root_state.sequence_13e) {
         case 0: {
-            reinterpret_cast<float *>(copied_words_340)[0] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[0] + 3.0);
-            reinterpret_cast<float *>(copied_words_340)[1] += this->state_370;
+            float *params = reinterpret_cast<float *>(copied_words_340);
+            params[0] = static_cast<float>(params[0] + 3.0);
+            params[1] += this->state_370;
             this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.9f));
-            if (lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) > 0.0)
-                _root_state.direction_33c = 255;
+            if (lookup_orientation_sine_quantized_abs(-params[0]) > 0.0)
+                _root_state.direction_33c = -1;
             else
                 _root_state.direction_33c = 1;
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.value_174 <= -1500) {
@@ -2399,7 +2761,7 @@ action_822_sequence_2_3_fade_after_publish:
                         901, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
-                _root_state.state_330 += retire_delta;
+                --_root_state.state_330;
                 return;
             }
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 2.0);
@@ -2408,7 +2770,11 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.object_y_0ec = static_cast<float>(lookup_orientation_sine_quantized_abs(-reinterpret_cast<float *>(copied_words_340)[0]) *
                 reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.2f) + (*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0));
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x730) == 1) {
-                float copied[4] = {0.0f, 0.75f, 3.0f};
+                float copied[4];
+                copied[0] = 0.0f;
+                copied[1] = 0.75f;
+                copied[2] = 3.0f;
+                copied[3] = 0.0f;
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     901, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
@@ -2419,7 +2785,7 @@ action_822_sequence_2_3_fade_after_publish:
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                     901, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                     reinterpret_cast<const unsigned *>(copied), 4);
-                _root_state.state_330 += retire_delta;
+                --_root_state.state_330;
                 return;
             }
             break;
@@ -2439,6 +2805,7 @@ action_822_sequence_2_3_fade_after_publish:
                 _root_state.value_174 = static_cast<short>(_root_state.value_174 - 500);
             }
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.value_174 <= -1000) {
+                float health_packet[3];
                 health_packet[0] = 0.0f;
                 health_packet[1] = 0.0f;
                 health_packet[2] = 4.0f;
@@ -2459,7 +2826,7 @@ action_822_sequence_2_3_fade_after_publish:
                     901, effect_000.object_x_0e8, effect_000.object_y_0ec,
                     static_cast<unsigned char>(effect_000.object_facing_100), 1,
                     reinterpret_cast<const unsigned *>(health_packet), 3);
-                _root_state.state_330 += retire_delta;
+                --_root_state.state_330;
                 return;
             }
             effect_000.reset_zero_128 += this->state_370;
@@ -2468,7 +2835,7 @@ action_822_sequence_2_3_fade_after_publish:
                 effect_000.object_facing_100 = static_cast<signed char>(-effect_000.object_facing_100);
             effect_000.motion_0f0.velocity_y = static_cast<float>(effect_000.motion_0f0.velocity_y - 0.5);
             if (effect_000.object_y_0ec <= 80.0f && effect_000.motion_0f0.velocity_y < 0.0f) {
-                if (reinterpret_cast<float *>(copied_words_340)[3] > _root_state.state_364) {
+                if (_root_state.state_364 < reinterpret_cast<float *>(copied_words_340)[3]) {
                     _root_state.state_364 = static_cast<short>(_root_state.state_364 + 1);
                     _root_state.state_366 = 0;
                     _root_state.value_174 = static_cast<short>(_root_state.value_174 - 250);
@@ -2481,6 +2848,7 @@ action_822_sequence_2_3_fade_after_publish:
                         static_cast<unsigned char>(effect_000.object_facing_100), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 } else {
+                    float exhausted_packet[3];
                     exhausted_packet[0] = 0.0f;
                     exhausted_packet[1] = 0.0f;
                     exhausted_packet[2] = 4.0f;
@@ -2495,13 +2863,13 @@ action_822_sequence_2_3_fade_after_publish:
                             901, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(exhausted_packet), 3);
                     }
-                    exhausted_packet[1] = 0.75f;
                     exhausted_packet[2] = 3.0f;
+                    exhausted_packet[1] = 0.75f;
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                         901, effect_000.object_x_0e8, effect_000.object_y_0ec,
                         static_cast<unsigned char>(effect_000.object_facing_100), 1,
                         reinterpret_cast<const unsigned *>(exhausted_packet), 3);
-                    _root_state.state_330 += retire_delta;
+                    --_root_state.state_330;
                     return;
                 }
             }
@@ -2512,22 +2880,28 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.reset_one_11c = effect_000.reset_one_118;
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.95f));
             if (_root_state.counter_144 >= 5) {
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
-                _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
-                _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
+                    _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
             break;
         case 4:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * static_cast<double>(0.9f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.counter_144 >= 5) {
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
-                _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
-                _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
+                    _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
             break;
         case 5:
@@ -2537,11 +2911,14 @@ action_822_sequence_2_3_fade_after_publish:
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.95f));
             if (_root_state.counter_144 >= 5) {
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
-                _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
-                _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
+                    _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
             break;
         case 6:
@@ -2549,18 +2926,21 @@ action_822_sequence_2_3_fade_after_publish:
             effect_000.reset_one_11c = effect_000.reset_one_118;
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.95f));
             if (_root_state.counter_144 >= 0) {
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
-                _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
-                _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
+                    _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
             break;
         }
         effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-            _root_state.state_330 += retire_delta;
+            --_root_state.state_330;
         return;
     }
 
@@ -2581,15 +2961,17 @@ action_822_sequence_2_3_fade_after_publish:
                 reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->y_upper_0 = static_cast<float>(effect_000.reset_one_118 * 45.0 + effect_000.object_y_0ec);
                 reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->y_lower_0 = static_cast<float>(effect_000.object_y_0ec - effect_000.reset_one_118 * 45.0);
             }
-fade_902:
             if (_root_state.state_364 == 2) {
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
                 effect_000.reset_one_11c = effect_000.reset_one_118;
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
-                _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
-                _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
+                    _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
             break;
         case 1:
@@ -2606,7 +2988,19 @@ fade_902:
                 reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->y_upper_1 = static_cast<float>(effect_000.reset_one_118 * 45.0 + effect_000.object_y_0ec);
                 reinterpret_cast<ReimuOwnerBoundaryView *>(_root_state.fighter_owner_348)->y_lower_1 = static_cast<float>(effect_000.object_y_0ec - effect_000.reset_one_118 * 45.0);
             }
-            goto fade_902;
+            if (_root_state.state_364 == 2) {
+                effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
+                effect_000.reset_one_11c = effect_000.reset_one_118;
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
+                    _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
+            }
+            break;
         case 2: {
             if (_root_state.phase_state_180 != 0 || *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0) {
                 packet_902_retirement[0] = 0.0f;
@@ -2731,7 +3125,10 @@ fade_902:
                 }
             }
             if (effect_000.object_x_0e8 > 1380.0 || effect_000.object_x_0e8 < -100.0 || effect_000.object_y_0ec < -200.0 || effect_000.object_y_0ec > 900.0)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             break;
         }
         case 3:
@@ -2739,22 +3136,31 @@ fade_902:
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.counter_144 >= 5) {
                 if (_root_state.alpha_113 < 10)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             }
             break;
         }
         effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
     }
 
     case 903: {
         float packet_903_health[3];
         float packet_903_burst[3];
-        register int match_step = 1;
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         switch (_root_state.sequence_13e) {
         case 0: case 1: case 2:
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
@@ -2775,11 +3181,11 @@ fade_902:
                 reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                     set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
                 if (_root_state.counter_144 >= 40) {
-                    _root_state.phase_index_184 = match_step;
+                    _root_state.phase_index_184 = 1;
                     _root_state.phase_state_180 = 0;
                     effect_000.motion_0f0.velocity_x = 0.0f;
                     effect_000.motion_0f0.velocity_y = 0.0f;
-                    _root_state.state_364 = match_step;
+                    _root_state.state_364 = 1;
                     _root_state.counter_144 = 0;
                 }
                 if (_root_state.counter_144 % 10 == 0) {
@@ -2796,20 +3202,21 @@ fade_902:
                     *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 6) {
                 const int axis = selector_random_roll(2);
                 const float width = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) * static_cast<double>(0.1f));
-                register int match_index = g_match_identifier;
-                if ((match_index -= match_step) == 0) {
+                switch (g_match_identifier) {
+                case 1:
                     for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
-                        double angle = sector * 180.0;
                         if (axis == 0)
-                            angle += 90.0;
-                        packet_903_burst[0] = static_cast<float>(angle);
+                            packet_903_burst[0] = static_cast<float>(sector * 180.0 + 90.0);
+                        else
+                            packet_903_burst[0] = static_cast<float>(sector * 180.0);
                         packet_903_burst[1] = width;
                         packet_903_burst[2] = static_cast<float>(_root_state.sequence_13e);
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
                             904, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(packet_903_burst), 3);
                     }
-                } else if ((match_index -= match_step) == 0) {
+                    break;
+                case 2:
                     for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
                         packet_903_burst[0] = static_cast<float>(sector * 90.0);
                         packet_903_burst[1] = width;
@@ -2818,7 +3225,8 @@ fade_902:
                             904, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(packet_903_burst), 3);
                     }
-                } else if ((match_index -= match_step) == 0) {
+                    break;
+                case 3:
                     for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
                         packet_903_burst[0] = static_cast<float>(sector * 90.0);
                         packet_903_burst[1] = width;
@@ -2827,6 +3235,7 @@ fade_902:
                             904, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(packet_903_burst), 3);
                     }
+                    break;
                 }
                 packet_903_burst[0] = 0.0f;
                 packet_903_burst[1] = 0.5f;
@@ -2846,7 +3255,10 @@ fade_902:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * static_cast<double>(0.9f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.alpha_113 < 10)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             break;
         case 6: case 7: case 8:
@@ -2854,7 +3266,10 @@ fade_902:
             effect_000.reset_one_11c = effect_000.reset_one_118;
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.92f));
             if (_root_state.alpha_113 < 10)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             break;
         }
@@ -2864,13 +3279,20 @@ fade_902:
             --_root_state.state_330;
             return;
         }
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     }
 
     case 904:
         if (_root_state.phase_state_180 == 5)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         switch (_root_state.sequence_13e) {
         case 0: case 1: case 2:
             reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
@@ -2886,7 +3308,10 @@ fade_902:
                         904, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             }
             reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this) + 4)->
                 set_oriented_components_f0_f4(reinterpret_cast<float *>(copied_words_340)[0], reinterpret_cast<float *>(copied_words_340)[1]);
@@ -2908,7 +3333,10 @@ fade_902:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 * static_cast<double>(0.9f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.alpha_113 < 10)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             break;
         }
@@ -2918,7 +3346,11 @@ fade_902:
             --_root_state.state_330;
             return;
         }
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 905:
         switch (_root_state.sequence_13e) {
@@ -2951,7 +3383,6 @@ fade_902:
                 // Four packets remain alive through the shared second spawn/wave.
                 float mode0_packet[3], mode1_packet[3];
                 float mode2_packet[3], mode3_packet[3];
-                float *completed_packet = 0;
                 switch (g_match_identifier) {
                 case 3:
                     if (_root_state.counter_144 % 150 == 0) {
@@ -2962,7 +3393,10 @@ fade_902:
                             905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(mode3_packet), 3);
                         mode3_packet[2] = 5.0f;
-                        completed_packet = mode3_packet;
+                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
+                            reinterpret_cast<const unsigned *>(mode3_packet), 3);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 2:
@@ -2974,7 +3408,10 @@ fade_902:
                             905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(mode2_packet), 3);
                         mode2_packet[2] = 5.0f;
-                        completed_packet = mode2_packet;
+                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
+                            reinterpret_cast<const unsigned *>(mode2_packet), 3);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 1:
@@ -2986,7 +3423,10 @@ fade_902:
                             905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(mode1_packet), 3);
                         mode1_packet[2] = 5.0f;
-                        completed_packet = mode1_packet;
+                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
+                            reinterpret_cast<const unsigned *>(mode1_packet), 3);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     }
                     break;
                 case 0:
@@ -2998,34 +3438,34 @@ fade_902:
                             905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(mode0_packet), 3);
                         mode0_packet[2] = 5.0f;
-                        completed_packet = mode0_packet;
+                        reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
+                            905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
+                            reinterpret_cast<const unsigned *>(mode0_packet), 3);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     }
                     break;
-                }
-                if (completed_packet) {
-                    reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                        905, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
-                        reinterpret_cast<const unsigned *>(completed_packet), 3);
-                    reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                 }
             }
             if (_root_state.state_364 == 2) {
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
                 effect_000.reset_one_11c = effect_000.reset_one_118;
                 if (_root_state.alpha_113 < 10)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                 _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
             }
             break;
         case 2:
-            if (_root_state.channel_111 < 5) {
-                _root_state.channel_111 = 0;
-                _root_state.channel_112 = 0;
-            } else {
+            if (_root_state.channel_111 >= 5) {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 5);
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 5);
+            } else {
+                _root_state.channel_111 = 0;
+                _root_state.channel_112 = 0;
             }
             break;
         case 3:
@@ -3033,7 +3473,10 @@ fade_902:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.2f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.alpha_113 < 10)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             break;
         case 4:
@@ -3058,23 +3501,38 @@ fade_902:
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.05f));
                 effect_000.reset_one_11c = effect_000.reset_one_118;
                 if (_root_state.alpha_113 < 10)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             }
             if (effect_000.object_x_0e8 >= 1800.0 || effect_000.object_x_0e8 < -520.0f || effect_000.object_y_0ec > 1400.0f || effect_000.object_y_0ec < -800.0)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             break;
         case 5:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.alpha_113 < 10)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             break;
         }
         effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
-        goto advance_with_sequence_three_retirement;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 3)
+                --_root_state.state_330;
+            return;
+        }
 
     case 906:
         switch (_root_state.sequence_13e) {
@@ -3187,19 +3645,22 @@ fade_902:
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
                 effect_000.reset_one_11c = effect_000.reset_one_118;
                 if (_root_state.alpha_113 < 10)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                 _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
             }
             break;
         case 2:
-            if (_root_state.channel_111 < 5) {
-                _root_state.channel_111 = 0;
-                _root_state.channel_112 = 0;
-            } else {
+            if (_root_state.channel_111 >= 5) {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 5);
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 5);
+            } else {
+                _root_state.channel_111 = 0;
+                _root_state.channel_112 = 0;
             }
             break;
         case 3:
@@ -3207,7 +3668,10 @@ fade_902:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.2f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.alpha_113 < 10)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             break;
         case 4:
@@ -3243,7 +3707,10 @@ fade_902:
             if (_root_state.state_364 == 2) {
                 _root_state.phase_index_184 = 0;
                 if (_root_state.alpha_113 < 10)
-                    goto retire;
+                    {
+            --_root_state.state_330;
+            return;
+        }
                 _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 10);
@@ -3255,7 +3722,10 @@ fade_902:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
             if (_root_state.alpha_113 < 10)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
             break;
         }
@@ -3264,7 +3734,10 @@ fade_902:
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
         if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 3)
-            goto retire;
+            {
+            --_root_state.state_330;
+            return;
+        }
         return;
 
     case 907:
@@ -3299,11 +3772,9 @@ fade_902:
                 case 3:
                     if (_root_state.counter_144 % 170 == 0) {
                         const unsigned char *const followed = _root_state.followed_actor_170;
-                        const float aim_x = static_cast<float>(
-                            (*reinterpret_cast<const float *>(followed + 0xec) - static_cast<double>(effect_000.object_x_0e8)) * effect_000.object_facing_100);
-                        const float aim_y = static_cast<float>(
-                            *reinterpret_cast<const float *>(followed + 0xf0) + 100.0 - effect_000.object_y_0ec);
-                        const float base_angle = -atan2_degrees(aim_y, aim_x);
+                        const float base_angle = -atan2_degrees(
+                            static_cast<float>(*reinterpret_cast<const float *>(followed + 0xf0) + 100.0 - effect_000.object_y_0ec),
+                            static_cast<float>((*reinterpret_cast<const float *>(followed + 0xec) - static_cast<double>(effect_000.object_x_0e8)) * effect_000.object_facing_100));
                         float copied[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
                             copied[0] = static_cast<float>(sector * 90.0 + base_angle);
@@ -3319,11 +3790,9 @@ fade_902:
                 case 2:
                     if (_root_state.counter_144 % 200 == 0) {
                         const unsigned char *const followed = _root_state.followed_actor_170;
-                        const float aim_x = static_cast<float>(
-                            (*reinterpret_cast<const float *>(followed + 0xec) - static_cast<double>(effect_000.object_x_0e8)) * effect_000.object_facing_100);
-                        const float aim_y = static_cast<float>(
-                            *reinterpret_cast<const float *>(followed + 0xf0) + 100.0 - effect_000.object_y_0ec);
-                        const float base_angle = -atan2_degrees(aim_y, aim_x);
+                        const float base_angle = -atan2_degrees(
+                            static_cast<float>(*reinterpret_cast<const float *>(followed + 0xf0) + 100.0 - effect_000.object_y_0ec),
+                            static_cast<float>((*reinterpret_cast<const float *>(followed + 0xec) - static_cast<double>(effect_000.object_x_0e8)) * effect_000.object_facing_100));
                         float copied[3];
                         for (float sector = 0.0f; sector < 4.0f; sector += 1.0f) {
                             copied[0] = static_cast<float>(sector * 90.0 + base_angle - 90.0);
@@ -3339,11 +3808,9 @@ fade_902:
                 case 1:
                     if (_root_state.counter_144 % 210 == 0) {
                         const unsigned char *const followed = _root_state.followed_actor_170;
-                        const float aim_x = static_cast<float>(
-                            (*reinterpret_cast<const float *>(followed + 0xec) - static_cast<double>(effect_000.object_x_0e8)) * effect_000.object_facing_100);
-                        const float aim_y = static_cast<float>(
-                            *reinterpret_cast<const float *>(followed + 0xf0) + 100.0 - effect_000.object_y_0ec);
-                        atan2_degrees(aim_y, aim_x);
+                        atan2_degrees(
+                            static_cast<float>(*reinterpret_cast<const float *>(followed + 0xf0) + 100.0 - effect_000.object_y_0ec),
+                            static_cast<float>((*reinterpret_cast<const float *>(followed + 0xec) - static_cast<double>(effect_000.object_x_0e8)) * effect_000.object_facing_100));
                         float copied[3];
                         for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
                             copied[0] = static_cast<float>(sector * 180.0 + effect_000.reset_zero_128);
@@ -3359,11 +3826,9 @@ fade_902:
                 case 0:
                     if (_root_state.counter_144 % 225 == 0) {
                         const unsigned char *const followed = _root_state.followed_actor_170;
-                        const float aim_x = static_cast<float>(
-                            (*reinterpret_cast<const float *>(followed + 0xec) - static_cast<double>(effect_000.object_x_0e8)) * effect_000.object_facing_100);
-                        const float aim_y = static_cast<float>(
-                            *reinterpret_cast<const float *>(followed + 0xf0) + 100.0 - effect_000.object_y_0ec);
-                        const float base_angle = -atan2_degrees(aim_y, aim_x);
+                        const float base_angle = -atan2_degrees(
+                            static_cast<float>(*reinterpret_cast<const float *>(followed + 0xf0) + 100.0 - effect_000.object_y_0ec),
+                            static_cast<float>((*reinterpret_cast<const float *>(followed + 0xec) - static_cast<double>(effect_000.object_x_0e8)) * effect_000.object_facing_100));
                         float copied[3];
                         for (float sector = 0.0f; sector < 1.0f; sector += 1.0f) {
                             copied[0] = base_angle;
@@ -3381,29 +3846,35 @@ fade_902:
             if (_root_state.state_364 == 2) {
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
                 effect_000.reset_one_11c = effect_000.reset_one_118;
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                 _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
             }
             break;
         case 2:
-            if (_root_state.channel_111 < 5) {
-                _root_state.channel_111 = 0;
-                _root_state.channel_112 = 0;
-            } else {
+            if (_root_state.channel_111 >= 5) {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 5);
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 5);
+            } else {
+                _root_state.channel_111 = 0;
+                _root_state.channel_112 = 0;
             }
             break;
         case 3:
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 8.0);
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.2f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
-            if (_root_state.alpha_113 < 10)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             break;
         case 4:
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 8.0);
@@ -3422,15 +3893,28 @@ fade_902:
             }
             if (_root_state.state_364 == 1) {
                 reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
-                if ((static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x < 0.0 && effect_000.object_x_0e8 < 0.0) ||
-                        (static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x > 0.0 && effect_000.object_x_0e8 > 1280.0f)) {
+                if (static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x < 0.0 && effect_000.object_x_0e8 < 0.0) {
                     effect_000.motion_0f0.velocity_x = -effect_000.motion_0f0.velocity_x;
                     _root_state.phase_index_184 = 1;
                     _root_state.phase_state_180 = 0;
                     next_sequence_block();
                     return;
                 }
-                if ((effect_000.motion_0f0.velocity_y < 0.0 && effect_000.object_y_0ec < 0.0) || (effect_000.motion_0f0.velocity_y > 0.0 && effect_000.object_y_0ec > 900.0)) {
+                if (static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x > 0.0 && effect_000.object_x_0e8 > 1280.0f) {
+                    effect_000.motion_0f0.velocity_x = -effect_000.motion_0f0.velocity_x;
+                    _root_state.phase_index_184 = 1;
+                    _root_state.phase_state_180 = 0;
+                    next_sequence_block();
+                    return;
+                }
+                if (effect_000.motion_0f0.velocity_y < 0.0 && effect_000.object_y_0ec < 0.0) {
+                    effect_000.motion_0f0.velocity_y = -effect_000.motion_0f0.velocity_y;
+                    _root_state.phase_index_184 = 1;
+                    _root_state.phase_state_180 = 0;
+                    next_sequence_block();
+                    return;
+                }
+                if (effect_000.motion_0f0.velocity_y > 0.0 && effect_000.object_y_0ec > 900.0) {
                     effect_000.motion_0f0.velocity_y = -effect_000.motion_0f0.velocity_y;
                     _root_state.phase_index_184 = 1;
                     _root_state.phase_state_180 = 0;
@@ -3439,9 +3923,12 @@ fade_902:
                 }
             }
             if (_root_state.state_364 == 2) {
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
             break;
         case 5:
@@ -3462,35 +3949,45 @@ fade_902:
             if (_root_state.state_364 == 1)
                 reinterpret_cast<CharacterObjectRuntime *>(this)->advance_state_six_counter_conditional(0);
             if (_root_state.state_364 == 2) {
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
             if (effect_000.object_x_0e8 > 1680.0 || effect_000.object_x_0e8 < -400.0 || effect_000.object_y_0ec > 1300.0f || effect_000.object_y_0ec < -300.0f)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             break;
         }
         effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
-        goto advance_with_sequence_three_retirement;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 3)
+                --_root_state.state_330;
+            return;
+        }
 
     case 908: {
-        register int one = 1;
-        register int two = one + 1;
         float packet_908_sequence_6[3];
         float packet_908_sequence_7[3];
         switch (_root_state.sequence_13e) {
         case 0:
             effect_000.reset_zero_128 += reinterpret_cast<float *>(copied_words_340)[1];
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 && _root_state.state_364 != two) {
-                _root_state.state_364 = two;
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 && _root_state.state_364 != 2) {
+                _root_state.state_364 = 2;
                 float copied[3] = {effect_000.reset_zero_128, 0.0f, 2.0f};
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                    908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), one,
+                    908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 copied[2] = 3.0f;
                 reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                    908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), one,
+                    908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                     reinterpret_cast<const unsigned *>(copied), 3);
                 reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_indexed_event_member(38);
             }
@@ -3502,20 +3999,18 @@ fade_902:
                 this->state_370 = static_cast<float>(this->state_370 * static_cast<double>(0.95f));
                 if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x736) == 0) {
                     _root_state.counter_144 = 0;
-                    _root_state.state_364 = one;
+                    _root_state.state_364 = 1;
                 }
             }
-            if (_root_state.state_364 == one && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) == 3) {
+            if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) == 3) {
                 if (_root_state.state_366 > 0) {
                     if (_root_state.state_366 % 2 == 0) {
                         float copied[3] = {this->state_374, 4.0f, 6.0f};
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), one,
+                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
-                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(one);
-                        double accumulated_state_374 = this->state_374;
-                        accumulated_state_374 += _root_state.state_366;
-                        this->state_374 = static_cast<float>(accumulated_state_374);
+                        reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(1);
+                        this->state_374 += _root_state.state_366;
                     }
                     _root_state.state_366 = static_cast<short>(_root_state.state_366 - 1);
                 }
@@ -3523,7 +4018,7 @@ fade_902:
                     if (_root_state.state_368 % 2 == 1) {
                         float copied[3] = {this->state_378, 4.0f, 7.0f};
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), one,
+                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         this->state_378 -= _root_state.state_368;
                     }
@@ -3537,7 +4032,7 @@ fade_902:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), one,
+                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     }
@@ -3547,7 +4042,7 @@ fade_902:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), one,
+                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     }
@@ -3565,7 +4060,7 @@ fade_902:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(7))) + 3.0);
                         copied[2] = 4.0f;
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), one,
+                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     }
@@ -3575,7 +4070,7 @@ fade_902:
                         copied[1] = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(3))) + 2.0);
                         copied[2] = 5.0f;
                         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), one,
+                            908, effect_000.object_x_0e8, effect_000.object_y_0ec, static_cast<unsigned char>(effect_000.object_facing_100), 1,
                             reinterpret_cast<const unsigned *>(copied), 3);
                         reinterpret_cast<ReimuObjectOwnerSpawnView *>(_root_state.fighter_owner_348)->dispatch_character_wave_handle(19);
                     }
@@ -3637,29 +4132,35 @@ fade_902:
             if (_root_state.state_364 == 2) {
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.1f));
                 effect_000.reset_one_11c = effect_000.reset_one_118;
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 10);
                 _root_state.channel_110 = static_cast<unsigned char>(_root_state.channel_110 - 10);
             }
             break;
         case 2:
-            if (_root_state.channel_111 < 5) {
-                _root_state.channel_111 = 0;
-                _root_state.channel_112 = 0;
-            } else {
+            if (_root_state.channel_111 >= 5) {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 5);
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 5);
+            } else {
+                _root_state.channel_111 = 0;
+                _root_state.channel_112 = 0;
             }
             break;
         case 3:
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 8.0);
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.2f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
-            if (_root_state.alpha_113 < 10)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             break;
         case 4:
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.value_174 <= -800)
@@ -3674,11 +4175,18 @@ fade_902:
                 _root_state.phase_index_184 = 0;
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.05f));
                 effect_000.reset_one_11c = effect_000.reset_one_118;
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
-            goto bounds_908;
+            if (effect_000.object_x_0e8 >= 1500.0f || effect_000.object_x_0e8 < -220.0 || effect_000.object_y_0ec > 1100.0f || effect_000.object_y_0ec < -500.0) {
+                --_root_state.state_330;
+                return;
+            }
+            break;
         case 5:
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0 || _root_state.value_174 <= -1200)
                 _root_state.state_364 = 1;
@@ -3692,11 +4200,18 @@ fade_902:
                 _root_state.phase_index_184 = 0;
                 effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.05f));
                 effect_000.reset_one_11c = effect_000.reset_one_118;
-                if (_root_state.alpha_113 < 10)
-                    goto retire;
-                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             }
-            goto bounds_908;
+            if (effect_000.object_x_0e8 >= 1500.0f || effect_000.object_x_0e8 < -220.0 || effect_000.object_y_0ec > 1100.0f || effect_000.object_y_0ec < -500.0) {
+                --_root_state.state_330;
+                return;
+            }
+            break;
         case 6:
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0)
                 _root_state.state_364 = 1;
@@ -3718,7 +4233,11 @@ fade_902:
                 --_root_state.state_330;
                 return;
             }
-            goto bounds_908;
+            if (effect_000.object_x_0e8 >= 1500.0f || effect_000.object_x_0e8 < -220.0 || effect_000.object_y_0ec > 1100.0f || effect_000.object_y_0ec < -500.0) {
+                --_root_state.state_330;
+                return;
+            }
+            break;
         case 7:
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x174) <= 0)
                 _root_state.state_364 = 1;
@@ -3740,22 +4259,34 @@ fade_902:
                 --_root_state.state_330;
                 return;
             }
-            goto bounds_908;
-        bounds_908:
-            if (effect_000.object_x_0e8 >= 1500.0f || effect_000.object_x_0e8 < -220.0 || effect_000.object_y_0ec > 1100.0f || effect_000.object_y_0ec < -500.0)
-                goto retire;
+            if (effect_000.object_x_0e8 >= 1500.0f || effect_000.object_x_0e8 < -220.0 || effect_000.object_y_0ec > 1100.0f || effect_000.object_y_0ec < -500.0) {
+                --_root_state.state_330;
+                return;
+            }
             break;
-        case 8: case 9:
-            if (_root_state.sequence_13e == 8)
-                effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 10.0);
-            else
-                effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 - 10.0);
+        case 8:
+            effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 10.0);
             effect_000.reset_one_118 += reinterpret_cast<float *>(copied_words_340)[1];
             effect_000.reset_one_11c = effect_000.reset_one_118;
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.9f));
-            if (_root_state.alpha_113 < 10)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
+            break;
+        case 9:
+            effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 - 10.0);
+            effect_000.reset_one_118 += reinterpret_cast<float *>(copied_words_340)[1];
+            effect_000.reset_one_11c = effect_000.reset_one_118;
+            reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] * static_cast<double>(0.9f));
+            if (_root_state.alpha_113 >= 10) {
+                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+                } else {
+                    --_root_state.state_330;
+                    return;
+                }
             break;
         }
         effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
@@ -3810,12 +4341,20 @@ fade_902:
             effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 - 35.0);
         if (_root_state.sequence_13e == 1 && _root_state.frame_140 == 4)
             return;
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
     }
     case 980:
         reinterpret_cast<CharacterObjectEffectEmitter *>(this)->
             update_ping_pong_motion_and_periodic_spawn();
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 998:
         effect_000.reset_zero_128 = static_cast<float>(effect_000.reset_zero_128 + 5.0);
@@ -3846,18 +4385,28 @@ fade_902:
             }
         }
         if (_root_state.sequence_13e == 1) {
-            if (_root_state.alpha_113 < 10)
-                goto retire;
-            _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            if (_root_state.alpha_113 >= 10) {
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 10);
+            } else {
+                --_root_state.state_330;
+                return;
+            }
         }
-        goto advance_and_retire_on_completion;
+        {
+            if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
+                --_root_state.state_330;
+            return;
+        }
 
     case 999:
         switch (_root_state.sequence_13e) {
         case 0: case 1: case 2: case 3:
             *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xec) = effect_000.object_x_0e8;
             if (effect_000.object_x_0e8 > 1480.0f || effect_000.object_x_0e8 < -200.0)
-                goto retire;
+                {
+            --_root_state.state_330;
+            return;
+        }
             if (_root_state.sequence_13e >= 1)
                 effect_000.motion_0f0.velocity_y -= effect_000.motion_0f0.acceleration_y;
             break;
@@ -3909,40 +4458,5 @@ fade_902:
         reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch();
         return;
     }
-
-advance_with_sequence_three_retirement:
-    if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-        --_root_state.state_330;
-    if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 3)
-        --_root_state.state_330;
-    return;
-
-advance_with_sequence_one_retirement:
-    if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-        --_root_state.state_330;
-    if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 1)
-        --_root_state.state_330;
-    return;
-
-advance_with_sequence_four_retirement:
-    if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-        --_root_state.state_330;
-    if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 4)
-        --_root_state.state_330;
-    return;
-
-select_sequence_three:
-    select_sequence(3);
-    return;
-
-
-advance_with_sequence_retirement:
-    if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
-        --_root_state.state_330;
-    if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 1)
-        --_root_state.state_330;
-    if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
-        --_root_state.state_330;
-    return;
 
 }

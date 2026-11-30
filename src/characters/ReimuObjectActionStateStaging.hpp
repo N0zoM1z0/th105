@@ -24,6 +24,8 @@ public:
     virtual void dispatch_action_state();
     void publish_battle_layout_scalar(float value);
     int has_crossed_stage_surface_while_descending();
+    void replace_secondary_animation(short key, float half_width, int subdivision_count, int band_count, int blend_mode);
+    void *spawn_unparented_related_object(int action_id, float x, float y, char facing, char field_33c, const void *copied_words, int copied_word_count);
 
     unsigned char unknown_004[0xe8];
     float x_ec;
@@ -62,7 +64,7 @@ public:
     unsigned char unknown_185[0x1ab];
     int state_330;
     unsigned char unknown_334[8];
-    unsigned char direction_33c;
+    signed char direction_33c;
     unsigned char unknown_33d[3];
     float *parameters_340;
     short state_344;

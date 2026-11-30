@@ -353,6 +353,10 @@ notes = "TH105 1.06a cross-version raw-identity candidate promoted only after fr
 address = "0x004351C0"
 symbol_base = "CharacterObjectRuntime_advance_frame_and_dispatch"
 
+[[units.cross-v106a-character-object-runtime.functions]]
+address = "0x004963A0"
+symbol_base = "?advance_state_six_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z"
+
 [units.cross-v106a-input-cluster]
 kind = "probe"
 source = "src/input/InputCluster.cpp"
@@ -19630,6 +19634,8 @@ rel32_targets = [
   "?publish_battle_layout_scalar@ReimuObject@reimu_object_model@th105@@QAEXM@Z=0x004359D0",
   "?release_secondary_animation_renderer@CharacterObjectEffectEmitter@th105@@QAEXXZ=0x004963F0",
   "?replace_secondary_animation@CharacterObjectEffectEmitter@th105@@QAEXHMHHH@Z=0x00496420",
+  "?replace_secondary_animation@ReimuObjectActionStateStagingView@th105@@QAEXFMHHH@Z=0x00496420",
+  "?spawn_unparented_related_object@ReimuObjectActionStateStagingView@th105@@QAEPAXHMMDDPBXH@Z=0x0064CCB0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z=0x00435160",
   "?set_secondary_animation_alpha@CharacterObjectEffectEmitter@th105@@QAEXE@Z=0x00496370",
@@ -19764,10 +19770,6 @@ dir32_targets = [
   "__real@c4020000=reimu_object_update_literal_c4020000",
   "__real@c4200000=__real@c4200000",
 ]
-
-[[units.gpt-web-reimu-object-action-state.functions]]
-address = "0x004963A0"
-symbol_base = "?advance_state_six_counter_conditional@CharacterObjectRuntime@th105@@QAEEH@Z"
 
 
 [units.gpt-web-gage-lifetime]
