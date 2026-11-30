@@ -238,10 +238,17 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
     guard = ins[number - 1]
     scheduled = []
     bound_index = number - 2
-    # VC8 can schedule flag-preserving saves, stores and address setup between CMP and JA.
-    while bound_index > 0 and ins[bound_index].mnemonic in ('push', 'mov', 'lea', 'fst', 'fstp'):
+    # VC8 can schedule flag-preserving saves, stores, constant FP loads and address setup between CMP and JA.
+    while bound_index > 0 and ins[bound_index].mnemonic in ('push', 'mov', 'lea', 'fst', 'fstp', 'fld'):
         store = ins[bound_index]
         dest = store.operands[0]
+        # Iku object900 schedules a scalar float constant load between CMP and JA without touching CMP flags.
+        if (store.mnemonic == 'fld' and len(store.operands) == 1
+                and dest.type == x.X86_OP_MEM and dest.size == 4
+                and not dest.mem.base and not dest.mem.index and not dest.mem.segment):
+            scheduled.append(store)
+            bound_index -= 1
+            continue
         # Youmu action720 schedules its two work-counter constants here.
         # Full-register MOV/LEA preserve CMP flags; neither may replace the selector.
         if (store.mnemonic == 'mov' and dest.type == x.X86_OP_REG

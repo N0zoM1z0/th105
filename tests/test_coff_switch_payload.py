@@ -151,6 +151,21 @@ class CompactSwitchTests(unittest.TestCase):
             with self.subTest(store=store), self.assertRaises(ValueError):
                 payload.inspect(body, body, address, size, contract, relocations)
 
+    def test_scheduled_absolute_float_load_preserves_the_bound_and_guard(self):
+        # Iku object900 schedules fld dword ptr [6.0f] between cmp and ja without touching EFLAGS.
+        body, address, size, contract, relocations = fixture(
+            compare=bytes.fromhex('d9ee83f801d905d8d16c00'),
+            default_code=bytes.fromhex('31c0c3'))
+        payload.inspect(body, body, address, size, contract, relocations)
+        for load, tail in (('dd05d8d16c00', '31c0c3'),
+                           ('d9442410', '31c031d2c3'),
+                           ('d90485d8d16c00', '9031c0c3')):
+            body, address, size, contract, relocations = fixture(
+                compare=bytes.fromhex('d9ee83f801' + load),
+                default_code=bytes.fromhex(tail))
+            with self.subTest(load=load), self.assertRaises(ValueError):
+                payload.inspect(body, body, address, size, contract, relocations)
+
     def test_register_bound_must_be_constant_on_every_incoming_path(self):
         compare = b'\x90' * 8 + bytes.fromhex('bb01000000 90909090 3bc3')
         body, address, size, contract, relocs = fixture(compare=compare)

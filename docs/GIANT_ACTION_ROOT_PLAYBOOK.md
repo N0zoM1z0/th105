@@ -471,7 +471,7 @@ under `build/object-update-work/` alongside per-case `diff_*.py` tools, plus
 | Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | On `main`: MI rewrite at `27,868 B` (`-6 B`, 14/28 `+0 B`), blocked on `sub esp, 0x48` vs `0x40` (LTCG array/qword overlap) |
 | Yuyuko | `0x0056F700` | 34,278 | `0x238` | 46 | **Exact** (35,060 B payload; [note](YUYUKO_OBJECT_UPDATE_2026_10_25.md)) |
 | Yukari | `0x0058DB80` | 33,972 | `0x260` | 48 | On `main`: 6 bytes from exact (two retire-copy jump targets; [note](YUKARI_OBJECT_UPDATE_2026_10_25.md)) |
-| Iku | `0x00632C30` | 33,617 | `0x258` | 48 | On `main`: typed rewrite in progress (~305 hunks; [note](IKU_OBJECT_UPDATE_2026_10_25.md)) |
+| Iku | `0x00632C30` | 33,617 | `0x258` | 48 | **Exact** (34,524 B payload, 25 tables; [note](IKU_OBJECT_UPDATE_2026_10_25.md)) |
 | Patchouli | `0x00520890` | 50,649 | `0x3e0` | 80 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (80 slots) |
 | Reimu | `0x00496540` | 39,853 | `0x438` | 77 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (77 slots) |
 | Tenshi | `0x0064CD50` | 41,001 | `0x2a8` | 53 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (53 slots) |
@@ -499,6 +499,22 @@ Yukari added four more rules (see its [note](YUKARI_OBJECT_UPDATE_2026_10_25.md)
   case order.
 - VC8 assigns packet arrays to stack slots in first-use order, not
   declaration order.
+
+Iku (`0x00632C30`, 33,617 / 34,524 B exact; [note](IKU_OBJECT_UPDATE_2026_10_25.md))
+added three more rules:
+
+- Split combined `if (emit_repeated(...) || ...)` early-retire guards into two
+  separate `if` statements when the target hosts the shared `STEP()`/footer
+  block on a later sequence case (`813` `c5`, `815` `c4`).
+- In `c2.dll:0x10B581F0` (`HoistEnterLoads`), float-constant `ENTERLOAD`s
+  hoisted to a switch header are appended in the footer's predecessor-list
+  visit order. Writing `if (related_34c) { ... } else { ... } break;` (one
+  shared exit instead of an early `break;` inside `if`) placed `case 0` ahead
+  of `case 2` in `900`'s footer predecessor list, flipping `fld [6.0f]; cmp;
+  fldz` to `fldz; cmp; fld [6.0f]`.
+- Bind `double scale = scale_x_11c; SCALE(scale + field_370);` to preserve
+  `fld [esi+0x11c]; fadd [esi+0x370]` when VC8's global commutative order
+  prefers `[esi+0x370]` first.
 
 0. **Use the real multiple-inheritance `CObjectBase` (`+0x330`) + `AttackBase` (`+0x000`) hierarchy and `CObjectBase::retire()`.**
    In TH10.5 (`src/characters/CharacterObject.hpp`), every CharacterObject inherits

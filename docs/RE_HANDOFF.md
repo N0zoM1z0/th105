@@ -7,7 +7,33 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current ledger totals.
 
-## Latest milestone: `YuyukoObject` `+0x28` update root exact (`0x0056F700`)
+## Latest milestone: `IkuObject` `+0x28` update root exact (`0x00632C30`)
+
+`IkuObject_update_action_state` (`0x00632C30`, unit
+`exact-first-iku-object-update`) is now canonically exact under standalone VC8
+SP1 `/O2 /GS- /GR /EHsc /MT`:
+
+- **Callable code** `[0x00632C30, 0x0063AF81)`: **33,617** bytes (33,614
+  reachable + 3 internal alignment bytes), SHA-256
+  `138baaf0eb38d0e9c40e3dbace9bf7c89ca77bcd520f01a01d79d5ba29368ddf`.
+- **Complete 25-table switch payload** `[0x00632C30, 0x0063B30C)`: **34,524**
+  bytes (907 metadata bytes: 25 tables, 176 destination words, 199 remap bytes),
+  SHA-256 `7c578a068ac0dac2e594bcadcf05671ced799940e8c730f0998c9657bd04525a`.
+
+```bash
+WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-iku-object-update --compare --json
+```
+
+Key fixes closing the root: `FADEGT` (`>`) polarity, splitting combined
+`emit_repeated() || ...` early-retire guards in `813`/`815`, removing synthetic
+alias locals (snapping all 48 packet-array slots), reversing the five
+`switch (g_match_identifier)` blocks, `double scale = scale_x_11c;` at the four
+`scale_x_11c + field_370` sites, and writing `case 900` `case 0` as
+`if (related_34c) { ... } else { ... } break;` so `c2.dll:0x10B581F0`
+(`HoistEnterLoads`) hoists `0.0f` before `6.0f` at `0x00638FFD`. See the
+[Iku note](IKU_OBJECT_UPDATE_2026_10_25.md).
+
+## Previous milestone: `YuyukoObject` `+0x28` update root exact (`0x0056F700`)
 
 `exact-first-yuyuko-object-update` reproduces all 34,278 callable bytes and the
 complete 35,060-byte payload (16 tables). The old offset-macro source was
@@ -217,8 +243,7 @@ credit:
 
 - **Roster Object `+0x28` update roots.** Work them in this order:
   1. Close Yukari's last 6 bytes.
-  2. Finish Iku.
-  3. Convert the untouched offset-macro roots: `PatchouliObject`
+  2. Convert the untouched offset-macro roots: `PatchouliObject`
      (`0x00520890`), `ReimuObject` (`0x00496540`), `TenshiObject`
      (`0x0064CD50`), `UdongeObject` (`0x005D46C0`) and `SuikaObject`
      (`0x005B0460`).

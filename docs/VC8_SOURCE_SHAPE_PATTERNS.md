@@ -1193,3 +1193,21 @@ cases exact / 2 hunks) and `KomachiObject` (`0x005F9420`, 2026-11-28):**
   standalone `/O2` (`Remilia` `-32`, `Youmu` `-40`). See
   [Komachi update note](KOMACHI_OBJECT_UPDATE_2026_10_25.md) and
   [Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
+- **`c2.dll:0x10B581F0` (`HoistEnterLoads`) footer-predecessor order sets hoisted
+  float-constant load order (`IkuObject` `0x00632C30`, 33,617/34,524 canonical
+  exact):**
+  Before `Color`, `0x10B581F0` walks blocks backwards and iterates each merge
+  block's predecessor list `[block + 8]`, hoisting
+  `LiveIn(block) ∩ LiveOut(pred)` to the common dominator via `0x10B58500` +
+  `0x10C235C0`. For static float constants (`kind == 7`, not integer `0xd`),
+  `0x10B58538` skips the backward scan over existing `0x295` (`ENTERLOAD`)
+  tuples and appends each constant in predecessor-visit order. In `IkuObject`
+  `case 900`, writing `case 0` as `if (related_34c) { ... } else { ... } break;`
+  (a single post-`if`/`else` merge into the footer `0x639758` instead of an
+  early `break;` inside `if`) placed `case 0` ahead of `case 2` in
+  `[0x639758 + 8]`, hoisting `0.0f` before `6.0f` (`fldz; cmp eax, 7;
+  fld [6.0f]`) and matching all nine `fstp` sites in `case 900`. Splitting
+  combined `emit_repeated() || ...` guards in `813`/`815` and binding `double
+  scale = scale_x_11c; SCALE(scale + field_370);` in `817`/`818`/`850`/`910`
+  closed the full 34,524-byte payload. See
+  [Iku update note](IKU_OBJECT_UPDATE_2026_10_25.md).

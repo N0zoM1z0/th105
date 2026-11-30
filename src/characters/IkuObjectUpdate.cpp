@@ -1,5 +1,5 @@
-// Manual complete-body hypothesis from JP1.06a632C30; not canonical exact.
-// Evidence and remaining unknowns: docs/IKU_OBJECT_UPDATE_2026_10_25.md.
+// Canonical exact JP1.06a 0x00632C30 IkuObject slot +0x28 action-state update root.
+// Evidence: docs/IKU_OBJECT_UPDATE_2026_10_25.md.
 #include "characters/IkuObjectUpdate.hpp"
 #include <math.h>
 namespace th105 {
@@ -12,6 +12,7 @@ namespace th105 {
 #define SPAWN(a,l,p) spawn_unparented(a,x_ec,y_f0,static_cast<unsigned char>(facing_104),l,reinterpret_cast<const unsigned *>(p),3)
 #define PACKET(p,a,b,c) do {p[0]=a;p[1]=b;p[2]=c;} while(0)
 #define FADE(t,d) do {if(color_a_113>=t)color_a_113-=d;else{retire();return;}} while(0)
+#define FADEGT(t,d) do {if(color_a_113>t)color_a_113-=d;else{retire();return;}} while(0)
 #define COLORFADE(d) do {if(color_a_113>=d){color_r_112-=d;color_g_111-=d;color_a_113-=d;}else{retire();return;}} while(0)
 #define WARMCOLOR(d) do {if(color_g_111>=d){color_g_111-=d;color_r_112-=d;}else{color_g_111=0;color_r_112=0;FADE(d,d);}} while(0)
 #define OUTSIDE(xh,xl,yh,yl) (x_ec>xh || x_ec<xl || y_f0>yh || y_f0<yl)
@@ -145,7 +146,10 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 4:
-            if (related_34c == 0) {
+            if (related_34c != 0) {
+                x_ec = RND(40)+related_34c->x_ec-20.0;
+                y_f0 = RND(40)+related_34c->y_f0-20.0;
+            } else {
                 color_a_113 = 0;
                 word_364 -= 5;
                 if (word_364 <= 0) {
@@ -157,9 +161,6 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 set_secondary_flags(0, 1);
                 set_secondary_alpha(static_cast<unsigned char>(word_364));
-            } else {
-                x_ec = RND(40)+related_34c->x_ec-20.0;
-                y_f0 = RND(40)+related_34c->y_f0-20.0;
             }
             break;
         case 5:
@@ -187,8 +188,7 @@ void IkuObjectUpdateView::update_action_state()
                     PACKET(p192, -atan2_degrees(velocity_y_f8, velocity_x_f4), 0, 6);
                     SPAWN(801, 1, p192);
                 }
-                double next_y = D(velocity_y_f8)+y_f0;
-                if (next_y <= stage_surface_height() && velocity_y_f8 < 0.0) velocity_y_f8 *= -1.0;
+                if (D(velocity_y_f8)+y_f0 <= stage_surface_height() && velocity_y_f8 < 0.0) velocity_y_f8 *= -1.0;
                 if (x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1280.0f) {
                     retire();
                     return;
@@ -218,8 +218,7 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                double y = y_f0;
-                if (y < stage_surface_height()) {
+                if (y_f0 < stage_surface_height()) {
                     next_sequence_block();
                     return;
                 }
@@ -241,14 +240,16 @@ void IkuObjectUpdateView::update_action_state()
                     }
                 }
                 if (time_counter_144%20 == 0) {
-                    double y_now = y_f0;
-                    if (y_now-stage_surface_height() <= 200.0) {
+                    if (y_f0-stage_surface_height() <= 200.0) {
                         for (int angle = 0; angle < 360; angle += 60) {
                             p468[0] = angle+30.0+RND(30);
                             p468[1] = 20;
                             p468[2] = 2;
-                            int layer = (p468[0] < 0.0 || p468[0] > 180.0f) ? -1 : 1;
-                            spawn_unparented(802, x_ec, stage_surface_height(), static_cast<unsigned char>(facing_104), layer, reinterpret_cast<const unsigned*>(p468), 3);
+                            if (p468[0] >= 0.0 && p468[0] <= 180.0f) {
+                                spawn_unparented(802, x_ec, stage_surface_height(), static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p468), 3);
+                            } else {
+                                spawn_unparented(802, x_ec, stage_surface_height(), static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p468), 3);
+                            }
                         }
                     }
                 }
@@ -270,7 +271,7 @@ void IkuObjectUpdateView::update_action_state()
             if (params_340[1] < 0.5f) params_340[1] = 0.5f;
             rotation_12c += field_374;
             SCALE(scale_x_11c+D(0.02f));
-            if (time_counter_144 >= 0) FADE(6, 5);
+            if (time_counter_144 >= 0) FADEGT(5, 5);
             x_ec += facing_104*velocity_x_f4;
             y_f0 += velocity_y_f8*0.25;
             break;
@@ -279,22 +280,22 @@ void IkuObjectUpdateView::update_action_state()
             if (related_34c) {
                 x_ec = related_34c->x_ec;
                 y_f0 = related_34c->y_f0;
-                if (related_34c->sequence_index_13e == 0) {
-                    if (time_counter_144%10 == 0) {
-                        PACKET(p360, field_124, 0, 4);
-                        SPAWN(802, 1, p360);
-                    }
-                    break;
+                if (related_34c->sequence_index_13e != 0) {
+                    SCALE(scale_x_11c-D(0.02f));
+                    FADEGT(10, 10);
+                } else if (time_counter_144%10 == 0) {
+                    PACKET(p360, field_124, 0, 4);
+                    SPAWN(802, 1, p360);
                 }
-                SCALE(scale_x_11c-D(0.02f));
+            } else {
+                FADEGT(10, 10);
             }
-            FADE(11, 10);
             break;
         case 4:
             rotation_12c -= 25.0;
             SCALE(scale_x_11c+D(0.05f));
             velocity_x_f4 *= D(0.95f);
-            FADE(11, 10);
+            FADEGT(10, 10);
             STEP();
             break;
         case 5:
@@ -303,7 +304,7 @@ void IkuObjectUpdateView::update_action_state()
             if (params_340[1] < 0.5f) params_340[1] = 0.5f;
             rotation_12c += field_374;
             SCALE(scale_x_11c+D(0.02f));
-            if (time_counter_144 >= 0) FADE(6, 5);
+            if (time_counter_144 >= 0) FADEGT(5, 5);
             x_ec += facing_104*velocity_x_f4*0.25;
             y_f0 += velocity_y_f8;
             break;
@@ -320,7 +321,7 @@ void IkuObjectUpdateView::update_action_state()
             select_sequence(2);
             return;
         }
-        if (owner_348->word_186 > 0 && sequence_index_13e < 2) return;
+        if (owner_348->word_186 > 0 && sequence_index_13e <= 1) return;
         if (advance_frame()) retire();
         return;
     case 811:
@@ -335,7 +336,7 @@ void IkuObjectUpdateView::update_action_state()
                 if (field_370 >= 90.0f) field_370 = 90;
                 double wave = lookup_orientation_sine_quantized_abs(field_370);
                 SCALE(wave+wave);
-                if (time_counter_144 > 4) FADE(15, 15);
+                if (time_counter_144 >= 5) FADE(15, 15);
             }
             break;
         case 1:
@@ -369,8 +370,7 @@ void IkuObjectUpdateView::update_action_state()
                     }
                 }
                 y_f0 -= 160.0;
-                double y = y_f0;
-                if (stage_surface_height() > y) y_f0 = stage_surface_height();
+                if (y_f0 < stage_surface_height()) y_f0 = stage_surface_height();
                 advance_six(0);
                 if (field_180 != 0 && byte_184 > 0 && ++word_364 >= 10) {
                     word_364 = 0;
@@ -428,7 +428,7 @@ void IkuObjectUpdateView::update_action_state()
             x_ec += facing_104*velocity_x_f4;
             y_f0 += velocity_y_f8*D(0.2f);
             SCALE(scale_x_11c*D(0.99f));
-            if (time_counter_144 >= 12) FADE(6, 5);
+            if (time_counter_144 >= 12) FADEGT(5, 5);
             break;
         }
         if (advance_frame()) retire();
@@ -445,8 +445,7 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                short a = owner_348->action_id_13c;
-                if (a != 560 && a != 561 && a != 562 && a != 563) word_364 = 1;
+                if (owner_348->action_id_13c != 560 && owner_348->action_id_13c != 561 && owner_348->action_id_13c != 562 && owner_348->action_id_13c != 563) word_364 = 1;
                 advance_six(0);
                 advance_phase(3);
                 if (time_counter_144%5 == 0) {
@@ -531,7 +530,11 @@ void IkuObjectUpdateView::update_action_state()
             STEP();
             break;
         case 5:
-            if (emit_repeated(0, 1, 2) || time_counter_144 >= 180) {
+            if (emit_repeated(0, 1, 2)) {
+                retire();
+                return;
+            }
+            if (time_counter_144 >= 180) {
                 retire();
                 return;
             }
@@ -557,78 +560,27 @@ void IkuObjectUpdateView::update_action_state()
         if (ENTRY(3)) retire();
         return;
     case 815:
-        {
-            int y_offset;
-            switch (sequence_index_13e) {
-            case 0:
-                if (emit_repeated(0, 3, 5) || owner_348->action_id_13c != 505) {
-                    retire();
-                    return;
-                }
-                if ((owner_348->sequence_index_13e == 0 && owner_348->frame_index_140 >= 13) || (owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 >= 7)) {
-                    word_366 = 1;
-                    byte_184 = 0;
-                    goto iku815_fade;
-                }
-                y_offset = 120;
-                goto iku815_follow;
-            case 1:
-                if (emit_repeated(0, 3, 5) || owner_348->action_id_13c != 505) {
-                    retire();
-                    return;
-                }
-                if (owner_348->sequence_index_13e == 1 && (owner_348->frame_index_140 >= 13 || owner_348->frame_index_140 >= 7)) {
-                    word_366 = 1;
-                    byte_184 = 0;
-                    goto iku815_fade;
-                }
-                y_offset = 120;
-                goto iku815_follow;
-            case 2:
-                MOVE();
-                params_340[1] -= 0.5;
-                if (params_340[1] < 0.5f) params_340[1] = 0.5f;
-                rotation_12c += field_374;
-                SCALE(scale_x_11c+D(0.02f));
-                if (time_counter_144 >= 0) FADE(6, 5);
-                x_ec += facing_104*velocity_x_f4;
-                y_f0 += velocity_y_f8*0.25;
-                goto iku815_finish;
-            case 3:
-                if (emit_repeated(0, 3, 5) || owner_348->action_id_13c != 506) {
-                    retire();
-                    return;
-                }
-                if ((owner_348->sequence_index_13e == 0 && owner_348->frame_index_140 >= 13) || (owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 >= 7)) {
-                    word_366 = 1;
-                    byte_184 = 0;
-                    goto iku815_fade;
-                }
-                y_offset = 195;
-                goto iku815_follow;
-            case 4:
-                if (emit_repeated(0, 3, 5) || owner_348->action_id_13c != 506) {
-                    retire();
-                    return;
-                }
-                if (owner_348->sequence_index_13e == 1 && (owner_348->frame_index_140 >= 13 || owner_348->frame_index_140 >= 7)) {
-                    word_366 = 1;
-                    byte_184 = 0;
-                    goto iku815_fade;
-                }
-                y_offset = 195;
-                goto iku815_follow;
-            default:
-                goto iku815_finish;
+        switch (sequence_index_13e) {
+        case 0:
+            if (emit_repeated(0, 3, 5)) {
+                retire();
+                return;
             }
-        iku815_follow :
-            position_relative(150, y_offset);
-            advance_six(0);
-            if (field_180 != 0 && ++word_364 > 5) {
-                field_180 = 0;
-                word_364 = 0;
+            if (owner_348->action_id_13c != 505) {
+                retire();
+                return;
             }
-        iku815_fade :
+            if ((owner_348->sequence_index_13e == 0 && owner_348->frame_index_140 >= 13) || (owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 >= 7)) {
+                word_366 = 1;
+                byte_184 = 0;
+            } else {
+                position_relative(150, 120);
+                advance_six(0);
+                if (field_180 != 0 && ++word_364 >= 6) {
+                    field_180 = 0;
+                    word_364 = 0;
+                }
+            }
             if (word_366 == 1) {
                 SCALE(scale_x_11c*D(0.85f));
                 if (color_a_113 >= 20) {
@@ -640,15 +592,121 @@ void IkuObjectUpdateView::update_action_state()
                     return;
                 }
             }
-        iku815_finish :
-            if (advance_frame()) retire();
-            if (ENTRY(2)) {
+            break;
+        case 1:
+            if (emit_repeated(0, 3, 5)) {
                 retire();
                 return;
             }
-            if (ENTRY(3)) retire();
+            if (owner_348->action_id_13c != 505) {
+                retire();
+                return;
+            }
+            if ((owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 >= 13) || (owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 >= 7)) {
+                word_366 = 1;
+                byte_184 = 0;
+            } else {
+                position_relative(150, 120);
+                advance_six(0);
+                if (field_180 != 0 && ++word_364 >= 6) {
+                    field_180 = 0;
+                    word_364 = 0;
+                }
+            }
+            if (word_366 == 1) {
+                SCALE(scale_x_11c*D(0.85f));
+                if (color_a_113 >= 20) {
+                    color_a_113 -= 20;
+                    color_g_111 -= 20;
+                    color_r_112 -= 20;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            break;
+        case 2:
+            MOVE();
+            params_340[1] -= 0.5;
+            if (params_340[1] < 0.5f) params_340[1] = 0.5f;
+            rotation_12c += field_374;
+            SCALE(scale_x_11c+D(0.02f));
+            if (time_counter_144 >= 0) FADEGT(5, 5);
+            x_ec += facing_104*velocity_x_f4;
+            y_f0 += velocity_y_f8*0.25;
+            break;
+        case 3:
+            if (emit_repeated(0, 3, 5)) {
+                retire();
+                return;
+            }
+            if (owner_348->action_id_13c != 506) {
+                retire();
+                return;
+            }
+            if ((owner_348->sequence_index_13e == 0 && owner_348->frame_index_140 >= 13) || (owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 >= 7)) {
+                word_366 = 1;
+                byte_184 = 0;
+            } else {
+                position_relative(150, 195);
+                advance_six(0);
+                if (field_180 != 0 && ++word_364 >= 6) {
+                    field_180 = 0;
+                    word_364 = 0;
+                }
+            }
+            if (word_366 == 1) {
+                SCALE(scale_x_11c*D(0.85f));
+                if (color_a_113 >= 20) {
+                    color_a_113 -= 20;
+                    color_g_111 -= 20;
+                    color_r_112 -= 20;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            break;
+        case 4:
+            if (emit_repeated(0, 3, 5)) {
+                retire();
+                return;
+            }
+            if (owner_348->action_id_13c != 506) {
+                retire();
+                return;
+            }
+            if ((owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 >= 13) || (owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 >= 7)) {
+                word_366 = 1;
+                byte_184 = 0;
+            } else {
+                position_relative(150, 195);
+                advance_six(0);
+                if (field_180 != 0 && ++word_364 >= 6) {
+                    field_180 = 0;
+                    word_364 = 0;
+                }
+            }
+            if (word_366 == 1) {
+                SCALE(scale_x_11c*D(0.85f));
+                if (color_a_113 >= 20) {
+                    color_a_113 -= 20;
+                    color_g_111 -= 20;
+                    color_r_112 -= 20;
+                } else {
+                    retire();
+                    return;
+                }
+            }
+            break;
+        }
+        if (advance_frame()) retire();
+        if (ENTRY(2)) {
+            retire();
             return;
         }
+        if (ENTRY(3)) retire();
+        return;
     case 816:
         if (field_180 == 5) {
             retire();
@@ -662,29 +720,33 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                double y = y_f0;
-                if (y < stage_surface_height()) {
+                if (y_f0 < stage_surface_height()) {
                     select_sequence(1);
                     return;
                 }
                 rotation_12c += 38.0;
                 advance_six(0);
-                if (field_180 != 0 || (owner_348->byte_609+6)*10 <= time_counter_144) {
+                if (field_180 != 0 || time_counter_144 >= (owner_348->byte_609+6)*10) {
                     for (int angle = 0; angle < 360; angle += 60) {
                         PACKET(p456, angle+30.0+RND(30), 20, 2);
-                        int layer = (!(p456[0] >= 0.0 && p456[0] <= 180.0f)) ? -1 : 1;
-                        SPAWN(816, layer, p456);
+                        if (p456[0] >= 0.0 && p456[0] <= 180.0f) {
+                            SPAWN(816, 1, p456);
+                        } else {
+                            SPAWN(816, -1, p456);
+                        }
                     }
                     select_sequence(1);
                     return;
                 }
                 if (time_counter_144%20 == 0) {
-                    double y_now = y_f0;
-                    if (y_now-stage_surface_height() <= 200.0) {
+                    if (y_f0-stage_surface_height() <= 200.0) {
                         for (int angle = 0; angle < 360; angle += 60) {
                             PACKET(p504, angle+30.0+RND(30), 20, 2);
-                            int layer = (!(p504[0] >= 0.0 && p504[0] <= 180.0f)) ? -1 : 1;
-                            spawn_unparented(816, x_ec, stage_surface_height(), static_cast<unsigned char>(facing_104), layer, reinterpret_cast<const unsigned*>(p504), 3);
+                            if (p504[0] >= 0.0 && p504[0] <= 180.0f) {
+                                spawn_unparented(816, x_ec, stage_surface_height(), static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p504), 3);
+                            } else {
+                                spawn_unparented(816, x_ec, stage_surface_height(), static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p504), 3);
+                            }
                         }
                     }
                 }
@@ -706,7 +768,7 @@ void IkuObjectUpdateView::update_action_state()
             if (params_340[1] < 0.5f) params_340[1] = 0.5f;
             rotation_12c += field_374;
             SCALE(scale_x_11c+D(0.02f));
-            if (time_counter_144 >= 0) FADE(6, 5);
+            if (time_counter_144 >= 0) FADEGT(5, 5);
             x_ec += facing_104*velocity_x_f4;
             y_f0 += velocity_y_f8*0.25;
             break;
@@ -724,13 +786,13 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 SCALE(scale_x_11c-D(0.02f));
             }
-            FADE(11, 10);
+            FADEGT(10, 10);
             break;
         case 4:
             rotation_12c -= 25.0;
             SCALE(scale_x_11c+D(0.05f));
             velocity_x_f4 *= D(0.95f);
-            FADE(11, 10);
+            FADEGT(10, 10);
             STEP();
             break;
         case 5:
@@ -739,7 +801,7 @@ void IkuObjectUpdateView::update_action_state()
             if (params_340[1] < 0.5f) params_340[1] = 0.5f;
             rotation_12c += field_374;
             SCALE(scale_x_11c+D(0.02f));
-            if (time_counter_144 >= 0) FADE(6, 5);
+            if (time_counter_144 >= 0) FADEGT(5, 5);
             x_ec += facing_104*velocity_x_f4*0.25;
             y_f0 += velocity_y_f8;
             break;
@@ -784,7 +846,10 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 3:
-            SCALE(scale_x_11c+field_370);
+            {
+                double scale = scale_x_11c;
+                SCALE(scale+field_370);
+            }
             field_370 *= D(0.85f);
             if (field_370 <= D(0.05f)) field_370 = 0.05f;
             if (time_counter_144 >= 3) {
@@ -805,7 +870,7 @@ void IkuObjectUpdateView::update_action_state()
             x_ec += facing_104*velocity_x_f4;
             y_f0 += velocity_y_f8*D(0.2f);
             SCALE(scale_x_11c*D(0.99f));
-            if (time_counter_144 >= 12) FADE(6, 5);
+            if (time_counter_144 >= 12) FADEGT(5, 5);
             break;
         case 5:
             velocity_y_f8 = 6;
@@ -836,8 +901,11 @@ void IkuObjectUpdateView::update_action_state()
                 spawn_unparented(817, x_ec, 0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p568), 3);
                 for (int angle = 0; angle < 360; angle += 45) {
                     PACKET(p568, angle+22.5+field_370, 30, 4);
-                    int layer = (!(p568[0] >= 0.0 && p568[0] <= 180.0f)) ? -1 : 1;
-                    SPAWN(817, layer, p568);
+                    if (p568[0] >= 0.0 && p568[0] <= 180.0f) {
+                        SPAWN(817, 1, p568);
+                    } else {
+                        SPAWN(817, -1, p568);
+                    }
                 }
                 owner_348->dispatch_character_wave_handle(13);
                 return;
@@ -864,10 +932,13 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (owner_348->byte_60a*40+180 <= time_counter_144 || (owner_348->field_6c0 == 0 && params_340[1] == 0.0) || (owner_348->field_6c4 == 0 && params_340[1] == 1.0)) {
+            if (time_counter_144 >= owner_348->byte_60a*40+180 || (owner_348->field_6c0 == 0 && params_340[1] == 0.0) || (owner_348->field_6c4 == 0 && params_340[1] == 1.0)) {
                 PACKET(p444, 0, 0, 6);
-                IkuUpdateFighterView*owner = params_340[1] == 0.0 ? target_170 : owner_348;
-                spawn_unparented(817, owner->x_ec, 640, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p444), 3);
+                if (params_340[1] == 0.0) {
+                    spawn_unparented(817, target_170->x_ec, 640, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p444), 3);
+                } else {
+                    spawn_unparented(817, owner_348->x_ec, 640, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p444), 3);
+                }
                 {
                     retire();
                     return;
@@ -895,11 +966,10 @@ void IkuObjectUpdateView::update_action_state()
         case 0:
             if (time_counter_144 == 12) {
                 turn_heading(0, 360, 100);
-                signed char skill = owner_348->byte_60b;
-                if (skill < 2) {
+                if (owner_348->byte_60b <= 1) {
                     if (params_340[0] > 30.0) params_340[0] = 30;
                     if (params_340[0] < -30.0) params_340[0] = -30;
-                } else if (skill < 4) {
+                } else if (owner_348->byte_60b <= 3) {
                     if (params_340[0] > 45.0f) params_340[0] = 45;
                     if (params_340[0] < -45.0f) params_340[0] = -45;
                 } else {
@@ -941,7 +1011,14 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 1:
-            if (related_34c == 0) {
+            if (related_34c != 0) {
+                x_ec = RND(60)+related_34c->x_ec-30.0;
+                y_f0 = RND(60)+related_34c->y_f0-30.0;
+                if (time_counter_144%3 == 0 && related_34c->time_counter_144 >= 12) {
+                    PACKET(p120, RND(360), RND(7)+4.0, 2);
+                    SPAWN(818, 1, p120);
+                }
+            } else {
                 color_a_113 = 0;
                 word_364 -= 5;
                 if (word_364 <= 0) {
@@ -953,14 +1030,6 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 set_secondary_flags(0, 1);
                 set_secondary_alpha(static_cast<unsigned char>(word_364));
-            } else {
-                double x_random = RND(60);
-                x_ec = x_random+related_34c->x_ec-30.0;
-                y_f0 = RND(60)+related_34c->y_f0-30.0;
-                if (time_counter_144%3 == 0 && related_34c->time_counter_144 >= 12) {
-                    PACKET(p120, RND(360), RND(7)+4.0, 2);
-                    SPAWN(818, 1, p120);
-                }
             }
             break;
         case 2:
@@ -991,7 +1060,10 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 4:
-            SCALE(scale_x_11c+field_370);
+            {
+                double scale = scale_x_11c;
+                SCALE(scale+field_370);
+            }
             field_370 *= D(0.95f);
             if (time_counter_144 >= 12) {
                 if (color_a_113 >= 10) {
@@ -1007,6 +1079,7 @@ void IkuObjectUpdateView::update_action_state()
         }
         STEP();
         if (advance_frame()) retire();
+        if (ENTRY(3)) retire();
         return;
     case 823:
         if (field_180 == 5) {
@@ -1026,9 +1099,8 @@ void IkuObjectUpdateView::update_action_state()
                         PACKET(p216, 0, 0, 1);
                         spawn_parented(823, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p216), 3);
                     }
-                    x_ec = facing_104*lookup_orientation_cosine_quantized_abs(-related_34c->rotation_12c)*50.0*related_34c->scale_x_11c*params_340[1]+related_34c->x_ec;
-                    double sine = lookup_orientation_sine_quantized_abs(-related_34c->rotation_12c);
-                    y_f0 = sine*50.0*related_34c->scale_x_11c*params_340[1]+related_34c->y_f0;
+                    x_ec = lookup_orientation_cosine_quantized_abs(-related_34c->rotation_12c)*50.0*related_34c->scale_x_11c*facing_104*params_340[1]+related_34c->x_ec;
+                    y_f0 = lookup_orientation_sine_quantized_abs(-related_34c->rotation_12c)*50.0*related_34c->scale_x_11c*params_340[1]+related_34c->y_f0;
                     if (related_34c->byte_184 > 0) {
                         if (time_counter_144%5 == 0) {
                             PACKET(p408, RND(360), RND(7)+4.0, 3);
@@ -1072,15 +1144,7 @@ void IkuObjectUpdateView::update_action_state()
         case 2:
             {
                 if (emit_repeated(0, 0, 0)) byte_184 = 0;
-                bool end = advance_six(10) != 0;
-                if (!end) {
-                    if (time_counter_144 >= 360) end = true;
-                    else {
-                        short action = owner_348->action_id_13c;
-                        if ((action == 570 || action == 571 || action == 572 || action == 573) && owner_348->frame_index_140 == 0 && owner_348->sequence_index_13e == 0) end = true;
-                    }
-                }
-                if (end) byte_184 = 0;
+                if (advance_six(10) || time_counter_144 >= 360 || ((owner_348->action_id_13c == 570 || owner_348->action_id_13c == 571 || owner_348->action_id_13c == 572 || owner_348->action_id_13c == 573) && owner_348->frame_index_140 == 0 && owner_348->sequence_index_13e == 0)) byte_184 = 0;
                 if (field_180 != 0) {
                     if (word_364 <= 10) {
                         ++word_364;
@@ -1186,16 +1250,14 @@ void IkuObjectUpdateView::update_action_state()
                 params_340[0] += 4.0;
                 advance_six(0);
                 advance_phase(2);
-                x_ec = facing_104*lookup_orientation_cosine_quantized_abs(-params_340[0])*params_340[1]+field_370;
+                x_ec = lookup_orientation_cosine_quantized_abs(-params_340[0])*params_340[1]*facing_104+field_370;
                 y_f0 = lookup_orientation_sine_quantized_abs(-params_340[0])*params_340[1]+field_374;
                 if (time_counter_144 < 60 && byte_184 > 0) break;
                 select_sequence(2);
-                int n = 6;
-                do {
+                for (int n = 0; n < 6; ++n) {
                     PACKET(p372, RND(360), RND(6)+6.0, 3);
                     SPAWN(850, 1, p372);
-                    --n;
-                } while (n != 0);
+                }
                 rotation_12c = RND(360);
                 break;
             }
@@ -1218,7 +1280,10 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 4:
-            SCALE(scale_x_11c+field_370);
+            {
+                double scale = scale_x_11c;
+                SCALE(scale+field_370);
+            }
             field_370 *= D(0.9f);
             if (time_counter_144 >= 15) {
                 if (color_a_113 >= 10) {
@@ -1258,7 +1323,7 @@ void IkuObjectUpdateView::update_action_state()
             select_sequence(2);
             return;
         }
-        if (owner_348->word_186 > 0 && sequence_index_13e < 2) return;
+        if (owner_348->word_186 > 0 && sequence_index_13e <= 1) return;
         if (advance_frame()) retire();
         return;
     case 852:
@@ -1266,8 +1331,7 @@ void IkuObjectUpdateView::update_action_state()
         case 0:
             {
                 y_f0 -= 160.0;
-                double y = y_f0;
-                if (stage_surface_height() > y) y_f0 = stage_surface_height();
+                if (y_f0 < stage_surface_height()) y_f0 = stage_surface_height();
                 advance_six(0);
                 if (field_180 != 0 && byte_184 > 0 && ++word_364 >= 10) {
                     word_364 = 0;
@@ -1299,12 +1363,12 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (owner_348->sequence_index_13e < 2) {
+            if (owner_348->sequence_index_13e <= 1) {
                 advance_six(0);
                 advance_phase(0);
                 y_f0 = owner_348->y_f0;
                 x_ec = owner_348->x_ec;
-                if (field_180 != 0 && ++word_364 > 4) {
+                if (field_180 != 0 && ++word_364 >= 5) {
                     word_364 = 0;
                     byte_184 = 1;
                     field_180 = 0;
@@ -1316,11 +1380,10 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (owner_348->sequence_index_13e >= 2) COLORFADE(15);
-            else {
+            if (owner_348->sequence_index_13e <= 1) {
                 y_f0 = owner_348->y_f0;
                 x_ec = owner_348->x_ec;
-            }
+            } else COLORFADE(15);
             break;
         case 4:
             MOVE();
@@ -1329,7 +1392,7 @@ void IkuObjectUpdateView::update_action_state()
             x_ec += facing_104*velocity_x_f4;
             y_f0 += velocity_y_f8*D(0.2f);
             SCALE(scale_x_11c*D(0.99f));
-            if (time_counter_144 >= 12) FADE(6, 5);
+            if (time_counter_144 >= 12) FADEGT(5, 5);
             break;
         case 5:
             SCALE(scale_x_11c*D(0.9f));
@@ -1365,15 +1428,18 @@ void IkuObjectUpdateView::update_action_state()
         }
         switch (sequence_index_13e) {
         case 0:
-            if (word_364 < 2 && owner_348->word_174 <= 0) word_364 = 2;
+            if (word_364 <= 1 && owner_348->word_174 <= 0) word_364 = 2;
             if (word_364 == 0) {
                 SCALE(scale_x_11c+D(0.1f));
                 if (scale_x_11c >= 1.0) {
                     word_364 = 1;
                     for (int angle = 0; angle < 360; angle += 45) {
                         PACKET(p540, angle+22.5+field_370, 40, 4);
-                        int layer = (!(p540[0] >= 0.0 && p540[0] <= 180.0f)) ? -1 : 1;
-                        SPAWN(853, layer, p540);
+                        if (p540[0] >= 0.0 && p540[0] <= 180.0f) {
+                            SPAWN(853, 1, p540);
+                        } else {
+                            SPAWN(853, -1, p540);
+                        }
                     }
                     PACKET(p540, 0, 0, 2);
                     spawn_parented(853, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p540), 3);
@@ -1386,8 +1452,7 @@ void IkuObjectUpdateView::update_action_state()
                 if (velocity_y_f8 > 2.0f) velocity_y_f8 = 2;
                 if (time_counter_144%2 == 0) {
                     rotation_12c = RND(360);
-                    float variation = RND(10)*D(0.1f);
-                    SCALE(variation+2.0);
+                    SCALE(static_cast<float>(RND(10)*D(0.1f))+2.0);
                 }
                 if (time_counter_144 >= 160) word_364 = 2;
             }
@@ -1403,7 +1468,7 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (owner_348->sequence_index_13e < 2) {
+            if (owner_348->sequence_index_13e <= 1) {
                 x_ec = owner_348->x_ec;
                 y_f0 = owner_348->y_f0+360.0;
             }
@@ -1432,13 +1497,11 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 SCALE((1.0-field_370)+1.0);
                 field_370 *= D(0.9f);
-                int lo = static_cast<int>(scale_x_11c*-80.0);
-                int hi = static_cast<int>(scale_x_11c*80.0);
-                publish_bounds(lo, hi, hi, lo, 0, 0, 0);
+                publish_bounds(static_cast<int>(scale_x_11c*-80.0), static_cast<int>(scale_x_11c*80.0), static_cast<int>(scale_x_11c*80.0), static_cast<int>(scale_x_11c*-80.0), 0, 0, 0);
                 if (related_34c) {
                     if (related_34c->word_364 == 1) {
                         advance_six(0);
-                        if (field_180 != 0 && ++word_366 > 4) {
+                        if (field_180 != 0 && ++word_366 >= 5) {
                             word_366 = 0;
                             byte_184 = 1;
                             field_180 = 0;
@@ -1463,7 +1526,7 @@ void IkuObjectUpdateView::update_action_state()
             x_ec += facing_104*velocity_x_f4;
             y_f0 += velocity_y_f8*D(0.2f);
             SCALE(scale_x_11c*D(0.99f));
-            if (time_counter_144 >= 12) FADE(6, 5);
+            if (time_counter_144 >= 12) FADEGT(5, 5);
             break;
         }
         if (advance_frame()) retire();
@@ -1509,7 +1572,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             advance_six(0);
             advance_phase(3);
-            if (time_counter_144 < 6) {
+            if (time_counter_144 <= 5) {
                 byte_184 = 0;
                 if (time_counter_144 == 5) {
                     params_340[0] = -atan2_degrees(target_170->y_f0+100.0-y_f0, facing_104*(target_170->x_ec-x_ec));
@@ -1587,28 +1650,31 @@ void IkuObjectUpdateView::update_action_state()
                 y_f0 = owner_348->y_f0;
                 x_ec = owner_348->x_ec;
                 if (owner_348->word_7b0 <= 0) word_364 = 1;
-                if (word_364 == 1) FADE(11, 10);
+                if (word_364 == 1) FADEGT(10, 10);
                 else {
                     if (time_counter_144%10 == 0) {
                         PACKET(p432, RND(360), 0, 1);
-                        unsigned char facing;
-                        if (static_cast<unsigned>(selector_random_roll(100)) < 51) facing = static_cast<unsigned char>(-facing_104);
-                        else facing = static_cast<unsigned char>(facing_104);
-                        spawn_unparented(857, x_ec, y_f0+100.0, facing, 1, reinterpret_cast<const unsigned*>(p432), 3);
+                        if (static_cast<unsigned>(selector_random_roll(100)) > 50) {
+                            spawn_unparented(857, x_ec, y_f0+100.0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p432), 3);
+                        } else {
+                            spawn_unparented(857, x_ec, y_f0+100.0, static_cast<unsigned char>(-facing_104), 1, reinterpret_cast<const unsigned*>(p432), 3);
+                        }
                     }
-                    double owner_y = owner_348->y_f0;
-                    if (owner_348->stage_surface_height() == owner_y) {
+                    if (owner_348->y_f0 == owner_348->stage_surface_height()) {
                         if (color_a_113 <= 245) color_a_113 += 10;
                         else color_a_113 = 255;
                         if (time_counter_144%60 == 0) {
                             for (int angle = 0; angle < 360; angle += 60) {
                                 PACKET(p480, angle+30.0+RND(30), 12, 2);
-                                int layer = (!(p480[0] >= 0.0 && p480[0] <= 180.0f)) ? -1 : 1;
-                                SPAWN(815, layer, p480);
+                                if (p480[0] >= 0.0 && p480[0] <= 180.0f) {
+                                    SPAWN(815, 1, p480);
+                                } else {
+                                    SPAWN(815, -1, p480);
+                                }
                             }
                         }
-                    } else if (color_a_113 <= 10)color_a_113 = 0;
-                    else color_a_113 -= 10;
+                    } else if (color_a_113 > 10) color_a_113 -= 10;
+                    else color_a_113 = 0;
                 }
             }
             break;
@@ -1618,7 +1684,7 @@ void IkuObjectUpdateView::update_action_state()
                 y_f0 = owner_348->y_f0+100.0;
                 rotation_12c += 15.0;
                 SCALE(scale_x_11c+D(0.05f));
-                FADE(16, 15);
+                FADEGT(15, 15);
             }
             break;
         }
@@ -1629,10 +1695,7 @@ void IkuObjectUpdateView::update_action_state()
         switch (sequence_index_13e) {
         case 1:
             if (owner_348->action_id_13c != 609 && word_364 == 0) word_364 = 1;
-            if (word_364 != 1) {
-                position_relative(0, 275);
-                SCALE(scale_x_11c*D(0.9f));
-            } else {
+            if (word_364 == 1) {
                 SCALE(scale_x_11c*D(0.9f));
                 if (color_a_113 >= 10) {
                     color_a_113 -= 10;
@@ -1642,20 +1705,22 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
+            } else {
+                position_relative(0, 275);
+                SCALE(scale_x_11c*D(0.9f));
             }
             break;
         case 2:
             position_relative(0, 100);
             ++word_368;
-            if (word_364 < 2 && (word_368 >= 300 || owner_348->word_174 <= 0 || target_170->word_174 <= 0 || (owner_348->action_id_13c > 599 && owner_348->action_id_13c < 690 && (owner_348->action_id_13c != 609 || owner_348->sequence_index_13e <= 0)))) {
+            if (word_364 < 2 && (word_368 >= 300 || owner_348->word_174 <= 0 || target_170->word_174 <= 0 || (owner_348->action_id_13c >= 600 && owner_348->action_id_13c <= 689 && (owner_348->action_id_13c != 609 || owner_348->sequence_index_13e < 1)))) {
                 word_364 = 2;
                 byte_184 = 0;
             }
             if (word_364 == 0) {
                 if (time_counter_144%4 == 0) {
                     rotation_12c = RND(360);
-                    float variation = RND(75)*D(0.01f);
-                    SCALE(variation+0.75);
+                    SCALE(static_cast<float>(RND(75)*D(0.01f))+0.75);
                     PACKET(p204, RND(360), RND(15)+10.0, 4);
                     SPAWN(859, 1, p204);
                 }
@@ -1708,20 +1773,20 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 3:
-            if (word_364 < 2 && related_34c) {
+            if (word_364 <= 1 && related_34c) {
                 if (related_34c->word_364 == 2) {
                     word_364 = 2;
                     return;
                 }
                 x_ec = related_34c->x_ec;
                 y_f0 = stage_surface_height();
-                if (!(related_34c->y_f0 >= 150.0f)) {
+                if (related_34c->y_f0 >= 150.0f) {
+                    SCALE(1.0);
+                    if (related_34c->y_f0 <= 405.0) color_a_113 = static_cast<unsigned char>(405.0-related_34c->y_f0);
+                    else color_a_113 = 0;
+                } else {
                     SCALE((150.0-related_34c->y_f0)/150.0+1.0);
                     color_a_113 = 255;
-                } else {
-                    SCALE(1.0);
-                    if (!(related_34c->y_f0 <= 405.0)) color_a_113 = 0;
-                    else color_a_113 = static_cast<unsigned char>(405.0-related_34c->y_f0);
                 }
             }
             if (word_364 == 2) {
@@ -1794,13 +1859,16 @@ void IkuObjectUpdateView::update_action_state()
             SCALE(scale_x_11c+D(0.05f));
             break;
         case 9:
-            if (related_34c == 0) word_364 = 1;
-            else {
+            if (related_34c != 0) {
                 x_ec = related_34c->x_ec;
                 y_f0 = related_34c->y_f0;
                 if (related_34c->word_364 != 0) word_364 = 1;
-            }
-            if (word_364 != 0) {
+            } else word_364 = 1;
+            if (word_364 == 0) {
+                if (color_a_113 <= 250) color_a_113 += 5;
+                else color_a_113 = 255;
+                SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144*3.0))*D(0.3f)+D(1.2f));
+            } else {
                 SCALE(scale_x_11c*D(0.995f));
                 if (color_a_113 >= 10) {
                     color_a_113 -= 10;
@@ -1810,10 +1878,6 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-            } else {
-                if (color_a_113 <= 250) color_a_113 += 5;
-                else color_a_113 = 255;
-                SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144*3.0))*D(0.3f)+D(1.2f));
             }
             break;
         }
@@ -1833,10 +1897,9 @@ void IkuObjectUpdateView::update_action_state()
                 if (time_counter_144 >= 2) {
                     float dx = x_ec-field_370;
                     float dy = y_f0-field_374;
-                    float norm = dx*dx+dy*dy;
-                    float radius = sqrt_float_value(norm);
-                    velocity_x_f4 = (dy*facing_104*7.0+dx*2.0)/radius;
-                    velocity_y_f8 = (dy*2.0-facing_104*dx*7.0)/radius;
+                    float radius = sqrt_float_value(dx*dx+dy*dy);
+                    velocity_x_f4 = (dx*2.0+facing_104*dy*7.0)/radius;
+                    velocity_y_f8 = (dy*2.0-dx*facing_104*7.0)/radius;
                     params_340[0] = -atan2_degrees(velocity_y_f8, facing_104*velocity_x_f4);
                 }
                 advance_six(0);
@@ -1896,11 +1959,10 @@ void IkuObjectUpdateView::update_action_state()
             }
             if (word_364 == 1 && time_counter_144%2 == 0) {
                 rotation_12c = RND(360);
-                float variation = RND(10)*D(0.1f);
-                SCALE(variation+2.0);
+                SCALE(static_cast<float>(RND(10)*D(0.1f))+2.0);
             }
-            if (word_364 < 2) {
-                if ((owner_348->action_id_13c == 610 || owner_348->action_id_13c == 660) && owner_348->sequence_index_13e < 2) {
+            if (word_364 <= 1) {
+                if ((owner_348->action_id_13c == 610 || owner_348->action_id_13c == 660) && owner_348->sequence_index_13e <= 1) {
                     x_ec = owner_348->x_ec;
                     y_f0 = owner_348->y_f0+275.0;
                 } else word_364 = 2;
@@ -1936,7 +1998,7 @@ void IkuObjectUpdateView::update_action_state()
                 if (frame_index_140 == 4) {
                     scale_x_11c *= D(0.995f);
                     scale_y_120 *= D(0.9995f);
-                    FADE(6, 5);
+                    FADEGT(5, 5);
                 }
             }
             break;
@@ -1961,7 +2023,7 @@ void IkuObjectUpdateView::update_action_state()
                 y_f0 = owner_348->y_f0+100.0;
                 if (time_counter_144 > 10) {
                     FADE(5, 5);
-                    if (color_r_112 > 4) {
+                    if (color_r_112 >= 5) {
                         color_r_112 -= 5;
                         color_g_111 -= 5;
                     }
@@ -2048,10 +2110,21 @@ void IkuObjectUpdateView::update_action_state()
                         PACKET(p156, 0, 0, 1);
                         spawn_parented(900, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p156), 3);
                     }
-                    x_ec = facing_104*lookup_orientation_cosine_quantized_abs(-related_34c->rotation_12c)*50.0*related_34c->scale_x_11c*params_340[1]+related_34c->x_ec;
-                    double sine = lookup_orientation_sine_quantized_abs(-related_34c->rotation_12c);
-                    y_f0 = sine*50.0*related_34c->scale_x_11c*params_340[1]+related_34c->y_f0;
-                    if (related_34c->byte_184 != 0) {
+                    x_ec = lookup_orientation_cosine_quantized_abs(-related_34c->rotation_12c)*50.0*related_34c->scale_x_11c*facing_104*params_340[1]+related_34c->x_ec;
+                    y_f0 = lookup_orientation_sine_quantized_abs(-related_34c->rotation_12c)*50.0*related_34c->scale_x_11c*params_340[1]+related_34c->y_f0;
+                    if (related_34c->byte_184 == 0) {
+                        SCALE(scale_x_11c*D(0.9f));
+                        if (scale_x_11c <= 0.5f) {
+                            if (color_a_113 >= 10) {
+                                color_a_113 -= 10;
+                                color_r_112 -= 10;
+                                color_g_111 -= 10;
+                            } else {
+                                retire();
+                                return;
+                            }
+                        }
+                    } else {
                         if (time_counter_144%5 == 0) {
                             PACKET(p132, RND(360), RND(7)+4.0, 3);
                             SPAWN(900, 1, p132);
@@ -2060,18 +2133,18 @@ void IkuObjectUpdateView::update_action_state()
                             PACKET(p108, related_34c->rotation_12c+90.0, 0, 7);
                             SPAWN(900, 1, p108);
                         }
-                        break;
                     }
-                }
-                SCALE(scale_x_11c*D(0.9f));
-                if (scale_x_11c <= 0.5f) {
-                    if (color_a_113 >= 10) {
-                        color_a_113 -= 10;
-                        color_r_112 -= 10;
-                        color_g_111 -= 10;
-                    } else {
-                        retire();
-                        return;
+                } else {
+                    SCALE(scale_x_11c*D(0.9f));
+                    if (scale_x_11c <= 0.5f) {
+                        if (color_a_113 >= 10) {
+                            color_a_113 -= 10;
+                            color_r_112 -= 10;
+                            color_g_111 -= 10;
+                        } else {
+                            retire();
+                            return;
+                        }
                     }
                 }
                 break;
@@ -2098,21 +2171,21 @@ void IkuObjectUpdateView::update_action_state()
         case 2:
             rotation_12c += params_340[0];
             switch (g_match_identifier) {
-            case 0:
-                scale_x_11c += D(0.025f);
-                if (scale_x_11c >= 2.5f) scale_x_11c = 2.5f;
-                break;
-            case 1:
-                scale_x_11c += D(0.04f);
-                if (scale_x_11c >= 4.0f) scale_x_11c = 4;
+            case 3:
+                scale_x_11c += D(0.05f);
+                if (scale_x_11c >= 7.0) scale_x_11c = 7;
                 break;
             case 2:
                 scale_x_11c += D(0.06f);
                 if (scale_x_11c >= 6.0f) scale_x_11c = 6;
                 break;
-            case 3:
-                scale_x_11c += D(0.05f);
-                if (scale_x_11c >= 7.0) scale_x_11c = 7;
+            case 1:
+                scale_x_11c += D(0.04f);
+                if (scale_x_11c >= 4.0f) scale_x_11c = 4;
+                break;
+            case 0:
+                scale_x_11c += D(0.025f);
+                if (scale_x_11c >= 2.5f) scale_x_11c = 2.5f;
                 break;
             }
             advance_six(0);
@@ -2210,9 +2283,8 @@ void IkuObjectUpdateView::update_action_state()
         if (advance_frame()) retire();
         if (ENTRY(5)) retire();
         if (sequence_index_13e == 4 && frame_timer_142 == 0 && frame_index_140 == 3) {
-            float speed = RND(10)*D(0.1f);
-            p528[0] = speed+1.0;
-            if (static_cast<unsigned>(selector_random_roll(100)) < 51) p528[0] *= -1.0;
+            p528[0] = static_cast<float>(RND(10)*D(0.1f))+1.0;
+            if (static_cast<unsigned>(selector_random_roll(100)) <= 50) p528[0] *= -1.0;
             p528[1] = -atan2_degrees(target_170->y_f0+100.0-y_f0, facing_104*(target_170->x_ec-x_ec));
             p528[2] = 2;
             SPAWN(900, 1, p528);
@@ -2234,94 +2306,91 @@ void IkuObjectUpdateView::update_action_state()
             if (params_340[1] == 0.0) {
                 int limit, period;
                 switch (g_match_identifier) {
-                case 0:
-                    limit = 2;
-                    period = 45;
-                    break;
-                case 1:
-                    limit = 3;
+                case 3:
+                    limit = 5;
                     period = 30;
                     break;
                 case 2:
                     limit = 4;
                     period = 30;
                     break;
-                case 3:
-                    limit = 5;
+                case 1:
+                    limit = 3;
                     period = 30;
+                    break;
+                case 0:
+                    limit = 2;
+                    period = 45;
                     break;
                 }
                 if (time_counter_144%period == 0) {
-                    if (limit <= word_364) {
+                    if (word_364 >= limit) {
                         retire();
                         return;
                     }
                     ++word_364;
                     PACKET(p84, 0, 45, 4);
-                    unsigned char facing = static_cast<unsigned>(selector_random_roll(100)) > 50 ? static_cast<unsigned char>(-1) : 1;
-                    spawn_unparented(910, target_170->x_ec, target_170->stage_surface_height(), facing, 1, reinterpret_cast<const unsigned*>(p84), 3);
+                    spawn_unparented(910, target_170->x_ec, target_170->stage_surface_height(), static_cast<unsigned char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)), 1, reinterpret_cast<const unsigned*>(p84), 3);
                 }
             }
             if (params_340[1] == 1.0) {
                 int limit, period;
                 switch (g_match_identifier) {
-                case 0:
-                    limit = 4;
-                    period = 25;
-                    break;
-                case 1:
-                    limit = 6;
-                    period = 20;
+                case 3:
+                    limit = 10;
+                    period = 13;
                     break;
                 case 2:
                     limit = 8;
                     period = 15;
                     break;
-                case 3:
-                    limit = 10;
-                    period = 13;
+                case 1:
+                    limit = 6;
+                    period = 20;
+                    break;
+                case 0:
+                    limit = 4;
+                    period = 25;
                     break;
                 }
                 if (time_counter_144%period == 0) {
-                    if (limit <= word_364) {
+                    if (word_364 >= limit) {
                         retire();
                         return;
                     }
                     ++word_364;
                     PACKET(p60, 0, 15, 4);
-                    unsigned char facing = static_cast<unsigned>(selector_random_roll(100)) > 50 ? static_cast<unsigned char>(-1) : 1;
-                    spawn_unparented(910, RND(600)+x_ec-300.0, stage_surface_height(), facing, 1, reinterpret_cast<const unsigned*>(p60), 3);
+                    spawn_unparented(910, RND(600)+x_ec-300.0, stage_surface_height(), static_cast<unsigned char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)), 1, reinterpret_cast<const unsigned*>(p60), 3);
                 }
             }
             if (params_340[1] == 2.0f) {
                 int limit, period;
                 switch (g_match_identifier) {
-                case 0:
-                    limit = 3;
-                    period = 40;
-                    break;
-                case 1:
-                    limit = 4;
+                case 3:
+                    limit = 8;
                     period = 40;
                     break;
                 case 2:
                     limit = 6;
                     period = 40;
                     break;
-                case 3:
-                    limit = 8;
+                case 1:
+                    limit = 4;
+                    period = 40;
+                    break;
+                case 0:
+                    limit = 3;
                     period = 40;
                     break;
                 }
                 if (time_counter_144%period == 0) {
-                    if (limit <= word_364) {
+                    if (word_364 >= limit) {
                         retire();
                         return;
                     }
                     ++word_364;
                     PACKET(p36, 0, 45, 4);
-                    unsigned char facing = static_cast<unsigned>(selector_random_roll(100)) > 50 ? static_cast<unsigned char>(-1) : 1;
-                    spawn_unparented(910, RND(1280), 0, facing, 1, reinterpret_cast<const unsigned*>(p36), 3);
+                    spawn_unparented(910, RND(1280), 0, static_cast<unsigned char>(1 - 2 * (static_cast<unsigned>(selector_random_roll(100)) > 50)), 1, reinterpret_cast<const unsigned*>(p36), 3);
                 }
             }
             break;
@@ -2344,7 +2413,10 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 2:
-            SCALE(scale_x_11c+field_370);
+            {
+                double scale = scale_x_11c;
+                SCALE(scale+field_370);
+            }
             field_370 *= D(0.85f);
             if (field_370 <= D(0.05f)) field_370 = 0.05f;
             if (time_counter_144 >= 3) {
@@ -2365,13 +2437,13 @@ void IkuObjectUpdateView::update_action_state()
             x_ec += facing_104*velocity_x_f4;
             y_f0 += velocity_y_f8*D(0.2f);
             SCALE(scale_x_11c*D(0.99f));
-            if (time_counter_144 >= 12) FADE(6, 5);
+            if (time_counter_144 >= 12) FADEGT(5, 5);
             break;
         case 4:
             y_f0 *= D(0.85f);
             scale_x_11c *= D(0.99f);
             scale_y_120 *= D(0.95f);
-            if (params_340[1] <= static_cast<double>(time_counter_144)) {
+            if (static_cast<double>(time_counter_144) >= params_340[1]) {
                 retire();
                 PACKET(p580, 0, 0, 5);
                 spawn_unparented(910, x_ec, 0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p580), 3);
@@ -2381,16 +2453,17 @@ void IkuObjectUpdateView::update_action_state()
                 spawn_unparented(910, x_ec, 0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p580), 3);
                 for (int angle = 0; angle < 360; angle += 45) {
                     PACKET(p580, angle+22.5+field_370, 30, 3);
-                    int layer = (!(p580[0] >= 0.0 && p580[0] <= 180.0f)) ? -1 : 1;
-                    SPAWN(910, layer, p580);
+                    if (p580[0] >= 0.0 && p580[0] <= 180.0f) {
+                        SPAWN(910, 1, p580);
+                    } else {
+                        SPAWN(910, -1, p580);
+                    }
                 }
                 if (g_match_identifier == 3) {
-                    int n = 7;
-                    do {
+                    for (int n = 0; n < 7; ++n) {
                         PACKET(p580, -10.0-RND(160), RND(25)+10.0, 7);
                         SPAWN(910, 1, p580);
-                        --n;
-                    } while (n != 0);
+                    }
                 }
                 owner_348->dispatch_character_wave_handle(13);
                 return;
@@ -2451,10 +2524,7 @@ void IkuObjectUpdateView::update_action_state()
         switch (sequence_index_13e) {
         case 1:
             if (owner_348->action_id_13c != 730 && word_364 == 0) word_364 = 1;
-            if (word_364 != 1) {
-                position_relative(0, 275);
-                SCALE(scale_x_11c*D(0.9f));
-            } else {
+            if (word_364 == 1) {
                 SCALE(scale_x_11c*D(0.9f));
                 if (color_a_113 >= 10) {
                     color_a_113 -= 10;
@@ -2464,6 +2534,9 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
+            } else {
+                position_relative(0, 275);
+                SCALE(scale_x_11c*D(0.9f));
             }
             break;
         case 2:
@@ -2472,8 +2545,7 @@ void IkuObjectUpdateView::update_action_state()
             if (word_364 == 0) {
                 if (time_counter_144%4 == 0) {
                     rotation_12c = RND(360);
-                    float variation = RND(75)*D(0.01f);
-                    SCALE(variation+0.75);
+                    SCALE(static_cast<float>(RND(75)*D(0.01f))+0.75);
                     PACKET(p12, RND(360), RND(15)+10.0, 4);
                     SPAWN(920, 1, p12);
                 }
@@ -2499,17 +2571,17 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 float lifetime;
                 switch (g_match_identifier) {
-                case 0:
-                    lifetime = 360;
-                    break;
-                case 1:
-                    lifetime = 480;
+                case 3:
+                    lifetime = 600;
                     break;
                 case 2:
                     lifetime = 540;
                     break;
-                case 3:
-                    lifetime = 600;
+                case 1:
+                    lifetime = 480;
+                    break;
+                case 0:
+                    lifetime = 360;
                     break;
                 }
                 if (static_cast<float>(word_366+time_counter_144) >= lifetime || owner_348->action_id_13c != 730) word_364 = 1;
@@ -2543,13 +2615,13 @@ void IkuObjectUpdateView::update_action_state()
                 }
                 x_ec = related_34c->x_ec;
                 y_f0 = stage_surface_height();
-                if (!(related_34c->y_f0 >= 150.0f)) {
+                if (related_34c->y_f0 >= 150.0f) {
+                    SCALE(1.0);
+                    if (related_34c->y_f0 <= 405.0) color_a_113 = static_cast<unsigned char>(405.0-related_34c->y_f0);
+                    else color_a_113 = 0;
+                } else {
                     SCALE((150.0-related_34c->y_f0)/150.0+1.0);
                     color_a_113 = 255;
-                } else {
-                    SCALE(1.0);
-                    if (!(related_34c->y_f0 <= 405.0)) color_a_113 = 0;
-                    else color_a_113 = static_cast<unsigned char>(405.0-related_34c->y_f0);
                 }
             }
             break;
@@ -2612,13 +2684,16 @@ void IkuObjectUpdateView::update_action_state()
             SCALE(scale_x_11c+D(0.05f));
             break;
         case 9:
-            if (related_34c == 0) word_364 = 1;
-            else {
+            if (related_34c != 0) {
                 x_ec = related_34c->x_ec;
                 y_f0 = related_34c->y_f0;
                 word_364 = related_34c->word_364;
-            }
-            if (word_364 != 0) {
+            } else word_364 = 1;
+            if (word_364 == 0) {
+                if (color_a_113 <= 250) color_a_113 += 5;
+                else color_a_113 = 255;
+                SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144*3.0))*D(0.3f)+D(1.2f));
+            } else {
                 SCALE(scale_x_11c*D(0.995f));
                 if (color_a_113 >= 10) {
                     color_a_113 -= 10;
@@ -2628,10 +2703,6 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-            } else {
-                if (color_a_113 <= 250) color_a_113 += 5;
-                else color_a_113 = 255;
-                SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144*3.0))*D(0.3f)+D(1.2f));
             }
             break;
         }
@@ -2683,7 +2754,11 @@ void IkuObjectUpdateView::update_action_state()
             }
             break;
         case 3:
-            if (word_364 != 0) {
+            if (word_364 == 0) {
+                advance_six(0);
+                advance_phase(0);
+                if (time_counter_144 >= 30) word_364 = 1;
+            } else {
                 byte_184 = 0;
                 scale_y_120 *= D(0.98f);
                 if (color_a_113 >= 10) {
@@ -2694,10 +2769,6 @@ void IkuObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-            } else {
-                advance_six(0);
-                advance_phase(0);
-                if (time_counter_144 >= 30) word_364 = 1;
             }
             break;
         case 4:
@@ -2779,6 +2850,7 @@ void IkuObjectUpdateView::update_action_state()
 #undef SPAWN
 #undef PACKET
 #undef FADE
+#undef FADEGT
 #undef COLORFADE
 #undef WARMCOLOR
 #undef OUTSIDE

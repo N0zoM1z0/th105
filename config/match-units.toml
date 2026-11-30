@@ -22641,7 +22641,7 @@ source = "src/characters/IkuObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_IkuObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "JP1.06a IkuObject slot28 update 0x00632C30; nonexact MI typed-view rewrite in progress. docs/IKU_OBJECT_UPDATE_2026_10_25.md."
+notes = "Complete JP1.06a IkuObject slot28 update 0x00632C30; 33617 callable / 34524 payload canonical exact (25 tables; 176 words; 199 index bytes) on the MI typed view. docs/IKU_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-iku-object-update.functions]]
 address = "0x00632C30"
@@ -22782,6 +22782,43 @@ dir32_targets = [
     "__real@c1f00000=_iku_object_update_006c3dd0",
     "__real@c2340000=_iku_object_update_006c3dcc",
     "__real@c2700000=_iku_object_update_006c3dc8",
+]
+
+[units.exact-first-iku-object-update.functions.switch_payload]
+size = 34524
+sha256 = "7c578a068ac0dac2e594bcadcf05671ced799940e8c730f0998c9657bd04525a"
+alignment_hex = "8d4900"
+load_offset = 41
+jump_offset = 48
+table_offset = 33620
+table_entries = 30
+map_offset = 33740
+map_size = 199
+additional_tables = [
+    { table_offset = 33940, jump_offset = 565, table_entries = 7, alignment_hex = "90" },
+    { table_offset = 33968, jump_offset = 2655, table_entries = 6, alignment_hex = "" },
+    { table_offset = 33992, jump_offset = 4551, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34012, jump_offset = 5490, table_entries = 6, alignment_hex = "" },
+    { table_offset = 34036, jump_offset = 7595, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34056, jump_offset = 8496, table_entries = 7, alignment_hex = "" },
+    { table_offset = 34084, jump_offset = 10174, table_entries = 10, alignment_hex = "" },
+    { table_offset = 34124, jump_offset = 11881, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34144, jump_offset = 13423, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34160, jump_offset = 14719, table_entries = 6, alignment_hex = "" },
+    { table_offset = 34184, jump_offset = 16137, table_entries = 7, alignment_hex = "" },
+    { table_offset = 34212, jump_offset = 16891, table_entries = 5, alignment_hex = "" },
+    { table_offset = 34232, jump_offset = 18478, table_entries = 6, alignment_hex = "" },
+    { table_offset = 34256, jump_offset = 20817, table_entries = 9, alignment_hex = "" },
+    { table_offset = 34292, jump_offset = 23209, table_entries = 7, alignment_hex = "" },
+    { table_offset = 34320, jump_offset = 25566, table_entries = 8, alignment_hex = "" },
+    { table_offset = 34352, jump_offset = 26362, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34368, jump_offset = 27877, table_entries = 9, alignment_hex = "" },
+    { table_offset = 34404, jump_offset = 27942, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34420, jump_offset = 28190, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34436, jump_offset = 28471, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34452, jump_offset = 30382, table_entries = 9, alignment_hex = "" },
+    { table_offset = 34488, jump_offset = 31129, table_entries = 4, alignment_hex = "" },
+    { table_offset = 34504, jump_offset = 32459, table_entries = 5, alignment_hex = "" },
 ]
 
 [units.exact-first-yukari-object-update]
