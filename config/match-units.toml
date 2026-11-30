@@ -19610,7 +19610,7 @@ source = "src/characters/ReimuObjectActionStateStaging.cpp"
 object = "build/match-units/GptWeb_ReimuObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a496540 source now selects an isolated17-slot owner view with primary typed sprite/motion/float storage and retained scalar field view. Native45696 canonical4b565d71 remains nonexact+31, with switch metadata868; actual908 arithmetic29/29 restores all2240 x87 snapshots.800/804/869/902/908 total14464 scoped cases pass and199 other actions plus default preserve9344 normal semantic nodes. Owner388, unknown380 type and global headers/ABI/profile stay unchanged. Counter4963A0 remains66 exact; no root/RTTI/lifecycle/exact credit. Legacy direct-member aliases remain for explicit old-object diagnostics.."
+notes = "Complete JP 1.06a ReimuObject slot28 update 0x00496540 (46,138 B callable / 47,008 B payload, 22 tables). Commit 23b34e8b reduced residual to 6 hunks (42/43 cases exact; only case 817 remains) and restored exact helper 0x004963A0 to cross-v106a-character-object-runtime. Nonexact; no exact credit. See docs/REIMU_EVIDENCE.md."
 
 [[units.gpt-web-reimu-object-action-state.functions]]
 address = "0x00496540"

@@ -1,14 +1,15 @@
 # Aya root functions
 
-One large Aya root is now 100% canonically exact; four remain nonexact.
+Three of the five large Aya roots are now 100% canonically exact under
+standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`; two remain nonexact.
 
 | Function | Address, bytes | Status | Source | Unit / note |
 | --- | --- | --- | --- | --- |
-| Action state (vslot 0x28) | `0x00602250`, 65,601 (66,704 envelope) | **exact** | `AyaActionState.cpp` | `exact-first-aya-action-state` |
+| Action state (vslot 0x28) | `0x00602250`, 65,601 (66,704 envelope) | **exact** | `AyaActionState.cpp` | `exact-first-aya-action-state` (`c640faf9`) |
+| CPU policy (vslot 0x58) | `0x006126E0`, 16,032 (16,661 envelope) | **exact** | `AyaCpuActionPolicy.cpp` | `gpt-web-aya-cpu-action-policy` (`b75c42c0`) |
+| Object initializer (vslot 0x3C) | `0x0061F0B0`, 4,531 (4,859 envelope) | **exact** | `AyaObjectActionEntry.cpp` | `gpt-web-aya-object-action-entry` (`7e1d1c14`, [entry ABI note](AYA_ENTRY_SEQUENCE_WORD_ABI_2026_10_19.md)) |
 | Control mode | `0x00616800`, 1,726 | nonexact | `AyaControlMode.cpp` | [control mode note](AYA_CONTROL_MODE_2026_10_24.md) |
-| CPU policy | `0x006126E0`, 16,032 | nonexact | `AyaCpuActionPolicy.cpp` | `gpt-web-aya-cpu-action-policy` |
-| Object action state | `0x0061A290`, 19,522 | nonexact | `AyaObjectActionState.cpp` | `gpt-web-aya-object-vslot28-full-root` |
-| Object initializer | `0x0061F0B0`, 4,531 | nonexact | `AyaObjectActionEntry.cpp` | [entry ABI note](AYA_ENTRY_SEQUENCE_WORD_ABI_2026_10_19.md) |
+| Object action state (vslot 0x28) | `0x0061A290`, 19,522 (20,000 envelope) | nonexact | `AyaObjectActionState.cpp` | `gpt-web-aya-object-vslot28-full-root` (`build/object-update-work/aya-11hunk.patch`) |
 
 ## Action state `0x00602250` (exact)
 
@@ -90,14 +91,21 @@ Tried without closing the residual:
 Open residuals:
 - `actions:861` (`+196 B`, 3 diffs): unmerged 196-byte tail into `826`
   (`0x61c27e` / `0x61c2a7`).
-- Local micro-diffs: `812` (`-2 B`, `fild; fmul [edi]` vs `fld [edi]; fild;
+- Local micro-diffs on `main`: `812` (`-2 B`, `fild; fmul [edi]` vs `fld [edi]; fild;
   fmulp`), `815`/`816` (`+0`/`-3 B`, `816` `owner_action == 529`
   `select_sequence(2)` merging into `815`), `821` (`-8 B`, `eax = [esi+0x144]`
-  CSE across two frame-0 checks), `852` (`-6 B`, `fimul` vs duplicated `fild`),
-  `903 case 9` (`0x61a359` vs `0x61a42c`), and `900`/`990` (`[esp+0x18]` vs
-  `[esp+0x14]` rounding temp).
+  CSE across two frame-0 checks), `852` (`-6 B`, closes to 0 hunks by removing
+  synthetic `nested_facing` and reading `owner->target_170->facing` inline in
+  both branches), `903 case 9` (`0x61a359` vs `0x61a42c`), and `900`/`990`
+  (`[esp+0x18]` vs `[esp+0x14]` rounding temp). `build/object-update-work/aya-11hunk.patch`
+  further reduces the MI typed-view rewrite to 11 hunks (residual includes
+  `0xf0 -> 0xf8` sites).
 
-## CPU policy `0x006126E0` (nonexact)
+## CPU policy `0x006126E0` and Object initializer `0x0061F0B0` (exact)
 
-The function has 4,097 instructions. Its counter reads are signed, and the
-last comparison differed at +0x12E, in the selector-tail sharing.
+- `AyaCpuActionPolicy.cpp` (`gpt-web-aya-cpu-action-policy`, commit `b75c42c0`)
+  matches all 16,032 callable bytes and the 16,661-byte switch envelope (6
+  tables).
+- `AyaObjectActionEntry.cpp` (`gpt-web-aya-object-action-entry`, commit
+  `7e1d1c14`) matches all 4,531 callable bytes and the 4,859-byte switch
+  envelope (1 table).

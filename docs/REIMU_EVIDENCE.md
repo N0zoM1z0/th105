@@ -1,14 +1,16 @@
 # Reimu root functions
 
-Two large Reimu roots are now 100% canonically exact; three remain nonexact.
+Four of the five large Reimu roots are now 100% canonically exact under
+standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`; only Object action state
+(`0x00496540`) remains nonexact (at 42/43 cases exact, 6 hunks left).
 
 | Function | Address, bytes | Status | Source | Unit / note |
 | --- | --- | --- | --- | --- |
-| Action state (vslot 0x28) | `0x00478FA0`, 81,550 (82,924 envelope) | **exact** | `ReimuActionStateRoot.cpp` | `neon-reimu-action-state-root` |
+| Action state (vslot 0x28) | `0x00478FA0`, 81,550 (82,924 envelope) | **exact** | `ReimuActionStateRoot.cpp` | `neon-reimu-action-state-root` (`473165f6`) |
 | Action initializer (vslot 0x3C) | `0x00491C40`, 3,785 (4,738 envelope) | **exact** | `ReimuActionInitialization.cpp` | `exact-first-reimu-action-initialization` ([note](REIMU_ACTION_INITIALIZATION_2026_10_25.md)) |
-| CPU policy | `0x0048D390`, 15,999 | nonexact | `ReimuCpuActionPolicy.cpp` | `gpt-web-reimu-cpu-action-policy` |
-| Object action state | `0x00496540`, 39,853 | nonexact | `ReimuObjectActionStateStaging.cpp` | `gpt-web-reimu-object-action-state` |
-| Object initializer | `0x004A1CE0`, 4,892 | nonexact | `ReimuObjectActionEntry.cpp` | `gpt-web-reimu-object-action-entry` |
+| CPU policy (vslot 0x58) | `0x0048D390`, 15,999 (16,573 envelope) | **exact** | `ReimuCpuActionPolicy.cpp` | `gpt-web-reimu-cpu-action-policy` (`0b71cd91`) |
+| Object initializer (vslot 0x3C) | `0x004A1CE0`, 4,892 (5,440 envelope) | **exact** | `ReimuObjectActionEntry.cpp` | `gpt-web-reimu-object-action-entry` (`7e1d1c14`) |
+| Object action state (vslot 0x28) | `0x00496540`, 46,138 (47,008 envelope) | nonexact (6 hunks) | `ReimuObjectActionStateStaging.cpp` | `gpt-web-reimu-object-action-state` (`23b34e8b`) |
 
 ## Action state `0x00478FA0` (exact)
 
@@ -20,45 +22,44 @@ Key VC8 `c2.dll` patterns recovered here (post-switch
 separation of `214`/`404`, and `signed char` direction on
 `spawn_owned_object_via_manager`) are documented in
 [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) and
-[GIANT_ACTION_ROOT_PLAYBOOK.md](GIANT_ACTION_ROOT_PLAYBOOK.md). The superseded
-split files under `src/characters/ReimuActionState*.cpp/.hpp` and one-off LTCG
-probe scripts were removed; Git history retains them.
+[GIANT_ACTION_ROOT_PLAYBOOK.md](GIANT_ACTION_ROOT_PLAYBOOK.md).
 
-## Object action state `0x00496540` (nonexact)
+## CPU policy `0x0048D390` and Object initializer `0x004A1CE0` (exact)
 
-- The receiver is in ECX, the function returns with `ret`, and it is reached
-  through vslot 0x28. The caller `0x004937D0` ignores EAX, so the source uses
-  `void`; that is inferred, not proven.
-- The same-TU counter `0x004963A0` (66 bytes) is exact.
-- The entry hoists the constants EBX=1 and EBP=0. That choice follows the
-  outgoing-argument shape of action 822.
-- Action 908 needs its float-before-integer addition, which a 17-slot runtime
-  owner view restores.
-- At action 907 the target makes two physical calls where the source makes
-  one. This is a code-generation difference, not a missing callback.
-- Actions 869 and 901 use float lookup views at the call site. The double
-  providers in `AngleLookup.cpp` stay unmatched.
+- `ReimuCpuActionPolicy.cpp` (`gpt-web-reimu-cpu-action-policy`, commit
+  `0b71cd91`) matches all 15,999 callable bytes and the 16,573-byte switch
+  envelope (4 tables). Its wall predicates use ordered float forms; see
+  [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md).
+- `ReimuObjectActionEntry.cpp` (`gpt-web-reimu-object-action-entry`, commit
+  `7e1d1c14`) matches all 4,892 callable bytes and the 5,440-byte switch
+  envelope (8 tables; the 548 bytes of switch metadata belong to `0x004A1CE0`).
 
-These were tried without effect on the entry mismatch: linking 20 real object
-providers (native-root and root-CIL modes), `/Zi`, replacing the four float
-`fabs` calls with double `fabs`, and byte or signed formal widths for 822.
+## Object action state `0x00496540` (nonexact, 42/43 cases exact)
 
-### Object action-state switch map (2026-11-23)
-
-The complete `0x00496540` ownership extent remains one ReimuObject vslot
-`+0x28` root with a 6,282-byte remote chunk. The top-level 200-byte action
-selector map is reproduced 200/200 by the candidate source, with all 42
-handler destination entries represented by COFF relocations. The current entry
-comparison still differs at `+0x1F`. See
-[ReimuObject switch and remote ownership](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md).
-
-## CPU policy `0x0048D390` (nonexact)
-
-The function has 4,126 instructions, four jump tables and 52 returns. Its wall
-predicates are unordered float tests; write the ordered form the target tests
-(see [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md)).
-
-## Object initializer `0x004A1CE0` (nonexact)
-
-The 548 bytes of metadata after the callable belong to this function, not to
-the object root.
+- Complete target ownership covers the 46,138-byte callable (`0x00496540`
+  through its 6,282-byte remote chunk) and 47,008-byte switch payload (22
+  tables, 200-byte primary remap). See
+  [ReimuObject switch and remote ownership](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md).
+- Commit `23b34e8b` restored `CharacterObjectRuntime::advance_state_six_counter_conditional`
+  (`0x004963A0`, 66/66 exact) back into `src/characters/CharacterObjectRuntime.cpp`
+  (`cross-v106a-character-object-runtime`) and reduced `0x00496540` from 501
+  hunks down to **6 hunks (42/43 cases exact)**:
+  - `case 848`: splitting the combined `||` owner check into three separate
+    `if (...) { _root_state.state_364 = 1; return; }` statements triggered
+    `lea edi, [ecx - 2]; push edi; mov [esi+0x364], di` (0 hunks).
+  - `case 808` / `case 900`: flipping `if (alpha <= 15) { --state_330; return; }`
+    to `if (alpha > 15) { alpha -= 15; phase = 0; } else { --state_330; return; }`
+    reversed the `y += vy` tail-merge host so `808` jumps to `900` (`0x49ceab`,
+    both 0 hunks).
+  - `case 800` / `case 858`: splitting `case 800`'s combined entry guard into
+    two `if` statements shifted global `RedunLoad` constant-init order and
+    snapped `case 858` (`0x49baa2`, `lea ebx, [ebp + 3]`, 0 hunks).
+  - `case 901` `case 0`: caching `float *params = reinterpret_cast<float *>(copied_words_340);`
+    restored `fld [eax+4]; fadd [esi+0x370]` (`0x49ceed`, 0 hunks).
+  - `case 900` / `case 908`: removing the synthetic `CharacterObjectEffectEmitter *const emitter`
+    alias snapped `case 908` (`0x4a076a`, 0 hunks).
+- **Remaining 6 hunks (all in `case 817`)**:
+  - `0x00498CEB`: `mov edi, 1` vs `lea edi, [ebx + 1]` (`RedunLoad`).
+  - `0x004993A9` vs `0x0049984F`: `call 0x4351C0` (`advance_frame_and_dispatch`)
+    basic-block placement inside `case 817` (persisted across subset bisection
+    and pure-MI trials without `_root_state`).

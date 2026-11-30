@@ -28,10 +28,6 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-marisa-action-state marisa-vslot28 build/match-units/ExactFirst_MarisaActionState.obj
 ```
 
-Current private results are `build/marisa-root-work-codex/canonical.json` and
-`build/marisa-root-work-codex/owners.json`. The manifest and source reproduce
-them; intermediate trials were removed.
-
 The source now uses a character-scoped typed receiver, checked member offsets
 and explicit sequence vslots. The previous header and nine include fragments
 were used only by this root and have been replaced by the standalone source.

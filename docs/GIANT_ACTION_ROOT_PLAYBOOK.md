@@ -709,11 +709,20 @@ in minutes.
     keeps two explicit `cmp cx, 0x31 / cmp cx, 0x96` checks (while CSE still
     caches the single `movzx` load) instead of folding into `add reg, -0x32;
     cmp reg, 0x63; ja`.
-  - **Splitting trailing `retire(); return;` checks (`Suika` `case 811`).**
-    Writing three independent `if (...) { retire(); return; }` statements
-    instead of one combined `||` check (or bare `retire();` without `return;`)
-    matches `or ecx, -1; add [esi+0x330], ecx` register allocation and shared
-    epilogue folding.
+  - **Splitting trailing `retire(); return;` checks (`Suika` `case 811`,
+    `Reimu` `cases 800, 848`).** Writing independent `if (...) { action;
+    return; }` statements instead of one combined `||` check matches
+    `or ecx, -1; add [esi+0x330], ecx` register allocation, restores local
+    `lea` constant derivation (`Reimu 848`: `lea edi, [ecx - 2]`), and shifts
+    global `RedunLoad` constant-init order (`Reimu 800` split snapped
+    `case 858` `0x49BAA2` `lea ebx, [ebp + 3]`, mirroring Patchouli
+    `800 -> 815`).
+  - **Inlining repeated owner-target loads (`Aya` `case 852`) and pointer-cached
+    `FADD` order (`Reimu` `case 901`).** Reading `owner->target_170->facing`
+    directly inside each branch instead of hoisting `int const nested_facing`
+    keeps `fild; fld; fchs; fmulp` instead of spilling to `fimul`; caching
+    `float *params = params_340;` before `params[1] + state_370` flips
+    commutative `FADD` operand order to `fld [eax+4]; fadd [esi+0x370]`.
 - **Pre-regalloc `TryTailMerge` cap (`c2.dll:0x10B321E8`) & `I1`/`U1` type check
   (`0x10BF7B50`).**
   - `0x10B321E8` (`cmp dword ptr [eax+0x3b], 0x64; jg`) skips pre-regalloc

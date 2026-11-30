@@ -30,8 +30,6 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-patchouli-action-state patchouli-vslot28 build/match-units/ExactFirst_PatchouliActionState.obj --json
 ```
 
-Private reports: `build/patchouli-root-work-codex/{canonical,owners}.json`.
-
 ### Key source-shape recoveries that closed the root
 
 1. **Carried x87 `0.0f` in `201`/`224`**: Separating the two

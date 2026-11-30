@@ -43,8 +43,7 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-sakuya-action-state sakuya-vslot28 build/match-units/ExactFirst_SakuyaActionState.obj --json
 ```
 
-Current private reports are `build/sakuya-root-work-codex/canonical.json` and
-`owners.json`. The canonical comparator now composes the existing reviewed
+The canonical comparator now composes the existing reviewed
 owned-extent boundary with the complete switch-payload contract. Its scheduled
 float-store check also accepts the native four-byte `FST [ESP+0x7C]` between
 `CMP` and `JA` in story action 730. Ownership hashes, selector preservation and

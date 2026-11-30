@@ -28,8 +28,6 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-komachi-action-state komachi-vslot28 build/match-units/ExactFirst_KomachiActionState.obj --json
 ```
 
-Private reports: `build/komachi-root-work/{canonical,owners}.json`.
-
 ### Key source-shape fixes for canonical equality
 
 - **Byte direction parameter on `effect` (`0x00435240`)**: declaring the 4th

@@ -123,8 +123,7 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-alice-fighter-update alice-vslot28 build/match-units/ExactFirst_AliceFighterActionState.obj --json
 ```
 
-Current private reports are `build/alice-root-work-codex/canonical.json` and
-`owners.json`. The full switch contract is in `config/match-units.toml`; the
+The full switch contract is in `config/match-units.toml`; the
 main alignment exclusion is in `config/function-byte-exclusions.toml`.
 
 Alice exposed two bounded comparator omissions: its physical code ends with

@@ -30,8 +30,6 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-suika-action-state suika-vslot28 build/match-units/ExactFirst_SuikaActionState.obj --json
 ```
 
-Private reports: `build/suika-root-work/{canonical,owners}.json`.
-
 ### Key source-shape fixes for canonical equality
 
 - **Checked typed receiver and ABI widths**: replaced `at<T>` casts and the 11

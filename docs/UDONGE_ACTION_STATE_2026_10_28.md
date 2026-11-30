@@ -27,8 +27,6 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-udonge-action-state udonge-vslot28 build/match-units/ExactFirst_UdongeActionState.obj --json
 ```
 
-Private reports: `build/udonge-root-work/{canonical,owners}.json`.
-
 ### Key source-shape fixes for canonical equality
 
 - **Checked typed receiver and ABI widths**: replaced `at<T>` offset casts and

@@ -30,8 +30,6 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-remilia-action-state remilia-vslot28 build/match-units/ExactFirst_RemiliaActionState.obj --json
 ```
 
-Private reports: `build/remilia-root-work/{canonical,owners}.json`.
-
 ### Key findings that closed exactness
 
 - **Checked typed receiver & calling conventions**: replaced `at<T>` pointer

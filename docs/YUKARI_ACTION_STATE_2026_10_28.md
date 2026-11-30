@@ -27,8 +27,6 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-yukari-action-state yukari-vslot28 build/match-units/ExactFirst_YukariActionState.obj --json
 ```
 
-Private reports: `build/yukari-root-work/{canonical,owners}.json`.
-
 ### Key source-shape recoveries that closed the root
 
 - **Typed checked receiver**: replaced `at<T>()` offset casts in

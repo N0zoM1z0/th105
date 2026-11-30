@@ -29,8 +29,6 @@ WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --
 scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-yuyuko-action-state yuyuko-vslot28 build/match-units/ExactFirst_YuyukoActionState.obj --json
 ```
 
-Private reports: `build/yuyuko-root-work-codex/{canonical,owners}.json`.
-
 ### Resolution of the six local `1` constant intervals
 
 Hardware-breakpoint tracing of VC8 C2's `InsertAdditionalSplits` (`0x10B15D50`)

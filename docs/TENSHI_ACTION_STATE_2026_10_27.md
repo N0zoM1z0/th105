@@ -41,8 +41,7 @@ scripts/repo-python scripts/audit-giant-action-owners.py --unit exact-first-tens
 scripts/repo-python scripts/vc8_float_sine_origins.py
 ```
 
-Private current results are `build/tenshi-root-work-codex/canonical.json` and
-`owners.json`. The public receiver is character-scoped, with eight virtual
+The public receiver is character-scoped, with eight virtual
 prefix slots and 82 checked member offsets. No shared layout changed.
 
 ## Source properties that closed the root
