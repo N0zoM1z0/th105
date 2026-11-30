@@ -1211,3 +1211,19 @@ cases exact / 2 hunks) and `KomachiObject` (`0x005F9420`, 2026-11-28):**
   scale = scale_x_11c; SCALE(scale + field_370);` in `817`/`818`/`850`/`910`
   closed the full 34,524-byte payload. See
   [Iku update note](IKU_OBJECT_UPDATE_2026_10_25.md).
+- **`c2.dll:0x10B30D90` (`CanFoldBranch`) adjacency check selects which
+  identical `retire(); return;` copy absorbs a conditional jump (`YukariObject`
+  `0x0058DB80`, 33,972/34,800 canonical exact):**
+  In `TailMergeLabel` (`0x10B306C0`), when two identical `retire(); return;`
+  hosts (`0x0058DC26` and `0x0058DE8A`) both have `saved_bytes == 0`,
+  `CanFoldBranch` (`0x10B30D90`) returns `TRUE` for a conditional `je` (`op=0xf`)
+  only if `je`'s target label is the immediately following tuple after
+  `jmp L_ret`. With flat early returns (`if (related_34c == 0) { retire();
+  return; } ... if (sequence_index_13e != 2) { retire(); return; } break;`),
+  the second `je` targeted the immediately following `break;` label and was
+  absorbed by the earlier `0x0058DC26` host. Rewriting `851`/`854` `case 4` as
+  `if (related_34c != 0) { ... if (sequence_index_13e != 2) { retire(); return;
+  } } else { retire(); return; } break;` places the `else` block between the
+  inner test and `break;`, redirecting `0x0059192E` and `0x00592570` to
+  `0x0058DE8A` and closing all 34,800 payload bytes. See
+  [Yukari update note](YUKARI_OBJECT_UPDATE_2026_10_25.md).

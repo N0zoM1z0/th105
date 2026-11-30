@@ -7,7 +7,36 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current ledger totals.
 
-## Latest milestone: `IkuObject` `+0x28` update root exact (`0x00632C30`)
+## Latest milestone: `YukariObject` `+0x28` update root exact (`0x0058DB80`) — 4/15 exact
+
+`YukariObject_update_action_state` (`0x0058DB80`, unit
+`exact-first-yukari-object-update`) is now canonically exact under standalone
+VC8 SP1 `/O2 /GS- /GR /EHsc /MT`, bringing Roster Object `+0x28` roots to
+**4/15 exact** (Remilia, Yuyuko, Iku, Yukari):
+
+- **Callable code** `[0x0058DB80, 0x00596034)`: **33,972** bytes (33,972
+  reachable), SHA-256
+  `8b43493cedfa766b141c4834245b7a8c2d68a63900d0da6734657ba3dde5678e`.
+- **Complete 20-table switch payload** `[0x0058DB80, 0x00596370)`: **34,800**
+  bytes (828 metadata bytes: 20 tables, 157 destination words, 200 remap bytes),
+  SHA-256 `d809538c763402e688b3a7ebf53c58ab67ebec0ac5e552b745495947c334ee64`.
+
+```bash
+WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-yukari-object-update --compare --json
+```
+
+Closing fix (traced in `c2.dll:0x10B30D90` `CanFoldBranch` via `winedbg --gdb`):
+rewriting `case 4` of `851` and `854` as `if (related_34c != 0) { ... if
+(related_34c->sequence_index_13e != 2) { retire(); return; } } else { retire();
+return; } break;` places the `else` block between the inner test and `break;`,
+so `0x0059192E` and `0x00592570` fold into `0x0058DE8A` instead of `0x0058DC26`.
+`scripts/coff_switch_payload.py` also allowlists two flag-preserving scheduled
+instructions (`lea ebp, [ebx + disp]` and `mov ebx, 2`) verified by
+`tests/test_coff_switch_payload.py`. See the
+[Yukari note](YUKARI_OBJECT_UPDATE_2026_10_25.md) and
+[Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
+
+## Previous milestone: `IkuObject` `+0x28` update root exact (`0x00632C30`)
 
 `IkuObject_update_action_state` (`0x00632C30`, unit
 `exact-first-iku-object-update`) is now canonically exact under standalone VC8
@@ -193,16 +222,6 @@ All reusable compiler rules and iteration tooling for giant switch roots live in
 
 ## Recent Object `+0x28` update root checkpoints (nonexact, no exact credit)
 
-- **YukariObject `0x0058DB80`** (`exact-first-yukari-object-update`, on `main`):
-  **6 bytes from exact.** Size, instructions, registers and the 34,800-byte
-  payload tables match. The only difference is two `jne` targets choosing
-  between two identical retire copies (`0x0058DE8A` vs `0x0058DC26`) in
-  851/854 seq 4. See the [Yukari note](YUKARI_OBJECT_UPDATE_2026_10_25.md).
-- **IkuObject `0x00632C30`** (`exact-first-iku-object-update`, on `main`): MI
-  typed-view rewrite in progress, about 305 constant-normalized hunks. The
-  next step is the packet-array first-use slot mapping; see the
-  [Iku note](IKU_OBJECT_UPDATE_2026_10_25.md).
-
 Four near-exact MI + typed-view patches are preserved cleanly under
 `build/object-update-work/` (all verified `git apply --check` clean against
 `main`, accompanied by `diff_{youmu,sakuya,aya,marisa,komachi}.py`), and
@@ -241,14 +260,17 @@ Choose the next high-value target cluster from the canonical ledgers and verify
 each function with strict zero-difference comparison before granting exact
 credit:
 
-- **Roster Object `+0x28` update roots.** Work them in this order:
-  1. Close Yukari's last 6 bytes.
-  2. Convert the untouched offset-macro roots: `PatchouliObject`
-     (`0x00520890`), `ReimuObject` (`0x00496540`), `TenshiObject`
-     (`0x0064CD50`), `UdongeObject` (`0x005D46C0`) and `SuikaObject`
-     (`0x005B0460`).
+- **Roster Object `+0x28` update roots (4/15 exact: Remilia, Yuyuko, Iku,
+  Yukari).** Next highest-value standalone-solvable targets:
+  1. Convert the untouched offset-macro roots with zero `0xf0 -> 0xf8` sites:
+     `PatchouliObject` (`0x00520890`), `ReimuObject` (`0x00496540`),
+     `TenshiObject` (`0x0064CD50`), and `SuikaObject` (`0x005B0460`), then
+     `UdongeObject` (`0x005D46C0`).
+  2. Revisit the harder LTCG / `0xf0 -> 0xf8` / allocator-tie tier
+     (`YoumuObject`, `AliceObject`, `SakuyaObject`, `AyaObject`,
+     `MarisaObject`, `KomachiObject`).
 
-  The workflow that closed Yuyuko and Yukari:
+  The workflow that closed Yuyuko, Iku, and Yukari:
   - Convert macros mechanically with
     `build/object-update-work/tools/convert2.py` and a per-root field map
     (`yukari_map.py` and `iku_map.py` are examples). Reformat with `pretty.py`.

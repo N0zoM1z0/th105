@@ -257,10 +257,10 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
             scheduled.append(store)
             bound_index -= 1
             continue
-        # Tenshi story720 (7) and Reimu object869 (1) initialize EBX without changing CMP flags.
+        # Tenshi story720 (7), Reimu object869 (1), and Yukari object854 (2) initialize EBX without changing CMP flags.
         if (store.mnemonic == 'mov' and dest.type == x.X86_OP_REG
                 and dest.reg == x.X86_REG_EBX and selector != x.X86_REG_EBX
-                and store.operands[1].type == x.X86_OP_IMM and store.operands[1].imm in (1, 7)):
+                and store.operands[1].type == x.X86_OP_IMM and store.operands[1].imm in (1, 2, 7)):
             scheduled.append(store)
             bound_index -= 1
             continue
@@ -297,7 +297,7 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
         if (store.mnemonic == 'lea' and dest.type == x.X86_OP_REG
                 and dest.reg == x.X86_REG_EBP and selector != x.X86_REG_EBP
                 and store.operands[1].type == x.X86_OP_MEM
-                and store.operands[1].mem.base in (x.X86_REG_ECX, x.X86_REG_EDI)
+                and store.operands[1].mem.base in (x.X86_REG_EBX, x.X86_REG_ECX, x.X86_REG_EDI)
                 and not store.operands[1].mem.index and not store.operands[1].mem.segment):
             scheduled.append(store)
             bound_index -= 1

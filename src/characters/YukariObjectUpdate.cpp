@@ -1,5 +1,5 @@
-// Complete manual JP1.06a58DB80 source hypothesis; not canonically exact.
-// Evidence, comparisons and remaining unknowns: docs/YUKARI_OBJECT_UPDATE_2026_10_25.md.
+// Canonical exact JP1.06a 0x0058DB80 YukariObject slot +0x28 action-state update root.
+// Evidence: docs/YUKARI_OBJECT_UPDATE_2026_10_25.md.
 #include "characters/YukariObjectUpdate.hpp"
 #include <math.h>
 namespace th105 {
@@ -1248,13 +1248,14 @@ void YukariObjectUpdateView::update_action_state()
             break;
         case 4:
             rotation_12c -= 30.0;
-            if (related_34c == 0) {
-                retire();
-                return;
-            }
-            x_ec = related_34c->x_ec;
-            y_f0 = related_34c->y_f0;
-            if (related_34c->sequence_index_13e != 2) {
+            if (related_34c != 0) {
+                x_ec = related_34c->x_ec;
+                y_f0 = related_34c->y_f0;
+                if (related_34c->sequence_index_13e != 2) {
+                    retire();
+                    return;
+                }
+            } else {
                 retire();
                 return;
             }
@@ -1501,13 +1502,14 @@ void YukariObjectUpdateView::update_action_state()
             break;
         case 4:
             rotation_12c -= 30.0;
-            if (related_34c == 0) {
-                retire();
-                return;
-            }
-            x_ec = related_34c->x_ec;
-            y_f0 = related_34c->y_f0;
-            if (related_34c->sequence_index_13e != 2) {
+            if (related_34c != 0) {
+                x_ec = related_34c->x_ec;
+                y_f0 = related_34c->y_f0;
+                if (related_34c->sequence_index_13e != 2) {
+                    retire();
+                    return;
+                }
+            } else {
                 retire();
                 return;
             }

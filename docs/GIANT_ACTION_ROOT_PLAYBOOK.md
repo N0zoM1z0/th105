@@ -470,39 +470,66 @@ under `build/object-update-work/` alongside per-case `diff_*.py` tools, plus
 | Alice | `0x004FCAB0` | 37,269 | `0x348` | 40 | Parked on `main` (`f795970a`): 38/40 exact owners, 99.95% bytes (`849` `G_owner`/`G_act` priority swap) |
 | Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | On `main`: MI rewrite at `27,868 B` (`-6 B`, 14/28 `+0 B`), blocked on `sub esp, 0x48` vs `0x40` (LTCG array/qword overlap) |
 | Yuyuko | `0x0056F700` | 34,278 | `0x238` | 46 | **Exact** (35,060 B payload; [note](YUYUKO_OBJECT_UPDATE_2026_10_25.md)) |
-| Yukari | `0x0058DB80` | 33,972 | `0x260` | 48 | On `main`: 6 bytes from exact (two retire-copy jump targets; [note](YUKARI_OBJECT_UPDATE_2026_10_25.md)) |
+| Yukari | `0x0058DB80` | 33,972 | `0x260` | 48 | **Exact** (34,800 B payload, 20 tables; [note](YUKARI_OBJECT_UPDATE_2026_10_25.md)) |
 | Iku | `0x00632C30` | 33,617 | `0x258` | 48 | **Exact** (34,524 B payload, 25 tables; [note](IKU_OBJECT_UPDATE_2026_10_25.md)) |
 | Patchouli | `0x00520890` | 50,649 | `0x3e0` | 80 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (80 slots) |
 | Reimu | `0x00496540` | 39,853 | `0x438` | 77 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (77 slots) |
 | Tenshi | `0x0064CD50` | 41,001 | `0x2a8` | 53 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (53 slots) |
-| Suika | `0x005B0460` | 52,190 | — | — | Later — untouched offset-macro source |
-| Udonge (Reisen) | `0x005D46C0` | 42,688 | — | — | Later — untouched offset-macro source; reported `0xf0 -> 0xf8` sites |
+| Suika | `0x005B0460` | 52,190 | — | — | Next tier — untouched offset-macro source |
+| Udonge (Reisen) | `0x005D46C0` | 42,688 | — | — | Harder tier — untouched offset-macro source; reported `0xf0 -> 0xf8` sites |
 
-### Key breakthroughs proven on `RemiliaObject` (`0x00557690`) through `KomachiObject` (`0x005F9420`)
+### Two-tier triage of the 15 Object `+0x28` roots
+
+The 15 roots split cleanly into two tiers under standalone VC8 SP1 `/O2`:
+
+1. **Standalone-solvable tier** — zero `0xf0 -> 0xf8` sites and uncolored stack
+   frames (or Remilia's block-scoped fragment arrays):
+   - **Exact (4/15):** Remilia (`0x00557690`), Yuyuko (`0x0056F700`), Yukari
+     (`0x0058DB80`), Iku (`0x00632C30`).
+   - **Next targets (4):** Patchouli (`0x00520890`), Reimu (`0x00496540`),
+     Tenshi (`0x0064CD50`), Suika (`0x005B0460`). Apply the MI typed-view +
+     zero-alias-local + `FADE`/`FADEGT` checklist below directly.
+2. **Harder LTCG / `0xf0 -> 0xf8` / allocator-tie tier (7):**
+   - Komachi (`0x005F9420`, LTCG function-scope array/`qword` overlap `0x48` vs
+     `0x40`), Sakuya (`0x004E0D30`), Aya (`0x0061A290`), Marisa (`0x004BBE00`),
+     Udonge (`0x005D46C0`) — all exhibit LTCG stack/callee effects or `0xf0 ->
+     0xf8` sites; plus Youmu (`0x0053CEA0`, 2-hunk `TryTailMerge` residual) and
+     Alice (`0x004FCAB0`, 99.95% `G_owner`/`G_act` priority tie).
+
+### Key breakthroughs proven on `RemiliaObject` (`0x00557690`) through `YukariObject` (`0x0058DB80`)
 
 Yuyuko (`0x0056F700`) added three whole-function rules on top of the list below.
 First, write fades with positive polarity (`if (a >= t) a -= d; else { retire(); return; }`).
 Second, pass `static_cast<unsigned char>(facing_104)` and `params_340[i]` directly
-instead of copying them into locals. The `unsigned int facing` copies alone shifted
-the global register allocation by 151 hunks. Third, write spawn bursts as
-`for (int count = 0; count < N; ++count)` loops; the countdown `do`/`while` form
-flipped two unrelated x87 `fadd` operand orders. Details are in the
-[Yuyuko note](YUYUKO_OBJECT_UPDATE_2026_10_25.md).
+instead of copying them into locals. Removing synthetic alias locals alone snaps
+dozens of packet-array stack slots at once (151 hunks on Yuyuko; all 48 slots on
+Iku). Third, write spawn bursts as `for (int count = 0; count < N; ++count)` loops;
+the countdown `do`/`while` form flipped two unrelated x87 `fadd` operand orders.
+Details are in the [Yuyuko note](YUYUKO_OBJECT_UPDATE_2026_10_25.md).
 
-Yukari added four more rules (see its [note](YUKARI_OBJECT_UPDATE_2026_10_25.md)):
+Yukari (`0x0058DB80`, 33,972 / 34,800 B exact; [note](YUKARI_OBJECT_UPDATE_2026_10_25.md))
+added five rules:
 
 - Owner fields that VC8 treats as non-aliasing are arrays (`float[4]` at
   `0x7ac`).
 - A return block the target places below the normal path is written as
   `if (ok) { ... } else { ...; return; }`.
 - Some small `switch (g_match_identifier)` blocks are written in reverse
-  case order.
+  case order (`case 3, 2, 1, 0`).
 - VC8 assigns packet arrays to stack slots in first-use order, not
   declaration order.
+- To prevent an earlier `retire(); return;` copy from absorbing a later
+  conditional retire via `c2.dll:0x10B30D90` (`CanFoldBranch`, which requires the
+  branch target to be the immediately following tuple), wrap the outer pointer
+  check as `if (related_34c != 0) { ... if (cond) { retire(); return; } } else {
+  retire(); return; } break;` so the `else` block sits between the inner test and
+  `break;` (`851`/`854` `seq 4`).
 
 Iku (`0x00632C30`, 33,617 / 34,524 B exact; [note](IKU_OBJECT_UPDATE_2026_10_25.md))
-added three more rules:
+added four more rules:
 
+- Use `FADEGT` (`a > t`, emitting `jbe`) wherever target fades branch on `<= t`
+  instead of `< t`.
 - Split combined `if (emit_repeated(...) || ...)` early-retire guards into two
   separate `if` statements when the target hosts the shared `STEP()`/footer
   block on a later sequence case (`813` `c5`, `815` `c4`).
@@ -515,6 +542,13 @@ added three more rules:
 - Bind `double scale = scale_x_11c; SCALE(scale + field_370);` to preserve
   `fld [esi+0x11c]; fadd [esi+0x370]` when VC8's global commutative order
   prefers `[esi+0x370]` first.
+
+When a residual resists black-box trials (such as `HoistEnterLoads` in Iku or
+`CanFoldBranch` in Yukari), trace `c2.dll` directly inside Wine with
+`winedbg --gdb --no-start --port <N>` plus a short Python `gdb` script setting
+breakpoints on the relevant `c2.dll` VA (`0x10B306C0`, `0x10B307E0`,
+`0x10B30D90`, `0x10B581F0`). One trace usually identifies the exact CFG predicate
+in minutes.
 
 0. **Use the real multiple-inheritance `CObjectBase` (`+0x330`) + `AttackBase` (`+0x000`) hierarchy and `CObjectBase::retire()`.**
    In TH10.5 (`src/characters/CharacterObject.hpp`), every CharacterObject inherits

@@ -1,41 +1,69 @@
 # Yukari Object update, JP1.06a 0x0058DB80
 
-`YukariObject_update_action_state` (primary Object slot `+0x28`) is **6 bytes
-from exact** in `exact-first-yukari-object-update`
+`YukariObject_update_action_state` (primary Object slot `+0x28`, cell `0x006C596C`)
+is **canonically exact** under standalone VC8 SP1 (`/O2 /GS- /GR /EHsc /MT`) in
+`exact-first-yukari-object-update`
 ([YukariObjectUpdate.cpp](../src/characters/YukariObjectUpdate.cpp),
-[YukariObjectUpdate.hpp](../src/characters/YukariObjectUpdate.hpp)). It earns
-no exact credit yet.
+[YukariObjectUpdate.hpp](../src/characters/YukariObjectUpdate.hpp)).
 
-- Callable `[0x0058DB80, 0x00595F34)`: 33,972 bytes. Our callable size,
-  instruction stream and register allocation match the target.
-- Full payload: 34,800 bytes, 33-entry primary table plus nested tables. The
-  contract is in `config/match-units.toml`; all table and remap bytes match.
+- **Callable code** `[0x0058DB80, 0x00596034)`: **33,972** bytes (33,972 reachable),
+  SHA-256 `8b43493cedfa766b141c4834245b7a8c2d68a63900d0da6734657ba3dde5678e`.
+- **Complete 20-table switch payload** `[0x0058DB80, 0x00596370)`: **34,800** bytes
+  (828 metadata bytes: 20 tables, 157 destination words, 200 remap bytes),
+  SHA-256 `d809538c763402e688b3a7ebf53c58ab67ebec0ac5e552b745495947c334ee64`.
 
 ```bash
 WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-yukari-object-update --compare --json
-scripts/repo-python build/object-update-work/tools/rawdiff.py exact-first-yukari-object-update 33972 | grep -v 0xf000
 ```
 
-The second command prints the real byte differences (`0xf000....` lines are
-the tool's placeholders for unmapped literals).
+## What closed the final 6 bytes (`0x0059192E` and `0x00592570`)
 
-## The remaining 6 bytes
+Two `jne` targets in `case 851 seq 4` (`0x0059192E`) and `case 854 seq 4`
+(`0x00592570`) differed only in which of two byte-identical `retire(); return;`
+copies they jumped to (`0x0058DE8A` in case 800's `OUTSIDE` check vs `0x0058DC26`
+in case 800 `seq 0`).
 
-Two `jne` targets differ, at `0x0059192E` (851 seq 4) and `0x00592570`
-(854 seq 4). Both come from
-`if (related_34c->sequence_index_13e != 2) { retire(); return; }`.
+Tracing `c2.dll`'s `TailMergeLabel` (`0x10B306C0`), `TryTailMerge` (`0x10B307E0`),
+and `CanFoldBranch` (`0x10B30D90`) under `winedbg --gdb --no-start` showed why:
 
-In the target, these two jumps go to the retire+`ret` copy at `0x0058DE8A`,
-the one that ends case 800's `OUTSIDE` check. Ours go to the shared retire
-copy at `0x0058DC26`, which already receives 87–89 other jumps. The two
-copies are byte-identical. The question is which one VC8's cross-jumping keeps
-for these two blocks.
+1. `0x0058DC26` precedes `0x0058DE8A` in `L_ret`'s predecessor list, and both
+   keep `saved_bytes == 0` because full-block `CanFoldBranch` merges bypass the
+   `> 20`-byte threshold without incrementing `saved_bytes`.
+2. `CanFoldBranch` returns `TRUE` for a conditional `je` (`op=0xf`) only when
+   `je`'s target label is the **immediately following** tuple after `jmp L_ret`.
+3. With flat early returns (`if (related_34c == 0) { retire(); return; } ... if
+   (related_34c->sequence_index_13e != 2) { retire(); return; } break;`), the
+   second `je` jumped directly over `{ retire(); return; }` to the immediately
+   following `break;` label, so `CanFoldBranch == TRUE` let `0x0058DC26` absorb
+   both jumps before `0x0058DE8A` was tried.
+4. Rewriting `case 4` in `851` and `854` as:
+   ```cpp
+   if (related_34c != 0) {
+       x_ec = related_34c->x_ec;
+       y_f0 = related_34c->y_f0;
+       if (related_34c->sequence_index_13e != 2) {
+           retire();
+           return;
+       }
+   } else {
+       retire();
+       return;
+   }
+   break;
+   ```
+   places the `else { retire(); return; }` block (`related_34c == 0`, which still
+   folds into `0x0058DC26`) between `if (sequence_index_13e != 2)` and `break;`.
+   Both `0x0059192E` and `0x00592570` then fold into `0x0058DE8A` (`0f 85 56 c5 ff ff`
+   and `0f 85 14 b9 ff ff`), closing the root to 0 byte differences.
 
-These spellings were tried with no change: `== 2 ? break`, `else break`,
-`if (== 2) break; retire(); return;`. Compiling only cases 800 and 851 in
-isolation also gives a different layout, so the choice is not local to
-those cases. The next lead is the ordering of retire blocks in the return
-label's predecessor list.
+`scripts/coff_switch_payload.py` also needed two flag-preserving scheduled
+instructions between `cmp` and `ja` added to its allowlist: `lea ebp, [ebx + 2]`
+(`case 811`, `+3123`) and `mov ebx, 2` (`case 854`, `+18121`), with unit coverage
+in `tests/test_coff_switch_payload.py`.
+
+Unsuccessful trials kept for reference: `== 2 ? break`, `else break`,
+`if (== 2) break; retire(); return;`, `case 800` `OUTSIDE` `if/else` (+380 B),
+negative fade in `case 800` (-168 B), `/Ob1` (unchanged), and `/Ob0` (-704 B).
 
 ## What closed the rest
 

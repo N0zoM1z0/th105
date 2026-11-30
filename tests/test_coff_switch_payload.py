@@ -166,6 +166,19 @@ class CompactSwitchTests(unittest.TestCase):
             with self.subTest(load=load), self.assertRaises(ValueError):
                 payload.inspect(body, body, address, size, contract, relocations)
 
+    def test_scheduled_yukari_lea_ebp_ebx_and_mov_ebx_2_preserve_bound(self):
+        # Yukari object811 schedules lea ebp, [ebx+2] and object854 schedules mov ebx, 2 between cmp and ja.
+        for cmp_hex in ('90 83f801 8d6b02', '909090 83f801 bb02000000'):
+            body, address, size, contract, relocations = fixture(
+                compare=bytes.fromhex(cmp_hex))
+            with self.subTest(cmp_hex=cmp_hex):
+                payload.inspect(body, body, address, size, contract, relocations)
+        for bad_hex in ('83f801 8d6c1b02', '909090 83f801 bb03000000'):
+            body, address, size, contract, relocations = fixture(
+                compare=bytes.fromhex(bad_hex))
+            with self.subTest(bad_hex=bad_hex), self.assertRaises(ValueError):
+                payload.inspect(body, body, address, size, contract, relocations)
+
     def test_register_bound_must_be_constant_on_every_incoming_path(self):
         compare = b'\x90' * 8 + bytes.fromhex('bb01000000 90909090 3bc3')
         body, address, size, contract, relocs = fixture(compare=compare)
@@ -521,11 +534,11 @@ class CompactSwitchTests(unittest.TestCase):
         default_cmp = bytes.fromhex('90 83f801 b902000000 55 bfc8000000 8d691e ba90010000')
         b3, a3, s3, c3, r3 = fixture(compare=default_cmp)
         payload.inspect(b3, b3, a3, s3, c3, r3)
-        # Reimu object869 schedules mov ebx, 1 between cmp and ja.
+        # Reimu object869 (1) and Yukari object854 (2) schedule mov ebx, imm between cmp and ja.
         reimu_cmp = bytes.fromhex('909090 83f801 bb01000000')
         b4, a4, s4, c4, r4 = fixture(compare=reimu_cmp)
         payload.inspect(b4, b4, a4, s4, c4, r4)
-        bad_ebx, updated_ebx = changed(b4, c4, 6, bytes.fromhex('bb02000000'))
+        bad_ebx, updated_ebx = changed(b4, c4, 6, bytes.fromhex('bb03000000'))
         with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
             payload.inspect(bad_ebx, bad_ebx, a4, s4, updated_ebx, r4)
         # Negative: unallowlisted push/mov immediate or selector overwrite must fail closed.

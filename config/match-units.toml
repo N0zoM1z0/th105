@@ -22827,7 +22827,7 @@ source = "src/characters/YukariObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_YukariObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "JP1.06a YukariObject slot28 update 0x0058DB80; nonexact by two jne targets (6 bytes) choosing between identical retire copies; callable 33972 and 34800 payload otherwise match. docs/YUKARI_OBJECT_UPDATE_2026_10_25.md."
+notes = "Complete JP1.06a YukariObject slot28 update 0x0058DB80; 33972 callable / 34800 payload canonical exact (20 tables; 157 words; 200 index bytes) on the MI typed view. docs/YUKARI_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-yukari-object-update.functions]]
 address = "0x0058DB80"
