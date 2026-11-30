@@ -698,6 +698,22 @@ in minutes.
     branch to the shared bare `retire` epilogue (`0x00521636`) rather than an
     earlier `color_a = 0; retire()` epilogue (`0x00520C18`) — closed Patchouli
     `case 816` (`0x00522814`).
+  - **Prologue reference hoisting (`Suika` `0x005B0460`).** Writing
+    `int &ownerMode = owner_348->field_4b8;` before the primary switch when a
+    case (`853`) checks that field after callbacks emits the exact prologue
+    `lea eax, [ecx+0x4b8]; mov [esp+0x14], eax`.
+  - **Preventing VC8 16-bit range folding (`Suika` `cases 812, 998`).**
+    Removing a synthetic `short action = owner_348->action_id_13c;` local and
+    reading `owner_348->action_id_13c` directly in both arms of
+    `if (owner_348->action_id_13c > 49 && owner_348->action_id_13c < 150)`
+    keeps two explicit `cmp cx, 0x31 / cmp cx, 0x96` checks (while CSE still
+    caches the single `movzx` load) instead of folding into `add reg, -0x32;
+    cmp reg, 0x63; ja`.
+  - **Splitting trailing `retire(); return;` checks (`Suika` `case 811`).**
+    Writing three independent `if (...) { retire(); return; }` statements
+    instead of one combined `||` check (or bare `retire();` without `return;`)
+    matches `or ecx, -1; add [esi+0x330], ecx` register allocation and shared
+    epilogue folding.
 - **Pre-regalloc `TryTailMerge` cap (`c2.dll:0x10B321E8`) & `I1`/`U1` type check
   (`0x10BF7B50`).**
   - `0x10B321E8` (`cmp dword ptr [eax+0x3b], 0x64; jg`) skips pre-regalloc

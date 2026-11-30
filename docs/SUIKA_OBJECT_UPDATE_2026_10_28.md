@@ -1,8 +1,47 @@
 # SuikaObject complete update, 2026-10-28
 
-`SuikaObject_update_action_state @ 005B0460` has a complete manual source
-hypothesis for 31 primary actions and the default. Whole canonical replay is
-**nonexact**. Source presence, matched counts and metadata do not earn byte credit.
+## Exact match closure (2026-11-30)
+
+`SuikaObject_update_action_state` (`0x005B0460`, unit
+`exact-first-suika-object-update`) now matches the canonical Japanese v1.06a
+executable byte-for-byte under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
+
+- **Callable code** `[0x005B0460, 0x005BD03E)`: **52,190** bytes (52,177
+  reachable + 13 internal alignment bytes), SHA-256
+  `7d949921e4b7bd78fee89e6c400dd0d5f627e7207a4b9f51d075693f1e5b5b46`.
+- **Complete 18-table switch payload** `[0x005B0460, 0x005BD374)`: **53,012**
+  bytes (822 metadata bytes: 18 tables, 155 destination words, 200 remap bytes),
+  SHA-256 `81051d3a275426cada3750802f29fd476452a718e4db0e6e1700438bdc2a677f`.
+
+```bash
+WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-suika-object-update --compare --json
+```
+
+Key source and verifier changes that closed the root:
+- Replaced raw offset macros with the checked MI typed view in
+  [SuikaObjectUpdate.hpp](../src/characters/SuikaObjectUpdate.hpp) and natural
+  C++ in [SuikaObjectUpdate.cpp](../src/characters/SuikaObjectUpdate.cpp).
+- Hoisted `int &ownerMode = owner_348->field_4b8;` before the primary dispatch
+  (used by `case 853`), matching the 71-byte prologue (`lea eax, [ecx+0x4b8];
+  mov [esp+0x14], eax`) exactly.
+- Removed synthetic `short action` locals in `case 812` and `case 998` so VC8
+  keeps separate `cmp cx, 0x31 / cmp cx, 0x96` guards instead of folding into
+  an unsigned range subtraction; removed `goto suika_812_impact`, reversed
+  `switch (g_match_identifier)` blocks (`3, 2, 1, 0`), fixed `fisub` and
+  `time_counter_144 >= params_340[K]` shapes, split `case 811`'s trailing retire
+  checks into three independent `{ retire(); return; }` guards, and flipped
+  `case 815` `case 6`'s alpha check to `if (color_a_113 >= 15)`.
+- Allowlisted flag-preserving `movzx ecx, word ptr [esi + disp]` scheduled
+  between `cmp` and `ja` (`case 930`, `0x005BAAD0`) in
+  [coff_switch_payload.py](../scripts/coff_switch_payload.py), covered by
+  positive and negative tests in
+  [test_coff_switch_payload.py](../tests/test_coff_switch_payload.py).
+
+## Historical diagnostic notes (2026-10-28 – 2026-11-06)
+
+`SuikaObject_update_action_state @ 005B0460` originally began as a complete
+manual source hypothesis for 31 primary actions and the default. The notes
+below preserve the raw target audit and earlier diagnostic observations.
 
 ## Raw target and owner
 

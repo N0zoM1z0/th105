@@ -673,6 +673,45 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
             payload.inspect(body5, body5, address, len(code_lea_bad), contract5, relocs4)
 
+        # Suika object930 schedules flag-preserving `movzx ecx, word ptr [esi + 0x366]` between `cmp` and `ja`.
+        # @0: 83 f8 01 (3B); @3: 0f b7 8e 66 03 00 00 (7B); @10: 77 08 (ja @20, 2B);
+        # @12: ff 24 85 <table@24> (7B); @19: c3 (1B); @20: c3 (1B); @21: 8d 49 00 (3B align)
+        code_movzx = (
+            bytes.fromhex('83f801 0fb78e66030000 7708 ff2485')
+            + struct.pack('<I', address + 24)
+            + bytes.fromhex('c3c3')
+        )
+        body6 = code_movzx + bytes.fromhex('8d4900') + struct.pack('<II', address + 19, address + 20)
+        contract6 = dict(
+            size=len(body6),
+            sha256=hashlib.sha256(body6).hexdigest(),
+            alignment_hex='8d4900',
+            table_offset=24,
+            table_entries=2,
+            jump_offset=12,
+        )
+        relocs6 = [(15, 6, '$TABLE'), (24, 6, '$CASE0'), (28, 6, '$CASE1')]
+        report6 = payload.inspect(body6, body6, address, len(code_movzx), contract6, relocs6)
+        self.assertEqual(report6['reachable_code_bytes'], len(code_movzx))
+
+        # Negative: `movzx eax, word ptr [esi + 0x366]` (0f b7 86) clobbers selector eax between `cmp` and `ja`.
+        code_movzx_bad = (
+            bytes.fromhex('83f801 0fb78666030000 7708 ff2485')
+            + struct.pack('<I', address + 24)
+            + bytes.fromhex('c3c3')
+        )
+        body7 = code_movzx_bad + bytes.fromhex('8d4900') + struct.pack('<II', address + 19, address + 20)
+        contract7 = dict(
+            size=len(body7),
+            sha256=hashlib.sha256(body7).hexdigest(),
+            alignment_hex='8d4900',
+            table_offset=24,
+            table_entries=2,
+            jump_offset=12,
+        )
+        with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
+            payload.inspect(body7, body7, address, len(code_movzx_bad), contract7, relocs6)
+
 
 if __name__ == '__main__':
     unittest.main()

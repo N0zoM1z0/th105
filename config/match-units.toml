@@ -26163,36 +26163,36 @@ source = "src/characters/SuikaObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_SuikaObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete manual JP1.06a SuikaObject slot285b0460 hypothesis,31 actions/default. Target52190 callable/full53012;18 tables/one remap. Whole source remains nonexact; no partial branch credit. See docs/SUIKA_OBJECT_UPDATE_2026_10_28.md."
+notes = "Exact JP1.06a SuikaObject slot28 0x005B0460 reconstruction (31 actions/default, 52190 callable / 53012 payload bytes, 18 jump tables and 1 remap table) using checked MI typed views and natural C++. See docs/SUIKA_OBJECT_UPDATE_2026_10_28.md."
 
 [[units.exact-first-suika-object-update.functions]]
 address = "0x005B0460"
 symbol_base = "?update_action_state@SuikaObjectUpdateView@th105@@UAEXXZ"
 rel32_targets = [
-    "selector_random_roll=0x004067D0",
-    "lookup_orientation_sine_quantized_abs=0x00406360",
-    "lookup_orientation_cosine_quantized_abs=0x004063D0",
-    "atan2_degrees=0x00406540",
+    "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
+    "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
+    "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
+    "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "__ftol2_sse=0x0068A1A0",
-    "SuikaObjectUpdateView_emit_repeated=0x005575C0",
-    "SuikaUpdateMotionView_set_components=0x00435160",
-    "SuikaObjectUpdateView_advance_phase=0x0064CD00",
-    "SuikaObjectUpdateView_spawn_unparented=0x0064CCB0",
-    "SuikaObjectUpdateView_advance_frame=0x004351C0",
-    "SuikaObjectUpdateView_replace_secondary=0x00496420",
-    "SuikaObjectUpdateView_turn_heading=0x004E0BF0",
-    "SuikaObjectUpdateView_advance_six=0x004963A0",
-    "SuikaUpdateOwnerView_dispatch_character_wave_handle=0x0045C030",
-    "SuikaObjectUpdateView_stage_surface_height=0x00435D60",
-    "SuikaObjectUpdateView_publish_bounds_descriptor=0x004FC710",
-    "SuikaObjectUpdateView_position_relative_to_owner=0x005B0400",
-    "SuikaObjectUpdateView_spawn_parented=0x004FCA60",
-    "SuikaObjectUpdateView_update_ping_pong_motion=0x0053CBC0",
-    "SuikaObjectUpdateView_publish_battle_layout_scalar=0x004359D0",
-    "square_float_value=0x00406580",
-    "SuikaObjectUpdateView_emit_effect=0x00435240",
-    "SuikaObjectUpdateView_forward_hit_quantity=0x0045C060",
-    "SuikaUpdateOwnerView_publish_battle_layout_scalar=0x004359D0",
+    "?emit_repeated@SuikaObjectUpdateView@th105@@QAEEHHH@Z=0x005575C0",
+    "?set_components@SuikaUpdateMotionView@th105@@QAEXMM@Z=0x00435160",
+    "?advance_phase@SuikaObjectUpdateView@th105@@QAEEH@Z=0x0064CD00",
+    "?spawn_unparented@SuikaObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z=0x0064CCB0",
+    "?advance_frame@SuikaObjectUpdateView@th105@@QAEEXZ=0x004351C0",
+    "?replace_secondary@SuikaObjectUpdateView@th105@@QAEXHMHHH@Z=0x00496420",
+    "?turn_heading@SuikaObjectUpdateView@th105@@QAEXMMM@Z=0x004E0BF0",
+    "?advance_six@SuikaObjectUpdateView@th105@@QAEEH@Z=0x004963A0",
+    "?dispatch_character_wave_handle@SuikaUpdateOwnerView@th105@@QAEXI@Z=0x0045C030",
+    "?stage_surface_height@SuikaObjectUpdateView@th105@@QAEMXZ=0x00435D60",
+    "?publish_bounds_descriptor@SuikaObjectUpdateView@th105@@QAEXHHHHFFF@Z=0x004FC710",
+    "?position_relative_to_owner@SuikaObjectUpdateView@th105@@QAEPAUSuikaUpdateOwnerView@2@HH@Z=0x005B0400",
+    "?spawn_parented@SuikaObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z=0x004FCA60",
+    "?update_ping_pong_motion@SuikaObjectUpdateView@th105@@QAEXXZ=0x0053CBC0",
+    "?publish_battle_layout_scalar@SuikaObjectUpdateView@th105@@QAEXM@Z=0x004359D0",
+    "?square_float_value@th105@@YAMM@Z=0x00406580",
+    "?emit_effect@SuikaObjectUpdateView@th105@@QAEXHMMEH@Z=0x00435240",
+    "?forward_hit_quantity@SuikaObjectUpdateView@th105@@QAEXHHFC@Z=0x0045C060",
+    "?publish_battle_layout_scalar@SuikaUpdateOwnerView@th105@@QAEXM@Z=0x004359D0",
 ]
 dir32_targets = [
     "__real@3c23d70a=_suika_object_update_006c4680",
@@ -26330,6 +26330,36 @@ dir32_targets = [
     "__real@c3020000=_suika_object_update_006c5c6c",
     "__real@c3160000=_suika_object_update_006c4760",
     "?g_match_identifier@th105@@3HA=_suika_object_update_match_identifier",
+]
+
+[units.exact-first-suika-object-update.functions.switch_payload]
+size = 53012
+sha256 = "81051d3a275426cada3750802f29fd476452a718e4db0e6e1700438bdc2a677f"
+alignment_hex = "8bff"
+load_offset = 57
+jump_offset = 64
+table_offset = 52192
+table_entries = 32
+map_offset = 52320
+map_size = 200
+additional_tables = [
+    { table_offset = 52520, jump_offset = 7062, table_entries = 14, alignment_hex = "" },
+    { table_offset = 52576, jump_offset = 13799, table_entries = 6, alignment_hex = "" },
+    { table_offset = 52600, jump_offset = 17252, table_entries = 9, alignment_hex = "" },
+    { table_offset = 52636, jump_offset = 20565, table_entries = 7, alignment_hex = "" },
+    { table_offset = 52664, jump_offset = 24934, table_entries = 9, alignment_hex = "" },
+    { table_offset = 52700, jump_offset = 26635, table_entries = 4, alignment_hex = "" },
+    { table_offset = 52716, jump_offset = 27391, table_entries = 11, alignment_hex = "" },
+    { table_offset = 52760, jump_offset = 31705, table_entries = 5, alignment_hex = "" },
+    { table_offset = 52780, jump_offset = 32405, table_entries = 4, alignment_hex = "" },
+    { table_offset = 52796, jump_offset = 32627, table_entries = 4, alignment_hex = "" },
+    { table_offset = 52812, jump_offset = 34644, table_entries = 4, alignment_hex = "" },
+    { table_offset = 52828, jump_offset = 34866, table_entries = 4, alignment_hex = "" },
+    { table_offset = 52844, jump_offset = 36205, table_entries = 10, alignment_hex = "" },
+    { table_offset = 52884, jump_offset = 39683, table_entries = 4, alignment_hex = "" },
+    { table_offset = 52900, jump_offset = 41310, table_entries = 5, alignment_hex = "" },
+    { table_offset = 52920, jump_offset = 42617, table_entries = 4, alignment_hex = "" },
+    { table_offset = 52936, jump_offset = 42809, table_entries = 19, alignment_hex = "" },
 ]
 
 [units.exact-first-alice-object-update]

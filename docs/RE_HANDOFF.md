@@ -7,7 +7,38 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current ledger totals.
 
-## Latest milestone: `PatchouliObject` `+0x28` update root exact (`0x00520890`) — 6/15 exact
+## Latest milestone: `SuikaObject` `+0x28` update root exact (`0x005B0460`) — 7/15 exact
+
+`SuikaObject_update_action_state` (`0x005B0460`, unit
+`exact-first-suika-object-update`) is now canonically exact under standalone
+VC8 SP1 `/O2 /GS- /GR /EHsc /MT`, bringing Roster Object `+0x28` roots to
+**7/15 exact** (Remilia, Yuyuko, Iku, Yukari, Tenshi, Patchouli, Suika):
+
+- **Callable code** `[0x005B0460, 0x005BD03E)`: **52,190** bytes (52,177
+  reachable + 13 internal alignment bytes), SHA-256
+  `7d949921e4b7bd78fee89e6c400dd0d5f627e7207a4b9f51d075693f1e5b5b46`.
+- **Complete 18-table switch payload** `[0x005B0460, 0x005BD374)`: **53,012**
+  bytes (822 metadata bytes: 18 tables, 155 destination words, 200 remap bytes),
+  SHA-256 `81051d3a275426cada3750802f29fd476452a718e4db0e6e1700438bdc2a677f`.
+
+```bash
+WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-suika-object-update --compare --json
+```
+
+Key fixes: MI typed view header
+[SuikaObjectUpdate.hpp](../src/characters/SuikaObjectUpdate.hpp), prologue
+`int &ownerMode = owner_348->field_4b8;` hoisting (`case 853`), removing
+synthetic `short action` locals in `812`/`998` (preventing VC8 16-bit range
+folding), removing `goto suika_812_impact`, reversing
+`switch (g_match_identifier)` blocks (`3, 2, 1, 0`), splitting `case 811`'s
+three trailing `{ retire(); return; }` guards, and flipping `case 815` `case 6`
+to `if (color_a_113 >= 15)`. `scripts/coff_switch_payload.py` allowlists
+`movzx ecx, word ptr [esi + disp]` between `cmp` and `ja` (verified by
+`tests/test_coff_switch_payload.py`). See the
+[Suika note](SUIKA_OBJECT_UPDATE_2026_10_28.md) and
+[Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
+
+## Previous milestone: `PatchouliObject` `+0x28` update root exact (`0x00520890`) — 6/15 exact
 
 `PatchouliObject_update_action_state` (`0x00520890`, unit
 `exact-first-patchouli-object-update`) is now canonically exact under standalone

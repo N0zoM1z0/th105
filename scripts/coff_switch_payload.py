@@ -248,10 +248,20 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
     guard = ins[number - 1]
     scheduled = []
     bound_index = number - 2
-    # VC8 can schedule flag-preserving saves, stores, constant FP loads and address setup between CMP and JA.
-    while bound_index > 0 and ins[bound_index].mnemonic in ('push', 'mov', 'lea', 'fst', 'fstp', 'fld'):
+    # VC8 can schedule flag-preserving saves, stores, loads and address setup between CMP and JA.
+    while bound_index > 0 and ins[bound_index].mnemonic in ('push', 'mov', 'movzx', 'lea', 'fst', 'fstp', 'fld'):
         store = ins[bound_index]
         dest = store.operands[0]
+        # Suika object930 schedules `movzx ecx, word ptr [esi + disp]` between CMP and JA without touching CMP flags.
+        if (store.mnemonic == 'movzx' and dest.type == x.X86_OP_REG
+                and dest.reg == x.X86_REG_ECX and selector != x.X86_REG_ECX
+                and store.operands[1].type == x.X86_OP_MEM and store.operands[1].size == 2
+                and store.operands[1].mem.base == x.X86_REG_ESI
+                and not store.operands[1].mem.index and not store.operands[1].mem.segment
+                and 0 <= store.operands[1].mem.disp <= 65535):
+            scheduled.append(store)
+            bound_index -= 1
+            continue
         # Iku object900 schedules a scalar float constant load between CMP and JA without touching CMP flags.
         if (store.mnemonic == 'fld' and len(store.operands) == 1
                 and dest.type == x.X86_OP_MEM and dest.size == 4
