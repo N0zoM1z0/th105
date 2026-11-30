@@ -132,3 +132,21 @@ Native `0x4C1D21..0x4C1D40` stores the RNG(10) product with double-promoted `0.1
 ## Actions 848 and 999 phase dispatch (2026-11-06)
 
 Native action 848 at `0x4C1980` uses a signed three-phase switch, and action 999 at `0x4C7B7C` groups phases 0 and 1 through a signed switch range. The equivalent source conditions now use ordinary switches. Focused VC8 output restores those local signed loads and dispatch branch families while retaining the same handled/default phases. The complete candidate remains nonexact (50224-byte section tail, first mismatch +37); no exact credit is claimed.
+
+## MI typed-view rewrite and 27-hunk reduction (2026-11-30)
+
+Applying the checked MI typed-view rewrite (`MarisaObjectUpdate.hpp`/`.cpp`,
+`sub esp, 0x340`, all 66 LEA packet-array slots matched), converting all 25
+countdown loops to count-up loops, and hoisting the shared `int count;` loop
+counter (snapping all 10 `field_370` `FADD` sites across `811`, `856`, `861`,
+`863`, `869`, and `920`) reduces `0x004BBE00` to **33/43 cases exact** (`42/43`
+cases at `+0 B`, `48,778` vs `48,771` callable bytes, `+7 B`, 27 total hunks):
+
+- `case 920 c10`: `ebx`/`ebp` swap for constants `0`/`2` (`mov byte ptr
+  [esi+0x184], bl` vs immediate `0` at `0x4c5294`), leaving a `+7 B` unmerged
+  prefix (13 hunks in `920` plus 4 shifted remap-table offsets in `prolog`,
+  `865`, `900`, `901`).
+- 8 `fld [esi+0xf0]; fadd [esi+0xf8]` operand-order sites across `804` (2),
+  `821` (2), `827` (1), `863` (2), and `999` (1).
+
+Still nonexact; no exact credit is claimed.
