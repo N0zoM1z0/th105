@@ -636,6 +636,43 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'compact switch register bound lacks a reaching constant'):
             payload.inspect(body3, body3, address, len(code_clobber), contract3, relocs3)
 
+        # Patchouli object821 schedules flag-preserving `lea ebx, [edi - 4]` between `cmp` and `ja`.
+        code_lea = (
+            bytes.fromhex('83f801 8d5ffc 7708 ff2485')
+            + struct.pack('<I', address + 20)
+            + bytes.fromhex('c3c3')
+        )
+        body4 = code_lea + bytes.fromhex('8d4900') + struct.pack('<II', address + 15, address + 16)
+        contract4 = dict(
+            size=len(body4),
+            sha256=hashlib.sha256(body4).hexdigest(),
+            alignment_hex='8d4900',
+            table_offset=20,
+            table_entries=2,
+            jump_offset=8,
+        )
+        relocs4 = [(11, 6, '$TABLE'), (20, 6, '$CASE0'), (24, 6, '$CASE1')]
+        report4 = payload.inspect(body4, body4, address, len(code_lea), contract4, relocs4)
+        self.assertEqual(report4['reachable_code_bytes'], len(code_lea))
+
+        # Negative: `lea eax, [edi - 4]` clobbers selector eax between `cmp` and `ja`.
+        code_lea_bad = (
+            bytes.fromhex('83f801 8d47fc 7708 ff2485')
+            + struct.pack('<I', address + 20)
+            + bytes.fromhex('c3c3')
+        )
+        body5 = code_lea_bad + bytes.fromhex('8d4900') + struct.pack('<II', address + 15, address + 16)
+        contract5 = dict(
+            size=len(body5),
+            sha256=hashlib.sha256(body5).hexdigest(),
+            alignment_hex='8d4900',
+            table_offset=20,
+            table_entries=2,
+            jump_offset=8,
+        )
+        with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
+            payload.inspect(body5, body5, address, len(code_lea_bad), contract5, relocs4)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -677,8 +677,27 @@ in minutes.
   `case 8`. Likewise, in 4-case difficulty switches (`Aya 902`), pairing
   `if (time > N || hp <= 0)` on `case 3/1` with `if (time <= N && hp > 0)
   break;` on `case 2/0` selects the exact `(3, 1)` / `(2, 0)` tail-merge host.
-- **Keep `float + float` operand order explicit.**
-  VC8 loads the RHS memory operand first for `float + float` (`sprite_004.reset_one_118 + state_370` emits `fld [esi+0x370]; fadd [esi+0x11c]`).
+- **Keep `float + float` operand order explicit (and watch global `FADD`/`FMUL`
+  ties).**
+  VC8 loads the RHS memory operand first for `float + float` when uncanonicalized
+  (`sprite_004.reset_one_118 + state_370` emits `fld [esi+0x370]; fadd
+  [esi+0x11c]`). When global CSE canonicalizes commutative `FADD`/`FMUL`,
+  operand order can depend on local-symbol/block creation order earlier in the
+  function (e.g., Patchouli `0x00520890`: removing synthetic `float speed` in
+  `case 800` aligned all seven `FADD` pairs, and `float dir = facing_104;` in
+  `case 821 seq 8` kept `fild [esp+0x10]; fmul [ecx+4]`).
+- **`RedunLoad` (`c2.dll:0x10B9F040`) `lea` constant derivation & `TailMerge`
+  jump-target folding.**
+  - `RedunLoad` (`0x10B9F040` -> `0x10C57820`) replaces `mov ebx, 1` with
+    `lea ebx, [ebp + 2]` only when `RegAlloc` emits `or ebp, -1` earlier in the
+    same basic block (Patchouli `case 815` `0x005220CD`, triggered by splitting
+    `case 800`'s entry bounds check).
+  - Wrapping a conditional burst before a trailing `retire(); return;` as
+    `if (cond) { loop } retire(); return;` (instead of early-return `if (!cond)
+    { retire(); return; } loop; retire(); return;`) lets VC8 redirect the skip
+    branch to the shared bare `retire` epilogue (`0x00521636`) rather than an
+    earlier `color_a = 0; retire()` epilogue (`0x00520C18`) — closed Patchouli
+    `case 816` (`0x00522814`).
 - **Pre-regalloc `TryTailMerge` cap (`c2.dll:0x10B321E8`) & `I1`/`U1` type check
   (`0x10BF7B50`).**
   - `0x10B321E8` (`cmp dword ptr [eax+0x3b], 0x64; jg`) skips pre-regalloc

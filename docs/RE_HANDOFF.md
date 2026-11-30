@@ -7,7 +7,37 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current ledger totals.
 
-## Latest milestone: `TenshiObject` `+0x28` update root exact (`0x0064CD50`) — 5/15 exact
+## Latest milestone: `PatchouliObject` `+0x28` update root exact (`0x00520890`) — 6/15 exact
+
+`PatchouliObject_update_action_state` (`0x00520890`, unit
+`exact-first-patchouli-object-update`) is now canonically exact under standalone
+VC8 SP1 `/O2 /GS- /GR /EHsc /MT`, bringing Roster Object `+0x28` roots to
+**6/15 exact** (Remilia, Yuyuko, Iku, Yukari, Tenshi, Patchouli):
+
+- **Callable code** `[0x00520890, 0x0052CE69)`: **50,649** bytes (50,606
+  reachable + 43 internal alignment bytes), SHA-256
+  `bf3a47cba713db2ffc1d72d9e3803aaa7b5b39e49da0ea11f34aed09ca8ab7ce`.
+- **Complete 21-table switch payload** `[0x00520890, 0x0052D1FC)`: **51,564**
+  bytes (915 metadata bytes: 21 tables, 173 destination words, 219 remap bytes),
+  SHA-256 `6f0593093c471bd996eaa1f871a72f1339e80e5d0291a81224ba9b53608ac0cf`.
+
+```bash
+WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-patchouli-object-update --compare --json
+```
+
+Key fixes: MI typed view header [PatchouliObjectUpdate.hpp](../src/characters/PatchouliObjectUpdate.hpp),
+`case 811` fade polarity `< 10` (fixing `c2.dll:0x10B306C0` `TailMergeLabel`
+`855 -> 821` pairing), splitting `case 800`'s entry guard and inlining its
+synthetic `float speed` local (triggering `c2.dll:0x10B9F040` `RedunLoad`
+`lea ebx, [ebp + 2]` in `case 815`), wrapping `case 816`'s tier burst in
+`if (owner_348->byte_60a >= 2)` (folding `0x00522814` to `0x00521636`), and
+`float dir = facing_104;` in `case 821 seq 8` (`0x005242B3`).
+`scripts/coff_switch_payload.py` allowlists `lea ebx, [edi + disp]` between
+`cmp` and `ja` (verified by `tests/test_coff_switch_payload.py`). See the
+[Patchouli note](PATCHOULI_OBJECT_UPDATE_2026_10_28.md) and
+[Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
+
+## Previous milestone: `TenshiObject` `+0x28` update root exact (`0x0064CD50`) — 5/15 exact
 
 `TenshiObject_update_action_state` (`0x0064CD50`, unit
 `exact-first-tenshi-object-update`) is now canonically exact under standalone
@@ -290,11 +320,10 @@ Choose the next high-value target cluster from the canonical ledgers and verify
 each function with strict zero-difference comparison before granting exact
 credit:
 
-- **Roster Object `+0x28` update roots (4/15 exact: Remilia, Yuyuko, Iku,
-  Yukari).** Next highest-value standalone-solvable targets:
-  1. Convert the untouched offset-macro roots with zero `0xf0 -> 0xf8` sites:
-     `PatchouliObject` (`0x00520890`), `ReimuObject` (`0x00496540`),
-     `TenshiObject` (`0x0064CD50`), and `SuikaObject` (`0x005B0460`), then
+- **Roster Object `+0x28` update roots (6/15 exact: Remilia, Yuyuko, Iku,
+  Yukari, Tenshi, Patchouli).** Next highest-value standalone-solvable targets:
+  1. Convert the remaining zero-`0xf0 -> 0xf8` roots:
+     `SuikaObject` (`0x005B0460`) and `ReimuObject` (`0x00496540`), then
      `UdongeObject` (`0x005D46C0`).
   2. Revisit the harder LTCG / `0xf0 -> 0xf8` / allocator-tie tier
      (`YoumuObject`, `AliceObject`, `SakuyaObject`, `AyaObject`,

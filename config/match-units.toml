@@ -25956,40 +25956,40 @@ source = "src/characters/PatchouliObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_PatchouliObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete manual JP1.06a PatchouliObject slot28520890 hypothesis,30 actions/default. Target50649 callable/full51564;21 tables/two remaps. Whole source remains nonexact; no partial branch credit. See docs/PATCHOULI_OBJECT_UPDATE_2026_10_28.md."
+notes = "Exact JP1.06a PatchouliObject slot28 0x00520890 update root (50649 callable B / 51564 full switch payload B; 21 tables, two remaps). See docs/PATCHOULI_OBJECT_UPDATE_2026_10_28.md."
 
 [[units.exact-first-patchouli-object-update.functions]]
 address = "0x00520890"
 symbol_base = "?update_action_state@PatchouliObjectUpdateView@th105@@UAEXXZ"
 rel32_targets = [
-    "selector_random_roll=0x004067D0",
-    "lookup_orientation_sine_quantized_abs=0x00406360",
-    "lookup_orientation_cosine_quantized_abs=0x004063D0",
-    "atan2_degrees=0x00406540",
+    "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
+    "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
+    "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
+    "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "__ftol2_sse=0x0068A1A0",
-    "PatchouliObjectUpdateView_emit_repeated=0x005575C0",
-    "PatchouliUpdateMotionView_set_components=0x00435160",
-    "PatchouliObjectUpdateView_advance_phase=0x0064CD00",
-    "PatchouliObjectUpdateView_spawn_unparented=0x0064CCB0",
-    "PatchouliObjectUpdateView_advance_frame=0x004351C0",
-    "PatchouliObjectUpdateView_replace_secondary=0x00496420",
-    "PatchouliObjectUpdateView_turn_heading=0x004E0BF0",
-    "PatchouliObjectUpdateView_advance_six=0x004963A0",
-    "PatchouliUpdateOwnerView_dispatch_character_wave_handle=0x0045C030",
-    "PatchouliObjectUpdateView_stage_surface_height=0x00435D60",
-    "PatchouliObjectUpdateView_publish_bounds_descriptor=0x004FC710",
-    "PatchouliObjectUpdateView_position_relative_to_owner=0x005B0400",
-    "PatchouliObjectUpdateView_spawn_parented=0x004FCA60",
-    "PatchouliObjectUpdateView_update_ping_pong_motion=0x0053CBC0",
-    "lookup_orientation_sine=0x00406480",
-    "lookup_orientation_cosine=0x004064B0",
-    "lookup_orientation_ratio_quantized_abs=0x004064D0",
-    "absolute_scalar_float=0x00406330",
-    "PatchouliUpdateMotionView_selector_random_range=0x004351A0",
-    "PatchouliObjectUpdateView_release_secondary=0x004963F0",
-    "PatchouliObjectUpdateView_release_auxiliary=0x00520860",
-    "PatchouliObjectUpdateView_has_crossed_stage_surface_while_descending=0x005F9310",
-    "PatchouliObjectUpdateView_publish_battle_layout_scalar=0x004359D0",
+    "?emit_repeated@PatchouliObjectUpdateView@th105@@QAEEHHH@Z=0x005575C0",
+    "?set_components@PatchouliUpdateMotionView@th105@@QAEXMM@Z=0x00435160",
+    "?advance_phase@PatchouliObjectUpdateView@th105@@QAEEH@Z=0x0064CD00",
+    "?spawn_unparented@PatchouliObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z=0x0064CCB0",
+    "?advance_frame@PatchouliObjectUpdateView@th105@@QAEEXZ=0x004351C0",
+    "?replace_secondary@PatchouliObjectUpdateView@th105@@QAEXHMHHH@Z=0x00496420",
+    "?turn_heading@PatchouliObjectUpdateView@th105@@QAEXMMM@Z=0x004E0BF0",
+    "?advance_six@PatchouliObjectUpdateView@th105@@QAEEH@Z=0x004963A0",
+    "?dispatch_character_wave_handle@PatchouliUpdateFighterView@th105@@QAEXI@Z=0x0045C030",
+    "?stage_surface_height@PatchouliObjectUpdateView@th105@@QAEMXZ=0x00435D60",
+    "?publish_bounds_descriptor@PatchouliObjectUpdateView@th105@@QAEXHHHHFFF@Z=0x004FC710",
+    "?position_relative_to_owner@PatchouliObjectUpdateView@th105@@QAEPAUPatchouliUpdateFighterView@2@HH@Z=0x005B0400",
+    "?spawn_parented@PatchouliObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z=0x004FCA60",
+    "?update_ping_pong_motion@PatchouliObjectUpdateView@th105@@QAEXXZ=0x0053CBC0",
+    "?lookup_orientation_sine@th105@@YAMH@Z=0x00406480",
+    "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
+    "?lookup_orientation_ratio_quantized_abs@th105@@YAMH@Z=0x004064D0",
+    "?absolute_scalar_float@th105@@YAMM@Z=0x00406330",
+    "?selector_random_range@PatchouliUpdateMotionView@th105@@QAEHHH@Z=0x004351A0",
+    "?release_secondary@PatchouliObjectUpdateView@th105@@QAEXXZ=0x004963F0",
+    "?release_auxiliary@PatchouliObjectUpdateView@th105@@QAEXXZ=0x00520860",
+    "?has_crossed_stage_surface_while_descending@PatchouliObjectUpdateView@th105@@QAEHXZ=0x005F9310",
+    "?publish_battle_layout_scalar@PatchouliObjectUpdateView@th105@@QAEXM@Z=0x004359D0",
 ]
 dir32_targets = [
     "__real@00000000=_patchouli_object_update_006d6ea8",
@@ -26122,6 +26122,39 @@ dir32_targets = [
     "__real@c52be000=_patchouli_object_update_006c4f58",
     "__real@c57a0000=_patchouli_object_update_006c4f5c",
     "?g_match_identifier@th105@@3HA=_patchouli_object_update_match_identifier",
+]
+
+[units.exact-first-patchouli-object-update.functions.switch_payload]
+size = 51564
+sha256 = "6f0593093c471bd996eaa1f871a72f1339e80e5d0291a81224ba9b53608ac0cf"
+alignment_hex = "8d4900"
+load_offset = 41
+jump_offset = 48
+table_offset = 50652
+table_entries = 31
+map_offset = 50776
+map_size = 199
+additional_tables = [
+    { table_offset = 50976, jump_offset = 243, table_entries = 4, alignment_hex = "90" },
+    { table_offset = 50992, jump_offset = 1688, table_entries = 11, alignment_hex = "" },
+    { table_offset = 51036, jump_offset = 7606, table_entries = 7, alignment_hex = "" },
+    { table_offset = 51064, jump_offset = 11938, table_entries = 10, alignment_hex = "" },
+    { table_offset = 51104, jump_offset = 15428, table_entries = 6, alignment_hex = "" },
+    { table_offset = 51128, jump_offset = 20016, table_entries = 4, alignment_hex = "" },
+    { table_offset = 51144, jump_offset = 21409, table_entries = 14, alignment_hex = "" },
+    { table_offset = 51200, jump_offset = 23451, table_entries = 7, alignment_hex = "" },
+    { table_offset = 51228, jump_offset = 25892, table_entries = 4, alignment_hex = "" },
+    { table_offset = 51244, jump_offset = 26940, table_entries = 8, alignment_hex = "" },
+    { table_offset = 51276, jump_offset = 29477, table_entries = 10, alignment_hex = "" },
+    { table_offset = 51316, jump_offset = 32232, table_entries = 4, alignment_hex = "", map_offset = 51332, map_size = 20, load_offset = 32225 },
+    { table_offset = 51352, jump_offset = 35371, table_entries = 6, alignment_hex = "" },
+    { table_offset = 51376, jump_offset = 39122, table_entries = 12, alignment_hex = "" },
+    { table_offset = 51424, jump_offset = 41546, table_entries = 6, alignment_hex = "" },
+    { table_offset = 51448, jump_offset = 43773, table_entries = 6, alignment_hex = "" },
+    { table_offset = 51472, jump_offset = 44522, table_entries = 4, alignment_hex = "" },
+    { table_offset = 51488, jump_offset = 47385, table_entries = 11, alignment_hex = "" },
+    { table_offset = 51532, jump_offset = 47869, table_entries = 4, alignment_hex = "" },
+    { table_offset = 51548, jump_offset = 48661, table_entries = 4, alignment_hex = "" },
 ]
 
 [units.exact-first-suika-object-update]

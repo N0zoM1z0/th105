@@ -1,9 +1,46 @@
-# PatchouliObject complete update, 2026-10-28
+# PatchouliObject complete update (`0x00520890`) — exact
 
-`PatchouliObject_update_action_state @ 00520890` now has a complete manual
-source hypothesis for 30 primary actions and the default. It is **not exact**.
-The whole callable and metadata were compiled/replayed before local controls.
-No isolated case, normalized instruction stream, or matching count earns credit.
+`PatchouliObject_update_action_state @ 0x00520890` (unit
+`exact-first-patchouli-object-update`) is **canonically exact** under
+standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` across all **50,649** callable code
+bytes (`bf3a47cba713db2ffc1d72d9e3803aaa7b5b39e49da0ea11f34aed09ca8ab7ce`) and
+the complete **51,564**-byte 21-table switch payload
+(`6f0593093c471bd996eaa1f871a72f1339e80e5d0291a81224ba9b53608ac0cf`; 173 table
+entries, 219 remap bytes, 915 metadata bytes):
+
+```bash
+WINEDEBUG=-all DISPLAY= WAYLAND_DISPLAY= scripts/repo-python scripts/build.py --unit exact-first-patchouli-object-update --compare --json
+```
+
+Key changes closing the root:
+
+- **Typed MI receiver view**: replaced offset macros with checked `offsetof`
+  members in [PatchouliObjectUpdate.hpp](../src/characters/PatchouliObjectUpdate.hpp)
+  (`PatchouliLifetimeBase`, `PatchouliAttackBase`, `PatchouliUpdateMotionView`,
+  `PatchouliUpdateFighterView`, `PatchouliObjectUpdateView`).
+- **Case-level control-flow and `c2.dll` alignment**:
+  - Flipped `case 811`'s fade guard (`if (color_a_113 < 10)`) to keep `811`
+    byte-identical while reordering `L_ret->preds` in `c2.dll:0x10B306C0`
+    (`TailMergeLabel`) so `case 855` merges into `case 821` instead of `821`
+    merging into `810`.
+  - Split `case 800`'s entry bounds guard (`if (x_ec > 1380.0f)`) and inlined
+    `case 800`'s synthetic `float speed` local so `c2.dll:0x10B9F040`
+    (`RedunLoad` / `0x10C57820`) emits `or ebp, -1; xor edi, edi; cmp ...; lea
+    ebx, [ebp + 2]` in `case 815` (`0x005220CD`), snapping all downstream
+    branch relaxation and alignment NOPs across the 50 KiB body.
+  - Structured `case 816`'s tier burst as `if (owner_348->byte_60a >= 2) { for
+    (...) ... } retire(); return;` so `0x00522814` jumps to `0x00521636`
+    instead of `0x00520C18`.
+  - Kept `float dir = facing_104;` in `case 821 seq 8` (`0x005242B3`) so VC8
+    emits `fild [esp+0x10]; fmul [ecx+4]` and matches all seven commutative
+    `FADD` operand-order pairs simultaneously.
+- **Switch-payload validator**: allowlisted flag-preserving `lea ebx, [edi +
+  disp]` between `cmp` and `ja` (`case 821`, `0x00523729`) in
+  [scripts/coff_switch_payload.py](../scripts/coff_switch_payload.py) with
+  positive and negative unit tests in
+  [tests/test_coff_switch_payload.py](../tests/test_coff_switch_payload.py).
+
+Historical pre-exact notes from 2026-10-28 through 2026-11-06 are retained below.
 
 ## Canonical observations
 
