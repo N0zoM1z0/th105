@@ -15,7 +15,17 @@ namespace th105 {
 // That callee consumes a low word in a four-byte slot; see the 202-byte witness
 // in docs/AYA_ENTRY_SEQUENCE_WORD_ABI_2026_10_19.md.
 
-class AyaObjectActionView {
+// Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
+class AyaLifetimeBase {
+public:
+    __forceinline void retire() { --lifetime_330; }
+
+    int lifetime_330;
+    unsigned char unknown_334[4];
+};
+
+// Matches CharacterObject's primary AttackObject base at +0x000..+0x330.
+class AyaAttackBase {
 public:
     virtual void scalar_delete_slot_00();
     virtual int set_action_sequence_and_finalize(short action, int sequence);
@@ -33,13 +43,6 @@ public:
     virtual void prepare_render_transform();
     virtual void render_color_mode();
     virtual void initialize_action_entry();
-
-    void continue_action_980_596370();
-
-    int has_crossed_stage_surface_while_descending();
-    unsigned char advance_frame_and_dispatch();
-    unsigned char advance_state_six_counter_conditional(int limit);
-    unsigned char advance_phase_counter_conditional(int limit);
 
     AnimationSpriteState sprite_004;
     unsigned int state_130;
@@ -72,8 +75,21 @@ public:
     int phase_state_180;
     unsigned char phase_index_184;
     unsigned char unknown_185[0x1ab];
-    int lifetime_330;
-    unsigned char unknown_334[0x0c];
+};
+
+class AyaObjectActionView : public AyaLifetimeBase, public AyaAttackBase {
+public:
+    virtual void update_action_state();
+    virtual void initialize_action_entry();
+
+    void continue_action_980_596370();
+
+    int has_crossed_stage_surface_while_descending();
+    unsigned char advance_frame_and_dispatch();
+    unsigned char advance_state_six_counter_conditional(int limit);
+    unsigned char advance_phase_counter_conditional(int limit);
+
+    unsigned char unknown_338[8];
     float *heading_340;
     short state_344;
     unsigned char unknown_346[2];

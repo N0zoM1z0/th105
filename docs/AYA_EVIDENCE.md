@@ -101,6 +101,16 @@ Open residuals:
   further reduces the MI typed-view rewrite to 11 hunks (residual includes
   `0xf0 -> 0xf8` sites).
 
+### MI typed-view checkpoint (2026-11-30)
+
+Applying the MI typed-view `retire()` rewrite and inlining `owner->target_170->facing`
+in `case 852` reduces `0x0061A290` on `main` to **28/33 cases exact** (`10` total
+hunks including prolog remap, `19,715` vs `19,522` callable bytes, `+193 B`,
+zero `0xf0 -> 0xf8` sites): `815`/`816` (`select_sequence(2)` tail-merge,
+`-3 B`), `817` (`0x61b2dd` `fld/fadd` swap), `861` (`+196 B` unmerged tail
+into `826`), and `900`/`990` (`esp+0x18` vs `esp+0x14` rounding temp). Still
+nonexact; no exact credit is claimed.
+
 ## CPU policy `0x006126E0` and Object initializer `0x0061F0B0` (exact)
 
 - `AyaCpuActionPolicy.cpp` (`gpt-web-aya-cpu-action-policy`, commit `b75c42c0`)

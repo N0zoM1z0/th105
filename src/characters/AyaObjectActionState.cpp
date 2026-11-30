@@ -46,12 +46,12 @@ void AyaObjectActionView::update_action_state()
     switch (action_id_13c) {
     case 800:
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         if (sequence_index_13e == 0) {
             if (effect_emitter()->emit_repeated_effects_for_owner_state(0, 0, 5)) {
-                --lifetime_330;
+                retire();
                 return;
             }
             advance_phase_counter_conditional(1);
@@ -63,7 +63,7 @@ void AyaObjectActionView::update_action_state()
                 || sprite_004.object_x_0e8 < -100.0f
                 || sprite_004.object_y_0ec > 1000.0f
                 || sprite_004.object_y_0ec < -160.0f)) {
-                --lifetime_330;
+                retire();
                 return;
             }
         }
@@ -80,17 +80,17 @@ void AyaObjectActionView::update_action_state()
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         sprite_004.object_y_0ec += motion_core()->component_f4;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
 
     case 801: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         if (sequence_index_13e == 0) {
             if (effect_emitter()->emit_repeated_effects_for_owner_state(0, 3, 7)) {
-                --lifetime_330;
+                retire();
                 return;
             }
             if (!(time_counter_144 % 2)) {
@@ -122,35 +122,35 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_one_11c = static_cast<float>(
                 sprite_004.reset_one_11c + static_cast<double>(0.1f));
             if (prior_alpha < 5) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = prior_alpha - 5;
         }
         if (sequence_index_13e == 2) {
             if (sprite_004.color_a_10f < 20) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f -= 20;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140
             && sequence_index_13e == 2) {
-            --lifetime_330;
+            retire();
         }
         return;
     }
 
     case 804:
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         if (sequence_index_13e == 0) {
             if (effect_emitter()->emit_repeated_effects_for_owner_state(0, 3, 10)) {
-                --lifetime_330;
+                retire();
                 return;
             }
         }
@@ -167,7 +167,7 @@ void AyaObjectActionView::update_action_state()
                 || sprite_004.object_x_0e8 < -100.0f
                 || sprite_004.object_y_0ec > 1000.0f
                 || sprite_004.object_y_0ec < -160.0f)) {
-                --lifetime_330;
+                retire();
                 return;
             }
             if (time_counter_144 > 60) {
@@ -183,14 +183,14 @@ void AyaObjectActionView::update_action_state()
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         sprite_004.object_y_0ec += motion_core()->component_f4;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
 
     case 807: {
         if (phase_state_180 == 5
             || (!sequence_index_13e
                 && effect_emitter()->emit_repeated_effects_for_owner_state(0, 0, 10))) {
-            --lifetime_330;
+            retire();
             return;
         }
         if (sequence_index_13e == 0) {
@@ -213,7 +213,7 @@ void AyaObjectActionView::update_action_state()
         }
         if (sequence_index_13e == 1) {
             if (sprite_004.color_a_10f <= 15) {
-                --lifetime_330;
+                retire();
                 return;
             }
             double const next_angle = sprite_004.reset_zero_128 + 10.0;
@@ -238,22 +238,22 @@ void AyaObjectActionView::update_action_state()
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         sprite_004.object_y_0ec += motion_core()->component_f4;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140
             && sequence_index_13e == 2) {
-            --lifetime_330;
+            retire();
         }
         return;
     }
 
     case 810: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         if (sequence_index_13e < 3
             && effect_emitter()->emit_repeated_effects_for_owner_state(0, 5, 10)) {
-            --lifetime_330;
+            retire();
             return;
         }
         short const sequence = sequence_index_13e;
@@ -270,7 +270,7 @@ void AyaObjectActionView::update_action_state()
                 || sprite_004.object_x_0e8 < -100.0
                 || sprite_004.object_y_0ec > 1000.0
                 || sprite_004.object_y_0ec < -160.0f)) {
-                --lifetime_330;
+                retire();
                 return;
             }
             double object_y;
@@ -307,7 +307,7 @@ void AyaObjectActionView::update_action_state()
             if (sprite_004.object_x_0e8 > 1380.0f
                 || sprite_004.object_x_0e8 < -100.0f
                 || sprite_004.object_y_0ec > 1000.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
             if (frame_timer_142 > 60 || phase_state_180)
@@ -327,18 +327,18 @@ void AyaObjectActionView::update_action_state()
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         sprite_004.object_y_0ec += motion_core()->component_f4;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
     case 811: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         if (sequence_index_13e == 0) {
             if (effect_emitter()->emit_repeated_effects_for_owner_state(0, 0, 7)) {
-                --lifetime_330;
+                retire();
                 return;
             }
             if (!(time_counter_144 % 3)) {
@@ -371,35 +371,35 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_one_11c = static_cast<float>(
                 sprite_004.reset_one_11c + static_cast<double>(0.1f));
             if (prior_alpha < 5) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = prior_alpha - 5;
         }
         if (sequence_index_13e == 2) {
             if (sprite_004.color_a_10f < 20) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f -= 20;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140
             && sequence_index_13e == 2) {
-            --lifetime_330;
+            retire();
         }
         return;
     }
 
     case 812: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         switch (sequence_index_13e) { case 1: {
             if (sprite_004.color_a_10f < 20) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f -= 20;
@@ -430,7 +430,7 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_one_11c = scale;
             if (!negative_counter) {
                 if (sprite_004.color_a_10f <= 5) {
-                    --lifetime_330;
+                    retire();
                     return;
                 }
                 sprite_004.color_a_10f -= 5;
@@ -438,7 +438,7 @@ void AyaObjectActionView::update_action_state()
         } break; case 0: {
             if (!frame_index_140
                 && effect_emitter()->emit_repeated_effects_for_owner_state(0, 0, 4)) {
-                --lifetime_330;
+                retire();
                 return;
             }
             if (phase_state_180 == 6 && ++state_six_counter_384 < 10) {
@@ -454,8 +454,8 @@ void AyaObjectActionView::update_action_state()
                 * heading_340[1]);
             sprite_004.object_x_0e8 = static_cast<float>(
                 lookup_orientation_cosine_quantized_abs(static_cast<float>(
-                    static_cast<signed char>(sprite_004.object_facing_100)
-                    * static_cast<double>(heading_340[0])))
+                    static_cast<double>(heading_340[0])
+                    * static_cast<signed char>(sprite_004.object_facing_100)))
                 * state_378 + state_370);
             sprite_004.object_y_0ec = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(static_cast<float>(
@@ -473,17 +473,17 @@ void AyaObjectActionView::update_action_state()
             || sprite_004.object_x_0e8 < -300.0f
             || sprite_004.object_y_0ec > 1200.0f
             || sprite_004.object_y_0ec < -300.0f) {
-            --lifetime_330;
+            retire();
             return;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
     case 815: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         CharacterObjectEffectEmitter *const owner = fighter_owner_348;
@@ -519,13 +519,13 @@ void AyaObjectActionView::update_action_state()
             }
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
     case 816: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         CharacterObjectEffectEmitter *const owner = fighter_owner_348;
@@ -563,18 +563,18 @@ void AyaObjectActionView::update_action_state()
             }
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
     case 817: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         switch (sequence_index_13e) { case 0: {
             if (effect_emitter()->emit_repeated_effects_for_owner_state(0, 4, 3)) {
-                --lifetime_330;
+                retire();
                 return;
             }
             if (!(time_counter_144 % 2)) {
@@ -595,7 +595,7 @@ void AyaObjectActionView::update_action_state()
                 heading_340[1] = static_cast<float>(
                     heading_340[1] * 0.8500000238418579);
                 if (sprite_004.color_a_10f < 10) {
-                    --lifetime_330;
+                    retire();
                     return;
                 }
                 sprite_004.color_a_10f -= 10;
@@ -613,42 +613,41 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_zero_128 = static_cast<float>(
                 sprite_004.reset_zero_128 + 10.0);
             if (current_alpha < 15) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 15);
         } break; case 2: {
-            float const prior_rotation = sprite_004.reset_zero_128;
             unsigned char const current_alpha = sprite_004.color_a_10f;
-            sprite_004.reset_zero_128 = static_cast<float>(prior_rotation + state_370);
+            sprite_004.reset_zero_128 += state_370;
             state_370 = static_cast<float>(state_370 * 0.949999988079071);
             float const scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.1f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
             if (current_alpha < 20) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 20);
         } break; }
     }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140
             && sequence_index_13e == 2) {
-            --lifetime_330;
+            retire();
         }
         return;
 
     case 820: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         if (sequence_index_13e == 0 || sequence_index_13e == 4) {
             if (effect_emitter()->emit_repeated_effects_for_owner_state(0, 5, 10)) {
-                --lifetime_330;
+                retire();
                 return;
             }
         }
@@ -682,7 +681,7 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
             if (current_alpha <= 15) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 15);
@@ -699,7 +698,7 @@ void AyaObjectActionView::update_action_state()
             unsigned char const current_alpha = sprite_004.color_a_10f;
             sprite_004.reset_one_11c = sprite_004.reset_one_118;
             if (current_alpha <= 15) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 15);
@@ -720,7 +719,7 @@ void AyaObjectActionView::update_action_state()
             if (sprite_004.object_x_0e8 > 1380.0f
                 || sprite_004.object_x_0e8 < -100.0f
                 || sprite_004.object_y_0ec > 1000.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
@@ -742,16 +741,16 @@ void AyaObjectActionView::update_action_state()
             sprite_004.object_y_0ec += motion_core()->component_f4;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140
             && sequence_index_13e == 6) {
-            --lifetime_330;
+            retire();
         }
         return;
     }
 
     case 821: {
-        if (phase_state_180 == 5) { --lifetime_330; return; }
+        if (phase_state_180 == 5) { retire(); return; }
         if (sequence_index_13e == 0) {
             state_364 += 6;
             if (state_364 >= 90) state_364 = 90;
@@ -771,20 +770,20 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + state_374);
             float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.02f);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
-            if (!negative_counter) { if (sprite_004.color_a_10f <= 5) { --lifetime_330; return; } sprite_004.color_a_10f -= 5; }
+            if (!negative_counter) { if (sprite_004.color_a_10f <= 5) { retire(); return; } sprite_004.color_a_10f -= 5; }
         }
         if (sequence_index_13e == 2) {
             CharacterObjectEffectEmitter *const owner = fighter_owner_348;
             short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
             short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
-            if (owner_action != 545 || owner_sequence == 2) { --lifetime_330; return; }
+            if (owner_action != 545 || owner_sequence == 2) { retire(); return; }
             sprite_004.object_x_0e8 = static_cast<float>(static_cast<double>(owner->x_ec) + 20 * static_cast<signed char>(sprite_004.object_facing_100));
             sprite_004.object_y_0ec = owner->y_f0;
         }
         if (sequence_index_13e == 3) {
             motion_core()->component_f0 = static_cast<float>(motion_core()->component_f0 - 0.5);
             if (motion_core()->component_f0 < 10.0f) motion_core()->component_f0 = 10.0f;
-            if (phase_state_180 == 5 || sprite_004.object_x_0e8 > 1480.0f || sprite_004.object_x_0e8 < -200.0f || effect_emitter()->emit_repeated_effects_for_owner_state(0, 2, 5)) { --lifetime_330; return; }
+            if (phase_state_180 == 5 || sprite_004.object_x_0e8 > 1480.0f || sprite_004.object_x_0e8 < -200.0f || effect_emitter()->emit_repeated_effects_for_owner_state(0, 2, 5)) { retire(); return; }
             if (phase_state_180 == 6 && ++state_six_counter_384 < 20) { ++phase_index_184; phase_state_180 = 0; }
             double object_y;
             if (phase_state_180
@@ -809,7 +808,7 @@ void AyaObjectActionView::update_action_state()
             float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.2f);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + 15.0);
-            if (current_alpha <= 20) { --lifetime_330; return; }
+            if (current_alpha <= 20) { retire(); return; }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 20);
         }
         if (sequence_index_13e == 6) {
@@ -817,23 +816,23 @@ void AyaObjectActionView::update_action_state()
             float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.15f);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + 25.0);
-            if (current_alpha <= 10) { --lifetime_330; return; }
+            if (current_alpha <= 10) { retire(); return; }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 10);
         }
-        if (advance_frame_and_dispatch()) --lifetime_330;
-        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 1) --lifetime_330;
-        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 5) --lifetime_330;
+        if (advance_frame_and_dispatch()) retire();
+        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 1) retire();
+        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 5) retire();
         return;
     }
 
     case 822: {
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         switch (sequence_index_13e) { case 0: {
             if (effect_emitter()->emit_repeated_effects_for_owner_state(0, 4, 3)) {
-                --lifetime_330;
+                retire();
                 return;
             }
             if (!(time_counter_144 % 2)) {
@@ -852,7 +851,7 @@ void AyaObjectActionView::update_action_state()
                 heading_340[1] = static_cast<float>(
                     heading_340[1] * 0.8500000238418579);
                 if (sprite_004.color_a_10f < 10) {
-                    --lifetime_330;
+                    retire();
                     return;
                 }
                 sprite_004.color_a_10f -= 10;
@@ -865,7 +864,7 @@ void AyaObjectActionView::update_action_state()
                 || sprite_004.object_x_0e8 < -200.0f
                 || sprite_004.object_y_0ec > 1480.0f
                 || sprite_004.object_y_0ec < -400.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
         } break; case 1: {
@@ -877,37 +876,36 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_zero_128 = static_cast<float>(
                 sprite_004.reset_zero_128 + 10.0);
             if (current_alpha < 15) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 15);
         } break; case 2: {
-            float const prior_rotation = sprite_004.reset_zero_128;
             unsigned char const current_alpha = sprite_004.color_a_10f;
-            sprite_004.reset_zero_128 = static_cast<float>(prior_rotation + state_370);
+            sprite_004.reset_zero_128 += state_370;
             state_370 = static_cast<float>(state_370 * 0.949999988079071);
             float const scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.1f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
             if (current_alpha < 20) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 20);
         } break; }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140
             && sequence_index_13e == 2) {
-            --lifetime_330;
+            retire();
         }
         return;
     }
 
     case 825:
         if (phase_state_180 == 5) {
-            --lifetime_330;
+            retire();
             return;
         }
         switch (sequence_index_13e) {
@@ -950,7 +948,7 @@ void AyaObjectActionView::update_action_state()
                 || sprite_004.object_x_0e8 < -100.0f
                 || sprite_004.object_y_0ec > 1000.0f
                 || sprite_004.object_y_0ec < -200.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
             break;
@@ -961,7 +959,7 @@ void AyaObjectActionView::update_action_state()
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         sprite_004.object_y_0ec += motion_core()->component_f4;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
 
     case 826: {
@@ -971,21 +969,21 @@ void AyaObjectActionView::update_action_state()
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) != 565
                 && *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) != 567) {
                 if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) >= 50
-                    && *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) <= 149) { --lifetime_330; return; }
+                    && *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) <= 149) { retire(); return; }
                 if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) >= 500
-                    && *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) <= 700) { --lifetime_330; return; }
+                    && *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) <= 700) { retire(); return; }
             } else {
                 short const owner_frame = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x140);
                 short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
-                if (!owner_frame && !owner_sequence) { --lifetime_330; return; }
+                if (!owner_frame && !owner_sequence) { retire(); return; }
             }
-            if (!phase_index_184) { --lifetime_330; return; }
+            if (!phase_index_184) { retire(); return; }
             double owner_y = owner->y_f0;
             if (aya_stage_surface_height_at_x(this) >= owner_y
-                && heading_340[0] == 1.0f) { --lifetime_330; return; }
+                && heading_340[0] == 1.0f) { retire(); return; }
             owner_y = fighter_owner_348->y_f0;
             if (aya_stage_surface_height_at_x(this) < owner_y
-                && heading_340[0] == 0.0f) { --lifetime_330; return; }
+                && heading_340[0] == 0.0f) { retire(); return; }
             CharacterObjectEffectEmitter *const position_owner = fighter_owner_348;
             sprite_004.object_x_0e8 = position_owner->x_ec;
             sprite_004.object_y_0ec = static_cast<float>(static_cast<double>(position_owner->y_f0) + 100.0);
@@ -999,7 +997,7 @@ void AyaObjectActionView::update_action_state()
                     reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (phase_state_180 == 6) {
-                if (++state_six_counter_384 >= 5) { --lifetime_330; return; }
+                if (++state_six_counter_384 >= 5) { retire(); return; }
                 ++phase_index_184;
                 phase_state_180 = 0;
             }
@@ -1020,7 +1018,7 @@ void AyaObjectActionView::update_action_state()
             if (state_370 < 0.0099999998f) state_370 = 0.0099999998f;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
@@ -1063,7 +1061,7 @@ void AyaObjectActionView::update_action_state()
         sprite_004.object_x_0e8 +=
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
@@ -1112,7 +1110,7 @@ void AyaObjectActionView::update_action_state()
             }
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
@@ -1177,42 +1175,40 @@ void AyaObjectActionView::update_action_state()
                 state_374 = static_cast<float>(state_374 - 0.5);
                 if (state_374 < 0.0f) state_374 = 0.0f;
             }
-            if (time_counter_144 == 240) { --lifetime_330; return; }
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(target_170) + 0x174) <= 0) { --lifetime_330; return; }
+            if (time_counter_144 == 240) { retire(); return; }
+            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(target_170) + 0x174) <= 0) { retire(); return; }
             CharacterObjectEffectEmitter *const owner = fighter_owner_348;
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x174) <= 0) { --lifetime_330; return; }
-            CharacterObjectEffectEmitter *const owner_target = owner->target_170;
-            int const nested_facing = *reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_target) + 0x104);
+            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x174) <= 0) { retire(); return; }
             if (sprite_004.object_facing_100 == -1) {
                 *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(owner) + 0x6ac) =
-                    static_cast<float>(static_cast<double>(nested_facing) * -state_374);
+                    static_cast<float>(static_cast<double>(*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner->target_170) + 0x104)) * (-state_374));
             } else {
                 *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(owner) + 0x6ac) =
-                    static_cast<float>(nested_facing) * state_374;
+                    static_cast<float>(static_cast<double>(*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner->target_170) + 0x104)) * state_374);
             }
         }
         if (sequence_index_13e == 1) {
             motion_core()->set_oriented_components_f0_f4(-10.0f, 100.0f);
             sprite_004.reset_zero_128 = -10.0f;
-            if ((sprite_004.object_facing_100 == 1 && sprite_004.object_x_0e8 > 1880.0f) || (sprite_004.object_facing_100 == -1 && sprite_004.object_x_0e8 < -600.0f)) { --lifetime_330; return; }
+            if ((sprite_004.object_facing_100 == 1 && sprite_004.object_x_0e8 > 1880.0f) || (sprite_004.object_facing_100 == -1 && sprite_004.object_x_0e8 < -600.0f)) { retire(); return; }
         }
         if (sequence_index_13e == 2) {
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + state_370);
-            if (time_counter_144 == 120) { --lifetime_330; return; }
+            if (time_counter_144 == 120) { retire(); return; }
         }
         if (sequence_index_13e == 3) {
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + state_370);
-            if (time_counter_144 == 120) { --lifetime_330; return; }
+            if (time_counter_144 == 120) { retire(); return; }
         }
         sprite_004.object_x_0e8 +=
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         sprite_004.object_y_0ec += motion_core()->component_f4;
-        if (advance_frame_and_dispatch()) --lifetime_330;
+        if (advance_frame_and_dispatch()) retire();
         return;
     }
 
     case 853: {
-        if (phase_state_180 == 5) { --lifetime_330; return; }
+        if (phase_state_180 == 5) { retire(); return; }
         if (sequence_index_13e == 0) {
             CharacterObjectEffectEmitter *const owner = fighter_owner_348;
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + 10.0);
@@ -1234,7 +1230,7 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + 10.0);
             float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.3f);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
-            if (current_alpha <= 15) { --lifetime_330; return; } sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 15);
+            if (current_alpha <= 15) { retire(); return; } sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 15);
         }
         if (sequence_index_13e == 2 || sequence_index_13e == 3) {
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + 30.0);
@@ -1243,7 +1239,7 @@ void AyaObjectActionView::update_action_state()
             if (state_370 < 0.0099999998f) state_370 = 0.0099999998f;
             unsigned char const current_alpha = sprite_004.color_a_10f;
             sprite_004.reset_one_11c = sprite_004.reset_one_118;
-            if (current_alpha <= 15) { --lifetime_330; return; }
+            if (current_alpha <= 15) { retire(); return; }
             sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 15);
         }
         if (sequence_index_13e == 4) {
@@ -1254,7 +1250,7 @@ void AyaObjectActionView::update_action_state()
                 || phase_state_180
                 || (object_y = sprite_004.object_y_0ec,
                     aya_stage_surface_height_at_x(this) >= object_y)) { select_sequence(5); return; }
-            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f) { --lifetime_330; return; }
+            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f) { retire(); return; }
             sprite_004.object_x_0e8 +=
                 static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
             sprite_004.object_y_0ec += motion_core()->component_f4;
@@ -1282,7 +1278,7 @@ void AyaObjectActionView::update_action_state()
                     || sprite_004.object_x_0e8 < -100.0f
                     || sprite_004.object_y_0ec > 1000.0f
                     || (object_y = sprite_004.object_y_0ec,
-                        aya_stage_surface_height_at_x(this) >= object_y)) { --lifetime_330; return; }
+                        aya_stage_surface_height_at_x(this) >= object_y)) { retire(); return; }
                 sprite_004.object_x_0e8 +=
                     static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
                 sprite_004.object_y_0ec += motion_core()->component_f4;
@@ -1301,10 +1297,10 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_one_118 = static_cast<float>(sprite_004.reset_one_118 + 0.2f);
             sprite_004.reset_one_11c = static_cast<float>(sprite_004.reset_one_11c + 0.1f);
         }
-        if (advance_frame_and_dispatch()) --lifetime_330;
-        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 6) { --lifetime_330; return; }
-        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 7) { --lifetime_330; return; }
-        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 8) --lifetime_330;
+        if (advance_frame_and_dispatch()) retire();
+        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 6) { retire(); return; }
+        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 7) { retire(); return; }
+        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 8) retire();
         return;
     }
 
@@ -1337,23 +1333,23 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_one_11c = static_cast<float>(
                 sprite_004.reset_one_11c + 0.1f);
             if (prior_alpha < 5) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = prior_alpha - 5;
         }
         if (sequence_index_13e == 2) {
             if (sprite_004.color_a_10f < 20) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f -= 20;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140
             && sequence_index_13e == 2) {
-            --lifetime_330;
+            retire();
         }
         return;
     }
@@ -1393,13 +1389,13 @@ void AyaObjectActionView::update_action_state()
         }
         if (sprite_004.object_x_0e8 < -300.0f
             || sprite_004.object_x_0e8 >= 1680.0f) {
-            --lifetime_330;
+            retire();
             return;
         }
         sprite_004.object_x_0e8 +=
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
 
     case 856:
@@ -1414,7 +1410,7 @@ void AyaObjectActionView::update_action_state()
                 sprite_004.object_y_0ec + 16.0);
             if (sprite_004.object_x_0e8 > 1380.0f
                 || sprite_004.object_x_0e8 < -100.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
             break;
@@ -1430,7 +1426,7 @@ void AyaObjectActionView::update_action_state()
                 sprite_004.object_y_0ec + motion_core()->component_f4);
             if (sprite_004.object_x_0e8 > 1480.0f
                 || sprite_004.object_x_0e8 < -200.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
             break;
@@ -1447,14 +1443,14 @@ void AyaObjectActionView::update_action_state()
                 sprite_004.object_y_0ec + motion_core()->component_f4);
             if (sprite_004.object_x_0e8 > 2080.0f
                 || sprite_004.object_x_0e8 < -800.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
             break;
 
         case 4:
             if (time_counter_144 >= 5) {
-                --lifetime_330;
+                retire();
                 return;
             }
             break;
@@ -1468,7 +1464,7 @@ void AyaObjectActionView::update_action_state()
             sprite_004.reset_one_118 = static_cast<float>(
                 sprite_004.reset_one_118 - 0.004999999888241291);
             if (alpha < 5) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = sprite_004.color_a_10f - 5;
@@ -1485,7 +1481,7 @@ void AyaObjectActionView::update_action_state()
             break;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
 
     case 861: {
@@ -1494,23 +1490,23 @@ void AyaObjectActionView::update_action_state()
             CharacterObjectEffectEmitter *const owner = fighter_owner_348;
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) >= 50
                 && *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) <= 149) {
-                --lifetime_330;
+                retire();
                 return;
             }
             if (!phase_index_184) {
-                --lifetime_330;
+                retire();
                 return;
             }
             double owner_y = owner->y_f0;
             if (aya_stage_surface_height_at_x(this) >= owner_y
                 && heading_340[0] == 1.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
             owner_y = fighter_owner_348->y_f0;
             if (aya_stage_surface_height_at_x(this) < owner_y
                 && heading_340[0] == 0.0f) {
-                --lifetime_330;
+                retire();
                 return;
             }
             CharacterObjectEffectEmitter *const position_owner = fighter_owner_348;
@@ -1547,7 +1543,7 @@ void AyaObjectActionView::update_action_state()
                 state_370 = 0.0099999998f;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
@@ -1578,10 +1574,10 @@ void AyaObjectActionView::update_action_state()
             }
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140
             && sequence_index_13e == 3) {
-            --lifetime_330;
+            retire();
         }
         return;
     }
@@ -1591,9 +1587,9 @@ void AyaObjectActionView::update_action_state()
         case 0: {
             CharacterObjectEffectEmitter *const owner = fighter_owner_348;
             short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
-            if (owner_action != 710) { --lifetime_330; return; }
+            if (owner_action != 710) { retire(); return; }
             short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
-            if (owner_sequence != 1 && owner_sequence != 2) { --lifetime_330; return; }
+            if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
             if (!*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x186))
                 sprite_004.object_x_0e8 = static_cast<float>(static_cast<double>(heading_340[1]) * sprite_004.object_facing_100 + sprite_004.object_x_0e8);
             owner->x_ec = sprite_004.object_x_0e8;
@@ -1625,23 +1621,23 @@ void AyaObjectActionView::update_action_state()
             }
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x730) == 2)
                 *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x730) = 3;
-            --lifetime_330; return;
+            retire(); return;
         }
         case 1:
         case 2:
-            if (!related_34c) { --lifetime_330; return; }
+            if (!related_34c) { retire(); return; }
             sprite_004.object_x_0e8 = related_34c->x_ec;
             sprite_004.object_y_0ec = static_cast<float>(static_cast<double>(related_34c->y_f0) + 100.0);
         // Target 61DC9E shares this tail from the other sequence paths.
 aya900_advance:
-            if (advance_frame_and_dispatch()) --lifetime_330;
-            if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 5) --lifetime_330;
+            if (advance_frame_and_dispatch()) retire();
+            if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 5) retire();
             return;
         case 3:
             advance_phase_counter_conditional(2);
             if (phase_state_180 == 6 && ++state_six_counter_384 < 5) { ++phase_index_184; phase_state_180 = 0; }
             if (phase_state_180 || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { next_sequence_block(); return; }
-            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { --lifetime_330; return; }
+            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { retire(); return; }
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
             sprite_004.object_x_0e8 +=
                 static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
@@ -1662,7 +1658,7 @@ aya900_advance:
             sprite_004.object_x_0e8 = static_cast<float>(static_cast<double>(sprite_004.object_facing_100) * motion_core()->component_f0 + sprite_004.object_x_0e8);
             sprite_004.object_y_0ec = static_cast<float>(sprite_004.object_y_0ec - motion_core()->component_f4);
             motion_core()->component_f0 = static_cast<float>(motion_core()->component_f0 - 0.75); if (motion_core()->component_f0 < 10.0f) motion_core()->component_f0 = 10.0f;
-            if (time_counter_144 >= 20) { *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x730) = 1; --lifetime_330; return; }
+            if (time_counter_144 >= 20) { *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x730) = 1; retire(); return; }
             goto aya900_advance;
         }
         default: goto aya900_advance;
@@ -1670,7 +1666,7 @@ aya900_advance:
     }
 
     case 901: {
-        if (phase_state_180 == 5) { --lifetime_330; return; }
+        if (phase_state_180 == 5) { retire(); return; }
         switch (sequence_index_13e) {
         case 0:
             if (!(time_counter_144 % 10)) {
@@ -1691,18 +1687,18 @@ aya900_advance:
                 static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
             sprite_004.object_y_0ec += motion_core()->component_f4;
             if (state_374 == 0.0f && ++state_364 >= 300) {
-                if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { --lifetime_330; return; }
+                if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { retire(); return; }
             }
             break;
         case 1:
-            if (sprite_004.color_a_10f < 20) { --lifetime_330; return; }
+            if (sprite_004.color_a_10f < 20) { retire(); return; }
             sprite_004.color_a_10f -= 20;
             break;
         case 2: {
             unsigned char const previous_alpha = sprite_004.color_a_10f;
             sprite_004.reset_one_118 = static_cast<float>(sprite_004.reset_one_118 + 0.1f);
             sprite_004.reset_one_11c = static_cast<float>(sprite_004.reset_one_11c + 0.1f);
-            if (previous_alpha < 5) { --lifetime_330; return; }
+            if (previous_alpha < 5) { retire(); return; }
             sprite_004.color_a_10f = static_cast<unsigned char>(previous_alpha - 5);
             break;
         }
@@ -1721,13 +1717,13 @@ aya900_advance:
             sprite_004.object_x_0e8 +=
                 static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
             sprite_004.object_y_0ec += motion_core()->component_f4;
-            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { --lifetime_330; return; }
+            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { retire(); return; }
             break;
         default:
             break;
         }
-        if (advance_frame_and_dispatch()) --lifetime_330;
-        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 3) --lifetime_330;
+        if (advance_frame_and_dispatch()) retire();
+        if (!time_counter_144 && !frame_timer_142 && !frame_index_140 && sequence_index_13e == 3) retire();
         return;
     }
 
@@ -1778,7 +1774,7 @@ aya900_advance:
         }
         sprite_004.object_x_0e8 = static_cast<float>(static_cast<double>(sprite_004.object_facing_100) * motion_core()->component_f0 + sprite_004.object_x_0e8);
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
@@ -1787,19 +1783,19 @@ aya900_advance:
         case 0:
             sprite_004.object_x_0e8 = static_cast<float>(sprite_004.object_x_0e8 + 40 * static_cast<signed char>(sprite_004.object_facing_100));
             sprite_004.object_y_0ec = static_cast<float>(sprite_004.object_y_0ec + 8.0);
-            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f) { --lifetime_330; return; }
+            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f) { retire(); return; }
             break;
         case 1:
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { --lifetime_330; return; }
+            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { retire(); return; }
             if (phase_state_180 == 6) { ++state_six_counter_384; ++phase_index_184; phase_state_180 = 0; }
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
             sprite_004.object_x_0e8 +=
                 static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
             sprite_004.object_y_0ec += motion_core()->component_f4;
-            if (time_counter_144 >= 180) { --lifetime_330; return; }
+            if (time_counter_144 >= 180) { retire(); return; }
             break;
         case 2: {
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { --lifetime_330; return; }
+            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { retire(); return; }
             if (phase_state_180 == 6) { ++state_six_counter_384; ++phase_index_184; phase_state_180 = 0; }
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
             sprite_004.object_x_0e8 +=
@@ -1816,14 +1812,14 @@ aya900_advance:
                     sprite_004.color_g_10d -= 20;
                     sprite_004.color_b_10c -= 20;
                 } else {
-                    --lifetime_330;
+                    retire();
                     return;
                 }
             }
             break;
         }
         case 3: {
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { --lifetime_330; return; }
+            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { retire(); return; }
             if (phase_state_180 == 6) { ++state_six_counter_384; ++phase_index_184; phase_state_180 = 0; }
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
             sprite_004.object_x_0e8 +=
@@ -1840,7 +1836,7 @@ aya900_advance:
                     sprite_004.color_g_10d -= 20;
                     sprite_004.color_b_10c -= 20;
                 } else {
-                    --lifetime_330;
+                    retire();
                     return;
                 }
             }
@@ -1849,9 +1845,9 @@ aya900_advance:
         case 4: {
             CharacterObjectEffectEmitter *const owner = fighter_owner_348;
             short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
-            if (owner_action != 740) { --lifetime_330; return; }
+            if (owner_action != 740) { retire(); return; }
             short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
-            if (owner_sequence != 1 && owner_sequence != 2) { --lifetime_330; return; }
+            if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
             sprite_004.object_x_0e8 = owner->x_ec;
             sprite_004.object_y_0ec = static_cast<float>(static_cast<double>(owner->y_f0) + 100.0);
             unsigned char const prior_alpha = sprite_004.color_a_10f;
@@ -1863,9 +1859,9 @@ aya900_advance:
         case 5: {
             CharacterObjectEffectEmitter *const owner = fighter_owner_348;
             short const owner_action = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c);
-            if (owner_action != 740) { --lifetime_330; return; }
+            if (owner_action != 740) { retire(); return; }
             short const owner_sequence = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e);
-            if (owner_sequence != 1 && owner_sequence != 2) { --lifetime_330; return; }
+            if (owner_sequence != 1 && owner_sequence != 2) { retire(); return; }
             sprite_004.object_x_0e8 = owner->x_ec;
             sprite_004.object_y_0ec = static_cast<float>(static_cast<double>(owner->y_f0) + 100.0);
             unsigned char const prior_alpha = sprite_004.color_a_10f;
@@ -1875,13 +1871,13 @@ aya900_advance:
             break;
         }
         case 6:
-            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { --lifetime_330; return; }
+            if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { retire(); return; }
             if (phase_state_180 == 6) { ++state_six_counter_384; ++phase_index_184; phase_state_180 = 0; }
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
             sprite_004.object_x_0e8 +=
                 static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
             sprite_004.object_y_0ec += motion_core()->component_f4;
-            if (time_counter_144 >= 180) { --lifetime_330; return; }
+            if (time_counter_144 >= 180) { retire(); return; }
             break;
         case 7:
             if (phase_state_180) { next_sequence_block(); return; }
@@ -1890,12 +1886,12 @@ aya900_advance:
             sprite_004.object_x_0e8 +=
                 static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
             sprite_004.object_y_0ec += motion_core()->component_f4;
-            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { --lifetime_330; return; }
+            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { retire(); return; }
             break;
         case 8: {
             sprite_004.reset_one_118 = static_cast<float>(sprite_004.reset_one_118 * 0.9200000166893005);
             sprite_004.reset_one_11c = sprite_004.reset_one_118;
-            if (sprite_004.color_a_10f < 20 || time_counter_144 < 5) { --lifetime_330; return; }
+            if (sprite_004.color_a_10f < 20 || time_counter_144 < 5) { retire(); return; }
             sprite_004.color_a_10f -= 20;
             sprite_004.color_g_10d -= 20;
             sprite_004.color_b_10c -= 20;
@@ -1910,13 +1906,14 @@ aya900_advance:
                 payload[0] = static_cast<float>(-70.0f - static_cast<unsigned>(selector_random_roll(40))); payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0); payload[2] = 7.0f;
                 effect_emitter()->spawn_unparented_related_object(903, sprite_004.object_x_0e8, sprite_004.object_y_0ec, static_cast<unsigned char>(sprite_004.object_facing_100), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f || time_counter_144 >= 60) { --lifetime_330; return; }
+            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { retire(); return; }
+            if (time_counter_144 >= 60) { retire(); return; }
             break;
         default:
             break;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
@@ -1925,14 +1922,14 @@ aya900_advance:
         // AliceObject, YoumuObject and AyaObject +0x28 roots.
         effect_emitter()->update_ping_pong_motion_and_periodic_spawn();
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
 
     case 990: {
         sprite_004.reset_one_118 = static_cast<float>(sprite_004.reset_one_118 + 0.30000001192092896);
         sprite_004.reset_one_11c = sprite_004.reset_one_118;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
@@ -1973,13 +1970,13 @@ aya900_advance:
         if (sequence_index_13e == 1) {
             unsigned char const alpha = sprite_004.color_a_10f;
             if (alpha < 10) {
-                --lifetime_330;
+                retire();
                 return;
             }
             sprite_004.color_a_10f = sprite_004.color_a_10f - 10;
         }
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
     }
 
@@ -1987,14 +1984,14 @@ aya900_advance:
         if (sequence_index_13e == 0
             && (sprite_004.object_x_0e8 > 1480.0f
                 || sprite_004.object_x_0e8 < -200.0f)) {
-            --lifetime_330;
+            retire();
             return;
         }
         sprite_004.object_x_0e8 +=
             static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
         sprite_004.object_y_0ec += motion_core()->component_f4;
         if (advance_frame_and_dispatch())
-            --lifetime_330;
+            retire();
         return;
 
     default:
