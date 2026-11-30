@@ -1,35 +1,229 @@
-#pragma once
-namespace th105 {
-class Fighter;
-// Pointer-only primary receiver. Complete allocation size is not asserted.
-class UdongeObjectUpdateView {
-public:
- virtual void slot00();virtual void slot04();virtual void slot08();
- virtual int select_sequence(short);virtual void slot10();
- virtual unsigned char next_sequence_block();virtual void slot18();
- virtual int select_frame(short);virtual unsigned char next_sequence_frame();
- virtual void slot24();virtual void update_action_state();
+#ifndef TH105_UDONGE_OBJECT_UPDATE_HPP
+#define TH105_UDONGE_OBJECT_UPDATE_HPP
 
- unsigned char emit_repeated(int,int,int);
- void replace_secondary(int,float,int,int,int);
- void turn_heading(float,float,float);
- void emit_effect(int,float,float,int,int);
- void *spawn_unparented(int,float,float,int,int,const void*,int);
- void *spawn_parented(int,float,float,int,int,const void*,int);
- float stage_surface_height();
- void publish_bounds_descriptor(int,int,int,int,short,short,short);
- Fighter *position_relative_to_owner(int,int);
- void update_ping_pong_motion();
+#include <stddef.h>
+
+namespace th105 {
+
+class UdongeUpdateMotionView {
+public:
+    void set_components(float angle, float magnitude);
+
+    unsigned char opaque_000[0xe8];
 };
-class UdongeUpdateOwnerView {public:
- virtual void slot00();virtual void slot04();virtual int set_action(short);
- void dispatch_character_wave_handle(unsigned);
- void apply_deferred_counter_558(short);
+
+// Pointer-only fighter view used for both owner_348 and target_170.
+class UdongeUpdateOwnerView {
+public:
+    virtual void slot00();
+    virtual void slot04();
+    virtual int set_action(short action);
+
+    void dispatch_character_wave_handle(unsigned index);
+    void apply_deferred_counter_558(short value);
+
+    unsigned char pad_004[0xe8];
+    float x_ec;
+    float y_f0;
+    unsigned char pad_0f4[0x48];
+    short action_id_13c;
+    short sequence_index_13e;
+    short frame_index_140;
+    unsigned char pad_142[0x32];
+    short word_174;
+    unsigned char pad_176[0x490];
+    signed char byte_606;
+    unsigned char pad_607[0x1];
+    signed char byte_608;
+    unsigned char pad_609[0x1];
+    signed char byte_60a;
+    unsigned char pad_60b[0x1];
+    signed char byte_60c;
+    signed char byte_60d;
+    unsigned char pad_60e[0x11e];
+    unsigned char byte_72c;
+    unsigned char pad_72d[0x3];
+    short word_730;
+    unsigned char pad_732[0xa];
+    float field_73c;
+    unsigned char pad_740[0x11];
+    unsigned char byte_751;
+    unsigned char pad_752[0x16];
+    short word_768;
+    unsigned char pad_76a[0x42];
+    short word_7ac;
+    short word_7ae;
+    float field_7b0;
 };
-int __cdecl selector_random_roll(int);
-float __cdecl lookup_orientation_sine_quantized_abs(float);
-float __cdecl lookup_orientation_cosine_quantized_abs(float);
-float __cdecl atan2_degrees(float,float);
-float __cdecl square_float_value(float);
+
+// Matches CharacterObject's non-primary CObjectBase subobject at +0x330.
+class UdongeLifetimeBase {
+public:
+    __forceinline void retire() { --lifetime_330; }
+
+    int lifetime_330;
+    unsigned char pad_334[0x4];
+};
+
+// Matches CharacterObject's primary AttackObject base at +0x000..+0x330.
+class UdongeAttackBase {
+public:
+    virtual void slot00();
+    virtual void slot04();
+    virtual void slot08();
+    virtual int select_sequence(short sequence);
+    virtual void slot10();
+    virtual unsigned char next_sequence_block();
+    virtual void slot18();
+    virtual int select_frame(short frame);
+    virtual unsigned char next_sequence_frame();
+    virtual void slot24();
+    virtual void update_action_state();
+
+    UdongeUpdateMotionView motion_004;
+    float x_ec;
+    float y_f0;
+    float velocity_x_f4;
+    float velocity_y_f8;
+    unsigned char pad_0fc[0x4];
+    float acceleration_y_100;
+    signed char facing_104;
+    unsigned char pad_105[0xb];
+    unsigned char color_b_110;
+    unsigned char color_g_111;
+    unsigned char color_r_112;
+    unsigned char color_a_113;
+    unsigned char pad_114[0x8];
+    float scale_x_11c;
+    float scale_y_120;
+    unsigned char pad_124[0x8];
+    float rotation_12c;
+    unsigned char pad_130[0xc];
+    short action_id_13c;
+    short sequence_index_13e;
+    short frame_index_140;
+    short frame_timer_142;
+    int time_counter_144;
+    unsigned char pad_148[0x28];
+    UdongeUpdateOwnerView *target_170;
+    short word_174;
+    unsigned char pad_176[0xa];
+    int field_180;
+    signed char byte_184;
+    unsigned char pad_185[0x1ab];
+};
+
+// Pointer-only primary call view: never construct or embed this receiver.
+class UdongeObjectUpdateView : public UdongeLifetimeBase, public UdongeAttackBase {
+public:
+    virtual void update_action_state();
+
+    unsigned char advance_frame();
+    unsigned char advance_six(int limit);
+    unsigned char advance_phase(int limit);
+    unsigned char emit_repeated(int mode, int count200, int count201);
+    void replace_secondary(int action, float scale, int a2, int a3, int a4);
+    void turn_heading(float bias, float max_step, float y_offset);
+    void emit_effect(int id, float x, float y, unsigned char facing, int trailing);
+    void *spawn_unparented(
+        int action,
+        float x,
+        float y,
+        signed char facing,
+        signed char layer,
+        const void *words,
+        int count);
+    void *spawn_parented(
+        int action,
+        float x,
+        float y,
+        signed char facing,
+        signed char layer,
+        const void *words,
+        int count);
+    float stage_surface_height();
+    void publish_bounds_descriptor(int a0, int a1, int a2, int a3, short a4, short a5, short a6);
+    UdongeUpdateOwnerView *position_relative_to_owner(int x, int y);
+    void update_ping_pong_motion();
+
+    unsigned char pad_338[0x8];
+    float *params_340;
+    unsigned char pad_344[0x4];
+    UdongeUpdateOwnerView *owner_348;
+    UdongeObjectUpdateView *related_34c;
+    unsigned char pad_350[0x14];
+    short word_364;
+    short word_366;
+    unsigned char pad_368[0x4];
+    short word_36c;
+    unsigned char pad_36e[0x2];
+    float field_370;
+    float field_374;
+    float field_378;
+};
+
+#define UDONGE_UPD_CHECK(T, M, OFF) \
+    typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
+
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, x_ec, 0x0ec);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, y_f0, 0x0f0);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, action_id_13c, 0x13c);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, sequence_index_13e, 0x13e);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, frame_index_140, 0x140);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_174, 0x174);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_606, 0x606);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_608, 0x608);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_60a, 0x60a);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_60c, 0x60c);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_60d, 0x60d);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_72c, 0x72c);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_730, 0x730);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, field_73c, 0x73c);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_751, 0x751);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_768, 0x768);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_7ac, 0x7ac);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_7ae, 0x7ae);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, field_7b0, 0x7b0);
+
+typedef char Check_UdongeLifetimeBase_size[sizeof(UdongeLifetimeBase) == 0x08 ? 1 : -1];
+typedef char Check_UdongeAttackBase_size[sizeof(UdongeAttackBase) == 0x330 ? 1 : -1];
+
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, motion_004, 0x004);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, x_ec, 0x0ec);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, velocity_y_f8, 0x0f8);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, acceleration_y_100, 0x100);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, facing_104, 0x104);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, color_b_110, 0x110);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, color_a_113, 0x113);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, scale_x_11c, 0x11c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, rotation_12c, 0x12c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, action_id_13c, 0x13c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, time_counter_144, 0x144);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, target_170, 0x170);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_174, 0x174);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, field_180, 0x180);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, byte_184, 0x184);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, lifetime_330, 0x330);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, params_340, 0x340);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, owner_348, 0x348);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, related_34c, 0x34c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_364, 0x364);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_366, 0x366);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_36c, 0x36c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, field_370, 0x370);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, field_374, 0x374);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, field_378, 0x378);
+
+#undef UDONGE_UPD_CHECK
+
+int __cdecl selector_random_roll(int modulus);
+float __cdecl lookup_orientation_sine_quantized_abs(float degrees);
+float __cdecl lookup_orientation_cosine_quantized_abs(float degrees);
+float __cdecl atan2_degrees(float y, float x);
+float __cdecl square_float_value(float value);
+
 extern int g_match_identifier;
+
 }
+
+#endif

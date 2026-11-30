@@ -107,3 +107,11 @@ still differ; matching counts and size reductions are not exactness claims.
 ## Actions 850 and 853 phase dispatch (2026-11-06)
 
 The native dispatches at `0x5DABD5` and `0x5DB508` sign-extend the phase and branch through cases 0, 1 and 2 using switch-shaped subtraction sequences. Replacing equivalent if/else chains with ordinary switches restores that local signed load and dispatch pattern in the focused VC8 output, preserving the handled and default phases. The complete candidate remains nonexact (43921-byte section tail, first mismatch +37); no exact credit is claimed.
+
+## MI typed-view rewrite and near-exact reduction (2026-11-30)
+
+Rewriting `UdongeObjectUpdate.hpp`/`.cpp` onto checked MI typed members (`UdongeLifetimeBase` at `+0x330`, `UdongeAttackBase` at `+0x000`, `UdongeUpdateOwnerView`, `UdongeUpdateMotionView`), removing synthetic alias locals and `goto` joins, restoring `float count` in `case 812`, hoisting the shared `int count;` loop counter (which snapped all 6 `scale_x_11c += field_374` `FADD` sites in `801`/`810`/`900`), and fixing branch polarities and trig evaluation orders reduced the diff from 660 hunks (`+382 B`) to 12 hunks (`-24 B`; callable 42,664 vs 42,688 B, full section 43,513 vs 43,537 B):
+
+- All 58 LEA packet-array stack slots and `sub esp, 0x2f0` match standalone VC8 SP1 `/O2` with zero `0xf0 -> 0xf8` sites.
+- 31 of 32 cases have zero real instruction diffs (remaining 10 hunks outside `802`/`821` are loop-alignment NOPs and remap-table offsets caused by the `-24 B` shift).
+- Sole remaining instruction diff: in `case 802` at `0x005D6114` (`cmp cx, 0x19c; jne 0x5d615a`), VC8 SP1 (and RTM, and `/GL /LTCG`) hoists `mov ecx, esi` before `jne` because `0x5d615a` (`select_sequence(2); return;`) has a single predecessor; removing `mov ecx, esi` from `0x5d615a` makes it identical to `case 821`'s `select_sequence(2); return;` (`0x005D8F56`), triggering a `-22 B` tail-merge from `821` into `802`. Still nonexact; no exact credit is claimed.
