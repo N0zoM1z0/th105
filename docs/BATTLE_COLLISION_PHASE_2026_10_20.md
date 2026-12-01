@@ -233,3 +233,17 @@ hashes remain unchanged. Decompiler text remains a hypothesis; IDA preflight
 rejects the wrong open image and no IDA semantics or factory adapter is used.
 This checkpoint adds source/ABI/execution evidence only. Exact totals are
 unchanged, with no cold aggregate replay claim.
+
+## Canonical exact closure, 2026-12-01
+
+`BattleCollisionPhase_run` (`0x0046DFF0`) is now **canonically exact** across
+all **1,452/1,452** bytes (`ca24d275c213508fd8a634e8712736c20297637739051f98147bebbd8f8bca53`)
+under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` via `gpt-web-battle-collision-phase`.
+
+Root cause of the 3-byte residual at `0x0046E557`: the target's `movzx ecx, word ptr [esi - 8]`
+followed by `movsx ecx, cx` comes from `c2.dll` inlining a `short`-parameter
+method (`PhaseFighter::add_health(short amount)` with ternary clamp against
+`max_health_176`) declared on `PhaseFighter` alongside `apply_deferred_counter_558(short)`
+and defined after `run_attack_projectile_collision_phase`. Restoring that
+natural helper closes all remaining bytes from `+1369` through `+1451` to zero
+differences.

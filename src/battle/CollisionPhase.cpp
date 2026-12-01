@@ -45,6 +45,7 @@ struct PhaseFighter {
     unsigned char unknown_4eb[0x16d];
     PhaseManager *manager_658;
     void apply_deferred_counter_558(short amount);
+    void add_health(short amount);
 };
 struct CollisionPhase {
     unsigned char unknown_00[0x0c];
@@ -126,16 +127,18 @@ void CollisionPhase::run_attack_projectile_collision_phase()
         }
     }
     for (slot=0;slot<2;++slot) {
-        if (deferred_74[slot]!=0 && fighters[slot]->health_174>0) {
-            PhaseFighter *fighter = fighters[slot];
-            int value=static_cast<short>(deferred_74[slot])+static_cast<int>(fighter->health_174);
-            if (value>=fighter->max_health_176)value=fighter->max_health_176;
-            fighter->health_174=static_cast<short>(value);
-        }
+        if (deferred_74[slot]!=0 && fighters[slot]->health_174>0)
+            fighters[slot]->add_health(static_cast<short>(deferred_74[slot]));
         if (deferred_7c[slot]!=0)
             fighters[slot]->apply_deferred_counter_558(static_cast<short>(deferred_7c[slot]));
     }
 
+}
+
+void PhaseFighter::add_health(short amount)
+{
+    health_174 = static_cast<short>(
+        health_174 + amount >= max_health_176 ? max_health_176 : health_174 + amount);
 }
 } // namespace
 } // namespace th105

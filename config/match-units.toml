@@ -19590,7 +19590,7 @@ source = "src/battle/CollisionPhase.cpp"
 object = "build/match-units/GptWeb_BattleCollisionPhase.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete native checked-list collision phase46DFF0, target1452 bytes; source1449 remains nonexact first+559 in the final narrow counter conversion. No manual iterator assertions, volatile scheduling, free-function container facade or compiler exclusion added. Source/ABI and native execution evidence: docs/BATTLE_COLLISION_PHASE_2026_10_20.md."
+notes = "Complete native checked-list collision phase 0x0046DFF0; 1452/1452 canonical exact via PhaseFighter::add_health(short). See docs/BATTLE_COLLISION_PHASE_2026_10_20.md."
 
 [[units.gpt-web-battle-collision-phase.functions]]
 address = "0x0046DFF0"
