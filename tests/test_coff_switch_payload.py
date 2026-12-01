@@ -773,6 +773,45 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'overlapping/unaccounted'):
             payload.validate_contract(dict(contract, map_size=65537), code_size)
 
+    def test_compact_switch_allows_push_esi_and_mov_esi_ecx_between_bound_and_guard(self):
+        # Yukari_handle_event_bridge schedules `push esi; mov esi, ecx` between CMP and JA.
+        address = 0x401000
+        # @0: cmp eax, 1 (83 f8 01, 3B); @3: push esi (56, 1B); @4: mov esi, ecx (8b f1, 2B);
+        # @6: ja default@24 (77 10, 2B); @8: jmp dword ptr [eax*4 + table] (ff 24 85 <table>, 7B);
+        # @15: pop esi; xor eax,eax; ret (4B); @19: pop esi; mov al,1; ret (4B -> @23? 5e b0 01 c3 = 4B, wait 15+4=19, 19+4=23);
+        # @23: pop esi; xor eax,eax; ret (4B -> @27); align 1B '90' -> table@28.
+        jump = 8
+        case0, case1, default = 15, 19, 23
+        code_size = 27
+        table = 28
+        body = (
+            b'\x83\xf8\x01'
+            + b'\x56\x8b\xf1'
+            + b'\x77' + bytes([default - jump])
+            + b'\xff\x24\x85' + struct.pack('<I', address + table)
+            + b'\x5e\x31\xc0\xc3'
+            + b'\x5e\xb0\x01\xc3'
+            + b'\x5e\x31\xc0\xc3'
+            + b'\x90'
+            + struct.pack('<II', address + case0, address + case1)
+        )
+        contract = dict(
+            size=len(body),
+            sha256=hashlib.sha256(body).hexdigest(),
+            alignment_hex='90',
+            table_offset=table,
+            table_entries=2,
+            jump_offset=jump,
+        )
+        relocs = [(jump + 3, 6, '$TABLE'), (table, 6, '$CASE0'), (table + 4, 6, '$CASE1')]
+        report = payload.inspect(body, body, address, code_size, contract, relocs)
+        self.assertEqual(report['reachable_code_bytes'], code_size)
+
+        # Negative: `mov esi, eax` (not ecx) is rejected.
+        bad_body, bad_contract = changed(body, contract, 4, b'\x8b\xf0')
+        with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
+            payload.inspect(bad_body, bad_body, address, code_size, bad_contract, relocs)
+
 
 if __name__ == '__main__':
     unittest.main()

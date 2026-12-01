@@ -314,6 +314,16 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
                 scheduled.append(store)
                 bound_index -= 1
                 continue
+        # Yukari event bridge schedules `push esi; mov esi, ecx` between CMP and JA without touching CMP flags.
+        if dest.type == x.X86_OP_REG and dest.reg == x.X86_REG_ESI:
+            saves_esi = store.mnemonic == 'push' and selector != x.X86_REG_ESP
+            copies_this = (store.mnemonic == 'mov' and selector != x.X86_REG_ESI
+                           and store.operands[1].type == x.X86_OP_REG
+                           and store.operands[1].reg == x.X86_REG_ECX)
+            if saves_esi or copies_this:
+                scheduled.append(store)
+                bound_index -= 1
+                continue
         if (store.mnemonic == 'lea' and dest.type == x.X86_OP_REG
                 and selector != dest.reg
                 and store.operands[1].type == x.X86_OP_MEM

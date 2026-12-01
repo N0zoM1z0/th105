@@ -179,7 +179,11 @@ unsigned char YukariEventView::handle_event_bridge(int event_code)
         set_action(794);
         return false;
     case 156:
-        return state_13c == 794 && sequence_13e != 1;
+        if (state_13c == 794 && sequence_13e == 1)
+            return false;
+        if (state_13c != 794)
+            return false;
+        break;
     }
     return true;
 }

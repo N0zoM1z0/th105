@@ -17942,11 +17942,12 @@ source = "src/characters/YukariEventBridge.cpp"
 object = "build/match-units/GptWeb_YukariEventBridge.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "RTTI-owned Yukari primary-vtable +0x60 event bridge @ 0x005983B0. Uses the same exact-backed SharedEventState/Fighter/EventSubobject contracts as the fourteen accepted sibling event bridges. Keep nonexact until the target-retained case156 tail is reproduced without dead-code/register forcing."
+notes = "RTTI-owned Yukari primary-vtable +0x60 event bridge @ 0x005983B0. Completes all 15/15 Fighter primary-vtable +0x60 event bridges with full switch-payload validation."
 
 [[units.gpt-web-yukari-event-bridge.functions]]
 address = "0x005983B0"
 symbol_base = "?handle_event_bridge@YukariEventView@th105@@QAEEH@Z"
+switch_payload = { size = 1492, sha256 = "534fc1655ebd67f6808af3b8ff3fa613989d5e85aa87fb5a8700b3b33d29b15d", alignment_hex = "90", table_offset = 1248, table_entries = 22, map_offset = 1336, map_size = 156, load_offset = 24, jump_offset = 31 }
 rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_shared_second_target@YukariEventView@th105@@QAEDDM@Z=0x00476AD0",
