@@ -86,7 +86,7 @@ def validate_contract(contract, code_size):
         end = table['table_offset'] + 4 * table['table_entries']
         if 'map_offset' in table:
             if (table['map_offset'] != end
-                    or not table['table_entries'] <= table['map_size'] <= 256
+                    or not table['table_entries'] <= table['map_size'] <= 65536
                     or table['load_offset'] >= table['jump_offset']):
                 raise ValueError('compact switch leaves overlapping/unaccounted payload bytes')
             end += table['map_size']

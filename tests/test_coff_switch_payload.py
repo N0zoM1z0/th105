@@ -712,6 +712,57 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'unsupported instruction between compact-switch bound and guard'):
             payload.inspect(body7, body7, address, len(code_movzx_bad), contract7, relocs6)
 
+    def test_compact_switch_allows_index_map_wider_than_256_entries(self):
+        # EffectObject_update_state has a 63-entry jump table indexed by a 300-byte map (case span 0..299).
+        address = 0x401000
+        map_size = 300
+        # @0: cmp eax, 299 (3d 2b 01 00 00, 5B); @5: ja default@29 (77 16, 2B);
+        # @7: movzx edx, byte ptr [eax + map] (0f b6 90 <map>, 7B);
+        # @14: jmp dword ptr [edx*4 + table] (ff 24 95 <table>, 7B);
+        # @21: xor eax,eax; ret (3B); @24: mov eax,1; ret (6B -> @30); Wait: ja @5+2+0x17 = @30!
+        # Let's place default at @30, code_size = 33, alignment = '90' (1B -> table @34? wait 33+1=34).
+        # Let's keep 4-byte alignment: @21: 31 c0 c3 (3B); @24: b8 01 00 00 00 c3 (6B); @30: 31 c0 c3 (3B) -> code_size=33, align 3B '8d4900' -> table@36.
+        load = 7
+        jump = 14
+        case0, case1, default = 21, 24, 30
+        code_size = 33
+        table = 36
+        index = table + 8
+        index_bytes = b'\x00' + b'\x01' * (map_size - 1)
+        body = (
+            b'\x3d' + struct.pack('<I', map_size - 1)
+            + b'\x77' + bytes([default - load])
+            + b'\x0f\xb6\x90' + struct.pack('<I', address + index)
+            + b'\xff\x24\x95' + struct.pack('<I', address + table)
+            + b'\x31\xc0\xc3' + b'\xb8\x01\x00\x00\x00\xc3' + b'\x31\xc0\xc3'
+            + bytes.fromhex('8d4900')
+            + struct.pack('<II', address + case0, address + case1)
+            + index_bytes
+        )
+        contract = dict(
+            size=len(body),
+            sha256=hashlib.sha256(body).hexdigest(),
+            alignment_hex='8d4900',
+            table_offset=table,
+            table_entries=2,
+            map_offset=index,
+            map_size=map_size,
+            load_offset=load,
+            jump_offset=jump,
+        )
+        relocs = [(load + 3, 6, '$MAP'), (jump + 3, 6, '$TABLE'),
+                  (table, 6, '$CASE0'), (table + 4, 6, '$CASE1')]
+        report = payload.inspect(body, body, address, code_size, contract, relocs)
+        self.assertEqual(report['reachable_code_bytes'], code_size)
+        self.assertEqual(report['payload_size'], len(body))
+
+        # Negative: bound mismatch (298 instead of 299) and table_entries > 256 still fail.
+        bad_body, bad_contract = changed(body, contract, 1, struct.pack('<I', map_size - 2))
+        with self.assertRaisesRegex(ValueError, 'bound/index/default disagree'):
+            payload.inspect(bad_body, bad_body, address, code_size, bad_contract, relocs)
+        with self.assertRaisesRegex(ValueError, 'overlapping/unaccounted'):
+            payload.validate_contract(dict(contract, map_size=65537), code_size)
+
 
 if __name__ == '__main__':
     unittest.main()

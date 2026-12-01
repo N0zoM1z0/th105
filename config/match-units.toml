@@ -24172,7 +24172,7 @@ source = "src/battle/EffectObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_EffectObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete8895-byte EffectObject slot28 target/full9448; source8899/full9350 remains nonexact at dispatch partition and scheduling. All114 calls and correct motion subobject retained.; docs/EFFECT_OBJECT_UPDATE_2026_10_27.md."
+notes = "Complete JP1.06a EffectObject slot 28 update 0x00659AA0; 8895 callable / 9448 payload canonical exact (1 table; 63 words; 300 index bytes). See docs/EFFECT_OBJECT_UPDATE_2026_10_27.md."
 
 [[units.exact-first-effect-object-update.functions]]
 address = "0x00659AA0"
@@ -24187,6 +24187,18 @@ rel32_targets = [
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_components@EffectObjectMotionView@th105@@QAEXMM@Z=0x00435160",
 ]
+
+[units.exact-first-effect-object-update.functions.switch_payload]
+size = 9448
+sha256 = "8378f98ce4f95c89f459f3003491051f2653393446b75196d7695b361941bd6f"
+alignment_hex = "90"
+load_offset = 31
+jump_offset = 39
+table_offset = 8896
+table_entries = 63
+map_offset = 9148
+map_size = 300
+tail_jumps = [8890]
 
 [units.exact-first-weather-effect-entry]
 kind = "probe"

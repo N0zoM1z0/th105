@@ -87,7 +87,10 @@ void EffectObjectUpdateView::update_659aa0()
         scale_x_11c += 0.1f; scale_y_120 = scale_x_11c;
         FINISH;
     case 9:
-        if (time_144 == 0) angle_z_12c = static_cast<float>(static_cast<float>(MT(40)) - 20.0);
+        if (time_144 == 0) {
+            const double angle = static_cast<float>(MT(40)) - 20.0;
+            angle_z_12c = static_cast<float>(angle);
+        }
         FINISH;
     case 10:
         if (time_144 == 0) angle_z_12c = static_cast<float>(static_cast<float>(MT(40)) - 20.0);
@@ -106,13 +109,13 @@ void EffectObjectUpdateView::update_659aa0()
         FINISH;
     case 15:
         if (time_144 == 0) angle_z_12c=static_cast<float>(MT(360));
-        FINISH;
+        break;
     case 16:
         if (time_144 == 0) angle_z_12c=static_cast<float>(MT(360));
-        FINISH;
+        break;
     case 38:
         if (time_144 == 0) angle_z_12c=static_cast<float>(MT(360));
-        FINISH;
+        break;
     case 50:
         if (time_144 == 0) { BURST(4,101); }
         FINISH;
@@ -143,7 +146,7 @@ void EffectObjectUpdateView::update_659aa0()
     case 58: case 59: {
         unsigned char alpha=alpha_113;
         scale_x_11c+=0.4f; scale_y_120=scale_x_11c;
-        if (alpha<=20) --state_158; else alpha_113=alpha-20;
+        if (alpha>20) alpha_113=alpha-20; else --state_158;
         FINISH;
     }
     case 61:
@@ -205,7 +208,7 @@ void EffectObjectUpdateView::update_659aa0()
         scale_x_11c+=0.3f; scale_y_120+=0.3f;
         if (alpha<=15) KILL;
         angle_z_12c-=25.0; alpha_113=alpha-15; green_111-=15; blue_110-=15;
-        FINISH;
+        break;
     }
     case 70: {
         if (time_144==0) dispatch_indexed_event_member(53);
@@ -213,7 +216,7 @@ void EffectObjectUpdateView::update_659aa0()
         scale_x_11c+=0.3f; scale_y_120+=0.3f;
         if (alpha<=15) KILL;
         angle_z_12c-=25.0; alpha_113=alpha-15; green_111-=15; blue_110-=15;
-        FINISH;
+        break;
     }
     case 71:
         if (time_144==0) dispatch_indexed_event_member(54);
@@ -222,13 +225,13 @@ void EffectObjectUpdateView::update_659aa0()
             unsigned char alpha=alpha_113;
             scale_x_11c+=0.3f; scale_y_120=scale_x_11c; angle_z_12c-=25.0;
             if (alpha<=15) KILL;
-            blue_110-=15; alpha_113=alpha-15;
+            alpha_113=alpha-15; blue_110-=15;
         }
         FINISH;
     case 100:
         scale_x_11c+=0.5; scale_y_120=scale_x_11c;
-        if (alpha_113<=20) --state_158;
-        else { alpha_113-=20; red_112-=20; green_111-=20; }
+        if (alpha_113>20) { alpha_113-=20; red_112-=20; green_111-=20; }
+        else --state_158;
         FINISH;
     case 101:
         velocity_y_0f8-=1.0;
@@ -251,8 +254,8 @@ void EffectObjectUpdateView::update_659aa0()
     }
     case 104:
         scale_x_11c+=1.25; scale_y_120=scale_x_11c;
-        if (alpha_113<=20) --state_158;
-        else { alpha_113-=20; red_112-=20; green_111-=20; }
+        if (alpha_113>20) { alpha_113-=20; red_112-=20; green_111-=20; }
+        else --state_158;
         FINISH;
     case 105: {
         unsigned char alpha=alpha_113;
@@ -263,8 +266,8 @@ void EffectObjectUpdateView::update_659aa0()
     }
     case 60: case 106:
         scale_x_11c+=0.4f; scale_y_120=scale_x_11c;
-        if (alpha_113<=20) --state_158;
-        else { alpha_113-=20; red_112-=20; green_111-=20; }
+        if (alpha_113>20) { alpha_113-=20; red_112-=20; green_111-=20; }
+        else --state_158;
         FINISH;
     case 112: case 137: {
         EffectObjectContextState *context=context_164;
@@ -436,30 +439,10 @@ void EffectObjectUpdateView::update_659aa0()
         alpha_113=alpha-15;
         FINISH;
     }
-    case 151:
+    case 151: case 153: case 155:
         if (state_170==0.0) {
-            if (alpha_113>=240) { alpha_113=255; state_170=1.0f; }
-            else alpha_113+=15;
-        } else {
-            if (alpha_113<15) KILL;
-            alpha_113-=15;
-        }
-        y_0f0+=10.0;
-        FINISH;
-    case 153:
-        if (state_170==0.0) {
-            if (alpha_113>=240) { alpha_113=255; state_170=1.0f; }
-            else alpha_113+=15;
-        } else {
-            if (alpha_113<15) KILL;
-            alpha_113-=15;
-        }
-        y_0f0+=10.0;
-        FINISH;
-    case 155:
-        if (state_170==0.0) {
-            if (alpha_113>=240) { alpha_113=255; state_170=1.0f; }
-            else alpha_113+=15;
+            if (alpha_113<240) alpha_113+=15;
+            else { alpha_113=255; state_170=1.0f; }
         } else {
             if (alpha_113<15) KILL;
             alpha_113-=15;
@@ -467,12 +450,11 @@ void EffectObjectUpdateView::update_659aa0()
         y_0f0+=10.0;
         FINISH;
     case 160: {
-        int time=time_144;
-        if (time>=25) {
+        if (time_144>=25) {
             if (alpha_113<15) KILL;
             alpha_113-=15;
         }
-        if (time%6==0) EMIT(161,-1);
+        if (time_144%6==0) EMIT(161,-1);
         angle_z_12c+=6.0; velocity_y_0f8-=0.3f; velocity_x_0f4*=0.96f;
         if (y_0f0+velocity_y_0f8<=0.0 && velocity_y_0f8<0.0) velocity_y_0f8=-velocity_y_0f8;
         x_0ec=velocity_x_0f4*facing_104+x_0ec;
@@ -483,32 +465,10 @@ void EffectObjectUpdateView::update_659aa0()
         if (alpha_113<15) KILL;
         alpha_113-=15; velocity_y_0f8-=0.005f; y_0f0=velocity_y_0f8+y_0f0;
         FINISH;
-    case 162: {
-        int decay=static_cast<int>(state_170);
+    case 162: case 163: case 164: {
+        signed char decay=static_cast<signed char>(static_cast<int>(state_170));
         unsigned char alpha=alpha_113;
-        if (alpha<static_cast<signed char>(decay)) KILL;
-        alpha_113=static_cast<unsigned char>(alpha-decay);
-        angle_z_12c=state_174+angle_z_12c;
-        velocity_y_0f8-=0.3f; velocity_x_0f4*=0.92f;
-        if (y_0f0+velocity_y_0f8<=0.0 && velocity_y_0f8<0.0) velocity_y_0f8=-velocity_y_0f8;
-        x_0ec=velocity_x_0f4*facing_104+x_0ec; y_0f0=velocity_y_0f8+y_0f0;
-        FINISH;
-    }
-    case 163: {
-        int decay=static_cast<int>(state_170);
-        unsigned char alpha=alpha_113;
-        if (alpha<static_cast<signed char>(decay)) KILL;
-        alpha_113=static_cast<unsigned char>(alpha-decay);
-        angle_z_12c=state_174+angle_z_12c;
-        velocity_y_0f8-=0.3f; velocity_x_0f4*=0.92f;
-        if (y_0f0+velocity_y_0f8<=0.0 && velocity_y_0f8<0.0) velocity_y_0f8=-velocity_y_0f8;
-        x_0ec=velocity_x_0f4*facing_104+x_0ec; y_0f0=velocity_y_0f8+y_0f0;
-        FINISH;
-    }
-    case 164: {
-        int decay=static_cast<int>(state_170);
-        unsigned char alpha=alpha_113;
-        if (alpha<static_cast<signed char>(decay)) KILL;
+        if (alpha<decay) KILL;
         alpha_113=static_cast<unsigned char>(alpha-decay);
         angle_z_12c=state_174+angle_z_12c;
         velocity_y_0f8-=0.3f; velocity_x_0f4*=0.92f;
@@ -575,14 +535,17 @@ void EffectObjectUpdateView::update_659aa0()
         if (time_144==0) MOTION->set_components(-RF(360),1.0f);
         velocity_y_0f8-=0.05f;
         if (scale_x_11c>0.0) { scale_x_11c-=0.01f; scale_y_120-=0.01f; }
-        if (alpha_113<15) KILL;
-        alpha_113-=15; blue_110-=10;
-        x_0ec=facing_104*velocity_x_0f4+x_0ec;
-        green_111-=10; y_0f0=velocity_y_0f8+y_0f0;
-        FINISH;
+        if (alpha_113>=15) {
+            alpha_113-=15; blue_110-=10;
+            x_0ec=facing_104*velocity_x_0f4+x_0ec;
+            green_111-=10; y_0f0=velocity_y_0f8+y_0f0;
+            FINISH;
+        }
+        KILL;
     case 300: advance_frame_and_dispatch(); return;
     default: return;
     }
+    if (advance_frame_and_dispatch()) --state_158;
 }
 #undef MOTION
 #undef KILL

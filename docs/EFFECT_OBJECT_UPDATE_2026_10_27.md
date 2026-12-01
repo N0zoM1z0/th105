@@ -152,3 +152,30 @@ possible floating-point inputs. It gives no exactness credit.
 The prior unselected status in the entry note is superseded for this verified
 state-view change. Entry source and its exact 2676/2980-byte evidence are unchanged.
 Focused CI and diff checks pass; no Factory replay or ledger change.
+
+## Canonical exact closure, 2026-12-01
+
+`EffectObject_update_state` (`0x00659AA0`) is now **canonically exact** across
+all **8,895** callable bytes (`2958ec9355ae1eaa8fae2562395c02b6dc7b3c1cbb233382e60b76b3f1122bd5`)
+and all **9,448** complete switch-payload bytes (`8378f98ce4f95c89f459f3003491051f2653393446b75196d7695b361941bd6f`;
+1 compact table, 63 jump-table words, 300 index bytes, and bound tail jump at
+`+8890 -> 0x004351C0`) under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` via
+`exact-first-effect-object-update`.
+
+Key natural-source alignments that closed the remaining differences:
+
+- Merged identical case families (`case 151/153/155` with `alpha_113 < 240`,
+  and `case 162/163/164` with typed `signed char decay` and live `alpha_113`)
+  so VC8 emits the single compact 1..300 switch table (`63` words, `300` index
+  bytes) instead of splitting `300` out.
+- Removed the redundant `int time = time_144;` cache in `case 160` so VC8 emits
+  `cdq; mov ecx, 6; idiv ecx` directly on `time_144 % 6 == 0`.
+- Restored target channel assignment order (`alpha_113` / `blue_110` in `case 71`),
+  positive fade polarity (`> 20` / `>= 15` in `58/59`, `60/106`, `100`, `104`,
+  `202`), and post-switch shared `if (advance_frame_and_dispatch()) --state_158;`
+  for `case 15/16/38/69/70`.
+- Bound `const double angle` in `case 9` to align `RankAndSortExpr` `sym->id`
+  parity for `y_f0` vs `velocity_y_f8` across `case 131..134`, `160`, and `201`.
+- Relaxed the artificial `map_size <= 256` cap in `scripts/coff_switch_payload.py`
+  (keeping `1 <= table_entries <= 256` for byte-indexed jump tables while
+  allowing index maps wider than 256 case values, covered by unit tests).

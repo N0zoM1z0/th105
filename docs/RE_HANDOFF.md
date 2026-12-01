@@ -127,11 +127,13 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
    - `YoumuObject` (`0x0053CEA0`, 29/30 exact, 2 real hunks / `+14 B` in `930 c4`)
    - `UdongeObject` (`0x005D46C0`, 31/32 instruction-exact, 1 real hoist in `802`)
    - `ReimuObject` (`0x00496540`, 42/43 exact, 6 hunks in `817`)
-2. **Other high-value non-Object clusters**: `EffectObject_update_state`
-   (`0x00659AA0`, 8,895 B), `CScenarioData_update_commands` (`0x00458440`,
-   6,121 B), remaining Fighter control roots, and scene/UI/audio/LTCG clusters
-   (`WeatherEffectObject_update_state` `0x00663B70`, 4,381 / 4,758 B, is now
-   canonically exact at `HEAD`; see
+2. **Other high-value non-Object clusters**: `CScenarioData_update_commands`
+   (`0x00458440`, 6,121 B), `CSelect_ctor` (`0x004231A0`, 4,247 B), remaining
+   Fighter `+0x5C` control-mode roots, and scene/UI/audio/LTCG clusters
+   (`WeatherEffectObject_update_state` `0x00663B70`, 4,381 / 4,758 B, is exact
+   at `0c413e65` and `EffectObject_update_state` `0x00659AA0`, 8,895 / 9,448 B,
+   is exact at `HEAD`; see
+   [EFFECT_OBJECT_UPDATE_2026_10_27.md](EFFECT_OBJECT_UPDATE_2026_10_27.md),
    [WEATHER_EFFECT_UPDATE_2026_10_27.md](WEATHER_EFFECT_UPDATE_2026_10_27.md),
    [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact),
    and open private contexts in [ARTIFACTS.md](ARTIFACTS.md#private-inputs-still-in-use)).
