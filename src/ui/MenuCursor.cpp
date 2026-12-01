@@ -8,19 +8,16 @@ bool MenuCursorState::update()
         return false;
 
     int input = *input_counter;
-    if (input != 1) {
-        int repeat_remainder = input % 6;
-        if (repeat_remainder != 0 || input <= 30) {
-            if (input != -1 &&
-                (repeat_remainder != 0 || input >= -30))
-                return false;
-            selection = (item_count - 1 + selection) % item_count;
-        } else {
-            selection = (selection + 1) % item_count;
-        }
+    int repeat_interval = 6;
+    int next;
+    if (input != 1 && (input % repeat_interval != 0 || input <= 30)) {
+        if (input != -1 && (input % repeat_interval != 0 || input >= -30))
+            return false;
+        next = (item_count + selection - 1) % item_count;
     } else {
-        selection = (selection + 1) % item_count;
+        next = (selection + 1) % item_count;
     }
+    selection = next;
 
     if (selection >= window_start + page_size)
         window_start = selection - page_size + 1;
