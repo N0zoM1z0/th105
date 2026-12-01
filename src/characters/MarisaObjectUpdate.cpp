@@ -59,17 +59,19 @@ case 800: {
             RETIRE();
         }
         break;
-    case 6:
+    case 6: {
         if (time_counter_144 > 20) {
             scale_x_11c *= 0.85f;
             scale_y_120 *= 0.85f;
             if (color_a_113 < 10) RETIRE();
             if (time_counter_144 > 10) color_a_113 -= 10;
         } else {
-            scale_x_11c = static_cast<float>((time_counter_144%2)*0.1f+2.0);
+            const double scale_x = (time_counter_144%2)*0.1f+2.0;
+            scale_x_11c = static_cast<float>(scale_x);
             scale_y_120 = static_cast<float>(0.1f*(time_counter_144%2)+2.0);
         }
         break;
+    }
     case 7:
         motion_004.set_components(params_340[0],params_340[1]);
         params_340[1] -= 0.4f;
@@ -106,7 +108,9 @@ case 801: {
         params_340[1] += 0.5;
         motion_004.set_components(params_340[0],params_340[1]);
         rotation_12c += 10.0;
-        float scale = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(10*time_counter_144))*0.5+1.0);
+        const double pulse = lookup_orientation_sine_quantized_abs(static_cast<float>(10*time_counter_144))*0.5;
+        const double next_scale = pulse+1.0;
+        float scale = static_cast<float>(next_scale);
         scale_x_11c=scale; scale_y_120=scale;
         if (time_counter_144%7==0) {
             float trail[3]={params_340[0],0.0f,2.0f};
@@ -1207,14 +1211,14 @@ case 827: {
             }
         }
         x_ec=facing_104*velocity_x_f4+x_ec;y_f0+=velocity_y_f8;
-        FINISH();
+        break;
     }
     case 1:
         if(scale_x_11c<1.0) {
             scale_x_11c+=0.2f;
             if(scale_x_11c>=1.0) {scale_x_11c=1.0f;byte_184=4;}
             scale_y_120=scale_x_11c;
-            FINISH();
+            break;
         }
         advance_six(0);
         if(state_180) {
@@ -1228,15 +1232,15 @@ case 827: {
             packet[1]=static_cast<float>(speed+10.0);
             packet[2]=5.0f;
             spawn_unparented(827,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,packet,3);
-            FINISH();
+            break;
         }
         byte_184=0;
         if(color_a_113>=10) color_a_113-=10; else RETIRE();
-        FINISH();
+        break;
     case 2:case 3:
         scale_x_11c+=0.3f;scale_y_120+=0.3f;
-        if(color_a_113<20) RETIRE();color_a_113-=20;
-        FINISH();
+        if(color_a_113>=20) color_a_113-=20; else RETIRE();
+        break;
     case 4: {
         field_370+=10.0;
         if(field_370>=180.0) {
@@ -1251,7 +1255,7 @@ case 827: {
         }
         if(owner_348->action_id_13c>49 && owner_348->action_id_13c<150) RETIRE();
         params_340[0]-=1.5;velocity_x_f4=params_340[0];
-        MOVE();FINISH();
+        MOVE();break;
     }
     case 5:
         scale_x_11c*=0.99f;scale_y_120=scale_x_11c;
@@ -1259,7 +1263,7 @@ case 827: {
         params_340[1]*=0.9f;
         if(params_340[1]<0.5) params_340[1]=0.5f;
         motion_004.set_components(params_340[0],params_340[1]);
-        MOVE();FINISH();
+        MOVE();break;
     case 6: {
         if(time_counter_144==0) replace_secondary(989,5.0f,30,1,2);
         params_340[0]-=1.5;velocity_x_f4=params_340[0];
@@ -1278,10 +1282,10 @@ case 827: {
             }
         }
         x_ec=facing_104*velocity_x_f4+x_ec;y_f0+=velocity_y_f8;
-        FINISH();
+        break;
     }
-    default:FINISH();
     }
+    FINISH();
 
 
 }
@@ -2346,7 +2350,8 @@ case 920: {
     case 10:
         if(related_34c) {x_ec=related_34c->x_ec;y_f0=related_34c->y_f0;}
         if(word_364==0) {
-            if(owner_348->action_id_13c<=729 || owner_348->action_id_13c>=734) word_364=2;
+            if(owner_348->action_id_13c<=729) word_364=2;
+            else if(owner_348->action_id_13c>=734) word_364=2;
             if(scale_y_120<static_cast<double>(0.1f)) scale_y_120+=0.005f;
             else {scale_y_120=0.1f;byte_184=1;word_364=1;}
         }
@@ -2382,7 +2387,9 @@ case 920: {
             x_ec=static_cast<float>(90*facing_104+owner_348->x_ec);y_f0=static_cast<float>(owner_348->y_f0+130.0);
             if(owner_348->action_id_13c==733 && owner_348->sequence_index_13e==1) {select_sequence(7);return;}
         }
-        if(owner_348->action_id_13c<=729 || owner_348->action_id_13c>=734) word_364=1;break;
+        if(owner_348->action_id_13c<=729) word_364=1;
+        else if(owner_348->action_id_13c>=734) word_364=1;
+        break;
     }
     case 12:
         motion_004.set_components(params_340[0],params_340[1]);params_340[1]*=0.95f;scale_x_11c*=0.98f;scale_y_120=scale_x_11c;

@@ -25696,7 +25696,7 @@ source = "src/characters/MarisaObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_MarisaObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete manual JP1.06a MarisaObject slot284BBE00 hypothesis,41 actions/default. Target48771 callable/full49744;18 tables/four remaps. Whole source remains nonexact; no partial branch credit. See docs/MARISA_OBJECT_UPDATE_2026_10_28.md."
+notes = "Complete JP1.06a MarisaObject slot28 update 0x004BBE00; 48771 callable / 49744 payload canonical exact (18 tables; 176 words; 263 index bytes across four remaps) on the MI typed view. See docs/MARISA_OBJECT_UPDATE_2026_10_28.md."
 
 [[units.exact-first-marisa-object-update.functions]]
 address = "0x004BBE00"
@@ -25855,6 +25855,36 @@ dir32_targets = [
     "__real@c1f00000=_marisa_object_update_006c3dd0",
     "__real@c4340000=_marisa_object_update_006c43e8",
     "?g_match_identifier@th105@@3HA=_marisa_object_update_match_identifier",
+]
+
+[units.exact-first-marisa-object-update.functions.switch_payload]
+size = 49744
+sha256 = "ed64218fba02fe174150885db55f58797fbcb3ff7e47f79a54c4c26b9cb64e4d"
+alignment_hex = "90"
+load_offset = 41
+jump_offset = 48
+table_offset = 48772
+table_entries = 42
+map_offset = 48940
+map_size = 200
+additional_tables = [
+    { table_offset = 49140, jump_offset = 304, table_entries = 9, alignment_hex = "" },
+    { table_offset = 49176, jump_offset = 1404, table_entries = 8, alignment_hex = "" },
+    { table_offset = 49208, jump_offset = 3942, table_entries = 5, alignment_hex = "" },
+    { table_offset = 49228, jump_offset = 6355, table_entries = 6, alignment_hex = "" },
+    { table_offset = 49252, jump_offset = 8374, table_entries = 7, alignment_hex = "" },
+    { table_offset = 49280, jump_offset = 9910, table_entries = 11, alignment_hex = "" },
+    { table_offset = 49324, jump_offset = 15767, table_entries = 14, alignment_hex = "" },
+    { table_offset = 49380, jump_offset = 18271, table_entries = 8, alignment_hex = "" },
+    { table_offset = 49412, jump_offset = 21689, table_entries = 7, alignment_hex = "" },
+    { table_offset = 49440, jump_offset = 24957, table_entries = 5, alignment_hex = "" },
+    { table_offset = 49460, jump_offset = 25520, table_entries = 4, alignment_hex = "" },
+    { table_offset = 49476, jump_offset = 35699, table_entries = 7, alignment_hex = "", map_offset = 49504, map_size = 22, load_offset = 35692 },
+    { table_offset = 49528, jump_offset = 37848, table_entries = 12, alignment_hex = "8bff" },
+    { table_offset = 49576, jump_offset = 39814, table_entries = 7, alignment_hex = "", map_offset = 49604, map_size = 19, load_offset = 39807 },
+    { table_offset = 49624, jump_offset = 42007, table_entries = 8, alignment_hex = "90", map_offset = 49656, map_size = 22, load_offset = 42000 },
+    { table_offset = 49680, jump_offset = 44419, table_entries = 12, alignment_hex = "8bff" },
+    { table_offset = 49728, jump_offset = 46196, table_entries = 4, alignment_hex = "" },
 ]
 
 [units.exact-first-udonge-object-update]

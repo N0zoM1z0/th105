@@ -150,3 +150,40 @@ cases at `+0 B`, `48,778` vs `48,771` callable bytes, `+7 B`, 27 total hunks):
   `821` (2), `827` (1), `863` (2), and `999` (1).
 
 Still nonexact; no exact credit is claimed.
+
+## Canonical exact match (2026-12-01)
+
+`MarisaObject_update_action_state` (`0x004BBE00`) is now **canonically exact** under
+standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` across all 48,771 callable bytes
+(`ee841171c5399bb81bbfd2514da95cfc572a90bf85d8a3f077e6064006b18b36`) and the
+complete 49,744-byte switch payload
+(`ed64218fba02fe174150885db55f58797fbcb3ff7e47f79a54c4c26b9cb64e4d`, 18 switch
+tables, 176 words, 263 remap bytes across 4 remaps, 6 internal alignment spans).
+
+Four natural source updates in [MarisaObjectUpdate.cpp](../src/characters/MarisaObjectUpdate.cpp)
+closed all remaining differences:
+
+1. Binding `const double scale_x` in `case 800 c6` (between the first `y_f0` and
+   `velocity_y_f8` uses) and `const double pulse` / `const double next_scale` in
+   `case 801 c0` (between `velocity_y_f8` and `field_370`) aligned
+   `c2.dll:0x10BB64B0` (`RankAndSortExpr`) `sym->id` parity for both `y_f0` +
+   `velocity_y_f8` and `field_370`, snapping all 8 `fld [esi+0xf0]; fadd
+   [esi+0xf8]` sites (`804`, `821`, `827 c0/c6`, `863 c5`, `999`) with zero
+   regressions on the 17 `MOVE()` (`0xf8 -> 0xf0`) or `field_370` sites.
+2. Moving `case 827`'s per-arm `FINISH()` calls to a single post-switch
+   `FINISH()` (with positive fade polarity in `case 2`/`3`) restored `827 c0`
+   tail-merging into `827 c6` (`0x4c18f5`) and `827 c4` into `0x4bc32e`.
+3. Splitting `case 920 c11`'s `<= 729 || >= 734` check into `if (<= 729)
+   word_364 = 1; else if (>= 734) word_364 = 1;` restored `0x4c7550`'s tail jump
+   (`jle 0x4c6fd2`) into `case 920 c7`.
+4. Using the same `if (<= 729) word_364 = 2; else if (>= 734) word_364 = 2;`
+   form in `case 920 c10` (`word_364 == 0`) tipped `Color` register assignment
+   to the target's `ebp = 0`, `ebx = 2` (`xor ebp, ebp; lea ebx, [edi+1]`),
+   restoring the shared tail merge into `case 869 c10` at `0x4c5287`.
+
+Verified via:
+
+```sh
+taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py \
+  --unit exact-first-marisa-object-update --compare --json
+```
