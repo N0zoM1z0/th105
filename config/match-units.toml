@@ -24222,7 +24222,7 @@ source = "src/battle/WeatherEffectUpdate.cpp"
 object = "build/match-units/ExactFirst_WeatherEffectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete4353/full4730 source versus4381/full4758 target remains nonexact; all37 physical calls retained. docs/WEATHER_EFFECT_UPDATE_2026_10_27.md."
+notes = "Complete JP1.06a WeatherEffectObject slot 28 update 0x00663B70; 4381 callable / 4758 payload canonical exact (2 tables; 51 words; 170 index bytes). See docs/WEATHER_EFFECT_UPDATE_2026_10_27.md."
 
 [[units.exact-first-weather-effect-update.functions]]
 address = "0x00663B70"
@@ -24236,6 +24236,17 @@ rel32_targets = [
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?set_components@WeatherMotionView@th105@@QAEXMM@Z=0x00435160",
+]
+
+[units.exact-first-weather-effect-update.functions.switch_payload]
+size = 4758
+sha256 = "1218b50586e3ea8397aa0f672cc72a6c065ef382dd04ec2413346ee2cdc33507"
+alignment_hex = "8d4900"
+jump_offset = 29
+table_offset = 4384
+table_entries = 19
+additional_tables = [
+  { table_offset = 4460, jump_offset = 78, table_entries = 32, alignment_hex = "", map_offset = 4588, map_size = 170, load_offset = 71 },
 ]
 
 [units.exact-first-weather-emission]

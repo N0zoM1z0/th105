@@ -115,3 +115,42 @@ than raw member-offset macros. All 463 accesses preserve their field widths and
 branch policy. Fresh full-object contents/relocations are unchanged, including
 the 4730-byte canonical payload and +9 nonexact residual. See the typed-state
 section of `WEATHER_EFFECT_ENTRY_2026_10_27.md` for both-unit evidence and scope.
+
+## Canonical exact match (2026-12-01)
+
+`WeatherEffectObject_update_state` (`0x00663B70`) is now **canonically exact**
+under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` across all 4,381 callable
+bytes (`c8c8469690b7bc72a481c4d36d5ec48def02e7b2380e987091ab3aca6ae1f107`) and
+the complete 4,758-byte switch payload
+(`1218b50586e3ea8397aa0f672cc72a6c065ef382dd04ec2413346ee2cdc33507`, 2 switch
+tables, 51 destination words, 170 index bytes).
+
+Four natural source updates in [WeatherEffectUpdate.cpp](../src/battle/WeatherEffectUpdate.cpp)
+closed every remaining difference:
+
+1. Restoring `case 42`'s two separate bounce `if` checks inside
+   `if (frame_140 == 0)` (matching `case 41`) added the missing `frame_142 = 0`
+   use, promoting `CONST(0)` into `ebx` (`push ebx; xor ebx, ebx; lea edi,
+   [ebx + 1]`).
+2. Combining `case 151..155`'s retirement guards into a single `||` expression
+   retained the `g_event_runtime_state == 16 && g_battle_transition_mode == 5`
+   check instead of letting VC8 elide `dl == 5` under an `else if`.
+3. Removing the artificial `unsigned char alpha;` temporaries in `case 4`,
+   `85`, and `155` and using positive fade polarity (`alpha_113 >= 3` / `>= 20`)
+   aligned scratch-register rotation from `case 71` onward and matched `case
+   62/63`, `132`, and `152..155`.
+4. Binding `const double cos_dir`, `drift_x`, and `next_x` in `case 11` aligned
+   `c2.dll:0x10BB64B0` (`RankAndSortExpr`) `sym->id` parity for `y_0f0` and
+   `velocity_y_0f8`, snapping both `case 41` (`0x663f75`) and `case 42`
+   (`0x6640b7`) to `fld [esi+0xf8]; fadd [esi+0xf0]`.
+
+Also extended `scripts/coff_switch_payload.py` to accept flag-preserving
+`lea edi, [ebx/ebp + disp]` scheduled between `cmp` and `ja` in the prologue
+compact switch (`0x663b88`).
+
+Verified via:
+
+```sh
+taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py \
+  --unit exact-first-weather-effect-update --compare --json
+```

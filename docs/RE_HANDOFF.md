@@ -26,7 +26,7 @@ differences across callable code and complete switch payloads):
 | Aya | `0x0061A290` | 19,522 | 19,992 | 7 | `gpt-web-aya-object-vslot28-full-root` | `d9973c69` | [Aya](AYA_EVIDENCE.md) |
 | Komachi | `0x005F9420` | 27,874 | 28,520 | 15 | `exact-first-komachi-object-update` | `88d11cbb` | [Komachi](KOMACHI_OBJECT_UPDATE_2026_10_25.md) |
 | Marisa | `0x004BBE00` | 48,771 | 49,744 | 18 | `exact-first-marisa-object-update` | `c9e6f20b` | [Marisa](MARISA_OBJECT_UPDATE_2026_10_28.md) |
-| Sakuya | `0x004E0D30` | 28,985 | 29,476 | 7 | `exact-first-sakuya-object-update` | `HEAD` | [Sakuya](SAKUYA_OBJECT_UPDATE_2026_10_25.md) |
+| Sakuya | `0x004E0D30` | 28,985 | 29,476 | 7 | `exact-first-sakuya-object-update` | `83e9cf53` | [Sakuya](SAKUYA_OBJECT_UPDATE_2026_10_25.md) |
 
 ### Remaining 4/15 Object `+0x28` roots (all on `main`, nonexact, no exact credit)
 
@@ -129,7 +129,9 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
    - `ReimuObject` (`0x00496540`, 42/43 exact, 6 hunks in `817`)
 2. **Other high-value non-Object clusters**: `EffectObject_update_state`
    (`0x00659AA0`, 8,895 B), `CScenarioData_update_commands` (`0x00458440`,
-   6,121 B), `WeatherEffectObject_update_state` (`0x00663B70`, 4,381 B),
-   remaining Fighter control roots, and scene/UI/audio/LTCG clusters (see
-   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
+   6,121 B), remaining Fighter control roots, and scene/UI/audio/LTCG clusters
+   (`WeatherEffectObject_update_state` `0x00663B70`, 4,381 / 4,758 B, is now
+   canonically exact at `HEAD`; see
+   [WEATHER_EFFECT_UPDATE_2026_10_27.md](WEATHER_EFFECT_UPDATE_2026_10_27.md),
+   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact),
    and open private contexts in [ARTIFACTS.md](ARTIFACTS.md#private-inputs-still-in-use)).

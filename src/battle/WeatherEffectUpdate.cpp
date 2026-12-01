@@ -67,13 +67,10 @@ void WeatherEffectUpdateView::update_663b70()
     }
     case 4: {
         if (g_event_runtime_state != 0 || category) retiring_170 = 1;
-        unsigned char alpha;
         if (retiring_170 == 1) {
-        if (alpha_113 < 20) { --state_158; return; }
-        alpha = alpha_113 - 20;
-        } else alpha = static_cast<unsigned char>(lookup_orientation_sine(time_144) * 255.0);
+        if (alpha_113 >= 20) alpha_113 -= 20; else { --state_158; return; }
+        } else alpha_113 = static_cast<unsigned char>(lookup_orientation_sine(time_144) * 255.0);
         x_0ec = static_cast<float>(x_0ec + 1.0);
-        alpha_113 = alpha;
         if (advance_frame_and_dispatch()) --state_158;
         if (time_144 >= 180) --state_158;
         return;
@@ -95,7 +92,10 @@ void WeatherEffectUpdateView::update_663b70()
         }
         if (advance_frame_and_dispatch()) --state_158;
         y_0f0 = static_cast<float>(lookup_orientation_sine(-100) * 6.0 + y_0f0);
-        x_0ec = static_cast<float>(lookup_orientation_cosine(-100) * 6.0 + x_0ec);
+        const double cos_dir = lookup_orientation_cosine(-100);
+        const double drift_x = cos_dir * 6.0;
+        const double next_x = drift_x + x_0ec;
+        x_0ec = static_cast<float>(next_x);
         if (time_144 <= 60) {
             if (alpha_113 < 250) alpha_113 += 5;
             else alpha_113 = 255;
@@ -142,12 +142,19 @@ void WeatherEffectUpdateView::update_663b70()
         if (alpha_113 < 20) { --state_158; return; }
         alpha_113 -= 20;
         }
-        if (frame_140 == 0 && (velocity_y_0f8 + y_0f0 <= 0.0 ||
-                (y_0f0 < 50.0 && static_cast<unsigned>(selector_random_roll(100)) <= 30))) {
-            frame_140 = 1; frame_142 = 0;
-            velocity_x_0f4 = static_cast<float>(velocity_x_0f4 * 0.5);
-            velocity_y_0f8 = static_cast<float>(-velocity_y_0f8 * 0.15f);
-            return;
+        if (frame_140 == 0) {
+            if (velocity_y_0f8 + y_0f0 <= 0.0) {
+                frame_140 = 1; frame_142 = 0;
+                velocity_x_0f4 = static_cast<float>(velocity_x_0f4 * 0.5);
+                velocity_y_0f8 = static_cast<float>(-velocity_y_0f8 * 0.15f);
+                return;
+            }
+            if (y_0f0 < 50.0 && static_cast<unsigned>(selector_random_roll(100)) <= 30) {
+                frame_140 = 1; frame_142 = 0;
+                velocity_x_0f4 = static_cast<float>(velocity_x_0f4 * 0.5);
+                velocity_y_0f8 = static_cast<float>(-velocity_y_0f8 * 0.15f);
+                return;
+            }
         }
         if (frame_140 == 1) {
         velocity_y_0f8 = static_cast<float>(velocity_y_0f8 - 0.5);
@@ -174,8 +181,7 @@ void WeatherEffectUpdateView::update_663b70()
     case 62: case 63: {
         if (g_event_runtime_state != 6 || category) retiring_170 = 1;
         if (retiring_170 == 1 || time_144 > 180) {
-        if (alpha_113 < 3) { --state_158; return; }
-        alpha_113 -= 3;
+        if (alpha_113 >= 3) alpha_113 -= 3; else { --state_158; return; }
         } else if (alpha_113 <= 125) alpha_113 += 3;
         else alpha_113 = 128;
         x_0ec = static_cast<float>(x_0ec - 0.6f);
@@ -185,8 +191,7 @@ void WeatherEffectUpdateView::update_663b70()
     case 71: {
         if (g_event_runtime_state != 7 || category) retiring_170 = 1;
         if (retiring_170 == 1 || time_144 > 240) {
-        if (alpha_113 < 3) { --state_158; return; }
-        alpha_113 -= 3;
+        if (alpha_113 >= 3) alpha_113 -= 3; else { --state_158; return; }
         } else if (alpha_113 <= 252) alpha_113 += 3;
         else alpha_113 = 255;
         if (y_0f0 < -200.0) { --state_158; return; }
@@ -200,8 +205,7 @@ void WeatherEffectUpdateView::update_663b70()
         angle_12c = static_cast<float>(angle_12c + 1.0);
         if (g_event_runtime_state != 7 || category) retiring_170 = 1;
         if (retiring_170 == 1 || time_144 > 240) {
-        if (alpha_113 < 3) { --state_158; return; }
-        alpha_113 -= 3;
+        if (alpha_113 >= 3) alpha_113 -= 3; else { --state_158; return; }
         } else if (alpha_113 <= 252) alpha_113 += 3;
         else alpha_113 = 255;
         if (y_0f0 < -200.0) { --state_158; return; }
@@ -256,13 +260,10 @@ void WeatherEffectUpdateView::update_663b70()
     }
     case 85: {
         if (g_event_runtime_state != 8 || category) retiring_170 = 1;
-        unsigned char alpha;
         if (retiring_170 == 1) {
-        if (alpha_113 < 20) { --state_158; return; }
-        alpha = alpha_113 - 20;
-        } else alpha = static_cast<unsigned char>(lookup_orientation_sine(time_144) * 255.0);
+        if (alpha_113 >= 20) alpha_113 -= 20; else { --state_158; return; }
+        } else alpha_113 = static_cast<unsigned char>(lookup_orientation_sine(time_144) * 255.0);
         x_0ec = static_cast<float>(x_0ec + 1.0);
-        alpha_113 = alpha;
         if (advance_frame_and_dispatch()) --state_158;
         if (time_144 >= 180) --state_158;
         return;
@@ -346,8 +347,7 @@ void WeatherEffectUpdateView::update_663b70()
     case 132: {
         if (g_event_runtime_state != 12 || category) retiring_170 = 1;
         if (retiring_170 == 1 || time_144 > 180) {
-        if (alpha_113 < 3) { --state_158; return; }
-        alpha_113 -= 3;
+        if (alpha_113 >= 3) alpha_113 -= 3; else { --state_158; return; }
         } else if (alpha_113 <= 252) alpha_113 += 3;
         else alpha_113 = 255;
         x_0ec = static_cast<float>(x_0ec - 0.8f);
@@ -375,11 +375,10 @@ void WeatherEffectUpdateView::update_663b70()
     }
     case 151: {
         if (event_174 != g_event_runtime_state ||
-            (g_event_runtime_state != 14 && g_battle_transition_mode != 5))
+            (g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
+            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+            g_event_runtime_state == 15)
             retiring_170 = 1;
-        else if (g_event_runtime_state == 16) {
-            if (g_battle_transition_mode == 5) retiring_170 = 1;
-        } else if (g_event_runtime_state == 15) retiring_170 = 1;
         if (retiring_170 == 1) {
         if (alpha_113 < 20) { --state_158; return; }
         alpha_113 -= 20;
@@ -389,11 +388,10 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 152: {
-        if (g_event_runtime_state != 14 && g_battle_transition_mode != 5)
+        if ((g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
+            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+            g_event_runtime_state == 15)
             retiring_170 = 1;
-        else if (g_event_runtime_state == 16) {
-            if (g_battle_transition_mode == 5) retiring_170 = 1;
-        } else if (g_event_runtime_state == 15) retiring_170 = 1;
         if (retiring_170 == 1) {
         if (alpha_113 < 20) { --state_158; return; }
         alpha_113 -= 20;
@@ -405,11 +403,10 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 153: {
-        if (g_event_runtime_state != 14 && g_battle_transition_mode != 5)
+        if ((g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
+            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+            g_event_runtime_state == 15)
             retiring_170 = 1;
-        else if (g_event_runtime_state == 16) {
-            if (g_battle_transition_mode == 5) retiring_170 = 1;
-        } else if (g_event_runtime_state == 15) retiring_170 = 1;
         if (retiring_170 == 1) {
         if (alpha_113 < 20) { --state_158; return; }
         alpha_113 -= 20;
@@ -421,11 +418,10 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 154: {
-        if (g_event_runtime_state != 14 && g_battle_transition_mode != 5)
+        if ((g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
+            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+            g_event_runtime_state == 15)
             retiring_170 = 1;
-        else if (g_event_runtime_state == 16) {
-            if (g_battle_transition_mode == 5) retiring_170 = 1;
-        } else if (g_event_runtime_state == 15) retiring_170 = 1;
         if (retiring_170 == 1) {
         if (alpha_113 < 20) { --state_158; return; }
         alpha_113 -= 20;
@@ -437,26 +433,21 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 155: {
-        if (g_event_runtime_state != 14 && g_battle_transition_mode != 5)
+        if ((g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
+            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+            g_event_runtime_state == 15)
             retiring_170 = 1;
-        else if (g_event_runtime_state == 16) {
-            if (g_battle_transition_mode == 5) retiring_170 = 1;
-        } else if (g_event_runtime_state == 15) retiring_170 = 1;
-        unsigned char alpha;
         if (retiring_170 == 1) {
-        if (alpha_113 < 20) { --state_158; return; }
-        alpha = alpha_113 - 20;
-        } else alpha = static_cast<unsigned char>(lookup_orientation_sine(time_144) * 255.0);
+        if (alpha_113 >= 20) alpha_113 -= 20; else { --state_158; return; }
+        } else alpha_113 = static_cast<unsigned char>(lookup_orientation_sine(time_144) * 255.0);
         angle_12c = drift_178 + angle_12c;
         scale_y_120 = static_cast<float>(scale_y_120 + 0.01f);
-        alpha_113 = alpha;
         if (advance_frame_and_dispatch()) --state_158;
         if (time_144 >= 180) --state_158;
         return;
     }
     case 170: {
-        if (alpha_113 < 3) { --state_158; return; }
-        alpha_113 -= 3;
+        if (alpha_113 >= 3) alpha_113 -= 3; else { --state_158; return; }
         if (advance_frame_and_dispatch()) --state_158;
         return;
     }

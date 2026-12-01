@@ -321,7 +321,9 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
                 and ((dest.reg == x.X86_REG_EBP
                       and store.operands[1].mem.base in (x.X86_REG_EBX, x.X86_REG_ECX, x.X86_REG_EDI))
                      or (dest.reg == x.X86_REG_EBX
-                         and store.operands[1].mem.base in (x.X86_REG_EBP, x.X86_REG_EDI)))):
+                         and store.operands[1].mem.base in (x.X86_REG_EBP, x.X86_REG_EDI))
+                     or (dest.reg == x.X86_REG_EDI
+                         and store.operands[1].mem.base in (x.X86_REG_EBX, x.X86_REG_EBP)))):
             scheduled.append(store)
             bound_index -= 1
             continue
