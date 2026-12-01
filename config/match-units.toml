@@ -25021,7 +25021,7 @@ source = "src/battle/StoryInfoRecordUpdate.cpp"
 object = "build/match-units/ExactFirst_StoryInfoRecordUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete471930 story health smoothing and timer/alpha source321/native323. Independent stages retain signed /120 and byte wrapping. Full root remains nonexact; exact InfoManager caller separately replayed. docs/STORY_INFO_SOURCE_2026_11_03.md."
+notes = "Canonical exact 323/323 story health/gauge smoothing and timer/alpha update. Direct inline ternary clamps on story_health_08 and gauge_0c match all 323 bytes with zero differences."
 
 [[units.exact-first-story-info-update.functions]]
 address = "0x00471930"

@@ -12,20 +12,12 @@ typedef char story_duration_offset[offsetof(Fighter, post_advance_value_650) == 
 void BattleInfoRecordF8::update_story_471930()
 {
     Fighter *fighter=story_fighter_1c;
-    int target=fighter->health_174;
-    int displayed=story_health_08;
-    if(displayed<target){
-        int next=displayed+fighter->max_health_176/120;
-        if(next>=target)next=target;
-        story_health_08=next;
-    }else story_health_08=target;
-    target=fighter->value_47c;
-    displayed=gauge_0c;
-    if(displayed>target){
-        int next=displayed-fighter->max_health_176/120;
-        if(next<=target)next=target;
-        gauge_0c=next;
-    }else gauge_0c=target;
+    if(story_health_08<fighter->health_174){
+        story_health_08=(story_health_08+fighter->max_health_176/120<fighter->health_174)?(story_health_08+fighter->max_health_176/120):fighter->health_174;
+    }else story_health_08=fighter->health_174;
+    if(gauge_0c>fighter->value_47c){
+        gauge_0c=(gauge_0c-fighter->max_health_176/120>fighter->value_47c)?(gauge_0c-fighter->max_health_176/120):fighter->value_47c;
+    }else gauge_0c=fighter->value_47c;
     if(fighter->statistic_candidate_64c>=0){
         story_progress_10=static_cast<float>(fighter->statistic_candidate_64c/60.0);
         if(fighter->post_advance_value_650-fighter->statistic_candidate_64c>60 && fade_alpha_14<255)fade_alpha_14+=15;
