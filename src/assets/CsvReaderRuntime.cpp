@@ -17,7 +17,7 @@ struct CsvReaderNativeView {
     unsigned char reserved_2e[2];
 
     int next_int_40f480();
-    std::string &next_string_40f580(std::string &out);
+    void next_string_40f580(std::string &out);
     bool advance_row_40f680();
     void clear_rows_40fdb0() throw();
 };
@@ -33,15 +33,17 @@ int CsvReaderNativeView::next_int_40f480()
     return atoi(current->c_str());
 }
 
-std::string &CsvReaderNativeView::next_string_40f580(std::string &out)
+void CsvReaderNativeView::next_string_40f580(std::string &out)
 {
-    if (row_it_14 == rows_00.end())
-        return out = "";
-    if (field_it_20 == row_it_14->end())
-        return out = "";
-    CsvRow::iterator current = field_it_20;
-    ++field_it_20;
-    return out = *current;
+    if (row_it_14 == rows_00.end()) {
+        out = "";
+    } else if (field_it_20 == row_it_14->end()) {
+        out = "";
+    } else {
+        CsvRow::iterator current = field_it_20;
+        ++field_it_20;
+        out = *current;
+    }
 }
 
 bool CsvReaderNativeView::advance_row_40f680()

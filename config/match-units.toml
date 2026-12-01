@@ -16216,7 +16216,7 @@ source = "src/assets/CsvReaderRuntime.cpp"
 object = "build/match-units/GptWeb_CsvReaderNextInt.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current native CsvReader operation lane. next_int remains canonical exact 249/249. next_string uses the explicit output-string ABI and target-backed out-of-line string assignment gates; advance_row uses checked row iterators; clear_rows expresses rows_00.clear() but shipped LTCG inlines the nested _Tidy phase. Nonexact residuals stay explicit rather than fabricating private helper ABIs."
+notes = "Current native CsvReader operation lane. next_int (0x0040F480, 249/249), next_string (0x0040F580, 245/245), and _Tidy (0x0040FDB0, 125/125) are canonical exact. next_string uses void return matching all 8 callers and natural if / else if / else control flow. advance_row (0x0040F680) calls LTCG edi-this helper 0x0040F950 so remains explicit nonexact."
 
 [[units.gpt-web-csv-reader-next-int.functions]]
 address = "0x0040F480"
@@ -16229,7 +16229,7 @@ rel32_targets = [
 
 [[units.gpt-web-csv-reader-next-int.functions]]
 address = "0x0040F580"
-symbol_base = "?next_string_40f580@CsvReaderNativeView@th105@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@AAV34@@Z"
+symbol_base = "?next_string_40f580@CsvReaderNativeView@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
