@@ -31431,7 +31431,7 @@ source = "src/battle/ScenarioResultUpdate.cpp"
 object = "build/match-units/GptWeb_ScenarioResultUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Scenario result phase update 0x00454A50, using actual result owner and sine/cosine providers; ordinary source remains nonexact. No exact credit."
+notes = "Canonical exact 403/403 scenario result phase update 0x00454A50. Natural ascending switch cases (0/1/3) and ordinary 0..2 loops reproduce all 403 bytes with zero differences."
 
 [[units.gpt-web-scenario-result-update.functions]]
 address = "0x00454A50"
