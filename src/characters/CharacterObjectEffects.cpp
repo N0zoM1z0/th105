@@ -22,11 +22,29 @@ typedef void *(__thiscall *SpawnOwnedObject)(
     const unsigned *copied_words,
     int copied_word_count);
 
+struct CharacterObjectPairOwnedManagerView {
+    virtual void slot00();
+    virtual void *spawn(
+        void *parent,
+        void *related,
+        int action_id,
+        float x,
+        float y,
+        unsigned char facing,
+        signed char layer,
+        const float *params,
+        int count);
+};
+
 struct CharacterObjectPairSpawnOwnerView {
-    unsigned char reserved_000[0x7a8];
+    unsigned char reserved_000[0x658];
+    CharacterObjectPairOwnedManagerView *owned_manager_658;
+    unsigned char reserved_65c[0x7a8 - 0x65c];
     int object_826_spawn_gate_7a8;
 };
 
+typedef char CheckCharacterObjectPairSpawnManagerOffset[
+    offsetof(CharacterObjectPairSpawnOwnerView, owned_manager_658) == 0x658 ? 1 : -1];
 typedef char CheckCharacterObjectPairSpawnGateOffset[
     offsetof(CharacterObjectPairSpawnOwnerView, object_826_spawn_gate_7a8) == 0x7a8 ? 1 : -1];
 
@@ -40,19 +58,25 @@ struct KomachiObjectPairEmitterView {
 
 unsigned char KomachiObjectPairEmitterView::emit_owner_gated_object_826_pair()
 {
-    CharacterObjectPairSpawnOwnerView *const owner =
-        reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(object_000.owner_348);
-    if (owner->object_826_spawn_gate_7a8) {
-        float payload[3] = {0.0f, 1.0f, 1.0f};
-        object_000.spawn_unparented_related_object(
-            826, object_000.x_ec, object_000.y_f0,
+    if (reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
+            object_000.owner_348)->object_826_spawn_gate_7a8) {
+        float payload[3];
+        payload[0] = 0.0f;
+        payload[1] = 1.0f;
+        payload[2] = 1.0f;
+        reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
+            object_000.owner_348)->owned_manager_658->spawn(
+            0, object_000.related_16c, 826,
+            object_000.x_ec, object_000.y_f0,
             static_cast<unsigned char>(object_000.facing_104), 1,
-            reinterpret_cast<const unsigned *>(payload), 3);
+            payload, 3);
         payload[2] = 2.0f;
-        object_000.spawn_unparented_related_object(
-            826, object_000.x_ec, object_000.y_f0,
+        reinterpret_cast<CharacterObjectPairSpawnOwnerView *>(
+            object_000.owner_348)->owned_manager_658->spawn(
+            0, object_000.related_16c, 826,
+            object_000.x_ec, object_000.y_f0,
             static_cast<unsigned char>(object_000.facing_104), 1,
-            reinterpret_cast<const unsigned *>(payload), 3);
+            payload, 3);
         return 1;
     }
     return 0;
