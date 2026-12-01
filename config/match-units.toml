@@ -29942,7 +29942,7 @@ source = "src/ui/FileListFinalize.cpp"
 object = "build/match-units/ExactFirst_FileListFinalize.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Actual global CTile member/copy ownership; complete page1155/native1106 remains nonexact; real deque growth341 and implicit copy164 remain canonical."
+notes = "TH105 1.06a exact 1106-byte CFileList::finalize; real deque growth (341/341) and implicit CTile copy (164/164) remain canonical."
 
 [[units.exact-first-file-list-finalize.functions]]
 address = "0x0043A590"

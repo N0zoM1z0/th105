@@ -1572,3 +1572,4 @@ address,name,size,status,match_percent,unit,evidence
 0x0046BA10,CollisionContext_test_descriptor_shapes_overlap,252,matching,100.00,cross-v106a-hit-geometry,scripts/repo-python scripts/build.py --unit cross-v106a-hit-geometry --compare --json verifies all 252/252 canonical bytes
 0x00443130,ConnectMenu_load_address_list,881,matching,100.00,exact-first-connect-address-list,scripts/repo-python scripts/build.py --unit exact-first-connect-address-list --compare --json verifies all 881/881 canonical bytes
 0x00463500,FighterCommandFlagsView_match_command,960,matching,100.00,gpt-web-fighter-command-flags-runtime,scripts/repo-python scripts/build.py --unit gpt-web-fighter-command-flags-runtime --compare --json verifies all 960/960 canonical bytes
+0x0043A590,CFileList_finalize,1106,matching,100.00,exact-first-file-list-finalize,scripts/repo-python scripts/build.py --unit exact-first-file-list-finalize --compare --json verifies all 1106/1106 canonical bytes

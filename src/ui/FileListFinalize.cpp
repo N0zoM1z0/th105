@@ -1,4 +1,4 @@
-// Complete CFileList page/render preparation; canonical root remains nonexact.
+// Complete CFileList::finalize page/render preparation; canonical exact 1106/1106.
 // Actual CTile copy lifetime is implicit over the corrected four-byte color base.
 #include "ui/FileList.hpp"
 #include "ui/Title.hpp"
@@ -34,25 +34,26 @@ void CFileList::finalize()
   g_title_resource_manager.release_title_resource_handle(handles_02c[i]);
  handles_02c.clear();
  render_items_040.clear();
- if(current!=rows_004.end()) {
-  do {
-   unsigned max_width=0;
-   unsigned count=0;
-   do {
-    unsigned width=format_item(&text,current);
-    if(max_width<width)max_width=width;
-    text.append("<br>",4);
-    ++current;
-    ++count;
-   } while(count<16 && current!=rows_004.end());
-   int width=static_cast<int>(max_width*7+4);
-   unsigned handle=g_title_resource_manager.create_text_texture(text.c_str(),&owner,width,256,0,0).value;
-   reinterpret_cast<FileListUnsignedDequePushView *>(&handles_02c)->push_back_value(handle);
+ if(current==rows_004.end())return;
+ unsigned max_width=0;
+ unsigned count=0;
+ while(true) {
+  unsigned width=format_item(&text,current);
+  if(max_width<width)max_width=width;
+  text.append("<br>",4);
+  ++current;
+  ++count;
+  if(count>=16 || current==rows_004.end()) {
+   DesignTextureHandle handle=g_title_resource_manager.create_text_texture(text.c_str(),&owner,max_width*7+4,256,0,0);
+   reinterpret_cast<FileListUnsignedDequePushView *>(&handles_02c)->push_back_value(handle.value);
    CTile tile;
-   tile.set_texture(handle,0,0,width,16);
+   tile.set_texture(handle.value,0,0,max_width*7+4,16);
    render_items_040.push_back(tile);
    reinterpret_cast<FileListStringAssignBytesView *>(&text)->assign_bytes("",0);
-  } while(current!=rows_004.end());
+   count=0;
+   max_width=0;
+   if(current==rows_004.end())break;
+  }
  }
 }
 }
