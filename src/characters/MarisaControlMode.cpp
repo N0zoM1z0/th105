@@ -17,7 +17,7 @@ public:
     virtual void slot_00();
     virtual void slot_04();
     virtual int set_action(short action);
-    virtual int set_sequence(int sequence);
+    virtual int set_sequence(short sequence);
     virtual void slot_10();
     virtual void slot_14();
     virtual void slot_18();
@@ -194,11 +194,10 @@ void MarisaControlModeView::update_control_mode()
         }
         if (policy_counter_76a == 3 && action_13c == 720 && sequence_13e == 4 &&
             policy_counter_768 <= 0) {
-            int next = static_cast<int>(
+            policy_counter_76a = static_cast<short>(
                 static_cast<float>(
                     static_cast<unsigned int>(selector_random_roll(3))) + 4.0);
-            policy_counter_76a = static_cast<short>(next);
-            set_sequence(next + 1);
+            set_sequence(policy_counter_76a + 1);
             if (policy_counter_76a == 4)
                 policy_counter_768 = 80;
             if (policy_counter_76a == 5)

@@ -17329,7 +17329,7 @@ source = "src/characters/MarisaControlMode.cpp"
 object = "build/match-units/GptWeb_MarisaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Marisa slot5C source1771/full1788; nonexact nine-byte MOV ECX scheduling residual at+3CD. Full boundary/tables and state/ABI/literal differences reviewed; no exact credit. docs/MARISA_CONTROL_MODE_2026_10_24.md."
+notes = "Complete JP1.06a Marisa slot5C target 0x004B8280: exact 1771/1771 callable bytes (full 1788/1788 payload with 17-byte switch table) using set_sequence(short) and direct policy_counter_76a + 1."
 [[units.gpt-web-marisa-control-mode.functions]]
 address = "0x004B8280"
 symbol_base = "?update_control_mode@MarisaControlModeView@th105@@QAEXXZ"
