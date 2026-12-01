@@ -28808,7 +28808,7 @@ source = "src/ui/MenuConnectHistoryList.cpp"
 object = "build/match-units/ExactFirst_ConnectHistoryList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete JP1.06a connect list policy; source present, nonexact. No byte credit."
+notes = "Complete 714-byte JP1.06a connect history list loader @ 0x004434B0; exact canonical match using config->history.size() == 0."
 
 [[units.exact-first-connect-history-list.functions]]
 address = "0x004434B0"

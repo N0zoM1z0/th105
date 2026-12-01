@@ -25,7 +25,7 @@ bool CMenuConnectHistoryListView::load_history_list_4434b0()
  g_title_resource_manager.release_title_resource_handle(texture);
  texture=0;
  rows.clear();
- if(config->history.empty())return false;
+ if(config->history.size()==0)return false;
  std::string text;
  for(unsigned i=0;i<config->history.size();++i){
   rows.push_back(config->history[i]);
