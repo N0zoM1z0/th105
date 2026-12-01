@@ -1,4 +1,4 @@
-// Complete native character-selection policy; cursor-base scheduling remains nonexact.
+// Complete native character-selection policy; canonical exact 619/619.
 #include "ui/SelectConstructor.hpp"
 #include "ui/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
@@ -12,6 +12,26 @@ void __cdecl prepare_scenario_match(int player);
 void __cdecl fade_bgm(int duration, int target);
 extern "C" const int select_character_ids_61c8[];
 
+struct SelectCursor2D {
+    MenuCursorState horizontal;
+    MenuCursorState vertical;
+
+    unsigned char update()
+    {
+        return static_cast<unsigned char>(
+            horizontal.update() | (vertical.update() << 1));
+    }
+
+    void advance()
+    {
+        horizontal.update();
+        vertical.update();
+    }
+};
+
+typedef char SelectCursor2DSize[
+    sizeof(SelectCursor2D) == sizeof(MenuCursorState[2]) ? 1 : -1];
+
 int CSelect::update_characters_41fc90()
 {
     bool cancelled[2] = {false, false};
@@ -23,19 +43,20 @@ int CSelect::update_characters_41fc90()
                     fields_7f8[i] = 0;
                 }
             } else {
-                unsigned char moved = static_cast<unsigned char>(
-                    character_cursors_100[i][0].update() | (character_cursors_100[i][1].update() << 1));
+                unsigned char moved =
+                    reinterpret_cast<SelectCursor2D &>(character_cursors_100[i]).update();
                 if (moved) {
                     if (locked_093) {
-                        while ((character_cursors_100[i][0].selection == 1 || character_cursors_100[i][0].selection == 2) &&
-                               character_cursors_100[i][1].selection == 3) {
-                            character_cursors_100[i][0].update();
-                            character_cursors_100[i][1].update();
+                        while ((reinterpret_cast<SelectCursor2D &>(character_cursors_100[i]).horizontal.selection == 1 ||
+                                reinterpret_cast<SelectCursor2D &>(character_cursors_100[i]).horizontal.selection == 2) &&
+                               reinterpret_cast<SelectCursor2D &>(character_cursors_100[i]).vertical.selection == 3) {
+                            reinterpret_cast<SelectCursor2D &>(character_cursors_100[i]).advance();
                         }
                     }
                     dispatch_indexed_event(39);
                     signed char selected = static_cast<signed char>(
-                        character_cursors_100[i][0].selection + 4 * character_cursors_100[i][1].selection);
+                        reinterpret_cast<SelectCursor2D &>(character_cursors_100[i]).horizontal.selection +
+                        4 * reinterpret_cast<SelectCursor2D &>(character_cursors_100[i]).vertical.selection);
                     if (selected >= 15)
                         setup_00c->sides_08[i].character_key_00 = 15;
                     else

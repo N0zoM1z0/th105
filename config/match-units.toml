@@ -30813,7 +30813,7 @@ source = "src/ui/SelectCharacterUpdate.cpp"
 object = "build/match-units/ExactFirst_SelectCharacterUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete619-byte character-selection policy, ordinary partial-owner source. Native/source bounded state/call observations agree;25 cursor induction-base bytes still differ, no exact credit."
+notes = "Canonical exact 619/619 character-selection policy. Grouping each player's horizontal/vertical MenuCursorState pair into SelectCursor2D with update() and advance() recovers the native esi+0x100 induction base cleanly with zero shared header changes."
 
 [[units.exact-first-select-character-update.functions]]
 address = "0x0041FC90"
