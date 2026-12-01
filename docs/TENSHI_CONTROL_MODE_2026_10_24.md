@@ -121,3 +121,23 @@ Ghidra heap 384MiB/one CPU; builds serial CPU 0/nice10. Local CI and whitespace 
 precede commit/push. Iku's exact representative and all earlier accepted sources
 remain unchanged. Current ledger exact count stays 1396/324774 bytes, with no
 aggregate cold replay claim.
+
+## Canonical exact closure, 2026-12-01
+
+`Tenshi_update_control_mode` (`0x00649330`) is now **canonically exact** across
+all **2,973** callable bytes (`98a9f90864ff06cdf043b79a2b75ee8654d596e5eb215b4575ea895a2f885b9f`)
+and all **3,268** complete switch-payload bytes (`c27154f9d1e0e8fbd390a24bfe1bd61a6d899f64a7b3d9bd26bb9395a4327046`;
+3 tables, 10 jump-table words, 252 index bytes, `8d4900` alignment, and bound
+slot-`0x58` virtual tail at `+1365`) under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`
+via `exact-first-tenshi-control-mode`.
+
+Root cause of the `ebp` promotion residual: in `case 16..19`, manually hoisting
+`++S(0x76C); S(0x768)=240; S(0x732)=0;` ahead of `if (R(100) < 50)` reduced the
+`CONST(240)` count in `Color` from 3 to 2, dropping `CONST(3)`+`CONST(240)`
+below the `ebp` callee-save profitability threshold. Writing both branches of
+`if (R(100) < 50) ... else ...` naturally restores `ebp` promotion (`3` then
+`240`), and aligning the `S(0x76A) == 4` store order (`732, 738, 76A, 768`)
+with all six sibling arms closes the final swapped pair at `0x00649BD0`.
+`scripts/coff_switch_payload.py` was extended (with positive/negative tests)
+to recognize the 2-register `pop edi; pop esi; add esp, 0x10` virtual-tail
+epilogue alongside the existing 3-register Fighter epilogue.

@@ -20961,7 +20961,7 @@ source = "src/characters/TenshiControlMode.cpp"
 object = "build/match-units/ExactFirst_TenshiControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Tenshi slot5C source2973/full3268 target bytes; source full3252 remains nonexact due EBP constant promotion. Native state/health/timer/packet differences reviewed; two neutral controls parked. docs/TENSHI_CONTROL_MODE_2026_10_24.md."
+notes = "Complete JP1.06a Tenshi slot5C root 0x00649330; 2973 callable / 3268 payload canonical exact (3 tables; 10 words; 252 index bytes). See docs/TENSHI_CONTROL_MODE_2026_10_24.md."
 
 [[units.exact-first-tenshi-control-mode.functions]]
 address = "0x00649330"
@@ -20973,6 +20973,22 @@ rel32_targets = [
     "TenshiControlModeView_spawn_owned_object_via_manager=0x00465190",
 ]
 dir32_targets = ["__real@41900000=tenshi_control_mode_float18"]
+
+[units.exact-first-tenshi-control-mode.functions.switch_payload]
+size = 3268
+sha256 = "c27154f9d1e0e8fbd390a24bfe1bd61a6d899f64a7b3d9bd26bb9395a4327046"
+alignment_hex = "8d4900"
+load_offset = 251
+jump_offset = 258
+table_offset = 2976
+table_entries = 3
+map_offset = 2988
+map_size = 12
+virtual_tail_jumps = [1365]
+additional_tables = [
+    { table_offset = 3000, jump_offset = 818, table_entries = 4, alignment_hex = "" },
+    { table_offset = 3016, jump_offset = 1325, table_entries = 3, alignment_hex = "", map_offset = 3028, map_size = 240, load_offset = 1318 },
+]
 
 [units.exact-first-alice-control-mode]
 kind = "probe"

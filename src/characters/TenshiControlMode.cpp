@@ -148,10 +148,11 @@ void TenshiControlModeView::update_control_mode()
                     if (S(0x76C)%3==0) {
                         S(0x768)=180; S(0x76A)=4; ++S(0x76C); S(0x732)=0; return;
                     }
-                    unsigned const roll=R(100);
-                    ++S(0x76C); S(0x768)=240; S(0x732)=0;
-                    if (roll<50) { S(0x76A)=2; S(0x738)=2; return; }
-                    S(0x76A)=3; S(0x738)=3; return;
+                    if (R(100)<50) {
+                        ++S(0x76C); S(0x768)=240; S(0x732)=0; S(0x76A)=2; S(0x738)=2; return;
+                    } else {
+                        ++S(0x76C); S(0x768)=240; S(0x732)=0; S(0x76A)=3; S(0x738)=3; return;
+                    }
                 }
             } else if (S(0x768)<=0) {
                 S(0x732)=0; S(0x768)=60;
@@ -169,7 +170,7 @@ void TenshiControlModeView::update_control_mode()
         }
         if (S(0x76A)==4) {
             S(0x738)=4;
-            if (S(0x768)<=0) { S(0x768)=180; S(0x732)=0; S(0x738)=5; S(0x76A)=5; return; }
+            if (S(0x768)<=0) { S(0x732)=0; S(0x738)=5; S(0x76A)=5; S(0x768)=180; return; }
         }
         if (S(0x76A)==5) {
             S(0x738)=5;

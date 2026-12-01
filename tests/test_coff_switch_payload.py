@@ -329,6 +329,16 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'branch escapes code or bypasses'):
             payload.inspect(wrong, wrong, address, size, rebound, relocs)
 
+        # Tenshi control mode virtual slot-58 tail: pop edi; mov ecx, esi; pop esi; add esp, 0x10; jmp eax.
+        vtail2 = bytes.fromhex('908b168b42585f8bce5e83c410ffe0')
+        body2, address2, size2, contract2, relocs2 = fixture(default_code=vtail2)
+        contract2 = dict(contract2, virtual_tail_jumps=[size2 - 2])
+        self.assertEqual(payload.inspect(body2, body2, address2, size2, contract2, relocs2)
+                         ['reachable_code_bytes'], size2)
+        bad2, bad2_contract = changed(body2, contract2, size2 - 3, b'\x14')
+        with self.assertRaisesRegex(ValueError, 'virtual tail'):
+            payload.inspect(bad2, bad2, address2, size2, bad2_contract, relocs2)
+
     def test_two_tables_and_an_explicit_external_tail(self):
         address, external = 0x401000, 0x402000
         first = dict(alignment_hex='', table_offset=48, table_entries=2,

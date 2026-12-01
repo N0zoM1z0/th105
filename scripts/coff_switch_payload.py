@@ -375,18 +375,29 @@ def virtual_tail_setup(ins, index):
     # and jumps through the loaded register. ECX setup can be scheduled among
     # the restores when it has not already happened in the case body.
     tail = ins[index]
-    if index < 6 or tail.mnemonic != 'jmp' or tail.operands[0].type != x.X86_OP_REG:
+    if index < 5 or tail.mnemonic != 'jmp' or tail.operands[0].type != x.X86_OP_REG:
         raise ValueError('compact switch virtual tail is not a register jump with an epilogue')
-    start = index - 6
-    if ins[index - 4].mnemonic == 'mov' and ins[index - 4].op_str == 'ecx, esi':
-        start -= 1
-    if start < 0:
-        raise ValueError('compact switch virtual tail is missing its setup')
-    vtable, slot, *restores = ins[start:index]
-    restores = [i for i in restores if (i.mnemonic, i.op_str) != ('mov', 'ecx, esi')]
-    if ([(i.mnemonic, i.op_str) for i in restores] !=
-            [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebx'), ('add', 'esp, 4')]):
+    allowed_restores = (
+        [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebx'), ('add', 'esp, 4')],
+        [('pop', 'edi'), ('pop', 'esi'), ('add', 'esp, 0x10')],
+    )
+    start = None
+    for span in (7, 6, 5):
+        cand = index - span
+        if cand < 0:
+            continue
+        raw_restores = ins[cand + 2:index]
+        mov_ecx = [i for i in raw_restores if (i.mnemonic, i.op_str) == ('mov', 'ecx, esi')]
+        if len(mov_ecx) > 1:
+            continue
+        restores = [(i.mnemonic, i.op_str) for i in raw_restores
+                    if (i.mnemonic, i.op_str) != ('mov', 'ecx, esi')]
+        if restores in allowed_restores:
+            start = cand
+            break
+    if start is None:
         raise ValueError('compact switch virtual tail does not restore the Fighter frame')
+    vtable, slot = ins[start], ins[start + 1]
     if any(i.mnemonic != 'mov' or i.operands[0].type != x.X86_OP_REG
            or i.operands[1].type != x.X86_OP_MEM or i.operands[1].size != 4
            or i.operands[1].mem.index or i.operands[1].mem.segment for i in (vtable, slot)):
