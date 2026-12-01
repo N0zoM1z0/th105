@@ -31840,7 +31840,7 @@ source = "src/ui/PlayerSlotProfileLoad.cpp"
 object = "build/match-units/ExactFirst_PlayerSlotProfileLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete player profile load; natural indexed deck loop emits 728/728 bytes but checked deque loads differ in order. No exact or full EH credit."
+notes = "Complete 728-byte player profile load @ 0x00431AC0; exact canonical match after removing the redundant local data alias so checked deque::back() emits the target +0x0c/+0x10 load order."
 
 [[units.exact-first-player-slot-profile-load.functions]]
 address = "0x00431AC0"

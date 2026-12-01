@@ -15,9 +15,6 @@ struct PlayerSlotProfileReaderHandleView {
 
 bool PlayerSlotRecord::load_profile(const char *path)
 {
-    ProfileMenuBaseData *data =
-        reinterpret_cast<ProfileMenuBaseData *>(this);
-
     std::string profile_path(path);
     profile_path = "profile/" + profile_path;
 
@@ -25,22 +22,22 @@ bool PlayerSlotRecord::load_profile(const char *path)
     if (reinterpret_cast<PlayerSlotProfileReaderHandleView *>(&reader)->file_004 == 0)
         return false;
 
-    data->string_098.assign(path, strlen(path));
-    data->normalize_profile_name();
+    reinterpret_cast<ProfileMenuBaseData *>(this)->string_098.assign(path, strlen(path));
+    reinterpret_cast<ProfileMenuBaseData *>(this)->normalize_profile_name();
 
-    reader.read(data->block_140, 0x34);
-    reader.read(data->block_174, 0x34);
-    reader.read(&data->flag_13c, 1);
-    reader.read(&data->flag_1a8, 1);
+    reader.read(reinterpret_cast<ProfileMenuBaseData *>(this)->block_140, 0x34);
+    reader.read(reinterpret_cast<ProfileMenuBaseData *>(this)->block_174, 0x34);
+    reader.read(&reinterpret_cast<ProfileMenuBaseData *>(this)->flag_13c, 1);
+    reader.read(&reinterpret_cast<ProfileMenuBaseData *>(this)->flag_1a8, 1);
 
     for (int deck_index = 0; deck_index < 20; ++deck_index) {
         unsigned char count;
         reader.read(&count, 1);
-        data->decks_1ac[deck_index].clear();
+        reinterpret_cast<ProfileMenuBaseData *>(this)->decks_1ac[deck_index].clear();
         for (int index = 0; index < count; ++index) {
             unsigned short value = 0;
-            data->decks_1ac[deck_index].push_back(value);
-            reader.read(&data->decks_1ac[deck_index].back(), 2);
+            reinterpret_cast<ProfileMenuBaseData *>(this)->decks_1ac[deck_index].push_back(value);
+            reader.read(&reinterpret_cast<ProfileMenuBaseData *>(this)->decks_1ac[deck_index].back(), 2);
         }
     }
 
