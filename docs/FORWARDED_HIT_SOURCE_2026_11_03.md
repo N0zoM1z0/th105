@@ -14,3 +14,16 @@ actual relocation fields are replayed, and no exact or partial bytes are awarded
 The original recovery path loads the attack candidate's owner from `+0x16c` into EDI at `0x46C670`. It reads that owner's health and maximum at `0x46C685` and `0x46C695`, then writes the capped result to that owner at `0x46C6A2`. The prior source instead read and wrote the separately supplied fighter, which is used for the subsequent damage path. The source now restores the observed recovery recipient and retains the owner across the conversion. The recovery condition remains unchanged.
 
 Moving initialization of the applied quantity to after the preliminary scratch-reset path follows the native instruction order. The focused unit now emits 297 bytes against the 301-byte native body, with the first relocated comparison mismatch at +191, rather than a mismatch at entry. The local cap comparison uses the native `cmp` and `jl` direction, but the conversion/register scheduling and virtual-call scheduling still differ. This is not an exact match and receives no exact-byte credit.
+
+## Canonical exact closure, 2026-12-01
+
+`CollisionContext_apply_forwarded_quantity_to_pair` (`0x0046C5B0`) is now
+**canonically exact** across all **301/301** bytes (`6744639bcb6d16e6df7e569fc02d712bf942c90a6f3a8590d427b72339bbc35a`)
+under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` via `exact-first-forwarded-hit-quantity`.
+
+Using the same post-caller `short`-parameter health-clamp helper discovered on
+`BattleCollisionPhase_run` (`0x0046DFF0`) — `add_fighter_health(Fighter *owner, short amount)`
+declared before the caller and defined after it with a ternary clamp against
+`max_health_176` — causes `c2.dll` to inline the 16-bit argument load (`movzx`
+followed by `movsx`) and reproduces all remaining bytes through the terminal
+virtual dispatch identically.

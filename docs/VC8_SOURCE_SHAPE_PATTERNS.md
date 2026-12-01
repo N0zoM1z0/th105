@@ -679,12 +679,15 @@ target lacks, so LTCG does not explain the register.
   instead of a `char` view is neutral. `BattlePhaseBlock_parse_scenario_event_row`
   0x45A7A0 sinks the `push_back` value store; passing `next_int()` directly
   breaks the shared stack slot.
-- **Dead `movzx` before the `movsx` of a 16-bit value.** In
-  `CollisionContext_apply_forwarded_quantity_to_pair` 0x46C5B0, the target
-  zero-extends AX (dead) and then sign-extends it for the health sum. The deferred
-  health amount in 0x46DFF0 has the same pair. Neutral: an `unsigned short` local,
-  a double cast, an `int` holding the `unsigned short` result, and an inline
-  helper returning `short`.
+- **Solved (2026-12-01): `movzx` before `movsx` of a 16-bit parameter.** Both
+  `BattleCollisionPhase_run` (`0x0046DFF0`, 1,452/1,452 exact) and
+  `CollisionContext_apply_forwarded_quantity_to_pair` (`0x0046C5B0`, 301/301 exact)
+  emitted `movzx reg, word ptr [...]` followed by `movsx reg, reg16` before the
+  clamped `health_174 + amount` sum. Declaring a `short`-parameter helper
+  (`add_health(short)` / `add_fighter_health(Fighter *, short)`) before the
+  caller and defining its ternary clamp body *after* the caller lets `c1xx` lower
+  the 16-bit call argument and `c2.dll` inline the clamp, matching both targets
+  to zero byte differences.
 - **EH state store sunk past the first load after a lock guard.** In four
   functions (0x404330, 0x415340, 0x415B90, 0x417800) the target stores EH state 0
   straight after `call [EnterCriticalSection]`. VC8 sinks it below the next

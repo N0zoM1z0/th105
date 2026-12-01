@@ -3,6 +3,8 @@
 
 namespace th105 {
 
+static void add_fighter_health(Fighter *owner, short amount);
+
 void CollisionContext::apply_forwarded_quantity_to_pair(
     AttackCandidate *candidate,
     Fighter *fighter,
@@ -34,14 +36,9 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
 
     if (candidate->owner_16c->factor_4d4 > 0.0f) {
         Fighter *owner = candidate->owner_16c;
-        int recovered = static_cast<int>(
-            owner->factor_4d4 * applied_quantity);
-        recovered = static_cast<short>(recovered);
-        int next = owner->health_174 + recovered;
-        if (next >= owner->max_health_176) {
-            next = owner->max_health_176;
-        }
-        owner->health_174 = static_cast<short>(next);
+        add_fighter_health(
+            owner,
+            static_cast<short>(owner->factor_4d4 * applied_quantity));
     }
 
     fighter->health_174 -= static_cast<short>(applied_quantity);
@@ -51,6 +48,14 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
             ->mark_terminal_pending_if_state_not_3_472490(fighter);
     }
     fighter->accumulated_hit_quantity_178 += applied_quantity;
+}
+
+static void add_fighter_health(Fighter *owner, short amount)
+{
+    owner->health_174 = static_cast<short>(
+        owner->health_174 + amount >= owner->max_health_176
+            ? owner->max_health_176
+            : owner->health_174 + amount);
 }
 
 } // namespace th105

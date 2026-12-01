@@ -30934,7 +30934,7 @@ source = "src/battle/ForwardedHitQuantity.cpp"
 object = "build/match-units/ExactFirst_ForwardedHitQuantity.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete301-byte forwarded hit quantity policy with actual typed CBattleManager virtual slot. Ordinary source remains nonexact; no manual vptr or forced register. docs/FORWARDED_HIT_SOURCE_2026_11_03.md."
+notes = "Complete 301-byte forwarded hit quantity policy 0x0046C5B0; 301/301 canonical exact via post-caller add_fighter_health(Fighter *, short). See docs/FORWARDED_HIT_SOURCE_2026_11_03.md."
 
 [[units.exact-first-forwarded-hit-quantity.functions]]
 address = "0x0046C5B0"
