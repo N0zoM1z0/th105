@@ -27794,7 +27794,7 @@ source = "src/ui/MatchModePreparation.cpp"
 object = "build/match-units/ExactFirst_MatchModePreparation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete286-byte title/result match-mode setup. Existing selected-input policy is visible for ordinary inlining; typed runtime/network fields preserve all paths. Remains nonexact on initial global publication scheduling; no volatile/register forcing. docs/MATCH_MODE_PREPARATION_2026_10_29.md."
+notes = "Canonical exact 286/286 title/result match-mode setup. Grouping the g_scenario_match_runtime zero/one initializations before publishing g_game_mode and g_session_setup_option matches the native option-then-mode register schedule without volatile or register forcing."
 
 [[units.exact-first-match-mode-preparation.functions]]
 address = "0x0043B8F0"

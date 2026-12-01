@@ -1,4 +1,4 @@
-// JP1.06a title/result match setup; complete286-byte source remains nonexact.
+// JP1.06a title/result match setup; canonical exact 286/286.
 #include "input/InputSelectionInitialization.cpp"
 #include "ui/ScenarioMatchPreparation.cpp"
 #include "battle/GameMode.hpp"
@@ -24,12 +24,12 @@ void __cdecl prepare_title_match_mode(int mode,int option)
 {
  g_scenario_match_runtime.field_70=1;
  g_scenario_match_runtime.flag_96=1;
- g_session_setup_option=option;
  g_scenario_match_runtime.deck_index_50=0;
  g_scenario_match_runtime.flag_4c=0;
  g_scenario_match_runtime.flag_94=0;
  g_scenario_match_runtime.flag_95=0;
  g_game_mode=static_cast<GameMode>(mode);
+ g_session_setup_option=option;
  g_selected_inputs[0]=0;
  g_selected_input_sources[0]=-2;
  g_selected_inputs[1]=0;
