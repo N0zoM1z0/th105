@@ -1566,3 +1566,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00426180,CBattleSV_update,247,matching,100.00,exact-first-battle-network-update,scripts/repo-python scripts/build.py --unit exact-first-battle-network-update --compare --json verifies all 247/247 canonical bytes
 0x00426380,CBattleCL_update,267,matching,100.00,exact-first-battle-network-update,scripts/repo-python scripts/build.py --unit exact-first-battle-network-update --compare --json verifies all 267/267 canonical bytes
 0x0046F9F0,BattleInfoRecord_emit_group_effect,85,matching,100.00,gpt-web-battle-info-record-effect-runtime,scripts/repo-python scripts/build.py --unit gpt-web-battle-info-record-effect-runtime --compare --json verifies all 85/85 canonical bytes
+0x00447690,CMenuResult_ctor,502,matching,100.00,cross-v106a-menu-result-update,scripts/repo-python scripts/build.py --unit cross-v106a-menu-result-update --compare --json verifies all 502/502 canonical bytes

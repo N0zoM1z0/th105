@@ -2974,7 +2974,7 @@ source = "src/ui/MenuResult.cpp"
 object = "build/match-units/CrossV106a_MenuResultUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "TH105 1.06a CMenuResult update guard. Its sole data xref is the CMenuResult vtable at 0x006C2070, independently named by the current 0x00447590 destructor; callees are current ResultList entry_count and the active-update body."
+notes = "TH105 1.06a CMenuResult update (43/43 exact) and constructor (502/502 exact) using checked std::vector indexing and bind_horizontal-style cursor setup."
 
 [[units.cross-v106a-menu-result-update.functions]]
 address = "0x00447560"

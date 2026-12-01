@@ -4,6 +4,7 @@
 #include "../input/InputManager.hpp"
 
 #include <cstring>
+#include <vector>
 
 extern "C" const char menu_result_design_path[];
 extern "C" th105::CInputManager *g_active_menu_input;
@@ -27,16 +28,15 @@ CMenuResult::CMenuResult()
     } while (character < 15);
 
     character_count_0ac = available_characters_09c.size();
-    if (available_characters_09c.begin == 0 ||
-        available_characters_09c.size() == 0)
-        _invalid_parameter_noinfo();
-    selected_character_0c4 = available_characters_09c.begin[0];
+    selected_character_0c4 =
+        (*reinterpret_cast<std::vector<long> *>(&available_characters_09c))[0];
 
-    character_cursor_0b0.input_counter =
-        g_active_menu_input == 0
-            ? 0
-            : &g_active_menu_input->hold.horizontal;
-    character_cursor_0b0.item_count = character_count_0ac;
+    int count = character_count_0ac;
+    if (g_active_menu_input != 0)
+        character_cursor_0b0.input_counter = &g_active_menu_input->hold.horizontal;
+    else
+        character_cursor_0b0.input_counter = 0;
+    character_cursor_0b0.item_count = count;
     character_cursor_0b0.selection = 0;
     character_cursor_0b0.window_start = 0;
     character_cursor_0b0.page_size = 0;
