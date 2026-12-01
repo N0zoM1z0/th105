@@ -492,32 +492,24 @@ target lacks, so LTCG does not explain the register.
   same direct `if / else` compound subtraction (`fighter->counter_482 -= ...`)
   as its exact sibling `try_outcome_path_a`.
 
+- **Non-const local divisor suppresses VC8 magic-multiply strength reduction.**
+  In `MenuCursorState_update` (`0x0041FA20`, 117/117, `feba98d6`), writing
+  `int repeat_interval = 6;` (non-const) before `input % repeat_interval`
+  reproduces the target's `mov edi, 6; cdq; idiv edi` under standalone `/O2`
+  without LTCG parameter propagation, and storing the updated cursor into a
+  local `int next;` before a single `selection = next;` store matches the exact
+  `lea` and window-clamp sequence.
+
 ## Parked residuals (tried, still nonexact)
 
-- **Menu cursor update 0x41FA20 `idiv` by 6 (2026-11-14).** The target computes
-  `input % 6` as `mov edi, 6; cdq; idiv edi` inside otherwise `/O2` code.
-  - These do not reproduce it: `/O1` or `/Os` (`push 6; pop edi` and `inc eax`),
-    builds without `/Og` (unoptimized frame), and a manual LTCG link with the
-    divisor as a never-written global from another TU (LTCG propagates it and
-    then uses a magic multiply).
-  - Confirmed in a scratch LTCG link: `bool MenuCursorState::update(int period)`
-    using `input % period`, linked `/LTCG` with callers that pass 6, emits the
-    target's `mov edi, 6; cdq; idiv edi` and a `this`-only ABI.
-  - Computing the new selection into a local and then assigning
-    `selection = next;` before the window checks matches the rest, except one
-    `lea` operand order (`[esi+eax-1]` vs ours `[eax+esi-1]`) that no expression
-    order changes.
-  - The target has 35 call sites across the menu TUs, so a linked unit must
-    contain them. Several of those callers are themselves one-to-three-region
-    near misses and may be LTCG effects too.
-  - The angle lookups' `idiv` by 3600 (0x406360/0x4063D0) is likely the same
-    parameter propagation.
-- **Background set_transition 0x4654F0 and Fighter sequence advance 0x45D040.**
-  The first swaps the stack slots of two compiler temporaries: the inline
-  `fnstcw` control word and the spilled element-offset counter. Alpha cast forms
-  and loop declaration styles did not change it. In the second, the target uses
-  immediate zeros in the inline `deque::pop_front`, and ours keeps zero in `ecx`.
-  `empty()` and `!= 0` forms and LTCG did not change it.
+- **Angle-lookup `idiv` by 3600 (0x406360 / 0x4063D0).** (`MenuCursorState_update`
+  `0x0041FA20` was resolved under standalone `/O2` in `feba98d6`; see above.)
+  The angle lookups' `idiv` by 3600 may be a non-const local divisor or LTCG
+  parameter propagation.
+- **Fighter sequence advance 0x45D040.** (`BackgroundBase_set_transition`
+  `0x004654F0` was matched canonically in `d81358fd`.) In `0x45D040`, the
+  target uses immediate zeros in the inline `deque::pop_front`, while ours
+  keeps zero in `ecx`. `empty()` and `!= 0` forms and LTCG did not change it.
 
 - **Scenario character install 0x456EB0 initial EH state (2026-11-14).** After
   writing `entry.value_0bc = 480 + y;` before the colour bytes, only one store
@@ -596,14 +588,8 @@ target lacks, so LTCG does not explain the register.
   keeps 414's copy. Expanding the shared reset to action 400 changes the
   layout. See the [whole-function trace](REIMU_ACTION_INITIALIZATION_2026_10_25.md#shared-reset-after-the-switch).
 
-- **Background runtime 0x466F40 zero register (2026-11-14).** The target
-  computes `effect_level_f8 + effect_level_delta_fc` once, so an `int const level`
-  local is right; the current source repeats the sum. With that local, VC8
-  keeps 0 in EDI and tail-merges the three `effect_level_delta_fc = 0; push 16`
-  branch tails. The target uses immediate stores, keeps each tail separate up to
-  the shared call, and pushes EDI later. A single trailing call taking a
-  `pattern` local gives the target size (1074) but still uses EDI. A mini TU
-  shows the same merging under `/O2` and LTCG, so link mode is not the cause.
+- **Background runtime 0x466F40 (resolved 2026-12-01, exact in `66fd20c0`).**
+  Matched 1,074/1,074 B under standalone `/O2`.
 
 - **`interpolate_scene_byte` 0x4501B0 register roles (2026-11-14).** The target
   keeps `entry->start_04` in EDI for both subtractions and reuses EBX for the
@@ -675,19 +661,10 @@ target lacks, so LTCG does not explain the register.
   else. That fits LTCG's per-caller inlining budget running out in very large
   callers. A real linked build of the loader should therefore make the same choice,
   but plain `/O2` with the header's inline constructor cannot.
-- **Clash resolver tail merging.** `resolve_group_b_object_clash` 0x46CA80 is
-  557 bytes against 542. The target merges the equal case into the final
-  `8/8` block with the result in EAX, and stores slot-first only there. All 24
-  store orders for those two blocks, an inline `set_clash_result` helper (521 and
-  534 bytes) and an `if/else` single-exit form (557 bytes, now the selected
-  source) fail.
-- **Two-value switch lowered to a select.** In `CBattleSV_update` 0x426180 and
-  `CBattleCL_update` 0x426380 the target branches into a shared `return 8`
-  epilogue. Putting `default` first or using an `if` return does not reproduce it.
-  In 0x426380 the target keeps the final `default: return 14` as its own
-  epilogue, while VC8 jumps into the earlier `flush(); return 14;` tail. A
-  result variable, `break` forms, an inverted outer `if` and an
-  `if (phase != 1) return 14;` early return all keep the jump.
+- **Clash resolver `resolve_group_b_object_clash` 0x46CA80 (resolved 2026-12-01,
+  exact in `06cf0887`).** Matched 542/542 B.
+- **Netplay updates `CBattleSV_update` 0x426180 and `CBattleCL_update` 0x426380
+  (resolved 2026-12-01, exact in `34553115`).** Both matched (514/514 B total).
 - **List erase register rotation.** The three `update_and_prune` members
   (0x58BE10, 0x422D30, 0x456D70) differ only in the EAX/ECX/EDX names of the
   inlined `list::erase` unlink. `erase(it++)` and a separate dead iterator both
@@ -718,10 +695,8 @@ target lacks, so LTCG does not explain the register.
 - **Commutative sum order in `advance_frame` 0x44EAD0.** The target loads +0x88
   before adding +0x84. The operand order in source, `+=`, a local, an `int` type,
   a two-element array and a manual LTCG build all emit +0x84 first.
-- **Stack slot order in `EventEffectState_initialize_resources` 0x46A260.** The
-  target places the CSV reader below the texture path buffer; VC8 places them
-  in declaration order. Hoisting `path` or `width`/`height`, a block around the
-  reader, and declaring `row` before `key` all fail.
+- **Stack slot order in `EventEffectState_initialize_resources` 0x46A260
+  (resolved 2026-12-01, exact in `9fb1b424`).** Matched 941/941 B.
 - **No PGO in the target.** Its Rich header lists `Utc1400_LTCG_CPP` (0x72,
   42 records) and no POGO product IDs. Remaining unmerged epilogues and block
   order differences are not profile-guided layout.
@@ -762,6 +737,47 @@ target lacks, so LTCG does not explain the register.
   - `/Zi`: still fails under Wine with C1902.
 
   `operator[]` instead of `at()` is worse (153 bytes).
+- **2026-12-01 Group B trial notes (still nonexact; avoid repeating):**
+  - `linear_gain_to_ds_volume` (`0x00418990`, 89 B): `/Oi- /fp:strict /fp:except-`
+    with `log10(gain)` produces both `fld; fstp` round-trips at 89 B (reusing
+    `[esp+4]`, no aligned frame); `static_cast<float>(log10(static_cast<double>(gain)))`
+    in LTCG produces `and esp, -64; sub esp, 0x40` (87 B, 0 round-trips);
+    `double logarithm = log10(gain); float g = static_cast<float>(logarithm);`
+    gets both the aligned frame and both round-trips (119 B due to extra double
+    spill). Confirmed LTCG automatically propagates `and esp, -8` from
+    `0x00418990` to callers (`0x00402A00`, `0x00401CE0`, `0x00402B70`,
+    `0x00401C20`, `0x00401AF0`).
+  - `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B): replacing `?:` with
+    `if (input) ... else ...` fixes `+1978..+2136` to exact `2,136/2,136`; only
+    an `edi`/`ebp` swap at `+1126..+1921` remains. `i <= 4` in both loops flips
+    `edi/ebp` through `+1815` but changes `cmp 5; jl` to `cmp 4; jle`; shared
+    `i`, `unsigned`, and separate typed arrays `decks_74[5]`/`tabs_60[5]` keep
+    the swap.
+  - `Fighter_initialize_battle_state` (`0x00460200`, 1,247 B): indexing via
+    `(*reinterpret_cast<std::deque<FighterSequenceSlot>*>(controller))[0]`
+    reaches exact `1,247/1,247` (`first=853`, `al`/`cl` scratch-reg rotation).
+  - `CSelect_render` (`0x0041FF00`, 1,497 B): moving `selected` before
+    `float distance = (row - 3) + field_2d80` reaches exact `1,497/1,497`
+    (`first=871`).
+  - `CSelectObject_prepare_transform` (`0x0041FAD0`, 154 B): swapping
+    `pivot_x * static_cast<float>(-sprite_004.object_facing_100)` fixes `+12`,
+    `+16`, and `+75..+93`, leaving only the 3-insn `lea edi, [esi+4]` schedule
+    at `+25`.
+  - `CScript_next_command` (`0x00405AC0`, 104 B): standalone COFF matches
+    103/104 bytes (only 1-byte `mov ecx, esi` vs LTCG private-EAX `mov eax, esi`
+    on `deque::iterator::operator*`); in a small LTCG DLL, single-caller
+    inlining inlines `operator*` (156 B) even under `/Ob1`.
+  - `DirectInputBackend_shutdown` (`0x0040D3F0`, 331 B): sibling `0x0040D200`
+    is the `DirectInputBackend` ctor calling the same three `vector::clear()`s
+    (`0x40DC40`/`0x40DC80`/`0x40DD60`), but small-TU LTCG `/O2` and `/Ob1`
+    still inline `clear()` into `shutdown` (585 B).
+  - `InfoComboResource_load` (`0x0046A8C0`, 413 B): removing the `CDesignNumber*`
+    local drops `push ebp` (`first` `2 -> 42`) but reloads `found` (437 B); a
+    direct-offset struct view without `+0x18` adjustment still CSEs
+    `lea edi, [eax+0x3c]; mov ebp, eax` (427 B).
+  - `Aya_update_control_mode` (`0x00616800`, 2,004 B): `switch (S(0x76C))` hits
+    `2,004/2,004` size but turns the `cmp ax` chain into `sub eax`; target uses
+    `if / else if` with mode 0 hosting the `TryTailMerge` tail at `0x616C61`.
 
   **The cause is LTCG.** A trial `vc8-sp1-ltcg-o2` linked build of the unchanged
   `InputStateTableUpdate.cpp` reproduces the target prologue exactly (`push ebp;
@@ -1211,7 +1227,7 @@ cases exact / 2 hunks) and `KomachiObject` (`0x005F9420`, 2026-11-28):**
   temp CSE'd (`refcount = 2` at `[esp+0x18]`). Combined with post-switch
   `FRAME_EXIT()` for `901`/`998` (`break;`) and `if (parent_object_34c) { ... }
   else RETIRE();` in `859 c3`/`901 c1`, this brought `0x004E0D30` to `delta=+0`
-  and `0` instruction hunks (only 3 identical-block jump targets remain). See
+  and `0` instruction hunks (later closed to canonical exact in `83e9cf53`). See
   [Sakuya update note](SAKUYA_OBJECT_UPDATE_2026_10_25.md).
 - **`c2.dll:0x10B581F0` (`HoistEnterLoads`) footer-predecessor order sets hoisted
   float-constant load order (`IkuObject` `0x00632C30`, 33,617/34,524 canonical

@@ -1,5 +1,10 @@
 # Scenario result phase update
 
+> [!NOTE]
+> **Resolved (2026-12-01, commit `c50cc8aa`)**: `ScenarioResultResource_update`
+> (`0x00454A50`) is now **canonical exact (403/403 bytes)**. The notes below are
+> kept as historical context.
+
 Japanese TH105 1.06a `0x00454A50` is a complete 403-byte Scenario result
 phase update, SHA-256
 `f4e0aad65c899f67572a833c036a139fafafedd36dd8e360a6ea0809e0d6a871`.

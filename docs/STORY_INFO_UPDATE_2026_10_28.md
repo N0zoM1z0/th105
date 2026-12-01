@@ -1,5 +1,10 @@
 # Story InfoManager update 0x00471930
 
+> [!NOTE]
+> **Resolved (2026-12-01, commit `1bae2117`)**: `BattleInfoRecord_update_story`
+> (`0x00471930`) is now **canonical exact (323/323 bytes)**. The notes below are
+> kept as historical context.
+
 Complete unselected candidate 321/native323, first+67 at 471973. No implemented
 or exact ledger credit. The first 67 bytes and a trailing 201-byte window match
 when the latter is shifted by two bytes; that diagnostic is not an accepted

@@ -1,5 +1,10 @@
 # Profile menu state-one source
 
+> [!NOTE]
+> **Resolved (2026-12-01, commit `9294a119`)**: `CProfileMenu_update_state_one`
+> (`0x0044CA80`) is now **canonical exact (446/446 bytes)**. The notes below are
+> kept as historical context.
+
 `CProfileMenu::update_state_one` at `0x0044CA80` is owned by the exact profile
 menu dispatcher tail edge at `0x0044D2E6`. Its original 446-byte callable and
 four-entry switch table are independently pinned in

@@ -1,5 +1,10 @@
 # Raw input hold-counter update
 
+> [!NOTE]
+> **Resolved (2026-12-01, commit `89f1b483`)**: `CInputManager_update_player_input_counters_from_raw`
+> (`0x00409DA0`) is now **canonical exact (407/407 bytes)**. The notes below are
+> kept as historical context.
+
 The Japanese TH105 1.06a `CInputManager` vtable slot at `0x006C1678` points
 to the complete 407-byte update body at `0x00409DA0` (SHA-256
 `c24daf653f2aa593bc00ab6b851f9df8fc38d38cd9744ebd2056012ad5a86914`).

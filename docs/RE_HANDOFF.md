@@ -122,37 +122,41 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 ## Next useful actions
 
-### Recent exact completions (2026-11-30 to 2026-12-01)
+### Recent exact completions (2026-12-01)
 
-Canonical ledger at commit `5e3464fa`: **1,558 exact functions / 2,029,700 bytes**
+Canonical ledger at commit `feba98d6`: **1,580 exact functions / 2,042,440 bytes**
 (1,717 source-present, 1,719 authored, 1,895 mapped, 207 review, 2,102 excluded,
-868 match units). Highlights closed since the prior handoff note:
+868 match units; see [PROGRESS.md](PROGRESS.md)). That leaves **139 non-exact
+authored functions**: the 4 parked Roster Object `+0x28` roots above plus
+**135 medium/small functions (88,708 B)**.
 
-- **Effect/Weather update roots**: `WeatherEffectObject_update_state`
-  (`0x00663B70`, 4,381 / 4,758 B, `0c413e65`) and `EffectObject_update_state`
-  (`0x00659AA0`, 8,895 / 9,448 B, `dcf36191`).
-- **Fighter control-mode & event-bridge roots**: `Patchouli_update_control_mode`
-  (`0x0051D3D0`, `9800e7ec`), `Tenshi_update_control_mode` (`0x00649330`,
-  2,973 / 3,268 B, `59f1c2f1`), and `Yukari_handle_event_bridge` (`0x005983B0`,
-  1,247 / 1,492 B, `69c9a8ca` — completes **15/15** roster event bridges).
-- **Collision & battle runtime**: `BattleCollisionPhase_run` (`0x0046DFF0`,
-  1,452 B, `6e4a7590`), `CollisionContext_apply_forwarded_quantity_to_pair`
-  (`0x0046C5B0`, 301 B, `d2021352`), and `CollisionContext_try_outcome_path_b`
-  (`0x0046D610`, 542 B, `5e3464fa`, direct `if / else` compound subtraction
-  matching sibling `try_outcome_path_a`).
-- **UI, assets & entry**: `CScenarioData_ctor` (`0x00459C90`, 1,527 B,
-  `2c79a287`), `SpellDataOwner_parse_filtered_spell_csv` (`0x00433B30`, 1,987 B,
-  `d9c7131c`), `PlayerSlotRecord_load_profile` (`0x00431AC0`, 728 B, `a7763d99`),
-  `ConnectMenu_load_history_list` (`0x004434B0`, 714 B, `eeff88ab`), `WinMain`
-  (`0x00665810`, 695 B, `a0cea6ad`), `CSelectScenario_render` (`0x00424A40`,
-  756 B, `9d844bca`), `CSelectScenario_update_selection` (`0x004248A0`, 414 B,
-  `3555e622`), `CSprite_set_texture_options` (`0x00406A90`, 334 B, `fc44a548`),
-  `CsvReader_next_string` (`0x0040F580`, 245 B, `843db2d8`),
-  `prepare_title_match_mode` (`0x0043B8F0`, 286 B, `8d6df467`), and
-  `CSelect_update_characters` (`0x0041FC90`, 619 B, `7ac74ae8`).
-- `src/input/PracticeBattlePolicy.cpp` (`0x00428260`, 553+20 B) now compiles
-  again against `Fighter::accumulated_counter_488` and narrows to two `xor`
-  scheduling pairs after splitting `case 0..3` (still nonexact, no exact credit).
+Twenty-two medium/small authored functions (+12,740 B) were closed since
+`5e3464fa` (`1,558 -> 1,580 exact`):
+
+- **Battle, collision & fighter runtime**: `Marisa_update_control_mode`
+  (`0x004B8280`, 1,771 B, `c1620dda`), `BattleObjectManager_update_background_runtime`
+  (`0x00466F40`, 1,074 B, `66fd20c0`), `FighterCommandFlagsView_match_command`
+  (`0x00463500`, 960 B, `89628a2e`), `EventEffectState_initialize_resources`
+  (`0x0046A260`, 941 B, `9fb1b424`), `Fighter_select_outcome_path_from_frame_flags`
+  (`0x0045E120`, 620 B, `7c2146fc`), `CollisionContext_resolve_group_b_object_clash`
+  (`0x0046CA80`, 542 B, `06cf0887`), `BackgroundBase_set_transition`
+  (`0x004654F0`, 407/424 B, `d81358fd`), `BattleInfoRecord_update_story`
+  (`0x00471930`, 323 B, `1bae2117`), `CollisionContext_test_descriptor_shapes_overlap`
+  (`0x0046BA10`, 252 B, `562fa808`), `KomachiObject_emit_owner_gated_object_826_pair`
+  (`0x005F9350`, 205 B, `72c150fa`), and `BattleInfoRecord_emit_group_effect`
+  (`0x0046F9F0`, 85 B, `41beb998`).
+- **Menus, profile, IME, input & netplay**: `CFileList_finalize` (`0x0043A590`,
+  1,106 B, `ff82bf31`), `ConnectMenu_load_address_list` (`0x00443130`, 881 B,
+  `6696b996`), `process_profile_ime_window_message` (`0x0040EDE0`, 616/715 B,
+  `56d338e1`), `ProfileEditor_render` (`0x00427DB0`, 568/584 B, `3ae0cc24`),
+  `CBattleSV_update` & `CBattleCL_update` (`0x00426180`/`0x00426380`, 514 B
+  total, `34553115`), `CMenuResult_ctor` (`0x00447690`, 502 B, `4ff3b8a8`),
+  `CProfileMenu_update_state_one` (`0x0044CA80`, 446 B, `9294a119`),
+  `CInputManager_update_player_input_counters_from_raw` (`0x00409DA0`, 407 B,
+  `89f1b483`), `ScenarioResultResource_update` (`0x00454A50`, 403 B, `c50cc8aa`),
+  and `MenuCursorState_update` (`0x0041FA20`, 117 B, `feba98d6`, solved under
+  standalone `/O2` with non-const `int repeat_interval = 6;` + `int next;`
+  single store).
 
 > [!NOTE]
 > Preserve dirty working-tree files `src/characters/SuikaControlMode.cpp` and
@@ -162,29 +166,36 @@ Canonical ledger at commit `5e3464fa`: **1,558 exact functions / 2,029,700 bytes
 
 ### Recommended next targets
 
-1. **Remaining non-exact authored units** (all authored probe units have been
-   scanned; check [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
-   before repeating already-tested trials):
+1. **Remaining 135 medium/small non-exact authored units** (check
+   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
+   before repeating already-tested trials; `build/match-units/` was cleared so
+   the next `scripts/build.py --unit <unit> --compare --json` rebuilds cleanly):
    - **High-byte-value / multi-block candidates**:
      `CScenarioData_update_commands` (`0x00458440`, 6,121 B),
      `CSelect_ctor` (`0x004231A0`, 4,247 B — single 8-insn block at `+2928`),
      `Yukari_update_control_mode` (`0x005893C0`, 3,934 B),
-     `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B, `2132/2136` at `+1127`),
+     `Fighter_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885 B — needs LTCG linked unit for `deque::back()`),
+     `CDesignBase_load` (`0x0040B000`, 3,477 B),
+     `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — `if (input)` fixes `+1978..+2136` to exact size `2,136/2,136`, leaving `edi`/`ebp` swap at `+1126..+1921`),
      `BattleInfoRecord_update` (`0x0046FF30`, 2,005 B),
-     `CSelect_render` (`0x0041FF00`, 1,497 B — addend grouping + `guide_mix` load at `+871`),
-     `Fighter_initialize_battle_state` (`0x00460200`, 1,247 B, `first=853`),
-     `CFileList_finalize` (`0x0043A590`, 1,106 B),
-     `EventEffectState_initialize_resources` (`0x0046A260`, 941 B),
-     `CScenarioData_render` (`0x00457F90`, 930 B),
-     `CMenuConnect_load_address_list` (`0x00443130`, 881 B).
+     `Aya_update_control_mode` (`0x00616800`, 2,004 B),
+     `CBitmapData_load_bitmap` (`0x00419FF0`, 1,923 B),
+     `TextFont_parse_text_markup` (`0x00411FA0`, 1,731 B),
+     `CSelect_render` (`0x0041FF00`, 1,497 B — moving `selected` before `distance` reaches `1,497/1,497`, `first=871`),
+     `Fighter_initialize_battle_state` (`0x00460200`, 1,247 B — `deque::operator[]` reaches `1,247/1,247`, `first=853` `al`/`cl` rotation),
+     `PaletteDataView_load_bmp_palette` (`0x00419A60`, 1,047 B — 2-byte `mov bl`/`mov esi` swap in LTCG),
+     `CScenarioData_render` (`0x00457F90`, 930 B).
    - **Small/medium close candidates**:
-     `commit_profile_ime_composition` (`0x0040E8B0`, 383 B — only the tail Shift-JIS
-     lead-byte `if / else` tail-merge at `+295` differs),
-     `GroupAPairCollision` / `GroupBPairCollision` (`0x0046BB10` / `0x0046BCA0`,
-     398 B each), `CMenuBattle_ctor` (`0x00440B50`, 800 B — 3 stack slot swaps),
+     `CMenuBattle_ctor` (`0x00440B50`, 800 B — 3 stack slot swaps),
      `PracticeBattlePolicyView::update_428260` (`0x00428260`, 553+20 B — 2 `xor` pairs),
-     `CScenarioResult_update` (`0x00454A50`, 403 B), and the 2 authored functions
-     not yet in a match unit (`0x00405090` 364 B, `0x0040F200` 575 B).
+     `InfoComboResource_load` (`0x0046A8C0`, 413 B),
+     `GroupAPairCollision` / `GroupBPairCollision` (`0x0046BB10` / `0x0046BCA0`, 398 B each),
+     `NetworkWinsock_send_loop` (`0x00416DB0`, 395 B — shrink-wrap only),
+     `commit_profile_ime_composition` (`0x0040E8B0`, 383 B — Shift-JIS lead-byte `if / else` tail-merge at `+295`),
+     `CSelectObject_prepare_transform` (`0x0041FAD0`, 154 B — `-object_facing_100` fixes `+12`, `+16`, `+75..+93`, leaving `lea edi, [esi+4]` schedule at `+25`),
+     `CScript_next_command` (`0x00405AC0`, 104 B — 103/104 exact, 1-byte LTCG private-EAX `deque::operator*`),
+     `linear_gain_to_ds_volume` (`0x00418990`, 89 B — LTCG `/fp:strict` double/float round-trip & 64-byte frame; also propagates `and esp, -8` to callers),
+     and the 2 authored functions not yet in a match unit (`0x00405090` 364 B, `0x0040F200` 575 B).
 2. **Drive or investigate the 4 parked Roster Object `+0x28` roots** (currently
    **11/15 exact**; all 4 are pinned on narrow `c2.dll` `TryTailMerge`/`Color`
    residuals listed in the table above).

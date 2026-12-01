@@ -1191,7 +1191,7 @@ ReplayMenu gives two related branch/ABI references. `render @ 0x00446650` is 282
 
 `update_mode_state @ 0x00446590` is also a boundary-recovery example. Initial IDA attached it as a distant tail chunk of `CMenuReplay::update`, but the current dispatcher restores registers/ECX and tail-jumps into a chunk that immediately owns `push esi; push edi` and later four independent RET tails. Treat such a current control-flow/prologue/return closure as source-boundary evidence and add the candidate explicitly before comparing; do not merely compare an arbitrary interior address.
 
-Stop conditions from the same island are useful. `go_parent_directory @ 0x004398B0` recovers the real expression `char slash='/'` plus `string::find_last_of(&slash,npos,1)` and reaches 91/91, but standalone VC8 places `slash` at stack-slot byte +3 while target uses byte +0. `refresh_file_list` is 231/229 on zero/EBX allocation, and the 511-byte browse helper remains 559 because target shares one `/GS` epilogue while standalone VC8 duplicates return epilogues. `finalize @ 0x0043A590` has a fully observed 0x194 text-render owner and correct high-level page pipeline, yet a natural probe remains 1080/1106 after truthful out-of-line string/handle visibility. Do not use arrays/unions as stack-color levers, goto-only tail shaping, opaque owner padding, or register coercion for these gaps.
+Stop conditions from the same island are useful. `go_parent_directory @ 0x004398B0` recovers the real expression `char slash='/'` plus `string::find_last_of(&slash,npos,1)` and reaches 91/91, but standalone VC8 places `slash` at stack-slot byte +3 while target uses byte +0. `refresh_file_list` is 231/229 on zero/EBX allocation, and the 511-byte browse helper remains 559 because target shares one `/GS` epilogue while standalone VC8 duplicates return epilogues. `finalize @ 0x0043A590` later reached canonical exact (1,106/1,106 in `ff82bf31`). Do not use arrays/unions as stack-color levers, goto-only tail shaping, opaque owner padding, or register coercion for the remaining gaps.
 
 ### Profile-data and platform bootstrap: folded ownership, CFG source shape, and narrow COM views
 
@@ -1335,7 +1335,7 @@ Current RTTI identifies vtable `0x006C1374` as `CBattleManagerStory`; constructo
 
 The three methods are a batch source-shape reference. `run_threshold_pipeline @ 0x00471670` is 203/203 when the signed mode switch has only the target-observed cases 0/1/2 mapping to thresholds 0/120/180; assigning a fabricated default would change the unobserved invariant path. `run_180_300_pipeline @ 0x00471740` is 157/157 when Story terminal checks are written as a positive-success nest, naturally making both failures share the target return-2 node without a source `goto`. `run_story_pipeline @ 0x004717E0` is 309/309 under `/GS` with the real `{HANDLE handle; DWORD wait_ms}` event lifetime already proved by network scenes. Do not cache `g_battle_phase_block`: direct rereads free ESI for the event handle and reproduce the target exactly.
 
-These exact methods all call `resolve_fighter_body_collision @ 0x0046CCA0`, providing strong current Story-manager caller/TU evidence. That callee is now canonical 1862/1862 after correcting the retained vertical tie, adding target-observed float velocity rounding and sharing one actual average lifetime; its former x87/stack-coloring classification missed numerical semantics. A real VC8 `/GL` + `/LTCG` link experiment on neighboring Story runtime `0x00471930` retained the same standalone EAX/EDX scheduling difference; treat LTCG as a hypothesis to test, not a blanket cure for allocator residuals.
+These exact methods all call `resolve_fighter_body_collision @ 0x0046CCA0`, providing strong current Story-manager caller/TU evidence. That callee is now canonical 1862/1862 after correcting the retained vertical tie, adding target-observed float velocity rounding and sharing one actual average lifetime; its former x87/stack-coloring classification missed numerical semantics. A real VC8 `/GL` + `/LTCG` link experiment on neighboring Story runtime `0x00471930` (later matched canonically under standalone `/O2` in `1bae2117`) retained the same standalone EAX/EDX scheduling difference; treat LTCG as a hypothesis to test, not a blanket cure for allocator residuals.
 
 ### Let transition policy and container element type explain generated control flow
 
@@ -1672,11 +1672,11 @@ code providers or arbitrary import mappings. See
 
 ### Bounded compiler controls, 2026-10-30
 
-MenuCursor update 41FA20 remains 131/native117 with unchanged source in LTCG.
-A size-optimization control recovers IDIV6 but emits 114 bytes and changes
-constant/scheduling choices; disabling global optimization gives 239. Neither
-is selected, and no fake divisor or local is added. Evidence:
-build/frontier-menu-cursor-size-20261030/.
+MenuCursor update `0x0041FA20` initially stayed 131/native 117 under LTCG and
+114 under `/O1`/`/Os` (later solved canonically under standalone `/O2` in
+`feba98d6` using a non-const `int repeat_interval = 6;` local and a `next`
+temporary; the obsolete `frontier-menu-cursor-size-20261030` trial directory
+was deleted).
 
 Unchanged capped-counter45CED0 isolated in ordinary CIL remains 126/native126 with
 the same+3F branch-merge register difference. Its full old source TU needs real
@@ -1698,9 +1698,8 @@ Further 2026-10-30 closed controls:
   The unimplemented normal base serializer prevents linking; an explicitly
   qualified abstract-interface control links but is still 43. That private view
   does not establish original base purity and is not selected as public source.
-Evidence remains in frontier-menu-cursor-size, frontier-effect-pool-release-cil,
-frontier-bgm-complete-graph and frontier-ack-constructor-cil build directories,
-all suffixed20261030. No exact accounting or shared source changes follow.
+The remaining open control recipe is `.analysis/frontier-ack-constructor-cil-20261030`.
+No exact accounting or shared source changes followed from the 2026-10-30 controls.
 
 ### 2026-10-31 FrameData construction clarification
 

@@ -1,4 +1,9 @@
-# Marisa slot 5C control mode: complete source, nonexact
+# Marisa slot 5C control mode
+
+> [!NOTE]
+> **Resolved (2026-12-01, commit `c1620dda`)**: `Marisa_update_control_mode`
+> (`0x004B8280`) is now **canonical exact (1,771/1,771 callable bytes,
+> 1,788/1,788 payload bytes)**. The notes below are kept as historical context.
 
 ## Current result
 

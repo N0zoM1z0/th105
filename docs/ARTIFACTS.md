@@ -39,9 +39,11 @@ extents and relocations. Historical objects or receipts do not replace it.
   `build/frontier-design-real-context-20261102/` and
   `build/frontier-title-acquire-real-graph-20261101/`, with matching `.analysis/`
   recipes. Preserve their actual source/provider inputs while the TU/ABI
-  questions remain open; see the [current handoff](RE_HANDOFF.md). (The old
-  `frontier-sprite-options-source-20261102` and `outcome-b-work` trial folders
-  were removed after `0x00406A90` and `0x0046D610` became canonically exact.)
+  questions remain open; see the [current handoff](RE_HANDOFF.md). (Obsolete
+  trial folders `frontier-sprite-options-source-20261102`, `outcome-b-work`,
+  `frontier-menu-cursor-size-20261030`, and `object-interaction-work` were
+  removed after `0x00406A90`, `0x0046D610`, `0x0041FA20`, and `0x0046CA80`
+  became canonically exact.)
 - Font native witnesses and execution inputs remain under
   `build/font-markup-stack-20261021/` and `build/font-blend-20261021/`.
   In particular, `local.bin` in the latter is a harness input.

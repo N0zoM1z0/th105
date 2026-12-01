@@ -1,5 +1,10 @@
 # Profile editor rendering
 
+> [!NOTE]
+> **Resolved (2026-12-01, commit `3ae0cc24`)**: `ProfileEditor_render`
+> (`0x00427DB0`) is now **canonical exact (568/568 callable bytes, 584/584 bytes
+> with switch table)**. The notes below are kept as historical context.
+
 Japanese TH105 1.06a `ProfileEditor168::render` at `0x00427DB0` contains a
 568-byte callable body (SHA-256
 `44953d23a8806cd2c7695c1f377cbfe8e09c6a7434ccdef8c89c945a306a0740`)
