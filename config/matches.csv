@@ -110,6 +110,7 @@ address,name,size,status,match_percent,unit,evidence
 0x004098E0,CNumberTileA4_set_texture_options,266,matching,100.00,exact-first-tile-texture-options,scripts/repo-python scripts/build.py --unit exact-first-tile-texture-options --compare --json: complete canonical266/266
 0x00409CF0,CInputManager_ctor,60,matching,100.00,gpt-web-input-manager-constructor,python3 scripts/build.py --unit gpt-web-input-manager-constructor --compare --json reports canonical exact 60/60 against TH105 1.06a
 0x00409D60,PlayerProfileBlockOwner_assign_profile_block,52,matching,100.00,gpt-web-profile-block-assign,python3 scripts/build.py --unit gpt-web-profile-block-assign --compare --json reports canonical exact 52/52 against TH105 1.06a
+0x00409DA0,CInputManager_update_player_input_counters_from_raw,407,matching,100.00,gpt-web-input-raw-counters,407/407 exact under vc8-sp1-probe-o2
 0x00409F40,reset_counters,33,matching,100.00,cross-v106a-input-manager,python3 scripts/build.py --unit cross-v106a-input-manager --compare --json reports exact 33/33 against TH105 1.06a
 0x00409F70,build_player_logical_input_mask,378,matching,100.00,cross-v106a-input-logical,python3 scripts/build.py --unit cross-v106a-input-logical --compare --json reports exact 378/378 against TH105 1.06a
 0x0040A0F0,CInputManagerCluster_merge_menu_input_sources,1003,matching,100.00,gpt-web-input-merge-runtime,python3 scripts/build.py --unit gpt-web-input-merge-runtime --compare --json reports canonical exact 1003/1003 against TH105 1.06a

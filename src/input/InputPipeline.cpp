@@ -1,3 +1,4 @@
+#include <string.h>
 #include "InputCluster.hpp"
 
 namespace th105 {
@@ -86,10 +87,9 @@ void CInputManager::update_player_input_counters_from_raw()
         }
 
         for (int i = 0; i < 8; ++i) {
-            int binding = bindings.buttons[i];
-            if (binding >= 0) {
+            if (bindings.buttons[i] >= 0) {
                 if (th105::g_direct_input_backend.raw_keyboard_state[
-                        static_cast<unsigned char>(binding)] & 0x80)
+                        static_cast<unsigned char>(bindings.buttons[i])] & 0x80)
                     ++hold.buttons[i];
                 else
                     hold.buttons[i] = 0;
@@ -98,14 +98,5 @@ void CInputManager::update_player_input_counters_from_raw()
         return;
     }
 
-    counters[0] = 0;
-    counters[1] = 0;
-    counters[2] = 0;
-    counters[3] = 0;
-    counters[4] = 0;
-    counters[5] = 0;
-    counters[6] = 0;
-    counters[7] = 0;
-    counters[8] = 0;
-    counters[9] = 0;
+    memset(counters, 0, sizeof(counters));
 }

@@ -31480,7 +31480,7 @@ source = "src/input/InputPipeline.cpp"
 object = "build/match-units/GptWeb_InputRawCounters.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "CInputManager raw gamepad/keyboard counter update 0x00409DA0; ordinary source406/native407 remains nonexact. No fake zero/mask locals or exact credit."
+notes = "Canonical 407/407 exact match for CInputManager::update_player_input_counters_from_raw using memset(counters, 0, sizeof(counters)) and direct bindings.buttons[i] indexing."
 
 [[units.gpt-web-input-raw-counters.functions]]
 address = "0x00409DA0"
