@@ -30979,7 +30979,7 @@ source = "src/battle/OutcomeSelector.cpp"
 object = "build/match-units/ExactFirst_OutcomeSelector.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete620-byte fighter outcome selector source; natural standalone probe remains nonexact, with no forced register or partial credit. docs/OUTCOME_SELECTOR_SOURCE_2026_11_03.md."
+notes = "Complete 620-byte fighter outcome selector; exact 620/620 canonical bytes using switch on match identifier, bool ready guard, >0 branch ordering, and natural if/else bit tests."
 
 [[units.exact-first-outcome-selector.functions]]
 address = "0x0045E120"

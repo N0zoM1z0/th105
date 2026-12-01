@@ -10,9 +10,7 @@ int __cdecl selector_random_roll(int limit);
 
 int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
 {
-    const unsigned char flags = static_cast<unsigned char>(frame_flags);
-
-    if ((flags & 0x10) != 0) {
+    if ((frame_flags & 0x10) != 0) {
         return 0;
     }
     if (blocker_48e != 0) {
@@ -34,53 +32,66 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
                     field_6b8 = 0;
                 } else if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 3) {
                     field_6b8 = 1;
+                } else if ((frame_flags & 2) == 0) {
+                    field_6b8 = 1;
                 } else {
-                    field_6b8 =
-                        (static_cast<unsigned char>(~flags) >> 1) & 1;
+                    field_6b8 = 0;
                 }
+            } else if ((frame_flags & 2) == 0) {
+                field_6b8 = 1;
             } else {
-                field_6b8 =
-                    (static_cast<unsigned char>(~flags) >> 1) & 1;
+                field_6b8 = 0;
             }
         }
     } else {
         if (field_6b0 == 0) {
+            bool ready = false;
             if (state_72c == 3) {
                 field_6b8 = 0;
                 field_6b4 = 0;
-                if (reinterpret_cast<int *>(g_battle_input_gate)[3] <= 0) {
-                    goto after_refresh;
+                ready = reinterpret_cast<int *>(g_battle_input_gate)[3] > 0;
+            } else {
+                switch (g_match_identifier) {
+                case 0:
+                    if (static_cast<unsigned>(selector_random_roll(100)) < 70) {
+                        ready = true;
+                    }
+                    break;
+                case 1:
+                    if (static_cast<unsigned>(selector_random_roll(100)) < 95) {
+                        ready = true;
+                    }
+                    break;
+                default:
+                    ready = true;
+                    break;
                 }
-            } else if (g_match_identifier == 0) {
-                if (static_cast<unsigned>(selector_random_roll(100)) >= 70) {
-                    goto after_refresh;
-                }
-            } else if (g_match_identifier == 1 &&
-                       static_cast<unsigned>(selector_random_roll(100)) >= 95) {
-                goto after_refresh;
             }
 
-            if (other_fighter_170->x_ec - x_ec <= 0.0f) {
-                field_6b4 = 1;
-            } else {
-                field_6b4 = -1;
-            }
-            if (state_72c == 3) {
-                if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 2) {
-                    field_6b8 = 0;
-                } else if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 3) {
+            if (ready) {
+                if (other_fighter_170->x_ec - x_ec > 0.0f) {
+                    field_6b4 = -1;
+                } else {
+                    field_6b4 = 1;
+                }
+                if (state_72c == 3) {
+                    if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 2) {
+                        field_6b8 = 0;
+                    } else if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 3) {
+                        field_6b8 = 1;
+                    } else if ((frame_flags & 2) == 0) {
+                        field_6b8 = 1;
+                    } else {
+                        field_6b8 = 0;
+                    }
+                } else if ((frame_flags & 2) == 0) {
                     field_6b8 = 1;
                 } else {
-                    field_6b8 =
-                        (static_cast<unsigned char>(~flags) >> 1) & 1;
+                    field_6b8 = 0;
                 }
-            } else {
-                field_6b8 =
-                    (static_cast<unsigned char>(~flags) >> 1) & 1;
             }
         }
 
-after_refresh:
         if (gate_4ed == 0 &&
             ((other_fighter_170->x_ec - x_ec) * field_6b4 > 0.0f ||
              field_6b4 == 0)) {
@@ -90,16 +101,24 @@ after_refresh:
 
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) == 0 ||
         (frame_158->flags_4c & 4) != 0) {
-        return (flags & 8) != 0 ? 5 : 0;
+        return (frame_flags & 8) != 0 ? 5 : 0;
     }
-    if (field_6b8 <= 0) {
-        return (flags & 2) != 0 ? 1 :
-            ((static_cast<unsigned char>(~flags) >> 5) & 2);
+    if (field_6b8 > 0) {
+        if ((frame_flags & 4) != 0) {
+            return 3;
+        }
+        if ((frame_flags & 0x40) == 0) {
+            return 4;
+        }
+        return 0;
     }
-    if ((flags & 4) != 0) {
-        return 3;
+    if ((frame_flags & 2) != 0) {
+        return 1;
     }
-    return (static_cast<unsigned char>(~flags) >> 4) & 4;
+    if ((frame_flags & 0x40) == 0) {
+        return 2;
+    }
+    return 0;
 }
 
 } // namespace th105
