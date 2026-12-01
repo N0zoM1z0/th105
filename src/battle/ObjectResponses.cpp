@@ -89,18 +89,18 @@ void CollisionContext::resolve_group_b_object_clash(
     } else {
         CollisionObjectClashFrame *right_frame = right->frame_1a8;
         if (right_frame->value_12 != 0) {
-            if (right_frame->value_10 >= 0) {
+            if (right_frame->value_10 < 0) {
+                right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+                right->result_180 = 4;
+            } else {
                 left->result_180 = 5;
                 left->result_slot_184 = left->snapshot_result_slot_1a0 - 1;
                 right->result_180 = 8;
                 right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
-            } else {
-                right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
-                right->result_180 = 4;
             }
         } else {
             short left_value_10 = left->frame_1a8->value_10;
-            if (right_frame->value_10 < left_value_10) {
+            if (left_value_10 > right_frame->value_10) {
                 right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
                 right->result_180 = 4;
             } else if (left_value_10 < right_frame->value_10) {
