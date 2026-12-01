@@ -555,16 +555,19 @@ void SakuyaObjectUpdateView::update_action_state()
   }
 
   if (sequence_id_13e == 3) {
-   if (!parent_object_34c) RETIRE();
-   facing_104 = parent_object_34c->facing_104;
-   x_ec = facing_104 * parent_object_34c->velocity_x_f4 + parent_object_34c->x_ec;
-   y_f0 = parent_object_34c->velocity_y_f8 + parent_object_34c->y_f0;
-   angle_12c = parent_object_34c->angle_12c;
-   if (parent_object_34c->phase_index_184 <= 0) {
-    if (alpha_113 < 20) RETIRE();
-    alpha_113 -= 20;
+   if (parent_object_34c) {
+    facing_104 = parent_object_34c->facing_104;
+    x_ec = facing_104 * parent_object_34c->velocity_x_f4 + parent_object_34c->x_ec;
+    y_f0 = parent_object_34c->velocity_y_f8 + parent_object_34c->y_f0;
+    angle_12c = parent_object_34c->angle_12c;
+    if (parent_object_34c->phase_index_184 <= 0) {
+     if (alpha_113 < 20) RETIRE();
+     alpha_113 -= 20;
+    }
+    if (parent_object_34c->frame_index_140 > 0) RETIRE();
+   } else {
+    RETIRE();
    }
-   if (parent_object_34c->frame_index_140 > 0) RETIRE();
   }
   STEP();
   FRAME_EXIT();
@@ -827,7 +830,7 @@ void SakuyaObjectUpdateView::update_action_state()
    break;
   case 4:
    advance_fade_scale(*this);
-   scale_y_120 = time_counter_144 <= 3 ? scale_y_120 + 0.5 : scale_y_120 * D(0.9f);
+   if (time_counter_144 <= 3) scale_y_120 += 0.5; else scale_y_120 *= D(0.9f);
    if (time_counter_144 >= 5) {
     if (channel_111 >= 10) {
      channel_111 -= 10;
@@ -907,7 +910,7 @@ void SakuyaObjectUpdateView::update_action_state()
   case 3:angle_12c+=1.0;if(!parent_object_34c)RETIRE();x_ec=parent_object_34c->x_ec;y_f0=parent_object_34c->y_f0;scale_x_11c=parent_object_34c->scale_x_11c;scale_y_120=parent_object_34c->scale_y_120;alpha_113=parent_object_34c->alpha_113;break;
   case 4:
    advance_fade_scale(*this);
-   if (time_counter_144 <= 3) scale_y_120 += 0.5; else scale_y_120 *= D(0.9f);
+   scale_y_120 = time_counter_144 <= 3 ? scale_y_120 + 0.5 : scale_y_120 * D(0.9f);
    if (time_counter_144 >= 5) {
     if (channel_111 >= 10) {
      channel_111 -= 10;
@@ -1070,8 +1073,11 @@ void SakuyaObjectUpdateView::update_action_state()
  case 998:
   if(sequence_id_13e==0){if(owner_348->action_id_13c>153 && owner_348->action_id_13c<158){x_ec=facing_104*57+owner_348->x_ec;y_f0=owner_348->y_f0+60.0;}if(owner_348->action_id_13c>149 && owner_348->action_id_13c<154){x_ec=facing_104*57+owner_348->x_ec;y_f0=owner_348->y_f0+94.0;}if(owner_348->action_id_13c==158){x_ec=facing_104*57+owner_348->x_ec;y_f0=owner_348->y_f0+100.0;}if(owner_348->action_id_13c<150 || owner_348->action_id_13c>158){next_sequence_block();AT(owner_348,unsigned char,0x751)=0;}}
   if (sequence_id_13e == 1) {
-   if (alpha_113 >= 10) alpha_113 -= 10;
-   else RETIRE();
+   if (alpha_113 >= 10) {
+    alpha_113 -= 10;
+    FRAME_EXIT();
+   }
+   RETIRE();
   }
   break;
  case 999:

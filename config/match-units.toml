@@ -22409,7 +22409,7 @@ source = "src/characters/SakuyaObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_SakuyaObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a SakuyaObject slot 28 at 0x004E0D30 (nonexact). Matches 28985 callable / 29476 payload bytes (delta +0) with 0 instruction hunks across all 34 segments; only 3 identical-block 4-byte branch targets differ (0x4E3F8D, 0x4E7131, 0x4E7C52; first mismatch 0x004E3F8F). See docs/SAKUYA_OBJECT_UPDATE_2026_10_25.md."
+notes = "Complete JP1.06a SakuyaObject slot 28 update 0x004E0D30; 28985 callable / 29476 payload canonical exact (7 tables; 72 words; 200 index bytes) on the MI typed view. See docs/SAKUYA_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-sakuya-object-update.functions]]
 address = "0x004E0D30"

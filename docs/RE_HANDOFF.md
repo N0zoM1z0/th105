@@ -8,9 +8,9 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current canonical ledger totals.
 
-## Current frontier: Roster Object `+0x28` update roots (10/15 exact)
+## Current frontier: Roster Object `+0x28` update roots (11/15 exact)
 
-Ten Roster Object primary-vtable `+0x28` (`update_action_state`) roots are
+Eleven Roster Object primary-vtable `+0x28` (`update_action_state`) roots are
 canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` (zero byte
 differences across callable code and complete switch payloads):
 
@@ -25,17 +25,17 @@ differences across callable code and complete switch payloads):
 | Suika | `0x005B0460` | 52,190 | 53,012 | 18 | `exact-first-suika-object-update` | `1c6d2ace` | [Suika](SUIKA_OBJECT_UPDATE_2026_10_28.md) |
 | Aya | `0x0061A290` | 19,522 | 19,992 | 7 | `gpt-web-aya-object-vslot28-full-root` | `d9973c69` | [Aya](AYA_EVIDENCE.md) |
 | Komachi | `0x005F9420` | 27,874 | 28,520 | 15 | `exact-first-komachi-object-update` | `88d11cbb` | [Komachi](KOMACHI_OBJECT_UPDATE_2026_10_25.md) |
-| Marisa | `0x004BBE00` | 48,771 | 49,744 | 18 | `exact-first-marisa-object-update` | `HEAD` | [Marisa](MARISA_OBJECT_UPDATE_2026_10_28.md) |
+| Marisa | `0x004BBE00` | 48,771 | 49,744 | 18 | `exact-first-marisa-object-update` | `c9e6f20b` | [Marisa](MARISA_OBJECT_UPDATE_2026_10_28.md) |
+| Sakuya | `0x004E0D30` | 28,985 | 29,476 | 7 | `exact-first-sakuya-object-update` | `HEAD` | [Sakuya](SAKUYA_OBJECT_UPDATE_2026_10_25.md) |
 
-### Remaining 5/15 Object `+0x28` roots (all on `main`, nonexact, no exact credit)
+### Remaining 4/15 Object `+0x28` roots (all on `main`, nonexact, no exact credit)
 
-All five remaining Object `+0x28` roots have their MI / typed-view
+All four remaining Object `+0x28` roots have their MI / typed-view
 checkpoints committed directly on `main` (per-case tools remain under
 `build/object-update-work/tools/{casediff,convert2,payload_contract,pretty,rawdiff}.py`):
 
 | Character | Address | Size (Callable / Payload) | Current state & blocker on `main` | Unit / Note |
 | --- | --- | --- | --- | --- |
-| **Sakuya** | `0x004E0D30` | 28,985 / 29,476 B (33 cases) | **0 instruction hunks across all 34 segments**, `delta=+0` (29,464/29,476 B = 99.96%). Only 3 identical-block 4-byte branch-target displacements remain (`0x4e3f8d` in `816`, `0x4e7131` in `901 c4`, `0x4e7c52` in `998`). | `exact-first-sakuya-object-update`, [Sakuya](SAKUYA_OBJECT_UPDATE_2026_10_25.md) |
 | **Alice** | `0x004FCAB0` | 62,278 / 63,248 B (40 cases) | `f795970a`: **38/40 exact owners**, `delta=+0`, 63,218/63,248 B (99.95%). Two `c2.dll` residuals (`827 c2` vs `900 c3` 20 B / `I1` vs `U1` tail-merge; `849` `Color` `edx`/`ecx` priority swap). | `exact-first-alice-object-update`, [Alice](ALICE_OBJECT_UPDATE_2026_10_28.md) |
 | **Youmu** | `0x0053CEA0` | 25,944 / 26,576 B (29 cases) | `70b7a9fa`: **29/30 cases exact**, 2 real hunks / `+14 B` (+ prolog remap). Sole diff is `case 930 c4` (`0x54312c`) not tail-merging its 14 B fade check into `case 901 c3/c4` (`0x541750`; `TryTailMerge` requires `> 20 B` and post-switch `901+930` lets `930` survive at `L->preds` head). | `exact-first-youmu-object-update`, [Youmu](YOUMU_OBJECT_UPDATE_2026_10_25.md) |
 | **Reimu** | `0x00496540` | 46,138 / 47,008 B (41 cases) | `23b34e8b`: **42/43 cases exact**, 6 hunks (all in `case 817`: `0x498CEB` `mov edi, 1` vs `lea edi, [ebx+1]` and `0x4993A9` vs `0x49984F` `call 0x4351C0` block placement; persists under `/GL /LTCG`). | `gpt-web-reimu-object-action-state`, [Reimu](REIMU_EVIDENCE.md) |
@@ -122,19 +122,14 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 ## Next useful actions
 
-1. **Close `SakuyaObject` (`0x004E0D30`, 0 instruction hunks, `+0 B`, 12 diff bytes)**
-   — closest to 100% exact (bringing Roster Object `+0x28` to **11/15**). Only
-   three identical-block branch-target displacements differ (`0x4e3f8d`,
-   `0x4e7131`, `0x4e7c52`); `CanFoldBranch` (`c2.dll:0x10B30D90`) adjacency
-   rules documented for `YukariObject` in
-   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) are the direct
-   lead.
-2. **Drive the remaining 4 near-exact Object `+0x28` roots on `main`**:
+1. **Drive the remaining 4 near-exact Object `+0x28` roots on `main`** (currently **11/15 exact**):
    - `AliceObject` (`0x004FCAB0`, 38/40 exact owners, 30 diff bytes in `827 c2/900 c3` & `849`)
    - `YoumuObject` (`0x0053CEA0`, 29/30 exact, 2 real hunks / `+14 B` in `930 c4`)
    - `UdongeObject` (`0x005D46C0`, 31/32 instruction-exact, 1 real hoist in `802`)
    - `ReimuObject` (`0x00496540`, 42/43 exact, 6 hunks in `817`)
-3. **Other high-value non-Object clusters**: remaining Fighter input-policy
-   (`+0x50`) / control roots, and scene/UI/audio/LTCG clusters (see
+2. **Other high-value non-Object clusters**: `EffectObject_update_state`
+   (`0x00659AA0`, 8,895 B), `CScenarioData_update_commands` (`0x00458440`,
+   6,121 B), `WeatherEffectObject_update_state` (`0x00663B70`, 4,381 B),
+   remaining Fighter control roots, and scene/UI/audio/LTCG clusters (see
    [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
    and open private contexts in [ARTIFACTS.md](ARTIFACTS.md#private-inputs-still-in-use)).

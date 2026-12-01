@@ -1128,6 +1128,34 @@ branch-target displacements remaining (12 bytes total, first mismatch
 - `0x004E7131` (`case 901 c4`): target `jb 0x4e688d` (`case 859 c5/6`) vs candidate `jb 0x4e67c6` (`case 859 c4`)
 - `0x004E7C52` (`case 998`): target `jmp 0x4e67d4` (`case 859 c4`) vs candidate `jmp 0x4e689b` (`case 859 c5/6`)
 
+## Canonical exact match (2026-12-01)
+
+`SakuyaObject_update_action_state` (`0x004E0D30`) is now **canonically exact** under
+standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` across all 28,985 callable bytes
+(`592df4424de962d219caa2e73d62ab420ed0d0438ba009b20b94f4b9df51ca94`) and the
+complete 29,476-byte switch payload
+(`453a7abb8a48642f5852078059893f8611d26b07c77ae67d8747c4fadcd42ce3`, 7 switch
+tables, 72 destination words, 200 primary remap bytes).
+
+Two natural control-flow updates in [SakuyaObjectUpdate.cpp](../src/characters/SakuyaObjectUpdate.cpp)
+closed the last three identical-block branch-target displacements:
+
+1. Writing `if (parent_object_34c) { ... } else { RETIRE(); }` in `case 816`
+   (`sequence_id_13e == 3`) matched the `CanFoldBranch` adjacency for
+   `0x004E3F8D` (`jg 0x4e24e2`).
+2. Writing `if (alpha_113 >= 10) { alpha_113 -= 10; FRAME_EXIT(); } RETIRE();`
+   in `case 998` (`sequence_id_13e == 1`, with `case 859 c4` `if/else` and
+   `case 901 c4` ternary) routed `0x004E7C52` to `0x4e67d4` (`case 859 c4`) and
+   `0x004E7131` to `0x4e688d` (`case 859 c5/6`), eliminating the final 8 bytes
+   of difference.
+
+Verified via:
+
+```sh
+taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py \
+  --unit exact-first-sakuya-object-update --compare --json
+```
+
 The `YukariObject` `CanFoldBranch` (`c2.dll:0x10B30D90`) adjacency rule in
 [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) is the direct lead
 for closing these three branch targets. Still nonexact; no exact credit is claimed.
