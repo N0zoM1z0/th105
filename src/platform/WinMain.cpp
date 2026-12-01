@@ -36,7 +36,7 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     if (GetLastError() == ERROR_ALREADY_EXISTS)
         return 1;
 
-    char module_path[MAX_PATH];
+    char module_path[MAX_PATH + 1];
     GetModuleFileNameA(0, module_path, MAX_PATH);
     strrchr(module_path, '\\')[1] = '\0';
     SetCurrentDirectoryA(module_path);

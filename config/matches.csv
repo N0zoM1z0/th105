@@ -1549,3 +1549,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00433B30,SpellDataOwner_parse_filtered_spell_csv,1987,matching,100.00,exact-first-spell-filtered-csv,scripts/repo-python scripts/build.py --unit exact-first-spell-filtered-csv --compare --json verifies all 1987/1987 canonical bytes
 0x00431AC0,PlayerSlotRecord_load_profile,728,matching,100.00,exact-first-player-slot-profile-load,scripts/repo-python scripts/build.py --unit exact-first-player-slot-profile-load --compare --json verifies all 728/728 canonical bytes
 0x004434B0,ConnectMenu_load_history_list,714,matching,100.00,exact-first-connect-history-list,scripts/repo-python scripts/build.py --unit exact-first-connect-history-list --compare --json verifies all 714/714 canonical bytes
+0x00665810,WinMain,695,matching,100.00,cross-v106a-winmain,scripts/repo-python scripts/build.py --unit cross-v106a-winmain --compare --json verifies all 695/695 canonical bytes

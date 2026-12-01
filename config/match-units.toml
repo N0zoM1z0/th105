@@ -18675,7 +18675,7 @@ source = "src/platform/WinMain.cpp"
 object = "build/match-units/CrossV106a_WinMain.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete authored WinMain startup: mutex, executable directory, window class/title, CSceneManager/CFade allocations, package mount policy, application initialize/run/shutdown. Natural VC8 candidate695/695 with201 instructions differs in only eight stack-frame/ESP-home bytes: target624-byte versus source620-byte frame. Preserve nonexact; buffer capacity beyond260 and original frame ownership are unresolved. No dummy local, alignment or oversized buffer added."
+notes = "Complete authored WinMain startup @ 0x00665810 (695/695 exact): mutex, executable directory (char module_path[MAX_PATH + 1] proven by the 0x108-byte /GS buffer span between module_path at +0x60 and title at +0x168), window class/title, CSceneManager/CFade allocations, package mount policy, application initialize/run/shutdown."
 
 [[units.cross-v106a-winmain.functions]]
 address = "0x00665810"
