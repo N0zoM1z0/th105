@@ -17,23 +17,6 @@ extern unsigned g_spell_texture_load_state;
 extern unsigned g_spell_texture_upload_state;
 extern CompositeTextureUploadState g_spell_composite_upload_state;
 
-__forceinline unsigned &DwordDeque4::back_checked()
-{
-    const unsigned finish = head_0c + live_count_10;
-    if (head_0c > finish)
-        _invalid_parameter_noinfo();
-    const unsigned position = finish - 1;
-    if (position > head_0c + live_count_10 || position < head_0c)
-        _invalid_parameter_noinfo();
-    unsigned block = position >> 2;
-    const unsigned offset = position & 3;
-    if (position >= head_0c + live_count_10)
-        _invalid_parameter_noinfo();
-    if (block_capacity_08 <= block)
-        block -= block_capacity_08;
-    return blocks_04[block][offset];
-}
-
 // 0x004021C0 is an independently compiled checked-string assign operation.
 struct FilteredSpellStringAssignView {
     String28 &assign_bytes(const char *text, unsigned count);
@@ -86,7 +69,9 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
         parsed.value_3c = static_cast<short>(reader.next_int());
         parsed.value_3e = static_cast<short>(reader.next_int());
 
-        if (image_owner != 0) {
+        std::deque<unsigned> *const handles =
+            reinterpret_cast<std::deque<unsigned> *>(image_owner);
+        if (handles != 0) {
             const short selected_key = static_cast<short>(key);
             if (selected_ids.find(selected_key) != selected_ids.end()) {
                 char card_path[260];
@@ -96,13 +81,13 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
                     character_name,
                     key);
                 unsigned card_handle;
-                reinterpret_cast<std::deque<unsigned> *>(image_owner)->push_back(
+                handles->push_back(
                     *g_title_resource_manager.load_texture(
                         &card_handle,
                         card_path,
                         &g_spell_texture_load_state,
                         &g_spell_texture_upload_state));
-                parsed.card_texture_handle_44 = image_owner->back_checked();
+                parsed.card_texture_handle_44 = handles->back();
                 composite_paths.append(parsed.name_00 + "<br>");
                 parsed.value_48 = 16 * batch_count++;
 
@@ -118,8 +103,7 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
                         0x100,
                         0,
                         0);
-                reinterpret_cast<std::deque<unsigned> *>(image_owner)->push_back(
-                    composite_handle.value);
+                handles->push_back(composite_handle.value);
 
                 RecordMap::reverse_iterator current = records->rbegin();
                 for (int index = 0; index < batch_count; ++index)
