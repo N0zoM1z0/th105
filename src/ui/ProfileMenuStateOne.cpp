@@ -33,11 +33,13 @@ bool CProfileMenu::update_state_one()
                 }
             } else {
                 state_340 = 0;
+                return true;
             }
         } else if (result < 0) {
             dispatch_indexed_event(0x29);
             label_37c->enabled = false;
             state_340 = 0;
+            return true;
         }
         break;
     }

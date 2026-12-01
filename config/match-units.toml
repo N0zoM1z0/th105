@@ -31272,7 +31272,7 @@ source = "src/ui/ProfileMenuStateOne.cpp"
 object = "build/match-units/ExactFirst_ProfileMenuStateOne.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Profile menu state-one selection and confirmation paths; source remains nonexact. The native EH handler binding is an entry witness only, not complete exception equivalence. docs/PROFILE_MENU_STATE_ONE_SOURCE_2026_11_04.md."
+notes = "Profile menu state-one selection and confirmation paths; exact 446/446 callable bytes (full 464/464 payload with 2-byte alignment and 16-byte switch table) via early return true in case 0 fallback branches."
 
 [[units.exact-first-profile-menu-state-one.functions]]
 address = "0x0044CA80"
