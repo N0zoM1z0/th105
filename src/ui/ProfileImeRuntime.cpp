@@ -57,10 +57,11 @@ static bool __stdcall process_ime_window_message(void *window,unsigned message,u
     case 0x102:
         switch(wparam) {
         case 8: case 9: return true;
-        case 13: request_profile_input_reset(); return false;
         case 27: g_profile_menu_controller.mode_a0f = 0; return true;
-        default: insert_profile_input_character(static_cast<char>(wparam)); return false;
+        case 13: request_profile_input_reset(); break;
+        default: insert_profile_input_character(static_cast<char>(wparam)); break;
         }
+        break;
     case 0x100:
         switch(wparam) {
         case 13: request_profile_input_reset(); return true;
@@ -76,14 +77,19 @@ static bool __stdcall process_ime_window_message(void *window,unsigned message,u
         default:
             unsigned short output[10];
             memset(output,0,sizeof(output));
-            return ToAscii(wparam,lparam >> 16,0,output,1) <= 0;
+            if (ToAscii(wparam,lparam >> 16,0,output,1) > 0) return false;
+            return true;
         }
     case 0x10e: commit_profile_ime_composition(); return true;
     case 0x281:
         DefWindowProcA(window,0x281,wparam,lparam & 0x3ffffff0);
         return true;
-    case 0x282: return wparam > 0 && wparam <= 5;
-    default: return false;
+    case 0x282:
+        switch (wparam) {
+        case 1: case 2: case 3: case 4: case 5: return true;
+        }
+        break;
     }
+    return false;
 }
 }

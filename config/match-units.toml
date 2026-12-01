@@ -28672,7 +28672,7 @@ source = "src/platform/ApplicationWindowMessages.cpp"
 object = "build/match-units/ExactFirst_ApplicationWindowMessages.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Window dispatcher240, callback33, private mode helper126 and cursor157 are canonical exact in the actual IME/window TU. Full IME composition375/native383 and message715-byte envelope/native715 remain nonexact. Explicit20-byte memset recovers the native private IME registers; system-command switch closes the dispatcher."
+notes = "Window dispatcher 240, callback 33, private mode helper 126, cursor 157, and IME message handler 616/616 (715/715 w/ 99-byte switch tables) are canonical exact in the actual IME/window TU. IME composition 375/native 383 remains nonexact."
 
 [[units.exact-first-application-window-messages.functions]]
 address = "0x00408690"
