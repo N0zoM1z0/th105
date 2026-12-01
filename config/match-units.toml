@@ -18513,7 +18513,7 @@ source = "src/battle/BattleInfoRecordEffectRuntime.cpp"
 object = "build/match-units/GptWeb_BattleInfoRecordEffectRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Two canonical-exact CInfoManager/CInfoManagerStory wrappers own BattleInfoRecordF8 group-effect entry 0x0046F9F0. The target-backed view fixes side byte +0, emitter +0x14, group-pointer table +0x60, position x/y +0x0C/+0x10 and emitter vslot +0x0C. Ordinary source is retained without register/stack forcing."
+notes = "Two canonical-exact CInfoManager/CInfoManagerStory wrappers own BattleInfoRecordF8 group-effect entry 0x0046F9F0. Exact 85/85 canonical bytes with out-parameter position read and if/else signed direction."
 
 [[units.gpt-web-battle-info-record-effect-runtime.functions]]
 address = "0x0046F9F0"
