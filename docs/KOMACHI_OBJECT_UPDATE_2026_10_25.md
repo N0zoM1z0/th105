@@ -1,15 +1,14 @@
 # KomachiObject complete update: 2026-10-25
 
 Current status (2026-12-01): `KomachiObject_update_action_state @ 0x005F9420`
-is **nonexact**, but standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` now matches
-target's **`sub esp, 0x40` frame and all 65/65 stack slots** via ordinary
-block-scoped `float pkt[3]` arrays (refuting the earlier 2026-11-28 `/LTCG`
-frame claim). Current output is `27,858 / 27,874` callable bytes (`-16 B`,
-`28,504 / 28,520` section tail, `object_compared_sha256`
-`5908e2a03191ce2067f77fc21815262e7af12ea1c298b3b9317116230a1ae64a`), with
-**17/28 cases at 0 hunks** and 34 total hunks (`33` non-prolog). See the
-[2026-12-01 update](#standalone-o2-sub-esp-0x40-recovery-2026-12-01) below;
-earlier chronological notes below are retained for provenance.
+is **canonically exact** under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`
+(`exact-first-komachi-object-update`): zero byte differences across all
+**27,874** callable bytes (`22f3ca6f2c23e5b1b9be280869a611f54930f55d447de2486e42367de76c48c2`)
+and all **28,520** complete switch-payload bytes
+(`c5bed7baea5bbb97517f1bdebdaad6451db1491222180f16a705e767e8ae5b54`, 15 switch
+tables, 111 destination words, 200 primary-remap bytes, 6 internal alignment
+spans). See the [exact-match resolution](#canonical-exact-match-2026-12-01)
+below; earlier chronological notes below are retained for provenance.
 
 ## Observed target and boundary
 
@@ -543,4 +542,31 @@ and `ORBIT_WAVE_FACING()` — yields under standalone VC8 SP1 `/O2 /GS- /GR /EHs
   `case 855` (`+9 B`), `case 900` (`-6 B`), `case 901` (`-5 B`), and `0xf0 ->
   0xf8` FADD operand-order sites (`801`, `825`, `852`).
 
-Still nonexact; no exact credit is claimed.
+## Canonical exact match (2026-12-01)
+
+Five natural source updates closed the remaining 34 hunks to 0 byte differences
+under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
+
+1. Splitting `if (emit_repeated(...)) RETIRE(); if (emit_owner_gated_pair()) RETIRE();`
+   in `case 810` (`case 4` and `case 5`) kept `OUTSIDE/STEP/FRAME_EXIT` after
+   `case 5` (`0x5fa962`), snapping `case 810` (`-19 B` -> `+0 B`), `case 812`,
+   `case 815`, and the `855`/`900`/`901` loop alignments.
+2. Binding `double facing = facing_104;` in `ORBIT_WAVE_FACING()`,
+   `ORBIT_WAVE_UNCAPTURED()`, and `case 900 c0` restored `fild; fmul [esi+0xf4]`
+   at all four sites (`801`, `825`, `852`, `900`) and `fld [esi+0xf8]; fadd
+   [esi+0x374]` at `801`/`825`/`852`, matching every case size (`delta = +0`).
+3. Binding `const double next_rotation` and `const double next_speed` in
+   `case 800` aligned `c2.dll:0x10BB64B0` (`RankAndSortExpr`) `sym->id` parity
+   for all ten `CURVED_FADE`/`854`/`856`/`901` `fadd` pairs.
+4. Binding `float *params = params_340; params[1] += field_374;` in `case 854`
+   (`c0`/`c1`) restored `fld [eax+4]; fadd [esi+0x374]` at `0x5fd430`/`0x5fd869`.
+5. Calling `retire(); return;` (through `KomachiLifetimeBase`) in `case 854 c1`
+   kept `add dword ptr [esi+0x330], -1` scheduled after `fstp dword ptr
+   [esi+0xf0]` at `0x5fdb9a`.
+
+`scripts/repo-python scripts/build.py --unit exact-first-komachi-object-update
+--compare --json` reports `"result": "exact"` across all 27,874 callable bytes
+(`22f3ca6f2c23e5b1b9be280869a611f54930f55d447de2486e42367de76c48c2`) and all
+28,520 switch-payload bytes
+(`c5bed7baea5bbb97517f1bdebdaad6451db1491222180f16a705e767e8ae5b54`, 15 tables,
+111 words, 200 index bytes).

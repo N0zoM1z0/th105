@@ -68,7 +68,8 @@ namespace th105 {
     { \
         SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 3)) * D(0.2f) + 1.0); \
         MOVE(); \
-        field_370 += facing_104 * velocity_x_f4; \
+        double facing = facing_104; \
+        field_370 = static_cast<float>(field_370 + facing * velocity_x_f4); \
         field_374 = velocity_y_f8 + field_374; \
         double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 4)); \
         float radius_scale = time_counter_144 * 0.75; \
@@ -93,7 +94,8 @@ namespace th105 {
     { \
         SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 3)) * D(0.2f) + 1.0); \
         MOVE(); \
-        field_370 += facing_104 * velocity_x_f4; \
+        double facing = facing_104; \
+        field_370 = static_cast<float>(field_370 + facing * velocity_x_f4); \
         field_374 = velocity_y_f8 + field_374; \
         double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 4)); \
         float radius_scale = time_counter_144 * 0.75; \
@@ -126,9 +128,11 @@ void KomachiObjectUpdateView::update_action_state() {
         case 0:
         case 1:
         case 2:
-            rotation_12c += 2.0;
+            const double next_rotation = rotation_12c + 2.0;
+            rotation_12c = static_cast<float>(next_rotation);
             if (frame_index_140 == 0) {
-                params_340[1] += D(0.05f);
+                const double next_speed = params_340[1] + D(0.05f);
+                params_340[1] = static_cast<float>(next_speed);
                 MOVE();
                 if (field_180 != 0) {
                     owner_348->dispatch_character_wave_handle(3);
@@ -289,7 +293,8 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             break;
         case 4:
-            if (emit_repeated(0, 1, 5) || emit_owner_gated_pair()) RETIRE();
+            if (emit_repeated(0, 1, 5)) RETIRE();
+            if (emit_owner_gated_pair()) RETIRE();
             advance_six(0);
             if (time_counter_144 % 3 == 0) TRAIL_Y(810, 2);
             if (field_180 != 0) {
@@ -302,7 +307,8 @@ void KomachiObjectUpdateView::update_action_state() {
             velocity_x_f4 *= field_370;
             break;
         case 5:
-            if (emit_repeated(0, 1, 2) || emit_owner_gated_pair()) RETIRE();
+            if (emit_repeated(0, 1, 2)) RETIRE();
+            if (emit_owner_gated_pair()) RETIRE();
             advance_six(0);
             if (time_counter_144 % 3 == 0) TRAIL_Y(810, 2);
             if (field_180 != 0) {
@@ -808,7 +814,10 @@ void KomachiObjectUpdateView::update_action_state() {
                 y_f0 = (lookup_orientation_sine_quantized_abs(-params_340[0]) * params_340[1] + owner_348->y_f0) * D(0.2f) + 100.0 + field_370;
                 if (lookup_orientation_sine_quantized_abs(params_340[0]) >= 0.0) byte_33c = -1;
                 else byte_33c = 1;
-                params_340[1] += field_374;
+                {
+                    float *params = params_340;
+                    params[1] += field_374;
+                }
                 field_374 *= D(0.95f);
                 field_370 = velocity_y_f8 + field_370;
                 if (y_f0 >= 150.0f) {
@@ -861,7 +870,10 @@ void KomachiObjectUpdateView::update_action_state() {
                 y_f0 = (lookup_orientation_sine_quantized_abs(-params_340[0]) * params_340[1] + owner_348->y_f0) * D(0.2f) + 100.0 + field_370;
                 if (lookup_orientation_sine_quantized_abs(params_340[0]) >= 0.0) byte_33c = -1;
                 else byte_33c = 1;
-                params_340[1] += field_374;
+                {
+                    float *params = params_340;
+                    params[1] += field_374;
+                }
                 field_374 *= D(0.95f);
                 field_370 = velocity_y_f8 + field_370;
                 if (y_f0 >= 150.0f) {
@@ -901,7 +913,8 @@ void KomachiObjectUpdateView::update_action_state() {
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     x_ec = owner_348->x_ec;
                     y_f0 = owner_348->y_f0 + 100.0;
-                    RETIRE();
+                    retire();
+                    return;
                 }
                 STEP();
             }
@@ -1123,7 +1136,11 @@ void KomachiObjectUpdateView::update_action_state() {
             else color_a_113 = 255;
             velocity_y_f8 = lookup_orientation_sine_quantized_abs(time_counter_144 * 4.0) * field_370;
             SCALE(lookup_orientation_sine_quantized_abs(time_counter_144 * 6.0) * D(0.2f) + 1.0);
-            STEP();
+            {
+                double facing = facing_104;
+                x_ec = static_cast<float>(x_ec + facing * velocity_x_f4);
+                y_f0 = velocity_y_f8 + y_f0;
+            }
             if (owner_348->action_id_13c == 711 && owner_348->word_730 == 1) word_364 = 1;
             if (word_364 == 1) {
                 ++word_366;

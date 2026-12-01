@@ -22548,7 +22548,7 @@ source = "src/characters/KomachiObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_KomachiObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "MI typed-view KomachiObject slot 28 at 0x005F9420 (nonexact). Standalone /O2 now matches sub esp, 0x40 and all 65/65 stack slots via block-scoped float pkt[3] arrays: 27858/27874 callable bytes (-16 B), 28504/28520 payload, 17/28 cases at 0 hunks, 34 total hunks. See docs/KOMACHI_OBJECT_UPDATE_2026_10_25.md."
+notes = "Complete JP1.06a KomachiObject slot28 update 0x005F9420; 27874 callable / 28520 payload canonical exact (15 tables; 111 words; 200 index bytes) on the MI typed view. docs/KOMACHI_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-komachi-object-update.functions]]
 address = "0x005F9420"
@@ -22654,6 +22654,33 @@ dir32_targets = [
     "__real@c2dc0000=_komachi_object_update_006c5c70",
     "__real@c3020000=_komachi_object_update_006c5c6c",
     "__real@c4160000=_komachi_object_update_006c4f50",
+]
+
+[units.exact-first-komachi-object-update.functions.switch_payload]
+size = 28520
+sha256 = "c5bed7baea5bbb97517f1bdebdaad6451db1491222180f16a705e767e8ae5b54"
+alignment_hex = "8bff"
+load_offset = 38
+jump_offset = 45
+table_offset = 27876
+table_entries = 28
+map_offset = 27988
+map_size = 200
+additional_tables = [
+    { table_offset = 28188, jump_offset = 675, table_entries = 5, alignment_hex = "" },
+    { table_offset = 28208, jump_offset = 2342, table_entries = 6, alignment_hex = "" },
+    { table_offset = 28232, jump_offset = 5644, table_entries = 5, alignment_hex = "" },
+    { table_offset = 28252, jump_offset = 5934, table_entries = 4, alignment_hex = "" },
+    { table_offset = 28268, jump_offset = 8661, table_entries = 6, alignment_hex = "" },
+    { table_offset = 28292, jump_offset = 10140, table_entries = 5, alignment_hex = "" },
+    { table_offset = 28312, jump_offset = 16174, table_entries = 6, alignment_hex = "" },
+    { table_offset = 28336, jump_offset = 19734, table_entries = 5, alignment_hex = "" },
+    { table_offset = 28356, jump_offset = 20691, table_entries = 5, alignment_hex = "" },
+    { table_offset = 28376, jump_offset = 21370, table_entries = 7, alignment_hex = "" },
+    { table_offset = 28404, jump_offset = 23018, table_entries = 14, alignment_hex = "" },
+    { table_offset = 28460, jump_offset = 26063, table_entries = 4, alignment_hex = "" },
+    { table_offset = 28476, jump_offset = 26646, table_entries = 4, alignment_hex = "" },
+    { table_offset = 28492, jump_offset = 27367, table_entries = 7, alignment_hex = "" },
 ]
 
 [units.exact-first-iku-object-update]

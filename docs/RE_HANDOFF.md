@@ -8,9 +8,9 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current canonical ledger totals.
 
-## Current frontier: Roster Object `+0x28` update roots (8/15 exact)
+## Current frontier: Roster Object `+0x28` update roots (9/15 exact)
 
-Eight Roster Object primary-vtable `+0x28` (`update_action_state`) roots are
+Nine Roster Object primary-vtable `+0x28` (`update_action_state`) roots are
 canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` (zero byte
 differences across callable code and complete switch payloads):
 
@@ -24,10 +24,11 @@ differences across callable code and complete switch payloads):
 | Patchouli | `0x00520890` | 50,649 | 51,564 | 21 | `exact-first-patchouli-object-update` | `e3effbe6` | [Patchouli](PATCHOULI_OBJECT_UPDATE_2026_10_28.md) |
 | Suika | `0x005B0460` | 52,190 | 53,012 | 18 | `exact-first-suika-object-update` | `1c6d2ace` | [Suika](SUIKA_OBJECT_UPDATE_2026_10_28.md) |
 | Aya | `0x0061A290` | 19,522 | 19,992 | 7 | `gpt-web-aya-object-vslot28-full-root` | `d9973c69` | [Aya](AYA_EVIDENCE.md) |
+| Komachi | `0x005F9420` | 27,874 | 28,520 | 15 | `exact-first-komachi-object-update` | `HEAD` | [Komachi](KOMACHI_OBJECT_UPDATE_2026_10_25.md) |
 
-### Remaining 7/15 Object `+0x28` roots (all on `main`, nonexact, no exact credit)
+### Remaining 6/15 Object `+0x28` roots (all on `main`, nonexact, no exact credit)
 
-All seven remaining Object `+0x28` roots have their MI / typed-view
+All six remaining Object `+0x28` roots have their MI / typed-view
 checkpoints committed directly on `main` (per-case tools remain under
 `build/object-update-work/tools/{casediff,convert2,payload_contract,pretty,rawdiff}.py`):
 
@@ -39,7 +40,6 @@ checkpoints committed directly on `main` (per-case tools remain under
 | **Reimu** | `0x00496540` | 46,138 / 47,008 B (41 cases) | `23b34e8b`: **42/43 cases exact**, 6 hunks (all in `case 817`: `0x498CEB` `mov edi, 1` vs `lea edi, [ebx+1]` and `0x4993A9` vs `0x49984F` `call 0x4351C0` block placement; persists under `/GL /LTCG`). | `gpt-web-reimu-object-action-state`, [Reimu](REIMU_EVIDENCE.md) |
 | **Udonge** | `0x005D46C0` | 42,688 / 43,537 B (32 cases) | `9892f9d7`: **31/32 cases instruction-exact**, 12 total hunks (`-24 B`; 58/58 LEA slots exact, zero `0xf0->0xf8` sites). Sole real instruction diff: `case 802` (`0x5d6114`) `mov ecx, esi` hoisted before `jne 0x5d615a` (even under RTM and `/GL /LTCG`), triggering a `-22 B` tail-merge from `case 821`. | `exact-first-udonge-object-update`, [Udonge](UDONGE_OBJECT_UPDATE_2026_10_28.md) |
 | **Marisa** | `0x004BBE00` | 48,771 / 49,745 B (43 cases) | `140ae318`: **33/43 cases exact**, `42/43` at `+0 B`, 27 total hunks (`+7 B`; hoisted `int count;` snapped all 10 `field_370` `FADD` sites). Remaining: `920 c10` `ebx`/`ebp` swap for `0`/`2` (`+7 B` / 13 hunks + 4 remap offsets) and 8 `0xf0->0xf8` sites (`804`, `821`, `827`, `863`, `999`). | `exact-first-marisa-object-update`, [Marisa](MARISA_OBJECT_UPDATE_2026_10_28.md) |
-| **Komachi** | `0x005F9420` | 27,874 / 28,520 B (28 cases) | Standalone `/O2` now matches **`sub esp, 0x40` and all 65/65 stack slots** via block-scoped `float pkt[3]` arrays (refuting the earlier `/LTCG` frame claim): `27,858 / 27,874` B (`-16 B`), **17/28 cases at 0 hunks**, `34` total hunks (`33` non-prolog). Main remaining diffs: `case 810` (`-19 B` `OPSWITCH` tail-merge) and `0xf0->0xf8` FADD sites. | `exact-first-komachi-object-update`, [Komachi](KOMACHI_OBJECT_UPDATE_2026_10_25.md) |
 
 ### Reusable Object `+0x28` workflow
 
@@ -123,21 +123,18 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 ## Next useful actions
 
 1. **Close `SakuyaObject` (`0x004E0D30`, 0 instruction hunks, `+0 B`, 12 diff bytes)**
-   — closest to 100% exact (bringing Roster Object `+0x28` to **9/15**). Only
+   — closest to 100% exact (bringing Roster Object `+0x28` to **10/15**). Only
    three identical-block branch-target displacements differ (`0x4e3f8d`,
    `0x4e7131`, `0x4e7c52`); `CanFoldBranch` (`c2.dll:0x10B30D90`) adjacency
    rules documented for `YukariObject` in
    [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) are the direct
    lead.
-2. **Drive `KomachiObject` (`0x005F9420`, now standalone-solvable at `sub esp, 0x40`)
-   and the remaining 5 near-exact Object `+0x28` roots on `main`**:
-   - `KomachiObject` (`0x005F9420`, 17/28 cases at 0 hunks, `-16 B`, 34 hunks —
-     resolve `case 810` `-19 B` tail-merge and remaining `0xf0->0xf8` FADDs)
+2. **Drive the remaining 5 near-exact Object `+0x28` roots on `main`**:
+   - `MarisaObject` (`0x004BBE00`, 33/43 exact, `920 c10` + 8 `0xf0->0xf8` sites)
    - `AliceObject` (`0x004FCAB0`, 38/40 exact owners, 30 diff bytes in `827 c2/900 c3` & `849`)
    - `YoumuObject` (`0x0053CEA0`, 29/30 exact, 2 real hunks / `+14 B` in `930 c4`)
    - `UdongeObject` (`0x005D46C0`, 31/32 instruction-exact, 1 real hoist in `802`)
    - `ReimuObject` (`0x00496540`, 42/43 exact, 6 hunks in `817`)
-   - `MarisaObject` (`0x004BBE00`, 33/43 exact, `920 c10` + 8 `0xf0->0xf8` sites)
 3. **Other high-value non-Object clusters**: remaining Fighter input-policy
    (`+0x50`) / control roots, and scene/UI/audio/LTCG clusters (see
    [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
