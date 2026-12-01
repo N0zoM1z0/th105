@@ -1,14 +1,15 @@
 # KomachiObject complete update: 2026-10-25
 
-`KomachiObject_update_action_state @ 0x005F9420` has a manual complete-body
-source hypothesis and an early whole-function comparison. It is **not exact**.
-Formal and independently compiled cold objects reproduce the complete 29072-byte
-canonical payload, SHA256
-`4746e929c5a0a34a4b593d44413c76e2128227d844464b90e3783d483dd23728`.
-The target owns 28520 bytes. Full unmasked comparison reports 27294 differences,
-first+8/5F9428: source frame 0x48 versus target 0x40. This remains a broad layout,
-precision and physical-sharing residual; it is not a localized eight-byte
-comparison failure or partial exact claim.
+Current status (2026-12-01): `KomachiObject_update_action_state @ 0x005F9420`
+is **nonexact**, but standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` now matches
+target's **`sub esp, 0x40` frame and all 65/65 stack slots** via ordinary
+block-scoped `float pkt[3]` arrays (refuting the earlier 2026-11-28 `/LTCG`
+frame claim). Current output is `27,858 / 27,874` callable bytes (`-16 B`,
+`28,504 / 28,520` section tail, `object_compared_sha256`
+`5908e2a03191ce2067f77fc21815262e7af12ea1c298b3b9317116230a1ae64a`), with
+**17/28 cases at 0 hunks** and 34 total hunks (`33` non-prolog). See the
+[2026-12-01 update](#standalone-o2-sub-esp-0x40-recovery-2026-12-01) below;
+earlier chronological notes below are retained for provenance.
 
 ## Observed target and boundary
 
@@ -515,3 +516,31 @@ Under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` (`exact-first-komachi-object-u
   (`10 / 16 / 29 / 8` sites). Reproducing Komachi's `0x40` frame cleanly likely
   requires a linked `/LTCG` unit exposing `spawn_unparented` (`0x0064CCB0`), so
   Komachi is parked here in favor of uncolored-stack Object `+0x28` roots.
+  *(Superseded and refuted below on 2026-12-01.)*
+
+## Standalone `/O2` `sub esp, 0x40` recovery (2026-12-01)
+
+The 2026-11-28 `/LTCG` stack-overlap conclusion above was **incorrect**: the
+`sub esp, 0x48` inflation was caused solely by hoisting four packet arrays
+(`motion_packet`, `request_packet`, `burst_packet`, `trail_packet`) to function
+scope.
+
+Replacing those four function-scope arrays with ordinary block-scoped
+`float pkt[3]` / `float p[3]` arrays — together with direct `--lifetime_330` in
+`RETIRE()`/`FRAME_EXIT()`, `scale_y_120 = scale_x_11c = static_cast<float>(...)`,
+and `ORBIT_WAVE_FACING()` — yields under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
+
+- **Exact `sub esp, 0x40` prologue and all 65/65 stack slots** (zero `/LTCG`
+  needed).
+- `27,858 / 27,874` callable bytes (`-16 B`; `28,504 / 28,520` section tail,
+  `object_compared_sha256`
+  `5908e2a03191ce2067f77fc21815262e7af12ea1c298b3b9317116230a1ae64a`).
+- **17/28 cases at 0 hunks** (`800`, `811`, `817`, `820`, `821`, `822`, `826`,
+  `850`, `853`, `856`, `861`, `902`, `930`, `980`, `990`, `999`, `default`),
+  down from 143 non-ESP hunks to **34 total hunks** (33 non-prolog across 11
+  cases, with all four `case 854` FADDs exact).
+- Main remaining diffs: `case 810` (`-19 B`, 10 hunks, `OPSWITCH` tail-merge),
+  `case 855` (`+9 B`), `case 900` (`-6 B`), `case 901` (`-5 B`), and `0xf0 ->
+  0xf8` FADD operand-order sites (`801`, `825`, `852`).
+
+Still nonexact; no exact credit is claimed.

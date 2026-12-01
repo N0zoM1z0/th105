@@ -22409,7 +22409,7 @@ source = "src/characters/SakuyaObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_SakuyaObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Sakuya Object slot 28 at 0x004E0D30. Strict envelope covers 28985 callable bytes and all seven tables. Action 803 retains two alpha calls. The 920 match-ID stub order and 816 signed cutoff agree. First mismatch 0x004E0D55. See docs/SAKUYA_OBJECT_UPDATE_2026_10_25.md."
+notes = "Complete JP1.06a SakuyaObject slot 28 at 0x004E0D30 (nonexact). Matches 28985 callable / 29476 payload bytes (delta +0) with 0 instruction hunks across all 34 segments; only 3 identical-block 4-byte branch targets differ (0x4E3F8D, 0x4E7131, 0x4E7C52; first mismatch 0x004E3F8F). See docs/SAKUYA_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-sakuya-object-update.functions]]
 address = "0x004E0D30"
@@ -22548,7 +22548,7 @@ source = "src/characters/KomachiObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_KomachiObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "MI typed-view KomachiObject slot28 0x005F9420 reconstruction (nonexact). Target 27874 callable / 28520 15-table payload; candidate 27868 callable / 28512 section tail (14/28 cases +0 B, 7 cases 0 non-ESP hunks), frame 0x48 vs target 0x40 due to LTCG non-escaping stack-slot overlap of function-scope arrays with qword spills; docs/KOMACHI_OBJECT_UPDATE_2026_10_25.md."
+notes = "MI typed-view KomachiObject slot 28 at 0x005F9420 (nonexact). Standalone /O2 now matches sub esp, 0x40 and all 65/65 stack slots via block-scoped float pkt[3] arrays: 27858/27874 callable bytes (-16 B), 28504/28520 payload, 17/28 cases at 0 hunks, 34 total hunks. See docs/KOMACHI_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-komachi-object-update.functions]]
 address = "0x005F9420"
@@ -26389,7 +26389,7 @@ source = "src/characters/AliceObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_AliceObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete manual JP1.06a AliceObject slot284fcab0 hypothesis,38 actions/default. Target62278 callable/full63248;18 tables/three remaps. Whole source remains nonexact; no partial branch credit. See docs/ALICE_OBJECT_UPDATE_2026_10_28.md."
+notes = "MI typed-view AliceObject slot 28 at 0x004FCAB0 (nonexact). Matches 62278 callable / 63248 18-table payload bytes (delta +0), 38/40 exact owners, 63218/63248 bytes identical (30 diff bytes in 827 c2/900 c3 and 849 Color swap). See docs/ALICE_OBJECT_UPDATE_2026_10_28.md."
 
 [[units.exact-first-alice-object-update.functions]]
 address = "0x004FCAB0"

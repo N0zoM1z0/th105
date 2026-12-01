@@ -519,5 +519,8 @@ Sole remaining diff: `case 930 c4` (`0x0054312C`) does not tail-merge its
 blocks, and full-block folding of `sub al, 0xa` into `0x53dff3` bypasses
 updating `saved_bytes`. Splitting `case 901 c3` and `c4` proves `case 930`
 immediately hits 0 hunks once `901 c3` acquires `saved_bytes`, at the cost of a
-partial `case 901 c3/c4` float-temp split (`+32 B`). Still nonexact; no exact
-credit is claimed.
+partial `case 901 c3/c4` float-temp split (`+32 B`). Follow-up testing on
+2026-12-01 also ruled out routing both `901` and `930` to a post-switch
+`FRAME_EXIT()`: that merges the 14 B check at `-2 B` overall, but `930`
+becomes the surviving host instead of `901` because `930` is at the head of
+`L->preds`. Still nonexact; no exact credit is claimed.

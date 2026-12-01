@@ -61,5 +61,5 @@ separation of `214`/`404`, and `signed char` direction on
 - **Remaining 6 hunks (all in `case 817`)**:
   - `0x00498CEB`: `mov edi, 1` vs `lea edi, [ebx + 1]` (`RedunLoad`).
   - `0x004993A9` vs `0x0049984F`: `call 0x4351C0` (`advance_frame_and_dispatch`)
-    basic-block placement inside `case 817` (persisted across subset bisection
-    and pure-MI trials without `_root_state`).
+    basic-block placement inside `case 817` (persisted across subset bisection,
+    pure-MI trials without `_root_state`, and a `/GL /LTCG` link control).

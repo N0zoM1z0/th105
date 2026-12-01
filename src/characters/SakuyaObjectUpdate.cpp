@@ -76,6 +76,7 @@ static __forceinline void advance_fade_scale(SakuyaObjectUpdateView &object)
 
 void SakuyaObjectUpdateView::update_action_state()
 {
+ float *params;
  switch(action_id_13c) {
  case 800:
   if(phase_state_180==5)RETIRE();
@@ -85,7 +86,8 @@ void SakuyaObjectUpdateView::update_action_state()
    parameters_340[1]+=0.5;
    if(frame_index_140<2 && (phase_state_180==6 || phase_state_180==2 || phase_state_180==4 || phase_state_180==8)) {
     owner_348->dispatch_character_wave_handle(3);set_sequence_frame(2);
-    velocity_x_f4=-velocity_x_f4*(0.5-random_float(30)*D(0.01f));velocity_y_f8=static_cast<float>(random_float(30)*D(0.1f))+5.0;
+    const double scale = 0.5-random_float(30)*D(0.01f);
+    velocity_x_f4=-velocity_x_f4*scale;velocity_y_f8=static_cast<float>(random_float(30)*D(0.1f))+5.0;
    }
    if (frame_index_140 == 2) {
     angle_12c -= 30.0;
@@ -434,7 +436,7 @@ void SakuyaObjectUpdateView::update_action_state()
   switch(sequence_id_13e) {
   case 0:
    if(emit_repeated(0,1,2))RETIRE();angle_12c+=20.0;
-   if (frame_index_140 <= 1){field_370+=parameters_340[1];parameters_340[1]-=0.5;if(parameters_340[1]<=D(0.1f))parameters_340[1]=0.1f;field_374+=facing_104*6;
+   if (frame_index_140 <= 1){params=parameters_340;field_370+=params[1];params[1]-=0.5;if(params[1]<=D(0.1f))params[1]=0.1f;field_374+=facing_104*6;
     x_ec=field_364+lookup_orientation_cosine_quantized_abs(field_374+parameters_340[0])*field_370;
     y_f0=field_366+lookup_orientation_sine_quantized_abs(parameters_340[0]+field_374)*field_370;
     if(frame_index_140==1){if(frame_counter_142==0){float child[3]={0,0,1};spawn_parented(815,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,WORDS(child),3);child[1]=-15;child[2]=4;spawn_unparented(815,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,WORDS(child),3);}
@@ -613,7 +615,7 @@ void SakuyaObjectUpdateView::update_action_state()
  case 849:
   switch(sequence_id_13e){case 0:{x_ec=owner_348->x_ec;y_f0=owner_348->y_f0;if(owner_348->action_id_13c!=308)RETIRE();}
   break; case 1:{x_ec=owner_348->x_ec;y_f0=owner_348->y_f0;if(owner_348->action_id_13c!=304 && owner_348->action_id_13c!=309)RETIRE();}
-  break; case 2:{MOVE();parameters_340[1]-=0.5;if(parameters_340[1]<0.5f)parameters_340[1]=0.5f;x_ec+=facing_104*velocity_x_f4;y_f0+=velocity_y_f8*0.25;angle_12c+=field_374;scale_y_120=scale_x_11c=static_cast<float>(scale_x_11c+D(0.02f));if(time_counter_144>=0){if(alpha_113<=5)RETIRE();alpha_113-=5;}x_ec+=facing_104*velocity_x_f4;y_f0+=velocity_y_f8*0.25;}
+  break; case 2:{MOVE();params=parameters_340;params[1]-=0.5;if(params[1]<0.5f)params[1]=0.5f;x_ec+=facing_104*velocity_x_f4;y_f0+=velocity_y_f8*0.25;angle_12c+=field_374;scale_y_120=scale_x_11c=static_cast<float>(scale_x_11c+D(0.02f));if(time_counter_144>=0){if(alpha_113<=5)RETIRE();alpha_113-=5;}x_ec+=facing_104*velocity_x_f4;y_f0+=velocity_y_f8*0.25;}
   break;}
   if(owner_348->update_delay_186!=0)return;if(CORE->advance_frame_and_dispatch())--lifetime_330;
   if(time_counter_144==0 && frame_counter_142==0 && frame_index_140==0 && sequence_id_13e==1)--lifetime_330;
@@ -815,12 +817,13 @@ void SakuyaObjectUpdateView::update_action_state()
   case 2:angle_12c+=6.0;if(!parent_object_34c)RETIRE();x_ec=parent_object_34c->x_ec;y_f0=parent_object_34c->y_f0;scale_x_11c=parent_object_34c->scale_x_11c;scale_y_120=parent_object_34c->scale_y_120;alpha_113=parent_object_34c->alpha_113;break;
   case 3:
    angle_12c += 1.0;
-   if (!parent_object_34c) RETIRE();
-   x_ec = parent_object_34c->x_ec;
-   y_f0 = parent_object_34c->y_f0;
-   scale_x_11c = parent_object_34c->scale_x_11c;
-   scale_y_120 = parent_object_34c->scale_y_120;
-   alpha_113 = parent_object_34c->alpha_113;
+   if (parent_object_34c) {
+    x_ec = parent_object_34c->x_ec;
+    y_f0 = parent_object_34c->y_f0;
+    scale_x_11c = parent_object_34c->scale_x_11c;
+    scale_y_120 = parent_object_34c->scale_y_120;
+    alpha_113 = parent_object_34c->alpha_113;
+   } else RETIRE();
    break;
   case 4:
    advance_fade_scale(*this);
@@ -892,12 +895,13 @@ void SakuyaObjectUpdateView::update_action_state()
   }
   case 1:
    angle_12c -= 2.0;
-   if (!parent_object_34c) RETIRE();
-   x_ec = parent_object_34c->x_ec;
-   y_f0 = parent_object_34c->y_f0;
-   scale_x_11c = parent_object_34c->scale_x_11c;
-   scale_y_120 = parent_object_34c->scale_y_120;
-   alpha_113 = parent_object_34c->alpha_113;
+   if (parent_object_34c) {
+    x_ec = parent_object_34c->x_ec;
+    y_f0 = parent_object_34c->y_f0;
+    scale_x_11c = parent_object_34c->scale_x_11c;
+    scale_y_120 = parent_object_34c->scale_y_120;
+    alpha_113 = parent_object_34c->alpha_113;
+   } else RETIRE();
    break;
   case 2:angle_12c+=6.0;if(!parent_object_34c)RETIRE();x_ec=parent_object_34c->x_ec;y_f0=parent_object_34c->y_f0;scale_x_11c=parent_object_34c->scale_x_11c;scale_y_120=parent_object_34c->scale_y_120;alpha_113=parent_object_34c->alpha_113;break;
   case 3:angle_12c+=1.0;if(!parent_object_34c)RETIRE();x_ec=parent_object_34c->x_ec;y_f0=parent_object_34c->y_f0;scale_x_11c=parent_object_34c->scale_x_11c;scale_y_120=parent_object_34c->scale_y_120;alpha_113=parent_object_34c->alpha_113;break;
@@ -958,7 +962,7 @@ void SakuyaObjectUpdateView::update_action_state()
   case 8:
    if(!parent_object_34c)RETIRE();facing_104=parent_object_34c->facing_104;if(parent_object_34c->frame_index_140!=0)RETIRE();x_ec=parent_object_34c->x_ec;y_f0=parent_object_34c->y_f0;facing_104=parent_object_34c->facing_104;break;
   }
-  FRAME_EXIT();
+  break;
  case 920:
   if(phase_state_180==5)RETIRE();
   switch(sequence_id_13e){case 0:case 1:case 2:{
@@ -1069,7 +1073,7 @@ void SakuyaObjectUpdateView::update_action_state()
    if (alpha_113 >= 10) alpha_113 -= 10;
    else RETIRE();
   }
-  FRAME_EXIT();
+  break;
  case 999:
   switch (sequence_id_13e) {
   case 0:
@@ -1123,6 +1127,7 @@ void SakuyaObjectUpdateView::update_action_state()
   return;
  default:CORE->advance_frame_and_dispatch();return;
  }
+ FRAME_EXIT();
 }
 #undef random_float
 #undef AT

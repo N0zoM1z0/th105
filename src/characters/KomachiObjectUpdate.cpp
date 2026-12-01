@@ -7,48 +7,49 @@ namespace th105 {
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
 #define RND_OFFSET(n, k) static_cast<float>(static_cast<unsigned>(selector_random_roll(n) - (k)))
 #define MOVE() motion_004.set_components(params_340[0], params_340[1])
-#define STEP() { x_ec += facing_104 * velocity_x_f4; y_f0 += velocity_y_f8; }
-#define RETIRE() { retire(); return; }
-#define FRAME_EXIT() { if (advance_frame()) retire(); return; }
+#define STEP() { x_ec += facing_104 * velocity_x_f4; y_f0 = velocity_y_f8 + y_f0; }
+#define RETIRE() { --lifetime_330; return; }
+#define FRAME_EXIT() { if (advance_frame()) --lifetime_330; return; }
 #define FADE_GE(step) { if (color_a_113 >= (step)) color_a_113 -= (step); else RETIRE(); }
 #define FADE_GT(step) { if (color_a_113 > (step)) color_a_113 -= (step); else RETIRE(); }
-#define SCALE(expr) { float scale = (expr); scale_x_11c = scale; scale_y_120 = scale; }
+#define SCALE(expr) { scale_y_120 = scale_x_11c = static_cast<float>(expr); }
 #define SPAWN(a, l, p) spawn_unparented((a), x_ec, y_f0, facing_104, (l), reinterpret_cast<const unsigned *>(p), 3)
 #define BURST(a, r, base, kind) \
     { \
         for (float n = 0; n < 8.0f; n += 1.0) { \
-            burst_packet[0] = n * 45.0 + RND(40); \
-            burst_packet[1] = RND(r) * D(0.01f) + (base); \
-            burst_packet[2] = (kind); \
-            SPAWN((a), 1, burst_packet); \
+            float pkt[3]; \
+            pkt[0] = n * 45.0 + RND(40); \
+            pkt[1] = RND(r) * D(0.01f) + (base); \
+            pkt[2] = (kind); \
+            SPAWN((a), 1, pkt); \
         } \
     }
 #define BURST_AND_VEL(a, r, base, kind) \
     { \
+        float pkt[3]; \
         for (float n = 0; n < 8.0f; n += 1.0) { \
-            burst_packet[0] = n * 45.0 + RND(40); \
-            burst_packet[1] = RND(r) * D(0.01f) + (base); \
-            burst_packet[2] = (kind); \
-            SPAWN((a), 1, burst_packet); \
+            pkt[0] = n * 45.0 + RND(40); \
+            pkt[1] = RND(r) * D(0.01f) + (base); \
+            pkt[2] = (kind); \
+            SPAWN((a), 1, pkt); \
         } \
-        burst_packet[0] = velocity_x_f4; \
-        burst_packet[1] = velocity_y_f8; \
-        burst_packet[2] = 0; \
-        SPAWN(826, 1, burst_packet); \
+        pkt[0] = velocity_x_f4; pkt[1] = velocity_y_f8; pkt[2] = 0; SPAWN(826, 1, pkt); \
     }
 #define TRAIL(a, kind) \
     { \
-        trail_packet[0] = RND(360); \
-        trail_packet[1] = RND(20) * D(0.1f); \
-        trail_packet[2] = (kind); \
-        spawn_unparented((a), RND_OFFSET(100, 50) + x_ec, y_f0, facing_104, 1, reinterpret_cast<const unsigned *>(trail_packet), 3); \
+        float pkt[3]; \
+        pkt[0] = RND(360); \
+        pkt[1] = RND(20) * D(0.1f); \
+        pkt[2] = (kind); \
+        spawn_unparented((a), RND_OFFSET(100, 50) + x_ec, y_f0, facing_104, 1, reinterpret_cast<const unsigned *>(pkt), 3); \
     }
 #define TRAIL_Y(a, kind) \
     { \
-        trail_packet[0] = RND(360); \
-        trail_packet[1] = RND(20) * D(0.1f); \
-        trail_packet[2] = (kind); \
-        spawn_unparented((a), RND_OFFSET(100, 50) + x_ec, static_cast<float>(y_f0 + 25.0 - RND(50)), facing_104, 1, reinterpret_cast<const unsigned *>(trail_packet), 3); \
+        float pkt[3]; \
+        pkt[0] = RND(360); \
+        pkt[1] = RND(20) * D(0.1f); \
+        pkt[2] = (kind); \
+        spawn_unparented((a), RND_OFFSET(100, 50) + x_ec, static_cast<float>(y_f0 + 25.0 - RND(50)), facing_104, 1, reinterpret_cast<const unsigned *>(pkt), 3); \
     }
 #define OUTSIDE(xh, xl, yh, yl) (x_ec > (xh) || x_ec < (xl) || y_f0 > (yh) || y_f0 < (yl))
 #define RETURN_ON_ENTRY_PHASE(p) (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == (p))
@@ -63,12 +64,24 @@ namespace th105 {
         velocity_y_f8 = field_370 + velocity_y_f8; \
     }
 #define CURVED_FADE() { CURVED_FADE_VALUES(); STEP(); }
+#define ORBIT_WAVE_FACING() \
+    { \
+        SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 3)) * D(0.2f) + 1.0); \
+        MOVE(); \
+        field_370 += facing_104 * velocity_x_f4; \
+        field_374 = velocity_y_f8 + field_374; \
+        double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 4)); \
+        float radius_scale = time_counter_144 * 0.75; \
+        field_378 = radius_wave * radius_scale; \
+        x_ec = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing_104 * (-params_340[0] - 90.0))) * field_378 * facing_104 + field_370; \
+        y_f0 = lookup_orientation_sine_quantized_abs(static_cast<float>(facing_104 * (-params_340[0] - 90.0))) * field_378 + field_374; \
+    }
 #define ORBIT_WAVE_CAPTURED() \
     { \
         SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 3)) * D(0.2f) + 1.0); \
         MOVE(); \
         field_370 += facing_104 * velocity_x_f4; \
-        field_374 += velocity_y_f8; \
+        field_374 = velocity_y_f8 + field_374; \
         double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 4)); \
         float radius_scale = time_counter_144 * 0.75; \
         field_378 = radius_wave * radius_scale; \
@@ -81,7 +94,7 @@ namespace th105 {
         SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 3)) * D(0.2f) + 1.0); \
         MOVE(); \
         field_370 += facing_104 * velocity_x_f4; \
-        field_374 += velocity_y_f8; \
+        field_374 = velocity_y_f8 + field_374; \
         double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 4)); \
         float radius_scale = time_counter_144 * 0.75; \
         field_378 = radius_wave * radius_scale; \
@@ -104,10 +117,7 @@ namespace th105 {
     }
 
 void KomachiObjectUpdateView::update_action_state() {
-    float motion_packet[3];
-    float request_packet[3];
-    float burst_packet[3];
-    float trail_packet[3];
+
     switch (action_id_13c) {
     case 800:
         if (field_180 == 5) RETIRE();
@@ -144,6 +154,7 @@ void KomachiObjectUpdateView::update_action_state() {
         return;
 
     case 801:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
         case 0:
@@ -158,7 +169,8 @@ void KomachiObjectUpdateView::update_action_state() {
         case 1:
             CURVED_FADE();
             break;
-        case 2:
+        case 2: {
+            float pkt[3];
             if (emit_repeated(0, 2, 5)) RETIRE();
             rotation_12c -= 40.0;
             advance_six(0);
@@ -171,10 +183,10 @@ void KomachiObjectUpdateView::update_action_state() {
                     return;
                 }
                 if (time_counter_144 % 6 == 1) {
-                    request_packet[0] = rotation_12c;
-                    request_packet[1] = 0;
-                    request_packet[2] = 3;
-                    SPAWN(801, 1, request_packet);
+                    pkt[0] = rotation_12c;
+                    pkt[1] = 0;
+                    pkt[2] = 3;
+                    SPAWN(801, 1, pkt);
                 }
             }
             if (frame_index_140 == 1) {
@@ -186,6 +198,7 @@ void KomachiObjectUpdateView::update_action_state() {
             MOVE();
             STEP();
             break;
+        }
         case 3:
             rotation_12c -= 10.0;
             FADE_GT(15);
@@ -201,7 +214,9 @@ void KomachiObjectUpdateView::update_action_state() {
         if (RETURN_ON_ENTRY_PHASE(2)) RETIRE();
         return;
 
+    }
     case 810:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
         case 0: {
@@ -213,35 +228,36 @@ void KomachiObjectUpdateView::update_action_state() {
                 RETIRE();
             }
             if ((fabsf(x_ec - target_170->x_ec) < 60.0 && target_170->y_f0 > y_f0) || y_f0 != stage_surface_height()) {
+                float pkt[3];
                 if (owner_348->byte_604 <= 2) {
-                    request_packet[0] = -90;
-                    request_packet[1] = 0;
-                    request_packet[2] = 1;
-                    SPAWN(810, 1, request_packet);
+                    pkt[0] = -90;
+                    pkt[1] = 0;
+                    pkt[2] = 1;
+                    SPAWN(810, 1, pkt);
                 }
                 if (owner_348->byte_604 == 3) {
-                    request_packet[0] = -70;
-                    request_packet[1] = 0;
-                    request_packet[2] = 4;
-                    SPAWN(810, 1, request_packet);
-                    request_packet[0] = -110;
-                    request_packet[2] = 4;
-                    SPAWN(810, 1, request_packet);
+                    pkt[0] = -70;
+                    pkt[1] = 0;
+                    pkt[2] = 4;
+                    SPAWN(810, 1, pkt);
+                    pkt[0] = -110;
+                    pkt[2] = 4;
+                    SPAWN(810, 1, pkt);
                 }
                 if (owner_348->byte_604 == 4) {
-                    request_packet[0] = -70;
-                    request_packet[1] = 0;
-                    request_packet[2] = 4;
-                    SPAWN(810, 1, request_packet);
-                    request_packet[0] = -110;
-                    request_packet[2] = 4;
-                    SPAWN(810, 1, request_packet);
-                    request_packet[0] = -50;
-                    request_packet[2] = 4;
-                    SPAWN(810, 1, request_packet);
-                    request_packet[0] = -130;
-                    request_packet[2] = 4;
-                    SPAWN(810, 1, request_packet);
+                    pkt[0] = -70;
+                    pkt[1] = 0;
+                    pkt[2] = 4;
+                    SPAWN(810, 1, pkt);
+                    pkt[0] = -110;
+                    pkt[2] = 4;
+                    SPAWN(810, 1, pkt);
+                    pkt[0] = -50;
+                    pkt[2] = 4;
+                    SPAWN(810, 1, pkt);
+                    pkt[0] = -130;
+                    pkt[2] = 4;
+                    SPAWN(810, 1, pkt);
                 }
                 RETIRE();
             }
@@ -303,6 +319,7 @@ void KomachiObjectUpdateView::update_action_state() {
         STEP();
         FRAME_EXIT();
 
+    }
     case 811:
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
@@ -421,6 +438,7 @@ void KomachiObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 820:
+    {
         switch (sequence_index_13e) {
         case 0:
             rotation_12c += 2.0;
@@ -472,12 +490,13 @@ void KomachiObjectUpdateView::update_action_state() {
             FADE_GT(10);
             STEP();
             break;
-        case 4:
+        case 4: {
             if (time_counter_144 % 10 == 0) {
-                trail_packet[0] = 0;
-                trail_packet[1] = 0;
-                trail_packet[2] = 5;
-                spawn_unparented(820, (RND(50) - 25.0) + x_ec, (RND(50) - 25.0) + y_f0, facing_104, -1, reinterpret_cast<const unsigned *>(trail_packet), 3);
+                float pkt[3];
+                pkt[0] = 0;
+                pkt[1] = 0;
+                pkt[2] = 5;
+                spawn_unparented(820, (RND(50) - 25.0) + x_ec, (RND(50) - 25.0) + y_f0, facing_104, -1, reinterpret_cast<const unsigned *>(pkt), 3);
             }
             if (emit_repeated(0, 1, 1)) {
                 BURST(815, 50, 5.0, 2);
@@ -491,6 +510,7 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             STEP();
             break;
+        }
         case 5:
             FADE_GE(13);
             SCALE(scale_x_11c * D(0.94f));
@@ -500,22 +520,27 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         FRAME_EXIT();
 
+    }
     case 821:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
+            float pkt[3];
             SCALE(scale_x_11c * D(0.9f));
             if (time_counter_144 >= 15) {
                 if (time_counter_144 == 15) {
-                    request_packet[0] = params_340[0];
-                    request_packet[1] = 0;
-                    request_packet[2] = 1;
-                    SPAWN(821, 1, request_packet);
+                    pkt[0] = params_340[0];
+                    pkt[1] = 0;
+                    pkt[2] = 1;
+                    SPAWN(821, 1, pkt);
                 }
                 FADE_GE(10);
             }
             break;
-        case 1:
+        }
+        case 1: {
+            float pkt[3];
             advance_six(0);
             if (time_counter_144 >= 4) byte_184 = 0;
             if (field_370 != 0.0) {
@@ -523,17 +548,18 @@ void KomachiObjectUpdateView::update_action_state() {
                 field_370 *= 0.75;
                 if (field_370 <= 0.01f) {
                     field_370 = 0;
-                    request_packet[0] = params_340[0];
-                    request_packet[1] = 0;
-                    request_packet[2] = 2;
-                    SPAWN(821, 1, request_packet);
-                    request_packet[2] = 3;
-                    SPAWN(821, 1, request_packet);
+                    pkt[0] = params_340[0];
+                    pkt[1] = 0;
+                    pkt[2] = 2;
+                    SPAWN(821, 1, pkt);
+                    pkt[2] = 3;
+                    SPAWN(821, 1, pkt);
                 }
             } else {
                 FADE_GE(10);
             }
             break;
+        }
         case 2:
             field_370 += 2.0;
             field_370 += (params_340[0] - scale_x_11c) * 10.0;
@@ -564,6 +590,7 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         FRAME_EXIT();
 
+    }
     case 822:
         if (sequence_index_13e == 0) {
             if (lookup_orientation_sine_quantized_abs(params_340[0]) > 0.0) byte_33c = -1;
@@ -572,7 +599,7 @@ void KomachiObjectUpdateView::update_action_state() {
             params_340[1] *= D(0.95f);
             field_374 += field_378;
             field_378 += D(0.1f);
-            x_ec = facing_104 * (params_340[1] + 50.0) * lookup_orientation_cosine_quantized_abs(params_340[0]) + owner_348->x_ec;
+            x_ec = lookup_orientation_cosine_quantized_abs(params_340[0]) * (params_340[1] + 50.0) * facing_104 + owner_348->x_ec;
             y_f0 = (params_340[1] + 50.0) * lookup_orientation_sine_quantized_abs(params_340[0]) * 0.25 + owner_348->y_f0 + field_374;
             if (word_364 == 0) {
                 if (color_a_113 <= 245) {
@@ -596,7 +623,7 @@ void KomachiObjectUpdateView::update_action_state() {
                 RETIRE();
             }
             if (emit_owner_gated_pair()) RETIRE();
-            ORBIT_WAVE_CAPTURED();
+            ORBIT_WAVE_FACING();
             if (field_180 == 6) {
                 ++byte_184;
                 field_180 = 0;
@@ -615,19 +642,21 @@ void KomachiObjectUpdateView::update_action_state() {
         FRAME_EXIT();
 
     case 826:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
+            float pkt[3];
             if (emit_repeated(0, 0, 0)) RETIRE();
             if (time_counter_144 >= 90) {
                 FADE_GE(10);
             } else {
                 if (owner_348->field_7a8 != 0) {
                     select_sequence(1);
-                    request_packet[0] = 0;
-                    request_packet[1] = 0;
-                    request_packet[2] = 2;
-                    SPAWN(826, 1, request_packet);
+                    pkt[0] = 0;
+                    pkt[1] = 0;
+                    pkt[2] = 2;
+                    SPAWN(826, 1, pkt);
                     RESET_MOTION_RETURN();
                 }
             }
@@ -638,6 +667,7 @@ void KomachiObjectUpdateView::update_action_state() {
             x_ec += facing_104 * params_340[0];
             y_f0 += params_340[1] + velocity_y_f8;
             break;
+        }
         case 1:
             if (time_counter_144 < 15) {
                 advance_six(0);
@@ -654,6 +684,7 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         FRAME_EXIT();
 
+    }
     case 827:
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
@@ -700,7 +731,7 @@ void KomachiObjectUpdateView::update_action_state() {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
         case 1:
-            SCALE(field_370 + scale_x_11c);
+            SCALE(scale_x_11c + field_370);
             velocity_y_f8 -= D(0.3f);
             field_370 -= D(0.3f);
             if (field_370 < D(0.05f)) field_370 = 0.05f;
@@ -734,25 +765,28 @@ void KomachiObjectUpdateView::update_action_state() {
         return;
 
     case 853:
+    {
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
+            float pkt[3];
             velocity_x_f4 += D(0.1f);
             velocity_y_f8 = lookup_orientation_sine_quantized_abs(static_cast<float>(time_counter_144 * 3)) * params_340[1];
             advance_six(0);
             if (time_counter_144 % 3 == 0) {
-                trail_packet[0] = 0;
-                trail_packet[1] = 0;
-                trail_packet[2] = 1;
-                spawn_unparented(853, (RND(50) - 25.0) + x_ec, (RND(50) - 25.0) + y_f0, facing_104, -1, reinterpret_cast<const unsigned *>(trail_packet), 3);
+                pkt[0] = 0;
+                pkt[1] = 0;
+                pkt[2] = 1;
+                spawn_unparented(853, (RND(50) - 25.0) + x_ec, (RND(50) - 25.0) + y_f0, facing_104, -1, reinterpret_cast<const unsigned *>(pkt), 3);
             }
             break;
+        }
         case 1:
             FADE_GE(13);
             SCALE(scale_x_11c * D(0.94f));
             velocity_y_f8 -= D(0.1f);
             break;
         case 3:
-            SCALE(field_370 + scale_x_11c);
+            SCALE(scale_x_11c + field_370);
             velocity_y_f8 -= D(0.3f);
             field_370 -= D(0.3f);
             if (field_370 < D(0.05f)) field_370 = 0.05f;
@@ -763,6 +797,7 @@ void KomachiObjectUpdateView::update_action_state() {
         STEP();
         FRAME_EXIT();
 
+    }
     case 854:
         switch (sequence_index_13e) {
         case 0:
@@ -773,9 +808,9 @@ void KomachiObjectUpdateView::update_action_state() {
                 y_f0 = (lookup_orientation_sine_quantized_abs(-params_340[0]) * params_340[1] + owner_348->y_f0) * D(0.2f) + 100.0 + field_370;
                 if (lookup_orientation_sine_quantized_abs(params_340[0]) >= 0.0) byte_33c = -1;
                 else byte_33c = 1;
-                params_340[1] = field_374 + params_340[1];
+                params_340[1] += field_374;
                 field_374 *= D(0.95f);
-                field_370 = field_370 + velocity_y_f8;
+                field_370 = velocity_y_f8 + field_370;
                 if (y_f0 >= 150.0f) {
                     velocity_y_f8 -= 0.5;
                     if (velocity_y_f8 < 0.0) {
@@ -807,7 +842,7 @@ void KomachiObjectUpdateView::update_action_state() {
             if (word_364 == 3) {
                 float dy = target_170->y_f0 + 100.0 - y_f0;
                 float dx = target_170->x_ec - x_ec;
-                params_340[0] = -atan2_degrees(dy, facing_104 * dx);
+                params_340[0] = -atan2_degrees(dy, dx * D(facing_104));
                 motion_004.set_components(params_340[0], 20);
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     x_ec = target_170->x_ec;
@@ -826,9 +861,9 @@ void KomachiObjectUpdateView::update_action_state() {
                 y_f0 = (lookup_orientation_sine_quantized_abs(-params_340[0]) * params_340[1] + owner_348->y_f0) * D(0.2f) + 100.0 + field_370;
                 if (lookup_orientation_sine_quantized_abs(params_340[0]) >= 0.0) byte_33c = -1;
                 else byte_33c = 1;
-                params_340[1] = field_374 + params_340[1];
+                params_340[1] += field_374;
                 field_374 *= D(0.95f);
-                field_370 = field_370 + velocity_y_f8;
+                field_370 = velocity_y_f8 + field_370;
                 if (y_f0 >= 150.0f) {
                     velocity_y_f8 -= 0.5;
                     if (velocity_y_f8 < 0.0) {
@@ -861,7 +896,7 @@ void KomachiObjectUpdateView::update_action_state() {
             if (word_364 == 3) {
                 float dy = owner_348->y_f0 + 100.0 - y_f0;
                 float dx = owner_348->x_ec - x_ec;
-                params_340[0] = -atan2_degrees(dy, facing_104 * dx);
+                params_340[0] = -atan2_degrees(dy, dx * D(facing_104));
                 motion_004.set_components(params_340[0], 20);
                 if (square_float_value(dx) + square_float_value(dy) <= 100.0) {
                     x_ec = owner_348->x_ec;
@@ -935,18 +970,23 @@ void KomachiObjectUpdateView::update_action_state() {
         return;
 
     case 856:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
         case 0: {
-            motion_packet[0] = RND(360);
-            motion_packet[1] = RND(50) * D(0.01f) + 5.0;
-            motion_packet[2] = 1;
-            spawn_unparented(856, (30.0 + x_ec) - RND(60), (y_f0 + 30.0) - RND(60), facing_104, 1, reinterpret_cast<const unsigned *>(motion_packet), 3);
+            {
+                float pkt[3];
+                pkt[0] = RND(360);
+                pkt[1] = RND(50) * D(0.01f) + 5.0;
+                pkt[2] = 1;
+                spawn_unparented(856, (30.0 + x_ec) - RND(60), (y_f0 + 30.0) - RND(60), facing_104, 1, reinterpret_cast<const unsigned *>(pkt), 3);
+            }
             if (time_counter_144 % 2 == 0) {
-                motion_packet[0] = params_340[0];
-                motion_packet[1] = 0;
-                motion_packet[2] = 4;
-                SPAWN(856, 1, motion_packet);
+                float pkt[3];
+                pkt[0] = params_340[0];
+                pkt[1] = 0;
+                pkt[2] = 4;
+                SPAWN(856, 1, pkt);
             }
             if (has_crossed_stage_surface_while_descending() == 0) {
                 y_f0 += velocity_y_f8;
@@ -954,16 +994,19 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             owner_348->publish_battle_layout_scalar(5);
             owner_348->dispatch_character_wave_handle(54);
-            for (float n = 0; n < 8.0f; n += 1.0) {
-                burst_packet[0] = -RND(160) - 10.0;
-                burst_packet[1] = RND(200) * D(0.01f) + 20.0;
-                burst_packet[2] = 1;
-                SPAWN(856, 1, burst_packet);
+            {
+                float p[3];
+                for (float n = 0; n < 8.0f; n += 1.0) {
+                    p[0] = -RND(160) - 10.0;
+                    p[1] = RND(200) * D(0.01f) + 20.0;
+                    p[2] = 1;
+                    SPAWN(856, 1, p);
+                }
+                p[0] = 0;
+                p[1] = 0;
+                p[2] = 2;
+                SPAWN(856, -1, p);
             }
-            burst_packet[0] = 0;
-            burst_packet[1] = 0;
-            burst_packet[2] = 2;
-            SPAWN(856, -1, burst_packet);
             RETIRE();
         }
         case 1:
@@ -991,22 +1034,27 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         FRAME_EXIT();
 
+    }
     case 861:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
+            float pkt[3];
             SCALE(scale_x_11c * D(0.9f));
             if (time_counter_144 >= 15) {
                 if (time_counter_144 == 15) {
-                    motion_packet[0] = 0;
-                    motion_packet[1] = 0;
-                    motion_packet[2] = 1;
-                    SPAWN(861, 1, motion_packet);
+                    pkt[0] = 0;
+                    pkt[1] = 0;
+                    pkt[2] = 1;
+                    SPAWN(861, 1, pkt);
                 }
                 FADE_GE(10);
             }
             break;
-        case 1:
+        }
+        case 1: {
+            float pkt[3];
             advance_six(0);
             if (time_counter_144 >= 4) byte_184 = 0;
             if (field_370 != 0.0) {
@@ -1014,20 +1062,21 @@ void KomachiObjectUpdateView::update_action_state() {
                 field_370 *= 0.75;
                 if (field_370 <= 0.01f) {
                     field_370 = 0;
-                    request_packet[0] = 0;
-                    request_packet[1] = 0;
-                    request_packet[2] = 2;
-                    SPAWN(861, 1, request_packet);
-                    request_packet[2] = 3;
-                    SPAWN(861, 1, request_packet);
+                    pkt[0] = 0;
+                    pkt[1] = 0;
+                    pkt[2] = 2;
+                    SPAWN(861, 1, pkt);
+                    pkt[2] = 3;
+                    SPAWN(861, 1, pkt);
                 }
             } else {
                 FADE_GE(10);
             }
             break;
+        }
         case 2: {
-            float base = static_cast<float>(field_370 + 2.0);
-            field_370 = (1.0 - scale_x_11c) * 10.0 + base;
+            field_370 += 2.0;
+            field_370 += (1.0 - scale_x_11c) * 10.0;
             set_sprite_uv_size(0, field_370);
             if (time_counter_144 >= 480 || target_170->word_174 <= 0) word_364 = 1;
             if (word_364 == 0) {
@@ -1039,8 +1088,8 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         case 3: {
-            float base = static_cast<float>(field_370 + 8.0);
-            field_370 = (1.0 - scale_x_11c) * 30.0 + base;
+            field_370 += 8.0;
+            field_370 += (1.0 - scale_x_11c) * 30.0;
             set_sprite_uv_size(0, field_370);
             if (time_counter_144 >= 180) {
                 FADE_GE(5);
@@ -1054,16 +1103,19 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         FRAME_EXIT();
 
+    }
     case 900:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
             if (owner_348->word_174 <= 0) {
+                float pkt[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {
-                    motion_packet[0] = RND(360);
-                    motion_packet[1] = RND(10) + 6.0;
-                    motion_packet[2] = 1;
-                    SPAWN(900, 1, motion_packet);
+                    pkt[0] = RND(360);
+                    pkt[1] = RND(10) + 6.0;
+                    pkt[2] = 1;
+                    SPAWN(900, 1, pkt);
                 }
                 RETIRE();
             }
@@ -1075,26 +1127,28 @@ void KomachiObjectUpdateView::update_action_state() {
             if (owner_348->action_id_13c == 711 && owner_348->word_730 == 1) word_364 = 1;
             if (word_364 == 1) {
                 ++word_366;
-                if (word_366 >= params_340[1] + params_340[1]) {
+                if (word_366 >= params_340[1] * 2.0f) {
                     byte_184 = 1;
                     select_sequence(2);
-                    burst_packet[0] = 0;
-                    burst_packet[1] = 0;
-                    burst_packet[2] = 3;
+                    float pkt[3];
+                    pkt[0] = 0;
+                    pkt[1] = 0;
+                    pkt[2] = 3;
                     color_a_113 = 255;
-                    SPAWN(900, 1, burst_packet);
+                    SPAWN(900, 1, pkt);
                     if (g_match_identifier == 3) {
                         for (float n = 0; n < 4.0f; n += 1.0) {
-                            burst_packet[0] = RND(360);
-                            burst_packet[1] = RND(16) + 6.0;
-                            burst_packet[2] = 4;
-                            SPAWN(900, 1, burst_packet);
+                            pkt[0] = RND(360);
+                            pkt[1] = RND(16) + 6.0;
+                            pkt[2] = 4;
+                            SPAWN(900, 1, pkt);
                         }
                     }
                     RESET_MOTION_RETURN();
                 }
             }
             break;
+        }
         case 1:
             params_340[1] -= 0.5;
             if (params_340[1] <= D(0.2f)) params_340[1] = 0.2f;
@@ -1121,7 +1175,7 @@ void KomachiObjectUpdateView::update_action_state() {
             turn_heading(0, 0.5f, 100);
             motion_004.set_components(params_340[0], params_340[1] * field_370);
             advance_six(2);
-            if (byte_184 < 1 || owner_348->word_174 < 1 || time_counter_144 >= 180) word_364 = 1;
+            if (byte_184 <= 0 || owner_348->word_174 <= 0 || time_counter_144 >= 180) word_364 = 1;
             if (word_364 == 1) {
                 byte_184 = 0;
                 FADE_GE(10);
@@ -1143,22 +1197,27 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         FRAME_EXIT();
 
+    }
     case 901:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
+            float pkt[3];
             SCALE(scale_x_11c * D(0.9f));
             if (time_counter_144 >= 15) {
                 if (time_counter_144 == 15) {
-                    motion_packet[0] = 0;
-                    motion_packet[1] = 0;
-                    motion_packet[2] = 1;
-                    SPAWN(901, 1, motion_packet);
+                    pkt[0] = 0;
+                    pkt[1] = 0;
+                    pkt[2] = 1;
+                    SPAWN(901, 1, pkt);
                 }
                 FADE_GE(10);
             }
             break;
-        case 1:
+        }
+        case 1: {
+            float pkt[3];
             advance_six(0);
             if (time_counter_144 >= 4) byte_184 = 0;
             if (field_370 != 0.0) {
@@ -1166,20 +1225,21 @@ void KomachiObjectUpdateView::update_action_state() {
                 field_370 *= 0.75;
                 if (field_370 <= 0.01f) {
                     field_370 = 0;
-                    request_packet[0] = 0;
-                    request_packet[1] = 0;
-                    request_packet[2] = 2;
-                    SPAWN(901, 1, request_packet);
-                    request_packet[2] = 3;
-                    SPAWN(901, 1, request_packet);
+                    pkt[0] = 0;
+                    pkt[1] = 0;
+                    pkt[2] = 2;
+                    SPAWN(901, 1, pkt);
+                    pkt[2] = 3;
+                    SPAWN(901, 1, pkt);
                 }
             } else {
                 FADE_GE(10);
             }
             break;
+        }
         case 2: {
-            float base = static_cast<float>(field_370 + 2.0);
-            field_370 = (2.0 - scale_x_11c) * 10.0 + base;
+            field_370 += 2.0;
+            field_370 += (2.0 - scale_x_11c) * 10.0;
             set_sprite_uv_size(0, field_370);
             if (owner_348->action_id_13c != 720) word_364 = 1;
             if (word_364 == 1) {
@@ -1191,8 +1251,8 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         case 3: {
-            float base = static_cast<float>(field_370 + 8.0);
-            field_370 = (2.0 - scale_x_11c) * 30.0 + base;
+            field_370 += 8.0;
+            field_370 += (2.0 - scale_x_11c) * 30.0;
             set_sprite_uv_size(0, field_370);
             if (owner_348->action_id_13c != 720) word_364 = 1;
             if (word_364 == 1) {
@@ -1225,7 +1285,7 @@ void KomachiObjectUpdateView::update_action_state() {
             STEP();
             break;
         case 8:
-            SCALE(field_370 + scale_x_11c);
+            SCALE(scale_x_11c + field_370);
             field_370 *= D(0.85f);
             if (time_counter_144 >= 6) FADE_GT(5);
             break;
@@ -1233,119 +1293,135 @@ void KomachiObjectUpdateView::update_action_state() {
             SCALE(scale_x_11c * D(0.98f));
             if (time_counter_144 >= 6) FADE_GT(5);
             break;
-        case 10:
-            motion_packet[0] = RND(360);
-            motion_packet[1] = RND(50) * D(0.01f) + 5.0;
-            motion_packet[2] = 6;
-            SPAWN(901, 1, motion_packet);
+        case 10: {
+            float pkt[3];
+            pkt[0] = RND(360);
+            pkt[1] = RND(50) * D(0.01f) + 5.0;
+            pkt[2] = 6;
+            SPAWN(901, 1, pkt);
             if (has_crossed_stage_surface_while_descending() != 0) {
                 owner_348->dispatch_character_wave_handle(54);
+                float p[3];
                 for (float n = 0; n < 8.0f; n += 1.0) {
-                    burst_packet[0] = -RND(160) - 10.0;
-                    burst_packet[1] = RND(200) * D(0.01f) + 20.0;
-                    burst_packet[2] = 7;
-                    SPAWN(901, 1, burst_packet);
+                    p[0] = -RND(160) - 10.0;
+                    p[1] = RND(200) * D(0.01f) + 20.0;
+                    p[2] = 7;
+                    SPAWN(901, 1, p);
                 }
-                burst_packet[0] = 0;
-                burst_packet[1] = 0;
-                burst_packet[2] = 8;
-                SPAWN(901, -1, burst_packet);
-                burst_packet[2] = 9;
-                SPAWN(901, -1, burst_packet);
-                RETIRE();
-            }
-            y_f0 += velocity_y_f8;
-            break;
-        case 11:
-            motion_packet[0] = RND(360);
-            motion_packet[1] = RND(50) * D(0.01f) + 5.0;
-            motion_packet[2] = 6;
-            SPAWN(901, 1, motion_packet);
-            if (has_crossed_stage_surface_while_descending() != 0) {
-                owner_348->dispatch_character_wave_handle(54);
-                for (float n = 0; n < 8.0f; n += 1.0) {
-                    burst_packet[0] = -RND(160) - 10.0;
-                    burst_packet[1] = RND(200) * D(0.01f) + 20.0;
-                    burst_packet[2] = 7;
-                    SPAWN(901, 1, burst_packet);
-                }
-                burst_packet[0] = 0;
-                burst_packet[1] = 0;
-                burst_packet[2] = 8;
-                SPAWN(901, -1, burst_packet);
-                burst_packet[2] = 9;
-                SPAWN(901, -1, burst_packet);
-                RETIRE();
-            }
-            y_f0 += velocity_y_f8;
-            break;
-        case 12:
-            motion_packet[0] = RND(360);
-            motion_packet[1] = RND(50) * D(0.01f) + 5.0;
-            motion_packet[2] = 6;
-            SPAWN(901, 1, motion_packet);
-            if (has_crossed_stage_surface_while_descending() != 0) {
-                owner_348->dispatch_character_wave_handle(54);
-                for (float n = 0; n < 8.0f; n += 1.0) {
-                    burst_packet[0] = -RND(160) - 10.0;
-                    burst_packet[1] = RND(200) * D(0.01f) + 20.0;
-                    burst_packet[2] = 7;
-                    SPAWN(901, 1, burst_packet);
-                }
-                burst_packet[0] = 0;
-                burst_packet[1] = 0;
-                burst_packet[2] = 8;
-                SPAWN(901, -1, burst_packet);
-                burst_packet[2] = 9;
-                SPAWN(901, -1, burst_packet);
-                RETIRE();
-            }
-            y_f0 += velocity_y_f8;
-            break;
-        case 13:
-            motion_packet[0] = RND(360);
-            motion_packet[1] = RND(50) * D(0.01f) + 5.0;
-            motion_packet[2] = 6;
-            SPAWN(901, 1, motion_packet);
-            if (has_crossed_stage_surface_while_descending() != 0) {
-                owner_348->dispatch_character_wave_handle(54);
-                for (float n = 0; n < 8.0f; n += 1.0) {
-                    burst_packet[0] = -RND(160) - 10.0;
-                    burst_packet[1] = RND(200) * D(0.01f) + 20.0;
-                    burst_packet[2] = 7;
-                    SPAWN(901, 1, burst_packet);
-                }
-                burst_packet[0] = 0;
-                burst_packet[1] = 0;
-                burst_packet[2] = 8;
-                SPAWN(901, -1, burst_packet);
-                burst_packet[2] = 9;
-                SPAWN(901, -1, burst_packet);
+                p[0] = 0;
+                p[1] = 0;
+                p[2] = 8;
+                SPAWN(901, -1, p);
+                p[2] = 9;
+                SPAWN(901, -1, p);
                 RETIRE();
             }
             y_f0 += velocity_y_f8;
             break;
         }
+        case 11: {
+            float pkt[3];
+            pkt[0] = RND(360);
+            pkt[1] = RND(50) * D(0.01f) + 5.0;
+            pkt[2] = 6;
+            SPAWN(901, 1, pkt);
+            if (has_crossed_stage_surface_while_descending() != 0) {
+                owner_348->dispatch_character_wave_handle(54);
+                float p[3];
+                for (float n = 0; n < 8.0f; n += 1.0) {
+                    p[0] = -RND(160) - 10.0;
+                    p[1] = RND(200) * D(0.01f) + 20.0;
+                    p[2] = 7;
+                    SPAWN(901, 1, p);
+                }
+                p[0] = 0;
+                p[1] = 0;
+                p[2] = 8;
+                SPAWN(901, -1, p);
+                p[2] = 9;
+                SPAWN(901, -1, p);
+                RETIRE();
+            }
+            y_f0 += velocity_y_f8;
+            break;
+        }
+        case 12: {
+            float pkt[3];
+            pkt[0] = RND(360);
+            pkt[1] = RND(50) * D(0.01f) + 5.0;
+            pkt[2] = 6;
+            SPAWN(901, 1, pkt);
+            if (has_crossed_stage_surface_while_descending() != 0) {
+                owner_348->dispatch_character_wave_handle(54);
+                float p[3];
+                for (float n = 0; n < 8.0f; n += 1.0) {
+                    p[0] = -RND(160) - 10.0;
+                    p[1] = RND(200) * D(0.01f) + 20.0;
+                    p[2] = 7;
+                    SPAWN(901, 1, p);
+                }
+                p[0] = 0;
+                p[1] = 0;
+                p[2] = 8;
+                SPAWN(901, -1, p);
+                p[2] = 9;
+                SPAWN(901, -1, p);
+                RETIRE();
+            }
+            y_f0 += velocity_y_f8;
+            break;
+        }
+        case 13: {
+            float pkt[3];
+            pkt[0] = RND(360);
+            pkt[1] = RND(50) * D(0.01f) + 5.0;
+            pkt[2] = 6;
+            SPAWN(901, 1, pkt);
+            if (has_crossed_stage_surface_while_descending() != 0) {
+                owner_348->dispatch_character_wave_handle(54);
+                float p[3];
+                for (float n = 0; n < 8.0f; n += 1.0) {
+                    p[0] = -RND(160) - 10.0;
+                    p[1] = RND(200) * D(0.01f) + 20.0;
+                    p[2] = 7;
+                    SPAWN(901, 1, p);
+                }
+                p[0] = 0;
+                p[1] = 0;
+                p[2] = 8;
+                SPAWN(901, -1, p);
+                p[2] = 9;
+                SPAWN(901, -1, p);
+                RETIRE();
+            }
+            y_f0 += velocity_y_f8;
+            break;
+        }
+        }
         FRAME_EXIT();
 
+    }
     case 902:
+    {
         if (field_180 == 5) RETIRE();
         switch (sequence_index_13e) {
-        case 0:
+        case 0: {
             advance_six(0);
             advance_phase(1);
             if (byte_184 <= 0 || owner_348->word_174 <= 0 || time_counter_144 >= word_364) {
+                float pkt[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {
-                    motion_packet[0] = n * 90.0 + RND(40);
-                    motion_packet[1] = RND(150) * D(0.01f) + 15.0;
-                    motion_packet[2] = 1;
-                    SPAWN(902, 1, motion_packet);
+                    pkt[0] = n * 90.0 + RND(40);
+                    pkt[1] = RND(150) * D(0.01f) + 15.0;
+                    pkt[2] = 1;
+                    SPAWN(902, 1, pkt);
                 }
                 RETIRE();
             }
             MOVE();
             STEP();
             break;
+        }
         case 1:
             params_340[1] *= D(0.9f);
             MOVE();
@@ -1366,6 +1442,7 @@ void KomachiObjectUpdateView::update_action_state() {
         }
         FRAME_EXIT();
 
+    }
     case 930:
         switch (sequence_index_13e) {
         case 0:

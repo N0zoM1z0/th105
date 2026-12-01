@@ -1,12 +1,14 @@
 # SakuyaObject complete update: 2026-10-25
 
-The selected [update source](../src/characters/SakuyaObjectUpdate.cpp)
-for `0x004E0D30` emits 29,480 bytes with 742 relocations. The target
-envelope is 29,476 bytes. The strict comparison first differs at
-`0x004E0D55`, the primary default branch displacement. The rebuild
-keeps all 17 animation-advance call owners. Useful open leads are
-the [action 900 landing sum](#the-entry-y-bounds-affect-the-landing-sum)
-and [action 853 retirement](#action-853-retirement-is-shared-with-action-805-in-the-rebuild).
+Current status (2026-12-01): [SakuyaObjectUpdate.cpp](../src/characters/SakuyaObjectUpdate.cpp)
+for `0x004E0D30` matches the exact target size (`28,985` callable bytes /
+`29,476` full switch-payload bytes, `delta = +0`) with **zero instruction,
+register, or spill hunks across all 34 segments** (`object_compared_sha256`
+`eade6885883759a9ca0954cd6ecdb32f91ef2ccdc11a4a7d3834f84eb18f0c6f`). Only three
+4-byte identical-block branch-target displacements differ (`0x004E3F8D`,
+`0x004E7131`, `0x004E7C52`; 12 diff bytes out of 29,476, first mismatch
+`0x004E3F8F`). See the [2026-12-01 checkpoint](#zero-instruction-hunk-checkpoint-2026-12-01)
+below. Historical early-comparison sections remain for provenance.
 
 ## Observed target and complete boundary
 
@@ -1095,3 +1097,37 @@ exact** (4 real hunks + prolog remap offset = 5 total hunks, `29,070` vs
 - `case 999`: `0x4e7d9f` (`fld [esi+0xf0]; fadd [esi+0xf8]` swap).
 
 Still nonexact; no exact credit is claimed.
+
+## Zero-instruction-hunk checkpoint (2026-12-01)
+
+Three natural source updates in [SakuyaObjectUpdate.cpp](../src/characters/SakuyaObjectUpdate.cpp)
+eliminated every remaining instruction, register, spill, and size difference
+under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
+
+1. Writing `if (parent_object_34c) { ... } else RETIRE();` in `case 859 c3` and
+   `case 901 c1` together with a post-switch `FRAME_EXIT();` for `case 901` and
+   `case 998` (`break;`) closed `case 901 c1` (`-85 B`) and `case 998`.
+2. Binding `const double scale = 0.5 - random_float(30) * D(0.01f);` in
+   `case 800` aligned `c2.dll:0x10BB64B0` (`RankAndSortExpr`) `sym->id` parity
+   with 0 extra bytes and snapped both `0x4e37ed` (`case 815`) and `0x4e7d9f`
+   (`case 999`) to `fld [esi+0xf0]; fadd [esi+0xf8]`.
+3. Declaring one function-scope `float *params;` assigned `params =
+   parameters_340;` in both `case 815` and `case 849` flipped `0x4e3502` to
+   `fld [esi+0x370]; fadd [ecx+4]` while preserving the shared CSE spill temp
+   (`refcount = 2`) at `[esp+0x18]`.
+
+Focused replay (`scripts/build.py --unit exact-first-sakuya-object-update
+--compare --json`) now emits `28,985 / 28,985` callable bytes and `29,476 /
+29,476` full payload bytes (`object_compared_sha256`
+`eade6885883759a9ca0954cd6ecdb32f91ef2ccdc11a4a7d3834f84eb18f0c6f`), with **0
+instruction hunks across all 34 segments** and only three 4-byte identical-block
+branch-target displacements remaining (12 bytes total, first mismatch
+`0x004E3F8F`):
+
+- `0x004E3F8D` (`case 816`): target `jg 0x4e24e2` (`case 805` end) vs candidate `jg 0x4e213c` (`case 804` end)
+- `0x004E7131` (`case 901 c4`): target `jb 0x4e688d` (`case 859 c5/6`) vs candidate `jb 0x4e67c6` (`case 859 c4`)
+- `0x004E7C52` (`case 998`): target `jmp 0x4e67d4` (`case 859 c4`) vs candidate `jmp 0x4e689b` (`case 859 c5/6`)
+
+The `YukariObject` `CanFoldBranch` (`c2.dll:0x10B30D90`) adjacency rule in
+[VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) is the direct lead
+for closing these three branch targets. Still nonexact; no exact credit is claimed.

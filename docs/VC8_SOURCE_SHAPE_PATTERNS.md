@@ -1017,7 +1017,8 @@ priority (`c2.dll:0x10B104B0..0x10B114EA`) in `AliceObject` `0x004FCAB0`
   See [AliceObject update note](ALICE_OBJECT_UPDATE_2026_10_28.md).
 
 **`char *` aliasing, `TryTailMerge` host polarity, and `0x10B321E8` `0x64` cap
-in `AyaObject` `0x0061A290` (parked `aya-11hunk.patch`, 2026-11-28):**
+in `AyaObject` `0x0061A290` (closed to 100% canonical exact in `d9973c69`;
+initial 2026-11-28 notes):**
 - Accessing BGRA color channels through `reinterpret_cast<unsigned char *>(this)[0x113]`
   acts as a `char *` aliasing barrier on `this` in VC8, blocking CSE of
   `sequence_index_13e` into `cx` across `801`/`807`/`820`/`821`/`853`/`854` and
@@ -1182,17 +1183,31 @@ cases exact / 2 hunks) and `KomachiObject` (`0x005F9420`, 2026-11-28):**
   Full-block matches (`0x10B30D90`) bypass the `> 20` byte threshold and skip
   updating `saved_bytes`; when `swapped == 1`, `TailMergeLabel` restarts from
   the head of the label's predecessor list (`0x10B307BF`).
-- **Standalone `/O2` vs `/GL /LTCG` function-scope array + `qword` overlap
-  (`KomachiObject` `0x005F9420`):**
-  Minimal VC8 SP1 probes confirm standalone `/O2` never overlaps function-scope
-  address-taken `float[3]` arrays with compiler `qword` spill slots (external
-  `spawn_unparented` may escape the pointer), while `/GL` + `/LTCG` with a
-  visible non-escaping callee does overlap them (`sub esp, 0x40` with packets at
-  `-12, -32, -48, -64` overlapping three `qword`s vs standalone `0x48`). Block-
-  scoped arrays (`float fragments[3]` inside a block) *do* overlap `qword`s under
-  standalone `/O2` (`Remilia` `-32`, `Youmu` `-40`). See
+- **Block-scoped vs function-scope `float[3]` arrays under standalone `/O2`
+  (`KomachiObject` `0x005F9420`, corrected 2026-12-01):**
+  Standalone `/O2` never overlaps *function-scope* address-taken `float[3]`
+  arrays with compiler `qword` spill slots (external `spawn_unparented` may
+  escape the pointer), which produced an artificial `sub esp, 0x48` when four
+  packet arrays were hoisted to function scope. Replacing those four arrays
+  with ordinary block-scoped `float pkt[3]` declarations lets standalone `/O2`
+  overlap them with `qword` spills (`Remilia` `-32`, `Youmu` `-40`, `Komachi`
+  `sub esp, 0x40` with all 65/65 stack slots exact) without `/LTCG`. See
   [Komachi update note](KOMACHI_OBJECT_UPDATE_2026_10_25.md) and
   [Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons).
+- **`c2.dll:0x10BB64B0` (`RankAndSortExpr`) `sym->id` parity & shared pointer
+  CSE spill coloring (`SakuyaObject` `0x004E0D30`, 2026-12-01):**
+  Commutative `OPADD` operand order is chosen by operand rank derived from
+  `sym->id` / `def_expr`. In `SakuyaObject`, introducing a real `const double
+  scale` local in `case 800` shifted `sym->id` parity with 0 extra bytes and
+  snapped both `0x4e37ed` (`815`) and `0x4e7d9f` (`999`) to `fld [esi+0xf0];
+  fadd [esi+0xf8]`. Assigning a single function-scope `float *params;` to
+  `parameters_340` in both `case 815` and `case 849` flipped `0x4e3502` to
+  `fld [esi+0x370]; fadd [ecx+4]` while keeping the `params[1] -= 0.5` spill
+  temp CSE'd (`refcount = 2` at `[esp+0x18]`). Combined with post-switch
+  `FRAME_EXIT()` for `901`/`998` (`break;`) and `if (parent_object_34c) { ... }
+  else RETIRE();` in `859 c3`/`901 c1`, this brought `0x004E0D30` to `delta=+0`
+  and `0` instruction hunks (only 3 identical-block jump targets remain). See
+  [Sakuya update note](SAKUYA_OBJECT_UPDATE_2026_10_25.md).
 - **`c2.dll:0x10B581F0` (`HoistEnterLoads`) footer-predecessor order sets hoisted
   float-constant load order (`IkuObject` `0x00632C30`, 33,617/34,524 canonical
   exact):**

@@ -453,48 +453,44 @@ SP1 `c2.dll` rules (full proofs in
 
 ## 7. Roster Object `+0x28` Update Roots: Reusable Workflow & Lessons
 
-`RemiliaObject_update_action_state` (`0x00557690`, 17,793 B callable / 18,388 B
-12-table payload, `exact-first-remilia-object-update`) is **100% canonically
-exact** (29/29 owners, zero byte differences). Subsequent MI + typed-view passes
-produced five additional near-exact checkpoints (four preserved as clean patches
-under `build/object-update-work/` alongside per-case `diff_*.py` tools, plus
-`KomachiObject` committed directly on `main`):
+Eight of the 15 Roster Object `+0x28` (`update_action_state`) roots are now
+**100% canonically exact** under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`,
+and all seven remaining roots have MI typed-view checkpoints committed directly
+on `main` (per-case tools live under
+`build/object-update-work/tools/{casediff,convert2,payload_contract,pretty,rawdiff}.py`):
 
 | Character | Address | Callable B | Target `sub esp` | LEA slots | Status / remaining blocker |
 | --- | --- | ---: | --- | ---: | --- |
 | Remilia | `0x00557690` | 17,793 | `0x20` | 2 | **Exact** (`e8c10302`, 18,388 B payload) |
-| Youmu | `0x0053CEA0` | 25,944 | `0x48` | 2 | Parked `youmu-2hunk.patch`: **28/29 cases exact**, 2 hunks / `+14 B` (`case 930 c4` vs `901 c3/c4` `TryTailMerge`) |
-| Sakuya | `0x004E0D30` | 28,985 | `0xd0` | 13 | Parked `sakuya-5hunk.patch`: 5 hunks (includes 2 `0xf0 -> 0xf8` sites) |
-| Aya | `0x0061A290` | 19,522 | `0x20` | 1 | Parked `aya-11hunk.patch`: 11 hunks (down from `18/34` / `+196 B`; has `0xf0 -> 0xf8` sites) |
-| Marisa | `0x004BBE00` | 48,771 | `0x340` | 66 | Parked `marisa-35hunk.patch`: 35 hunks / `+7 B` (19 `fld`/`fadd` operand swaps + `0xf0 -> 0xf8` sites) |
-| Alice | `0x004FCAB0` | 37,269 | `0x348` | 40 | Parked on `main` (`f795970a`): 38/40 exact owners, 99.95% bytes (`849` `G_owner`/`G_act` priority swap) |
-| Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | On `main`: MI rewrite at `27,868 B` (`-6 B`, 14/28 `+0 B`), blocked on `sub esp, 0x48` vs `0x40` (LTCG array/qword overlap) |
-| Yuyuko | `0x0056F700` | 34,278 | `0x238` | 46 | **Exact** (35,060 B payload; [note](YUYUKO_OBJECT_UPDATE_2026_10_25.md)) |
-| Yukari | `0x0058DB80` | 33,972 | `0x260` | 48 | **Exact** (34,800 B payload, 20 tables; [note](YUKARI_OBJECT_UPDATE_2026_10_25.md)) |
-| Iku | `0x00632C30` | 33,617 | `0x258` | 48 | **Exact** (34,524 B payload, 25 tables; [note](IKU_OBJECT_UPDATE_2026_10_25.md)) |
-| Patchouli | `0x00520890` | 50,649 | `0x3e0` | 80 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (80 slots) |
-| Reimu | `0x00496540` | 39,853 | `0x438` | 77 | Next tier — zero `0xf0 -> 0xf8`, uncolored stack (77 slots) |
-| Tenshi | `0x0064CD50` | 41,001 | `0x2a8` | 53 | **Exact** (41,984 B payload, 28 tables; [note](TENSHI_OBJECT_UPDATE_2026_10_25.md)) |
-| Suika | `0x005B0460` | 52,190 | — | — | Next tier — untouched offset-macro source |
-| Udonge (Reisen) | `0x005D46C0` | 42,688 | — | — | Harder tier — untouched offset-macro source; reported `0xf0 -> 0xf8` sites |
+| Yuyuko | `0x0056F700` | 34,278 | `0x238` | 46 | **Exact** (`b9cd676f`, 35,060 B payload) |
+| Iku | `0x00632C30` | 33,617 | `0x258` | 48 | **Exact** (`4a412def`, 34,524 B payload) |
+| Yukari | `0x0058DB80` | 33,972 | `0x260` | 48 | **Exact** (`4d93f102`, 34,800 B payload) |
+| Tenshi | `0x0064CD50` | 41,001 | `0x2a8` | 53 | **Exact** (`d7b81e0e`, 41,984 B payload) |
+| Patchouli | `0x00520890` | 50,649 | `0x3e0` | 80 | **Exact** (`e3effbe6`, 51,564 B payload) |
+| Suika | `0x005B0460` | 52,190 | `0x360` | 67 | **Exact** (`1c6d2ace`, 53,012 B payload) |
+| Aya | `0x0061A290` | 19,522 | `0x20` | 1 | **Exact** (`d9973c69`, 19,992 B payload) |
+| Sakuya | `0x004E0D30` | 28,985 | `0xd0` | 13 | On `main`: **0 instruction hunks**, `+0 B`, 3 identical-block jump targets (`0x4e3f8d`, `0x4e7131`, `0x4e7c52`) |
+| Alice | `0x004FCAB0` | 62,278 | `0x348` | 40 | On `main` (`f795970a`): 38/40 exact owners, 99.95% bytes (`827 c2/900 c3` + `849` `Color` swap) |
+| Youmu | `0x0053CEA0` | 25,944 | `0x48` | 2 | On `main` (`70b7a9fa`): **29/30 cases exact**, 2 real hunks / `+14 B` (`case 930 c4` vs `901 c3/c4` `TryTailMerge`) |
+| Reimu | `0x00496540` | 46,138 | `0x438` | 77 | On `main` (`23b34e8b`): **42/43 cases exact**, 6 hunks in `case 817` |
+| Udonge (Reisen) | `0x005D46C0` | 42,688 | `0x2d0` | 58 | On `main` (`9892f9d7`): **31/32 instruction-exact**, 12 hunks / `-24 B` (`case 802` hoist) |
+| Marisa | `0x004BBE00` | 48,771 | `0x340` | 66 | On `main` (`140ae318`): **33/43 cases exact**, 27 hunks / `+7 B` (`920 c10` + 8 `0xf0->0xf8` sites) |
+| Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | On `main`: **`sub esp, 0x40` exact (65/65 stack slots)** under standalone `/O2`, `-16 B`, 17/28 cases at 0 hunks, 34 total hunks (`case 810` + `0xf0->0xf8`) |
 
-### Two-tier triage of the 15 Object `+0x28` roots
+### Triage of the 7 remaining Object `+0x28` roots
 
-The 15 roots split cleanly into two tiers under standalone VC8 SP1 `/O2`:
+None of the 7 remaining roots is blocked on `/LTCG` stack overlap (Komachi's
+earlier `/LTCG` frame hypothesis was refuted on 2026-12-01 by block-scoped
+`float pkt[3]` arrays):
 
-1. **Standalone-solvable tier** — zero `0xf0 -> 0xf8` sites and uncolored stack
-   frames (or Remilia's block-scoped fragment arrays):
-   - **Exact (5/15):** Remilia (`0x00557690`), Yuyuko (`0x0056F700`), Yukari
-     (`0x0058DB80`), Iku (`0x00632C30`), Tenshi (`0x0064CD50`).
-   - **Next targets (3):** Patchouli (`0x00520890`), Reimu (`0x00496540`),
-     Suika (`0x005B0460`). Apply the MI typed-view + zero-alias-local +
-     `FADE`/`FADEGT` checklist below directly.
-2. **Harder LTCG / `0xf0 -> 0xf8` / allocator-tie tier (7):**
-   - Komachi (`0x005F9420`, LTCG function-scope array/`qword` overlap `0x48` vs
-     `0x40`), Sakuya (`0x004E0D30`), Aya (`0x0061A290`), Marisa (`0x004BBE00`),
-     Udonge (`0x005D46C0`) — all exhibit LTCG stack/callee effects or `0xf0 ->
-     0xf8` sites; plus Youmu (`0x0053CEA0`, 2-hunk `TryTailMerge` residual) and
-     Alice (`0x004FCAB0`, 99.95% `G_owner`/`G_act` priority tie).
+1. **Single-issue / branch-target residuals (closest to exact):**
+   - Sakuya (`0x004E0D30`, 0 instruction hunks, 3 identical-block jump targets),
+     Alice (`0x004FCAB0`, 2 `c2.dll` residuals), Youmu (`0x0053CEA0`, `930 c4`
+     `TryTailMerge`), Udonge (`0x005D46C0`, `802` hoist), Reimu (`0x00496540`,
+     `817` `RedunLoad` + block placement).
+2. **Multi-hunk `0xf0 -> 0xf8` / allocator residuals:**
+   - Marisa (`0x004BBE00`, `920 c10` + 8 `0xf0 -> 0xf8` sites) and Komachi
+     (`0x005F9420`, `case 810` `-19 B` tail-merge + `0xf0 -> 0xf8` sites).
 
 ### Key breakthroughs proven on `RemiliaObject` (`0x00557690`) through `YukariObject` (`0x0058DB80`)
 
@@ -601,18 +597,17 @@ in minutes.
    `retire()` (dropping Youmu from 23 to 5 hunks in one edit). Likewise,
    `spawn_unparented(..., unsigned char facing, signed char layer, ...)` with
    `static_cast<signed char>(2 * (cond) - 1)` emits exact `add al, al; sub al, 1`.
-3. **Match array scope & size to VC8 stack coloring — and recognize LTCG array/qword overlap.**
-   - Block-scoped arrays (`float fragments[3]` inside a case/if block, while
-     `float payload[5]` stays at function scope) overlap compiler `qword` temps
-     under standalone `/O2` (`Remilia` `-32`, `Youmu` `-40` shrinking `0x50 -> 0x48`).
-   - Function-scope address-taken arrays NEVER overlap `qword` spills under
-     standalone `/O2` (external `spawn_unparented` may escape the pointer), whereas
-     `/GL` + `/LTCG` with a visible non-escaping callee DOES overlap them
-     (explaining `Komachi`'s `sub esp, 0x40` vs standalone `0x48`).
-   - Roots with dozens of uncolored `float[3]` slots (`Yuyuko` `0x238`, `Yukari`
-     `0x260`, `Iku` `0x258`, `Patchouli` `0x3e0`, `Reimu` `0x438`, `Tenshi` `0x2a8`)
-     do not suffer from that LTCG overlap and are the cleanest standalone `/O2`
-     targets next.
+3. **Match array scope & size to VC8 stack coloring (block-scoped vs function-scope arrays).**
+   - Block-scoped arrays (`float pkt[3]` inside a case/if block, while shared
+     arrays stay at function scope only when truly live across blocks) overlap
+     compiler `qword` temps under standalone `/O2` (`Remilia` `-32`, `Youmu`
+     `-40` shrinking `0x50 -> 0x48`, and `Komachi` `sub esp, 0x40` with all
+     65/65 stack slots exact).
+   - Function-scope address-taken arrays do NOT overlap `qword` spills under
+     standalone `/O2` (external `spawn_unparented` may escape the pointer),
+     which previously caused `Komachi`'s artificial `sub esp, 0x48` frame until
+     its four function-scope packet arrays were replaced with ordinary
+     block-scoped `float pkt[3]` declarations.
 4. **Account for `c2.dll:0x10B306C0` / `0x10B307E0` (`TailMergeLabel` / `TryTailMerge`) full-block mechanics.**
    Partial-block merges require `matched_cost + max(A->saved_bytes, B->saved_bytes) > 20`;
    full-block matches (`CanFoldBranch` at `0x10B30D90`) bypass `> 20` AND skip
@@ -622,12 +617,12 @@ in minutes.
 
 ### How Object `+0x28` roots differ from Fighter `+0x28` roots
 
-1. **Per-case `advance_frame_and_dispatch()` instead of a post-switch footer.**
-   Fighter roots normally end with a shared post-switch `advance_frame_and_dispatch()`.
-   Object roots instead write `if (advance_frame_and_dispatch()) --lifetime_330;
-   return;` at the end of each case, and VC8 `TailMerge` hosts the shared copy
-   inside the earliest matching case (`0x61a41d` in Aya `case 800`). Moving it
-   after the outer `switch` breaks `800`/`810`/`852` codegen.
+1. **Mixed per-case `return;` vs post-switch `FRAME_EXIT()` (`break;`).**
+   Many Object cases end with `if (advance_frame_and_dispatch()) --lifetime_330;
+   return;` so VC8 `TailMerge` hosts the shared copy inside an early case, while
+   specific cases (and `default:`) `break;` into a post-switch `FRAME_EXIT()`.
+   Matching which cases `break;` vs `return;` closed `AyaObject` (`0x0061A290`,
+   exact) and closed `SakuyaObject` `case 901 c1` (`-85 B`) and `case 998`.
 2. **Typed BGRA color channels on `AnimationSpriteState` are mandatory.**
    Writing `reinterpret_cast<unsigned char *>(this)[0x113] -= N` creates a
    `char *` aliasing barrier on `this` in VC8. That single cast blocked

@@ -23,7 +23,7 @@ differences across callable code and complete switch payloads):
 | Tenshi | `0x0064CD50` | 41,001 | 41,984 | 28 | `exact-first-tenshi-object-update` | `d7b81e0e` | [Tenshi](TENSHI_OBJECT_UPDATE_2026_10_25.md) |
 | Patchouli | `0x00520890` | 50,649 | 51,564 | 21 | `exact-first-patchouli-object-update` | `e3effbe6` | [Patchouli](PATCHOULI_OBJECT_UPDATE_2026_10_28.md) |
 | Suika | `0x005B0460` | 52,190 | 53,012 | 18 | `exact-first-suika-object-update` | `1c6d2ace` | [Suika](SUIKA_OBJECT_UPDATE_2026_10_28.md) |
-| Aya | `0x0061A290` | 19,522 | 19,992 | 7 | `gpt-web-aya-object-vslot28-full-root` | pending | [Aya](AYA_EVIDENCE.md) |
+| Aya | `0x0061A290` | 19,522 | 19,992 | 7 | `gpt-web-aya-object-vslot28-full-root` | `d9973c69` | [Aya](AYA_EVIDENCE.md) |
 
 ### Remaining 7/15 Object `+0x28` roots (all on `main`, nonexact, no exact credit)
 
@@ -33,20 +33,20 @@ checkpoints committed directly on `main` (per-case tools remain under
 
 | Character | Address | Size (Callable / Payload) | Current state & blocker on `main` | Unit / Note |
 | --- | --- | --- | --- | --- |
-| **Youmu** | `0x0053CEA0` | 25,944 / 26,576 B (29 cases) | `70b7a9fa`: **29/30 cases exact**, 2 real hunks / `+14 B` (+ prolog remap). Sole diff is `case 930 c4` (`0x54312c`) not tail-merging its 14 B fade check into `case 901 c3/c4` (`0x541750`; `c2.dll:0x10B307E0` `TryTailMerge` requires `> 20 B` and `CanFoldBranch` skips `saved_bytes`). | `exact-first-youmu-object-update`, [Youmu](YOUMU_OBJECT_UPDATE_2026_10_25.md) |
+| **Sakuya** | `0x004E0D30` | 28,985 / 29,476 B (33 cases) | **0 instruction hunks across all 34 segments**, `delta=+0` (29,464/29,476 B = 99.96%). Only 3 identical-block 4-byte branch-target displacements remain (`0x4e3f8d` in `816`, `0x4e7131` in `901 c4`, `0x4e7c52` in `998`). | `exact-first-sakuya-object-update`, [Sakuya](SAKUYA_OBJECT_UPDATE_2026_10_25.md) |
 | **Alice** | `0x004FCAB0` | 62,278 / 63,248 B (40 cases) | `f795970a`: **38/40 exact owners**, `delta=+0`, 63,218/63,248 B (99.95%). Two `c2.dll` residuals (`827 c2` vs `900 c3` 20 B / `I1` vs `U1` tail-merge; `849` `Color` `edx`/`ecx` priority swap). | `exact-first-alice-object-update`, [Alice](ALICE_OBJECT_UPDATE_2026_10_28.md) |
-| **Sakuya** | `0x004E0D30` | 28,985 / 29,476 B (33 cases) | `f3b4f3a7`: **31/34 cases exact**, 4 real hunks (+ prolog remap; `case 901 c4` closed via `if/else`). Remaining: `815` (`0x4e3502` `FADD`, `0x4e37ed` `0xf0->0xf8`), `901 c1` (byte-identical to `859 c3`, unmerged `+85 B`), `999` (`0x4e7d9f` `0xf0->0xf8`). | `exact-first-sakuya-object-update`, [Sakuya](SAKUYA_OBJECT_UPDATE_2026_10_25.md) |
-| **Reimu** | `0x00496540` | 46,138 / 47,008 B (41 cases) | `23b34e8b`: **42/43 cases exact**, 6 hunks (all in `case 817`: `0x498CEB` `mov edi, 1` vs `lea edi, [ebx+1]` and `0x4993A9` vs `0x49984F` `call 0x4351C0` block placement). | `gpt-web-reimu-object-action-state`, [Reimu](REIMU_EVIDENCE.md) |
-| **Udonge** | `0x005D46C0` | 42,688 / 43,537 B (32 cases) | `9892f9d7`: reduced from 660 hunks to **31/32 cases instruction-exact**, 12 total hunks (`-24 B`; 58/58 LEA slots exact, zero `0xf0->0xf8` sites). Sole real instruction diff: `case 802` (`0x5d6114`) `mov ecx, esi` hoisted before `jne 0x5d615a` (even under RTM and `/GL /LTCG`), triggering a `-22 B` tail-merge from `case 821`. | `exact-first-udonge-object-update`, [Udonge](UDONGE_OBJECT_UPDATE_2026_10_28.md) |
+| **Youmu** | `0x0053CEA0` | 25,944 / 26,576 B (29 cases) | `70b7a9fa`: **29/30 cases exact**, 2 real hunks / `+14 B` (+ prolog remap). Sole diff is `case 930 c4` (`0x54312c`) not tail-merging its 14 B fade check into `case 901 c3/c4` (`0x541750`; `TryTailMerge` requires `> 20 B` and post-switch `901+930` lets `930` survive at `L->preds` head). | `exact-first-youmu-object-update`, [Youmu](YOUMU_OBJECT_UPDATE_2026_10_25.md) |
+| **Reimu** | `0x00496540` | 46,138 / 47,008 B (41 cases) | `23b34e8b`: **42/43 cases exact**, 6 hunks (all in `case 817`: `0x498CEB` `mov edi, 1` vs `lea edi, [ebx+1]` and `0x4993A9` vs `0x49984F` `call 0x4351C0` block placement; persists under `/GL /LTCG`). | `gpt-web-reimu-object-action-state`, [Reimu](REIMU_EVIDENCE.md) |
+| **Udonge** | `0x005D46C0` | 42,688 / 43,537 B (32 cases) | `9892f9d7`: **31/32 cases instruction-exact**, 12 total hunks (`-24 B`; 58/58 LEA slots exact, zero `0xf0->0xf8` sites). Sole real instruction diff: `case 802` (`0x5d6114`) `mov ecx, esi` hoisted before `jne 0x5d615a` (even under RTM and `/GL /LTCG`), triggering a `-22 B` tail-merge from `case 821`. | `exact-first-udonge-object-update`, [Udonge](UDONGE_OBJECT_UPDATE_2026_10_28.md) |
 | **Marisa** | `0x004BBE00` | 48,771 / 49,745 B (43 cases) | `140ae318`: **33/43 cases exact**, `42/43` at `+0 B`, 27 total hunks (`+7 B`; hoisted `int count;` snapped all 10 `field_370` `FADD` sites). Remaining: `920 c10` `ebx`/`ebp` swap for `0`/`2` (`+7 B` / 13 hunks + 4 remap offsets) and 8 `0xf0->0xf8` sites (`804`, `821`, `827`, `863`, `999`). | `exact-first-marisa-object-update`, [Marisa](MARISA_OBJECT_UPDATE_2026_10_28.md) |
-| **Komachi** | `0x005F9420` | 27,874 / 28,520 B (28 cases) | MI typed-view rewrite at `-6 B` (`14/28` cases `+0 B`). Parked at `/LTCG` `sub esp, 0x48` vs `0x40` (standalone `/O2` does not overlap address-taken `float[3]` with `qword` spills; `/GL /LTCG` with non-escaping `spawn_unparented` does). | `exact-first-komachi-object-update`, [Komachi](KOMACHI_OBJECT_UPDATE_2026_10_25.md) |
+| **Komachi** | `0x005F9420` | 27,874 / 28,520 B (28 cases) | Standalone `/O2` now matches **`sub esp, 0x40` and all 65/65 stack slots** via block-scoped `float pkt[3]` arrays (refuting the earlier `/LTCG` frame claim): `27,858 / 27,874` B (`-16 B`), **17/28 cases at 0 hunks**, `34` total hunks (`33` non-prolog). Main remaining diffs: `case 810` (`-19 B` `OPSWITCH` tail-merge) and `0xf0->0xf8` FADD sites. | `exact-first-komachi-object-update`, [Komachi](KOMACHI_OBJECT_UPDATE_2026_10_25.md) |
 
 ### Reusable Object `+0x28` workflow
 
 All reusable compiler rules live in
 [Playbook Section 7](GIANT_ACTION_ROOT_PLAYBOOK.md#7-roster-object-0x28-update-roots-reusable-workflow--lessons)
 and [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md). The loop that
-closed Remilia, Yuyuko, Iku, Yukari, Tenshi, Patchouli, and Suika:
+closed Remilia, Yuyuko, Iku, Yukari, Tenshi, Patchouli, Suika, and Aya:
 
 1. Build a checked MI typed view (`<Char>LifetimeBase` at `+0x330` with
    `__forceinline void retire() { --lifetime_330; }` + `<Char>AttackBase` at
@@ -122,15 +122,22 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 ## Next useful actions
 
-1. **Conquer `UdongeObject` (`0x005D46C0`, 42,688 B callable / 43,537 B payload)**
-   using the MI typed-view + `casediff.py` workflow above to bring Roster Object
-   `+0x28` roots to **8/15 exact**.
-2. **Close or further diagnose the remaining near-exact Object `+0x28` roots**:
-   - `ReimuObject` (`0x00496540`, on `main`, 6 hunks in `case 817`)
-   - `YoumuObject` (`0x0053CEA0`, `build/object-update-work/youmu-2hunk.patch`, 2 hunks)
-   - `SakuyaObject` (`0x004E0D30`, `sakuya-5hunk.patch`), `AyaObject` (`0x0061A290`, `aya-11hunk.patch`),
-     `MarisaObject` (`0x004BBE00`, `marisa-35hunk.patch`), `AliceObject` (`0x004FCAB0`),
-     and `KomachiObject` (`0x005F9420`, `/LTCG` frame).
+1. **Close `SakuyaObject` (`0x004E0D30`, 0 instruction hunks, `+0 B`, 12 diff bytes)**
+   — closest to 100% exact (bringing Roster Object `+0x28` to **9/15**). Only
+   three identical-block branch-target displacements differ (`0x4e3f8d`,
+   `0x4e7131`, `0x4e7c52`); `CanFoldBranch` (`c2.dll:0x10B30D90`) adjacency
+   rules documented for `YukariObject` in
+   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md) are the direct
+   lead.
+2. **Drive `KomachiObject` (`0x005F9420`, now standalone-solvable at `sub esp, 0x40`)
+   and the remaining 5 near-exact Object `+0x28` roots on `main`**:
+   - `KomachiObject` (`0x005F9420`, 17/28 cases at 0 hunks, `-16 B`, 34 hunks —
+     resolve `case 810` `-19 B` tail-merge and remaining `0xf0->0xf8` FADDs)
+   - `AliceObject` (`0x004FCAB0`, 38/40 exact owners, 30 diff bytes in `827 c2/900 c3` & `849`)
+   - `YoumuObject` (`0x0053CEA0`, 29/30 exact, 2 real hunks / `+14 B` in `930 c4`)
+   - `UdongeObject` (`0x005D46C0`, 31/32 instruction-exact, 1 real hoist in `802`)
+   - `ReimuObject` (`0x00496540`, 42/43 exact, 6 hunks in `817`)
+   - `MarisaObject` (`0x004BBE00`, 33/43 exact, `920 c10` + 8 `0xf0->0xf8` sites)
 3. **Other high-value non-Object clusters**: remaining Fighter input-policy
    (`+0x50`) / control roots, and scene/UI/audio/LTCG clusters (see
    [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
