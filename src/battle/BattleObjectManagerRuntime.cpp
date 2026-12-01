@@ -122,19 +122,15 @@ void __cdecl update_background_pattern_660b30(int background_id);
 void BattleObjectManager::update_background_runtime_466f40()
 {
     if (effect_level_delta_fc != 0) {
-        if ((int)effect_level_f8 + effect_level_delta_fc > 255) {
+        int level = effect_level_f8 + effect_level_delta_fc;
+        if (level > 255)
             effect_level_f8 = 255;
-            effect_level_delta_fc = 0;
-            update_background_pattern_660b30(16);
-        } else if ((int)effect_level_f8 + effect_level_delta_fc < 60) {
+        else if (level < 60)
             effect_level_f8 = 60;
-            effect_level_delta_fc = 0;
-            update_background_pattern_660b30(16);
-        } else {
-            effect_level_f8 = static_cast<unsigned char>((int)effect_level_f8 + effect_level_delta_fc);
-            effect_level_delta_fc = 0;
-            update_background_pattern_660b30(16);
-        }
+        else
+            effect_level_f8 = static_cast<unsigned char>(level);
+        effect_level_delta_fc = 0;
+        update_background_pattern_660b30(16);
     } else {
         if (effect_level_f8 < 245)
             effect_level_f8 += 10;
