@@ -15271,7 +15271,7 @@ source = "src/characters/FighterCommandFlagsRuntime.cpp"
 object = "build/match-units/GptWeb_FighterCommandFlagsRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Shared current Fighter command-pattern runtime. Builder 0x00476B10 is canonical exact 497/497 and makes fourteen raw PE calls to matcher 0x00463500. The matcher is now formally replayed at 1006/960 with a canonical +0x8A prefix; its private checked-deque dereference maps to compiler-generated 0x00428570. Matcher remains authored/source-present nonexact; no STL/register coercion is used."
+notes = "TH105 1.06a exact Fighter command-pattern runtime: matcher 0x00463500 (960/960) and builder 0x00476B10 (497/497)."
 
 [[units.gpt-web-fighter-command-flags-runtime.functions]]
 address = "0x00463500"

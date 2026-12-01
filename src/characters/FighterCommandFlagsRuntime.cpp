@@ -29,22 +29,18 @@ unsigned char FighterCommandFlagsView::match_command_463500(
     const InputIterator finish = input_history_710.end();
     char translated[20];
 
-    int i = 0;
     if (facing_104 > 0) {
-        for (; i < static_cast<signed char>(length); ++i)
+        for (int i = 0; i < static_cast<signed char>(length); ++i)
             translated[i] = g_command_pattern_map_right[
                 static_cast<signed char>(pattern[i])];
-    } else if (static_cast<signed char>(length) > 0) {
-        do {
+    } else {
+        for (int i = 0; i < static_cast<signed char>(length); ++i)
             translated[i] = g_command_pattern_map_left[
                 static_cast<signed char>(pattern[i])];
-            ++i;
-        } while (i < static_cast<signed char>(length));
     }
 
-    int next_pattern_index;
     int pattern_index = 0;
-    while (cursor != finish) {
+    for (; cursor != finish; ++cursor) {
         unsigned char token = translated[pattern_index];
 
         if (token == 0x0b) {
@@ -60,12 +56,11 @@ unsigned char FighterCommandFlagsView::match_command_463500(
                     return 1;
 
                 token = translated[pattern_index];
-                next_pattern_index = pattern_index + 1;
                 if (token >= 0x10 &&
-                    next_pattern_index == static_cast<signed char>(length)) {
+                    pattern_index + 1 == static_cast<signed char>(length)) {
                     if (token != 0xf0) {
                         if ((static_cast<unsigned char>(*cursor) & 0xf0) == token) {
-                            pattern_index = next_pattern_index;
+                            ++pattern_index;
                             if (pattern_index == static_cast<signed char>(length))
                                 return 1;
                         }
@@ -102,7 +97,6 @@ unsigned char FighterCommandFlagsView::match_command_463500(
                     return 4;
             }
         }
-        ++cursor;
     }
     return 0;
 }
