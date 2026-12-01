@@ -7,11 +7,13 @@ void BackgroundBase::set_transition_4654f0(int state, float value)
     transition_state_5c = state;
     switch (state) {
     case 0:
-    case 2:
         transition_value_60 = value;
         break;
     case 1:
         value_4c = 1.0f;
+        break;
+    case 2:
+        transition_value_60 = value;
         break;
     case 3:
         value_4c = 0.0f;

@@ -31167,7 +31167,7 @@ source = "src/battle/BackgroundTransitionRuntime.cpp"
 object = "build/match-units/ExactFirst_BackgroundSetTransition.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete background transition setter. Canonical source remains nonexact; metadata is separate from authored body."
+notes = "Exact 407/407 callable bytes (424/424 full payload including 1-byte alignment and 16-byte switch table) for BackgroundBase::set_transition_4654f0; separate case 0 and case 2 arms match native dead-parameter scratch slot assignment."
 
 [[units.exact-first-background-set-transition.functions]]
 address = "0x004654F0"
