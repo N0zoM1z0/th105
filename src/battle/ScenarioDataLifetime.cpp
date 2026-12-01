@@ -36,12 +36,11 @@ typedef char ScenarioResultOffset[offsetof(ScenarioLifetimeView, result_390) == 
 // no target address, authored bytes or runtime call is assigned to this helper.
 void destroy_scenario_lifetime_probe(ScenarioLifetimeView *value) { delete value; }
 
-// Full authored constructor; source1528/native1527 remains nonexact on
-// persistent receiver/config register allocation. The config reference is
-// actively used after the command registrations, matching its native lifetime.
+// Full authored constructor (1527/1527 exact). Inline TextFontConfig128 setters
+// preserve the native &config_1fc register lifetime while direct height/outline
+// assignments use the enclosing this pointer.
 ScenarioLifetimeView::ScenarioLifetimeView()
 {
- TextFontConfig128 &config = config_1fc;
  script_35c.register_command<TCommand1<std::string> >(1, "");
  script_35c.register_command<TCommand1<std::string> >(0, "Label");
  script_35c.register_command<CComCharacter >(2, "Character");
@@ -66,19 +65,12 @@ ScenarioLifetimeView::ScenarioLifetimeView()
  script_35c.register_command<CCommand0 >(20, "Result");
  script_35c.register_command<CCommand0 >(21, "StaffRoll");
  script_35c.register_command<CCommand0 >(22, "End");
- strcpy_s(config.face_000,256,profile_ui_effect_label);
- config.height_108=24;
- config.colors_100[0]=255;
- config.colors_100[2]=255;
- config.colors_100[4]=255;
- config.colors_100[1]=0;
- config.colors_100[3]=0;
- config.colors_100[5]=0;
- config.origin_x_118=0;
- config.origin_y_11c=8;
- config.spacing_x_120=0;
- config.spacing_y_124=8;
- config.outline_111=1;
- font_068.configure(&config);
+ config_1fc.set_face(profile_ui_effect_label);
+ config_1fc.height_108=24;
+ config_1fc.set_colors(255, 255, 255, 0, 0, 0);
+ config_1fc.set_origin(0, 8);
+ config_1fc.set_spacing(0, 8);
+ config_1fc.outline_111=1;
+ font_068.configure(&config_1fc);
 }
 }

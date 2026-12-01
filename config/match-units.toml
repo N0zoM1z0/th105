@@ -27897,7 +27897,7 @@ source = "src/battle/ScenarioDataLifetime.cpp"
 object = "build/match-units/ExactFirst_ScenarioDataLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete411-byte CScenarioData destruction through genuine implicit member lifetimes. Real font194 at68, three strings, result owner, script, three lists, map and system-effect manager; no manual vptr publication."
+notes = "Complete 411-byte CScenarioData destruction and 1527-byte CScenarioData constructor through genuine implicit member lifetimes and inline TextFontConfig128 setters. Real font194 at 0x68, three strings, result owner, script, three lists, map and system-effect manager; no manual vptr publication."
 
 [[units.exact-first-scenario-data-lifetime.functions]]
 address = "0x00438A70"

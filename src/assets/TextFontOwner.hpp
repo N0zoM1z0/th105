@@ -4,6 +4,7 @@
 // Original nominal spelling and TU partition remain unknown.
 #include <list>
 #include <string>
+#include <string.h>
 #include <stddef.h>
 
 namespace th105 {
@@ -32,6 +33,30 @@ struct TextFontConfig128 {
         origin_x_118 = 0;
         origin_y_11c = 0;
         unknown_114 = 100000;
+    }
+    void set_face(const char *face)
+    {
+        strcpy_s(face_000, 256, face);
+    }
+    void set_colors(unsigned char r0, unsigned char g0, unsigned char b0,
+                    unsigned char r1, unsigned char g1, unsigned char b1)
+    {
+        colors_100[0] = r0;
+        colors_100[2] = g0;
+        colors_100[4] = b0;
+        colors_100[1] = r1;
+        colors_100[3] = g1;
+        colors_100[5] = b1;
+    }
+    void set_origin(int x, int y)
+    {
+        origin_x_118 = x;
+        origin_y_11c = y;
+    }
+    void set_spacing(int x, int y)
+    {
+        spacing_x_120 = x;
+        spacing_y_124 = y;
     }
 };
 struct TextFontOwner194 {
