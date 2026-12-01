@@ -20997,7 +20997,7 @@ source = "src/characters/PatchouliControlMode.cpp"
 object = "build/match-units/ExactFirst_PatchouliControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Patchouli slot5C root51CB40;2686 callable/full2736 target bytes. Same-size complete source remains nonexact at41 stack-slot/frame bytes; all metadata agrees. Original local-layout/TU context unknown. docs/PATCHOULI_CONTROL_MODE_2026_10_24.md."
+notes = "Complete JP1.06a Patchouli slot5C root 0x0051CB40; 2686 callable / 2736 payload canonical exact (3 tables; 10 words; 8 index bytes). See docs/PATCHOULI_CONTROL_MODE_2026_10_24.md."
 
 [[units.exact-first-patchouli-control-mode.functions]]
 address = "0x0051CB40"
@@ -21010,6 +21010,21 @@ rel32_targets = [
     "PatchouliControlModeView_dispatch_character_wave_handle=0x0045C030",
     "lookup_orientation_cosine_quantized_abs=0x004063D0",
     "lookup_orientation_sine_quantized_abs=0x00406360",
+]
+
+[units.exact-first-patchouli-control-mode.functions.switch_payload]
+size = 2736
+sha256 = "7ae2d1d9ab9029452be7f05765855b81bad68d7acc76c525399e0231bf4aba58"
+alignment_hex = "8bff"
+load_offset = 217
+jump_offset = 224
+table_offset = 2688
+table_entries = 2
+map_offset = 2696
+map_size = 8
+additional_tables = [
+    { table_offset = 2704, jump_offset = 796, table_entries = 4, alignment_hex = "" },
+    { table_offset = 2720, jump_offset = 1759, table_entries = 4, alignment_hex = "" },
 ]
 
 [units.exact-first-yukari-control-mode]

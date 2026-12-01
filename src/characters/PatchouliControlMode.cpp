@@ -136,7 +136,7 @@ void PatchouliControlModeView::update_control_mode()
                         spawn_owned_object_via_manager(920,x,y,B(0x104),-1,reinterpret_cast<int>(params),4);
                         if (S(0x7AE)>=1) {
                             for (float j=0.0f;j<static_cast<float>(S(0x7AE));j+=1.0) {
-                                float child[2];
+                                float child[4];
                                 child[0]=static_cast<float>(params[0]-120.0);
                                 child[1]=static_cast<float>((j+1.0)*200.0);
                                 if (static_cast<float>(R(100))<=chance) params[3]=1.0f;

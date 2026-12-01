@@ -113,3 +113,20 @@ No shared header, flag, source partition or relocation mapping changes. Existing
 exact units remain unchanged. Exact ledger totals stay 1397 functions/327058 bytes;
 no aggregate cold replay is claimed. Continue another complete same-slot peer rather
 than repeating neutral layout controls.
+
+## Canonical exact closure, 2026-12-01
+
+`Patchouli_update_control_mode` (`0x0051CB40`) is now **canonically exact**
+across all **2,686** callable bytes (`bec7ad0d8afc74c17000a02b991a26a354cfba60928d2ffb72cdb49596e25cb9`)
+and all **2,736** complete switch-payload bytes (`7ae2d1d9ab9029452be7f05765855b81bad68d7acc76c525399e0231bf4aba58`;
+3 switch tables, 10 jump-table words, 8 index bytes, `8bff` alignment) under
+standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` via `exact-first-patchouli-control-mode`.
+
+Root cause of the 41 stack-displacement bytes: in `case 8..11`, the inner
+polar-offset temporary array had been narrowed to `float child[2]` (8 bytes),
+so VC8 `AssignStackOffsets` sorted it below `params[3]` (`0x28..0x30`) and
+shrunk the frame to `0x44`. Target places `child` at the top of the frame
+(`0x48..0x58`, 16 bytes) above `params[4]` (`0x38..0x48`) and `params[3]`
+(`0x28..0x34`), proving the original declaration is a 4-float parameter array
+`float child[4]` matching the outer `float params[4]` packet. Restoring
+`float child[4]` closes all 41 remaining bytes to zero differences.
