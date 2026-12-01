@@ -31643,7 +31643,7 @@ source = "src/ui/SelectScenarioRender.cpp"
 object = "build/match-units/ExactFirst_SelectScenarioRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete scenario-selection rendering; remains nonexact."
+notes = "Complete scenario-selection rendering; canonical 756/756 exact under standalone VC8 SP1 /O2 /GS /GR /EHsc /MT."
 
 [[units.exact-first-select-scenario-render.functions]]
 address = "0x00424A40"
