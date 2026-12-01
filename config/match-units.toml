@@ -31493,7 +31493,7 @@ source = "src/ui/ProfileEditorRender.cpp"
 object = "build/match-units/GptWeb_ProfileEditorRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Profile editor render 0x00427DB0 source hypothesis with real controller, tile and render-manager types; no exact credit."
+notes = "Exact 568/568 callable bytes (584/584 full payload including 16-byte switch table at 0x00427FE8) for ProfileEditor168::render using natural comp_len/prim_len strlen ordering, color-gated switch tail-merging without bool draw, and direct cursor SetRect expressions."
 
 [[units.gpt-web-profile-editor-render.functions]]
 address = "0x00427DB0"
