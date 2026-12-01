@@ -133,16 +133,12 @@ int CSelectScenario::update_selection()
             transition_33c = static_cast<float>(transition_33c - 1.0);
             preview_alpha_340 = transition_33c;
         }
-        return 16;
-    }
-
-    if (input_0c->hold.buttons[0] == one) {
+    } else if (input_0c->hold.buttons[0] == one) {
         dispatch_indexed_event(0x28);
         prepare_scenario_match(0);
         start_scene_fade(1000, 0);
         return 6;
-    }
-    if (input_0c->hold.buttons[1] == one) {
+    } else if (input_0c->hold.buttons[1] == one) {
         dispatch_indexed_event(0x29);
         return 2;
     }

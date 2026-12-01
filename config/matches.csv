@@ -1551,3 +1551,4 @@ address,name,size,status,match_percent,unit,evidence
 0x004434B0,ConnectMenu_load_history_list,714,matching,100.00,exact-first-connect-history-list,scripts/repo-python scripts/build.py --unit exact-first-connect-history-list --compare --json verifies all 714/714 canonical bytes
 0x00665810,WinMain,695,matching,100.00,cross-v106a-winmain,scripts/repo-python scripts/build.py --unit cross-v106a-winmain --compare --json verifies all 695/695 canonical bytes
 0x00424A40,CSelectScenario_render,756,matching,100.00,exact-first-select-scenario-render,scripts/repo-python scripts/build.py --unit exact-first-select-scenario-render --compare --json verifies all 756/756 canonical bytes
+0x004248A0,CSelectScenario_update_selection,414,matching,100.00,exact-first-select-scenario-selection,scripts/repo-python scripts/build.py --unit exact-first-select-scenario-selection --compare --json verifies all 414/414 canonical bytes

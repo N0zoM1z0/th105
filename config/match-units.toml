@@ -31665,7 +31665,7 @@ source = "src/ui/SelectScenarioFlow.cpp"
 object = "build/match-units/ExactFirst_SelectScenarioSelection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete scenario-selection input policy; remains nonexact."
+notes = "Complete scenario-selection input policy; canonical 414/414 exact under standalone VC8 SP1 /O2 /GS /GR /EHsc /MT."
 
 [[units.exact-first-select-scenario-selection.functions]]
 address = "0x004248A0"
