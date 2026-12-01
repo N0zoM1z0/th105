@@ -120,17 +120,15 @@ bool CollisionContext::try_outcome_path_b(
         apply_terminal_outcome(candidate, fighter);
         return true;
     }
-    unsigned amount = static_cast<unsigned short>(frame->amount_22);
-    if (static_cast<short>(amount) != 0) {
-        // The depletion gate compares signed 16-bit snapshots.
+    if (frame->amount_22 != 0) {
         const short before = fighter->counter_482;
         if ((candidate->prepared_frame_1a4->flags_50 & 0x00400000) != 0) {
-            amount *= 2;
+            fighter->counter_482 -= static_cast<short>(frame->amount_22) * 2;
+        } else {
+            fighter->counter_482 -= frame->amount_22;
         }
-        const short after = static_cast<short>(fighter->counter_482 - amount);
-        fighter->counter_482 = after;
         fighter->floor_486 = 0x3c;
-        if (after <= 0 && after < before) {
+        if (fighter->counter_482 <= 0 && fighter->counter_482 < before) {
             apply_terminal_outcome(candidate, fighter);
             return true;
         }

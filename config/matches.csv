@@ -1556,3 +1556,4 @@ address,name,size,status,match_percent,unit,evidence
 0x00406A90,CSprite_set_texture_options,334,matching,100.00,exact-first-sprite-texture-options,scripts/repo-python scripts/build.py --unit exact-first-sprite-texture-options --compare --json verifies all 334/334 canonical bytes
 0x0043B8F0,prepare_title_match_mode,286,matching,100.00,exact-first-match-mode-preparation,scripts/repo-python scripts/build.py --unit exact-first-match-mode-preparation --compare --json verifies all 286/286 canonical bytes
 0x0041FC90,CSelect_update_characters,619,matching,100.00,exact-first-select-character-update,scripts/repo-python scripts/build.py --unit exact-first-select-character-update --compare --json verifies all 619/619 canonical bytes
+0x0046D610,CollisionContext_try_outcome_path_b,542,matching,100.00,exact-first-outcome-path-b,scripts/repo-python scripts/build.py --unit exact-first-outcome-path-b --compare --json verifies all 542/542 canonical bytes
