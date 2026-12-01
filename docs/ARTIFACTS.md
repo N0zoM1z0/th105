@@ -35,12 +35,13 @@ extents and relocations. Historical objects or receipts do not replace it.
   `build/reimu-object-owner-closure-20261022/` and its provider inputs retain a
   qualified 48-object compiler context. Related private recipes remain under
   `.analysis/`.
-- The unresolved design loader, title acquisition and sprite-options contexts
-  remain under `build/frontier-design-real-context-20261102/`,
-  `build/frontier-title-acquire-real-graph-20261101/` and
-  `build/frontier-sprite-options-source-20261102/`, with matching `.analysis/`
+- The unresolved design loader and title acquisition contexts remain under
+  `build/frontier-design-real-context-20261102/` and
+  `build/frontier-title-acquire-real-graph-20261101/`, with matching `.analysis/`
   recipes. Preserve their actual source/provider inputs while the TU/ABI
-  questions remain open; see the [current handoff](RE_HANDOFF.md).
+  questions remain open; see the [current handoff](RE_HANDOFF.md). (The old
+  `frontier-sprite-options-source-20261102` and `outcome-b-work` trial folders
+  were removed after `0x00406A90` and `0x0046D610` became canonically exact.)
 - Font native witnesses and execution inputs remain under
   `build/font-markup-stack-20261021/` and `build/font-blend-20261021/`.
   In particular, `local.bin` in the latter is a harness input.

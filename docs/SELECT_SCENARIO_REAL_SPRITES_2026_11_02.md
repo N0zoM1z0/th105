@@ -1,5 +1,11 @@
 # Actual scenario-selection sprites, 2026-11-02
 
+> [!NOTE]
+> **Resolved (2026-12-01)**: Both `CSelectScenario_render` (`0x00424A40`,
+> 756/756 bytes, commit `9d844bca`) and `CSelectScenario_update_selection`
+> (`0x004248A0`, 414/414 bytes, commit `3555e622`) are now **canonical exact**.
+> The text below is historical context from the November 2 sprite migration.
+
 Target SHA-256: 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e.
 
 CSelectScenario now owns actual CSprite at +0x44, +0xDC and +0x21C,

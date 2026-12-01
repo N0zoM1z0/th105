@@ -1,5 +1,12 @@
 # Title/result match-mode setup, JP1.06a
 
+> [!NOTE]
+> **Resolved (2026-12-01, commit `8d6df467`)**: `prepare_title_match_mode`
+> (`0x0043B8F0`) is now **canonical exact (286/286 bytes)** in
+> `exact-first-match-mode-preparation` after grouping the
+> `g_scenario_match_runtime` field initializations before storing `g_game_mode`
+> and `g_session_setup_option`. The text below is historical context.
+
 43B8F0 now has complete 286-byte selected source. It remains nonexact at+3;
 no exact bytes are added. Native SHA256:
 beaf3460ffa40456b209c220f737c4b74565b3ec45cb5b2a916540123ce18b59.

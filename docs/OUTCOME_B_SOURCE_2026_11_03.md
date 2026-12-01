@@ -1,5 +1,12 @@
 # Battle outcome path B source, 2026-11-03
 
+> [!NOTE]
+> **Resolved (2026-12-01, commit `5e3464fa`)**: `CollisionContext_try_outcome_path_b`
+> (`0x0046D610`) is now **canonical exact (542/542 bytes)** in
+> `exact-first-outcome-path-b` (using direct `if / else` compound subtraction
+> matching exact sibling `try_outcome_path_a`). The notes below are kept as
+> historical investigation context.
+
 The existing `CollisionContext::try_outcome_path_b` source is now tracked individually. The native callable at `0x46D610` is 542 bytes, SHA-256 `450e7afc48c3a42457f273e7d649db337ddc8595af95fc1a44e2bd6071b5d898`, with 153 decoded instructions and three `RET 8` exits. The exact dispatcher calls it at `0x46D94E` and `0x46D976`; that dispatcher and the exact sibling path A both freshly replayed.
 
 The source covers the target's conditional scratch reset, nonlethal quantity adjustment, terminal gates, counters, result publication, facing, event and effect updates. Its dataflow is preserved independently of the exact sibling; a shared caller does not establish equality.
@@ -45,9 +52,9 @@ scripts/repo-python scripts/build.py --unit exact-first-outcome-path-b --compare
 scripts/repo-python scripts/build.py --unit cross-v106a-outcome-path-a --compare --json
 ```
 
-Current private reports are `build/outcome-b-work/current-compare.json` and
-`build/outcome-b-work/accepted-consumers.json`. Path A remains exact at 530/530
-bytes and the dispatcher at 446/446. No exact ledger entry was added for path B.
+Path A remained exact at 530/530 bytes and the dispatcher at 446/446 (the
+disposable `build/outcome-b-work/` trial outputs were deleted once path B
+reached canonical exact in `5e3464fa`).
 Target observations came from the hash-verified raw PE disassembly; no analyzer
 session was used.
 

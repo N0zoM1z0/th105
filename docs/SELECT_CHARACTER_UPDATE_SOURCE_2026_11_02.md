@@ -1,5 +1,12 @@
 # Complete CSelect character-selection policy
 
+> [!NOTE]
+> **Resolved (2026-12-01, commit `7ac74ae8`)**: `CSelect_update_characters`
+> (`0x0041FC90`) is now **canonical exact (619/619 bytes)** in
+> `exact-first-select-character-update` after grouping horizontal/vertical
+> `MenuCursorState` pairs into `SelectCursor2D` with `update()`/`advance()`.
+> The text below is historical context.
+
 The complete 619-byte policy at 0x0041FC90 is now retained in ordinary C++ as
 src/ui/SelectCharacterUpdate.cpp and in a reproducible candidate unit. The
 partial-owner view is never constructed or allocated. It uses actual input,

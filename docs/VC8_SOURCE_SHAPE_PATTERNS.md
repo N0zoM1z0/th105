@@ -437,6 +437,61 @@ target lacks, so LTCG does not explain the register.
   `assign`; `operator=` uses the `_Const_iterator` `_Assign` instantiation,
   which needs its own rel32 mapping.
 
+- **`movzx` before `movsx` of a 16-bit parameter.** Both
+  `BattleCollisionPhase_run` (`0x0046DFF0`, 1,452/1,452 exact) and
+  `CollisionContext_apply_forwarded_quantity_to_pair` (`0x0046C5B0`, 301/301
+  exact) emit `movzx reg, word ptr [...]` followed by `movsx reg, reg16` before
+  the clamped `health_174 + amount` sum. Declaring a `short`-parameter helper
+  (`add_health(short)` / `add_fighter_health(Fighter *, short)`) before the
+  caller and defining its ternary clamp body *after* the caller lets `c1xx`
+  lower the 16-bit call argument and `c2.dll` inline the clamp, matching both
+  targets to zero byte differences.
+
+- **Exact stack-buffer sizing (`MAX_PATH + 1`).** In `WinMain` (`0x00408B40`,
+  `a0cea6ad`), declaring `char module_path[MAX_PATH + 1]` (261 bytes) rather
+  than `MAX_PATH` reproduces the exact stack-frame size and `GetModuleFileNameA`
+  buffer layout.
+
+- **Real containers, single-precision index arithmetic, and shared trailing
+  return in `CSelectScenario`.** In `CSelectScenario_render` (`0x00424A40`,
+  756/756, `9d844bca`), using a real `std::vector<int>`, computing
+  `static_cast<float>(item - 3) + transition_33c`, and indexing
+  `get_score_data()[ids[i] + 8]` directly matches the exact evaluation order.
+  In `CSelectScenario_update_selection` (`0x004248A0`, 414/414, `3555e622`),
+  writing the `+1`/`-1` transition branches as an `if / else if` chain flowing
+  into one shared trailing `return 16;` matches the target's tail ownership.
+
+- **Assigning the handle first lets VC8 pack texture-size outputs into dead
+  argument slots.** In `CSprite_set_texture_options` (`0x00406A90`, 334/334,
+  `fc44a548`), storing `value_04 = handle;` before the size query and passing
+  ordinary `unsigned texture_width, texture_height;` locals lets VC8 pack both
+  outputs into the consumed parameter slots while keeping `DesignTextureHandle`
+  intact.
+
+- **Verify void return types from callers before tuning return layout.**
+  `CsvReader_next_string` (`0x0040F580`, 245/245, `843db2d8`) was long stuck on
+  empty-return tail merging because the reconstructed signature returned
+  `std::string &`. Inspecting all callers proved the return value is unused;
+  making the function return `void` with `if / else if / else` matched all 245
+  bytes immediately.
+
+- **Group related global struct writes before publishing mode flags.**
+  `prepare_title_match_mode` (`0x0043B8F0`, 286/286, `8d6df467`) matched once
+  the `g_scenario_match_runtime` field initializations were grouped together
+  ahead of storing `g_game_mode` and `g_session_setup_option`.
+
+- **Aggregate subobjects anchor loop induction bases.**
+  `CSelect_update_characters` (`0x0041FC90`, 619/619, `7ac74ae8`) had a 25-byte
+  induction-base residual until the horizontal/vertical `MenuCursorState` pairs
+  were grouped into a `SelectCursor2D` subobject with inline `update()` /
+  `advance()` methods, anchoring the loop pointer at `esi+0x100`.
+
+- **Direct `if / else` compound subtraction matches sibling outcome paths.**
+  `CollisionContext_try_outcome_path_b` (`0x0046D610`, 542/542, `5e3464fa`)
+  matched once it dropped the manual wrapped `short after` local and used the
+  same direct `if / else` compound subtraction (`fighter->counter_482 -= ...`)
+  as its exact sibling `try_outcome_path_a`.
+
 ## Parked residuals (tried, still nonexact)
 
 - **Menu cursor update 0x41FA20 `idiv` by 6 (2026-11-14).** The target computes
@@ -475,7 +530,8 @@ target lacks, so LTCG does not explain the register.
 
 - **Compiler settings ruled out for the merge and scheduling residuals
   (2026-11-14).** These left the residuals of Reimu 0x491C40, Komachi 0x5F6700,
-  the CSV reader 0x40F580 and Udonge 0x5D0E60 unchanged:
+  the CSV reader 0x40F580 and Udonge 0x5D0E60 unchanged (0x491C40, 0x5D0E60 and
+  0x40F580 were subsequently matched through source-structure fixes):
   - VC8 RTM instead of SP1;
   - a manual `/GL` + `/LTCG` link;
   - `/Z7`;
@@ -486,17 +542,11 @@ target lacks, so LTCG does not explain the register.
   the target's `xor eax, eax; mov [esi+4], eax`. Treat these residuals as
   source-structure questions.
 
-- **One-region near misses checked on 2026-11-14.**
-  - `CsvReader::next_string` 0x40F580: the target merges its two
-    `return out = "";` blocks into the later copy, placed right after the second
-    test. Separate `if`s, `||`, `else if`, nested and early-return forms all keep
-    the earlier copy, or move the shared block to the end.
+- **One-region near misses checked on 2026-11-14.** (`CsvReader::next_string`
+  0x40F580 and `Yukari` event bridge 0x5983B0 have since been matched exactly.)
   - Network client pacing 0x44EAD0: `[+0x88] + [+0x84]` follows neither source
     operand order nor declaration order. Only swapping the if/else that
     increments the two counters flips it, and that breaks the layout.
-  - Yukari event bridge 0x5983B0 case 156 ends with an extra `cmp ax, ax; jne`.
-    `short const action = state_13c; return action == 794 && sequence_13e != 1
-    && action == 794;` reproduces everything except that compare.
   - Object responses 0x46C930 loads `candidate_output_2a` with `movzx`, while
     the general hit resolver's identical store uses `mov ax`. `short`, `int` and
     local-variable conversions do not change it.
@@ -570,22 +620,22 @@ target lacks, so LTCG does not explain the register.
   `+0x58` entries below).
 
 
-- **Checked-deque bound operand order.** `GameConfig_save` 0x427390 (2 bytes) and
-  the filtered spell CSV parser 0x433B30 (2 bytes) swap `[_Myoff]` and `[_Mysize]`
-  in one `_Myoff + _Mysize` sum. Neutral: passing `c_str()` directly to `write`,
+- **Checked-deque bound operand order.** `GameConfig_save` 0x427390 (2 bytes)
+  swaps `[_Myoff]` and `[_Mysize]` in one `_Myoff + _Mysize` sum. (The filtered
+  spell CSV parser 0x433B30 and `PlayerSlotRecord_load_profile` 0x431AC0 have
+  since been matched exactly.) Neutral: passing `c_str()` directly to `write`,
   `begin()[i]`, `(begin() + i)->`, `data()`, three equivalent forms of the length
   cap, and `size_t` or `size_type` loop indices. The `<` and `int` index forms
   break earlier code.
   The same unexplained commutative-operand swap appears in
   `CNetworkClient_advance_frame` 0x44EAD0 (`[+0x88] + [+0x84]`; both source
-  orders and a split `=`/`+=` are neutral), `PlayerSlotRecord_load_profile`
-  0x431AC0 (deque `[+0xC] + [+0x10]`) and `ScoreData_load_42f6f0` 0x42F6F0
+  orders and a split `=`/`+=` are neutral) and `ScoreData_load_42f6f0` 0x42F6F0
   (`[eax + ecx]` addressing). An open lead is LTCG code generation: these
   units compile with plain `/O2`. A linked trial needs real callee definitions,
   which LTCG would inline where the target keeps the call.
   `Fighter_load_pat_data_and_palette_resources` 0x461B70 (exact to +866 of 3885)
-  has the same residual in an inlined `back()`, and `Character_dtor` 0x462CE0 a
-  related SIB operand swap. Probe results:
+  has the same residual in an inlined `back()` (`Character_dtor` 0x462CE0 is now
+  exact). Probe results:
   - inlined VC8 deque derefs are emitted size-first;
   - the out-of-line `back()` instantiation is off-first, like the target;
   - the PAT loader's surrounding code matches the target instruction for
@@ -631,9 +681,6 @@ target lacks, so LTCG does not explain the register.
   store orders for those two blocks, an inline `set_clash_result` helper (521 and
   534 bytes) and an `if/else` single-exit form (557 bytes, now the selected
   source) fail.
-- **`movzx` + `movsx cx` for a deferred health amount.** `BattleCollisionPhase_run`
-  0x46DFF0 is exact to +1369. Inline helpers taking `short` or `int`, a `short`
-  local, and `unsigned` field types all keep the folded `movsx r32, word`.
 - **Two-value switch lowered to a select.** In `CBattleSV_update` 0x426180 and
   `CBattleCL_update` 0x426380 the target branches into a shared `return 8`
   epilogue. Putting `default` first or using an `if` return does not reproduce it.
@@ -653,41 +700,10 @@ target lacks, so LTCG does not explain the register.
   right - left` as `right -= left` moves its int-to-float conversion into the
   `right` parameter slot as in the target, so the dead `push ecx` is now its only
   difference (102 against 104 bytes).
-- **Selected-scenario transition tails.** `CSelectScenario_update_selection`
-  0x4248A0: in the target the `+1` arm owns the shared stores and epilogue and
-  the `-1` arm jumps into them. Swapping the arms only flips the condition. A
-  hoisted common tail (400 bytes), an early-return arm (437) and a ternary (406)
-  are all worse.
-- **Handle test in memory, then reload.** `GuideOverlay` destructor 0x43F330,
-  `FighterSpriteResource_cleanup` 0x465420 and `ProfileMenuBaseData_cleanup`
-  0x431390 emit `cmp [obj+h], 0`, then the EH state store, then reload the handle
-  for the release call. Ours loads it once and reuses the register. Typing the
-  GuideOverlay handle as `DesignTextureHandle` is neutral. No accepted exact
-  function contains this sequence. On the 29-byte `ProfileMenuBaseData_cleanup`,
-  these are all neutral:
-  - an `int` test with an `unsigned` argument;
-  - a `const unsigned &` inline wrapper;
-  - an unsigned `> 0` test;
-  - a `void *` view with a cast argument;
-  - a real LTCG link with the release function kept public (28 bytes, same as `/O2`).
-
-  Without preserving the public release ABI, LTCG passes the handle in EBX
-  (24 bytes). So LTCG does not explain this cluster. The same pattern also
-  appears in 0x42BC40, 0x448B40 and 0x45DC90.
-- **Register-preference residuals.** `Fighter_initialize_battle_state` 0x460200
+- **Register-preference residual.** `Fighter_initialize_battle_state` 0x460200
   uses CL where ours uses AL for the `state_55b` copy; reading the pointer value
-  instead of a `char` view is neutral. `BattlePhaseBlock_parse_scenario_event_row`
-  0x45A7A0 sinks the `push_back` value store; passing `next_int()` directly
-  breaks the shared stack slot.
-- **Solved (2026-12-01): `movzx` before `movsx` of a 16-bit parameter.** Both
-  `BattleCollisionPhase_run` (`0x0046DFF0`, 1,452/1,452 exact) and
-  `CollisionContext_apply_forwarded_quantity_to_pair` (`0x0046C5B0`, 301/301 exact)
-  emitted `movzx reg, word ptr [...]` followed by `movsx reg, reg16` before the
-  clamped `health_174 + amount` sum. Declaring a `short`-parameter helper
-  (`add_health(short)` / `add_fighter_health(Fighter *, short)`) before the
-  caller and defining its ternary clamp body *after* the caller lets `c1xx` lower
-  the 16-bit call argument and `c2.dll` inline the clamp, matching both targets
-  to zero byte differences.
+  instead of a `char` view is neutral. (`BattlePhaseBlock_parse_scenario_event_row`
+  0x45A7A0 is now exact.)
 - **EH state store sunk past the first load after a lock guard.** In four
   functions (0x404330, 0x415340, 0x415B90, 0x417800) the target stores EH state 0
   straight after `call [EnterCriticalSection]`. VC8 sinks it below the next
@@ -695,29 +711,20 @@ target lacks, so LTCG does not explain the register.
   `CriticalSectionWrapper::enter/leave`, changes nothing. `/EHs` changes
   nothing either. `/EHa` keeps the store in place, but it adds `-1` state stores
   before each destructor that the target lacks, so the profile is not `/EHa`.
-  The same placement explains the offset-0 handle tests in
-  `FighterSpriteResource_cleanup` 0x465420 and `ProfileMenuBaseData::cleanup`
-  0x431390. The target compares `[esi]` in memory, stores state 0, and then
-  reloads. VC8 loads, tests and stores the state afterwards. `release_texture`
-  splits the paths only when the handle is not at offset 0. `/Ox`, `/Oy-` and
-  the spelled-out `/O2` components do not help.
+  `/Ox`, `/Oy-` and the spelled-out `/O2` components do not help. (The
+  offset-0 handle-test cluster — `0x43F330`, `0x465420`, `0x431390`, `0x42BC40`,
+  `0x448B40`, `0x45DC90` — was resolved by class-typed `DesignTextureHandle` /
+  reference-parameter helpers; see above.)
 - **Commutative sum order in `advance_frame` 0x44EAD0.** The target loads +0x88
   before adding +0x84. The operand order in source, `+=`, a local, an `int` type,
   a two-element array and a manual LTCG build all emit +0x84 first.
-- **Unmerged `return 0` epilogues.** `ConnectDigitEditor::update_port` 0x441BD0
-  (and 0x441E10, 0x43F6E0, 0x443030) keeps every `xor eax, eax; pop; ret`
-  separate, and lays out the final `return 0` as the fall-through of the
-  `cancel == 1 || is_menu_initial_press(...)` test. VC8 jumps back to an earlier
-  identical epilogue instead. This also happens under a manual LTCG build. An
-  `&&`/`!` early return and an `else` arm are neutral; a result variable changes
-  the layout (565 bytes).
 - **Stack slot order in `EventEffectState_initialize_resources` 0x46A260.** The
   target places the CSV reader below the texture path buffer; VC8 places them
   in declaration order. Hoisting `path` or `width`/`height`, a block around the
   reader, and declaring `row` before `key` all fail.
 - **No PGO in the target.** Its Rich header lists `Utc1400_LTCG_CPP` (0x72,
-  42 records) and no POGO product IDs. The unmerged epilogues and block order
-  are not profile-guided layout.
+  42 records) and no POGO product IDs. Remaining unmerged epilogues and block
+  order differences are not profile-guided layout.
 - **`update_and_prune` erase rotation, more trials.** For 0x422D30, both
   `erase(it++)` and swapping the `state_158` test arms make it worse.
 - **Callee-save placement in `draw_rect` 0x4012A0.** The target pushes EDI
@@ -735,11 +742,6 @@ target lacks, so LTCG does not explain the register.
 - **`CGage::render` 0x41B3F0 case 1.** The `fraction * height` product still
   loads `height` first. Removing the `const float &height` binding regresses to
   +346, swapping the factors is neutral, and computing `top` earlier regresses.
-- **`CsvReader::next_string` 0x40F580 return layout.** The target places the
-  row-end `return out = ""` block last and keeps the field-end one inline.
-  Nesting the field test under `row_it_14 != rows_00.end()` fixes the first
-  block, but VC8 then merges the two empty returns (249/245). An `else` arm, a
-  doubly nested form, swapped `==` operands and `!(... != ...)` all fail.
 - **Binder 0x404DF0 device reads.** In the lookup branch the target loads the
   device's vtable before `lookup_token` and reloads the device for `this`.
   Calling through an explicit vtable slot does not reproduce it, because VC8
@@ -747,9 +749,9 @@ target lacks, so LTCG does not explain the register.
 - **LTCG `this` in ESI.** `PackageFileIndexNode_ctor` 0x41B7F0 receives `this`
   in ESI and returns it from there. Only a linked unit can match it.
 - **RTM compiler control.** Building 0x431390, 0x427390, 0x46C5B0 and 0x414E40
-  with the local VC8 RTM toolchain (`TH105_MSVC8_ROOT=.tools/msvc80-rtm`) fixes
-  none of these residuals, and it makes GameConfig_save worse (+233). The SP1
-  pin stays.
+  with the local VC8 RTM toolchain (`TH105_MSVC8_ROOT=.tools/msvc80-rtm`) fixed
+  none of these residuals (0x431390 and 0x46C5B0 were later solved as source
+  shapes), and it made GameConfig_save worse (+233). The SP1 pin stays.
 - **8-byte-aligned frames (`push ebp; mov ebp, esp; and esp, -8`).**
   `InputStateTableStorage::add_tracked_key` 0x40A6C0 and `WaveService_load_wave`
   0x401AF0 align their frames although neither has a visible 8-byte local. The

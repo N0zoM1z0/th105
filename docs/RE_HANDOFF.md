@@ -122,28 +122,72 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 ## Next useful actions
 
-Current bounded checkpoint (2026-12-01): `CollisionContext::try_outcome_path_b`
-at `0x0046D610` now preserves the target's signed16 depletion comparison and
-emits 542/native542 bytes with all three return paths at native offsets.
-It remains nonexact: 29 byte positions differ, starting at `0x46D704`
-(counter store versus normalization scheduling), followed by temporary-register
-rotation from `0x46D736`. See the
-[path B note](OUTCOME_B_SOURCE_2026_11_03.md#signed-depletion-snapshots-and-return-layout-2026-12-01)
-for raw-target evidence, failed controls and focused commands. Path A and the
-dispatcher in the same source freshly replayed exact; no shared headers changed.
+### Recent exact completions (2026-11-30 to 2026-12-01)
 
-1. **Drive the remaining 4 near-exact Object `+0x28` roots on `main`** (currently **11/15 exact**):
-   - `AliceObject` (`0x004FCAB0`, 38/40 exact owners, 30 diff bytes in `827 c2/900 c3` & `849`)
-   - `YoumuObject` (`0x0053CEA0`, 29/30 exact, 2 real hunks / `+14 B` in `930 c4`)
-   - `UdongeObject` (`0x005D46C0`, 31/32 instruction-exact, 1 real hoist in `802`)
-   - `ReimuObject` (`0x00496540`, 42/43 exact, 6 hunks in `817`)
-2. **Other high-value non-Object clusters**: `CScenarioData_update_commands`
-   (`0x00458440`, 6,121 B), `CSelect_ctor` (`0x004231A0`, 4,247 B), remaining
-   Fighter `+0x5C` control-mode roots, and scene/UI/audio/LTCG clusters
-   (`WeatherEffectObject_update_state` `0x00663B70`, 4,381 / 4,758 B, is exact
-   at `0c413e65` and `EffectObject_update_state` `0x00659AA0`, 8,895 / 9,448 B,
-   is exact at `HEAD`; see
-   [EFFECT_OBJECT_UPDATE_2026_10_27.md](EFFECT_OBJECT_UPDATE_2026_10_27.md),
-   [WEATHER_EFFECT_UPDATE_2026_10_27.md](WEATHER_EFFECT_UPDATE_2026_10_27.md),
-   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact),
-   and open private contexts in [ARTIFACTS.md](ARTIFACTS.md#private-inputs-still-in-use)).
+Canonical ledger at commit `5e3464fa`: **1,558 exact functions / 2,029,700 bytes**
+(1,717 source-present, 1,719 authored, 1,895 mapped, 207 review, 2,102 excluded,
+868 match units). Highlights closed since the prior handoff note:
+
+- **Effect/Weather update roots**: `WeatherEffectObject_update_state`
+  (`0x00663B70`, 4,381 / 4,758 B, `0c413e65`) and `EffectObject_update_state`
+  (`0x00659AA0`, 8,895 / 9,448 B, `dcf36191`).
+- **Fighter control-mode & event-bridge roots**: `Patchouli_update_control_mode`
+  (`0x0051D3D0`, `9800e7ec`), `Tenshi_update_control_mode` (`0x00649330`,
+  2,973 / 3,268 B, `59f1c2f1`), and `Yukari_handle_event_bridge` (`0x005983B0`,
+  1,247 / 1,492 B, `69c9a8ca` — completes **15/15** roster event bridges).
+- **Collision & battle runtime**: `BattleCollisionPhase_run` (`0x0046DFF0`,
+  1,452 B, `6e4a7590`), `CollisionContext_apply_forwarded_quantity_to_pair`
+  (`0x0046C5B0`, 301 B, `d2021352`), and `CollisionContext_try_outcome_path_b`
+  (`0x0046D610`, 542 B, `5e3464fa`, direct `if / else` compound subtraction
+  matching sibling `try_outcome_path_a`).
+- **UI, assets & entry**: `CScenarioData_ctor` (`0x00459C90`, 1,527 B,
+  `2c79a287`), `SpellDataOwner_parse_filtered_spell_csv` (`0x00433B30`, 1,987 B,
+  `d9c7131c`), `PlayerSlotRecord_load_profile` (`0x00431AC0`, 728 B, `a7763d99`),
+  `ConnectMenu_load_history_list` (`0x004434B0`, 714 B, `eeff88ab`), `WinMain`
+  (`0x00665810`, 695 B, `a0cea6ad`), `CSelectScenario_render` (`0x00424A40`,
+  756 B, `9d844bca`), `CSelectScenario_update_selection` (`0x004248A0`, 414 B,
+  `3555e622`), `CSprite_set_texture_options` (`0x00406A90`, 334 B, `fc44a548`),
+  `CsvReader_next_string` (`0x0040F580`, 245 B, `843db2d8`),
+  `prepare_title_match_mode` (`0x0043B8F0`, 286 B, `8d6df467`), and
+  `CSelect_update_characters` (`0x0041FC90`, 619 B, `7ac74ae8`).
+- `src/input/PracticeBattlePolicy.cpp` (`0x00428260`, 553+20 B) now compiles
+  again against `Fighter::accumulated_counter_488` and narrows to two `xor`
+  scheduling pairs after splitting `case 0..3` (still nonexact, no exact credit).
+
+> [!NOTE]
+> Preserve dirty working-tree files `src/characters/SuikaControlMode.cpp` and
+> `src/characters/SuikaControlMode.hpp` (plus `build/suika-control-work/` and
+> `build/suika-control-current.json`) until reconciled with the concurrent Suika
+> control-mode session.
+
+### Recommended next targets
+
+1. **Remaining non-exact authored units** (all authored probe units have been
+   scanned; check [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
+   before repeating already-tested trials):
+   - **High-byte-value / multi-block candidates**:
+     `CScenarioData_update_commands` (`0x00458440`, 6,121 B),
+     `CSelect_ctor` (`0x004231A0`, 4,247 B — single 8-insn block at `+2928`),
+     `Yukari_update_control_mode` (`0x005893C0`, 3,934 B),
+     `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B, `2132/2136` at `+1127`),
+     `BattleInfoRecord_update` (`0x0046FF30`, 2,005 B),
+     `CSelect_render` (`0x0041FF00`, 1,497 B — addend grouping + `guide_mix` load at `+871`),
+     `Fighter_initialize_battle_state` (`0x00460200`, 1,247 B, `first=853`),
+     `CFileList_finalize` (`0x0043A590`, 1,106 B),
+     `EventEffectState_initialize_resources` (`0x0046A260`, 941 B),
+     `CScenarioData_render` (`0x00457F90`, 930 B),
+     `CMenuConnect_load_address_list` (`0x00443130`, 881 B).
+   - **Small/medium close candidates**:
+     `commit_profile_ime_composition` (`0x0040E8B0`, 383 B — only the tail Shift-JIS
+     lead-byte `if / else` tail-merge at `+295` differs),
+     `GroupAPairCollision` / `GroupBPairCollision` (`0x0046BB10` / `0x0046BCA0`,
+     398 B each), `CMenuBattle_ctor` (`0x00440B50`, 800 B — 3 stack slot swaps),
+     `PracticeBattlePolicyView::update_428260` (`0x00428260`, 553+20 B — 2 `xor` pairs),
+     `CScenarioResult_update` (`0x00454A50`, 403 B), and the 2 authored functions
+     not yet in a match unit (`0x00405090` 364 B, `0x0040F200` 575 B).
+2. **Drive or investigate the 4 parked Roster Object `+0x28` roots** (currently
+   **11/15 exact**; all 4 are pinned on narrow `c2.dll` `TryTailMerge`/`Color`
+   residuals listed in the table above).
+3. **Classify/reconstruct the 207 `unknown`-origin review candidates** in
+   `config/function-origins.csv` (see open private contexts in
+   [ARTIFACTS.md](ARTIFACTS.md#private-inputs-still-in-use)).

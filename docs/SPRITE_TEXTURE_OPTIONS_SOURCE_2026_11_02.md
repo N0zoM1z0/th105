@@ -1,4 +1,11 @@
-# CSprite texture options: complete source, not exact
+# CSprite texture options: complete source (now exact)
+
+> [!NOTE]
+> **Resolved (2026-12-01, commit `fc44a548`)**: `CSprite_set_texture_options`
+> (`0x00406A90`) is now **canonical exact (334/334 bytes)** in
+> `exact-first-sprite-texture-options` by storing `value_04 = handle;` first
+> and passing ordinary `unsigned texture_width, texture_height;` locals while
+> keeping `DesignTextureHandle` intact. The text below is historical context.
 
 Target is original Japanese TH105 v1.06a, SHA-256
 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e.

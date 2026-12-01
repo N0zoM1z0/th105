@@ -29,8 +29,10 @@ void PracticeBattlePolicyView::update_428260()
     Fighter *fighters[2] = {first,second};
     if (get_game_mode()==GAME_MODE_PRACTICE) {
         switch(guard_policy_20) {
-        case 0: case 2: case 3: guard_0c=1; break;
+        case 0: guard_0c=1; break;
         case 1: guard_0c=0; break;
+        case 2: guard_0c=1; break;
+        case 3: guard_0c=1; break;
         case 4:
             if(static_cast<unsigned char>(is_state_13c_in_96_c7(second)))
                 guard_0c=0;
@@ -45,7 +47,7 @@ void PracticeBattlePolicyView::update_428260()
             first->unknown_484=1000;
             first->counter_482=1000;
             first->floor_486=0;
-            *reinterpret_cast<short *>(first->unknown_488)=0;
+            first->accumulated_counter_488=0;
         }
         if(is_state_13c_below_32(second)) {
             second->health_174=second->max_health_176;
@@ -53,7 +55,7 @@ void PracticeBattlePolicyView::update_428260()
             if(second->counter_482<spirit)spirit=second->counter_482;
             second->counter_482=static_cast<short>(spirit);
             second->unknown_484=1000;
-            *reinterpret_cast<short *>(second->unknown_488)=0;
+            second->accumulated_counter_488=0;
         }
         int mode;
         if(mode_10!=0) {
@@ -87,7 +89,7 @@ void PracticeBattlePolicyView::update_428260()
                 fighter->unknown_484=1000;
                 fighter->counter_482=1000;
                 fighter->floor_486=0;
-                *reinterpret_cast<short *>(fighter->unknown_488)=0;
+                fighter->accumulated_counter_488=0;
             }
         }
     }
