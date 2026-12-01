@@ -8,9 +8,9 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current canonical ledger totals.
 
-## Current frontier: Roster Object `+0x28` update roots (7/15 exact)
+## Current frontier: Roster Object `+0x28` update roots (8/15 exact)
 
-Seven Roster Object primary-vtable `+0x28` (`update_action_state`) roots are
+Eight Roster Object primary-vtable `+0x28` (`update_action_state`) roots are
 canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT` (zero byte
 differences across callable code and complete switch payloads):
 
@@ -23,10 +23,11 @@ differences across callable code and complete switch payloads):
 | Tenshi | `0x0064CD50` | 41,001 | 41,984 | 28 | `exact-first-tenshi-object-update` | `d7b81e0e` | [Tenshi](TENSHI_OBJECT_UPDATE_2026_10_25.md) |
 | Patchouli | `0x00520890` | 50,649 | 51,564 | 21 | `exact-first-patchouli-object-update` | `e3effbe6` | [Patchouli](PATCHOULI_OBJECT_UPDATE_2026_10_28.md) |
 | Suika | `0x005B0460` | 52,190 | 53,012 | 18 | `exact-first-suika-object-update` | `1c6d2ace` | [Suika](SUIKA_OBJECT_UPDATE_2026_10_28.md) |
+| Aya | `0x0061A290` | 19,522 | 19,992 | 7 | `gpt-web-aya-object-vslot28-full-root` | pending | [Aya](AYA_EVIDENCE.md) |
 
-### Remaining 8/15 Object `+0x28` roots (all on `main`, nonexact, no exact credit)
+### Remaining 7/15 Object `+0x28` roots (all on `main`, nonexact, no exact credit)
 
-All eight remaining Object `+0x28` roots now have their MI / typed-view
+All seven remaining Object `+0x28` roots have their MI / typed-view
 checkpoints committed directly on `main` (per-case tools remain under
 `build/object-update-work/tools/{casediff,convert2,payload_contract,pretty,rawdiff}.py`):
 
@@ -36,7 +37,6 @@ checkpoints committed directly on `main` (per-case tools remain under
 | **Alice** | `0x004FCAB0` | 62,278 / 63,248 B (40 cases) | `f795970a`: **38/40 exact owners**, `delta=+0`, 63,218/63,248 B (99.95%). Two `c2.dll` residuals (`827 c2` vs `900 c3` 20 B / `I1` vs `U1` tail-merge; `849` `Color` `edx`/`ecx` priority swap). | `exact-first-alice-object-update`, [Alice](ALICE_OBJECT_UPDATE_2026_10_28.md) |
 | **Sakuya** | `0x004E0D30` | 28,985 / 29,476 B (33 cases) | `f3b4f3a7`: **31/34 cases exact**, 4 real hunks (+ prolog remap; `case 901 c4` closed via `if/else`). Remaining: `815` (`0x4e3502` `FADD`, `0x4e37ed` `0xf0->0xf8`), `901 c1` (byte-identical to `859 c3`, unmerged `+85 B`), `999` (`0x4e7d9f` `0xf0->0xf8`). | `exact-first-sakuya-object-update`, [Sakuya](SAKUYA_OBJECT_UPDATE_2026_10_25.md) |
 | **Reimu** | `0x00496540` | 46,138 / 47,008 B (41 cases) | `23b34e8b`: **42/43 cases exact**, 6 hunks (all in `case 817`: `0x498CEB` `mov edi, 1` vs `lea edi, [ebx+1]` and `0x4993A9` vs `0x49984F` `call 0x4351C0` block placement). | `gpt-web-reimu-object-action-state`, [Reimu](REIMU_EVIDENCE.md) |
-| **Aya** | `0x0061A290` | 19,522 / 20,000 B (33 cases) | `1b520ed3`: **28/33 cases exact**, 10 total hunks (`case 852` closed to 0 hunks; zero `0xf0->0xf8` sites). Remaining: `815`/`816` (`select_sequence(2)` merge `-3 B`), `817` (`0x61b2dd` `FADD`), `861` (`+196 B` unmerged tail into `826`), `900`/`990` (`esp+0x18` vs `esp+0x14`). | `gpt-web-aya-object-vslot28-full-root`, [Aya](AYA_EVIDENCE.md) |
 | **Udonge** | `0x005D46C0` | 42,688 / 43,537 B (32 cases) | `9892f9d7`: reduced from 660 hunks to **31/32 cases instruction-exact**, 12 total hunks (`-24 B`; 58/58 LEA slots exact, zero `0xf0->0xf8` sites). Sole real instruction diff: `case 802` (`0x5d6114`) `mov ecx, esi` hoisted before `jne 0x5d615a` (even under RTM and `/GL /LTCG`), triggering a `-22 B` tail-merge from `case 821`. | `exact-first-udonge-object-update`, [Udonge](UDONGE_OBJECT_UPDATE_2026_10_28.md) |
 | **Marisa** | `0x004BBE00` | 48,771 / 49,745 B (43 cases) | `140ae318`: **33/43 cases exact**, `42/43` at `+0 B`, 27 total hunks (`+7 B`; hoisted `int count;` snapped all 10 `field_370` `FADD` sites). Remaining: `920 c10` `ebx`/`ebp` swap for `0`/`2` (`+7 B` / 13 hunks + 4 remap offsets) and 8 `0xf0->0xf8` sites (`804`, `821`, `827`, `863`, `999`). | `exact-first-marisa-object-update`, [Marisa](MARISA_OBJECT_UPDATE_2026_10_28.md) |
 | **Komachi** | `0x005F9420` | 27,874 / 28,520 B (28 cases) | MI typed-view rewrite at `-6 B` (`14/28` cases `+0 B`). Parked at `/LTCG` `sub esp, 0x48` vs `0x40` (standalone `/O2` does not overlap address-taken `float[3]` with `qword` spills; `/GL /LTCG` with non-escaping `spawn_unparented` does). | `exact-first-komachi-object-update`, [Komachi](KOMACHI_OBJECT_UPDATE_2026_10_25.md) |

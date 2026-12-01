@@ -43,6 +43,7 @@ public:
 void AyaObjectActionView::update_action_state()
 {
     float payload[3];
+    float scale;
     switch (action_id_13c) {
     case 800:
         if (phase_state_180 == 5) {
@@ -68,7 +69,7 @@ void AyaObjectActionView::update_action_state()
             }
         }
         if (sequence_index_13e == 1) {
-            float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.05f);
+            scale = static_cast<float>(sprite_004.reset_one_118 + 0.05f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
             heading_340[1] = static_cast<float>(heading_340[1] - 1.0);
@@ -116,16 +117,15 @@ void AyaObjectActionView::update_action_state()
             sprite_004.object_y_0ec += motion_core()->component_f4;
         }
         if (sequence_index_13e == 1) {
-            unsigned char const prior_alpha = sprite_004.color_a_10f;
             sprite_004.reset_one_118 = static_cast<float>(
                 sprite_004.reset_one_118 + static_cast<double>(0.1f));
             sprite_004.reset_one_11c = static_cast<float>(
                 sprite_004.reset_one_11c + static_cast<double>(0.1f));
-            if (prior_alpha < 5) {
+            if (sprite_004.color_a_10f < 5) {
                 retire();
                 return;
             }
-            sprite_004.color_a_10f = prior_alpha - 5;
+            sprite_004.color_a_10f -= 5;
         }
         if (sequence_index_13e == 2) {
             if (sprite_004.color_a_10f < 20) {
@@ -314,7 +314,7 @@ void AyaObjectActionView::update_action_state()
                 select_sequence(2);
         }
         if (sequence_index_13e == 3) {
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.05000000074505806);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -365,16 +365,15 @@ void AyaObjectActionView::update_action_state()
             sprite_004.object_y_0ec += motion_core()->component_f4;
         }
         if (sequence_index_13e == 1) {
-            unsigned char const prior_alpha = sprite_004.color_a_10f;
             sprite_004.reset_one_118 = static_cast<float>(
                 sprite_004.reset_one_118 + static_cast<double>(0.1f));
             sprite_004.reset_one_11c = static_cast<float>(
                 sprite_004.reset_one_11c + static_cast<double>(0.1f));
-            if (prior_alpha < 5) {
+            if (sprite_004.color_a_10f < 5) {
                 retire();
                 return;
             }
-            sprite_004.color_a_10f = prior_alpha - 5;
+            sprite_004.color_a_10f -= 5;
         }
         if (sequence_index_13e == 2) {
             if (sprite_004.color_a_10f < 20) {
@@ -408,7 +407,7 @@ void AyaObjectActionView::update_action_state()
                 + 8 * static_cast<signed char>(sprite_004.object_facing_100));
             sprite_004.reset_zero_128 = static_cast<float>(
                 sprite_004.reset_zero_128 + 10.0);
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.1f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -424,7 +423,7 @@ void AyaObjectActionView::update_action_state()
                 sprite_004.object_y_0ec + motion_core()->component_f4 * 0.25);
             sprite_004.reset_zero_128 = static_cast<float>(
                 sprite_004.reset_zero_128 + state_374);
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.02f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -487,15 +486,15 @@ void AyaObjectActionView::update_action_state()
             return;
         }
         CharacterObjectEffectEmitter *const owner = fighter_owner_348;
-        if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) >= 520
-            && *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) <= 524) {
-            if (*reinterpret_cast<short *>(
-                    reinterpret_cast<unsigned char *>(owner) + 0x13e) > 1
-                && sequence_index_13e <= 1) {
+        if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) < 520
+            || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13c) > 524) {
+            if (sequence_index_13e <= 1) {
                 select_sequence(2);
                 return;
             }
-        } else if (sequence_index_13e <= 1) {
+        } else if (*reinterpret_cast<short *>(
+                reinterpret_cast<unsigned char *>(owner) + 0x13e) > 1
+            && sequence_index_13e <= 1) {
             select_sequence(2);
             return;
         }
@@ -606,7 +605,7 @@ void AyaObjectActionView::update_action_state()
             sprite_004.object_y_0ec += motion_core()->component_f4;
         } break; case 1: {
             unsigned char const current_alpha = sprite_004.color_a_10f;
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.1f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -621,7 +620,7 @@ void AyaObjectActionView::update_action_state()
             unsigned char const current_alpha = sprite_004.color_a_10f;
             sprite_004.reset_zero_128 += state_370;
             state_370 = static_cast<float>(state_370 * 0.949999988079071);
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.1f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -676,7 +675,7 @@ void AyaObjectActionView::update_action_state()
             unsigned char const current_alpha = sprite_004.color_a_10f;
             sprite_004.reset_zero_128 = static_cast<float>(
                 sprite_004.reset_zero_128 + 10.0);
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.2f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -689,7 +688,7 @@ void AyaObjectActionView::update_action_state()
         if (sequence_index_13e == 2 || sequence_index_13e == 3) {
             sprite_004.reset_zero_128 = static_cast<float>(
                 sprite_004.reset_zero_128 + 30.0);
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + state_370);
             sprite_004.reset_one_118 = scale;
             state_370 = static_cast<float>(state_370 - 0.05000000074505806);
@@ -728,7 +727,7 @@ void AyaObjectActionView::update_action_state()
             sprite_004.object_y_0ec += motion_core()->component_f4;
         }
         if (sequence_index_13e == 5) {
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.05000000074505806);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -755,7 +754,7 @@ void AyaObjectActionView::update_action_state()
             state_364 += 6;
             if (state_364 >= 90) state_364 = 90;
             state_370 = static_cast<float>(state_370 + 0.05000000074505806);
-            float const scale = static_cast<float>(lookup_orientation_sine(state_364) + 1.0 + state_370);
+            scale = static_cast<float>(lookup_orientation_sine(state_364) + 1.0 + state_370);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
         }
@@ -768,7 +767,7 @@ void AyaObjectActionView::update_action_state()
                 static_cast<float>(sprite_004.object_facing_100) * motion_core()->component_f0;
             sprite_004.object_y_0ec = static_cast<float>(sprite_004.object_y_0ec + motion_core()->component_f4 * 0.25);
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + state_374);
-            float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.02f);
+            scale = static_cast<float>(sprite_004.reset_one_118 + 0.02f);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
             if (!negative_counter) { if (sprite_004.color_a_10f <= 5) { retire(); return; } sprite_004.color_a_10f -= 5; }
         }
@@ -805,7 +804,7 @@ void AyaObjectActionView::update_action_state()
         }
         if (sequence_index_13e == 5) {
             unsigned char const current_alpha = sprite_004.color_a_10f;
-            float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.2f);
+            scale = static_cast<float>(sprite_004.reset_one_118 + 0.2f);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + 15.0);
             if (current_alpha <= 20) { retire(); return; }
@@ -813,7 +812,7 @@ void AyaObjectActionView::update_action_state()
         }
         if (sequence_index_13e == 6) {
             unsigned char const current_alpha = sprite_004.color_a_10f;
-            float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.15f);
+            scale = static_cast<float>(sprite_004.reset_one_118 + 0.15f);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + 25.0);
             if (current_alpha <= 10) { retire(); return; }
@@ -869,7 +868,7 @@ void AyaObjectActionView::update_action_state()
             }
         } break; case 1: {
             unsigned char const current_alpha = sprite_004.color_a_10f;
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.1f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -884,7 +883,7 @@ void AyaObjectActionView::update_action_state()
             unsigned char const current_alpha = sprite_004.color_a_10f;
             sprite_004.reset_zero_128 += state_370;
             state_370 = static_cast<float>(state_370 * 0.949999988079071);
-            float const scale = static_cast<float>(
+            scale = static_cast<float>(
                 sprite_004.reset_one_118 + 0.1f);
             sprite_004.reset_one_118 = scale;
             sprite_004.reset_one_11c = scale;
@@ -1002,7 +1001,7 @@ void AyaObjectActionView::update_action_state()
                 phase_state_180 = 0;
             }
             if (phase_state_180) {
-                if (++state_364 >= 6) { phase_state_180 = 0; state_364 = 0; }
+                if (++state_364 >= 6) { state_364 = 0; phase_state_180 = 0; }
             }
         }
         if (sequence_index_13e == 1) {
@@ -1228,7 +1227,7 @@ void AyaObjectActionView::update_action_state()
         if (sequence_index_13e == 1) {
             unsigned char const current_alpha = sprite_004.color_a_10f;
             sprite_004.reset_zero_128 = static_cast<float>(sprite_004.reset_zero_128 + 10.0);
-            float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.3f);
+            scale = static_cast<float>(sprite_004.reset_one_118 + 0.3f);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
             if (current_alpha <= 15) { retire(); return; } sprite_004.color_a_10f = static_cast<unsigned char>(current_alpha - 15);
         }
@@ -1256,7 +1255,7 @@ void AyaObjectActionView::update_action_state()
             sprite_004.object_y_0ec += motion_core()->component_f4;
         }
         if (sequence_index_13e == 5) {
-            float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.05000000074505806);
+            scale = static_cast<float>(sprite_004.reset_one_118 + 0.05000000074505806);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
             heading_340[1] = static_cast<float>(heading_340[1] - 3.0); if (heading_340[1] < 1.0f) heading_340[1] = 1.0f;
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
@@ -1285,7 +1284,7 @@ void AyaObjectActionView::update_action_state()
             }
         }
         if (sequence_index_13e == 7) {
-            float const scale = static_cast<float>(sprite_004.reset_one_118 + 0.05000000074505806);
+            scale = static_cast<float>(sprite_004.reset_one_118 + 0.05000000074505806);
             sprite_004.reset_one_118 = scale; sprite_004.reset_one_11c = scale;
             heading_340[1] = static_cast<float>(heading_340[1] - 3.0); if (heading_340[1] < 1.0f) heading_340[1] = 1.0f;
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
@@ -1644,8 +1643,9 @@ aya900_advance:
             sprite_004.object_y_0ec += motion_core()->component_f4;
             goto aya900_advance;
         case 4: {
-            sprite_004.reset_one_118 = static_cast<float>(sprite_004.reset_one_118 + 0.05000000074505806);
-            sprite_004.reset_one_11c = sprite_004.reset_one_118;
+            scale = static_cast<float>(sprite_004.reset_one_118 + 0.05000000074505806);
+            sprite_004.reset_one_118 = scale;
+            sprite_004.reset_one_11c = scale;
             heading_340[1] = static_cast<float>(heading_340[1] - 1.0); if (heading_340[1] < 1.0f) heading_340[1] = 1.0f;
             motion_core()->set_oriented_components_f0_f4(heading_340[0], heading_340[1]);
             sprite_004.object_x_0e8 +=
@@ -1906,28 +1906,24 @@ aya900_advance:
                 payload[0] = static_cast<float>(-70.0f - static_cast<unsigned>(selector_random_roll(40))); payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0); payload[2] = 7.0f;
                 effect_emitter()->spawn_unparented_related_object(903, sprite_004.object_x_0e8, sprite_004.object_y_0ec, static_cast<unsigned char>(sprite_004.object_facing_100), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f) { retire(); return; }
-            if (time_counter_144 >= 60) { retire(); return; }
+            if (sprite_004.object_x_0e8 > 1380.0f || sprite_004.object_x_0e8 < -100.0f || sprite_004.object_y_0ec > 1000.0f || sprite_004.object_y_0ec < -160.0f || time_counter_144 >= 60) { retire(); return; }
             break;
         default:
             break;
         }
-        if (advance_frame_and_dispatch())
-            retire();
-        return;
+        break;
     }
 
     case 980:
         // This ten-byte physical owner is independently shared by ReimuObject,
         // AliceObject, YoumuObject and AyaObject +0x28 roots.
         effect_emitter()->update_ping_pong_motion_and_periodic_spawn();
-        if (advance_frame_and_dispatch())
-            retire();
-        return;
+        break;
 
     case 990: {
-        sprite_004.reset_one_118 = static_cast<float>(sprite_004.reset_one_118 + 0.30000001192092896);
-        sprite_004.reset_one_11c = sprite_004.reset_one_118;
+        scale = static_cast<float>(sprite_004.reset_one_118 + 0.30000001192092896);
+        sprite_004.reset_one_118 = scale;
+        sprite_004.reset_one_11c = scale;
         if (advance_frame_and_dispatch())
             retire();
         return;
@@ -1998,6 +1994,8 @@ aya900_advance:
         advance_frame_and_dispatch();
         return;
     }
+    if (advance_frame_and_dispatch())
+        retire();
 }
 
 } // namespace th105

@@ -17891,7 +17891,7 @@ source = "src/characters/AyaObjectActionState.cpp"
 object = "build/match-units/GptWeb_AyaObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "JP1.06a AyaObject update 0x0061A290 callable 19522 / payload 20000; current nonexact checkpoint reaches 18/34 exact owners (28/34 at +0 byte delta, 20168B tail) using typed AnimationSpriteState BGRA fields and unsigned char direction on 0x00435240. Remaining +196B delta is actions:861 not cascading TryTailMerge into actions:826 in the full 34-case switch, plus local residuals in 802/812/815/816/821/852/900/903/990. No exact credit. docs/AYA_EVIDENCE.md."
+notes = "Exact JP1.06a AyaObject primary-vtable +0x28 update root 0x0061A290 (33 actions/default, 19522 callable / 19992 payload bytes, 7 jump tables and 1 remap table) using typed AnimationSpriteState BGRA fields and natural C++. docs/AYA_EVIDENCE.md."
 
 [[units.gpt-web-aya-object-vslot28-full-root.functions]]
 address = "0x0061A290"
@@ -17915,6 +17915,25 @@ rel32_targets = [
   "?spawn_owned_object_via_manager@FighterOwnedObjectSpawnView@th105@@QAEHHMMHHHH@Z=0x00465190",
   "?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
   "?update_ping_pong_motion_and_periodic_spawn@CharacterObjectEffectEmitter@th105@@QAEXXZ=0x0053CBC0",
+]
+
+[units.gpt-web-aya-object-vslot28-full-root.functions.switch_payload]
+size = 19992
+sha256 = "a33b642dd03ba8a268fa5fd31aa6566d9de29b722201b679ecd5a02c0a55fa9f"
+alignment_hex = "8bff"
+load_offset = 38
+jump_offset = 45
+table_offset = 19524
+table_entries = 33
+map_offset = 19656
+map_size = 199
+additional_tables = [
+  { table_offset = 19856, jump_offset = 12586, table_entries = 6, alignment_hex = "90" },
+  { table_offset = 19880, jump_offset = 13762, table_entries = 6, alignment_hex = "" },
+  { table_offset = 19904, jump_offset = 14042, table_entries = 4, alignment_hex = "" },
+  { table_offset = 19920, jump_offset = 15547, table_entries = 4, alignment_hex = "" },
+  { table_offset = 19936, jump_offset = 17179, table_entries = 4, alignment_hex = "" },
+  { table_offset = 19952, jump_offset = 17352, table_entries = 10, alignment_hex = "" },
 ]
 
 [units.gpt-web-yukari-event-bridge]
