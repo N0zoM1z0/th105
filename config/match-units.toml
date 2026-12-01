@@ -30869,7 +30869,7 @@ source = "src/ui/SpriteTextureOptions.cpp"
 object = "build/match-units/ExactFirst_SpriteTextureOptions.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = false
-notes = "Complete334-byte actual CSprite texture policy; first mismatch149 remains nonexact. Six bounded query-return fixtures agree; no exact credit. docs/SPRITE_TEXTURE_OPTIONS_SOURCE_2026_11_02.md."
+notes = "Complete 334-byte CSprite::set_texture_options; canonical 334/334 exact using DesignTextureHandle, value_04 = handle first, and ordinary texture_width/texture_height locals."
 
 [[units.exact-first-sprite-texture-options.functions]]
 address = "0x00406A90"
