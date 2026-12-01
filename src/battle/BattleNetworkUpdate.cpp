@@ -45,16 +45,17 @@ int CBattleSV::update()
                 }
             }
             session->flush_replay_values_44d800();
-            return 13;
+        } else {
+            if(!session->sink_6c0)session->sink_6c0=session->pending_sink_6d8;
+            return 8;
         }
+    } else {
         if(!session->sink_6c0)session->sink_6c0=session->pending_sink_6d8;
-        return 8;
+        switch(g_scene_renderer->scene_phase()) {
+        case 1:return 8;
+        }
     }
-    if(!session->sink_6c0)session->sink_6c0=session->pending_sink_6d8;
-    switch(g_scene_renderer->scene_phase()) {
-    case 1:return 8;
-    default:return 13;
-    }
+    return 13;
 }
 
 int CBattleCL::update()
@@ -73,17 +74,18 @@ int CBattleCL::update()
                 }
             }
             session->flush_replay_values_44d800();
-            return 14;
+        } else {
+            if(!session->sink_6c0)session->sink_6c0=session->pending_sink_6d8;
+            return 9;
         }
+    } else {
         if(!session->sink_6c0)session->sink_6c0=session->pending_sink_6d8;
-        return 9;
+        switch(g_scene_renderer->scene_phase()) {
+        case 1:
+            reinterpret_cast<CInputManager *>(get_combined_menu_input())->reset_counters();
+            return 8;
+        }
     }
-    if(!session->sink_6c0)session->sink_6c0=session->pending_sink_6d8;
-    switch(g_scene_renderer->scene_phase()) {
-    case 1:
-        reinterpret_cast<CInputManager *>(get_combined_menu_input())->reset_counters();
-        return 8;
-    default:return 14;
-    }
+    return 14;
 }
 }

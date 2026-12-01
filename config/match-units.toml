@@ -25240,7 +25240,7 @@ source = "src/battle/BattleNetworkUpdate.cpp"
 object = "build/match-units/ExactFirst_BattleNetworkUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "RTTI-owned CBattleSV/CL update roots, current mode3 and UI-selection branches; native copy and replay flush contracts."
+notes = "RTTI-owned CBattleSV/CL update roots; exact 247/247 (0x00426180) and 267/267 (0x00426380) canonical bytes with unified trailing return."
 
 [[units.exact-first-battle-network-update.functions]]
 address = "0x00426180"
