@@ -39,13 +39,15 @@ bool CMenuConnectAddressListView::load_address_list_443130()
  if(!token)return false;
  text.append(token,std::strlen(token));
  text.append("<br>",4);
- rows.push_back(std::string(token));
- for(int i=1;i<16;++i){
+ rows.push_back(token);
+ int i=1;
+ while(token!=0&&i<16){
   token=strtok_s(0,delimiters,&context);
   if(!token)break;
   text.append(token,std::strlen(token));
   text.append("<br>",4);
-  rows.push_back(std::string(token));
+  rows.push_back(token);
+  ++i;
  }
  delete[] buffer;
  texture=g_title_resource_manager.create_text_texture(text.c_str(),profile_editor_records,256,256,0,0).value;
