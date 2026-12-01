@@ -28,7 +28,6 @@ struct CsvReaderRuntimeInit {
     unsigned current_field_position_28;
     unsigned char parser_comment_2c;
     unsigned char parser_quote_2d;
-    unsigned char reserved_2e[2];
 
     CsvReaderRuntimeInit()
         : row_map_04(0), row_map_capacity_08(0), row_start_0c(0), row_count_10(0),
@@ -55,11 +54,8 @@ void EventEffectStateData::initialize_effect_runtime()
     emitter_48.load_effect_resource_and_preallocate(
         "data/weather/effect/effect.pat", 0);
 
-    resources_08.assign(17,0);
-    {
-        CEffectSprite prototype;
-        sprites_18.assign(17, prototype);
-    }
+    resources_08.assign(17, 0);
+    sprites_18.assign(17, CEffectSprite());
 
     for (int i = 0; i < 17; ++i) {
         char path[260];
@@ -77,8 +73,7 @@ void EventEffectStateData::initialize_effect_runtime()
     for (;;) {
         signed char key = static_cast<signed char>(reader.next_int());
         std::vector<unsigned char> row;
-        const unsigned char zero = 0;
-        row.insert(row.begin(), 17, zero);
+        row.assign(17, 0);
         for (int i = 0; i <= 16; ++i)
             row[i] = static_cast<unsigned char>(reader.next_int());
         stage_rows_3c.insert(

@@ -28273,7 +28273,7 @@ source = "src/battle/EventEffectRuntimeInitialize.cpp"
 object = "build/match-units/ExactFirst_EventEffectRuntimeInitialize.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete weather resource/stage CSV policy with actual0xE8 CEffectSprite assign and row lifetime across advance_row. Source946/native941 remains nonexact on frame-slot allocation; no prefix credit. docs/EVENT_EFFECT_INITIALIZE_2026_10_29.md."
+notes = "Exact 941/941-byte weather resource and stage CSV initialization: temporary CEffectSprite(), row.assign(17, 0), and natural CsvReaderRuntimeInit without an artificial trailing char[2] array that previously triggered /GS buffer promotion."
 
 [[units.exact-first-event-effect-initialize.functions]]
 address = "0x0046A260"
