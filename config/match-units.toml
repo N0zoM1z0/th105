@@ -30954,7 +30954,7 @@ source = "src/battle/OutcomePaths.cpp"
 object = "build/match-units/ExactFirst_OutcomePathB.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete542-byte outcome path B source. Ordinary VC8 remains nonexact; existing exact sibling and dispatcher retain their separate unit. docs/OUTCOME_B_SOURCE_2026_11_03.md."
+notes = "Complete542-byte outcome path B source. Signed16 depletion snapshots and separate wrapped result recover all three native return paths; candidate542/native542 remains nonexact at+244 (29 byte positions: normalization/store scheduling and suffix register rotation). Exact sibling and dispatcher replay separately. docs/OUTCOME_B_SOURCE_2026_11_03.md."
 
 [[units.exact-first-outcome-path-b.functions]]
 address = "0x0046D610"

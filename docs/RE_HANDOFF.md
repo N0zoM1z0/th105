@@ -122,6 +122,16 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 ## Next useful actions
 
+Current bounded checkpoint (2026-12-01): `CollisionContext::try_outcome_path_b`
+at `0x0046D610` now preserves the target's signed16 depletion comparison and
+emits 542/native542 bytes with all three return paths at native offsets.
+It remains nonexact: 29 byte positions differ, starting at `0x46D704`
+(counter store versus normalization scheduling), followed by temporary-register
+rotation from `0x46D736`. See the
+[path B note](OUTCOME_B_SOURCE_2026_11_03.md#signed-depletion-snapshots-and-return-layout-2026-12-01)
+for raw-target evidence, failed controls and focused commands. Path A and the
+dispatcher in the same source freshly replayed exact; no shared headers changed.
+
 1. **Drive the remaining 4 near-exact Object `+0x28` roots on `main`** (currently **11/15 exact**):
    - `AliceObject` (`0x004FCAB0`, 38/40 exact owners, 30 diff bytes in `827 c2/900 c3` & `849`)
    - `YoumuObject` (`0x0053CEA0`, 29/30 exact, 2 real hunks / `+14 B` in `930 c4`)
