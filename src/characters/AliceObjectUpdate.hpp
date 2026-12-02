@@ -63,8 +63,15 @@ struct AliceUpdateOwnerView {
     void dispatch_indexed_event_member(unsigned index);
 };
 
-// Pointer-only primary call view; do not instantiate as a recovered allocation.
-class AliceObjectUpdateView {
+// CharacterObject's non-primary lifetime subobject at +0x330.
+class AliceLifetimeBase {
+public:
+    int lifetime_330;
+    unsigned char pad_334[0x4];
+};
+
+// Primary AttackObject subobject at +0x000..+0x330.
+class AliceAttackBase {
 public:
     virtual void slot00();
     virtual void slot04();
@@ -77,40 +84,6 @@ public:
     virtual unsigned char next_sequence_frame();
     virtual void slot24();
     virtual void update_action_state();
-
-    unsigned char advance_frame();
-    unsigned char advance_six(int limit);
-    unsigned char advance_phase(int limit);
-    unsigned char emit_repeated(int mode, int count200, int count201);
-    void replace_secondary(int, float, int, int, int);
-    void release_secondary();
-    void release_auxiliary();
-    void turn_heading(float bias, float max_step, float y_offset);
-    float stage_surface_height();
-    int has_crossed_stage_surface_while_descending();
-    void publish_battle_layout_scalar(float value);
-    void emit_effect(int effect_code, float x, float y, unsigned char direction, int trailing);
-    unsigned char update_owner_tracking_and_proximity();
-    unsigned char update_flight_state(short expected_state);
-    void *spawn_unparented(int action_id, float x, float y, signed char facing, signed char layer, const void *payload, int count);
-    void *spawn_parented(int action_id, float x, float y, signed char facing, signed char layer, const void *payload, int count);
-    void publish_bounds_descriptor(int x1, int y1, int x2, int y2, short m10, short m12, short m14);
-    void *position_relative_to_owner(int, int);
-    void update_ping_pong_motion();
-    __forceinline bool retire_on_collision5() {
-        if (field_180 == 5) { --lifetime_330; return true; }
-        return false;
-    }
-    __forceinline bool emit_or_retire(int mode, int c1, int c2) {
-        if (emit_repeated(mode, c1, c2)) { --lifetime_330; return true; }
-        return false;
-    }
-    __forceinline bool is_oob() const {
-        return x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -160.0;
-    }
-    __forceinline bool is_vx_over5() const {
-        return velocity_x_f4 > 5.0f;
-    }
 
     AliceUpdateMotionView motion_004;
     unsigned char pad_005[0xe7];
@@ -149,8 +122,48 @@ public:
     int field_180;
     signed char byte_184;
     unsigned char pad_185[0x1ab];
-    int lifetime_330;
-    unsigned char pad_334[0x8];
+};
+
+// Pointer-only primary call view; do not instantiate as a recovered allocation.
+class AliceObjectUpdateView : public AliceLifetimeBase, public AliceAttackBase {
+public:
+    virtual void update_action_state();
+
+    unsigned char advance_frame();
+    unsigned char advance_six(int limit);
+    unsigned char advance_phase(int limit);
+    unsigned char emit_repeated(int mode, int count200, int count201);
+    void replace_secondary(int, float, int, int, int);
+    void release_secondary();
+    void release_auxiliary();
+    void turn_heading(float bias, float max_step, float y_offset);
+    float stage_surface_height();
+    int has_crossed_stage_surface_while_descending();
+    void publish_battle_layout_scalar(float value);
+    void emit_effect(int effect_code, float x, float y, unsigned char direction, int trailing);
+    unsigned char update_owner_tracking_and_proximity();
+    unsigned char update_flight_state(short expected_state);
+    void *spawn_unparented(int action_id, float x, float y, signed char facing, signed char layer, const void *payload, int count);
+    void *spawn_parented(int action_id, float x, float y, signed char facing, signed char layer, const void *payload, int count);
+    void publish_bounds_descriptor(int x1, int y1, int x2, int y2, short m10, short m12, short m14);
+    void *position_relative_to_owner(int, int);
+    void update_ping_pong_motion();
+    __forceinline bool retire_on_collision5() {
+        if (field_180 == 5) { --lifetime_330; return true; }
+        return false;
+    }
+    __forceinline bool emit_or_retire(int mode, int c1, int c2) {
+        if (emit_repeated(mode, c1, c2)) { --lifetime_330; return true; }
+        return false;
+    }
+    __forceinline bool is_oob() const {
+        return x_ec > 1380.0f || x_ec < -100.0 || y_f0 > 1000.0 || y_f0 < -160.0;
+    }
+    __forceinline bool is_vx_over5() const {
+        return velocity_x_f4 > 5.0f;
+    }
+
+    unsigned char pad_338[0x4];
     signed char layer_33c;
     unsigned char pad_33d[0x3];
     float *params_340;
@@ -205,6 +218,9 @@ ALICE_OBJ_CHECK(AliceUpdateOwnerView, doll_x_7b0, 0x7b0);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, doll_y_7c0, 0x7c0);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, byte_7d0, 0x7d0);
 ALICE_OBJ_CHECK(AliceUpdateOwnerView, doll_flag_7d1, 0x7d1);
+
+typedef char Check_AliceLifetimeBase_size[sizeof(AliceLifetimeBase) == 0x08 ? 1 : -1];
+typedef char Check_AliceAttackBase_size[sizeof(AliceAttackBase) == 0x330 ? 1 : -1];
 
 ALICE_OBJ_CHECK(AliceObjectUpdateView, motion_004, 0x004);
 ALICE_OBJ_CHECK(AliceObjectUpdateView, x_ec, 0x0ec);

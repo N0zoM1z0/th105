@@ -254,3 +254,29 @@ Two compiler-level residuals remain open:
    neither `0x4FCAB0` nor `0x5034ED` contains `150` in `resources/th105.exe`.
    VC8 RTM, `/GL` + `/LTCG`, `/fp:strict`, `/Oy-`, `/Oi-`, `/Ob0`, `/Ob1`, and
    40+ natural C++ shapes in `case 849` all leave the same swap.
+
+## Actual base layout and complete switch contract (2026-12-02)
+
+The selected view now places the eight-byte lifetime base at `+0x330` and the
+polymorphic attack base at `+0x000`, matching `CharacterObject.hpp` and the exact
+78-byte `CharacterObject` constructor at `0x492F90`. Compile-time checks cover
+both base sizes and the existing member offsets. This corrects the earlier
+manifest's “MI” description: the previous view was flat. Moving the fields alone
+preserves every emitted byte, including the existing 30-byte residual.
+
+The unit now pins the entire 63,248-byte payload: 62,278 callable bytes,
+18 tables with 176 local DIR32 destination words, 260 index bytes and all
+alignment. Full relocation replay confirms that the complete metadata suffix
+already agrees. The canonical payload SHA-256 is
+`b5f1d1f54aa2c649cf091ff2f25162333ac357b6c0b018b85886a08f46ba3d92`;
+the target hash remains `b293547a...` above. Strict full-payload verification
+correctly rejects the first difference at `0x501F09`.
+
+Calling an inline lifetime-base `retire()` throughout the root introduces extra
+tail merges and x87 scheduling differences. Giving the owner the same attack
+base does not repair that result. Unsigned modular color addition and a captured
+unsigned alpha in `827 c2` still allow the unwanted merge with `900 c3`.
+All of those source controls were discarded. Evidence is under
+`build/alice-mi-work/`, especially `final.json`, `complete-comparison.json` and
+`full-payload-rejection.txt`. The next problem remains the two compiler residuals
+above; this checkpoint adds no exact credit.

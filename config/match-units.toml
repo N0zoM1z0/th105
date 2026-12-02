@@ -26566,7 +26566,7 @@ source = "src/characters/AliceObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_AliceObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "MI typed-view AliceObject slot 28 at 0x004FCAB0 (nonexact). Matches 62278 callable / 63248 18-table payload bytes (delta +0), 38/40 exact owners, 63218/63248 bytes identical (30 diff bytes in 827 c2/900 c3 and 849 Color swap). See docs/ALICE_OBJECT_UPDATE_2026_10_28.md."
+notes = "Nonexact AliceObject slot 28 at 0x004FCAB0: 62278 callable / 63248 complete payload bytes, 18 switch tables and 260 index bytes. The target-backed lifetime/attack base layout preserves the 30-byte residual in 827 c2 and 849. No exact credit. docs/ALICE_OBJECT_UPDATE_2026_10_28.md."
 
 [[units.exact-first-alice-object-update.functions]]
 address = "0x004FCAB0"
@@ -26731,6 +26731,36 @@ dir32_targets = [
     "__real@c3820000=_alice_object_update_006c49c8",
     "__real@c3960000=_alice_object_update_006c4204",
     "?g_match_identifier@th105@@3HA=_alice_object_update_match_identifier",
+]
+
+[units.exact-first-alice-object-update.functions.switch_payload]
+size = 63248
+sha256 = "b293547ae355c58990d6bdb38fb5c1e26bb199556aa123a9dfb4a8b7dc0e00b0"
+alignment_hex = "8bff"
+load_offset = 41
+jump_offset = 48
+table_offset = 62280
+table_entries = 39
+map_offset = 62436
+map_size = 200
+additional_tables = [
+    { table_offset = 62636, jump_offset = 919, table_entries = 7, alignment_hex = "" },
+    { table_offset = 62664, jump_offset = 2235, table_entries = 6, alignment_hex = "" },
+    { table_offset = 62688, jump_offset = 3717, table_entries = 7, alignment_hex = "" },
+    { table_offset = 62716, jump_offset = 5077, table_entries = 7, alignment_hex = "" },
+    { table_offset = 62744, jump_offset = 7016, table_entries = 11, alignment_hex = "" },
+    { table_offset = 62788, jump_offset = 12512, table_entries = 5, alignment_hex = "" },
+    { table_offset = 62808, jump_offset = 13335, table_entries = 6, alignment_hex = "" },
+    { table_offset = 62832, jump_offset = 14266, table_entries = 11, alignment_hex = "" },
+    { table_offset = 62876, jump_offset = 20570, table_entries = 7, alignment_hex = "" },
+    { table_offset = 62904, jump_offset = 27238, table_entries = 15, alignment_hex = "", map_offset = 62964, map_size = 25, load_offset = 27231 },
+    { table_offset = 62992, jump_offset = 47387, table_entries = 23, alignment_hex = "8d4900", map_offset = 63084, map_size = 35, load_offset = 47380 },
+    { table_offset = 63120, jump_offset = 54549, table_entries = 6, alignment_hex = "90" },
+    { table_offset = 63144, jump_offset = 55724, table_entries = 7, alignment_hex = "" },
+    { table_offset = 63172, jump_offset = 56468, table_entries = 4, alignment_hex = "" },
+    { table_offset = 63188, jump_offset = 58891, table_entries = 6, alignment_hex = "" },
+    { table_offset = 63212, jump_offset = 59494, table_entries = 4, alignment_hex = "" },
+    { table_offset = 63228, jump_offset = 61923, table_entries = 5, alignment_hex = "" },
 ]
 
 [units.exact-first-audio-scheduler-thread]
