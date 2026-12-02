@@ -46,3 +46,34 @@ not solve the independently demonstrated full-EH mismatch.
 Source, match units, origins and all progress totals stay unchanged. This path is
 closed under these current source graphs until independent source/build-boundary
 evidence changes the cleanup ABI.
+
+## Independently exact guard destructor and missing inventory entry, 2026-12-02
+
+The selected ordinary receive TU already emits `NetworkReceiveLock::~NetworkReceiveLock`
+as a complete 13-byte COFF COMDAT. It strictly equals raw target `0x401870`:
+`412c589f58569051c096c915309abad468ab352f9d5d1272d8f932312177f428`.
+The five instructions load the stored wrapper pointer, add four, call the
+PE-attested `LeaveCriticalSection` IAT and return. Seven INT3 bytes separate
+this entry from the accepted 25-byte constructor; three more follow its RET
+before 401880.
+The full IAT DIR32 at +8 is replayed by the comparator.
+
+This entry was absent from the candidate inventory. It is now registered and
+selected with the existing constructor's explicit source class. Unlocking is
+an authored destructor body: destroying its pointer member implicitly would
+perform no such operation. No new destructor definition or forced emission is
+needed. The network unit freshly retains entry14 and constructor25 and adds
+this complete 13-byte match. Key148 and checked-access33 remain uncredited
+origin-review controls. The larger receive/request functions stay nonexact.
+
+The omission also blocked the existing BGM lifetime unit's target-callee map.
+With the entry present, that full comparison reaches its actual unresolved
+cleanup ABI: lookup404330 still fails cleanup funclet0, and its linked lock
+destructor consumes EAX. The four previously accepted BGM lifetime functions
+(402880,403F60,4180F0,418A00), including required EH, replay exact individually.
+Thus the ordinary ECX provider is now independently qualified, while the
+current CIL cleanup mismatch remains. Original guard TU/link ownership is open.
+
+Current formal receipts are `receive-lock.json`, `bgm-lifetime-with-guard.json`
+and `bgm-accepted.json` in `build/network-context-work/`. No gameplay source or
+compiler flags change in this checkpoint.

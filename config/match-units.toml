@@ -18932,7 +18932,7 @@ source = "src/network/NetworkWinsockReceiveThread.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Full UDP receive/request/callback TU with actual native map/vector and private lookup/key/checked-access/rejection/endpoint-list definitions. Request1355 uses observed minimum81-byte reply, two RAII scopes and native twelve-byte tree insertion result; complete source remains nonexact. Actual caller/key148 and checked-access33 bodies recover private inputs without ABI adapters. The two exact dependency controls retain origin review and earn no authored/source/exclusion credit. Main loop1456+56 remains nonexact; callback14 stays exact. Connection415340 now has complete persistent-request/DNS/stack-handoff source; complete callback415D60 owns request handoff/probe/retry/auxiliary socket behavior. A genuine mixed COFF/LTCG control now links with actual peer-removal/acceptance/thread sources; no missing implementation remains. No inflated packet or synthetic callee. Connection request allocation now uses genuine array new665B8A, preserving CRT free and failure side effects. All seven ordinary comparison payloads are unchanged; fresh mixed link remains542 bytes with84 diagnostic differences. docs/ALLOCATOR_INTERFACES_2026_10_19.md."
+notes = "Full UDP receive/request/callback TU with actual native map/vector and private lookup/key/checked-access/rejection/endpoint-list definitions. Request1355 uses observed minimum81-byte reply, two RAII scopes and native twelve-byte tree insertion result; complete source remains nonexact. Actual caller/key148 and checked-access33 bodies recover private inputs without ABI adapters. The two exact dependency controls retain origin review and earn no authored/source/exclusion credit. Main loop1456+56 remains nonexact; callback14 and naturally emitted lock ctor25/dtor13 are exact. Connection415340 now has complete persistent-request/DNS/stack-handoff source; complete callback415D60 owns request handoff/probe/retry/auxiliary socket behavior. A genuine mixed COFF/LTCG control now links with actual peer-removal/acceptance/thread sources; no missing implementation remains. No inflated packet or synthetic callee. Connection request allocation now uses genuine array new665B8A, preserving CRT free and failure side effects. All seven ordinary comparison payloads are unchanged; fresh mixed link remains542 bytes with84 diagnostic differences. docs/ALLOCATOR_INTERFACES_2026_10_19.md."
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x0041D7B0"
@@ -18987,6 +18987,10 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?push_back@?$vector@U
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00401850"
 symbol_base = "??0NetworkReceiveLock@th105@@QAE@PAUCriticalSectionWrapper@1@@Z"
+
+[[units.cross-v106a-network-winsock-receive-thread.functions]]
+address = "0x00401870"
+symbol_base = "??1NetworkReceiveLock@th105@@QAE@XZ"
 
 [units.cross-v106a-network-winsock-peer-removal]
 kind = "probe"

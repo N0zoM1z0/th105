@@ -128,7 +128,15 @@ Current totals come from the canonical status command above and
 [PROGRESS.md](PROGRESS.md). The remaining authored work includes the four
 parked Object roots and the medium/small functions below.
 
-Latest completion: **BGM playback worker `0x00403B90`, 326/326 bytes** in
+Latest completion: **lock-guard destructor `0x00401870`, 13/13 bytes**, naturally
+emitted by the existing receive TU. The previously omitted candidate is now
+registered beside its accepted constructor. Its explicit unlock body and full
+IAT relocation are exact; no source change was needed. This also lets the BGM
+lifetime comparator reach its real cleanup-ABI mismatch. Four accepted BGM
+lifetimes with EH and the network entry/constructor replay exact; see
+[the evidence](NETWORK_REJECTION_FULL_EH_2026_11_01.md#independently-exact-guard-destructor-and-missing-inventory-entry-2026-12-02).
+
+The earlier **BGM playback worker `0x00403B90`, 326/326 bytes** is exact in
 `exact-first-bgm-playback-worker`. The actual service/stream/token graph plus
 a separate `/Ob1` volume-method CIL module naturally restores the private EDI
 update call and all 98 worker instructions. Seven affected accepted functions
