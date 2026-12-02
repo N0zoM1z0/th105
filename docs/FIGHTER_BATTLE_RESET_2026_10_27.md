@@ -49,6 +49,35 @@ The next question is the EAX/EDX allocation of the signed lookup arguments and
 late virtual targets under the recovered interface. The original 25-byte
 CL/AL cascade is no longer the current blocker.
 
+### Temporary-register rotation, 2026-12-02
+
+Hardware watches now identify the three remaining signed-word conversions'
+physical assignments in `RegAssignDsts`, at the write `0x10BDA6D8`, rather
+than in `ChoosePhysReg`. The two lookup arguments become EDX; the record value
+becomes EAX. The complete traced COFF still reproduces the 13-byte candidate.
+
+A second read-only probe records `_RegMap` and `_NextIntPos` immediately before
+and after these operations. **EAX is free for both lookup arguments.** Their
+allocation starts at `0x10D0CFD8`, the EDX entry of the integer preference list;
+after choosing EDX, `RegAssign` wraps the cursor to `0x10D0CFD0` (EAX). The
+record-value conversion later starts there and chooses EAX. This supersedes
+the hypothesis that the live front pointer alone blocks EAX for the arguments.
+The upstream selection of that pointer into EAX remains independently observed.
+
+The backend resets `_NextIntPos` to the start at `0x10BDA34F` inside
+`RegSimpleAssignBody` for each function. Reordering earlier functions in a TU
+cannot directly seed this cursor. The unresolved input is the sequence of
+allocations inside this function before the remaining instructions, including
+temporaries that later disappear.
+
+Three source controls all preserve the complete 13-byte candidate: use the
+existing `ICharacterObjectManagerRuntime::release_all()` interface for the
+owned manager, read the two `SpellRecordCopyShort::value` members directly,
+and use `(begin() + 0).operator->()` for the three-check front access. None is
+retained. Evidence and commands are `temporary.gdb` / `temporary-trace.txt`,
+`register-map.gdb` / `register-map-trace.txt`, `register-map-diff.txt` and the
+three corresponding control comparisons in `build/fighter-reset-work/`.
+
 The retained complete FighterInitialization.cpp body was corrected at this
 checkpoint but remained unselected and nonexact. It has since been selected
 and classified as authored; it still has no exact credit. The original
