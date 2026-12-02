@@ -279,7 +279,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C160,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0040C240,compiler_generated,battle,exclude,observed,vc8-generated-pat-nested-value-erase-106a
 0x0040C270,compiler_generated,runtime,exclude,observed,checked-vector-range-erase-clones-generated-106a
-0x0040C2E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040C2E0,compiler_generated,runtime,exclude,observed,vc8-design-handle-vector-assign-106a
 0x0040C350,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0040C3D0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0040C610,unknown,,review,unknown,ida-1.06a-initial-inventory

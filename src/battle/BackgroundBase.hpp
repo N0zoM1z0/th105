@@ -1,6 +1,7 @@
 #pragma once
 
 #include "battle/EffectSprite.hpp"
+#include "engine/TextureHandleValue.hpp"
 
 #include <stddef.h>
 #include <vector>
@@ -18,9 +19,9 @@ struct BackgroundBase {
     virtual void slot_10() = 0;
     virtual void render_sprite(CSpriteEx *sprite) = 0;
 
-    std::vector<unsigned> handles_a_04;
+    std::vector<DesignTextureHandle> handles_a_04;
     std::vector<CEffectSprite> sprites_a_14;
-    std::vector<unsigned> handles_b_24;
+    std::vector<DesignTextureHandle> handles_b_24;
     std::vector<CEffectSprite> sprites_b_34;
     float value_44;
     float value_48;

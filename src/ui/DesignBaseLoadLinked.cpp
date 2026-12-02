@@ -7,10 +7,13 @@
 #pragma float_control(pop)
 #include "DesignObjectColors.cpp"
 #include "GageDesignRender.cpp"
+// CNumber and its tile initializer are supplied by the real COFF runtime.
+#define TH105_CNUMBER_RUNTIME_COFF
 #include "DesignNumberRender.cpp"
-#include "CNumberRuntime.cpp"
+#undef TH105_CNUMBER_RUNTIME_COFF
 #include "UiTileTexture.cpp"
 #include "battle/EffectSpriteColors.cpp"
+#include "battle/SpriteTextureSetup.cpp"
 #include "battle/SpriteRectangleRender.cpp"
 #include "SpriteRender.cpp"
 #include "SpriteTextureOptions.cpp"

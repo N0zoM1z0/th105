@@ -347,3 +347,60 @@ Current evidence is under `build/design-load-work/`: `loader-dense-compare.json`
 GDB scripts and launchers reproduce the C2 observations from the current linked
 object. Continue with the assignment's source/TU context and stack lifetimes;
 the loader remains unaccepted and exact totals stay unchanged.
+
+## Mixed COFF callers recover two loader boundaries, 2026-12-02
+
+A real native COFF background initializer restores the loader's call to
+`vector<DesignTextureHandle>::_Assign_n`. The emitted CIL helper at `40C2E0`
+equals all **105 bytes**, including its aligned EBP frame and five REL32 fields:
+`+32/+45/+74 -> 68A143`, `+61 -> 40C270`, and `+92 -> 40C8F0`. Its canonical
+SHA-256 is `0e96086f14d8b6f467c839fa8602ed0b001d88cf5fff4e3b2d9450013cc3c037`.
+The helper's origin is now compiler-generated and excluded from authored
+progress. Eight raw direct-call candidates point to it, including the loader,
+effect/fighter resource loading and five background/weather initializers.
+
+`BackgroundBase` now stores the same four-byte handle class in both vectors.
+Keeping packed-token reads and writes explicit through `.value` is necessary:
+implicit class assignment changes the 512-byte common initializer to 501 bytes.
+The explicit member version retains **512/512**, BG04 **335/335** and BG16
+**868/868**. All 45 previously accepted consumers across its 26 affected units
+replay exact. The initializer also calls the actual `CSpriteEx` texture method,
+replacing the old declaration-only view.
+
+The selected loader unit links that existing background source as COFF, with
+the actual sprite texture provider in CIL. It also links the real
+`CNumberRuntime.cpp` as COFF. A scoped include guard prevents a second integer
+renderer definition in the design-render providers. This recovers the native
+seven-argument `CTile::set_texture_options` call rather than the CIL-only
+four-argument specialization. The native object independently reproduces the
+complete tile initializer **266/266** and integer renderer **312/312**. The
+existing linked frontend already compiles and fingerprints native inputs;
+its path check now permits ordinary repository C++ sources as well as library
+instantiations. Native background code needs no additional exported member.
+
+The complete caller remains **2,504 bytes / 799 instructions**, with a
+**2,532-byte** traversed switch payload. Strict comparison still fails the
+cleanup handler: source frame references `-3FC/-400` differ from target
+`-3F4/-3F8`; file cleanup is `ECX,[EBP-3B4]` versus `ECX,[EBP-3A8]`, and vector
+cleanup is `ESI,[EBP-3E4]` versus `ECX,[EBP-3D0]`. The source also retains a
+different private map-insert result-buffer protocol. Recover these lifetimes
+and STL boundaries next. The original TU partition remains unknown.
+
+Closed controls: splitting handle construction into two 16-bit stores, using
+actual base-pointer containers, a default rectangle temporary and a raw-token
+assignment overload do not close the complete caller. Linker ICF preserves the
+same remaining frame differences. Exporting the tile API alone changes code
+but does not reproduce the caller; the retained context uses real runtime
+source instead. Adding the large select constructor as native context requires
+62 unrelated unresolved symbols, so that expansion was stopped and restored.
+
+Focused commands remain the three in the preceding checkpoint. Current private
+evidence is `build/design-load-work/vector-assignment-control.json`,
+`Canonical-diagnostic.json`, `loader-dense-compare.json`,
+`background-accepted-replay.json`, `csv-accepted-replay.json`, and
+`gpt-web-design-number-render-mixed-replay.json`. All 64 affected accepted
+functions remain exact; 76 linked-comparison and 35 workflow tests pass, as does
+basic CI. `mixed-native-provider-compare.json` records the three complete COFF
+provider comparisons. `compare-assignment.py` replays
+the complete helper from the built image; the canonical `.coff2.obj` retains
+the complete number/tile providers. No main-loader exact is recorded.

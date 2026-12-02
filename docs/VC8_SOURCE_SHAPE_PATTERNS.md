@@ -205,13 +205,17 @@ identical, so the linker folds them into one function.
 The evidence:
 - All 81 target call sites push the value directly.
 - With a class-only parameter, `unsigned` arguments build a temporary in place
-  and regress about 30 callers. The accepted background sources retain
-  `vector<unsigned>`, but their call to shared `_Assign_n` 0x40C2E0 alone does
-  not distinguish the element model. That native helper calls the 99-byte
-  word-copy erase at `0x40C270`, exactly reproduced by the handle-class vector;
-  the scalar VC8 erase instead emits 90 bytes using `memmove_s`. Recover the
-  complete dependency context before changing background element types; see
-  [the loader investigation](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#complete-linked-switch-comparison-and-assignment-inlining-2026-12-02).
+  and regress about 30 callers. Background vectors now use the handle class,
+  with `.value` for packed-word loads/stores and scalar texture/release APIs.
+  Implicit conversion/assignment temporaries otherwise change the initializer
+  from 512 to 501 bytes. Explicit member operations retain all 512 bytes,
+  both accepted BG04/BG16 constructors and 45 accepted consumers across 26 units.
+  A real COFF background caller also preserves the CIL loader's `_Assign_n`
+  boundary at `0x40C2E0`, reproducing its complete 105 bytes and five REL32
+  fields. Its 99-byte word-copy erase at `0x40C270` independently matches the
+  handle-class vector; scalar COFF erase uses a 90-byte `memmove_s` body.
+  The earlier all-CIL background control did not recover this boundary. See
+  [the loader investigation](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#mixed-coff-callers-recover-two-loader-boundaries-2026-12-02).
 - With class-typed handle fields and the class overload, the parked
   in-memory handle tests become exact: `Character_dtor` 0x462CE0 (905),
   `GuideOverlay::~GuideOverlay` 0x43F330, `ProfileEditor168::update_selection`

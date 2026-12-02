@@ -130,15 +130,15 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
     validate_named_imports(unit, names | import_names)
     coff_sources = unit.get("linked_coff_sources", [])
     if (not isinstance(coff_sources, list)
-            or any(not isinstance(p, str) or not p.startswith("src/library/")
+            or any(not isinstance(p, str) or not p.startswith("src/")
                    or not p.endswith(".cpp") or ".." in Path(p).parts for p in coff_sources)
             or len(set(coff_sources)) != len(coff_sources)
             or unit.get("source") in coff_sources):
-        raise ValueError("linked COFF inputs must be distinct compiler-library C++ sources")
+        raise ValueError("linked COFF inputs must be distinct repository C++ sources")
     if coff_sources:
         from workflow_manifest import repository_path
         if any(not repository_path(path).is_file() for path in coff_sources):
-            raise ValueError("linked compiler-library source is missing")
+            raise ValueError("linked COFF source is missing")
     cil_sources = unit.get("linked_cil_sources", [])
     if (not isinstance(cil_sources, list)
             or any(not isinstance(entry, dict) or set(entry) != {"source", "inline_mode"}

@@ -1385,7 +1385,10 @@ class LinkedPeTests(unittest.TestCase):
             bad = copy.deepcopy(unit); bad["link_vtables"][0][field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
                 linked.validate_contract(bad, {"app", "pool"})
+        for source in ["src/library/UnsignedIntList.cpp", "src/battle/BackgroundInitializeCommon.cpp"]:
+            linked.validate_contract({**unit, "linked_coff_sources": [source]}, {"app", "pool"})
         for sources in [None, ["src/network/Owner.cpp"], ["src/library/../Owner.cpp"],
+                        ["tests/Owner.cpp"], [unit["source"]],
                         ["src/library/UnsignedIntList.cpp"] * 2, ["src/library/missing.cpp"]]:
             with self.subTest(sources=sources), self.assertRaises(ValueError):
                 linked.validate_contract({**unit, "linked_coff_sources": sources}, {"app", "pool"})
