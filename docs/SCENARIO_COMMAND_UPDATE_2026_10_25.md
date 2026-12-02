@@ -2,144 +2,138 @@
 
 ## Current comparison frontier (2026-12-02)
 
-The complete interpreter now reaches a real byte mismatch instead of stopping
-at an unbound helper. Both ordinary COFF and the closed source/LTCG graph first
-differ at +22 (`458456`): source stack allocation `280`, native `288`. The root
-remains unselected. All 6,216 target bytes, including the full switch table and
-alignment, remain in the strict comparison contract.
+The interpreter at `00458440` remains unselected and nonexact. Its current
+closed source graph emits 6,122 callable bytes, two alignment bytes and the
+23-entry table: a 6,216-byte payload. Target has 6,121 callable bytes, three
+alignment bytes and the same payload length. The complete strict comparison
+first differs at +22: source frame `270`, target `288`. Ordinary COFF emits a
+6,000-byte section and also first differs there. Equal payload lengths do not
+resolve the instruction, ABI or cleanup differences.
 
-The linked source has a 5,961-byte callable and a 6,056-byte section including
-three alignment bytes and 23 destination DWORDs; ordinary COFF emits 5,752 bytes. Neither matches the target's 6,121-byte callable /
-6,216-byte payload. The live graph is reproduced by
-`build/scenario-command-work/build-current-root.py`; its command, native object,
-full comparison attempt and cleanup actions use the `RootCompleteRelocations`
-prefix. No helper receives a guessed address.
+The linked root now has the target's 216 direct / 14 indirect calls. After
+removing shared continuations, all 23 cases also have the target's direct-call
+counts. `current-case-shapes.txt` records this bounded CFG diagnostic; case
+sizes and instructions still differ. Current source reaches 1,721 instructions
+versus target's 1,690, with RET0 at +1654 and dispatch at +833 rather than native
++525 / +83F. Full root and EH equality remain open.
 
-### Correct render-entry padding and copy ownership
+### Inline operations and actual object lifetimes
 
-`ScenarioRenderEntry9C` ends in two semantic bytes, alpha at `98` and delta at
-`99`, followed by two bytes of compiler padding. The old explicit
-`reserved_09a[2]` made the implicit copy read and write an extra word that the
-native node constructor never copies. Removing that array leaves the checked
-size `9C` unchanged and makes the genuine VC8 node-copy body exact at all
-100 bytes (`455BE0`), including operator new and sprite-copy relocations.
+The source explicitly inlines the checked map comparison, dereference and
+advance operations, and the corresponding list operations. The loops stay in
+the interpreter, preserving the checks that vanished in the rejected whole-loop
+helper. The target has no calls to list `back`, string `c_str` or map/list
+inequality helpers. Narrow source helpers now keep those operations inline.
+Character lookup and string append are likewise kept at their observed sites.
+The map arrow call at native `459375` remains a normal operation.
 
-The small probe `scripts/probes/ScenarioRenderNodeOrigin.cpp` explicitly
-instantiates just node allocation and checked growth from the actual entry
-type. Unit `vc8-scenario-render-node-origin` reproduces node copy 100/100 and
-growth 160/160 at `455E50`. Growth reuses the already attested shared handler
-address `6BC8B8`; this body comparison does not extend that existing 16-byte
-handler witness into complete remote EH equality. Both helpers were already
-excluded compiler code.
+Each of the four find results has its own iterator lifetime. Stand command 3
+borrows its record before constructing the path string, matching the native
+first dereference. Commands 7/8 obtain the filename before selecting their
+last list entry and invoking the texture loader. Their real entry temporaries
+remain in the caller; append takes them by const reference.
 
-The root keeps two separate temporary entries. An inline append operation takes
-the temporary by const reference, leaving its lifetime in the caller. A helper
-that constructed the temporary inside itself instead shared one stack area
-between the two commands; that version was discarded. The short default
-constructor is explicitly inlined, as observed at both native command sites.
-This removes its extra ordinary-COFF call without changing the linked root's
-raw bytes. A separate inline entry-fade operation removes the out-of-line list
-arrow while leaving the loop in the interpreter.
+The two render cleanup slots now agree with target: state 7 uses `ebp-CC`,
+state 8 `ebp-168`. The nine cleanup parent states also agree:
+`[-1,-1,-1,2,3,4,5,-1,-1]`. Other cleanup details still differ: event receiver
+transport/location, the outgoing string pointer and the second/fourth
+concatenation slots. `target-eh-actions.json` and
+`RootCompleteRelocations-eh-actions.json` retain the actual instructions.
 
-The complete accepted-consumer replay after the header change keeps all
-21 units / 48 functions exact, recorded in `entry-header-consumer-replay.json`.
-The bounded result provider also replays all five included methods exactly.
+An intermediate ordinary-COFF control, before the map/list operation helpers,
+reproduced the native `288` frame and first 137 bytes. Default-constructing and
+then assigning its iterator extended that prefix to 139 bytes; the next byte
+was its stack offset. This identifies a real effect of inlining `back`, but is
+not the current full-root result. The corresponding linked control still used
+private library call contracts.
 
-### Exact string erase and genuine native container providers
+### Compiler dependencies and linked-body checks
 
-`40FAE0` is the VC8 `std::string::erase(iterator, iterator)` member. The minimal
-`scripts/probes/Vc8StringRangeEraseOrigin.cpp` explicitly instantiates that
-unmodified method. Its linked public-thiscall body is exact at **257/257**,
-with all five call relocations replayed. The canonical payload SHA-256 is
-`d0f37b41fc8acfc0d1bef20de256dad8178c53011dc6e6a90d9b488fb712b4f0`.
-Unit `vc8-string-range-erase-origin` reproduces it with the pinned VC8 tools.
-This moves only that address from origin review to compiler exclusion.
+The previous render layout correction remains: alpha at `98`, delta at `99`,
+then two bytes of compiler padding. The removed explicit `reserved_09a[2]`
+array had added a word copy absent from native node allocation. Size stays
+`9C`. The unchanged accepted-consumer receipts cover 21 units / 48 functions
+and the bounded result provider's five methods; this checkpoint changes only
+the interpreter CPP, with no shared header or accepted consumer change.
 
-In the earlier closed graph, LTCG privately moved the receiver onto the stack:
-the 243-byte body used RET24 rather than native RET20. Preserving the normal
-public member boundary restores the exact 257-byte body and caller transport.
-The current graph retains that export; the old private form is not a valid
-substitute for the native callee.
+The existing canonical compiler probes still reproduce string range erase
+257/257 (`40FAE0`), render node copy 100/100 (`455BE0`) and growth 160/160
+(`455E50`). They confer compiler provenance, not authored progress.
 
-The native container object supplies the actual 100-byte node allocator and
-160-byte growth method before CIL code generation. Without that external
-boundary, LTCG specializes growth for the constant increment 1 and removes its
-stack argument, producing a 154-byte RET0 form. The tiny provider excludes
-push_back itself, so the caller's append operation can still inline. The root
-now calls the qualified native interfaces with their real parameter contracts.
+The current graph also compiles the existing
+`scripts/probes/scenario_text_map_find.cpp` as ordinary COFF. Its complete
+find 122/122 (`455A00`) and lower-bound 153/153 (`455270`) comparisons pass,
+including their call relocations. Putting that object before CIL restores the
+root's normal ECX find calls. However, a passing provider does not establish
+which final helper body the linker uses. Read back both the final PE and the
+emitted object:
 
-The character argument and suffix helpers from the previous checkpoint remain.
-They inline the two string copies and both end/subtraction expressions. The
-89-byte const-iterator advance at `410360` is independently exact in ordinary
-COFF and already has a compiler exclusion. It is still inlined in the linked
-root, whereas native calls it twice.
+- Linked lower-bound is exact at 153/153, node allocation at 100/100, and tree
+  advance (`435C00`) at 126/126.
+- Linked find is also 122 bytes, but first differs at +2: local frame `18`
+  versus native `10`.
+- Linked growth is 165 bytes and differs at its first instruction from the
+  separately exact 160-byte native provider. The source link still selected
+  a different generated form for this dependency.
 
-### Closed graph and current evidence
+These results are in `current-container-callee-comparisons.json` and
+`current-linked-container-bodies.json`. The map's object attribution alone is
+not enough to identify the body: actual PE instructions must be read back.
+The erase export and genuine native container inputs remain in the graph.
+Earlier wording that both native node/growth bodies necessarily won selection
+was too strong; only the node body passes in the current linked output.
 
-The graph supplies real source bodies for text-texture creation `404D00`, BGM
-play/allocation/link `4036E0/4036C0/4039E0`, background dispatch `467380`, and the
-scenario, input, graphics and lifetime dependencies. Absolute bindings describe
-attested data. External call-view aliases route to compiled source definitions
-with the established transport contracts. No unresolved-code stub is used.
+String call boundaries remain another concrete blocker. An earlier generated
+`compare(const char*)` used RET0 rather than native RET4, and concatenation
+helpers privately transported result/constant arguments in registers where
+native pushes them. Exporting only string comparison or concatenation changes
+the frame without closing the root. Next isolate those real public template
+boundaries, then replay the complete root and its cleanups; do not bind a
+private callee to a standard-ABI address merely because its symbol matches.
 
-The provider recipes in the private work directory remain
-`connect-code-providers.py`, `bounded-provider-link.py`,
-`bind-code-provider-data.py`, `connect-leaf-providers.py`,
-`connect-graphics-providers.py`, `connect-bgm-runtime.py`,
-`prune-result-render-provider.py`, `connect-text-providers.py`,
-`connect-bgm-source-providers.py`, `connect-background-providers.py` and
-`finish-scenario-link.py`. Their accepted-provider receipts remain alongside
-the current commands. The bounded result provider is rebuilt after changes to
-`ScenarioData.hpp`; unused render/UI methods remain outside this graph.
+### Reproduction and useful failed controls
 
-Reproduce the compiler witnesses and complete ordinary-root attempt:
+Current private evidence lives in `build/scenario-command-work/`:
+
+- `build-native-text-map-provider.py`,
+  `scenario-text-map-native-provider-compare.json`;
+- `build-current-root.py`, `RootCompleteRelocations-commands.json`,
+  `RootCompleteRelocations-compare.json` and `-eh-actions.json`;
+- `current-cil-facts.json`, `current-case-shapes.txt`,
+  `current-container-callee-comparisons.json` and
+  `current-linked-container-bodies.json`;
+- `current-standalone-compare.json` and `target-eh-actions.json`.
+
+The graph retains the actual CSV, font, BGM, background, input, graphics and
+scenario providers described by its command file. Its data bindings and normal
+call aliases are unchanged. There are no unbound root relocations.
 
 ```bash
-scripts/repo-python scripts/build.py --unit vc8-string-range-erase-origin --compare --json
-scripts/repo-python scripts/build.py --unit vc8-scenario-render-node-origin --compare --json
+scripts/repo-python scripts/audit-scenario-command-update-target.py
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
+scripts/repo-python build/scenario-command-work/build-native-text-map-provider.py
+scripts/repo-python build/scenario-command-work/build-current-root.py
 ```
 
-The first two commands pass; the third reports the real +22 mismatch. The
-private linked graph also reports that mismatch. The target and source have
-nine EH cleanup states with parents `[-1,-1,-1,2,3,4,5,-1,-1]`, but stack slots,
-action receiver conventions and instruction placement still differ. The two
-entry areas are distinct and currently assigned in reverse order; two string
-concatenation slots are also interchanged. Full root/EH equality remains open.
+The provider comparisons pass; both complete-root commands report the +22
+mismatch. Keep the target's full callable, table destinations and alignment in
+the contract.
 
-### Useful unsuccessful controls
+Useful rejected controls in this context:
 
-Replacing list arrow with direct dereference only renames the same 36-byte
-outlined helper; all raw root bytes remain unchanged. Inlining the entire fade
-loop removes checks retained at native `459540..459579`, so that control was
-discarded. The retained helper covers only the entry operation.
-
-Adding a genuine native 89-byte advance provider changes no byte of the current
-linked root and leaves no call to that helper. Its inlining has already
-happened before that native boundary can affect it. Root-only `/Ob1` keeps the
-same `280` frame and introduces an unwanted 13-byte character lookup helper;
-the default profile is retained. Neither control explains the missing eight
-frame bytes. A local stand-record reference, physical case order and moving
-root CIL before native providers likewise did not close the root.
-
-The source/native prefix keeps the same instruction offsets through the initial
-map scan, with different register assignment from +0x42 and different stack
-roles. Native saves the map iterator at `esp+14/18`; source uses `esp+10/14`.
-Native stand lookup initializes a separate iterator at `esp+50/54`, while
-source copies its result temporary into the reused outer iterator. A fresh
-scoped-iterator control removes 12 section bytes, and adding a cached record
-reference removes another 80, but both retain the `280` frame. Neither was
-retained. Native's first two map scans share `esp+14/18`, while the observed
-lookups use separate result buffers. Making every scan and lookup independent
-produces frame `290`; keeping shared scans and localizing all four find results
-still produces `280`. The remaining frame difference is not explained by those
-scope changes. `current-prefix-instructions.txt` records the bounded prefix pair.
-
-Continue by comparing actual stack roles and complete case shapes. The known
-native suffix disassembly is `target-text-suffix.txt`; current CFG and EH header
-facts are in `current-cil-facts.json`. The linked root has 1,649 reached
-instructions, 210 direct and 14 indirect calls, and one RET0 at +0x521. Target
-has 1,690 reached instructions, 216 direct and 14 indirect calls, RET0 at +0x525.
+- Localizing the first two scans alone changes no native body byte. Localizing
+  every scan and lookup changes the native frame to `2A0`; local find results
+  alone retain `288` in the earlier native control.
+- Native `/Ob1` and increased inline depth leave that earlier body unchanged.
+  Direct mutable/const deque-begin reads introduce outlined iterator operations;
+  they do not recover the native inline reads.
+- Three named intermediate stand strings change cleanup lifetimes and slots;
+  they do not explain the two swapped temporary slots.
+- Reversing command 19's source branches merges code between the render cases
+  and removes two direct calls from the linked root. It is not retained.
+- Adding a native const-string-iterator advance provider alone cannot undo its
+  earlier inlining. Native calls the 89-byte helper twice; this difference
+  remains in the suffix operation.
 
 ## Observed target and boundary
 

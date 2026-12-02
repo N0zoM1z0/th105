@@ -20,73 +20,63 @@ Other worktrees and analyzer projects remain untouched; see
 
 ## Current scope: CScenarioData::update at 0x00458440
 
-The strict contract still owns the target's 6,121-byte callable and complete
-6,216-byte switch payload. The linked source has 5,961 callable / 6,056 payload
-bytes, all 23 destinations, three alignment bytes and no unbound root
-relocations. Ordinary COFF emits 5,752 bytes. Both first differ at `458456`:
-source allocates `280`, native `288`. Full root and EH equality remain open.
+The complete target contract remains 6,121 callable / 6,216 switch-payload
+bytes. The linked source now emits 6,122 callable bytes, two alignment bytes
+and 23 destinations, also totaling 6,216. Its first mismatch is still +22:
+frame `270` versus target `288`. Ordinary COFF emits a 6,000-byte section and
+has the same first mismatch. Authored exact accounting is unchanged.
 
-`ScenarioRenderEntry9C` now has real trailing compiler padding. The removed
-`reserved_09a[2]` array had incorrectly added a word copy to its node constructor.
-The checked size stays `9C`. Its short constructor is explicitly inlined;
-append borrows a temporary by const reference, and a separate entry-fade
-operation inlines checked dereference without moving the whole loop. The event
-object still stores its timeout alongside the handle.
+The source keeps checked map/list operations inline without extracting their
+loops. Find iterators have local lifetimes; the stand record is borrowed before
+path construction. Render commands read their filename before selecting the
+last entry and loading a texture. Their caller-owned temporary cleanup slots
+now have the target's state-7/state-8 order (`ebp-CC` / `ebp-168`). All nine EH
+parent relations agree, but other slots and receiver transport still differ.
 
-Two small canonical compiler probes now reproduce these dependencies:
+The linked root has 216 direct / 14 indirect calls. All 23 cases have the native
+direct-call counts after subtracting shared continuations; instruction shapes
+remain different. Preserve the target's callable boundary, alignment and table
+in every full comparison.
 
-- `vc8-string-range-erase-origin`: `40FAE0`, complete 257-byte public-thiscall
-  iterator-range erase, including five call relocations.
-- `vc8-scenario-render-node-origin`: `455BE0` node copy 100 and `455E50` growth
-  160. The existing shared EH-handler address witness remains scoped to the
-  ordinary growth body.
+The existing map-find probe is now also compiled as a native provider. That
+object passes find 122/122 and lower-bound 153/153 and restores normal ECX find
+calls in the root. Readback of the actual linked bodies is essential:
+lower-bound153, tree advance126 and node allocation100 are exact, but linked
+find122 differs at +2 in its local frame, and linked growth165 differs from the
+separately exact native growth160. A passing input provider or map-file label
+alone does not establish the final selected body.
 
-Only erase moves from origin review to compiler exclusion. Node/growth were
-already excluded. Authored exact accounting remains unchanged. Progress is
-regenerated from the ledgers.
+Next preserve the actual public string/template boundaries before tuning more
+stack allocation. Earlier generated string comparison used RET0 rather than
+native RET4, and concatenation helpers privately moved arguments/results into
+registers. Keep the genuine code providers and avoid binding those private
+forms to public native entries. The current interpreter note records useful
+failed controls and the earlier ordinary-COFF 137/139-byte prefix controls.
 
-The private source graph retains the erase public boundary and uses the real
-native node/growth object before CIL code generation. This prevents private
-receiver/constant-argument transformations from changing their call contracts.
-All actual text, BGM, background, scenario, input and graphics providers remain
-in the graph. Header-consumer replay preserves 21 units / 48 accepted functions;
-the bounded result provider also preserves its five included methods.
+Current evidence under `build/scenario-command-work/`:
 
-Current evidence in `build/scenario-command-work/`:
-
-- `build-current-root.py`, `RootCompleteRelocations-commands.json` and
-  `RootCompleteRelocations.generated.obj`;
-- `RootCompleteRelocations-compare.json` and `-eh-actions.json`;
-- `current-root-inventory.txt`: zero unbound root REL32 forms;
-- `current-cil-facts.json` and `current-prefix-instructions.txt`;
-- `current-standalone-compare.json`, both `minimal-*-origin.json` witnesses,
-  `entry-header-consumer-replay.json` and `result-update-provider-current-replay.json`.
-
-Continue with actual stack lifetimes and case shapes. The prefix first changes
-register assignment at +0x42. Native stand lookup initializes a scoped iterator;
-source still copies its return temporary into the outer iterator. Fresh scoped
-iterator/record controls remove copies but keep the same `280` frame. They were
-not retained. The first two native scans share `esp+14/18`; all-independent
-iterator scopes produce frame `290`, while four local find results keep `280`.
-Adding a native 89-byte string advance provider changes no root
-byte, and `/Ob1` introduces a new outlined lookup while leaving that frame
-unchanged. Do not repeat those controls without new evidence.
+- `build-native-text-map-provider.py` and
+  `scenario-text-map-native-provider-compare.json`;
+- `build-current-root.py`, `RootCompleteRelocations-commands.json`,
+  `RootCompleteRelocations-compare.json` and `-eh-actions.json`;
+- `current-cil-facts.json`, `current-case-shapes.txt`,
+  `current-container-callee-comparisons.json`,
+  `current-linked-container-bodies.json` and `target-eh-actions.json`;
+- `current-standalone-compare.json`.
 
 ```bash
 scripts/repo-python scripts/audit-scenario-command-update-target.py
-scripts/repo-python scripts/build.py --unit vc8-string-range-erase-origin --compare --json
-scripts/repo-python scripts/build.py --unit vc8-scenario-render-node-origin --compare --json
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
+scripts/repo-python build/scenario-command-work/build-native-text-map-provider.py
 scripts/repo-python build/scenario-command-work/build-current-root.py
 ```
 
-The two compiler probes pass. Both complete-root commands report the +22
-mismatch. Nine EH cleanup states have the native parent relations, but their
-stack locations, receiver conventions and later instruction shapes still
-differ. Details and provider recipes are in the
-[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
-Use hash-attested raw PE evidence, or attest a fresh Factory-native IDA session
-before using its semantics. No compiler/analyzer job remains running.
+Both root comparisons remain nonexact. Details are in the
+[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md). This checkpoint changes
+only the interpreter CPP, ledger/unit notes and documentation. No shared header
+or accepted consumer changed; previous accepted-consumer receipts remain valid.
+Use hash-attested raw PE evidence or attest a fresh Factory-native IDA session.
+No compiler/analyzer job remains running.
 
 ## Retained CDesignBase::load frontier at 0x0040B000
 

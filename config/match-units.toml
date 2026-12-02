@@ -23581,7 +23581,7 @@ source = "src/battle/ScenarioCommandUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete unselected JP1.06a 23-command source with all root relocations resolved. The full 6216-byte target switch payload is pinned. Native and closed-CIL comparisons first differ at +22, stack allocation280 versus native288; no exact credit. Compiler-only erase257, render-node100 and growth160 have independent complete comparisons. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+notes = "Complete unselected JP1.06a 23-command source. Target switch payload6216 remains pinned. Linked source also totals6216 with callable6122 and two alignment bytes; frame270/native288 first differs at +22. Checked operations now inline and case direct-call counts agree after shared continuations. Linked lower-bound153, tree advance126 and node copy100 pass separately; linked find122 and growth165 still differ. No authored exact credit. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
