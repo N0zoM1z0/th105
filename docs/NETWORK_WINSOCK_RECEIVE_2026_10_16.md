@@ -202,3 +202,37 @@ image now links with all actual peer-removal, acceptance and platform-thread
 inputs and zero missing implementations. Earlier missing-input statements above
 are historical. Native EH/GS replay and original packet storage remain open;
 this link success adds no authored exact credit.
+
+## Complete switch contract and expanded caller graph, 2026-12-02
+
+The receive unit now pins the entire 1,480-byte owned payload: 1,424 callable
+bytes followed immediately by fourteen DWORD destinations at 41DD50. Its hash
+is `02210eed5a0dd95eb01f1ec29486e561442657f4b1d27da797a928000ca74d55`.
+A fresh raw-PE traversal seeded by that exact table reaches all 364 instructions,
+with one RET at 41DD4F. Callable ownership remains 1,424 bytes. Future acceptance
+must compare every table word as well as the main body.
+
+A private five-CIL-TU control combines the actual receive, peer-removal,
+acceptance, thread-handle and BGM allocation sources. The four lock classes use
+one ordinary shared definition; the existing unsigned-list/vector library COFF
+inputs and actual CRT/Xiph/Winsock libraries close the link. Guard methods are
+not exported. `/LTCGOUT` also emits a real native COFF object for full replay.
+The receive result is 1,468+56 bytes versus native 1,424+56, still with frame
+470 versus 890. Request1355 and worker1009 emit 1290 and948 bytes. The rejection
+main remains exactly122, but its cleanup still uses EAX and fails the native
+ECX ABI. Its shared constructor also specializes to15/native25; the destructor
+remains13 bytes with three unequal register bytes. The larger real graph does
+not close these boundaries.
+
+A separate ordinary-source control places case4 first, following native physical
+order. It retains 1,456+56 bytes and the wrong frame/register allocation. Using
+the raw received count minus one at both payload callbacks is byte-neutral in
+that phase. Neither source control is retained. Packet capacity and actual
+source/link ownership remain the useful unresolved inputs.
+
+The target-only CFG packet and current formal comparison are `target-switch.json`
+and `receive-full-payload.json` in `build/network-context-work/`. `expanded.py`
+recreates the bounded shared-guard graph; `expanded-comparison.json` and
+`expanded-receive-diff.txt` record its complete replay and remaining unbound
+endpoint-vector erase. The native COFF is compiler output, not reconstructed
+source or exact credit.

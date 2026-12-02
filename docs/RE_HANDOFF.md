@@ -216,8 +216,11 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      with 163 unequal bytes. Only the shared unboosted-action assignment tail
      remains misplaced. Keep the 32-bit selected-action local; the short control
      disturbs later allocation. See [the evidence](GENERAL_HIT_RESOLVER_2026_10_27.md#resource-conversion-and-isolated-action-tail-2026-12-02)),
-     `cross-v106a-network-winsock-receive-thread` (`0x0041D7C0` 1,424 B,
-     `0x00415560` 1,355 B, `0x00415D60` 1,009 B, `0x00415340` 542 B),
+     `cross-v106a-network-winsock-receive-thread` (`0x0041D7C0` 1,424 B /
+     1,480-byte full switch payload now pinned. A real five-CIL-TU shared-guard
+     graph still changes the native guard ABI; request1355, worker1009 and
+     connection542 remain nonexact. See
+     [the current control](NETWORK_WINSOCK_RECEIVE_2026_10_16.md#complete-switch-contract-and-expanded-caller-graph-2026-12-02)),
      `exact-first-csv-file-loading` (`0x00409080` 1,106 B, `0x00419A60` 1,047 B,
      `0x0041AE60` 954 B, `0x00405930` 399 B, `0x0041BFA0` 356 B),
      `CGage_render` (`0x0041B3F0`, 1,010 B),

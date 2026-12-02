@@ -18932,7 +18932,7 @@ source = "src/network/NetworkWinsockReceiveThread.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Full UDP receive/request/callback TU with actual native map/vector and private lookup/key/checked-access/rejection/endpoint-list definitions. Request1355 uses observed minimum81-byte reply, two RAII scopes and native twelve-byte tree insertion result; complete source remains nonexact. Actual caller/key148 and checked-access33 bodies recover private inputs without ABI adapters. The two exact dependency controls retain origin review and earn no authored/source/exclusion credit. Main loop1456+56 remains nonexact; callback14 and naturally emitted lock ctor25/dtor13 are exact. Connection415340 now has complete persistent-request/DNS/stack-handoff source; complete callback415D60 owns request handoff/probe/retry/auxiliary socket behavior. A genuine mixed COFF/LTCG control now links with actual peer-removal/acceptance/thread sources; no missing implementation remains. No inflated packet or synthetic callee. Connection request allocation now uses genuine array new665B8A, preserving CRT free and failure side effects. All seven ordinary comparison payloads are unchanged; fresh mixed link remains542 bytes with84 diagnostic differences. docs/ALLOCATOR_INTERFACES_2026_10_19.md."
+notes = "Full UDP receive/request/callback TU with actual native map/vector and private lookup/key/checked-access/rejection/endpoint-list definitions. Request1355 uses observed minimum81-byte reply, two RAII scopes and native twelve-byte tree insertion result; complete source remains nonexact. Actual caller/key148 and checked-access33 bodies recover private inputs without ABI adapters. The two exact dependency controls retain origin review and earn no authored/source/exclusion credit. The full1480-byte receive switch payload is pinned; main loop1456+56 remains nonexact; callback14 and naturally emitted lock ctor25/dtor13 are exact. Connection415340 now has complete persistent-request/DNS/stack-handoff source; complete callback415D60 owns request handoff/probe/retry/auxiliary socket behavior. A genuine mixed COFF/LTCG control now links with actual peer-removal/acceptance/thread sources; no missing implementation remains. No inflated packet or synthetic callee. Connection request allocation now uses genuine array new665B8A, preserving CRT free and failure side effects. All seven ordinary comparison payloads are unchanged; fresh mixed link remains542 bytes with84 diagnostic differences. docs/ALLOCATOR_INTERFACES_2026_10_19.md."
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x0041D7B0"
@@ -18944,6 +18944,14 @@ address = "0x0041D7C0"
 symbol_base = "?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ"
 rel32_targets = ["_memset=0x0068A440", "_recvfrom@24=0x006898BA", "_sendto@24=0x006898CC", "_ntohs@4=0x006898D2", "_htons@4=0x006898D8", "?find_receive_peer@th105@@YG?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@PAVNetworkWinsockReceiveView@1@ABUNetworkReceiveAddress16@1@@Z=0x00412A60", "__invalid_parameter_noinfo=0x0068A143", "??Citerator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@QBEPAU?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@2@XZ=0x00413890", "?network_udp_receive_request@th105@@YIXPBUNetworkReceiveAddress16@1@PBUNetworkReceiveRequest18@1@PAVNetworkWinsockReceiveView@1@@Z=0x00415560", "?network_udp_accept@th105@@YIXPBUNetworkAcceptAddress16@1@PAUNetworkUdpAcceptView@1@PBUNetworkAcceptPacketHeader0C@1@@Z=0x00415AB0", "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90", "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveEndpointList44@1@@Z=0x00415C10", "?remove_peer@NetworkWinsockReceiveView@th105@@QAEXI@Z=0x00413170", "?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z=0x00415340", "@__security_check_cookie@4=0x00689D25"]
 dir32_targets = ["__ehhandler$?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ=__ehhandler$?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ"]
+
+[units.cross-v106a-network-winsock-receive-thread.functions.switch_payload]
+size = 1480
+sha256 = "02210eed5a0dd95eb01f1ec29486e561442657f4b1d27da797a928000ca74d55"
+alignment_hex = ""
+jump_offset = 173
+table_offset = 1424
+table_entries = 14
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00415560"
