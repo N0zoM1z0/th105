@@ -125,6 +125,9 @@ public:
     void clear();
     HResult stop_if_playing();
     void set_volume(long volume);
+    void play(bool loop);
+    void set_current_position(ULong position);
+    ULong get_play_position();
     bool load_raw(const void *source, unsigned bytes, const void *format);
     DirectSoundBuffer8 *resource_04;
     unsigned state_08;
@@ -552,6 +555,20 @@ void BgmBufferRuntime::set_volume(long volume)
 {
     if (resource_04) resource_04->set_volume(volume);
 }
+void BgmBufferRuntime::play(bool loop)
+{
+    if (resource_04) resource_04->play(0, 0, loop ? 1 : 0);
+}
+void BgmBufferRuntime::set_current_position(ULong position)
+{
+    if (resource_04) resource_04->set_current_position(position);
+}
+ULong BgmBufferRuntime::get_play_position()
+{
+    ULong play = ~0u, write = ~0u;
+    if (resource_04) resource_04->get_current_position(&play, &write);
+    return play;
+}
 bool BgmBufferRuntime::load_raw(const void *source,unsigned bytes,const void *format)
 {
     if(resource_04){resource_04->release();resource_04=0;}
@@ -601,7 +618,7 @@ bool BgmStreamRuntime::start()
     float effective=master_1364*gain_1358;
     long volume=effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective);
     buffer_24.set_volume(volume);
-    if(buffer_24.resource_04) buffer_24.resource_04->set_current_position(0);
+    buffer_24.set_current_position(0);
     previous_cursor_1344=0;
     cursor_1340=0;
     eof_cursor_1348=~0u;
@@ -612,7 +629,7 @@ bool BgmStreamRuntime::start()
             scheduled_134c=0;
             if(next_136c) {handoff(next_136c);return true;}
             update();
-            if(buffer_24.resource_04) buffer_24.resource_04->play(0,0,1);
+            buffer_24.play(true);
         }
     } else update();
     return true;
@@ -680,6 +697,9 @@ bool BgmStreamRuntime::update()
     return false;
 }
 
+#pragma float_control(precise, on, push)
+#pragma fenv_access(on)
+#pragma float_control(except, off)
 void BgmStreamRuntime::handoff(BgmStreamRuntime *other)
 {
     unsigned char samples[0x8000];
@@ -692,9 +712,7 @@ void BgmStreamRuntime::handoff(BgmStreamRuntime *other)
     buffer_24.stop_if_playing();
     buffer_24.clear();
     if(!other->active_20) return;
-    ULong play=~0u,write=~0u;
-    if(other->buffer_24.resource_04)
-        other->buffer_24.resource_04->get_current_position(&play,&write);
+    ULong play=other->buffer_24.get_play_position();
     double time=ov_time_tell(&other->source_30.vorbis_file);
     previous_cursor_1344=other->previous_cursor_1344;
     cursor_1340=other->cursor_1340;
@@ -702,14 +720,12 @@ void BgmStreamRuntime::handoff(BgmStreamRuntime *other)
     int blocks=0;
     if(previous_cursor_1344<play) previous_cursor_1344+=0x100000;
     if(cursor_1340<play) cursor_1340+=0x100000;
-    if(cursor_1340>play) {
-        double step=32768.0/static_cast<double>(source_30.wave_format.average_bytes_per_second);
-        do {
-            previous_cursor_1344-=0x8000;
-            cursor_1340-=0x8000;
-            ++blocks;
-            time-=step;
-        } while(time>0.0 && cursor_1340>play);
+    while(cursor_1340>play) {
+        previous_cursor_1344-=0x8000;
+        cursor_1340-=0x8000;
+        ++blocks;
+        time-=32768.0/static_cast<double>(source_30.wave_format.average_bytes_per_second);
+        if(time<=0.0) break;
     }
     if(previous_cursor_1344>0x100000) previous_cursor_1344+=0x100000;
     if(cursor_1340>0x100000) cursor_1340+=0x100000;
@@ -726,11 +742,10 @@ void BgmStreamRuntime::handoff(BgmStreamRuntime *other)
         cursor_1340=(cursor_1340+0x8000)&0xfffff;
         --blocks;
     }
-    if(buffer_24.resource_04) buffer_24.resource_04->play(0,0,1);
-    ULong other_play=~0u,other_write=~0u;
-    if(other->buffer_24.resource_04)
-        other->buffer_24.resource_04->get_current_position(&other_play,&other_write);
-    if(buffer_24.resource_04) buffer_24.resource_04->set_current_position(other_play);
+    buffer_24.play(true);
+    buffer_24.set_current_position(other->buffer_24.get_play_position());
     other->previous_1370=0;
 }
+#pragma fenv_access(off)
+#pragma float_control(pop)
 }
