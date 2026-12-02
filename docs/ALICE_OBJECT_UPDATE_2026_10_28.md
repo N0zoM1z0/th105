@@ -280,3 +280,8 @@ All of those source controls were discarded. Evidence is under
 `build/alice-mi-work/`, especially `final.json`, `complete-comparison.json` and
 `full-payload-rejection.txt`. The next problem remains the two compiler residuals
 above; this checkpoint adds no exact credit.
+
+A further complete-root control writes 827 c2's two RGB decrements as ordinary
+addition of -10 and uses its common case footer. VC8 still merges the 900 c3
+tail, producing 63,236 bytes rather than 63,248. This does not justify signed
+field aliases; the selected source remains unchanged.

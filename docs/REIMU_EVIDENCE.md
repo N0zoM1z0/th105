@@ -63,3 +63,39 @@ separation of `214`/`404`, and `signed char` direction on
   - `0x004993A9` vs `0x0049984F`: `call 0x4351C0` (`advance_frame_and_dispatch`)
     basic-block placement inside `case 817` (persisted across subset bisection,
     pure-MI trials without `_root_state`, and a `/GL /LTCG` link control).
+
+## Complete-root controls and immediate shortening (2026-12-02)
+
+Fresh `gpt-web-reimu-object-action-state` comparison remains nonexact. Its
+COFF payload is 47,012 bytes against the 47,008-byte target. The normalized
+case diagnostic retains the six-hunk result above; the owner audit also shows
+branch/table displacement and alignment differences caused by code movement.
+The complete receipt is `build/reimu-tail-work/baseline.json`.
+
+For 817's sequence-6/7 counter branch, reversing the `if`/`else` or exiting
+the first arm with `break` leaves the wrong footer host. Moving 6/7 after 9
+shortens the payload to 46,992 bytes and changes other shared tails. Byte-width
+spawn formals, a float-typed copied-parameter pointer and an unsigned lifetime
+view do not repair 817. Rewriting its two 14-shot loops as forward `for` loops
+reaches 47,008 bytes but retains 817's differences and changes 869/901 FADD
+order and a 908 shared tail. All controls were discarded.
+
+The target uses two packet homes: the initial parented
+requests at `498DC9` and `49962A` use steady-ESP offsets `0x84` and `0x78`.
+The current two-array source preserves both homes.
+
+Hardware breakpoints in the pinned SP1 C2 now capture the immediate rewrite.
+The Microsoft public PDB names `10B9F040` as `MscClean` and `10C57820` as
+`MdmShortenLoadImmedWithReg`; earlier notes call this area `RedunLoad`.
+For this root, the latter receives a MOV tuple (`op=1`), immediate 1, known
+EBX value 0 (`RegSym[4]`) and destination EDI (`RegSym[8]`). It returns success
+with an effective-address tuple (`op=12h`), producing `lea edi,[ebx+1]`.
+Native `498CE6..498CEB` instead has `xor ebx,ebx; cmp eax,9; mov edi,1`.
+
+Reproduce the read-only hardware trace with
+`scripts/repo-python build/reimu-tail-work/trace.py`; inputs and output are
+`shorten.gdb` and `shorten-trace.txt` in that directory. It uses the same pinned
+compiler and local Wine prefix as the BGM alignment trace. No compiler code or
+data is modified. The remaining question is how the original source/context
+ordered or constrained these constant initializations before cleanup, together
+with the footer host. Repeating equivalent source spellings does not answer it.
