@@ -1,3 +1,4 @@
+#include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
 
 namespace th105 {
@@ -20,7 +21,7 @@ void CScenarioData::configure(CInputManager *input)
     config->color_100[3] = 0xc8;
     config->color_100[5] = 0xc8;
 
-    effect_owner_068.configure(config);
+    scenario_font_owner(effect_owner_068).configure(scenario_font_config(config));
     result_resources_390.reset();
 }
 
@@ -34,7 +35,7 @@ void CScenarioData::set_effect_color_bytes(
     config->color_100[1] = c1;
     config->color_100[3] = c3;
     config->color_100[5] = c5;
-    effect_owner_068.configure(config);
+    scenario_font_owner(effect_owner_068).configure(scenario_font_config(config));
 }
 
 void CScenarioData::clear_runtime()

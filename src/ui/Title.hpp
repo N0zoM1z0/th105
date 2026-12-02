@@ -58,6 +58,12 @@ struct TitleResourceManager : CHandleManager4 {
         const char *path,
         unsigned int *width,
         unsigned int *height);
+    TextureHandleResult load_texture(
+        const char *path, unsigned int *width, unsigned int *height)
+    {
+        unsigned int result;
+        return *load_texture(&result, path, width, height);
+    }
     TextureHandleResult create_text_texture(
         const char *text,
         const void *config,

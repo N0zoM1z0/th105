@@ -7,11 +7,12 @@ Commit subjects use `gpt-6.1-sol: <summary>`. Keep compiler/analyzer jobs serial
 
 ## Working-tree state
 
-The source retains `76709d8a`'s direct number-handle interface and early width
-lifetime. The player2 getter now returns the existing `BattleInputGate` view,
-consistent with its scenario/battle consumers. Both six-byte accessors and all
-64 accepted functions in the 36 affected input-header units pass. Loader
-controls from `c4b142a4` were temporary and restored.
+The source retains the direct number-handle interface and early width lifetime.
+Scenario font configure, text rebuild and BGM calls now use their actual shared
+source interfaces. System-effect spawn uses a real inline texture-value API;
+its full 125-byte body and the underlying 99-byte loader remain exact. The
+player2 getter uses the established `BattleInputGate` view. No new exact
+function or byte credit is added by this checkpoint.
 
 Preserve these unrelated, pre-existing changes:
 
@@ -31,20 +32,24 @@ The [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) records six unboun
 helper forms, real string-destruction evidence and the failed incomplete CIL
 link with 46 unresolved game/data symbols.
 
-A private graph now reuses the real CSV/texture/sprite CIL context plus native
-scenario, input and lifetime providers. Its unresolved count falls from 46 to
-22 code symbols after ten attested data bindings; it still stops before code
-generation. The native-provider replay preserves 29 accepted functions. The
-current command and failure list are
-`build/scenario-command-work/WithInputProviders.commands.json` and `.link.log`;
-`native-provider-replay.json` and `input-consumer-replay.json` are beside them.
+The private graph now includes real CSV/font CIL and native scenario, audio,
+input and lifetime providers. It has 26 unresolved transitive code calls and
+19 attested data bindings, with no duplicate definitions. It still stops before
+code generation. The live command/failure are
+`build/scenario-command-work/WithBoundedDataProviders.commands.json` and
+`.link.log`. The [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md)
+records the source recipes, weak extern call-view routing and bounded provider
+extraction. Its `code-provider-replay.json` preserves 41 accepted functions;
+`bounded-provider-replay.json` verifies the four extracted complete functions.
 
-Continue connecting the actual source interfaces, starting with the remaining
-value-return texture view in `SystemEffectManagerSpawn.cpp`, font owner/rebuild
-and audio methods. The getter's observed +0x104/+0x124 uses are in
-`player2-input-target-uses.txt`. Do not bind unmatched local helpers to similar
-functions. Complete EH ownership, semantics and full payload equality remain
-required; the native probe's six unbound helper forms are still unresolved.
+Continue connecting actual text-texture, BGM service, stage/input/wave and
+system-effect providers. Existing whole-source CIL contexts for BGM service,
+stream allocation/load and text texture may supply the next bounded inputs;
+check duplicate providers before combining them with CSV. Preserve actual
+call contracts and do not bind the six unqualified string/list forms.
+`shared-interfaces-root-identity.json` verifies that the source interface
+changes preserve every raw root byte and all 266 relocation sites/targets.
+Complete EH, semantics and full payload equality remain required.
 
 ```bash
 scripts/repo-python scripts/audit-scenario-command-update-target.py

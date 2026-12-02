@@ -1,3 +1,4 @@
+#include "ScenarioFontView.hpp"
 #include "battle/ScenarioData.hpp"
 #include <utility>
 
@@ -32,6 +33,6 @@ void CScenarioData::install_character(
     config->color_100[1] = entry.flag_0b5;
     config->color_100[3] = entry.flag_0b6;
     config->color_100[5] = entry.flag_0b7;
-    s.effect_owner_068.configure(config);
+    scenario_font_owner(s.effect_owner_068).configure(scenario_font_config(config));
 }
 } // namespace th105

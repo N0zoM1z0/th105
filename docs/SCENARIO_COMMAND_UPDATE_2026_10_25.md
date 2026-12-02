@@ -33,44 +33,71 @@ calls with 46-byte constructor calls. An ordinary character-command helper
 inlines both copies into its own 173-byte body, then remains out of line from
 the interpreter. These controls were discarded.
 
-The initial direct `/GL` link had 46 unresolved game/data symbols. Reusing the
-real CSV/texture/sprite CIL context reduced this to 35. Adding native scenario,
-input, list and lifetime providers then left 27. With the shared input getter
-corrected and ten attested data bindings, the current graph has **22 unresolved
-code symbols** and still stops before code generation. No linked native root
-or new exact result exists yet.
+The current private CIL graph connects the interpreter to the real CSV,
+texture/sprite and font-owner CIL sources, plus native scenario, input, audio
+and lifetime providers. It now stops at **26 transitive code dependencies**,
+before code generation. All data references are resolved with 19 attested,
+nonexecutable bindings. No linked native root exists yet. Complete EH ownership
+and the six generated helper forms above remain open.
 
-The native provider step preserves 29 already accepted functions across its
-selected units. The interpreter's tracked-update provider remains nonexact;
-its smaller closed graph is documented in
-[the tracked-update evidence](SYSTEM_EFFECT_TRACKED_UPDATE_2026_11_04.md#closed-ltcg-control-2026-12-02).
-Complete EH ownership also remains to be bound before acceptance.
+### Shared source interfaces and provider graph
 
-### Shared input getter and live provider graph
+`SystemEffectManagerSpawn.cpp` now calls the actual `TitleResourceManager`.
+A normal inline value-return overload forwards to its existing output-parameter
+method. The complete spawn stays 125/125 and the existing loader stays 99/99 in
+the real CSV context. A separately implemented value-return loader emitted 93
+bytes rather than 99; that implementation was discarded. The shared inline
+interface needs no separate texture-load body or fabricated call view.
 
-The getter at `43B060` returns storage `6FBDD0`. Raw target calls at `458633`
-and `4586C4` immediately access the returned receiver at +0x124 for locking and
-+0x104 for its synchronized input. This agrees with the existing `BattleInputGate`
-view. `Input.hpp` and `Input.cpp` now use that return type, matching the battle
-callers' declaration. The separate selected-device `PlayerInput` pointers stay
-opaque. Both six-byte accessors and all 64 accepted functions in the 36 input
-header consumers pass complete comparisons.
+Scenario font calls now use `TextFontOwner194::configure`. The small
+`ScenarioFontView.hpp` checks the legacy config/owner sizes and relevant field
+offsets before projecting their existing storage; construction remains with
+the existing physical types. The runtime and 598-byte character installer
+remain exact. The actual text-rebuild declaration is shared through
+`ScenarioTextRebuild.hpp`; its complete 563-byte body remains exact.
 
-Current private evidence is under `build/scenario-command-work/`:
-`target-current.json`, `baseline-current.json`, `player2-input-target-uses.txt`,
-`native-provider-replay.json`, `input-consumer-replay.json` and
-`WithInputProviders.link.log`. The corresponding command files retain the real
-CSV CIL, native provider objects and SDK/runtime libraries. The ten additional
-bindings use the existing `target_bindings` and zero-section
-`absolute_data_object` helpers; they bind verified nonexecutable target data.
+Command 13 already stores `TCommand3<string, int, bool>`. Its callee is the
+208-byte `transition_bgm`, not the old `scenario_play_sound` name. The
+interpreter now includes the real playback/transition declarations and uses
+the actual C-linkage `play_bgm`. All four playback functions remain exact.
+Across these interface changes, the interpreter keeps all 5,400 raw COFF bytes
+and all 266 relocation sites/targets, after four external symbol substitutions
+and an independently checked switch-label renumbering at section offset 5,308.
+Its full strict comparison still stops at the string-copy constructor.
 
-Continue from `WithInputProviders.commands.json`. Remaining calls include
-font configure/rebuild, audio, tracked-object operations and several older
-call views. Resolve them to their actual source interfaces. In particular,
-`SystemEffectManagerSpawn.cpp` still calls its value-return texture-load view;
-that needs a genuine shared interface before it can join this graph. The
-linker has not yet provided evidence about the six string/list helper forms
-in the native probe, and those helpers remain unbound there.
+The getter at `43B060` returns storage `6FBDD0`. Target calls at `458633` and
+`4586C4` immediately access +0x124 for locking and +0x104 for synchronized input,
+which agrees with the shared `BattleInputGate` return type. Its earlier
+36-unit / 64-function replay remains valid.
+
+The live command is
+`build/scenario-command-work/WithBoundedDataProviders.commands.json`; the
+adjacent `.link.log` lists the 26 remaining calls. The three private recipes
+`connect-code-providers.py`, `bounded-provider-link.py` and
+`bind-code-provider-data.py` rebuild this composition. The first reuses the
+CSV graph and verifies 41 accepted provider functions. Whole native files
+introduced duplicate angle/sprite definitions and unrelated camera, collision
+and UI dependencies; `/Gy` alone did not remove the duplicate sprite member.
+The bounded recipe instead compiles the actual complete overlay, finish-slot,
+wave-dispatch and input-state facade bodies from their repository sources.
+They compare exactly at 97/38/35/21 bytes, respectively.
+
+Ten private weak extern aliases route established external call views to the
+compiled source definitions with the same call contract. For the queue, the
+caller supplies a zero-extended short and the genuine callee normalizes its
+32-bit slot to a short. The deque reference is transported in EAX, and the
+string callers ignore the assignment reference result. These aliases do not
+bind the six unqualified local helper forms. The 19 data bindings use
+`target_bindings` and the zero-section `absolute_data_object`; executable
+addresses are rejected.
+
+Current proof is in `shared-interfaces-root-identity.json`,
+`shared-texture-csv-accepted.json`, `shared-texture-spawn.json`,
+`code-provider-replay.json`, `bounded-provider-replay.json` and the two data
+binding records beside the command. Continue with the actual text-texture,
+BGM service, stage, input, wave and system-effect providers. The smaller
+tracked-update CIL control remains nonexact, as recorded in
+[its evidence](SYSTEM_EFFECT_TRACKED_UPDATE_2026_11_04.md#closed-ltcg-control-2026-12-02).
 
 ## Observed target and boundary
 

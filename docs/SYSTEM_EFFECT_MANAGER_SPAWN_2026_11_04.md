@@ -15,16 +15,12 @@ and assigns a texture handle, configures its sprite with the returned width and
 height, stores x/y and the sign-extended 16-bit mode, then calls the object's
 virtual reset and returns it. Exact existing acquire/link and sprite setup
 providers independently support the owner and operation identities. The
-texture-loader source remains nonexact; its full-system behavior is not claimed.
+99-byte texture loader is now independently exact in the real CSV/bitmap CIL
+context.
 
-The selected ordinary C++ source uses the shared real manager, object and
-sprite types and connects the command-interpreter hypothesis to that member.
-Its full candidate is 125 bytes, with canonical SHA-256
-`de9097da0f5e072f9fe6588040bdb36e7b285b6ac3842c60498fb48f3625b63e`.
-It is nonexact starting at +2: the compiler allocates a 12-byte stack frame
-where the target uses 8 bytes. It is recorded as authored/source-present but
-adds **no exact bytes**. No register coercion, parameter-slot aliasing or
-fabricated helper is used. No full executable link or behavior test is claimed.
+The earlier explicit-result local produced a 12-byte frame rather than the
+target's 8-byte frame. The value-return interface recovered that lifetime on
+November 9. The current source and complete canonical hash are given above.
 
 ## Virtual member-pointer thunks
 
@@ -73,3 +69,19 @@ Factory forced-recompile job `job:d97cbbccf07c4a739d36185e86996fd1` returned
 `pass` / `accepted`; receipt
 `receipt:85f48a5df3fc4de463364c9241075cfb4c004a901cc059ad0fe71a4012f4110d`.
 The local source/unit checkpoint preserves all unrelated input-migration work.
+
+## Shared texture interface, 2026-12-02
+
+The spawn now calls the actual `TitleResourceManager` through its shared
+three-argument inline overload. That overload returns a handle value from the
+existing four-argument output method. Ordinary inlining preserves the complete
+125-byte caller, including the same reused result slot and all relocations;
+the caller's binding now names the real output method. The existing loader
+remains 99/99, and all 15 accepted functions in its CSV unit pass.
+
+A separate direct value-return implementation emitted 93 bytes: it lacked one
+four-byte stack slot present in the native loader. That model was discarded.
+The shared inline API removes the declaration-only `SpawnTextureCall` without
+introducing a second loader implementation. Reproduce both scopes with
+`build.py --unit gpt-web-system-effect-manager-spawn --compare --json` and the
+accepted addresses in `exact-first-csv-file-loading`.

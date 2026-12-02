@@ -1,3 +1,4 @@
+#include "BgmPlayback.hpp"
 #include "BgmHandleResult.hpp"
 #include <cstring>
 

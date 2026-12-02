@@ -10447,7 +10447,7 @@ rel32_targets = [
 address = "0x00454FE0"
 symbol_base = "?configure@CScenarioData@th105@@UAEXPAVCInputManager@@@Z"
 rel32_targets = [
-  "?configure@ScenarioEffectOwner194@th105@@QAEXPBUScenarioEffectConfig128@2@@Z=0x004115A0",
+  "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
   "?reset@ScenarioResultResource@th105@@QAEXXZ=0x004549E0",
 ]
 
@@ -10463,7 +10463,7 @@ symbol_base = "?update_dynamic_state@ScenarioTextEntryDC@th105@@QAEHXZ"
 [[units.cross-v106a-scenario-runtime.functions]]
 address = "0x00454EC0"
 symbol_base = "?set_effect_color_bytes@CScenarioData@th105@@QAEXEEE@Z"
-rel32_targets = ["?configure@ScenarioEffectOwner194@th105@@QAEXPBUScenarioEffectConfig128@2@@Z=0x004115A0"]
+rel32_targets = ["?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0"]
 
 [units.cross-v106a-scenario-result-runtime]
 kind = "probe"
@@ -23606,7 +23606,7 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00",
-  "?configure@ScenarioEffectOwner194@th105@@QAEXPBUScenarioEffectConfig128@2@@Z=0x004115A0",
+  "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?dispatch_wave@ScenarioCharacterView@th105@@QAEXI@Z=0x0045C030",
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
@@ -23623,14 +23623,14 @@ rel32_targets = [
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?next_command@CScript@@QAEPAVCCommandBase@@XZ=0x00405AC0",
   "?peek_front_control_word@BattleInputGate@th105@@QAEGPAG@Z=0x004553C0",
-  "?play_bgm@th105@@YAXPBD@Z=0x0043CF80",
+  "_play_bgm=0x0043CF80",
   "?pop_control_word@SynchronizedInputState@th105@@QAEGPAG@Z=0x00428930",
   "?queue_control_word@BattleInputGate@th105@@QAEXG@Z=0x0042B270",
-  "?rebuild_text@ScenarioTextRebuildCallView@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00456760",
+  "?rebuild_text@ScenarioTextRebuildView@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00456760",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?reset_for_roster@ScenarioCharacterView@th105@@QAEXPAV12@@Z=0x0045F640",
   "?reset_runtime_state@CScenarioData@th105@@QAEXXZ=0x00457E40",
-  "?scenario_play_sound@th105@@YAXPBDHE@Z=0x0043D030",
+  "?transition_bgm@th105@@YAXPBDH_N@Z=0x0043D030",
   "?set_bgm_volume@th105@@YAXHH@Z=0x0043B170",
   "?set_effect_color_bytes@CScenarioData@th105@@QAEXEEE@Z=0x00454EC0",
   "?spawn@?$SystemEffectManager@VSystemEffectObject@@@th105@@QAEPAVSystemEffectObject@@PBDFMM@Z=0x00458340",
@@ -31512,7 +31512,7 @@ address = "0x00458340"
 symbol_base = "?spawn@?$SystemEffectManager@VSystemEffectObject@@@th105@@QAEPAVSystemEffectObject@@PBDFMM@Z"
 rel32_targets = [
  "?acquire_and_link_object@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEPAVSystemEffectObject@@XZ=0x00457110",
- "?load_texture@SpawnTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+ "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
  "?set_texture_options@CSpriteEx@@QAEXUDesignTextureHandle@th105@@HHHHHH@Z=0x00407160",
 ]
 dir32_targets = ["?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
@@ -31533,7 +31533,7 @@ rel32_targets = [
  "@__security_check_cookie@4=0x00689D25",
  "??0ScenarioTextEntryDC@th105@@QAE@XZ=0x00455360",
  "??1ScenarioTextEntryDC@th105@@QAE@XZ=0x00435F00",
- "?configure@ScenarioEffectOwner194@th105@@QAEXPBUScenarioEffectConfig128@2@@Z=0x004115A0",
+ "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
  "??1?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@QAE@XZ=0x00455420",
  "?insert@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@2@@Z=0x00456A30",

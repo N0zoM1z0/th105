@@ -1,8 +1,12 @@
+#include "ScenarioTextRebuild.hpp"
+#include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
 #include "BattleController.hpp"
 #include "BattleSetup.hpp"
 #include "ui/Title.hpp"
 #include "input/InputManager.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "audio/BgmTransition.hpp"
 
 #include <string.h>
 #include <mbstring.h>
@@ -17,10 +21,6 @@ namespace th105 {
 
 extern int g_pair_state;
 extern BattleSlotState *scenario_slot_state;
-void __cdecl play_bgm(const char *);
-void __cdecl stop_bgm();
-void __cdecl set_bgm_volume(int, int);
-void __cdecl scenario_play_sound(const char *, int, unsigned char);
 
 class ScenarioCharacterView {
 public:
@@ -53,9 +53,6 @@ struct ScenarioSlotSetupView {
 };
 
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
-struct ScenarioTextRebuildCallView {
-    void rebuild_text(std::string *);
-};
 struct ScenarioEffectOperations {
     void stage_music(int, int);
 };
@@ -275,12 +272,12 @@ signed char CScenarioData::update()
                                              text->arg0_08.size();
             if (wait) {
                 s.string_4b8.erase(s.string_4b8.end() - 1, s.string_4b8.end());
-                reinterpret_cast<ScenarioTextRebuildCallView *>(this)->rebuild_text(&s.string_4b8);
+                reinterpret_cast<ScenarioTextRebuildView *>(this)->rebuild_text(&s.string_4b8);
                 s.string_4b8.append("<br>", 4);
                 s.state_50c = 1;
             } else if (continuation) {
                 s.string_4b8.erase(s.string_4b8.end() - 1, s.string_4b8.end());
-                reinterpret_cast<ScenarioTextRebuildCallView *>(this)->rebuild_text(&s.string_4b8);
+                reinterpret_cast<ScenarioTextRebuildView *>(this)->rebuild_text(&s.string_4b8);
                 s.state_510 = 1;
                 s.state_50c = 1;
             } else {
@@ -444,7 +441,7 @@ signed char CScenarioData::update()
         case 13: {
             typedef TCommand3<std::string, int, bool> Sound;
             Sound *c = static_cast<Sound *>(command);
-            scenario_play_sound(c->arg0_08.c_str(), c->arg1, c->arg2);
+            transition_bgm(c->arg0_08.c_str(), c->arg1, c->arg2);
             break;
         }
         case 14:
@@ -463,7 +460,8 @@ signed char CScenarioData::update()
             s.effect_config_1fc.state_11c = c->arg2;
             s.effect_config_1fc.option_120 = 0;
             s.effect_config_1fc.option_124 = c->arg3;
-            s.effect_owner_068.configure(&s.effect_config_1fc);
+            scenario_font_owner(s.effect_owner_068).configure(
+                scenario_font_config(&s.effect_config_1fc));
             break;
         }
         case 17:
