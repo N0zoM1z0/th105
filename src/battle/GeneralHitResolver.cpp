@@ -153,8 +153,9 @@ threshold_done:
             frame->owner_capped_counter_quantity_32);
     candidate->owner_16c->adjust_capped_counter_558(static_cast<unsigned short>(resource_amount));
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
+        float resource_quantity = static_cast<float>(resource_amount);
         deferred_7c[fighter->player_index_334] += static_cast<short>(
-            static_cast<float>(static_cast<short>(resource_amount)) * candidate->owner_16c->scale_4d8);
+            resource_quantity * candidate->owner_16c->scale_4d8);
     } else {
         fighter->adjust_capped_counter_558(hit_quantity / 20);
     }

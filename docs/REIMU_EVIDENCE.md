@@ -99,3 +99,13 @@ compiler and local Wine prefix as the BGM alignment trace. No compiler code or
 data is modified. The remaining question is how the original source/context
 ordered or constrained these constant initializations before cleanup, together
 with the footer host. Repeating equivalent source spellings does not answer it.
+
+Tracing `AvoidAirlocks` / `GetEnterInsertPoint` (`10B581F0` / `10B58500`)
+now places the order earlier than register allocation: both 0 and 1 are moved
+into the 817 dispatch block before its comparison, with 0 inserted first.
+The insertion-point trace for 1 already contains the -1, 0 and 2 enterloads.
+The local boolean entry-guard control is byte-neutral; a normal status-returning
+helper is not inlined and introduces a nonnative call. Neither is retained.
+The bounded trace is `build/reimu-tail-work/enter-trace.txt`, produced by
+`trace-enter.py` and `enter.gdb` there; opcode names come from the pinned C2
+`TupOpcodeName` table at `10CEB3D8`.

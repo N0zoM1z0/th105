@@ -198,8 +198,10 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      [evidence](BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md#complete-linked-comparison-and-16-bit-spawn-ids-2026-12-02)),
      `TextFont_parse_text_markup` (`0x00411FA0`, 1,744 B),
      `CollisionContext_resolve_general_attack_hit` (`0x0046BF80`, 1,579 B —
-     `short selected_action = -1` hits `1,579/1,579`, leaving `+485..+655`
-     branch layout and `+1165` x87 `fild`/`fmul`),
+     Dec-02 real float resource local closes x87 ordering; complete 1,579/1,579
+     with 163 unequal bytes. Only the shared unboosted-action assignment tail
+     remains misplaced. Keep the 32-bit selected-action local; the short control
+     disturbs later allocation. See [the evidence](GENERAL_HIT_RESOLVER_2026_10_27.md#resource-conversion-and-isolated-action-tail-2026-12-02)),
      `cross-v106a-network-winsock-receive-thread` (`0x0041D7C0` 1,424 B,
      `0x00415560` 1,355 B, `0x00415D60` 1,009 B, `0x00415340` 542 B),
      `exact-first-csv-file-loading` (`0x00409080` 1,106 B, `0x00419A60` 1,047 B,

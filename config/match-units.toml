@@ -27427,7 +27427,7 @@ source = "src/battle/GeneralHitResolver.cpp"
 object = "build/match-units/ExactFirst_GeneralHitResolver.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete1579-byte authored general-hit resolver with existing typed BattleManager/AnimationSequence virtual dispatch, no manual vtable loads. Source1581/1579 remains nonexact+449; prior target-backed width/resource/practice corrections retained. docs/GENERAL_HIT_RESOLVER_2026_10_27.md."
+notes = "Complete 1579-byte authored general-hit resolver with typed BattleManager/AnimationSequence virtual dispatch. A float resource local restores the native FILD/FMUL sequence. The complete 1579/1579 bytes and 395 instructions remain nonexact at +449, with 163 unequal bytes from shared unboosted-action tail placement. docs/GENERAL_HIT_RESOLVER_2026_10_27.md."
 
 [[units.exact-first-general-hit-resolver.functions]]
 address = "0x0046BF80"

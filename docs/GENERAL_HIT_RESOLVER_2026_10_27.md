@@ -100,3 +100,28 @@ schedule are the same bounded unknowns, not a reason for a new spelling grid.
 The private typed-call candidate and former whole candidate are retained for direct
 equality checks. Default CI follows final ledger/progress edits; only the affected
 unit is compiled.
+
+## Resource conversion and isolated action tail (2026-12-02)
+
+An ordinary float `resource_quantity` now captures the signed 16-bit resource
+amount inside the positive-scale branch. This restores native FILD before
+FMUL at `46C426`, replacing the candidate's early scale load and FMULP.
+The complete function is now 1,579 bytes and 395 instructions, with canonical
+candidate SHA-256
+`146903accf181d44c7e76218b20e3d70ea5413c7c55a6de73aaf1202fa4b33db`.
+
+Strict comparison still fails at `+449` (`46C141`), with 163 unequal byte
+positions. The only remaining instruction regions are the unboosted action
+assignment at native `46C18D..46C194` versus candidate `46C207..46C20A` and
+its incoming/outgoing jumps. Equal length and instruction count do not close
+this shared-tail placement difference. The formal full-function receipt and
+instruction diff are `build/general-hit-work/final.json` and `final-diff.txt`.
+
+A short selected-action local changes later register allocation and the 4D4
+multiply, so the 32-bit local stays. An unsigned 32-bit action, a shared
+16-bit action temporary and positive-first terminal checks are byte-neutral.
+Default-first assignment and inverted boost tests change the native branch
+structure; a two-item switch emits 32-bit subtraction tests absent from the
+target. A normal inline mapping helper remains out of line and is rejected.
+Only the resource local is retained. This source has no include consumers or
+accepted functions in its unit; other accepted receipts are unchanged.
