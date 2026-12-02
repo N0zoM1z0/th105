@@ -36,15 +36,14 @@ void FighterTextureStateView::publish_texture_state(
         texture_state_duration_6a0 != 0) {
         const unsigned handle = static_cast<unsigned>(
             *texture_handles_68c.entry_at_checked(texture_index));
-        reinterpret_cast<unsigned *>(&g_battle_object_manager->texture_a_d8)
-            [player_index_334] = handle;
+        g_battle_object_manager->textures_d8[player_index_334] = handle;
         texture_state_duration_6a0 = duration;
         return;
     }
 
-    g_battle_object_manager->texture_a_d8 =
+    g_battle_object_manager->textures_d8[0] =
         *texture_handles_68c.entry_at_checked(texture_index);
-    g_battle_object_manager->texture_b_dc =
+    g_battle_object_manager->textures_d8[1] =
         *texture_handles_68c.entry_at_checked(texture_index_6a2);
     texture_state_duration_6a0 = duration;
 }

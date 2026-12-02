@@ -53,8 +53,7 @@ struct BattleObjectManager {
     std::list<BackgroundBase *> owned_34;
     BattleBaseEffect effect_40;
     BattleRenderVertex36 vertices_48[4];
-    DesignTextureHandle texture_a_d8;
-    DesignTextureHandle texture_b_dc;
+    DesignTextureHandle textures_d8[2];
     float drift_e0;
     float drift_e4;
     float drift_e8;
@@ -101,8 +100,8 @@ typedef char BattleObjectManager_owned_offset_must_be_0x34[
     offsetof(BattleObjectManager, owned_34) == 0x34 ? 1 : -1];
 typedef char BattleObjectManager_effect_offset_must_be_0x40[
     offsetof(BattleObjectManager, effect_40) == 0x40 ? 1 : -1];
-typedef char BattleObjectManager_texture_a_offset_must_be_0xd8[
-    offsetof(BattleObjectManager, texture_a_d8) == 0xd8 ? 1 : -1];
+typedef char BattleObjectManager_textures_offset_must_be_0xd8[
+    offsetof(BattleObjectManager, textures_d8) == 0xd8 ? 1 : -1];
 
 typedef char BattleObjectManager_drift_offset_must_be_0xe0[
     offsetof(BattleObjectManager, drift_e0) == 0xe0 ? 1 : -1];

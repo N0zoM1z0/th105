@@ -10,12 +10,12 @@ void BattleObjectManager::render_tail_4666a0()
     if (effect_level_f8 == 0xff)
         return;
 
-    if (texture_a_d8 == 0)
-        texture_a_d8 = texture_b_dc;
+    if (textures_d8[0] == 0)
+        textures_d8[0] = textures_d8[1];
 
     unsigned width;
     unsigned height;
-    g_title_resource_manager.get_texture_size(texture_a_d8, &width, &height);
+    g_title_resource_manager.get_texture_size(textures_d8[0], &width, &height);
 
     vertices_48[0].x_14 = drift_e0;
     const float top = drift_e8;
@@ -29,9 +29,9 @@ void BattleObjectManager::render_tail_4666a0()
     vertices_48[3].y_18 = bottom;
     vertices_48[3].x_14 = right;
 
-    if (texture_b_dc == 0)
-        texture_b_dc = texture_a_d8;
-    g_title_resource_manager.get_texture_size(texture_b_dc, &width, &height);
+    if (textures_d8[1] == 0)
+        textures_d8[1] = textures_d8[0];
+    g_title_resource_manager.get_texture_size(textures_d8[1], &width, &height);
 
     const float u_right = static_cast<float>(640.0 / static_cast<float>(width) + drift_e4);
     vertices_48[0].u_1c = u_right;
@@ -46,8 +46,8 @@ void BattleObjectManager::render_tail_4666a0()
     vertices_48[3].v_20 = v_bottom;
     vertices_48[3].u_1c = u_left;
 
-    g_title_resource_manager.bind_texture(texture_a_d8, 0);
-    g_title_resource_manager.bind_texture(texture_b_dc, 1);
+    g_title_resource_manager.bind_texture(textures_d8[0], 0);
+    g_title_resource_manager.bind_texture(textures_d8[1], 1);
 
     float arg0[4] = {0.5f, 0.5f, 1.0f, 1.0f};
     D3DXEffectInterface *service = static_cast<D3DXEffectInterface *>(effect_40.effect_04);
