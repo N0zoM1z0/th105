@@ -1278,8 +1278,10 @@ class LinkedPeTests(unittest.TestCase):
             root = Path(folder)
             image, source = root / "probe.dll", root / "source.cpp"
             library, native_obj = root / "list.cpp", image.with_suffix(".coff0.obj")
-            paths = [image, source, image.with_suffix(".map"), image.with_suffix(".ltcg.obj"), image.with_suffix(".bindings.obj"), library, native_obj]
-            unit = {"source": str(source), "object": str(image), "linked_coff_sources": [str(library)]}
+            cil_source, cil_obj = root / "volume.cpp", image.with_suffix(".cil0.obj")
+            paths = [image, source, image.with_suffix(".map"), image.with_suffix(".ltcg.obj"), image.with_suffix(".bindings.obj"), library, native_obj, cil_source, cil_obj]
+            unit = {"source": str(source), "object": str(image), "linked_coff_sources": [str(library)],
+                    "linked_cil_sources": [{"source": str(cil_source), "inline_mode": "explicit"}]}
             for changed in paths:
                 for path in paths:
                     path.write_bytes(b"original")
@@ -1288,6 +1290,9 @@ class LinkedPeTests(unittest.TestCase):
                     "vtable_contracts": [], "sdk_imports": [], "layout_inputs": [], "coff_inputs": [{"source": str(library),
                         "source_sha256": linked.sha(library), "object": native_obj.name,
                         "object_sha256": linked.sha(native_obj)}],
+                    "cil_inputs": [{"source": str(cil_source), "inline_mode": "explicit",
+                        "source_sha256": linked.sha(cil_source), "object": cil_obj.name,
+                        "object_sha256": linked.sha(cil_obj)}],
                     "parsers": linked.parser_versions(), "source_sha256": linked.sha(source),
                     "image_sha256": linked.sha(image), "map_sha256": linked.sha(image.with_suffix(".map")),
                     "ltcg_object_sha256": linked.sha(image.with_suffix(".ltcg.obj")),
@@ -1302,9 +1307,49 @@ class LinkedPeTests(unittest.TestCase):
                      patch.object(linked.pefile, "PE", side_effect=AssertionError("provenance accepted")):
                     with self.assertRaisesRegex(AssertionError, "provenance accepted"):
                         linked.compare_linked("test", unit, set(), image)
+                    if changed == source:
+                        changed_mode = copy.deepcopy(unit)
+                        changed_mode["linked_cil_sources"][0]["inline_mode"] = "default"
+                        with self.assertRaisesRegex(ValueError, "stale or modified"):
+                            linked.compare_linked("test", changed_mode, set(), image)
                     changed.write_bytes(b"changed")
                     with self.assertRaisesRegex(ValueError, "stale or modified"):
                         linked.compare_linked("test", unit, set(), image)
+
+    def test_additional_cil_sources_have_bounded_flags_and_unique_owners(self):
+        unit = {"profile": linked.PROFILE, "object": "build/test.dll", "source": "src/main.cpp",
+                "link_data_targets": [], "functions": [{"symbol_base": "_worker@4"}]}
+        valid = {"source": "src/volume.cpp", "inline_mode": "explicit"}
+        with tempfile.TemporaryDirectory() as folder:
+            source = Path(folder) / "volume.cpp"
+            source.write_text("void volume() {}\n")
+            with patch("workflow_manifest.repository_path", return_value=source):
+                for mode in ("default", "explicit"):
+                    linked.validate_contract({**unit, "linked_cil_sources": [{**valid, "inline_mode": mode}]}, set())
+                for entries in (None, [valid, valid], ["src/volume.cpp"],
+                        [{**valid, "source": "src/main.cpp"}], [{**valid, "source": "src/../volume.cpp"}],
+                        [{**valid, "source": "build/volume.cpp"}], [{**valid, "source": "src/volume.obj"}],
+                        [{**valid, "inline_mode": "/Od"}], [{**valid, "flags": ["/FORCE"]}]):
+                    with self.subTest(entries=entries), self.assertRaises(ValueError):
+                        linked.validate_contract({**unit, "linked_cil_sources": entries}, set())
+            with patch("workflow_manifest.repository_path", return_value=source / "missing"):
+                with self.assertRaisesRegex(ValueError, "CIL source is missing"):
+                    linked.validate_contract({**unit, "linked_cil_sources": [valid]}, set())
+
+    def test_additional_cil_headers_are_build_dependencies(self):
+        import workflow_manifest as manifest
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "src").mkdir()
+            (root / "src/main.cpp").write_text("void main_input() {}\n")
+            (root / "src/volume.cpp").write_text('#include "volume.hpp"\n')
+            header = root / "src/volume.hpp"
+            header.write_text("void volume();\n")
+            unit = {"source": "src/main.cpp", "linked_cil_sources": [
+                {"source": "src/volume.cpp", "inline_mode": "explicit"}]}
+            with patch.object(manifest, "ROOT", root), patch.object(manifest, "repository_path", side_effect=lambda p: root / p):
+                dependencies = manifest.source_dependencies(unit)
+            self.assertEqual(dependencies, {root / "src/main.cpp", root / "src/volume.cpp", header})
 
 
 if __name__ == "__main__":

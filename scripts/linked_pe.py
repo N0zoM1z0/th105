@@ -139,6 +139,24 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
         from workflow_manifest import repository_path
         if any(not repository_path(path).is_file() for path in coff_sources):
             raise ValueError("linked compiler-library source is missing")
+    cil_sources = unit.get("linked_cil_sources", [])
+    if (not isinstance(cil_sources, list)
+            or any(not isinstance(entry, dict) or set(entry) != {"source", "inline_mode"}
+                   or not isinstance(entry["source"], str)
+                   or not entry["source"].startswith("src/")
+                   or not entry["source"].endswith(".cpp")
+                   or ".." in Path(entry["source"]).parts
+                   or entry["inline_mode"] not in ("default", "explicit")
+                   for entry in cil_sources)):
+        raise ValueError("linked CIL inputs need source and default/explicit inline mode")
+    cil_paths = [entry["source"] for entry in cil_sources]
+    if (len(set(cil_paths)) != len(cil_paths)
+            or set(cil_paths) & {unit.get("source"), *coff_sources}):
+        raise ValueError("linked CIL inputs must be distinct translation units")
+    if cil_sources:
+        from workflow_manifest import repository_path
+        if any(not repository_path(path).is_file() for path in cil_paths):
+            raise ValueError("linked CIL source is missing")
     vtables = unit.get("link_vtables", [])
     if not isinstance(vtables, list):
         raise ValueError("linked vtable contracts must be a list")
@@ -389,6 +407,17 @@ def coff_inputs(unit: dict, image: Path) -> list[dict]:
     return result
 
 
+def cil_inputs(unit: dict, image: Path) -> list[dict]:
+    from workflow_manifest import repository_path
+    result = []
+    for index, entry in enumerate(unit.get("linked_cil_sources", [])):
+        obj = image.with_suffix(f".cil{index}.obj")
+        result.append({"source": entry["source"], "inline_mode": entry["inline_mode"],
+                       "source_sha256": sha(repository_path(entry["source"])),
+                       "object": obj.name, "object_sha256": sha(obj)})
+    return result
+
+
 def pe_data(pe, address: int, size: int) -> bytes:
     rva = address - pe.OPTIONAL_HEADER.ImageBase
     section = pe.get_section_by_rva(rva)
@@ -585,6 +614,12 @@ def build_linked(name: str, unit: dict) -> dict:
         coff_objects.append(native_obj)
         coff_commands.append([p for p in compile_flags if p != "/GL"]
                              + ["/Fo" + win(native_obj), win(repository_path(path))])
+    cil_objects, cil_commands = [], []
+    for index, entry in enumerate(unit.get("linked_cil_sources", [])):
+        cil_obj = output.with_suffix(f".cil{index}.obj")
+        cil_objects.append(cil_obj)
+        flags = compile_flags + (["/Ob1"] if entry["inline_mode"] == "explicit" else [])
+        cil_commands.append(flags + ["/Fo" + win(cil_obj), win(repository_path(entry["source"]))])
     layout_commands = [[p for p in compile_flags if p != "/GL"]
                        + ["/Fo" + win(output.with_suffix(f".layout{i}.obj")), win(repository_path(o["layout_source"]))]
                        for i, o in enumerate(layout_specs(unit))]
@@ -601,11 +636,14 @@ def build_linked(name: str, unit: dict) -> dict:
     link_command.extend(win(p) for p in [*coff_objects, obj, data_obj,
                                         *(ROOT / a["path"] for a in xiph_archives + png_archives),
                                         *(tools / p for p in libraries),
+                                        *cil_objects,
                                         ])
     # Each invocation is serial. /FORCE and unresolved references are forbidden.
     phases = [(f"coff{index}.compile", command) for index, command in enumerate(coff_commands)]
     phases += [(f"layout{index}.compile", command) for index, command in enumerate(layout_commands)]
-    for phase, command in phases + [("compile", compile_command), ("link", link_command)]:
+    phases += [("compile", compile_command)]
+    phases += [(f"cil{index}.compile", command) for index, command in enumerate(cil_commands)]
+    for phase, command in phases + [("link", link_command)]:
         log = output.with_suffix("." + phase + ".log")
         with log.open("w") as stream:
             completed = subprocess.run(command, cwd=ROOT, env=environment, stdout=stream, stderr=subprocess.STDOUT)
@@ -621,6 +659,8 @@ def build_linked(name: str, unit: dict) -> dict:
                 "sdk_imports": sdk_imports,
                 "tools": hashes, "parsers": parsers, "bindings": bindings, "compile_command": compile_command,
                 "link_command": link_command}
+    if cil_objects:
+        metadata.update(cil_inputs=cil_inputs(unit, output), cil_compile_commands=cil_commands)
     if xiph_archives:
         metadata["xiph_archives"] = xiph_archives
     if png_archives:
@@ -1237,6 +1277,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
                 "coff_inputs": coff_inputs(unit, image), "vtable_contracts": vtable_contracts,
                 "layout_inputs": layout_inputs(unit, image),
                 "sdk_imports": sdk_imports}
+    if unit.get("linked_cil_sources"):
+        expected["cil_inputs"] = cil_inputs(unit, image)
     if unit.get("link_xiph_sdk"):
         expected["xiph_archives"] = xiph_inputs(unit, image)
     if unit.get("link_png_sdk"):

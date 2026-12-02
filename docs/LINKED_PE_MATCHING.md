@@ -70,6 +70,17 @@ link before the source CIL object. The input digest, source/object hashes and
 commands are recorded in provenance. They supply real compiler-library
 instantiations, without authored credit or a claim about original TU partition.
 
+Optional `linked_cil_sources` adds real C++ translation units to the same LTCG
+link. Each entry names a distinct `src/` source and an `inline_mode`:
+`default` retains `/O2` inlining; `explicit` adds `/Ob1`. Compilation stays
+serial, and source/header dependencies, mode, compiled-object hash and commands
+are retained in the build evidence. Arbitrary additional flags are rejected.
+The [BGM playback worker](BGM_PLAYBACK_WORKER_2026_10_31.md#canonical-completion-with-a-separate-volume-module-2026-12-02)
+is the first accepted example: keeping the actual volume method in a separate
+`/Ob1` CIL module restores the stream's private EDI entry and the complete
+326-byte caller. Comparison roots still require unique ownership by the main
+CIL input and complete canonical equality.
+
 Unit `link_data_targets` explicitly binds only existing game data and named
 Win32 IAT cells. A generated COFF file contains an absolute external symbol
 table with **zero sections and no code/data payload**. Every declared field

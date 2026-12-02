@@ -2,6 +2,7 @@
 // OggStreamSource is a typed reader-prefix view. Its lifetime is not accepted here.
 #include "assets/CsvFileLoading.cpp"
 #include "audio/DirectSound.hpp"
+#include "audio/BgmBufferRuntime.hpp"
 #include "audio/OggDataSource.hpp"
 namespace th105 {
 struct OggStreamSource : FileReaderOwner {
@@ -114,24 +115,7 @@ extern "C" const char direct_sound_buffer8_acquire_error[];
 extern "C" const char direct_sound_3d_buffer8_acquire_error[];
 extern const Guid iid_direct_sound_3d_buffer;
 
-class BgmBufferRuntime {
-public:
-    BgmBufferRuntime();
-    virtual bool initialize(const void *source, unsigned size);
-    virtual ~BgmBufferRuntime();
 
-public:
-    bool load_wave_file(const char *path);
-    void clear();
-    HResult stop_if_playing();
-    void set_volume(long volume);
-    void play(bool loop);
-    void set_current_position(ULong position);
-    ULong get_play_position();
-    bool load_raw(const void *source, unsigned bytes, const void *format);
-    DirectSoundBuffer8 *resource_04;
-    unsigned state_08;
-};
 
 class BgmSpatialBufferRuntime : public BgmBufferRuntime {
 public:
@@ -551,10 +535,13 @@ HResult BgmBufferRuntime::stop_if_playing()
     }
     return 0;
 }
-void BgmBufferRuntime::set_volume(long volume)
-{
-    if (resource_04) resource_04->set_volume(volume);
-}
+// The playback-worker comparison keeps this method in its own CIL module.
+} // namespace th105
+#ifndef TH105_BGM_SEPARATE_BUFFER_VOLUME
+#include "audio/BgmBufferVolume.cpp"
+#endif
+namespace th105 {
+
 void BgmBufferRuntime::play(bool loop)
 {
     if (resource_04) resource_04->play(0, 0, loop ? 1 : 0);

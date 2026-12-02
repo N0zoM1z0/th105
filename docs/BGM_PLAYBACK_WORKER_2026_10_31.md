@@ -1,8 +1,8 @@
 # Complete BGM playback-worker source, JP1.06a
 
-The complete playback polling worker at 403B90 is now source-present and
-independently authored, but nonexact. This is the first worker, not the already
-reconstructed loading worker 403CE0.
+The playback polling worker at 403B90 is canonical exact, 326/326 bytes. The
+December 2 completion below records its source context and full comparison;
+the earlier sections describe the initial nonexact builds.
 
 Native [403B90,403CD6) is 326 bytes, with 98 instructions, all reachable, 15
 calls and one final RET at 403CD5. Whole body SHA-256:
@@ -78,3 +78,51 @@ also unaccepted. Both accepted play 351 and prepare 159 roots remain exact in th
 private context. The token type alone therefore does not close the worker. No ABI or
 register declarations were added, and the control was restored out of selected
 source.
+
+## Canonical completion with a separate volume module (2026-12-02)
+
+The complete worker now reproduces all 326 bytes and 98 instructions, with
+11 direct-call relocations and all four IAT calls replayed. Canonical SHA-256
+is `8b33f92a9dbc11c1a586018f99162f8a49cd950c46fa90e45b4299f386340ae1`.
+
+The source uses the actual `BgmLoadServiceView`, `BgmStreamRuntime` and
+`BgmHandleResult` queues. The volume method is compiled separately from
+`BgmBufferVolume.cpp` with `/O2 /GL /Ob1`; the worker and real service/stream
+definitions retain `/O2 /GL`. This naturally keeps the volume operation out of
+line and gives stream update its native EDI receiver. That in turn restores
+the worker's EBX list owner, iterator registers and aligned frame. No register
+ABI is declared in source. The original project partition/options remain
+unknown; this is a reproducible matching context.
+
+A formal control changes only the volume module's inline mode back to
+`default`. The 326-byte worker then differs at `+65` (`0x403BD1`): its list
+owner returns to EDI instead of native EBX. The receipt is
+`build/bgm-update-work/default-control.json`.
+
+`BgmBufferRuntime.hpp` shares the unchanged buffer declaration. Other existing
+stream contexts still include the same volume definition at its previous
+position. The optional `linked_cil_sources` setting binds the additional
+source, transitive headers, inline mode and compiled object in build evidence.
+
+Reproduce the accepted complete worker:
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-bgm-playback-worker --compare --json
+```
+
+Evidence is in `build/bgm-update-work/formal-worker-final.json`. Seven directly
+affected accepted functions remain exact: stream handoff, stop, Ogg open, SFL
+metadata, service play, preparation and PCM fill. A legacy CIL-plus-COFF
+lifetime smoke also preserves its four accepted functions. The linked-tool
+tests cover invalid module settings, missing/duplicate sources, transitive
+headers and modified source/object rejection.
+
+The supporting volume body is also byte-equal at 19 bytes in this context,
+but only the worker enters the exact ledger. Stream update `402C10` still
+emits 959/native943. A private scoped-fenv control reaches 957 bytes with the
+target x87 sequence, leaving eleven instruction regions: aligned EBP setup and
+seven exits, Boolean-result clearing, and a resource-pointer load/check. It is
+not retained. A local static-stdcall form is byte-neutral, while a double
+elapsed-time local changes the native single-precision constant operand and
+does not recover alignment. Continue from the accepted worker's real call
+context; the frame remains the principal open question.

@@ -124,11 +124,17 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 ### Recent exact completions (2026-12-02)
 
-Canonical ledger at commit `fb54df86`: **1,590 exact functions / 2,057,342 bytes**
-(1,717 source-present, 1,719 authored, 1,895 mapped, 207 review, 2,102 excluded,
-868 match units; see [PROGRESS.md](PROGRESS.md)). That leaves **129 non-exact
-authored functions (244,569 B)**: the 4 parked Roster Object `+0x28` roots
-(170,763 B) plus **125 medium/small functions (73,806 B)**.
+Current totals come from the canonical status command above and
+[PROGRESS.md](PROGRESS.md). The remaining authored work includes the four
+parked Object roots and the medium/small functions below.
+
+Latest completion: **BGM playback worker `0x00403B90`, 326/326 bytes** in
+`exact-first-bgm-playback-worker`. The actual service/stream/token graph plus
+a separate `/Ob1` volume-method CIL module naturally restores the private EDI
+update call and all 98 worker instructions. Seven affected accepted functions
+and four legacy CIL/COFF lifetime controls remain exact. Stream update
+`0x00402C10` remains nonexact, with its aligned EBP frame still unresolved;
+see [the evidence and next action](BGM_PLAYBACK_WORKER_2026_10_31.md#canonical-completion-with-a-separate-volume-module-2026-12-02).
 
 Ten authored functions (+14,902 B) were closed since `feba98d6`
 (`1,580 -> 1,590 exact`):
@@ -157,7 +163,7 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
 
 ### Recommended next targets
 
-1. **Remaining 125 medium/small non-exact authored functions (73,806 B)**
+1. **Remaining medium/small non-exact authored functions**
    (check [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
    before repeating already-tested trials; `build/match-units/` and `build/tmp*`
    were cleared so `scripts/build.py --unit <unit> --compare --json` rebuilds
