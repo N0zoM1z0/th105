@@ -270,7 +270,11 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      [the sorting keys](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#remaining-load-order-traced-before-register-allocation-2026-12-02)),
      `initialize_scene_resources_43e2e0` (`0x0043E2E0`, 3,722/3,722 B, 11-byte
      stack-slot swap), `Fighter_initialize_battle_state` (`0x00460200`,
-     1,247/1,247 B, `cl`/`al` cascade from `+852`), `GameConfig_save`
+     1,247/1,247 B, now 13 EAX/EDX bytes from `+989`: using the actual
+     `set_action_and_finalize(short)` virtual interface closes the old CL/AL
+     cascade; same-source `0x464200` remains exact. See
+     [the interface recovery](FIGHTER_BATTLE_RESET_2026_10_27.md#actual-action-virtual-interface-2026-12-02)),
+     `GameConfig_save`
      (`0x00427390`, 877/877 B, 2-byte `deque` add flip),
      `CNetworkClient_advance_frame` (`0x0044EAD0`, 573/573 B, 2-byte
      `[esi+0x88]+[esi+0x84]` flip), and the three render-transform siblings

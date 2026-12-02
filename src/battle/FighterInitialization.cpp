@@ -3,6 +3,7 @@
 #include "SpellRuntime.hpp"
 
 #include "input/InputManager.hpp"
+#include "characters/AnimationSequenceVirtuals.hpp"
 
 #include <cstring>
 #include <deque>
@@ -28,13 +29,8 @@ struct FighterPhaseSubobject710 {
     std::deque<short> history_00;
 };
 
-typedef void (__thiscall *SetFighterAction)(Fighter *fighter, int action);
-
-__forceinline void set_fighter_action(Fighter *fighter, int action)
-{
-    void **vtable = *reinterpret_cast<void ***>(fighter);
-    reinterpret_cast<SetFighterAction>(vtable[2])(fighter, action);
-}
+typedef char FighterAnimation_action_offset[
+    offsetof(Fighter, action_id_13c) == offsetof(AnimationSequenceObjectView, action_id_13c) ? 1 : -1];
 
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     FighterSequenceController *controller)
@@ -191,11 +187,10 @@ void Fighter::initialize_fighter_battle_state()
     std::memset(unknown_624, -1, 0x20);
     std::memset(scalar_modifier_table_604, 0, sizeof(scalar_modifier_table_604));
 
-    SetFighterAction reset_action = reinterpret_cast<SetFighterAction>(
-        (*reinterpret_cast<void ***>(this))[2]);
     unknown_184[0] = 0;
     result_180 = 0;
-    reset_action(this, 0);
+    reinterpret_cast<AnimationSequenceObjectView *>(this)
+        ->set_action_and_finalize(0);
     state_4ea = 0;
     store_byte(this, 0x4e9, 0);
     terminal_finalize_4eb = 0;
@@ -239,11 +234,13 @@ void Fighter::initialize_fighter_battle_state()
             record = lookup->find_local_then_common_spell_record(
                 selected->record_id_00);
             post_advance_value_650 = record->value_3c;
-            set_fighter_action(this, 700);
+            reinterpret_cast<AnimationSequenceObjectView *>(this)
+                ->set_action_and_finalize(700);
             return;
         }
         post_advance_value_650 = -1;
-        set_fighter_action(this, 700);
+        reinterpret_cast<AnimationSequenceObjectView *>(this)
+            ->set_action_and_finalize(700);
         return;
     }
 

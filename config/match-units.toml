@@ -31280,7 +31280,7 @@ source = "src/battle/FighterInitialization.cpp"
 object = "build/match-units/ExactFirst_FighterBattleReset.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete Fighter base reset; source-present only, 1247-byte canonical candidate remains nonexact. See docs/FIGHTER_BATTLE_RESET_2026_10_27.md."
+notes = "Complete Fighter base reset uses the actual short-action virtual interface; source-present only, 1247-byte canonical candidate has 13 differing bytes. See docs/FIGHTER_BATTLE_RESET_2026_10_27.md."
 
 [[units.exact-first-fighter-battle-reset.functions]]
 address = "0x00460200"

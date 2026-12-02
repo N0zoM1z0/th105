@@ -1,5 +1,54 @@
 # Fighter battle reset 0x00460200
 
+## Actual action virtual interface, 2026-12-02
+
+Using the existing `AnimationSequenceObjectView::set_action_and_finalize(short)`
+virtual interface reduces the complete reset from **25 to 13 unequal bytes**,
+with the same **1,247-byte / 290-instruction** extent. The first mismatch moves
+from `+853` to `+989` (`0x4605DD`). Full relocation replay gives candidate
+SHA-256 `24c441f27d17b2f5627838d41e1957cb8a87cb3136cd4b74792d94ac514d789c`
+against target
+`128d06d3b0200ca588b3edcb8a208df463546771ef8fdf8d82ae11b51821dd64`.
+It remains nonexact; exact totals are unchanged.
+
+Fresh raw-PE reads of all fifteen Fighter primary vtables confirm that slot
+`+8` is `0x45BFE0`. That independently exact 26-byte implementation calls the
+exact 22-byte `0x435200` setter, which consumes a signed word, then returns
+`finalize_action()` through EAX. The source now uses this real `short`-argument,
+`int`-result virtual declaration at the reset and both action-700 calls. Its
+result is ignored by this caller. The manual `void`/`int` function-pointer
+interface, captured vtable slot and force-inlined dispatch wrapper are removed.
+A compile-time check relates the Fighter and animation-view action offsets.
+
+The original CL/AL copy, preparation-loop registers and early deque-address
+placement now agree. The remaining differences are EAX/EDX choices in these
+instruction groups:
+
+- `0x4605DC..0x4605E2`: deque block pointer and signed record-ID argument.
+- `0x460660..0x460663`: the second signed record-ID argument.
+- `0x46066F..0x460685` and `0x460696..0x4606A2`: the stored record value and
+  the two independent virtual-call targets.
+
+Narrowing only the old function-pointer parameter to `short` retains all
+25 differences. Using the actual virtual member through the old inline helper
+or directly gives the same 13-byte candidate; the direct calls are retained.
+Replacing the three single-use sequence pointers with immediate expressions is
+also byte-neutral and is not retained. Read-only SP1 `Color` tracing shows the
+first named front pointer selected into EAX with priority 40 and reference
+count 4; the completed traced object reproduces all 13 differences. That
+observation does not yet explain the later temporary-register choices.
+
+The accepted same-source consumer `fighter-input-phase` (`0x464200`) was rebuilt
+and remains exact across all 136 bytes. Tracking and basic CI pass; the latter checks 465 syntax files
+and records its result in `build/fighter-reset-work/local-ci.log`.
+Other current evidence there includes `formal.json`, `current-diff.txt`,
+`input-phase.json`, `vtable-slots.txt`, the bounded control comparisons, and
+`current-color-trace.txt` with its `trace.py` / `color.gdb` reproduction commands.
+
+The next question is the EAX/EDX allocation of the signed lookup arguments and
+late virtual targets under the recovered interface. The original 25-byte
+CL/AL cascade is no longer the current blocker.
+
 The retained complete FighterInitialization.cpp body was corrected at this
 checkpoint but remained unselected and nonexact. It has since been selected
 and classified as authored; it still has no exact credit. The original
