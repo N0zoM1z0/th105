@@ -1,5 +1,70 @@
 # Complete ScoreData loader 42F6F0
 
+## Clear-loop address folding and deduplication, 2026-12-02
+
+The complete loader still emits **1,672 bytes / 521 instructions with seven
+unequal bytes** under pinned VC8 SP1 `/O2 /GS /GR /EHsc /MT`. Fresh full
+relocation replay reproduces target SHA-256
+`603c5bbb9b498dd93944cab66f78b15ad41887b5fa3ec77b890ba47dd1e54ccf`
+and candidate SHA-256
+`6641fe764731d97cf81c02a03bfaff9bf796c5cc9341aade96bd991d624ddf46`.
+The source and exact ledgers are unchanged.
+
+The first six differences belong to **inlined `vector::clear()`**, not the
+serialized-record read. VC8's `clear()` calls `erase(begin(), end())`; its
+checked iterator paths leave a generic element-copy loop in this body. The
+source cursor is EAX and the destination delta is ECX. At `0x42FBC7`,
+`0x42FBCD`, `0x42FBD4`, `0x42FBDB`, `0x42FBE2` and `0x42FBE9`, the target
+stores six DWORDs through `[eax + ecx + displacement]`; the candidate uses
+`[ecx + eax + displacement]`. The later 24-byte file-record copy agrees.
+The seventh difference, at `0x42FCE3`, belongs to the second deduplication-key
+comparison: target `[ecx + eax + 8]`, candidate `[eax + ecx + 8]`.
+
+Read-only hardware tracing of the unchanged SP1 backend locates the clear-loop
+fold in `CmdDoFoldDef` (`0x10C246D0`). At entry to `Color`, the six stores use
+one-register `OPBASED` operands through temporary symbol 1571; the preceding
+`LEA` already has delta symbol 1433 as base and cursor symbol 667 as index.
+A hardware watch on the first destination's opcode stops immediately after
+`0x10C24834` writes `OPINDEXED`. The fold transfers those components into the
+store, retaining the candidate's order. After allocation they are ECX/EAX.
+The deduplication comparison is already `OPINDEXED` at `Color` entry, so this
+watch does not explain its earlier operand selection. Backend SHA-256 is
+`497d1ffe57f75db8b458167bdea475f3962829e139b355a2672a4ef51c716413`;
+the completed traced COFF replays to the same seven-byte candidate.
+
+Four bounded controls were rejected:
+
+| Control | Complete result |
+| --- | --- |
+| Return a real 24-byte record by value from the byte reader | Identical seven-byte candidate. |
+| Keep one mutable record-vector reference for clear, lookup and insertion | 1,650 bytes / 514 instructions, 282 unequal shared-extent bytes and 22 missing bytes. The six clear-loop swaps remain. |
+| Use the genuine RTM standard headers with the unchanged SP1 compiler | Identical seven-byte candidate. |
+| Keep the file byte count separate from decoded entry counts | Identical seven-byte candidate. |
+
+The vector-reference control is now fully comparable: its outlined `size()`
+provider at `0x42C960` matches all 31 bytes, hash
+`a7527ac09e8bd0418808b3f8f4e3bfae58ac462e794cc0037f2dbef31ba6f47c`.
+Its exact decorated name was already qualified by
+[`vc8-generated-score-defaults-emitted-origin-anchors.toml`](../config/vc8-generated-score-defaults-emitted-origin-anchors.toml).
+The private diagnostic binds that specialization explicitly. This supersedes
+the earlier unresolved-provider blocker for this control; the provider remains
+compiler/library-owned and adds no authored credit.
+
+Current evidence is under `build/score-load-work/`: `baseline.json`,
+`baseline-diff.txt`, the four `*-diff.txt` controls, `record-size.json`,
+`address-trace.txt`, `fold-trace.txt` and `compare-address-trace.txt`.
+`trace.py` and the corresponding GDB scripts reproduce the backend probes:
+
+```bash
+scripts/repo-python build/score-load-work/trace.py src/config/ScoreLoad.cpp fold-trace fold.gdb
+scripts/repo-python build/score-load-work/diff.py build/score-load-work/trace.obj
+```
+
+The next useful evidence is the earlier expression formation for the clear
+`LEA` and the second checked indexed lookup, or genuine TU/link context that
+changes them. Buffer-read rewrites and header-version changes did not affect
+those expressions. Original source/context remains unresolved.
+
 ## Source registration, 2026-11-04
 
 The complete source is now registered as source-present, still nonexact. A fresh

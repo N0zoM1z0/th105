@@ -236,8 +236,13 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      (`CsvReader_parse` `0x0040F200`, 575 B; `CHandleManager_acquire_token`
      `0x00405090`, 364 B).
    - **Close medium/small candidates**:
-     `ScoreData_load_42f6f0` (`0x0042F6F0`, 1,672/1,672 B — 7 SIB bytes
-     `[1241..1275, 1523]`),
+     `ScoreData_load_42f6f0` (`0x0042F6F0`, 1,672/1,672 B — seven SIB bytes:
+     six in the inlined vector clear, one in the second deduplication key.
+     Read-only C2 tracing locates the six-store `CmdDoFoldDef` fold; record-read,
+     separate file-count and RTM-header controls are byte-neutral. A named
+     vector reference is fully comparable after qualifying its exact 31-byte
+     `size()` provider, but regresses to 1,650 B. See
+     [the current evidence](SCORE_LOAD_2026_10_26.md#clear-loop-address-folding-and-deduplication-2026-12-02)),
      `BG02_ctor` (`0x00467F90`, 924 B — `std::vector<DesignTextureHandle>` +
      `CSpriteEx::set_texture(DesignTextureHandle, ...)` drops 77 diffs to 2 SIB
      bytes `[405, 626]`),
