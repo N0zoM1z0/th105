@@ -4,9 +4,9 @@ Practical workflow for reconstructing TH105 v1.06a Fighter vtable `+0x28`
 (`*_dispatch_action_state_vslot28`, 37–82 KiB) and similar multi-table switch
 roots to 100% canonical byte equality under VC8 SP1 (`/O2 /GS- /GR /EHsc /MT`).
 
-Proven exact on **all 15/15** JP TH10.5 v1.06a Fighter `+0x28` roots (see
-[RE_HANDOFF.md](RE_HANDOFF.md#completed-fighter-0x28-roots-1515) for the full
-table of addresses, byte counts, units and commits): Reimu (`0x00478FA0`),
+Proven exact on all JP TH10.5 v1.06a Fighter `+0x28` roots. Canonical
+acceptance and reproducible units are recorded in [matches.csv](../config/matches.csv)
+and [match-units.toml](../config/match-units.toml): Reimu (`0x00478FA0`),
 Marisa (`0x004A3710`), Sakuya (`0x004CADB0`), Alice (`0x004E9F50`), Patchouli
 (`0x0050F200`), Youmu (`0x00530200`), Remilia (`0x00545090`), Yuyuko
 (`0x0055D850`), Yukari (`0x0057B030`), Suika (`0x00598990`), Udonge
@@ -453,11 +453,11 @@ SP1 `c2.dll` rules (full proofs in
 
 ## 7. Roster Object `+0x28` Update Roots: Reusable Workflow & Lessons
 
-Eight of the 15 Roster Object `+0x28` (`update_action_state`) roots are now
-**100% canonically exact** under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`,
-and all seven remaining roots have MI typed-view checkpoints committed directly
-on `main` (per-case tools live under
-`build/object-update-work/tools/{casediff,convert2,payload_contract,pretty,rawdiff}.py`):
+The following table retains the target stack and LEA observations used during
+reconstruction under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`. Current
+acceptance is recorded in `matches.csv`; unresolved details belong in each
+character's note. Per-case tools live under
+`build/object-update-work/tools/{casediff,convert2,payload_contract,pretty,rawdiff}.py`.
 
 | Character | Address | Callable B | Target `sub esp` | LEA slots | Status / remaining blocker |
 | --- | --- | ---: | --- | ---: | --- |
@@ -469,28 +469,14 @@ on `main` (per-case tools live under
 | Patchouli | `0x00520890` | 50,649 | `0x3e0` | 80 | **Exact** (`e3effbe6`, 51,564 B payload) |
 | Suika | `0x005B0460` | 52,190 | `0x360` | 67 | **Exact** (`1c6d2ace`, 53,012 B payload) |
 | Aya | `0x0061A290` | 19,522 | `0x20` | 1 | **Exact** (`d9973c69`, 19,992 B payload) |
-| Sakuya | `0x004E0D30` | 28,985 | `0xd0` | 13 | On `main`: **0 instruction hunks**, `+0 B`, 3 identical-block jump targets (`0x4e3f8d`, `0x4e7131`, `0x4e7c52`) |
-| Alice | `0x004FCAB0` | 62,278 | `0x348` | 40 | On `main` (`f795970a`): 38/40 exact owners, 99.95% bytes (`827 c2/900 c3` + `849` `Color` swap) |
-| Youmu | `0x0053CEA0` | 25,944 | `0x48` | 2 | On `main` (`70b7a9fa`): **29/30 cases exact**, 2 real hunks / `+14 B` (`case 930 c4` vs `901 c3/c4` `TryTailMerge`) |
-| Reimu | `0x00496540` | 46,138 | `0x438` | 77 | On `main` (`23b34e8b`): **42/43 cases exact**, 6 hunks in `case 817` |
-| Udonge (Reisen) | `0x005D46C0` | 42,688 | `0x2d0` | 58 | On `main` (`9892f9d7`): **31/32 instruction-exact**, 12 hunks / `-24 B` (`case 802` hoist) |
-| Marisa | `0x004BBE00` | 48,771 | `0x340` | 66 | On `main` (`140ae318`): **33/43 cases exact**, 27 hunks / `+7 B` (`920 c10` + 8 `0xf0->0xf8` sites) |
-| Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | On `main`: **`sub esp, 0x40` exact (65/65 stack slots)** under standalone `/O2`, `-16 B`, 17/28 cases at 0 hunks, 34 total hunks (`case 810` + `0xf0->0xf8`) |
+| Sakuya | `0x004E0D30` | 28,985 | `0xd0` | 13 | **Exact** (`exact-first-sakuya-object-update`, 29,476 B payload) |
+| Alice | `0x004FCAB0` | 62,278 | `0x348` | 40 | Nonexact: case 827 branch target and case 849 color-register choice; [current note](ALICE_OBJECT_UPDATE_2026_10_28.md) |
+| Youmu | `0x0053CEA0` | 25,944 | `0x48` | 2 | Nonexact: case 930 c4 tail merge; [current note](YOUMU_OBJECT_UPDATE_2026_10_25.md) |
+| Reimu | `0x00496540` | 46,138 | `0x438` | 77 | Nonexact: case 817 immediate shortening and block placement; [current note](REIMU_EVIDENCE.md) |
+| Udonge (Reisen) | `0x005D46C0` | 42,688 | `0x2d0` | 58 | Nonexact: case 802 receiver hoist; [current note](UDONGE_OBJECT_UPDATE_2026_10_28.md) |
+| Marisa | `0x004BBE00` | 48,771 | `0x340` | 66 | **Exact** (`exact-first-marisa-object-update`, 49,744 B payload) |
+| Komachi | `0x005F9420` | 27,874 | `0x40` | 4 | **Exact** (`exact-first-komachi-object-update`, 28,520 B payload) |
 
-### Triage of the 7 remaining Object `+0x28` roots
-
-None of the 7 remaining roots is blocked on `/LTCG` stack overlap (Komachi's
-earlier `/LTCG` frame hypothesis was refuted on 2026-12-01 by block-scoped
-`float pkt[3]` arrays):
-
-1. **Single-issue / branch-target residuals (closest to exact):**
-   - Sakuya (`0x004E0D30`, 0 instruction hunks, 3 identical-block jump targets),
-     Alice (`0x004FCAB0`, 2 `c2.dll` residuals), Youmu (`0x0053CEA0`, `930 c4`
-     `TryTailMerge`), Udonge (`0x005D46C0`, `802` hoist), Reimu (`0x00496540`,
-     `817` `RedunLoad` + block placement).
-2. **Multi-hunk `0xf0 -> 0xf8` / allocator residuals:**
-   - Marisa (`0x004BBE00`, `920 c10` + 8 `0xf0 -> 0xf8` sites) and Komachi
-     (`0x005F9420`, `case 810` `-19 B` tail-merge + `0xf0 -> 0xf8` sites).
 
 ### Key breakthroughs proven on `RemiliaObject` (`0x00557690`) through `YukariObject` (`0x0058DB80`)
 

@@ -29,21 +29,20 @@ extents and relocations. Historical objects or receipts do not replace it.
 - Primary Ghidra project: `.analysis/iku-vslot28-20261002/project/`.
   Preserve other analyzer projects and the pre-analysis project at
   `.analysis/archive-loader-shape-20261019/primary-before/`.
-- Six detached worktrees under `.analysis/gptweb_*_wt` contain uncommitted work.
+- Detached worktrees under `.analysis/gptweb_*_wt` retain private source state.
   Preserve them until their work is reconciled.
 - Reimu's linked owner closure under
   `build/reimu-object-owner-closure-20261022/` and its provider inputs retain a
   qualified 48-object compiler context. Related private recipes remain under
   `.analysis/`.
-- The unresolved design loader and title acquisition contexts remain under
-  `build/frontier-design-real-context-20261102/` and
-  `build/frontier-title-acquire-real-graph-20261101/`, with matching `.analysis/`
-  recipes. Preserve their actual source/provider inputs while the TU/ABI
-  questions remain open; see the [current handoff](RE_HANDOFF.md). (Obsolete
-  trial folders `frontier-sprite-options-source-20261102`, `outcome-b-work`,
-  `frontier-menu-cursor-size-20261030`, and `object-interaction-work` were
-  removed after `0x00406A90`, `0x0046D610`, `0x0041FA20`, and `0x0046CA80`
-  became canonically exact.)
+- The selected design-loader graph is reproducible from checkpoint `8a7d53b9`
+  and `exact-first-csv-file-loading`. Current comparison evidence and the
+  unretained `ScenarioContextActualObjects` experiment are under
+  `build/design-load-work/`; see the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+  The older frontier design/title binaries and copied SDK build trees are
+  superseded. Their private source recipes remain available.
+- Pinned C2 tracing uses `build/bgm-frame-work/c2.pdb`, its symbol map and
+  `c2dis.py`; retain those inputs and the relevant private GDB recipes.
 - Font native witnesses and execution inputs remain under
   `build/font-markup-stack-20261021/` and `build/font-blend-20261021/`.
   In particular, `local.bin` in the latter is a harness input.
@@ -51,8 +50,8 @@ extents and relocations. Historical objects or receipts do not replace it.
 ## Routine cleanup
 
 Generated products belong under `build/`; private analysis belongs under
-`.analysis/`. Current `build/match-units/` and `build/origin-anchors/` caches are
-convenient working outputs. Rebuild the affected units when fresh proof is
+`.analysis/`. `build/match-units/` and `build/origin-anchors/` contain regenerable
+working outputs. Rebuild the affected units when fresh proof is
 needed. The original Boost link driver recompiles every `original-*.obj`
 from its pinned inputs before linking, so those intermediates can be removed
 after the linked image, map and receipt are recorded.

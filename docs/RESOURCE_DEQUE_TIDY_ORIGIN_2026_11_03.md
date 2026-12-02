@@ -38,7 +38,6 @@ Five pure contract tests and separate corrupted-body, extent and callee negative
 controls were run. Proof is written under
 `build/origin-anchors/linked-resource-deque-tidy/`.
 
-Only this one origin row changes review → compiler-generated exclusion. Exact
-remains 1426 functions /443399 bytes. Source 1637, authored 1656, mapped 1827,
-units 814 and candidate count 4027 remain unchanged; excluded 2077, review 294.
-No global origin replay or other candidates are implied by this scoped proof.
+The recorded change is one compiler-generated exclusion at `0x413E10`.
+Current counts come from `scripts/report-reconstruction-status.py --summary`;
+this scoped proof does not imply a global origin replay.

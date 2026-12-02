@@ -215,7 +215,7 @@ The evidence:
   fields. Its 99-byte word-copy erase at `0x40C270` independently matches the
   handle-class vector; scalar COFF erase uses a 90-byte `memmove_s` body.
   The earlier all-CIL background control did not recover this boundary. See
-  [the loader investigation](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#mixed-coff-callers-recover-two-loader-boundaries-2026-12-02).
+  [the loader investigation](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#selected-context).
 - With class-typed handle fields and the class overload, the parked
   in-memory handle tests become exact: `Character_dtor` 0x462CE0 (905),
   `GuideOverlay::~GuideOverlay` 0x43F330, `ProfileEditor168::update_selection`

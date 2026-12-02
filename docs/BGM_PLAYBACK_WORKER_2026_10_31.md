@@ -96,8 +96,8 @@ unknown; this is a reproducible matching context.
 
 A formal control changes only the volume module's inline mode back to
 `default`. The 326-byte worker then differs at `+65` (`0x403BD1`): its list
-owner returns to EDI instead of native EBX. The receipt is
-`build/bgm-update-work/default-control.json`.
+owner returns to EDI instead of native EBX. This closes the default-inline
+control; its generated trial products are disposable.
 
 `BgmBufferRuntime.hpp` shares the unchanged buffer declaration. Other existing
 stream contexts still include the same volume definition at its previous
@@ -110,11 +110,11 @@ Reproduce the accepted complete worker:
 scripts/repo-python scripts/build.py --unit exact-first-bgm-playback-worker --compare --json
 ```
 
-Evidence is in `build/bgm-update-work/formal-worker-final.json`. Seven directly
-affected accepted functions remain exact: stream handoff, stop, Ogg open, SFL
+At that acceptance checkpoint, seven directly affected accepted functions
+remained exact: stream handoff, stop, Ogg open, SFL
 metadata, service play, preparation and PCM fill. A legacy CIL-plus-COFF
-lifetime smoke also preserves its four accepted functions. The linked-tool
-tests cover invalid module settings, missing/duplicate sources, transitive
+lifetime smoke also preserved its four accepted functions. The linked-tool
+tests covered invalid module settings, missing/duplicate sources, transitive
 headers and modified source/object rejection.
 
 The supporting volume body is also byte-equal at 19 bytes in this context,

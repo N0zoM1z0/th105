@@ -46,12 +46,11 @@ Copyrighted executables and game data are not included.
 
 ## Workflow status
 
-The project now uses the same conservative control-plane model as the TH08
-reconstruction: mapping, source presence, exact matches, and library origin are
-separate facts. TH105 keeps a separate provisional boundary/origin ledger
-because the initial IDA pass reported 4,001 candidates and VC8 LTCG makes
-naïve function/TU accounting unsafe. The current inventory and review count
-come from `scripts/report-reconstruction-status.py --summary`.
+The project tracks provisional function boundaries, code origin, source presence
+and canonical exact matches separately. Auto-analysis and retained source do
+not establish exactness. VC8 LTCG also makes standalone function/TU accounting
+unsafe. Current inventory and review counts come from
+`scripts/report-reconstruction-status.py --summary`.
 
 The retained source tree came from the former 1.06 effort. Many functions have
 since been revalidated against 1.06a and accepted into the source and exact
