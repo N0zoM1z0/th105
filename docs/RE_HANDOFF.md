@@ -16,9 +16,13 @@ reader/bitmap/token/render source graph now reproduces its texture-load
 dependency `0x00404C90` at **99/99 bytes**, including all three named calls.
 The caller remains nonexact: its current complete raw CFG is 2,589 bytes,
 and its STL call boundaries, frame homes and vector cleanup receiver differ.
-The linked comparator also needs dense-switch boundary support before it can
-compare this caller. The seven native destinations and full payload hash are
-retained with [the evidence and next action](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#real-loader-context-and-exact-texture-boundary-2026-12-02).
+The linked comparator now validates its complete dense-switch envelope and
+stops at the real cleanup-handler difference. C2 tracing finds assignment
+inlining cost **82** against threshold **84**; ordinary copy operations, a
+named zero value and one additional real background caller do not restore the
+native boundary. Continue recovering that source/TU context and the frame
+lifetimes. The full evidence is in
+[the current note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#complete-linked-switch-comparison-and-assignment-inlining-2026-12-02).
 
 ## Current frontier: Roster Object `+0x28` update roots (11/15 exact)
 
@@ -220,8 +224,8 @@ compiler-excluded and remains nonexact; see
      Direct LTCG needs the real provider graph; see
      [the current frontier](SCENARIO_COMMAND_UPDATE_2026_10_25.md#current-comparison-frontier-2026-12-02)),
      `CDesignBase_load` (`0x0040B000`, 2,666 B — current focused function above;
-     its texture boundary is now exact, with STL/frame/cleanup differences
-     and linked dense-switch comparison still open;
+     its texture boundary is now exact; complete linked switch comparison
+     reaches the remaining STL/frame/cleanup differences;
      [evidence](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#real-loader-context-and-exact-texture-boundary-2026-12-02)),
      `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — the explicit input guard
      restores the native size; 58 EDI/EBP byte differences remain at +1127..+1921.

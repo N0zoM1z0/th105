@@ -10,7 +10,7 @@ dependency now matches through their real linked context; follow
 ```bash
 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
-# Expected exit1: dense-switch boundary is not yet supported by the linked reader.
+# Expected exit1: the complete cleanup handler differs.
 ```
 
 ## Observed format and ownership
@@ -256,15 +256,14 @@ is still 2,666 bytes / 860 instructions. Its complete switch payload is
 `31ac3171b3a55e616c06c0aa50b6334a276b03aaeeb06ee0337bce1caaa06b36`.
 The seven words at offset `2668` point to `40B437`, `40B5B8`, four instances
 of `40B66D`, and `40B7ED`; the dispatch is at offset `1072`. The two bytes
-between the return and table are `8B FF`, not INT3 padding. This native contract
-is retained beside the linked function's manifest entry.
+between the return and table are `8B FF`, not INT3 padding. The linked function's
+manifest entry now enforces this complete native contract.
 
 The current linked candidate has a completely traversed 2,589-byte /
-829-instruction callable and a 2,620-byte payload. The comparator blocks at
-`linked body does not close through a complete RET boundary`; its closed-body
-reader does not resolve this dense switch. Independent raw CFG traversal reaches
-every candidate instruction and resolves all seven destinations. These sizes
-are diagnostics, not a canonical byte score.
+829-instruction callable and a 2,620-byte payload. The linked comparator now
+resolves its dense switch and checks the whole envelope. It blocks at
+`full lifecycle/EH region differs: cleanup handler`. These sizes are diagnostics,
+not a canonical byte score.
 
 Its EH graph has the same two states but different storage: handler frame
 references are `-3FC/-400` versus native `-3F4/-3F8`; file cleanup uses
@@ -295,3 +294,56 @@ records the complete successful wrapper comparison;
 consumer replays. `Canonical-diagnostic.json`, `Canonical-loader.txt` and
 `loader-target.txt` retain the complete raw caller CFG/EH and native disassembly.
 The COFF gauge/empty-virtual controls remain in `gpt-web-design-base-load`.
+
+## Complete linked switch comparison and assignment inlining, 2026-12-02
+
+The strict linked comparison now reaches the actual cleanup-handler mismatch.
+`linked_switch_payload.py` reuses the existing payload contract for one unsigned,
+guarded dense table with a shared return. It checks complete callable CFGs,
+case ownership, guard bypasses, alignment and every source HIGHLOW table/dispatch
+field. The original fixed-base exe strips relocations, so its complete pinned
+payload hash and decoded destinations establish the target side. Source code,
+alignment and rebased jump words must all equal the target before acceptance.
+Indexed maps and multiple linked tables remain outside this extension.
+
+The real loader smoke checks 860 native and 829 source instructions, all seven
+destinations and eight source HIGHLOW fields. Its full 46-byte EH handler then
+fails equality at the previously observed frame offsets. The handler's final
+jump now maps explicitly to `___CxxFrameHandler3 -> 6899E7`, verified from
+the native E9 and the actual CRT symbol. Relevant
+linked-code, lifecycle, workflow and COFF-payload tests pass, including rejected
+guard bypasses, missing/duplicate relocations, partial boundaries and altered
+code or table words. All fifteen accepted functions in the expanded unit replay
+exact after the tool change.
+
+The assignment boundary has a concrete C2 explanation. Read-only hardware
+breakpoints in pinned SP1 C2 locate `ShouldInlineCallTuple`,
+`ShouldInlineInlinee` and `InlCallGraphDecision`. For this caller's `_Assign_n`,
+both eligibility and final policy return 1. The call-graph cost starts at 92,
+receives benefit 10 and reaches the comparison at `10B6A582` with cost **82**,
+threshold **84**, weight 7, parent size 553 and nine recorded constants. The
+traced link finishes normally and emits the same complete loader payload as
+the untraced baseline. The selected source therefore needs its original
+cost/context recovered; the current call is not disappearing in the frontend.
+
+Ordinary explicit copy assignment and a named const zero handle are byte-neutral
+over the full 2,620-byte source payload. An explicit copy constructor changes
+argument temporaries but still inlines `_Assign_n`. Adding the actual accepted
+background initializer, first with its existing scalar vectors and then with
+shared handle-class vectors, also leaves the loader at 2,589 bytes with the same
+EH homes and inlined assignment. Those controls are restored. One additional
+real caller is insufficient to recover the native boundary.
+
+The native erase at `40C270` independently equals the complete 99-byte
+`vector<DesignTextureHandle>::erase`, including its parameter-check relocation;
+the scalar VC8 instantiation is 90 bytes with `memmove_s`. This supports the
+current design-vector model and corrects the earlier claim that a caller's
+`40C2E0` edge alone proves a scalar element type. Its existing compiler exclusion
+is unchanged.
+
+Current evidence is under `build/design-load-work/`: `loader-dense-compare.json`,
+`dense-envelope-smoke.json`, `csv-accepted-replay.json`,
+`vector-erase-control.json`, and `inline-{callgraph,cost}-trace.txt`. The matching
+GDB scripts and launchers reproduce the C2 observations from the current linked
+object. Continue with the assignment's source/TU context and stack lifetimes;
+the loader remains unaccepted and exact totals stay unchanged.

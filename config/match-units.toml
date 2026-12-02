@@ -28555,11 +28555,9 @@ rel32_targets = ["?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleT
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0040B000"
 symbol_base = "?load@CDesignBase@th105@@UAEXPBD@Z"
-rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "__splitpath_s=0x0068BE59", "_memset=0x0068A440", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "__invalid_parameter_noinfo=0x0068A143", "??2@YAPAXI@Z=0x00689DCB", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25"]
+rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "__splitpath_s=0x0068BE59", "_memset=0x0068A440", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "__invalid_parameter_noinfo=0x0068A143", "??2@YAPAXI@Z=0x00689DCB", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 eh_cleanup = { handler = "0x006BE6A6", info = "0x006E4E68" }
-# Loader native switch payload (linked boundary support remains open):
-# size=2696; sha256=31ac3171b3a55e616c06c0aa50b6334a276b03aaeeb06ee0337bce1caaa06b36
-# alignment_hex=8bff; jump_offset=1072; table_offset=2668; table_entries=7.
+switch_payload = { size = 2696, sha256 = "31ac3171b3a55e616c06c0aa50b6334a276b03aaeeb06ee0337bce1caaa06b36", alignment_hex = "8bff", jump_offset = 1072, table_offset = 2668, table_entries = 7 }
 
 
 [units.exact-first-bgm-stream-runtime]

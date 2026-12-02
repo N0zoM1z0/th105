@@ -689,7 +689,8 @@ def is_branch(instruction) -> bool:
 
 def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
                        external_exits: dict[int, int] | None = None,
-                       alignment_sites: set[int] | None = None) -> list:
+                       alignment_sites: set[int] | None = None,
+                       switches: dict | None = None) -> list:
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = True
     instructions = list(decoder.disasm(code, start))
@@ -706,6 +707,16 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
             or (terminal.mnemonic != "ret" and not tail_end and not internal_join)):
         raise ValueError("linked body does not close through a complete RET boundary")
     by_address = {i.address: i for i in instructions}
+    switches = switches or {}
+    for site, switch in switches.items():
+        jump = by_address.get(site)
+        if (jump is None or jump.mnemonic != "jmp" or len(jump.operands) != 1
+                or jump.operands[0].type != capstone.x86.X86_OP_MEM
+                or jump.operands[0].mem.base or not jump.operands[0].mem.index
+                or jump.operands[0].mem.scale != 4 or jump.operands[0].mem.segment
+                or (jump.operands[0].mem.disp & 0xffffffff) != switch["table"]
+                or not switch["destinations"]):
+            raise ValueError("qualified dense-switch dispatch disagrees with its table")
     external_exits = external_exits or {}
     for site, destination in external_exits.items():
         instruction = by_address.get(site)
@@ -729,7 +740,10 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
             raise ValueError("unsupported linked relative control-flow instruction")
         if is_branch(instruction):
             if len(instruction.operands) != 1 or instruction.operands[0].type != capstone.x86.X86_OP_IMM:
-                raise ValueError("linked indirect jumps are unsupported")
+                if instruction.address not in switches:
+                    raise ValueError("linked indirect jumps are unsupported")
+                pending.extend(switches[instruction.address]["destinations"])
+                continue
             if instruction.address in external_exits or (tail_end and instruction.address == terminal.address):
                 continue  # Its named destination must subsequently pass REL32 resolution.
             pending.append(instruction.operands[0].imm)
@@ -762,9 +776,10 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
                  image_range: tuple[int, int], game_range: tuple[int, int],
                  vtables: list[dict] = (), *, internal_refs: list[dict] = (), tail: bool = False,
                  external_exits: dict[int, int] | None = None,
-                 alignment_sites: set[int] | None = None) -> tuple[bytes, list, list]:
+                 alignment_sites: set[int] | None = None,
+                 switches: dict | None = None) -> tuple[bytes, list, list]:
     instructions = decode_closed_body(code, start, tail=tail, external_exits=external_exits,
-                                      alignment_sites=alignment_sites)
+                                      alignment_sites=alignment_sites, switches=switches)
     native_vtables = {table["source_address"]: table for table in vtables}
     from linked_wave_callbacks import typed_push_allowed as wave_callback_push_allowed
     typed = {ref["source_address"]: ref for ref in internal_refs}
@@ -780,6 +795,14 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
     canonical = bytearray(code)
     for instruction in instructions:
         offset = instruction.address - start
+        if instruction.address in (switches or {}):
+            table = switches[instruction.address]["table"]
+            field = offset + instruction.disp_offset
+            rebased = target + table - start
+            struct.pack_into("<I", canonical, field, rebased)
+            references.append({"kind": "switch_table", "offset": offset,
+                "field_offset": field, "source_address": table, "address": rebased})
+            continue
         control_immediate = False
         external_tail = ((tail and instruction is instructions[-1] and instruction.bytes[0] == 0xe9)
                          or instruction.address in (external_exits or {}))
@@ -1388,17 +1411,32 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         address = int(function["address"], 0)
         size = int(ledger[function["address"]]["size"], 0)
         target = c.target_bytes(address, size)
+        switch_source = switch_target = switch_native = None
+        source_switches = target_switches = None
+        payload_raw = raw
+        if "switch_payload" in function:
+            from linked_switch_payload import envelope
+            if not static:
+                raise ValueError("linked dense-switch comparison needs the static runtime")
+            switch_source, switch_target, switch_native = envelope(
+                sys.modules[__name__], function, pe, game, raw, start,
+                address, size, c.target_bytes)
+            raw = raw[:switch_source["code_size"]]
+            source_switches = switch_source["switches"]
+            target_switches = switch_target["switches"]
         error_exits, _, error_reports = error_tail_witness(
             sys.modules[__name__], function, pe, game, functions, exports,
             cil_owner, start, raw, target, c.target_bytes)
         refs, eh_reports = internal_refs, []
         if "eh_cleanup" in function:
             refs, eh_reports = cleanup_eh(function, pe, game, functions, exports, cil_owner,
-                start, raw, target, internal_refs, bindings, vtables, resolve, game_range, c.target_bytes)
+                start, raw, target, internal_refs, bindings, vtables, resolve, game_range, c.target_bytes,
+                source_switches=source_switches, target_switches=target_switches)
         code, calls, data_refs = canonicalize(raw, start, address, bindings, resolve,
             (IMAGE_BASE, IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), game_range, vtables,
             internal_refs=refs, external_exits=error_exits,
-            alignment_sites={start + int(site, 0) - address for site in function.get("alignment_sites", [])})
+            alignment_sites={start + int(site, 0) - address for site in function.get("alignment_sites", [])},
+            switches=source_switches)
         validate_body_relocations(pe, start, len(raw), data_refs)
         if function.get("private_from", {}).get("relocation_free_member") is True:
             from linked_member_leaf import validate_canonical_identity
@@ -1411,7 +1449,13 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
                 external_exits={int(report["target_site"], 0): int(report["target_helper"], 0)
                                 for report in error_reports},
                 alignment_sites={int(site, 0) for site in function["alignment_sites"]})
-        mismatch = c.first_mismatch(target, code, address)
+        switch_report = None
+        if switch_source is not None:
+            from linked_switch_payload import finish
+            payload, switch_report = finish(switch_source, payload_raw, code, start, address, switch_native)
+            mismatch = c.first_mismatch(switch_native, payload, address)
+        else:
+            mismatch = c.first_mismatch(target, code, address)
         reports.append({"schema_version": 1, "result": "mismatch" if mismatch else "exact",
             "address": function["address"], "object": str(image), "symbol_base": function["symbol_base"],
             "comparison": {"boundary": "linked_symbol_and_cfg", "size": size},
@@ -1426,6 +1470,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             "validated_cleanup_eh": eh_reports,
             "validated_static_runtime_initializers": runtime_initializers,
             "validated_error_tails": error_reports,
+            **({"validated_switch_payload": switch_report} if switch_report is not None else {}),
             "compared_alignment_sites": function.get("alignment_sites", []),
             "preserved_public_members": preserved_members,
             "private_caller_witness": witness})

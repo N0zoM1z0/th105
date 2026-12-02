@@ -205,9 +205,13 @@ identical, so the linker folds them into one function.
 The evidence:
 - All 81 target call sites push the value directly.
 - With a class-only parameter, `unsigned` arguments build a temporary in place
-  and regress about 30 callers. The background vectors provably stay
-  `vector<unsigned>`: class-typed vectors break the BG constructors through the
-  shared scalar `_Assign_n` 0x40C2E0.
+  and regress about 30 callers. The accepted background sources retain
+  `vector<unsigned>`, but their call to shared `_Assign_n` 0x40C2E0 alone does
+  not distinguish the element model. That native helper calls the 99-byte
+  word-copy erase at `0x40C270`, exactly reproduced by the handle-class vector;
+  the scalar VC8 erase instead emits 90 bytes using `memmove_s`. Recover the
+  complete dependency context before changing background element types; see
+  [the loader investigation](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#complete-linked-switch-comparison-and-assignment-inlining-2026-12-02).
 - With class-typed handle fields and the class overload, the parked
   in-memory handle tests become exact: `Character_dtor` 0x462CE0 (905),
   `GuideOverlay::~GuideOverlay` 0x43F330, `ProfileEditor168::update_selection`

@@ -470,13 +470,15 @@ def target_handler(read_target, start: int) -> bytes:
 
 def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_owner: str,
                start: int, raw: bytes, target_raw: bytes, refs: list[dict], bindings: list,
-               vtables: list, resolve, game_range: tuple, read_target) -> tuple[list[dict], list[dict]]:
+               vtables: list, resolve, game_range: tuple, read_target, *,
+               source_switches=None, target_switches=None) -> tuple[list[dict], list[dict]]:
     """Compare all cleanup funclets, the complete handler and both EH data records."""
     config, symbol = function["eh_cleanup"], function["symbol_base"]
     handler = private_entry(functions, exports, "__ehhandler$" + symbol, cil_owner, compiler=True)
     dst_handler, dst_info = int(config["handler"], 0), int(config["info"], 0)
-    for body, at, expected in ((raw, start, handler), (target_raw, int(function["address"], 0), dst_handler)):
-        hits = [i for i in core.decode_closed_body(body, at) if i.mnemonic == "push"
+    for body, at, expected, switches in ((raw, start, handler, source_switches),
+            (target_raw, int(function["address"], 0), dst_handler, target_switches)):
+        hits = [i for i in core.decode_closed_body(body, at, switches=switches) if i.mnemonic == "push"
                 and i.operands[0].type == capstone.x86.X86_OP_IMM and i.operands[0].imm == expected]
         if len(hits) != 1 or hits[0].size != 5:
             raise ValueError("parent does not install its unique cleanup handler")

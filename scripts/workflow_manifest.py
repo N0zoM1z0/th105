@@ -203,8 +203,8 @@ def load_manifest(*, binary_contracts: bool = True) -> dict[str, Any]:
                         f"match unit {name!r} function {address} needs one reviewed owned extent"
                     )
             if "switch_payload" in function:
-                if unit["kind"] != "probe" or function.get("contiguous_span"):
-                    raise ValueError("compact-switch payload requires one reviewed COFF candidate extent")
+                if unit["kind"] not in {"probe", "linked_candidate"} or function.get("contiguous_span"):
+                    raise ValueError("switch payload requires one reviewed candidate extent")
                 if binary_contracts:
                     from coff_switch_payload import function_code_size, validate_contract as validate_switch_payload
                     validate_switch_payload(
@@ -344,11 +344,13 @@ def unit_input_digest(name: str, unit: dict[str, Any]) -> tuple[str, list[str]]:
             "config/functions.csv", "config/function-byte-ownership.toml",
             "config/function-byte-exclusions.toml", "scripts/function_byte_ownership.py",
         ))
-    if any("switch_payload" in function for function in unit.get("functions", [])):
+    if unit["kind"] == "probe" and any("switch_payload" in function for function in unit.get("functions", [])):
         paths.update(ROOT / path for path in (
             "scripts/coff_switch_payload.py", "scripts/rank_retained_exact.py",
             "config/functions.csv", "scripts/requirements-ci.txt",
         ))
+    if unit["kind"] == "linked_candidate" and any("switch_payload" in f for f in unit.get("functions", [])):
+        paths.update(ROOT / path for path in ("scripts/linked_switch_payload.py", "scripts/coff_switch_payload.py"))
     # Vendored library translation units include headers beside the source.
     # Hash them too, so an upstream-header change cannot reuse stale evidence.
     if not source.is_relative_to(ROOT / "src"):

@@ -1,6 +1,7 @@
 """Fail-closed linked-code tests; no game bytes or proprietary tools needed."""
 import json
 import copy
+import hashlib
 from pathlib import Path
 import struct
 import sys
@@ -994,6 +995,122 @@ class LinkedPeTests(unittest.TestCase):
         # Both return paths must be decoded and owned, not just the first RET.
         self.assertEqual(len(linked.decode_closed_body(b"\x74\x01\xc3\xc3", self.start)), 3)
         self.assertEqual(len(linked.decode_closed_body(b"\xe2\xfe\xc3", self.start)), 2)
+
+    def dense_fixture(self):
+        import linked_switch_payload as dense
+        def body(base):
+            return (bytes.fromhex('83f801770bff2485') + struct.pack('<I', base + 20)
+                    + bytes.fromhex('8bc8eb0233c9c390')
+                    + struct.pack('<II', base + 12, base + 16))
+        source, native = body(self.start), body(self.target)
+        pe, game = VTablePe(), VTablePe(base=0x400000)
+        for image, raw in [(pe, source), (game, native)]:
+            image.data[0x1000:0x1000 + len(raw)] = raw
+            image.DIRECTORY_ENTRY_BASERELOC = [SimpleNamespace(entries=[
+                SimpleNamespace(rva=0x1000 + at, type=3) for at in (8, 20, 24)])]
+        function = {'address': '0x00401000', 'symbol_base': '_root', 'switch_payload': {
+            'size': 28, 'sha256': hashlib.sha256(native).hexdigest(),
+            'alignment_hex': '90', 'table_offset': 20, 'table_entries': 2, 'jump_offset': 5}}
+        read = lambda at, size: game.get_data(at - 0x400000, size)
+        return dense, pe, game, function, source, native, read
+
+    def test_dense_switch_replays_dispatch_and_every_jump_word(self):
+        dense, pe, game, function, raw, native, read = self.dense_fixture()
+        source, target, actual = dense.envelope(
+            linked, function, pe, game, raw, self.start, self.target, 19, read)
+        self.assertEqual(actual, native)
+        self.assertEqual((source['code_size'], target['code_size']), (19, 19))
+        canonical, calls, refs = linked.canonicalize(raw[:19], self.start, self.target,
+            [], lambda _: self.fail('unexpected call'), self.image, self.game,
+            switches=source['switches'])
+        linked.validate_body_relocations(pe, self.start, 19, refs)
+        complete, report = dense.finish(source, raw, canonical, self.start, self.target, native)
+        self.assertEqual(complete, native)
+        self.assertEqual(report['result'], 'exact')
+        self.assertEqual([r['address'] for r in report['replayed_jump_words']],
+                         [self.target + 12, self.target + 16])
+        self.assertEqual((calls, refs[0]['field_offset']), ([], 8))
+        with self.assertRaisesRegex(ValueError, 'indirect jumps'):
+            linked.decode_closed_body(raw[:19], self.start)
+
+    def test_dense_switch_rejects_unowned_or_unguarded_source_layouts(self):
+        changes = [
+            (2, b'\x02'),                 # Wrong index bound.
+            (3, b'\x7f'),                 # Signed rather than unsigned guard.
+            (7, b'\x8d'),                 # Base plus index, not an absolute table.
+            (12, b'\xff\xe0'),            # Another, unqualified indirect jump.
+            (12, b'\xc3'),                # A partial first-RET boundary.
+            (14, b'\xeb\xf5'),            # Branch straight to the dispatch.
+            (19, b'\xcc'),                # Unaccounted alignment.
+            (20, struct.pack('<I', self.start + 13)),  # Inside an instruction.
+            (20, struct.pack('<I', self.start + 5)),   # Bypass the guard.
+            (20, struct.pack('<I', self.start + 100)), # Outside callable ownership.
+        ]
+        for offset, value in changes:
+            dense, pe, game, function, raw, _, read = self.dense_fixture()
+            modified = raw[:offset] + value + raw[offset + len(value):]
+            with self.subTest(offset=offset, value=value.hex()), self.assertRaises(ValueError):
+                dense.envelope(linked, function, pe, game, modified,
+                               self.start, self.target, 19, read)
+        with self.assertRaisesRegex(ValueError, 'trailing bytes'):
+            dense.envelope(linked, function, pe, game, raw + b'\x90',
+                           self.start, self.target, 19, read)
+
+    def test_dense_switch_requires_real_dispatch_and_table_relocations(self):
+        for index in range(3):
+            for action in ('remove', 'duplicate', 'kind'):
+                dense, pe, game, function, raw, _, read = self.dense_fixture()
+                records = pe.DIRECTORY_ENTRY_BASERELOC[0].entries
+                if action == 'remove':
+                    records.pop(index)
+                elif action == 'duplicate':
+                    records.append(copy.deepcopy(records[index]))
+                else:
+                    records[index].type = 10
+                with self.subTest(index=index, action=action), self.assertRaisesRegex(ValueError, 'HIGHLOW'):
+                    dense.envelope(linked, function, pe, game, raw, self.start, self.target, 19, read)
+
+    def test_dense_switch_checks_target_hash_and_complete_callable_boundary(self):
+        dense, pe, game, function, raw, _, read = self.dense_fixture()
+        with self.assertRaisesRegex(ValueError, 'callable boundary'):
+            dense.layout(linked, pe, raw, self.start, 2, code_size=18)
+        function['switch_payload']['sha256'] = '0' * 64
+        with self.assertRaisesRegex(ValueError, 'target size/hash'):
+            dense.envelope(linked, function, pe, game, raw, self.start, self.target, 19, read)
+
+    def test_dense_switch_fixed_target_does_not_exempt_source_relocations(self):
+        dense, pe, game, function, raw, _, read = self.dense_fixture()
+        for image in (pe, game):
+            image.FILE_HEADER = SimpleNamespace(Characteristics=1)
+            image.OPTIONAL_HEADER.DATA_DIRECTORY = [
+                SimpleNamespace(VirtualAddress=0, Size=0) for _ in range(16)]
+        game.DIRECTORY_ENTRY_BASERELOC[0].entries.clear()
+        dense.envelope(linked, function, pe, game, raw, self.start, self.target, 19, read)
+        for change in ('not_fixed', 'directory_present'):
+            bad = copy.deepcopy(game)
+            if change == 'not_fixed':
+                bad.FILE_HEADER.Characteristics = 0
+            else:
+                bad.OPTIONAL_HEADER.DATA_DIRECTORY[5].Size = 8
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, 'HIGHLOW'):
+                dense.envelope(linked, function, pe, bad, raw, self.start, self.target, 19, read)
+        pe.DIRECTORY_ENTRY_BASERELOC[0].entries.clear()
+        with self.assertRaisesRegex(ValueError, 'HIGHLOW'):
+            dense.envelope(linked, function, pe, game, raw, self.start, self.target, 19, read)
+
+    def test_dense_switch_layout_validation_does_not_hide_code_or_table_differences(self):
+        for offset, value in [(13, b'\xd0'),
+                              (20, struct.pack('<II', self.start + 16, self.start + 12))]:
+            dense, pe, game, function, raw, native, read = self.dense_fixture()
+            raw = raw[:offset] + value + raw[offset + len(value):]
+            source, _, _ = dense.envelope(linked, function, pe, game, raw,
+                                          self.start, self.target, 19, read)
+            code, _, _ = linked.canonicalize(raw[:19], self.start, self.target,
+                [], lambda _: self.fail('unexpected call'), self.image, self.game,
+                switches=source['switches'])
+            payload, report = dense.finish(source, raw, code, self.start, self.target, native)
+            self.assertNotEqual(payload, native)
+            self.assertEqual(report['result'], 'mismatch')
 
     def test_png_callback_pointer_requires_exact_code_and_push_role(self):
         import linked_png_sdk
