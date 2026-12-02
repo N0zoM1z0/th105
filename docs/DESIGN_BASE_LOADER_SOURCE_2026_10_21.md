@@ -40,57 +40,65 @@ conversions. Flag bit zero sets X scale to -1 and Y scale to 1. A nonzero ID
 inserts without replacing an existing key and disables the new object. Every
 recognized object enters the list; unknown tags consume no extra fields.
 
-## Selected owner and lifetime context
+## Current initialization and cleanup boundaries
 
-`exact-first-csv-file-loading` now retains the real `CDesignObjectBase *` list
-and map, the actual cleanup provider, and the ordinary COFF
-`ScenarioResultResource` destructor. Render/color methods use the same owned
-base type. Lookup/binding methods convert to the existing `UiDesignObject`
-output view at the API boundary; its consumers have not been renamed.
-The corresponding native tree-find instantiation and decorated STL bindings
-now name the actual container element type.
+`exact-first-csv-file-loading` keeps the actual `CDesignObjectBase *` list/map
+and native scenario-owner destructor recovered in `986e59ad`. The current
+loader reuses one count word for textures and objects, as the target does.
+Its number case calls the real `CNumber::initialize` through an ordinary local
+helper that accepts the four-byte texture-handle value. The initializer body
+is shared in `src/ui/CNumberInitialize.cpp`; the native tile/render providers
+remain separate in `CNumberNativeProviders.cpp`.
 
-This context restores all four native map-insertion calls. The complete map
-insertion helper at `40C160` is **224/224**, including REL32 fields +99/+167 to
-`40C3D0` and +135 to `40CB70`. Its canonical SHA-256 is
-`4f726e80ce428f78eff041e97f7f777388fde7dad98d3013e48bfa74a98900db`.
-Right rotation `40C7C0` remains **82/82**, SHA-256
-`2f89359fd0d0c768ce8a145086e6eccc83741c05575d6849e3db233447831059`.
-These compiler-helper diagnostics do not add authored exact credit.
+The public initializer still accepts an unsigned integer token. **Observed:**
+changing that parameter to `DesignTextureHandle` made the independently exact
+728-byte CMenuConnect constructor emit 736 bytes, first differing at +333 in
+the argument copy. Restoring the integer interface restores all 728 bytes.
+The private loader helper permits handle-value parameter lifetimes without
+changing that proven public call boundary.
 
-The loader uses one integer coordinate temporary across its object cases.
-**Observed:** all eight native coordinate reads address the same stack word.
-**Inferred:** one shared local expresses that lifetime more accurately than
-four independent address-taken locals. In the selected owner context, this
-change recovers the complete **46-byte** GS handler at `6BE6A6`, with the native
-`-3F4/-3F8` offsets. Three runtime branches and the FuncInfo pointer are replayed;
-canonical SHA-256 is
-`27b0f4d82daae9fc04e3ebf288da378808832c1ce7ffc23f90fbacbdc06091a2`.
-The observed float spacing temporary remains before the glyph-width conversion.
+The selected callable is **2,644 bytes / 860 instructions**, and all 860 are
+reachable. Its complete switch payload is **2,672 bytes**, compared with
+2,696 native bytes. This replaces the 2,639-byte context whose first texture
+loop jumped over unreachable alignment bytes. Equal instruction counts do
+not establish matching code: the entry register roles, stack layout and
+list-tail sharing still differ.
 
-The current callable is **2,639 bytes / 851 instructions**, with a **2,668-byte**
-switch payload. The complete loader comparison still fails: its first texture
-loop has a jump over eight unreachable alignment bytes, whereas the target
-reaches all 860 instructions. Source file cleanup uses `ECX,[EBP-3A4]` rather
-than `ECX,[EBP-3A8]`; rectangle cleanup uses `ESI,[EBP-3D8]` rather than
-`ECX,[EBP-3D0]`. The target initially preserves `this` in ESI and zero in EBX;
-the source preserves zero in ESI. That difference continues into the object
-switch and changes list-tail sharing and register allocation.
+## Cleanup evidence
 
-The previously accepted texture wrapper `404C90` remains **99/99**. Handle
-assignment `40C2E0` remains **105/105**, with five replayed REL32 fields and
-canonical SHA-256
-`0e96086f14d8b6f467c839fa8602ed0b001d88cf5fff4e3b2d9450013cc3c037`.
-The native background/number providers retain the handle and seven-argument
-tile boundaries recovered at checkpoint `8a7d53b9`.
+A normal COFF instantiation of the rectangle-vector destructor restores its
+ECX receiver. `DesignTextureRectangle.hpp` shares the actual four signed-word
+fields between the caller and compiler-library provider, with checked size
+and offsets. Complete canonical comparisons now give:
 
-All 137 accepted functions across the 80 affected units replayed exact. The
-focused consumer selection and complete results are recorded in
-`build/design-load-work/owner-consumer-replay.json` and
-`owner-consumer-selection.json`. During that replay, the weather initializer's
-`_Assign_n` binding was corrected to its actual emitted `vector<unsigned>`
-specialization; the complete caller at `46A260` remains **941/941**. Historical
-acceptance receipts and exact totals are unchanged.
+| Region | Native address | Result |
+| --- | --- | --- |
+| File cleanup funclet | `6BE690` | 11/11 |
+| Rectangle cleanup funclet | `6BE69B` | 11/11 |
+| Rectangle-vector destructor | `40C240` | 42/42 |
+| FuncInfo | `6E4E68` | 36/36 |
+| Unwind map | `6E4E58` | 16/16 |
+| GS handler | `6BE6A6` | nonexact: offsets +6 and +12 |
+
+The two funclets now use the native `ECX,[EBP-3A8]` and `ECX,[EBP-3D0]`.
+The complete handler still uses `-3EC/-3F0`, versus native `-3F4/-3F8`.
+Both offset differences reflect a frame eight bytes too small. The previous
+checkpoint matched the 46-byte handler while these cleanup lifetimes differed;
+the current context matches the funclets and metadata but not that handler.
+The complete function remains unaccepted in both contexts.
+
+Canonical SHA-256 for the 42-byte destructor is
+`3c05616411b1fe36cd08e8b6ac40a2e2b53ceb952875a414513665c73796fc2d`.
+The complete region hashes, real runtime branches and HIGHLOW replay are in
+`build/design-load-work/native-cleanup-regions.json`. These compiler-region
+diagnostics add no authored exact credit.
+
+Texture loading `404C90` remains **99/99**. Handle assignment `40C2E0` remains
+**105/105**, map insertion `40C160` **224/224**, and right rotation `40C7C0`
+**82/82** in the selected context. The native number providers preserve the
+complete **266-byte** tile initializer and **312-byte** integer renderer.
+Their current COFF comparisons are `native-number-tile.json` and
+`native-number-render.json` under the same working directory.
 
 ## Reproduce the current comparison
 
@@ -98,48 +106,62 @@ acceptance receipts and exact totals are unchanged.
 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
 scripts/repo-python build/design-load-work/inspect-context.py ../match-units/ExactFirst_CsvFileLoading
-scripts/repo-python build/design-load-work/compare-loader-handler.py
+scripts/repo-python build/design-load-work/compare-loader-cleanup.py
 scripts/repo-python build/design-load-work/map-helper-compare.py ../match-units/ExactFirst_CsvFileLoading CDesignObjectBase
 scripts/repo-python build/design-load-work/compare-assignment.py ../match-units/ExactFirst_CsvFileLoading
 ```
 
-The second command must still fail. The private `retained-owner-compare.json`,
-`retained-owner-diagnostic.json`, `retained-owner-handler.json` and
-`vector-assignment-control.json` record the current results. The complete CFG
-and helper reports also reside beside the configured DLL under `build/match-units/`.
+The second command rejects cleanup-handler equality. Full callable, switch,
+relocation and EH equality remains mandatory. The current complete attempt,
+CFG and cleanup results are `native-cleanup-compare.json`,
+`native-cleanup-diagnostic.json` and `native-cleanup-regions.json` under
+`build/design-load-work/`. The focused accepted-consumer replay is
+`number-consumer-replay.json`, with its selection and failure list beside it.
+The restored CMenuConnect constructor and its two getters are recorded in
+`menu-connect-restored.json`; the rejected class-argument call is retained in
+`gpt-web-menu-connect-constructor-runtime-number-replay.json`.
 
-## Closed controls and next action
+## Source controls and next action
 
-- A named base-pointer local, a handle-vector reference, a value-return texture
-  overload and implicit derived-pointer pair conversion do not close the caller.
-- Reusing the texture count for the object count is consistent with the native
-  shared stack address, but the tested source makes the handler frame eight bytes
-  too small (`-3EC/-3F0`). Other live values must be recovered first.
-- Count-only rectangle value initialization recovers the separate EAX zeroing
-  sequence. It does not by itself recover the saved receiver or frame homes.
-- A genuine native vector-destructor instantiation restores the cleanup receiver
-  to ECX without changing the caller or local offsets. This separates that ABI
-  question from stack allocation; it is not selected yet.
-- Exposing the existing `CNumber::initialize` body to CIL while keeping its tile
-  and integer-render providers native produces 2,644 bytes / 853 instructions.
-  It recovers real parameter homes in the number case, but file/vector cleanup
-  remains at `-3AC/-3D4` and the caller is not exact.
+The useful new distinction is between real parameter homes and extra scalar
+storage. A direct integer-token initializer call with the shared count produces
+2,629 bytes / 853 instructions. The local handle adapter produces the selected
+2,644/860. Giving the public initializer the handle parameter instead produces
+2,659/860 and the native handler offsets, but fails its accepted caller; that
+interface is rejected.
 
-Investigate the receiver/zero lifetime before the first texture loop. The target
-zeros EDI immediately before the rectangle construction call, then uses it for
-the initial loop index and zeros ESI only on entering the loop. Moving the real
-texture-loop index initialization before rectangle construction alone produces
-the identical 2,639-byte caller, so that control is closed. Examine the source
-values that make C2 retain the zero register across both loops, together with
-the number initializer's inlining boundary and remaining list-tail sharing.
+Other bounded controls are closed:
 
-The inner tree insertion remains 582/native562 because left rotation is still
-inlined; right rotation is out of line. A native left-rotation definition alone
-did not change this. The earlier all-CIL assignment cost **82 < 84** was traced
-in pinned SP1 C2 at checkpoint `b15fa0e8`; it is not the current mixed-context
-failure. The historical GDB traces and `build/bgm-frame-work/c2.pdb` remain useful.
+- Count-only or explicit temporary rectangle initialization recovers the EAX
+  zeroing sequence, but reintroduces unreachable alignment in the handle-call
+  candidate. It does not recover the receiver lifetime.
+- Out-of-line and separate-CIL base constructors do not recover the saved
+  receiver. Named/shared base pointers and `continue` case exits change tail
+  sharing without matching the native layout.
+- The existing read forwarding helper is neutral. A value-return coordinate
+  reader introduces separate address-taken words and an oversized frame.
+  Moving the shared coordinate to function scope changes the file home but
+  not the frame; signed loop indices are neutral.
+- Changing the initializer's FP environment prevents its inlining into the
+  differently configured caller. Turning the root's environment off also
+  retains constructor calls absent from the target. Standalone strict mode
+  produces a 105-byte initializer and breaks the 312-byte renderer; strict
+  without immediate exceptions remains 102 bytes. Neither solves `414E40`.
 
-Gauge initialization `41B280` still has eight scratch-home differences in
+Resume the entry receiver and stack lifetimes. The target stores `this` at
+ESP+1C and caches the handle-vector address at +18; source stores `this` at
++14 and recomputes the vector address. The target's first loop index at +20
+and coordinate word at +14 are distinct, whereas source reuses +10. These
+are concrete leads for the missing frame storage and register roles. Merely
+moving a declaration or introducing an alias has not recovered them.
+
+The inner tree insertion still inlines left rotation (582/native562), while
+right rotation is out of line. A native left-rotation definition alone was
+neutral. The older all-CIL assignment cost **82 < 84** was traced in pinned
+SP1 C2 at `b15fa0e8`; the current mixed assignment is already 105/105. Keep the
+historical GDB traces and `build/bgm-frame-work/c2.pdb` for compiler questions.
+
+Gauge initialization `41B280` retains eight scratch-home differences in
 360 bytes: source uses ESP+8, target reuses the dead width parameter at ESP+C.
-The ordinary static-stdcall source gives the observed ESI receiver/EAX mode and
-RET12. `gage-diff.py` diagnoses this independent residual.
+Its ordinary static-stdcall definition gives the observed ESI receiver/EAX
+mode and RET12. `gage-diff.py` diagnoses that independent residual.

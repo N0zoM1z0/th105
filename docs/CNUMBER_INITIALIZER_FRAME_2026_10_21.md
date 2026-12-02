@@ -71,6 +71,16 @@ The baseline and all controls use the current canonical target, not historical
 1.06 reports. The separate render result remains canonical
 `81e97825bba4e4de5c56b2873015ddf9f600f9ef64b9498822873213251f2d66`.
 
+## Current loader boundary control
+
+The design-loader work now shares this initializer body in
+`src/ui/CNumberInitialize.cpp`. Its public integer-token interface is retained:
+a `DesignTextureHandle` parameter made the exact CMenuConnect constructor
+736/728 bytes, first differing at the argument copy, while restoration recovers
+728/728. A loader-local handle adapter can inline the shared body without
+changing that native call boundary. See [the loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+The complete native initializer remains 102/104 and its renderer remains 312/312.
+
 ## Retained state and unknowns
 
 The facts packet pins inputs, the complete stack-access trace and all five
@@ -79,9 +89,9 @@ byte-comparison experiments.
 
 Original parameter spelling, local lifetimes, compiler/TU phase and the
 unaddressed entry word remain open. The controls rule out their tested shapes;
-they do not establish a standalone-compiler or LTCG impossibility. Public
-CNumber source/headers, its render acceptance and the accepted caller remain
-unchanged. Reimu 496540 keeps the preceding 811 source and remains nonexact+31.
+they do not establish a standalone-compiler or LTCG impossibility. The earlier controls left the public declaration and implementation unchanged.
+The current extracted body preserves the integer-token interface, render
+acceptance and accepted caller. Reimu 496540 keeps the preceding 811 source and remains nonexact+31.
 
 ```bash
 taskset -c 0 nice -n 10 python3 scripts/build.py --unit gpt-web-cnumber-runtime --compare --json

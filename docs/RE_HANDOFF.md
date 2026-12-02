@@ -7,10 +7,10 @@ Commit subjects use `gpt-6.1-sol: <summary>`. Keep compiler/analyzer jobs serial
 
 ## Working-tree state
 
-The current checkpoint retains the actual `CDesignObjectBase *` list/map and
-shared cleanup owner for `CDesignBase::load`. The previously unretained object
-model is now reconciled with lookup/render views and native STL bindings. Its
-80 affected units / 137 accepted functions replayed exact.
+The current work retains the actual design-object containers from `986e59ad`,
+shares the real number initializer body, and recovers native rectangle cleanup.
+The public integer-token number interface remains unchanged; its exact
+CMenuConnect caller rejects the class-parameter experiment.
 
 Preserve these unrelated, pre-existing changes:
 
@@ -23,31 +23,33 @@ retention guidance is in [ARTIFACTS.md](ARTIFACTS.md).
 
 ## Resume CDesignBase::load at 0x0040B000
 
-The target owns 2,666 callable bytes and a complete 2,696-byte switch payload.
-The selected unit remains `exact-first-csv-file-loading`. Actual cleanup and a
-native `ScenarioResultResource` destructor recover all four map-insertion calls.
-A shared coordinate temporary now reproduces the complete 46-byte GS handler
-at `6BE6A6`, including the native `-3F4/-3F8` frame offsets.
+The target owns 2,666 callable bytes / 860 instructions and a 2,696-byte switch
+payload. `exact-first-csv-file-loading` now produces 2,644 callable bytes /
+860 reachable instructions and a 2,672-byte payload. The former unreachable
+alignment obstacle is gone; the full comparator reaches GS-handler inequality.
 
-Current source: 2,639 callable bytes / 851 instructions and a 2,668-byte payload.
-The strict whole-root comparator first rejects unreachable alignment before
-the texture loop. File/vector cleanup homes remain `-3A4/-3D8` instead of
-`-3A8/-3D0`, and vector cleanup still uses ESI instead of ECX. The target keeps
-`this` in ESI at entry; source keeps zero there across both loops. Investigate
-that lifetime and the resulting list-tail sharing. Merely moving the real
-texture-loop index initialization earlier produces identical code.
+The selected source reuses the record-count word and initializes number objects
+through a local handle adapter to the shared `CNumber::initialize` body. Ordinary
+COFF tile/render providers preserve their 266/312-byte boundaries. A native
+rectangle-vector destructor restores the ECX cleanup receiver. Both 11-byte
+funclets, the 42-byte destructor, 36-byte FuncInfo and 16-byte unwind map compare
+exactly. The handler still uses `-3EC/-3F0`, versus native `-3F4/-3F8`: the frame
+is eight bytes too small. The previous 46-byte handler match is not the current
+source result.
 
-The selected context preserves texture loading at 99/99, handle assignment at
-105/105, map insertion at 224/224 and right rotation at 82/82. The latter
-compiler-helper diagnostics add no authored credit. Current source and evidence,
-closed controls and the remaining number-initializer boundary are described in
-[the loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+Resume receiver and stack lifetimes. Native stores `this` at ESP+1C and caches
+its handle-vector address at +18; source uses +14 for `this` and recomputes the
+vector address. Native keeps first-loop index +20 and coordinate +14 distinct;
+source reuses +10. Moving the coordinate declaration or changing loop-index
+signedness has not recovered those roles. The [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md)
+records the closed source/FP/interface controls and current commands.
 
-The full affected replay is `build/design-load-work/owner-consumer-replay.json`;
-its selection and empty failure list are beside it. The one discovered stale
-weather-initializer binding now names the actually emitted unsigned-vector
-specialization; its full 941-byte caller passes. Canonical exact totals remain
-in the ledgers:
+Current evidence is under `build/design-load-work/`: `native-cleanup-compare.json`,
+`native-cleanup-diagnostic.json`, `native-cleanup-regions.json` and
+`number-consumer-replay.json`. The three affected units preserve 19 accepted
+functions; the restored 728-byte constructor and its two getters pass separately.
+The previous 80-unit / 137-function replay remains evidence for the unchanged
+container refactor. Exact totals come from the canonical ledgers:
 
 ```bash
 scripts/repo-python scripts/report-reconstruction-status.py --summary
@@ -63,9 +65,9 @@ scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
 ```
 
-The second command currently rejects source unreachable bytes before reaching
-its EH comparison. Acceptance still needs complete code, switch data,
-relocations, handler, funclets and metadata equality.
+The second command currently rejects the complete cleanup handler. Acceptance
+still needs complete code, switch data, relocations, handler, funclets and
+metadata equality.
 Use hash-attested raw PE evidence, or attest a fresh Factory-native IDA session
 before using its semantics. No reconstruction compiler job remains running.
 

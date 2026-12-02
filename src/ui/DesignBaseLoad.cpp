@@ -3,6 +3,7 @@
 // See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md.
 #define TH105_FILE_READER_OWNER_DTOR_VISIBLE
 #include "DesignBaseLifetime.hpp"
+#include "DesignTextureRectangle.hpp"
 #include "assets/FileReader.hpp"
 #include "ui/Title.hpp"
 #include "ui/Tile.hpp"
@@ -19,10 +20,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...
 #pragma float_control(except, off, push)
 
 namespace th105 {
-
-struct DesignTextureRectangle {
-    int x, y, width, height;
-};
 
 static void __stdcall initialize_design_gage(CGage *gage,
     int mode, DesignTextureHandle handle, int width, int height)
@@ -59,6 +56,20 @@ static void __stdcall initialize_design_gage(CGage *gage,
     gage->angle_90 = 0;
 }
 
+} // namespace th105
+
+#include "CNumberInitialize.cpp"
+
+namespace th105 {
+
+static void initialize_design_number(CNumber *number,
+    DesignTextureHandle texture, int width, int height, int columns,
+    float spacing, int integer_digits, int fractional_digits)
+{
+    number->initialize(texture, 0, 0, width, height, columns, spacing,
+        integer_digits, fractional_digits, 0);
+}
+
 void CDesignBase::load(const char *path)
 {
     FileReaderOwner file;
@@ -86,9 +97,8 @@ void CDesignBase::load(const char *path)
         reader->read(&rectangles.at(index).width, 4);
         reader->read(&rectangles.at(index).height, 4);
     }
-    unsigned int object_count;
-    reader->read(&object_count, 4);
-    for (unsigned int index = 0; index < object_count; ++index) {
+    reader->read(&texture_count, 4);
+    for (unsigned int index = 0; index < texture_count; ++index) {
         unsigned int object_id;
         signed char kind;
         reader->read(&object_id, 4);
@@ -178,17 +188,9 @@ void CDesignBase::load(const char *path)
             reader->read(&spacing, 4);
             reader->read(&integer_digits, 4);
             reader->read(&fractional_digits, 4);
-            unsigned int handle = texture_handles_04[texture];
-            float glyph_spacing = static_cast<float>(spacing);
-            object->number_18.glyph_width_04 = static_cast<float>(width);
-            object->number_18.spacing_08 = glyph_spacing;
-            object->number_18.reserved_1c = fractional_digits;
-            object->number_18.scale_0c = object->number_18.secondary_scale_10 = 1;
-            object->number_18.reserved_18 = integer_digits;
-            object->number_18.columns_14 = columns;
-            object->number_18.mode_20 = 0;
-            object->number_18.tile_28.set_texture_options(handle, 0, 0,
-                width, height, 0, 0);
+            initialize_design_number(&object->number_18, texture_handles_04[texture],
+                width, height, columns, static_cast<float>(spacing),
+                integer_digits, fractional_digits);
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id,
                     static_cast<CDesignObjectBase *>(object)));
