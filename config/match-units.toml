@@ -21706,6 +21706,30 @@ rel32_targets = [
     "YoumuObjectUpdateView_update_ping_pong_motion=0x0053CBC0",
 ]
 
+[units.exact-first-youmu-object-update.functions.switch_payload]
+size = 26576
+sha256 = "4cc99136a6fc0fc7238c89bde5509d3504be026086b5f35a97cf219973a5911b"
+alignment_hex = ""
+load_offset = 38
+jump_offset = 45
+table_offset = 25944
+table_entries = 29
+map_offset = 26060
+map_size = 200
+additional_tables = [
+    { table_offset = 26260, jump_offset = 5599, table_entries = 5, alignment_hex = "" },
+    { table_offset = 26280, jump_offset = 7938, table_entries = 6, alignment_hex = "" },
+    { table_offset = 26304, jump_offset = 8853, table_entries = 5, alignment_hex = "" },
+    { table_offset = 26324, jump_offset = 9781, table_entries = 13, alignment_hex = "" },
+    { table_offset = 26376, jump_offset = 15374, table_entries = 4, alignment_hex = "" },
+    { table_offset = 26392, jump_offset = 15748, table_entries = 4, alignment_hex = "" },
+    { table_offset = 26408, jump_offset = 16103, table_entries = 6, alignment_hex = "" },
+    { table_offset = 26432, jump_offset = 18172, table_entries = 9, alignment_hex = "" },
+    { table_offset = 26468, jump_offset = 21264, table_entries = 11, alignment_hex = "" },
+    { table_offset = 26512, jump_offset = 23713, table_entries = 8, alignment_hex = "" },
+    { table_offset = 26544, jump_offset = 25440, table_entries = 8, alignment_hex = "" },
+]
+
 
 [units.exact-first-select-constructor]
 kind = "probe"

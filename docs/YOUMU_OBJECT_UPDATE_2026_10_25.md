@@ -524,3 +524,42 @@ partial `case 901 c3/c4` float-temp split (`+32 B`). Follow-up testing on
 `FRAME_EXIT()`: that merges the 14 B check at `-2 B` overall, but `930`
 becomes the surviving host instead of `901` because `930` is at the head of
 `L->preds`. Still nonexact; no exact credit is claimed.
+
+## Shared fade controls and complete switch contract, 2026-12-02
+
+The selected source remains the 25,958-byte callable / 26,592-byte payload
+checkpoint, with the same missing 14-byte fold in action 930/phase 4. None of
+the following controls is selected and no exact credit is added.
+
+The raw target explicitly jumps from 0x54314C to the action-901 fade check at
+0x541750. Expressing that shared edge as a C++ label inside the 901 switch
+does not preserve it: VC8 duplicates the check again and changes other shared
+exits (26,560-byte payload, 13 case-level hunks). A generic inline alpha-fade
+helper at the two sites does reproduce action 930 and the target's total
+25,944 callable / 26,576 payload bytes. However, it moves the 20-step fade
+check from action 823 at 0x53E7A7 into action 901/phase 2, leaving four hunks.
+Helper branch polarity and integer step width were neutral. Extending the
+ordinary inline helper to the 20-step site outlines an unbound helper; forced
+inlining restores the same four-hunk result. A label for the independently
+observed 901-to-823 edge is also worse. No absent helper was assigned a target
+address.
+
+The earlier split-901 control suggested a separate float-home question. A
+real shared `next_scale` temporary across phases 3 and 4 makes those duplicate
+blocks merge exactly, but also restores the original failure to fold 930's
+14-byte check. Routing one scale calculation through a small inline arithmetic
+helper is byte-neutral. This ties the two residuals together: recovering the
+901 float home alone re-enables the early full-block fold that loses the
+`TryTailMerge` credit needed by 930. Another isolated case split or explicit
+shared label is therefore not a sufficient fix.
+
+The unit now additionally pins all **26,576 target payload bytes**: 25,944
+callable bytes, 108 destination DWORDs in 12 tables, and the 200-byte top-level
+index map. Payload SHA-256 is
+`4cc99136a6fc0fc7238c89bde5509d3504be026086b5f35a97cf219973a5911b`.
+All switch bytes must pass the existing strict COFF relocation/CFG verifier
+before any future acceptance; callable ownership remains 25,944 bytes.
+
+Current complete failed comparison: `build/youmu-shared-fade-work/final.json`.
+Trial sources, reports and per-case diagnostics are in the same private build
+directory. The source remains absent from `implemented.csv` and `matches.csv`.
