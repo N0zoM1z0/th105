@@ -115,3 +115,36 @@ Rewriting `UdongeObjectUpdate.hpp`/`.cpp` onto checked MI typed members (`Udonge
 - All 58 LEA packet-array stack slots and `sub esp, 0x2f0` match standalone VC8 SP1 `/O2` with zero `0xf0 -> 0xf8` sites.
 - 31 of 32 cases have zero real instruction diffs (remaining 10 hunks outside `802`/`821` are loop-alignment NOPs and remap-table offsets caused by the `-24 B` shift).
 - Sole remaining instruction diff: in `case 802` at `0x005D6114` (`cmp cx, 0x19c; jne 0x5d615a`), VC8 SP1 (and RTM, and `/GL /LTCG`) hoists `mov ecx, esi` before `jne` because `0x5d615a` (`select_sequence(2); return;`) has a single predecessor; removing `mov ecx, esi` from `0x5d615a` makes it identical to `case 821`'s `select_sequence(2); return;` (`0x005D8F56`), triggering a `-22 B` tail-merge from `821` into `802`. Still nonexact; no exact credit is claimed.
+
+## Exact head-merge trace and complete payload contract (2026-12-02)
+
+The remaining receiver move is introduced by `FgTryHeadMerge`, not the final
+scheduler. Read-only hardware watchpoints on the two receiver-move tuples
+capture their removal and insertion at C2 PCs `0x10B2ED57` / `0x10B2ED6A`
+(true branch) and `0x10B2EDFB` / `0x10B2EE0A` (false branch). Both moves still
+exist separately on entry to `dop2_FinalFlowOpts`. The pinned VC8 SP1 C2 and
+public-symbol provenance are recorded in
+[the BGM investigation](BGM_PLAYBACK_WORKER_2026_10_31.md); reproduce this
+bounded trace with `scripts/repo-python build/udonge-call-work/watch-trace.py`
+and inspect `watch.gdb` / `watch-trace.txt` in that directory.
+
+`FgOnePathToLabel` at `0x10B29C50` first requires the label reference count
+to be 1, then checks the preceding branch. A control that sends the existing 802 and 821
+`select_sequence(2)` paths to one post-switch exit stops the 802 hoist, but
+places their shared body beside 821. It remains 20 bytes short and is not
+retained. Flattening the sequence guards instead creates extra loads and
+branches (28 bytes longer than the target). Neither control recovers the native two physical
+selection blocks. The next useful control must explain their incoming edges
+at the head-merge stage, rather than changing the late scheduler.
+
+Using an `int` sequence parameter, the existing `CharacterObjectRuntime`
+receiver for `advance_six(0)`, or a checked common AttackObject base for the
+fighter and spawned object leaves the instruction residual unchanged. These
+private controls were discarded. The selected source remains unchanged:
+42,664 callable bytes versus 42,688, with all 58 packet homes recovered.
+
+The unit now pins the complete 43,537-byte target payload, including all 17
+destination tables, both index maps (199 and 17 bytes), and the one-byte table
+alignment. `build/udonge-call-work/full-contract.json` is the fresh complete
+strict comparison: it still fails at `+37` because of the shifted layout. The
+payload contract does not change authored byte ownership or exact credit.

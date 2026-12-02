@@ -26148,6 +26148,35 @@ dir32_targets = [
     "?g_match_identifier@th105@@3HA=_udonge_object_update_match_identifier",
 ]
 
+[units.exact-first-udonge-object-update.functions.switch_payload]
+size = 43537
+sha256 = "08cad8c18fa386a4775237e631d62dcabb7d989e55472c3b652a7cfd34365b71"
+alignment_hex = ""
+load_offset = 41
+jump_offset = 48
+table_offset = 42688
+table_entries = 32
+map_offset = 42816
+map_size = 199
+additional_tables = [
+    { table_offset = 43016, jump_offset = 88, table_entries = 5, alignment_hex = "90" },
+    { table_offset = 43036, jump_offset = 6954, table_entries = 8, alignment_hex = "" },
+    { table_offset = 43068, jump_offset = 9236, table_entries = 12, alignment_hex = "" },
+    { table_offset = 43116, jump_offset = 11867, table_entries = 8, alignment_hex = "" },
+    { table_offset = 43148, jump_offset = 14758, table_entries = 5, alignment_hex = "" },
+    { table_offset = 43168, jump_offset = 20154, table_entries = 11, alignment_hex = "" },
+    { table_offset = 43212, jump_offset = 25557, table_entries = 7, alignment_hex = "" },
+    { table_offset = 43240, jump_offset = 26921, table_entries = 6, alignment_hex = "" },
+    { table_offset = 43264, jump_offset = 29420, table_entries = 9, alignment_hex = "" },
+    { table_offset = 43300, jump_offset = 30837, table_entries = 13, alignment_hex = "" },
+    { table_offset = 43352, jump_offset = 33064, table_entries = 4, alignment_hex = "" },
+    { table_offset = 43368, jump_offset = 33938, table_entries = 11, alignment_hex = "" },
+    { table_offset = 43412, jump_offset = 35039, table_entries = 9, alignment_hex = "" },
+    { table_offset = 43448, jump_offset = 37453, table_entries = 4, alignment_hex = "" },
+    { table_offset = 43464, jump_offset = 39218, table_entries = 5, alignment_hex = "" },
+    { table_offset = 43484, jump_offset = 39910, table_entries = 9, alignment_hex = "", map_offset = 43520, map_size = 17, load_offset = 39903 },
+]
+
 [units.exact-first-patchouli-object-update]
 kind = "probe"
 source = "src/characters/PatchouliObjectUpdate.cpp"
