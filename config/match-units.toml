@@ -28033,7 +28033,7 @@ source = "src/battle/ScenarioRender.cpp"
 object = "build/match-units/ExactFirst_ScenarioRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete930-byte CScenarioData rendering policy, real checked containers and MI member pointer. Source remains nonexact on receiver/map register allocation and iterator publication; no exact credit. docs/SCENARIO_RENDER_2026_10_29.md."
+notes = "Canonical exact 930/930 CScenarioData::render (0x00457F90). Declaring the std::map iterator once and reusing it across both text passes matches all 930 bytes with zero differences."
 
 [[units.exact-first-scenario-render.functions]]
 address = "0x00457F90"
