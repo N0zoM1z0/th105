@@ -249,7 +249,9 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      also propagates `and esp, -8` to audio callers).
    - **Avoid blind retries on already-pinned `c2.dll` tie-breaks**:
      `Fighter_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885/3,885 B,
-     4-byte `std::deque` `_Myoff + _Mysize` flip),
+     four unequal bytes in deque range-check sums. C2 tracing locates the first
+     reversal in `FactCanonSort` before register allocation; see
+     [the sorting keys](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#remaining-load-order-traced-before-register-allocation-2026-12-02)),
      `initialize_scene_resources_43e2e0` (`0x0043E2E0`, 3,722/3,722 B, 11-byte
      stack-slot swap), `Fighter_initialize_battle_state` (`0x00460200`,
      1,247/1,247 B, `cl`/`al` cascade from `+852`), `GameConfig_save`

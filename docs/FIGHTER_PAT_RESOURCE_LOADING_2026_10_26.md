@@ -6,7 +6,8 @@ Update 2026-10-31: actual shared reader operations now reduce the complete
 public candidate to 3885 bytes. Only four relocated byte positions differ,
 the operand order of two deque iterator range-check loads. Still nonexact;
 no exact credit. See EFFECT_READER_FORWARDING_EXACT_2026_10_31.md.
-The 3898-byte reports below describe the earlier source.
+The 3898-byte reports below describe the earlier source. The December 2 trace
+below locates the first remaining load reversal in C2 expression sorting.
 
 The complete source in `src/battle/FighterPatResourceLoading.cpp` compiles as
 `exact-first-fighter-pat-resources`. Its complete 3898-byte COFF section remains
@@ -154,3 +155,46 @@ same build directory. Exact authored totals remain 1413 functions/382816 bytes.
 The target-backed floating relocation audit passes all 1999 references.
 The final `scripts/repo-python scripts/function-origins.py --check` read-back
 passes all 4024 rows; its receipt is `origins-check.log` in the build directory.
+
+## Remaining load order traced before register allocation, 2026-12-02
+
+A fresh complete comparison still has 3,885 bytes and exactly four unequal
+positions: +866/+869 and +1169/+1172. The canonical candidate remains
+`9e978b66bcfec49e27e802dc9ac4285608a43ba327ab15822a99afde07b38baa`.
+Each pair reverses the `_Myoff`/+0x0c and `_Mysize`/+0x10 loads in a deque
+iterator dereference check. All branches, calls and other bytes agree.
+
+Read-only hardware breakpoints in the pinned SP1 C2 locate the first reversal
+at `FactCanonSort` (`0x10B26860`). The source expression at the default arm's
+`back()` initially has the +0x0c operand first. `OptBuildTree` rebuilds the
+expression, then `FactCanonSort` invokes `MscMergeSort` with `OptCmpHashVal`
+(`0x10BB6490`). The two keys immediately before sorting are:
+
+| Operand | Packed key |
+| --- | --- |
+| `_Myoff` | `0x0102F449` |
+| `_Mysize` | `0x0102F451` |
+
+The comparator orders these keys descending. The write at `0x10B269E6`
+therefore puts `_Mysize` first. Lowering already emits that reversed load/add
+pair; later register allocation preserves it. `OptNodeComplexity` and
+`OptHashNode` (`0x10BB6670`/`0x10BB6720`) construct the keys, with complexity in
+the high half and a hash in the low half. This identifies a concrete expression
+ranking decision rather than a register-choice or final-scheduler residual.
+It does not by itself establish which original source or link context produced
+the target's opposite order. The related Sakuya source-lifetime example is in
+[the source-shape notes](VC8_SOURCE_SHAPE_PATTERNS.md).
+
+Two checked receiver views—one covering all resource members and one limited
+to the +0x65c deque—retain both reversals and add a commuted LEA encoding at
+`0x462748` (five unequal bytes). A used double intermediate for the observed
+percentage division produces that same candidate. These controls are rejected;
+no source/header/profile changes are retained.
+
+`build/fighter-pat-work/` retains `baseline.json`, the complete `diff.py` replay,
+`source-watch.txt`, `sort-keys.txt`, and the small C2 disassemblies. `trace.py`
+and `keys.gdb` reproduce the sorting keys from the selected source. The traced
+native object also replays to the unchanged four-byte candidate. Further work
+should recover genuine source lifetimes or compilation context affecting the
+rank inputs; changing only the written order of the sum cannot explain this
+observed sort.

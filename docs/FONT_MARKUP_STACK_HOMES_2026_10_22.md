@@ -108,3 +108,20 @@ reuse and original compilation ownership remain unexplained. These measurements
 rule out the tested substitutions; they establish neither a general LTCG
 requirement nor a standalone-object impossibility. Keep the native 0x194/0x128
 owner/configuration sizes and recover further lifetimes from actual operands.
+
+## Current stack-packer observation, 2026-12-02
+
+Read-only C2 tracing at `0x10BE8C8F`, immediately after `ColorStackElements`,
+identifies the selected source's actual stack elements. The deque is 20 bytes,
+the temporary string 28, configuration 296, font owner 404 and delimiters 5.
+The buffer pointer and later ruby-text pointer share compiler offset -800;
+the red byte also reuses it. Height/width GS copies at -776/-772 are reused by
+green/blue. Configuration and ruby owner are at -724/-428. These names and
+sizes come from the current compiler objects, independently of the old normal
+instruction traces. They provide no evidence for increasing either class size.
+
+The instrumented compile preserves the entire 1,728-byte canonical parser
+`a3c2e09c65e0af2c63da0a20950896721a938a3299bc3cf12b4ed600f99296ff`;
+the target remains 1,744 bytes. Current comparison, stack trace and replay
+recipe are `baseline.json`, `stack-trace.txt`, `trace.py`, `stack.gdb` and
+`diff.py` in `build/font-markup-work/`. No reconstruction source changes.
