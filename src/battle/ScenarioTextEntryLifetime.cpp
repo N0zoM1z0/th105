@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-ScenarioTextEntryDC::ScenarioTextEntryDC()
+ScenarioTextEntryDC::ScenarioTextEntryDC() throw()
 {
     value_0cc = 30;
     value_0c0 = 400;

@@ -146,7 +146,7 @@ struct ScenarioTextEntryDC {
     int value_0b8, value_0bc, value_0c0, value_0c4, value_0c8, value_0cc, value_0d0;
     signed char flag_0d4, flag_0d5, flag_0d6, flag_0d7, flag_0d8, flag_0d9;
 
-    ScenarioTextEntryDC();
+    ScenarioTextEntryDC() throw();
     ~ScenarioTextEntryDC();
     void render_dynamic();
     int update_dynamic_state();

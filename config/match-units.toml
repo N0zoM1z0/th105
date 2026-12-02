@@ -31426,7 +31426,7 @@ source = "src/battle/ScenarioCharacterInstall.cpp"
 object = "build/match-units/GptWeb_ScenarioCharacterInstall.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Scenario character installation: actual owner and entries, provisional argument grouping; full 599/native598 candidate remains nonexact, EH entry pinned only."
+notes = "Canonical exact 598/598 CScenarioData::install_character (0x00456EB0). Marking the proven non-throwing ScenarioTextEntryDC::ScenarioTextEntryDC() (0x00455360, 95/95 exact) as throw() restores native initial EH trylevel 0 before entry construction and matches all 598 bytes with zero differences."
 
 [[units.gpt-web-scenario-character-install.functions]]
 address = "0x00456EB0"
