@@ -3070,7 +3070,7 @@ source = "src/input/Input.cpp"
 object = "build/match-units/CrossV106a_InputDirectAccessors.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "TH105 1.06a direct input accessors. Combined-menu base is independently established by current field consumers and the +0x38 counter sibling; player2 storage is already targeted by accepted battle/input callers."
+notes = "TH105 1.06a direct input accessors. Combined-menu base is established by field consumers and the +0x38 counter sibling. Player2 returns the existing BattleInputGate storage at 0x006FBDD0; callers 0x00458633/0x004586C4 use its +0x104/+0x124 fields. Both complete six-byte accessors remain exact."
 
 [[units.cross-v106a-input-direct-accessors.functions]]
 address = "0x0043B020"
@@ -7085,7 +7085,7 @@ address = "0x00426770"
 symbol_base = "?on_scene_enter@CBattleWatch@th105@@UAEXH@Z"
 rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
-  "?get_player2_input@th105@@YAPAUPlayerInput@1@XZ=0x0043B060",
+  "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "?pump_watch_44d880@BattleNetworkSessionView@th105@@QAEXXZ=0x0044D880",
@@ -7127,7 +7127,7 @@ rel32_targets = [
   "_is_menu_initial_press=0x0043ABD0",
   "?get_combined_menu_input_counters@th105@@YAPACXZ=0x0043B030",
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
-  "?get_player2_input@th105@@YAPAUPlayerInput@1@XZ=0x0043B060",
+  "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z=0x0042C4D0",
   "?configure_watch_player_42bc40@LoadingPlayer2InputView@th105@@QAEXCPAUMatchSetup@2@@Z=0x0042BC40",

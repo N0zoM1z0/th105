@@ -33,13 +33,44 @@ calls with 46-byte constructor calls. An ordinary character-command helper
 inlines both copies into its own 173-byte body, then remains out of line from
 the interpreter. These controls were discarded.
 
-A direct `/GL` link stops before code generation with 46 unresolved game/data
-symbols; `/LTCGOUT` therefore produces no native object for that incomplete
-graph. A smaller genuine graph for the interpreter's tracked-update dependency
-links and emits a native COFF object, but does not close its residual; see
+The initial direct `/GL` link had 46 unresolved game/data symbols. Reusing the
+real CSV/texture/sprite CIL context reduced this to 35. Adding native scenario,
+input, list and lifetime providers then left 27. With the shared input getter
+corrected and ten attested data bindings, the current graph has **22 unresolved
+code symbols** and still stops before code generation. No linked native root
+or new exact result exists yet.
+
+The native provider step preserves 29 already accepted functions across its
+selected units. The interpreter's tracked-update provider remains nonexact;
+its smaller closed graph is documented in
 [the tracked-update evidence](SYSTEM_EFFECT_TRACKED_UPDATE_2026_11_04.md#closed-ltcg-control-2026-12-02).
-The useful next step is to connect the interpreter's real providers. Its
-complete EH ownership also remains to be bound before acceptance.
+Complete EH ownership also remains to be bound before acceptance.
+
+### Shared input getter and live provider graph
+
+The getter at `43B060` returns storage `6FBDD0`. Raw target calls at `458633`
+and `4586C4` immediately access the returned receiver at +0x124 for locking and
++0x104 for its synchronized input. This agrees with the existing `BattleInputGate`
+view. `Input.hpp` and `Input.cpp` now use that return type, matching the battle
+callers' declaration. The separate selected-device `PlayerInput` pointers stay
+opaque. Both six-byte accessors and all 64 accepted functions in the 36 input
+header consumers pass complete comparisons.
+
+Current private evidence is under `build/scenario-command-work/`:
+`target-current.json`, `baseline-current.json`, `player2-input-target-uses.txt`,
+`native-provider-replay.json`, `input-consumer-replay.json` and
+`WithInputProviders.link.log`. The corresponding command files retain the real
+CSV CIL, native provider objects and SDK/runtime libraries. The ten additional
+bindings use the existing `target_bindings` and zero-section
+`absolute_data_object` helpers; they bind verified nonexecutable target data.
+
+Continue from `WithInputProviders.commands.json`. Remaining calls include
+font configure/rebuild, audio, tracked-object operations and several older
+call views. Resolve them to their actual source interfaces. In particular,
+`SystemEffectManagerSpawn.cpp` still calls its value-return texture-load view;
+that needs a genuine shared interface before it can join this graph. The
+linker has not yet provided evidence about the six string/list helper forms
+in the native probe, and those helpers remain unbound there.
 
 ## Observed target and boundary
 

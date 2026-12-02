@@ -3,9 +3,10 @@
 namespace th105 {
 
 struct PlayerInput;
+struct BattleInputGate;
 struct MenuInput;
 
 MenuInput *get_combined_menu_input();
-PlayerInput *get_player2_input();
+BattleInputGate *get_player2_input();
 
 } // namespace th105

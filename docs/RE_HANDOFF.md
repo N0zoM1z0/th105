@@ -7,10 +7,11 @@ Commit subjects use `gpt-6.1-sol: <summary>`. Keep compiler/analyzer jobs serial
 
 ## Working-tree state
 
-The latest source checkpoint is `76709d8a`: direct handle-valued number
-initialization and its real early width lifetime. The 22 affected header
-consumers preserve all 66 accepted functions. The following loader controls
-were temporary and have been restored; only their useful findings are retained.
+The source retains `76709d8a`'s direct number-handle interface and early width
+lifetime. The player2 getter now returns the existing `BattleInputGate` view,
+consistent with its scenario/battle consumers. Both six-byte accessors and all
+64 accepted functions in the 36 affected input-header units pass. Loader
+controls from `c4b142a4` were temporary and restored.
 
 Preserve these unrelated, pre-existing changes:
 
@@ -30,11 +31,20 @@ The [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) records six unboun
 helper forms, real string-destruction evidence and the failed incomplete CIL
 link with 46 unresolved game/data symbols.
 
-The next useful action is to connect actual providers for that CIL graph,
-starting from the character-command calls and existing exact source. Do not
-bind the unmatched local helpers to superficially similar functions. Complete
-EH ownership, command semantics and full payload equality remain required;
-source compilation alone does not select this hypothesis.
+A private graph now reuses the real CSV/texture/sprite CIL context plus native
+scenario, input and lifetime providers. Its unresolved count falls from 46 to
+22 code symbols after ten attested data bindings; it still stops before code
+generation. The native-provider replay preserves 29 accepted functions. The
+current command and failure list are
+`build/scenario-command-work/WithInputProviders.commands.json` and `.link.log`;
+`native-provider-replay.json` and `input-consumer-replay.json` are beside them.
+
+Continue connecting the actual source interfaces, starting with the remaining
+value-return texture view in `SystemEffectManagerSpawn.cpp`, font owner/rebuild
+and audio methods. The getter's observed +0x104/+0x124 uses are in
+`player2-input-target-uses.txt`. Do not bind unmatched local helpers to similar
+functions. Complete EH ownership, semantics and full payload equality remain
+required; the native probe's six unbound helper forms are still unresolved.
 
 ```bash
 scripts/repo-python scripts/audit-scenario-command-update-target.py

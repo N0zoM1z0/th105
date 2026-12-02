@@ -10,9 +10,9 @@ MenuInput *get_combined_menu_input()
     return reinterpret_cast<MenuInput *>(g_combined_menu_input_storage);
 }
 
-PlayerInput *get_player2_input()
+BattleInputGate *get_player2_input()
 {
-    return reinterpret_cast<PlayerInput *>(g_player2_input_storage);
+    return reinterpret_cast<BattleInputGate *>(g_player2_input_storage);
 }
 
 } // namespace th105
