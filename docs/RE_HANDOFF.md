@@ -179,7 +179,11 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      inlining; sibling `CGage_initialize_texture` `0x0041B280`, 360/360 B),
      `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — `if (g_active_menu_input)`
      hits exact `2,136/2,136`, leaving 58 `edi`/`ebp` swap bytes at `+1126..+1921`),
-     `BattleInfoRecord_update_runtime` (`0x0046FF30`, 2,005 B),
+     `BattleInfoRecord_update_runtime` (`0x0046FF30`, 2,005 B — now complete
+     linked comparison, only two deque head/count addition bytes at +1241/+1247;
+     real 16-bit spawn-ID declaration and three iterator checks recovered;
+     44 affected units / 108 accepted functions replay exact;
+     [evidence](BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md#complete-linked-comparison-and-16-bit-spawn-ids-2026-12-02)),
      `TextFont_parse_text_markup` (`0x00411FA0`, 1,744 B),
      `CollisionContext_resolve_general_attack_hit` (`0x0046BF80`, 1,579 B —
      `short selected_action = -1` hits `1,579/1,579`, leaving `+485..+655`

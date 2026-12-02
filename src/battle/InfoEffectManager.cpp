@@ -3,7 +3,7 @@
 
 template <>
 InfoEffectObject *CEffectManager<InfoEffectObject>::spawn_effect(
-    int effect_id, float x, float y, unsigned char facing,
+    short effect_id, float x, float y, unsigned char facing,
     unsigned char spawn_flag, int spawn_context)
 {
     InfoEffectObject *object =

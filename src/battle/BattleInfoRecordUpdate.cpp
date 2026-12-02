@@ -6,22 +6,6 @@
 
 namespace th105 {
 
-extern "C" void __cdecl _invalid_parameter_noinfo(void);
-
-struct InfoRuntimeEmitter {
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void *emit(
-        int effect_id,
-        float x,
-        float y,
-        unsigned char direction,
-        int flag,
-        int trailing_zero);
-};
-
-
 static inline void release_effect(void *&effect)
 {
     if (effect != 0) {
@@ -42,8 +26,7 @@ typedef char NativeSequence_size[sizeof(std::deque<FighterSequenceSlot>) == size
 void BattleInfoRecordF8::update_runtime_46ff30()
 {
     Fighter *fighter = fighter_18;
-    const signed char direction =
-        static_cast<signed char>((fighter->player_index_334 == 0) * 2 - 1);
+    const signed char direction = fighter->player_index_334 == 0 ? 1 : -1;
 
     const int upper_target = fighter->health_174;
     if (gauge_0c < upper_target) {
@@ -57,10 +40,8 @@ void BattleInfoRecordF8::update_runtime_46ff30()
 
     const int lower_target = fighter->value_47c;
     if (gauge_10 > lower_target) {
-        int value = gauge_10 - fighter->max_health_176 / 120;
-        if (value <= lower_target)
-            value = lower_target;
-        gauge_10 = value;
+        gauge_10 = gauge_10 - fighter->max_health_176 / 120 > lower_target
+            ? gauge_10 - fighter->max_health_176 / 120 : lower_target;
     } else {
         gauge_10 = lower_target;
     }
@@ -127,11 +108,11 @@ void BattleInfoRecordF8::update_runtime_46ff30()
     if (fighter_18->state_55a != 0) {
         Fighter *sequence_fighter = fighter_18;
         typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
-        NativeSequenceDeque *sequence = reinterpret_cast<NativeSequenceDeque *>(
+        const NativeSequenceDeque *sequence = reinterpret_cast<const NativeSequenceDeque *>(
             &sequence_fighter->sequence_controller_55c);
-        FighterSequenceSlot &front = *sequence->begin();
-        visible_count = front.field_02;
-        if (fighter_18->state_4b8 == 2 && front.field_02 > 1)
+        // Indexed iterator access retains the native offset-range validation.
+        visible_count = (sequence->begin() + 0)->field_02;
+        if (fighter_18->state_4b8 == 2 && visible_count > 1)
             --visible_count;
     }
     if (visible_count > total)
@@ -163,7 +144,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
         if (owned_effect_d8[i] == 0) {
             const unsigned short effect_id = static_cast<unsigned short>(
                 (i > 0) + 32);
-            owned_effect_d8[i] = reinterpret_cast<InfoRuntimeEmitter *>(effect_manager_14)->emit(
+            owned_effect_d8[i] = effect_manager_14->spawn_effect(
                     effect_id,
                     group_88[i]->x,
                     group_88[i]->y,

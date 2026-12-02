@@ -5586,7 +5586,7 @@ notes = "TH105 1.06a InfoEffectObject effect-manager virtual methods. The curren
 
 [[units.cross-v106a-info-effect-manager.functions]]
 address = "0x0046F460"
-symbol_base = "?spawn_effect@?$CEffectManager@VInfoEffectObject@@@@UAEPAVInfoEffectObject@@HMMEEH@Z"
+symbol_base = "?spawn_effect@?$CEffectManager@VInfoEffectObject@@@@UAEPAVInfoEffectObject@@FMMEEH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEPAVInfoEffectObject@@XZ=0x0046F370",
 ]
@@ -6480,21 +6480,21 @@ notes = "TH105 1.06a CEffectManager<CSelectObject/WeatherEffectObject/EffectObje
 
 [[units.cross-v106a-effect-manager-spawn-family.functions]]
 address = "0x00422fb0"
-symbol_base = "?spawn_effect@?$CEffectManager@VCSelectObject@@@@UAEPAVCSelectObject@@HMMEEH@Z"
+symbol_base = "?spawn_effect@?$CEffectManager@VCSelectObject@@@@UAEPAVCSelectObject@@FMMEEH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEPAVCSelectObject@@XZ=0x00422EA0",
 ]
 
 [[units.cross-v106a-effect-manager-spawn-family.functions]]
 address = "0x004377c0"
-symbol_base = "?spawn_effect@?$CEffectManager@VWeatherEffectObject@@@@UAEPAVWeatherEffectObject@@HMMEEH@Z"
+symbol_base = "?spawn_effect@?$CEffectManager@VWeatherEffectObject@@@@UAEPAVWeatherEffectObject@@FMMEEH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEPAVWeatherEffectObject@@XZ=0x00437760",
 ]
 
 [[units.cross-v106a-effect-manager-spawn-family.functions]]
 address = "0x00437c00"
-symbol_base = "?spawn_effect@?$CEffectManager@VEffectObject@@@@UAEPAVEffectObject@@HMMEEH@Z"
+symbol_base = "?spawn_effect@?$CEffectManager@VEffectObject@@@@UAEPAVEffectObject@@FMMEEH@Z"
 rel32_targets = [
   "?acquire_and_link_object@?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAEPAVEffectObject@@XZ=0x00437BA0",
 ]
@@ -31399,12 +31399,13 @@ symbol_base = "?next_command@CScript@@QAEPAVCCommandBase@@XZ"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.exact-first-battle-info-record-update]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/battle/BattleInfoRecordUpdate.cpp"
-object = "build/match-units/ExactFirst_BattleInfoRecordUpdate.obj"
-profile = "vc8-sp1-probe-o2"
+object = "build/match-units/ExactFirst_BattleInfoRecordUpdate.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
-notes = "Complete battle info gauge and effect update hypothesis using the real checked FighterSequenceSlot deque; strict comparison blocked by an unqualified outlined checked-iterator dereference. No fake provider or exact credit. docs/BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md."
+link_data_targets = []
+notes = "Complete 2005-byte HUD gauge/effect update. Genuine checked deque begin-plus-offset and dereference, ternary direction, lower-gauge clamp expression and actual short-ID InfoEffectManager call recover 566 target instructions and all but two bytes. The remaining head/count addition load order at +1239 is nonexact. No outliner alias, invented provider, byte patch or exact credit. docs/BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md."
 
 [[units.exact-first-battle-info-record-update.functions]]
 address = "0x0046FF30"

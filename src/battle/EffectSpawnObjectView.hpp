@@ -5,7 +5,7 @@ namespace th105 {
 struct EffectSpawnObjectView {
     virtual void slot_00();
     virtual void slot_04();
-    virtual void set_effect_id_08(int effect_id);
+    virtual void set_effect_id_08(short effect_id);
     virtual void slot_0c();
     virtual void slot_10();
     virtual void slot_14();

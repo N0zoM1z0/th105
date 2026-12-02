@@ -4,7 +4,7 @@
 
 template <typename ObjectType>
 ObjectType *CEffectManager<ObjectType>::spawn_effect(
-    int effect_id, float x, float y, unsigned char facing,
+    short effect_id, float x, float y, unsigned char facing,
     unsigned char spawn_flag, int spawn_context)
 {
     ObjectType *object =
@@ -28,7 +28,7 @@ ObjectType *CEffectManager<ObjectType>::spawn_effect(
 
 #define TH105_INSTANTIATE_EFFECT_SPAWN(ObjectType) \
     template ObjectType *CEffectManager<ObjectType>::spawn_effect( \
-        int, float, float, unsigned char, unsigned char, int)
+        short, float, float, unsigned char, unsigned char, int)
 
 TH105_INSTANTIATE_EFFECT_SPAWN(CSelectObject);
 TH105_INSTANTIATE_EFFECT_SPAWN(WeatherEffectObject);

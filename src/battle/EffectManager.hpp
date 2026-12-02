@@ -53,7 +53,7 @@ public:
         const char *path, unsigned target_count);
     virtual void clear_effects_and_resources();
     virtual ObjectType *spawn_effect(
-        int effect_id,
+        short effect_id,
         float x,
         float y,
         unsigned char facing,
