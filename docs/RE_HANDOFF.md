@@ -33,23 +33,29 @@ helper forms, real string-destruction evidence and the failed incomplete CIL
 link with 46 unresolved game/data symbols.
 
 The private graph now includes real CSV/font CIL and native scenario, audio,
-input and lifetime providers. It has 26 unresolved transitive code calls and
-19 attested data bindings, with no duplicate definitions. It still stops before
-code generation. The live command/failure are
-`build/scenario-command-work/WithBoundedDataProviders.commands.json` and
-`.link.log`. The [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md)
-records the source recipes, weak extern call-view routing and bounded provider
-extraction. Its `code-provider-replay.json` preserves 41 accepted functions;
-`bounded-provider-replay.json` verifies the four extracted complete functions.
+input, graphics and lifetime providers. Five code interfaces remain unresolved:
+text-texture creation `404D00`, BGM play/allocation/link `4036E0/4036C0/4039E0`
+and background dispatch `467380`. All data references use 23 attested bindings,
+with no duplicate definitions. The link still stops before code generation.
+The live command/failure are
+`build/scenario-command-work/WithScenarioServices.commands.json` and `.link.log`.
+The [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) records the bounded
+source recipes and external call-view routing.
 
-Continue connecting actual text-texture, BGM service, stage/input/wave and
-system-effect providers. Existing whole-source CIL contexts for BGM service,
-stream allocation/load and text texture may supply the next bounded inputs;
-check duplicate providers before combining them with CSV. Preserve actual
-call contracts and do not bind the six unqualified string/list forms.
-`shared-interfaces-root-identity.json` verifies that the source interface
-changes preserve every raw root byte and all 266 relocation sites/targets.
-Complete EH, semantics and full payload equality remain required.
+Continue with the actual text-texture and BGM stream/service sources, then the
+BGCommon/BG02/BG04/BG16 factory providers. Existing BGM CIL contexts overlap
+CSV's reader definitions; resolve that ownership before combining them. The
+actual native BGM service now supplies schedule/stop/fade/set-level to this
+private control; its canonical unit still uses CIL. The unrelated result render
+member was removed from this graph, avoiding the Profile UI chain. All five
+remaining result runtime methods and bounded music publication remain exact.
+
+Recent source-provider results are `leaf-provider-replay.json`,
+`graphics-provider-replay.json` and `result-score-provider-replay.json` beside
+the command. `shared-interfaces-root-identity.json` verifies all 5,400 raw root
+bytes and 266 relocation sites/targets after the source-interface changes.
+Do not bind the six unqualified string/list forms. Complete EH, semantics and
+full payload equality remain required.
 
 ```bash
 scripts/repo-python scripts/audit-scenario-command-update-target.py

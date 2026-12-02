@@ -35,8 +35,8 @@ the interpreter. These controls were discarded.
 
 The current private CIL graph connects the interpreter to the real CSV,
 texture/sprite and font-owner CIL sources, plus native scenario, input, audio
-and lifetime providers. It now stops at **26 transitive code dependencies**,
-before code generation. All data references are resolved with 19 attested,
+and lifetime providers. It now stops at **five source-service dependencies**,
+before code generation. All data references are resolved with 23 attested,
 nonexecutable bindings. No linked native root exists yet. Complete EH ownership
 and the six generated helper forms above remain open.
 
@@ -71,10 +71,11 @@ which agrees with the shared `BattleInputGate` return type. Its earlier
 36-unit / 64-function replay remains valid.
 
 The live command is
-`build/scenario-command-work/WithBoundedDataProviders.commands.json`; the
-adjacent `.link.log` lists the 26 remaining calls. The three private recipes
+`build/scenario-command-work/WithScenarioServices.commands.json`; the
+adjacent `.link.log` lists the five remaining calls. The three private recipes
 `connect-code-providers.py`, `bounded-provider-link.py` and
-`bind-code-provider-data.py` rebuild this composition. The first reuses the
+`bind-code-provider-data.py` build the base composition; the later steps are
+described below. The first reuses the
 CSV graph and verifies 41 accepted provider functions. Whole native files
 introduced duplicate angle/sprite definitions and unrelated camera, collision
 and UI dependencies; `/Gy` alone did not remove the duplicate sprite member.
@@ -82,21 +83,51 @@ The bounded recipe instead compiles the actual complete overlay, finish-slot,
 wave-dispatch and input-state facade bodies from their repository sources.
 They compare exactly at 97/38/35/21 bytes, respectively.
 
-Ten private weak extern aliases route established external call views to the
+Private weak extern aliases route established external call views to the
 compiled source definitions with the same call contract. For the queue, the
 caller supplies a zero-extended short and the genuine callee normalizes its
 32-bit slot to a short. The deque reference is transported in EAX, and the
 string callers ignore the assignment reference result. These aliases do not
-bind the six unqualified local helper forms. The 19 data bindings use
+bind the six unqualified local helper forms. The 23 data bindings use
 `target_bindings` and the zero-section `absolute_data_object`; executable
 addresses are rejected.
 
+The next native inputs connect MT19937, sound dispatch, stage publication,
+slot reset, input-state writes, system-effect objects, sprite transforms and
+render mode. `connect-leaf-providers.py` and `connect-graphics-providers.py`
+retain their commands and full accepted-function comparisons. Sound handle
+lookup already exists in CSV; its extra native object caused a duplicate and
+was removed. The typed call view routes to that existing source definition.
+
+`connect-bgm-runtime.py` adds the actual service source as a native external
+provider and binds three verified gain constants. Its scheduling and stop
+functions are also exact in ordinary COFF; fade/set-level still differ there.
+The standalone transition comparison stops at external gain-constant binding.
+Their accepted CIL unit is unchanged.
+
+The result resource is nonpolymorphic, and the interpreter never calls its
+render member. Supplying that unrelated method had pulled in Profile overlay,
+color and primitive rendering. `prune-result-render-provider.py` now compiles
+the five actual result runtime methods needed by this graph without render;
+all five remain exact. The bounded music-publication provider also stays exact.
+Its opaque network-session return view routes to the existing six-byte pointer
+getter; the caller only tests EAX for null.
+
 Current proof is in `shared-interfaces-root-identity.json`,
 `shared-texture-csv-accepted.json`, `shared-texture-spawn.json`,
-`code-provider-replay.json`, `bounded-provider-replay.json` and the two data
-binding records beside the command. Continue with the actual text-texture,
-BGM service, stage, input, wave and system-effect providers. The smaller
-tracked-update CIL control remains nonexact, as recorded in
+`code-provider-replay.json`, `bounded-provider-replay.json`,
+`leaf-provider-replay.json`, `graphics-provider-replay.json`,
+`result-score-provider-replay.json` and the data-binding records beside the
+command. The remaining interfaces are:
+
+- `TitleResourceManager::create_text_texture` at `404D00`;
+- BGM play `4036E0`, handle allocation `4036C0` and link `4039E0`;
+- `BattleObjectManager::dispatch_request_467380` at `467380`.
+
+The existing stream/load CIL sources overlap CSV's reader providers, so check
+source-definition ownership before combining them. Background dispatch needs
+the actual BGCommon/BG02/BG04/BG16 implementations. The smaller tracked-update
+CIL control remains nonexact, as recorded in
 [its evidence](SYSTEM_EFFECT_TRACKED_UPDATE_2026_11_04.md#closed-ltcg-control-2026-12-02).
 
 ## Observed target and boundary
