@@ -78,12 +78,14 @@ void AyaControlModeView::update_control_mode()
                     C(0x104)=1;
                     F(0x780)=static_cast<float>(R(12))+8.0;
                     F(0x784)=static_cast<float>(R(4))+8.0;
+                    F(0x788)=0.5f; set_action(702);
                 } else {
                     C(0x104)=-1;
                     F(0x780)=static_cast<float>(R(12))+8.0;
                     F(0x784)=static_cast<float>(R(4))+8.0;
+                    F(0x788)=0.5f; set_action(702);
                 }
-                F(0x788)=0.5f; set_action(702); S(0x76A)=1; return;
+                S(0x76A)=1; return;
             }
         }
         return;

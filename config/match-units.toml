@@ -17363,7 +17363,7 @@ source = "src/characters/AyaControlMode.cpp"
 object = "build/match-units/GptWeb_AyaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Aya slot5C target616800;1726 callable/full2004 target bytes. Selected full2020-byte pointer-only source retains all30 physical calls and independent mode2 RNG paths. Nonexact shared conversion/callback layout; unsigned-capture and early-state-return controls neutral. docs/AYA_CONTROL_MODE_2026_10_24.md."
+notes = "Complete JP1.06a Aya slot5C root 0x00616800; 1726 callable / 2004 payload canonical exact (2 tables; 6 words; 252 index bytes)."
 [[units.gpt-web-aya-control-mode.functions]]
 address = "0x00616800"
 symbol_base = "?update_control_mode@AyaControlModeView@th105@@QAEXXZ"
@@ -17371,6 +17371,21 @@ rel32_targets = [
   "AyaControlSequenceView_at=0x004399C0",
   "?face_opponent_and_flip_horizontal_velocity@AyaControlModeView@th105@@QAEXXZ=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
+]
+
+[units.gpt-web-aya-control-mode.functions.switch_payload]
+size = 2004
+sha256 = "4c4dae9b6da375119d179c6b8a6525e569e5e8cf5787bee74cc1eb2efd2a86cd"
+alignment_hex = "8bff"
+load_offset = 207
+jump_offset = 214
+table_offset = 1728
+table_entries = 3
+map_offset = 1740
+map_size = 12
+virtual_tail_jumps = [1695]
+additional_tables = [
+  { table_offset = 1752, load_offset = 1647, jump_offset = 1654, table_entries = 3, map_offset = 1764, map_size = 240, alignment_hex = "" },
 ]
 
 [units.gpt-web-fighter-common-action-state]
