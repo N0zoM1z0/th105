@@ -44,6 +44,13 @@ are `direct-number-consumer-selection.json` and
 conversion failure remains in
 `gpt-web-menu-connect-constructor-runtime-number-replay.json`.
 
+A separate explicit value-copy constructor for the handle leaves initialize at
+102/104 but emits a 744-byte constructor, first differing at +75. That control
+is rejected; the selected handle retains its implicit copy constructor. Its
+strict report is
+`ExplicitHandleCopy-gpt-web-menu-connect-constructor-runtime.json` in the same
+directory.
+
 ## Width scheduling and closed controls
 
 Moving the real width calculation ahead of columns/reserved-field stores

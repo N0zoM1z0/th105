@@ -157,6 +157,36 @@ Other bounded controls are closed:
   produces a 105-byte initializer and breaks the 312-byte renderer; strict
   without immediate exceptions remains 102 bytes. Neither solves `414E40`.
 
+## Return values and separate CIL ownership (2026-12-02)
+
+A genuine three-argument texture-load overload returning `DesignTextureHandle`
+was compiled with the existing acquire/load/recycle body. Both direct vector
+assignment and a named returned handle still produce 2,644/860 and the same
+handler offsets. The explicit result-pointer view therefore does not explain
+the current loader residual. No new overload is retained.
+
+Splitting the loader into its own CIL input also leaves the eight-byte frame
+shortfall. The root uses declaration-only FileReaderOwner destruction and
+CDesignNumber construction, with their real definitions in the provider input;
+this avoids duplicate definitions without inventing call implementations.
+Provider-first linking initially emits 2,631/856 and retains a base-constructor
+call absent from the target. Putting the loader input first restores 2,644/860.
+Independently, keeping provider-first order while parsing `DesignObjects.hpp`
+under the root's precise/fenv-on/except-off environment restores 2,644/860.
+The constructor COMDAT's FP context accounts for that apparent size change.
+The split itself does not recover the target's receiver or stack allocation.
+
+Private diagnostics are `SplitLoaderDeclOnly-diagnostic.json`,
+`SplitLoaderFirst-diagnostic.json` and `SplitLoaderAlignedFP-diagnostic.json`
+under `build/design-load-work/`; the compile/link commands are beside them.
+They pin complete raw CFGs and EH offsets, rather than accepting any root.
+
+An explicit value-copy constructor for `DesignTextureHandle` leaves the number
+initializer at 102/104 but regresses the independent constructor to 744/728,
+first at +75. Its strict report is
+`ExplicitHandleCopy-gpt-web-menu-connect-constructor-runtime.json` in that
+working directory. The implicit copy constructor remains selected.
+
 Resume the entry receiver and stack lifetimes. The target stores `this` at
 ESP+1C and caches the handle-vector address at +18; source stores `this` at
 +14 and recomputes the vector address. The target's first loop index at +20
