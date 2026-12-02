@@ -132,6 +132,13 @@ struct ScenarioRenderEntry9C {
     signed char delta_099;
     unsigned char reserved_09a[2];
 
+    ScenarioRenderEntry9C()
+    {
+        alpha_098 = 0;
+        delta_099 = 5;
+        resource_handle_000 = 0;
+    }
+
     ~ScenarioRenderEntry9C();
 };
 

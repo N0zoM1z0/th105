@@ -23581,12 +23581,13 @@ source = "src/battle/ScenarioCommandUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete unselected JP1.06a 23-command source. The full 6216-byte target switch payload is pinned. Six locally emitted helper forms remain unbound, beginning with the 37-byte string copy constructor. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md; no exact credit."
+notes = "Complete unselected JP1.06a 23-command source. The full 6216-byte target switch payload is pinned. Native COFF retains four unbound helper forms, starting with render-list arrow; the closed CIL graph retains three. Source inline operations remove the old string-copy blocker. The 89-byte const-iterator advance is independently exact. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md; no exact credit."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
 symbol_base = "?update@CScenarioData@th105@@UAECXZ"
 rel32_targets = [
+  "??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z=0x00410360",
   "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "??8const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QBE_NABV012@@Z=0x006A0CE0",
   "??9?$_Const_iterator@$00@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@QBE_NABV012@@Z=0x0045A2B0",

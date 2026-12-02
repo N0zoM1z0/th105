@@ -7,12 +7,11 @@ Commit subjects use `gpt-6.1-sol: <summary>`. Keep compiler/analyzer jobs serial
 
 ## Working-tree state
 
-The source retains the direct number-handle interface and early width lifetime.
-Scenario font configure, text rebuild and BGM calls now use their actual shared
-source interfaces. System-effect spawn uses a real inline texture-value API;
-its full 125-byte body and the underlying 99-byte loader remain exact. The
-player2 getter uses the established `BattleInputGate` view. No new exact
-function or byte credit is added by this checkpoint.
+The bounded work remains `CScenarioData::update` at `00458440`. Its real source
+graph now completes linkage and LTCG code generation. The source retains two
+separate temporary render entries, an event handle with its stored timeout,
+and inline helpers for character value arguments and suffix removal. No new
+function is accepted as exact in this checkpoint.
 
 Preserve these unrelated, pre-existing changes:
 
@@ -23,47 +22,57 @@ Preserve these unrelated, pre-existing changes:
 Other private worktrees and analyzer projects remain untouched. Storage and
 retention guidance is in [ARTIFACTS.md](ARTIFACTS.md).
 
-## Next bounded scope: CScenarioData::update at 0x00458440
+## Current scope: CScenarioData::update at 0x00458440
 
-Resume the 6,121-byte command interpreter and its complete 6,216-byte switch
-payload. The current unselected hypothesis emits 5,400 bytes including its
-table and fails strict relocation replay at a 37-byte string copy constructor.
-The [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) records six unbound
-helper forms, real string-destruction evidence and the failed incomplete CIL
-link with 46 unresolved game/data symbols.
+The canonical comparison owns the 6,121-byte callable and complete 6,216-byte
+switch payload. The current linked source emits 5,838 callable / 5,932 payload
+bytes, with all 23 switch destinations and two alignment bytes before its table.
+Its stack allocation is `280`, versus native `288`. The full strict comparison
+stops at the list iterator arrow; no difference percentage or exact credit is
+claimed. The ordinary COFF payload is 5,608 bytes and stops at the same helper.
 
-The private graph now includes real CSV/font CIL and native scenario, audio,
-input, graphics and lifetime providers. Five code interfaces remain unresolved:
-text-texture creation `404D00`, BGM play/allocation/link `4036E0/4036C0/4039E0`
-and background dispatch `467380`. All data references use 23 attested bindings,
-with no duplicate definitions. The link still stops before code generation.
-The live command/failure are
-`build/scenario-command-work/WithScenarioServices.commands.json` and `.link.log`.
-The [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) records the bounded
-source recipes and external call-view routing.
+The source graph now supplies actual text-texture, BGM load/stream/link,
+BGCommon/BG02/BG04/BG16 and final render providers. All previously missing
+services are resolved. Current commands and evidence are under
+`build/scenario-command-work/`:
 
-Continue with the actual text-texture and BGM stream/service sources, then the
-BGCommon/BG02/BG04/BG16 factory providers. Existing BGM CIL contexts overlap
-CSV's reader definitions; resolve that ownership before combining them. The
-actual native BGM service now supplies schedule/stop/fade/set-level to this
-private control; its canonical unit still uses CIL. The unrelated result render
-member was removed from this graph, avoiding the Profile UI chain. All five
-remaining result runtime methods and bounded music publication remain exact.
+- `build-current-root.py` and `RootInlineCommandOperations-commands.json`;
+- `RootInlineCommandOperations.generated.obj` and `-compare.json`;
+- `current-inline-cil-facts.json` and `inline-command-inventory.txt`;
+- `RootInlineCommandOperations-eh-actions.json`;
+- `entry-header-consumer-replay.json`: 21 units / 48 accepted functions exact.
 
-Recent source-provider results are `leaf-provider-replay.json`,
-`graphics-provider-replay.json` and `result-score-provider-replay.json` beside
-the command. `shared-interfaces-root-identity.json` verifies all 5,400 raw root
-bytes and 266 relocation sites/targets after the source-interface changes.
-Do not bind the six unqualified string/list forms. Complete EH, semantics and
-full payload equality remain required.
+The target and generated root have nine cleanup states with the same parent
+relations. The temporary-entry change recovers distinct 156-byte stack areas;
+current helper inlining assigns those areas in reverse order. String slots,
+event cleanup receiver convention and the remaining frame difference are still
+open. The event timeout reproduces native adjacent handle/`0x10` writes.
+
+The character and suffix helpers remove three formerly unqualified forms:
+string copy constructor, `end()` and iterator subtraction. The linked forms still unbound
+are list arrow 36 bytes, list push_back 46 and iterator-range string erase 243.
+Ordinary COFF also outlines a 30-byte entry constructor; its complete 89-byte
+const-iterator advance independently matches and is now bound in the unit.
+The native suffix calls the 89-byte const-iterator advance at `410360` and
+257-byte erase at `40FAE0`. LTCG currently inlines the advance as well. Its
+compiler origin is already excluded. Do not map the three
+remaining helpers to similar bodies.
+
+Continue with the list inlining boundaries and the string-erase call contract.
+An entire-loop inline helper incorrectly removes native iterator checks and
+was discarded. A local stand-record reference and moving root CIL before native
+providers did not resolve the helper problem. The
+[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) records the provider
+recipes, target observations, useful controls and current source hypotheses.
 
 ```bash
 scripts/repo-python scripts/audit-scenario-command-update-target.py
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
+scripts/repo-python build/scenario-command-work/build-current-root.py
 ```
 
-The second command currently fails at the unbound string copy constructor.
-Use hash-attested raw PE evidence, or attest a fresh Factory-native IDA session
+Both full source comparisons remain blocked at the list arrow. Use
+hash-attested raw PE evidence, or attest a fresh Factory-native IDA session
 before using its semantics. No reconstruction compiler job remains running.
 
 ## Retained CDesignBase::load frontier at 0x0040B000

@@ -2,133 +2,151 @@
 
 ## Current comparison frontier (2026-12-02)
 
-The unit now pins all 6,216 target bytes: the 6,121-byte callable, three
-alignment bytes and the 23-entry destination table. A fresh full comparison
-still stops at the local 37-byte string copy constructor. The current source
-section is 5,400 bytes, including its table; it remains unselected.
+The interpreter now completes a real source link and LTCG code generation. The
+current linked callable is 5,838 bytes; its complete switch payload is 5,932
+bytes versus the target's 6,121/6,216. The strict comparison of the complete
+unit still stops at the unqualified render-list iterator arrow. The root
+remains unselected and adds no exact credit.
 
-An inventory using complete decorated symbols identifies six unbound helper
-forms after the string destructor is resolved:
+The current command and native result are
+`build/scenario-command-work/RootInlineCommandOperations-commands.json` and
+`.generated.obj`. `build-current-root.py` recompiles the root and replays the
+closed graph. `current-inline-cil-facts.json`, `RootInlineCommandOperations-compare.json`
+and `RootInlineCommandOperations-eh-actions.json` record its CFG, full comparison
+attempt and cleanup actions. The payload SHA-256 before relocation is
+`2147f247c7c1dfa782bebf860bf9eee568899f037d3143c75ab7466ec9e4b7b7`.
+The ordinary COFF unit emits 5,608 bytes and also stops at the list arrow.
 
-| Source operation | Emitted helper bytes | Calls in the root |
-| --- | ---: | ---: |
-| String copy constructor | 37 | 2 |
-| Render-list iterator arrow | 36 | 2 |
-| Render-list push_back | 50 | 2 |
-| String end | 39 | 4 |
-| String iterator subtraction | 54 | 2 |
-| String iterator-range erase | 195 | 2 |
+Two small source helpers now keep character argument construction and suffix
+removal inline. The copies expand into initialization plus `assign`. The ordinary COFF
+suffix paths inline `end()` and call the const-iterator advance member; LTCG
+also inlines that member, whereas the target retains its 89-byte call.
+These are observed native operations; the helper organization is a source
+hypothesis. This removes the copy-constructor, `end` and subtraction helpers
+from the linked root. Three forms remain unbound:
 
-The string destructor independently matches `0x401E00`, all 38 bytes and its
-delete relocation. Its binding is now explicit in the unit. The checked-list
-arrow does not match the superficially similar 36-byte tree arrow at
-`0x448D00`; a complete `.text` search also finds no exact instance. These
-operations need separate ownership/inlining evidence. Current reports and the
-inventory command are `build/scenario-command-work/{final.json,string-dtor.json,
-inventory-current.txt,inventory.py}`.
+| Source operation | Standalone bytes | Linked bytes | Root calls |
+| --- | ---: | ---: | ---: |
+| Render-list iterator arrow | 36 | 36 | 2 |
+| Render-list push_back | 50 | 46 | 2 |
+| String iterator-range erase | 195 | 243 | 2 |
 
-The pinned RTM and SP1 builds produce identical root bytes and all 266
-relocation records. Whole-input substring constructors replace the 37-byte
-calls with 46-byte constructor calls. An ordinary character-command helper
-inlines both copies into its own 173-byte body, then remains out of line from
-the interpreter. These controls were discarded.
+The ordinary COFF also outlines a 30-byte render-entry constructor. Its
+89-byte const-iterator advance independently matches `410360` with all
+relocations replayed, so that call is now bound in the root unit. This leaves
+four ordinary COFF forms unbound. `current-native-string-advance-compare.json`
+records that complete helper comparison.
 
-The current private CIL graph connects the interpreter to the real CSV,
-texture/sprite and font-owner CIL sources, plus native scenario, input, audio
-and lifetime providers. It now stops at **five source-service dependencies**,
-before code generation. All data references are resolved with 23 attested,
-nonexecutable bindings. No linked native root exists yet. Complete EH ownership
-and the six generated helper forms above remain open.
+`inline-command-inventory.txt` records the linked forms. The root has 1,612
+reachable instructions, 206 direct and 14 indirect calls, one `RET 0` at +0x521,
+and a 23-destination table at +5840. Two `8B FF` alignment bytes precede the
+table. The canonical target contract continues to check all 6,216 bytes,
+including the target's three alignment bytes and complete table.
 
-### Shared source interfaces and provider graph
+The string destructor independently matches all 38 bytes at `401E00`,
+including its delete relocation. The checked-list arrow does not match the
+superficially similar 36-byte tree arrow at `448D00`; a complete `.text` search finds no exact instance.
 
-`SystemEffectManagerSpawn.cpp` now calls the actual `TitleResourceManager`.
-A normal inline value-return overload forwards to its existing output-parameter
-method. The complete spawn stays 125/125 and the existing loader stays 99/99 in
-the real CSV context. A separately implemented value-return loader emitted 93
-bytes rather than 99; that implementation was discarded. The shared inline
-interface needs no separate texture-load body or fabricated call view.
+### Source graph that closes the link
 
-Scenario font calls now use `TextFontOwner194::configure`. The small
-`ScenarioFontView.hpp` checks the legacy config/owner sizes and relevant field
-offsets before projecting their existing storage; construction remains with
-the existing physical types. The runtime and 598-byte character installer
-remain exact. The actual text-rebuild declaration is shared through
-`ScenarioTextRebuild.hpp`; its complete 563-byte body remains exact.
+The graph supplies actual compiled source bodies for all five previously
+missing interfaces: text-texture creation `404D00`, BGM play/allocation/link
+`4036E0/4036C0/4039E0`, and background dispatch `467380`. It uses the real CSV,
+texture, sprite and font sources, with native scenario, input, audio,
+background, graphics and lifetime providers. No `/FORCE` or code-address stub
+is used. Absolute bindings describe attested data; weak extern aliases connect
+established call views to compiled source definitions with the same transport
+contract.
 
-Command 13 already stores `TCommand3<string, int, bool>`. Its callee is the
-208-byte `transition_bgm`, not the old `scenario_play_sound` name. The
-interpreter now includes the real playback/transition declarations and uses
-the actual C-linkage `play_bgm`. All four playback functions remain exact.
-Across these interface changes, the interpreter keeps all 5,400 raw COFF bytes
-and all 266 relocation sites/targets, after four external symbol substitutions
-and an independently checked switch-label renumbering at section offset 5,308.
-Its full strict comparison still stops at the string-copy constructor.
+The initial recipes remain `connect-code-providers.py`,
+`bounded-provider-link.py`, `bind-code-provider-data.py`,
+`connect-leaf-providers.py`, `connect-graphics-providers.py`,
+`connect-bgm-runtime.py` and `prune-result-render-provider.py` in the private
+work directory. The steps that finish the graph are:
 
-The getter at `43B060` returns storage `6FBDD0`. Target calls at `458633` and
-`4586C4` immediately access +0x124 for locking and +0x104 for synchronized input,
-which agrees with the shared `BattleInputGate` return type. Its earlier
-36-unit / 64-function replay remains valid.
+- `connect-text-providers.py` uses the complete text-texture source and replaces
+  the owner-only font CIL with `TextFontLinked.cpp`, avoiding duplicate owners.
+- `connect-bgm-source-providers.py` supplies the actual BGM load, stream,
+  allocation and handle-link bodies. CSV owns the reader implementation once;
+  the bounded stream composition keeps its actual `FileBufferContext` class
+  declaration and inline lifetime. Duplicate critical-section and secondary
+  buffer definitions are omitted from the allocation composition.
+- `connect-background-providers.py` supplies BGCommon, BG02, BG04, BG16,
+  transition, dispatch and layout sources. The shared transition TU is included
+  once. Legacy texture-result views route to the real output-parameter loader.
+- `finish-scenario-link.py` adds actual sprite render effects, render policy
+  and sampler state, then compiles and links the root with `/LTCGOUT`.
 
-The live command is
-`build/scenario-command-work/WithScenarioServices.commands.json`; the
-adjacent `.link.log` lists the five remaining calls. The three private recipes
-`connect-code-providers.py`, `bounded-provider-link.py` and
-`bind-code-provider-data.py` build the base composition; the later steps are
-described below. The first reuses the
-CSV graph and verifies 41 accepted provider functions. Whole native files
-introduced duplicate angle/sprite definitions and unrelated camera, collision
-and UI dependencies; `/Gy` alone did not remove the duplicate sprite member.
-The bounded recipe instead compiles the actual complete overlay, finish-slot,
-wave-dispatch and input-state facade bodies from their repository sources.
-They compare exactly at 97/38/35/21 bytes, respectively.
+The accepted provider checks are retained in `text-provider-replay.json`,
+`bgm-lifetime-source-provider-replay.json`, `background-provider-replay.json`
+and `final-provider-replay.json`, alongside the earlier provider receipts.
+In particular, the native BGM handle-link body is 73/73 and sampler state is
+32/32. Supplying an unaccepted provider to the graph does not accept it.
 
-Private weak extern aliases route established external call views to the
-compiled source definitions with the same call contract. For the queue, the
-caller supplies a zero-extended short and the genuine callee normalizes its
-32-bit slot to a short. The deque reference is transported in EAX, and the
-string callers ignore the assignment reference result. These aliases do not
-bind the six unqualified local helper forms. The 23 data bindings use
-`target_bindings` and the zero-section `absolute_data_object`; executable
-addresses are rejected.
+The shared source interfaces from the previous checkpoint remain in place:
+`TitleResourceManager` supplies the inline texture-value API, font calls use
+`TextFontOwner194::configure`, the root shares `ScenarioTextRebuild.hpp`, and
+command 13 calls the real boolean `transition_bgm`. The complete 125-byte
+system-effect spawn, 99-byte texture loader, 563-byte text rebuild and four
+playback functions remain exact in their canonical units. The earlier
+`shared-interfaces-root-identity.json` records the unchanged standalone root
+before the lifetime changes below.
 
-The next native inputs connect MT19937, sound dispatch, stage publication,
-slot reset, input-state writes, system-effect objects, sprite transforms and
-render mode. `connect-leaf-providers.py` and `connect-graphics-providers.py`
-retain their commands and full accepted-function comparisons. Sound handle
-lookup already exists in CSV; its extra native object caused a duplicate and
-was removed. The typed call view routes to that existing source definition.
+### Target-backed lifetime corrections
 
-`connect-bgm-runtime.py` adds the actual service source as a native external
-provider and binds three verified gain constants. Its scheduling and stop
-functions are also exact in ordinary COFF; fade/set-level still differ there.
-The standalone transition comparison stops at external gain-constant binding.
-Their accepted CIL unit is unchanged.
+Raw target EH metadata and the generated root both have nine cleanup states
+with parents `[-1,-1,-1,2,3,4,5,-1,-1]`. Their action addresses and stack slots
+still differ. The two native render-entry cleanups use distinct 156-byte
+objects at `ebp-CC` and `ebp-168`; the old scoped named locals shared one area.
+Commands 7 and 8 now insert `ScenarioRenderEntry9C()` temporary values. Its
+ordinary constructor initializes alpha to zero, delta to five and the resource
+handle to zero, using the same shape as the independently exact text rebuild.
+In the isolated temporary-lifetime control, both generated entry cleanup
+locations match the target. After the two inline helpers are added, the same
+two stack areas are assigned to the entries in reverse order. The path
+string at `ebp-30` and concatenation temporaries at `ebp-1A0` and `ebp-184`
+also align; the other two concatenation slots remain interchanged. The
+temporary-value change moves the frame from `220` to `2B0`; the inline operations reduce it to `280`, versus native `288`.
 
-The result resource is nonpolymorphic, and the interpreter never calls its
-render member. Supplying that unrelated method had pulled in Profile overlay,
-color and primitive rendering. `prune-result-render-provider.py` now compiles
-the five actual result runtime methods needed by this graph without render;
-all five remain exact. The bounded music-publication provider also stays exact.
-Its opaque network-session return view routes to the existing six-byte pointer
-getter; the caller only tests EAX for null.
+The event object now stores its timeout as well as its handle. Native
+`458781/458785` writes the handle and `0x10` to adjacent stack words after
+`CreateEventA`; the source uses the stored timeout in its wait method. This
+reproduces both writes. The independently exact `SceneEventWait` in
+`BattleSceneNetwork.cpp` has the same two-field behavior. The native cleanup
+calls the ten-byte standard-thiscall helper at `426080`, while the current
+local helper is privately passed in EAX; its ownership and receiver convention
+remain open.
 
-Current proof is in `shared-interfaces-root-identity.json`,
-`shared-texture-csv-accepted.json`, `shared-texture-spawn.json`,
-`code-provider-replay.json`, `bounded-provider-replay.json`,
-`leaf-provider-replay.json`, `graphics-provider-replay.json`,
-`result-score-provider-replay.json` and the data-binding records beside the
-command. The remaining interfaces are:
+The header change was followed by complete accepted-consumer replay:
+21 units / 48 functions remain exact, recorded in
+`entry-header-consumer-replay.json`. No ledger or progress total changes.
 
-- `TitleResourceManager::create_text_texture` at `404D00`;
-- BGM play `4036E0`, handle allocation `4036C0` and link `4039E0`;
-- `BattleObjectManager::dispatch_request_467380` at `467380`.
+### Useful unsuccessful controls
 
-The existing stream/load CIL sources overlap CSV's reader providers, so check
-source-definition ownership before combining them. Background dispatch needs
-the actual BGCommon/BG02/BG04/BG16 implementations. The smaller tracked-update
-CIL control remains nonexact, as recorded in
-[its evidence](SYSTEM_EFFECT_TRACKED_UPDATE_2026_11_04.md#closed-ltcg-control-2026-12-02).
+The pinned RTM and SP1 standalone builds previously produced identical root
+bytes and relocations. Whole-input substring construction merely introduced
+a different helper. In the closed graph, explicit string copy spelling leaves
+the complete root unchanged; `/Ob1`, physical target case order and in-place
+iterator subtraction do not resolve the first helper. Moving the root CIL
+before native providers also leaves every raw payload byte unchanged.
+
+A genuine explicit instantiation of the VC8 string const-iterator advance
+member matches all 89 bytes at `410360`, including both invalid-parameter calls.
+That helper already has an excluded compiler origin through the existing
+Boost anchor. Adding its native object to this link changes no root byte:
+it is unreferenced and discarded. It supplies no authored credit and does not
+solve the root's inlining. The native suffix path inlines both `end()`
+calculations, calls `410360` with `-1`, then calls the 257-byte range erase at
+`40FAE0`. `target-text-suffix.txt` retains the bounded disassembly.
+
+A local reference to the stand record reduces the linked root to 5,560 bytes
+and 195 direct calls before the two inline helpers, but retains all six
+original helper forms and unresolved stack differences. It was not retained.
+A force-inlined helper for the entire fade loop removes the list-arrow call,
+but also removes checks retained by the native loop at `459540..459579`; that
+control was discarded. Recover the real helper boundaries and inlining context
+before making further source changes; do not map these forms to merely similar
+functions.
 
 ## Observed target and boundary
 

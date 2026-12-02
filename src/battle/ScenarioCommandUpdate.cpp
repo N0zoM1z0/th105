@@ -59,8 +59,10 @@ struct ScenarioEffectOperations {
 
 struct ScenarioEventHandle {
     void *handle;
-    ScenarioEventHandle() : handle(CreateEventA(0, 0, 0, 0)) {}
+    unsigned wait_ms;
+    ScenarioEventHandle() : handle(CreateEventA(0, 0, 0, 0)), wait_ms(16) {}
     ~ScenarioEventHandle() { CloseHandle(handle); }
+    void wait() { WaitForSingleObject(handle, wait_ms); }
 };
 
 static ScenarioCharacterView *scenario_character(int slot)
@@ -95,6 +97,18 @@ static __forceinline void scenario_pop_inline()
         queue.pop_front();
     }
     input->lock_124.leave();
+}
+
+static __forceinline void scenario_erase_suffix(std::string &text)
+{
+    text.erase(text.end() - 1, text.end());
+}
+
+static __forceinline void scenario_install_character(CScenarioData &s, CComCharacter *c)
+{
+    s.install_character(c->name_08, c->name_08,
+        static_cast<signed char>(c->value_2c), c->value_24, c->value_28,
+        c->color_2d[0], c->color_2d[1], c->color_2d[2]);
 }
 
 signed char CScenarioData::update()
@@ -140,7 +154,7 @@ signed char CScenarioData::update()
                     while (!reinterpret_cast<ScenarioSlotSetupView *>(
                                 scenario_slot_state)->finish(
                                     it->second.flag_0d4))
-                        WaitForSingleObject(event.handle, 16);
+                        event.wait();
                     ScenarioCharacterView *fighter =
                         scenario_character(it->second.flag_0d4);
                     fighter->prepare_44();
@@ -271,12 +285,12 @@ signed char CScenarioData::update()
             bool continuation = slash && slash - text->arg0_08.c_str() + 1 ==
                                              text->arg0_08.size();
             if (wait) {
-                s.string_4b8.erase(s.string_4b8.end() - 1, s.string_4b8.end());
+                scenario_erase_suffix(s.string_4b8);
                 reinterpret_cast<ScenarioTextRebuildView *>(this)->rebuild_text(&s.string_4b8);
                 s.string_4b8.append("<br>", 4);
                 s.state_50c = 1;
             } else if (continuation) {
-                s.string_4b8.erase(s.string_4b8.end() - 1, s.string_4b8.end());
+                scenario_erase_suffix(s.string_4b8);
                 reinterpret_cast<ScenarioTextRebuildView *>(this)->rebuild_text(&s.string_4b8);
                 s.state_510 = 1;
                 s.state_50c = 1;
@@ -287,9 +301,7 @@ signed char CScenarioData::update()
         }
         case 2: {
             CComCharacter *c = static_cast<CComCharacter *>(command);
-            s.install_character(c->name_08, c->name_08,
-                static_cast<signed char>(c->value_2c), c->value_24, c->value_28,
-                c->color_2d[0], c->color_2d[1], c->color_2d[2]);
+            scenario_install_character(s, c);
             break;
         }
         case 3: {
@@ -364,13 +376,7 @@ signed char CScenarioData::update()
                  p != s.render_entries_338.end(); ++p)
                 p->delta_099 = -5;
             if (!c->arg0_08.empty()) {
-                {
-                ScenarioRenderEntry9C entry;
-                entry.resource_handle_000 = 0;
-                entry.alpha_098 = 0;
-                entry.delta_099 = 5;
-                s.render_entries_338.push_back(entry);
-            }
+                s.render_entries_338.push_back(ScenarioRenderEntry9C());
                 unsigned int width, height, handle;
                 // Native selects the destination before invoking the loader.
                 ScenarioRenderEntry9C &destination = s.render_entries_338.back();
@@ -391,13 +397,7 @@ signed char CScenarioData::update()
                      s.render_entries_344.begin();
                  p != s.render_entries_344.end(); ++p)
                 p->delta_099 = -5;
-            {
-                ScenarioRenderEntry9C entry;
-                entry.resource_handle_000 = 0;
-                entry.alpha_098 = 0;
-                entry.delta_099 = 5;
-                s.render_entries_344.push_back(entry);
-            }
+            s.render_entries_344.push_back(ScenarioRenderEntry9C());
             if (c->arg0_08.compare(0, c->arg0_08.size(), "BLACK", 5) == 0) {
                 s.render_entries_344.back().resource_handle_000 = 0;
                 s.render_entries_344.back().sprite_004.set_texture(0, 0, 0, 640, 480);
