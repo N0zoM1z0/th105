@@ -792,7 +792,7 @@ target lacks, so LTCG does not explain the register.
     `source` or caching `pixel`), `unsigned short` RGB555
     `((red >> 3) << 10) | ((green >> 3) << 5) | (blue >> 3) | 0x8000`,
     `(r | b | g) == 0` in `case 16`, and inline `1 << source_bpp` in the palette
-    copy loop reach exact 2,230/2,230 B and 672/672 instructions (`sub esp, 0x430`,
+    copy loop reach the target length (2,230 B) and 672/672 instructions (`sub esp, 0x430`,
     0 diffs on `+0..+813` and `+1272..+2230`), leaving 12 `palette32` unroll
     spill instructions (`+814..+969`) and 1 SIB byte (`+1268`).
   - `CollisionContext_resolve_general_attack_hit` (`0x0046BF80`, 1,579 B):

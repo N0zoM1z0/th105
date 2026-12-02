@@ -18327,7 +18327,7 @@ source = "src/assets/CBitmapDataRuntime.cpp"
 object = "build/match-units/GptWeb_CBitmapDataRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current RTTI/COL 0x006DCFB0 names CBitmapData and vtable 0x006D6E10 owns the complete recovered runtime lane. /GS leaves ctor 23/23, scalar dtor 47/47, normal dtor 21/21, descriptor copy 196/196 and png read callback 33/33 exact. BMP callable is [0x00419FF0,0x0041A8A6), 2230 bytes; old 2197-byte COFF total included only 2149 code bytes, three alignment bytes and 45 switch-table bytes. Revised staged RGB1555 quantization/scalar palette loops emit 2133 code bytes plus three alignment and 45 metadata bytes (2181 total), still nonexact at +0x10 with 438h versus target430h frame. Mask widths/grouping, cleanup inlining and register lifetimes remain under investigation; the old claim that only stack coloring remained was unproved. PNG remains nonexact680/703. The raw file loader41ACA0 is now selected in genuine reader/package CIL and canonical448/full EH; The real <new> declarations now emit array operator-new symbols mapped to the observed forwarding entry; all five accepted siblings and the BMP canonical payload are unchanged. EH tables have one cleanup state and replay equally; EH code differs in three stack-offset bytes. Palette entryESP-0x40C is invariant, scalar workspace target48/source56 bytes. See docs/CBITMAP_BMP_EH_2026_10_19.md and docs/CBITMAP_BMP_2026_10_19.md; no private ABI or byte shaping is accepted."
+notes = "CBitmapData runtime: five accepted siblings remain exact. BMP target is 2230 callable bytes plus 2 alignment, 20 destination and 25 index bytes; the complete 2277-byte switch payload is required. Direct row indexing, conventional RGB555 and an uncached palette bound emit 2210 callable/2257 payload bytes under standalone COFF, nonexact at +52. A minimal same-TU reader-open LTCG control reaches 2230 bytes/672 instructions and the target 430h frame, but retains palette32 spill/address-order differences and one SIB byte. It is diagnostic, not exact credit; the general linked comparator does not support this switch. Full normal/EH ownership and five accepted COFF siblings are unchanged. See docs/CBITMAP_BMP_EH_2026_10_19.md."
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x00419F80"
@@ -18349,6 +18349,7 @@ dir32_targets = ["??_7CBitmapData@th105@@6B@=??_7CBitmapData@th105@@6B@"]
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x00419FF0"
 symbol_base = "?load_bitmap@CBitmapData@th105@@UAE_NPBD@Z"
+switch_payload = { size = 2277, sha256 = "202e6627e36cbac6554aa366b53570c913e099afdedf82ec39c6bd8bd2886c25", alignment_hex = "8bff", load_offset = 1069, jump_offset = 1076, table_offset = 2232, table_entries = 5, map_offset = 2252, map_size = 25 }
 rel32_targets = [
   "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
   "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20",

@@ -162,20 +162,16 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
    before repeating already-tested trials; `build/match-units/` and `build/tmp*`
    were cleared so `scripts/build.py --unit <unit> --compare --json` rebuilds
    cleanly on demand):
-   - **Immediate near-exact breakthrough — `CBitmapData::load_bitmap`
-     (`0x00419FF0`, 2,230 B, LTCG `exact-first-csv-file-loading`)**:
-     In LTCG with same-TU `FileReaderOwner::open` (`0x0040CF40`) visible, four
-     natural changes to `src/assets/CBitmapDataRuntime.cpp` — (1) direct
-     `source[x + y * source_stride]` and `source[x * 3 + y * source_stride + k]`
-     indexing without mutating `source` or caching `pixel`, (2) standard
-     `unsigned short` RGB555 `((red >> 3) << 10) | ((green >> 3) << 5) | (blue >> 3) | 0x8000`,
-     (3) `(r | b | g) == 0` in `case 16`, and (4) inline `1 << source_bpp` in
-     the palette copy loop — reach exact **2,230/2,230 B** and **672/672
-     instructions** (`sub esp, 0x430`, `+0..+813` and `+1272..+2230` at 0
-     diffs), leaving only 13 instructions (`palette32` unroll spill order at
-     `+814..+969` and one SIB byte at `+1268`), plus clarifying why the full
-     `ExactFirst_CsvFileLoading.dll` image added +8 dead stack bytes (`0x438`)
-     relative to the minimal `FileReaderOwner::open`-exported LTCG DLL (`0x430`).
+   - **BMP checkpoint retained (2026-12-02)** — `CBitmapData::load_bitmap`
+     (`0x00419FF0`, 2,230 B): direct row indexing and ordinary RGB555 now live
+     in selected source. Standalone COFF is 2,210/2,230 callable bytes; the unit
+     pins the full 2,277-byte switch payload. A minimal real reader-open LTCG
+     control reaches the target size, 672 instructions and 0x430 frame, with
+     13 residual instructions in palette32 spill ordering and one SIB byte.
+     Five accepted COFF siblings and 14 accepted linked consumers remain exact.
+     OR regrouping/order, unsigned-long elements and row-addition reversal do
+     not change the residuals; see [the checkpoint](CBITMAP_BMP_EH_2026_10_19.md#retained-row-indexing-checkpoint-2026-12-02)
+     and `build/bmp-work/`. No new exact credit.
    - **Large unexplored / structural candidates**:
      `CScenarioData_update_commands` (`0x00458440`, 6,121 B — blocked on STL
      `basic_string`/container helper ownership),

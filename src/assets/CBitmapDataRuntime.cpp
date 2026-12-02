@@ -119,10 +119,9 @@ bool CBitmapData::load_bitmap(const char *path)
 
     BitmapPaletteColor palette[256];
     if (source_bpp <= 8 && format_04 >= 16) {
-        int color_count = 1 << source_bpp;
         BitmapSourcePaletteColor *source_palette =
             reinterpret_cast<BitmapSourcePaletteColor *>(file_data + 54);
-        for (int index = 0; index < color_count; ++index) {
+        for (int index = 0; index < (1 << source_bpp); ++index) {
             palette[index].red = source_palette[index].red;
             palette[index].green = source_palette[index].green;
             palette[index].blue = source_palette[index].blue;
@@ -133,9 +132,9 @@ bool CBitmapData::load_bitmap(const char *path)
             palette16 = new unsigned short[256];
             for (int index = 0; index < 256; ++index) {
                 palette16[index] = static_cast<unsigned short>(
-                    0x8000 | ((((palette[index].red & ~7) << 5) |
-                    palette[index].green) & ~7) << 2 |
-                    (palette[index].blue >> 3));
+                    ((palette[index].red >> 3) << 10) |
+                    ((palette[index].green >> 3) << 5) |
+                    (palette[index].blue >> 3) | 0x8000);
             }
             palette16[0] &= 0x7FFF;
         } else if (format_04 == 24) {
@@ -157,8 +156,8 @@ bool CBitmapData::load_bitmap(const char *path)
         buffer_1c = destination;
         for (int y = 0; y < field_0c; ++y) {
             for (int x = 0; x < field_08; ++x)
-                destination[x + field_10 * (field_0c - y - 1)] = source[x];
-            source += source_stride;
+                destination[x + field_10 * (field_0c - y - 1)] =
+                    source[x + y * source_stride];
         }
         break;
     }
@@ -170,27 +169,28 @@ bool CBitmapData::load_bitmap(const char *path)
             for (int y = 0; y < field_0c; ++y) {
                 for (int x = 0; x < field_08; ++x) {
                     destination[x + field_10 * (field_0c - y - 1)] =
-                        palette16[source[x]];
+                        palette16[source[x + y * source_stride]];
                 }
-                source += source_stride;
             }
         } else {
             for (int y = 0; y < field_0c; ++y) {
-                unsigned char *pixel = source + 1;
                 for (int x = 0; x < field_08; ++x) {
                     destination[x + field_10 * (field_0c - y - 1)] =
-                        static_cast<unsigned short>(pixel[-1] >> 3);
+                        static_cast<unsigned short>(
+                            source[x * 3 + y * source_stride] >> 3);
                     destination[x + field_10 * (field_0c - y - 1)] |=
-                        static_cast<unsigned short>((pixel[0] & ~7) << 2);
+                        static_cast<unsigned short>(
+                            (source[x * 3 + y * source_stride + 1] & ~7) << 2);
                     destination[x + field_10 * (field_0c - y - 1)] |=
-                        static_cast<unsigned short>((pixel[1] & ~7) << 7);
-                    if ((pixel[-1] | pixel[0] | pixel[1]) == 0)
+                        static_cast<unsigned short>(
+                            (source[x * 3 + y * source_stride + 2] & ~7) << 7);
+                    if ((source[x * 3 + y * source_stride] |
+                         source[x * 3 + y * source_stride + 1] |
+                         source[x * 3 + y * source_stride + 2]) == 0)
                         destination[x + field_10 * (field_0c - y - 1)] &= 0x7FFF;
                     else
                         destination[x + field_10 * (field_0c - y - 1)] |= 0x8000;
-                    pixel += 3;
                 }
-                source += source_stride;
             }
         }
         break;
@@ -203,28 +203,26 @@ bool CBitmapData::load_bitmap(const char *path)
             for (int y = 0; y < field_0c; ++y) {
                 for (int x = 0; x < field_08; ++x) {
                     destination[x + field_10 * (field_0c - y - 1)] =
-                        palette32[source[x]];
+                        palette32[source[x + y * source_stride]];
                 }
-                source += source_stride;
             }
         } else {
             for (int y = 0; y < field_0c; ++y) {
-                unsigned char *pixel = source + 2;
                 for (int x = 0; x < field_08; ++x) {
                     destination[x + field_10 * (field_0c - y - 1)] =
-                        static_cast<unsigned int>(pixel[-2]);
+                        static_cast<unsigned int>(source[x * 3 + y * source_stride]);
                     destination[x + field_10 * (field_0c - y - 1)] |=
-                        static_cast<unsigned int>(pixel[-1]) << 8;
+                        static_cast<unsigned int>(source[x * 3 + y * source_stride + 1]) << 8;
                     destination[x + field_10 * (field_0c - y - 1)] |=
-                        static_cast<unsigned int>(pixel[0]) << 16;
-                    if (pixel[-2] == 0 && pixel[-1] == 0xFF && pixel[0] == 0)
+                        static_cast<unsigned int>(source[x * 3 + y * source_stride + 2]) << 16;
+                    if (source[x * 3 + y * source_stride] == 0 &&
+                        source[x * 3 + y * source_stride + 1] == 0xFF &&
+                        source[x * 3 + y * source_stride + 2] == 0)
                         destination[x + field_10 * (field_0c - y - 1)] = 0;
                     else
                         destination[x + field_10 * (field_0c - y - 1)] |=
                             0xFF000000u;
-                    pixel += 3;
                 }
-                source += source_stride;
             }
         }
         break;
@@ -237,18 +235,16 @@ bool CBitmapData::load_bitmap(const char *path)
             for (int y = 0; y < field_0c; ++y) {
                 for (int x = 0; x < field_08; ++x) {
                     destination[x + field_10 * (field_0c - y - 1)] =
-                        palette32[source[x]];
+                        palette32[source[x + y * source_stride]];
                 }
-                source += source_stride;
             }
         } else {
             for (int y = 0; y < field_0c; ++y) {
-                unsigned int *pixel = reinterpret_cast<unsigned int *>(source);
                 for (int x = 0; x < field_08; ++x) {
-                    destination[x + field_10 * (field_0c - y - 1)] = *pixel;
-                    ++pixel;
+                    destination[x + field_10 * (field_0c - y - 1)] =
+                        reinterpret_cast<unsigned int *>(
+                            source + y * source_stride)[x];
                 }
-                source += source_stride;
             }
         }
         break;

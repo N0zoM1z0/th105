@@ -176,3 +176,35 @@ package-provider context before relying on an LTCG explanation. The 213-byte
 unit member; reviewing it is a concrete dependency step for this large loader.
 Keep BMP as the active substantial-function objective. No aggregate exact
 percentage or cold-all replay is claimed.
+
+## Retained row-indexing checkpoint, 2026-12-02
+
+The selected BMP source now retains the direct row indexing, conventional
+RGB555 expression, bytewise black predicate and inline palette-count bound
+previously explored privately. Standalone VC8 SP1 `/O2 /GS /EHsc /MT` emits
+2,210 callable bytes plus 47 switch bytes, against the target's 2,230 + 47.
+The full ordinary comparator remains nonexact at +52. The match unit now pins
+the entire 2,277-byte target payload: two alignment bytes, five destination
+DWORDs and 25 index bytes. Callable ownership remains 2,230 bytes.
+
+A minimal LTCG control of the same source, exporting the real reader `open`
+and BMP member, reproduces the target's 0x430 frame, 2,230-byte callable size
+and 672-instruction count. Diagnostic address replay leaves 13 instruction
+differences: palette32 induction/spill ordering at +814..+969 and one SIB
+byte at +1268. Size and instruction-count equality are not byte equality.
+The production linked comparator still rejects indirect switch dispatch.
+
+Changing OR association/order, using `unsigned long` palette32 elements, or
+reversing the indexed-row addition leaves those residuals unchanged. An
+unsigned-short opaque-red intermediate changes the loop and grows the body;
+a channel-byte array changes `/GS` handling; a color-conversion member stops
+the matching unroll. These trials were restored. The next useful question is
+the original induction/TU context, not another commutative-expression trial.
+
+Validation: `build/bmp-work/coff-final.json` preserves all five accepted COFF
+siblings; `build/bmp-work/accepted-consumers.json` records all 14 accepted
+functions in `exact-first-csv-file-loading` still exact, including complete
+configured cleanup EH. The whole linked unit also contains unaccepted roots
+and stops at an unaccepted CSV loader's cleanup-handler difference. Private
+control recipes and target/source disassembly are under `build/bmp-work/`.
+No source-present or exact count changes.
