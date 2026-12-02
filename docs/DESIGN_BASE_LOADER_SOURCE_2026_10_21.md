@@ -2,13 +2,15 @@
 
 Target: original Japanese TH10.5 v1.06a, SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-`src/ui/DesignBaseLoad.cpp` now provides the full CDesignBase binary parser
-and its source-visible gauge initializer. Two functions become source-present;
-**no exact function or byte is added**.
+`src/ui/DesignBaseLoad.cpp` provides the full CDesignBase binary parser and
+its source-visible gauge initializer. Both remain nonexact. The texture-load
+dependency now matches through their real linked context; follow
+[the current checkpoint](#real-loader-context-and-exact-texture-boundary-2026-12-02).
 
 ```bash
-python3 scripts/build.py --unit gpt-web-design-base-load --compare --json
-# Expected exit1: parent EH relocation blocked; gauge initializer nonexact+5.
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
+# Expected exit1: dense-switch boundary is not yet supported by the linked reader.
 ```
 
 ## Observed format and ownership
@@ -62,7 +64,7 @@ raw pointers before publication, matching the observed construction model.
 
 ## Source boundaries and remaining compiler differences
 
-The selected source has a2532-byte callable plus 28 adjacent switch-table
+The initial standalone COFF control had a2532-byte callable plus 28 adjacent switch-table
 bytes. These are **unrelocated structure facts**, not a2532-byte canonical
 match. The target has an aligned EBP frame; the ordinary source omits it.
 Strict comparison first blocks on the unqualified function-local symbol
@@ -218,3 +220,78 @@ scripts/repo-python scripts/build.py --unit gpt-web-design-base-load --compare -
 `build/design-load-work/formal.json` records the complete failed comparisons
 and three accepted siblings. The target/source helper disassembly and the
 closed member control are retained in `build/design-load-work/`.
+
+## Real loader context and exact texture boundary, 2026-12-02
+
+The loader's public texture-load dependency `0x00404C90` is now complete
+**99/99 bytes** from ordinary C++ in `exact-first-csv-file-loading`. Its canonical
+SHA-256 is `e1e7a44481f2af11e1217f3b250c9170f0855b87c9063a8b643f510ed5fe7917`.
+All three REL32 fields replay: acquisition at `+20` to `405090`, bitmap loading
+at `+45` to `409080`, and failure recycling at `+61` to `405200`. The source
+keeps normal member declarations; the compiler naturally chooses EDI for the
+private acquisition receiver and EAX for recycling.
+
+`ScriptFileLoading.cpp` now includes `DesignBaseLoadLinked.cpp` after its real
+reader/bitmap providers. The latter composes the selected loader, texture
+manager and the virtual implementations needed by the four allocated design
+classes. `TitleResourceLoad.cpp` defines real acquisition and calls the actual
+`TextureFileLoading::load`, replacing its declaration-only views. Existing
+unsigned-list library source supplies the same ordinary library boundary used
+by the accepted release context. Three include guards prevent repeated source
+composition from defining constructors, integer rendering or token providers
+twice. No new exact credit is assigned to those providers.
+
+The context matters: retaining only the reader/bitmap/token graph emits a
+93-byte wrapper. Keeping its real design-loader caller and virtual providers
+emits all 99 native bytes. Both the earlier private full context and the
+selected reusable source composition reproduce this result. The existing CSV
+export set is preserved, and its fourteen accepted reader/file/palette/PNG/DDS
+entries replay exact in the expanded unit.
+
+### Remaining caller differences
+
+`CDesignBase::load` stays the focused, unaccepted function. Its canonical target
+is still 2,666 bytes / 860 instructions. Its complete switch payload is
+2,696 bytes, SHA-256
+`31ac3171b3a55e616c06c0aa50b6334a276b03aaeeb06ee0337bce1caaa06b36`.
+The seven words at offset `2668` point to `40B437`, `40B5B8`, four instances
+of `40B66D`, and `40B7ED`; the dispatch is at offset `1072`. The two bytes
+between the return and table are `8B FF`, not INT3 padding. This native contract
+is retained beside the linked function's manifest entry.
+
+The current linked candidate has a completely traversed 2,589-byte /
+829-instruction callable and a 2,620-byte payload. The comparator blocks at
+`linked body does not close through a complete RET boundary`; its closed-body
+reader does not resolve this dense switch. Independent raw CFG traversal reaches
+every candidate instruction and resolves all seven destinations. These sizes
+are diagnostics, not a canonical byte score.
+
+Its EH graph has the same two states but different storage: handler frame
+references are `-3FC/-400` versus native `-3F4/-3F8`; file cleanup uses
+`ECX,[EBP-3A4]` versus `ECX,[EBP-3A8]`; rectangle-vector cleanup uses
+`ESI,[EBP-3E4]` versus native `ECX,[EBP-3D0]`. The source inlines handle-vector
+assignment where the target calls `_Assign_n` at `40C2E0`, and map insertion
+also uses a different private result-buffer protocol. Recover these real STL
+boundaries and frame lifetimes next, while retaining the proven texture ABI.
+
+A handle-return overload was byte-neutral in the earlier full context and was
+restored. Calling the existing `CNumber::initialize` out of line, then making
+its body visible before the loader, changes inlining and texture-call argument
+pruning without closing the caller. An ordinary float spacing local recovers
+the observed intermediate rounding but leaves the rest different. Those source
+controls were also restored; the selected loader body is unchanged.
+
+Focused reproduction and evidence:
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x00404C90 --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
+```
+
+The last command remains blocked. `build/design-load-work/texture-accepted.json`
+records the complete successful wrapper comparison;
+`csv-accepted-replay.json` and `affected-replay.json` retain the focused accepted
+consumer replays. `Canonical-diagnostic.json`, `Canonical-loader.txt` and
+`loader-target.txt` retain the complete raw caller CFG/EH and native disassembly.
+The COFF gauge/empty-virtual controls remain in `gpt-web-design-base-load`.

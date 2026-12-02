@@ -2154,23 +2154,6 @@ dir32_targets = [
   "?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
 ]
 
-[units.cross-v106a-title-resource-load]
-kind = "probe"
-source = "src/ui/TitleResourceLoad.cpp"
-object = "build/match-units/CrossV106a_TitleResourceLoad.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "Natural C++ texture load/failure recycle. Former99-byte inline-assembly transcription is withdrawn; current93/99 is nonexact. Ordinary acquire/release member declarations retain the source boundary without fake private register ABI. docs/TITLE_RESOURCE_SOURCE_INTEGRITY_2026_10_29.md."
-
-[[units.cross-v106a-title-resource-load.functions]]
-address = "0x00404C90"
-symbol_base = "TitleResourceManager_load_texture"
-rel32_targets = [
-  "?acquire@TitleResourceAcquireView@th105@@QAEPAPAXPAI@Z=0x00405090",
-  "@TextureLoader_load_bitmap_to_resource_cell@16=0x00409080",
-  "?release@NetworkUdpPacketHandleManager64@th105@@QAEXI@Z=0x00405200",
-]
-
 [units.cross-v106a-character-runtime-oriented]
 kind = "probe"
 source = "src/characters/CharacterObjectRuntime.cpp"
@@ -20001,21 +19984,7 @@ source = "src/ui/DesignBaseLoad.cpp"
 object = "build/match-units/GptWeb_DesignBaseLoad.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = true
-notes = "Complete 2666-byte design-loader hypothesis; root still blocks at its EH relocation. The real four-byte DesignTextureHandle parameter recovers the gauge helper private ESI receiver/EAX mode and all but eight scratch-home displacement bytes in its complete 360-byte body. Three empty virtuals remain exact. No synthetic register ABI. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
-
-[[units.gpt-web-design-base-load.functions]]
-address = "0x0040B000"
-symbol_base = "?load@CDesignBase@th105@@UAEXPBD@Z"
-rel32_targets = [
-  "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
-  "__splitpath_s=0x0068BE59",
-  "_memset=0x0068A440",
-  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
-  "__invalid_parameter_noinfo=0x0068A143",
-  "??2@YAPAXI@Z=0x00689DCB",
-  "??3@YAXPAX@Z=0x006898EA",
-  "@__security_check_cookie@4=0x00689D25",
-]
+notes = "Gauge/empty-virtual COFF controls from the full design-loader source. The four-byte handle gives the helper its private ESI receiver/EAX mode, with eight scratch-home byte differences in 360 bytes. The three empty virtuals remain exact. The loader root is now compared in exact-first-csv-file-loading with real texture/reader/render CIL providers. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
 
 [[units.gpt-web-design-base-load.functions]]
 address = "0x0041B280"
@@ -28472,17 +28441,10 @@ link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
 link_runtime_data = ["___security_cookie"]
-notes = "Reader/package/CRC/file/CSV/script/bitmap CIL comparison context with pinned libpng1.5.2 with zlib1.2.5 headers and zlib1.2.3 implementation; PNG runtime equivalence remains under investigation. DDS696 and complete cleanup EH are exact through its real bitmap caller; PNG703 and its cleanup are exact; bitmap1126 and pixel upload remain unaccepted. CSV wrapper140, reset151, public reader destructor15, plain234, encoded267, script load282, text wrapper140, reader open213, raw bitmap load448, palette dispatch163 and raw palette243 are exact. Full cleanup EH and bounded source-owned CRLF literal reads are replayed. CSV caller, command-line parser, package opener and BMP palette loader remain unaccepted. Real reader constructors and the provider normal stdcall boundary recover open213."
-link_data_targets = [
-  "?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object",
-  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
-  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
-  "__imp__wsprintfA=__imp__wsprintfA",
-  "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA",
-  "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA",
-  "?g_bitmap_texture_palette@th105@@3IA=?g_bitmap_texture_palette@th105@@3IA",
-  "?g_bitmap_texture_encoded@th105@@3_NA=?g_bitmap_texture_encoded@th105@@3_NA",
-"__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp"]
+include_dirs = ["src/ui"]
+notes = "Real reader/package/file/CSV/script/bitmap/design CIL context with pinned PNG/zlib providers. Title texture load404C90 is complete canonical99/99 through its actual loader and render graph; the 2666-byte design caller remains unaccepted at dense-switch boundary recovery. Accepted reader, file, palette, PNG and DDS functions retain their complete comparisons and cleanup EH. Native library list context remains excluded. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
+link_data_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__wsprintfA=__imp__wsprintfA", "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA", "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA", "?g_bitmap_texture_palette@th105@@3IA=?g_bitmap_texture_palette@th105@@3IA", "?g_bitmap_texture_encoded@th105@@3_NA=?g_bitmap_texture_encoded@th105@@3_NA", "__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA", "?g_ui_tile_texture_manager@th105@@3UCHandleManager4@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_ui_tile_texture_device@th105@@3PAUD3DDevice9@1@A=?g_title_texture_cache_host@th105@@3PAXA", "?g_sprite_texture_manager@th105@@3UCHandleManager4@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_sprite_texture_device@th105@@3PAUD3DDevice9@1@A=?g_title_texture_cache_host@th105@@3PAXA", "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base"]
 preserve_public_members = ["?clear_commands@CScript@@QAEXXZ"]
 
 link_literals = [
@@ -28584,6 +28546,21 @@ symbol_base = "?load_raw_palette@PaletteDataView@th105@@QAE_NPBD@Z"
 private_from = { caller = "0x00408F70", site = "0x00408FCD", through_exact_caller = true }
 eh_cleanup = { handler = "0x006BDC68", info = "0x006E42E0" }
 rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20", "??_U@YAPAXI@Z=0x00665B8A", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
+
+[[units.exact-first-csv-file-loading.functions]]
+address = "0x00404C90"
+symbol_base = "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z"
+rel32_targets = ["?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z=0x00405090", "?load@TextureFileLoading@th105@@SIJPAIPBDPAPAUDdsTexture9@2@0@Z=0x00409080", "?release@TextureTokenManager@th105@@QAEXI@Z=0x00405200"]
+
+[[units.exact-first-csv-file-loading.functions]]
+address = "0x0040B000"
+symbol_base = "?load@CDesignBase@th105@@UAEXPBD@Z"
+rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "__splitpath_s=0x0068BE59", "_memset=0x0068A440", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "__invalid_parameter_noinfo=0x0068A143", "??2@YAPAXI@Z=0x00689DCB", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25"]
+eh_cleanup = { handler = "0x006BE6A6", info = "0x006E4E68" }
+# Loader native switch payload (linked boundary support remains open):
+# size=2696; sha256=31ac3171b3a55e616c06c0aa50b6334a276b03aaeeb06ee0337bce1caaa06b36
+# alignment_hex=8bff; jump_offset=1072; table_offset=2668; table_entries=7.
+
 
 [units.exact-first-bgm-stream-runtime]
 kind = "linked_candidate"

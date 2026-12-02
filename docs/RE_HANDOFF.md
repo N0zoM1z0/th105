@@ -8,6 +8,18 @@ Follow [AGENTS.md](../AGENTS.md), [shared tools](SHARED_TOOLS.md) and the
 Run `scripts/repo-python scripts/report-reconstruction-status.py --summary` or
 read [PROGRESS.md](PROGRESS.md) for current canonical ledger totals.
 
+## Current focused function: CDesignBase::load at 0x0040B000
+
+Continue this one function before choosing another frontier. Its target owns
+2,666 callable bytes and a 2,696-byte complete switch payload. The real
+reader/bitmap/token/render source graph now reproduces its texture-load
+dependency `0x00404C90` at **99/99 bytes**, including all three named calls.
+The caller remains nonexact: its current complete raw CFG is 2,589 bytes,
+and its STL call boundaries, frame homes and vector cleanup receiver differ.
+The linked comparator also needs dense-switch boundary support before it can
+compare this caller. The seven native destinations and full payload hash are
+retained with [the evidence and next action](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#real-loader-context-and-exact-texture-boundary-2026-12-02).
+
 ## Current frontier: Roster Object `+0x28` update roots (11/15 exact)
 
 Eleven Roster Object primary-vtable `+0x28` (`update_action_state`) roots are
@@ -128,7 +140,13 @@ Current totals come from the canonical status command above and
 [PROGRESS.md](PROGRESS.md). The remaining authored work includes the four
 parked Object roots and the medium/small functions below.
 
-Latest completion: **lock-guard destructor `0x00401870`, 13/13 bytes**, naturally
+Latest completion: **Title texture loader `0x00404C90`, 99/99 bytes**, in the
+expanded `exact-first-csv-file-loading` source graph. Its ordinary C++ token
+acquire/recycle definitions naturally recover EDI/EAX and the native frame.
+Fourteen previously accepted reader/file/palette/PNG/DDS functions remain exact
+in the expanded graph. Keep work focused on its `0x0040B000` caller above.
+
+The preceding **lock-guard destructor `0x00401870`, 13/13 bytes**, is naturally
 emitted by the existing receive TU. The previously omitted candidate is now
 registered beside its accepted constructor. Its explicit unlock body and full
 IAT relocation are exact; no source change was needed. This also lets the BGM
@@ -201,10 +219,10 @@ compiler-excluded and remains nonexact; see
      decorated-symbol inventory. The 38-byte string destructor is bound.
      Direct LTCG needs the real provider graph; see
      [the current frontier](SCENARIO_COMMAND_UPDATE_2026_10_25.md#current-comparison-frontier-2026-12-02)),
-     `CDesignBase_load` (`0x0040B000`, 2,666 B — blocked on EH/TU/texture-load
-     inlining; typed `DesignTextureHandle` now recovers helper `0x0041B280`
-     ESI/EAX inputs, with eight scratch-home bytes remaining in 360 B;
-     [evidence](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#typed-gauge-handle-and-closed-member-control-2026-12-02)),
+     `CDesignBase_load` (`0x0040B000`, 2,666 B — current focused function above;
+     its texture boundary is now exact, with STL/frame/cleanup differences
+     and linked dense-switch comparison still open;
+     [evidence](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#real-loader-context-and-exact-texture-boundary-2026-12-02)),
      `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — the explicit input guard
      restores the native size; 58 EDI/EBP byte differences remain at +1127..+1921.
      Real numeric members are byte-neutral. Read-only C2 tracing exposes loop

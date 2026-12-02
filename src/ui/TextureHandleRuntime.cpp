@@ -1,3 +1,5 @@
+#pragma once
+
 // Genuine C++ texture-handle providers for the real CDesignBase cleanup context.
 // Release404D70 is canonical115 here; other providers get no inherited credit.
 #include "ui/Title.hpp"
@@ -10,6 +12,7 @@ namespace th105 {
 extern void *g_title_texture_cache_host;
 
 struct TextureTokenManager {
+    void **acquire(ResourceHandleToken &token);
     void release(unsigned int packed_token);
     void *vtable_00;
     std::deque<void *> cells_04;

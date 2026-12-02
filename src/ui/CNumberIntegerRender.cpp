@@ -1,3 +1,5 @@
+#pragma once
+
 #include "CNumberRuntime.hpp"
 
 namespace th105 {

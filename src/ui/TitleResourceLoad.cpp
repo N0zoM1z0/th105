@@ -1,26 +1,41 @@
-#include "Title.hpp"
-#include "network/NetworkUdpPacketPool.hpp"
+// The loader needs the real reader/bitmap and token-manager CIL providers.
+#include "TextureHandleRuntime.cpp"
 
 namespace th105 {
-// Pointer-only acquisition view. Its native private EDI entry is not invented
-// as a C++ calling convention; the ordinary member remains a nonexact boundary.
-struct TitleResourceAcquireView {
-    void **acquire(unsigned int *token);
-};
-extern "C" long __fastcall TextureLoader_load_bitmap_to_resource_cell(
-    unsigned int *height, const char *path, void **cell, unsigned int *width);
-
-unsigned int *TitleResourceManager::load_texture(
-    unsigned int *result, const char *path,
-    unsigned int *width, unsigned int *height)
+void **TextureTokenManager::acquire(ResourceHandleToken &token)
 {
-    unsigned int token = 0;
-    void **cell = reinterpret_cast<TitleResourceAcquireView *>(this)->acquire(&token);
+    ScopedTextureTokenLock scope(&lock_48);
+    unsigned slot;
+    if (free_slots_38.empty()) {
+        slot = cells_04.size();
+        if (++generation_44 > 0xffff)
+            generation_44 = 1;
+        token.slot_00 = static_cast<unsigned short>(slot);
+        token.generation_02 = static_cast<unsigned short>(generation_44);
+        void *cell = 0;
+        cells_04.push_back(cell);
+        slots_18.push_back(&cells_04.back());
+        generations_28.push_back(token.generation_02);
+    } else {
+        slot = free_slots_38.back();
+        if (++generation_44 > 0xffff)
+            generation_44 = 1;
+        token.slot_00 = static_cast<unsigned short>(slot);
+        token.generation_02 = static_cast<unsigned short>(generation_44);
+        free_slots_38.pop_back();
+        generations_28[slot] = token.generation_02;
+    }
+    return slots_18.at(slot);
+}
+unsigned *TitleResourceManager::load_texture(unsigned *result,const char *path,
+                                             unsigned *width,unsigned *height)
+{
+    unsigned token = 0;
+    TextureTokenManager *manager = reinterpret_cast<TextureTokenManager *>(this);
+    void **cell = manager->acquire(*reinterpret_cast<ResourceHandleToken *>(&token));
     *cell = 0;
-    if (TextureLoader_load_bitmap_to_resource_cell(height, path, cell, width) < 0) {
-        // The matched release body only accesses the shared generation/list/lock
-        // prefix, independently of the manager's payload specialization.
-        reinterpret_cast<NetworkUdpPacketHandleManager64 *>(this)->release(token);
+    if (TextureFileLoading::load(height,path,reinterpret_cast<DdsTexture9 **>(cell),width)<0) {
+        manager->release(token);
         *result = 0;
         return result;
     }

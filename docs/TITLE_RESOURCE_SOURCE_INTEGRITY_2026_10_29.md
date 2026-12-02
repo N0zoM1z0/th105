@@ -1,9 +1,10 @@
 # Title resource source-integrity correction
 
-November 1 update: release 404D70 now has an independent genuine C++115-byte
-acceptance in the actual DesignBase cleanup context. The assembly withdrawal
-below remains correct, and load 404C90 stays nonexact. See
-
+December 2 update: both entries now have independent ordinary C++ acceptances.
+Load `404C90` is complete at 99 bytes in the real design-loader CIL context;
+see [the source and comparison](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#real-loader-context-and-exact-texture-boundary-2026-12-02).
+Release `404D70` was recovered at 115 bytes in the actual DesignBase cleanup
+context on November 1. The historical assembly withdrawal below remains valid.
 
 The tracked Title texture load 404C90 and release 404D70 implementations were
 naked inline-assembly transcriptions. Their 99/115-byte equality did not meet

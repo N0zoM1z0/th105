@@ -51,3 +51,6 @@ bool CScript::load(const char *path, int option)
 #include "assets/PaletteFileDispatch.cpp"
 
 #include "assets/BitmapTextureLoading.cpp"
+
+// Loader and texture roots share these real reader/bitmap providers.
+#include "ui/DesignBaseLoadLinked.cpp"
