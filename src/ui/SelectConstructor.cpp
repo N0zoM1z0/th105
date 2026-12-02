@@ -1,6 +1,10 @@
 // Complete JP1.06a4231A0 hypothesis, including natural member unwinding.
 #include "SelectConstructor.hpp"
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
+void CSpriteEx::set_texture(th105::DesignTextureHandle handle,int x,int y,int width,int height)
+{
+ set_texture_options(handle,x,y,width,height,0,0);
+}
 namespace th105 {
 #define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 // Same real helper and native checked iterator as the accepted 40CC50 body.
@@ -54,7 +58,7 @@ CSelect::CSelect()
  back_textures_61c[0]=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(select_ctor_back1,&width,&height);
  back_textures_61c[1]=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(select_ctor_back2,&width,&height);
  for(int i=0;i<2;++i) {
-  back_images_624[i].set_texture_options(back_textures_61c[i],0,0,width,height,0,0);
+  back_images_624[i].set_texture(back_textures_61c[i],0,0,width,height);
   back_images_624[i].reset_transform();back_images_624[i].translate(anchor_618->x,anchor_618->y,0);
  }
  background_design_1984.load(select_ctor_bg_design);

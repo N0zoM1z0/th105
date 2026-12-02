@@ -62,6 +62,8 @@ public:
     virtual ~CSpriteEx() {}
     void set_texture_options(unsigned handle, int x, int y,
         int width, int height, int pivot_x, int pivot_y);
+    void set_texture_options(th105::DesignTextureHandle handle, int x, int y,
+        int width, int height, int pivot_x, int pivot_y);
     void reset_transform();
     void commit_transform();
     void translate(float x, float y, float z);
@@ -82,6 +84,8 @@ public:
     void set_uv_size(float width, float height);
     void set_texture(
         unsigned int handle, int x, int y, int width, int height);
+    void set_texture(
+        th105::DesignTextureHandle handle, int x, int y, int width, int height);
 
     SpritePoint3 source_quad_080[4];
     SpritePoint3 working_quad_0b0[4];
