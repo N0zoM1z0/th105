@@ -201,56 +201,38 @@ void BattleInputGate::load_battle_setup_slot(
         return;
     }
 
-    FixedBattleSetupSlotView *selected = slots->select_slot_4275e0(slot);
-    unsigned char *destination =
-        reinterpret_cast<unsigned char *>(setup);
+    FixedBattleSetupSlotView *selected = owner->slots_f4.select_slot_4275e0(slot);
     owner->loaded_slot_141 = slot;
-    int side = 0;
-    int payload_offset = 0;
     owner->selected_slot_104 = selected;
-    SavedTokenMetadata *metadata = owner->saved_tokens_d8;
-    destination += 0x0d;
-    for (; payload_offset < 0x28;
-         payload_offset += 0x14, ++side, destination += 0x20, ++metadata) {
-        *reinterpret_cast<int *>(destination - 5) =
-            static_cast<signed char>(
-                reinterpret_cast<unsigned char *>(owner->selected_slot_104)
-                    [side]);
-        destination[0] =
-            reinterpret_cast<unsigned char *>(owner->selected_slot_104)
-                [side + 2];
-        *reinterpret_cast<SidePayloadView *>(destination + 3) =
-            *reinterpret_cast<SidePayloadView *>(
-                reinterpret_cast<unsigned char *>(owner->selected_slot_104) +
-                payload_offset + 8);
-        destination[-1] =
-            reinterpret_cast<unsigned char *>(owner->selected_slot_104)
-                [side + 6];
-        destination[1] =
-            reinterpret_cast<unsigned char *>(owner->selected_slot_104)
-                [side + 4];
+    MatchSetupView *config = reinterpret_cast<MatchSetupView *>(setup);
+    for (int side = 0; side < 2; ++side) {
+        config->sides_08[side].value_00 =
+            static_cast<signed char>(owner->selected_slot_104->side_value_lo_00[side]);
+        config->sides_08[side].byte_05 =
+            owner->selected_slot_104->side_byte_05_02[side];
+        config->sides_08[side].payload_08 =
+            owner->selected_slot_104->payload_08[side];
+        config->sides_08[side].byte_04 =
+            owner->selected_slot_104->side_byte_04_06[side];
+        config->sides_08[side].byte_06 =
+            owner->selected_slot_104->side_byte_06_04[side];
         if ((owner->saved_token_mask_f0 & (1 << side)) != 0) {
-            metadata->tag_04 =
-                reinterpret_cast<unsigned char *>(owner->selected_slot_104)
-                    [side + 0x30];
-            *reinterpret_cast<SetupTokenInput **>(destination + 0x17) =
+            owner->saved_tokens_d8[side].tag_04 =
+                owner->selected_slot_104->token_tag_30[side];
+            config->sides_08[side].token_1c =
                 ((owner->saved_token_mask_f0 & (1 << side)) != 0)
-                    ? reinterpret_cast<SetupTokenInput *>(metadata)
+                    ? reinterpret_cast<SetupTokenInput *>(&owner->saved_tokens_d8[side])
                     : 0;
         } else {
-            *reinterpret_cast<SetupTokenInput **>(destination + 0x17) = 0;
+            config->sides_08[side].token_1c = 0;
         }
     }
 
-    *reinterpret_cast<int *>(setup) = static_cast<signed char>(
+    config->terminal_00 = static_cast<signed char>(
         owner->selected_slot_104->tail_32);
-    *(reinterpret_cast<unsigned char *>(setup) + 4) =
-        owner->selected_slot_104->tail_33;
-    *(reinterpret_cast<unsigned char *>(setup) + 5) =
-        owner->selected_slot_104->tail_34;
-    *reinterpret_cast<unsigned *>(
-        reinterpret_cast<unsigned char *>(setup) + 0x48) =
-        owner->selected_slot_104->tail_dword_38;
+    config->terminal_04 = owner->selected_slot_104->tail_33;
+    config->terminal_05 = owner->selected_slot_104->tail_34;
+    config->terminal_dword_48 = owner->selected_slot_104->tail_dword_38;
 }
 
 static inline void rebind_saved_token(
