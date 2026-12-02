@@ -126,3 +126,47 @@ not retained. A local static-stdcall form is byte-neutral, while a double
 elapsed-time local changes the native single-precision constant operand and
 does not recover alignment. Continue from the accepted worker's real call
 context; the frame remains the principal open question.
+
+## Update alignment decision traced in C2 (2026-12-02)
+
+Stream update now calls the existing `buffer_24.play(true)` method in its
+scheduled-play branch and uses local `fenv_access(on)` with
+`float_control(except,off)`. The method call restores the target's separate
+resource check and reload at `402DCE..402DD4`; the floating controls restore
+the complete native x87 sequence. In the accepted worker's CIL context the
+whole update is still 959/native943 bytes. Its nine instruction regions are
+the aligned prologue, seven epilogues, and `xor eax,eax; cmp [edi+1370],eax`
+instead of `cmp [edi+1370],0`. All 17 direct calls replay. The full diagnostic
+is `build/bgm-frame-work/retained-diff.txt`, produced by `diff.py` there.
+The exported comparison root in the older stream unit remains 969 bytes.
+
+Hardware execution breakpoints in the pinned SP1 C2 identify why this candidate
+omits alignment. `CgNewDoubleAlignDecision` (`10B06F90`) sets node flag
+`200000`, meaning alignment is inherited from callers. Before
+`CgFinalDoubleAlignDecision` (`10B06B00`), update has flags `300914`; during
+`MdmDetermineDoubleAlignAndFpo` (`10C57F80`) they are `300904`. At
+`10C58603..10C58617`, inherited alignment without flag `80000` skips the
+function's own alignment decision. Its FUNC `+B0` stays `1`, while the worker's
+becomes `180`. These are observations of the current compiled graph; the
+original pre-optimization call graph and settings remain unknown.
+
+The trace uses the C2 hash and Microsoft PDB recorded in
+[the pinned compiler investigation](VC8_SOURCE_SHAPE_PATTERNS.md#pinned-c2-x87-liveness-investigation-2026-11-26).
+Reproduce with `scripts/repo-python build/bgm-frame-work/debug-direct.py`;
+it reuses the formal worker's captured link command and writes
+`direct-trace.txt`. GDB runs the shared Wine installation's underlying
+`/usr/lib/wine/wine` with this game's prefix and `WINELOADERNOEXEC=1`.
+`starti` must precede hardware breakpoint creation. The trace changes no
+compiler instructions or data.
+
+Adding the real loading-worker/start/release/destructor graph leaves update
+at 959 bytes. An ordinary COFF gain-provider boundary also leaves it at 959.
+Neither closes the alignment problem. The target has only three direct
+update calls (`402B33`, `402B58`, `403C20`), and no additional tail jump or
+mapped absolute function-pointer reference was found. Further work needs an
+explanation of the original alignment decision, rather than another dummy
+local, alignment directive or register declaration.
+
+Fresh complete affected comparisons are in `runtime-final.json`,
+`service-final.json` and `worker-final.json` under `build/bgm-frame-work/`.
+All eight previously accepted functions remain exact. No exact ledger changes.

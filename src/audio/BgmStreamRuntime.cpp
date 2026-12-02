@@ -622,6 +622,9 @@ bool BgmStreamRuntime::start()
     return true;
 }
 
+#pragma float_control(precise, on, push)
+#pragma fenv_access(on)
+#pragma float_control(except, off)
 bool BgmStreamRuntime::update()
 {
     unsigned char samples[0x8000];
@@ -655,7 +658,7 @@ bool BgmStreamRuntime::update()
             ULong status;
             buffer_24.resource_04->get_status(&status);
             if(!(status&1)) {
-                if(buffer_24.resource_04) buffer_24.resource_04->play(0,0,1);
+                buffer_24.play(true);
             }
             scheduled_134c=0;
             if(transition_1350<now) transition_1350=now;
@@ -683,6 +686,8 @@ bool BgmStreamRuntime::update()
     }
     return false;
 }
+#pragma fenv_access(off)
+#pragma float_control(pop)
 
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)

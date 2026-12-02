@@ -133,8 +133,12 @@ Latest completion: **BGM playback worker `0x00403B90`, 326/326 bytes** in
 a separate `/Ob1` volume-method CIL module naturally restores the private EDI
 update call and all 98 worker instructions. Seven affected accepted functions
 and four legacy CIL/COFF lifetime controls remain exact. Stream update
-`0x00402C10` remains nonexact, with its aligned EBP frame still unresolved;
-see [the evidence and next action](BGM_PLAYBACK_WORKER_2026_10_31.md#canonical-completion-with-a-separate-volume-module-2026-12-02).
+`0x00402C10` remains nonexact. Its x87 and resource-reload sequences now agree;
+the nine remaining instruction regions are the aligned frame and one Boolean
+clear. Hardware C2 tracing confirms that the current call graph inherits
+alignment from callers. Adding the real loading graph or a COFF gain boundary
+does not close it. Eight affected accepted functions remain exact; see
+[the trace and next action](BGM_PLAYBACK_WORKER_2026_10_31.md#update-alignment-decision-traced-in-c2-2026-12-02).
 
 Ten authored functions (+14,902 B) were closed since `feba98d6`
 (`1,580 -> 1,590 exact`):
