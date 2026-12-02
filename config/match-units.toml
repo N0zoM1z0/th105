@@ -25088,7 +25088,7 @@ source = "src/input/PracticeBattlePolicy.cpp"
 object = "build/match-units/ExactFirst_PracticeBattlePolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete current428260 practice restoration/input policy candidate; raw five-entry guard switch and both return families. No exact credit without strict full replay."
+notes = "Canonical exact 0x00428260 PracticeBattlePolicy_update (553/553 callable bytes, 576/576 full switch payload with 5-entry guard table)."
 
 [[units.exact-first-practice-battle-policy.functions]]
 address = "0x00428260"
@@ -25111,6 +25111,14 @@ dir32_targets = [
  "?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA",
  "?g_fighter_state_4b8_default@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",
 ]
+
+[units.exact-first-practice-battle-policy.functions.switch_payload]
+size = 576
+sha256 = "ed15d7f53ee6305b4406c56bd6da6a3ff0d1b10eeb534ae7b04da142637a08f1"
+alignment_hex = "8d4900"
+jump_offset = 50
+table_offset = 556
+table_entries = 5
 
 [units.exact-first-sequence-prepare]
 kind = "probe"

@@ -24,9 +24,10 @@ extern int g_fighter_state_4b8_default;
 
 void PracticeBattlePolicyView::update_428260()
 {
-    Fighter *first=g_scene_renderer->fighters_0c[0];
-    Fighter *second=g_scene_renderer->fighters_0c[1];
-    Fighter *fighters[2] = {first,second};
+    Fighter *fighters[2] = {
+        g_scene_renderer->fighters_0c[0],
+        g_scene_renderer->fighters_0c[1]
+    };
     if (get_game_mode()==GAME_MODE_PRACTICE) {
         switch(guard_policy_20) {
         case 0: guard_0c=1; break;
@@ -34,28 +35,28 @@ void PracticeBattlePolicyView::update_428260()
         case 2: guard_0c=1; break;
         case 3: guard_0c=1; break;
         case 4:
-            if(static_cast<unsigned char>(is_state_13c_in_96_c7(second)))
+            if(static_cast<unsigned char>(is_state_13c_in_96_c7(fighters[1])))
                 guard_0c=0;
-            else if(is_state_13c_in_32_95(second))
+            else if(is_state_13c_in_32_95(fighters[1]))
                 guard_0c=1;
-            else if(is_state_13c_below_32(first) && is_state_13c_below_32(second))
+            else if(is_state_13c_below_32(fighters[0]) && is_state_13c_below_32(fighters[1]))
                 guard_0c=0;
             break;
         }
-        if(is_state_13c_below_32(first)) {
-            first->health_174=first->max_health_176;
-            first->unknown_484=1000;
-            first->counter_482=1000;
-            first->floor_486=0;
-            first->accumulated_counter_488=0;
+        if(is_state_13c_below_32(fighters[0])) {
+            fighters[0]->health_174=fighters[0]->max_health_176;
+            fighters[0]->unknown_484=1000;
+            fighters[0]->counter_482=1000;
+            fighters[0]->floor_486=0;
+            fighters[0]->accumulated_counter_488=0;
         }
-        if(is_state_13c_below_32(second)) {
-            second->health_174=second->max_health_176;
+        if(is_state_13c_below_32(fighters[1])) {
+            fighters[1]->health_174=fighters[1]->max_health_176;
             int spirit=g_battle_input_gate->spirit_14*1000/5;
-            if(second->counter_482<spirit)spirit=second->counter_482;
-            second->counter_482=static_cast<short>(spirit);
-            second->unknown_484=1000;
-            second->accumulated_counter_488=0;
+            if(fighters[1]->counter_482<spirit)spirit=fighters[1]->counter_482;
+            fighters[1]->counter_482=static_cast<short>(spirit);
+            fighters[1]->unknown_484=1000;
+            fighters[1]->accumulated_counter_488=0;
         }
         int mode;
         if(mode_10!=0) {
@@ -68,15 +69,15 @@ void PracticeBattlePolicyView::update_428260()
         if(mode!=g_fighter_state_4b8_default)
             reinterpret_cast<PairEmbeddedModeView *>(this)->select_pair_mode_434780(mode,1);
         if(input_18==3) {
-            if(second->field_6b0==0) {
+            if(fighters[1]->field_6b0==0) {
                 rebind_selected_input_43b640(1,1);
                 if(get_selected_input(1)) {
                     reinterpret_cast<PracticePlayerSlotView *>(get_player_slot_record(1))
                         ->select_deck(static_cast<unsigned char>(get_selected_input_source(1)));
-                    second->field_6b0=reinterpret_cast<unsigned char *>(get_player_slot_record(1))+0x138;
+                    fighters[1]->field_6b0=reinterpret_cast<unsigned char *>(get_player_slot_record(1))+0x138;
                 }
             }
-        } else second->field_6b0=0;
+        } else fighters[1]->field_6b0=0;
         return;
     }
     if(mode_lock_08!=0)g_info_mode_value_6fa88c=999;
