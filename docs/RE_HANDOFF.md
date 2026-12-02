@@ -175,6 +175,11 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
 
 ### Recommended next targets
 
+The 2,071-byte `0x410600` review candidate is now identified as VC8
+`deque<string>` range insertion, including its two EH rollback paths. It is
+compiler-excluded and remains nonexact; see
+[the complete parent evidence](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#complete-range-insert-parent-2026-12-02).
+
 1. **Remaining medium/small non-exact authored functions**
    (check [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
    before repeating already-tested trials; `build/match-units/` and `build/tmp*`

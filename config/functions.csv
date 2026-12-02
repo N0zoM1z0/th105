@@ -398,7 +398,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00410430,97,0x00410490,sub_410430,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x004104A0,249,0x00410598,sub_4104A0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x004105A0,95,0x004105FE,sub_4105A0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x00410600,2071,0x00410E16,sub_410600,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x00410600,2071,0x00410E16,sub_410600,,runtime,identified,0.00,private,,false,,Complete target CFG/EH and typed VC8 deque<string> range-insertion provenance; docs/CSV_DEQUE_COPY_ORIGINS_2026_11_03.md.,root,Compiler-generated bidirectional range insertion; 714 instructions include two catch-all rollback roots and two alignment LEAs. Three RET44 exits use a private stack receiver. Real source body1764 versus target2071 remains nonexact; excluded from authored progress.
 0x00410E20,92,0x00410E7B,sub_410E20,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00410E80,80,0x00410ECF,sub_410E80,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00410ED0,112,0x00410F3F,sub_410ED0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

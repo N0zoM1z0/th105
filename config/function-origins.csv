@@ -398,7 +398,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00410430,compiler_generated,ui,exclude,observed,vc8-generated-cfile-list-std-comdats-106a
 0x004104A0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x004105A0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x00410600,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00410600,compiler_generated,vc8_stl,exclude,observed,vc8-deque-string-range-insert-106a
 0x00410E20,compiler_generated,ui,exclude,observed,vc8-generated-menu-connect-history-std-comdats-106a
 0x00410E80,compiler_generated,ui,exclude,observed,vc8-generated-menu-connect-history-std-comdats-106a
 0x00410ED0,compiler_generated,vc8_stl,exclude,observed,linked-csv-deque-copy-106a
