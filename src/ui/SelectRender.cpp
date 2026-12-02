@@ -63,6 +63,8 @@ bool CSelect::render()
         background_design_1984.set_color(
             (static_cast<unsigned>(guide_mix_2d78) << 24) | 0xFFFFFF);
         for (int row = 0; row < 7; ++row) {
+            int count = choice_count_094;
+            int selected = (stage_cursor_195c.selection + count + row - 3) % count;
             float distance = static_cast<float>(row - 3 + static_cast<double>(field_2d80));
             distance = static_cast<float>(distance * 80.0);
             float picture_x = background_anchor_2cc4->x;
@@ -71,7 +73,6 @@ bool CSelect::render()
             float name_y = background_anchor_2cc8->y + distance;
             float music_x = music_anchor_2d74->x;
             float music_y = music_anchor_2d74->y + distance;
-            int selected = (choice_count_094 + stage_cursor_195c.selection + row - 3) % choice_count_094;
             double alpha = (255.0 - static_cast<float>(fabs(distance))) *
                 guide_mix_2d78 / 255.0;
             if (alpha < 0.0)

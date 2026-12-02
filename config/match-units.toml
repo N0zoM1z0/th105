@@ -30832,7 +30832,7 @@ source = "src/ui/SelectRender.cpp"
 object = "build/match-units/ExactFirst_SelectRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete CSelect render1497 with typed cursor/mix storage. Whole candidate remains163 unequal bytes in the seven-row stage loop; no exact credit. Bounded native/source observer traces agree; docs/SELECT_RENDER_SOURCE_2026_11_02.md."
+notes = "Canonical exact 1497/1497 CSelect::render (0x0041FF00). Computing int count = choice_count_094 and selected at the top of the seven-row stage preview loop matches all 1497 bytes with zero differences."
 
 [[units.exact-first-select-render.functions]]
 address = "0x0041FF00"
