@@ -273,8 +273,10 @@ compiler-excluded and remains nonexact; see
      four unequal bytes in deque range-check sums. C2 tracing locates the first
      reversal in `FactCanonSort` before register allocation; see
      [the sorting keys](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#remaining-load-order-traced-before-register-allocation-2026-12-02)),
-     `initialize_scene_resources_43e2e0` (`0x0043E2E0`, 3,722/3,722 B, 11-byte
-     stack-slot swap), `Fighter_initialize_battle_state` (`0x00460200`,
+     `initialize_scene_resources_43e2e0` (`0x0043E2E0`, 3,722/3,722 B, 11 stack
+     displacements: C2 tracing reveals different storage sharing among indices,
+     input pointers and map temporaries. Actual input types do not close it;
+     [evidence](SCENE_RESOURCE_BOOTSTRAP_2026_10_26.md#stack-storage-sharing-and-actual-input-types-2026-12-02)), `Fighter_initialize_battle_state` (`0x00460200`,
      1,247/1,247 B, now 13 EAX/EDX bytes from `+989`: using the actual
      `set_action_and_finalize(short)` virtual interface closes the old CL/AL
      cascade; same-source `0x464200` remains exact. See

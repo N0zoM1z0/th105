@@ -1,5 +1,50 @@
 # Scene resource bootstrap 0x0043E2E0
 
+## Stack storage sharing and actual input types, 2026-12-02
+
+Fresh complete relocation replay retains **3,722 bytes / 823 instructions and
+11 unequal bytes**, candidate hash
+`dd302ab4d718d3e410fedf672ea3caa5aadf75ba1daf3bdcf86e363d0ded2486`.
+The source is registered and nonexact. Read-only SP1 backend tracing completes
+normally and reproduces that same full candidate.
+
+The target and candidate share stack storage among different sets of values.
+At the end of `ColorStackElements`, C2 places the candidate's character index,
+device index, keyboard-pointer temporary and the 48 eight-byte policy-map
+pair temporaries in one eight-byte color. Its recorded size and reference
+weight are 8 and 156. The device-entry pointer occupies a separate four-byte
+color with weight 3. The native instructions instead place the policy pairs
+and device-entry pointer at the same steady-ESP displacement `+0x14`, while
+the two indices and keyboard pointer use `+0x28`. The pairs' displacements
+already agree, so exchanging two complete color offsets would break them.
+The next useful question is the color membership chosen before final layout.
+
+Three complete controls were rejected:
+
+| Target-backed input or lifetime control | Bytes / unequal bytes |
+| --- | ---: |
+| Replace the local input base with the current, independently exact `CInputManager` base | 3,722 / 11, byte-identical to the baseline |
+| Also use actual `CInputManagerEx`, initialize only the observed flag and mask, and end its lifetime immediately after vector assignment | 3,722 / 46 |
+| Give both pointer-reference arguments named local values | 3,722 / 204 |
+
+The last control produces ten stack colors instead of nine: the named keyboard
+pointer's longer lifetime prevents its former storage sharing and adds a
+four-byte color. It does not recover the native membership. The two actual
+input-type controls use qualified constructor/destructor, vector assignment,
+profile assignment, vtable and global bindings; no unresolved relocation is
+assigned a diagnostic score. They are private controls; selected source and
+exact ledgers remain unchanged.
+
+The shared `InputManager.hpp` now declares the actual base constructor and its
+verified two-slot virtual interface. The earlier note below that it lacks the
+constructor describes the original checkpoint. That recovered declaration
+makes the current controls possible but does not close the stack difference.
+
+Evidence and reproduction are in `build/scene-bootstrap-work/`: `baseline.json`,
+`baseline-diff.txt`, the three control comparisons, `stack.gdb`, `stack-trace.txt`
+and `stack-trace-diff.txt`. `trace.py` uses hardware breakpoints in the unchanged
+SP1 compiler; it accepts the source and output label as arguments.
+
 Source registration was updated on 2026-11-04; see `LARGE_SOURCE_REGISTRATION_2026_11_04.md`. Earlier references to unselected status are historical.
 
 The complete source hypothesis in `src/engine/SceneResourceBootstrap.cpp` builds
