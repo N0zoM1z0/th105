@@ -1,12 +1,8 @@
 #include "DesignBaseLifetime.hpp"
+#include "DesignObjects.hpp"
 #include "Title.hpp"
 
 namespace th105 {
-
-struct UiDesignObject : public DesignColorLifetimeView {
-    virtual void render_offset(float x, float y);
-    virtual void render();
-};
 
 void CDesignBase::virtual_cleanup()
 {

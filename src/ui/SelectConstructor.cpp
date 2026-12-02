@@ -11,8 +11,8 @@ namespace th105 {
 // Its visibility tests the four constant-ID inline sites versus loop ID200+i.
 void CDesignBase::find_object(UiDesignObject **object, int object_id)
 {
- std::map<unsigned int, UiDesignObject *>::iterator it=object_tree_20.find(object_id);
- if(it==object_tree_20.end()) *object=0; else *object=it->second;
+ std::map<unsigned int, ::CDesignObjectBase *>::iterator it=object_tree_20.find(object_id);
+ if(it==object_tree_20.end()) *object=0; else *object=reinterpret_cast<UiDesignObject *>(it->second);
 }
 CSelect::CSelect()
  : background_2b4(0),names_34c(0),random_names_3f4(0),field_60c(0),

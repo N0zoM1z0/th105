@@ -93,6 +93,7 @@ void CDesignBase::load(const char *path)
         signed char kind;
         reader->read(&object_id, 4);
         reader->read(&kind, 1);
+        int coordinate;
         switch (kind) {
         case 0: {
             CDesignSprite *object = new CDesignSprite;
@@ -102,7 +103,6 @@ void CDesignBase::load(const char *path)
             object->sprite_18.set_texture_options(texture_handles_04[texture],
                 rectangle.x, rectangle.y, rectangle.width, rectangle.height,
                 -rectangle.x, -rectangle.y);
-            int coordinate;
             reader->read(&coordinate, 4);
             object->x_0c = static_cast<float>(coordinate);
             reader->read(&coordinate, 4);
@@ -115,25 +115,24 @@ void CDesignBase::load(const char *path)
             }
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id,
-                    reinterpret_cast<UiDesignObject *>(object)));
+                    static_cast<CDesignObjectBase *>(object)));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(reinterpret_cast<UiDesignObject *>(object));
+            objects_14.push_back(static_cast<CDesignObjectBase *>(object));
             break;
         }
         case 1: {
             CDesignObjectBase *object = new CDesignObjectBase;
-            int coordinate;
             reader->read(&coordinate, 4);
             object->x_0c = static_cast<float>(coordinate);
             reader->read(&coordinate, 4);
             object->y_10 = static_cast<float>(coordinate);
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id,
-                    reinterpret_cast<UiDesignObject *>(object)));
+                    static_cast<CDesignObjectBase *>(object)));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(reinterpret_cast<UiDesignObject *>(object));
+            objects_14.push_back(static_cast<CDesignObjectBase *>(object));
             break;
         }
         case 2: case 3: case 4: case 5: {
@@ -143,7 +142,6 @@ void CDesignBase::load(const char *path)
             const DesignTextureRectangle &rectangle = rectangles[texture];
             initialize_design_gage(&object->gage_18, kind - 2,
                 texture_handles_04[texture], rectangle.width, rectangle.height);
-            int coordinate;
             reader->read(&coordinate, 4);
             object->x_0c = static_cast<float>(coordinate);
             reader->read(&coordinate, 4);
@@ -156,10 +154,10 @@ void CDesignBase::load(const char *path)
             }
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id,
-                    reinterpret_cast<UiDesignObject *>(object)));
+                    static_cast<CDesignObjectBase *>(object)));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(reinterpret_cast<UiDesignObject *>(object));
+            objects_14.push_back(static_cast<CDesignObjectBase *>(object));
             break;
         }
         case 6: {
@@ -169,7 +167,6 @@ void CDesignBase::load(const char *path)
             // The original validates this index even though number dimensions
             // are supplied separately, rather than using the rectangle value.
             static_cast<void>(rectangles[texture]);
-            int coordinate;
             reader->read(&coordinate, 4);
             object->x_0c = static_cast<float>(coordinate);
             reader->read(&coordinate, 4);
@@ -182,8 +179,9 @@ void CDesignBase::load(const char *path)
             reader->read(&integer_digits, 4);
             reader->read(&fractional_digits, 4);
             unsigned int handle = texture_handles_04[texture];
+            float glyph_spacing = static_cast<float>(spacing);
             object->number_18.glyph_width_04 = static_cast<float>(width);
-            object->number_18.spacing_08 = static_cast<float>(spacing);
+            object->number_18.spacing_08 = glyph_spacing;
             object->number_18.reserved_1c = fractional_digits;
             object->number_18.scale_0c = object->number_18.secondary_scale_10 = 1;
             object->number_18.reserved_18 = integer_digits;
@@ -193,10 +191,10 @@ void CDesignBase::load(const char *path)
                 width, height, 0, 0);
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id,
-                    reinterpret_cast<UiDesignObject *>(object)));
+                    static_cast<CDesignObjectBase *>(object)));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(reinterpret_cast<UiDesignObject *>(object));
+            objects_14.push_back(static_cast<CDesignObjectBase *>(object));
             break;
         }
         default:

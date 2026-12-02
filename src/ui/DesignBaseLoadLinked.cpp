@@ -83,3 +83,5 @@ void CGage::render_fvf4142(float x, float y)
     g_render_mode_manager.device_04->DrawPrimitiveUP(
         5, 2, vertices_08, sizeof(SpriteVertex28));
 }
+
+#include "DesignBaseCleanup.cpp"

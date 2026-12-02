@@ -1,17 +1,11 @@
 #include "DesignBaseLifetime.hpp"
+#include "DesignObjects.hpp"
 
 namespace th105 {
 
-// The loader's list element interface shares the observed IColor prefix.
-// Slot +10 renders with an offset; slot +14 renders at the stored position.
-struct UiDesignObject : public DesignColorLifetimeView {
-    virtual void render_offset(float x, float y);
-    virtual void render();
-};
-
 void CDesignBase::set_vertex_colors(const unsigned int *colors)
 {
-    for (std::list<UiDesignObject *>::iterator it = objects_14.begin();
+    for (std::list<CDesignObjectBase *>::iterator it = objects_14.begin();
          it != objects_14.end(); ++it) {
         (*it)->set_vertex_colors(colors);
     }
@@ -19,7 +13,7 @@ void CDesignBase::set_vertex_colors(const unsigned int *colors)
 
 void CDesignBase::multiply_color(unsigned int color)
 {
-    for (std::list<UiDesignObject *>::iterator it = objects_14.begin();
+    for (std::list<CDesignObjectBase *>::iterator it = objects_14.begin();
          it != objects_14.end(); ++it) {
         (*it)->multiply_color(color);
     }
@@ -55,7 +49,7 @@ void CDesignBase::render_through(unsigned int object_id)
     find_object(&last, object_id);
     while (current_2c != objects_14.end()) {
         (*current_2c)->render();
-        if (*current_2c == last) {
+        if (reinterpret_cast<UiDesignObject *>(*current_2c) == last) {
             ++current_2c;
             break;
         }
@@ -71,7 +65,7 @@ void CDesignBase::render_offset_through(float x, float y, unsigned int object_id
     find_object(&last, object_id);
     while (current_2c != objects_14.end()) {
         (*current_2c)->render_offset(x, y);
-        if (*current_2c == last) {
+        if (reinterpret_cast<UiDesignObject *>(*current_2c) == last) {
             ++current_2c;
             break;
         }

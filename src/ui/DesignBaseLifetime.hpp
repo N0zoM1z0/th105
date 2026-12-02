@@ -8,6 +8,8 @@
 #include <vector>
 #include <stddef.h>
 
+class CDesignObjectBase;
+
 namespace th105 {
 
 struct UiDesignObject;
@@ -38,9 +40,9 @@ public:
     void bind_object_alt(UiDesignObject **object, int object_id);
 
     std::vector<DesignTextureHandle> texture_handles_04;
-    std::list<UiDesignObject *> objects_14;
-    std::map<unsigned int, UiDesignObject *> object_tree_20;
-    std::list<UiDesignObject *>::iterator current_2c;
+    std::list< ::CDesignObjectBase *> objects_14;
+    std::map<unsigned int, ::CDesignObjectBase *> object_tree_20;
+    std::list< ::CDesignObjectBase *>::iterator current_2c;
 };
 
 typedef char DesignColorLifetimeView_size_must_be_0x04[
