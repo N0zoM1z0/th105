@@ -252,12 +252,20 @@ With `TitleResourceManager::bind_texture(DesignTextureHandle, int)`, a
 handles, `draw_line` 0x401180 and `on_device_lost` 0x401610 are exact. 0x401130,
 0x4666A0 and 0x4302A0 stay exact.
 
-`BattleObjectManager`'s constructor 0x4678F0 lost exact credit: its old match
-relied on `unsigned` members contradicted by the render tail. With class
-members it is 279/279, nonexact only on the EH-state scheduling seen elsewhere
-(the target keeps the two zero stores after `state = 5`). Assigning the members
-in the body, initializer-list forms, an anonymous-struct grouping and a
-vertex constructor all fail. The binder 0x404DF0 itself is still nonexact.
+`BattleObjectManager`'s constructor 0x4678F0 initially lost exact credit when
+its two texture handles were switched to separate `DesignTextureHandle` fields,
+leaving an EH-state scheduling diff after `state = 5`. Grouping them as a real
+array `DesignTextureHandle textures_d8[2];` in `BattleObjectManagerRuntime.hpp`
+restored `0x004678F0` to canonical exact 279/279 (`e54b634c`, all 9 consumer
+units / 22 functions verified exact). Similarly, adding `DesignTextureHandle`
+overloads on `CSpriteEx::set_texture` and `CSpriteEx::set_texture_options` in
+`src/engine/Sprite.hpp` (mirroring `TitleResourceManager::release_title_resource_handle`
+and `CSprite`, while keeping the `unsigned` overloads for existing callers) with
+same-TU forwarding in `src/ui/SelectConstructor.cpp` closed `CSelect_ctor`
+`0x004231A0` to canonical exact 4,247/4,247 main + 461 EH code + 188 EH
+metadata (`fb54df86`, all 12 `CSpriteEx` consumer units verified exact), and
+drops `BG02_ctor` `0x00467F90` from 77 diffs to 2 SIB bytes when paired with
+`std::vector<DesignTextureHandle>`. The binder 0x404DF0 itself is still nonexact.
 
 `CSprite::render_rectangle` 0x4070C0 binds a copy of its handle: the target
 loads `value_04` only after the vertex stores. Passing `value_04` directly lets
@@ -511,14 +519,10 @@ target lacks, so LTCG does not explain the register.
   target uses immediate zeros in the inline `deque::pop_front`, while ours
   keeps zero in `ecx`. `empty()` and `!= 0` forms and LTCG did not change it.
 
-- **Scenario character install 0x456EB0 initial EH state (2026-11-14).** After
-  writing `entry.value_0bc = 480 + y;` before the colour bytes, only one store
-  differs. The target sets the EH state to 0 before the `ScenarioTextEntryDC`
-  constructor call; ours sets 1. Both unwind maps are identical (0 = `text`,
-  1 = `name`, 2 = entry, 3 and 4 = the pair temporaries). So the target treats
-  the by-value `name` parameter as not yet live at that call. Moving the entry
-  declaration, dropping the `s` alias and using a named pair local did not
-  change it.
+- **Scenario character install 0x456EB0 initial EH state (resolved in `ac28f39d`).**
+  Marking the proven non-throwing `ScenarioTextEntryDC::ScenarioTextEntryDC()`
+  (`0x00455360`) as `throw()` eliminated the spurious unwind state before the
+  entry constructor and matched all 598/598 bytes canonically.
 
 - **Compiler settings ruled out for the merge and scheduling residuals
   (2026-11-14).** These left the residuals of Reimu 0x491C40, Komachi 0x5F6700,
@@ -737,8 +741,8 @@ target lacks, so LTCG does not explain the register.
   - `/Zi`: still fails under Wine with C1902.
 
   `operator[]` instead of `at()` is worse (153 bytes).
-- **2026-12-01 Group B trial notes (still nonexact; avoid repeating):**
-  - `linear_gain_to_ds_volume` (`0x00418990`, 89 B): `/Oi- /fp:strict /fp:except-`
+- **2026-12-01 / 2026-12-02 trial notes (still nonexact; avoid repeating):**
+  - `linear_gain_to_ds_volume` (`0x00418990`, 103 B): `/Oi- /fp:strict /fp:except-`
     with `log10(gain)` produces both `fld; fstp` round-trips at 89 B (reusing
     `[esp+4]`, no aligned frame); `static_cast<float>(log10(static_cast<double>(gain)))`
     in LTCG produces `and esp, -64; sub esp, 0x40` (87 B, 0 round-trips);
@@ -749,16 +753,19 @@ target lacks, so LTCG does not explain the register.
     `0x00401C20`, `0x00401AF0`).
   - `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B): replacing `?:` with
     `if (input) ... else ...` fixes `+1978..+2136` to exact `2,136/2,136`; only
-    an `edi`/`ebp` swap at `+1126..+1921` remains. `i <= 4` in both loops flips
-    `edi/ebp` through `+1815` but changes `cmp 5; jl` to `cmp 4; jle`; shared
-    `i`, `unsigned`, and separate typed arrays `decks_74[5]`/`tabs_60[5]` keep
-    the swap.
+    58 `edi`/`ebp` swap bytes at `+1126..+1921` remain. `i <= 4` in both loops
+    flips `edi`/`ebp` through `+1815` but changes `cmp 5; jl` to `cmp 4; jle`;
+    shared `i`, `unsigned`, split arrays `decks_74[5]`/`tabs_60[5]`, `for (200..205)`,
+    and `filtered_3cc.front()`/`at(0)`/`begin()[0]` keep the swap.
   - `Fighter_initialize_battle_state` (`0x00460200`, 1,247 B): indexing via
     `(*reinterpret_cast<std::deque<FighterSequenceSlot>*>(controller))[0]`
-    reaches exact `1,247/1,247` (`first=853`, `al`/`cl` scratch-reg rotation).
-  - `CSelect_render` (`0x0041FF00`, 1,497 B): moving `selected` before
-    `float distance = (row - 3) + field_2d80` reaches exact `1,497/1,497`
-    (`first=871`).
+    reaches exact `1,247/1,247` (`first=853`, 25-byte `al`/`cl` cascade;
+    `size()`, `state_55a` order, direct `clear()`, `int` return on
+    `set_sequence_mode`, `reset_hand` helpers, `if`/`else`, `front()`, and
+    `/GL` LTCG all leave the 25 bytes unchanged).
+  - `CSelect_render` (`0x0041FF00`, 1,497 B) and `Aya_update_control_mode`
+    (`0x00616800`, 1,726/2,004 B) have since been matched canonically (`554414b8`
+    and `a1b398ab`).
   - `CSelectObject_prepare_transform` (`0x0041FAD0`, 154 B): swapping
     `pivot_x * static_cast<float>(-sprite_004.object_facing_100)` fixes `+12`,
     `+16`, and `+75..+93`, leaving only the 3-insn `lea edi, [esi+4]` schedule
@@ -775,9 +782,37 @@ target lacks, so LTCG does not explain the register.
     local drops `push ebp` (`first` `2 -> 42`) but reloads `found` (437 B); a
     direct-offset struct view without `+0x18` adjustment still CSEs
     `lea edi, [eax+0x3c]; mov ebp, eax` (427 B).
-  - `Aya_update_control_mode` (`0x00616800`, 2,004 B): `switch (S(0x76C))` hits
-    `2,004/2,004` size but turns the `cmp ax` chain into `sub eax`; target uses
-    `if / else if` with mode 0 hosting the `TryTailMerge` tail at `0x616C61`.
+  - `CBitmapData::load_bitmap` (`0x00419FF0`, 2,230 B, LTCG
+    `exact-first-csv-file-loading`): same-TU visibility of
+    `FileReaderOwner::open` (`0x0040CF40`) lets LTCG prove `&file` does not
+    escape across virtual `load_png`, eliminating both the reload and null check
+    in inlined `~FileReaderOwner()` (`+175`, `+2185`) and fixing EH-state `-1`
+    scheduling (`+81`, `+162`, `+2174`). Direct `source[x + y * source_stride]`
+    / `source[x * 3 + y * source_stride + k]` indexing (without mutating
+    `source` or caching `pixel`), `unsigned short` RGB555
+    `((red >> 3) << 10) | ((green >> 3) << 5) | (blue >> 3) | 0x8000`,
+    `(r | b | g) == 0` in `case 16`, and inline `1 << source_bpp` in the palette
+    copy loop reach exact 2,230/2,230 B and 672/672 instructions (`sub esp, 0x430`,
+    0 diffs on `+0..+813` and `+1272..+2230`), leaving 12 `palette32` unroll
+    spill instructions (`+814..+969`) and 1 SIB byte (`+1268`).
+  - `CollisionContext_resolve_general_attack_hit` (`0x0046BF80`, 1,579 B):
+    `short selected_action = -1;` reaches exact `1,579/1,579` (fixing `+1339`
+    `fild`/`fmul`), leaving `+485..+655` (`boosted_path` branch layout) and
+    `+1165` (`scale_4d8` `fld`/`fmulp` vs `fild`/`fmul`); `switch`, pre-assign,
+    `!boosted_path`, helpers, operand swaps, `double`, and `#pragma float_control`
+    did not close them.
+  - `commit_profile_ime_composition` (`0x0040E8B0`, 383 B): a positive two-`if`
+    Shift-JIS lead predicate stops the tail-merge of `primary_008[max_length_a08] = 0`
+    and reaches `382/383` (`-1 B`), trading `+292..+306` 4-`cmp` encoding for
+    range-subtract and `mov eax` (5 B) vs `mov ecx` (6 B) at `+314`.
+  - Confirmed narrow `c2.dll` tie-breaks (do not repeat blind retries):
+    `std::deque` `_Myoff + _Mysize` 2-byte add flip in `GameConfig_save`
+    (`0x00427390`, 877/877 B, `/Ob1` & `/GL` neutral) and
+    `Fighter_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885/3,885 B,
+    4 B); `initialize_scene_resources_43e2e0` (`0x0043E2E0`, 3,722/3,722 B, 11 B
+    `[esp+0x28]`/`[esp+0x14]` swap); `CNetworkClient_advance_frame` (`0x0044EAD0`,
+    573/573 B, 2 B `[esi+0x88]+[esi+0x84]` flip); and the shared 5-byte
+    `fild`/`push edi` schedule in `0x00435360`, `0x00435740`, and `0x0045E6E0`.
 
   **The cause is LTCG.** A trial `vc8-sp1-ltcg-o2` linked build of the unchanged
   `InputStateTableUpdate.cpp` reproduces the target prologue exactly (`push ebp;
@@ -817,13 +852,9 @@ target lacks, so LTCG does not explain the register.
   helper, the first 18 instructions now match (190 bytes against 198). The
   remaining difference is that ours keeps zero in ECX for the offset resets and the
   first `entry_at_checked(0)` push.
-- **Battle setup slot load: payload LEA base/index order.**
-  `BattleInputGate_load_battle_setup_slot` 0x42BAF0 is exact to +146, where the
-  target forms the payload address as `[offset + selected + 8]` and ours as
-  `[selected + offset + 8]`. The target really does test the token mask twice
-  (a `neg`/`sbb` select inside the taken branch). Neutral: swapping the `&`
-  operands and putting the offset first in the sum. Worse: `>> side & 1` (337
-  bytes) and the typed `payload_08[side]` (334).
+- **Battle setup slot load: payload LEA base/index order (resolved in `c502625b`).**
+  `BattleInputGate_load_battle_setup_slot` (`0x0042BAF0`) is now canonical exact
+  332/332 in `cross-v106a-fixed-slot-select`.
 - **The 64-byte-frame island looks globally unoptimized.** The quantized angle
   lookups 0x406360/0x4063D0 share 0x418990's `and esp, -64; sub esp, 0x40`
   frame and float store/reload chain. They also compute `index % 3600` with

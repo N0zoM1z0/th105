@@ -1,5 +1,11 @@
 # Aya control mode: complete source and parked shared-tail residual
 
+> [!NOTE]
+> **Status update (2026-12-02, commit `a1b398ab`):** `Aya_update_control_mode`
+> (`0x00616800`) is now **canonically exact** (1,726/1,726 callable bytes;
+> 2,004/2,004 full switch-payload bytes) in `gpt-web-aya-control-mode`. The note
+> below preserves the earlier nonexact investigation.
+
 ## Result and reproduction
 
 Aya Fighter primary slot `+0x5C @0x00616800` has complete reviewed source in

@@ -1,5 +1,11 @@
 # Yukari control mode: complete source and parked physical-layout residuals
 
+> [!NOTE]
+> **Status update (2026-12-02, commit `b132bdec`):** `Yukari_update_control_mode`
+> (`0x005893C0`) is now **canonically exact** (3,934/3,934 callable bytes;
+> 4,260/4,260 full switch-payload bytes) in `exact-first-yukari-control-mode`.
+> The note below preserves the earlier nonexact investigation.
+
 ## Result and reproduction
 
 Yukari Fighter primary slot `+0x5C @0x005893C0` now has complete source in

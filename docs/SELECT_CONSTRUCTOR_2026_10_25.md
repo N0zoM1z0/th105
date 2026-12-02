@@ -1,5 +1,13 @@
 # Complete CSelect constructor and remote cleanup
 
+> [!NOTE]
+> **Status update (2026-12-02, commit `fb54df86`):** `CSelect::CSelect`
+> (`0x004231A0`) is now **canonically exact** (4,247/4,247 main bytes plus 461
+> remote EH code bytes and 188 EH metadata bytes across 19 unwind states) in
+> `exact-first-select-constructor`, closed by adding `DesignTextureHandle`
+> overloads on `CSpriteEx::set_texture` / `set_texture_options` with same-TU
+> forwarding. The note below preserves the earlier nonexact investigation.
+
 `CSelect::CSelect @ 0x004231A0` now has complete reviewed ordinary C++ source
 in `src/ui/SelectConstructor.cpp/.hpp`. The formal and independent fresh builds
 both produce **4247/4247 main bytes with 13 unmasked differences**. All **461

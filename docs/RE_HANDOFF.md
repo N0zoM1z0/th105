@@ -122,41 +122,32 @@ canonically exact under standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`:
 
 ## Next useful actions
 
-### Recent exact completions (2026-12-01)
+### Recent exact completions (2026-12-02)
 
-Canonical ledger at commit `feba98d6`: **1,580 exact functions / 2,042,440 bytes**
+Canonical ledger at commit `fb54df86`: **1,590 exact functions / 2,057,342 bytes**
 (1,717 source-present, 1,719 authored, 1,895 mapped, 207 review, 2,102 excluded,
-868 match units; see [PROGRESS.md](PROGRESS.md)). That leaves **139 non-exact
-authored functions**: the 4 parked Roster Object `+0x28` roots above plus
-**135 medium/small functions (88,708 B)**.
+868 match units; see [PROGRESS.md](PROGRESS.md)). That leaves **129 non-exact
+authored functions (244,569 B)**: the 4 parked Roster Object `+0x28` roots
+(170,763 B) plus **125 medium/small functions (73,806 B)**.
 
-Twenty-two medium/small authored functions (+12,740 B) were closed since
-`5e3464fa` (`1,558 -> 1,580 exact`):
+Ten authored functions (+14,902 B) were closed since `feba98d6`
+(`1,580 -> 1,590 exact`):
 
-- **Battle, collision & fighter runtime**: `Marisa_update_control_mode`
-  (`0x004B8280`, 1,771 B, `c1620dda`), `BattleObjectManager_update_background_runtime`
-  (`0x00466F40`, 1,074 B, `66fd20c0`), `FighterCommandFlagsView_match_command`
-  (`0x00463500`, 960 B, `89628a2e`), `EventEffectState_initialize_resources`
-  (`0x0046A260`, 941 B, `9fb1b424`), `Fighter_select_outcome_path_from_frame_flags`
-  (`0x0045E120`, 620 B, `7c2146fc`), `CollisionContext_resolve_group_b_object_clash`
-  (`0x0046CA80`, 542 B, `06cf0887`), `BackgroundBase_set_transition`
-  (`0x004654F0`, 407/424 B, `d81358fd`), `BattleInfoRecord_update_story`
-  (`0x00471930`, 323 B, `1bae2117`), `CollisionContext_test_descriptor_shapes_overlap`
-  (`0x0046BA10`, 252 B, `562fa808`), `KomachiObject_emit_owner_gated_object_826_pair`
-  (`0x005F9350`, 205 B, `72c150fa`), and `BattleInfoRecord_emit_group_effect`
-  (`0x0046F9F0`, 85 B, `41beb998`).
-- **Menus, profile, IME, input & netplay**: `CFileList_finalize` (`0x0043A590`,
-  1,106 B, `ff82bf31`), `ConnectMenu_load_address_list` (`0x00443130`, 881 B,
-  `6696b996`), `process_profile_ime_window_message` (`0x0040EDE0`, 616/715 B,
-  `56d338e1`), `ProfileEditor_render` (`0x00427DB0`, 568/584 B, `3ae0cc24`),
-  `CBattleSV_update` & `CBattleCL_update` (`0x00426180`/`0x00426380`, 514 B
-  total, `34553115`), `CMenuResult_ctor` (`0x00447690`, 502 B, `4ff3b8a8`),
-  `CProfileMenu_update_state_one` (`0x0044CA80`, 446 B, `9294a119`),
-  `CInputManager_update_player_input_counters_from_raw` (`0x00409DA0`, 407 B,
-  `89f1b483`), `ScenarioResultResource_update` (`0x00454A50`, 403 B, `c50cc8aa`),
-  and `MenuCursorState_update` (`0x0041FA20`, 117 B, `feba98d6`, solved under
-  standalone `/O2` with non-const `int repeat_interval = 6;` + `int next;`
-  single store).
+- **UI & menus**: `CSelect_ctor` (`0x004231A0`, 4,247 B main + 461 B EH code +
+  188 B EH metadata / 19 unwind states, `fb54df86` — adding
+  `DesignTextureHandle` overloads on `CSpriteEx::set_texture` /
+  `set_texture_options` with same-TU forwarding closed the last 13 bytes at
+  `+2928`), `CSelect_render` (`0x0041FF00`, 1,497 B, `554414b8`),
+  `CScenarioData_render` (`0x00457F90`, 930 B, `d33c8651`), and
+  `CScenarioData_install_character` (`0x00456EB0`, 598 B, `ac28f39d`).
+- **Characters, battle & audio**: `Yukari_update_control_mode` (`0x005893C0`,
+  3,934 / 4,260 B, `b132bdec`), `Aya_update_control_mode` (`0x00616800`,
+  1,726 / 2,004 B, `a1b398ab`), `BgmStreamRuntime_handoff` (`0x00402FC0`,
+  806 B in LTCG `exact-first-bgm-stream-runtime`, `44b89695`),
+  `PracticeBattlePolicy_update` (`0x00428260`, 553 / 576 B, `49717d95`),
+  `BattleInputGate_load_battle_setup_slot` (`0x0042BAF0`, 332 B, `c502625b`),
+  and `BattleObjectManager_ctor` (`0x004678F0`, 279 B, `e54b634c` — using
+  `DesignTextureHandle textures_d8[2]` in `BattleObjectManagerRuntime.hpp`).
 
 > [!NOTE]
 > Preserve dirty working-tree files `src/characters/SuikaControlMode.cpp` and
@@ -166,36 +157,87 @@ Twenty-two medium/small authored functions (+12,740 B) were closed since
 
 ### Recommended next targets
 
-1. **Remaining 135 medium/small non-exact authored units** (check
-   [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
-   before repeating already-tested trials; `build/match-units/` was cleared so
-   the next `scripts/build.py --unit <unit> --compare --json` rebuilds cleanly):
-   - **High-byte-value / multi-block candidates**:
-     `CScenarioData_update_commands` (`0x00458440`, 6,121 B),
-     `CSelect_ctor` (`0x004231A0`, 4,247 B — single 8-insn block at `+2928`),
-     `Yukari_update_control_mode` (`0x005893C0`, 3,934 B),
-     `Fighter_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885 B — needs LTCG linked unit for `deque::back()`),
-     `CDesignBase_load` (`0x0040B000`, 3,477 B),
-     `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — `if (input)` fixes `+1978..+2136` to exact size `2,136/2,136`, leaving `edi`/`ebp` swap at `+1126..+1921`),
-     `BattleInfoRecord_update` (`0x0046FF30`, 2,005 B),
-     `Aya_update_control_mode` (`0x00616800`, 2,004 B),
-     `CBitmapData_load_bitmap` (`0x00419FF0`, 1,923 B),
-     `TextFont_parse_text_markup` (`0x00411FA0`, 1,731 B),
-     `CSelect_render` (`0x0041FF00`, 1,497 B — moving `selected` before `distance` reaches `1,497/1,497`, `first=871`),
-     `Fighter_initialize_battle_state` (`0x00460200`, 1,247 B — `deque::operator[]` reaches `1,247/1,247`, `first=853` `al`/`cl` rotation),
-     `PaletteDataView_load_bmp_palette` (`0x00419A60`, 1,047 B — 2-byte `mov bl`/`mov esi` swap in LTCG),
-     `CScenarioData_render` (`0x00457F90`, 930 B).
-   - **Small/medium close candidates**:
-     `CMenuBattle_ctor` (`0x00440B50`, 800 B — 3 stack slot swaps),
-     `PracticeBattlePolicyView::update_428260` (`0x00428260`, 553+20 B — 2 `xor` pairs),
+1. **Remaining 125 medium/small non-exact authored functions (73,806 B)**
+   (check [VC8_SOURCE_SHAPE_PATTERNS.md](VC8_SOURCE_SHAPE_PATTERNS.md#parked-residuals-tried-still-nonexact)
+   before repeating already-tested trials; `build/match-units/` and `build/tmp*`
+   were cleared so `scripts/build.py --unit <unit> --compare --json` rebuilds
+   cleanly on demand):
+   - **Immediate near-exact breakthrough — `CBitmapData::load_bitmap`
+     (`0x00419FF0`, 2,230 B, LTCG `exact-first-csv-file-loading`)**:
+     In LTCG with same-TU `FileReaderOwner::open` (`0x0040CF40`) visible, four
+     natural changes to `src/assets/CBitmapDataRuntime.cpp` — (1) direct
+     `source[x + y * source_stride]` and `source[x * 3 + y * source_stride + k]`
+     indexing without mutating `source` or caching `pixel`, (2) standard
+     `unsigned short` RGB555 `((red >> 3) << 10) | ((green >> 3) << 5) | (blue >> 3) | 0x8000`,
+     (3) `(r | b | g) == 0` in `case 16`, and (4) inline `1 << source_bpp` in
+     the palette copy loop — reach exact **2,230/2,230 B** and **672/672
+     instructions** (`sub esp, 0x430`, `+0..+813` and `+1272..+2230` at 0
+     diffs), leaving only 13 instructions (`palette32` unroll spill order at
+     `+814..+969` and one SIB byte at `+1268`), plus clarifying why the full
+     `ExactFirst_CsvFileLoading.dll` image added +8 dead stack bytes (`0x438`)
+     relative to the minimal `FileReaderOwner::open`-exported LTCG DLL (`0x430`).
+   - **Large unexplored / structural candidates**:
+     `CScenarioData_update_commands` (`0x00458440`, 6,121 B — blocked on STL
+     `basic_string`/container helper ownership),
+     `CDesignBase_load` (`0x0040B000`, 2,666 B — blocked on EH/TU/texture-load
+     inlining; sibling `CGage_initialize_texture` `0x0041B280`, 360/360 B),
+     `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — `if (g_active_menu_input)`
+     hits exact `2,136/2,136`, leaving 58 `edi`/`ebp` swap bytes at `+1126..+1921`),
+     `BattleInfoRecord_update_runtime` (`0x0046FF30`, 2,005 B),
+     `TextFont_parse_text_markup` (`0x00411FA0`, 1,744 B),
+     `CollisionContext_resolve_general_attack_hit` (`0x0046BF80`, 1,579 B —
+     `short selected_action = -1` hits `1,579/1,579`, leaving `+485..+655`
+     branch layout and `+1165` x87 `fild`/`fmul`),
+     `cross-v106a-network-winsock-receive-thread` (`0x0041D7C0` 1,424 B,
+     `0x00415560` 1,355 B, `0x00415D60` 1,009 B, `0x00415340` 542 B),
+     `exact-first-csv-file-loading` (`0x00409080` 1,106 B, `0x00419A60` 1,047 B,
+     `0x0041AE60` 954 B, `0x00405930` 399 B, `0x0041BFA0` 356 B),
+     `CGage_render` (`0x0041B3F0`, 1,010 B),
+     `exact-first-bgm-stream-runtime` (`0x00402C10` 943 B, `0x00402A00` 358/358 B),
+     `Application_control_worker` (`0x004081E0`, 771 B),
+     `NetworkWinsock_probe_thread_entry` (`0x00416F40`, 692 B),
+     `load_package_archive_impl` (`0x0041BA70`, 629 B) and
+     `register_package_file_entry` (`0x0041BCF0`, 628 B),
+     `AudioScheduler_thread_main` (`0x00419100`, 591 B),
+     `cross-v106a-network-winsock-send-client` (`0x00416B60` 548 B,
+     `0x00416990` 464 B, `0x00416DB0` 395/395 B),
+     and the 2 authored functions not yet in a match unit
+     (`CsvReader_parse` `0x0040F200`, 575 B; `CHandleManager_acquire_token`
+     `0x00405090`, 364 B).
+   - **Close medium/small candidates**:
+     `ScoreData_load_42f6f0` (`0x0042F6F0`, 1,672/1,672 B — 7 SIB bytes
+     `[1241..1275, 1523]`),
+     `BG02_ctor` (`0x00467F90`, 924 B — `std::vector<DesignTextureHandle>` +
+     `CSpriteEx::set_texture(DesignTextureHandle, ...)` drops 77 diffs to 2 SIB
+     bytes `[405, 626]`),
+     `CMenuBattle_ctor` (`0x00440B50`, 800/800 B — 6 stack-home bytes),
+     `UiTileA4_render` (`0x004099F0`, 756/756 B — all 246 insns identical except
+     `sub esp, 0xc` vs `8`),
+     `SystemEffectObjectPool_acquire` (`0x00456B70`, 498/499 B — `edi`/`ebp`
+     swap causing `-1 B` on `[ebp+0]` vs `[edi]`),
      `InfoComboResource_load` (`0x0046A8C0`, 413 B),
-     `GroupAPairCollision` / `GroupBPairCollision` (`0x0046BB10` / `0x0046BCA0`, 398 B each),
-     `NetworkWinsock_send_loop` (`0x00416DB0`, 395 B — shrink-wrap only),
-     `commit_profile_ime_composition` (`0x0040E8B0`, 383 B — Shift-JIS lead-byte `if / else` tail-merge at `+295`),
-     `CSelectObject_prepare_transform` (`0x0041FAD0`, 154 B — `-object_facing_100` fixes `+12`, `+16`, `+75..+93`, leaving `lea edi, [esi+4]` schedule at `+25`),
-     `CScript_next_command` (`0x00405AC0`, 104 B — 103/104 exact, 1-byte LTCG private-EAX `deque::operator*`),
-     `linear_gain_to_ds_volume` (`0x00418990`, 89 B — LTCG `/fp:strict` double/float round-trip & 64-byte frame; also propagates `and esp, -8` to callers),
-     and the 2 authored functions not yet in a match unit (`0x00405090` 364 B, `0x0040F200` 575 B).
+     `GroupAPairCollision` / `GroupBPairCollision` (`0x0046BB10` / `0x0046BCA0`,
+     398/398 B each),
+     `RenderModeManager_draw_rect` (`0x004012A0`, 394/395 B — `push edi`
+     shrink-wrap + forward `z` stores),
+     `commit_profile_ime_composition` (`0x0040E8B0`, 383 B — positive 2-`if`
+     Shift-JIS predicate reaches `382/383`),
+     `CSelectObject_prepare_transform` (`0x0041FAD0`, 154/154 B),
+     `CScript_next_command` (`0x00405AC0`, 104 B — 103/104 exact, 1-byte LTCG
+     private-EAX `deque::operator*`), and
+     `linear_gain_to_ds_volume` (`0x00418990`, 103 B — LTCG 64-byte frame that
+     also propagates `and esp, -8` to audio callers).
+   - **Avoid blind retries on already-pinned `c2.dll` tie-breaks**:
+     `Fighter_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885/3,885 B,
+     4-byte `std::deque` `_Myoff + _Mysize` flip),
+     `initialize_scene_resources_43e2e0` (`0x0043E2E0`, 3,722/3,722 B, 11-byte
+     stack-slot swap), `Fighter_initialize_battle_state` (`0x00460200`,
+     1,247/1,247 B, `cl`/`al` cascade from `+852`), `GameConfig_save`
+     (`0x00427390`, 877/877 B, 2-byte `deque` add flip),
+     `CNetworkClient_advance_frame` (`0x0044EAD0`, 573/573 B, 2-byte
+     `[esi+0x88]+[esi+0x84]` flip), and the three render-transform siblings
+     (`0x00435360`, `0x00435740`, `0x0045E6E0`, shared 5-byte `fild`/`push edi`
+     schedule).
 2. **Drive or investigate the 4 parked Roster Object `+0x28` roots** (currently
    **11/15 exact**; all 4 are pinned on narrow `c2.dll` `TryTailMerge`/`Color`
    residuals listed in the table above).

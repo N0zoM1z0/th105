@@ -1,5 +1,11 @@
 # Complete CSelect rendering source, Japanese 1.06a
 
+> [!NOTE]
+> **Status update (2026-12-02, commit `554414b8`):** `CSelect::render`
+> (`0x0041FF00`) is now **canonically exact** (1,497/1,497 bytes) in
+> `exact-first-select-render`. The note below preserves the earlier nonexact
+> investigation.
+
 The complete 1497-byte render policy at 0x0041FF00 is now retained as ordinary
 C++ in src/ui/SelectRender.cpp, with a reproducible nonexact candidate unit.
 It uses the recently corrected byte mix, real character/stage/variant cursor

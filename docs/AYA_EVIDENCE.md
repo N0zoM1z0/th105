@@ -1,15 +1,15 @@
 # Aya root functions
 
-Four of the five large Aya roots are now 100% canonically exact under
-standalone VC8 SP1 `/O2 /GS- /GR /EHsc /MT`; one remains nonexact.
+All five large Aya roots are now 100% canonically exact under standalone VC8 SP1
+`/O2 /GS- /GR /EHsc /MT`.
 
 | Function | Address, bytes | Status | Source | Unit / note |
 | --- | --- | --- | --- | --- |
 | Action state (vslot 0x28) | `0x00602250`, 65,601 (66,704 envelope) | **exact** | `AyaActionState.cpp` | `exact-first-aya-action-state` (`c640faf9`) |
 | CPU policy (vslot 0x58) | `0x006126E0`, 16,032 (16,661 envelope) | **exact** | `AyaCpuActionPolicy.cpp` | `gpt-web-aya-cpu-action-policy` (`b75c42c0`) |
 | Object initializer (vslot 0x3C) | `0x0061F0B0`, 4,531 (4,859 envelope) | **exact** | `AyaObjectActionEntry.cpp` | `gpt-web-aya-object-action-entry` (`7e1d1c14`, [entry ABI note](AYA_ENTRY_SEQUENCE_WORD_ABI_2026_10_19.md)) |
-| Object action state (vslot 0x28) | `0x0061A290`, 19,522 (19,992 payload) | **exact** | `AyaObjectActionState.cpp` | `gpt-web-aya-object-vslot28-full-root` |
-| Control mode | `0x00616800`, 1,726 | nonexact | `AyaControlMode.cpp` | [control mode note](AYA_CONTROL_MODE_2026_10_24.md) |
+| Object action state (vslot 0x28) | `0x0061A290`, 19,522 (19,992 payload) | **exact** | `AyaObjectActionState.cpp` | `gpt-web-aya-object-vslot28-full-root` (`d9973c69`) |
+| Control mode (vslot 0x5C) | `0x00616800`, 1,726 (2,004 payload) | **exact** | `AyaControlMode.cpp` | `gpt-web-aya-control-mode` (`a1b398ab`, [control mode note](AYA_CONTROL_MODE_2026_10_24.md)) |
 
 ## Action state `0x00602250` (exact)
 

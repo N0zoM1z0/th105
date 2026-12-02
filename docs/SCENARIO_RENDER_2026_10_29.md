@@ -1,5 +1,11 @@
 # Scenario rendering, JP1.06a
 
+> [!NOTE]
+> **Status update (2026-12-02, commit `d33c8651`):** `CScenarioData::render`
+> (`0x00457F90`) is now **canonically exact** (930/930 bytes) in
+> `exact-first-scenario-render`. The note below preserves the earlier nonexact
+> investigation.
+
 CScenarioData render 457F90 now has selected complete 930-byte source in
 src/battle/ScenarioRender.cpp. Native and source each decode to 281 instructions.
 The canonical comparison remains nonexact:33 unequal bytes, first+14.
