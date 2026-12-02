@@ -27491,7 +27491,7 @@ source = "src/ui/ProfileDeckConstructor.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete2136-byte CProfileDeckEdit constructor; actual CSprite/CTile handle initializations with real design lookup and texture-return temporary give2132 bytes, nonexact at+1127 on loop register allocation. docs/PROFILE_DECK_REAL_SPRITES_2026_11_02.md. RTTI-backed signed-char number getters448B20/448B30 independently match7/15. No constructor or provider credit inferred from the leaves. docs/PROFILE_DECK_CONSTRUCTOR_2026_10_29.md. Shared actual CProfileCharacterSelect and real CSprite/CDesignBase members; docs/PROFILE_CHARACTER_REAL_OWNER_2026_11_02.md."
+notes = "Complete2136-byte CProfileDeckEdit constructor; actual CSprite/CTile handle initializations, real design lookup, texture-return temporary and explicit input guard give2136 bytes with58 EDI/EBP allocation byte differences beginning+1127. Typed CDesignNumber member bindings are byte-neutral. docs/PROFILE_DECK_REAL_SPRITES_2026_11_02.md. RTTI-backed signed-char number getters448B20/448B30 independently match7/15. No constructor or provider credit inferred from the leaves. docs/PROFILE_DECK_CONSTRUCTOR_2026_10_29.md. Shared actual CProfileCharacterSelect and real CSprite/CDesignBase members; docs/PROFILE_CHARACTER_REAL_OWNER_2026_11_02.md."
 
 [[units.exact-first-profile-deck-constructor.functions]]
 address = "0x0044AAC0"

@@ -5,7 +5,7 @@
 #include "ui/Menu.hpp"
 #include "ui/Title.hpp"
 #include "ui/GuideOverlay.hpp"
-#include "ui/CNumberRuntime.hpp"
+#include "ui/DesignObjects.hpp"
 #include "ui/DesignBaseLifetime.hpp"
 #include "ui/DesignObjectLookup.cpp"
 #include "ui/ProfileDeckResourceLifetime.hpp"
@@ -84,7 +84,6 @@ typedef char ResourceOffset[offsetof(ProfileDeckConstructorView,resources_398)==
 typedef char GuideOffset[offsetof(ProfileDeckConstructorView,guides_410)==0x410?1:-1];
 
 #define FIND_DECK_DESIGN(index,id) design_10.find_object(&objects_44[index],id)
-#define NUMBER_VIEW(index) reinterpret_cast<CNumber *>(reinterpret_cast<unsigned char *>(objects_44[index])+0x18)
 
 ProfileDeckConstructorView::ProfileDeckConstructorView(
     PlayerSlotRecord *player, int character, CSprite *stand)
@@ -141,13 +140,13 @@ ProfileDeckConstructorView::ProfileDeckConstructorView(
     for (int i = 0; i < 5; ++i)
         design_10.bind_object_alt(&objects_44[7+i], 101+i);
     FIND_DECK_DESIGN(17, 130);
-    NUMBER_VIEW(17)->bind_value(&color_3e0);
+    reinterpret_cast<CDesignNumber *>(objects_44[17])->number_18.bind_value(&color_3e0);
     objects_44[17]->enabled = true;
     FIND_DECK_DESIGN(18, 1002);
     objects_44[18]->enabled = true;
-    NUMBER_VIEW(18)->bind_value(&total_3e1);
+    reinterpret_cast<CDesignNumber *>(objects_44[18])->number_18.bind_value(&total_3e1);
     FIND_DECK_DESIGN(19, 1001);
-    NUMBER_VIEW(19)->bind_value(&total_3e1);
+    reinterpret_cast<CDesignNumber *>(objects_44[19])->number_18.bind_value(&total_3e1);
 
     ProfileDeckRefreshFacade refresh;
     refresh.clear_common_resources();
@@ -165,7 +164,11 @@ ProfileDeckConstructorView::ProfileDeckConstructorView(
         reinterpret_cast<PlayerSlotDeckView *>(player_04)->copy_deck(0, character_08)));
     show_record(&filtered_3cc[0]->second);
     CInputManager *input = g_active_menu_input;
-    cursor_3f8.input_counter = input ? &input->hold.horizontal : 0;
+    if (input) {
+        cursor_3f8.input_counter = &input->hold.horizontal;
+    } else {
+        cursor_3f8.input_counter = 0;
+    }
     cursor_3f8.selection = 0;
     cursor_3f8.window_start = 0;
     cursor_3f8.item_count = 5;

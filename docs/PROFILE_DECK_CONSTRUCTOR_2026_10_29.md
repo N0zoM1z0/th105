@@ -5,8 +5,9 @@ Fresh current measurements and initialization corrections are recorded in
 PROFILE_DECK_REAL_SPRITES_2026_11_02.md; older slot/prefix descriptions are historical.
 
 Complete constructor source is now present in ProfileDeckConstructor.cpp.
-The latest full root remains nonexact 2132/native2136, first+1127/44AF27.
-See the October 31 real-provider follow-up below; earlier control sizes are historical. Two separately
+The current full root is 2136/native2136 with 58 unequal byte positions,
+first+1127/44AF27. See the December 2 input-guard and allocation findings below.
+Earlier control sizes are historical. Two separately
 bounded number-adapter virtuals are canonical exact 7/15; only those 22 bytes
 enter matches.csv. Unit: exact-first-profile-deck-constructor.
 
@@ -137,3 +138,43 @@ dummy lifetimes, register constraints or padding.
 The exact signed-byte adapter methods 448B20/448B30 still replay 7/15. This is the
 only consumer of the changed constructor source, and unrelated exact receipts are
 preserved.
+
+## Explicit input guard and traced allocation, 2026-12-02
+
+An ordinary `if (input) ... else ...` for the horizontal cursor binding restores
+four missing bytes at the end of the constructor. The complete candidate now
+has the target's 2,136 bytes and 577 instructions. Full relocation replay still
+finds 58 unequal positions at offsets +1127 through +1921, where EDI and EBP
+have opposite roles. The candidate SHA-256 is
+`61175e11f76b256985460f6caacf21e10141963806a00515e62c520fd0798e39`.
+The two signed-char getters remain exact at 7 and 15 bytes.
+
+The three numeric objects now use the existing `CDesignNumber::number_18`
+member, whose +0x18 offset is checked in `DesignObjects.hpp`, instead of a raw
+byte-offset macro. This type correction is byte-neutral. No shared header or
+accepted consumer changes.
+
+Read-only hardware breakpoints in the pinned SP1 `c2.dll` trace `Color`
+(`0x10B0CF40`) and `ChoosePhysReg` (`0x10B14B70`). The current first/second loop
+counters have priorities 79/80 and reference weights 14/14. Their EBP/EDI
+costs are 0/2700 and 0/700, and both receive EBP. The corresponding advancing
+object pointers have priorities 55/56 and receive EDI. Single-color neighbors
+contribute the positive costs; they are not a tie resolved by variable names.
+
+The previously rejected `i <= 4` control is useful only as a compiler probe:
+counter priorities fall to 68/68 with the same reference weights, and both
+receive EDI. This also changes coloring order relative to a map-owner value
+at priority 78. It explains why the control can change registers, but its
+`cmp 4; jle` is incompatible with the target's `cmp 5; jl`. A loop-cost estimate
+is a possible upstream cause; it has not been traced. Do/while, explicit loop
+exit and a real shared deck-count local do not restore target allocation.
+
+Reproduce the strict result with
+`scripts/repo-python scripts/build.py --unit exact-first-profile-deck-constructor --compare --json`.
+Current receipts, full diagnostic replay and the two allocator traces are in
+`build/profile-ctor-work/`: `current.json`, `diff.py`, `costs-current.txt` and
+`costs-four.txt`. `trace.py`, `color.gdb` and `bound-four.cpp` reproduce the
+bounded compiler observation without modifying compiler or target state.
+The next useful route is the genuine surrounding compilation graph or evidence
+for the upstream loop-cost difference; equivalent loop-spelling retries have
+not justified another source change.

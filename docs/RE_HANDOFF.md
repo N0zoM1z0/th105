@@ -192,8 +192,11 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      inlining; typed `DesignTextureHandle` now recovers helper `0x0041B280`
      ESI/EAX inputs, with eight scratch-home bytes remaining in 360 B;
      [evidence](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#typed-gauge-handle-and-closed-member-control-2026-12-02)),
-     `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — `if (g_active_menu_input)`
-     hits exact `2,136/2,136`, leaving 58 `edi`/`ebp` swap bytes at `+1126..+1921`),
+     `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — the explicit input guard
+     restores the native size; 58 EDI/EBP byte differences remain at +1127..+1921.
+     Real numeric members are byte-neutral. Read-only C2 tracing exposes loop
+     priorities and forced-neighbor costs; see
+     [the current finding](PROFILE_DECK_CONSTRUCTOR_2026_10_29.md#explicit-input-guard-and-traced-allocation-2026-12-02)),
      `BattleInfoRecord_update_runtime` (`0x0046FF30`, 2,005 B — now complete
      linked comparison, only two deque head/count addition bytes at +1241/+1247;
      real 16-bit spawn-ID declaration and three iterator checks recovered;
