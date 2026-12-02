@@ -2,7 +2,7 @@
 
 namespace th105 {
 void CNumber::initialize(
-    unsigned int texture,
+    DesignTextureHandle texture,
     int left,
     int top,
     int right,
@@ -13,11 +13,11 @@ void CNumber::initialize(
     int reserved_b,
     int mode)
 {
+    int width = right - left;
     columns_14 = columns;
     reserved_18 = reserved_a;
     reserved_1c = reserved_b;
-    right -= left;
-    glyph_width_04 = static_cast<float>(right);
+    glyph_width_04 = static_cast<float>(width);
     mode_20 = static_cast<unsigned char>(mode);
     spacing_08 = spacing;
     scale_0c = secondary_scale_10 = 1.0f;
@@ -26,7 +26,7 @@ void CNumber::initialize(
         texture,
         left,
         top,
-        right,
+        width,
         bottom - top,
         0,
         0);

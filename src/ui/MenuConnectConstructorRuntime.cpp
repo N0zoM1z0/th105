@@ -72,7 +72,7 @@ CMenuConnect::CMenuConnect()
         0).value;
     tile_064.set_texture(texture_060, 0, 0, 256, 16);
 
-    number_108.initialize(texture_060.value, 1, 0, 15, 16, 10, 0.0f, 0, 0, 0);
+    number_108.initialize(texture_060, 1, 0, 15, 16, 10, 0.0f, 0, 0, 0);
     number_108.bind_value(&cursor_3bc.selection);
 
     sprite_1d4.set_texture_options(texture_060, 0, 16, 16, 16, 15, -13);

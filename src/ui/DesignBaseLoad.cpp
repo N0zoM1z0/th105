@@ -62,14 +62,6 @@ static void __stdcall initialize_design_gage(CGage *gage,
 
 namespace th105 {
 
-static void initialize_design_number(CNumber *number,
-    DesignTextureHandle texture, int width, int height, int columns,
-    float spacing, int integer_digits, int fractional_digits)
-{
-    number->initialize(texture, 0, 0, width, height, columns, spacing,
-        integer_digits, fractional_digits, 0);
-}
-
 void CDesignBase::load(const char *path)
 {
     FileReaderOwner file;
@@ -188,9 +180,9 @@ void CDesignBase::load(const char *path)
             reader->read(&spacing, 4);
             reader->read(&integer_digits, 4);
             reader->read(&fractional_digits, 4);
-            initialize_design_number(&object->number_18, texture_handles_04[texture],
+            object->number_18.initialize(texture_handles_04[texture], 0, 0,
                 width, height, columns, static_cast<float>(spacing),
-                integer_digits, fractional_digits);
+                integer_digits, fractional_digits, 0);
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id,
                     static_cast<CDesignObjectBase *>(object)));

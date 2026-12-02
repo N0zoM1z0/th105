@@ -45,17 +45,17 @@ recognized object enters the list; unknown tags consume no extra fields.
 `exact-first-csv-file-loading` keeps the actual `CDesignObjectBase *` list/map
 and native scenario-owner destructor recovered in `986e59ad`. The current
 loader reuses one count word for textures and objects, as the target does.
-Its number case calls the real `CNumber::initialize` through an ordinary local
-helper that accepts the four-byte texture-handle value. The initializer body
-is shared in `src/ui/CNumberInitialize.cpp`; the native tile/render providers
-remain separate in `CNumberNativeProviders.cpp`.
+Its number case directly calls the shared `CNumber::initialize` body with a
+`DesignTextureHandle`. The initializer computes `width = right - left` before
+its field writes. This replaces the local adapter from `03afa238`; the native
+tile/render providers remain separate in `CNumberNativeProviders.cpp`.
 
-The public initializer still accepts an unsigned integer token. **Observed:**
-changing that parameter to `DesignTextureHandle` made the independently exact
-728-byte CMenuConnect constructor emit 736 bytes, first differing at +333 in
-the argument copy. Restoring the integer interface restores all 728 bytes.
-The private loader helper permits handle-value parameter lifetimes without
-changing that proven public call boundary.
+**Observed:** the earlier 736-byte CMenuConnect result came from passing
+`texture_060.value` to the class parameter, creating a new temporary. Passing
+its existing `texture_060` handle directly restores the complete **728/728**
+constructor and both six-byte getters. The class interface is compatible with
+the known caller; the earlier rejection was too broad. Its original spelling
+is still an inference from the shared handle model.
 
 The selected callable is **2,644 bytes / 860 instructions**, and all 860 are
 reachable. Its complete switch payload is **2,672 bytes**, compared with
@@ -113,25 +113,34 @@ scripts/repo-python build/design-load-work/compare-assignment.py ../match-units/
 
 The second command rejects cleanup-handler equality. Full callable, switch,
 relocation and EH equality remains mandatory. The current complete attempt,
-CFG and cleanup results are `native-cleanup-compare.json`,
-`native-cleanup-diagnostic.json` and `native-cleanup-regions.json` under
-`build/design-load-work/`. The focused accepted-consumer replay is
-`number-consumer-replay.json`, with its selection and failure list beside it.
-The restored CMenuConnect constructor and its two getters are recorded in
-`menu-connect-restored.json`; the rejected class-argument call is retained in
+CFG and cleanup results are `direct-number-current-compare.json`,
+`direct-number-current-diagnostic.json` and `native-cleanup-regions.json` under
+`build/design-load-work/`. The current header-consumer replay is `direct-number-consumer-replay.json`,
+with its selection and failure list beside it. The corrected class call is
+also isolated in `TypedDirect-gpt-web-menu-connect-constructor-runtime.json`.
+The earlier `.value` conversion failure remains in
 `gpt-web-menu-connect-constructor-runtime-number-replay.json`.
 
 ## Source controls and next action
 
-The useful new distinction is between real parameter homes and extra scalar
-storage. A direct integer-token initializer call with the shared count produces
-2,629 bytes / 853 instructions. The local handle adapter produces the selected
-2,644/860. Giving the public initializer the handle parameter instead produces
-2,659/860 and the native handler offsets, but fails its accepted caller; that
-interface is rejected.
+The initializer's width lifetime explains a concrete scheduling difference.
+Computing it before the field writes recovers the target initializer's register
+roles and instruction order. Its complete native comparison still fails:
+source has 102 bytes, target 104, with an extra target PUSH/POP ECX and a
+four-byte shift in ESP-relative operands. See [the initializer note](CNUMBER_INITIALIZER_FRAME_2026_10_21.md).
+
+With the direct class interface, mutating `right` after the field writes instead
+produces a 2,659-byte loader and native handler offsets, but shifts both cleanup
+homes four bytes. Moving the real width calculation earlier produces the
+selected 2,644/860 with native cleanup homes. Matching one frame metric cannot
+choose between these contexts; complete code and EH comparison remains open.
 
 Other bounded controls are closed:
 
+- In the direct class context, shared loop indices, first-loop vector
+  references, explicit map value types, late base pointers and ordinary list
+  registration helpers are neutral. RTM frontend/backend substitution also
+  retains the same 2,659-byte shape as SP1.
 - Count-only or explicit temporary rectangle initialization recovers the EAX
   zeroing sequence, but reintroduces unreachable alignment in the handle-call
   candidate. It does not recover the receiver lifetime.

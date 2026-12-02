@@ -31,7 +31,7 @@ public:
     virtual void multiply_color(unsigned int);
 
     void initialize(
-        unsigned int texture, int a, int b, int c, int d, int e,
+        DesignTextureHandle texture, int a, int b, int c, int d, int e,
         float f, int g, int h, int i);
     void render(int value, float x, float y, int digits, char sign_mode);
 

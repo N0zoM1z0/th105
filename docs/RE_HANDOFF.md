@@ -9,8 +9,9 @@ Commit subjects use `gpt-6.1-sol: <summary>`. Keep compiler/analyzer jobs serial
 
 The current work retains the actual design-object containers from `986e59ad`,
 shares the real number initializer body, and recovers native rectangle cleanup.
-The public integer-token number interface remains unchanged; its exact
-CMenuConnect caller rejects the class-parameter experiment.
+The initializer now takes the shared four-byte handle directly. Passing the
+existing handle in CMenuConnect preserves its complete exact constructor; the
+earlier scalar-to-class temporary was the cause of its failed control.
 
 Preserve these unrelated, pre-existing changes:
 
@@ -28,9 +29,11 @@ payload. `exact-first-csv-file-loading` now produces 2,644 callable bytes /
 860 reachable instructions and a 2,672-byte payload. The former unreachable
 alignment obstacle is gone; the full comparator reaches GS-handler inequality.
 
-The selected source reuses the record-count word and initializes number objects
-through a local handle adapter to the shared `CNumber::initialize` body. Ordinary
-COFF tile/render providers preserve their 266/312-byte boundaries. A native
+The selected source reuses the record-count word and directly calls the shared
+`CNumber::initialize` body. Computing its real width difference before field
+writes replaces the local adapter and recovers the initializer instruction order.
+The initializer remains 102/104: the target retains PUSH/POP ECX and a four-byte
+shift in ESP-relative operands. Ordinary COFF tile/render providers preserve their 266/312-byte boundaries. A native
 rectangle-vector destructor restores the ECX cleanup receiver. Both 11-byte
 funclets, the 42-byte destructor, 36-byte FuncInfo and 16-byte unwind map compare
 exactly. The handler still uses `-3EC/-3F0`, versus native `-3F4/-3F8`: the frame
@@ -44,10 +47,11 @@ source reuses +10. Moving the coordinate declaration or changing loop-index
 signedness has not recovered those roles. The [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md)
 records the closed source/FP/interface controls and current commands.
 
-Current evidence is under `build/design-load-work/`: `native-cleanup-compare.json`,
-`native-cleanup-diagnostic.json`, `native-cleanup-regions.json` and
-`number-consumer-replay.json`. The three affected units preserve 19 accepted
-functions; the restored 728-byte constructor and its two getters pass separately.
+Current evidence is under `build/design-load-work/`:
+`direct-number-current-compare.json`, `direct-number-current-diagnostic.json`,
+`native-cleanup-regions.json`, `direct-number-instruction-order.json` and
+`direct-number-consumer-replay.json`. The 22 header consumers preserve all
+66 accepted functions, including the 728-byte constructor and its two getters.
 The previous 80-unit / 137-function replay remains evidence for the unchanged
 container refactor. Exact totals come from the canonical ledgers:
 
