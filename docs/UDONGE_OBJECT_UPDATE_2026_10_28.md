@@ -148,3 +148,25 @@ destination tables, both index maps (199 and 17 bytes), and the one-byte table
 alignment. `build/udonge-call-work/full-contract.json` is the fresh complete
 strict comparison: it still fails at `+37` because of the shifted layout. The
 payload contract does not change authored byte ownership or exact credit.
+
+
+## Coordinate-copy visibility control, 2026-12-02
+
+The target's case-802 position copy at `0x5D6116..0x5D612C` uses two separate
+`FLD DWORD` / `FSTP DWORD` pairs, with the receiver move between the copies.
+A narrow, offset-checked two-component position view and componentwise copy
+assignment preserve this float-copy operation. Ordinary inline visibility
+outlines the new operator; its unbound call blocks canonical comparison and
+is not assigned a match score. Explicit inlining of that real copy operation
+completes the comparison but leaves the entire emitted payload byte-identical
+to the baseline: **43,513 candidate bytes versus 43,537 target bytes**.
+
+Complete relocation replay, including all emitted switch bytes, gives both
+candidates hash
+`632f1db4d663fd06656622013878b2c8398a5517549e4e30260efe2fc5d2b613`;
+target hash is
+`08cad8c18fa386a4775237e631d62dcabb7d989e55472c3b652a7cfd34365b71`.
+The source remains 24 bytes short and the case-802 head merge remains. No
+position-view type or operator is retained. Fresh receipts are
+`build/udonge-call-work/current-baseline.json`,
+`position-copy-comparison.json` and `position-copy-full-payload.json`.
