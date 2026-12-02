@@ -125,3 +125,21 @@ structure; a two-item switch emits 32-bit subtraction tests absent from the
 target. A normal inline mapping helper remains out of line and is rejected.
 Only the resource local is retained. This source has no include consumers or
 accepted functions in its unit; other accepted receipts are unchanged.
+
+
+The remaining placement is a late common-tail merge. Hardware tracing of the
+pinned C2 shows `FgDoCommonTailMerge` receiving the ground assignment jump
+first and the air assignment jump second, with no host swap. The join's
+reference list visits air before ground, so the air block survives. The two
+assignment tuples still exist separately on entry to `dop2_FinalFlowOpts`;
+`FgRelocateLabelsForMerge` then moves their labels. Reproduce the bounded
+read-only trace with
+`scripts/repo-python build/general-hit-work/merge-pair-trace.py`; its GDB
+commands and output are in the same directory. The earlier CFG/reference
+order remains the source question, rather than a missing arithmetic operation.
+
+Conditional expressions and the existing Boolean surface-query view are
+byte-neutral. Explicit shared unboosted exits produce 1,592 or 1,609 bytes
+and disturb other register assignments; reversing only one boost condition
+produces 1,606 bytes. These controls were discarded, and the selected
+1,579-byte source and exact ledger remain unchanged.
