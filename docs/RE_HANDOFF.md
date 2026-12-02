@@ -183,8 +183,11 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      not change the residuals; see [the checkpoint](CBITMAP_BMP_EH_2026_10_19.md#retained-row-indexing-checkpoint-2026-12-02)
      and `build/bmp-work/`. No new exact credit.
    - **Large unexplored / structural candidates**:
-     `CScenarioData_update_commands` (`0x00458440`, 6,121 B — blocked on STL
-     `basic_string`/container helper ownership),
+     `CScenarioData_update_commands` (`0x00458440`, 6,121 B — full 6,216-byte
+     payload pinned; six unbound STL helper forms remain after a complete
+     decorated-symbol inventory. The 38-byte string destructor is bound.
+     Direct LTCG needs the real provider graph; see
+     [the current frontier](SCENARIO_COMMAND_UPDATE_2026_10_25.md#current-comparison-frontier-2026-12-02)),
      `CDesignBase_load` (`0x0040B000`, 2,666 B — blocked on EH/TU/texture-load
      inlining; typed `DesignTextureHandle` now recovers helper `0x0041B280`
      ESI/EAX inputs, with eight scratch-home bytes remaining in 360 B;

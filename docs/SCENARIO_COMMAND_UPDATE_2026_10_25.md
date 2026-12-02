@@ -1,5 +1,46 @@
 # Scenario command interpreter 00458440
 
+## Current comparison frontier (2026-12-02)
+
+The unit now pins all 6,216 target bytes: the 6,121-byte callable, three
+alignment bytes and the 23-entry destination table. A fresh full comparison
+still stops at the local 37-byte string copy constructor. The current source
+section is 5,400 bytes, including its table; it remains unselected.
+
+An inventory using complete decorated symbols identifies six unbound helper
+forms after the string destructor is resolved:
+
+| Source operation | Emitted helper bytes | Calls in the root |
+| --- | ---: | ---: |
+| String copy constructor | 37 | 2 |
+| Render-list iterator arrow | 36 | 2 |
+| Render-list push_back | 50 | 2 |
+| String end | 39 | 4 |
+| String iterator subtraction | 54 | 2 |
+| String iterator-range erase | 195 | 2 |
+
+The string destructor independently matches `0x401E00`, all 38 bytes and its
+delete relocation. Its binding is now explicit in the unit. The checked-list
+arrow does not match the superficially similar 36-byte tree arrow at
+`0x448D00`; a complete `.text` search also finds no exact instance. These
+operations need separate ownership/inlining evidence. Current reports and the
+inventory command are `build/scenario-command-work/{final.json,string-dtor.json,
+inventory-current.txt,inventory.py}`.
+
+The pinned RTM and SP1 builds produce identical root bytes and all 266
+relocation records. Whole-input substring constructors replace the 37-byte
+calls with 46-byte constructor calls. An ordinary character-command helper
+inlines both copies into its own 173-byte body, then remains out of line from
+the interpreter. These controls were discarded.
+
+A direct `/GL` link stops before code generation with 46 unresolved game/data
+symbols; `/LTCGOUT` therefore produces no native object for that incomplete
+graph. A smaller genuine graph for the interpreter's tracked-update dependency
+links and emits a native COFF object, but does not close its residual; see
+[the tracked-update evidence](SYSTEM_EFFECT_TRACKED_UPDATE_2026_11_04.md#closed-ltcg-control-2026-12-02).
+The useful next step is to connect the interpreter's real providers. Its
+complete EH ownership also remains to be bound before acceptance.
+
 ## Observed target and boundary
 
 Only Japanese 1.06a SHA-256
@@ -19,8 +60,9 @@ closes the complete interpreter from the raw PE:
 - Following eight INT3 bytes through 459C90 remain separately observed;
   their object/linker ownership is unknown. They are not silently credited
   to the source function or waived from a future acceptance decision.
-- Scenario vtable 006C2998 points to this root at slot 08. The receiver is ECX,
-  explicit aligned stack allocation is 288, and the sole physical RET is RET 0.
+- The slot +08 cell at 006C2998 in vtable 006C2990 points to this root.
+  The receiver is ECX, the aligned frame allocates `0x288` bytes, and the sole
+  physical RET is RET 0.
   The body has 216 direct and 14 indirect calls, including three IAT calls.
 - Return exits set **AL** to 00/01/FF. Upper EAX is not established. The old
   `CScenarioData::update` int declaration did not establish this ABI. It and the
