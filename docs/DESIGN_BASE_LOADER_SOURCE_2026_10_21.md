@@ -185,3 +185,36 @@ blocked by unqualified EH; the gauge stays 360/native360 and nonexact at 5. All 
 existing empty-virtual witnesses still compare exact. The helper change was restored
 out of selected source. This closes the reader- forwarding question for this current
 context without another spelling grid.
+
+## Typed gauge handle and closed member control, 2026-12-02
+
+A real `DesignTextureHandle` by-value parameter recovers the target gauge
+helper's private **ESI receiver / EAX mode / RET 12** convention from ordinary
+C++. The caller already stores this four-byte class in its checked handle
+vector. Its parameter value is also the real width-output destination through
+`&handle.value`; no register declaration or layout change is needed.
+
+The complete helper remains 360 bytes / 107 instructions, with only eight
+bytes unequal at +214, +218, +234, +238, +247, +263, +292 and +296. These
+select scratch homes: source reuses the handle parameter at ESP+8, while
+target reuses the dead width parameter at ESP+C. Main-loader comparison still
+blocks at its unqualified EH relocation. All three accepted empty virtuals
+in the source unit remain exact; no new exact credit is recorded.
+
+A width/height value pair was byte-neutral. Reusing the right-coordinate
+variable for the bottom coordinate changed the x87 schedule (356 bytes), so
+that control was restored. A genuine CGage member in the retained real
+reader/texture/design LTCG context emits 363 bytes with a stack receiver; it
+does not recover the native private entry. The selected source retains the
+file-local helper and the typed handle. These controls do not resolve the
+original member/free-function partition or authorize a fabricated ABI.
+
+Focused command and current evidence:
+
+```bash
+scripts/repo-python scripts/build.py --unit gpt-web-design-base-load --compare --json
+```
+
+`build/design-load-work/formal.json` records the complete failed comparisons
+and three accepted siblings. The target/source helper disassembly and the
+closed member control are retained in `build/design-load-work/`.

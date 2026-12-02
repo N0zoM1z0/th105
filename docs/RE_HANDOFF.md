@@ -176,7 +176,9 @@ Ten authored functions (+14,902 B) were closed since `feba98d6`
      `CScenarioData_update_commands` (`0x00458440`, 6,121 B — blocked on STL
      `basic_string`/container helper ownership),
      `CDesignBase_load` (`0x0040B000`, 2,666 B — blocked on EH/TU/texture-load
-     inlining; sibling `CGage_initialize_texture` `0x0041B280`, 360/360 B),
+     inlining; typed `DesignTextureHandle` now recovers helper `0x0041B280`
+     ESI/EAX inputs, with eight scratch-home bytes remaining in 360 B;
+     [evidence](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#typed-gauge-handle-and-closed-member-control-2026-12-02)),
      `CProfileDeckEdit_ctor` (`0x0044AAC0`, 2,136 B — `if (g_active_menu_input)`
      hits exact `2,136/2,136`, leaving 58 `edi`/`ebp` swap bytes at `+1126..+1921`),
      `BattleInfoRecord_update_runtime` (`0x0046FF30`, 2,005 B — now complete

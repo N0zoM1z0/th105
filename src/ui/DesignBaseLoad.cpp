@@ -25,16 +25,16 @@ struct DesignTextureRectangle {
 };
 
 static void __stdcall initialize_design_gage(CGage *gage,
-    int mode, unsigned int handle, int width, int height)
+    int mode, DesignTextureHandle handle, int width, int height)
 {
     gage->texture_width_78 = static_cast<float>(width);
     gage->fill_mode_9c = mode;
     gage->texture_height_7c = static_cast<float>(height);
     gage->pivot_x_80 = 0;
     gage->pivot_y_84 = 0;
-    gage->value_04.value = handle;
+    gage->value_04 = handle;
     unsigned int texture_height;
-    g_title_resource_manager.get_texture_size(handle, &handle, &texture_height);
+    g_title_resource_manager.get_texture_size(handle, &handle.value, &texture_height);
     gage->u_span_94 = static_cast<float>(width) / handle;
     gage->v_span_98 = static_cast<float>(height) / texture_height;
     float left = 0.0f / handle;
