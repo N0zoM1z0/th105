@@ -111,6 +111,19 @@ static __forceinline void scenario_install_character(CScenarioData &s, CComChara
         c->color_2d[0], c->color_2d[1], c->color_2d[2]);
 }
 
+static __forceinline void scenario_append_render_entry(
+    std::list<ScenarioRenderEntry9C> &entries,
+    const ScenarioRenderEntry9C &entry)
+{
+    entries.push_back(entry);
+}
+
+static __forceinline void scenario_begin_entry_fade(
+    std::list<ScenarioRenderEntry9C>::iterator &entry)
+{
+    entry->delta_099 = -5;
+}
+
 signed char CScenarioData::update()
 {
     CScenarioData &s = *this;
@@ -374,9 +387,9 @@ signed char CScenarioData::update()
             for (std::list<ScenarioRenderEntry9C>::iterator p =
                      s.render_entries_338.begin();
                  p != s.render_entries_338.end(); ++p)
-                p->delta_099 = -5;
+                scenario_begin_entry_fade(p);
             if (!c->arg0_08.empty()) {
-                s.render_entries_338.push_back(ScenarioRenderEntry9C());
+                scenario_append_render_entry(s.render_entries_338, ScenarioRenderEntry9C());
                 unsigned int width, height, handle;
                 // Native selects the destination before invoking the loader.
                 ScenarioRenderEntry9C &destination = s.render_entries_338.back();
@@ -396,8 +409,8 @@ signed char CScenarioData::update()
             for (std::list<ScenarioRenderEntry9C>::iterator p =
                      s.render_entries_344.begin();
                  p != s.render_entries_344.end(); ++p)
-                p->delta_099 = -5;
-            s.render_entries_344.push_back(ScenarioRenderEntry9C());
+                scenario_begin_entry_fade(p);
+            scenario_append_render_entry(s.render_entries_344, ScenarioRenderEntry9C());
             if (c->arg0_08.compare(0, c->arg0_08.size(), "BLACK", 5) == 0) {
                 s.render_entries_344.back().resource_handle_000 = 0;
                 s.render_entries_344.back().sprite_004.set_texture(0, 0, 0, 640, 480);

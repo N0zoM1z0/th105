@@ -130,9 +130,8 @@ struct ScenarioRenderEntry9C {
     CSprite sprite_004;
     unsigned char alpha_098;
     signed char delta_099;
-    unsigned char reserved_09a[2];
 
-    ScenarioRenderEntry9C()
+    __forceinline ScenarioRenderEntry9C()
     {
         alpha_098 = 0;
         delta_099 = 5;

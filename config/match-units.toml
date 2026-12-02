@@ -23581,12 +23581,15 @@ source = "src/battle/ScenarioCommandUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete unselected JP1.06a 23-command source. The full 6216-byte target switch payload is pinned. Native COFF retains four unbound helper forms, starting with render-list arrow; the closed CIL graph retains three. Source inline operations remove the old string-copy blocker. The 89-byte const-iterator advance is independently exact. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md; no exact credit."
+notes = "Complete unselected JP1.06a 23-command source with all root relocations resolved. The full 6216-byte target switch payload is pinned. Native and closed-CIL comparisons first differ at +22, stack allocation280 versus native288; no exact credit. Compiler-only erase257, render-node100 and growth160 have independent complete comparisons. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
 symbol_base = "?update@CScenarioData@th105@@UAECXZ"
 rel32_targets = [
+  "?_Buynode@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@2@PAU342@0ABUScenarioRenderEntry9C@th105@@@Z=0x00455BE0",
+  "?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z=0x00455E50",
+  "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@0@Z=0x0040FAE0",
   "??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z=0x00410360",
   "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "??8const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QBE_NABV012@@Z=0x006A0CE0",
@@ -32086,3 +32089,37 @@ switch_payload = { size = 82924, sha256 = "7b5fd9cde0df608689a7d13b8921c701597a5
   { alignment_hex = "", table_offset = 82892, table_entries = 4, jump_offset = 79768 },
   { alignment_hex = "", table_offset = 82908, table_entries = 4, jump_offset = 80136 },
 ] }
+
+[units.vc8-string-range-erase-origin]
+kind = "linked_candidate"
+source = "scripts/probes/Vc8StringRangeEraseOrigin.cpp"
+object = "build/match-units/Vc8StringRangeEraseOrigin.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_data_targets = []
+notes = "Genuine VC8 xstring iterator-range erase with its public thiscall boundary preserved. Compiler-origin probe only; no authored credit."
+
+[[units.vc8-string-range-erase-origin.functions]]
+address = "0x0040FAE0"
+symbol_base = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@0@Z"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z=0x00402290"]
+
+[units.vc8-scenario-render-node-origin]
+kind = "probe"
+source = "scripts/probes/ScenarioRenderNodeOrigin.cpp"
+object = "build/match-units/Vc8ScenarioRenderNodeOrigin.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Actual ScenarioRenderEntry9C list-node copy with two bytes of implicit trailing padding. Complete 100-byte copy and 160-byte growth helpers; the existing shared EH-handler address witness is reused. No authored credit."
+
+[[units.vc8-scenario-render-node-origin.functions]]
+address = "0x00455BE0"
+symbol_base = "?_Buynode@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@2@PAU342@0ABUScenarioRenderEntry9C@th105@@@Z"
+rel32_targets = ["??2@YAPAXI@Z=0x00689DCB", "??0CSprite@@QAE@ABV0@@Z=0x00455160"]
+
+[[units.vc8-scenario-render-node-origin.functions]]
+address = "0x00455E50"
+symbol_base = "?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z"
+rel32_targets = ["?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z=0x00401670", "__CxxThrowException@8=0x0068A153"]
+dir32_targets = ["__ehhandler$?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z=__ehhandler$?_Incsize@?$list@UBattleRenderRequest@th105@@V?$allocator@UBattleRenderRequest@th105@@@std@@@std@@IAEXI@Z"]

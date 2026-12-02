@@ -380,7 +380,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040F950,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0040F990,compiler_generated,ui,exclude,observed,vc8-generated-cfile-list-std-comdats-106a
 0x0040F9E0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x0040FAE0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040FAE0,compiler_generated,std,exclude,observed,vc8-string-range-erase-106a
 0x0040FBF0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0040FC50,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0040FDB0,compiler_generated,assets,exclude,observed,vc8-generated-csv-rows-tidy-106a
