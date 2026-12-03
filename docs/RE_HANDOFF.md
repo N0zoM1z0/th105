@@ -56,9 +56,19 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 ## Current focus: the four character action roots
 
 Youmu `0x0053CEA0` is now exact (see recent checkpoints). Alice `0x004FCAB0`,
-Reimu `0x00496540` and Udonge `0x005D46C0` remain. Alice fails on one VC8
-tail-merge and one register-coloring residual; Reimu still has broad
-differences. See the per-root notes and
+Reimu `0x00496540` and Udonge `0x005D46C0` remain, each with one known
+late-pass cause:
+
+- **Alice:** the 827/900 fold is fixed. Only the 849 phases 1..3/19..20
+  `ecx`/`edx` swap remains. A gdb veto of the `Enterloads` undo of the
+  constant-150 candidate makes the whole function exact. The original needs
+  150 live across 849's switch exit without any emitted code; that construct
+  is still unknown.
+- **Reimu:** the residual is all in action 817: `mov edi, 1`, the footer
+  position from `FgCodeMotion`, and a case 0 / 848 retire-host swap.
+- **Udonge:** one `FgTryHeadMerge` decision in case 802.
+
+See the per-root notes and
 [the giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md).
 
 Udonge is closest. With only the case-802 `FgTryHeadMerge` decision suppressed
