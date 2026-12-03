@@ -14,6 +14,12 @@ scripts/repo-python scripts/build.py --unit exact-first-system-effect-tracked-re
 See `build/system-release-work/formal-exact-first-system-effect-tracked-release.json`
 and the adjacent affected-unit reports.
 
+The same reference in the shared effect release at `0x0046EEB0`
+recovers its entire 122-byte body, using the real `+0x15C` token field.
+Thirteen accepted callers replayed across the effect/InfoManager units.
+See `build/system-release-work/formal-effect-release.json` and the
+`*-calls-0x0046EEB0.json` reports.
+
 ## Earlier comparison
 
 The native system-effect tracked-release body at `0x436E60` is 119 bytes, SHA-256 `a88e31755974913ecefd93f6777aca63d70add23ac2274bf75aea5db627cd4a9`, with 48 decoded instructions and one return. The exact specialized manager destructor calls it at `0x4372B6`; all twelve existing matches in that lifetime unit freshly replayed.

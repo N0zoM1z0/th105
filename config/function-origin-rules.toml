@@ -584,7 +584,7 @@ origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
-evidence = "Current exact CEffectManager<CSelectObject> update wrapper 0x00422E80 owns update_and_prune 0x00422D30 with a real two-dword EffectObjectBase member pointer, while exact release/preallocate wrappers across four effect/UI specializations converge on release_all_tracked_objects 0x0046EEB0. Natural checked-list source formally reproduces both complete target extents (207/207 and 122/122); each remains nonexact only on final list-node/handle-token register coloring. The target release body is independently instruction-isomorphic to the roster release helper except the game-owned +0x15C handle field."
+evidence = "Current exact CEffectManager<CSelectObject> update wrapper 0x00422E80 owns update_and_prune 0x00422D30 with a real two-dword EffectObjectBase member pointer, while exact release/preallocate wrappers across four effect/UI specializations converge on release_all_tracked_objects 0x0046EEB0. The release body matches 122/122 with the checked list and actual token reference; update_and_prune remains nonexact in the final unlink. The release is instruction-isomorphic to the roster helper except for its +0x15C token field."
 
 [[rules]]
 id = "roster-object-manager-release-authored-106a"

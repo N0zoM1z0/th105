@@ -18004,7 +18004,7 @@ source = "src/battle/EffectObjectManagerRelease.cpp"
 object = "build/match-units/GptWeb_EffectObjectManagerRelease.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current effect TObjectManagerBase release helper. Exact CEffectManager wrappers and exact preallocate specializations prove the +0x04 handle pool/+0x54 checked list layout; EffectObjectBase callers prove handle token +0x15C. Ordinary std::list source is 122/122 and remains nonexact only on EAX/EDX handle-token scheduling, with no manual node/register coercion."
+notes = "Exact 122-byte effect-manager release through the actual +0x04 handle pool and +0x54 checked list. A reference to the +0x15C token restores the native EAX load."
 
 [[units.gpt-web-effect-object-manager-release.functions]]
 address = "0x0046EEB0"
