@@ -411,3 +411,26 @@ condition nor adding an explicit trailing `default:` or `case 5:` changes
 anything, except that the combined form adds hunks in 869/901. All three
 parts are late-pass ordering effects and probably share one source
 difference in action 817.
+
+### Why case 0 and action 848 swap retire hosts
+
+At the epilog label, our first final pass compares action 800's retire
+(offset 44, host `0x4967E4`) with the later retires in list order. Action
+800's retire has `saved_bytes = 0`. Action 807's footer retire (offset 309,
+host `0x4971A0`) reaches `saved_bytes = 20` through earlier partial merges.
+
+- 817 case 0's first retire falls straight out of its `jcc` with no label, so
+  `FgTailMergeWithoutCheck` folds it into the first matching host, 800.
+- Action 848 phase 1's retire block carries the label that its
+  `act != 302 ||` test jumps to. It is merged by threshold instead:
+  12 + 0 fails against 800, and 12 + 20 succeeds against 807.
+
+The target has the opposite pairing, so the two block shapes are exchanged
+there. Writing 817 case 0's two retire tests as one `||` condition, and
+848's test as two separate `if` statements, reproduces the target hosts
+(`jge 0x4971A0` in case 0). It also flips commutative x87 operand order in
+869, 901 and 908, for example `fld [eax]; fadd [esi+0x37C]` becomes the
+reverse. The `||` change causes the 869/901 flips and the 848 split causes
+the 908 flip. Those orders depend on global numbering, and the current
+869/908 source shapes were tuned against the present 817/848 structure.
+The footer position and `mov edi, 1` remain open under both variants.
