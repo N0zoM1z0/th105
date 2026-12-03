@@ -180,5 +180,16 @@ It does not call `0x00401830`. Writing that guard and direct method call in
 worker build. The ordinary linked start comparison is still nonexact at
 357/native 358, first difference +6; the private worker context emits 339
 bytes. All nine accepted functions in the affected stream, service-load and
-worker units replay exactly, including the 19-byte setter. Stream update's
-959-byte body retains the same alignment and null-test residuals.
+worker units replay exactly, including the 19-byte setter.
+
+## Update's shared return
+
+Writing both linked-stream checks as explicit true/false returns lets VC8
+share the native compare-to-immediate and `sete al` tail. Changing just the
+first exit fixes its comparison but clones the later volume call, giving a
+991-byte body and 18 direct calls. The paired change emits 958 bytes and keeps
+the 17 native direct calls. Its instruction diff now consists of the prologue
+and seven epilogues: the source still lacks the target's aligned EBP frame.
+See `build/bgm-start-call-work/update-two-explicit-returns-diff.txt`.
+All ten accepted functions replay in the affected linked units. No update
+bytes enter the match ledger.

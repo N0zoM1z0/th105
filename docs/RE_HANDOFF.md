@@ -17,10 +17,11 @@ units remain exact. See [the gain note](DIRECT_SOUND_VOLUME_SOURCE_INTEGRITY_202
 `BgmBufferRuntime::set_volume @ 0x00401830` is canonical exact 19/19.
 The playback-worker unit now verifies the separate volume CIL owner and all
 three call sites in the private stream update. The worker remains exact
-326/326; stream update itself is still 959/native 943. Stream start now
-sets volume directly through the native buffer guard and remains nonexact.
-See
-[the volume note](BGM_BUFFER_SET_VOLUME_2026_11_04.md).
+326/326. Stream update is still 958/native 943: its two explicit return
+paths now fold to the native null test, leaving the aligned prologue and
+seven epilogues in this CIL context. Stream start sets volume directly through
+the native buffer guard and remains nonexact. See
+[the playback note](BGM_PLAYBACK_WORKER_2026_10_31.md).
 
 `CharacterSpellResources::clear_resources @ 0x004321A0` is exact at 5/5.
 The normal destructor paths call it at `0x004619F0` and `0x00462F2F`

@@ -644,7 +644,9 @@ bool BgmStreamRuntime::update()
         if(play>eof_cursor_1348 &&
            play<cursor_1340+(static_cast<unsigned>(cursor_1340<previous_cursor_1344)<<20)) {
             buffer_24.stop_if_playing();
-            return previous_1370==0;
+            if (previous_1370 != 0)
+                return false;
+            return true;
         }
     } else {
         if(write>=previous_cursor_1344 &&
@@ -685,7 +687,11 @@ bool BgmStreamRuntime::update()
         gain_1358=level;
         float effective=level*master_1364;
         buffer_24.set_volume(effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective));
-        if(flag_1368) return previous_1370==0;
+        if (flag_1368) {
+            if (previous_1370 != 0)
+                return false;
+            return true;
+        }
         duration_1354=0;
     } else if(t>0.0f) {
         float level=t*(target_1360-start_135c)+start_135c;
