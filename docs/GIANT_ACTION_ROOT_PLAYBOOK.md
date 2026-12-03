@@ -646,6 +646,29 @@ in minutes.
      symbols; only keep `__forceinline` on tiny non-returning helpers verified
      against target call counts, and never hide early `return;` inside them.
 
+### Commutative x87 operand order follows symbol numbering
+
+The load order of `a + b` (for example `fld [eax]; fadd [esi+0x37C]` versus
+the reverse) is set in `OptFuncExpr`, the first pass after `GlobalOptimize`.
+`OptLeftWeightTree` gives each node the value `OptHashNode | OptNodeComplexity`
+and merge-sorts commutative operands with `OptCmpHashVal`. A leaf's hash is
+built from its symbol number (`[sym+0x1C]`), and temporaries are numbered in
+creation order across the whole function.
+
+Two consequences:
+
+- Swapping the operands in source, adding casts or inserting blank lines
+  changes nothing.
+- Adding or removing a statement that creates temporaries can flip operand
+  order in unrelated later actions. In Reimu, merging or splitting one retire
+  test in 817/848 flips sites in 869, 901 and 908.
+
+So when every such site already matches, the temporaries created before them
+probably match the original too, and a remaining difference elsewhere should
+come from labels or late passes. To find where an order changes, watch one
+`OPADD` across the PreLower steps with
+`build/udonge-headmerge-work/opsteps.gdb`.
+
 ### Label reference order drives final-flow merges
 
 The final-flow merges compare a label's jumps in reference-list order, so
