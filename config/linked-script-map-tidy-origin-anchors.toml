@@ -4,7 +4,8 @@ unit = "exact-first-script-lifecycle-linked"
 [source_pins]
 "src/battle/ScriptCommandRegistry.hpp" = "f6f76f51c1a1c01ecc942e4bd9406e34f8b99c368b6849753fe77235609f788e"
 "src/battle/ScriptCommandRuntime.hpp" = "88e6be6b2b04ac72ca54b15c343276660d4b6ed34fda8af91ec0ef384b28a0b7"
-"src/battle/ScriptLifecycle.cpp" = "b13577dd8703b395f585e615fcf164ba33a5b5d888e0746b86ecef008f8b0e3a"
+"src/battle/ScriptLifecycle.cpp" = "076e66c48262d882332cd6f9612b67ce2234266a9f8ea7075c1168cf9bc063dc"
+"src/library/ScriptCommandTree.cpp" = "d42089208db4d43e2783d97e3fd6b5d99514d71a621f8deeda2d2bd0e75102f8"
 [[anchors]]
 address = "0x00405CD0"
 size = 56

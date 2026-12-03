@@ -28060,7 +28060,8 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-notes = "Genuine CScript lifecycle CIL. Destructor95 and pending-command cleanup147 are canonical exact; complete destructor EH and private pending-helper caller witness are replayed. Whole clear_commands182/native170 remains nonexact on map iterator context. No synthetic globals, stubs or private ABI declarations."
+linked_cil_sources = [{ source = "src/library/ScriptCommandTree.cpp", inline_mode = "disabled" }]
+notes = "Genuine CScript lifecycle CIL. All three bodies and destructor cleanup EH match. The SDK checked const iterator increment is a separate CIL instantiation and LTCG selects its native private ESI ABI."
 link_data_targets = [
  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
@@ -28463,6 +28464,7 @@ object = "build/match-units/ExactFirst_CsvFileLoading.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
+linked_cil_sources = [{ source = "src/library/ScriptCommandTree.cpp", inline_mode = "disabled" }]
 link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]

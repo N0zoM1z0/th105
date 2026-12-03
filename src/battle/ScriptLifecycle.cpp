@@ -1,5 +1,7 @@
 #include "ScriptCommandRegistry.hpp"
 
+extern template void CScript::CommandMap::const_iterator::_Inc();
+
 CScript::CScript()
     : commands_00(), pending_14(),
       current_28()
@@ -16,7 +18,7 @@ void CScript::clear_commands()
 {
     clear_pending_commands();
 
-    for (CommandMap::iterator it = commands_00.begin();
+    for (CommandMap::const_iterator it = commands_00.begin();
          it != commands_00.end(); ++it)
         delete it->second;
 

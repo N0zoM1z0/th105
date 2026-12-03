@@ -1797,7 +1797,7 @@ origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
-evidence = "Canonical-exact SceneRenderCluster_cleanup and CScenarioData_clear_runtime tail-call this method on their embedded CScript subobjects; existing ScriptCommandLifetime.cpp defines the complete pending-factory/map/default-factory clear semantics. Formal standalone VC8 is 296/170 because the target extracts private ESI deque/map helper phases rather than because source behavior is missing."
+evidence = "Exact scene and scenario cleanup use this method on embedded CScript objects. The complete VC8/LTCG body now matches with the checked const iterator and the independently instantiated SDK increment."
 
 [[rules]]
 id = "battle-info-record-effect-authored-106a"
@@ -1821,7 +1821,7 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Target4061F0 is the checked std::map iterator increment with private ESI receiver. Former inclusion of405770 as a compiler-extracted phase was unsupported: independent load405810 also calls its game-owned command-deletion policy, now reproduced by an ordinary CScript member with canonical147-byte CIL replay."
+evidence = "The native 97-byte checked std::map iterator increment matches the genuine SDK template instantiation from src/library/ScriptCommandTree.cpp. The factory cleanup passes the iterator in ESI at 0x0040571D; the increment's call and tail jump to invalid-parameter handling both replay."
 
 [[rules]]
 id = "checked-vector-range-erase-clones-generated-106a"

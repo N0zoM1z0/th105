@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`CScript::clear_commands @ 0x004056C0` is exact 170/170. A separate SDK
+tree increment and const-iterator traversal recover the native stack frame
+and store order. The increment at `0x004061F0` is also exact at 97/97 but
+remains compiler-generated. The destructor and pending cleanup still match.
+See [the factory cleanup note](SCRIPT_MAP_TIDY_ORIGIN_2026_11_04.md#factory-cleanup-and-checked-iteration).
+
 `CScript::next_command @ 0x00405AC0` is exact 104/104. A separate `/Ob0`
 SDK instantiation retains its checked deque dereference, which LTCG passes
 in EAX and also matches at 73/73. The helper remains compiler-generated.

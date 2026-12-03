@@ -9,9 +9,8 @@ The genuine, source-pinned `exact-first-script-lifecycle-linked` VC8/LTCG
 build emits the `CScript` command-factory tree `_Tidy` as a unique 56-byte
 compiler-owned helper. Its real exported destructor calls that exact emitted
 helper at the corresponding +0x48. Both the 95-byte destructor and separate
-147-byte pending cleanup are freshly compared exact. The overall unit still
-reports mismatch for its separate `clear_commands` body, so no claim is made
-that all members match.
+147-byte pending cleanup compare exact. The later `clear_commands` match
+below closes the third member in the unit.
 
 After binding the source helper's two actual calls to the native tree erase
 entry `405D50` and previously excluded delete alias `6898EA`, all 56 canonical
@@ -29,6 +28,28 @@ additional target-backed corruption controls reject altered target/source
 bodies, owner, erase, delete ownership, symbol or inventory. The focused proof
 is `build/origin-anchors/linked-script-map-tidy/proof.json`. No full origin
 census, arbitrary exception execution or runtime gameplay is claimed.
+
+## Factory cleanup and checked iteration
+
+`CScript::clear_commands @ 0x004056C0` now matches 170/170.
+`src/library/ScriptCommandTree.cpp` instantiates the genuine VC8 checked
+tree increment in a separate `/Ob0` CIL module. This stops it from being
+inlined and lets LTCG pass the stack iterator's address in ESI. Using a
+const iterator for the read-only traversal puts the initial owner store
+before the node store, the only residual with a mutable iterator.
+
+The linked lifecycle unit compares the full clear, destructor (with EH) and
+pending-cleanup bodies. A separate check of its actual CIL member verifies
+the complete 97-byte increment at `0x004061F0`, including its call and tail
+jump to `0x0068A143`. The compiler helper stays excluded. The 15 accepted CSV
+unit functions still match, as do its six generated deque witnesses checked
+directly against the rebuilt image. The older CSV-origin manifest still
+names the pre-design-loader source closure. Evidence is in
+`build/script-clear-work/`.
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-script-lifecycle-linked --compare --json
+```
 
 ## Out-of-line destructor aliases
 
