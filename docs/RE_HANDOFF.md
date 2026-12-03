@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`BattleInfoRecordF8::update_runtime_46ff30 @ 0x0046FF30` matches
+2,005/2,005. One fighter pointer serves both the state check and the
+checked deque access, restoring the native head/count load order.
+All three deque checks and both exact InfoManager callers replayed.
+See [the HUD update note](BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md).
+
 `start_text_render @ 0x004119A0` matches 291/291 through its real
 renderer call. A const reference to the HWND slot preserves font-handle
 publication before the window read. The native font routines and

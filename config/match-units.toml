@@ -31650,7 +31650,7 @@ object = "build/match-units/ExactFirst_BattleInfoRecordUpdate.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
 link_data_targets = []
-notes = "Complete 2005-byte HUD gauge/effect update. Genuine checked deque begin-plus-offset and dereference, ternary direction, lower-gauge clamp expression and actual short-ID InfoEffectManager call recover 566 target instructions and all but two bytes. The remaining head/count addition load order at +1239 is nonexact. No outliner alias, invented provider, byte patch or exact credit. docs/BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md."
+notes = "Exact 2005-byte HUD update with three real checked deque validations. Sharing the fighter pointer between the state gate and iterator access recovers the native head/count load order. docs/BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md."
 
 [[units.exact-first-battle-info-record-update.functions]]
 address = "0x0046FF30"

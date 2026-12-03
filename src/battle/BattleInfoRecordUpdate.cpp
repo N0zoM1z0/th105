@@ -105,8 +105,8 @@ void BattleInfoRecordF8::update_runtime_46ff30()
 #undef UPDATE_CURRENT_ROW
 
     int visible_count = 0;
-    if (fighter_18->state_55a != 0) {
-        Fighter *sequence_fighter = fighter_18;
+    Fighter *const sequence_fighter = fighter_18;
+    if (sequence_fighter->state_55a != 0) {
         typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
         const NativeSequenceDeque *sequence = reinterpret_cast<const NativeSequenceDeque *>(
             &sequence_fighter->sequence_controller_55c);
