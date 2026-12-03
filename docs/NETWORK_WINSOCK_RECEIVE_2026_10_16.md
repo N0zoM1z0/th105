@@ -19,14 +19,11 @@ returns through plain RET. No custom register convention is needed here.
 
 Natural C++ in `src/network/NetworkWinsockReceiveThread.cpp` compiles to
 **14/14 canonical exact**, with the complete COFF extent and one named REL32
-replay. The loop now has complete source in the same TU, together with the
-actual private lookup/rejection/endpoint-list helper bodies. Its source main
-is 1456 bytes plus 56 bytes of switch metadata, nonexact against 1424+56.
-The loop receives source-present credit and no exact credit. Its game-owned packet policy and native
-thread lifecycle establish authored origin independently of that distinction.
-The socket+28/running+74/worker+64 fields agree with the separately reviewed
-Winsock constructor and exact shutdown views; the original class spelling is
-not recovered by these method names.
+replay. The loop is source-present and nonexact against its 1,424 callable
+bytes plus 56 switch bytes. Its real switch is used as a caller witness in
+`exact-first-network-rejection`, which matches the acceptance and rejection
+helpers including their cleanup EH. The socket+28/running+74/worker+64
+fields agree with the separately reviewed Winsock constructor and shutdown.
 
 ## Complete main control flow
 
@@ -89,13 +86,11 @@ functions or an excuse to include the adjacent jump table in the main body.
 The selected source uses the separately reviewed native
 `multimap<unsigned int, Peer20 *>` and vector layouts. Original source/TU
 visibility, template boundaries and the large reply-storage frame remain
-open. The actual receive caller and full file-local normal C++ helper bodies
-naturally generate EAX owner for the checked peer lookup and ESI owner for
-rejection. There is no external custom-register declaration or synthetic
-caller. Endpoint-list source remains 389/315 and uses ESI rather than the
-target EDI; lookup 170/167 and rejection 122/122 also remain nonexact. These
-supporting definitions receive no new independent source/exact/exclusion
-credit in this bounded loop checkpoint.
+open. The actual receive caller and ordinary C++ helper definitions
+generate EAX owner for the checked peer lookup and ESI owner for rejection. There is no external custom-register declaration or synthetic
+caller. The endpoint-list and peer lookup remain nonexact. For the current
+comparison and the exact rejection witness, see
+[UDP receive helpers](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md).
 
 ## Complete source and preserved edge cases
 
@@ -144,16 +139,16 @@ No new lower-bound guard is added.
 The source reconstructs opcode 5 request 415560 after checking its complete
 physical entry: ECX sender, EDX request, one stack owner pointer, saved
 remaining registers and RET4 fit a normal fastcall prototype. Acceptance 415AB0
-uses the independently reconstructed compatible fastcall definition. The
-connection 415340 declaration preserves its ordinary ECX receiver, four stack
+uses a private ordinary stdcall definition whose real link supplies native
+ECX sender and EDX owner; see [UDP acceptance](NETWORK_UDP_ACCEPT_2026_10_16.md).
+The connection 415340 declaration preserves its ordinary ECX receiver, four stack
 slots, RET 16 and observed AL 0/1 result. These are typed native contracts,
 without register forwarding wrappers; original source spelling remains unknown.
 
-## Full comparison and genuine link boundary
+## Earlier COFF and mixed-link controls
 
-The fresh minimum-storage source reserves 470 bytes versus target 890. Its
-complete main code is 1456 bytes; the following 56 bytes are its 14-entry table,
-so the comparator's1512-byte section tail is not described as authored code.
+The earlier minimum-storage source reserved 470 bytes versus target 890.
+It emitted 1,456 callable bytes followed by the 56-byte switch table.
 All selected relocations resolve, including internal switch destinations,
 the full GS/EH handler and every native/protocol call. The main remains
 nonexact, first at+0x16 in frame allocation; the affected native callback

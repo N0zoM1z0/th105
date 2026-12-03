@@ -233,9 +233,10 @@ the canonical CLI rather than a COFF-only object viewer.
 `tests/test_linked_pe.py` exercises named call replay, data width/identity,
 escaped/indirect CFGs, unreachable/truncated tails, unowned internal literals,
 runtime DLL/ordinal/name mismatches, ambiguous map aliases, symbol-only binding
-objects and modified build artifacts. The mandatory local CI gate includes
-these tests, including typed vptr/RTTI identity, exact HIGHLOW coverage,
-rejected vtable binding bypasses and extra COFF artifact tampering. Private
+objects and modified build artifacts, including typed vptr/RTTI identity,
+exact HIGHLOW coverage, rejected vtable binding bypasses and extra COFF
+artifact tampering. Run the affected tests when changing this comparator;
+basic `scripts/ci.py` does not run the full linked test suite. Private
 caller tests also reject missing/ambiguous/unreachable E8 edges, wrong source
 ownership, unreviewed parents, exported aliases and internal relocations.
 SDK tests independently reject archive/member ABI changes, wrong thunk/IAT,

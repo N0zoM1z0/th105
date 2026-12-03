@@ -35,11 +35,9 @@ extents and relocations. Historical objects or receipts do not replace it.
   `build/reimu-object-owner-closure-20261022/` and its provider inputs retain a
   qualified 48-object compiler context. Related private recipes remain under
   `.analysis/`.
-- The selected design-loader graph is reproducible from checkpoint `8a7d53b9`
-  and `exact-first-csv-file-loading`. Current comparison evidence is under
+- Rebuild the selected design-loader graph with
+  `exact-first-csv-file-loading`. Current diagnostics are under
   `build/design-load-work/`; see the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-  The older frontier design/title binaries and copied SDK build trees are
-  superseded. Their private source recipes remain available.
 - The current Scenario interpreter graph lives in `build/scenario-command-work/`.
   Keep its command JSON, real provider objects and source/binding inputs,
   `RootCompleteRelocations` outputs, current comparisons and stack listing.
@@ -48,6 +46,12 @@ extents and relocations. Historical objects or receipts do not replace it.
   [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - Pinned C2 tracing uses `build/bgm-frame-work/c2.pdb`, its symbol map and
   `c2dis.py`; retain those inputs and the relevant private GDB recipes.
+- Keep the best unresolved BGM start graph
+  (`build/bgm-loading-work/align-separate-volume-public-handoff*`) and the
+  UDP owner cleanup trial (`build/udp-ctor-work/address-deque-tidy-ob0*`).
+  Their current questions are in [the handoff](RE_HANDOFF.md). Ordinary
+  discarded trial binaries can be regenerated from the retained source
+  recipes when needed.
 - Font native witnesses and execution inputs remain under
   `build/font-markup-stack-20261021/` and `build/font-blend-20261021/`.
   In particular, `local.bin` in the latter is a harness input.
