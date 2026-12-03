@@ -157,7 +157,8 @@ namespace th105 {
 void BgmAllocationManager50::release(unsigned handle)
 {
  EnterCriticalSection(&lock_34.critical_section_04);
- const ResourceHandleToken &token=*reinterpret_cast<const ResourceHandleToken *>(&handle);
+ __declspec(align(8)) ResourceHandleToken token;
+ memcpy(&token, &handle, sizeof(token));
  unsigned short slot=token.slot_00;
  if(generations_14[slot]==token.generation_02){
   generations_14[slot]=0;

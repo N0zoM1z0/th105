@@ -55,7 +55,7 @@ def validate_spec(spec,selected,unit,target_sha):
         and unit.get('source')=='src/audio/BgmServiceLifetime.cpp' and unit.get('enable_gs') is True
         and unit.get('link_runtime')=='static' and unit.get('link_xiph_sdk') is True
         and unit.get('linked_coff_sources')==['src/library/UnsignedIntList.cpp','src/library/UnsignedIntVector.cpp']
-        and {f['address'] for f in unit['functions']}=={'0x004032F0','0x004033C0','0x00403ED0','0x004034F0'},
+        and {f['address'] for f in unit['functions']}=={'0x004032F0','0x004033C0','0x00403ED0','0x004034F0','0x00404270'},
         'list growth actual BGM source graph differs')
     pins=spec['source_pins'];expected={str(p.relative_to(ROOT)) for p in inputs(unit)}
     require(isinstance(pins,dict) and set(pins)==expected and all(isinstance(v,str) and len(v)==64
@@ -148,7 +148,10 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,origins,read):
     require(digest(read(0x405200,167))=='f225dfcb190c5b55cba3f65a784ba7a244a15da3670549afac6573f6c4166421', 'list growth independent exact native owner changed')
     native_calls=[i.address for i in core.decode_closed_body(read(0x405200,167),0x405200) if i.group(capstone.CS_GRP_CALL)
         and i.operands[0].type==capstone.x86.X86_OP_IMM and i.operands[0].imm==0x402700]
-    require(parent_calls==[0xe0] and native_calls==[0x405286],
+    bgm_site=0x404307
+    require(parent_calls==[bgm_site-0x404270] and native_calls==[0x405286]
+        and any(i.address==bgm_site and i.bytes[0]==0xe8 and i.operands[0].imm==0x402700
+                for i in core.decode_closed_body(read(0x404270,184),0x404270)),
         'list growth actual caller edges differ')
     handler=loc('__ehhandler$'+SYMBOL,'CIL library: CIL module');hb=core.linked_body(pe,functions,handler)
     require(len(hb)==27,'list growth whole handler extent differs')
@@ -178,7 +181,7 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,origins,read):
     hits=[r['address'] for r in rows if int(r['size'],0)==165 and rebound(int(r['address'],0))[0]==read(int(r['address'],0),165)]
     require(hits==['0x00402700'],'list growth full inventory uniqueness differs')
     return dict(address=anchor['address'],size=165,sha256=digest(canonical),source_va=hex(start),symbol=SYMBOL,
-        native_owner='0x00405200',source_owner=hex(parent),source_owner_exact=False,owner_sites=[hex(a) for a in native_calls],calls=cs,references=rs,inventory_hits=hits,
+        native_owner='0x00405200',source_owner=hex(parent),bgm_owner_site=hex(bgm_site),owner_sites=[hex(a) for a in native_calls],calls=cs,references=rs,inventory_hits=hits,
         logic_support=logic_proofs,support=support,throw=throw,throw_metadata=throw_metadata_proof,
         eh=dict(handler_sha256=digest(hc),action_sha256=digest(ac),**metadata),masked_bytes=0,unequal_bytes=0)
 
@@ -191,8 +194,8 @@ def validate(rule,selected,rows,read,target_sha):
         require(next(r for r in rows if r['address']=='0x00405200')['status']=='matching','list growth parent not accepted')
         tools,_=core.pinned_tools(True)
         require(all(core.sha(tools/name)==sha for name,sha in HEADERS.items()),'list growth standard header pin differs')
-        core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,{'0x004032F0','0x004033C0','0x00403ED0','0x004034F0'})
-        require(len(roots)==4 and all(r['result']=='exact' for r in roots),'list growth real BGM owner/roots differ')
+        core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,{'0x004032F0','0x004033C0','0x00403ED0','0x004034F0','0x00404270'})
+        require(len(roots)==5 and all(r['result']=='exact' for r in roots),'list growth real BGM owner/roots differ')
         image=ROOT/unit['object'];pe=pefile.PE(str(image));game=pefile.PE(str(core.comparator().TARGET));maps=image.with_suffix('.map').read_text()
         origins={r['address']:r for r in csv.DictReader((ROOT/'config/function-origins.csv').open())}
         proof=qualify(pe,game,core.parse_map(maps),core.parse_map_symbols(maps),image.with_suffix('.ltcg.obj').name,anchor,rows,origins,read)

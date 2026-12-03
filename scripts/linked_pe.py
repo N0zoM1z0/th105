@@ -263,8 +263,8 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                     raise ValueError("source-only caller requires a normal constructor/stdcall function and complete cleanup EH")
             if through_exact:
                 parent = callers[0].get("private_from", {})
-                if ("via" in parent or "through_exact_caller" in parent or "caller_eh" in witness):
-                    raise ValueError("exact caller extension needs a public or directly witnessed private parent")
+                if (not supports_exact_parent(witness, parent) or "caller_eh" in witness):
+                    raise ValueError("exact caller extension needs a bounded direct caller chain")
         elif "vtable_entry" in function:
             continue
         else:
@@ -1173,8 +1173,15 @@ def private_path_witness(function: dict, unit: dict, pe, functions: dict, export
             "scope": "complete normal caller CFG and source address-role/relocation witnesses only; no caller byte or EH equality"}
 
 
+def supports_exact_parent(contract: dict, parent: dict) -> bool:
+    # A cleanup may follow one already-witnessed exact direct call. The
+    # direct edge cannot extend another such edge, so the chain is bounded.
+    return "via" not in parent and ("through_exact_caller" not in parent
+        or "cleanup" in contract and "cleanup" not in parent)
+
+
 def private_direct_sites(contract: dict) -> list[str]:
-    """Keep the legacy single edge or explicitly attest both constructor edges."""
+    """Explicit direct edges; a three-site caller must replay exactly."""
     address = lambda value: isinstance(value, str) and re.fullmatch(r"0x[0-9A-Fa-f]{8}", value)
     if not isinstance(contract, dict) or not address(contract.get("caller")):
         raise ValueError("private caller address is malformed")
@@ -1194,10 +1201,12 @@ def private_direct_sites(contract: dict) -> list[str]:
             and contract["source_only_caller"] is True and address(contract["site"])):
         return [contract["site"]]
     sites = contract.get("sites")
-    if (set(contract) != {"caller", "sites"} or not isinstance(sites, list)
-            or len(sites) != 2 or any(not address(site) for site in sites)
+    exact_three = (set(contract) == {"caller", "sites", "through_exact_caller"}
+                   and contract["through_exact_caller"] is True)
+    if ((not exact_three and set(contract) != {"caller", "sites"}) or not isinstance(sites, list)
+            or len(sites) != (3 if exact_three else 2) or any(not address(site) for site in sites)
             or [int(site, 0) for site in sites] != sorted({int(site, 0) for site in sites})):
-        raise ValueError("private constructor witness needs exactly two distinct ordered call sites")
+        raise ValueError("private multi-site witness needs every distinct ordered call site")
     return sites
 
 
@@ -1249,7 +1258,8 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
         validate_caller_eh(contract, unit)
     sites = [contract["site"]] if eh_caller else private_direct_sites(contract)
     data = (caller_data_witness(pe, source_instructions, functions, bindings, game_range)
-            if "sites" in contract or contract.get("source_only_caller") is True or member_leaf else [])
+            if ("sites" in contract and not through_exact) or contract.get("source_only_caller") is True
+            or member_leaf else [])
     if "sites" not in contract and not eh_caller and not through_exact and not contract.get("source_only_caller") and not member_leaf:
         validate_body_relocations(pe, parent, len(source), [])
     source_calls = [i.address for i in source_instructions
@@ -1283,7 +1293,9 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
                 "target_caller_sha256": hashlib.sha256(target).hexdigest()}
     target_calls = [i.address for i in decode_closed_body(target, target_parent)
                     if i.size == 5 and i.bytes[0] == 0xe8 and i.operands[0].imm == target_start]
-    if len(source_calls) != len(sites) or target_calls != [int(site, 0) for site in sites]:
+    if (len(source_calls) != len(sites) or target_calls != [int(site, 0) for site in sites]
+            or through_exact and [site - parent for site in source_calls]
+            != [site - target_parent for site in target_calls]):
         raise ValueError("private linked function needs all declared direct calls in both closed caller bodies")
     mappings = [mapping for mapping in caller.get("rel32_targets", [])
                 if mapping.split("=", 1)[0] == function["symbol_base"]]
@@ -1437,8 +1449,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         if contract.get("through_exact_caller") is True:
             parents = [f for f in unit["functions"] if f["address"] == contract["caller"]]
             if (len(parents) != 1
-                    or any(k in parents[0].get("private_from", {}) for k in ("through_exact_caller", "via"))):
-                raise ValueError("exact private caller replay cannot recurse or use an implicit path")
+                    or not supports_exact_parent(contract, parents[0].get("private_from", {}))):
+                raise ValueError("exact private caller replay needs a bounded direct caller chain")
             parent_reports = compare_linked(name, unit, {contract["caller"]}, image)
             if len(parent_reports) != 1 or parent_reports[0].get("result") != "exact":
                 raise ValueError("private caller does not replay exact in the current image")

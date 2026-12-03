@@ -1,5 +1,24 @@
 # BGM loading worker and handle-token consumers
 
+## Exact release through shutdown
+
+`BgmAllocationManager50::release @ 0x00404270` is exact 184/184.
+Shutdown remains 449/449 and reaches the private EAX entry at
+`0x00403571`, `0x004035B9` and `0x0040360D`. A separately emitted SDK
+checked pointer accessor removes inlined vector checks. Copying the
+actual packed token into an aligned local then recovers the original
+register schedule and `0x0c` stack allocation. Aligning the free-list
+index instead emits the right length but leaves an extra eight-byte
+frame gap.
+
+`scripts/repo-python scripts/build.py --unit exact-first-bgm-service-lifetime --compare --json`
+checks release, shutdown and the three service/member lifetimes. The
+stream destructor's independent witness now uses the exact owning
+manager destructor call at `0x00403FD3`; its cleanup still reaches the
+exact reader owner. The loading worker itself is still nonexact.
+
+## Loading worker
+
 The complete 461-byte403CE0 body is now source-present and independently authored.
 Exact second-thread wrapper 403B70 calls it at 403B7C after successful COM
 initialization; the wrapper itself owns COM shutdown. The worker does not

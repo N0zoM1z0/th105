@@ -89,6 +89,13 @@ A direct call (`via = []`) supports a separately instantiated SDK checked deque
 const dereference. `CScript::next_command` uses it at `0x00405AF9`; the leaf's
 source ledger row is identified as compiler-owned.
 
+The direct `private_from` witness can also name three ordered sites in a
+freshly exact caller. BGM shutdown uses this for its active, pending and
+retired token release calls. A cleanup witness can follow one exact
+direct caller edge, as for the BGM manager → stream → reader destructors.
+Comparison replays each caller and its declared cleanup regions before
+accepting the next body.
+
 Unit `link_data_targets` explicitly binds only existing game data and named
 Win32 IAT cells. A generated COFF file contains an absolute external symbol
 table with **zero sections and no code/data payload**. Every declared field

@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`BgmAllocationManager50::release @ 0x00404270` matches 184/184 through all
+three calls from exact shutdown. The checked vector accessor remains out
+of line and the aligned token copy restores the native frame. See
+[the BGM release note](BGM_LOADING_WORKER_2026_10_30.md#exact-release-through-shutdown).
+
 `CHandleManagerLookupView::lookup_token @ 0x00417800` matches 196/196
 and 79/79 cleanup bytes in the wave-handle-gain unit. The genuine gain
 caller stays exact. BGM lookup `0x00404330` also matches 196/196 and

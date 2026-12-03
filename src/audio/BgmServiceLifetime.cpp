@@ -1,4 +1,10 @@
 #include "platform/BattleThreadHandleRuntime.cpp"
+#include <vector>
+
+namespace th105 { struct BgmStreamAllocationView; }
+extern template std::vector<th105::BgmStreamAllocationView *>::reference
+    std::vector<th105::BgmStreamAllocationView *>::at(std::size_t);
+
 #include "audio/BgmStreamAllocation.cpp"
 // Native4032F0/4033C0 own the service at7026E0. This models its natural
 // B4-byte member extent, not the following four-byte linker alignment gap.

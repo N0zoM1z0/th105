@@ -3445,7 +3445,13 @@ origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Packed-token release invalidates the slot generation, destroys the stream and recycles the handle under the BGM manager lock. The generated container and cleanup code has separate ownership."
+evidence = "Packed-token release invalidates the slot generation, destroys the stream and recycles the handle under the BGM manager lock. The complete body matches through the actual shutdown."
+required_body_hashes = [{ address = "0x00404270", size = 184, sha256 = "5c747544cae687fc75b6bd7cafbfbdd87929914702e1246cdb343ff17385792d" }]
+required_direct_edges = [
+  { caller = "0x004034F0", site = "0x00403571", target = "0x00404270", caller_status = "matching" },
+  { caller = "0x004034F0", site = "0x004035B9", target = "0x00404270", caller_status = "matching" },
+  { caller = "0x004034F0", site = "0x0040360D", target = "0x00404270", caller_status = "matching" },
+]
 
 [[rules]]
 id = "bgm-loading-worker-authored-106a"

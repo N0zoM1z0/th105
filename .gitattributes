@@ -61,6 +61,7 @@ src/input/InputCluster.hpp text eol=lf
 src/input/InputManager.cpp text eol=lf
 src/input/InputManager.hpp text eol=lf
 src/input/InputStateTableUpdate.cpp text eol=lf
+src/library/BgmPointerAccessor.cpp text eol=lf
 src/library/UnsignedIntList.cpp text eol=lf
 src/library/UnsignedIntVector.cpp text eol=lf
 src/library/WaveFreeSlotErase.cpp text eol=lf

@@ -22,8 +22,10 @@ def validate(contract, function, unit):
         raise ValueError('private cleanup child needs one exact caller with full static cleanup evidence')
     parent_edge = parents[0].get('private_from')
     if parent_edge is not None and (
-            not isinstance(parent_edge, dict) or set(parent_edge) != {'caller', 'site'}
-            or any(not address(value) for value in parent_edge.values())):
+            not isinstance(parent_edge, dict)
+            or set(parent_edge) not in ({'caller', 'site'}, {'caller', 'site', 'through_exact_caller'})
+            or not address(parent_edge['caller']) or not address(parent_edge['site'])
+            or parent_edge.get('through_exact_caller', True) is not True):
         raise ValueError('cleanup parent may only be public or independently direct-call witnessed')
 
 

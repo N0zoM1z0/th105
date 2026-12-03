@@ -4,7 +4,7 @@ unit = "exact-first-bgm-stream-lifetime"
 [source_pins]
 "src/assets/ResourceHandleManager.hpp" = "211e69b06bd3e529243444e4d1628730ed8d434e02d7f907d87a3019217e3f42"
 "src/audio/BgmHandleResult.hpp" = "2f3e4d32d5d0a4a0748c9fa06d2cfc4ca37897abc15d52675348382a7d591ca6"
-"src/audio/BgmStreamAllocation.cpp" = "705a8f1a09a050710489816e113c7edec6b252648be40de95ce546d8533c0c57"
+"src/audio/BgmStreamAllocation.cpp" = "db3c2ef7b9e86549c852f833840edae3e6ef6588c9b67cfd5f0a740c044b6425"
 "src/audio/DirectSound.hpp" = "515777a63a7efcd11884ed248d1ae0f0c21c9283df06ed8e8cf05dfc9e7afea3"
 "src/audio/DirectSoundResourceLifetime.cpp" = "69c2fd129bc2ec37e3b122ec1d3d9713507387d267d92ce5db9226ea7abc0582"
 "src/audio/OggDataSource.hpp" = "3b4c50ae80198d1a79418482bee8da05629b4a17c6438039fc46929f8b6842cd"

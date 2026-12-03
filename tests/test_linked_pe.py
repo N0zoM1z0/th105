@@ -302,6 +302,33 @@ class LinkedPeTests(unittest.TestCase):
         bad = copy.deepcopy(f); bad["pe"].data[0x1005:0x100a] = b"\x90" * 5
         with self.assertRaises(ValueError): linked.private_caller_witness(**bad)
 
+    def test_exact_caller_three_sites_need_complete_replay_and_all_edges(self):
+        import hashlib
+        f = self.private_fixture()
+        root, child = self.start, self.start + 0x20
+        raw = b''.join(b'\xe8' + struct.pack('<i', child-root-stop) for stop in (5, 10, 15)) + b'\xc3'
+        target = b''.join(b'\xe8' + struct.pack('<i', 0x1000-stop) for stop in (5, 10, 15)) + b'\xc3'
+        f['pe'].data[0x1000:0x1020] = raw + b'\xcc' * (0x20-len(raw))
+        f['read_target'] = lambda a, n: target[:n]
+        f['ledger']['0x00401000'].update(size=str(len(target)), status='matching')
+        sites = ['0x00401000', '0x00401005', '0x0040100A']
+        contract = dict(caller='0x00401000', sites=sites, through_exact_caller=True)
+        f['function']['private_from'] = contract
+        h = hashlib.sha256(target).hexdigest()
+        f['exact_caller_replay'] = dict(result='exact', address='0x00401000',
+            linked_function_va=f'0x{root:08X}', validated_data_references=[], private_caller_witness=None,
+            source_body_sha256=hashlib.sha256(raw).hexdigest(),
+            target_sha256=h, object_compared_sha256=h)
+        self.assertEqual(linked.private_caller_witness(**f)['target_sites'], sites)
+        for wrong in (sites[:2], sites[::-1], [*sites[:2], sites[1]], [*sites[:2], '0x0040100B']):
+            contract['sites'] = wrong
+            with self.subTest(sites=wrong), self.assertRaises(ValueError):
+                linked.private_caller_witness(**f)
+        contract['sites'] = sites
+        f.pop('exact_caller_replay')
+        with self.assertRaises(ValueError):
+            linked.private_caller_witness(**f)
+
     def test_exact_private_parent_contract_requires_an_explicit_direct_ancestor(self):
         f = self.private_fixture()
         f['unit']['functions'].append({'address':'0x00403000','symbol_base':'_leaf@4',

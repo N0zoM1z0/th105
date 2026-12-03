@@ -89,6 +89,20 @@ class CleanupCallerTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 core.validate_contract(args['unit'], set())
 
+    def test_cleanup_can_follow_one_exact_direct_witness(self):
+        args, _ = self.fixture()
+        unit = args['unit']
+        unit['functions'].append(dict(address='0x00400000', symbol_base='_root'))
+        parent = unit['functions'][0]
+        parent['private_from'] = dict(caller='0x00400000', site='0x00400005',
+                                      through_exact_caller=True)
+        core.validate_contract(unit, set())
+        # An additional exact dependency (including a cycle) is not allowed.
+        unit['functions'][-1]['private_from'] = dict(caller=parent['address'],
+                                                     site='0x00401005', through_exact_caller=True)
+        with self.assertRaises(ValueError):
+            core.validate_contract(unit, set())
+
     def test_missing_or_stale_exact_parent_replay_is_rejected(self):
         for key, value in [('result', 'mismatch'), ('source_body_sha256', 'bad'),
                            ('target_sha256', 'bad'), ('validated_cleanup_eh', [])]:
@@ -190,6 +204,8 @@ class CleanupCallerTests(unittest.TestCase):
         result = core.private_caller_witness(**args)
         self.assertEqual(result['exact_caller']['private_caller_witness'], witness)
         parent['private_from']['through_exact_caller'] = True
+        cleanup.validate(args['function']['private_from'], args['function'], args['unit'])
+        parent['private_from']['through_exact_caller'] = False
         with self.assertRaises(ValueError):
             cleanup.validate(args['function']['private_from'], args['function'], args['unit'])
 
