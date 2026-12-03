@@ -481,3 +481,34 @@ permutations, empty `case 5:`/`default:` labels, a goto-placed head after case
 restore the head after case 9, and a jump to the next instruction is removed
 before code motion. `_ReadWriteBarrier()` at the 817 case 0 or 848 retire sites
 also disturbs other merges and x87 orders (12 hunks).
+
+### How our build loses the footer pad (2026-12-03)
+
+`headctx*.gdb` (in `build/udonge-headmerge-work/`) prints what precedes the
+footer head at each c2 stage. Our pipeline is:
+
+1. The front end emits case 9's `break` as an `OPGOTO`. The first
+   `FgFlowOpts` removes it as a jump to the next instruction, so case 9 falls
+   into the head. Writing the head after case 6/7 with `goto`s does not help:
+   the block order is already head-after-case-9 by the first late flow-opt
+   pass.
+2. After coloring, `GrgAirlockEnterloads` (mode 1) gives the head block
+   enter-loads of 2 (and once 1 and -1). Single-successor predecessors get
+   them before their own `jmp`. The dispatch's `ja` edge gets an airlock
+   block. `FgInsertAirlockBlock` puts it directly before the head, so case 9
+   gains a `jmp HEAD` over it.
+3. `GrgSpillCheapSyms` later drops the constant 2, which leaves the airlock
+   as a bare `jmp HEAD` pad. `MscShrinkWrap` (called from `MdmGenProlog`)
+   runs `FgThreadDFOAndFreeDeadCode` and `FgFlowOpts`, which remove the pad.
+   Skipping those two calls in gdb only delays the removal to the first
+   PostCodegen flow-opt pass.
+
+The pad state (`case 9 ... jmp HEAD; P: jmp HEAD; HEAD`) is close to what the
+target needs, but it is not enough. Cases 1, 3 and 4 end in single-successor
+jumps, so they keep targeting HEAD and would claim the move before case 6/7
+does. `FgCodeMotion` phase 2 has a second move rule: a jump's target region
+is moved when the label is preceded by an unconditional jump. It has the same
+dependence on the head's predecessor. The original must therefore have had,
+at code-motion time, either case 0..4 jumps aimed at a different label than
+case 6/7A's, or a head predecessor that changed during the walk. Neither
+happens in our compile.
