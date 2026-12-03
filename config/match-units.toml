@@ -18925,7 +18925,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898
 
 [units.exact-first-network-rejection]
 kind = "linked_candidate"
-source = "src/network/NetworkWinsockReceiveThread.cpp"
+source = "src/network/NetworkWinsockReceiveLinked.cpp"
 object = "build/match-units/ExactFirst_NetworkRejection.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -18933,7 +18933,6 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_cil_sources = [
   { source = "src/network/NetworkWinsockPeerRemoval.cpp", inline_mode = "default" },
-  { source = "src/network/NetworkWinsockAccept.cpp", inline_mode = "default" },
   { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
 ]
 link_import_targets = ["_sendto@24=0x006898CC"]
@@ -18947,13 +18946,23 @@ link_data_targets = [
   "__imp__CreateThread@24=__imp__CreateThread@24",
   "__imp__timeGetTime@0=__imp__timeGetTime@0",
 ]
-notes = "Exact private rejection callback with full EH. The live receive loop supplies the bounded opcode-switch call witness; the loop itself is nonexact."
+notes = "Exact private acceptance and rejection with complete cleanup EH. The nonexact receive loop supplies both bounded opcode-switch call witnesses."
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x0041D7C0"
 symbol_base = "?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ"
-rel32_targets = ["?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90"]
+rel32_targets = [
+  "?network_udp_accept@th105@@YGXPAUNetworkUdpAcceptView@1@PBUNetworkAcceptAddress16@1@PBUNetworkAcceptPacketHeader0C@1@@Z=0x00415AB0",
+  "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90",
+]
 switch_payload = { size = 1480, sha256 = "02210eed5a0dd95eb01f1ec29486e561442657f4b1d27da797a928000ca74d55", table_offset = 1424, jump_offset = 173, table_entries = 14, alignment_hex = "" }
+
+[[units.exact-first-network-rejection.functions]]
+address = "0x00415AB0"
+symbol_base = "?network_udp_accept@th105@@YGXPAUNetworkUdpAcceptView@1@PBUNetworkAcceptAddress16@1@PBUNetworkAcceptPacketHeader0C@1@@Z"
+private_from = { caller = "0x0041D7C0", site = "0x0041DAC3", source_only_caller = true }
+eh_cleanup = { handler = "0x006BD6C0", info = "0x006E3C90" }
+rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x00415B90"
@@ -19193,19 +19202,6 @@ rel32_targets = [
   "_invalid_parameter_noinfo=0x0068A143",
   "@__security_check_cookie@4=0x00689D25",
 ]
-
-[units.cross-v106a-network-winsock-accept]
-kind = "probe"
-source = "src/network/NetworkWinsockAccept.cpp"
-object = "build/match-units/CrossV106a_NetworkWinsockAccept.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = true
-notes = "Complete223-byte opcode6 acceptance handler, full native fastcall-compatible body with nested RAII endpoint/callback locks. Packed12-byte header is viewed at received buffer+1. Ordinary223/223 nonexact on entry saves and EH-state scheduling; real223-byte resolved LTCG recovers EH-state windows but not save ordering. Native linked GS/EH replay remains unsupported. Original standard/private spelling and TU are unknown; no ABI wrapper, synthetic caller or exact credit."
-
-[[units.cross-v106a-network-winsock-accept.functions]]
-address = "0x00415AB0"
-symbol_base = "?network_udp_accept@th105@@YIXPBUNetworkAcceptAddress16@1@PAUNetworkUdpAcceptView@1@PBUNetworkAcceptPacketHeader0C@1@@Z"
-dir32_targets = ["__ehhandler$?network_udp_accept@th105@@YIXPBUNetworkAcceptAddress16@1@PAUNetworkUdpAcceptView@1@PBUNetworkAcceptPacketHeader0C@1@@Z=__ehhandler$?network_udp_accept@th105@@YIXPBUNetworkAcceptAddress16@1@PAUNetworkUdpAcceptView@1@PBUNetworkAcceptPacketHeader0C@1@@Z"]
 
 [units.gpt-web-iku-action-state]
 kind = "probe"

@@ -7,6 +7,11 @@ Use `gpt-6.2-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`NetworkWinsock_accept_connection @ 0x00415AB0` matches 223/223 plus
+95 cleanup EH bytes. The shared guard restores both unwind calls; the
+owner-first declaration lets VC8 recover ECX sender and EDX owner at the
+real call from the receive switch. See [UDP acceptance](NETWORK_UDP_ACCEPT_2026_10_16.md).
+
 `NetworkWinsock_receive_rejection @ 0x00415B90` matches 122/122 plus
 79 cleanup EH bytes. Rooting the actual guard destructor preserves ECX,
 and its 13-byte body also replays. The bounded receive switch proves the

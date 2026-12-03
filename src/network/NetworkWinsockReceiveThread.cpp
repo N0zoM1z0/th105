@@ -1,3 +1,4 @@
+#include "network/NetworkReceiveLock.hpp"
 #include "network/NetworkWinsockPeerRemoval.hpp"
 #include "platform/BattleThreadHandle.hpp"
 #include <map>
@@ -86,16 +87,6 @@ struct NetworkReceiveAccept0C {
     unsigned char unreviewed_0a[2];
 };
 #pragma pack(pop)
-
-class NetworkReceiveLock {
-public:
-    explicit NetworkReceiveLock(CriticalSectionWrapper *lock) : lock_(lock)
-    { EnterCriticalSection(&lock_->critical_section_04); }
-    ~NetworkReceiveLock()
-    { LeaveCriticalSection(&lock_->critical_section_04); }
-private:
-    CriticalSectionWrapper *lock_;
-};
 
 class NetworkWinsockReceiveView {
 public:
@@ -333,8 +324,8 @@ typedef char ReceiveWorkerOffset[offsetof(NetworkWinsockReceiveView, connection_
 struct NetworkAcceptAddress16;
 struct NetworkUdpAcceptView;
 struct NetworkAcceptPacketHeader0C;
-void __fastcall network_udp_accept(const NetworkAcceptAddress16 *sender,
-    NetworkUdpAcceptView *owner, const NetworkAcceptPacketHeader0C *packet);
+void __stdcall network_udp_accept(NetworkUdpAcceptView *owner,
+    const NetworkAcceptAddress16 *sender, const NetworkAcceptPacketHeader0C *packet);
 // The complete target preserves all other incoming registers and pops only
 // its owner pointer: ECX sender, EDX request payload, stack owner.
 void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sender,
@@ -602,8 +593,8 @@ void NetworkWinsockReceiveView::receive_loop()
         case 6: {
             const NetworkReceiveAccept0C *accepted = reinterpret_cast<const NetworkReceiveAccept0C *>(payload);
             if (size == accepted->size_08 + 12)
-                network_udp_accept(reinterpret_cast<const NetworkAcceptAddress16 *>(&sender),
-                    reinterpret_cast<NetworkUdpAcceptView *>(this),
+                network_udp_accept(reinterpret_cast<NetworkUdpAcceptView *>(this),
+                    reinterpret_cast<const NetworkAcceptAddress16 *>(&sender),
                     reinterpret_cast<const NetworkAcceptPacketHeader0C *>(payload));
             break;
         }

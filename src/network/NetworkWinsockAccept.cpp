@@ -1,5 +1,5 @@
 #include "network/NetworkUdpEvent.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "network/NetworkReceiveLock.hpp"
 
 namespace th105 {
 struct NetworkAcceptAddress16 {
@@ -13,19 +13,6 @@ struct NetworkAcceptPacketHeader0C {
     unsigned short unreviewed_0a;
 };
 #pragma pack(pop)
-class NetworkAcceptLock {
-public:
-    explicit NetworkAcceptLock(CriticalSectionWrapper *lock) : lock_(lock)
-    {
-        EnterCriticalSection(&lock_->critical_section_04);
-    }
-    ~NetworkAcceptLock()
-    {
-        LeaveCriticalSection(&lock_->critical_section_04);
-    }
-private:
-    CriticalSectionWrapper *lock_;
-};
 struct NetworkUdpAcceptView {
     unsigned char unreviewed_000[0x80];
     INetworkUDPEventProc *callback_080;
@@ -40,14 +27,15 @@ struct NetworkUdpAcceptView {
     unsigned int state_144;
 };
 
-void __fastcall network_udp_accept(const NetworkAcceptAddress16 *sender,
-    NetworkUdpAcceptView *owner, const NetworkAcceptPacketHeader0C *packet)
+// The linked receive caller gives the owner and sender their private registers.
+void __stdcall network_udp_accept(NetworkUdpAcceptView *owner,
+    const NetworkAcceptAddress16 *sender, const NetworkAcceptPacketHeader0C *packet)
 {
     if (owner->state_144 == 3) {
-        NetworkAcceptLock endpoint_lock(&owner->endpoint_lock_0e0);
+        NetworkReceiveLock endpoint_lock(&owner->endpoint_lock_0e0);
         owner->endpoint_0c0 = *sender;
         owner->probe_count_0d4 = 0;
-        NetworkAcceptLock callback_lock(&owner->callback_lock_084);
+        NetworkReceiveLock callback_lock(&owner->callback_lock_084);
         if (owner->callback_080)
             owner->callback_080->on_accepted(packet->code_04, packet + 1, packet->size_08);
         owner->state_144 = 0;
