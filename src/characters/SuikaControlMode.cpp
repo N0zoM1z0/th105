@@ -4,6 +4,14 @@ namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (field_13c==700 || field_13c==0)
 #define FRONT (*reinterpret_cast<SuikaControlSequenceView *>(reinterpret_cast<unsigned char *>(this)+0x55C)->at(0))
+
+static __forceinline void publish_launch_motion(SuikaControlModeView &fighter, short phase)
+{
+    fighter.field_788 = 0.5f;
+    fighter.set_action(701);
+    fighter.field_76a = phase;
+}
+
 void SuikaControlModeView::update_control_mode()
 {
     --field_768;
@@ -13,7 +21,7 @@ void SuikaControlModeView::update_control_mode()
     if (field_13c>49 && field_13c<150) {
         field_76c=0; field_76a=0; field_766=0; field_768=0; field_764=0;
     }
-    if (field_13c<200) { field_76c=0; field_764=0; }
+    if (field_13c<=199) { field_76c=0; field_764=0; }
     if (field_13c>=50 && field_13c<=149 && field_113!=255) field_113=255;
     if (field_55a<1) return;
     switch (FRONT) {
@@ -28,24 +36,28 @@ void SuikaControlModeView::update_control_mode()
                 if (field_104==1) {
                     field_780=static_cast<float>(R(5))+5.0;
                     field_784=static_cast<float>(R(4))+8.0;
+                    publish_launch_motion(*this, 3);
                 } else {
                     field_780=-5.0-static_cast<float>(R(5));
                     field_784=static_cast<float>(R(4))+8.0;
+                    publish_launch_motion(*this, 3);
                 }
             } else if (field_0ec>960.0) {
                 if (field_104==1) {
                     field_780=-5.0-static_cast<float>(R(5));
                     field_784=static_cast<float>(R(4))+8.0;
+                    publish_launch_motion(*this, 3);
                 } else {
                     field_780=static_cast<float>(R(5))+5.0;
                     field_784=static_cast<float>(R(4))+8.0;
+                    publish_launch_motion(*this, 3);
                 }
             } else {
                 field_780=5.0-static_cast<float>(R(10));
                 field_784=static_cast<float>(R(4))+8.0;
-                field_788=0.5f; set_action(701); field_76a=3; return;
+                publish_launch_motion(*this, 3);
+                return;
             }
-            field_788=0.5f; set_action(701); field_76a=3;
         }
         if (field_76a==3 && field_170->field_174>0 && READY) {
             face_opponent_and_flip_horizontal_velocity(); set_action(711); field_76a=4; return;
@@ -56,23 +68,32 @@ void SuikaControlModeView::update_control_mode()
                 if (field_104==1) {
                     field_780=static_cast<float>(R(5))+5.0;
                     field_784=static_cast<float>(R(4))+12.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 } else {
                     field_780=-5.0-static_cast<float>(R(5));
                     field_784=static_cast<float>(R(4))+12.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 }
             } else if (field_0ec>960.0) {
                 if (field_104==1) {
                     field_780=-5.0-static_cast<float>(R(5));
                     field_784=static_cast<float>(R(4))+12.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 } else {
                     field_780=static_cast<float>(R(5))+5.0;
                     field_784=static_cast<float>(R(4))+12.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 }
             } else {
                 field_780=5.0-static_cast<float>(R(10));
-                field_784=static_cast<float>(R(4))+12.0;
+                field_784=static_cast<float>(R(4))+10.0;
+                publish_launch_motion(*this, 1);
+                return;
             }
-            field_788=0.5f; set_action(701); field_76a=1; return;
         }
         return;
     case 4: case 5: case 6: case 7:
@@ -86,23 +107,32 @@ void SuikaControlModeView::update_control_mode()
                 if (field_104==1) {
                     field_780=static_cast<float>(R(5))+10.0;
                     field_784=static_cast<float>(R(4))+10.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 } else {
                     field_780=-10.0-static_cast<float>(R(5));
                     field_784=static_cast<float>(R(4))+10.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 }
             } else if (field_0ec>960.0) {
                 if (field_104==1) {
                     field_780=-10.0-static_cast<float>(R(5));
                     field_784=static_cast<float>(R(4))+10.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 } else {
                     field_780=static_cast<float>(R(5))+10.0;
                     field_784=static_cast<float>(R(4))+10.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 }
             } else {
                 field_780=10.0-static_cast<float>(R(20));
                 field_784=static_cast<float>(R(4))+12.0;
+                publish_launch_motion(*this, 1);
+                return;
             }
-            field_788=0.5f; set_action(701); field_76a=1; return;
         }
         return;
     case 8: case 9: case 10: case 11:
@@ -134,11 +164,15 @@ void SuikaControlModeView::update_control_mode()
         if (field_76a==5) {
             face_opponent_and_flip_horizontal_velocity();
             if (field_170->field_0f0>=200.0 && abs(static_cast<int>(field_0ec-field_170->field_0ec<=350.0)) && R(100)<=80) {
-                field_76a=2; set_sequence(9);
-            } else {
-                field_76a=2; set_sequence(7);
+                field_76a=2;
+                set_sequence(9);
+                zero_velocity_acceleration();
+                return;
             }
-            zero_velocity_acceleration(); return;
+            field_76a=2;
+            set_sequence(7);
+            zero_velocity_acceleration();
+            return;
         }
         return;
     case 12: case 13: case 14: case 15:
@@ -150,7 +184,7 @@ void SuikaControlModeView::update_control_mode()
         if (field_13c==700) set_action(0);
         update_cpu_action_policy(); return;
     case 16: case 17: case 18: case 19:
-        if (field_76a==0 && READY) { set_action(770); field_76a=1; return; }
+        if (field_76a==0 && READY) { set_action(770); break; }
         if (field_76a==1 && READY) { field_76a=2; set_action(750); return; }
         if (field_76a==2 && field_170->field_174>0 && READY) {
             face_opponent_and_flip_horizontal_velocity();
@@ -173,11 +207,18 @@ void SuikaControlModeView::update_control_mode()
             } else {
                 field_780=6.0-static_cast<float>(R(12));
                 field_784=static_cast<float>(R(4))+12.0;
+                field_788 = 0.5f;
+                set_action(701);
+                break;
             }
-            field_788=0.5f; set_action(701); field_76a=1; return;
+            field_788 = 0.5f;
+            set_action(701);
+            break;
         }
         return;
+    default: return;
     }
+    field_76a = 1;
 }
 #undef FRONT
 #undef READY

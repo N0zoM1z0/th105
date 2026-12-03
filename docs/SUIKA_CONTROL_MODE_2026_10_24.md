@@ -1,30 +1,44 @@
-# Suika control mode: complete source and parked callback-layout residual
+# Suika control mode: one remaining motion-tail placement
 
-## Result and reproduction
+Suika Fighter primary slot `+0x5C @0x005AC680` now emits the native
+**3,292 callable / 3,568 total bytes** and all **75 calls**, including 18
+virtual calls. Each motion branch publishes its own action and phase through
+inline `publish_launch_motion`; hoisting that operation changes
+VC8's common tails and removes the native EBX, EBP and EDI constant lifetimes.
+The two sequence-5 exits each reset motion after their callback, which restores
+the native sequence-7/9 merge.
 
-Suika Fighter primary slot `+0x5C @0x005AC680` has complete reviewed source in
-`src/characters/SuikaControlMode.cpp/.hpp`. The target owns **3292 callable
-bytes /3568 complete emitted bytes**. Selected source emits 3564 complete bytes
-and remains **nonexact** at `+2 /0x005AC682`, where register save/zero scheduling
-first differs. Source-present credit is added; no match or exact credit is added.
+The center of the second motion in records 0–3 uses **`R(4) + 10.0`**, not
+`+12.0`. Its jump at `0x005ACBC0` lands at `0x005ACD83`, sharing the 10.0
+conversion with the edge routes from records 4–7. A normalized diff that masks
+branch destinations hid this error.
+
+The remaining mismatch is in records 16–19. Both switch tables and index maps
+match in a replay of all 135 COFF relocations over the full payload. The first
+of **118 differing bytes** is the `0x005AD14E` jump's displacement, at
+`0x005AD14F`. The candidate correctly shares its callback with phase 0 but puts
+the vertical store and callback after the **center** conversion. The target
+hosts them after the **edge** conversion at `0x005AD2E7` and jumps back from
+`0x005AD35A`. Read-only `c2.dll` tracing shows both stores before final
+`FgDoLateFlowOpts`, and only the center store afterward. Inverting the right
+position guard gives the edge path the shared store but moves the center
+conversion ahead of the right edge, so it is not the target layout.
 
 ```sh
-taskset -c 0 nice -n 10 python3 scripts/build.py \
-  --unit exact-first-suika-control-mode --compare --json
+scripts/repo-python scripts/build.py --unit exact-first-suika-control-mode --compare --json
+scripts/repo-python build/suika-control-work/sol-cont12-strict.py build/match-units/ExactFirst_SuikaControlMode.obj
 ```
 
-Both commands correctly return 1. The full audit replays all 143 relocations
-(58 REL32 /85 DIR32), including switch destinations beyond the callable body.
-It checks every emitted byte and section-tail length. Formal comparison and
-full audit reproduce selected private probe01. The VC8 SP1 `/O2` profile is
-unchanged. The formal object/provenance is retained privately.
+The callable comparison is nonexact. See `sol-cont12-formal.json`,
+`sol-cont12-formal-full.txt` and `sol-cont12-last-lateflow.txt` under
+`build/suika-control-work/`. The early comparisons below are historical.
 
 Target callable SHA256:
 `00bbc2d3905fb8b53d8e8a6021c5666a82a9fadf99dd26938def8183d20e7a60`.
 Target full SHA256:
 `8373a0300127bccbc3f2dd49057dacd9264ff6f991e55cb844db3c915c72b279`.
-Selected canonical full SHA256:
-`5c4dd2b795f337de69cb509126b23997b5cacf985049af5b2d4fe039a0d76aab`.
+Current canonical full SHA256:
+`c29473241efb2c1f4f4f5c87de35353fbb1cd0ae12c599f1a48e6e99c8c728e7`.
 
 These are pointer-only call views; never construct or embed them. Existing
 slot 08/0C callees 45BFE0/45C390 support int returns and short/int arguments.
@@ -80,7 +94,7 @@ encoding and hash-attested target bytes.
 | Prefix |Decrement WORD768; clear DWORD724/728 and 6B4..6D0. Signed action 50..149 clears five word lanes; action<=199 separately clears 76C/764. Action 50..149 also compares byte 113 againstFF and writesFF only when different. Signed byte 55A<1 returns before checked deque selection. |
 | Records 0..3 |Ready state 0 selects 770 then 1. State 1/positive peer 170/174 faces, selects 710 then 2. Ready positive-peer state 2 faces and sets motion 701 then 3. Edge-position paths continue into the state 3 check; the central path returns immediately. Ready positive-peer state 3 faces/selects711 then 4. Ready positive-peer state 4 faces, selects motion 701 then 1. No nonpositive-peer fallback store is copied from Alice. |
 | First motion cycle |For ordered x<320, facing+1 uses RNG 5+5, other facing uses-5-RNG5. For ordered x>960 those directions swap. Edge vertical motion is RNG 4+8. Central/default motion is 5-RNG10 and RNG 4+8. All scale stores are.5. |
-| Second motion cycle |Same horizontal branches and bases; every vertical route uses RNG 4+12. All paths select 701 then 1 and return. |
+| Second motion cycle |Same horizontal branches and bases. The edge routes use RNG 4+12; the center uses RNG 4+10. All paths select 701 then 1 and return. |
 | Records 4..7 |Initial 770/1. Positive-peer ready state 1 faces/selects720 then 2. Positive-peer ready state 2 faces and uses the edge 10/-10 bases with RNG 5 and vertical RNG 4+10; center/default uses 10-RNG20 and RNG 4+12. Scale.5/action701 then 1. |
 | Records 8..11 entry |Initial 770/1. Ready state 1 faces/selects730 then 2. State 2 requires positive peer, action 730, sequence 1 and expired timer; face, RNG 100<50 selects sequence 2/state3 and timer=RNG 60+60. Otherwise sequence 3 clears DWORD180, writes byte 184=1 and state 4. |
 | Sequence state 3 |Expired timer and sequence 2 face/select1, clear floatF4 and write state 5. RNG 100<=20 selects sequence 3, clears 180, writes 184=1 and state 4. Both outcomes return. The condition does not require action 730. |
@@ -107,14 +121,9 @@ No large runtime matrix was required for a concrete unresolved ambiguity.
 |03 unselected|Express the two actual shared sequence 3/delay endpoints explicitly. It changes the complete payload to 3552; constant promotion and physical callback sharing remain wrong. This is not an identical-output control or an exact result. |
 |04 rejected|Convert motion RNG unsigned values directly to double to test conversion ownership. Full 3564 and physical calls stay unchanged, but 31 correction operands become qword 2^32 instead of the target's dword 2^32, changing 62 bytes. The float conversions in 01 remain necessary. |
 
-Selected source has all 57 direct CALL sites and both real tails. It merges
-virtual callbacks into 14 physical CALL sites versus 18 native. Native EDI 3
-lifetime, EBP 1-to2 reuse, conditional save placement and the resulting shared
-motion/action epilogues remain unexplained. The similar payload length is
-not a match score. Stop this bounded investigation and select another complete
-family peer; reopen only with new lifetime/partition/TU evidence. No LTCG
-requirement is established. The previous Yukari/Patchouli neutral controls
-remain parked.
+Probe 01 had all 57 direct calls and both external tails but only 14 of the
+18 virtual call sites. The conditional EDI save and EBP 1-to-2 reuse were
+also missing until the branch-local motion publications above.
 
 ## Validation and retained evidence
 

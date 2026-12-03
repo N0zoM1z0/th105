@@ -21174,7 +21174,7 @@ source = "src/characters/SuikaControlMode.cpp"
 object = "build/match-units/ExactFirst_SuikaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Suika slot5C target5AC680;3292 callable/full3568 target bytes. Selected full3564-byte source remains nonexact; native state continuation/unsigned flag/boolean abs/sequence thresholds and both real tails retained. Constant promotion and shared callback layout parked. docs/SUIKA_CONTROL_MODE_2026_10_24.md."
+notes = "Suika slot 5C at 0x005AC680 emits the native 3292 callable and 3568 total bytes. The last motion tail is hosted by the center path instead of the edge; first difference +0xACF. See docs/SUIKA_CONTROL_MODE_2026_10_24.md."
 
 [[units.exact-first-suika-control-mode.functions]]
 address = "0x005AC680"
