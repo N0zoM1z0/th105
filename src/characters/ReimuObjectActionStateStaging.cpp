@@ -1,8 +1,9 @@
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 #include "ReimuObjectOwnerView.hpp"
-// Source hypothesis for the complete ReimuObject496540 void update root.
-// The isolated17-slot owner view preserves target-observed float lifetimes.
-// Original nominal/lifecycle identities and full canonical equality stay open.
-// Original Japanese1.06a only; canonical equality remains unaccepted.
+// ReimuObject update root at 0x00496540 in the original Japanese v1.06a.
+// The 17-slot receiver view preserves observed float lifetimes; its original
+// nominal and lifecycle identities remain open.
 #include "ReimuObjectActionStateStaging.hpp"
 #include "CharacterObjectEffects.hpp"
 #include "CharacterObjectRuntime.hpp"
@@ -66,6 +67,13 @@ public:
         int copied_words, int copied_word_count);
 };
 
+
+static __forceinline void retire_sequence_effect(ReimuObjectActionStateStagingView &object)
+{
+    // TRANSITIONAL: keep the 801/811 retire pair distinct from action 800's tail.
+    _ReadWriteBarrier();
+    --object.state_330;
+}
 
 // Ordinary local exits preserve observed state330 write-before-x87-pop paths.
 
@@ -243,9 +251,8 @@ void th105::reimu_object_model::ReimuObject::dispatch_action_state()
         effect_000.object_y_0ec += effect_000.motion_0f0.velocity_y;
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
-        if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2)
-            {
-            --_root_state.state_330;
+        if (_root_state.counter_144 == 0 && _root_state.frame_timer_142 == 0 && _root_state.frame_140 == 0 && _root_state.sequence_13e == 2) {
+            retire_sequence_effect(_root_state);
             return;
         }
         return;
@@ -617,11 +624,10 @@ advance_and_retire_on_completion:
             effect_000.reset_zero_128 = _root_state.parent_object_34c->parameters_340[0];
             effect_000.object_x_0e8 = _root_state.parent_object_34c->x_ec;
             effect_000.object_y_0ec = _root_state.parent_object_34c->y_f0;
-            if (_root_state.parent_object_34c->sequence_13e == 2)
-                {
-            --_root_state.state_330;
-            return;
-        }
+            if (_root_state.parent_object_34c->sequence_13e == 2) {
+                retire_sequence_effect(_root_state);
+                return;
+            }
         }
         if (_root_state.sequence_13e == 2) {
             reinterpret_cast<float *>(copied_words_340)[1] = static_cast<float>(reinterpret_cast<float *>(copied_words_340)[1] - 1.5);

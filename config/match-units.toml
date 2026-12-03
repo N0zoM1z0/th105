@@ -19670,7 +19670,7 @@ source = "src/characters/ReimuObjectActionStateStaging.cpp"
 object = "build/match-units/GptWeb_ReimuObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "JP 1.06a ReimuObject slot28 update 0x00496540 (46,138 B callable / 47,008 B payload, 22 tables). Action 817 now matches. Action 811's parent-sequence retire branch at 0x00497B18 still targets 0x004967E4 instead of 0x00496C0C. See docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md."
+notes = "JP 1.06a ReimuObject slot28 update 0x00496540 (46,138 callable bytes, 46,128 owned bytes, all 47,008 payload bytes with 22 tables). The TRANSITIONAL barrier in retire_sequence_effect preserves the 801/811 tail merge and keeps it separate from action 800. See docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md."
 
 [[units.gpt-web-reimu-object-action-state.functions]]
 address = "0x00496540"

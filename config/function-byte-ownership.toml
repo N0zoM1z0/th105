@@ -103,8 +103,9 @@ main_excluded_bytes = 7
 extent_end = "0x004A1979"
 remote_bytes = 6282
 owned_bytes = 46128
-remote_exact = false
-evidence = "Current attested IDA function ownership for ReimuObject primary-vtable +0x28 is three executable chunks: [0x00496540,0x0049D169), [0x0049D170,0x004A00ED), and [0x004A00F0,0x004A197A). The provisional main span contains one seven-byte alignment NOP, while the 6,282-byte final chunk lies beyond functions.csv and carries top-level actions 908/951/980/998/999 plus the default owner. The top-level PE switch table at 0x004A197C has 42 destinations; the current source candidate reproduces its 200-byte action selector map 200/200 and emits 42 destination relocations, including the remote owners. Complete root codegen remains nonexact; see docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md."
+remote_exact = true
+exact_evidence = "gpt-web-reimu-object-action-state; build/reimu-tail-work/sol-exact.json; docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md"
+evidence = "ReimuObject primary-vtable +0x28 owns three executable chunks: [0x00496540,0x0049D169), [0x0049D170,0x004A00ED), and [0x004A00F0,0x004A197A). The complete VC8 comparison replays all 46138 physical code bytes, including the 6282-byte remote chunk, and all 47008 payload bytes. The verifier reaches 46128 bytes after excluding the two alignment gaps and validates all 22 switch tables."
 
 [[functions.main_exclusions]]
 start = "0x0049D169"

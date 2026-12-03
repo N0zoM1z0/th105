@@ -677,9 +677,9 @@ have to match.
 ### Transitional constructs for a single late-pass decision
 
 When a gdb veto of one late-pass decision makes a root exact but no natural
-source form is known, two zero-byte constructs can stand in. They are
-transitional: mark them `TRANSITIONAL` in the source line, the ledger
-evidence and the unit notes, and keep looking for the original form.
+source form is known, a zero-byte construct can sometimes stand in. Mark it
+`TRANSITIONAL` in the source, ledger evidence and unit notes, and keep
+looking for the original form.
 
 - **Keep a constant live at a join:** `if(x<K) f(); else f();` with identical
   call arms keeps the compare with `K` until register allocation, then tail
@@ -690,6 +690,10 @@ evidence and the unit notes, and keep looking for the original form.
   `#pragma intrinsic`) at the start of one successor becomes that successor's
   only DAG head in `FgTryHeadMerge`, so nothing is hoisted. It emits no code.
   Udonge 802 used this.
+- **Distinguish one pair of retire tails:** put the same `_ReadWriteBarrier()`
+  before the terminal write on both paths that should merge. In Reimu this
+  prevents the common-tail merge into 800 but lets the 801/811 pair match.
+  Putting it only at 811 prevents both merges.
 
 ### Label reference order drives final-flow merges
 

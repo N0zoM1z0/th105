@@ -113,8 +113,8 @@ groups after moving its two terminal packet calls into the health/burst
 branches. Packet arrays for 822, 869, 900, 902, 903, and 908 are scoped to
 their owning cases, allowing the compiler to reuse stack storage.
 
-The exact 66-byte helper at `0x004963A0` remains independently exact. For
-current root status, see [the remaining 811 branch](#817-closes-and-only-the-811-retire-branch-remains).
+The exact 66-byte helper at `0x004963A0` remains independently exact. For the
+current root, see [the complete match](#complete-match-801-and-811-share-a-retire-tail).
 
 ## Focused reproduction
 
@@ -623,15 +623,31 @@ remaining commutative x87 operand orders in 817, 869, 901 and 908.
 The canonical build (`build/reimu-tail-work/sol-selected.json`) still fails.
 Across all 47,008 bytes after relocation replay, only `0x00497B1A..1B` differ
 (`sol-selected-full-delta.txt`): action 811's parent-sequence `je` retires
-through `0x004967E4`, not `0x00496C0C` in action 804. All 22 switch tables,
-their padding and both index maps have the target bytes. There is no new
-exact ledger entry.
+through `0x004967E4`, not `0x00496C0C` in action 801. All 22 switch tables,
+their padding and both index maps already have the target bytes in this
+intermediate build.
 
 `FgDoCommonTailMerge` first folds that guard into action 800's retire under
 `FgTailMergeWithoutCheck`. Vetoing only that exception in a compiler trace
 leaves the ordinary threshold at 12 versus the required greater than 20;
 the compiler then selects the target host. The diagnostic object passes the
-full payload verifier but is not a source match. The remaining work is to
-recover a natural 811 branch shape that makes that one merge ineligible;
-a direct goto to 804's footer changes the optimizer's earlier graph and
-still selects the wrong host.
+full payload verifier but is not a source match. Sharing a source label
+with 801 moved that case's tail and caused widespread differences.
+
+## Complete match: 801 and 811 share a retire tail
+
+Stock VC8 SP1 now reproduces the whole root: **46,138/46,138 callable bytes
+and 47,008/47,008 payload bytes**. This includes the 6,282-byte remote
+chunk, both alignment gaps inside the callable region, 22 jump tables
+(164 destination entries), and 209 index bytes. Only the 46,128 owned
+code bytes count toward progress. The focused command above writes the
+canonical report at `build/reimu-tail-work/sol-exact.json` when redirected
+there.
+
+The two target retire exits use one `retire_sequence_effect` inline helper
+with a **TRANSITIONAL** `_ReadWriteBarrier()` before the decrement. With it
+only on 811, the retire stays separate; using it at both sites lets
+`FgDoCommonTailMerge` reject 800 and accept 801
+(`build/reimu-tail-work/811-paired-ctm2.trace`). The barrier emits no machine
+code. The original compiler-visible distinction between the two retire
+groups remains unknown.

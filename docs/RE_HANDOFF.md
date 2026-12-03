@@ -53,30 +53,20 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
   this update nonexact described a superseded control. See
   [the HUD update note](BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md).
 
-## Current focus: the remaining character action roots
+## Character object action roots
 
-Youmu `0x0053CEA0`, Alice `0x004FCAB0` and Udonge `0x005D46C0` are now exact.
-Alice and Udonge each use one **transitional** construct whose original form
-is still open:
+Reimu `0x00496540` is now exact: **46,138/46,138 callable and
+47,008/47,008 payload bytes**, including the remote chunk and all 22 jump
+tables. Deferring the shared color fade closes action 817. A transitional
+compiler barrier in the inline retire helper preserves 811's branch to
+801's tail at `0x00496C0C`. See
+[the Reimu note](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md#complete-match-801-and-811-share-a-retire-tail).
 
-- **Alice:** identical `advance_frame()` arms after 849's switch keep the
-  constant 150 live
-  ([note](ALICE_OBJECT_UPDATE_2026_10_28.md#exact-with-one-transitional-construct-2026-12-03)).
-- **Udonge:** a `_ReadWriteBarrier()` at the start of case 802's
-  `select_sequence(2)` branch blocks the receiver-move head merge
-  ([note](UDONGE_OBJECT_UPDATE_2026_10_28.md#exact-with-one-transitional-construct-2026-12-03)).
+Youmu `0x0053CEA0`, Alice `0x004FCAB0` and Udonge `0x005D46C0` are also
+exact. The original source forms for the Alice 849 join and Udonge 802
+barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md).
 
-Reimu `0x00496540` now reproduces action 817 by deferring its shared color
-fade until the switch exits. The complete 47,008-byte payload differs at
-only `0x00497B1A..1B`: action 811's parent-sequence retire branch must target
-804's `0x00496C0C` instead of 800's `0x004967E4`. Use the strict replay, not
-`casediff` hunk counts, to check this branch. See
-[the Reimu note](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md#817-closes-and-only-the-811-retire-branch-remains).
-
-See the per-root notes and
-[the giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md).
-
-## Other retained frontiers
+## Next large functions
 
 - **Scenario interpreter `0x00458440`:** unselected. The real graph recovers
   frame `0x288` but saves `_this$GSCopy$` at `ESP+0x30` instead of `+0x40`.
