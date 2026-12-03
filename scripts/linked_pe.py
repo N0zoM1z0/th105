@@ -146,9 +146,9 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                    or not entry["source"].startswith("src/")
                    or not entry["source"].endswith(".cpp")
                    or ".." in Path(entry["source"]).parts
-                   or entry["inline_mode"] not in ("default", "explicit")
+                   or entry["inline_mode"] not in ("default", "explicit", "disabled")
                    for entry in cil_sources)):
-        raise ValueError("linked CIL inputs need source and default/explicit inline mode")
+        raise ValueError("linked CIL inputs need source and a supported inline mode")
     cil_paths = [entry["source"] for entry in cil_sources]
     if (len(set(cil_paths)) != len(cil_paths)
             or set(cil_paths) & {unit.get("source"), *coff_sources}):
@@ -621,8 +621,8 @@ def build_linked(name: str, unit: dict) -> dict:
     for index, entry in enumerate(unit.get("linked_cil_sources", [])):
         cil_obj = output.with_suffix(f".cil{index}.obj")
         cil_objects.append(cil_obj)
-        flags = compile_flags + (["/Ob1"] if entry["inline_mode"] == "explicit" else [])
-        cil_commands.append(flags + ["/Fo" + win(cil_obj), win(repository_path(entry["source"]))])
+        inline = {"default": [], "explicit": ["/Ob1"], "disabled": ["/Ob0"]}[entry["inline_mode"]]
+        cil_commands.append(compile_flags + inline + ["/Fo" + win(cil_obj), win(repository_path(entry["source"]))])
     layout_commands = [[p for p in compile_flags if p != "/GL"]
                        + ["/Fo" + win(output.with_suffix(f".layout{i}.obj")), win(repository_path(o["layout_source"]))]
                        for i, o in enumerate(layout_specs(unit))]
@@ -995,15 +995,18 @@ def validate_private_path_contract(contract: dict, function: dict) -> None:
     if (set(contract) != keys or not address(contract.get("caller"))
             or not address(contract.get("site")) or not source_path(source)
             or not isinstance(via, list)
-            or not (0 if function.get("private_static_leaf") is True else 1) <= len(via) <= 4):
+            or not (0 if cross_cil or function.get("private_static_leaf") is True else 1) <= len(via) <= 4):
         raise ValueError("private path needs an explicit source file and bounded callers")
     member = re.compile(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)+@@QAE.+Z")
-    if cross_cil and (len(via) != 1 or not source_path(contract["leaf_source"])
-            or contract["leaf_source"] == source
-            or not member.fullmatch(function["symbol_base"])
-            or any(key in function for key in ("private_static_leaf", "eh_cleanup", "alignment_sites",
-                       "error_tails", "switch_payload"))):
-        raise ValueError("cross-CIL private path needs one member caller and a separate ordinary member leaf")
+    if cross_cil:
+        symbol = function["symbol_base"]
+        valid_path = (len(via) == 1 and member.fullmatch(symbol)) or (
+            not via and re.fullmatch(r"\?\?D\?\$_Deque_const_iterator@.+@std@@QBE.+Z", symbol))
+        if (not valid_path or not source_path(contract["leaf_source"])
+                or contract["leaf_source"] == source
+                or any(key in function for key in ("private_static_leaf", "eh_cleanup", "alignment_sites",
+                           "error_tails", "switch_payload"))):
+            raise ValueError("cross-CIL private path needs a separate member leaf or direct SDK dereference")
     addresses, symbols = {int(contract["caller"], 0), int(function["address"], 0)}, {function["symbol_base"]}
     if len(addresses) != 2:
         raise ValueError("private path cannot witness itself")
@@ -1108,15 +1111,18 @@ def private_path_witness(function: dict, unit: dict, pe, functions: dict, export
         return hits[0][0]
     leaf = None
     if leaf_source:
-        node = contract["via"][0]
-        if repository_path(node["source_file"]) not in primary:
-            raise ValueError("private member caller is not in the main CIL source closure")
+        if contract["via"]:
+            node = contract["via"][0]
+            if repository_path(node["source_file"]) not in primary:
+                raise ValueError("private member caller is not in the main CIL source closure")
+            starts.append(source_function_start(dict(node, private_from={}), functions, exports, cil_owner))
         leaf_owner = (cil_objects or {}).get(leaf_source)
         row = ledger.get(function["address"], {})
+        # A direct SDK leaf is classified as compiler-owned rather than authored.
+        statuses = {"implemented", "matching"} if contract["via"] else {"identified"}
         if (not leaf_owner or leaf_owner == cil_owner or row.get("source_file") != leaf_source
-                or row.get("status") not in {"implemented", "matching"}):
+                or row.get("status") not in statuses):
             raise ValueError("cross-CIL leaf lacks reviewed source and an attested module owner")
-        starts.append(source_function_start(dict(node, private_from={}), functions, exports, cil_owner))
         starts.append(source_function_start(function, functions, exports, leaf_owner))
         leaf = {"source_va": f"0x{starts[-1]:08X}", "source_file": leaf_source,
                 "map_owner": leaf_owner, "symbol": function["symbol_base"]}

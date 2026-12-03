@@ -39,9 +39,12 @@ The full destructor receipt retains its validated_cleanup_eh packet. No cold cor
 rebuild or unrelated origin-check claim is made. Default CI validates the final
 header/source/manifest reconciliation.
 
-## Next-command boundary remains open
+## Earlier next-command boundary controls
 
-A truthful private next_command implementation using the real iterator emits
+The later [separate SDK instantiation](SCRIPT_NEXT_COMMAND_SOURCE_2026_11_04.md#byte-exact-cursor-and-sdk-dereference)
+reproduces both the cursor and its private checked dereference.
+
+A private next_command implementation using the real iterator emits
 104 bytes in COFF, but calls the iterator dereference through normal ECX rather
 than target-private EAX. Genuine CIL instead inlines that dereference and emits
 156 bytes; a genuine iterator-reference lifetime gives 153, still nonexact.

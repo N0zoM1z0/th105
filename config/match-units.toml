@@ -31524,16 +31524,27 @@ dir32_targets = [
 ]
 
 [units.exact-first-script-next-command]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/battle/ScriptNextCommand.cpp"
-object = "build/match-units/ExactFirst_ScriptNextCommand.obj"
-profile = "vc8-sp1-probe-o2"
+object = "build/match-units/ExactFirst_ScriptNextCommand.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
-notes = "Real checked-deque cursor advance. Native dereference helper uses an unqualified private register ABI, so strict canonical comparison is intentionally blocked; no fabricated provider binding or exact credit. docs/SCRIPT_NEXT_COMMAND_SOURCE_2026_11_04.md."
+link_data_targets = []
+linked_cil_sources = [{ source = "src/library/ScriptCommandDeque.cpp", inline_mode = "disabled" }]
+notes = "Complete 104-byte script cursor and 73-byte SDK const dereference. Explicit SDK instantiation in a separate /Ob0 CIL module keeps the call while LTCG selects its private EAX ABI; only the cursor counts as authored."
 
 [[units.exact-first-script-next-command.functions]]
 address = "0x00405AC0"
 symbol_base = "?next_command@CScript@@QAEPAVCCommandBase@@XZ"
+rel32_targets = [
+  "__invalid_parameter_noinfo=0x0068A143",
+  "??D?$_Deque_const_iterator@PAVCCommandBase@@V?$allocator@PAVCCommandBase@@@std@@$00@std@@QBEABQAVCCommandBase@@XZ=0x00405BB0",
+]
+
+[[units.exact-first-script-next-command.functions]]
+address = "0x00405BB0"
+symbol_base = "??D?$_Deque_const_iterator@PAVCCommandBase@@V?$allocator@PAVCCommandBase@@@std@@$00@std@@QBEABQAVCCommandBase@@XZ"
+private_from = { caller = "0x00405AC0", site = "0x00405AF9", source_file = "src/battle/ScriptNextCommand.cpp", via = [], leaf_source = "src/library/ScriptCommandDeque.cpp" }
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.exact-first-battle-info-record-update]

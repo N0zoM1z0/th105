@@ -5953,9 +5953,23 @@ origin = "authored_game"
 subsystem = "script"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete 104-byte game-owned script cursor advance and two direct calls from the canonical-exact scene timeline loader. Checked iterator source is present, but the native private dereference ABI remains unqualified and strict comparison is blocked. docs/SCRIPT_NEXT_COMMAND_SOURCE_2026_11_04.md."
+evidence = "Complete 104-byte game-owned script cursor advance, called by the canonical-exact timeline loader. The real checked iterator and separately emitted SDK dereference replay both native bodies. docs/SCRIPT_NEXT_COMMAND_SOURCE_2026_11_04.md."
 required_body_hashes = [{ address = "0x00405AC0", size = 104, sha256 = "f055a70e7657ac54bc37a49178b9e70497c30886170bd2eea163e46b1f69f4c8" }]
 required_direct_edges = [{ caller = "0x004540F0", site = "0x0045415F", target = "0x00405AC0", caller_status = "matching" }, { caller = "0x004540F0", site = "0x004546EC", target = "0x00405AC0", caller_status = "matching" }]
+
+[[rules]]
+id = "vc8-script-deque-dereference-106a"
+addresses = ["0x00405BB0"]
+expected_count = 1
+expected_bytes = 73
+expected_names = ["sub_405BB0"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Pinned VC8 emits the complete checked const deque dereference from the SDK template. The original private EAX convention and both invalid-parameter calls replay in exact-first-script-next-command, including the real cursor caller."
+required_body_hashes = [{ address = "0x00405BB0", size = 73, sha256 = "633dfc35ddb6f2fdd5a59f8593b27e31ed41c31feb93cade0530c67db616f1cd" }]
+required_direct_edges = [{ caller = "0x00405AC0", site = "0x00405AF9", target = "0x00405BB0", caller_status = "matching" }]
 
 [[rules]]
 id = "battle-network-update-authored-106a"

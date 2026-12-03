@@ -584,6 +584,35 @@ class LinkedPeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "declared CIL source"):
             linked.validate_contract(f["unit"], set())
 
+    def test_direct_cross_cil_sdk_dereference_requires_owner_and_call_site(self):
+        f = self.cross_cil_path_fixture()
+        leaf = f["function"]["private_from"]["leaf_source"]
+        symbol = "??D?$_Deque_const_iterator@H@std@@QBEABHXZ"
+        f["function"].update(symbol_base=symbol)
+        f["function"]["private_from"]["via"] = []
+        f["unit"]["linked_cil_sources"][0]["inline_mode"] = "disabled"
+        f["unit"]["functions"][0]["rel32_targets"] = [symbol + "=0x00403000"]
+        f["ledger"]["0x00403000"]["status"] = "identified"
+        f["functions"][self.start+0x40] = [(symbol, "root.cil0.obj")]
+        f["pe"].data[0x1000:0x1006] = b"\xe8" + struct.pack("<i", 0x40 - 5) + b"\xc3"
+        target = b"\xe8" + struct.pack("<i", 0x403000 - 0x401000 - 5) + b"\xc3"
+        f["read_target"] = lambda a, s: target if (a, s) == (0x401000, 6) else b""
+        linked.validate_contract(f["unit"], set())
+        with patch("workflow_manifest.source_dependencies", return_value={linked.ROOT / f["unit"]["source"]}):
+            report = linked.private_caller_witness(**f)
+            self.assertEqual(report["cross_cil_leaf"]["source_file"], leaf)
+            self.assertEqual(report["cross_cil_leaf"]["map_owner"], "root.cil0.obj")
+            self.assertEqual([edge["target_site"] for edge in report["edges"]], ["0x00401000"])
+            with patch.dict(f["functions"], {self.start+0x40: [(symbol, "root.ltcg.obj")]}):
+                with self.assertRaisesRegex(ValueError, "configured source CIL object"):
+                    linked.private_caller_witness(**f)
+            with patch.dict(f["function"]["private_from"], {"site": "0x00401001"}):
+                with self.assertRaisesRegex(ValueError, "reachable E8 sites"):
+                    linked.private_caller_witness(**f)
+            with patch.dict(f["function"], {"symbol_base": "?bad@Owner@@QAEHXZ"}):
+                with self.assertRaisesRegex(ValueError, "direct SDK dereference"):
+                    linked.validate_contract(f["unit"], set())
+
     def static_leaf_fixture(self, direct=False):
         f = self.path_fixture()
         f["function"]["private_static_leaf"] = True
@@ -1504,7 +1533,7 @@ class LinkedPeTests(unittest.TestCase):
             source = Path(folder) / "volume.cpp"
             source.write_text("void volume() {}\n")
             with patch("workflow_manifest.repository_path", return_value=source):
-                for mode in ("default", "explicit"):
+                for mode in ("default", "explicit", "disabled"):
                     linked.validate_contract({**unit, "linked_cil_sources": [{**valid, "inline_mode": mode}]}, set())
                 for entries in (None, [valid, valid], ["src/volume.cpp"],
                         [{**valid, "source": "src/main.cpp"}], [{**valid, "source": "src/../volume.cpp"}],

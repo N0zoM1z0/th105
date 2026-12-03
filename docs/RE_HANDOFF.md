@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`CScript::next_command @ 0x00405AC0` is exact 104/104. A separate `/Ob0`
+SDK instantiation retains its checked deque dereference, which LTCG passes
+in EAX and also matches at 73/73. The helper remains compiler-generated.
+The timeline loader and Scenario label selection replayed exactly. See
+[the cursor note](SCRIPT_NEXT_COMMAND_SOURCE_2026_11_04.md#byte-exact-cursor-and-sdk-dereference).
+
 `linear_gain_to_ds_volume @ 0x00418990` is canonical exact 103/103.
 An aligned float input accounts for the native frame, while the VC8 SDK's
 `log10(float)` overload naturally supplies both float round trips when its

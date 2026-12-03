@@ -72,7 +72,8 @@ instantiations, without authored credit or a claim about original TU partition.
 
 Optional `linked_cil_sources` adds real C++ translation units to the same LTCG
 link. Each entry names a distinct `src/` source and an `inline_mode`:
-`default` retains `/O2` inlining; `explicit` adds `/Ob1`. Compilation stays
+`default` retains `/O2` inlining, `explicit` adds `/Ob1`, and `disabled`
+adds `/Ob0` for an independently emitted member. Compilation stays
 serial, and source/header dependencies, mode, compiled-object hash and commands
 are retained in the build evidence. Arbitrary additional flags are rejected.
 The [BGM playback worker](BGM_PLAYBACK_WORKER_2026_10_31.md#canonical-completion-with-a-separate-volume-module-2026-12-02)
@@ -84,6 +85,9 @@ That path checks the exact linker-map owner against the hashed CIL input,
 an unexported intermediate in the main CIL object, and every declared
 reachable direct call in both caller CFGs. The leaf still requires complete
 canonical equality. The BGM volume setter at `0x00401830` uses this contract.
+A direct call (`via = []`) supports a separately instantiated SDK checked deque
+const dereference. `CScript::next_command` uses it at `0x00405AF9`; the leaf's
+source ledger row is identified as compiler-owned.
 
 Unit `link_data_targets` explicitly binds only existing game data and named
 Win32 IAT cells. A generated COFF file contains an absolute external symbol
