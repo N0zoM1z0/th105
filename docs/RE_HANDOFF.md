@@ -23,8 +23,8 @@ Other worktrees and analyzer projects remain untouched; see
 Both ordinary COFF and the closed source graph now recover frame `288` and
 first differ at +81 (`458491`): saved receiver displacement `30`, target `40`.
 The strict target remains 6,121 callable / 6,216 switch-payload bytes. Ordinary
-source emits a 6,248-byte section; CIL has 6,170 callable bytes, two alignment
-bytes and all 23 destinations, totaling 6,264. The root remains unselected;
+source emits a 6,232-byte section; CIL has 6,154 callable bytes, two alignment
+bytes and all 23 destinations, totaling 6,248. The root remains unselected;
 no authored function or byte is newly accepted.
 
 The source now preserves the true VC8 string/iterator call boundaries. New
@@ -46,8 +46,11 @@ It is not added as an independent candidate.
 Seven map scans have local iterator lifetimes; the four finds stay local.
 Source cases appear in the observed native order. Typed `ShortDeque8` input
 reads preserve both range checks and ring-block indexing, removing four
-unwanted native-COFF front calls. Both paths still need complete root equality.
-The linked call census is 216 direct / 14 indirect, with 1,700 reached
+unwanted native-COFF front calls. Keeping the synchronized input object's base
+also removes the extra deque-address adjustments. Explicit empty/nonempty
+branches and all three comparisons now follow the observed branch direction
+and operand order.
+The linked call census is 216 direct / 14 indirect, with 1,697 reached
 instructions versus native1,690.
 
 Next recover actual stack lifetimes/spills at +81. Source retains THIS in EBX,
@@ -55,8 +58,13 @@ but saves it at `esp+30` rather than `40`. The first iterator is `18/1C` rather
 than `14/18`; its end-node spill is `4C` rather than `40`. Event and outgoing
 string cleanup slots are `ebp-254` / `ebp-290`, native `25C` / `288`; two
 concatenation slots remain swapped. All nine parent states and the two render
-cleanup slots agree. Source RET0 / dispatch remain +1699 / +833 rather than
+cleanup slots agree. Source RET0 / dispatch remain +1689 / +823 rather than
 native +525 / +83F. Do not add padding to relocate these roles.
+
+All seven native scans pass `esp+14` to tree advance. Sharing one scan iterator
+in source reproduces that reuse but gives frame `270`, iterator `10`, and wrong
+event/string cleanup slots. Keep this rejected control in mind when recovering
+the remaining stack lifetimes; matching reuse alone does not close the root.
 
 Current evidence under `build/scenario-command-work/`:
 

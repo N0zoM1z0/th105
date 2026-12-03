@@ -84,6 +84,7 @@ typedef char ScenarioShortDeque_size[sizeof(std::deque<short>) == 0x14 ? 1 : -1]
 
 // The checked deque's real front read and pop are inlined at two native sites.
 typedef char ScenarioInputDeque_layout[
+    offsetof(SynchronizedInputState, controls_3c) == 0x3c &&
     sizeof(ShortDeque8) == 0x14 &&
     offsetof(ShortDeque8, blocks_04) == 4 &&
     offsetof(ShortDeque8, block_capacity_08) == 8 &&
@@ -91,27 +92,30 @@ typedef char ScenarioInputDeque_layout[
     offsetof(ShortDeque8, live_count_10) == 0x10 ? 1 : -1];
 
 static __forceinline const short &scenario_checked_input_front(
-    const ShortDeque8 &queue)
+    const SynchronizedInputState &state)
 {
-    unsigned position = queue.head_0c;
-    if (position > queue.head_0c + queue.live_count_10)
+    unsigned position = state.controls_3c.head_0c;
+    if (position > state.controls_3c.head_0c + state.controls_3c.live_count_10)
         _invalid_parameter_noinfo();
     unsigned block = position / 8;
     unsigned within = position & 7;
-    if (position >= queue.head_0c + queue.live_count_10)
+    if (position >= state.controls_3c.head_0c + state.controls_3c.live_count_10)
         _invalid_parameter_noinfo();
-    if (queue.block_capacity_08 <= block)
-        block -= queue.block_capacity_08;
-    return queue.blocks_04[block][within];
+    if (state.controls_3c.block_capacity_08 <= block)
+        block -= state.controls_3c.block_capacity_08;
+    return state.controls_3c.blocks_04[block][within];
 }
 
 static __forceinline unsigned short scenario_peek_inline()
 {
     BattleInputGate *input = get_player2_input();
     input->lock_124.enter();
-    const ShortDeque8 &queue = input->input_104->controls_3c;
-    unsigned short word = queue.live_count_10 == 0 ? 0 :
-        static_cast<unsigned short>(scenario_checked_input_front(queue));
+    const SynchronizedInputState &state = *input->input_104;
+    unsigned short word;
+    if (state.controls_3c.live_count_10 != 0)
+        word = static_cast<unsigned short>(scenario_checked_input_front(state));
+    else
+        word = 0;
     input->lock_124.leave();
     return word;
 }
@@ -123,7 +127,7 @@ static __forceinline void scenario_pop_inline()
     ShortDeque8 &native_queue = input->input_104->controls_3c;
     std::deque<short> &queue = *reinterpret_cast<std::deque<short> *>(&native_queue);
     if (!queue.empty()) {
-        scenario_checked_input_front(native_queue);
+        scenario_checked_input_front(*input->input_104);
         queue.pop_front();
     }
     input->lock_124.leave();
@@ -262,8 +266,8 @@ signed char CScenarioData::update()
         while (scenario_text_available(it, s.text_entries_32c)) {
             if (scenario_text_entry(it).flag_0d8) {
                 if (get_session_setup_option() == 2) {
-                    if (scenario_peek_inline() !=
-                        static_cast<unsigned short>(g_pair_state))
+                    if (static_cast<unsigned short>(g_pair_state) !=
+                        scenario_peek_inline())
                         return 1;
                     scenario_pop_inline();
                     if (!scenario_slot_state->is_slot_active(
@@ -305,8 +309,8 @@ signed char CScenarioData::update()
 
     if (s.result_resources_390.update()) {
         if (get_session_setup_option() == 2) {
-            if (scenario_peek_inline() !=
-                static_cast<unsigned short>(g_pair_state))
+            if (static_cast<unsigned short>(g_pair_state) !=
+                scenario_peek_inline())
                 return 1;
             scenario_pop_inline();
             s.result_resources_390.enter_phase_three();
@@ -349,8 +353,8 @@ signed char CScenarioData::update()
         }
         if (get_session_setup_option() == 2) {
             unsigned short word;
-            if (get_player2_input()->peek_front_control_word(&word) !=
-                static_cast<unsigned short>(g_pair_state))
+            if (static_cast<unsigned short>(g_pair_state) !=
+                get_player2_input()->peek_front_control_word(&word))
                 return 1;
             BattleInputGate *input = get_player2_input();
             input->lock_124.enter();

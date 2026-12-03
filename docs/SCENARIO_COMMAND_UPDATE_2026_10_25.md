@@ -5,16 +5,16 @@
 Both complete comparisons now recover the target's `288` stack allocation and
 first differ at +81 (`458491`), where the saved receiver's stack displacement
 is `30` rather than native `40`. The interpreter remains unselected and
-nonexact. Ordinary COFF emits a 6,248-byte section; the linked source emits
-6,170 callable bytes, two alignment bytes and 23 destinations, totaling 6,264.
+nonexact. Ordinary COFF emits a 6,232-byte section; the linked source emits
+6,154 callable bytes, two alignment bytes and 23 destinations, totaling 6,248.
 Target owns 6,121 callable / 6,216 payload bytes. Its extents and switch pin are
 unchanged.
 
-The linked root has 216 direct / 14 indirect calls and 1,700 reached
+The linked root has 216 direct / 14 indirect calls and 1,697 reached
 instructions, versus target's 1,690. Its cases now have the target's observed
 physical order and direct-call counts after shared continuations are removed.
 Those are CFG diagnostics, not byte equality. Source dispatch / RET0 remain
-at +833 / +1699 versus native +83F / +525.
+at +823 / +1689 versus native +83F / +525.
 
 ### Verified library calls and iterator lifetimes
 
@@ -62,9 +62,14 @@ Input-front reads now use `ShortDeque8`'s checked layout directly. The inline
 operation captures the head, preserves the constructor's inclusive and
 dereference's strict range checks, then wraps the block index once and indexes
 eight-short blocks. All accessed offsets are checked at compile time. This
-removes the four unwanted ordinary-COFF `front()` calls; source section size
-moves from 6,056 to 6,248 bytes. The same source retains the target call census
-in CIL. Pop still uses the actual deque's `pop_front` operation.
+removes the four unwanted ordinary-COFF `front()` calls. The helper takes the
+enclosing synchronized input state, preserving its observed base in ESI and
+accesses at `40/44/48/4C`; the extra `add esi,3C` instructions disappear.
+Explicit nonempty/empty branches put the zero result after the checked read,
+and all three control-word comparisons now place the global memory operand
+before the register, as observed in target.
+These changes remove 16 payload bytes and three reached instructions from the
+previous linked result. Pop still uses the actual deque's `pop_front` operation.
 
 The event cleanup's public boundary restores ECX receiver transport. Its
 complete ten-byte fragment matches native `426080`, including the CloseHandle
@@ -82,9 +87,17 @@ iterator uses `esp+18/1C`, native `14/18`; its end-node spill is `4C` rather tha
 versus native `25C` / `288`. The second/fourth concatenation slots remain swapped.
 Compare actual lifetimes and spills next; do not add padding to move them.
 
-Current generated lower-bound153, tree advance126 and node allocation100 still
-pass their complete comparisons. Linked find122 still first differs at +2,
-local frame `18` versus native `10`; its public call transport is preserved.
+The seven native tree-advance calls at `458516`, `458616`, `458B4F`, `458D13`,
+`459AFA`, `459B6C` and `459C09` all receive `esp+14`. A shared source scan
+iterator gives consistent reuse at `esp+10`, but frame `270` and incorrect
+event/outgoing-string cleanup slots (`ebp-268` / `ebp-274`). Its 6,208-byte
+payload still first differs at +22. The current local-lifetime source is
+retained; reuse may reflect different original lifetimes or compiler packing.
+
+The generated lower-bound (153 bytes), tree advance (126) and node allocation
+(100) still pass their complete comparisons. The 122-byte linked find still
+first differs at +2, local frame `18` versus native `10`; its public call
+transport is preserved.
 Prior accepted-consumer receipts remain valid: no shared header or accepted
 consumer changed in this checkpoint.
 
