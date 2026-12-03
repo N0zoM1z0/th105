@@ -563,3 +563,24 @@ before any future acceptance; callable ownership remains 25,944 bytes.
 Current complete failed comparison: `build/youmu-shared-fade-work/final.json`.
 Trial sources, reports and per-case diagnostics are in the same private build
 directory. The source remains absent from `implemented.csv` and `matches.csv`.
+
+## Exact-operand audit confirms one residual, 2026-12-03
+
+`casediff` normalizes branch targets, so it could hide tail-merge host
+differences, as it did in Udonge. An exact-operand diff of the current object
+was therefore run, with case 930's +14-byte tail shift removed. It shows **no
+other difference**: every case before 930 uses the same branch targets and
+hosts as the target. The target's `0x53DFF3` (`sub al, 0xa` fade tail) has one
+reference, from 901 phase 3/4; the build adds a second one from 930 phase 4.
+930's inner table maps phase 5 to the shared frame exit `0x53DFFB`, so no
+hidden `case 5:` shares the fade.
+
+The decision is made in `FgDoCommonTailMerge` (`0x10B307E0`). It sums the
+encoded sizes of the matched suffix, using `decode` and stopping once the sum
+reaches 20 under `/O2`. It adds the larger `saved_bytes` word (`+0x1C`) of the
+two jumps and merges only when the total exceeds 20 (`0x10B30B74`).
+`FgTryCommonTailMerge` clears every predecessor's `saved_bytes` at the start of
+each label, so the 14-byte check (`mov al` 6 + `cmp al` 2 + `jb rel32` 6) can
+only merge after an earlier partial merge of the same label's predecessors has
+given 901 or 930 at least 7 saved bytes. The next step is to trace which
+predecessors that label has when the pair is compared.
