@@ -230,6 +230,10 @@ The open lead is pass order. `MscClean` (`0x10B9F040`) runs in
 ECX-touching instruction that existed in a successor block at head-merge time
 would therefore leave no trace in the final bytes. In the target, `mov ecx, esi`
 sits between the x and y copies, which is consistent with such a dependence.
+In our build, `MscClean` deletes nothing in cases 800..802. It only rewrites
+three `mov reg, imm` constants as `lea`, for example 802's `lea edi, [ebx+0x4f]`.
+Pursuing this lead requires a source form that actually leaves a redundant
+instruction at head-merge time.
 
 The gdb tracers and the exact-operand diff are in
 `build/udonge-headmerge-work/`: `hm.gdb`, `veto.gdb`, `ctm.gdb`, `dump.gdb`,
