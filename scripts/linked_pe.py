@@ -205,6 +205,16 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
         if not isinstance(symbol, str) or not SYMBOL.fullmatch(symbol) or symbol in symbols:
             raise ValueError("linked function needs its exact map symbol")
         symbols.add(symbol)
+        if "vptr_seed" in function:
+            seed = function["vptr_seed"]
+            if (not isinstance(seed, dict) or set(seed) != {"site", "symbol"}
+                    or not isinstance(seed["site"], str)
+                    or not re.fullmatch(r"0x[0-9A-Fa-f]{8}", seed["site"])
+                    or seed["symbol"] not in [table["symbol"] for table in vtables]
+                    or not re.fullmatch(r"\?\?0[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
+                    or "eh_cleanup" not in function
+                    or any(key in function for key in ("private_from", "private_global", "switch_payload"))):
+                raise ValueError("vptr seed needs a declared table and an ordinary cleanup-bearing constructor")
         if (function.get("contiguous_span") or function.get("owned_extent")
                 or function.get("dir32_targets")):
             raise ValueError("linked profile does not support remote spans or DIR32 overrides")
@@ -775,16 +785,82 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
     return instructions
 
 
+def vptr_seed_stores(instructions, offset: int, value: int) -> list[tuple[int, int]]:
+    """Trace one saved vtable register used only to construct subobjects of this."""
+    x = capstone.x86
+    start = instructions[0].address
+    by_offset = {i.address - start: index for index, i in enumerate(instructions)}
+    if (offset not in by_offset or any(is_branch(i) for i in instructions)
+            or instructions[-1].mnemonic != "ret" or instructions[-1].operands):
+        raise ValueError("vptr seed needs a straight-line RET0 constructor")
+    index = by_offset[offset]
+    load = instructions[index]
+    saved = {
+        x.X86_REG_EBX: {x.X86_REG_EBX, x.X86_REG_BX, x.X86_REG_BL, x.X86_REG_BH},
+        x.X86_REG_ESI: {x.X86_REG_ESI, x.X86_REG_SI},
+        x.X86_REG_EDI: {x.X86_REG_EDI, x.X86_REG_DI},
+    }
+    if (load.mnemonic != "mov" or len(load.operands) != 2 or load.size != 5
+            or load.operands[0].type != x.X86_OP_REG or load.operands[0].reg not in saved
+            or load.operands[1].type != x.X86_OP_IMM or load.operands[1].imm != value):
+        raise ValueError("vptr seed is not a dword immediate into a saved register")
+    reg = load.operands[0].reg
+    def stack_reg(i, mnemonic):
+        return (i.mnemonic == mnemonic and i.operands[0].type == x.X86_OP_REG
+                and i.operands[0].reg == reg)
+    if sum(stack_reg(i, "push") for i in instructions[:index]) != 1:
+        raise ValueError("vptr seed must preserve the incoming register")
+    receiver, stores, restored = None, [], False
+    for insn in instructions[index + 1:]:
+        reads, writes = map(set, insn.regs_access())
+        if stack_reg(insn, "pop") and not restored:
+            restored = True
+            continue
+        if saved[reg] & writes or restored and saved[reg] & reads:
+            raise ValueError("vptr seed register is changed or used outside its lifetime")
+        if not saved[reg] & reads:
+            continue
+        ops = insn.operands
+        if (insn.mnemonic != "mov" or len(ops) != 2 or ops[0].type != x.X86_OP_MEM
+                or ops[0].size != 4 or ops[0].mem.index or ops[0].mem.segment
+                or ops[0].mem.base not in saved or ops[0].mem.base == reg
+                or not 0 < ops[0].mem.disp <= 0x1000 or ops[0].mem.disp % 4
+                or ops[1].type != x.X86_OP_REG or ops[1].reg != reg):
+            raise ValueError("vptr seed is used outside a dword subobject store")
+        if receiver is None:
+            receiver = ops[0].mem.base
+        if ops[0].mem.base != receiver:
+            raise ValueError("vptr seed stores use different receivers")
+        stores.append((insn.address - start, ops[0].mem.disp))
+    if not restored or not 2 <= len(stores) <= 8 or len({d for _, d in stores}) != len(stores):
+        raise ValueError("vptr seed needs distinct bounded member stores and a restore")
+    last = by_offset[stores[-1][0]]
+    receiver_writes = [i for i in instructions[:last] if saved[receiver] & set(i.regs_access()[1])]
+    if (len(receiver_writes) != 1 or receiver_writes[0].address >= load.address
+            or receiver_writes[0].mnemonic != "mov" or receiver_writes[0].operands[0].reg != receiver
+            or receiver_writes[0].operands[1].type != x.X86_OP_REG
+            or receiver_writes[0].operands[1].reg != x.X86_REG_ECX):
+        raise ValueError("vptr seed stores do not use the preserved constructor receiver")
+    return stores
+
+
 def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], resolve_call,
                  image_range: tuple[int, int], game_range: tuple[int, int],
                  vtables: list[dict] = (), *, internal_refs: list[dict] = (), tail: bool = False,
                  external_exits: dict[int, int] | None = None,
                  alignment_sites: set[int] | None = None,
-                 switches: dict | None = None, extra_entries: tuple[int, ...] = ()) -> tuple[bytes, list, list]:
+                 switches: dict | None = None, extra_entries: tuple[int, ...] = (),
+                 vptr_seed=None) -> tuple[bytes, list, list]:
     instructions = decode_closed_body(code, start, tail=tail, external_exits=external_exits,
                                       alignment_sites=alignment_sites, switches=switches,
                                       extra_entries=extra_entries)
     native_vtables = {table["source_address"]: table for table in vtables}
+    seed_offset, seed_value, seed_stores = None, None, None
+    if vptr_seed is not None:
+        seed_offset, seed_value, seed_stores = vptr_seed
+        if (seed_value not in native_vtables
+                or vptr_seed_stores(instructions, seed_offset, seed_value) != seed_stores):
+            raise ValueError("source vptr seed stores differ from the target")
     from linked_wave_callbacks import typed_push_allowed as wave_callback_push_allowed
     typed = {ref["source_address"]: ref for ref in internal_refs}
     if len(typed) != len(internal_refs) or set(typed) & set(native_vtables):
@@ -837,7 +913,8 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
                 value = operand.imm & 0xffffffff
                 if value in native_vtables:
                     destination = instruction.operands[0]
-                    if (instruction.id != capstone.x86.X86_INS_MOV or len(instruction.operands) != 2
+                    if (offset, value) != (seed_offset, seed_value) and (
+                            instruction.id != capstone.x86.X86_INS_MOV or len(instruction.operands) != 2
                             or destination.type != capstone.x86.X86_OP_MEM or destination.size != 4
                             or (not destination.mem.base and (destination.mem.disp & 0xffffffff) not in typed)
                             or (not destination.mem.base and typed[destination.mem.disp & 0xffffffff]["kind"] != "object")
@@ -1529,11 +1606,18 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             refs, eh_reports = cleanup_eh(function, pe, game, functions, exports, cil_owner,
                 start, raw, target, internal_refs, bindings, vtables, resolve, game_range, c.target_bytes,
                 source_switches=source_switches, target_switches=target_switches)
+        seed = None
+        if "vptr_seed" in function:
+            seed_spec = function["vptr_seed"]
+            table, = [v for v in vtables if v["symbol"] == seed_spec["symbol"]]
+            offset = int(seed_spec["site"], 0) - address
+            seed = (offset, table["source_address"],
+                    vptr_seed_stores(decode_closed_body(target, address), offset, table["target_address"]))
         code, calls, data_refs = canonicalize(raw, start, address, bindings, resolve,
             (IMAGE_BASE, IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), game_range, vtables,
             internal_refs=refs, external_exits=error_exits,
             alignment_sites={start + int(site, 0) - address for site in function.get("alignment_sites", [])},
-            switches=source_switches, extra_entries=extra_entries)
+            switches=source_switches, extra_entries=extra_entries, vptr_seed=seed)
         validate_body_relocations(pe, start, len(raw), data_refs)
         if function.get("private_from", {}).get("relocation_free_member") is True:
             from linked_member_leaf import validate_canonical_identity

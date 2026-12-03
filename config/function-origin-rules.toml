@@ -468,15 +468,15 @@ evidence = "Current raw PE direct edges tie each source-present helper to canoni
 
 [[rules]]
 id = "network-winsock-member-lifetime-authored-106a"
-addresses = ["0x00412B10", "0x00412CC0"]
-expected_count = 2
-expected_bytes = 690
-expected_names = ["sub_412B10", "sub_412CC0"]
+addresses = ["0x00412CC0"]
+expected_count = 1
+expected_bytes = 333
+expected_names = ["sub_412CC0"]
 origin = "authored_game"
 subsystem = "network"
 disposition = "authored"
 confidence = "observed"
-evidence = "Current canonical-exact CNetworkBase ctor 0x0044DB10 directly constructs its +0x314 Winsock member through 0x00412B10, and canonical-exact CNetworkBase dtor 0x0043C950 directly destroys the same member through 0x00412CC0. The source-present 0x314 member layout and raw PE edges prove authored network lifetime ownership independently of the remaining ctor/dtor codegen residuals."
+evidence = "Canonical-exact CNetworkBase dtor 0x0043C950 directly destroys its +0x314 Winsock member through 0x00412CC0, the counterpart of the exact member constructor 0x00412B10. The source-present 0x314 member layout and raw PE edge prove authored network lifetime ownership independently of the remaining dtor codegen residual."
 
 [[rules]]
 id = "resource-handle-lookup-authored-106a"

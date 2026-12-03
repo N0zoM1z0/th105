@@ -4,15 +4,16 @@
 
 `exact-first-network-udp-lifetime` reproduces the packet-manager constructor
 at `0x00413780` (**145 bytes and the complete three-state cleanup EH**), the
-normal destructor at `0x00413820` (**98 bytes**) and the compiler-generated
-scalar deleting wrapper at `0x004138B0` (**30 bytes**). The wrapper is not
-counted as authored code. The owning UDP constructor `0x00412B10` (357 bytes)
-and destructor `0x00412CC0` (333 bytes) remain nonexact.
+normal destructor at `0x00413820` (**98 bytes**), the compiler-generated
+scalar deleting wrapper at `0x004138B0` (**30 bytes**) and the owning UDP
+constructor `0x00412B10` (**357 bytes plus a 27-byte handler, 13 cleanup
+funclets, FuncInfo and unwind map**). The wrapper is not counted as authored
+code. The owner destructor `0x00412CC0` (333 bytes) remains nonexact.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-network-udp-lifetime --json
 scripts/repo-python scripts/compare-linked-unit.py exact-first-network-udp-lifetime \
-  --address 0x00413780 --address 0x00413820 --address 0x004138B0 --json
+  --address 0x00412B10 --address 0x00413780 --address 0x00413820 --json
 ```
 
 This is the current linked unit, not the older standalone packet-pool or
@@ -47,30 +48,39 @@ observed DWORD load from the free-list node establishes the index width.
 The owner's `+0xFC` is the real IP-key multimap. The exact key/mapped
 semantics of the separate tree at `+0x15C` remain unknown.
 
-## UDP owner constructor: retained diagnostic
+## UDP owner constructor
 
-The configured comparison for `0x00412B10` stops at cleanup funclet 6, before
-accepting its main body. Raw unwind-table inspection shows 13 matching state
-transitions, but mismatched receivers at states 6, 10, 11 and 12:
+The old comparison stopped at cleanup funclet 6 because four unwind actions
+used the wrong receiver register:
 
-| State | Owner member | Native receiver | Configured receiver |
+| State | Owner member | Native receiver | Old receiver |
 | --- | --- | --- | --- |
 | 6 | Peer multimap `+0xFC` | EAX | ESI |
 | 10 | Endpoint vector `+0x14C` | ESI | ECX |
 | 11 | Pending tree `+0x15C` | EAX | ESI |
 | 12 | Token deque `+0x168` | ECX | ESI |
 
-The unselected `address-deque-tidy-ob0` trial in `build/udp-ctor-work/`
-changes the owner view to the endpoint vector used by the actual receive
-source, instantiates the token-deque destructor as ordinary COFF, and
-instantiates the two real VC8 `_Tree::_Tidy` members in a separate `/Ob0`
-CIL input. This recovers the four native receivers. Instantiating the two
-map destructors instead left both tree funclets in ESI. The retained
-`provider-trial.py`, `cleanup-inspect.py` and `address-deque-tidy-ob0.txt`
-show the inputs and the remaining comparison boundary.
+Three source facts recover all four:
 
-The next replay must cover all 357 main bytes, the complete handler and
-unwind regions, and the typed relocations. Verify both native node-allocation
-calls (`0x00412B7E`, `0x00412BEB`) to `0x00413E80` and the primary RTTI/vtable
-binding. Recheck the exact pool witnesses in the same graph before changing
-credit. The trial has not yet passed that comparison.
+- `+0x14C` is the real `std::vector<NetworkReceiveAddress16>` used by the
+  receive source, not a `vector<unsigned int>`. The 16-byte address type now
+  lives in `src/network/NetworkReceiveAddress.hpp`.
+- `std::deque<unsigned int>::~deque()` is an ordinary COFF instantiation
+  (`src/library/UnsignedDequeCleanup.cpp`).
+- The two real `_Tree::_Tidy` members are instantiated in a separate CIL input
+  with inlining disabled (`src/library/NetworkWinsockTreeCleanup.cpp`).
+  Instantiating the map destructors instead leaves both tree funclets in ESI.
+
+`src/network/NetworkWinsockConstructorLinked.cpp` declares those three
+instantiations `extern` and includes the runtime source. Both node allocations
+(`0x00412B7E`, `0x00412BEB`) replay to the folded `_Buynode` at `0x00413E80`,
+and the primary vtable binds to `.?AVCNetworkUDP@@`.
+
+The constructor keeps the critical-section base vtable in EBX and stores it
+at `+0x84`, `+0xE0`, `+0x120` and `+0x1E4`. `linked_pe.py` accepts that
+register-held vptr only through an explicit `vptr_seed` that names the load
+site and table. The store set must match the target's exactly.
+
+The destructor's source FuncInfo still has a different state count from the
+target's 11 states, so its comparison is blocked by the cleanup-only
+FuncInfo check.

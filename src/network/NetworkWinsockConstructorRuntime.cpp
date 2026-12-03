@@ -1,6 +1,8 @@
 #include <new>
 #include "../engine/CriticalSectionWrapper.hpp"
+#include "NetworkReceiveAddress.hpp"
 #include "NetworkUdpPacketPool.hpp"
+#include "NetworkWinsockTrees.hpp"
 
 #include <deque>
 #include <map>
@@ -39,13 +41,6 @@ NetworkThreadHandleCtorView::~NetworkThreadHandleCtorView()
     wait_for_exit();
 }
 
-// Endpoint lookup412A60 independently proves the +FC IP-key multimap.
-struct NetworkPeerRecord20;
-typedef std::multimap<unsigned int, NetworkPeerRecord20 *> NetworkPeerIndex0C;
-
-// Lifetime-only two-trivial-word tree view; key/mapped semantics remain unknown.
-typedef std::map<unsigned,unsigned> NetworkPendingTree0C;
-
 struct NetworkSendRecord20CtorView {
     unsigned char reserved_00[0x20];
 };
@@ -74,7 +69,7 @@ public:
     NetworkCriticalSectionCtorView critical_120;
     NetworkThreadHandleCtorView worker_13c;
     unsigned char reserved_144[8];
-    std::vector<unsigned int> indices_14c;
+    std::vector<NetworkReceiveAddress16> endpoints_14c;
     NetworkPendingTree0C pending_15c;
     std::deque<unsigned int> pending_tokens_168;
     NetworkUdpPacketHandleManager64 send_pool_17c;
@@ -114,6 +109,8 @@ typedef char NetworkWinsockState314CtorView_heap_offset[
 typedef char NetworkWinsockState314CtorView_records_offset[
     offsetof(NetworkWinsockState314CtorView, records_108) == 0x108 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_endpoint_offset[
+    offsetof(NetworkWinsockState314CtorView, endpoints_14c) == 0x14c ? 1 : -1];
+typedef char NetworkWinsockState314CtorView_pending_tokens_offset[
     offsetof(NetworkWinsockState314CtorView, pending_tokens_168) == 0x168 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_event_offset[
     offsetof(NetworkWinsockState314CtorView, event_1e0) == 0x1e0 ? 1 : -1];

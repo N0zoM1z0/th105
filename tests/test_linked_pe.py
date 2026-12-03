@@ -1612,5 +1612,24 @@ class LinkedPeTests(unittest.TestCase):
             self.assertEqual(dependencies, {root / "src/main.cpp", root / "src/volume.cpp", header})
 
 
+class VptrSeedTests(unittest.TestCase):
+    # Shape of 0x00412B10: one saved register holds the base vtable and is
+    # stored into several critical-section members of the receiver.
+    prefix = bytes.fromhex("53 56 8bf1 bb00204000")
+    restore = bytes.fromhex("5e 5b c3")
+
+    def stores(self, body):
+        code = self.prefix + bytes.fromhex(body) + self.restore
+        return linked.vptr_seed_stores(linked.decode_closed_body(code, 0x401000), 4, 0x402000)
+
+    def test_seed_records_each_receiver_member_store(self):
+        self.assertEqual(self.stores("895e04 895e10"), [(9, 4), (12, 0x10)])
+
+    def test_seed_rejects_clobbers_other_uses_and_single_stores(self):
+        for body in ("895e04 43 895e10", "895e04 53 59 895e10", "895e04 895f10", "895e04"):
+            with self.subTest(body=body), self.assertRaises(ValueError):
+                self.stores(body)
+
+
 if __name__ == "__main__":
     unittest.main()

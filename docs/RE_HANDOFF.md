@@ -26,6 +26,11 @@ worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Recent verified checkpoints
 
+- `0x00412B10`, UDP owner constructor: **357/357 + 13-state cleanup EH**.
+  The real endpoint vector, COFF token-deque destructor and `/Ob0` CIL
+  `_Tree::_Tidy` members recover the four native cleanup receivers. The
+  destructor `0x00412CC0` remains nonexact. See
+  [the UDP lifetime note](NETWORK_UDP_PACKET_POOL_2026_10_16.md).
 - `0x0046BF80`, general hit resolver: **1,579/1,579**. The unboosted surface
   branch's explicit exit keeps the common assignment at `0x0046C18D`.
   Caller `0x0046DA10` replays **285/285**. See
@@ -46,21 +51,13 @@ worktrees, analyzer projects and both local Wine prefixes. See
   this update nonexact described a superseded control. See
   [the HUD update note](BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md).
 
-## Recommended next target: UDP owner constructor `0x00412B10`
+## Current focus: the four character action roots
 
-The configured `exact-first-network-udp-lifetime` comparison currently
-stops at cleanup funclet 6. A bounded, unselected VC8 trial recovers the
-receiver in all four differing cleanup actions: EAX for the two tree
-lifetimes, ESI for the actual endpoint vector at `+0x14C`, and ECX for the
-pending-token deque. The source and complete disassembly are in
-`build/udp-ctor-work/`, under `address-deque-tidy-ob0`.
-
-The next step is a strict comparison of the 357-byte body, all 13 cleanup
-states, FuncInfo and handler. Confirm the actual `_Buynode` edges to
-`0x00413E80` and the primary vtable ownership before promotion. The trial's
-register agreement is not a full comparison. Recheck the accepted packet
-manager ctor/dtor and deleting-wrapper witness if the provider graph changes.
-See [the UDP lifetime note](NETWORK_UDP_PACKET_POOL_2026_10_16.md).
+Alice `0x004FCAB0`, Reimu `0x00496540`, Udonge `0x005D46C0` and Youmu
+`0x0053CEA0` hold 74% of the remaining authored bytes. Alice, Udonge and
+Youmu each fail on one VC8 tail-merge, head-merge or register-coloring residual;
+Reimu still has broad differences. See the per-root notes and
+[the giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md).
 
 ## Other retained frontiers
 

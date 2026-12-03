@@ -1,3 +1,4 @@
+#include "network/NetworkReceiveAddress.hpp"
 #include "network/NetworkReceiveLock.hpp"
 #include "network/NetworkWinsockPeerRemoval.hpp"
 #include "platform/BattleThreadHandle.hpp"
@@ -48,12 +49,6 @@ struct NetworkReceiveWorker8 {
     unsigned long thread_id_04;
 };
 
-struct NetworkReceiveAddress16 {
-    unsigned short family_00;
-    unsigned short port_02;
-    unsigned int address_04;
-    unsigned char unreviewed_08[8];
-};
 struct NetworkReceivePeer20 {
     NetworkReceiveAddress16 endpoint_00;
     int slot_10;
@@ -662,7 +657,6 @@ extern "C" unsigned long __stdcall network_winsock_receive_thread(void *owner)
     return 0;
 }
 
-typedef char ReceiveAddressSize[sizeof(NetworkReceiveAddress16) == 16 ? 1 : -1];
 typedef char ReceivePeerSize[sizeof(NetworkReceivePeer20) == 32 ? 1 : -1];
 typedef char ReceiveRouteSize[sizeof(NetworkReceiveRoute24) == 36 ? 1 : -1];
 typedef char ReceiveListSize[sizeof(NetworkReceiveEndpointList44) == 68 ? 1 : -1];
