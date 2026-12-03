@@ -382,3 +382,23 @@ constructs keep a compare until after register allocation:
 The original therefore had some construct of the first kind, so far unknown,
 at an 849 join. Writing identical branches on purpose would be a fake
 construct and is not used here.
+
+### A redundant range test flips the registers but survives (2026-12-03)
+
+Phase 8 already re-tests the range in
+`((act>49 && act<150) || act!=302) && frame_index_140<=1`, which is why 150 stays
+a candidate in phases 6..8. Giving the second line of phases 1..3 (or 19..20)
+the same shape, for example
+`((act>49 && act<150) || act!=301) && seq<=2`, flips that arm's owner/action
+registers to the target's `edx`/`ecx`. It also leaves 13 extra bytes: the
+repeated `cmp cx, 0x31; jle` / `cmp cx, 0x96; jl` stay in the final code.
+`FgCompareMerge` only threads a branch into an identical compare. The path
+that arrives from `cmp cx, 0x96; jge` lands on `cmp cx, 0x31`, and the
+`seq<=3` path knows nothing about the action ID, so neither compare can be
+removed. The `!(act>49 && act<150) && act!=301` order gives the same result.
+
+The target hoists the constants 2, 0 and 1 and the float 0.0 into 849's
+dispatch block (`mov ebx, 2`, `xor edi, edi`, `lea ebp, [ebx-1]`, `fldz`)
+because they are live at the switch-exit join. 150 needs the same treatment.
+Cases 21 and 23 end in `break`, so there is no fall-through join between
+cases that could carry it.
