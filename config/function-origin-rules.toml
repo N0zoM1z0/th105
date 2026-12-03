@@ -5767,7 +5767,7 @@ origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete153-byte native immediate/scheduled stream gain policy has two freshly exact BGM callers. The genuine existing CIL source is142 bytes and remains nonexact; flag byte and unordered threshold are preserved. No authored exact credit. docs/BGM_TRANSITION_SOURCE_2026_11_03.md."
+evidence = "The complete 153-byte immediate or scheduled stream gain policy matches through the exact BGM fade caller. The independently exact set-level call binds the same entry. See docs/BGM_TRANSITION_SOURCE_2026_11_03.md."
 required_body_hashes = [{ address = "0x00402B70", size = 153, sha256 = "03472874fd8ef64fe1983667784150b3d4f33f18d192cfcfc63983a1dca6b148" }]
 required_direct_edges = [
  { caller = "0x00403940", site = "0x00403974", target = "0x00402B70", caller_status = "matching" },

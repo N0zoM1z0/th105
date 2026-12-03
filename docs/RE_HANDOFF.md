@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`BgmStreamView::transition @ 0x00402B70` is exact 153/153 through the
+exact fade caller. Its immediate path uses an aligned copy of the actual
+gain input, which VC8 eliminates while keeping the native frame. Both
+service callers replayed unchanged. See [the transition note](BGM_TRANSITION_SOURCE_2026_11_03.md).
+
 `WaveService::set_handle_gain @ 0x00401CE0` is exact 109/109. An aligned
 copy of the real gain input is optimized back to the argument while
 retaining the native 8-byte frame alignment. Both configuration audio
