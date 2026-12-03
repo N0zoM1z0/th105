@@ -18,7 +18,13 @@ Assigning Stand's texture result directly to the entry and reusing the
 scan iterator for just the first `find` help recover those slots. The first
 mismatch is the branch displacement at `0x004585EE` (`+0x1AE`); the emitted
 body loses two bytes in the first checked input peek and omits the event
-retry loop's jump over six alignment bytes.
+retry loop's jump over six alignment bytes. A separate peek control with
+`_ReadBarrier()` between the nonempty test and the checked read recovers
+both count loads and that retry alignment without changing the recovered
+stack homes. Its `ret` is at `+0x521` (target `+0x525`); the pop check still
+reverses the head/count loads, and the inactive-slot path reuses ESI rather
+than reloading the scan owner at `0x00458851`. See
+`SolScNext-input-peek-reload.prefix.diff.txt`.
 
 Both builds emit **6,106 callable / 6,200 payload bytes**, short of the native
 6,121 / 6,216. The full relocation replay covers all 23 dispatch entries.

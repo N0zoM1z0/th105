@@ -23,6 +23,12 @@ hosts them after the **edge** conversion at `0x005AD2E7` and jumps back from
 `FgDoLateFlowOpts`, and only the center store afterward. Inverting the right
 position guard gives the edge path the shared store but moves the center
 conversion ahead of the right edge, so it is not the target layout.
+A read-only watchpoint catches `FgTryTailMerge` removing the edge store and
+placing a branch to the center store (`sol-next-sites.txt`). Giving only the
+center path its own state store and return keeps the edge tail in place, but
+leaves a second callback and cleanup. An ordinary `/GL` diagnostic retains
+the same 118-byte difference as COFF, so changing the link mode alone does
+not address this fold.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-suika-control-mode --compare --json
