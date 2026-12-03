@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`PackageFileIndexNode::PackageFileIndexNode @ 0x0041B7F0` matches 84/84
+through both registration calls. The aligned live hash keeps the path on
+the stack; the size-oriented caller build retains both calls. Registration
+itself remains nonexact. See
+[the constructor note](PACKAGE_INDEX_NODE_CONSTRUCTOR_2026_11_04.md).
+
 `commit_profile_ime_composition @ 0x0040E8B0` matches 383/383.
 The final-byte pointer keeps the two Shift-JIS truncation paths distinct.
 All six window/IME functions and the profile controller caller replayed;

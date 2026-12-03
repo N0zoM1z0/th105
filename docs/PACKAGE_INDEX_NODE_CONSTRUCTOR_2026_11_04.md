@@ -1,20 +1,31 @@
 # Package index node constructor
 
-The authored node constructor at `0x0041B7F0` is called twice from the
-package-index registration root, once for a temporary and once for a new
-collision-chain node. It allocates and copies a path, stores archive index,
-size and offset, and clears the next pointer. The existing ordinary C++
-constructor in `src/assets/PackageFileIndexNode.cpp` is now tracked.
+`PackageFileIndexNode::PackageFileIndexNode @ 0x0041B7F0` matches all
+84 bytes. It allocates and copies the path, stores archive index, length
+and offset, and clears the collision-chain pointer. Both real registration
+calls at `0x0041BD8D` and `0x0041BF42` witness the private ESI receiver and
+four stack arguments (`RET 16`). The strict comparison replays array new
+and `strcpy_s` and includes the three-byte alignment LEA at `0x0041B7FD`.
 
-The pinned native body is 84 bytes and uses a private ESI receiver. The
-ordinary C++ method uses ECX and emits 85 bytes. Its first difference is at
-+5, so this is not byte-exact; no private ABI is imitated in source and no
-exact or EH credit is claimed. The first 84 relocated candidate bytes have
-SHA-256 `74bd12c20741b5dbee259129c25f968d1d0fd99eaf633b68ed0c55b1fb8a5e6e`.
+The constructor's source did not change. The linked registration input
+uses the real CRC provider and an aligned hash local that participates in
+the map lookup and insertion. Without that alignment the private constructor
+still receives `this` in ESI, but takes the path in EBX and returns with
+`RET 12`. With the aligned hash and a size-oriented registration build,
+VC8 retains both real calls and passes the path on the stack. Separating the
+constructor input alone did not change the EBX convention. The ordinary
+COFF comparison had used the public ECX receiver and emitted 85 bytes.
 
-The bounded observer tests five valid NUL-terminated paths and varied scalar
-values against the native instructions, the candidate and an independent
-model, with allocation and `strcpy_s` mocked. It tests a changed next-pointer
-initialization as a negative control. Allocation failures, invalid paths,
-real CRT behavior and full-game execution are outside this check. See also
-`PACKAGE_INDEX_UPDATE_2026_10_19.md` for the larger registration-root scope.
+The registration policy and three temporary owners are described in
+[the registration note](PACKAGE_INDEX_UPDATE_2026_10_19.md). Its linked
+body is still nonexact; only the constructor and the previously accepted
+43-byte node destructor pass their respective comparisons.
+
+```bash
+scripts/repo-python scripts/build.py --unit gpt-web-package-index-node-constructor --json
+scripts/repo-python scripts/compare-linked-unit.py gpt-web-package-index-node-constructor --address 0x0041B7F0 --json
+scripts/repo-python scripts/build.py --unit gpt-web-package-file-index-runtime --compare --json
+```
+
+Reports: `build/package-node-work/formal.json` and
+`build/package-node-work/formal-destructor.json`.

@@ -5,11 +5,13 @@ namespace th105 {
 unsigned int __cdecl case_insensitive_crc32(const unsigned char *, int);
 
 // @41BCF0: the three temporary owners survive through insert().
+// The size-oriented caller build retains both node-construction calls.
+#pragma optimize("s", on)
 void __stdcall register_package_file_entry(
     const char *path, unsigned int archive_index,
     unsigned int size, unsigned int offset)
 {
-    unsigned int hash = case_insensitive_crc32(
+    __declspec(align(8)) unsigned int hash = case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(path),
         static_cast<int>(strlen(path)));
     PackageEntryMap::iterator entry = g_package_archive_store.entries_2c.find(hash);
@@ -32,5 +34,6 @@ void __stdcall register_package_file_entry(
     node->size_08 = size;
     node->offset_0c = offset;
 }
+#pragma optimize("", on)
 
 } // namespace th105
