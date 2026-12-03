@@ -3438,15 +3438,14 @@ required_selected_body_calls = [{ owner = "0x00402A00", site = "0x00402A1E", tar
 
 [[rules]]
 id = "bgm-stream-member-lifetime-authored-106a"
-addresses = ["0x00402880", "0x00404270", "0x00404330", "0x00418A00"]
-skip_matching = true
-expected_count = 2
-expected_bytes = 380
+addresses = ["0x00404270"]
+expected_count = 1
+expected_bytes = 184
 origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Raw stream destructor unlinks its next stream and explicitly closes DirectSound/codec resources before member cleanup. Packed-token release and lookup operate on the independently recovered BGM pool and lock. The separately padded15-byte reader-owner418A00 and stream destructor are now canonical exact and skipped; this distinct member-lifetime rule retains only the nonexact release/lookup ownership. These authored ownership bodies are separate from their generated STL members and cleanup handlers."
+evidence = "Packed-token release invalidates the slot generation, destroys the stream and recycles the handle under the BGM manager lock. The generated container and cleanup code has separate ownership."
 
 [[rules]]
 id = "bgm-loading-worker-authored-106a"
@@ -4094,7 +4093,7 @@ evidence = "Exact COM thread wrapper403B50 calls complete playback worker403B90 
 required_body_hashes = [{ address = "0x00403B90", size = 326, sha256 = "8b33f92a9dbc11c1a586018f99162f8a49cd950c46fa90e45b4299f386340ae1" }]
 required_direct_edges = [{ caller = "0x00403B50", site = "0x00403B5C", target = "0x00403B90", caller_status = "matching" }]
 required_selected_body_calls = [
- { owner = "0x00403B90", site = "0x00403C11", target = "0x00404330", target_status = "implemented" },
+ { owner = "0x00403B90", site = "0x00403C11", target = "0x00404330", target_status = "matching" },
  { owner = "0x00403B90", site = "0x00403C20", target = "0x00402C10", target_status = "implemented" },
 ]
 

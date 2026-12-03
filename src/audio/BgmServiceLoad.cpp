@@ -1,4 +1,6 @@
 // Actual stream providers and checked handle lookup used by service4036E0.
+#include "assets/ResourceHandleManager.hpp"
+#include <string.h>
 #include "audio/BgmStreamRuntime.cpp"
 #include "audio/BgmHandleResult.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
@@ -22,9 +24,10 @@ struct BgmLoadManagerView {
 BgmStreamRuntime *BgmLoadManagerView::lookup(unsigned handle)
 {
     BgmLoadLookupLock guard(&lock_34);
-    unsigned short slot = static_cast<unsigned short>(handle);
-    if (generations_14.size() <= slot || generations_14[slot] != (handle >> 16)) return 0;
-    return streams_04.at(slot);
+    ResourceHandleToken token;
+    memcpy(&token, &handle, sizeof(token));
+    if (generations_14.size() <= token.slot_00 || generations_14[token.slot_00] != token.generation_02) return 0;
+    return streams_04.at(token.slot_00);
 }
 struct BgmLoadServiceView {
     unsigned char threads_00[0x10];

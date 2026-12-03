@@ -25,3 +25,16 @@ scripts/repo-python scripts/build.py --unit exact-first-wave-handle-gain --compa
 The gain caller still matches 109/109. Its actual lookup call at
 `0x00401D2B` and the title-resource release call at `0x00404DB7` reach
 the same target. Reports are in `build/text-texture-match/`.
+
+## BGM handle lookup
+
+`BgmLoadManagerView::lookup @ 0x00404330` has the same check and cleanup
+shape with the BGM manager's field offsets. Splitting the integer with a
+shift kept the whole value in EBX across the bounds checks. Copying it
+into the typed token lets VC8 read each word where needed and restores
+the two native epilogues. The ordinary ECX lock destructor provides the
+shared cleanup entry.
+
+`exact-first-bgm-master-gain` matches lookup 196/196 plus 79 cleanup bytes
+and its actual volume caller 284/284. The load-service, playback-worker
+and four previously accepted stream-lifetime roots also replayed.
