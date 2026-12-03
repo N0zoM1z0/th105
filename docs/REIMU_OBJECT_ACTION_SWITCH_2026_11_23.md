@@ -558,3 +558,40 @@ state at code motion appears to be
 `case 9 (falls into) P: jmp HEAD; HEAD`. Here the breaks from cases 0..4
 target P and case 6/7A targets HEAD directly, so only 6/7A can move the head.
 In our pipeline every such pad is removed before code motion.
+
+### Footer position: constraints the original must satisfy (2026-12-03)
+
+The phase-1 walk visits jumps in layout order and moves the first region
+`FgCanMoveCode` accepts. Phase 2 cannot move the head, because its region ends
+at the conditional `je L1`. Every check in `FgCanMoveCode` except the
+position checks is the same for all jumps to one label. So the original state
+at code motion must satisfy all of these:
+
+- The predecessor of the head had no fall-through when the 6/7A jump was
+  visited. Case 9's final `jmp HEAD` therefore already existed then.
+- The jumps that ended cases 1, 3 and 4 failed the same test earlier. Either
+  they targeted a different label whose predecessor falls through (a pad such
+  as `P: jmp HEAD` placed between case 9 and the head), or they were not
+  followed by a label.
+- Case 1's `else` tail was already merged into 6/7A's
+  `mov al, 0xEC; add [0x111], al; add [0x112], al`. So 6/7A and that branch
+  shared one target when the merge ran.
+
+None of these hold in our pipeline:
+
+- Jumps to the next instruction are removed before the first flow-opt pass.
+- The only late pad, the dispatch `ja` airlock, loses its constant-2
+  enter-load and disappears in `MscShrinkWrap`.
+- Single-successor predecessors never route through an airlock.
+
+These controls did not move the head:
+
+- 23 permutations of cases 4, 6/7, 8 and 9. With 6/7 last, the layout is
+  `6/7A, 6/7B, head`; the casediff alignment hides this.
+- Six footer rewrites.
+- `_ReadWriteBarrier()` pads around the head. These break case 1's tail
+  merge and the RA constants.
+
+No `OPSCOPEEXITGOTO`/`OPEXITGOTO` (the flag-`0x08` jumps that
+`FgRemoveJumpToNextInstr` keeps) occurs in this function.
+`PtInlReplaceExitGotos` only emits them after noreturn calls.
