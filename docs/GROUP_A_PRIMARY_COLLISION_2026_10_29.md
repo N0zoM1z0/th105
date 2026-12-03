@@ -38,4 +38,12 @@ padding, fake ABI or partial-byte credit is used. Source-level complete object
 extents and original class/TU spellings are not recovered; the existing narrow
 raw-offset accessors remain explicit views, not full object definitions.
 
-Unit: exact-first-group-a-primary-collision.
+An offset-checked prepared-geometry view and references to the signed count,
+index and context reproduce the same 197-byte candidate. Caching the opposing
+box only inside the broad-phase branch narrows it to 182 bytes, but does not
+restore EBP as the context or the native index spill. Linking the real
+descriptor and extent providers in separate CIL inputs leaves a 206-byte
+candidate; the COFF-provider control with explicit loop entry remains 199.
+See `build/primary-collision-work/`.
+
+Unit: `exact-first-group-a-primary-collision`.

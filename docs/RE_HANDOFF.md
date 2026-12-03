@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+Checked narrow-string `end() @ 0x0040FBF0` now compares 90/90 as an
+excluded VC8 SDK member; the 257-byte range erase also replays. The real
+CSV parser still has the wrong private receiver and frame. The separate
+`end()` trial distinguishes its two native calls from the inlined default
+case. See [CSV loading](CSV_FILE_LOADING_2026_10_29.md).
+
 `InputStateTableStorage::add_tracked_key @ 0x0040A6C0` matches 202/202.
 Align the real scan index and disable inlining only on the separately
 instantiated VC8 byte-vector `insert`; whole-provider `/Ob0` passes its

@@ -184,3 +184,11 @@ The adjacent iterator insertion at `0x0040F9E0` remains nonexact. Outlining
 its real `operator+=` restores the native call boundary but leaves a
 237-byte body versus the target's 244, with additional register and guard
 differences. See `build/csv-load-work/string-one-op-plus-separate.json`.
+
+With the original checked clear and a separate non-inlined SDK `end()`,
+the real CSV graph emits a 537-byte parser. It calls `end()` on three paths;
+the native parser calls it only on two and inlines the checked end in the
+default case. The outlined build reserves 0x70, not 0x68. Both ordinary
+static argument orders and the member variant keep the reader on the stack
+with RET4, rather than in EDI with RET0. None is selected.
+See `build/csv-load-work/csv-private-*-parse.txt`.
