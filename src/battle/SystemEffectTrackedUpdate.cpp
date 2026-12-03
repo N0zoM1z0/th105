@@ -14,7 +14,8 @@ void TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::update_and_p
         if ((*it)->state_000 != 0) {
             ++it;
         } else {
-            handle_pool_04.release_handle((*it)->handle_token_004);
+            const unsigned &token = (*it)->handle_token_004;
+            handle_pool_04.release_handle(token);
             it = objects.erase(it);
         }
     }

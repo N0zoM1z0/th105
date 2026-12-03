@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`SystemEffectObjectManager_update_and_prune @ 0x00456D70` matches
+201/201. A const reference to the real token recovers the native
+registers in the later checked-list erase. See
+[the tracked update note](SYSTEM_EFFECT_TRACKED_UPDATE_2026_11_04.md).
+
 `report_direct_input_error @ 0x0040D540` matches 22/22 through the real
 mouse property-failure call. Scoped caller optimization keeps EAX as
 the message argument. The five system-utility roots replayed; the

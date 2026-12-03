@@ -9,10 +9,19 @@ release target is an independently exact 170-byte handle-manager function.
 
 The selected `TObjectManagerBase<SystemEffectObject, SystemEffectObjectBase>`
 source uses the actual manager/pool and a typed standard-list view of its
-physical `0x54` list storage. Its ordinary VC8 body is 201 bytes, SHA-256
+physical `0x54` list storage. The earlier candidate was also 201 bytes, SHA-256
 `8a0b422d86622752dde63ee7ce1af9bc48a4876d94806d157e0a6fa4e6c764f4`,
-but differs from native at +159 in erase-path register scheduling. It is
-source-present and nonexact, with no authored exact credit.
+but originally differed at +159 in the inline erase. Binding a const
+reference to the actual handle token before releasing it recovers the
+native register allocation. The current body is exact 201/201 with all
+calls replayed, including the handle release and checked-list failures.
+
+```bash
+scripts/repo-python scripts/build.py --unit gpt-web-system-effect-tracked-update --compare --json
+```
+
+See `build/system-release-work/formal-update.json`. The Scenario command
+update calls this method but is not itself exact.
 
 A bounded x86 observer compares five valid checked-list fixtures: empty,
 single live, single dead, mixed live/dead, and a callback that changes one

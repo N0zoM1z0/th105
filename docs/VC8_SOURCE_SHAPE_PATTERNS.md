@@ -679,10 +679,13 @@ target lacks, so LTCG does not explain the register.
   exact in `06cf0887`).** Matched 542/542 B.
 - **Netplay updates `CBattleSV_update` 0x426180 and `CBattleCL_update` 0x426380
   (resolved 2026-12-01, exact in `34553115`).** Both matched (514/514 B total).
-- **List erase register rotation.** The three `update_and_prune` members
-  (0x58BE10, 0x422D30, 0x456D70) differ only in the EAX/ECX/EDX names of the
-  inlined `list::erase` unlink. `erase(it++)` and a separate dead iterator both
-  remove the 12-byte frame's iterator temporary and break the prologue.
+- **A real token reference can change the later list unlink.**
+  `SystemEffectObjectManager_update_and_prune @ 0x00456D70` matches
+  201/201 when the release takes the value from a local const reference
+  to the object's token. The iterator and erase remain unchanged. The
+  analogous `0x58BE10` and `0x422D30` bodies still have a register
+  rotation. `erase(it++)` removes the iterator temporary and does not
+  reproduce the target frame.
 - **Dead 4-byte stack slot (`push ecx` / `pop ecx`).** Seen in
   `TitleResourceManager::bind_texture` 0x404DF0 and the UDP send-thread entry
   0x416D90. A local texture pointer is neutral. The same function loads the device

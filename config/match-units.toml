@@ -31713,7 +31713,7 @@ source = "src/battle/SystemEffectTrackedUpdate.cpp"
 object = "build/match-units/GptWeb_SystemEffectTrackedUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "System-effect tracked update/prune 0x00456D70, real member pointer and checked list; source201/native201 remains nonexact. No exact credit."
+notes = "Exact 201-byte SystemEffect update/prune. A reference to the actual token recovers the inlined checked-list erase schedule."
 
 [[units.gpt-web-system-effect-tracked-update.functions]]
 address = "0x00456D70"
