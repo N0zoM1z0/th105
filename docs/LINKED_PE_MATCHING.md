@@ -79,7 +79,11 @@ The [BGM playback worker](BGM_PLAYBACK_WORKER_2026_10_31.md#canonical-completion
 is the first accepted example: keeping the actual volume method in a separate
 `/Ob1` CIL module restores the stream's private EDI entry and the complete
 326-byte caller. Comparison roots still require unique ownership by the main
-CIL input and complete canonical equality.
+CIL input unless a private call path names a separately compiled leaf.
+That path checks the exact linker-map owner against the hashed CIL input,
+an unexported intermediate in the main CIL object, and every declared
+reachable direct call in both caller CFGs. The leaf still requires complete
+canonical equality. The BGM volume setter at `0x00401830` uses this contract.
 
 Unit `link_data_targets` explicitly binds only existing game data and named
 Win32 IAT cells. A generated COFF file contains an absolute external symbol

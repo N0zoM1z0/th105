@@ -524,6 +524,66 @@ class LinkedPeTests(unittest.TestCase):
         unit = {**f["unit"], "profile": linked.PROFILE, "object": "build/path.dll", "link_data_targets": []}
         linked.validate_contract(unit, set())
 
+    def cross_cil_path_fixture(self):
+        f = self.path_fixture()
+        main = "src/audio/BgmPlaybackWorker.cpp"
+        caller = "src/audio/BgmStreamRuntime.cpp"
+        leaf = "src/audio/BgmBufferVolume.cpp"
+        member, child = "?update@Stream@@QAE_NXZ", "?set_volume@Buffer@@QAEXJ@Z"
+        f["unit"].update(source=main, profile=linked.PROFILE, object="build/path.dll",
+                         link_runtime="static", link_data_targets=[],
+                         linked_cil_sources=[{"source": leaf, "inline_mode": "explicit"}])
+        f["function"].update(symbol_base=child)
+        f["function"]["private_from"].update(source_file=main, leaf_source=leaf, via=[{
+            "address": "0x00402000", "symbol_base": member, "source_file": caller,
+            "sites": ["0x00402000", "0x00402005", "0x0040200A"]}])
+        f["unit"]["functions"][0]["rel32_targets"] = [member + "=0x00402000"]
+        f["functions"][self.start+0x20] = [(member, "root.ltcg.obj")]
+        f["functions"][self.start+0x40] = [(child, "root.cil0.obj")]
+        f["ledger"]["0x00401000"]["source_file"] = main
+        f["ledger"]["0x00402000"].update(source_file=caller, size="16")
+        f["ledger"]["0x00403000"] = {"source_file": leaf, "size": "3", "status": "implemented"}
+        f["cil_objects"] = {leaf: "root.cil0.obj"}
+        f["map_text"] = ""  # These are ordinary public map names, not local static symbols.
+
+        def calls(start, dest):
+            return b"".join(b"\xe8" + struct.pack("<i", dest - start - off - 5)
+                            for off in (0, 5, 10)) + b"\xc3"
+
+        f["pe"].data[0x1020:0x1040] = calls(self.start+0x20, self.start+0x40) + b"\xcc" * 16
+        f["pe"].DIRECTORY_ENTRY_BASERELOC = []
+        prior = f["read_target"]
+        f["read_target"] = lambda a, size: calls(a, 0x403000) if (a, size) == (0x402000, 16) else prior(a, size)
+        return f
+
+    def test_cross_cil_path_requires_three_reachable_calls_and_actual_module_ownership(self):
+        f = self.cross_cil_path_fixture()
+        linked.validate_contract(f["unit"], set())
+        dependencies = {linked.ROOT / f["unit"]["source"], linked.ROOT / "src/audio/BgmStreamRuntime.cpp"}
+        with patch("workflow_manifest.source_dependencies", return_value=dependencies):
+            report = linked.private_caller_witness(**f)
+        self.assertEqual(report["cross_cil_leaf"]["map_owner"], "root.cil0.obj")
+        self.assertEqual(report["edges"][1]["target_sites"], ["0x00402000", "0x00402005", "0x0040200A"])
+        self.assertEqual(len(report["edges"][1]["source_sites"]), 3)
+
+        for change in (
+                lambda f: f["function"]["private_from"]["via"][0]["sites"].pop(),
+                lambda f: f["exports"].update(alias=self.start+0x40),
+                lambda f: f["cil_objects"].clear(),
+                lambda f: f["functions"].update({self.start+0x40: [(f["function"]["symbol_base"], "root.ltcg.obj")]}),
+                lambda f: f["pe"].data.__setitem__(0x102a, 0x90),
+                lambda f: f["ledger"]["0x00402000"].update(source_file="src/audio/BgmBufferVolume.cpp")):
+            f = self.cross_cil_path_fixture()
+            change(f)
+            with self.subTest(change=change), patch("workflow_manifest.source_dependencies", return_value=dependencies):
+                with self.assertRaises(ValueError):
+                    linked.private_caller_witness(**f)
+
+        f = self.cross_cil_path_fixture()
+        f["unit"]["linked_cil_sources"] = []
+        with self.assertRaisesRegex(ValueError, "declared CIL source"):
+            linked.validate_contract(f["unit"], set())
+
     def static_leaf_fixture(self, direct=False):
         f = self.path_fixture()
         f["function"]["private_static_leaf"] = True

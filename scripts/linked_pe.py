@@ -224,7 +224,10 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
             path = isinstance(witness, dict) and "via" in witness
             if path:
                 validate_private_path_contract(witness, function)
-                if unit.get("link_runtime", "import") != "import" or unit.get("link_objects"):
+                if "leaf_source" in witness:
+                    if witness["leaf_source"] not in cil_paths or unit.get("link_objects"):
+                        raise ValueError("cross-CIL path leaf must name a declared CIL source")
+                elif unit.get("link_runtime", "import") != "import" or unit.get("link_objects"):
                     raise ValueError("private static paths require one import-runtime CIL input")
             if "export_name" in function or not isinstance(witness, dict):
                 raise ValueError("private linked function needs only an explicit caller/site witness")
@@ -978,27 +981,47 @@ def linked_body(pe, functions: dict, start: int) -> bytes:
 
 
 def validate_private_path_contract(contract: dict, function: dict) -> None:
-    """An explicit static call path augments, rather than replaces, its export root."""
+    """An explicit private call path augments, rather than replaces, its export root."""
     address = lambda value: isinstance(value, str) and re.fullmatch(r"0x[0-9A-Fa-f]{8}", value)
+
+    def source_path(path):
+        return (isinstance(path, str) and path.startswith("src/") and path.endswith(".cpp")
+                and ".." not in Path(path).parts)
+
     source = contract.get("source_file")
     via = contract.get("via")
-    if (set(contract) != {"caller", "site", "source_file", "via"}
-            or not address(contract.get("caller")) or not address(contract.get("site"))
-            or not isinstance(source, str) or not source.startswith("src/")
-            or not source.endswith(".cpp") or ".." in Path(source).parts
+    cross_cil = "leaf_source" in contract
+    keys = {"caller", "site", "source_file", "via"} | ({"leaf_source"} if cross_cil else set())
+    if (set(contract) != keys or not address(contract.get("caller"))
+            or not address(contract.get("site")) or not source_path(source)
             or not isinstance(via, list)
             or not (0 if function.get("private_static_leaf") is True else 1) <= len(via) <= 4):
-        raise ValueError("private path needs an explicit source file and bounded static callers")
+        raise ValueError("private path needs an explicit source file and bounded callers")
+    member = re.compile(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)+@@QAE.+Z")
+    if cross_cil and (len(via) != 1 or not source_path(contract["leaf_source"])
+            or contract["leaf_source"] == source
+            or not member.fullmatch(function["symbol_base"])
+            or any(key in function for key in ("private_static_leaf", "eh_cleanup", "alignment_sites",
+                       "error_tails", "switch_payload"))):
+        raise ValueError("cross-CIL private path needs one member caller and a separate ordinary member leaf")
     addresses, symbols = {int(contract["caller"], 0), int(function["address"], 0)}, {function["symbol_base"]}
     if len(addresses) != 2:
         raise ValueError("private path cannot witness itself")
     for node in via:
-        if (not isinstance(node, dict) or set(node) != {"address", "symbol_base", "site"}
-                or not address(node.get("address")) or not address(node.get("site"))
-                or not isinstance(node.get("symbol_base"), str)
-                or not SYMBOL.fullmatch(node["symbol_base"])
+        keys = {"address", "symbol_base"} | ({"sites", "source_file"} if cross_cil else {"site"})
+        if (not isinstance(node, dict) or set(node) != keys or not address(node.get("address"))
+                or not isinstance(node.get("symbol_base"), str) or not SYMBOL.fullmatch(node["symbol_base"])
                 or int(node["address"], 0) in addresses or node["symbol_base"] in symbols):
-            raise ValueError("private path has a malformed, duplicate or cyclic static caller")
+            raise ValueError("private path has a malformed, duplicate or cyclic caller")
+        if cross_cil:
+            sites = node["sites"]
+            if (not member.fullmatch(node["symbol_base"]) or not source_path(node["source_file"])
+                    or not isinstance(sites, list) or not 1 <= len(sites) <= 4
+                    or any(not address(site) for site in sites)
+                    or [int(site, 0) for site in sites] != sorted({int(site, 0) for site in sites})):
+                raise ValueError("cross-CIL member caller needs distinct ordered E8 sites and reviewed source")
+        elif not address(node["site"]):
+            raise ValueError("private static caller site is malformed")
         addresses.add(int(node["address"], 0)); symbols.add(node["symbol_base"])
 
 
@@ -1051,22 +1074,30 @@ def caller_data_witness(pe, instructions: list, functions: dict, bindings: list[
 
 def private_path_witness(function: dict, unit: dict, pe, functions: dict, exports: dict,
                          cil_owner: str, ledger: dict, read_target, map_text: str,
-                         bindings: list[dict], game_range: tuple[int, int]) -> dict:
+                         bindings: list[dict], game_range: tuple[int, int],
+                         cil_objects: dict[str, str] | None = None) -> dict:
     from workflow_manifest import source_dependencies, repository_path
     contract = function["private_from"]
     validate_private_path_contract(contract, function)
+    leaf_source = contract.get("leaf_source")
+    if leaf_source and contract["source_file"] != unit["source"]:
+        raise ValueError("cross-CIL private path must root in the main CIL source")
+    primary = source_dependencies({"source": unit["source"], "include_dirs": unit.get("include_dirs", [])}
+                                  if leaf_source else unit)
     source_file = repository_path(contract["source_file"])
-    if source_file not in source_dependencies(unit):
+    if source_file not in primary:
         raise ValueError("private path source is not an actual quoted-include dependency")
     roots = [f for f in unit["functions"] if f["address"] == contract["caller"]]
     if len(roots) != 1 or any(key in roots[0] for key in ("private_from", "private_global", "vtable_entry")):
         raise ValueError("private path has no distinct configured exported root")
     nodes = [dict(roots[0], site=contract["site"]), *contract["via"], function]
-    marker = re.search(r"^\s*Static symbols\s*$", map_text, re.M)
-    if marker is None:
-        raise ValueError("private path needs the actual linker static-symbol table")
-    statics = parse_map(map_text[marker.end():])
     starts = [source_function_start(roots[0], functions, exports, cil_owner)]
+    if not leaf_source:
+        marker = re.search(r"^\s*Static symbols\s*$", map_text, re.M)
+        if marker is None:
+            raise ValueError("private path needs the actual linker static-symbol table")
+        statics = parse_map(map_text[marker.end():])
+
     def static_start(node):
         hits = [(a, aliases) for a, aliases in functions.items()
                 if any(name == node["symbol_base"] for name, _ in aliases)]
@@ -1075,9 +1106,22 @@ def private_path_witness(function: dict, unit: dict, pe, functions: dict, export
                 or statics.get(hits[0][0]) != expected or hits[0][0] in exports.values()):
             raise ValueError("private path node is not a unique unexported CIL static symbol")
         return hits[0][0]
-    for node in contract["via"]:
-        starts.append(static_start(node))
     leaf = None
+    if leaf_source:
+        node = contract["via"][0]
+        if repository_path(node["source_file"]) not in primary:
+            raise ValueError("private member caller is not in the main CIL source closure")
+        leaf_owner = (cil_objects or {}).get(leaf_source)
+        row = ledger.get(function["address"], {})
+        if (not leaf_owner or leaf_owner == cil_owner or row.get("source_file") != leaf_source
+                or row.get("status") not in {"implemented", "matching"}):
+            raise ValueError("cross-CIL leaf lacks reviewed source and an attested module owner")
+        starts.append(source_function_start(dict(node, private_from={}), functions, exports, cil_owner))
+        starts.append(source_function_start(function, functions, exports, leaf_owner))
+        leaf = {"source_va": f"0x{starts[-1]:08X}", "source_file": leaf_source,
+                "map_owner": leaf_owner, "symbol": function["symbol_base"]}
+    else:
+        starts.extend(static_start(node) for node in contract["via"])
     if function.get("private_static_leaf") is True:
         row = ledger.get(function["address"], {})
         if row.get("status") not in {"implemented", "matching"} or row.get("source_file") != contract["source_file"]:
@@ -1085,12 +1129,13 @@ def private_path_witness(function: dict, unit: dict, pe, functions: dict, export
         starts.append(static_start(function))
         leaf = {"symbol": function["symbol_base"], "source_va": f"0x{starts[-1]:08X}",
                 "map_owner": "CIL library: CIL module"}
-    else:
+    elif not leaf_source:
         starts.append(source_function_start(function, functions, exports, cil_owner))
     edges = []
     for index, node in enumerate(nodes[:-1]):
         row = ledger.get(node["address"], {})
-        if row.get("status") not in {"implemented", "matching"} or row.get("source_file") != contract["source_file"]:
+        caller_source = node.get("source_file", contract["source_file"])
+        if row.get("status") not in {"implemented", "matching"} or row.get("source_file") != caller_source:
             raise ValueError("private path caller has no reviewed source in its included TU")
         source = linked_body(pe, functions, starts[index])
         source_rows = decode_closed_body(source, starts[index])
@@ -1101,20 +1146,24 @@ def private_path_witness(function: dict, unit: dict, pe, functions: dict, export
             return [i.address for i in rows if i.size == 5 and i.bytes[0] == 0xe8
                     and i.operands[0].imm == destination]
         source_calls = calls(source_rows, starts[index + 1])
-        if len(source_calls) != 1 or calls(target_rows, int(nodes[index + 1]["address"], 0)) != [int(node["site"], 0)]:
-            raise ValueError("private path needs one reachable E8 per complete source/target caller")
+        sites = node["sites"] if "sites" in node else [node["site"]]
+        if (len(source_calls) != len(sites)
+                or calls(target_rows, int(nodes[index + 1]["address"], 0)) != [int(site, 0) for site in sites]):
+            raise ValueError("private path needs all declared reachable E8 sites in both complete callers")
         if index == 0:
             mapping = nodes[1]["symbol_base"] + "=" + nodes[1]["address"]
             if node.get("rel32_targets", []).count(mapping) != 1:
-                raise ValueError("private path exported root does not map its actual static callee")
+                raise ValueError("private path exported root does not map its actual callee")
+        calls_witness = ({"target_sites": sites, "source_sites": [f"0x{call:08X}" for call in source_calls]}
+                         if "sites" in node else
+                         {"target_site": sites[0], "source_site": f"0x{source_calls[0]:08X}"})
         edges.append({"caller": node["address"], "callee": nodes[index + 1]["address"],
-            "target_site": node["site"], "source_caller_symbol": node["symbol_base"],
-            "source_caller_va": f"0x{starts[index]:08X}", "source_site": f"0x{source_calls[0]:08X}",
+            "source_caller_symbol": node["symbol_base"], "source_caller_va": f"0x{starts[index]:08X}",
             "source_caller_sha256": hashlib.sha256(source).hexdigest(),
             "target_caller_sha256": hashlib.sha256(target).hexdigest(),
-            "source_only_address_fields": data})
+            "source_only_address_fields": data, **calls_witness})
     return {"source_file": contract["source_file"], "edges": edges,
-            **({"static_leaf": leaf} if leaf else {}),
+            **({"cross_cil_leaf" if leaf_source else "static_leaf": leaf} if leaf else {}),
             "scope": "complete normal caller CFG and source address-role/relocation witnesses only; no caller byte or EH equality"}
 
 
@@ -1150,7 +1199,8 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
                            cil_owner: str, ledger: dict, read_target, *, map_text: str = "",
                            bindings: list[dict] = (), game_range: tuple[int, int] = (0, 0),
                            internal_refs: list[dict] = (), exact_caller_replay: dict | None = None,
-                           global_lifecycle_witnesses: dict | None = None) -> dict:
+                           global_lifecycle_witnesses: dict | None = None,
+                           cil_objects: dict[str, str] | None = None) -> dict:
     contract = function["private_from"]
     if "stdcall_graph" in contract:
         from linked_stdcall_graph import observe as observe_stdcall_graph
@@ -1166,7 +1216,7 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
         validate_cleanup_caller(contract, function, unit)
     if "via" in contract:
         return private_path_witness(function, unit, pe, functions, exports, cil_owner,
-                                    ledger, read_target, map_text, bindings, game_range)
+                                    ledger, read_target, map_text, bindings, game_range, cil_objects)
     callers = [f for f in unit["functions"] if f["address"] == contract["caller"]]
     through_exact = contract.get("through_exact_caller") is True
     if len(callers) != 1 or ("private_from" in callers[0] and not through_exact):
@@ -1391,12 +1441,15 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
                                         cil_owner, ledger, c.target_bytes, map_text=map_text,
                                         bindings=bindings, game_range=game_range, internal_refs=internal_refs,
                                         exact_caller_replay=exact_parent,
-                                        global_lifecycle_witnesses=globals_witnesses)
+                                        global_lifecycle_witnesses=globals_witnesses,
+                                        cil_objects={i["source"]: i["object"] for i in expected.get("cil_inputs", [])})
                    if "private_from" in function else None)
-        if function.get("private_static_leaf") is True:
-            if not witness or not witness.get("static_leaf"):
-                raise ValueError("private static leaf lacks its complete caller-path witness")
-            start = int(witness["static_leaf"]["source_va"], 0)
+        path_leaf = ("cross_cil_leaf" if "leaf_source" in contract else
+                     "static_leaf" if function.get("private_static_leaf") is True else None)
+        if path_leaf:
+            if not witness or path_leaf not in witness:
+                raise ValueError("private leaf lacks its complete caller-path witness")
+            start = int(witness[path_leaf]["source_va"], 0)
         else:
             start = source_function_start(function, functions, exports, cil_owner, vtables)
         raw = linked_body(pe, functions, start)

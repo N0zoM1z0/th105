@@ -29341,13 +29341,26 @@ link_ogg_callbacks = true
 link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }, { symbol = "__real@40e0000000000000", target = "__real@40e0000000000000" }, { symbol = "__real@4f800000", target = "__real@4f800000" }]
 preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmLoadManagerView@th105@@QAEPAUBgmStreamRuntime@2@I@Z", "?play@BgmLoadServiceView@th105@@QAE_NUBgmHandleResult@2@PBD_NM@Z", "?handoff@BgmStreamRuntime@th105@@QAEXPAU12@@Z"]
 link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB", "__imp__SetEvent@4=__imp__SetEvent@4", "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8", "?g_bgm_playback_worker_service@th105@@3UBgmLoadServiceView@1@A=?g_bgm_playback_worker_service@th105@@3UBgmPlaybackWorkerView@1@A"]
-notes = "Canonical 326-byte playback worker through the real BGM service/stream/handle graph. The separate volume-method CIL input uses /Ob1; its natural private EAX/EDX entry permits stream update to use EDI and restores all 98 worker instructions. Full target byte and relocation equality is required. The supporting stream update remains nonexact. No new volume-helper or stream-update credit."
+notes = "Canonical 326-byte playback worker through the real BGM service/stream/handle graph. The separate volume-method CIL input uses /Ob1; its natural private EAX/EDX entry permits stream update to use EDI and restores all 98 worker instructions. Full target byte and relocation equality is required. The supporting stream update remains nonexact. The separately emitted volume helper is compared via all three update call sites."
 linked_cil_sources = [{ source = "src/audio/BgmBufferVolume.cpp", inline_mode = "explicit" }]
 
 [[units.exact-first-bgm-playback-worker.functions]]
 address = "0x00403B90"
 symbol_base = "?run_bgm_playback_worker@th105@@YAXXZ"
 rel32_targets = ["?lookup@BgmLoadManagerView@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330", "?update@BgmStreamRuntime@th105@@QAE_NXZ=0x00402C10", "__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@PAU342@0ABUBgmHandleResult@th105@@@Z=0x004129E0", "?_Incsize@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0"]
+
+[[units.exact-first-bgm-playback-worker.functions]]
+address = "0x00401830"
+symbol_base = "?set_volume@BgmBufferRuntime@th105@@QAEXJ@Z"
+
+[units.exact-first-bgm-playback-worker.functions.private_from]
+caller = "0x00403B90"
+site = "0x00403C20"
+source_file = "src/audio/BgmPlaybackWorker.cpp"
+leaf_source = "src/audio/BgmBufferVolume.cpp"
+via = [
+ { address = "0x00402C10", symbol_base = "?update@BgmStreamRuntime@th105@@QAE_NXZ", source_file = "src/audio/BgmStreamRuntime.cpp", sites = ["0x00402EDD", "0x00402F66", "0x00402F8E"] },
+]
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x004055F0"
@@ -31575,18 +31588,6 @@ rel32_targets = [
  "??1?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@QAE@XZ=0x00455420",
  "??$?0V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@QAE@ABU?$pair@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@1@@Z=0x00455C50",
 ]
-
-[units.gpt-web-bgm-buffer-set-volume]
-kind = "probe"
-source = "src/audio/BgmStreamRuntime.cpp"
-object = "build/match-units/GptWeb_BgmBufferSetVolume.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = true
-notes = "Bgm buffer set-volume wrapper 0x00401830: ordinary typed source emits25/native19 with the native private EAX/EDX ABI unresolved. No fabricated calling convention or exact credit."
-
-[[units.gpt-web-bgm-buffer-set-volume.functions]]
-address = "0x00401830"
-symbol_base = "?set_volume@BgmBufferRuntime@th105@@QAEXJ@Z"
 
 [units.gpt-web-scenario-result-update]
 kind = "probe"

@@ -117,9 +117,9 @@ lifetime smoke also preserved its four accepted functions. The linked-tool
 tests covered invalid module settings, missing/duplicate sources, transitive
 headers and modified source/object rejection.
 
-The supporting volume body is also byte-equal at 19 bytes in this context,
-but only the worker enters the exact ledger. Stream update `402C10` still
-emits 959/native943. A private scoped-fenv control reaches 957 bytes with the
+Both the worker and its 19-byte volume method are now in the exact ledger.
+The comparator verifies the full private call path and the separate CIL
+owner of the volume method. Stream update `402C10` still emits 959/native943. A private scoped-fenv control reaches 957 bytes with the
 target x87 sequence, leaving eleven instruction regions: aligned EBP setup and
 seven exits, Boolean-result clearing, and a resource-pointer load/check. It is
 not retained. A local static-stdcall form is byte-neutral, while a double

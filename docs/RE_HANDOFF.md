@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`BgmBufferRuntime::set_volume @ 0x00401830` is canonical exact 19/19.
+The playback-worker unit now verifies the separate volume CIL owner and all
+three call sites in the private stream update. The worker remains exact
+326/326; stream update itself is still 959/native 943. See
+[the volume note](BGM_BUFFER_SET_VOLUME_2026_11_04.md).
+
 `CharacterSpellResources::clear_resources @ 0x004321A0` is exact at 5/5.
 The normal destructor paths call it at `0x004619F0` and `0x00462F2F`
 before destroying their checked deques. It delegates with the unchanged
