@@ -7,6 +7,13 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`InputStateTableStorage::add_tracked_key @ 0x0040A6C0` matches 202/202.
+Align the real scan index and disable inlining only on the separately
+instantiated VC8 byte-vector `insert`; whole-provider `/Ob0` passes its
+receiver on the stack instead of EAX. The input update, four related
+COFF functions and five template witnesses replayed. The scene bootstrap
+caller remains nonexact.
+
 `CGage` texture initialization at `0x0041B280` matches 360/360.
 Separate texture-dimension outputs restore the native UV scratch homes.
 All 16 accepted reader/design functions and nine template witnesses

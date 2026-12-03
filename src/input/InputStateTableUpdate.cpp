@@ -40,7 +40,7 @@ void InputStateTableStorage::update_input_state_table()
 
 void InputStateTableStorage::add_tracked_key(unsigned char key)
 {
-    for (unsigned i = 0; i < tracked_keys.size(); i++) {
+    for (__declspec(align(8)) unsigned i = 0; i < tracked_keys.size(); i++) {
         if (tracked_keys.at(i) == key)
             return;
     }

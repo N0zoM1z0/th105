@@ -29056,14 +29056,14 @@ dir32_targets = [
 
 [units.exact-first-input-state-update]
 kind = "linked_candidate"
-source = "src/input/InputStateTableUpdate.cpp"
+source = "src/input/InputStateTableUpdateLinked.cpp"
 object = "build/match-units/ExactFirst_InputStateUpdate.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
 link_runtime = "import"
-preserve_public_members = ["?add_tracked_key@InputStateTableStorage@th105@@QAEXE@Z"]
+linked_cil_sources = [{ source = "src/library/TrackedKeyVectorInsert.cpp", inline_mode = "default" }]
 link_data_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=input_state_keyboard_runtime", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0"]
-notes = "Real VC8 CIL and CRT recover the native aligned frame; keyboard reads use the current DirectInputBackend field20. Complete checked-vector Xran error exit is independently witnessed through pinned native helper117, genuine source CRT throw import and full three-type metadata. No helper/EH/origin credit."
+notes = "Exact input update (266 bytes) and tracked-key registration (202 bytes). Compile the VC8 byte-vector insert instance separately without disabling private argument allocation. The update's error tail qualifies the Xran helper shared by both functions."
 
 [[units.exact-first-input-state-update.functions]]
 address = "0x0040A550"
@@ -29075,6 +29075,15 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?_Xran@?$vector@EV?$a
 kind = "vc8-byte-vector-out-of-range"
 symbol = "?_Xran@?$vector@EV?$allocator@E@std@@@std@@KAXXZ"
 site = "0x0040A5DE"
+
+[[units.exact-first-input-state-update.functions]]
+address = "0x0040A6C0"
+symbol_base = "?add_tracked_key@InputStateTableStorage@th105@@QAEXE@Z"
+rel32_targets = [
+ "__invalid_parameter_noinfo=0x0068A143",
+ "?_Xran@?$vector@EV?$allocator@E@std@@@std@@KAXXZ=0x0040A8A0",
+ "?insert@?$vector@EV?$allocator@E@std@@@std@@QAE?AV?$_Vector_iterator@EV?$allocator@E@std@@@2@V32@ABE@Z=0x0040A7F0",
+]
 
 [units.exact-first-directinput-mouse-bootstrap]
 kind = "linked_candidate"
@@ -31766,23 +31775,6 @@ rel32_targets = [
  "?draw_rect_int@RenderModeManager@th105@@QAEHPBHIE@Z=0x00401260",
  "?render@CTile@@QAEXMMHH@Z=0x004099F0",
  "__ftol2_sse=0x0068A1A0",
-]
-
-[units.gpt-web-input-add-tracked-key]
-kind = "probe"
-source = "src/input/InputStateTableUpdate.cpp"
-object = "build/match-units/GptWeb_InputAddTrackedKey.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "Input key tracking 0x0040A6C0 ordinary source199/native202 remains nonexact; no aligned-frame forcing or exact credit."
-
-[[units.gpt-web-input-add-tracked-key.functions]]
-address = "0x0040A6C0"
-symbol_base = "?add_tracked_key@InputStateTableStorage@th105@@QAEXE@Z"
-rel32_targets = [
- "__invalid_parameter_noinfo=0x0068A143",
- "?_Xran@?$vector@EV?$allocator@E@std@@@std@@KAXXZ=0x0040A8A0",
- "?insert@?$vector@EV?$allocator@E@std@@@std@@QAE?AV?$_Vector_iterator@EV?$allocator@E@std@@@2@V32@ABE@Z=0x0040A7F0",
 ]
 
 [units.gpt-web-package-index-node-constructor]
