@@ -235,6 +235,17 @@ three `mov reg, imm` constants as `lea`, for example 802's `lea edi, [ebx+0x4f]`
 Pursuing this lead requires a source form that actually leaves a redundant
 instruction at head-merge time.
 
+A broader sweep also keeps the hoist. It covered `do/while(0)` and `for(;;)`
+wrappers, a `__forceinline` follow or select helper, unreferenced `goto`
+labels, an in-body `#pragma warning`, local temporaries for the copy, the
+shared `count` loop variable, and `/Ox`, `/Ob1`, `/Gy`, `/Og`, `/GS`, `/Oi-`,
+`/GR-`, `/EHs` and `/Z7`. `/Z7 /O2` never creates block-scope pragmas
+(`OPBLKSTART`). Cross-case `goto` sharing between 802 and 821 does block the
+merge and leaves 802's 412 block exactly as in the target. However, register
+allocation then puts `mov ecx, esi` in the shared block, and the block is
+placed with 821. The target has no second copy of 802's select block, so
+neither a shared block nor a late tail duplicate explains it.
+
 The gdb tracers and the exact-operand diff are in
 `build/udonge-headmerge-work/`: `hm.gdb`, `veto.gdb`, `ctm.gdb`, `dump.gdb`,
 `exactdiff.py` and `strict.py`.
