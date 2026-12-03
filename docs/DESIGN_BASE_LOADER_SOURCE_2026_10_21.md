@@ -201,7 +201,9 @@ SP1 C2 at `b15fa0e8`; the current mixed assignment is already 105/105. Keep the
 historical GDB traces and `build/bgm-frame-work/c2.pdb` for compiler questions.
 
 Gauge initialization `0x0041B280` now matches 360/360, with its private
-ESI receiver, EAX mode and RET12. The original target appears to alias
+ESI receiver, EAX mode and RET12. The loader calls this helper at
+`0x0040B72B` for the member at +0x18 of a `CDesignGage`; the gauge's
+vtable at `0x006D6A38` starts with `0x0040AD60`. The original target appears to alias
 the handle home for the queried texture width; keeping separate real
 width/height output locals in C++ lets VC8 recover that home and reuse
 the dead width parameter at ESP+C for the later UV intermediates.

@@ -7,5 +7,12 @@ The source specializes the actual typed pool. Under an ordinary scoped lock it e
 The public `exact-first-system-effect-pool-acquire` probe emits 498 bytes against
 native 499 and first differs at offset 54 because of register allocation. Its
 ordinary comparison uses the previously attested handler address; full cleanup-EH
-equality is not established. It remains source-present and nonexact, with no partial
-or exact-byte credit.
+equality is not established.
+
+The complete instruction diff shows that most of the residual comes from the
+slot and object using EBP/EDI instead of EDI/EBP. In the reuse arm this also puts
+the checked list receiver in EDI instead of EBP. Using `pop_back()`, a token
+reference or a signed slot leaves the body unchanged. Naming the size briefly
+rotates the zero operand to EAX but does not reproduce the live registers.
+The next useful test is the real acquisition caller and cleanup providers in a
+closed linked unit. See `build/system-pool-work/base.txt`.

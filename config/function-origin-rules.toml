@@ -2890,21 +2890,6 @@ required_dword_values = [
 ]
 
 [[rules]]
-id = "design-gage-texture-initializer-authored-106a"
-addresses = ["0x0041B280"]
-expected_count = 1
-expected_bytes = 360
-expected_names = ["sub_41B280"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact 360-byte texture initializer for the RTTI-owned CDesignGage member at +0x18. The actual design loader calls it at 0x0040B72B with ESI receiver and EAX mode. Real texture dimensions feed quad, UV, color and scale publication."
-required_body_hashes = [{ address = "0x0041B280", size = 360, sha256 = "e160e6a43225f641135b7b956e43102d8d1c34aa8a6e1962761abbc81a26d93a" }]
-required_direct_edges = [{ caller = "0x0040B000", site = "0x0040B72B", target = "0x0041B280", caller_status = "implemented" }]
-required_dword_values = [{ address = "0x006D6A38", value = "0x0040AD60" }]
-
-[[rules]]
 id = "text-font-render-authored-106a"
 addresses = ["0x00412670"]
 expected_count = 1

@@ -589,7 +589,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041ABD0,authored_game,assets,authored,observed,canonical-exact-authored
 0x0041ACA0,authored_game,assets,authored,observed,canonical-exact-authored
 0x0041AE60,authored_game,assets,authored,observed,bitmap-texture-upload-authored-106a
-0x0041B280,authored_game,ui,authored,observed,design-gage-texture-initializer-authored-106a
+0x0041B280,authored_game,ui,authored,observed,canonical-exact-authored
 0x0041B3F0,authored_game,ui,authored,observed,gage-render-vslot-authored-106a
 0x0041B7F0,authored_game,assets,authored,observed,package-index-node-constructor-authored-106a
 0x0041B850,authored_game,assets,authored,observed,canonical-exact-authored

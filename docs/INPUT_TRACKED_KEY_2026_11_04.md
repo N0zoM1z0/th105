@@ -27,3 +27,9 @@ The `_Insert_n` edge at `0x0040A836` reaches `0x0040A920`; that next
 body remains in review. The existing 78-byte allocator and 37-byte fill
 helper also replay in the new CIL context. See
 `build/tracked-key-work/formal-byte-insert-witness.json`.
+
+The following `_Insert_n` body emits 461 versus 462 bytes. The original uses
+one entry stack word and calls `_Ufill` twice; the current image has two frame
+words, one `_Ufill` call and a direct byte store in the grow path. Explicitly
+outlining the real `_Ufill` instance, including in a separate CIL module, did
+not change that body. See `build/tracked-key-work/byte-insert-n-diff.txt`.

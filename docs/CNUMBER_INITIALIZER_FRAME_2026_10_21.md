@@ -80,6 +80,13 @@ exceptions remained 102. Changing CTile's argument to a class produced 106
 bytes with the integer interface, or 102 with the class interface. These
 controls do not explain the target's saved word.
 
+Binding the computed height by const reference yields 104 bytes, but it still
+has no entry stack word: the height lifetime changes the instruction schedule
+instead. A real width/height aggregate grows the function to 110 bytes. The
+original caller at `0x004442E3` does not read ECX after the call, so there is no
+evidence for a private ECX-preservation requirement. The calls and whole bodies
+are in `build/cnumber-frame-work/`.
+
 The loader directly includes the selected definition. Its complete root
 remains **2,644/2,666 callable bytes**, with both cleanup funclets exact but
 an eight-byte frame shortfall. See [the loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
