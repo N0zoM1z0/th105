@@ -584,3 +584,16 @@ each label, so the 14-byte check (`mov al` 6 + `cmp al` 2 + `jb rel32` 6) can
 only merge after an earlier partial merge of the same label's predecessors has
 given 901 or 930 at least 7 saved bytes. The next step is to trace which
 predecessors that label has when the pair is compared.
+
+A threshold trace at `0x10B30B74` (`build/udonge-headmerge-work/thr2.gdb`)
+gives the exact shortfall. In all three final-flow passes, the 901 phase 3/4
+jump and the 930 phase 4 jump are compared only from `FgTryCommonTailMerge`
+(caller `0x10B30789`). The label inside case 823's `sub al, 0xa` host has just
+these two predecessors, both with `saved_bytes = 0`, and the matched suffix
+totals **19** (`mov al` 6, `cmp al` 2, `jb rel32` 6, `jmp` 5). The merge needs
+more than 20. Earlier in the same pass, 930's `sub al, 0xa; mov` part merges
+into case 823's block at a total of 31 (`saved_bytes` 20). Each label visit
+resets that value, so it never reaches the 901/930 comparison. The original
+must therefore have compared this pair with at least 2 saved bytes. Either
+the comparison came through a path that does not reset, or a third
+predecessor of the same label merged first.
