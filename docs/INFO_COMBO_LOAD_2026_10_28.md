@@ -38,8 +38,8 @@ consumer/generated-helper comparisons.
 
 Reloading the found object from the lookup output after allocating its new
 adapter removes the extra EBP save, but reloads the owner from the stack and
-still emits 427 bytes. Naming the old adapter pointer or using separate
-allocation and placement construction leaves the baseline unchanged. See
-`build/info-combo-work/reload.json` and `placement-base.json`. The next useful
-test is a real linked owner context that preserves the found object across
-both allocator calls.
+still emits 427 bytes. Naming the old adapter pointer delays the adapter
+store without removing EBP; separating allocation from placement construction
+produces the same delayed store. See `build/info-combo-work/reload.json` and
+`placement-base.json`. The next useful test is a real linked owner context
+that preserves the found object across both allocator calls.
