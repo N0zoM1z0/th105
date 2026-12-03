@@ -1,6 +1,38 @@
 # Scenario command interpreter 00458440
 
-## Current comparison (2026-12-03)
+## Current comparison
+
+The target reloads `state_50c` at the command-loop footer `0x004592CD`,
+even after the suffix cases store 1. VC8 was folding that test and moving
+both suffix bodies out of the command loop. A local `_ReadBarrier()` keeps
+that one reload and restores both bodies to command 1. The ordinary COFF
+build now places the first suffix iterator advance at its native `0x00458ED1`.
+The barrier is transitional; the original source form that kept this
+load is unknown. A volatile read also keeps it, but grows the frame to
+`0x298`.
+
+The COFF build uses the native `0x288` frame, saves the receiver at settled
+`ESP+0x38`, and passes `ESP+0x14` to all seven tree advances. The event and
+the two suffix iterators use their native homes (`+0x48`, `+0x58`, `+0x48`).
+Assigning Stand's texture result directly to the entry and reusing the
+scan iterator for just the first `find` help recover those slots. The first
+mismatch is the branch displacement at `0x004585EE` (`+0x1AE`); the emitted
+body loses two bytes in the first checked input peek and omits the event
+retry loop's jump over six alignment bytes.
+
+Both builds emit **6,106 callable / 6,200 payload bytes**, short of the native
+6,121 / 6,216. The full relocation replay covers all 23 dispatch entries.
+All nine unwind parents and eight COFF receiver encodings agree. Cleanup
+state 1 still loads the first outgoing string for `install_character` from
+`[EBP-0x280]` instead of `[EBP-0x288]`. The diagnostic link preserves both
+calls to the exact VC8 iterator advance but chooses frame `0x290` and the
+nonexact tree `find`; start the next layout trial from COFF.
+
+See `sol-scnext-reload-formal-envelope.json`,
+`sol-scnext-reload-linked-envelope.json` and `sol-scnext-reload-link-providers.json`
+under `build/scenario-command-work/`. The interpreter remains unselected.
+
+## Earlier continuation and frame controls
 
 One `keep_running` return for the active paths moves the sole `ret` from
 `+0x1689` to `+0x517`, immediately after the text-state scan as in the
@@ -11,12 +43,11 @@ paths remain unchanged in source. All nine linked cleanup actions, including
 their parent states and relocation records, are identical to the previous
 build (`build/scenario-command-work/sol-keep-running-eh-and-dispatch.json`).
 
-The interpreter is still unselected. Both builds recover frame `0x288` and
-first differ at `0x00458491`: saved receiver displacement `0x30`, not
-`0x40`. The COFF section is 6,224 bytes. The linked code is 6,148 bytes and
-its 23 destinations bring the payload to 6,240 bytes. Target owns 6,121
-callable / 6,216 payload bytes. See `sol-keep-running-coff.json` and
-`ScenarioCommandUpdate.linked-compare.json` in the same build directory.
+Before restoring the footer reload, both builds recovered frame `0x288`
+but first differed at `0x00458491`: saved receiver displacement `0x30`, not
+`0x40`. The COFF section was 6,224 bytes and the linked payload was 6,240.
+See `sol-keep-running-coff.json` and `ScenarioCommandUpdate.linked-compare.json`
+in the same build directory.
 
 ### Verified library calls and iterator lifetimes
 
@@ -56,9 +87,8 @@ under `build/scenario-command-work/`.
 
 The suffix operation keeps the two observed `end()` evaluations and advances
 the second iterator by -1 before passing both values to genuine range erase.
-Giving each of the seven map scans its own iterator lifetime then recovers
-frame `0x288`. Four find results remain local. The existing checked-operation
-helpers retain the loops and guards in the interpreter.
+The separate scan lifetimes in the older source recovered frame `0x288`, but
+split the seven native advance arguments across several slots.
 
 Input-front reads now use `ShortDeque8`'s checked layout directly. The inline
 operation captures the head, preserves the constructor's inclusive and
@@ -79,9 +109,9 @@ IAT relocation. This remains a shared remote EH fragment, not a new independent
 function candidate. The nine cleanup parents and render-object cleanup slots
 `ebp-CC` / `ebp-168` continue to agree with target.
 
-### Remaining comparison work
+### Earlier stack-color observations
 
-Source and target both retain the root receiver in EBX. The saved receiver
+The old candidate and the target both retain the root receiver in EBX. The saved receiver
 store encodes `esp+30` in source and `esp+40` in target with two arguments
 already pushed; relative to the settled frame those are `esp+28` and
 `esp+38`. The target reload at `0x004592CD` confirms `esp+38`. In contrast,
@@ -137,8 +167,8 @@ both native calls in the focused link and reduces the shared-iterator
 control to a 6,224-byte payload. The frame and scan/receiver slots are
 unchanged. All nine cleanup parents agree, and the seven Stand/render
 cleanup receiver encodings now match; the event and outgoing-string
-receivers still differ. See `SolSc10-suffix-real-hoist-expr.*`. This is the
-better control for investigating frame size, not the selected source.
+receivers still differed. See `SolSc10-suffix-real-hoist-expr.*`. This
+control provided the scan lifetimes for the footer-reload trial above.
 
 Using the SDK deque directly for the locked peek outlines `.front()` or the
 iterator dereference in ordinary COFF. In the closed CIL graph, `*begin()`

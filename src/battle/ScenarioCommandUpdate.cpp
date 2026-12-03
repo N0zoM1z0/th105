@@ -10,6 +10,9 @@
 
 #include <string.h>
 #include <mbstring.h>
+#include <intrin.h>
+
+#pragma intrinsic(_ReadBarrier)
 
 extern template void std::list<th105::ScenarioRenderEntry9C>::_Incsize(
     std::list<th105::ScenarioRenderEntry9C>::size_type);
@@ -141,10 +144,7 @@ typedef char ScenarioConstStringIterator_size[
 
 static __forceinline void scenario_erase_suffix(std::string &text)
 {
-    std::string::iterator after = text.end();
-    std::string::iterator last = text.end();
-    static_cast<std::string::const_iterator &>(last) += -1;
-    text.erase(last, after);
+    text.erase(text.end() - 1, text.end());
 }
 
 static __forceinline void scenario_install_character(CScenarioData &s, CComCharacter *c)
@@ -219,12 +219,12 @@ static __forceinline void scenario_next_text_entry(
 signed char CScenarioData::update()
 {
     CScenarioData &s = *this;
+    ScenarioTextMap::iterator it;
     s.field_514 = 0;
     s.system_effects_004.update_and_prune(&SystemEffectObjectBase::update_state);
     s.update_list(&s.render_entries_338);
     s.update_list(&s.render_entries_344);
     {
-        ScenarioTextMap::iterator it;
         it = s.text_entries_32c.begin();
         while (scenario_text_available(it, s.text_entries_32c)) {
             scenario_text_entry(it).update_dynamic_state();
@@ -250,7 +250,6 @@ signed char CScenarioData::update()
     }
 
     {
-        ScenarioTextMap::iterator it;
         it = s.text_entries_32c.begin();
         while (scenario_text_available(it, s.text_entries_32c)) {
             if (scenario_text_entry(it).flag_0d8) {
@@ -320,7 +319,6 @@ signed char CScenarioData::update()
     }
     if (s.state_50f) {
         {
-            ScenarioTextMap::iterator it;
             it = s.text_entries_32c.begin();
             while (scenario_text_available(it, s.text_entries_32c)) {
                 if (scenario_text_entry(it).flag_0d9)
@@ -373,7 +371,6 @@ signed char CScenarioData::update()
             if (s.state_510) {
                 s.string_4b8 = s.string_4d4;
                 {
-                    ScenarioTextMap::iterator it;
                     it = s.text_entries_32c.begin();
                     while (scenario_text_available(it, s.text_entries_32c)) {
                         scenario_text_entry(it).flag_0d7 = 0;
@@ -383,7 +380,7 @@ signed char CScenarioData::update()
                 s.trim_render_entries_and_begin_fade_455cd0();
                 s.state_510 = 0;
             }
-            ScenarioTextMap::iterator it = s.text_entries_32c.find(s.string_4f0);
+            it = s.text_entries_32c.find(s.string_4f0);
             if (scenario_text_available(it, s.text_entries_32c))
                 scenario_text_entry(it).flag_0d7 = 1;
             TCommand1<std::string> *text =
@@ -394,10 +391,11 @@ signed char CScenarioData::update()
                 reinterpret_cast<const unsigned char *>(scenario_string_data(text->arg0_08)), '@'));
             const char *slash = reinterpret_cast<const char *>(_mbsrchr(
                 reinterpret_cast<const unsigned char *>(scenario_string_data(text->arg0_08)), '\\'));
-            bool wait = at && at - scenario_string_data(text->arg0_08) + 1 ==
-                                  text->arg0_08.size();
-            bool continuation = slash && slash - scenario_string_data(text->arg0_08) + 1 ==
-                                             text->arg0_08.size();
+            bool wait = false;
+            const bool continuation = slash &&
+                slash - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
+            if (at)
+                wait = at - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
             if (wait) {
                 scenario_erase_suffix(s.string_4b8);
                 reinterpret_cast<ScenarioTextRebuildView *>(this)->rebuild_text(&s.string_4b8);
@@ -425,6 +423,7 @@ signed char CScenarioData::update()
             if (scenario_text_available(it, s.text_entries_32c)) {
                 ScenarioTextEntryDC &entry = scenario_text_entry(it);
                 std::string path;
+                unsigned int width, height, handle;
                 if (c->arg1.empty()) {
                     entry.flag_0d6 = 0;
                 } else {
@@ -434,12 +433,10 @@ signed char CScenarioData::update()
                            c->arg1 + ".bmp";
                     g_title_resource_manager.release_title_resource_handle(
                         entry.resource_handle_000);
-                    unsigned int width, height, handle;
-                    handle = *g_title_resource_manager.load_texture(
+                    entry.resource_handle_000 = *g_title_resource_manager.load_texture(
                         &handle, scenario_string_data(path), &width, &height);
-                    entry.resource_handle_000 = handle;
                     entry.sprite_004.set_texture_options(
-                        handle, 0, 0, width, height, width >> 1, height);
+                        entry.resource_handle_000, 0, 0, width, height, width >> 1, height);
                     entry.sprite_004.scale_x_88 =
                             static_cast<float>(entry.flag_0d5);
                     entry.sprite_004.scale_y_8c = 1.0f;
@@ -617,7 +614,6 @@ signed char CScenarioData::update()
         case 19:
             if (static_cast<TCommand1<int> *>(command)->arg0_08 == 0) {
                 {
-                    ScenarioTextMap::iterator it;
                     it = s.text_entries_32c.begin();
                     while (scenario_text_available(it, s.text_entries_32c)) {
                         scenario_text_entry(it).flag_0d6 = 1;
@@ -626,7 +622,6 @@ signed char CScenarioData::update()
                 }
             } else {
                 {
-                    ScenarioTextMap::iterator it;
                     it = s.text_entries_32c.begin();
                     while (scenario_text_available(it, s.text_entries_32c)) {
                         scenario_text_entry(it).flag_0d6 = 0;
@@ -648,7 +643,6 @@ signed char CScenarioData::update()
             goto keep_running;
         case 22:
             {
-                ScenarioTextMap::iterator it;
                 it = s.text_entries_32c.begin();
                 while (scenario_text_available(it, s.text_entries_32c)) {
                     scenario_text_entry(it).flag_0d6 = 0;
@@ -659,7 +653,9 @@ signed char CScenarioData::update()
             s.state_50f = 1;
             return -1;
         }
-    } while (!s.state_50c);
+    // TRANSITIONAL: keep the native reload at the command-loop footer.
+    // See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md.
+    } while ((_ReadBarrier(), !s.state_50c));
 keep_running:
     return 1;
 }

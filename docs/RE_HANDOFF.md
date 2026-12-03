@@ -76,13 +76,12 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
 
 ## Next large functions
 
-- **Scenario interpreter `0x00458440`:** unselected. The native COFF text-tree
-  providers are exact, and both suffix calls now use VC8 `operator+=` directly.
-  The current linked frame is `0x288`, with `_this$GSCopy$` at settled
-  `ESP+0x28` instead of `+0x38`. A shared scan iterator and earlier Stand
-  out-parameter declarations recover all seven `ESP+0x14` advances and the
-  native receiver slot, but shrink the frame to `0x278`. Reconcile the event
-  and the two last-string iterators before selecting that control. See
+- **Scenario interpreter `0x00458440`:** unselected. The footer reload keeps
+  both suffix bodies in command 1. COFF now has frame `0x288`, the native
+  receiver and all seven scan arguments. The first difference is the branch
+  displacement at `0x004585EE`; investigate the checked input peek and event
+  retry alignment first. The remaining cleanup receiver is the outgoing
+  `install_character` string. See
   [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - **Suika control mode `0x005AC680`:** now emits the native 3,292 callable
   and 3,568 total bytes. The second launch cycle's center uses RNG + 10,

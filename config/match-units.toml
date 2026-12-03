@@ -23671,7 +23671,7 @@ source = "src/battle/ScenarioCommandUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Unselected JP 1.06a Scenario interpreter. A shared continuation return places the sole RET immediately after the text-state scan at +0x517 (target +0x525), without changing the nine linked cleanup actions. COFF and linked builds still first differ at +0x51 in the 0x288 frame's saved receiver slot. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+notes = "Unselected JP 1.06a Scenario interpreter. The native command-loop reload keeps both suffix bodies in command 1. COFF recovers frame 0x288, the saved receiver and all seven scan slots; the first difference is +0x1AE. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
