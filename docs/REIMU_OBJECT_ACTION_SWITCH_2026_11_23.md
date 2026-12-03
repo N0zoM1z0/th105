@@ -512,3 +512,49 @@ dependence on the head's predecessor. The original must therefore have had,
 at code-motion time, either case 0..4 jumps aimed at a different label than
 case 6/7A's, or a head predecessor that changed during the walk. Neither
 happens in our compile.
+
+## 817 reduced to the footer position (2026-12-03)
+
+Two of the three 817 parts are now fixed in source. The footer position is
+the only residual left in the function. The other hunks `casediff` reports
+(prolog, 850, 903) come from the length change.
+
+**Retire hosts.** These source changes are marked `TRANSITIONAL`:
+
+- Case 0 shares one retire block between its two tests, with a `goto` from
+  the first.
+- Action 848 tests `act != 302` and `frame == 0` in separate `if`s.
+
+This gives both retires the target hosts. Any shared-block form of case 0
+also creates one extra optimizer local, and that flips the x87 operand order
+in 869, 901 and 908. The order is set by the low two bits of the local symbol
+number behind each `BASED` operand. `OptHashNode` hashes a `BASED` node as
+`(0x27C - 0x274) + (hash(base) << 8)` and a local as `number << 6`, both
+truncated to 16 bits, so only `number & 3` survives in bits 14-15.
+
+The measured base locals at those three sites are:
+
+| Site | Current source | Shared-block form | Needed |
+| --- | --- | --- | --- |
+| 869 | #16848 | #16849 | `& 3 == 0` |
+| 901 | #16991 | #16992 | `& 3 == 3` |
+| 908 | #19601 | #19603 | `& 3 == 1` |
+
+Two `const short owner_action` locals put all three back: one in case 0's
+second test, one in 822's `!= 530 && != 531` test. A search over five such
+rewrites (`lsearch.py`, `localize.py`) found that pair.
+
+**`mov edi, 1`.** `AvoidAirlocks` walks the footer head's predecessor edges
+in list order and enter-loads, in bit order, the candidates that are live
+into the head but not available at that predecessor. The first edge used to
+be case 1's `else` branch, which has neither 0 nor 1, so 0 (bit 4) was loaded
+before 1 (bit 7) and `MscClean` rewrote `mov edi, 1` as `lea edi, [ebx+1]`.
+An explicit `break;` at the end of case 1's `then` branch creates that edge
+first. That branch already has 0 available, so 1 is loaded before 0, as in
+the target.
+
+**Footer position.** Still open; see the two sections above. The target
+state at code motion appears to be
+`case 9 (falls into) P: jmp HEAD; HEAD`. Here the breaks from cases 0..4
+target P and case 6/7A targets HEAD directly, so only 6/7A can move the head.
+In our pipeline every such pad is removed before code motion.

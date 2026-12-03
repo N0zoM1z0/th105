@@ -19670,7 +19670,7 @@ source = "src/characters/ReimuObjectActionStateStaging.cpp"
 object = "build/match-units/GptWeb_ReimuObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP 1.06a ReimuObject slot28 update 0x00496540 (46,138 B callable / 47,008 B payload, 22 tables). Commit 23b34e8b reduced residual to 6 hunks (42/43 cases exact; only case 817 remains) and restored exact helper 0x004963A0 to cross-v106a-character-object-runtime. Nonexact; no exact credit. See docs/REIMU_EVIDENCE.md."
+notes = "Complete JP 1.06a ReimuObject slot28 update 0x00496540 (46,138 B callable / 47,008 B payload, 22 tables). Only the action 817 footer-head placement remains: the target moves the head after case 6/7A in FgCodeMotion. Case 0 and 848 retire hosts and the 817 dispatch mov edi,1 are fixed (retire-host forms marked TRANSITIONAL). docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md."
 
 [[units.gpt-web-reimu-object-action-state.functions]]
 address = "0x00496540"

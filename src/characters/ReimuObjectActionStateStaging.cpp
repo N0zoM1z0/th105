@@ -1104,17 +1104,18 @@ advance_and_retire_on_completion:
             }
 
             if (_root_state.counter_144 >= (static_cast<int>(*reinterpret_cast<signed char *>(_root_state.fighter_owner_348 + 0x60d)) + 3) * 60)
-                {
-            --_root_state.state_330;
-            return;
-        }
-            if ((*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 530 ||
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) == 531) &&
+                goto reimu_817_case0_retire; // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): shared retire block gives case 0 the target tail-merge host
+            {
+            const short owner_action = *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c); // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
+            if ((owner_action == 530 ||
+                    owner_action == 531) &&
                     *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 0)
                 {
+            reimu_817_case0_retire:
             --_root_state.state_330;
             return;
         }
+            }
             break;
         }
         case 1:
@@ -1128,6 +1129,7 @@ advance_and_retire_on_completion:
                     return;
                 }
                 _root_state.channel_111 = _root_state.channel_112 = static_cast<unsigned char>(0);
+                break;
             } else {
                 _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
                 _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
@@ -1394,11 +1396,12 @@ advance_and_retire_on_completion:
             effect_000.object_y_0ec = static_cast<float>(*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0);
             // Target821 keeps these owner exits separate. The first two
             // retire through the shared812/821/822 tail; the last is private.
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 530 &&
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 531) {
+            { const short owner_action_822 = *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c); // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
+            if (owner_action_822 != 530 &&
+                    owner_action_822 != 531) {
                 --_root_state.state_330;
                 return;
-            }
+            } }
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 3 &&
                     *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) >= 4) {
                 --_root_state.state_330;
@@ -1662,8 +1665,12 @@ advance_and_retire_on_completion:
         case 1:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + static_cast<double>(0.025f));
             effect_000.reset_one_11c = effect_000.reset_one_118;
-            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 302 ||
-                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) == 0)
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 302) // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): separate test gives 848 the target tail-merge host
+                {
+            --_root_state.state_330;
+            return;
+        }
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) == 0)
                 {
             --_root_state.state_330;
             return;
