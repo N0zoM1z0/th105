@@ -353,3 +353,32 @@ The next step is to find the original construct that keeps 150 live into
 - `pts.gdb` follows immediate operands through the Globregs steps;
 - `blocks3.gdb` dumps the candidate sets per block;
 - `bisect_actions.py` compiles subsets of actions.
+
+### Where the extra use of 150 must be
+
+Adding a real `if(owner_348->action_id_13c<150) field_180=0;` after 849's
+switch, before `advance_frame()`'s event checks, turns both pairs into the
+target registers (and adds 23 bytes). It works through `AvoidAirlocks`: the
+switch exit is a join of every case. When 150 is live into it, the enter-load
+of 150 is hoisted to 849's dispatch block, and every later compare with 150
+keeps its constant candidate.
+
+That use has to come from a cross-case join inside 849. Nothing outside 849
+contributes. Hollowing every other action, while keeping the 800..999 switch,
+leaves phases 1..3 and 19..20 unchanged. Skipping `FgEarlyTailDup` changes
+nothing. Every `cmp ?x, 0x96` in the target sits at the start of a case, and
+849's switch exit holds no such compare, jumps only to the shared epilog, and
+no other action jumps into it.
+
+A small test (`build/udonge-headmerge-work/mini/t1.cpp`) shows which
+constructs keep a compare until after register allocation:
+
+- `if (c) g(5); else g(5);` keeps the compare. Post-RA tail merging then makes
+  it dead, leaving only a dead owner load.
+- Identical stores in both branches, `if (c) break; break;`, empty `if`
+  bodies, and duplicated `&&` terms are all folded before register
+  allocation.
+
+The original therefore had some construct of the first kind, so far unknown,
+at an 849 join. Writing identical branches on purpose would be a fake
+construct and is not used here.
