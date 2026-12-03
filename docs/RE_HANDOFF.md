@@ -18,10 +18,7 @@ only the affected functions and their accepted consumers. A full match must
 cover the owned code, dispatch data, cleanup/EH and relocations where
 applicable. Commit exact checkpoints as `gpt-6.2-sol: <summary>`.
 
-Preserve the pre-existing changes in `src/characters/SuikaControlMode.cpp`
-and `.hpp`. They were not staged in the current checkpoints. Keep
-`build/suika-control-work/`, `build/suika-control-current.json`, the detached
-worktrees, analyzer projects and both local Wine prefixes. See
+Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 [ARTIFACTS.md](ARTIFACTS.md) for nontrivial replay inputs.
 
 ## Recent verified checkpoints

@@ -131,3 +131,12 @@ remain serial CPU 0/nice10 with memory/swap monitored.
 Source-present total becomes 1525 and configured graph 566 units/1534 functions. Exact
 ledger totals stay 1397 functions/327058 callable bytes, with no aggregate cold
 replay claim. Origin dispositions/denominator/selector stay unchanged.
+
+## Typed members, 2026-12-03
+
+The source now uses offset-checked typed members on `SuikaControlModeView`
+and a narrow `SuikaControlPeerView` for the `+0x170` peer, instead of raw
+offset macros. The emitted object is byte-identical to the macro version
+(compared SHA-256 `e19a43cf...`), so the residual is unchanged. At `+2` the
+target zeroes EBX before `push ebp`; the object pushes EBP and zeroes EBP. The
+emitted code is 3,288 bytes against 3,292.
