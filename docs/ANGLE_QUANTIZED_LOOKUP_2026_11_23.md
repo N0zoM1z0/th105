@@ -61,6 +61,7 @@ and index the game-owned orientation table at `0x006FE8B0`. This recovery
 changes neither that origin classification nor the function extents. It
 replaces the prior nonexact source hypotheses with a complete codegen match.
 
-Canonical factory acceptance is tracked separately from this focused local
-object comparison. The large callers remain independent reconstruction
-scopes; this leaf result does not grant exactness to any caller root.
+The fresh `cross-v106a-angle-lookup` replay confirmed both complete bodies
+and their call, literal and orientation-table relocations. Both quantized
+lookups are now counted in `config/matches.csv`. The two integer lookups
+pass in the same replay. No caller source changed in this checkpoint.

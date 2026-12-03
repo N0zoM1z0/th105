@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+The existing quantized orientation lookups are now accepted: sine
+`0x00406360` at 100/100 and cosine `0x004063D0` at 94/94. Both complete
+bodies and the two integer lookup peers pass in
+`cross-v106a-angle-lookup`. See [the orientation note](ANGLE_QUANTIZED_LOOKUP_2026_11_23.md)
+for the strict-FP, aligned-local and signed-remainder source decisions.
+
 The normal `IEffectManager` destructor at `0x0041FAA0` is exact 7/7 in
 `cross-v106a-effect-manager-lifetimes`; all twelve previously accepted functions
 in that unit also replay exactly. State 0 in the eight derived constructor and
