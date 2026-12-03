@@ -30,8 +30,10 @@ section; this source loads it later. Target erase passes its private receiver
 on the stack, whereas pure CIL chooses EBX. A genuine ordinary COFF explicit
 std::list<DeviceResetListener*> provider changes that call to normal ECX but
 still yields 140/140 first+10. Direct listener-pointer parameter and effect-pointer
-facade produce the same pure-CIL bytes. Those diagnostic alternatives are not
-selected, and no register/stack padding trial is justified by these results.
+facade produce the same pure-CIL bytes. Those diagnostic alternatives are not selected. Putting the actual SDK erase in a separate
+`/Ob0` or `/Ob1` CIL input and naming the listener before the lock also
+leaves the body 140/140 with first mismatch `+10`.
+See `build/d3d-listener-work/` for those complete diffs.
 
 Private replay requires restoring the retained DeviceResetListenerList.cpp only for
 the unselected mixed trial; its temporary src/library file was removed after byte

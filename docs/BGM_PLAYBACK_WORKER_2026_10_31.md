@@ -199,14 +199,16 @@ with or without scoped `fenv_access(on)`, uses `[ebp-8]` and still omits
 of the receiver, unlike the target. See
 `build/bgm-start-call-work/*-start-diff.txt`.
 
-The exact loading worker supplies another real caller to start. In its
-link, placing start in a separate `/Ob0` or `/Ob1` CIL input still keeps
-EBP without `and esp, -8`. Using the existing buffer volume and position
-members separately restores the resource test/reload and emits 355/358.
-The remaining differences are frame setup, the rounded gain slot, and
-the handoff/update receiver schedules. See
-`build/bgm-loading-work/*-start-diff.txt`; none of these controls is
-selected.
+The exact loading worker supplies another real caller to start. Moving
+start itself to a separate `/Ob0` or `/Ob1` CIL input still keeps EBP without
+`and esp, -8`. Using the existing buffer methods separately restores the
+resource test/reload (355/358), but leaves the handoff and update receiver
+schedules different. The separate volume module together with the ordinary
+ECX handoff entry instead restores all call-register schedules (352/358).
+That leaves three regions: the missing stack alignment, the EBP-relative
+gain slot and the first resource check folded with its receiver load.
+See `build/bgm-loading-work/align-separate-volume-public-handoff-start-diff.txt`.
+Neither control is selected.
 
 ## Update's shared return
 
