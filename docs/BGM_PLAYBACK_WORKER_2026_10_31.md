@@ -190,7 +190,11 @@ allocation before tuning each zero comparison separately. A named buffer
 reference addresses the volume load through ESI but folds each later guard's
 reload into its test, yielding 337 bytes. An explicit early return after the state-driven
 update moves that call ahead of the scheduled-start branch, unlike the target.
-Neither control changes the selected source. The complete diffs are in
+Neither control changes the selected source. An aligned copy of either real
+volume input gets the private start body to 352/358. VC8 now saves EBP, but
+still omits `and esp, -8` and rounds the product at `[ebp-4]` rather than the
+native ESP-relative slot. It also still combines the first resource check
+with the load of the receiver. The complete diffs are in
 `build/bgm-start-call-work/*-start-diff.txt`.
 
 ## Update's shared return
@@ -204,3 +208,9 @@ and seven epilogues: the source still lacks the target's aligned EBP frame.
 See `build/bgm-start-call-work/update-two-explicit-returns-diff.txt`.
 All ten accepted functions replay in the affected linked units. No update
 bytes enter the match ledger.
+
+The aligned-input spelling that closes per-handle wave gain and BGM
+transition does not fix update. Aligning either actual transition level
+makes VC8 keep EBP without aligning ESP; it moves the buffer lanes and
+security cookie to EBP-relative addresses. Both controls emit 977 bytes
+and keep the 17 direct calls. The 958-byte baseline remains selected.
