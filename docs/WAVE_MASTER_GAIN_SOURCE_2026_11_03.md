@@ -4,8 +4,14 @@ The native `0x401C20` is a 192-byte, 73-instruction closed body with `RET 4` and
 
 The source clamps the supplied gain to zero through one, stores it at `+0x450`, combines it with gain `+0x454`, and applies the threshold and existing DirectSound conversion. It visits both 32-entry arrays in order, invoking the real DirectSound buffer's volume slot only when its pointer is present. The non-owning layout views are used only for fields reached by this method; original class and method spelling remain unknown.
 
-The unforced public unit `exact-first-wave-master-gain` emits 242 bytes versus
-native 192. This genuine CIL context inlines the gain conversion and emits a
-different stack/frame and scheduling sequence. Its static CRT calls are bound by
-named target identities. It remains a source-present nonexact function; there is no
-exact-byte credit, forced alignment, synthetic storage or hand-written machine code.
+The aligned copy of the gain argument keeps the native 8-byte frame and
+leaves the real conversion out of line. Assigning the member in each
+clamp branch lets VC8 join the x87 paths at the store to `+0x450`. With
+scoped `fenv_access(on)`, it then loads `+0x454` and multiplies by the
+stored member. A ternary clamp with the same FP controls instead spills
+the clamped value before storing it and emits 194 bytes.
+
+`scripts/repo-python scripts/build.py --unit exact-first-wave-master-gain --compare --json`
+matches 192/192, including the call to `0x00418990` and the threshold
+reference. Both configuration audio helpers replayed at 39/39 and 80/80.
+The reports and compiler controls are in `build/wave-gain-alignment-work/`.

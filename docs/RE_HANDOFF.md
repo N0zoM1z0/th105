@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`WaveService::set_master_gain @ 0x00401C20` is exact 192/192. An aligned
+gain input and direct member assignments in the clamp branches recover
+the native x87 store order and conversion call. Both configuration audio
+helpers replayed. See [the master gain note](WAVE_MASTER_GAIN_SOURCE_2026_11_03.md).
+
 `BgmStreamView::transition @ 0x00402B70` is exact 153/153 through the
 exact fade caller. Its immediate path uses an aligned copy of the actual
 gain input, which VC8 eliminates while keeping the native frame. Both
