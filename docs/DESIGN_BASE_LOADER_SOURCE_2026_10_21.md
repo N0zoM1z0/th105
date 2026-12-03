@@ -200,7 +200,16 @@ neutral. The older all-CIL assignment cost **82 < 84** was traced in pinned
 SP1 C2 at `b15fa0e8`; the current mixed assignment is already 105/105. Keep the
 historical GDB traces and `build/bgm-frame-work/c2.pdb` for compiler questions.
 
-Gauge initialization `41B280` retains eight scratch-home differences in
-360 bytes: source uses ESP+8, target reuses the dead width parameter at ESP+C.
-Its ordinary static-stdcall definition gives the observed ESI receiver/EAX
-mode and RET12. `gage-diff.py` diagnoses that independent residual.
+Gauge initialization `0x0041B280` now matches 360/360, with its private
+ESI receiver, EAX mode and RET12. The original target appears to alias
+the handle home for the queried texture width; keeping separate real
+width/height output locals in C++ lets VC8 recover that home and reuse
+the dead width parameter at ESP+C for the later UV intermediates.
+Reusing the handle variable explicitly instead selected ESP+8 and left
+eight differing displacement bytes.
+
+`gpt-web-design-base-load` verifies the whole helper and the three empty
+virtuals. All 16 accepted functions in the linked reader/design context
+and all nine design-loader template witnesses also replayed. See
+`build/scene-byte-work/formal-gage-init.json` and `formal-loader-peers.json`.
+The design loader itself remains nonexact.

@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`CGage` texture initialization at `0x0041B280` matches 360/360.
+Separate texture-dimension outputs restore the native UV scratch homes.
+All 16 accepted reader/design functions and nine template witnesses
+replayed. The design loader itself remains nonexact.
+
 `SystemEffectObjectManager_release_all_tracked @ 0x00436E60` matches
 119/119. A const reference to the actual token restores the EAX load.
 The exact specialized manager destructor and Scenario callers replayed.

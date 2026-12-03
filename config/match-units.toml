@@ -19984,7 +19984,7 @@ source = "src/ui/DesignBaseLoad.cpp"
 object = "build/match-units/GptWeb_DesignBaseLoad.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = true
-notes = "Gauge/empty-virtual COFF controls from the full design-loader source. The four-byte handle gives the helper its private ESI receiver/EAX mode, with eight scratch-home byte differences in 360 bytes. The three empty virtuals remain exact. The loader root is now compared in exact-first-csv-file-loading with real texture/reader/render CIL providers. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
+notes = "Exact 360-byte gauge texture initializer and three empty virtuals in the real design-loader source. Separate texture dimensions restore the native stack homes. The loader root is compared in exact-first-csv-file-loading."
 
 [[units.gpt-web-design-base-load.functions]]
 address = "0x0041B280"

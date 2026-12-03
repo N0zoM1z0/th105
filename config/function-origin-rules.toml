@@ -2899,7 +2899,7 @@ origin = "authored_game"
 subsystem = "ui"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete360-byte/107-instruction initializer called from40B72B for the CGage member+18 of RTTI-owned CDesignGage BC factory. ESI receiver/EAX mode and three stack fields feed texture/dimension/pivot/UV/quad/color/scale behavior; public size query404E60 aliases the handle argument as width output. CGage vtable6D6A38/COL6DCC88 and native inheritance establish authored UI ownership. Genuine same-TU definition/caller remains360/360 nonexact+5 with sourceECX mode; no facade or size-based exact credit. docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
+evidence = "Exact 360-byte texture initializer for the RTTI-owned CDesignGage member at +0x18. The actual design loader calls it at 0x0040B72B with ESI receiver and EAX mode. Real texture dimensions feed quad, UV, color and scale publication."
 required_body_hashes = [{ address = "0x0041B280", size = 360, sha256 = "e160e6a43225f641135b7b956e43102d8d1c34aa8a6e1962761abbc81a26d93a" }]
 required_direct_edges = [{ caller = "0x0040B000", site = "0x0040B72B", target = "0x0041B280", caller_status = "implemented" }]
 required_dword_values = [{ address = "0x006D6A38", value = "0x0040AD60" }]
