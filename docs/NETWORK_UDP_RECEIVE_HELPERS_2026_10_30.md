@@ -50,9 +50,10 @@ body to 312 bytes, but passes the packet in ECX and emits `ret` instead of
 `ret 4` at 317 bytes, but moves the owner from EDI to ESI. At the append call,
 it also passes the vector on the stack and the entry in EAX, the reverse of
 the target's stack-entry and ESI-vector arrangement. Outlining `erase` as
-well gives 315 bytes with the wrong `ret`. The next useful comparison is the
-shared vector provider's physical ABI at the endpoint helper and connection
-call sites. See `build/receive-loop-work/endpoint-push-trial.py`.
+well gives 315 bytes with the wrong `ret`. Outlining the real single-element
+`insert`, splitting off `_Uninit_fill_n`, or exporting the actual connection
+caller did not change the 312-byte control's entry or return ABI. See
+`build/receive-loop-work/endpoint-push-trial.py`.
 
 The ordinary `cross-v106a-network-winsock-receive-thread` unit retains
 the exact 14-byte thread entry and 25-byte guard constructor. The 148-byte key
