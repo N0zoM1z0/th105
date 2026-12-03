@@ -68,12 +68,13 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
 
 ## Next large functions
 
-- **Scenario interpreter `0x00458440`:** unselected. The real graph recovers
-  frame `0x288` but saves `_this$GSCopy$` at `ESP+0x30` instead of `+0x40`.
-  Work on stack packing and actual lifetimes before the final switch-payload
-  replay. [The interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md)
-  has the current commands and dependencies. Do not purge its prebuilt
-  provider files in `build/match-units/` indiscriminately.
+- **Scenario interpreter `0x00458440`:** unselected. The linked frame is
+  `0x288`, but `_this$GSCopy$` is at settled `ESP+0x28` instead of `+0x38`.
+  The target reuses one scan iterator; only the first `find` copies into it.
+  A shared iterator with explicit suffix flags recovers all seven advance
+  receivers at `ESP+0x14`, but the frame shrinks to `0x278`. See
+  [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the
+  current CSV link inputs and stack evidence.
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong

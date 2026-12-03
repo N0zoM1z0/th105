@@ -80,12 +80,15 @@ function candidate. The nine cleanup parents and render-object cleanup slots
 
 ### Remaining comparison work
 
-The first mismatch is now stack placement, not frame size or receiver-register
-choice: source and native both retain the root receiver in EBX. At the saved
-receiver store, source uses `esp+30`, native `esp+40`. The first source map
-iterator uses `esp+18/1C`, native `14/18`; its end-node spill is `4C` rather than
-`40`. Source event / outgoing-string cleanup slots remain `ebp-254` / `ebp-290`
-versus native `25C` / `288`. The second/fourth concatenation slots remain swapped.
+Source and target both retain the root receiver in EBX. The saved receiver
+store encodes `esp+30` in source and `esp+40` in target with two arguments
+already pushed; relative to the settled frame those are `esp+28` and
+`esp+38`. The target reload at `0x004592CD` confirms `esp+38`. In contrast,
+the first map iterator already uses settled-frame offsets (`18/1C` in
+source versus `14/18` in target), and its target end-node spill is a
+**different** slot at settled `esp+40`. Source event and outgoing-string
+cleanup slots remain `ebp-254` and `ebp-290` versus target `25C` and `288`.
+The second/fourth concatenation slots remain swapped.
 
 The ordinary VC8 assembly listing identifies the source's saved receiver as
 `_this$GSCopy$`: this is the compiler's `/GS` parameter copy, rather than an
@@ -104,7 +107,18 @@ Sharing only the four scans inside the switch also lowers the COFF frame
 from `0x288` to `0x270` (`shared-switch-scans.json`). The three maintenance
 iterators do not account for that 24-byte reduction. Direct-initializing just
 the first iterator changes its store order but leaves the saved receiver at
-`esp+0x30`.
+`esp+0x30` at the store.
+
+Only the first native `find` copies back into the scan iterator: `0x00458D43`
+returns into settled `esp+C4`, then copies both words into `esp+14/18`.
+The other three calls use their results in place (`esp+50`, `+30`, `+3C`).
+Sharing the seven scans and just this first find assignment leaves the linked
+frame at `0x270`. Giving the two suffix flags explicit false initializers
+and guarded assignments raises it to `0x278` and puts all seven advance
+receivers at the target `esp+14`, but the saved-receiver store still encodes
+`esp+34`, not `esp+40`. See `SolScenario-share-all-first-find.linked-compare.json`
+and `SolScenario-shape-share-all-first-find-flags.linked-compare.json`.
+Neither control replaces the current source.
 
 Using the SDK deque directly for the locked peek outlines `.front()` or the
 iterator dereference in ordinary COFF. In the closed CIL graph, `*begin()`
@@ -226,11 +240,15 @@ Do not restore compiler code to authored totals.
 ## Continuing from this checkout
 
 Source checkpoints are `a8f54b17` and `3332d45b`. Current strict results and the
-private source graph remain under `build/scenario-command-work/`; the old trial
-snapshots and duplicate output have been removed after retaining their useful
-findings here. The assembly listing can be regenerated from the compile command
-in `RootCompleteRelocations-commands.json` by omitting `/GL` and adding `/FAs`
-and an explicit `/Fa` output path under `build/`.
+private source graph remain under `build/scenario-command-work/`. The handoff
+link command predates the added CSV `ScriptCommandTree` CIL and
+`ScriptStringCompare` COFF inputs. `sol-link-trial.py` takes the current ordered
+CSV objects from `build/match-units/ExactFirst_CsvFileLoading.link.json`;
+with those inputs the baseline links and reproduces the +81 mismatch
+(`ScenarioCommandUpdate.linked-compare.json`). To regenerate the assembly
+listing, omit `/GL` from the compile command in
+`RootCompleteRelocations-commands.json` and add `/FAs` and a `/Fa` path
+under `build/`.
 
 Use hash-attested raw PE analysis, or attest a fresh Factory-native IDA session
 before using it. No active IDA semantic session was used for these comparisons.
