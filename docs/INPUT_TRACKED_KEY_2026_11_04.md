@@ -23,10 +23,15 @@ empty vector and a duplicate that must not call insert. The model does not
 execute the real insertion or allocator. Allocation failure, invalid vectors
 and full-game behavior remain untested.
 
-A separate real-source CIL diagnostic builds this method with the actual input
-unit and CRT. Its comparison stops at a newly inlined private vector insertion
-helper whose native destination is not established. It does not justify a
-fabricated binding, exact credit or a claim about the shipped full-program link.
+Aligning the real scan index to eight bytes reproduces the native frame
+and grows the ordinary candidate to 202 bytes. Its first difference is
+now at `0x0040A76F`, in the insertion arguments. In the real input-state
+CIL unit, a separate `/Ob0` instantiation of byte-vector `insert` keeps
+that call out of line. The 201-byte caller then has one instruction-level
+difference after normalizing addresses: it pushes the vector receiver
+instead of moving it into EAX. The checked input-state update remains
+266/266. See `build/tracked-key-work/idx-align.json` and `ob0-diff.txt`.
+Neither registration trial is selected.
 
 ## Actual insertion execution, 2026-11-04
 
