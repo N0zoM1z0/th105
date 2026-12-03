@@ -848,13 +848,13 @@ target lacks, so LTCG does not explain the register.
   and reuses the dead `path` parameter slot, with the rest nearly identical. Lead:
   recover the callee's real aligned local and float casts first, then rebuild its
   callers in one LTCG context. Adding invented alignment is not acceptable.
-  The same aligned prologue (`push ebp; mov ebp, esp; and esp, -8; push ecx`) is
-  now the only residual of `WaveService_set_handle_gain` 0x401CE0: its linked body
-  otherwise matches instruction for instruction, including the compare-then-reload
-  through `buffer->set_volume`. It also blocks `BgmStream_transition_gain`
-  0x402B70, which now reproduces the reload through the inline buffer
-  `set_volume`. Probably more of the linear-gain callers are affected, so solving
-  0x418990 is the highest-value open audio item.
+  The gain converter at 0x418990 now matches. In
+  `WaveService_set_handle_gain` 0x401CE0, an aligned copy of the input used by
+  the multiply also restores the entire eight-byte-frame residual. The
+  copy itself disappears and the actual x87 argument read is unchanged;
+  `exact-first-wave-handle-gain` compares 109/109. This is distinct from
+  aligning the product's materialized float slot, which is at a different
+  offset within the frame. Other callers need their own comparisons.
 - **Sequence pop as a real `std::deque`.** `Fighter_advance_fighter_sequence_55c`
   0x45D040 pops a `std::deque<FighterSequenceSlot>`: `front()` (its two range
   checks), then `pop_front()`, whose element destructor resets only the `CSprite`

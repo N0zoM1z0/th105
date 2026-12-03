@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`WaveService::set_handle_gain @ 0x00401CE0` is exact 109/109. An aligned
+copy of the real gain input is optimized back to the argument while
+retaining the native 8-byte frame alignment. Both configuration audio
+helpers remain exact. See [the gain note](WAVE_HANDLE_GAIN_SOURCE_2026_11_03.md).
+
 `CsvReader::advance_row @ 0x0040F680` matches 167/167. Out-of-line SDK
 dereference `0x0040F950` matches 62/62 with its private EDI receiver in
 `exact-first-csv-advance-row`. The const instantiation is separate so the

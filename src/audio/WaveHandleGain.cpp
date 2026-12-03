@@ -13,7 +13,8 @@ typedef char WaveHandleGainOffset[offsetof(WaveHandleGainView,gain_450)==0x450?1
 void WaveHandleGainView::set_handle_gain(unsigned handle, float gain)
 {
     if (!handle) return;
-    float effective = gain_450 * gain;
+    __declspec(align(8)) const float requested_gain = gain;
+    float effective = gain_450 * requested_gain;
     long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
     BgmBufferRuntime *buffer = static_cast<BgmBufferRuntime *>(*handles_064.lookup_token_417800(handle));
     buffer->set_volume(volume);

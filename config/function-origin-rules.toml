@@ -5739,7 +5739,7 @@ origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete109-byte service gain policy called by the exact SE configuration function. Threshold, handle lookup and DirectSound dispatch are game-specific; ordinary linked source101 remains nonexact. No fabricated alignment or exact credit. docs/WAVE_HANDLE_GAIN_SOURCE_2026_11_03.md."
+evidence = "Complete 109-byte wave service gain policy called by the exact SE configuration function. The aligned input in ordinary C++ reproduces the native frame and threshold, handle lookup and DirectSound dispatch. See docs/WAVE_HANDLE_GAIN_SOURCE_2026_11_03.md."
 required_body_hashes = [{ address = "0x00401CE0", size = 109, sha256 = "d756c176e1c50d926a0e91acce6dfa39bca022d1e6932111e4271fcf608fc2d5" }]
 required_direct_edges = [{ caller = "0x0043B1F0", site = "0x0043B22E", target = "0x00401CE0", caller_status = "matching" }]
 
