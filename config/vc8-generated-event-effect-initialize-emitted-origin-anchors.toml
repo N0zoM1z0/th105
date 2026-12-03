@@ -9,6 +9,17 @@ max_alignment_tail = 0
 alignment_tail_hex = ""
 
 [[anchors]]
+address = "0x00469E10"
+size = 167
+symbol = "?_Buynode@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@PAU342@00ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@D@Z"
+rel32_targets = [
+  "??2@YAPAXI@Z=0x00689DCB",
+  "??0?$vector@EV?$allocator@E@std@@@std@@QAE@ABV01@@Z=0x00469CC0",
+  "??3@YAXPAX@Z=0x006898EA",
+  "__CxxThrowException@8=0x0068A153",
+]
+
+[[anchors]]
 address = "0x00469FA0"
 size = 509
 symbol = "?_Insert@?$_Tree@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@std@@IAE?AViterator@12@_NPAU_Node@?$_Tree_nod@V?$_Tmap_traits@CV?$vector@EV?$allocator@E@std@@@std@@U?$less@C@2@V?$allocator@U?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@std@@@2@$0A@@std@@@2@ABU?$pair@$$CBCV?$vector@EV?$allocator@E@std@@@std@@@2@@Z"

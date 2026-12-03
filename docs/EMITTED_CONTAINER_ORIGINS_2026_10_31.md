@@ -96,3 +96,19 @@ source-specific validation JSONs under the existing origin-report directory.
 After the independent spell-owner match and this classification batch:
 exact 1578/448979, source 1776/authored1796/mapped1803, excluded 1780/review451,
 units 760. This follow-up adds zero authored functions or exact authored bytes.
+
+## Weather map node allocation at `0x00469E10`
+
+The existing weather initializer emits the checked `std::map<signed char,
+std::vector<unsigned char> >::_Buynode` called by `_Insert` at `0x0046A02F`.
+The original candidate stopped at the rethrow call. The pinned COFF section
+corroborates the following `INT3` as the catch tail's terminal byte: 145 normal
+bytes and 22 catch bytes. The complete 167-byte section, 44-byte unwind
+funclet/handler section at `0x006BB640`, and 96-byte metadata section at
+`0x006E1234` agree with the native bytes after zero-addend relocation replay.
+
+The origin anchor rebuilds the actual initializer source and confirms the
+unique complete node fingerprint and four direct call destinations. The
+additional full comparison is `build/event-effect-node-work/full-comparison.json`.
+This is compiler-generated node lifetime code, separate from the 941-byte
+authored weather initializer.
