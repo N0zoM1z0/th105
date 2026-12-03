@@ -29564,6 +29564,20 @@ rel32_targets = ["??0?$vector@VFrameData@th105@@V?$allocator@VFrameData@th105@@@
 address = "0x004505A0"
 symbol_base = "?pop_front@?$deque@UEffectResourceGroup@th105@@V?$allocator@UEffectResourceGroup@th105@@@std@@@std@@QAEXXZ"
 
+[units.vc8-pat-group-placement-origin]
+kind = "probe"
+source = "src/library/PatGroupPlacement.cpp"
+object = "build/match-units/VC8_PatGroupPlacementOrigin.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Original VC8 PatGroup placement copy used at both Fighter PAT append sites. This compiler-owned witness adds no authored credit."
+
+[[units.vc8-pat-group-placement-origin.functions]]
+address = "0x00461940"
+symbol_base = "??$_Construct@UPatGroup@th105@@U12@@std@@YAXPAUPatGroup@th105@@ABU12@@Z"
+rel32_targets = ["??0?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@QAE@ABV01@@Z=0x00461420"]
+dir32_targets = ["__ehhandler$??$_Construct@UPatGroup@th105@@U12@@std@@YAXPAUPatGroup@th105@@ABU12@@Z=__ehhandler$??$_Construct@UEffectResourceGroup@th105@@U12@@std@@YAXPAUEffectResourceGroup@th105@@ABU12@@Z"]
+
 [units.exact-first-resource-manager-lifetime]
 kind = "linked_candidate"
 source = "src/assets/ResourceHandleManagerLifetime.cpp"

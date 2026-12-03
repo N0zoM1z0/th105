@@ -72,9 +72,16 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   `0x288`, but `_this$GSCopy$` is at settled `ESP+0x28` instead of `+0x38`.
   The target reuses one scan iterator; only the first `find` copies into it.
   A shared iterator with explicit suffix flags recovers all seven advance
-  receivers at `ESP+0x14`, but the frame shrinks to `0x278`. See
-  [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the
-  current CSV link inputs and stack evidence.
+  receivers at `ESP+0x14`, but the frame shrinks to `0x278`. The current
+  shared continuation return moves `ret` to `+0x517` (target `+0x525`)
+  without changing the nine cleanup actions. See
+  [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+- **Fighter PAT loader `0x00461B70`:** selected, four differing bytes. The
+  standard `/GL` build restores both deque range-check load orders but
+  changes inlining. The actual `0x00461940` placement-copy provider is now
+  exact with its cleanup data; use it to preserve both out-of-line calls in
+  the next linked control. See
+  [the PAT note](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#ltcg-load-order-and-the-real-placement-copy).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong

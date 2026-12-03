@@ -2,12 +2,11 @@
 
 Source registration was updated on 2026-11-04; see `LARGE_SOURCE_REGISTRATION_2026_11_04.md`. Earlier references to unselected status are historical.
 
-Update 2026-10-31: actual shared reader operations now reduce the complete
-public candidate to 3885 bytes. Only four relocated byte positions differ,
-the operand order of two deque iterator range-check loads. Still nonexact;
-no exact credit. See EFFECT_READER_FORWARDING_EXACT_2026_10_31.md.
-The 3898-byte reports below describe the earlier source. The December 2 trace
-below locates the first remaining load reversal in C2 expression sorting.
+The selected COFF loader is still 3,885 bytes with four differing byte
+positions in two deque iterator range checks. The linked root now reproduces
+the target's load order at both checks, but changes other code. See the
+[linked controls](#ltcg-load-order-and-the-real-placement-copy) below. The
+3,898-byte reports describe the earlier source.
 
 The complete source in `src/battle/FighterPatResourceLoading.cpp` compiles as
 `exact-first-fighter-pat-resources`. Its complete 3898-byte COFF section remains
@@ -198,3 +197,28 @@ native object also replays to the unchanged four-byte candidate. Further work
 should recover genuine source lifetimes or compilation context affecting the
 rank inputs; changing only the written order of the sum cannot explain this
 observed sort.
+
+## LTCG load order and the real placement copy
+
+The loader's stock `/O2 /GL` control resolves against the current CSV reader,
+palette and texture providers. Its two post-append checks load `_Myoff`
+before adding `_Mysize`, as at `0x00461ED0` and `0x00461FFF` in the target.
+This confirms the load order in the **full** root, not just a minimal deque
+probe. The control emits 4,123 bytes with a `0x3C0` frame instead of 3,885
+and `0x3A8`: LTCG inlines the texture load, both placement copies and both
+PatGroup initializers. Compiling the real reader/texture providers as COFF
+keeps the texture load and reader destructor out of line. A separate COFF
+placement copy then restores its two calls. The `/Ob1` control calls both PatGroup initializers
+instead of one and does not retain both off-first dereferences. The trial
+commands and instruction listings are under `build/fighter-pat-work/`
+(`sol-ltcg.py`, `SolPatLtcg-real.*`, `SolPatLtcg-opaque-csv-copy-root-reader-ob1.*`).
+No linked variant replaces the selected source.
+
+Both native appends call `std::_Construct<PatGroup, PatGroup>` at
+`0x00461940`. `src/library/PatGroupPlacement.cpp` explicitly instantiates
+that unmodified VC8 template; it copies the real frame vector and then the
+five group fields. `vc8-pat-group-placement-origin` compares **123/123**
+with the vector-copy call and the shared handler relocation. The 27-byte
+handler, 36-byte FuncInfo, 8-byte unwind table and 17-byte unwind funclet
+also match after relocation replay (`sol-copy-eh.json`). This is a reusable
+native provider for the loader, not new authored credit.
