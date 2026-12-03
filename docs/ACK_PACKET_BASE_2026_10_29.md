@@ -198,3 +198,28 @@ recorded exact. Shared parser addresses therefore add no authored credit.
 SCENE still has the analogous incomplete declaration in
 `NetworkBaseMembers.hpp`; its source-pinned input/lifetime closure is part of
 the pending migration, so that header and its pins were not changed here.
+
+## Why the constructor's zero stays an immediate (2026-12-03)
+
+The 41-byte native constructor keeps the zero for `result_004` in EAX
+(`xor eax, eax` ... `mov [esi+4], eax`). Our source emits
+`mov dword ptr [esi+4], 0`. All three TUs that emit the out-of-line copy (the
+senders and both secondary dispatchers, which call it at `44EFF1` and
+`44FCB6`) give the same 43 bytes, so the residual does not depend on TU context.
+
+`CmdIdentifyImmedCandidates` does turn the zero (and the `??_L` arguments 2
+and 0x14) into register candidates. `GrgSpillCheapSyms` (`0x10B5C160`) then
+drops them before coloring: for each candidate it sums the block frequency of
+its enter-loads and of its uses (a use counts double only for the SIMD opcodes
+where `CmdCanEnregImmed(tuple, 1)` fails), and spills the candidate when the
+enter weight is at least the use weight. One enter-load and one store tie, so
+the zero is spilled. `UndoRegCandidate` is never reached for this function.
+
+The original therefore had a second use of the zero ahead of the `??_L` call
+(a call kills the enter-load) that disappeared after register allocation.
+These forms do not provide it: a duplicate `result_004 = 0` in the base body
+(folded before register allocation), the same store in the derived body (kept
+after the call, 50 bytes), an implicit derived constructor, a body assignment
+in the base, `value_008[0] = 0`, or a user-declared base destructor (adds an EH
+frame whose state store becomes the second use). The earlier `memset`,
+`memcpy`, `fill_n`, local-constant and `/Os` probes are in `build/ack-ctor-work/`.

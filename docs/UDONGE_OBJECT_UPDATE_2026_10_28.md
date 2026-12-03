@@ -249,3 +249,33 @@ neither a shared block nor a late tail duplicate explains it.
 The gdb tracers and the exact-operand diff are in
 `build/udonge-headmerge-work/`: `hm.gdb`, `veto.gdb`, `ctm.gdb`, `dump.gdb`,
 `exactdiff.py` and `strict.py`.
+
+### What `FgTryHeadMerge` checks (2026-12-03)
+
+Reading `FgTryHeadMerge` (`0x10B2EB00`) narrows where the original's refusal can
+come from. After `FgOnePathToLabel`, it builds a dependence DAG for each
+successor and pairs head nodes with `FgMdInstrsMatch` (`0x10B29E90`). If the
+tuple before the branch is the flag setter, it first tries to hoist matches
+above the compare. A match that interferes with the compare (802's
+`mov ecx, esi` against `cmp cx, 0x19c`) is skipped, and the function retries
+with the insertion point between the compare and the `jcc`. That retry is where
+our build merges.
+
+`FgMdInstrsMatch` requires equal opcodes, equal operand-size bits
+(`[t+0xA] & 0xFFF`), equivalent source and destination leaf lists and, when
+`_FCantMergeStackRef` is set, no stack references. It also rejects a pair of
+register-destination `mov`s whose flag bytes differ in bit `0x04`. In our build
+both 802 heads (`mov ecx, esi` in the 412 block and in the `select_sequence(2)`
+block) carry flags `0x01`.
+
+No c2 code path was found that ORs `0x04` into `[t+9]` directly. The bit is
+tested by `FgCompareMerge`, `MdmGetLoadedImmed` and the POGO riscify undo, so
+it probably arrives with the tuple from the front-end IL. Whether some source
+form gives one of the two receiver moves that bit is still open.
+
+Within each final flow-opt pass, all head merges run before the common tail
+merges. The target's case-821 `select_sequence(2)` block has no
+`mov ecx, esi` (ECX already holds `this` there). Before the head merge, 802's
+block still has that move, so an earlier tail merge with 821 cannot be what
+blocks the head merge.
+`order.gdb` in the same directory prints the per-pass order.
