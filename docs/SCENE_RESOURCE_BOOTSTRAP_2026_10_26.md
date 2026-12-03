@@ -225,9 +225,25 @@ candidate unchanged.
 With a visible, non-inlined VC8 `push_back` in a diagnostic `/GL` link,
 the policy pairs no longer interfere with the device temporary. An opaque
 native COFF provider in the same link leaves the interference in place.
-Neither link reproduces the target. Both roots are 3,445 bytes and keep the
-gamepad index in a register. The visible-provider trial places the device
-pointer with the character index instead of the policy pairs. See
-`SolScene-LTCG-*-trace.link.log`.
-The next useful test is a linked context that keeps the device index spilled
-while retaining the provider's visible body and both native calls.
+With the other STL bodies left visible, both roots are 3,445 bytes and keep
+the gamepad index in a register. The visible-provider trial then places the
+device pointer with the character index rather than with the pairs.
+
+Making the three `_Tree::insert` instantiations and the gamepad vector's
+`_Assign_n` opaque native COFF providers restores the 3,722-byte extent and
+keeps the gamepad index on the stack. With the visible deque body, all eleven
+previously differing displacements now match. A full relocation replay leaves
+103 differing byte positions from four moved EH stores (states `0`, `1`,
+`-1` and `3`) and one reordered vector-argument setup. The state `2` store and
+both `push_back` calls match. The opaque-deque control still misplaces the
+stack homes on top of those scheduling differences.
+
+See `sol-linked-replay.json` and
+`SolScene-LTCG-visible-noinline-public-tree-vector-trace.diff.txt`. The
+read-only `sol-eh.gdb` traces find the same EH transitions and surrounding
+lowered tuple opcodes in COFF and the final LTCG backend pass at
+`EhgUpdateEhState`; this places the remaining difference after the initial
+state insertion. `/EHs`, explicit default-gamepad lifetimes and visible
+out-of-line string assignment do not change the linked bytes. `/EHa` changes
+the frame and adds state writes. Keep the closer COFF probe selected while
+isolating the later EH and argument scheduling.

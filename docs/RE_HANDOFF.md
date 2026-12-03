@@ -84,9 +84,10 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   [the PAT note](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#ltcg-load-order-and-the-real-placement-copy).
 - **Scene resource bootstrap `0x0043E2E0`:** still 11 stack-displacement
   differences across 3,722 bytes. The actual VC8 input deque providers
-  `0x006183F0` and `0x00618290` now replay exact. A visible out-of-line
-  `push_back` removes the policy-pair conflict in C2, but the linked trial
-  keeps the gamepad index in a register and is too short. See
+  `0x006183F0` and `0x00618290` now replay exact. A 3,722-byte LTCG control
+  with opaque tree/vector providers and visible `push_back` recovers all
+  stack homes. Four moved EH stores and one reordered argument setup remain
+  in the linked control. See
   [the bootstrap note](SCENE_RESOURCE_BOOTSTRAP_2026_10_26.md#deque-providers-and-the-stack-conflict).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
