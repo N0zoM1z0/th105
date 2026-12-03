@@ -674,6 +674,23 @@ leaf symbol numbers traded places. Such a flip cannot be fixed at the
 flipped site; the statements that create temporaries earlier in the function
 have to match.
 
+### Transitional constructs for a single late-pass decision
+
+When a gdb veto of one late-pass decision makes a root exact but no natural
+source form is known, two zero-byte constructs can stand in. They are
+transitional: mark them `TRANSITIONAL` in the source line, the ledger
+evidence and the unit notes, and keep looking for the original form.
+
+- **Keep a constant live at a join:** `if(x<K) f(); else f();` with identical
+  call arms keeps the compare with `K` until register allocation, then tail
+  merging folds the arms and the dead compare disappears. Compare a value that
+  is loaded anyway right afterwards, or the load stays. Alice 849 used this
+  for 150.
+- **Block one head merge:** a `_ReadWriteBarrier()` (`<intrin.h>`,
+  `#pragma intrinsic`) at the start of one successor becomes that successor's
+  only DAG head in `FgTryHeadMerge`, so nothing is hoisted. It emits no code.
+  Udonge 802 used this.
+
 ### Label reference order drives final-flow merges
 
 The final-flow merges compare a label's jumps in reference-list order, so

@@ -26065,7 +26065,7 @@ source = "src/characters/UdongeObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_UdongeObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete manual JP1.06a UdongeObject slot285D46C0 hypothesis,31 actions/default. Target42688 callable/full43537;17 tables/two remaps. Whole source remains nonexact; no partial branch credit. See docs/UDONGE_OBJECT_UPDATE_2026_10_28.md."
+notes = "Exact JP1.06a UdongeObject slot 28 update 0x005D46C0: 42688 callable and 43537 payload bytes, 17 switch tables and two remaps. TRANSITIONAL: _ReadWriteBarrier() at the start of case 802's select_sequence(2) branch is that successor's only FgTryHeadMerge DAG head, so no head matches and the receiver move stays in both blocks as in the target; the original construct is still unknown. docs/UDONGE_OBJECT_UPDATE_2026_10_28.md."
 
 [[units.exact-first-udonge-object-update.functions]]
 address = "0x005D46C0"

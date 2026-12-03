@@ -1,4 +1,6 @@
 // JP1.06a UdongeObject primary-vtable +0x28 action-state update (0x005D46C0).
+#include <intrin.h>
+#pragma intrinsic(_ReadWriteBarrier)
 #include "characters/UdongeObjectUpdate.hpp"
 
 namespace th105 {
@@ -563,6 +565,7 @@ void UdongeObjectUpdateView::update_action_state()
                         return;
                     }
                 } else {
+                    _ReadWriteBarrier(); // TRANSITIONAL: the barrier becomes this successor's only head-merge DAG head, so case 802 keeps both receiver moves (docs/UDONGE_OBJECT_UPDATE_2026_10_28.md).
                     select_sequence(2);
                     return;
                 }

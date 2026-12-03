@@ -55,27 +55,25 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Current focus: the remaining character action roots
 
-Youmu `0x0053CEA0` and Alice `0x004FCAB0` are now exact. Alice uses one
-**transitional** construct after 849's switch (identical `advance_frame()`
-arms that keep the constant 150 live); its original form is still open, see
-[the Alice note](ALICE_OBJECT_UPDATE_2026_10_28.md#exact-with-one-transitional-construct-2026-12-03).
-Reimu `0x00496540` and Udonge `0x005D46C0` remain, each with a known
-late-pass cause:
+Youmu `0x0053CEA0`, Alice `0x004FCAB0` and Udonge `0x005D46C0` are now exact.
+Alice and Udonge each use one **transitional** construct whose original form
+is still open:
 
-- **Reimu:** the residual is all in action 817: `mov edi, 1`, the footer
-  position from `FgCodeMotion`, and a case 0 / 848 retire-host swap.
-- **Udonge:** one `FgTryHeadMerge` decision in case 802.
+- **Alice:** identical `advance_frame()` arms after 849's switch keep the
+  constant 150 live
+  ([note](ALICE_OBJECT_UPDATE_2026_10_28.md#exact-with-one-transitional-construct-2026-12-03)).
+- **Udonge:** a `_ReadWriteBarrier()` at the start of case 802's
+  `select_sequence(2)` branch blocks the receiver-move head merge
+  ([note](UDONGE_OBJECT_UPDATE_2026_10_28.md#exact-with-one-transitional-construct-2026-12-03)).
+
+Reimu `0x00496540` remains. Its residual is all in action 817: `mov edi, 1`,
+the footer position from `FgCodeMotion`, and a case 0 / 848 retire-host swap.
+Use an exact-operand diff (`build/udonge-headmerge-work/brdiff.py`) rather
+than `casediff` hunk counts there: `casediff` hides tail-merge host
+differences.
 
 See the per-root notes and
 [the giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md).
-
-Udonge is closest. With only the case-802 `FgTryHeadMerge` decision suppressed
-in c2, the current source reproduces the complete 43,537-byte payload. The
-next step is to find the source property that makes the original decline that
-merge. [The Udonge note](UDONGE_OBJECT_UPDATE_2026_10_28.md#one-head-merge-decision-separates-the-source-from-the-target-2026-12-03)
-lists the gate analysis and the rewrites already ruled out. Use an
-exact-operand diff rather than `casediff` hunk counts: `casediff` hides
-tail-merge host differences.
 
 ## Other retained frontiers
 

@@ -289,3 +289,33 @@ merges. The target's case-821 `select_sequence(2)` block has no
 block still has that move, so an earlier tail merge with 821 cannot be what
 blocks the head merge.
 `order.gdb` in the same directory prints the per-pass order.
+
+## Exact with one transitional construct (2026-12-03)
+
+The root is now exact: all 42,688 callable bytes and all 43,537 switch-payload
+bytes (17 tables, two remaps) match, via
+`scripts/repo-python scripts/build.py --unit exact-first-udonge-object-update --compare --json`.
+
+The 802 head merge is blocked by a **transitional** construct, not a claim
+about the original source. Case 802's `select_sequence(2)` branch now starts
+with `_ReadWriteBarrier();` (from `<intrin.h>`, declared with
+`#pragma intrinsic`). The barrier emits no code. In `FgTryHeadMerge` it shows up
+as an `OPHARDINTRIN` tuple that every later instruction in that successor
+depends on, so it is the successor's only DAG head (`hm.gdb`: D2 is
+`[OPHARDINTRIN]`). No head matches `mov ecx, esi` on the 412 side, the merge
+returns 0 in every final pass, and the result is the same as the earlier gdb
+suppression.
+
+Controls that did not work:
+
+- A barrier at the start of the 412 body: 16 bytes short.
+- Two identical `select_sequence(2); return;` blocks behind a dead
+  `sequence_index_13e < 150` compare. The DAG ignores control dependence, so
+  `mov ecx, esi` stays a head, and the compare survives as `cmp dx, 0x96`.
+- `goto` to the next statement in either successor, and unreachable `goto`s
+  to the select label: all removed before final flow opts.
+- Cross-case sharing of the select block with 821 in either direction: the
+  shared block is placed with 821 (20 bytes short).
+
+The original construct that made the compiler decline this merge is still
+unknown. Replacing the barrier with it is the remaining source question.
