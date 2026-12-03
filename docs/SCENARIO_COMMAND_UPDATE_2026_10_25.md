@@ -132,6 +132,14 @@ in variants that outline `std::string::end()`, a call absent from the target.
 The checked inline constructor control removes that call and loses the frame
 increase. See `SolSc10-frame-hoist.*` and `SolSc10-suf-AB-assign-after.*`.
 
+With the direct external iterator call, `erase(end() - 1, end())` retains
+both native calls in the focused link and reduces the shared-iterator
+control to a 6,224-byte payload. The frame and scan/receiver slots are
+unchanged. All nine cleanup parents agree, and the seven Stand/render
+cleanup receiver encodings now match; the event and outgoing-string
+receivers still differ. See `SolSc10-suffix-real-hoist-expr.*`. This is the
+better control for investigating frame size, not the selected source.
+
 Using the SDK deque directly for the locked peek outlines `.front()` or the
 iterator dereference in ordinary COFF. In the closed CIL graph, `*begin()`
 retains 216 direct relocations, the 6,248-byte section and the same frame and
