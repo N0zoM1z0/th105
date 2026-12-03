@@ -23671,7 +23671,7 @@ source = "src/battle/ScenarioCommandUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete unselected JP1.06a 23-command source; target payload6216 remains pinned. Verified VC8 call boundaries, local map scan lifetimes and typed queue reads recover frame288 in native and CIL builds. Both first differ at +81, saved THIS displacement30/native40. Native section6232; linked callable6154/payload6248; input reads preserve the enclosing object base and observed comparison order. Actual linked iterator89 and both root call destinations are verified. No authored exact credit. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+notes = "Unselected JP 1.06a Scenario interpreter. A shared continuation return places the sole RET immediately after the text-state scan at +0x517 (target +0x525), without changing the nine linked cleanup actions. COFF and linked builds still first differ at +0x51 in the 0x288 frame's saved receiver slot. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"

@@ -2,20 +2,21 @@
 
 ## Current comparison (2026-12-03)
 
-Both strict callable comparisons recover the target's `0x288` stack allocation
-and first differ at byte 81 (`0x00458491`, +`0x51`). The saved receiver's stack
-displacement is `30` rather than native `40`. The interpreter remains unselected and
-nonexact. Ordinary COFF emits a 6,232-byte section; the linked source emits
-6,154 callable bytes, two alignment bytes and 23 destinations, totaling 6,248.
-Target owns 6,121 callable / 6,216 payload bytes. Its extents and switch pin are
-unchanged. A callable mismatch prevents a successful switch-payload acceptance
-check.
+One `keep_running` return for the active paths moves the sole `ret` from
+`+0x1689` to `+0x517`, immediately after the text-state scan as in the
+native layout (`+0x525`). The dispatch moves from `+0x823` to `+0x833`
+(target `+0x83F`). Sharing only the returns before the command loop, or only
+those in the loop, did not move the epilogue. The zero and negative return
+paths remain unchanged in source. All nine linked cleanup actions, including
+their parent states and relocation records, are identical to the previous
+build (`build/scenario-command-work/sol-keep-running-eh-and-dispatch.json`).
 
-The linked root has 216 direct / 14 indirect calls and 1,697 reached
-instructions, versus target's 1,690. Its cases now have the target's observed
-physical order and direct-call counts after shared continuations are removed.
-Those are CFG diagnostics, not byte equality. Source dispatch / RET0 remain
-at +823 / +1689 versus native +83F / +525.
+The interpreter is still unselected. Both builds recover frame `0x288` and
+first differ at `0x00458491`: saved receiver displacement `0x30`, not
+`0x40`. The COFF section is 6,224 bytes. The linked code is 6,148 bytes and
+its 23 destinations bring the payload to 6,240 bytes. Target owns 6,121
+callable / 6,216 payload bytes. See `sol-keep-running-coff.json` and
+`ScenarioCommandUpdate.linked-compare.json` in the same build directory.
 
 ### Verified library calls and iterator lifetimes
 

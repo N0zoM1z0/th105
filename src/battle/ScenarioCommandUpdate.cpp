@@ -268,7 +268,7 @@ signed char CScenarioData::update()
                 if (get_session_setup_option() == 2) {
                     if (static_cast<unsigned short>(g_pair_state) !=
                         scenario_peek_inline())
-                        return 1;
+                        goto keep_running;
                     scenario_pop_inline();
                     if (!scenario_slot_state->is_slot_active(
                             scenario_text_entry(it).flag_0d4)) {
@@ -287,7 +287,7 @@ signed char CScenarioData::update()
                     if (!reinterpret_cast<ScenarioSlotSetupView *>(
                              scenario_slot_state)->finish(
                                  scenario_text_entry(it).flag_0d4))
-                        return 1;
+                        goto keep_running;
                     ScenarioCharacterView *fighter =
                         scenario_character(scenario_text_entry(it).flag_0d4);
                     fighter->prepare_44();
@@ -301,7 +301,7 @@ signed char CScenarioData::update()
                         scenario_text_entry(it).value_0d0);
                 if (!scenario_text_entry(it).flag_0d8)
                     s.state_50c = 0;
-                return 1;
+                goto keep_running;
             }
             scenario_next_text_entry(it);
         }
@@ -311,7 +311,7 @@ signed char CScenarioData::update()
         if (get_session_setup_option() == 2) {
             if (static_cast<unsigned short>(g_pair_state) !=
                 scenario_peek_inline())
-                return 1;
+                goto keep_running;
             scenario_pop_inline();
             s.result_resources_390.enter_phase_three();
         } else {
@@ -323,11 +323,11 @@ signed char CScenarioData::update()
                 s.result_resources_390.enter_phase_three();
             }
         }
-        return 1;
+        goto keep_running;
     }
     if (s.field_518 != 0) {
         --s.field_518;
-        return 1;
+        goto keep_running;
     }
     if (s.state_50f) {
         {
@@ -349,13 +349,13 @@ signed char CScenarioData::update()
         if (s.field_51c != 0) {
             if (--s.field_51c == 0)
                 s.state_50c = 0;
-            return 1;
+            goto keep_running;
         }
         if (get_session_setup_option() == 2) {
             unsigned short word;
             if (static_cast<unsigned short>(g_pair_state) !=
                 get_player2_input()->peek_front_control_word(&word))
-                return 1;
+                goto keep_running;
             BattleInputGate *input = get_player2_input();
             input->lock_124.enter();
             input->input_104->pop_control_word(&word);
@@ -363,7 +363,7 @@ signed char CScenarioData::update()
         } else {
             CInputManager *input = s.input_064;
             if (input->hold.buttons[0] != 1 && input->hold.buttons[2] == 0)
-                return 1;
+                goto keep_running;
             if (get_session_setup_option() == 1)
                 get_player2_input()->queue_control_word(
                     static_cast<unsigned short>(g_pair_state));
@@ -372,7 +372,7 @@ signed char CScenarioData::update()
         s.state_50c = 0;
     }
     if (s.state_50c)
-        return 1;
+        goto keep_running;
 
     do {
         CCommandBase *command = s.script_35c.next_command();
@@ -472,12 +472,12 @@ signed char CScenarioData::update()
                 s.state_50c = 1;
                 if (scenario_text_entry(it).flag_0d4 != 0 &&
                     it->second.flag_0d4 != 1)
-                    return 1;
+                    goto keep_running;
                 scenario_text_entry(it).flag_0d8 = scenario_character(
                     scenario_text_entry(it).flag_0d4)->action_4c(
                         scenario_text_entry(it).value_0d0);
                 if (scenario_text_entry(it).flag_0d8)
-                    return 1;
+                    goto keep_running;
                 s.state_50c = 0;
             }
             break;
@@ -590,7 +590,7 @@ signed char CScenarioData::update()
         case 0:
             if (static_cast<TCommand1<std::string> *>(command)->arg0_08
                     .compare("Start") == 0)
-                return 1;
+                goto keep_running;
             break;
         case 16: {
             typedef TCommand4<std::string, int, int, int> Font;
@@ -649,14 +649,14 @@ signed char CScenarioData::update()
             break;
         case 14:
             s.field_518 = static_cast<TCommand1<int> *>(command)->arg0_08;
-            return 1;
+            goto keep_running;
         case 20:
             s.result_resources_390.start();
-            return 1;
+            goto keep_running;
         case 21:
             s.field_514 = 1;
             s.state_511 = 1;
-            return 1;
+            goto keep_running;
         case 22:
             {
                 ScenarioTextMap::iterator it;
@@ -671,6 +671,7 @@ signed char CScenarioData::update()
             return -1;
         }
     } while (!s.state_50c);
+keep_running:
     return 1;
 }
 
