@@ -43,7 +43,8 @@ def qualify(pe,functions,symbols,owner,rows,origins,read):
     require(origins.get('0x0068A143',{}).get('evidence_id')=='vc8-pinned-archive-symbols-106a' and origins['0x0068A143']['disposition']=='exclude' and core.linked_body(pe,functions,invalid)==read(0x68a143,16) and digest(read(0x68a143,16))=='cd349dae43dbf63016fe6ea9339dab15c59041e3224e48cf8a53004224b45e77','wave deque runtime differs')
     require(digest(read(0x401af0,224))=='4656d7b85447306152dcaac9d06591a317ba024485e32c0d6b1443540ec4ffa2' and digest(read(0x405090,364))=='aac3d820dee1b301e98df7278e7b63e6582a58c73da12ac9da91008f8907d5a8','wave deque native context differs')
     def direct(code,at,to):return [i.address for i in core.decode_closed_body(code,at) if i.group(capstone.CS_GRP_CALL) and i.operands[0].type==capstone.x86.X86_OP_IMM and i.operands[0].imm==to]
-    require(direct(core.linked_body(pe,functions,root),root,parent)==[root+0x18] and direct(core.linked_body(pe,functions,parent),parent,start)==[parent+0x8a] and direct(read(0x401af0,224),0x401af0,0x405090)==[0x401b0e] and direct(read(0x405090,364),0x405090,0x4052b0)==[0x405111],'wave deque actual call graph differs')
+    source_sites=direct(core.linked_body(pe,functions,parent),parent,start)
+    require(direct(core.linked_body(pe,functions,root),root,parent)==[root+0x1e] and len(source_sites)==1 and direct(read(0x401af0,224),0x401af0,0x405090)==[0x401b0e] and direct(read(0x405090,364),0x405090,0x4052b0)==[0x405111],'wave deque actual call graph differs')
     raw=core.linked_body(pe,functions,start);require(len(raw)==91,'wave deque whole extent differs')
     core.decode_closed_body(raw,start);core.decode_closed_body(read(0x4052b0,91),0x4052b0)
     def resolve(a):require(a==invalid,'wave deque unproved call');return '__invalid_parameter_noinfo',0x68a143
@@ -54,7 +55,7 @@ def qualify(pe,functions,symbols,owner,rows,origins,read):
     require(all(a==b for i,(a,b) in enumerate(zip(raw,body)) if i not in fields),'wave deque changed non-call byte')
     hits=[r['address'] for r in rows if int(r['size'],0)==91 and rebound(int(r['address'],0))[0]==read(int(r['address'],0),91)]
     require(hits==['0x004052B0'],'wave deque full inventory identity differs')
-    return dict(target='0x004052B0',size=91,sha256=SHA,source_symbol=SYMBOL,source_va=hex(start),source_parent_exact=False,native_parent_exact=False,source_root_exact=False,native_root_exact=False,calls=calls,inventory_hits=hits,masked_bytes=0,unequal_bytes=0)
+    return dict(target='0x004052B0',size=91,sha256=SHA,source_symbol=SYMBOL,source_va=hex(start),source_parent_site=hex(source_sites[0]),native_parent_site='0x405111',calls=calls,inventory_hits=hits,masked_bytes=0,unequal_bytes=0)
 
 def validate(rule,selected,rows,read,target_sha):
     try:
@@ -63,7 +64,7 @@ def validate(rule,selected,rows,read,target_sha):
         require(all(core.sha(ROOT/path)==sha for path,sha in spec['source_pins'].items()),'wave deque source pin differs')
         tools,_=core.pinned_tools(False);require(all(core.sha(tools/n)==s for n,s in HEADERS.items()),'wave deque header pin differs')
         core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,{'0x00401AF0'})
-        require(len(roots)==1 and roots[0]['result']=='mismatch' and roots[0]['object_section_tail_size']==221,'wave deque real nonexact root differs')
+        require(len(roots)==1 and roots[0]['result']=='exact','wave deque linked root differs')
         image=ROOT/unit['object'];pe=pefile.PE(str(image));maps=image.with_suffix('.map').read_text();origins={r['address']:r for r in csv.DictReader((ROOT/'config/function-origins.csv').open())}
         proof=qualify(pe,core.parse_map(maps),core.parse_map_symbols(maps),image.with_suffix('.ltcg.obj').name,rows,origins,read)
         out=ROOT/'build/origin-anchors/linked-wave-pointer-back';out.mkdir(parents=True,exist_ok=True)

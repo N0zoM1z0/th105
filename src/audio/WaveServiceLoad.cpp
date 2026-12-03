@@ -1,5 +1,4 @@
-// Complete wave-service load policy in the actual reader/DirectSound CIL graph.
-// Normal member declarations only; native private register allocation remains unresolved.
+// Wave-service load policy in the reader/DirectSound CIL graph.
 #include "audio/BgmStreamRuntime.cpp"
 #include "audio/WaveDataRuntime.cpp"
 #include <cstring>
@@ -7,6 +6,11 @@
 #include "audio/WaveData.hpp"
 #include "network/NetworkUdpPacketPool.hpp"
 #include "assets/ResourceHandleManager.hpp"
+
+// Acquisition uses the out-of-line checked slot accessor.
+extern template std::vector<th105::BgmBufferRuntime **>::reference
+    std::vector<th105::BgmBufferRuntime **>::at(std::size_t);
+
 namespace th105 {
 extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *path)
 {
@@ -107,7 +111,8 @@ BgmHandleResult WaveLoadService::load_wave(const char *path) {
   handles_064.release(result.value);
   return BgmHandleResult();
  }
- float effective=gain_454*gain_450;
+ __declspec(align(8)) const float default_gain=gain_454;
+ float effective=default_gain*gain_450;
  long volume=effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective);
  (*slot)->set_volume(volume);
  return result;

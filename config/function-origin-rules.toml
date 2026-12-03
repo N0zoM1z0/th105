@@ -4253,7 +4253,7 @@ origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Fresh exact fighter wave loader132 calls this complete224-byte service policy. Both RET8 exits and every native instruction close; allocation/load/failure recycle and effective DirectSound gain are application policy. Full genuine CIL source221 remains nonexact; no exact or helper credit. docs/WAVE_SERVICE_LOAD_SOURCE_2026_10_31.md."
+evidence = "The exact fighter wave loader calls the complete 224-byte service policy. Both RET8 exits and the allocation/load/failure recycle and DirectSound volume paths match in exact-first-wave-service-load. See docs/WAVE_SERVICE_LOAD_SOURCE_2026_10_31.md."
 required_body_hashes = [{ address = "0x00401AF0", size = 224, sha256 = "4656d7b85447306152dcaac9d06591a317ba024485e32c0d6b1443540ec4ffa2" }]
 required_direct_edges = [{ caller = "0x0045F680", site = "0x0045F6D3", target = "0x00401AF0", caller_status = "matching" }]
 
@@ -5727,7 +5727,7 @@ origin = "compiler_generated"
 subsystem = "vc8_stl"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Actual wave-service CIL emits a whole91-byte pointer deque back helper. Source and native wave load and handle acquisition call edges are independently checked; both parents remain nonexact. Three static CRT calls and full inventory uniqueness pass. No authored credit. docs/WAVE_POINTER_DEQUE_BACK_ORIGIN_2026_11_03.md."
+evidence = "The exact wave loader reaches the genuine acquisition body, which calls the SDK pointer deque back helper. Its full 91 bytes and three static CRT calls match, with one candidate inventory hit. See docs/WAVE_POINTER_DEQUE_BACK_ORIGIN_2026_11_03.md."
 
 [[rules]]
 id = "wave-handle-gain-authored-106a"
