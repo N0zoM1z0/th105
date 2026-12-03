@@ -50,11 +50,6 @@ inline FighterPhaseContextSetupView *fighter_phase_context_for_setup()
     return *reinterpret_cast<FighterPhaseContextSetupView **>(0x006fbc9c);
 }
 
-inline GlobalBattlePairState *global_battle_setup_state()
-{
-    return reinterpret_cast<GlobalBattlePairState *>(0x006fbcc0);
-}
-
 inline EffectSink *effect_sink_for_setup()
 {
     return *reinterpret_cast<EffectSink **>(0x006fbcb0);
@@ -94,7 +89,7 @@ void BattleController::prepare_match_roster_470060()
     }
 
     fighter_0c->reset_for_roster_45e040(fighter_10);
-    global_battle_setup_state()->copy_roster_metadata(
+    g_global_battle_setup_state.copy_roster_metadata(
         &fighter_0c->x_ec,
         &fighter_0c->y_f0,
         &fighter_10->x_ec,
@@ -177,7 +172,7 @@ void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
     phase_a0 = 3;
     transition_a4 = 0;
     fighter_0c->terminal_delay_4e8 = 3;
-    global_battle_setup_state()->update_second();
+    g_global_battle_setup_state.update_second();
 }
 
 } // namespace th105

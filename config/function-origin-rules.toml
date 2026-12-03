@@ -1978,8 +1978,8 @@ expected_names = ["sub_6BE950"]
 origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
-confidence = "inferred"
-evidence = "The CRT C++ initializer table slot at 0x006C02DC points to a complete MOV ECX,0x006FBCC0; JMP 0x00426B80 adapter. __cinit walks [0x006C02CC,0x006C0398) at 0x0068E2CA..0x0068E2E9. The adapter is separate from its no-store constructor-shaped destination, whose source ownership remains under review."
+confidence = "observed"
+evidence = "Pinned VC8 compiles the GlobalBattlePairState storage definition to the complete 10-byte MOV ECX / JMP adapter with a .CRT$XCU pointer. Both relocations and the pointer slot at 0x006C02DC replay exactly. The adapter tail-calls the separate authored constructor at 0x00426B80. See docs/BATTLE_PAIR_CAMERA_OWNER_2026_11_10.md."
 required_body_hashes = [{ address = "0x006BE950", size = 10, sha256 = "b96cecfe2cd96e6b230e2739b600c6101e9ba9784b178348e3762379ee7c0c24" }]
 required_dword_values = [
   { address = "0x0068E2CB", value = "0x006C02CC" },

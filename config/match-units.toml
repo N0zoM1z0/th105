@@ -15813,6 +15813,10 @@ enable_gs = false
 notes = "Current 1.06a battle-pair camera/update family is canonical exact: update-first 561 bytes and update-second 948 bytes, alongside exact metadata/reset/setup helpers. Late Y-pointer alias lifetime closes update-first; update-second restores target x87 smoothing-tail ownership, double vertical-limit lifetime, and viewport assignment order without assembly or register coercion."
 
 [[units.gpt-web-battle-setup-state-helpers.functions]]
+address = "0x00426B80"
+symbol_base = "??0GlobalBattlePairState@th105@@QAE@XZ"
+
+[[units.gpt-web-battle-setup-state-helpers.functions]]
 address = "0x00426B90"
 symbol_base = "?copy_roster_metadata@GlobalBattlePairState@th105@@QAEXPAM000@Z"
 

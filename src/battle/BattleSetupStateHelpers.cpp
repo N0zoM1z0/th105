@@ -5,10 +5,13 @@
 
 namespace th105 {
 
-
-
 double __cdecl battle_camera_wave_y(float phase);
 double __cdecl battle_camera_wave_x(float phase);
+
+// Static storage starts zeroed; pair setup supplies the live state later.
+GlobalBattlePairState::GlobalBattlePairState()
+{
+}
 
 void GlobalBattlePairState::update_first()
 {

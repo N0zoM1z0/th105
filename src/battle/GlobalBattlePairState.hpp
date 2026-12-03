@@ -5,6 +5,8 @@ namespace th105 {
 
 // Shared camera state retains live Fighter coordinate pointers.
 struct GlobalBattlePairState {
+    GlobalBattlePairState();
+
     float source_00;
     float source_04;
     float source_08;
@@ -56,5 +58,7 @@ typedef char BattlePair_first_y_4c[offsetof(GlobalBattlePairState,first_y_4c)==0
 typedef char BattlePair_second_y_50[offsetof(GlobalBattlePairState,second_y_50)==0x50?1:-1];
 typedef char BattlePair_viewport_left_5c[offsetof(GlobalBattlePairState,viewport_left_5c)==0x5c?1:-1];
 typedef char BattlePair_size[sizeof(GlobalBattlePairState)==0x6c?1:-1];
+
+extern GlobalBattlePairState g_global_battle_setup_state;
 
 } // namespace th105

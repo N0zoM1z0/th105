@@ -59,12 +59,11 @@ void BattleController::initialize_battle_fighter_pair_46a490()
     fighter_phase_context_for_pair()->finish_slot_464240(zero);
     fighter_phase_context_for_pair()->finish_slot_464240(1);
 
-    reinterpret_cast<GlobalBattlePairState *>(0x006fbcc0)
-        ->initialize_pair_metadata(
-            &fighter_0c->x_ec,
-            &fighter_0c->y_f0,
-            &fighter_10->x_ec,
-            &fighter_10->y_f0);
+    g_global_battle_setup_state.initialize_pair_metadata(
+        &fighter_0c->x_ec,
+        &fighter_0c->y_f0,
+        &fighter_10->x_ec,
+        &fighter_10->y_f0);
 
     (*reinterpret_cast<EffectSink **>(0x006fbcb0))->unknown_10();
     reinterpret_cast<CollisionContext *>(this)->reset_collision_extents();

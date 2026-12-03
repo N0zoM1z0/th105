@@ -31,5 +31,30 @@ and the pointer accessor's return-type debug symbol change. The three binding
 entries resolve those real declarations to the same native addresses.
 
 The original input migration and baseline edits remain separate and are not included
-in the commit. This preserves local exactness; it adds no Factory acceptance or
-authored-byte credit.
+in that checkpoint. The caller-typing change did not add authored bytes.
+
+## Global construction
+
+`GlobalBattlePairState::GlobalBattlePairState @ 0x00426B80` is exact at
+3/3. CRT slot `0x006C02DC` points to the startup thunk `0x006BE950`, which
+loads `0x006FBCC0` and jumps to this constructor. The camera object occupies
+0x6C bytes of PE zero-fill up to the stage BGM map at `0x006FBD2C`. The
+constructor does not write that storage; the later camera and pair setup
+methods do. A trivially default-constructed scalar aggregate would emit no
+initializer, whereas the out-of-line empty constructor reproduces both entries.
+
+`src/battle/BattleSetupStateStorage.cpp` supplies the single typed global. VC8
+emits a 0x6C-byte `.bss` symbol, a 10-byte `.text$yc` initializer and a
+`.CRT$XCU` record. The initializer matches in full after replaying DIR32 `+1`
+to the object and REL32 `+6` to the constructor. The four-byte CRT record also
+matches after replaying its pointer. The startup thunk remains compiler-owned.
+
+```bash
+scripts/repo-python scripts/build.py --unit gpt-web-battle-setup-state-helpers --compare --json
+scripts/compile-unit.sh src/battle/BattleSetupStateStorage.cpp build/battle-setup-lifetime-work/BattleSetupStateStorage.obj
+objdump -h -t -dr build/battle-setup-lifetime-work/BattleSetupStateStorage.obj
+```
+
+The scoped comparison and replay outputs are in `build/battle-setup-lifetime-work/`.
+The nine existing roots across the three units above still match, including
+all three caller functions switched from raw addresses to the actual global.
