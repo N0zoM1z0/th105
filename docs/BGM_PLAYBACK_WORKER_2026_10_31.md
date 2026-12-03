@@ -193,8 +193,10 @@ update moves that call ahead of the scheduled-start branch, unlike the target.
 Neither control changes the selected source. An aligned copy of either real
 volume input gets the private start body to 352/358. VC8 now saves EBP, but
 still omits `and esp, -8` and rounds the product at `[ebp-4]` rather than the
-native ESP-relative slot. It also still combines the first resource check
-with the load of the receiver. The complete diffs are in
+native ESP-relative slot. Aligning the product itself emits 354 bytes
+with or without scoped `fenv_access(on)`, uses `[ebp-8]` and still omits
+`and esp, -8`. Both forms combine the first resource check with the load
+of the receiver, unlike the target. See
 `build/bgm-start-call-work/*-start-diff.txt`.
 
 ## Update's shared return

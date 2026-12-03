@@ -40,13 +40,19 @@ are unchanged. No duplicated runtime source snapshot is published. This graph
 contains the actual reader, DirectSound resource, math and handle providers,
 not a synthetic imported private-ABI shim.
 
-The public exact-first-wave-service-load unit emits 221 bytes versus 224 and
-fails at the first byte. Native has an aligned EBP frame and EDI acquisition
-receiver; the source has a simple stack slot and normal ECX acquisition call.
-Both whole root bodies and all relocation identities are compared. Actual
-CDSBuffer RTTI/vtable validation passes through the existing strict vtable
-contract. No fake aligned local, register forcing, noinline barrier, assembly,
-byte copy or comparator relaxation is introduced.
+The selected `exact-first-wave-service-load` unit emits 221 bytes versus
+224 and fails at the first byte. An aligned copy of the actual `+0x454`
+gain input recovers the native frame, float slot and body length. The
+complete comparison still differs first at `+13`: the source puts the
+service in EDI and passes acquisition's receiver in ECX, while the target
+keeps the service in EBX and passes the manager in EDI. In the failure arm,
+the source also holds the buffer in ECX instead of ESI. The product-only
+alignment trial gets the same length but puts the token in a different
+slot. Aligning the real empty pointer passed to `deque::push_back` inside
+acquisition did not change the loader. The next useful comparison is the
+shared acquisition callee reached from the wave, title and text loaders.
+See `build/wave-gain-alignment-work/*-wave-load-diff.txt`. The actual
+`CDSBuffer` RTTI and vtable still pass the existing contract.
 
 An early private diagnostic preserved the volume free function through a
 low-level build call. Public manifest validation correctly rejected that
