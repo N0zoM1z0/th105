@@ -199,3 +199,35 @@ Their old unimplemented lower_bound facade has been replaced by the native
 find operation, including rejection of a non-equal candidate. Both 72-byte
 wrappers and the actual 105-byte provider remain exact; all 348 bootstrap
 sections are unchanged.
+
+## Deque providers and the stack conflict
+
+Both input insertions now call `std::deque::push_back` directly. The VC8 SP1
+COFF instantiation in `src/library/SceneInputDeque.cpp` matches the native
+`push_back` at `0x006183F0` (117/117) and `_Growmap` at `0x00618290`
+(344/344), including all call relocations. The pointee type does not establish
+which specialization the original linker kept: several four-byte element
+specializations call the same address. The providers are compiler-owned.
+The bootstrap is byte-identical to the prior 3,722-byte candidate and still
+differs from the target at the same 11 positions. The result input accessor
+`0x0043B300` and input table initializer `0x0043C280` also replay exact.
+
+A read-only SP1 C2 trace identifies the conflict before frame layout. In COFF,
+`colorElemental` considers the device temporary before the 48 policy pairs.
+At the call to the input-base destructor, the backward liveness walk adds
+the device temporary to the live set. The earlier policy pair definitions
+therefore cannot reuse its slot even though their addresses are used before
+the gamepad loop. The relevant sets are in `sol-color-baseline.txt` and the
+first toggles in `sol-live-toggle.txt` under `build/scene-bootstrap-work/`.
+Scope and pointer-spelling controls, and the RTM compiler, leave the COFF
+candidate unchanged.
+
+With a visible, non-inlined VC8 `push_back` in a diagnostic `/GL` link,
+the policy pairs no longer interfere with the device temporary. An opaque
+native COFF provider in the same link leaves the interference in place.
+Neither link reproduces the target. Both roots are 3,445 bytes and keep the
+gamepad index in a register. The visible-provider trial places the device
+pointer with the character index instead of the policy pairs. See
+`SolScene-LTCG-*-trace.link.log`.
+The next useful test is a linked context that keeps the device index spilled
+while retaining the provider's visible body and both native calls.

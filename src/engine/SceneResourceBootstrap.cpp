@@ -56,11 +56,6 @@ struct SceneBootstrapInputEx : SceneBootstrapInputBase {
 typedef char input_base_size[sizeof(SceneBootstrapInputBase) == 0x60 ? 1 : -1];
 typedef char input_ex_size[sizeof(SceneBootstrapInputEx) == 0x68 ? 1 : -1];
 
-// The target uses the independent deque provider at both call sites.
-struct SceneBootstrapInputSourcesView {
-    void push_back(SceneBootstrapInputBase *const &value);
-};
-
 struct SceneBootstrapInputCluster : SceneBootstrapInputBase {
     std::deque<SceneBootstrapInputBase *> sources;
     signed char active_source;
@@ -95,6 +90,14 @@ extern int g_bootstrap_se_percent;
 bool __cdecl initialize_profile_ui(void *input);
 void __cdecl initialize_scene_auxiliary_6654a0();
 void __cdecl initialize_player_profiles_from_game_config();
+
+} // namespace th105
+
+// Both calls use the out-of-line VC8 deque member.
+extern template void std::deque<th105::SceneBootstrapInputBase *>::push_back(
+    th105::SceneBootstrapInputBase *const &);
+
+namespace th105 {
 
 void __cdecl initialize_scene_resources_43e2e0()
 {
@@ -191,8 +194,7 @@ void __cdecl initialize_scene_resources_43e2e0()
     bindings.button5 = 32;
     bindings.button6 = 1;
     g_bootstrap_keyboard.assign_profile(&bindings);
-    reinterpret_cast<SceneBootstrapInputSourcesView *>(
-        &g_bootstrap_combined_input.sources)->push_back(&g_bootstrap_keyboard);
+    g_bootstrap_combined_input.sources.push_back(&g_bootstrap_keyboard);
 
     std::memset(&bindings, 0, sizeof(bindings));
     bindings.button0 = 0;
@@ -206,8 +208,7 @@ void __cdecl initialize_scene_resources_43e2e0()
     for (unsigned index = 0; index < g_bootstrap_gamepads.size(); ++index) {
         bindings.source_id = static_cast<signed char>(index);
         g_bootstrap_gamepads[index].assign_profile(&bindings);
-        reinterpret_cast<SceneBootstrapInputSourcesView *>(
-            &g_bootstrap_combined_input.sources)->push_back(&g_bootstrap_gamepads[index]);
+        g_bootstrap_combined_input.sources.push_back(&g_bootstrap_gamepads[index]);
     }
 
     g_bootstrap_selected_inputs[0] = 0;

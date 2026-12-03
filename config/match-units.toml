@@ -23848,6 +23848,32 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 
+[units.vc8-scene-input-deque-origin]
+kind = "probe"
+source = "src/library/SceneInputDeque.cpp"
+object = "build/match-units/VC8_SceneInputDequeOrigin.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Out-of-line VC8 pointer-deque append and map growth used by the scene bootstrap. Both are compiler-owned."
+
+[[units.vc8-scene-input-deque-origin.functions]]
+address = "0x00618290"
+symbol_base = "?_Growmap@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@IAEXI@Z"
+rel32_targets = [
+  "??$_Allocate@PAPAUSceneBootstrapInputBase@th105@@@std@@YAPAPAPAUSceneBootstrapInputBase@th105@@IPAPAPAU12@@Z=0x00439580",
+  "??3@YAXPAX@Z=0x006898EA",
+  "?_Xlen@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@KAXXZ=0x00449940",
+  "_memmove_s=0x00689EB0",
+]
+
+[[units.vc8-scene-input-deque-origin.functions]]
+address = "0x006183F0"
+symbol_base = "?push_back@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@QAEXABQAUSceneBootstrapInputBase@th105@@@Z"
+rel32_targets = [
+  "??2@YAPAXI@Z=0x00689DCB",
+  "?_Growmap@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@IAEXI@Z=0x00618290",
+]
+
 [units.exact-first-scene-resource-bootstrap]
 kind = "probe"
 source = "src/engine/SceneResourceBootstrap.cpp"
@@ -23876,7 +23902,7 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@Z=0x0043DD10",
   "?load@SceneBootstrapScore@th105@@QAE_NXZ=0x0042F6F0",
-  "?push_back@SceneBootstrapInputSourcesView@th105@@QAEXABQAUSceneBootstrapInputBase@2@@Z=0x006183F0",
+  "?push_back@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@QAEXABQAUSceneBootstrapInputBase@th105@@@Z=0x006183F0",
   "?reload_common_resources@SceneBootstrapDeckRefresh@th105@@QAEEEEE@Z=0x00434AC0",
   "?reset@SceneBootstrapKeyTable@th105@@QAEXXZ=0x0040A510",
   "?set_volume@BgmVolumeService@th105@@QAEXM@Z=0x00403A30",
