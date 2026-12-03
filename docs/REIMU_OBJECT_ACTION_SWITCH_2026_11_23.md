@@ -595,3 +595,25 @@ These controls did not move the head:
 No `OPSCOPEEXITGOTO`/`OPEXITGOTO` (the flag-`0x08` jumps that
 `FgRemoveJumpToNextInstr` keeps) occurs in this function.
 `PtInlReplaceExitGotos` only emits them after noreturn calls.
+
+Further footer controls (2026-12-03), none of which moves the head:
+
+- `_ReadWriteBarrier()` landing blocks. A `P` (switch end, `goto` head) and a
+  `Q` (barrier, then head) were tried, with 6/7A and case 1's `else` sent to
+  `Q`. Case 1's tail merge survives, but the block order is built by reverse
+  postorder before the first flow-opt pass, so `Q` lands right after 6/7A,
+  not between `P` and the head.
+- An inverted case-9 inner `if`: the compiler canonicalizes it and the bytes
+  are unchanged.
+- A full footer copy at the end of case 9: it is not tail-merged back
+  (+126 bytes).
+
+`FgDoLateFlowOpts` repeats `FgDoLateFlowOptsOnce` until a pass changes
+nothing (at most 17 passes), so no jump to the next instruction survives to
+code motion. The only flag-`0x08` jumps that `FgRemoveJumpToNextInstr` keeps
+are exit and scope-exit gotos. `RdrFunction` and `PtInlReplaceExitGotos` create
+them for the function exit or after noreturn calls, and
+`FgAdjustJumpToExitGoto` only rewrites jumps to them. This function has none.
+The reverse-postorder layout always puts the first block that reaches the head
+in depth-first order (here case 9's x-update) directly before it. So the
+pad the target needs must come from an IL shape we have not identified.
