@@ -285,3 +285,71 @@ A further complete-root control writes 827 c2's two RGB decrements as ordinary
 addition of -10 and uses its common case footer. VC8 still merges the 900 c3
 tail, producing 63,236 bytes rather than 63,248. This does not justify signed
 field aliases; the selected source remains unchanged.
+
+## 827/900 fold fixed; 849 register swap traced to a spilled constant (2026-12-03)
+
+**827/900 is fixed with natural source.** Action 827 phase 2 now ends with
+`break;` (into its own `FINISH()`). Action 900 phase 6 now reads
+`if(byte_113>=10) byte_113-=10; else RETIRE(); break;`. The strict compare's
+first difference moves from `0x501F09` to `0x50351E`, and the only remaining
+residual is the 849 `ecx`/`edx` swap.
+
+Why it works: the earlier `break` form let `FgDoCommonTailMerge` fold the whole
+900 phase 3 fade block into 827 phase 2, with no size threshold. That fold
+happens because 900's `FINISH()` merges into 827's in the first final pass and
+moves 900's jumps onto 827's footer label. With the else form, the `RETIRE`
+block sits just before 900's footer label and ends in an unconditional jump.
+`FgTryCommonHeadMerge` then runs at that label and moves the phase 3/4 jumps to
+a label of their own, so they never meet 827 phase 2. Code motion later copies
+the shared `add [esi+0x110], al` back into both. A gdb veto of the single
+(827 c2, 900 c3) fold had already reproduced the same bytes.
+
+**What decides the 849 swap.** In 849 phases 1..3 and 19..20, the owner pointer
+(`[esi+0x348]`) and the action ID (`[owner+0x13c]`) are global-register
+candidates. `Spillcosts` gives each a benefit: in every block where the
+candidate is referenced, it adds `2 x refs x N_b`; in every block it only
+passes through, it subtracts `N_b`. Here `N_b` is the number of candidates
+referenced in the block. `OrderGlobregs` colors candidates in benefit order;
+on a tie, the larger `[g+0x44]` wins, and that is the owner. The current
+benefits are owner 15 / act 14 (phases 1..3) and owner 18 / act 16 (phases
+19..20). The owner therefore takes `ecx` first, while the target gives `ecx`
+to the action ID.
+
+The target result needs `N_b + 1` in the `cmp act, 150` blocks. That extra
+reference is the constant 150 kept as a register candidate:
+
+- `CmdIdentifyImmedCandidates` rewrites the immediates 49 and 150 as
+  constant candidates.
+- `Enterloads` (`0x10B588E0`) inserts an enter-load before each use. At the
+  end of the block it calls `UndoRegCandidate` for any enter-load that served
+  only one use and is not live out of the block (`[blk+0x4C]`).
+- In phases 1..3 and 19..20, 49 and 150 are each used once, so both are
+  undone back to immediates. In 849 phases 6..8 and 14..16, the second check
+  in the last phase keeps them live, and the candidates survive.
+
+A gdb veto of those undos (`build/udonge-headmerge-work/vetoundo.gdb`)
+reproduces the **complete exact function**, payload included. That holds
+whether the veto covers only the four phase 1..3/19..20 blocks or all 30
+undos of 49/150 in the function.
+
+Where the source fix might come from: the constant must be available or live
+across those blocks. Compiling only actions 849..999 gives the target
+registers, because the top-level switch range check then becomes
+`cmp eax, 150` (999-849) in the entry block. Adding back any single action,
+or a dummy `case 848`, loses it. The real top-level range is 199, and the
+target shows no other use of 150, 301 or 408 on any path through those
+phases. Several source forms change nothing:
+
+- redundant or duplicated range checks (folded before register allocation);
+- `else if`;
+- a local `owner` or `act` variable;
+- `>=50` (emits `cmp dx, 0x32`).
+
+The next step is to find the original construct that keeps 150 live into
+849 without emitting code. Tools for this work, all private under
+`build/udonge-headmerge-work/`:
+
+- `spill*.gdb` prints per-block benefits;
+- `pts.gdb` follows immediate operands through the Globregs steps;
+- `blocks3.gdb` dumps the candidate sets per block;
+- `bisect_actions.py` compiles subsets of actions.

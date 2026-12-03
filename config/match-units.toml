@@ -26647,7 +26647,7 @@ source = "src/characters/AliceObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_AliceObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Nonexact AliceObject slot 28 at 0x004FCAB0: 62278 callable / 63248 complete payload bytes, 18 switch tables and 260 index bytes. The target-backed lifetime/attack base layout preserves the 30-byte residual in 827 c2 and 849. No exact credit. docs/ALICE_OBJECT_UPDATE_2026_10_28.md."
+notes = "Nonexact AliceObject slot 28 at 0x004FCAB0: 62278 callable / 63248 complete payload bytes, 18 switch tables and 260 index bytes. 827 c2 breaks to its common footer and 900 c6 retires in an else branch, which removes the 827/900 tail-merge residual; only the 849 c1..3/c19..20 ecx/edx swap remains. No exact credit. docs/ALICE_OBJECT_UPDATE_2026_10_28.md."
 
 [[units.exact-first-alice-object-update.functions]]
 address = "0x004FCAB0"

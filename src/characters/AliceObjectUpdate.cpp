@@ -415,7 +415,7 @@ case 827: {
         if(owner_348->word_7a6<=0 && (x_ec<-100.0f || x_ec>1380.0f || y_f0>1060.0f || y_f0<-260.0f)) RETIRE();break;
     }
     case 1:case 4:scale_x_11c*=static_cast<double>(0.98f);scale_y_120=scale_x_11c;if(byte_113<=5) RETIRE();byte_113-=5;byte_111-=5;byte_110-=5;break;
-    case 2:scale_x_11c+=field_370;scale_y_120=scale_x_11c;field_370-=static_cast<double>(0.2f);if(field_370<0.05f) field_370=0.05f;if(byte_113<=10) RETIRE();byte_113-=10;byte_111-=10;byte_110-=10;FINISH();
+    case 2:scale_x_11c+=field_370;scale_y_120=scale_x_11c;field_370-=static_cast<double>(0.2f);if(field_370<0.05f) field_370=0.05f;if(byte_113<=10) RETIRE();byte_113-=10;byte_111-=10;byte_110-=10;break;
     case 5:case 6: {
         if(emit_repeated(0,3,5)) RETIRE();float trail[3]={0.0f,0.0f,1.0f};spawn_unparented(827,x_ec,y_f0,facing_104,1,trail,3);advance_six(0);short count=owner_348->word_7a6;
         if(count>0) {
@@ -956,7 +956,7 @@ case 900: {
     case 3:advance_six(0);advance_phase(0);scale_x_11c-=static_cast<double>(0.01f);scale_y_120=scale_x_11c;if(byte_113<=10) RETIRE();byte_113-=10;byte_111-=10;byte_110-=10;break;
     case 4:scale_x_11c+=static_cast<double>(0.02f);scale_y_120=scale_x_11c;if(time_counter_144>0) {if(byte_110<=20) {byte_111-=20;byte_110-=20;}else {if(byte_113<=20) RETIRE();byte_111=0;byte_110=0;byte_113-=20;}}break;
     case 5:scale_x_11c+=static_cast<double>(0.1f);scale_y_120=scale_x_11c;if(time_counter_144>=0) {if(byte_110>=30) {byte_111-=30;byte_110-=30;}else {byte_111=0;byte_110=0;}if(byte_113<25) RETIRE();byte_113-=25;}break;
-    case 6:scale_x_11c*=static_cast<double>(0.9f);scale_y_120=scale_x_11c;if(byte_113<10) RETIRE();byte_113-=10;break;
+    case 6:scale_x_11c*=static_cast<double>(0.9f);scale_y_120=scale_x_11c;if(byte_113>=10) byte_113-=10; else RETIRE();break;
     }FINISH();
 
 
