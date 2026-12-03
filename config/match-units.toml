@@ -28663,18 +28663,59 @@ vtable_entry = "??_7BgmAllocationManager50@th105@@6B@"
 rel32_targets = ["??1BgmAllocationManager50@th105@@UAE@XZ=0x00403F60", "??3@YAXPAX@Z=0x006898EA"]
 
 [units.exact-first-bgm-loading-worker]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/audio/BgmLoadingWorker.cpp"
-object = "build/match-units/ExactFirst_BgmLoadingWorker.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "Complete461-byte native BGM loading worker source. Real pending/active/retired list policy and event waits; standard source declarations do not invent native private start/release entries. Full CIL diagnostic461 remains nonexact. docs/BGM_LOADING_WORKER_2026_10_30.md."
+object = "build/match-units/ExactFirst_BgmLoadingWorker.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+link_xiph_sdk = true
+link_ogg_callbacks = true
+link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmLoadManagerView@th105@@QAEPAUBgmStreamRuntime@2@I@Z"]
+link_data_targets = [
+  "__imp__CreateFileA@28=__imp__CreateFileA@28",
+  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
+  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
+  "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
+  "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
+  "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
+  "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA",
+  "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A",
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__MessageBoxA@16=__imp__MessageBoxA@16",
+  "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error",
+  "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error",
+  "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B",
+  "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A",
+  "_create_sound_buffer_error=_create_sound_buffer_error",
+  "_direct_sound_error_title=_direct_sound_error_title",
+  "__imp__timeGetTime@0=__imp__timeGetTime@0",
+  "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain",
+  "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale",
+  "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units",
+  "_wave_lock_error=_direct_sound_lock_error",
+  "_wave_error_title=?sound_error_title@th105@@3QBDB",
+  "__imp__SetEvent@4=__imp__SetEvent@4",
+  "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
+  "?g_bgm_loading_worker_service@th105@@3UBgmLoadServiceView@1@A=bgm_service_lifetime_object",
+]
+notes = "Exact 461-byte loading worker with the real stream and checked manager graph. References to the three queues recover native SDK insertion, removal and loop scheduling."
 
 [[units.exact-first-bgm-loading-worker.functions]]
 address = "0x00403CE0"
 symbol_base = "?run_bgm_loading_worker@th105@@YAXXZ"
-rel32_targets = ["?lookup@BgmLoadingManagerView@th105@@QAEPAUBgmStreamLoadingView@2@I@Z=0x00404330", "?release@BgmLoadingManagerView@th105@@QAEXI@Z=0x00404270", "?start@BgmStreamLoadingView@th105@@QAE_NXZ=0x00402A00", "??3@YAXPAX@Z=0x006898EA", "__invalid_parameter_noinfo=0x0068A143"]
-dir32_targets = ["?g_bgm_service@th105@@3UBgmLoadingServiceView@1@A=?g_bgm_service@th105@@3UBgmServiceView@1@A"]
+rel32_targets = [
+  "__invalid_parameter_noinfo=0x0068A143",
+  "?lookup@BgmLoadManagerView@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330",
+  "?start@BgmStreamRuntime@th105@@QAE_NXZ=0x00402A00",
+  "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@PAU342@0ABUBgmHandleResult@th105@@@Z=0x004129E0",
+  "?_Incsize@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0",
+  "??3@YAXPAX@Z=0x006898EA",
+  "?release@BgmLoadManagerView@th105@@QAEXI@Z=0x00404270",
+]
 
 [units.network-winsock-base-destructor]
 kind = "probe"

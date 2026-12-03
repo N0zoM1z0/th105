@@ -20,6 +20,7 @@ struct BgmLoadManagerView {
     unsigned generation_30;
     CriticalSectionWrapper lock_34;
     BgmStreamRuntime *lookup(unsigned handle);
+    void release(unsigned handle);
 };
 BgmStreamRuntime *BgmLoadManagerView::lookup(unsigned handle)
 {

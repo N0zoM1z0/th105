@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`run_bgm_loading_worker @ 0x00403CE0` matches 461/461 in the real
+stream/provider graph. References to the three token lists recover
+native scheduling. All 15 calls and 30 data references replay.
+See [the loading worker note](BGM_LOADING_WORKER_2026_10_30.md).
+
 `BgmAllocationServiceView::allocate_handle @ 0x004036C0` matches 28/28
 in the BGM service lifetime unit. The same out-of-line checked accessor
 that solves release also recovers the acquisition receiver in EDI.

@@ -3466,7 +3466,9 @@ origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Exact second BGM thread wrapper403B70 calls403CE0 at403B7C. Complete raw body owns the service running flag, event14 waits, pending94 to active88/retiredA0 transitions and packed-token release. It calls the independently source-recovered stream start and manager lookup/release. All direct branches close within461 bytes; no compiler/library origin or exactness inferred from body size. See BGM_LOADING_WORKER_2026_10_30.md."
+evidence = "The second BGM thread wrapper reaches the complete 461-byte loading worker. Its event waits and pending/active/retired token transfer and release paths match in exact-first-bgm-loading-worker."
+required_body_hashes = [{ address = "0x00403CE0", size = 461, sha256 = "c959a4187ce45a4557da1e3f6c3a5ea2c519651b0ee137ba3e01e577e0bd613d" }]
+required_direct_edges = [{ caller = "0x00403B70", site = "0x00403B7C", target = "0x00403CE0", caller_status = "matching" }]
 
 [[rules]]
 id = "udp-pointer-vector-cleanup-106a"
