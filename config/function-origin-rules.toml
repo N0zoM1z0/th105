@@ -5926,7 +5926,7 @@ origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete119-byte system-effect handle release/list cleanup called by freshly exact specialized manager destructor. Actual typed source119 remains nonexact; equal size is not equality. No partial or exact-byte credit. docs/SYSTEM_EFFECT_RELEASE_SOURCE_2026_11_03.md."
+evidence = "Exact 119-byte system-effect handle release and list cleanup, called by the exact specialized manager destructor and Scenario runtime."
 required_body_hashes = [{ address = "0x00436E60", size = 119, sha256 = "a88e31755974913ecefd93f6777aca63d70add23ac2274bf75aea5db627cd4a9" }]
 required_direct_edges = [{ caller = "0x00437280", site = "0x004372B6", target = "0x00436E60", caller_status = "matching" }]
 

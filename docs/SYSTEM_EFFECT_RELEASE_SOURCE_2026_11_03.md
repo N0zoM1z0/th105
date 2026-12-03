@@ -1,4 +1,20 @@
-# System-effect tracked release source, 2026-11-03
+# System-effect tracked release
+
+`SystemEffectObjectManager_release_all_tracked @ 0x00436E60` now matches
+all 119 bytes. Binding a const reference to the actual token field gives
+the native EAX load before the handle-release call, unlike a copied
+token local. The checked list operations and destruction policy remain
+unchanged. The exact specialized manager destructor and both Scenario
+consumers replayed, along with their same-unit peers.
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-system-effect-tracked-release --compare --json
+```
+
+See `build/system-release-work/formal-exact-first-system-effect-tracked-release.json`
+and the adjacent affected-unit reports.
+
+## Earlier comparison
 
 The native system-effect tracked-release body at `0x436E60` is 119 bytes, SHA-256 `a88e31755974913ecefd93f6777aca63d70add23ac2274bf75aea5db627cd4a9`, with 48 decoded instructions and one return. The exact specialized manager destructor calls it at `0x4372B6`; all twelve existing matches in that lifetime unit freshly replayed.
 

@@ -12,7 +12,9 @@ void TObjectManagerBase<SystemEffectObject, SystemEffectObjectBase>::release_all
     SystemEffectTrackedListView *manager =
         reinterpret_cast<SystemEffectTrackedListView *>(this);
     for (std::list<SystemEffectObjectBase *>::iterator it = manager->linked_objects_54.begin();
-         it != manager->linked_objects_54.end(); ++it)
-        handle_pool_04.release_handle((*it)->handle_token_004);
+         it != manager->linked_objects_54.end(); ++it) {
+        const unsigned &token = (*it)->handle_token_004;
+        handle_pool_04.release_handle(token);
+    }
     manager->linked_objects_54.clear();
 }
