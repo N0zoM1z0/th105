@@ -5958,6 +5958,26 @@ required_body_hashes = [{ address = "0x00405AC0", size = 104, sha256 = "f055a70e
 required_direct_edges = [{ caller = "0x004540F0", site = "0x0045415F", target = "0x00405AC0", caller_status = "matching" }, { caller = "0x004540F0", site = "0x004546EC", target = "0x00405AC0", caller_status = "matching" }]
 
 [[rules]]
+id = "vc8-script-command-deque-growth-106a"
+addresses = ["0x00405310", "0x00405380"]
+expected_count = 2
+expected_bytes = 460
+expected_names = ["sub_405310", "sub_405380"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The pinned parser CIL graph emits the actual VC8 deque push_back and _Growmap members. Both complete bodies agree after replay of the two append and seven growth relocations, and the real parser-to-append-to-growth edges corroborate the specialization. See docs/SCRIPT_ARRAY_LIFETIMES_2026_10_31.md."
+required_body_hashes = [
+  { address = "0x00405310", size = 110, sha256 = "5bce93b69066bdace109867fd3d33dc75004ac5625f7b8362be173ae7fd51b7f" },
+  { address = "0x00405380", size = 350, sha256 = "ee71ac7919c78969d9c1b4f69c03ffe7d4621af2c71a3b3449091d5087559174" },
+]
+required_direct_edges = [
+  { caller = "0x00405930", site = "0x00405AA4", target = "0x00405310" },
+  { caller = "0x00405310", site = "0x0040532B", target = "0x00405380" },
+]
+
+[[rules]]
 id = "vc8-script-deque-dereference-106a"
 addresses = ["0x00405BB0"]
 expected_count = 1

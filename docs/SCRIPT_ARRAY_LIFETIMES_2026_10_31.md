@@ -80,3 +80,18 @@ boundary remains unchanged.
 Fresh restoration builds retain all 14 currently registered exact roots in the
 linked unit. No shared input, comparison contract, source pin or exact ledger
 changed.
+
+## Command deque append and growth
+
+The parser's actual checked-deque `push_back @ 0x00405310` and
+`_Growmap @ 0x00405380` compare 110/110 and 350/350 in the rebuilt
+`exact-first-csv-file-loading` image. Both are unexported SDK instantiations
+in the parser's CIL object. The native parser calls append at `0x00405AA4`,
+and append calls growth at `0x0040532B`. The emitted append has the same
+private ESI receiver. The growth member takes the deque on the stack and
+specializes its normal block-count argument to one. All nine call relocations replay with no byte masking.
+The current evidence is `build/script-parser-work/command-deque.json`.
+
+Both helpers are compiler-generated. The parser itself still needs the
+native frame and distinct map-find ABI; the enqueue path is no longer an
+unresolved callee.
