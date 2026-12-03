@@ -28687,6 +28687,18 @@ symbol_base = "?run_bgm_loading_worker@th105@@YAXXZ"
 rel32_targets = ["?lookup@BgmLoadingManagerView@th105@@QAEPAUBgmStreamLoadingView@2@I@Z=0x00404330", "?release@BgmLoadingManagerView@th105@@QAEXI@Z=0x00404270", "?start@BgmStreamLoadingView@th105@@QAE_NXZ=0x00402A00", "??3@YAXPAX@Z=0x006898EA", "__invalid_parameter_noinfo=0x0068A143"]
 dir32_targets = ["?g_bgm_service@th105@@3UBgmLoadingServiceView@1@A=?g_bgm_service@th105@@3UBgmServiceView@1@A"]
 
+[units.network-winsock-base-destructor]
+kind = "probe"
+source = "src/network/NetworkWinsockConstructorRuntime.cpp"
+object = "build/match-units/NetworkWinsockBaseDestructor.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Normal CNetworkWinsock base destructor, distinct from the scalar deleting vtable entry at 0x0041DD90."
+
+[[units.network-winsock-base-destructor.functions]]
+address = "0x0041DDB0"
+symbol_base = "??1NetworkWinsockPolymorphicBase@th105@@UAE@XZ"
+
 [units.exact-first-network-udp-lifetime]
 kind = "linked_candidate"
 source = "src/network/NetworkWinsockConstructorRuntime.cpp"

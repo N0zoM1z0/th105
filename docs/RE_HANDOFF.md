@@ -7,9 +7,24 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
-The user requested documentation and artifact cleanup before another agent
-continues. Source is unchanged since `3332d45b`; the preceding reconstruction
-checkpoint is `a8f54b17`. No compiler/analyzer job is running.
+The latest exact checkpoint is the normal `CNetworkWinsock` base destructor
+at `0x0041DDB0`, 7/7 bytes. Constructor/destructor unwind state 0 has cleanup
+actions at `0x006BE1B0` and `0x006BE5B0`; both load the receiver and tail-jump
+to this destructor. It writes the `0x006D6EA4` vptr and returns. The vtable
+instead points to the separate scalar deleting wrapper at `0x0041DD90`.
+The existing C++ destructor matches once the DIR32 binding attests the actual
+first slot (`90 dd 41 00`), rather than the old incorrect trailing data.
+
+```bash
+scripts/repo-python scripts/build.py --unit network-winsock-base-destructor --compare --json
+```
+
+Two other focused controls remain nonexact: `0x0046FF30` keeps its two
+head/count operand differences with an explicit iterator dereference; deque
+subscript outlines a helper. `0x0041FAD0` keeps its three-instruction
+scheduling residual with a named sprite reference; a closed CIL build with
+the real sprite providers changes register allocation instead. The selected
+source and match units for both are unchanged.
 
 Preserve the pre-existing dirty `src/characters/SuikaControlMode.cpp` and `.hpp`,
 `build/suika-control-work/`, `build/suika-control-current.json`, private worktrees,
