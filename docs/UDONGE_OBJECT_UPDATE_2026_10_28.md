@@ -268,10 +268,20 @@ register-destination `mov`s whose flag bytes differ in bit `0x04`. In our build
 both 802 heads (`mov ecx, esi` in the 412 block and in the `select_sequence(2)`
 block) carry flags `0x01`.
 
-No c2 code path was found that ORs `0x04` into `[t+9]` directly. The bit is
-tested by `FgCompareMerge`, `MdmGetLoadedImmed` and the POGO riscify undo, so
-it probably arrives with the tuple from the front-end IL. Whether some source
-form gives one of the two receiver moves that bit is still open.
+That bit is not the answer: at the first final-mode head merge, none of the
+11,986 tuples of the Udonge function has it set (`flag4.gdb`).
+
+The remaining ways for the original to refuse come from the two gates before
+the DAG. `FgOnePathToLabel` (`0x10B29C50`) needs exactly one reference to the
+`select_sequence(2)` label and an unconditional transfer immediately before
+it that does not target the label. `FgDagFindEndTuple` (`0x10B31C30`) scans at
+most 30 tuples from each successor's start and stops at a label (kind `0x1B`),
+a pragma (kind `0x17`, except opcode `0x300`) or kind `0x19`/`0x1A`. If either
+successor region is empty, the merge is abandoned. So, at the original's head
+merge, the select label had a second reference, or a fall-through into it, or
+a label or pragma sat directly after the `jne` at the start of the 412 body.
+Any of these must have disappeared before final code. Unreferenced `goto`
+labels, block pragmas and `/Z7` were already ruled out above.
 
 Within each final flow-opt pass, all head merges run before the common tail
 merges. The target's case-821 `select_sequence(2)` block has no
