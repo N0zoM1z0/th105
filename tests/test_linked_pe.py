@@ -1174,6 +1174,28 @@ class LinkedPeTests(unittest.TestCase):
             dense.envelope(linked, function, pe, game, raw + b'\x90',
                            self.start, self.target, 19, read)
 
+    def test_source_only_switch_allows_one_flag_neutral_guard_store(self):
+        dense, pe, game, function, raw, _, read = self.dense_fixture()
+        raw = (raw[:3] + bytes.fromhex('894c2404') + raw[3:8]
+               + struct.pack('<I', self.start + 24) + raw[12:20]
+               + struct.pack('<II', self.start + 16, self.start + 20))
+        for relocation in pe.DIRECTORY_ENTRY_BASERELOC[0].entries:
+            relocation.rva += 4
+        def witness(body, **options):
+            return dense.envelope(linked, function, pe, game, body, self.start,
+                                  self.target, 19, read, **options)
+        source, target, _ = witness(raw, caller_only=True)
+        self.assertEqual((source['code_size'], target['code_size']), (23, 19))
+        with self.assertRaisesRegex(ValueError, 'unsigned index bound'):
+            witness(raw)
+        for offset, mutation in (
+                (3, b'\x31'),  # XOR would clobber the guard flags.
+                (5, b'\x20'),  # Not an ESP-relative store.
+                (24, struct.pack('<I', self.start + 3))):  # Skip the CMP.
+            bad = raw[:offset] + mutation + raw[offset + len(mutation):]
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                witness(bad, caller_only=True)
+
     def test_dense_switch_requires_real_dispatch_and_table_relocations(self):
         for index in range(3):
             for action in ('remove', 'duplicate', 'kind'):

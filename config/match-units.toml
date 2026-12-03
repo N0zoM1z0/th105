@@ -18923,32 +18923,61 @@ symbol_base = "_bootstrap_scene_thread@4"
 export_name = "_bootstrap_scene_thread@4"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA"]
 
+[units.exact-first-network-rejection]
+kind = "linked_candidate"
+source = "src/network/NetworkWinsockReceiveThread.cpp"
+object = "build/match-units/ExactFirst_NetworkRejection.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+linked_cil_sources = [
+  { source = "src/network/NetworkWinsockPeerRemoval.cpp", inline_mode = "default" },
+  { source = "src/network/NetworkWinsockAccept.cpp", inline_mode = "default" },
+  { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
+]
+link_import_targets = ["_sendto@24=0x006898CC"]
+link_data_targets = [
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8",
+  "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
+  "__imp__CloseHandle@4=__imp__CloseHandle@4",
+  "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8",
+  "__imp__CreateThread@24=__imp__CreateThread@24",
+  "__imp__timeGetTime@0=__imp__timeGetTime@0",
+]
+notes = "Exact private rejection callback with full EH. The live receive loop supplies the bounded opcode-switch call witness; the loop itself is nonexact."
+
+[[units.exact-first-network-rejection.functions]]
+address = "0x0041D7C0"
+symbol_base = "?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ"
+rel32_targets = ["?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90"]
+switch_payload = { size = 1480, sha256 = "02210eed5a0dd95eb01f1ec29486e561442657f4b1d27da797a928000ca74d55", table_offset = 1424, jump_offset = 173, table_entries = 14, alignment_hex = "" }
+
+[[units.exact-first-network-rejection.functions]]
+address = "0x00415B90"
+symbol_base = "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z"
+private_from = { caller = "0x0041D7C0", site = "0x0041DAEA", source_only_caller = true }
+eh_cleanup = { handler = "0x006BD688", info = "0x006E3C5C" }
+rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
+
+[[units.exact-first-network-rejection.functions]]
+address = "0x00401870"
+symbol_base = "??1NetworkReceiveLock@th105@@QAE@XZ"
+
 [units.cross-v106a-network-winsock-receive-thread]
 kind = "probe"
 source = "src/network/NetworkWinsockReceiveThread.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Full UDP receive/request/callback TU with actual native map/vector and private lookup/key/checked-access/rejection/endpoint-list definitions. Request1355 uses observed minimum81-byte reply, two RAII scopes and native twelve-byte tree insertion result; complete source remains nonexact. Actual caller/key148 and checked-access33 bodies recover private inputs without ABI adapters. The two exact dependency controls retain origin review and earn no authored/source/exclusion credit. The full1480-byte receive switch payload is pinned; main loop1456+56 remains nonexact; callback14 and naturally emitted lock ctor25/dtor13 are exact. Connection415340 now has complete persistent-request/DNS/stack-handoff source; complete callback415D60 owns request handoff/probe/retry/auxiliary socket behavior. A genuine mixed COFF/LTCG control now links with actual peer-removal/acceptance/thread sources; no missing implementation remains. No inflated packet or synthetic callee. Connection request allocation now uses genuine array new665B8A, preserving CRT free and failure side effects. All seven ordinary comparison payloads are unchanged; fresh mixed link remains542 bytes with84 diagnostic differences. docs/ALLOCATOR_INTERFACES_2026_10_19.md."
+notes = "COFF controls for the full UDP receive/request TU. Thread entry and lock constructor are exact; key148 and checked-access33 remain origin-review controls. The receive loop, rejection and guard destructor are selected in exact-first-network-rejection. The request1355, endpoint-list315 and connection bodies remain nonexact."
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x0041D7B0"
 symbol_base = "_network_winsock_receive_thread@4"
 rel32_targets = ["?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ=0x0041D7C0"]
-
-[[units.cross-v106a-network-winsock-receive-thread.functions]]
-address = "0x0041D7C0"
-symbol_base = "?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ"
-rel32_targets = ["_memset=0x0068A440", "_recvfrom@24=0x006898BA", "_sendto@24=0x006898CC", "_ntohs@4=0x006898D2", "_htons@4=0x006898D8", "?find_receive_peer@th105@@YG?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@PAVNetworkWinsockReceiveView@1@ABUNetworkReceiveAddress16@1@@Z=0x00412A60", "__invalid_parameter_noinfo=0x0068A143", "??Citerator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@QBEPAU?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@2@XZ=0x00413890", "?network_udp_receive_request@th105@@YIXPBUNetworkReceiveAddress16@1@PBUNetworkReceiveRequest18@1@PAVNetworkWinsockReceiveView@1@@Z=0x00415560", "?network_udp_accept@th105@@YIXPBUNetworkAcceptAddress16@1@PAUNetworkUdpAcceptView@1@PBUNetworkAcceptPacketHeader0C@1@@Z=0x00415AB0", "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90", "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveEndpointList44@1@@Z=0x00415C10", "?remove_peer@NetworkWinsockReceiveView@th105@@QAEXI@Z=0x00413170", "?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z=0x00415340", "@__security_check_cookie@4=0x00689D25"]
-dir32_targets = ["__ehhandler$?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ=__ehhandler$?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ"]
-
-[units.cross-v106a-network-winsock-receive-thread.functions.switch_payload]
-size = 1480
-sha256 = "02210eed5a0dd95eb01f1ec29486e561442657f4b1d27da797a928000ca74d55"
-alignment_hex = ""
-jump_offset = 173
-table_offset = 1424
-table_entries = 14
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00415560"
@@ -18969,19 +18998,13 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00415340"
 symbol_base = "?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"
-rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30", "_htons@4=0x006898D8", "_inet_addr@4=0x006898AE", "_gethostbyname@4=0x006898E4", "?clear_connection_endpoints@th105@@YGXAAV?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@@Z=0x004161E0", "?push_back@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAEXABUNetworkReceiveAddress16@th105@@@Z=0x00416160", "?start@NetworkReceiveWorker8@th105@@QAE_NP6GKPAX@Z0@Z=0x00414600"]
+rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30", "_htons@4=0x006898D8", "_inet_addr@4=0x006898AE", "_gethostbyname@4=0x006898E4", "?clear_connection_endpoints@th105@@YGXAAV?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@@Z=0x004161E0", "?push_back@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAEXABUNetworkReceiveAddress16@th105@@@Z=0x00416160", "?start@BattleThreadHandle@th105@@QAE_NP6GKPAX@Z0@Z=0x00414600"]
 dir32_targets = ["__ehhandler$?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z=__ehhandler$?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"]
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00415D60"
 symbol_base = "_network_winsock_connection_thread@4"
 rel32_targets = ["_memcpy=0x0068AA30", "_htonl@4=0x006898DE", "_htons@4=0x006898D8", "_socket@12=0x006898B4", "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_ntohs@4=0x006898D2", "_sendto@24=0x006898CC", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25"]
-
-[[units.cross-v106a-network-winsock-receive-thread.functions]]
-address = "0x00415B90"
-symbol_base = "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z"
-dir32_targets = ["__ehhandler$?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=__ehhandler$?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z"]
-rel32_targets = []
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00415C10"
@@ -18992,10 +19015,6 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?push_back@?$vector@U
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00401850"
 symbol_base = "??0NetworkReceiveLock@th105@@QAE@PAUCriticalSectionWrapper@1@@Z"
-
-[[units.cross-v106a-network-winsock-receive-thread.functions]]
-address = "0x00401870"
-symbol_base = "??1NetworkReceiveLock@th105@@QAE@XZ"
 
 [units.cross-v106a-network-winsock-peer-removal]
 kind = "probe"

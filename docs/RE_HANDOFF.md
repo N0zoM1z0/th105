@@ -3,9 +3,15 @@
 Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 Follow [AGENTS.md](../AGENTS.md) and [shared tools](SHARED_TOOLS.md).
-Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
+Use `gpt-6.2-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
+
+`NetworkWinsock_receive_rejection @ 0x00415B90` matches 122/122 plus
+79 cleanup EH bytes. Rooting the actual guard destructor preserves ECX,
+and its 13-byte body also replays. The bounded receive switch proves the
+call at `0x0041DAEA`; the loop and endpoint-list helper remain nonexact.
+See [network rejection](NETWORK_REJECTION_FULL_EH_2026_11_01.md).
 
 `Application_graphics_worker @ 0x004084F0` matches 401/401 including the
 catch continuation, plus 126 handler and EH metadata bytes. Publishing the

@@ -1,5 +1,5 @@
-#include "network/NetworkUdpEvent.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
+#include "network/NetworkWinsockPeerRemoval.hpp"
+#include "platform/BattleThreadHandle.hpp"
 #include <map>
 #include <vector>
 #include <string.h>
@@ -34,7 +34,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *handle, unsigned long milliseconds);
 
 struct NetworkReceiveWorker8 {
-    bool start(unsigned long (__stdcall *entry)(void *), void *parameter);
     bool is_running()
     {
         if (handle_00 != 0) {
@@ -101,7 +100,6 @@ private:
 class NetworkWinsockReceiveView {
 public:
     void receive_loop();
-    void remove_peer(unsigned int slot);
     char start_connection(const char *endpoint, unsigned short port,
                           const void *packet, unsigned short size);
 
@@ -224,7 +222,8 @@ char NetworkWinsockReceiveView::start_connection(const char *endpoint,
     clear_connection_endpoints(endpoints_14c);
     endpoints_14c.push_back(connection_endpoint_0a0);
     state_144 = 2;
-    connection_worker_13c.start(network_winsock_connection_thread, &handoff);
+    reinterpret_cast<BattleThreadHandle *>(&connection_worker_13c)->start(
+        network_winsock_connection_thread, &handoff);
     while (handoff.copied_0c == 0)
         WaitForSingleObject(connection_worker_13c.handle_00, 16);
     return 1;
@@ -492,8 +491,8 @@ typedef char RequestAcceptSize[sizeof(NetworkRequestAcceptHeader0D) == 13 ? 1 : 
 typedef char RequestRedirectSize[sizeof(NetworkRequestRedirect45) == 69 ? 1 : -1];
 typedef char RequestReplySize[sizeof(NetworkRequestReply51) == 81 ? 1 : -1];
 
-static void __stdcall receive_rejection(NetworkWinsockReceiveView *owner,
-                                        const NetworkReceiveReject4 *packet)
+void __stdcall receive_rejection(NetworkWinsockReceiveView *owner,
+                                 const NetworkReceiveReject4 *packet)
 {
     NetworkReceiveLock lock(&owner->callback_lock_084);
     if (owner->callback_080)
@@ -621,7 +620,8 @@ void NetworkWinsockReceiveView::receive_loop()
                 NetworkReceiveLock peer_lock(&peer_lock_120);
                 NetworkReceivePeerMap::iterator it = find_receive_peer(this, sender);
                 if (it != peers_0fc.end()) {
-                    remove_peer(it->second->slot_10);
+                    reinterpret_cast<NetworkWinsockPeerRemovalView *>(this)
+                        ->remove_peer(it->second->slot_10);
                     break;
                 }
             }

@@ -18,7 +18,8 @@ def relocations(pe, start, size):
             if start <= base + entry.rva < start + size and entry.type]
 
 
-def layout(core, pe, raw, start, entries, *, code_size=None, expected=None):
+def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
+           allow_guard_stack_store=False):
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = True
     rows = []
@@ -43,6 +44,14 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None):
             or memory.segment or memory.scale != 4 or jump.disp_size != 4 or index < 2):
         raise ValueError('dense switch dispatch must index absolute dword destinations')
     compare, above = rows[index - 2:index]
+    protected = {above.address, jump.address}
+    if allow_guard_stack_store and index >= 3 and compare.mnemonic == 'mov':
+        dst, src = compare.operands
+        if (dst.type != x.X86_OP_MEM or dst.size != 4 or dst.mem.base != x.X86_REG_ESP
+                or dst.mem.index or dst.mem.segment or src.type != x.X86_OP_REG):
+            raise ValueError('switch caller guard only permits a flag-neutral stack store')
+        protected.add(compare.address)
+        compare = rows[index - 3]
     if (compare.mnemonic != 'cmp' or len(compare.operands) != 2
             or compare.operands[0].type != x.X86_OP_REG
             or compare.operands[0].reg != memory.index
@@ -63,7 +72,6 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None):
         raise ValueError('dense switch target table/dispatch/alignment differs')
     words = struct.unpack_from('<' + 'I' * entries, raw, offset)
     by = {instruction.address: instruction for instruction in rows}
-    protected = {above.address, jump.address}
     if any(destination not in by or destination in protected for destination in words):
         raise ValueError('dense switch destination is not an owned case instruction')
     for instruction in rows:
@@ -97,7 +105,8 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None):
             'alignment_hex': alignment.hex(), 'destinations': list(words), 'switches': switches}
 
 
-def envelope(core, function, pe, game, raw, start, address, code_size, read_target):
+def envelope(core, function, pe, game, raw, start, address, code_size, read_target,
+             *, caller_only=False):
     contract = function['switch_payload']
     tables = validate_contract(contract, code_size)
     if (len(tables) != 1 or set(tables[0]) != {
@@ -112,7 +121,8 @@ def envelope(core, function, pe, game, raw, start, address, code_size, read_targ
         raise ValueError('complete dense-switch target size/hash differs')
     target = layout(core, game, native, address, contract['table_entries'],
                     code_size=code_size, expected=contract)
-    source = layout(core, pe, raw, start, contract['table_entries'])
+    source = layout(core, pe, raw, start, contract['table_entries'],
+                    allow_guard_stack_store=caller_only)
     return source, target, native
 
 

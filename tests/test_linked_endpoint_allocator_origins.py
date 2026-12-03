@@ -55,27 +55,4 @@ class LinkedEndpointAllocatorTests(unittest.TestCase):
             bad=bytearray(b);bad[off]=val
             with self.assertRaises(ValueError):linked.canonical_allocator(bytes(bad),start,0x413cc0,calls,info,vt)
 
-class ReceiveContextTests(unittest.TestCase):
-    def fixture(self):
-        return dict(thread='namespace th105 { class BattleThreadHandle {};\nBattleThreadHandle::BattleThreadHandle() {}\n}',
-            peer='namespace th105 { extern "C" __declspec(dllimport) int __stdcall sendto(int);\nNetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer() {}\n}',
-            main='namespace th105 { void actual() {\n                    remove_peer(it->second->slot_10);\nconnection_worker_13c.start(network_winsock_connection_thread, &handoff);\n} }')
-    def test_only_actual_implementation_connections_are_changed(self):
-        t=self.fixture();result=linked.network.materialize(t)
-        self.assertIn('reinterpret_cast<NetworkWinsockPeerRemovalView *>(this)->remove_peer',result)
-        self.assertIn('reinterpret_cast<BattleThreadHandle *>(&connection_worker_13c)->start',result)
-        self.assertNotIn('int __stdcall sendto',result)
-        self.assertNotIn('BattleThreadHandle::BattleThreadHandle() {}',result)
-        self.assertNotIn('NetworkWinsockPeerRemovalView::find_peer() {}',result)
-        self.assertEqual(result.count('void actual()'),1)
-    def test_missing_or_duplicate_real_call_is_rejected(self):
-        for suffix in ('', 'connection_worker_13c.start(network_winsock_connection_thread, &handoff);'):
-            t=self.fixture()
-            if suffix:t['main']+=suffix
-            else:t['main']=t['main'].replace('remove_peer(it->second->slot_10);','other();')
-            with self.assertRaises(ValueError):linked.network.materialize(t)
-    def test_ambiguous_declaration_boundary_is_rejected(self):
-        t=self.fixture();t['thread']+='BattleThreadHandle::BattleThreadHandle()'
-        with self.assertRaises(ValueError):linked.network.materialize(t)
-
 if __name__=='__main__':unittest.main()

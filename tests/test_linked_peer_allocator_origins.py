@@ -55,33 +55,10 @@ class LinkedPeerAllocatorTests(unittest.TestCase):
             bad=bytearray(b);bad[off]=val
             with self.assertRaises(ValueError):linked.canonical_allocator(bytes(bad),start,0x413c60,calls,info,vt)
 
-class ReceiveContextTests(unittest.TestCase):
-    def fixture(self):
-        return dict(thread='#include "platform/BattleThreadHandle.hpp"\nnamespace th105 {\nBattleThreadHandle::BattleThreadHandle() {}\n}',
-            peer='namespace th105 { extern "C" __declspec(dllimport) int __stdcall sendto(int);\nNetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer() {}\n}',
-            main='namespace th105 { void actual() {\n                    remove_peer(it->second->slot_10);\nconnection_worker_13c.start(network_winsock_connection_thread, &handoff);\n} }')
-    def test_only_actual_implementation_connections_are_changed(self):
-        t=self.fixture();result=linked.network.materialize(t)
-        self.assertIn('reinterpret_cast<NetworkWinsockPeerRemovalView *>(this)->remove_peer',result)
-        self.assertIn('reinterpret_cast<BattleThreadHandle *>(&connection_worker_13c)->start',result)
-        self.assertNotIn('int __stdcall sendto',result)
-        self.assertNotIn('BattleThreadHandle::BattleThreadHandle() {}',result)
-        self.assertNotIn('NetworkWinsockPeerRemovalView::find_peer() {}',result)
-        self.assertEqual(result.count('void actual()'),1)
-    def test_missing_or_duplicate_real_call_is_rejected(self):
-        for suffix in ('', 'connection_worker_13c.start(network_winsock_connection_thread, &handoff);'):
-            t=self.fixture()
-            if suffix:t['main']+=suffix
-            else:t['main']=t['main'].replace('remove_peer(it->second->slot_10);','other();')
-            with self.assertRaises(ValueError):linked.network.materialize(t)
-    def test_ambiguous_declaration_boundary_is_rejected(self):
-        t=self.fixture();t['thread']+='BattleThreadHandle::BattleThreadHandle()'
-        with self.assertRaises(ValueError):linked.network.materialize(t)
-
 class InitializeContextTests(unittest.TestCase):
-    fixture=ReceiveContextTests.fixture
     def extra_fixture(self):
-        t=self.fixture();t['initialize']='namespace th105 { void start() {\n        wait_for_exit();\n} }'
+        t={'peer': 'namespace th105 { extern "C" __declspec(dllimport) int __stdcall sendto(int);\nNetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer() {}\n}'}
+        t['initialize']='namespace th105 { void start() {\n        wait_for_exit();\n} }'
         t['service']='namespace th105 { void service() { owner->remove_peer(slot); } }'
         return t
     def test_initializer_and_service_use_actual_implementations(self):

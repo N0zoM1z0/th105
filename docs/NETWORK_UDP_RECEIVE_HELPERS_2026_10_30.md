@@ -1,10 +1,9 @@
 # UDP rejection and endpoint-list source recovery
 
-Two previously unclassified helpers now have explicit authored/source entries:
-415B90 (122 bytes) and 415C10 (315 bytes). They were already present as private
-C++ definitions in the real receive-loop TU, but lacked individual ownership
-and comparison records. Neither receives exact credit. Existing 1530 exact
-functions / 434133 bytes remain unchanged.
+The receive TU defines two authored helpers: rejection at `0x00415B90`
+(122 bytes) and endpoint-list handling at `0x00415C10` (315 bytes). Rejection
+now matches with its complete cleanup EH; the endpoint-list helper remains
+nonexact.
 
 ## Observed behavior and boundaries
 
@@ -38,12 +37,10 @@ COFF comparison. This binding alone does not prove compiled EH equality.
 
 ## Fresh source results
 
-Ordinary COFF rejection is 122/122 with 12 differing bytes caused by EH-state
-store scheduling. Genuine mixed COFF/LTCG receive/peer/accept/thread context
-naturally recovers its ESI receiver and full 122-byte instruction sequence.
-A main-only diagnostic replays its two typed prologue addresses and is equal;
-full source EH and the switch-bearing private caller are not yet admitted by
-the canonical linked contract. It remains nonexact in the accepted ledger.
+Ordinary COFF rejection has 12 differences in EH-state store scheduling.
+The [exact linked unit](NETWORK_REJECTION_FULL_EH_2026_11_01.md) replays the
+entire body and cleanup with the ECX guard destructor and the real switch
+caller.
 
 Endpoint-list is 400/315 in ordinary COFF and 515/315 in the genuine linked
 context. The remaining differences include vector helper boundaries, receiver
@@ -51,11 +48,9 @@ allocation and inlining. No private ABI facade, added storage or helper copy
 was used. The new source operation is justified by the native iterator checks,
 not by a claim that a smaller source extent is exact.
 
-The sole affected unit is cross-v106a-network-winsock-receive-thread. Its
-previously accepted 14-byte entry remains exact. The old 148-byte key and
-33-byte checked-access diagnostic controls also remain exact but retain their
-prior origin-review/no-credit status. All nine ordinary function comparisons
-resolve their relocations; only previously accepted roots remain credited.
+The ordinary `cross-v106a-network-winsock-receive-thread` unit retains
+the exact 14-byte thread entry and 25-byte guard constructor. The 148-byte key
+and 33-byte checked-access controls still replay and remain in origin review.
 
 Reproduce the ordinary unit:
 
@@ -77,11 +72,3 @@ proves original endpoint allocator 413CC0/81, whole canonical with complete
 exception metadata. The larger connection 558/native542 remains nonexact.
 Ordinary source/unit are unchanged; entry 14 freshly passes in both contexts.
 See LINKED_ENDPOINT_ALLOCATOR_2026_11_01.md. No helper 148/33 or parent promotion.
-
-## 2026-11-01 full rejection EH result
-
-The new all-CIL graphs close handler 27/FuncInfo36/unwind8, but actual cleanup 8
-uses EAX where native uses ECX, and the real 13-byte guard destructor differs
-in three register fields. Main-only122 equality is therefore insufficient.
-A shared guard-type control does not fix it. No promotion or forcing; see
-NETWORK_REJECTION_FULL_EH_2026_11_01.md.

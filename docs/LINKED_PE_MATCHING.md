@@ -264,6 +264,18 @@ the unique unexported source callee. This does not compare or accept caller/EH
 bytes, and grants no field waiver in the accepted callee. Legacy `site` and
 two-`sites` behavior is unchanged. See CSV_FILE_LOADING_2026_10_29.md.
 
+## Single private edge from a source-only switch caller
+
+The existing `source_only_caller` witness for a normal constructor or
+stdcall helper with full cleanup EH can inspect a public caller with one
+guarded dense switch. Both callable CFGs must close. The target payload is
+pinned, and the compiler image must own the dispatch and all table words
+through HIGHLOW relocations. The source may schedule one flag-neutral
+stack store between the index comparison and unsigned branch; no incoming
+edge may skip that comparison. The caller contributes the unique E8 edge,
+not an exact match of its code, table destinations or EH.
+See [network rejection](NETWORK_REJECTION_FULL_EH_2026_11_01.md).
+
 ## Private member below an exact caller
 
 `private_from = { caller, site, through_exact_caller = true }` permits one

@@ -1030,7 +1030,7 @@ def validate_private_path_contract(contract: dict, function: dict) -> None:
 
 
 def caller_data_witness(pe, instructions: list, functions: dict, bindings: list[dict],
-                        game_range: tuple[int, int]) -> list[dict]:
+                        game_range: tuple[int, int], switches=None) -> list[dict]:
     """Observe source caller address fields without canonicalizing or accepting that caller."""
     permitted = {}
     for binding in bindings:
@@ -1040,6 +1040,11 @@ def caller_data_witness(pe, instructions: list, functions: dict, bindings: list[
     start = instructions[0].address
     refs = []
     for instruction in instructions:
+        if instruction.address in (switches or {}):
+            offset = instruction.address - start
+            refs.append({"offset": offset, "field_offset": offset + instruction.disp_offset,
+                         "source_address": switches[instruction.address]["table"], "kind": "switch_table"})
+            continue
         control = instruction.group(capstone.CS_GRP_CALL) or is_branch(instruction)
         for operand in instruction.operands:
             memory = operand.type == capstone.x86.X86_OP_MEM
@@ -1255,21 +1260,31 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
     start = source_function_start(function, functions, exports, cil_owner)
     parent = source_function_start(caller, functions, exports, cil_owner)
     source = linked_body(pe, functions, parent)
-    source_instructions = decode_closed_body(source, parent)
+    target_parent, target_start = int(caller["address"], 0), int(function["address"], 0)
+    target_size = int(caller_row["size"], 0)
+    target = read_target(target_parent, target_size)
+    source_switches = target_switches = None
+    if "switch_payload" in caller and contract.get("source_only_caller") is True:
+        from linked_switch_payload import envelope
+        game = pefile.PE(str(comparator().TARGET), fast_load=True)
+        source_table, target_table, _ = envelope(sys.modules[__name__], caller, pe, game,
+            source, parent, target_parent, target_size, read_target, caller_only=True)
+        source_switches, target_switches = source_table["switches"], target_table["switches"]
+        source = source[:source_table["code_size"]]
+    source_instructions = decode_closed_body(source, parent, switches=source_switches)
     eh_caller = "caller_eh" in contract
     if eh_caller:
         from linked_caller_eh import validate as validate_caller_eh
         validate_caller_eh(contract, unit)
     sites = [contract["site"]] if eh_caller else private_direct_sites(contract)
-    data = (caller_data_witness(pe, source_instructions, functions, bindings, game_range)
+    data = (caller_data_witness(pe, source_instructions, functions, bindings, game_range,
+                                switches=source_switches)
             if ("sites" in contract and not through_exact) or contract.get("source_only_caller") is True
             or member_leaf else [])
     if "sites" not in contract and not eh_caller and not through_exact and not contract.get("source_only_caller") and not member_leaf:
         validate_body_relocations(pe, parent, len(source), [])
     source_calls = [i.address for i in source_instructions
                     if i.size == 5 and i.bytes[0] == 0xe8 and i.operands[0].imm == start]
-    target_parent, target_start = int(caller["address"], 0), int(function["address"], 0)
-    target = read_target(target_parent, int(caller_row["size"], 0))
     global_evidence = None
     if through_exact:
         report = exact_caller_replay or {}
@@ -1295,7 +1310,7 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
                 "source_caller_symbol": caller["symbol_base"], "source_caller_va": f"0x{parent:08X}",
                 "source_caller_sha256": hashlib.sha256(source).hexdigest(),
                 "target_caller_sha256": hashlib.sha256(target).hexdigest()}
-    target_calls = [i.address for i in decode_closed_body(target, target_parent)
+    target_calls = [i.address for i in decode_closed_body(target, target_parent, switches=target_switches)
                     if i.size == 5 and i.bytes[0] == 0xe8 and i.operands[0].imm == target_start]
     if (len(source_calls) != len(sites) or target_calls != [int(site, 0) for site in sites]
             or through_exact and [site - parent for site in source_calls]
@@ -1317,6 +1332,8 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
     if contract.get("source_only_caller") is True:
         edge["source_only_address_fields"] = data
         edge["scope"] = "complete caller CFG and source address roles only; no caller byte or EH equality"
+        if source_switches:
+            edge["caller_switch"] = {"source": source_switches, "target": target_switches}
     if through_exact:
         edge["exact_caller"] = {key: exact_caller_replay[key] for key in
             ("address", "source_body_sha256", "object_compared_sha256", "target_sha256",

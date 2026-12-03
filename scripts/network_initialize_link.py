@@ -32,24 +32,6 @@ def source_inputs():
     for name in SOURCES.values():out.update(source_dependencies(dict(source=name)))
     return sorted(out)
 
-def materialize(texts):
-    thread=texts['thread'];peer=texts['peer'];source=texts['main']
-    tm='BattleThreadHandle::BattleThreadHandle()'
-    pm='NetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer'
-    require(thread.count(tm)==peer.count(pm)==1,'network context declaration boundary changed')
-    td=thread[:thread.index(tm)]+'\n} // namespace th105\n'
-    pd=peer[:peer.index(pm)]
-    pd,count=re.subn(r'extern "C" __declspec\(dllimport\) int __stdcall sendto\(.*?\);','',pd,flags=re.S)
-    require(count==1,'network peer sendto declaration differs')
-    pd+='\n} // namespace th105\n'
-    pairs=[('                    remove_peer(it->second->slot_10);',
-            '                    reinterpret_cast<NetworkWinsockPeerRemovalView *>(this)->remove_peer(it->second->slot_10);'),
-           ('connection_worker_13c.start(network_winsock_connection_thread, &handoff);',
-            'reinterpret_cast<BattleThreadHandle *>(&connection_worker_13c)->start(network_winsock_connection_thread, &handoff);')]
-    for old,new in pairs:
-        require(source.count(old)==1,'network actual implementation call changed');source=source.replace(old,new)
-    return td+'\n'+pd+'\n'+source
-
 def extra_contexts(texts):
     initialize='#include "platform/BattleThreadHandle.hpp"\n'+texts['initialize']
     old='        wait_for_exit();';require(initialize.count(old)==1,'initializer actual wait call differs')
@@ -64,8 +46,8 @@ def extra_contexts(texts):
 def build():
     c=core.comparator();target=c.verify_target();tools,pins=core.pinned_tools(False)
     paths=source_inputs();texts={k:(ROOT/v).read_text()for k,v in SOURCES.items()}
-    OUTPUT.mkdir(parents=True,exist_ok=True);cpp=OUTPUT/'Receive.cpp';cpp.write_text(materialize(texts))
-    generated={'main':cpp}
+    OUTPUT.mkdir(parents=True,exist_ok=True)
+    generated={}
     for tag,content in extra_contexts(texts).items():
         path=OUTPUT/(tag+'.cpp');path.write_text(content);generated[tag]=path
     sdk=tools/SDK;require(core.sha(sdk)==SDK_SHA,'network original Winsock import library changed')
