@@ -32223,12 +32223,17 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_data_targets = []
-notes = "Genuine VC8 xstring iterator-range erase with its public thiscall boundary preserved. Compiler-origin probe only; no authored credit."
+notes = "Genuine VC8 xstring iterator-range erase and checked end() with their public thiscall boundaries preserved. Compiler-origin probes."
 
 [[units.vc8-string-range-erase-origin.functions]]
 address = "0x0040FAE0"
 symbol_base = "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@0@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z=0x00402290"]
+
+[[units.vc8-string-range-erase-origin.functions]]
+address = "0x0040FBF0"
+symbol_base = "?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.vc8-scenario-render-node-origin]
 kind = "probe"

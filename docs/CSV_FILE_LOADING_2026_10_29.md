@@ -171,3 +171,16 @@ cleanup provider, and explicit COFF string `end`/`insert` instantiations
 leave the loader's frame and receiver unchanged. The selected source is
 unchanged. See `build/csv-load-work/parse-extents.txt` and the corresponding
 `*-load.txt` comparisons.
+
+The checked string `end()` at `0x0040FBF0` is now exact and classified as
+VC8-generated. The normal SDK instantiation in `vc8-string-range-erase-origin`
+emits all 90 bytes, including the invalid-parameter call. A standalone COFF
+instantiation outlines the iterator constructor, whereas LTCG inlines it; both
+const and mutable overloads reproduce the linked body, so the bytes do not pick
+one overload. The existing 257-byte range erase replayed unchanged. See
+`build/csv-load-work/formal-string-end-and-erase.json`.
+
+The adjacent iterator insertion at `0x0040F9E0` remains nonexact. Outlining
+its real `operator+=` restores the native call boundary but leaves a
+237-byte body versus the target's 244, with additional register and guard
+differences. See `build/csv-load-work/string-one-op-plus-separate.json`.

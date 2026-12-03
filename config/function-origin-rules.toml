@@ -5999,6 +5999,24 @@ required_direct_edges = [
 ]
 
 [[rules]]
+id = "vc8-csv-string-end-106a"
+addresses = ["0x0040FBF0"]
+expected_count = 1
+expected_bytes = 90
+expected_names = ["sub_40FBF0"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The pinned VC8 xstring end instantiation matches 90 bytes including the invalid-parameter call. The CSV parser and checked string clear call its thiscall entry with a hidden iterator result."
+required_body_hashes = [{ address = "0x0040FBF0", size = 90, sha256 = "fa6d7b0601360368e684e15be6285a5524a8c1776f00b3b52b9c5a80eb977aba" }]
+required_direct_edges = [
+  { caller = "0x0040F200", site = "0x0040F2FF", target = "0x0040FBF0" },
+  { caller = "0x0040F200", site = "0x0040F334", target = "0x0040FBF0" },
+  { caller = "0x0040F7D0", site = "0x0040F814", target = "0x0040FBF0" },
+]
+
+[[rules]]
 id = "vc8-csv-row-dereference-106a"
 addresses = ["0x0040F950"]
 expected_count = 1
