@@ -35,3 +35,11 @@ existing bind_object_alt implementation at 420B90 rather than aliasing the
 separate find_object method. The complete 427-byte candidate is unchanged.
 See `INFO_COMBO_SHARED_OWNER_2026_11_09.md` for the native layout and bounded
 consumer/generated-helper comparisons.
+
+Reloading the found object from the lookup output after allocating its new
+adapter removes the extra EBP save, but reloads the owner from the stack and
+still emits 427 bytes. Naming the old adapter pointer or using separate
+allocation and placement construction leaves the baseline unchanged. See
+`build/info-combo-work/reload.json` and `placement-base.json`. The next useful
+test is a real linked owner context that preserves the found object across
+both allocator calls.

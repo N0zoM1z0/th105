@@ -40,6 +40,13 @@ verified two-slot virtual interface. The earlier note below that it lacks the
 constructor describes the original checkpoint. That recovered declaration
 makes the current controls possible but does not close the stack difference.
 
+Reusing the checked gamepad entry for both assignment and enqueue removes
+a native range check and shortens the body by 72–73 bytes. Keeping the two
+checks with a named entry changes none of the eleven displacements. Naming the
+policy pairs individually or using `make_pair` likewise keeps the same stack
+homes; reusing a pair object changes the homes of the already-correct policy
+writes instead. See the complete comparisons in `build/scene-bootstrap-work/`.
+
 Evidence and reproduction are in `build/scene-bootstrap-work/`: `baseline.json`,
 `baseline-diff.txt`, the three control comparisons, `stack.gdb`, `stack-trace.txt`
 and `stack-trace-diff.txt`. `trace.py` uses hardware breakpoints in the unchanged
