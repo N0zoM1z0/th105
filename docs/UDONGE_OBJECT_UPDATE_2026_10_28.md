@@ -218,6 +218,19 @@ owner pointer, `else if` chains, and `advance_six(0)` after the `if/else`. The
 next lead is a loop-time layout that the post-loop passes (`FgCodeMotion`
 phases 1 and 2, `FgCoalesceLabels`, final dead-code removal) normalize away.
 
+Further controls on the current source also keep the hoist. A real
+`/GL` compile linked with `/LTCG` still merges at 802. Moving the `x_ec` store
+through a computed `char *` pointer does not force an `owner_348` reload,
+because VC8 folds the address back to `esi+0xEC`. A different c2 build is
+unlikely: the exact YukariObject root hoists `mov ecx, esi` past
+`cmp word ptr [ecx+0x140], 6` through the same compare-retry path.
+
+The open lead is pass order. `MscClean` (`0x10B9F040`) runs in
+`dop2_PreEncode`, after final flow opts and before scheduling. A redundant
+ECX-touching instruction that existed in a successor block at head-merge time
+would therefore leave no trace in the final bytes. In the target, `mov ecx, esi`
+sits between the x and y copies, which is consistent with such a dependence.
+
 The gdb tracers and the exact-operand diff are in
 `build/udonge-headmerge-work/`: `hm.gdb`, `veto.gdb`, `ctm.gdb`, `dump.gdb`,
 `exactdiff.py` and `strict.py`.
