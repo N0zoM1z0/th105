@@ -284,10 +284,11 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
             scheduled.append(store)
             bound_index -= 1
             continue
+        # Udonge object920 schedules `lea ecx, [edi - 4]` here.
         if (store.mnemonic == 'lea' and dest.type == x.X86_OP_REG
                 and dest.reg == x.X86_REG_ECX and selector != x.X86_REG_ECX
                 and store.operands[1].type == x.X86_OP_MEM
-                and store.operands[1].mem.base == x.X86_REG_EDX
+                and store.operands[1].mem.base in (x.X86_REG_EDX, x.X86_REG_EDI)
                 and not store.operands[1].mem.index and not store.operands[1].mem.segment):
             scheduled.append(store)
             bound_index -= 1
@@ -308,8 +309,9 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
             continue
         if dest.type == x.X86_OP_REG and dest.reg == x.X86_REG_EBP:
             saves_ebp = store.mnemonic == 'push' and selector != x.X86_REG_ESP
+            # Udonge object817 schedules `mov ebp, 1`; CPU policies use 2.
             sets_ebp_const = (store.mnemonic == 'mov' and selector != x.X86_REG_EBP
-                              and store.operands[1].type == x.X86_OP_IMM and store.operands[1].imm == 2)
+                              and store.operands[1].type == x.X86_OP_IMM and store.operands[1].imm in (1, 2))
             if saves_ebp or sets_ebp_const:
                 scheduled.append(store)
                 bound_index -= 1

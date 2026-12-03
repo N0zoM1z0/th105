@@ -292,6 +292,19 @@ class CompactSwitchTests(unittest.TestCase):
                     ValueError, 'branch escapes code or bypasses'):
                 payload.inspect(bad, bad, address, size, updated, relocs)
 
+    def test_scheduled_udonge_ebp_one_and_lea_ecx_from_edi_preserve_selector(self):
+        # Udonge object817: cmp eax, 7; mov ebp, 1; ja. object920: cmp eax, 16; lea ebp, [edi+8]; lea ecx, [edi-4]; ja.
+        compare = bytes.fromhex('9090909090 83f801 bd01000000 8d6f08 8d4ffc')
+        body, address, size, contract, relocs = fixture(compare=compare)
+        payload.inspect(body, body, address, size, contract, relocs)
+        for offset, value in ((8, bytes.fromhex('bd03000000')),  # Unobserved EBP constant.
+                              (16, bytes.fromhex('8d4efc')),      # LEA ECX from ESI.
+                              (16, bytes.fromhex('8d47fc'))):     # LEA clobbers selector EAX.
+            bad, updated = changed(body, contract, offset, value)
+            with self.subTest(value=value), self.assertRaisesRegex(
+                    ValueError, 'unsupported instruction between compact-switch bound and guard'):
+                payload.inspect(bad, bad, address, size, updated, relocs)
+
     def test_local_relocations_cannot_be_missing_duplicated_or_added_to_map(self):
         b, a, n, c, r = fixture()
         bad = [r[:-1], r + [r[-1]], r + [(c['map_offset'], 6, '$FAKE')],

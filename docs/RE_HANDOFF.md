@@ -51,10 +51,18 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 ## Current focus: the four character action roots
 
 Alice `0x004FCAB0`, Reimu `0x00496540`, Udonge `0x005D46C0` and Youmu
-`0x0053CEA0` hold 74% of the remaining authored bytes. Alice, Udonge and
-Youmu each fail on one VC8 tail-merge, head-merge or register-coloring residual;
-Reimu still has broad differences. See the per-root notes and
+`0x0053CEA0` hold 74% of the remaining authored bytes. Alice and Youmu each
+fail on one VC8 tail-merge or register-coloring residual; Reimu still has broad
+differences. See the per-root notes and
 [the giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md).
+
+Udonge is closest. With only the case-802 `FgTryHeadMerge` decision suppressed
+in c2, the current source reproduces the complete 43,537-byte payload. The
+next step is to find the source property that makes the original decline that
+merge. [The Udonge note](UDONGE_OBJECT_UPDATE_2026_10_28.md#one-head-merge-decision-separates-the-source-from-the-target-2026-12-03)
+lists the gate analysis and the rewrites already ruled out. Use an
+exact-operand diff rather than `casediff` hunk counts: `casediff` hides
+tail-merge host differences.
 
 ## Other retained frontiers
 

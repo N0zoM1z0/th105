@@ -1236,7 +1236,12 @@ void UdongeObjectUpdateView::update_action_state()
                 }
             }
             if (sequence_index_13e == 3) {
-                if (!related_34c || related_34c->sequence_index_13e == 2) {
+                if (related_34c) {
+                    if (related_34c->sequence_index_13e == 2) {
+                        retire();
+                        return;
+                    }
+                } else {
                     retire();
                     return;
                 }
@@ -1300,11 +1305,7 @@ void UdongeObjectUpdateView::update_action_state()
                         float packet[3] = { RF(360), 0.0f, 2.0f };
                         spawn_unparented(816, x_ec, y_f0, facing_104, 1, packet, 3);
                     }
-                    if (byte_184 <= 0 || time_counter_144 >= 30) {
-                        retire();
-                        return;
-                    }
-                    if (owner_348->action_id_13c < 525 || owner_348->action_id_13c > 528) {
+                    if (byte_184 <= 0 || time_counter_144 >= 30 || owner_348->action_id_13c < 525 || owner_348->action_id_13c > 528) {
                         retire();
                         return;
                     }
@@ -2195,8 +2196,6 @@ void UdongeObjectUpdateView::update_action_state()
                     scale_x_11c *= 0.98f;
                     scale_y_120 = scale_x_11c;
                 }
-                if (advance_frame()) retire();
-                return;
             default:
                 if (advance_frame()) retire();
                 return;
@@ -3507,11 +3506,7 @@ void UdongeObjectUpdateView::update_action_state()
                         float packet[3] = { RF(360), 0.0f, 2.0f };
                         spawn_unparented(816, x_ec, y_f0, facing_104, 1, packet, 3);
                     }
-                    if (byte_184 <= 0 || time_counter_144 >= 30) {
-                        retire();
-                        return;
-                    }
-                    if (owner_348->action_id_13c < 525 || owner_348->action_id_13c > 528) {
+                    if (byte_184 <= 0 || time_counter_144 >= 30 || owner_348->action_id_13c < 525 || owner_348->action_id_13c > 528) {
                         retire();
                         return;
                     }

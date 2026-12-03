@@ -170,3 +170,54 @@ The source remains 24 bytes short and the case-802 head merge remains. No
 position-view type or operator is retained. Fresh receipts are
 `build/udonge-call-work/current-baseline.json`,
 `position-copy-comparison.json` and `position-copy-full-payload.json`.
+
+## One head-merge decision separates the source from the target (2026-12-03)
+
+With the case-802 head merge suppressed inside c2, the current source emits
+the **complete 43,537-byte target payload**: 42,688 callable bytes, all 17
+tables, 158 entries and 216 index bytes. Its canonical payload SHA-256 is the
+target's `08cad8c1...`. Suppression is a gdb-only diagnostic: at
+`FgTryHeadMerge` (`0x10B2EB00`) the breakpoint returns 0 for the branch whose
+compare is `cmp cx, 0x19c`. It is not a source or build setting, so this is not
+an exact match. The remaining task is to find the source property that makes
+the original compiler decline that one merge.
+
+Three natural source changes were needed. `casediff` normalizes branch targets
+to `<L>`, which hid them; an exact-operand diff of the suppressed object found
+them:
+
+- Case 817 and the matching 920 phase test `byte_184`, `time_counter_144` and
+  the owner's 525..528 range in **one** condition. The target sends three
+  tests to the remote retire host `0x5D4FB2` and keeps the inline retire for
+  the fall-through test. Two separate `if` blocks used two different hosts.
+- In case 849, phase 7 **falls through into `default:`**. The default then
+  joins 849's own frame exit at `0x5DAAEE`. As a separate block it merged with
+  case 817's exit, which comes earlier on the exit label's reference list.
+- In case 815 phase 3, `if (related_34c) { if (seq == 2) retire...; } else
+  retire...;`. This places the two retire branches on different hosts,
+  `0x5D48C5` and `0x5D4CD5`.
+
+`coff_switch_payload.py` now accepts two target-observed flag-preserving
+guard instructions: `mov ebp, 1` (817) and `lea ecx, [edi-4]` (920).
+
+### Why the original declines the 802 merge
+
+`FgTryHeadMerge` runs only in final flow opts (mode 2). It builds a
+dependence DAG over at most 30 tuples for each successor and hoists matching
+head nodes. In our build, the 802 merge happens in the first of four passes:
+both successor DAGs contain `mov ecx, esi` as a head node. The target binary
+fits the gate rules everywhere else. Across Udonge, Youmu, Alice and all
+exact Object roots, 802 is the only Udonge branch that looks eligible but was
+not merged. The exact SuikaObject 854 precedent is explained by
+`FgCodeMotion`'s post-loop tail duplication: its arms only jumped to the
+shared call during head merge.
+
+These source rewrites of the 412 test are byte-identical and keep the hoist:
+an inverted test, a single-case switch, `break` instead of `return`, a local
+owner pointer, `else if` chains, and `advance_six(0)` after the `if/else`. The
+next lead is a loop-time layout that the post-loop passes (`FgCodeMotion`
+phases 1 and 2, `FgCoalesceLabels`, final dead-code removal) normalize away.
+
+The gdb tracers and the exact-operand diff are in
+`build/udonge-headmerge-work/`: `hm.gdb`, `veto.gdb`, `ctm.gdb`, `dump.gdb`,
+`exactdiff.py` and `strict.py`.
