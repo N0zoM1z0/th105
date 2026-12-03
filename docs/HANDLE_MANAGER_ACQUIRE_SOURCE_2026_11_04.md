@@ -7,16 +7,29 @@ same body. It locks the manager, selects a fresh or recycled slot, advances a
 container structures and returns the stable slot. The existing ordinary source
 is `WaveLoadManager64::acquire` in `src/audio/WaveServiceLoad.cpp`.
 
-The native body is 364 bytes and uses a private EDI receiver. A separate
-SDK checked slot accessor keeps that call out of line and recovers EDI
-in the exact wave loader's link. The allocator emits 371 bytes in this
-graph. Also keeping the list erase call out of line reaches 364 bytes,
-but changes local allocation and leaves differences after the erase.
-The original nominal type and translation unit are still unknown.
+Acquisition matches 364/364 through the exact wave loader's private EDI
+call at `0x00401B0E`. The separate checked vector accessor establishes
+that register choice. For list erase, ordinary COFF leaves a separate
+8-byte result slot. The same SDK method in a separate `/Ob0` CIL input
+lets LTCG overlap its result with temporaries in the fresh branch,
+restoring the native `0x14` allocation. The ordinary unsigned-vector
+provider keeps the generation append in ECX. Reading the generation into
+a local before checked indexing reproduces the recycled-slot store.
+
+The complete 79-byte cleanup surface also matches: 27-byte GS handler,
+8-byte funclet, 36-byte FuncInfo and 8-byte unwind map. Preserving the
+cleanup destructor's independently observed ECX entry restores the
+funclet. Its 13-byte body matches the shared target at `0x00401870`.
+
+Replay with `scripts/repo-python scripts/build.py --unit
+exact-first-wave-service-load --compare --json`. See
+`build/wave-gain-alignment-work/formal-wave-acquire.json` for the complete
+body, relocations, and cleanup comparison. The original nominal type and
+translation unit are unknown.
 
 `linked_wave_pointer_back_origins.py` validates the actual source and native
 wave-root/acquisition/deque-back call graph and pins the full native acquisition
 hash. It proves the deque helper's origin independently; it does not establish
 full acquisition equality, actual concurrent execution, allocation failures
-or exception behavior. See [the wave loader note](WAVE_SERVICE_LOAD_SOURCE_2026_10_31.md)
-for the selected linked graph and its strict comparison.
+or exception behavior. The allocator's full comparison is separate from
+this deque origin proof.

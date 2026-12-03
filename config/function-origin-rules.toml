@@ -6471,13 +6471,13 @@ origin = "authored_game"
 subsystem = "engine"
 disposition = "authored"
 confidence = "observed"
-evidence = "Game-specific stable token acquisition holds the resource manager lock, chooses a fresh or recycled slot and publishes a generation-stamped token. Independent wave and texture resource callers reach this same native body; source uses ordinary C++ and remains nonexact."
+evidence = "The complete stable token allocator matches 364 bytes and its 79-byte cleanup surface through the exact wave caller. Texture resource callers reach the same native entry. See docs/HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md."
 required_body_hashes = [
  { address = "0x00405090", size = 364, sha256 = "aac3d820dee1b301e98df7278e7b63e6582a58c73da12ac9da91008f8907d5a8" },
 ]
 required_direct_edges = [
- { caller = "0x00401AF0", site = "0x00401B0E", target = "0x00405090", caller_status = "implemented" },
- { caller = "0x00404C90", site = "0x00404CA3", target = "0x00405090", caller_status = "implemented" },
+ { caller = "0x00401AF0", site = "0x00401B0E", target = "0x00405090", caller_status = "matching" },
+ { caller = "0x00404C90", site = "0x00404CA3", target = "0x00405090", caller_status = "matching" },
  { caller = "0x00404D00", site = "0x00404D12", target = "0x00405090", caller_status = "implemented" },
 ]
 

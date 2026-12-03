@@ -4,5 +4,5 @@ The real wave-service linked CIL graph emits a `std::deque<BgmBufferRuntime *>::
 
 The exact 224-byte wave loader calls acquisition at `0x405090`; acquisition
 calls the helper at `0x405111`. The linked proof checks the actual reachable
-calls in the rebuilt graph and all 91 back-helper bytes. Acquisition still
-differs; the helper comparison does not depend on its exactness.
+calls in the rebuilt graph and all 91 back-helper bytes. Both game
+callers now match in the same unit; the back helper remains compiler-owned.

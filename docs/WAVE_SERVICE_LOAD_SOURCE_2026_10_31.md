@@ -28,8 +28,7 @@ scripts/repo-python scripts/build.py --unit exact-first-wave-service-load --comp
 ```
 
 The fighter and event wave-loading units replay. The linked pointer-deque
-`back` still matches at `0x004052B0` (91 bytes). Acquisition at
-`0x00405090` is still 371 versus 364. Keeping its checked-list erase out
-of line as well gets the length to 364 but still has an eight-byte-larger
-stack allocation and differences after erase. Full diffs and checks are
-under `build/wave-gain-alignment-work/`.
+`back` still matches at `0x004052B0` (91 bytes). The same unit now also
+matches [acquisition at `0x00405090`](HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md)
+including its cleanup surface. Reports are under
+`build/wave-gain-alignment-work/`.

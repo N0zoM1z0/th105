@@ -9,9 +9,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 `WaveService::load_wave @ 0x00401AF0` is exact 224/224. The checked vector
 accessor is compiled in a separate SDK CIL input, which recovers EDI for
-the real acquisition call. Both resource-loader callers and the 91-byte
-SDK deque helper replayed. Acquisition itself remains nonexact; see
-[the wave loader note](WAVE_SERVICE_LOAD_SOURCE_2026_10_31.md).
+the real acquisition call. Both resource-loader callers and the 91-byte SDK deque helper replayed.
+`CHandleManager::acquire @ 0x00405090` is also exact 364/364 plus all
+79 cleanup bytes through the wave caller. Keeping checked list erase in
+a separate CIL input lets LTCG share its result slot with the other
+branch's temporaries. See [the acquisition note](HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md).
 
 `BgmService::set_master_gain @ 0x00403A30` is exact 284/284. The aligned
 gain input, direct clamp stores and scoped x87 controls recover the native

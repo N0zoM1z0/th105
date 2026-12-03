@@ -7,9 +7,11 @@
 #include "network/NetworkUdpPacketPool.hpp"
 #include "assets/ResourceHandleManager.hpp"
 
-// Acquisition uses the out-of-line checked slot accessor.
+// Acquisition keeps the checked slot accessor and list erase out of line.
 extern template std::vector<th105::BgmBufferRuntime **>::reference
     std::vector<th105::BgmBufferRuntime **>::at(std::size_t);
+extern template std::list<unsigned>::iterator
+    std::list<unsigned>::erase(std::list<unsigned>::iterator);
 
 namespace th105 {
 extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *path)
@@ -79,7 +81,8 @@ BgmBufferRuntime **WaveLoadManager64::acquire(ResourceHandleToken &token) {
   token.slot_00=static_cast<unsigned short>(slot);
   token.generation_02=static_cast<unsigned short>(generation_44);
   free_slots_38.pop_back();
-  generations_28[slot]=token.generation_02;
+  const unsigned generation=token.generation_02;
+  generations_28[slot]=generation;
  }
  return slots_18.at(slot);
 }
