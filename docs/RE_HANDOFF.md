@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`commit_profile_ime_composition @ 0x0040E8B0` matches 383/383.
+The final-byte pointer keeps the two Shift-JIS truncation paths distinct.
+All six window/IME functions and the profile controller caller replayed;
+the message handler still matches its 99 switch-table bytes.
+
 `BattleInfoRecordF8::update_runtime_46ff30 @ 0x0046FF30` matches
 2,005/2,005. One fighter pointer serves both the state check and the
 checked deque access, restoring the native head/count load order.

@@ -809,10 +809,14 @@ target lacks, so LTCG does not explain the register.
     `+1165` (`scale_4d8` `fld`/`fmulp` vs `fild`/`fmul`); `switch`, pre-assign,
     `!boosted_path`, helpers, operand swaps, `double`, and `#pragma float_control`
     did not close them.
-  - `commit_profile_ime_composition` (`0x0040E8B0`, 383 B): a positive two-`if`
-    Shift-JIS lead predicate stops the tail-merge of `primary_008[max_length_a08] = 0`
-    and reaches `382/383` (`-1 B`), trading `+292..+306` 4-`cmp` encoding for
-    range-subtract and `mov eax` (5 B) vs `mov ecx` (6 B) at `+314`.
+  - **Shift-JIS truncation uses the tested byte's address.** In
+    `commit_profile_ime_composition @ 0x0040E8B0` (383/383), save a pointer
+    to the final available byte. If it is not a lead byte, write the
+    terminator at `last[1]`. Otherwise clear `*last` and load the limit
+    again for the terminator. Repeating the indexed assignment in both
+    arms lets VC8 merge the stores; capturing just the integer limit does
+    not prevent it. The real application-window unit verifies all six
+    callables and the IME handler's switch data.
   - Confirmed narrow `c2.dll` tie-breaks (do not repeat blind retries):
     `std::deque` `_Myoff + _Mysize` 2-byte add flip in `GameConfig_save`
     (`0x00427390`, 877/877 B, `/Ob1` & `/GL` neutral) and

@@ -3534,7 +3534,7 @@ origin = "authored_game"
 subsystem = "ui"
 disposition = "authored"
 confidence = "observed"
-evidence = "Real application input/composition caller, singleton text/cursor/pending-state ownership and complete Shift-JIS/Win32 message policy establish authored source. Exact cursor157 is separately accepted; this root remains nonexact."
+evidence = "Exact 383-byte composition commit, reached from the real refresh handler, owns the game's text, cursor and pending-state changes and Shift-JIS truncation policy."
 required_body_hashes = [{ address = "0x0040E8B0", size = 383, sha256 = "4009bf105c2af4d1107196606c3a4ea45549f5629c14bfe918997f780a9199d5" }]
 required_direct_edges = [{ caller = "0x0040E840", site = "0x0040E858", target = "0x0040E8B0" }]
 
@@ -3548,7 +3548,7 @@ origin = "authored_game"
 subsystem = "ui"
 disposition = "authored"
 confidence = "observed"
-evidence = "Real application input/composition caller, singleton text/cursor/pending-state ownership and complete Shift-JIS/Win32 message policy establish authored source. Exact cursor157 is separately accepted; this root remains nonexact."
+evidence = "Exact 616-byte IME message handler owns the game's keyboard and composition policy, reached from the application window dispatcher at 0x004086B3."
 required_body_hashes = [{ address = "0x0040EDE0", size = 616, sha256 = "d591d71582ca4622b165b25f870e93e3381dde6f47b67b212a23a816effe3f34" }]
 required_direct_edges = [{ caller = "0x00408690", site = "0x004086B3", target = "0x0040EDE0" }]
 

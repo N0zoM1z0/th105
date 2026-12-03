@@ -21,11 +21,11 @@ void __cdecl commit_profile_ime_composition()
         1024-g_profile_menu_controller.cursor_a10,suffix,count);
     if (g_profile_menu_controller.cursor_a10 > g_profile_menu_controller.max_length_a08)
         g_profile_menu_controller.cursor_a10 -= length;
-    char last = g_profile_menu_controller.primary_008[g_profile_menu_controller.max_length_a08-1];
-    if (!profile_non_lead(last)) {
-        g_profile_menu_controller.primary_008[g_profile_menu_controller.max_length_a08-1] = 0;
+    char *const last = &g_profile_menu_controller.primary_008[g_profile_menu_controller.max_length_a08-1];
+    if (!profile_non_lead(*last)) {
+        *last = 0;
         g_profile_menu_controller.primary_008[g_profile_menu_controller.max_length_a08] = 0;
-    } else g_profile_menu_controller.primary_008[g_profile_menu_controller.max_length_a08] = 0;
+    } else last[1] = 0;
     memset(g_profile_menu_controller.composition_808,0,sizeof(g_profile_menu_controller.composition_808));
     g_profile_menu_controller.primary_pending_a0d = 1;
 }
