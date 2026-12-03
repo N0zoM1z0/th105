@@ -6488,7 +6488,11 @@ source = "src/battle/EffectManagerLifetime.cpp"
 object = "build/match-units/CrossV106a_EffectManagerLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "TH105 1.06a CEffectManager<T> MI lifetime family for CSelect, WeatherEffect, Effect, and InfoEffect objects. Current RTTI/dual-vptr writes prove IEffectManager primary plus TObjectManagerBase secondary inheritance; vector/deque/tree tail layout is target-backed. The trivial IEffectManager destructor is visible in this TU so VC8 inlines the target vptr restore, yielding exact 169/194/30-byte ctor/dtor/scalar triples."
+notes = "TH105 1.06a CEffectManager<T> MI lifetime family for CSelect, WeatherEffect, Effect, and InfoEffect objects. Current RTTI/dual-vptr writes prove IEffectManager primary plus TObjectManagerBase secondary inheritance; vector/deque/tree tail layout is target-backed. The trivial IEffectManager destructor is visible in this TU so VC8 inlines the target vptr restore, yielding exact 169/194/30-byte ctor/dtor/scalar triples. The same TU emits the normal IEffectManager destructor used by EH unwind (7 bytes)."
+
+[[units.cross-v106a-effect-manager-lifetimes.functions]]
+address = "0x0041FAA0"
+symbol_base = "??1IEffectManager@@UAE@XZ"
 
 [[units.cross-v106a-effect-manager-lifetimes.functions]]
 address = "0x004219c0"

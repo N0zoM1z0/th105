@@ -711,7 +711,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041F970,authored_game,ui,authored,observed,canonical-exact-authored
 0x0041FA00,compiler_generated,runtime,exclude,observed,vc8-scalar-deleting-wrappers-106a
 0x0041FA20,authored_game,ui,authored,observed,menu-cursor-update-authored-106a
-0x0041FAA0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0041FAA0,authored_game,battle,authored,observed,canonical-exact-authored
 0x0041FAB0,compiler_generated,runtime,exclude,inferred,rtti-inline-scalar-deleting-destructors-106a
 0x0041FAD0,authored_game,ui,authored,observed,select-object-transform-authored-106a
 0x0041FB70,authored_game,ui,authored,observed,canonical-exact-authored

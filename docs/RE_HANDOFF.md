@@ -7,7 +7,16 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
-The latest exact checkpoint is the normal `CNetworkWinsock` base destructor
+The normal `IEffectManager` destructor at `0x0041FAA0` is exact 7/7 in
+`cross-v106a-effect-manager-lifetimes`; all twelve previously accepted functions
+in that unit also replay exactly. State 0 in the eight derived constructor and
+destructor unwind maps reaches this body (for example `0x006B7180` in the
+CSelect constructor's map at `0x006DD48C`). It restores the `0x006C07F4`
+vptr without deleting the object. The vtable entry `0x0041FAB0` is a separate
+scalar deleting wrapper. The existing inline base definition emits both the
+inline restore in normal derived teardown and an out-of-line body for EH.
+
+The normal `CNetworkWinsock` base destructor
 at `0x0041DDB0`, 7/7 bytes. Constructor/destructor unwind state 0 has cleanup
 actions at `0x006BE1B0` and `0x006BE5B0`; both load the receiver and tail-jump
 to this destructor. It writes the `0x006D6EA4` vptr and returns. The vtable

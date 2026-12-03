@@ -1690,6 +1690,7 @@ CHandleManager_acquire_token
 report_direct_input_error
 CsvReader_parse
 CSelect_update
+IEffectManager_dtor
 CSelectObject_prepare_transform
 CSprite_render_rectangle
 CBattleManagerArcade_post_pipeline
