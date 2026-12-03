@@ -942,6 +942,19 @@ dir32_targets = [
   "?g_stage_surface_heights@th105@@3PAMA=?g_stage_surface_heights@th105@@3PAMA",
 ]
 
+[units.character-spell-resource-clear]
+kind = "probe"
+source = "src/characters/CharacterSpellResourceClear.cpp"
+object = "build/match-units/CharacterSpellResourceClear.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = false
+notes = "Out-of-line character spell-resource cleanup delegates to the shared spell cleanup with no receiver adjustment."
+
+[[units.character-spell-resource-clear.functions]]
+address = "0x004321A0"
+symbol_base = "?clear_resources@CharacterSpellResources@th105@@QAEXXZ"
+rel32_targets = ["?clear_spell_entries@SpellDataOwner@th105@@QAEXXZ=0x00433A80"]
+
 [units.cross-v106a-spell-data-clear]
 kind = "probe"
 source = "src/battle/SpellDataClear.cpp"

@@ -7,6 +7,16 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`CharacterSpellResources::clear_resources @ 0x004321A0` is exact at 5/5.
+The normal destructor paths call it at `0x004619F0` and `0x00462F2F`
+before destroying their checked deques. It delegates with the unchanged
+receiver to the exact spell cleanup at `0x00433A80`. The separate source TU
+keeps that call out of line; the two touched prefix offsets are asserted.
+
+```bash
+scripts/repo-python scripts/build.py --unit character-spell-resource-clear --compare --json
+```
+
 The existing quantized orientation lookups are now accepted: sine
 `0x00406360` at 100/100 and cosine `0x004063D0` at 94/94. Both complete
 bodies and the two integer lookup peers pass in
@@ -22,8 +32,7 @@ vptr without deleting the object. The vtable entry `0x0041FAB0` is a separate
 scalar deleting wrapper. The existing inline base definition emits both the
 inline restore in normal derived teardown and an out-of-line body for EH.
 
-The normal `CNetworkWinsock` base destructor
-at `0x0041DDB0`, 7/7 bytes. Constructor/destructor unwind state 0 has cleanup
+The normal `CNetworkWinsock` base destructor at `0x0041DDB0` is exact 7/7. Constructor/destructor unwind state 0 has cleanup
 actions at `0x006BE1B0` and `0x006BE5B0`; both load the receiver and tail-jump
 to this destructor. It writes the `0x006D6EA4` vptr and returns. The vtable
 instead points to the separate scalar deleting wrapper at `0x0041DD90`.
