@@ -18032,27 +18032,6 @@ rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
-[units.gpt-web-resource-handle-lookup]
-kind = "probe"
-source = "src/assets/ResourceHandleLookupRuntime.cpp"
-object = "build/match-units/GptWeb_ResourceHandleLookupRuntime.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = true
-notes = "Current authored resource-handle lookup used by eleven raw PE callers including canonical-exact title-resource release. Natural scoped-lock/vector source is 196/196. Formal residuals are the post-EnterCriticalSection unwind-state store schedule and the original-TU/private vector::at boundary 0x00417A90, whose target receiver is EAX while normal standalone member ABI uses ECX. Keep nonexact; do not invent a private calling convention."
-
-[[units.gpt-web-resource-handle-lookup.functions]]
-address = "0x00417800"
-symbol_base = "?lookup_token_417800@CHandleManagerLookupView@th105@@QAEPAPAXI@Z"
-rel32_targets = [
-  "__invalid_parameter_noinfo=0x0068A143",
-  "?at@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEAAPAPAXI@Z=0x00417A90",
-]
-dir32_targets = [
-  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
-  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
-  "___security_cookie=___security_cookie",
-]
-
 [units.gpt-web-replay-header-version]
 kind = "probe"
 source = "src/ui/ReplayHeaderVersion.cpp"
@@ -31135,12 +31114,25 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
-notes = "Exact 109-byte per-handle wave gain. The used aligned input folds back into its argument and preserves the native aligned frame and rounded x87 gain. Both actual calls replay."
+notes = "Wave handle gain 109/109 and checked shared handle lookup 196/196 with complete cleanup EH. The ordinary ECX lock destructor preserves the native unwind call."
+preserve_public_members = ["??1ScopedHandleManagerLock@th105@@QAE@XZ"]
 
 [[units.exact-first-wave-handle-gain.functions]]
 address = "0x00401CE0"
 symbol_base = "?set_handle_gain@WaveHandleGainView@th105@@QAEXIM@Z"
 rel32_targets = ["?lookup_token_417800@CHandleManagerLookupView@th105@@QAEPAPAXI@Z=0x00417800", "?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990"]
+
+[[units.exact-first-wave-handle-gain.functions]]
+address = "0x00417800"
+symbol_base = "?lookup_token_417800@CHandleManagerLookupView@th105@@QAEPAPAXI@Z"
+eh_cleanup = { handler = "0x006BDD98", info = "0x006E43E8" }
+rel32_targets = [
+  "?at@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEAAPAPAXI@Z=0x00417A90",
+  "__invalid_parameter_noinfo=0x0068A143",
+  "??1ScopedHandleManagerLock@th105@@QAE@XZ=0x00401870",
+  "@__security_check_cookie@4=0x00689D25",
+  "___CxxFrameHandler3=0x006899E7",
+]
 
 [units.exact-first-wave-master-gain]
 kind = "linked_candidate"

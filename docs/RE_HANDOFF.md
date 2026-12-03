@@ -7,6 +7,10 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`CHandleManagerLookupView::lookup_token @ 0x00417800` matches 196/196
+and 79/79 cleanup bytes in the wave-handle-gain unit. The genuine gain
+caller stays exact. See [the handle lookup note](RESOURCE_HANDLE_TOKEN_2026_11_10.md).
+
 `TitleResourceManager::create_text_texture @ 0x00404D00` matches 111/111.
 Its private population backend at `0x004097A0` matches 270/270. Direct
 value returns recover the wrapper's result lifetime, and the backend's

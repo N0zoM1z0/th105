@@ -204,7 +204,7 @@ required_direct_edges = [
   { caller = "0x00416D90", site = "0x00416D96", target = "0x00416DB0", caller_status = "implemented" },
 ]
 required_selected_body_calls = [
-  { owner = "0x00416DB0", site = "0x00416EBA", target = "0x00417800", target_status = "implemented" },
+  { owner = "0x00416DB0", site = "0x00416EBA", target = "0x00417800", target_status = "matching" },
   { owner = "0x00416DB0", site = "0x00416F05", target = "0x00405200", target_status = "matching" },
 ]
 required_dword_values = [
@@ -555,7 +555,12 @@ origin = "authored_game"
 subsystem = "assets"
 disposition = "authored"
 confidence = "observed"
-evidence = "Raw current PE contains eleven direct calls to the checked handle lookup, including the raw/source-reviewed TitleResourceManager_release_title_resource_handle 0x00404D70 at call site 0x00404DB7. Source-present scoped-lock/generation/slot-vector semantics are game resource-manager behavior; the remaining exact-sized mismatch is scheduling only."
+evidence = "The locked, generation-checked handle lookup matches 196 bytes and all cleanup EH in exact-first-wave-handle-gain. Exact audio and title-resource callers reach the same entry."
+required_body_hashes = [{ address = "0x00417800", size = 196, sha256 = "bf79c4a122d7d23dd225e7eae7b1dec89a6120fd7d8eca483ebf84a9f5426db9" }]
+required_direct_edges = [
+  { caller = "0x00401CE0", site = "0x00401D2B", target = "0x00417800", caller_status = "matching" },
+  { caller = "0x00404D70", site = "0x00404DB7", target = "0x00417800", caller_status = "matching" },
+]
 
 [[rules]]
 id = "fighter-command-matcher-authored-106a"
@@ -2433,7 +2438,7 @@ required_direct_edges = [
   { caller = "0x004012A0", site = "0x004013F5", target = "0x00404DF0", caller_status = "implemented" },
 ]
 required_selected_body_calls = [
-  { owner = "0x00404DF0", site = "0x00404E37", target = "0x00417800", target_status = "implemented" },
+  { owner = "0x00404DF0", site = "0x00404E37", target = "0x00417800", target_status = "matching" },
 ]
 
 [[rules]]

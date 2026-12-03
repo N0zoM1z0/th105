@@ -1,26 +1,27 @@
-# Resource-handle token decoding
+# Resource-handle token lookup
 
-`CHandleManagerLookupView::lookup_token_417800` now copies its four-byte packed
-argument into a real `ResourceHandleToken` object. This removes the unrelated
-struct lvalue previously formed over an `unsigned int`, preserving defined
-object lifetime and byte-copy semantics on the pinned little-endian VC8 target.
-The existing header fixes the token size at four bytes. Native `0x417852` and
-`0x417870` read the unsigned low and high words of that same argument for slot
-and generation respectively; no new validation or token policy is introduced.
+`CHandleManagerLookupView::lookup_token_417800` matches 196/196 plus the
+full 79-byte cleanup handler, funclet, FuncInfo and unwind map. The
+existing wave-handle-gain graph already generates the native state store
+and EAX receiver for checked `vector::at`. The cleanup destructor must
+keep its observed ordinary ECX entry. Its emitted 13-byte body also
+matches the shared lock destructor at `0x00401870`.
 
-The fixed-size `memcpy` disappears during compilation. All 110 non-debug COFF
-sections and 206 symbolic relocations, including the complete 196-byte lookup
-and its cleanup metadata, are unchanged. Each of the five linked consumers was
-rebuilt before and after the edit. Their entire images are identical after
-excluding only the COFF and export-directory timestamp fields, including all
-code, data, EH, imports, exports and base relocations. Existing exact roots
-remain 148/148 for texture-size query, 76/76 for wave-resource release and
-266/266 for tile texture setup.
+The lookup copies the four-byte packed argument with `memcpy` into a real
+`ResourceHandleToken`, avoiding a struct access through an unrelated
+integer lvalue. VC8 eliminates the copy and reads the low and high words
+directly from the argument at `0x00417852` and `0x00417870`, as in the
+target. The checked generation/slot policy and lock lifetime are unchanged.
 
-The lookup itself remains nonexact at the existing unwind-state scheduling
-and private vector::at ABI boundary. The two gain callers also remain nonexact.
-A private integer-mask/shift control changes the lookup to 177 bytes and was
-not retained. No ledger, source pin or Factory acceptance was changed.
+An isolated linked build of the same source has a different save schedule
+and emits 195 bytes. Separately instantiating the checked accessor in that
+isolated graph also changes the GS handler. Neither is needed in the
+actual caller context.
 
-The target comparator verifies the original JP1.06a executable SHA-256 before
-reading its bytes.
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-wave-handle-gain --compare --json
+```
+
+The gain caller still matches 109/109. Its actual lookup call at
+`0x00401D2B` and the title-resource release call at `0x00404DB7` reach
+the same target. Reports are in `build/text-texture-match/`.
