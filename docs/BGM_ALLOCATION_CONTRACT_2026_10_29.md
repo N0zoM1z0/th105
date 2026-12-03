@@ -1,42 +1,32 @@
-# BGM handle allocation contract, JP1.06a
+# BGM handle allocation contract
 
-The 28-byte service 4036C0 has a real semantic/type correction. Previous source
-returned a supposed manager value result directly and emitted 20 bytes. The
-corrected source constructs a zero token, passes it by reference to the manager,
-then returns that value. It emits 26/28 and remains nonexact; no credit is added.
-Source SHA256:d4544004c450a0d9e94d0cc57edcb2531773210ec0c696f793b1bd2fe1e89654.
+`BgmAllocationServiceView::allocate_handle @ 0x004036C0` is exact 28/28
+in `exact-first-bgm-service-lifetime`. Keeping the genuine checked stream
+pointer accessor in a separate `/Ob0` CIL input changes the acquisition
+receiver from ECX to the native EDI. The service wrapper itself needs
+no further source change.
 
-## Direct observations
+The wrapper zeroes the hidden result cell before the call at `0x004036D0`,
+passes the token by reference, ignores the returned stream pointer and
+returns its own result-cell pointer. Acquisition writes separate slot and
+generation words to the stack argument and returns a pointer from the
+checked stream vector. These are distinct result types.
 
-4036CA zeroes the caller's result cell before 4036D0 calls 4040D0. The wrapper
-ignores that call's EAX and returns its own result-cell pointer at 4036D6.
-Inside complete 401-byte4040D0, the stack argument receives separate slot and
-generation WORD stores at 404144/404150 and 4041CA/4041D1. The normal return instead
-loads a stream pointer from a checked manager slot and returns it in EAX at
-40424B. Thus the manager call is pointer-returning with an explicit token output,
-not itself the service's four-byte value return.
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-bgm-service-lifetime --compare --json
+```
 
-BgmHandleResult now has an ordinary value(0) constructor in a small shared header
-used by allocation and playback. The wrapper uses a normal named result and
-ordinary reference argument; there is no manual hidden-result storage access.
-The target manager's private EDI receiver remains unresolved. The source keeps
-a standard C++ member declaration, so its ECX call is intentionally nonexact.
-The old claim that the full eight-byte deficit was solely scheduling/ABI is
-superseded: six bytes represented missing output initialization.
+The four playback roots replayed, as did the existing stream and service
+lifetime roots. The linked wrapper comparison and its actual acquisition
+call are in `build/origin-anchors/linked-unsigned-list-growth/proof.json`.
 
-## Focused verification
+## Acquisition follow-up
 
-scripts/repo-python scripts/build.py --unit gpt-web-bgm-handle-allocation --compare --json
-scripts/repo-python scripts/build.py --unit cross-v106a-bgm-playback --compare --json
-
-The actual playback TU is rebuilt with the same result class. Transition 43D030
-208/208, load 43CF00123/123, play 43CF80168/168 and path-key43BB9036/36 all remain
-exact. Their hidden result/caller ABI is unchanged. No compiler flag, private
-register convention or stub provider was introduced.
-
-Sources:src/audio/BgmHandleAllocation.cpp, BgmHandleResult.hpp and BgmPlayback.cpp.
-Manager 4040D0 is not promoted by this contract review.
-
-Current source selection is the complete BgmStreamAllocation.cpp graph and
-exact-first-bgm-stream-lifetime unit; the standalone probe above is historical.
-Its wrapper remains 26/native28.
+Acquisition at `0x004040D0` is still unaccepted. In the wrapper's selected
+link it emits the native 401-byte length, but the recycled generation
+read/store and lock-exit load order differ. A separate SDK list erase,
+`pop_back()` and an explicit generation local recover the normalized
+instruction sequence (`build/bgm-release-work/service-erase-pop-local-acquire-diff.txt`).
+The next comparison needs all call/data relocations and the shared cleanup
+handler, funclet and EH data. The stream constructor already uses its two
+actual acquisition call sites as a separate witness.

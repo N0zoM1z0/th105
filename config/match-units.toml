@@ -28672,15 +28672,10 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
-preserve_public_members = ["?lookup@BgmAllocationManager50@th105@@QAEPAUBgmStreamAllocationView@2@H@Z"]
+preserve_public_members = ["?lookup@BgmAllocationManager50@th105@@QAEPAUBgmStreamAllocationView@2@H@Z", "?allocate_handle@BgmAllocationServiceView@th105@@QAE?AUBgmHandleResult@2@XZ"]
 notes = "Real BGM manager/stream lifetime graph. Owning manager destructor403F60 exact279 plus complete four-state cleanup EH; stream220/spatial buffer139/reader15 remain exact. Genuine unsigned-list/vector COFF preserves observed cleanup ABI. Other allocation/token roots remain unaccepted."
 link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4"]
 link_vtables = [{ symbol = "??_7DirectSoundResourceBaseLifetime@th105@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@DirectSoundResourceBaseLifetime@th105@@UAE_NPBXI@Z=0x00418310", entry = "??_GDirectSoundResourceBaseLifetime@th105@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }, { symbol = "??_7DirectSoundResourceLifetime@th105@@6B@", target = "??_7DirectSoundResourceDerived@th105@@6B@", initializer = "?initialize@DirectSoundResourceLifetime@th105@@UAE_NPBXI@Z=0x00418180", entry = "??_GDirectSoundResourceLifetime@th105@@UAEPAXI@Z=0x004180D0", target_type_name = ".?AVCDS3DBuffer@@" }, { symbol = "??_7BgmAllocationManager50@th105@@6B@", target = "??_7BgmAllocationManager50@th105@@6B@", entry = "??_GBgmAllocationManager50@th105@@UAEPAXI@Z=0x00404090", target_type_name = ".?AV?$CHandleManagerEx@VBgmBuffer@@@@" }, { symbol = "??_7CriticalSectionWrapper@th105@@6B@", target = "??_7CriticalSectionWrapper@th105@@6B@", entry = "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }]
-
-[[units.exact-first-bgm-stream-lifetime.functions]]
-address = "0x004036C0"
-symbol_base = "?allocate_handle@BgmAllocationServiceView@th105@@QAE?AUBgmHandleResult@2@XZ"
-rel32_targets = ["?acquire@BgmAllocationManager50@th105@@QAEPAUBgmStreamAllocationView@2@AAUBgmHandleResult@2@@Z=0x004040D0"]
 
 [[units.exact-first-bgm-stream-lifetime.functions]]
 address = "0x00402880"
@@ -29616,7 +29611,7 @@ link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
 linked_cil_sources = [{ source = "src/library/BgmPointerAccessor.cpp", inline_mode = "disabled" }]
-notes = "BGM service lifetimes 199/148/member 133, shutdown 449 and private release 184 are exact. The release uses the real checked pointer accessor and replays all three edges from the exact shutdown."
+notes = "BGM service lifetime roots, shutdown 449, allocation wrapper 28 and private release 184 are exact. The real checked pointer accessor preserves the private acquire/release boundaries."
 link_data_targets = ["__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4", "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8", "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8", "__imp__CloseHandle@4=__imp__CloseHandle@4", "__imp__CreateThread@24=__imp__CreateThread@24", "__imp__SetEvent@4=__imp__SetEvent@4"]
 link_vtables = [{ symbol = "??_7BgmAllocationManager50@th105@@6B@", target = "??_7BgmAllocationManager50@th105@@6B@", entry = "??_GBgmAllocationManager50@th105@@UAEPAXI@Z=0x00404090", target_type_name = ".?AV?$CHandleManagerEx@VBgmBuffer@@@@" }, { symbol = "??_7CriticalSectionWrapper@th105@@6B@", target = "??_7CriticalSectionWrapper@th105@@6B@", entry = "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }]
 preserve_public_members = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ"]
@@ -29647,6 +29642,11 @@ private_from = { caller = "0x004032F0", site = "0x0040334B", through_exact_calle
 address = "0x004034F0"
 symbol_base = "?shutdown@BgmServiceLifetime@th105@@QAEXXZ"
 rel32_targets = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "?release@BgmAllocationManager50@th105@@QAEXI@Z=0x00404270", "??3@YAXPAX@Z=0x006898EA", "__invalid_parameter_noinfo=0x0068A143"]
+
+[[units.exact-first-bgm-service-lifetime.functions]]
+address = "0x004036C0"
+symbol_base = "?allocate_handle@BgmAllocationServiceView@th105@@QAE?AUBgmHandleResult@2@XZ"
+rel32_targets = ["?acquire@BgmAllocationManager50@th105@@QAEPAUBgmStreamAllocationView@2@AAUBgmHandleResult@2@@Z=0x004040D0"]
 
 [[units.exact-first-bgm-service-lifetime.functions]]
 address = "0x00404270"

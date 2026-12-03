@@ -1607,7 +1607,12 @@ origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Canonical-exact load_bgm_source 0x0043CF00 and play_bgm 0x0043CF80 both carry the current decorated BgmPlaybackServiceView::allocate_handle REL32 identity to 0x004036C0. Canonical-exact BgmService_link_handles 0x004039E0 independently fixes the service lock at +0x20 and handle-manager subobject at +0x38. Corrected source now initializes the returned token and models manager4040D0 as pointer-returning with an explicit token output. Natural26/28 retains the private EDI receiver residual; four exact playback roots replay unchanged. See docs/BGM_ALLOCATION_CONTRACT_2026_10_29.md."
+evidence = "BGM allocation returns its initialized token by value and passes it by reference to the manager. The complete 28 bytes match, including the private EDI acquisition call. Two exact playback functions call the wrapper."
+required_body_hashes = [{ address = "0x004036C0", size = 28, sha256 = "2e8b5e3b55264f58703540f7e7585291614aa04e31444cf4118e0dafcec9ac69" }]
+required_direct_edges = [
+  { caller = "0x0043CF00", site = "0x0043CF4E", target = "0x004036C0", caller_status = "matching" },
+  { caller = "0x0043CF80", site = "0x0043CFD0", target = "0x004036C0", caller_status = "matching" },
+]
 
 [[rules]]
 id = "event-background-deque-push-generated-106a"

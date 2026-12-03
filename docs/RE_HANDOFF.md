@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`BgmAllocationServiceView::allocate_handle @ 0x004036C0` matches 28/28
+in the BGM service lifetime unit. The same out-of-line checked accessor
+that solves release also recovers the acquisition receiver in EDI.
+Acquisition itself is not yet accepted. See
+[the allocation note](BGM_ALLOCATION_CONTRACT_2026_10_29.md).
+
 `BgmAllocationManager50::release @ 0x00404270` matches 184/184 through all
 three calls from exact shutdown. The checked vector accessor remains out
 of line and the aligned token copy restores the native frame. See

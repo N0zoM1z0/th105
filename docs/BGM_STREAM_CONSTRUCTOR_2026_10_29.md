@@ -2,9 +2,9 @@
 
 402820 is canonical exact 89/89, SHA256
 124de7ed11ac64ee0b724656f9ceda7d2c77920d2324cc8a6a82c62de04d49f8.
-Only 89 new authored bytes are counted. The 401-byte allocator 4040D0 is supporting
-source/ownership evidence, not an exact function. Its current CIL body is 571 bytes.
-The earlier service 4036C0 still has its 26/28 nonexact source contract.
+The 401-byte allocator at 4040D0 is supporting evidence for this constructor,
+not an exact function. The separate [allocation wrapper at 4036C0](BGM_ALLOCATION_CONTRACT_2026_10_29.md)
+now matches 28/28 in the service lifetime context.
 
 ## Actual object ownership and the recovered subobject
 
