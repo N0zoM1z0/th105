@@ -512,7 +512,18 @@ def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_o
         target_state, target_fn = struct.unpack_from("<iI", t_map, i * 8)
         if state != target_state or not -1 <= state < i:
             raise ValueError("cleanup unwind state transition differs or is cyclic")
-        if fn != private_entry(functions, exports, "__unwindfunclet$" + symbol + "$" + str(i), cil_owner, compiler=True):
+        prefix = "__unwindfunclet$" + symbol + "$"
+        action = prefix + str(i)
+        if (states == 1 and function.get("private_from", {}).get("source_only_caller") is True
+                and re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@YG[A-Z].+@Z", symbol)):
+            # Inlining the string constructor can number the surviving cleanup
+            # $1 even though the optimized unwind map has just state zero.
+            names = [name for aliases in functions.values() for name, _ in aliases
+                     if name.startswith(prefix)]
+            if len(names) != 1 or names[0] not in {action, prefix + "1"}:
+                raise ValueError("one-state stdcall cleanup needs its unique compiler action")
+            action = names[0]
+        if fn != private_entry(functions, exports, action, cil_owner, compiler=True):
             raise ValueError("cleanup table does not reference its actual native funclet")
         source_funcs.append(fn)
         target_funcs.append(target_fn)

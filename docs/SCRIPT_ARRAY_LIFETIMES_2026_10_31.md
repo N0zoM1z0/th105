@@ -1,6 +1,38 @@
 # Script/file-buffer array ownership and parser registration
 
-## Correct source allocation families
+## The line parser is byte-exact
+
+`parse_script_line @ 0x00405930` matches 399/399 in
+`exact-first-csv-file-loading`. Keeping the parser unexported behind its real
+`CScript::load` caller removes the extra stack alignment. Joining the two
+virtual parse paths at one append block restores the native frame size and
+argument-slot reuse. With that change alone, the compiler still chooses ESI
+for the factory map where native uses EDI.
+
+Instantiating the SDK `std::string::compare` overload in ordinary COFF
+restores the call boundary that drives this register choice. The linked
+`find` and `_Lbound` bodies then match 126/126 and 138/138, and the parser
+matches without changing its calling convention. Both map helpers remain
+compiler-generated. Native append is also shared with the handle manager
+at `0x0040510C`; the parser witness does not imply a unique nominal
+specialization for that folded body.
+
+The strict parser comparison replays 12 direct transfers, the handler
+pointer, and the security cookie. The complete 27-byte handler, eight-byte
+string cleanup, 36-byte FuncInfo and eight-byte unwind map agree. VC8 names
+the sole emitted cleanup `$1` although the optimized table has only state
+zero; the actual table entry, owner and full code identify the action.
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x00405930 --json
+```
+
+All 15 previously accepted functions in this unit still match. The map,
+string and deque comparisons and the rebuilt CSV deque witnesses are in
+`build/script-parser-work/`.
+
+## Earlier allocation and source controls
 
 The reconstruction previously paired new[] with free in the script-prefix
 temporary and FileBufferContext's destructor/replacement paths. Those four
@@ -92,6 +124,5 @@ private ESI receiver. The growth member takes the deque on the stack and
 specializes its normal block-count argument to one. All nine call relocations replay with no byte masking.
 The current evidence is `build/script-parser-work/command-deque.json`.
 
-Both helpers are compiler-generated. The parser itself still needs the
-native frame and distinct map-find ABI; the enqueue path is no longer an
-unresolved callee.
+Both helpers are compiler-generated. The later parser match above retains
+both complete comparisons.

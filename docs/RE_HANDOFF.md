@@ -7,6 +7,13 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`parse_script_line @ 0x00405930` matches 399/399 plus all 79 cleanup bytes.
+A private link, one shared append block and an ordinary-COFF SDK string
+comparator recover the frame, stack-slot reuse and EDI map-find ABI. The
+checked map and deque helpers also match but are compiler-owned. All 15
+prior roots in the affected CSV unit replayed exactly; see
+[the parser note](SCRIPT_ARRAY_LIFETIMES_2026_10_31.md#the-line-parser-is-byte-exact).
+
 `CScript::clear_commands @ 0x004056C0` is exact 170/170. A separate SDK
 tree increment and const-iterator traversal recover the native stack frame
 and store order. The increment at `0x004061F0` is also exact at 97/97 but

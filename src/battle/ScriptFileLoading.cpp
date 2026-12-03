@@ -5,28 +5,31 @@
 #include <cstdlib>
 #include <new>
 namespace th105 {
-void __stdcall parse_script_line(CScript *script,char *line)
+void __stdcall parse_script_line(CScript *script, char *line)
 {
-    char *colon=strchr(line,':');
-    if(colon!=0) {
-        char *space=strchr(line,' ');
-        int length=(space!=0 && space<colon)?space-line:colon-line;
-        char *prefix=new char[length+1];
-        strncpy_s(prefix,length+1,line,length);
-        CScript::CommandMap::iterator found=script->commands_00.find(std::string(prefix));
+    CCommandBase *command;
+    char *colon = strchr(line, ':');
+    if (colon != 0) {
+        char *space = strchr(line, ' ');
+        int length = (space != 0 && space < colon) ? space - line : colon - line;
+        char *prefix = new char[length + 1];
+        strncpy_s(prefix, length + 1, line, length);
+        CScript::CommandMap::iterator found =
+            script->commands_00.find(std::string(prefix));
         delete[] prefix;
-        if(found!=script->commands_00.end()) {
-            CCommandBase *command=found->second->create();
-            command->parse(colon+1);
-            script->pending_14.push_back(command);
-            return;
+        if (found != script->commands_00.end()) {
+            command = found->second->create();
+            command->parse(colon + 1);
+            goto append;
         }
     }
-    if(script->default_factory_0c!=0) {
-        CCommandBase *command=script->default_factory_0c->create();
-        command->parse(line);
-        script->pending_14.push_back(command);
-    }
+    if (script->default_factory_0c == 0)
+        return;
+    command = script->default_factory_0c->create();
+    command->parse(line);
+
+append:
+    script->pending_14.push_back(command);
 }
 }
 

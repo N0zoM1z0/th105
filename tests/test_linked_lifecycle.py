@@ -365,6 +365,27 @@ class LifecycleTests(unittest.TestCase):
             bad = self.eh_fixture(); change(bad)
             with self.subTest(change=change), self.assertRaises(ValueError): life.cleanup_eh(**bad)
 
+    def test_private_stdcall_cleanup_uses_the_one_state_map_not_the_action_ordinal(self):
+        f = self.eh_fixture()
+        name = "?parse@test@@YGXPAD@Z"
+        f["function"].update(symbol_base=name, private_from={
+            "caller": "0x00403000", "site": "0x00403005", "source_only_caller": True})
+        compiler = "CIL library: CIL module"
+        prefix = "__unwindfunclet$" + name + "$"
+        f["functions"][self.start] = [(name, self.owner)]
+        f["functions"][self.start + 0x100] = [(prefix + "1", compiler)]
+        f["functions"][self.start + 0x110] = [("__ehhandler$" + name, compiler)]
+        self.assertEqual(len(life.cleanup_eh(**f)[1]), 4)
+        with patch.dict(f["functions"], {self.start + 0x120: [(prefix + "0", compiler)]}):
+            with self.assertRaisesRegex(ValueError, "unique compiler action"):
+                life.cleanup_eh(**f)
+        with patch.dict(f["functions"], {self.start + 0x100: [(prefix + "1", "other.obj")]}):
+            with self.assertRaises(ValueError):
+                life.cleanup_eh(**f)
+        f["pe"].put(0x2034, struct.pack("<I", self.start + 0x101))
+        with self.assertRaisesRegex(ValueError, "actual native funclet"):
+            life.cleanup_eh(**f)
+
     def test_eh_pointer_replay_rejects_missing_extra_and_straddling_highlow_fields(self):
         pe = MemoryPE(); start = core.IMAGE_BASE + 0x2000
         raw = struct.pack("<II", 7, core.IMAGE_BASE + 0x2030)

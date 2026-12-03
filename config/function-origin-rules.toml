@@ -4103,7 +4103,7 @@ origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
-evidence = "Exact CScript load405810 calls this complete line parser at4058C7. Source retains prefix/colon factory lookup, temporary string lifetime, virtual command creation/parse, fallback and owned command-deque append. Array new/delete pairing follows actual native VC8 wrappers. Whole405-byte source remains nonexact; no EH contract waiver or byte credit. docs/SCRIPT_ARRAY_LIFETIMES_2026_10_31.md."
+evidence = "Exact CScript::load calls this private 399-byte line parser. Its shared append block, checked factory lookup and original array ownership replay all normal bytes and complete string cleanup EH. See docs/SCRIPT_ARRAY_LIFETIMES_2026_10_31.md."
 required_direct_edges = [{ caller = "0x00405810", site = "0x004058C7", target = "0x00405930", caller_status = "matching" }]
 required_body_hashes = [{ address = "0x00405930", size = 399, sha256 = "dd534e8474d97ae97348bdcc0189d47ed643b55c98635446df715eec4ad4ecc9" }]
 
@@ -5956,6 +5956,26 @@ confidence = "observed"
 evidence = "Complete 104-byte game-owned script cursor advance, called by the canonical-exact timeline loader. The real checked iterator and separately emitted SDK dereference replay both native bodies. docs/SCRIPT_NEXT_COMMAND_SOURCE_2026_11_04.md."
 required_body_hashes = [{ address = "0x00405AC0", size = 104, sha256 = "f055a70e7657ac54bc37a49178b9e70497c30886170bd2eea163e46b1f69f4c8" }]
 required_direct_edges = [{ caller = "0x004540F0", site = "0x0045415F", target = "0x00405AC0", caller_status = "matching" }, { caller = "0x004540F0", site = "0x004546EC", target = "0x00405AC0", caller_status = "matching" }]
+
+[[rules]]
+id = "vc8-script-command-map-find-106a"
+addresses = ["0x00405B30", "0x00405E20"]
+expected_count = 2
+expected_bytes = 264
+expected_names = ["sub_405B30", "sub_405E20"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The actual VC8 factory map's find and _Lbound both match end to end in the accepted parser image. The ordinary-COFF string comparator keeps their native private register ABIs and exact call targets. See docs/SCRIPT_ARRAY_LIFETIMES_2026_10_31.md."
+required_body_hashes = [
+  { address = "0x00405B30", size = 126, sha256 = "faaf41dd545c298ddb7e201b9cc12fcba798582ad5b7113eebed6b4f79850773" },
+  { address = "0x00405E20", size = 138, sha256 = "b5dfeca869f9bcb7ed374cb5b01f2b0cffbe07659611ee5328f2b4de9aabdee3" },
+]
+required_direct_edges = [
+  { caller = "0x00405930", site = "0x004059E9", target = "0x00405B30", caller_status = "matching" },
+  { caller = "0x00405B30", site = "0x00405B42", target = "0x00405E20" },
+]
 
 [[rules]]
 id = "vc8-script-command-deque-growth-106a"
