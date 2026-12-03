@@ -68,3 +68,30 @@ to nonexact 288 in the shared CIL graph. It therefore remains private and the
 accepted public source is restored. No exact rows or progress are added. Recovery
 still requires genuine frame/caller context and preservation of the accepted Ogg/SFL
 roots, not another synthetic aligned local.
+
+## Exact gain conversion with the SDK overload
+
+The 103-byte body now matches in `exact-first-bgm-stream-runtime`. The
+alignment is on the real float input to `log10`, not a scratch array. VC8
+optimizes away the input copy's store but retains the 64-byte frame. Setting
+precise FP, environment access and the non-intrinsic double call **before**
+including `math.h` lets the actual `log10(float)` and `log10f(float)` inline
+conversions supply the two round trips at `esp+0x3c`. Moving those controls
+below the header instead outlines the float overload in the ordinary build.
+The original reason for aligning the input remains unknown.
+
+The complete linked replay resolves `_log10`, `__ftol2_sse` and both native
+float scales. The nine previously accepted stream, playback and service-load
+functions also replay exactly. The wave load and handle-gain callers still
+have separate frame mismatches.
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-bgm-stream-runtime --compare --json
+```
+
+That mixed unit also compares the nonexact start and update roots. For just
+the gain leaf after the build:
+
+```bash
+scripts/repo-python scripts/compare-linked-unit.py exact-first-bgm-stream-runtime --address 0x00418990 --json
+```

@@ -7,6 +7,13 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`linear_gain_to_ds_volume @ 0x00418990` is canonical exact 103/103.
+An aligned float input accounts for the native frame, while the VC8 SDK's
+`log10(float)` overload naturally supplies both float round trips when its
+definitions see the scoped FP controls and ordinary double `log10` call.
+The nine previously accepted functions in the three affected linked BGM
+units remain exact. See [the gain note](DIRECT_SOUND_VOLUME_SOURCE_INTEGRITY_2026_10_29.md).
+
 `BgmBufferRuntime::set_volume @ 0x00401830` is canonical exact 19/19.
 The playback-worker unit now verifies the separate volume CIL owner and all
 three call sites in the private stream update. The worker remains exact

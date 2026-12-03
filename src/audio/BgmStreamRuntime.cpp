@@ -26,8 +26,14 @@ struct OggStreamSource : FileReaderOwner {
 
 // Shared DirectSound providers.
 #include "audio/DirectSound.hpp"
-#include <math.h>
+#pragma float_control(precise, on, push)
+#pragma fenv_access(on)
+#pragma float_control(except, off)
+// The SDK float overload must see the non-intrinsic double call and the
+// floating-point environment before defining its inline conversions.
+extern "C" double __cdecl log10(double);
 #pragma function(log10)
+#include <math.h>
 namespace th105 {
 static const Guid iid_direct_sound_buffer8 = {0x6825a449,0x7524,0x4d82,{0x92,0x0f,0x50,0xe3,0x6a,0xb3,0xab,0x1e}};
 extern const float logarithmic_volume_scale, direct_sound_volume_units;
@@ -56,9 +62,8 @@ HResult __stdcall create_secondary_buffer8(
 
 int __stdcall linear_gain_to_ds_volume(float gain)
 {
-    // The native result is rounded to float before scaling. Its unusual frame
-    // and repeated stores do not justify invented aligned/volatile storage.
-    float logarithmic_gain = static_cast<float>(log10(static_cast<double>(gain)));
+    __declspec(align(64)) const float input = gain;
+    const float logarithmic_gain = log10(input);
     int volume = static_cast<int>(
         direct_sound_volume_units * logarithmic_volume_scale * logarithmic_gain);
     if (volume < -10000) {
@@ -72,6 +77,8 @@ int __stdcall linear_gain_to_ds_volume(float gain)
 
 
 }
+#pragma fenv_access(off)
+#pragma float_control(pop)
 
 // Observed DirectSound resource interface and initialization.
 #include "audio/DirectSound.hpp"
