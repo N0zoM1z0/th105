@@ -206,9 +206,11 @@ resource test/reload (355/358), but leaves the handoff and update receiver
 schedules different. The separate volume module together with the ordinary
 ECX handoff entry instead restores all call-register schedules (352/358).
 That leaves three regions: the missing stack alignment, the EBP-relative
-gain slot and the first resource check folded with its receiver load.
-See `build/bgm-loading-work/align-separate-volume-public-handoff-start-diff.txt`.
-Neither control is selected.
+gain slot and the first resource check folded with its receiver load. Keeping gain conversion
+public or compiling it separately as CIL or COFF leaves the 352-byte
+extent and the same instruction differences. Aligning the actual product instead of the requested
+gain gives 354 bytes but still does not realign ESP. The complete diffs
+are under `build/bgm-loading-work/`; none of these controls is selected.
 
 ## Update's shared return
 

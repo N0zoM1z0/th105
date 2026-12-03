@@ -557,7 +557,9 @@ target lacks, so LTCG does not explain the register.
   - The animation, fighter and select transforms (0x435360, 0x435740,
     0x45E6E0, 0x41FAD0) differ only in where `push edi` or `lea edi, [esi+4]`
     sits relative to the first `fild`. Pivot declaration order, constness and a
-    sprite reference do not move it.
+    sprite reference do not move it. For the 154-byte select transform, a
+    resolved CIL build with the real COFF sprite providers also preserves
+    the `lea edi` mismatch at +25 (`build/select-transform-work/base-cil.json`).
 
 - **Udonge action entry 0x5D0E60 (2026-11-14).** The target is one plain switch
   in case order: the `jg 0x12d / jge 0x12c` and `0x230/0x231` splits are VC8's
