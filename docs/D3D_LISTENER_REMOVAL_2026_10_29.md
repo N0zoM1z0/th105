@@ -35,6 +35,13 @@ facade produce the same pure-CIL bytes. Those diagnostic alternatives are not se
 leaves the body 140/140 with first mismatch `+10`.
 See `build/d3d-listener-work/` for those complete diffs.
 
+Audio listener removal also calls the same native erase body, at `0x004194A6`.
+A diagnostic link of both real callers with a shared `std::list<void *>` erase
+still passes the receiver in EBX rather than on the stack. The D3D body remains
+140 bytes and first differs at `+10`; audio listener creation stays exact.
+The shared pointer view is not selected. See `shared-ob0-414d50-diff.txt` and
+`shared-ob0-419400-diff.txt` in the same build directory.
+
 Private replay requires restoring the retained DeviceResetListenerList.cpp only for
 the unselected mixed trial; its temporary src/library file was removed after byte
 comparison. No native jobs or scratch sources are left active. Existing exact
