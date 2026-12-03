@@ -170,3 +170,15 @@ local, alignment directive or register declaration.
 Fresh complete affected comparisons are in `runtime-final.json`,
 `service-final.json` and `worker-final.json` under `build/bgm-frame-work/`.
 All eight previously accepted functions remain exact. No exact ledger changes.
+
+## Stream start calls DirectSound directly
+
+The startup path at `0x00402AA3..0x00402AC5` guards the buffer, calls its
+volume slot, then checks the resource again before setting position zero.
+It does not call `0x00401830`. Writing that guard and direct method call in
+`BgmStreamRuntime::start` removes the extra setter call from the separate-CIL
+worker build. The ordinary linked start comparison is still nonexact at
+357/native 358, first difference +6; the private worker context emits 339
+bytes. All nine accepted functions in the affected stream, service-load and
+worker units replay exactly, including the 19-byte setter. Stream update's
+959-byte body retains the same alignment and null-test residuals.

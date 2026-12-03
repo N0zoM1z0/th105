@@ -604,8 +604,10 @@ bool BgmStreamRuntime::start()
     buffer_24.load_raw(0,0x100000,&source_30.wave_format);
     float effective=master_1364*gain_1358;
     long volume=effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective);
-    buffer_24.set_volume(volume);
-    buffer_24.set_current_position(0);
+    if (buffer_24.resource_04) {
+        buffer_24.resource_04->set_volume(volume);
+        buffer_24.set_current_position(0);
+    }
     previous_cursor_1344=0;
     cursor_1340=0;
     eof_cursor_1348=~0u;

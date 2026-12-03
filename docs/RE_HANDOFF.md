@@ -10,7 +10,9 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 `BgmBufferRuntime::set_volume @ 0x00401830` is canonical exact 19/19.
 The playback-worker unit now verifies the separate volume CIL owner and all
 three call sites in the private stream update. The worker remains exact
-326/326; stream update itself is still 959/native 943. See
+326/326; stream update itself is still 959/native 943. Stream start now
+sets volume directly through the native buffer guard and remains nonexact.
+See
 [the volume note](BGM_BUFFER_SET_VOLUME_2026_11_04.md).
 
 `CharacterSpellResources::clear_resources @ 0x004321A0` is exact at 5/5.
