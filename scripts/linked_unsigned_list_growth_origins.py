@@ -55,7 +55,7 @@ def validate_spec(spec,selected,unit,target_sha):
         and unit.get('source')=='src/audio/BgmServiceLifetime.cpp' and unit.get('enable_gs') is True
         and unit.get('link_runtime')=='static' and unit.get('link_xiph_sdk') is True
         and unit.get('linked_coff_sources')==['src/library/UnsignedIntList.cpp','src/library/UnsignedIntVector.cpp']
-        and {f['address'] for f in unit['functions']}=={'0x004032F0','0x004033C0','0x00403ED0','0x004034F0','0x004036C0','0x00404270'},
+        and {f['address'] for f in unit['functions']}=={'0x00402820','0x004032F0','0x004033C0','0x00403ED0','0x004034F0','0x004036C0','0x004040D0','0x00404270'},
         'list growth actual BGM source graph differs')
     pins=spec['source_pins'];expected={str(p.relative_to(ROOT)) for p in inputs(unit)}
     require(isinstance(pins,dict) and set(pins)==expected and all(isinstance(v,str) and len(v)==64
@@ -194,8 +194,8 @@ def validate(rule,selected,rows,read,target_sha):
         require(next(r for r in rows if r['address']=='0x00405200')['status']=='matching','list growth parent not accepted')
         tools,_=core.pinned_tools(True)
         require(all(core.sha(tools/name)==sha for name,sha in HEADERS.items()),'list growth standard header pin differs')
-        core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,{'0x004032F0','0x004033C0','0x00403ED0','0x004034F0','0x004036C0','0x00404270'})
-        require(len(roots)==6 and all(r['result']=='exact' for r in roots),'list growth real BGM owner/roots differ')
+        core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,{'0x00402820','0x004032F0','0x004033C0','0x00403ED0','0x004034F0','0x004036C0','0x004040D0','0x00404270'})
+        require(len(roots)==8 and all(r['result']=='exact' for r in roots),'list growth real BGM owner/roots differ')
         image=ROOT/unit['object'];pe=pefile.PE(str(image));game=pefile.PE(str(core.comparator().TARGET));maps=image.with_suffix('.map').read_text()
         origins={r['address']:r for r in csv.DictReader((ROOT/'config/function-origins.csv').open())}
         proof=qualify(pe,game,core.parse_map(maps),core.parse_map_symbols(maps),image.with_suffix('.ltcg.obj').name,anchor,rows,origins,read)

@@ -3299,8 +3299,7 @@ required_caller_context_hashes = [
 
 [[rules]]
 id = "bgm-stream-lifetime-authored-106a"
-addresses = ["0x00402820", "0x004040D0"]
-skip_matching = true
+addresses = ["0x004040D0"]
 expected_count = 1
 expected_bytes = 401
 expected_names = ["sub_4040D0"]
@@ -3313,7 +3312,7 @@ required_body_hashes = [
  { address = "0x004040D0", size = 401, sha256 = "35b7522da80909e94d1f24c74e0cc4a8ecd87b323eaaae4b1a0eb924eae2a7c4" },
  ]
 required_direct_edges = [
- { caller = "0x004036C0", site = "0x004036D0", target = "0x004040D0", caller_status = "implemented" },
+ { caller = "0x004036C0", site = "0x004036D0", target = "0x004040D0", caller_status = "matching" },
 ]
 
 required_selected_body_calls = [

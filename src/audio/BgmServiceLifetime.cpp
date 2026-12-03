@@ -1,9 +1,12 @@
 #include "platform/BattleThreadHandleRuntime.cpp"
+#include <list>
 #include <vector>
 
 namespace th105 { struct BgmStreamAllocationView; }
 extern template std::vector<th105::BgmStreamAllocationView *>::reference
     std::vector<th105::BgmStreamAllocationView *>::at(std::size_t);
+extern template std::list<unsigned>::iterator
+    std::list<unsigned>::erase(std::list<unsigned>::iterator);
 
 #include "audio/BgmStreamAllocation.cpp"
 // Native4032F0/4033C0 own the service at7026E0. This models its natural

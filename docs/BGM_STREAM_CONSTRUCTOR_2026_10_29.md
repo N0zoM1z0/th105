@@ -2,9 +2,9 @@
 
 402820 is canonical exact 89/89, SHA256
 124de7ed11ac64ee0b724656f9ceda7d2c77920d2324cc8a6a82c62de04d49f8.
-The 401-byte allocator at 4040D0 is supporting evidence for this constructor,
-not an exact function. The separate [allocation wrapper at 4036C0](BGM_ALLOCATION_CONTRACT_2026_10_29.md)
-now matches 28/28 in the service lifetime context.
+The allocator at 4040D0 now matches 401/401 plus its full cleanup surface,
+and [the allocation wrapper](BGM_ALLOCATION_CONTRACT_2026_10_29.md) matches
+28/28. The constructor matches through both calls in the exact allocator.
 
 ## Actual object ownership and the recovered subobject
 
@@ -40,46 +40,16 @@ has the corresponding two functions, actual source-class RTTI, read-only storage
 unique CIL ownership and no extra executable third slot. The code field has its
 actual HIGHLOW relocation. The table is not manually written in source.
 
-Both complete normal caller CFGs are decoded. All two actual constructor calls
-must be present on each side: target 404160/404231 and the two generated CIL sites.
-The caller's EH/security addresses are separately recorded as source-owned mapped
-fields with exact relocation coverage. This qualifies the private constructor,
-not byte equality or exception-state equality of the 571-byte source caller.
-Its standard ECX manager receiver remains different from native EDI.
+The comparator freshly verifies the complete allocator body and its EH in
+this image. Both reachable constructor calls must be present and in the
+same order at `0x00404160` and `0x00404231`. The original exported-allocator
+control established the constructor's private ABI but did not reproduce
+the allocator itself.
 
-The comparator gains two bounded contracts for this evidence only: an optional
-bool(const void*,unsigned) initializer before an owning scalar destructor, and
-an explicit pair of ordered constructor call sites. Full target anchor/RTTI,
-both source method identities, extra-slot rejection, complete call multiplicity
-and HIGHLOW checks remain mandatory. Legacy one-slot and one-call behavior is
-preserved. Three focused tests reject wrong slots/owners, extra slots and
-missing/duplicate/reordered call-site claims; no gameplay matrix was added.
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-bgm-service-lifetime --compare --json
+```
 
-## Reproduce only the restored constructor
-
-scripts/repo-python scripts/build.py --unit exact-first-bgm-stream-constructor --json
-scripts/repo-python scripts/compare-linked-unit.py exact-first-bgm-stream-constructor --address 0x00402820 --json
-
-The configured allocator is deliberately an exported caller witness. It is not
-accepted, and selecting every unit function is not a successful full-unit claim.
-The normal accepted-function workflow selects 402820 while retaining the complete
-unit for its private-caller evidence.
-
-Source:src/audio/BgmStreamAllocation.cpp, using the real DirectSound resource source
-and existing OggDataSource/BgmHandleResult/critical-section layouts. Focused legacy
-replay preserves package lifetime 163/228 and effect/listener71/157, covering old
-one-slot and one-call contracts. No all-unit cold rebuild or target execution is
-claimed.
-
-The 2026-10-30 lifetime follow-up extends the same source with real stream
-destruction and pool lookup/release. The constructor-only unit now uses the
-pinned static CRT and original Xiph archive because the full source contains
-codec close; its 89-byte constructor remains exact. Its exported allocator
-context remains 571 bytes, while the larger lifetime context outlines additional
-STL consumers and gives 509. Neither allocator is accepted. The reader-prefix
-ownership adapter now covers destruction as well as initialization. See
-
-
-The later token/erase follow-up changes the supporting allocator to 552 in this
-constructor-only context and 492 in the larger lifetime context, without exact
-credit. Constructor 89 remains exact. See BGM_LOADING_WORKER_2026_10_30.md.
+`src/audio/BgmStreamAllocation.cpp` contains the allocation and lifetime
+source. See [the allocation note](BGM_ALLOCATION_CONTRACT_2026_10_29.md)
+for the token and checked-container boundaries.

@@ -1181,7 +1181,7 @@ def supports_exact_parent(contract: dict, parent: dict) -> bool:
 
 
 def private_direct_sites(contract: dict) -> list[str]:
-    """Explicit direct edges; a three-site caller must replay exactly."""
+    """Explicit direct edges; three sites require complete caller equality."""
     address = lambda value: isinstance(value, str) and re.fullmatch(r"0x[0-9A-Fa-f]{8}", value)
     if not isinstance(contract, dict) or not address(contract.get("caller")):
         raise ValueError("private caller address is malformed")
@@ -1201,10 +1201,10 @@ def private_direct_sites(contract: dict) -> list[str]:
             and contract["source_only_caller"] is True and address(contract["site"])):
         return [contract["site"]]
     sites = contract.get("sites")
-    exact_three = (set(contract) == {"caller", "sites", "through_exact_caller"}
+    exact_sites = (set(contract) == {"caller", "sites", "through_exact_caller"}
                    and contract["through_exact_caller"] is True)
-    if ((not exact_three and set(contract) != {"caller", "sites"}) or not isinstance(sites, list)
-            or len(sites) != (3 if exact_three else 2) or any(not address(site) for site in sites)
+    if ((not exact_sites and set(contract) != {"caller", "sites"}) or not isinstance(sites, list)
+            or len(sites) not in ((2, 3) if exact_sites else (2,)) or any(not address(site) for site in sites)
             or [int(site, 0) for site in sites] != sorted({int(site, 0) for site in sites})):
         raise ValueError("private multi-site witness needs every distinct ordered call site")
     return sites
@@ -1243,9 +1243,12 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
         validate_global_caller(function, caller, unit)
     caller_row = ledger[contract["caller"]]
     caller_in_source = caller_row["source_file"] == unit["source"]
-    if not caller_in_source and contract.get("source_only_caller") is True:
+    if not caller_in_source and caller_row["source_file"]:
         from workflow_manifest import repository_path, source_dependencies
-        caller_in_source = repository_path(caller_row["source_file"]) in source_dependencies(unit)
+        try:
+            caller_in_source = repository_path(caller_row["source_file"]) in source_dependencies(unit)
+        except OSError as exc:
+            raise ValueError("private linked witness cannot read its source closure") from exc
     if caller_row["status"] not in {"implemented", "matching"} or not caller_in_source:
         raise ValueError("private linked witness caller must have reviewed source in this TU")
     start = source_function_start(function, functions, exports, cil_owner)

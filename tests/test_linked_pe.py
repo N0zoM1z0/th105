@@ -270,15 +270,17 @@ class LinkedPeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             linked.private_caller_witness(**f)
 
-    def test_source_only_caller_requires_actual_included_source(self):
-        f = self.private_fixture()
-        f['function']['private_from']['source_only_caller'] = True
-        f['ledger']['0x00401000']['source_file'] = 'src/assets/Included.cpp'
+    def test_direct_caller_requires_its_source_in_the_compiled_closure(self):
         path = linked.ROOT / 'src/assets/Included.cpp'
-        with patch('workflow_manifest.source_dependencies', return_value={path}):
-            self.assertIn('no caller byte or EH equality', linked.private_caller_witness(**f)['scope'])
-        with patch('workflow_manifest.source_dependencies', return_value=set()), self.assertRaises(ValueError):
-            linked.private_caller_witness(**f)
+        for source_only in (False, True):
+            f = self.private_fixture()
+            if source_only:
+                f['function']['private_from']['source_only_caller'] = True
+            f['ledger']['0x00401000']['source_file'] = 'src/assets/Included.cpp'
+            with patch('workflow_manifest.source_dependencies', return_value={path}):
+                self.assertEqual(linked.private_caller_witness(**f)['target_site'], '0x00401000')
+            with patch('workflow_manifest.source_dependencies', return_value=set()), self.assertRaises(ValueError):
+                linked.private_caller_witness(**f)
 
     def test_private_constructor_pair_requires_both_complete_edges(self):
         f = self.private_fixture()

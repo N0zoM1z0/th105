@@ -20,13 +20,15 @@ The four playback roots replayed, as did the existing stream and service
 lifetime roots. The linked wrapper comparison and its actual acquisition
 call are in `build/origin-anchors/linked-unsigned-list-growth/proof.json`.
 
-## Acquisition follow-up
+## Acquisition and stream construction
 
-Acquisition at `0x004040D0` is still unaccepted. In the wrapper's selected
-link it emits the native 401-byte length, but the recycled generation
-read/store and lock-exit load order differ. A separate SDK list erase,
-`pop_back()` and an explicit generation local recover the normalized
-instruction sequence (`build/bgm-release-work/service-erase-pop-local-acquire-diff.txt`).
-The next comparison needs all call/data relocations and the shared cleanup
-handler, funclet and EH data. The stream constructor already uses its two
-actual acquisition call sites as a separate witness.
+Acquisition at `0x004040D0` matches 401/401 through the exact wrapper,
+plus its 27-byte handler, 8-byte funclet, 36-byte FuncInfo and 8-byte
+unwind map. The separate SDK list erase lets `pop_back()` retain the
+native call and stack slot. Reading the generation into an unsigned local
+moves the word read before checked indexing. The normal ECX lock
+destructor preserves the original cleanup entry.
+
+The allocator's fresh and reused paths call the exact 89-byte stream
+constructor at `0x00404160` and `0x00404231`; both actual sites are
+verified in the same linked unit.

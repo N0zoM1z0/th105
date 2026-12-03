@@ -120,8 +120,9 @@ BgmStreamAllocationView *BgmAllocationManager50::acquire(BgmHandleResult &result
   if(++generation_30>0xffff)generation_30=1;
   token.slot_00=static_cast<unsigned short>(slot);
   token.generation_02=static_cast<unsigned short>(generation_30);
-  free_24.erase(--free_24.end());
-  generations_14[slot]=token.generation_02;
+  free_24.pop_back();
+  const unsigned generation=token.generation_02;
+  generations_14[slot]=generation;
   BgmStreamAllocationView *stream=streams_04.at(slot);
   if(stream)new (stream) BgmStreamAllocationView;
  }
