@@ -72,13 +72,13 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
 
 ## Next large functions
 
-- **Scenario interpreter `0x00458440`:** unselected. The linked frame is
-  `0x288`, but `_this$GSCopy$` is at settled `ESP+0x28` instead of `+0x38`.
-  The target reuses one scan iterator; only the first `find` copies into it.
-  A shared iterator with explicit suffix flags recovers all seven advance
-  receivers at `ESP+0x14`, but the frame shrinks to `0x278`. The current
-  shared continuation return moves `ret` to `+0x517` (target `+0x525`)
-  without changing the nine cleanup actions. See
+- **Scenario interpreter `0x00458440`:** unselected. The native COFF text-tree
+  providers are exact, and both suffix calls now use VC8 `operator+=` directly.
+  The current linked frame is `0x288`, with `_this$GSCopy$` at settled
+  `ESP+0x28` instead of `+0x38`. A shared scan iterator and earlier Stand
+  out-parameter declarations recover all seven `ESP+0x14` advances and the
+  native receiver slot, but shrink the frame to `0x278`. Reconcile the event
+  and the two last-string iterators before selecting that control. See
   [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - **Fighter PAT loader `0x00461B70`:** selected, four differing bytes. The
   standard `/GL` build restores both deque range-check load orders but

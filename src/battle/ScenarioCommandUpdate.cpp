@@ -19,6 +19,8 @@ extern template std::string std::operator+(const std::string &, const char *);
 extern template std::string std::operator+(const std::string &, const std::string &);
 extern template int std::basic_string<char, std::char_traits<char>,
     std::allocator<char> >::compare(const char *) const;
+extern template std::string::const_iterator &
+    std::string::const_iterator::operator+=(int);
 
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
     void *, int, int, const char *);
@@ -133,18 +135,6 @@ static __forceinline void scenario_pop_inline()
     input->lock_124.leave();
 }
 
-// The linked alias preserves the verified VC8 iterator thiscall entry.
-struct ScenarioStringIteratorAdvanceView {
-    const std::string *owner_000;
-    const char *position_004;
-    std::string::const_iterator &add_offset(int);
-};
-
-typedef char ScenarioStringIteratorAdvanceView_layout[
-    sizeof(ScenarioStringIteratorAdvanceView) == 8 &&
-    offsetof(ScenarioStringIteratorAdvanceView, owner_000) == 0 &&
-    offsetof(ScenarioStringIteratorAdvanceView, position_004) == 4 ? 1 : -1];
-
 typedef char ScenarioStringIterator_size[sizeof(std::string::iterator) == 8 ? 1 : -1];
 typedef char ScenarioConstStringIterator_size[
     sizeof(std::string::const_iterator) == 8 ? 1 : -1];
@@ -153,8 +143,7 @@ static __forceinline void scenario_erase_suffix(std::string &text)
 {
     std::string::iterator after = text.end();
     std::string::iterator last = text.end();
-    reinterpret_cast<ScenarioStringIteratorAdvanceView *>(
-        static_cast<std::string::const_iterator *>(&last))->add_offset(-1);
+    static_cast<std::string::const_iterator &>(last) += -1;
     text.erase(last, after);
 }
 

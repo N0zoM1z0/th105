@@ -44,15 +44,15 @@ restores the native argument/result transport. Growth is now selected from the
 separately verified 160-byte native object, instead of the previous 165-byte
 CIL copy. Final-PE readback agrees with that object's nonrelocation bytes.
 
-A narrow iterator call view preserves the verified thiscall boundary. It has
-an owner pointer at 0 and character pointer at 4; compile-time checks cover
-both offsets, its size and the real mutable/const iterator sizes, all eight
-bytes. Actual storage remains `std::string::iterator`. The linked alias calls
-the genuine `std::string::const_iterator::operator+=`, with its real reference
-return and signed offset. Both root call sites reach that entry, and the actual
-linked 89-byte body compares exactly after both call relocations are replayed.
-It currently comes from the real CSV CIL input; input-object order alone is
-not proof of final selection.
+The suffix code now calls `std::string::const_iterator::operator+=` directly
+on the actual iterator's base subobject, with an external template declaration.
+Both root sites reach the exact 89-byte provider in a focused link with
+`ScriptFileLoading.cpp` supplied as native COFF. Keeping the CSV CIL body
+visible in that link instead inlines the operator. With the native provider,
+the canonical COFF and linked root bodies are unchanged by replacing the
+former call view, as are all nine linked cleanup actions. See
+`SolSc10-selected-direct.boundaries.json` and `SolSc10-selected-direct.linked-compare.json`
+under `build/scenario-command-work/`.
 
 The suffix operation keeps the two observed `end()` evaluations and advances
 the second iterator by -1 before passing both values to genuine range erase.
@@ -121,18 +121,30 @@ receivers at the target `esp+14`, but the saved-receiver store still encodes
 and `SolScenario-shape-share-all-first-find-flags.linked-compare.json`.
 Neither control replaces the current source.
 
+Keeping the current `keep_running` join in the shared-iterator control and
+hoisting Stand's three texture out-parameters above the empty-name check
+puts `_this$GSCopy$` at the native settled `esp+38`, while preserving all
+seven `esp+14` advances. The linked frame is still `0x278`, and the event
+shares `esp+24` with the suffix iterators instead of the native `esp+48`.
+The target's other suffix iterator uses `esp+58`. Separate assignments to
+the real suffix iterators can restore the missing 16 frame bytes, but only
+in variants that outline `std::string::end()`, a call absent from the target.
+The checked inline constructor control removes that call and loses the frame
+increase. See `SolSc10-frame-hoist.*` and `SolSc10-suf-AB-assign-after.*`.
+
 Using the SDK deque directly for the locked peek outlines `.front()` or the
 iterator dereference in ordinary COFF. In the closed CIL graph, `*begin()`
 retains 216 direct relocations, the 6,248-byte section and the same frame and
 first mismatch (`NativeDequeBegin-compare.json`). Keep the current peek
 source for now; it still exposes the target's inline checks in both builds.
 
-The generated lower-bound (153 bytes), tree advance (126) and node allocation
-(100) still pass their complete comparisons. The 122-byte linked find still
-first differs at +2, local frame `18` versus native `10`; its public call
-transport is preserved.
-Prior accepted-consumer receipts remain valid: no shared header or accepted
-consumer changed in this checkpoint.
+`vc8-scenario-text-tree-origin` now replays the actual native COFF `find`
+(`0x00455A00`, 122/122) and `_Lbound` (`0x00455270`, 153/153) from the existing
+probe. The linked interpreter still selects a different `find`: its local
+frame is `0x18` instead of `0x10`. Declaring `find` external in the root makes
+all four calls select the exact native provider, but changes the root frame,
+cleanup and dispatch; that variant is not selected. The 126-byte tree advance
+and 100-byte node allocation remain exact. All are compiler-owned.
 
 Current evidence under `build/scenario-command-work/`:
 
@@ -149,17 +161,17 @@ Current evidence under `build/scenario-command-work/`:
 ```bash
 scripts/repo-python scripts/build.py --unit vc8-scenario-render-node-origin --compare --json
 scripts/repo-python scripts/build.py --unit vc8-scenario-string-operations-origin --compare --json
+scripts/repo-python scripts/build.py --unit vc8-scenario-text-tree-origin --compare --json
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
-scripts/repo-python build/scenario-command-work/build-native-text-map-provider.py
-scripts/repo-python build/scenario-command-work/build-current-root.py
-scripts/repo-python build/scenario-command-work/check-current-iterator-boundary.py
 ```
 
-The compiler probe and iterator-body readback pass. Both root commands report
-the +81 mismatch. The private graph uses the real CSV, font, BGM, background,
-input, graphics and scenario providers, with no unbound root relocation. Its command JSON and
-prebuilt provider inputs are retained locally; this diagnostic graph is not a
-registered linked acceptance unit.
+For the focused linked comparison, the retained `sol-link-trial.py` takes a
+copy of the current root as its source argument. Set
+`TH105_SCENARIO_OPAQUE_CSV=1 TH105_SCENARIO_STRICT_COFF_TREE=1` to use the
+native CSV and text-tree providers. The two root comparisons report the +81
+mismatch. `sol-cont10-linked-boundaries.py` reads the selected bodies out of
+the linked PE; it verifies both iterator calls, reports the `find` mismatch,
+and checks the unchanged root EH sections.
 The earlier padding correction, caller-owned render temporaries and exact
 257-byte range-erase provider are unchanged.
 
