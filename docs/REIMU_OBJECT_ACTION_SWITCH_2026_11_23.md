@@ -449,3 +449,35 @@ target and the rule fails. The original therefore had a label or threading
 difference at these two sites that is invisible to the optimizer: the
 `||`/split rewrites change commutative operand order elsewhere, so they
 alter optimizer-level IL. `else if` folds away.
+
+### Footer position: which jump the head follows (2026-12-03)
+
+In the target, the footer head sits inside case 6/7, right after the
+`counter_144 >= 40` branch (source line 1219). The `counter % 10` else branch
+(`cdq; idiv`) follows it. So `FgCodeMotion` phase 1 moved the head to replace
+that branch's jump, not case 6/7's final `break`.
+
+`FgCanMoveCode` (`0x10B319B0`) checks four things:
+
+1. The tuple after X is a label.
+2. L comes after X.
+3. `FgSafeLocation` accepts the instruction before L, which means that
+   instruction has no fall-through.
+4. The moved region (from L to the first instruction without fall-through) is
+   valid.
+
+None of these depends on X beyond its position. With the same L, every jump
+to the head would get the same answer, so in the original the head only
+became movable partway through the walk. Two facts also have to hold there:
+cases 0..4's earlier jumps to the head were refused, and case 9 already ended
+in a jump to the head. The final target keeps that `jmp`.
+
+A gdb override that accepts the move only for the line-1219 jump
+(`forcesafe67.gdb`, `SAFE_X=1145`) puts the head exactly where the target has
+it. But case 9 then falls through past the head, which is invalid code, and
+only `mov edi, 1` and that missing `jmp` remain in 817. Case-order
+permutations, empty `case 5:`/`default:` labels, a goto-placed head after case
+6/7, and a `goto` ending case 9 do not reproduce the state. The earlier passes
+restore the head after case 9, and a jump to the next instruction is removed
+before code motion. `_ReadWriteBarrier()` at the 817 case 0 or 848 retire sites
+also disturbs other merges and x87 orders (12 hunks).
