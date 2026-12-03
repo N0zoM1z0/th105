@@ -77,11 +77,15 @@ bool BgmLoadServiceView::play(BgmHandleResult handle, const char *path, bool que
 }
 
 namespace th105 {
-void BgmLoadServiceView::set_master_gain(float gain)
+#pragma float_control(precise, on, push)
+#pragma fenv_access(on)
+#pragma float_control(except, off)
+void BgmLoadServiceView::set_master_gain(float requested_gain)
 {
-    if (gain < 0.0f) gain = 0.0f;
-    else if (gain > 1.0f) gain = 1.0f;
-    gain_ac = gain;
+    __declspec(align(8)) const float gain = requested_gain;
+    if (gain < 0.0f) gain_ac = 0.0f;
+    else if (gain > 1.0f) gain_ac = 1.0f;
+    else gain_ac = gain;
     EnterCriticalSection(&lock_1c.critical_section_04);
     for (std::list<BgmHandleResult>::iterator it = active_88.begin(); it != active_88.end(); ++it) {
         BgmStreamRuntime *stream = manager_38.lookup(it->value);
@@ -97,4 +101,6 @@ void BgmLoadServiceView::set_master_gain(float gain)
     }
     LeaveCriticalSection(&lock_1c.critical_section_04);
 }
+#pragma fenv_access(off)
+#pragma float_control(pop)
 }

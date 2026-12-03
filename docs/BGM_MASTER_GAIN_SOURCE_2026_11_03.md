@@ -8,15 +8,14 @@ ABI, padding or guessed original symbol is introduced.
 `exact-first-bgm-load-service` was rebuilt after the source change and its existing
 play 351, prepare 159 and PCM 252 roots all remained exact.
 
-A separate public `exact-first-bgm-master-gain` unit emits a 357-byte CIL body. Its
-strict linked comparison stops with an unaccounted unreachable source gap, so the
-new function is explicitly nonexact; neither the gap nor any bytes are waived. The
-original three-root unit remains usable and does not inherit this blocked
-comparison. See `BGM_GAIN_THRESHOLD_2026_10_29.md` for earlier x87 and iterator
-analysis.
+As with wave master gain, VC8 needs an aligned copy of the actual gain
+input and a direct member assignment in each clamp branch. That alone
+emits 284 bytes but fails the closed-body check. Scoped `fenv_access(on)`
+restores the target x87 operation order and its one-byte loop alignment.
+No comparator change is needed.
 
-A subsequent private CFG audit identified the sole unreachable source instruction as
-a six-byte `lea ebx, [ebx]` at source offset `0x5A`, immediately before a
-16-byte-aligned loop entry. The native loop uses different alignment and overall
-layout. This observation does not qualify the existing three-byte alignment
-contract, change the comparison, or make the bodies exact.
+`scripts/repo-python scripts/build.py --unit exact-first-bgm-master-gain --compare --json`
+matches 284/284 with all five calls and three data references replayed.
+The shared load-service and playback-worker roots, both config audio
+helpers and the 154-byte SDK list growth helper's full EH proof also
+replayed. Reports are in `build/wave-gain-alignment-work/`.

@@ -7,6 +7,11 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`BgmService::set_master_gain @ 0x00403A30` is exact 284/284. The aligned
+gain input, direct clamp stores and scoped x87 controls recover the native
+locked stream loop. Load-service, playback-worker and configuration audio
+roots replayed. See [the BGM gain note](BGM_MASTER_GAIN_SOURCE_2026_11_03.md).
+
 `WaveService::set_master_gain @ 0x00401C20` is exact 192/192. An aligned
 gain input and direct member assignments in the clamp branches recover
 the native x87 store order and conversion call. Both configuration audio
