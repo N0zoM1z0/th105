@@ -111,11 +111,17 @@ resolves the switch and reaches all 860 instructions, including this call to
 `40C6D0`. Count that caller edge as verified; generic-helper source ownership
 remains open.
 
-The insertion helper `4089C0` still has only the independently verified scene
-handoff call at `4080DF`. The target's reference-in-EAX/list-on-stack boundary
-is not a license to declare an external standard-ABI substitute. Retain the
-native list source and recover original visibility/call context before further
-source shaping. Both helpers remain in origin review, with no new credit.
+The insertion helper `4089C0` has one verified call, at `4080DF`. A later
+trial outlined the existing `push_back` into a separate `/Ob1` CIL input. An
+8-byte-aligned local list pointer used for the call was optimized away, but
+left the native stack frame and reference-in-EAX/list-on-stack convention.
+The entire 53-byte helper agrees after replaying `_Buynode` and `_Incsize`.
+The handoff is now 148 bytes in that trial, but VC8 saves ESI after the first
+branch and restores it before the second scene hook, unlike the target.
+The 281-byte retirement callback still matches. See
+`build/scene-retirement-work/wrapper-aligned-list-ob1.json` and the adjacent
+diff. The trial is not selected; the helper's original source owner remains
+unresolved.
 
 The new [linked comparison contract](LINKED_PE_MATCHING.md) pins the compiler,
 linker, header trees and real VC8 import libraries, rejects unresolved links,
