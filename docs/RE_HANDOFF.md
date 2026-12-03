@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`TitleResourceManager::create_text_texture @ 0x00404D00` matches 111/111.
+Its private population backend at `0x004097A0` matches 270/270. Direct
+value returns recover the wrapper's result lifetime, and the backend's
+used aligned height leaves width on the stack. See
+[the text texture note](TEXT_TEXTURE_RUNTIME_2026_10_21.md).
+
 `WaveService::load_wave @ 0x00401AF0` is exact 224/224. The checked vector
 accessor is compiled in a separate SDK CIL input, which recovers EDI for
 the real acquisition call. Both resource-loader callers and the 91-byte SDK deque helper replayed.

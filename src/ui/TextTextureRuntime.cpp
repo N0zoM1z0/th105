@@ -1,6 +1,5 @@
-// Source hypothesis for JP1.06a text-texture wrapper404D00 and backend4097A0.
-// Complete canonical comparisons remain nonexact; no private ABI is fabricated.
-// See docs/TEXT_TEXTURE_RUNTIME_2026_10_21.md.
+// Text texture creation in the font and D3D9 CIL context.
+#include "assets/TextFontLinked.cpp"
 #include "ui/Title.hpp"
 #include "assets/TextFontRuntime.hpp"
 #include "engine/D3DBackend.hpp"
@@ -8,6 +7,11 @@
 #include <list>
 #include <vector>
 #include <string.h>
+
+extern template std::vector<void **>::reference
+    std::vector<void **>::at(std::size_t);
+extern template std::list<unsigned>::iterator
+    std::list<unsigned>::erase(std::list<unsigned>::iterator);
 
 namespace th105 {
 
@@ -33,10 +37,11 @@ extern "C" long __stdcall D3DXCreateTexture(
     D3DDevice9 *, unsigned, unsigned, unsigned, unsigned, unsigned, unsigned,
     TextTexture9 **);
 
-static long __stdcall populate_text_texture(TextTexture9 **texture,
-    const char *text, TextTextureFontView *font, unsigned width, unsigned height,
+long __stdcall populate_text_texture(TextTexture9 **texture,
+    const char *text, TextTextureFontView *font, unsigned width, unsigned requested_height,
     unsigned *width_out, unsigned *height_out)
 {
+    __declspec(align(8)) unsigned height = requested_height;
     // Target tests the backend caps byte at +0x64 before either lock.
     if (g_d3d_backend.caps_028.bytes_000[0x3c] & 0x20) {
         if (width < height)
@@ -107,7 +112,8 @@ void **TextTextureTokenManager::acquire(ResourceHandleToken &token)
         token.slot_00 = static_cast<unsigned short>(slot);
         token.generation_02 = static_cast<unsigned short>(generation_44);
         free_slots_38.pop_back();
-        generations_28[slot] = token.generation_02;
+        const unsigned generation = token.generation_02;
+        generations_28[slot] = generation;
     }
     return slots_18.at(slot);
 }
@@ -132,15 +138,14 @@ TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
     TextTextureTokenManager &manager = *reinterpret_cast<TextTextureTokenManager *>(this);
     void **cell = manager.acquire(handle.token);
     *cell = 0;
-    TextureHandleResult result;
     if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text,
             static_cast<TextTextureFontView *>(const_cast<void *>(config)), width, height,
             width_out, height_out) < 0) {
         manager.release(handle.value);
-        result.value = 0;
-    } else {
-        result.value = handle.value;
+        return TextureHandleResult();
     }
+    TextureHandleResult result;
+    result.value = handle.value;
     return result;
 }
 

@@ -20079,12 +20079,39 @@ rel32_targets = [
 ]
 
 [units.gpt-web-text-texture-runtime]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/ui/TextTextureRuntime.cpp"
-object = "build/match-units/GptWeb_TextTextureRuntime.obj"
-profile = "vc8-sp1-probe-o2"
+object = "build/match-units/GptWeb_TextTextureRuntime.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
-notes = "Genuine C++ source for text wrapper404D00 and backend4097A0, with real native token acquire/recycle definitions in the same TU. Ordinary root110/111 and backend264/270 remain nonexact. Backend restores unsigned square-cap policy, two explicit locks, exact HRESULT gates, row clearing and font stores, actual output pointers and fresh texture reload before UnlockRect. No assembly or invented private register ABI; original font provider/TU/private lowering remain open. docs/TEXT_TEXTURE_RUNTIME_2026_10_21.md."
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
+linked_cil_sources = [
+  { source = "src/library/TextureSlotAccessor.cpp", inline_mode = "disabled" },
+  { source = "src/library/WaveFreeSlotErase.cpp", inline_mode = "disabled" },
+]
+link_data_targets = [
+  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
+  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
+  "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
+  "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
+  "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
+  "?g_text_glyph_transform@th105@@3UGlyphTransform@1@A=?g_text_glyph_transform@th105@@3UGlyphTransform@1@A",
+  "?g_text_accent_transform@th105@@3UGlyphTransform@1@A=?g_text_accent_transform@th105@@3UGlyphTransform@1@A",
+  "__imp__CreateFontA@56=__imp__CreateFontA@56",
+  "__imp__GetDC@4=__imp__GetDC@4",
+  "__imp__SelectObject@8=__imp__SelectObject@8",
+  "__imp__GetTextMetricsA@8=__imp__GetTextMetricsA@8",
+  "__imp__DeleteObject@4=__imp__DeleteObject@4",
+  "__imp__ReleaseDC@8=__imp__ReleaseDC@8",
+  "__imp__GetGlyphOutlineA@28=__imp__GetGlyphOutlineA@28",
+  "?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object",
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+]
+notes = "Text texture wrapper 111/111 and private backend 270/270 through its real font and manager providers. The aligned height input restores the native private argument layout."
 
 [[units.gpt-web-text-texture-runtime.functions]]
 address = "0x00404D00"
@@ -20098,12 +20125,13 @@ rel32_targets = [
 [[units.gpt-web-text-texture-runtime.functions]]
 address = "0x004097A0"
 symbol_base = "?populate_text_texture@th105@@YGJPAPAUTextTexture9@1@PBDPAUTextFontOwner194@1@IIPAI3@Z"
+private_from = { caller = "0x00404D00", site = "0x00404D3A", through_exact_caller = true }
 rel32_targets = [
   "_D3DXCreateTexture@32=0x0068989C",
   "memset=0x0068A440",
+  "_memset=0x0068A440",
   "?render_text@TextFontOwner194@th105@@QAEXPBDPAI1@Z=0x00412670",
 ]
-dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A"]
 
 [units.gpt-web-text-font-render]
 kind = "probe"

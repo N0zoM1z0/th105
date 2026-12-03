@@ -2110,7 +2110,7 @@ origin = "authored_game"
 subsystem = "ui"
 disposition = "authored"
 confidence = "observed"
-evidence = "Raw target CFG reaches the complete111-byte thiscall wrapper and both RET28 paths between INT3 pads. It obtains a resource handle via405090, invokes texture creation4097A0, recycles the generation via405200 on negative HRESULT and returns the handle through a hidden four-byte class result. Exact UI and network result functions independently call it. Genuine source now closes acquire/release and the population backend in one TU; ordinary110/111 remains nonexact+7. The working class/API labels do not prove original spelling. docs/TEXT_TEXTURE_RUNTIME_2026_10_21.md supersedes source-absent wording in docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md; no exact credit."
+evidence = "Both paths of the 111-byte text-texture wrapper match with the actual checked handle allocator, D3D backend and token recycler. Exact UI and network result functions independently call it. See docs/TEXT_TEXTURE_RUNTIME_2026_10_21.md."
 required_body_hashes = [
   { address = "0x00404D00", size = 111, sha256 = "fc2a1d60bc6b46699dfaace27231d5e7135b47105b7493cd04ce864ea9f8ee0c" },
 ]
@@ -2129,12 +2129,12 @@ origin = "authored_game"
 subsystem = "rendering"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete270-byte/94-instruction RET20 backend is called by the reviewed111-byte game text-texture wrapper. It tests g_d3d_backend caps+64, makes unsigned dimensions square under bit20, uses the aggregate's native lock/device, calls original D3DXCreateTexture thunk68989C, clears locked rows and publishes game font fields144/140/150/14C/148 before the normal412670 text-render call. It reloads the texture cell for UnlockRect and returns the LockRect status. Game font/layout and policy ownership distinguish this wrapper from the imported D3DX routine. Genuine C++ source264 remains nonexact+0 with different frame/private argument lowering. docs/TEXT_TEXTURE_RUNTIME_2026_10_21.md; no exact or library-exclusion credit."
+evidence = "The 270-byte game text-texture backend matches through its actual private caller. It owns the square-cap, locking, clear and font state policy and calls the pinned D3DX import thunk. See docs/TEXT_TEXTURE_RUNTIME_2026_10_21.md."
 required_body_hashes = [
   { address = "0x004097A0", size = 270, sha256 = "e630b34ff2c155e3cd7fc231b76fa1ff34e28afe2f0ddf6fb232e29035ab7e93" },
 ]
 required_direct_edges = [
-  { caller = "0x00404D00", site = "0x00404D3A", target = "0x004097A0", caller_status = "implemented" },
+  { caller = "0x00404D00", site = "0x00404D3A", target = "0x004097A0", caller_status = "matching" },
 ]
 
 [[rules]]
@@ -2909,7 +2909,7 @@ required_body_hashes = [
   { address = "0x00412670", size = 326, sha256 = "5609c1c997c0d979f17f0c9e529e3df3d6d36c52456280dfc6dd04da877c3e36" },
 ]
 required_direct_edges = [
-  { caller = "0x004097A0", site = "0x00409883", target = "0x00412670", caller_status = "implemented" },
+  { caller = "0x004097A0", site = "0x00409883", target = "0x00412670", caller_status = "matching" },
 ]
 
 [[rules]]
@@ -6478,7 +6478,7 @@ required_body_hashes = [
 required_direct_edges = [
  { caller = "0x00401AF0", site = "0x00401B0E", target = "0x00405090", caller_status = "matching" },
  { caller = "0x00404C90", site = "0x00404CA3", target = "0x00405090", caller_status = "matching" },
- { caller = "0x00404D00", site = "0x00404D12", target = "0x00405090", caller_status = "implemented" },
+ { caller = "0x00404D00", site = "0x00404D12", target = "0x00405090", caller_status = "matching" },
 ]
 
 [[rules]]
