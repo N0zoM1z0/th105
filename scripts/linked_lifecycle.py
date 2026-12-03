@@ -1,4 +1,4 @@
-"""Strict VC8 source-owned zero globals and cleanup-only EH in real CRT images.
+"""Strict VC8 source-owned zero globals and bounded EH in real CRT images.
 
 These witnesses grant no authored byte credit. Every code/data region is fully
 compared after typed relocation replay; an unsupported form fails closed.
@@ -81,6 +81,17 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
     for f in functions:
         if not isinstance(f, dict):
             continue  # The base contract diagnoses malformed function records.
+        if "eh_int_catch" in f:
+            catch = f["eh_int_catch"]
+            if (runtime != "static" or runtime_data != ["___security_cookie"]
+                    or unit.get("enable_gs") is not True
+                    or not isinstance(catch, dict)
+                    or set(catch) != {"handler", "info", "catch", "resume"}
+                    or any(not isinstance(v, str) or not ADDRESS.fullmatch(v) for v in catch.values())
+                    or any(key in f for key in ("eh_cleanup", "private_from", "private_global",
+                                               "private_texture_global", "vtable_entry", "error_tails",
+                                               "alignment_sites", "switch_payload"))):
+                raise ValueError("linked int catch needs an exported static-CRT GS body and exact EH addresses")
         if "eh_cleanup" in f:
             eh = f["eh_cleanup"]
             symbol = str(f.get("symbol_base", ""))
@@ -556,3 +567,87 @@ def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_o
     reports.append({**require_equal(rebase_data(pe, sv[2], s_map, replacements), t_map, "unwind map"),
                     "source_address": sv[2], "target_address": tv[2]})
     return [*refs, handler_ref], reports
+
+
+def int_catch_eh(function, pe, target, functions, symbols, exports, cil_owner, start, raw,
+                 target_raw, refs, bindings, resolve, game_range, read_target):
+    """One unwound-state-free VC8 catch(int), with an in-body catch and resume."""
+    spec, symbol = function["eh_int_catch"], function["symbol_base"]
+    dst = int(function["address"], 0)
+    dst_handler, dst_info, dst_catch, dst_resume = (int(spec[k], 0) for k in ("handler", "info", "catch", "resume"))
+    prefix = "__catch$" + symbol + "$0"
+    catch = private_entry(functions, exports, prefix, cil_owner, compiler=True)
+    handler = private_entry(functions, exports, "__ehhandler$" + symbol, cil_owner, compiler=True)
+    if (catch != start + len(raw) or catch - start != dst_catch - dst
+            or not dst < dst_catch < dst_resume < dst + len(target_raw)):
+        raise ValueError("int catch must immediately follow its bounded main fragment")
+    raw += core.linked_body(pe, functions, catch)
+    resume = catch + dst_resume - dst_catch
+    if len(raw) != len(target_raw):
+        raise ValueError("int catch and resume must lie in the complete native-sized body")
+
+    def mov_eax(body, at, tail=False):
+        rows = core.decode_closed_body(body, at, tail=tail)
+        hits = [i.operands[1].imm for i in rows if i.bytes[0] == 0xb8 and i.size == 5]
+        if len(hits) != 1 or not tail and (rows[-2].bytes[0] != 0xb8 or rows[-1].bytes != b"\xc3"):
+            raise ValueError("int catch/handler needs its single exact EAX address return")
+        return hits[0]
+
+    source_handler = core.linked_body(pe, functions, handler)
+    native_handler = target_handler(read_target, dst_handler)
+    info = mov_eax(source_handler, handler, tail=True)
+    if mov_eax(native_handler, dst_handler, tail=True) != dst_info:
+        raise ValueError("int catch handler selects another FuncInfo")
+    for body, at, h, entry, resume_at in ((raw, start, handler, catch, resume),
+            (target_raw, dst, dst_handler, dst_catch, dst_resume)):
+        if mov_eax(body[entry-at:resume_at-at], entry) != resume_at:
+            raise ValueError("int catch returns the wrong continuation")
+        rows = core.decode_closed_body(body, at, extra_entries=(entry, resume_at))
+        pushes = [i for i in rows if i.bytes[0] == 0x68 and i.size == 5 and i.operands[0].imm == h]
+        if len(pushes) != 1 or pushes[0].address >= entry:
+            raise ValueError("int catch parent does not install its unique handler")
+
+    def records(image, address, expected_catch):
+        fi = core.readonly_data(image, address, 36)
+        v = struct.unpack("<9I", fi)
+        if (v[:2] != (0x19930522, 2) or v[3] != 1 or v[5:] != (0, 0, 0, 1)):
+            raise ValueError("int catch requires precisely two states and one try block")
+        unwind, tries = v[2], v[4]
+        uw = core.readonly_data(image, unwind, 16)
+        tr = core.readonly_data(image, tries, 20)
+        lo, hi, last, count, catches = struct.unpack("<5I", tr)
+        if uw != struct.pack("<iIiI", -1, 0, -1, 0) or (lo, hi, last, count) != (0, 0, 1, 1):
+            raise ValueError("int catch unwind/try states differ")
+        ct = core.readonly_data(image, catches, 16)
+        adjectives, desc, slot, entry = struct.unpack("<4I", ct)
+        if (adjectives, slot, entry) != (0, 0, expected_catch):
+            raise ValueError("int catch descriptor has a different role or catch entry")
+        section = image.get_section_by_rva(desc - image.OPTIONAL_HEADER.ImageBase)
+        if section is None or section.Characteristics & 0x20000000:
+            raise ValueError("int catch type descriptor is not in data")
+        td = core.pe_data(image, desc, 11)
+        vt, = struct.unpack_from("<I", td)
+        if td[4:] != b"\0\0\0\0.H\0" or core.primary_type_name(image, vt) != ".?AVtype_info@@":
+            raise ValueError("int catch requires the whole native .H TypeDescriptor")
+        return [(address, fi, {8: unwind, 16: tries}), (unwind, uw, {}), (tries, tr, {16: catches}),
+                (catches, ct, {4: desc, 12: entry}), (desc, td, {0: vt})]
+
+    source_records, native_records = records(pe, info, catch), records(target, dst_info, dst_catch)
+    if source_records[-1][0] != unique_symbol(symbols, "??_R0H@8", cil_owner):
+        raise ValueError("int catch lacks its source-owned VC8 .H symbol")
+    reports = []
+    for (a, data, ptrs), (b, native, dest), label in zip(source_records, native_records,
+            ("FuncInfo", "unwind map", "try block", "catch descriptor", "int type descriptor")):
+        rebased = rebase_data(pe, a, data, {off: (value, dest[off]) for off, value in ptrs.items()})
+        reports.append({**require_equal(rebased, native, label), "source_address": a, "target_address": b})
+    info_ref = dict(kind="eh_info", source_address=info, address=dst_info, symbol="FuncInfo:" + symbol)
+    code, calls, fields = core.canonicalize(source_handler, handler, dst_handler, bindings, resolve,
+        (core.IMAGE_BASE, core.IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), game_range,
+        internal_refs=[*refs, info_ref], tail=True)
+    core.validate_body_relocations(pe, handler, len(code), fields)
+    reports.append({**require_equal(code, native_handler, "int catch GS handler"),
+        "source_address": handler, "target_address": dst_handler, "replayed_rel32": calls,
+        "data_references": fields})
+    return raw, (catch, resume), [*refs,
+        dict(kind="eh_handler", source_address=handler, address=dst_handler, symbol="__ehhandler$" + symbol),
+        dict(kind="eh_resume", source_address=resume, address=dst_resume, symbol=prefix)], reports

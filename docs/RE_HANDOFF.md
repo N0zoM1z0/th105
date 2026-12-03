@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`Application_graphics_worker @ 0x004084F0` matches 401/401 including the
+catch continuation, plus 126 handler and EH metadata bytes. Publishing the
+already-created event inside the try and binding the actual wait function
+recover the remaining differences in the frame-present link. The six render
+primitives and three thread callbacks replayed.
+
 Checked narrow-string `end() @ 0x0040FBF0` now compares 90/90 as an
 excluded VC8 SDK member; the 257-byte range erase also replays. The real
 CSV parser still has the wrong private receiver and frame. The separate

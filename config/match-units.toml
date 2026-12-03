@@ -18829,18 +18829,32 @@ address = "0x00408840"
 symbol_base = "_bootstrap_scene_creation_thread@4"
 
 [units.cross-v106a-application-graphics-worker]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/platform/ApplicationGraphicsWorker.cpp"
-object = "build/match-units/CrossV106a_ApplicationGraphicsWorker.obj"
-profile = "vc8-sp1-probe-o2"
+object = "build/match-units/CrossV106a_ApplicationGraphicsWorker.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
-notes = "Complete application graphics worker called by exact native callback408820. Raw EH FuncInfo closes383 normal-flow bytes plus18 bytes for catch(int)/continuation inside the401-byte callable. Real render-result and wait-state lifetimes reproduce target loop/register topology; candidate401/401 remains nonexact in20 bytes from EH-state write ordering and two register choices. No padding, fabricated register contract or exact claim."
+link_runtime = "static"
+linked_coff_sources = ["src/engine/FramePresent.cpp"]
+link_runtime_data = ["___security_cookie"]
+link_data_targets = [
+  "?g_application_graphics@th105@@3UApplicationGraphicsView@1@A=?g_application_graphics@th105@@3UApplicationGraphicsView@1@A",
+  "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A",
+  "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_reset_flag",
+  "__imp__CreateEventA@16=__imp__CreateEventA@16",
+  "__imp__CloseHandle@4=__imp__CloseHandle@4",
+  "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__TryEnterCriticalSection@4=__imp__TryEnterCriticalSection@4",
+]
+notes = "Complete graphics worker with real frame-presentation input, including the typed catch(int), resume and GS handler."
 
 [[units.cross-v106a-application-graphics-worker.functions]]
 address = "0x004084F0"
 symbol_base = "_application_graphics_worker"
-rel32_targets = ["?present_d3d_frame@th105@@YA_NXZ=0x00401060"]
-dir32_targets = ["?g_render_mode_manager@th105@@3URenderModeManager@1@A+0x2A=g_render_mode_manager_reset_flag"]
+export_name = "application_graphics_worker"
+eh_int_catch = { handler = "0x006BD7A0", info = "0x006E3D84", catch = "0x00408649", resume = "0x00408656" }
+rel32_targets = ["?present_d3d_frame@th105@@YA_NXZ=0x00401060", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
 [units.cross-v106a-application-control-worker]
 kind = "probe"

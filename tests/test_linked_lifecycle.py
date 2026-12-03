@@ -77,6 +77,32 @@ class LifecycleTests(unittest.TestCase):
             else: bad['link_runtime'] = 'import'
             with self.assertRaises(ValueError): linked_pe.validate_contract(bad, set())
 
+    def test_int_catch_contract_requires_exact_fields_and_static_gs(self):
+        unit = dict(profile=core.PROFILE, object="build/test.dll", link_runtime="static",
+            link_runtime_data=["___security_cookie"], link_data_targets=[], enable_gs=True,
+            functions=[dict(address="0x00401000", symbol_base="_worker", export_name="worker",
+                eh_int_catch=dict(handler="0x00402000", info="0x00403000",
+                                  catch="0x00401002", resume="0x00401008"))])
+        core.validate_contract(unit, set())
+        for change in (lambda u: u.update(enable_gs=False),
+                       lambda u: u["functions"][0]["eh_int_catch"].update(omit_resume=True),
+                       lambda u: u["functions"][0].update(error_tails=[])):
+            bad = copy.deepcopy(unit)
+            change(bad)
+            with self.assertRaisesRegex(ValueError, "int catch"):
+                core.validate_contract(bad, set())
+
+    def test_catch_entries_must_be_instruction_boundaries(self):
+        # Normal jump to the shared exit, plus a table-reached catch and resume.
+        body = bytes.fromhex("eb08b808104000c3eb00c3")
+        at = 0x00401000
+        with self.assertRaisesRegex(ValueError, "unreachable"):
+            core.decode_closed_body(body, at)
+        rows = core.decode_closed_body(body, at, extra_entries=(at + 2, at + 8))
+        self.assertEqual(sum(i.size for i in rows), len(body))
+        with self.assertRaisesRegex(ValueError, "inside an instruction"):
+            core.decode_closed_body(body, at, extra_entries=(at + 3, at + 8))
+
     def test_public_lifetime_cleanup_requires_static_cookie_and_unrenamed_export(self):
         unit = dict(profile=core.PROFILE, object="build/test.dll", link_runtime="static",
             source="src/battle/ScriptLifecycle.cpp", link_runtime_data=["___security_cookie"],

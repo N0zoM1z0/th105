@@ -693,7 +693,7 @@ def is_branch(instruction) -> bool:
 def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
                        external_exits: dict[int, int] | None = None,
                        alignment_sites: set[int] | None = None,
-                       switches: dict | None = None) -> list:
+                       switches: dict | None = None, extra_entries: tuple[int, ...] = ()) -> list:
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = True
     instructions = list(decoder.disasm(code, start))
@@ -728,7 +728,7 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
                 or instruction.operands[0].imm != destination
                 or start <= destination < start + len(code)):
             raise ValueError("qualified linked error exit disagrees with its exact E9 edge")
-    pending, reached = [start], set()
+    pending, reached = [start, *extra_entries], set()
     while pending:
         address = pending.pop()
         if address in reached:
@@ -780,9 +780,10 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
                  vtables: list[dict] = (), *, internal_refs: list[dict] = (), tail: bool = False,
                  external_exits: dict[int, int] | None = None,
                  alignment_sites: set[int] | None = None,
-                 switches: dict | None = None) -> tuple[bytes, list, list]:
+                 switches: dict | None = None, extra_entries: tuple[int, ...] = ()) -> tuple[bytes, list, list]:
     instructions = decode_closed_body(code, start, tail=tail, external_exits=external_exits,
-                                      alignment_sites=alignment_sites, switches=switches)
+                                      alignment_sites=alignment_sites, switches=switches,
+                                      extra_entries=extra_entries)
     native_vtables = {table["source_address"]: table for table in vtables}
     from linked_wave_callbacks import typed_push_allowed as wave_callback_push_allowed
     typed = {ref["source_address"]: ref for ref in internal_refs}
@@ -888,7 +889,7 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
                                    and instruction.mnemonic == "push"
                                    and wave_callback_push_allowed(ref))
                                or (ref["kind"] == "eh_handler" and instruction.mnemonic == "push")
-                               or (ref["kind"] == "eh_info" and instruction.mnemonic == "mov"
+                               or (ref["kind"] in {"eh_info", "eh_resume"} and instruction.mnemonic == "mov"
                                    and instruction.operands[0].type == capstone.x86.X86_OP_REG
                                    and instruction.operands[0].reg == capstone.x86.X86_REG_EAX))
                     field, width = instruction.imm_offset, instruction.imm_size
@@ -1501,7 +1502,12 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         error_exits, _, error_reports = error_tail_witness(
             sys.modules[__name__], function, pe, game, functions, exports,
             cil_owner, start, raw, target, c.target_bytes)
-        refs, eh_reports = internal_refs, []
+        refs, eh_reports, extra_entries = internal_refs, [], ()
+        if "eh_int_catch" in function:
+            from linked_lifecycle import int_catch_eh
+            raw, extra_entries, refs, eh_reports = int_catch_eh(function, pe, game, functions,
+                parse_map_symbols(map_text), exports, cil_owner, start, raw, target,
+                internal_refs, bindings, resolve, game_range, c.target_bytes)
         if "eh_cleanup" in function:
             refs, eh_reports = cleanup_eh(function, pe, game, functions, exports, cil_owner,
                 start, raw, target, internal_refs, bindings, vtables, resolve, game_range, c.target_bytes,
@@ -1510,7 +1516,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             (IMAGE_BASE, IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), game_range, vtables,
             internal_refs=refs, external_exits=error_exits,
             alignment_sites={start + int(site, 0) - address for site in function.get("alignment_sites", [])},
-            switches=source_switches)
+            switches=source_switches, extra_entries=extra_entries)
         validate_body_relocations(pe, start, len(raw), data_refs)
         if function.get("private_from", {}).get("relocation_free_member") is True:
             from linked_member_leaf import validate_canonical_identity

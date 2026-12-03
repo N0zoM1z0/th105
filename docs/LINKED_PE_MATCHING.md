@@ -242,6 +242,16 @@ SDK tests independently reject archive/member ABI changes, wrong thunk/IAT,
 ordinal/name confusion, unpinned symbols, map owners and nonexcluded targets.
 Actual compiler/linker comparisons remain target-dependent.
 
+## One in-body `catch(int)`
+
+`eh_int_catch` names the native GS handler, FuncInfo, catch entry and resume
+entry (`handler`, `info`, `catch`, `resume`). The worker's unique private CIL
+catch and its actual EAX continuation are checked in the complete body.
+Only one unnamed `catch(int)` with two null unwind actions is supported.
+The decoder follows the attested exceptional entries, and the comparison
+replays the complete handler, tables and `.H` type descriptor as well as the
+main code. See `cross-v106a-application-graphics-worker`.
+
 ## Single private edge from a cleanup-only caller
 
 An explicit `private_from.caller_eh = { handler, info }` may accompany `caller`

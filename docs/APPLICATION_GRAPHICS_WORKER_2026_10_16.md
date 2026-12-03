@@ -1,4 +1,4 @@
-# Application graphics worker: complete source, nonexact 401/401
+# Application graphics worker: exact 401-byte body
 
 ## Observed extent and ownership
 
@@ -71,42 +71,23 @@ Normal exit closes the local pause event, then the shared event. Catch(int)
 clears running and reaches only shared-event cleanup. Events remain stored
 after closing; no new nulling or failure guards are added.
 
-`src/platform/ApplicationGraphicsWorker.cpp` retains these native widths,
-typed scene/fade calls, manual lock ownership, retry limits and exception
-behavior. Only the accessed application prefix is modeled. Existing shared
-types, headers and flags are unchanged; two new mappings attest the singleton
-fields and complete GS/EH handler. The established reset-flag field alias is
-reused with its existing addend permission.
+## Exact linked comparison
 
-## Comparison and unknowns
+The event is created outside the try and its handle is published inside it.
+With the real frame presenter in `src/engine/FramePresent.cpp` as a COFF input,
+LTCG places the EH state store before the sync-byte test. The ordinary COFF
+worker still places that test first. Binding the actual `WaitForSingleObject`
+function by reference in the retry branch also restores the registers for the
+pause-event load and the catch receiver.
 
 ```bash
-python3 scripts/audit-candidate-boundaries.py 0x004084F0 --json
-python3 scripts/build.py --unit cross-v106a-application-graphics-worker --compare --json
+scripts/repo-python scripts/build.py --unit cross-v106a-application-graphics-worker --compare --json
 ```
 
-The raw boundary report deliberately exposes the 18-byte EH-only interval;
-the exception evidence above reconciles it. After full
-relocation replay,20 bytes differ:16 in the EH state 0 store / sync-byte test /
-event-publication ordering, two selecting the pause-event argument register,
-and two selecting the catch receiver register. This is **nonexact**; no match
-row or exact bytes are added.
-
-Natural render-result lifetime and failed-Present-first branches recover the
-target register topology and loop layout. Moving event creation into the try
-region moves the state write before the call, unlike the target; a returned
-handle published inside try still leaves the sync test hoisted. Those controls
-do not resolve original EH scheduling/TU visibility and are retained privately.
-No assembly, forced register, synthetic local or altered shared contract is
-used. The original source spelling, class partition and compiler phase remain
-unknown; the state-store difference does not prove a semantic exception-policy
-difference between these source variants.
-
-The authored-origin rule independently replays the incoming exact callback, outgoing
-exact presentation call, whole body hash, critical data operands, unwind states,
-typed catch and table pointers. Only this origin row changes; unrelated fingerprints
-are preserved after scope/rule-overlap checks. Direct Ghidra initially omitted the
-catch in its decompilation, retained only as a hypothesis. Independently attested
-save and fresh read-only sessions verify the complete body, EH/type data hashes,
-cdecl/void no-argument contract, zero purge and catch label. No unattested IDA data
-or factory adapter is used.
+The verifier traverses the normal entry, catch and continuation; replays all
+code references; and matches 401/401 code bytes plus 126 bytes covering the
+GS handler, FuncInfo, unwind map, try block, catch descriptor and `.H` type
+descriptor. Changing the emitted catch pointer, try count, type or resume
+address rejects the proof. See `build/graphics-worker-work/formal.json`.
+The six render primitives, three thread callbacks and existing D3D lifetime
+unit also replayed. The original TU partition is not known.

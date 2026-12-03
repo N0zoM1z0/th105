@@ -1,5 +1,5 @@
 // Complete graphics singleton worker, including the target-pinned catch(int).
-// Nonexact frame-state/register residuals: docs/APPLICATION_GRAPHICS_WORKER_2026_10_16.md.
+// Native EH layout: docs/APPLICATION_GRAPHICS_WORKER_2026_10_16.md.
 #include "platform/ApplicationStartupOptions.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "engine/SceneBase.hpp"
@@ -35,8 +35,9 @@ extern ApplicationGraphicsView g_application_graphics;
 extern "C" void __cdecl application_graphics_worker()
 {
     ApplicationGraphicsView &self = g_application_graphics;
-    self.event_060 = CreateEventA(0, 0, 0, 0);
+    void *const event = CreateEventA(0, 0, 0, 0);
     try {
+        self.event_060 = event;
         if (self.options_08.graphics_flag_25) {
             bool wait = false;
             while (self.running_04c) {
@@ -76,7 +77,8 @@ extern "C" void __cdecl application_graphics_worker()
                             break;
                         }
                     }
-                    WaitForSingleObject(pause_event, 1);
+                    unsigned long (__stdcall &wait)(void *, unsigned long) = WaitForSingleObject;
+                    wait(pause_event, 1);
                 }
                 WaitForSingleObject(self.event_060, 0xffffffffu);
             }
