@@ -601,7 +601,7 @@ case 849: {
         }break;
     }
     }
-    advance_frame();
+    if(sequence_index_13e<150) advance_frame(); else advance_frame(); // TRANSITIONAL: identical arms keep the 16-bit constant 150 live at this join until register allocation (docs/ALICE_OBJECT_UPDATE_2026_10_28.md).
     if(sequence_index_13e==2 && frame_index_140>=1 && frame_timer_142==0) {owner_348->dispatch_indexed_event_member(27);byte_184=1;field_180=0;}
     if(sequence_index_13e==20 && frame_index_140>=1 && frame_timer_142==0) {owner_348->dispatch_indexed_event_member(27);byte_184=1;field_180=0;}
     if(time_counter_144==0) {

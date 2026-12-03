@@ -26647,7 +26647,7 @@ source = "src/characters/AliceObjectUpdate.cpp"
 object = "build/match-units/ExactFirst_AliceObjectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Nonexact AliceObject slot 28 at 0x004FCAB0: 62278 callable / 63248 complete payload bytes, 18 switch tables and 260 index bytes. 827 c2 breaks to its common footer and 900 c6 retires in an else branch, which removes the 827/900 tail-merge residual; only the 849 c1..3/c19..20 ecx/edx swap remains. No exact credit. docs/ALICE_OBJECT_UPDATE_2026_10_28.md."
+notes = "Exact JP1.06a AliceObject slot 28 update 0x004FCAB0: 62278 callable and 63248 payload bytes, 18 switch tables and 260 index bytes. 827 c2 breaks to its common footer and 900 c6 retires in an else branch. TRANSITIONAL: after 849's switch, if(sequence_index_13e<150) advance_frame(); else advance_frame(); keeps the 16-bit constant 150 live at the switch-exit join, which reproduces the c1..3/c19..20 owner/action register choice; the original construct is still unknown. docs/ALICE_OBJECT_UPDATE_2026_10_28.md."
 
 [[units.exact-first-alice-object-update.functions]]
 address = "0x004FCAB0"

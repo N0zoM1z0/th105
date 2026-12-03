@@ -53,17 +53,15 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
   this update nonexact described a superseded control. See
   [the HUD update note](BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md).
 
-## Current focus: the four character action roots
+## Current focus: the remaining character action roots
 
-Youmu `0x0053CEA0` is now exact (see recent checkpoints). Alice `0x004FCAB0`,
-Reimu `0x00496540` and Udonge `0x005D46C0` remain, each with one known
+Youmu `0x0053CEA0` and Alice `0x004FCAB0` are now exact. Alice uses one
+**transitional** construct after 849's switch (identical `advance_frame()`
+arms that keep the constant 150 live); its original form is still open, see
+[the Alice note](ALICE_OBJECT_UPDATE_2026_10_28.md#exact-with-one-transitional-construct-2026-12-03).
+Reimu `0x00496540` and Udonge `0x005D46C0` remain, each with a known
 late-pass cause:
 
-- **Alice:** the 827/900 fold is fixed. Only the 849 phases 1..3/19..20
-  `ecx`/`edx` swap remains. A gdb veto of the `Enterloads` undo of the
-  constant-150 candidate makes the whole function exact. The original needs
-  150 live across 849's switch exit without any emitted code; that construct
-  is still unknown.
 - **Reimu:** the residual is all in action 817: `mov edi, 1`, the footer
   position from `FgCodeMotion`, and a case 0 / 848 retire-host swap.
 - **Udonge:** one `FgTryHeadMerge` decision in case 802.

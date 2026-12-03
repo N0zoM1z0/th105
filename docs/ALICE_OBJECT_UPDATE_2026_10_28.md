@@ -402,3 +402,32 @@ dispatch block (`mov ebx, 2`, `xor edi, edi`, `lea ebp, [ebx-1]`, `fldz`)
 because they are live at the switch-exit join. 150 needs the same treatment.
 Cases 21 and 23 end in `break`, so there is no fall-through join between
 cases that could carry it.
+
+## Exact with one transitional construct (2026-12-03)
+
+The root is now exact: all 62,278 callable bytes and all 63,248 switch-payload
+bytes (18 tables, 260 index bytes) match, via
+`scripts/repo-python scripts/build.py --unit exact-first-alice-object-update --compare --json`.
+
+The 849 owner/action register swap was fixed with a construct that is
+**transitional**, not a claim about the original source. The first statement
+after 849's switch is now
+
+```cpp
+if(sequence_index_13e<150) advance_frame(); else advance_frame();
+```
+
+The comparison survives until register allocation because both arms are
+calls. It makes the 16-bit constant 150 live at the switch-exit join, so
+`AvoidAirlocks` hoists its enter-load into 849's dispatch block. Every later
+`cmp ?x, 0x96` then keeps its constant candidate, and the phase 1..3 and
+19..20 blocks get the target's `edx`/`ecx` choice. After register allocation,
+tail merging folds the two identical calls. The compare becomes dead and
+leaves no bytes, because the sequence index it reads is loaded anyway for the
+`sequence_index_13e==2` test that follows.
+
+Comparing the owner's action ID instead (`owner_348->action_id_13c<150`) also
+fixes the registers, but leaves 15 bytes of dead owner/action loads.
+
+The original construct that kept 150 live at this join is still unknown.
+Replacing this line with that construct is the remaining source question.
