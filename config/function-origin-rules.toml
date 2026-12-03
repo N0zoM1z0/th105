@@ -3520,7 +3520,7 @@ origin = "authored_game"
 subsystem = "engine"
 disposition = "authored"
 confidence = "observed"
-evidence = "Native global D3D backend destructor owns COM shutdown, listener-list and critical-section lifetimes; real atexit tail6BEEB0 and source global constructor identify ownership. Current169/native103 source remains nonexact."
+evidence = "Exact global D3D backend destructor owns COM shutdown, listener-list and critical-section lifetimes. The real atexit tail at 0x006BEEB0 and the source global constructor identify ownership."
 required_body_hashes = [{ address = "0x00414770", size = 103, sha256 = "7815d8456cb33537eed3b18d6ad43f304e8991141b111abb6325847ab845573f" }]
 required_dword_values = [{ address = "0x006BE876", value = "0x006BEEB0" }, { address = "0x006C0388", value = "0x006BE870" }]
 

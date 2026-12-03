@@ -1,4 +1,3 @@
-// Real global backend, COM shutdown and critical-section CIL context.
+// Global backend lifetime. COM shutdown is compiled in a separate CIL input.
 #include "D3DBackendLifetime.cpp"
-#include "D3DBackend.cpp"
 #include "CriticalSectionWrapper.cpp"

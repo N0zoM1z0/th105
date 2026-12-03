@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`D3DBackend::~D3DBackend @ 0x00414770` matches 103/103 plus all 101
+cleanup EH bytes. Compiling the existing COM shutdown separately
+preserves the call at `0x004147A2`; same-input LTCG inlined it.
+`exact-first-d3d-backend-lifetime` also replays the 131-byte constructor,
+CRT initializer and atexit callback for the same 440-byte global.
+
 `run_bgm_loading_worker @ 0x00403CE0` matches 461/461 in the real
 stream/provider graph. References to the three token lists recover
 native scheduling. All 15 calls and 30 data references replay.

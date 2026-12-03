@@ -28782,7 +28782,8 @@ link_runtime_data = ["___security_cookie"]
 link_data_targets = ["__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4", "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4"]
 source = "src/engine/D3DBackendLifetimeLinked.cpp"
 object = "build/match-units/ExactFirst_D3DBackendLifetime.dll"
-notes = "Real backend global source lifetime; private startup/atexit and full EH. Constructor131 is complete exact with cleanup EH and startup/atexit witnesses; same-CIL destructor169/native103 remains nonexact. Native eight-aligned440-byte zero object and separate pinned CRT datum after the vtable are verified."
+linked_cil_sources = [{ source = "src/engine/D3DBackend.cpp", inline_mode = "explicit" }]
+notes = "Global D3D backend constructor 131/131 and destructor 103/103 with full cleanup EH and CRT startup/atexit. Separate COM shutdown input preserves the native destructor call."
 
 [[units.exact-first-d3d-backend-lifetime.link_objects]]
 symbol = "?g_d3d_backend@th105@@3UD3DBackend@1@A"
