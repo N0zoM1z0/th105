@@ -3,81 +3,74 @@
 Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 Follow [AGENTS.md](../AGENTS.md) and [shared tools](SHARED_TOOLS.md).
-Commit subjects use `gpt-6.1-sol: <summary>`. Keep compiler/analyzer jobs serial.
+Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
-## Working-tree state
+## Handoff state
 
-The bounded work remains `CScenarioData::update` at `00458440`. Its complete
-ordinary COFF and closed-source LTCG comparisons now resolve every root
-relocation and report a real byte mismatch at +81. No authored function or
-byte is newly accepted in this checkpoint.
+The user requested documentation and artifact cleanup before another agent
+continues. Source is unchanged since `3332d45b`; the preceding reconstruction
+checkpoint is `a8f54b17`. No compiler/analyzer job is running.
 
-Preserve the unrelated, pre-existing changes in
-`src/characters/SuikaControlMode.cpp`, `src/characters/SuikaControlMode.hpp`,
-`build/suika-control-work/` and `build/suika-control-current.json`, if present.
-Other worktrees and analyzer projects remain untouched; see
-[ARTIFACTS.md](ARTIFACTS.md).
+Preserve the pre-existing dirty `src/characters/SuikaControlMode.cpp` and `.hpp`,
+`build/suika-control-work/`, `build/suika-control-current.json`, private worktrees,
+analyzer projects and both game-specific Wine prefixes. See
+[ARTIFACTS.md](ARTIFACTS.md) for retained inputs.
 
 ## Current scope: CScenarioData::update at 0x00458440
 
-Both ordinary COFF and the closed source graph now recover frame `288` and
-first differ at +81 (`458491`): saved receiver displacement `30`, target `40`.
-The strict target remains 6,121 callable / 6,216 switch-payload bytes. Ordinary
-source emits a 6,232-byte section; CIL has 6,154 callable bytes, two alignment
-bytes and all 23 destinations, totaling 6,248. The root remains unselected;
-no authored function or byte is newly accepted.
+The interpreter remains unselected and nonexact. Both strict callable
+comparisons resolve every root relocation and first differ at byte 81
+(`0x00458491`, +`0x51`). Current results:
 
-The source now preserves the true VC8 string/iterator call boundaries. New
-compiler-only unit `vc8-scenario-string-operations-origin` reproduces three
-concatenations (179/186/165), C-string compare45 and const-iterator advance89
-from unchanged headers. The concatenation handler address witness covers its
-27-byte entry, without extending the comparison to remote exception metadata.
-All five addresses were already excluded compiler code.
+| Property | Target | Ordinary COFF | Closed source LTCG graph |
+| --- | ---: | ---: | ---: |
+| Stack allocation | `0x288` | `0x288` | `0x288` |
+| Root output (bytes) | callable 6,121 | section 6,232 | callable 6,154 |
+| Switch payload bytes | 6,216 | no acceptance | 6,248 |
+| Saved receiver displacement at first mismatch | `0x40` | `0x30` | `0x30` |
 
-External template ownership selects the genuine native concatenation and
-160-byte growth objects. A checked eight-byte call view keeps actual iterator
-storage in the real std types and calls the real thiscall `operator+=` through
-a linked alias. Both root calls and the final 89-byte method body are verified,
-including its two call relocations. The actual selected iterator body comes
-from the real CSV CIL input; do not infer selection from provider presence.
-Event cleanup now uses ECX and reproduces the ten-byte remote fragment426080.
-It is not added as an independent candidate.
+The LTCG graph reaches 1,697 instructions, versus target's 1,690, with matching
+216 direct / 14 indirect calls. Source RET0 / dispatch are `+0x1689` /
+`+0x823`, target `+0x525` / `+0x83F`. The 23-way target table and alignment
+remain pinned; a callable mismatch prevents a successful payload acceptance.
 
-Seven map scans have local iterator lifetimes; the four finds stay local.
-Source cases appear in the observed native order. Typed `ShortDeque8` input
-reads preserve both range checks and ring-block indexing, removing four
-unwanted native-COFF front calls. Keeping the synchronized input object's base
-also removes the extra deque-address adjustments. Explicit empty/nonempty
-branches and all three comparisons now follow the observed branch direction
-and operand order.
-The linked call census is 216 direct / 14 indirect, with 1,697 reached
-instructions versus native1,690.
+Next investigate stack packing and real object lifetimes. The ordinary VC8
+listing identifies the source's saved receiver as `_this$GSCopy$`, the `/GS`
+parameter copy. It is not an ordinary spill to replace with a shaped local.
+The first source map iterator is at `esp+18/1C`, target `14/18`; its end-node
+spill is `4C`, target `40`. Event / outgoing-string cleanup slots are
+`ebp-254` / `ebp-290`, target `25C` / `288`; two concatenation slots are swapped.
+All nine EH parents and both render cleanup slots agree.
 
-Next recover actual stack lifetimes/spills at +81. Source retains THIS in EBX,
-but saves it at `esp+30` rather than `40`. The first iterator is `18/1C` rather
-than `14/18`; its end-node spill is `4C` rather than `40`. Event and outgoing
-string cleanup slots are `ebp-254` / `ebp-290`, native `25C` / `288`; two
-concatenation slots remain swapped. All nine parent states and the two render
-cleanup slots agree. Source RET0 / dispatch remain +1689 / +823 rather than
-native +525 / +83F. Do not add padding to relocate these roles.
+All seven native scans pass `esp+14` to tree advance. Sharing a single source
+scan iterator gives `esp+10`, frame `270` and wrong cleanup slots, so that
+control is rejected. The exact 930-byte renderer resolved its own allocation
+by reusing one iterator across two passes; that result alone does not resolve
+this interpreter's different lifetime problem.
 
-All seven native scans pass `esp+14` to tree advance. Sharing one scan iterator
-in source reproduces that reuse but gives frame `270`, iterator `10`, and wrong
-event/string cleanup slots. Keep this rejected control in mind when recovering
-the remaining stack lifetimes; matching reuse alone does not close the root.
+The source retains verified public string/iterator calls, local scans/finds,
+typed input reads and the native case order. Five VC8 string probes are exact;
+linked iterator advance is verified at 89 bytes with both actual root call
+destinations. Growth uses the genuine 160-byte provider. The remote event
+cleanup fragment at `426080` matches ten bytes and is not an independent
+candidate. Library results add no authored credit. Character installation
+`456EB0` is already exact at 598 bytes; old nonexact provider notes are obsolete.
 
-Current evidence under `build/scenario-command-work/`:
+## Evidence and reproduction
 
-- `string-operations-origin-compare.json`, `current-standalone-compare.json`;
-- `build-current-root.py`, `RootCompleteRelocations-commands.json`,
-  `RootCompleteRelocations-compare.json` and `-eh-actions.json`;
-- `current-cil-facts.json`, `current-case-shapes.txt`,
-  `current-container-callee-comparisons.json`,
-  `current-linked-container-bodies.json`;
-- `check-current-iterator-boundary.py`, `current-linked-iterator-boundary.json`
-  and `current-event-cleanup-fragment.json`.
+The [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) records the target
+extents, source facts and useful failed controls. Current private evidence is in
+`build/scenario-command-work/`:
+
+- `current-standalone-compare.json`, `RootCompleteRelocations-compare.json`,
+  `RootCompleteRelocations-eh-actions.json`, and `current-cil-facts.json`;
+- `RootCompleteRelocations-commands.json`, `CurrentScenarioRoot.commands.json`,
+  their real provider inputs and current `.obj/.dll/.map` outputs;
+- `current-linked-iterator-boundary.json`,
+  `current-container-callee-comparisons.json`, and `ScenarioStackListing.asm`.
 
 ```bash
+scripts/repo-python scripts/build.py --unit vc8-scenario-render-node-origin --compare --json
 scripts/repo-python scripts/build.py --unit vc8-scenario-string-operations-origin --compare --json
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 scripts/repo-python build/scenario-command-work/build-native-text-map-provider.py
@@ -85,12 +78,12 @@ scripts/repo-python build/scenario-command-work/build-current-root.py
 scripts/repo-python build/scenario-command-work/check-current-iterator-boundary.py
 ```
 
-The compiler-only probe and iterator readback pass; both root attempts report
-+81. See the [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for ABI
-contracts and failed controls. Shared headers and accepted consumers did not
-change; preserve their previous receipts. Use hash-attested raw PE evidence,
-or attest a fresh Factory-native IDA session. No compiler/analyzer job remains
-running.
+The root unit is a canonical ordinary-COFF probe. The private LTCG recipe uses
+retained prebuilt providers and is a diagnostic graph, not a registered linked
+acceptance unit. Do not clear its inputs under `build/match-units/`.
+Use hash-attested raw PE evidence or attest a fresh Factory-native IDA session
+before using its semantics. Shared headers and accepted consumers are unchanged;
+their prior receipts remain valid. Generate aggregate progress from the ledgers.
 
 ## Retained CDesignBase::load frontier at 0x0040B000
 

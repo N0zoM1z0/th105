@@ -9,13 +9,13 @@ string-keyed `ScenarioTextEntryDC` value.
 
 A small tracked witness builds the actual C++ standard-library pair types
 with the pinned VC8 compiler. Each generated body has a relocation-masked
-fingerprint with a unique hit in the complete current 4,027-candidate
+fingerprint with a unique hit in the recorded complete candidate
 inventory. The two native callable-body hashes and both call sites are pinned
 by the origin rule. This establishes compiler-generated classification, not
 full relocation or exception-metadata equality; no authored exact bytes are
-awarded. The 598-byte character-installation caller now has a selected, nonexact
-599-byte source candidate. Its original argument grouping and exception
-context remain under review.
+awarded. The character-installation caller is now exact at 598/598 in
+`gpt-web-scenario-character-install`. Its actual nonthrowing entry constructor
+restores the native initial EH state.
 
 The same installation path calls `0x00456A30` at `0x00456FFF`. A separate
 tracked witness instantiates the real checked `std::map<string,
@@ -55,5 +55,6 @@ implicit compiler-generated copy constructor and is excluded from authored
 progress. The EH handler entry was resolved for the diagnostic body comparison;
 complete exception metadata equality is not established. The layout is a
 source hypothesis supported by the copy sequence, not proof of original field
-names. Twenty-seven affected accepted Scenario roots replay exact; the current
-character-install and render candidates retain their previous nonexact hashes.
+names. The layout change preserved its affected accepted Scenario roots. Character
+installation and Scenario rendering are now accepted separately; see
+`config/matches.csv` for their canonical units.

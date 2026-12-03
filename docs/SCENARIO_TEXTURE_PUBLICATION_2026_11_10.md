@@ -25,23 +25,13 @@ review does not establish a different gameplay result for that provider. It
 corrects the interpreter's explicit call/data-flow reconstruction without
 inventing a callback, failure guard, null check or resource lifetime.
 
-## Fresh compilation and limits
+## Current source and comparison
 
-The three fresh loader sites at object offsets `+0xB0C`, `+0xE4A` and `+0xFF6`
-are followed by reads through EAX. For the list commands, the compiler selects
-`back()` before the call and retains its destination until the token store.
-It then separately looks up the sprite entry, as in the target. These are
-instruction-level observations, not partial exact credit.
+The source retains reads through the loader's returned pointer at all three
+sites. List commands retain the destination selected before loading, then
+look up the sprite entry for later operations.
 
-The complete 6,121-byte interpreter comparison was attempted before and after
-the change. Both stop at the same unresolved local `?$basic_string_ctor` REL32
-provider; no canonical mismatch offset or byte-equality result is available.
-The target audit still closes the full callable, its 23-way table and 6,216-byte
-payload. No new source-present or exact ledger entry was made.
-
-Only `exact-first-scenario-command-update` selects this source. No shared type,
-provider, compiler profile, relocation mapping or accepted consumer changed.
-The focused CI and whitespace checks pass. Evidence is retained under
-`build/frontier-scenario-texture-publication-20261110/`: before/after build
-reports and objects, fresh object disassembly, the pinned native publication
-ranges, and the complete target CFG audit.
+The old unresolved-constructor reports and removed trial objects are
+superseded by the [current complete interpreter comparisons](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+The interpreter remains unselected and nonexact; these data-flow observations
+do not confer partial exact credit.

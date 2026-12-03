@@ -25,32 +25,10 @@ The native installer at `0x456F05..0x456F1C` copies that second string into the
 entry's +0x98 member. Thus the key/resource distinction is not an invented
 malformed-state example.
 
-## Focused verification
+## Current source and comparison
 
-Both full interpreter builds were attempted with the existing unit
-`exact-first-scenario-command-update`. Both strict comparisons stop at the
-same unqualified local string copy constructor. The interpreter remains
-unselected and gains no exact credit; its 5,368-byte source section is not
-an exact match to the native 6,121-byte callable / 6,216-byte payload.
-
-A complete before/after COFF differential accounts for all 300 non-debug
-sections and 677 relocation records. The 299 non-root sections, including
-EH code/data, are unchanged. The root adds `ADD EAX,0xB4` after its real map
-iterator returns a pair pointer. Every other byte change follows the resulting
-branch/label displacement or compiler alignment adjustment; all 182 direct
-branches and all 266 root relocations are checked. The 23-case table retains
-its targets, adjusted only for the shifted code positions.
-
-A bounded instruction witness executes the native and compiled argument
-selection up to, but not through, the first concatenation call. Winner/loser
-aliases, an equal key/resource control and heap-backed strings all select the
-native field after the fix. The old compiled source selects the wrong field
-for each alias. This does not execute string concatenation, graphics or the
-complete interpreter.
-
-Evidence: `build/frontier-scenario-command-control-20261110/` contains both
-objects/build reports, the complete native CFG audit, the exact phase-5 caller
-report and `verification.json`. The reproducer is
-`.analysis/frontier-scenario-command-control-20261110/verify.py`.
-Only the interpreter TU consumes the edited source. No shared header,
-manifest, source pin or acceptance ledger was changed.
+The source retains this resource-name selection in command 3. The phase-five
+caller remains accepted at 991 bytes, while the interpreter remains unselected.
+Its former unresolved-constructor reports and removed before/after trial files
+are superseded by the [current complete comparisons](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+The target field selection above is the durable evidence for the correction.

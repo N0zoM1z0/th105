@@ -36,11 +36,16 @@ extents and relocations. Historical objects or receipts do not replace it.
   qualified 48-object compiler context. Related private recipes remain under
   `.analysis/`.
 - The selected design-loader graph is reproducible from checkpoint `8a7d53b9`
-  and `exact-first-csv-file-loading`. Current comparison evidence and the
-  unretained `ScenarioContextActualObjects` experiment are under
+  and `exact-first-csv-file-loading`. Current comparison evidence is under
   `build/design-load-work/`; see the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
   The older frontier design/title binaries and copied SDK build trees are
   superseded. Their private source recipes remain available.
+- The current Scenario interpreter graph lives in `build/scenario-command-work/`.
+  Keep its command JSON, real provider objects and source/binding inputs,
+  `RootCompleteRelocations` outputs, current comparisons and stack listing.
+  Its link also needs prebuilt inputs under `build/match-units/`; do not clear
+  that directory wholesale before handoff. See the
+  [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - Pinned C2 tracing uses `build/bgm-frame-work/c2.pdb`, its symbol map and
   `c2dis.py`; retain those inputs and the relevant private GDB recipes.
 - Font native witnesses and execution inputs remain under
