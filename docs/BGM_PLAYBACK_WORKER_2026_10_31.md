@@ -182,6 +182,17 @@ worker build. The ordinary linked start comparison is still nonexact at
 bytes. All nine accepted functions in the affected stream, service-load and
 worker units replay exactly, including the 19-byte setter.
 
+In the private CIL graph the 339-byte baseline already receives `this` in
+EAX. All six direct calls resolve, but the unaligned frame lets VC8 keep zero
+in EBP even after EBX takes `timeGetTime`; the native frame uses EBX for zero
+first and uses immediates after that register is overwritten. Compare that
+allocation before tuning each zero comparison separately. A named buffer
+reference addresses the volume load through ESI but folds each later guard's
+reload into its test, yielding 337 bytes. An explicit early return after the state-driven
+update moves that call ahead of the scheduled-start branch, unlike the target.
+Neither control changes the selected source. The complete diffs are in
+`build/bgm-start-call-work/*-start-diff.txt`.
+
 ## Update's shared return
 
 Writing both linked-stream checks as explicit true/false returns lets VC8
