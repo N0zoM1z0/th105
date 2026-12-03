@@ -23,6 +23,10 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Recent verified checkpoints
 
+- `0x00461B70`, Fighter PAT and palette loader: **3,885/3,885 + 215 EH bytes**.
+  Both post-append deque decrements now use the native head-offset lifetime.
+  The exact caller and placement-copy provider also replay unchanged. See
+  [the PAT note](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#exact-match).
 - `0x0043E2E0`, scene resource bootstrap: **3,722/3,722 + 158 EH bytes**.
   The same-TU out-of-line deque instantiation recovers the native stack slots
   without LTCG. Both deque providers revalidate in the same object. See
@@ -80,12 +84,6 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   native receiver slot, but shrink the frame to `0x278`. Reconcile the event
   and the two last-string iterators before selecting that control. See
   [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
-- **Fighter PAT loader `0x00461B70`:** selected, four differing bytes. The
-  standard `/GL` build restores both deque range-check load orders but
-  changes inlining. The actual `0x00461940` placement-copy provider is now
-  exact with its cleanup data; use it to preserve both out-of-line calls in
-  the next linked control. See
-  [the PAT note](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#ltcg-load-order-and-the-real-placement-copy).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong

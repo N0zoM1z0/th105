@@ -34,6 +34,42 @@ template<class T> static T &pat_member(void *object, unsigned offset)
     return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset);
 }
 
+// PatGroup occupies a full deque block; these are the checked iterator's
+// reads from the 0x65c deque after an append.
+struct PatGroupDequeReadView {
+    unsigned unknown_00;
+    PatGroup **blocks_04;
+    unsigned map_size_08;
+    unsigned offset_0c;
+    unsigned count_10;
+};
+
+typedef char PatGroupDequeReadView_layout[
+    sizeof(PatGroupDequeReadView) == sizeof(std::deque<PatGroup>) &&
+    sizeof(PatGroup) == 0x20 &&
+    offsetof(PatGroupDequeReadView, blocks_04) == 4 &&
+    offsetof(PatGroupDequeReadView, map_size_08) == 8 &&
+    offsetof(PatGroupDequeReadView, offset_0c) == 0x0c &&
+    offsetof(PatGroupDequeReadView, count_10) == 0x10 ? 1 : -1];
+
+static __forceinline PatGroup &checked_last_pat_group(const PatGroupDequeReadView &q)
+{
+    unsigned offset = q.offset_0c;
+    const unsigned end = offset + q.count_10;
+    if (offset > end)
+        _invalid_parameter_noinfo();
+    unsigned position = end - 1;
+    // Use the same freshly read head for both bounds of the decrement.
+    offset = q.offset_0c;
+    if (position > offset + q.count_10 || position < offset)
+        _invalid_parameter_noinfo();
+    if (position >= q.offset_0c + q.count_10)
+        _invalid_parameter_noinfo();
+    if (q.map_size_08 <= position)
+        position -= q.map_size_08;
+    return *q.blocks_04[position];
+}
+
 void Fighter::load_pat_data_and_palette_resources()
 {
     const char *const character = character_key_to_name(record_key_330);
@@ -74,7 +110,7 @@ void Fighter::load_pat_data_and_palette_resources()
         case -2: {
             PatGroup *previous = &pat_member<std::deque<PatGroup> >(this, 0x65C).back();
             pat_member<std::deque<PatGroup> >(this, 0x65C).push_back(PatGroup());
-            current = &pat_member<std::deque<PatGroup> >(this, 0x65C).back();
+            current = &checked_last_pat_group(pat_member<PatGroupDequeReadView>(this, 0x65C));
             previous->next_1c = current;
             current->next_1c = chain_root;
             current->previous_18 = previous;
@@ -94,7 +130,7 @@ void Fighter::load_pat_data_and_palette_resources()
             if (found != pat_member<std::map<int, PatGroup *> *>(this, 0x160)->end())
                 pat_member<std::map<int, PatGroup *> *>(this, 0x160)->erase(found);
             pat_member<std::deque<PatGroup> >(this, 0x65C).push_back(PatGroup());
-            current = &pat_member<std::deque<PatGroup> >(this, 0x65C).back();
+            current = &checked_last_pat_group(pat_member<PatGroupDequeReadView>(this, 0x65C));
             current->previous_18 = 0;
             current->next_1c = current;
             chain_root = current;

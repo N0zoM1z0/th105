@@ -2982,7 +2982,7 @@ origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete3885-byte/1227-instruction main CFG has1226 reachable instructions, one pinned internal alignment operation, RET0 and a separately reviewed123-byte vector range-error provider. Exact Fighter resource initializer463070 calls at46308A. Character PAT/palette paths, texture registration, signed group commands -1/-2, chain/alias policy, full136-byte frame format and optional owned payloads establish authored ownership independently of STL/CRT providers. Complete3885-byte public source remains nonexact at four byte positions in two STL range-check load orders; first+866. Native3A8 frame/33 guards recovered. No helper-origin credit. docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
+evidence = "The complete 3885-byte callable matches, including the vector range-error edge and one internal alignment instruction. The exact fighter resource initializer at 0x00463070 calls it at 0x0046308A. PAT and palette selection, texture registration, group and alias handling, and the frame record format establish authored ownership independently of STL/CRT providers. docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
 required_body_hashes = [
   { address = "0x00461B70", size = 3885, sha256 = "8705c5b085b7e7c1977252b79929296687a251f1e22216c9521d02143f934d42" },
 ]

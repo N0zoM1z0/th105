@@ -21,6 +21,21 @@ size = 10
 sha256 = "338c62f89c557364936e0223bd0addb4b73fd0000c621141e9fa39b98c286872"
 
 [[functions]]
+address = "0x00461B70"
+main_size = 3885
+main_end = "0x00462A9C"
+main_excluded_bytes = 3
+owned_bytes = 3882
+exact_evidence = "exact-first-fighter-pat-resources; build/fighter-pat-work/sol-cont11-formal-root.json; docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md"
+evidence = "The direct jump at 0x004621DB skips one neutral alignment instruction. The strict unit compares the complete physical span, including the alignment."
+
+[[functions.main_exclusions]]
+start = "0x004621DD"
+end = "0x004621DF"
+size = 3
+sha256 = "53e090edb4fca0626d458dbefa0ae1bcbffc511ed159f1a70641610ad0d9a200"
+
+[[functions]]
 address = "0x004CADB0"
 main_size = 41511
 main_end = "0x004D4FD6"

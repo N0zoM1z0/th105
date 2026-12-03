@@ -1,18 +1,29 @@
 # Fighter PAT and palette resource loading 0x00461B70
 
-Source registration was updated on 2026-11-04; see `LARGE_SOURCE_REGISTRATION_2026_11_04.md`. Earlier references to unselected status are historical.
+## Exact match
 
-The selected COFF loader is still 3,885 bytes with four differing byte
-positions in two deque iterator range checks. The linked root now reproduces
-the target's load order at both checks, but changes other code. See the
-[linked controls](#ltcg-load-order-and-the-real-placement-copy) below. The
-3,898-byte reports describe the earlier source.
+The two post-append deque reads reuse one freshly loaded head offset for
+both bounds of the checked decrement. They read the head again for the
+following dereference check, as the target does. A narrow, offset-checked
+view of the deque at `Fighter+0x65C` expresses this without changing the
+actual appends, the pre-append `back()` or any of the guards. Merely reversing
+the addition in source does not fix the loads.
 
-The complete source in `src/battle/FighterPatResourceLoading.cpp` compiles as
-`exact-first-fighter-pat-resources`. Its complete 3898-byte COFF section remains
-**nonexact+13** against the 3885-byte target. It is identified/unselected;
-`implemented.csv` and `matches.csv` are unchanged. The root adds one observed
-authored identity, with no helper-origin or exact credit.
+The ordinary VC8 SP1 COFF build matches **3,885/3,885 bytes**, including 94
+relocations and the alignment LEA at `0x004621DD`. There are **3,882 authored
+bytes** after excluding the LEA. Separate relocation replay matches all
+**123 EH code bytes** at `0x006BB000` and **92 EH data bytes** at `0x006E0C78`.
+The seven unwind parents are `[-1, 0, 1, 2, 2, 2, 2]`. The exact fighter
+resource initializer at `0x00463070` and the placement-copy provider at
+`0x00461940` also replay unchanged.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-fighter-pat-resources --compare --json
+```
+
+See `sol-cont11-formal-root.json` and `sol-cont11-formal-eh.json` under
+`build/fighter-pat-work/`. The earlier comparisons below describe the
+rejected sources.
 
 ## Observed target closure
 
@@ -136,9 +147,8 @@ alignment.
 scripts/repo-python scripts/build.py --unit exact-first-fighter-pat-resources --compare --json
 ```
 
-Target-only audit exits 0. Build/object audit report nonexact and exit 1 as
-expected. Public receipts are `formal-first.json`, `formal-second.json`,
-`public-target-audit.json` and `public-object-audit.json` in the build directory.
+The initial build and object audits reported nonexact. Their receipts are
+historical; use the exact replay above for the current source.
 All actual REL32 targets, initialized format objects, palette receiver and EH
 entry are qualified through the ordinary comparator. There are no relocation
 masks, extent waivers, copied target code, assembly, inert locals or padding.
@@ -155,9 +165,9 @@ The target-backed floating relocation audit passes all 1999 references.
 The final `scripts/repo-python scripts/function-origins.py --check` read-back
 passes all 4024 rows; its receipt is `origins-check.log` in the build directory.
 
-## Remaining load order traced before register allocation, 2026-12-02
+## Earlier load-order diagnosis
 
-A fresh complete comparison still has 3,885 bytes and exactly four unequal
+The former complete comparison had 3,885 bytes and exactly four unequal
 positions: +866/+869 and +1169/+1172. The canonical candidate remains
 `9e978b66bcfec49e27e802dc9ac4285608a43ba327ab15822a99afde07b38baa`.
 Each pair reverses the `_Myoff`/+0x0c and `_Mysize`/+0x10 loads in a deque
@@ -193,10 +203,12 @@ no source/header/profile changes are retained.
 `build/fighter-pat-work/` retains `baseline.json`, the complete `diff.py` replay,
 `source-watch.txt`, `sort-keys.txt`, and the small C2 disassemblies. `trace.py`
 and `keys.gdb` reproduce the sorting keys from the selected source. The traced
-native object also replays to the unchanged four-byte candidate. Further work
-should recover genuine source lifetimes or compilation context affecting the
-rank inputs; changing only the written order of the sum cannot explain this
-observed sort.
+native object also replays to the unchanged four-byte candidate. Later traces
+(`sol-cont11-keys-coff.txt`, `real-cont11-keys.txt` and the corresponding
+`regorder` logs) show that both COFF and CIL initially sort the memory operands
+size-first. The linked control already has the final off-first operands after
+`Lower`, before register coloring or instruction scheduling. The checked
+head lifetime in the exact COFF source avoids relying on the linked context.
 
 ## LTCG load order and the real placement copy
 

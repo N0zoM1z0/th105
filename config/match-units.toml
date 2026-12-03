@@ -23931,7 +23931,7 @@ source = "src/battle/FighterPatResourceLoading.cpp"
 object = "build/match-units/ExactFirst_FighterPatResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete Fighter PAT/palette loader461B70 now3885/native3885 through real shared reader operations. Four canonical differing bytes remain in two deque-iterator range-check load orders, first+866. No exact credit. docs/EFFECT_READER_FORWARDING_EXACT_2026_10_31.md."
+notes = "Complete 3885-byte Fighter PAT and palette loader matches with the native checked-deque decrement. One three-byte alignment instruction is compared but excluded from authored ownership. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md for the complete EH replay."
 
 [[units.exact-first-fighter-pat-resources.functions]]
 address = "0x00461B70"
