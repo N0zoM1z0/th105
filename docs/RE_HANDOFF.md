@@ -28,6 +28,12 @@ first slot (`90 dd 41 00`), rather than the old incorrect trailing data.
 scripts/repo-python scripts/build.py --unit network-winsock-base-destructor --compare --json
 ```
 
+CRT setup thunk `0x006BE950` is classified separately from authored code. Its
+slot at `0x006C02DC` is in the C++ initializer range that `__cinit` walks.
+The thunk passes the battle setup singleton `0x006FBCC0` to `0x00426B80`.
+That three-byte destination only returns its receiver; its source ownership
+is still open.
+
 Two other focused controls remain nonexact: `0x0046FF30` keeps its two
 head/count operand differences with an explicit iterator dereference; deque
 subscript outlines a helper. `0x0041FAD0` keeps its three-instruction

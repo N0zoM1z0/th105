@@ -1968,6 +1968,24 @@ required_tail_jumps = [
 ]
 
 [[rules]]
+id = "vc8-battle-setup-static-initializer-106a"
+addresses = ["0x006BE950"]
+expected_count = 1
+expected_bytes = 10
+expected_names = ["sub_6BE950"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "inferred"
+evidence = "The CRT C++ initializer table slot at 0x006C02DC points to a complete MOV ECX,0x006FBCC0; JMP 0x00426B80 adapter. __cinit walks [0x006C02CC,0x006C0398) at 0x0068E2CA..0x0068E2E9. The adapter is separate from its no-store constructor-shaped destination, whose source ownership remains under review."
+required_body_hashes = [{ address = "0x006BE950", size = 10, sha256 = "b96cecfe2cd96e6b230e2739b600c6101e9ba9784b178348e3762379ee7c0c24" }]
+required_dword_values = [
+  { address = "0x0068E2CB", value = "0x006C02CC" },
+  { address = "0x0068E2D2", value = "0x006C0398" },
+  { address = "0x006C02DC", value = "0x006BE950" },
+]
+
+[[rules]]
 id = "vc8-global-static-destructor-aliases-106a"
 addresses = ["0x006BEDE0", "0x006BEF00", "0x006BEF10", "0x006BEFA0", "0x006BEFB0", "0x006BF090", "0x006BF0E0", "0x006BF170", "0x006BF180", "0x006BF1D0", "0x006BF220", "0x006BF230", "0x006BF240", "0x006BF250", "0x006BF260", "0x006BF270", "0x006BF280", "0x006BF300"]
 expected_count = 18
