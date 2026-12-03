@@ -434,3 +434,18 @@ reverse. The `||` change causes the 869/901 flips and the 848 split causes
 the 908 flip. Those orders depend on global numbering, and the current
 869/908 source shapes were tuned against the present 817/848 structure.
 The footer position and `mov edi, 1` remain open under both variants.
+
+The host swap needs nothing beyond these two block shapes. A gdb run on the
+current source that forces `FgTailMergeWithoutCheck` to return 0 for case 0's
+retire and 1 for 848's (`build/udonge-headmerge-work/forcewc.gdb`) produces
+the target hosts. No other part of the function changes, and 817 is left
+with only `mov edi, 1` and the footer position.
+
+Our results come from two shapes. For case 0, the `jcc` before the retire
+targets the label right after it (the second test), so the without-check
+rule applies. For 848, the `frame == 0` test is threaded past its skip label
+to the switch exit, so the label after the retire is no longer the jump
+target and the rule fails. The original therefore had a label or threading
+difference at these two sites that is invisible to the optimizer: the
+`||`/split rewrites change commutative operand order elsewhere, so they
+alter optimizer-level IL. `else if` folds away.
