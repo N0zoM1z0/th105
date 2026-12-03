@@ -553,7 +553,12 @@ target lacks, so LTCG does not explain the register.
     increments the two counters flips it, and that breaks the layout.
   - Object responses 0x46C930 loads `candidate_output_2a` with `movzx`, while
     the general hit resolver's identical store uses `mov ax`. `short`, `int` and
-    local-variable conversions do not change it.
+    local-variable conversions do not change it. Neither do a signed
+    `result_186`, two-byte struct copies, or a late-defined single-store helper
+    with a `short`, `int`, `unsigned` or `unsigned short` parameter: c2 folds the
+    extension when the load sits next to the store. A late-defined helper
+    that performs all three result stores does keep `movzx`, but it evaluates
+    the load before the other two stores and colors it in EBP (166 bytes).
   - The animation, fighter and select transforms (0x435360, 0x435740,
     0x45E6E0, 0x41FAD0) differ only in where `push edi` or `lea edi, [esi+4]`
     sits relative to the first `fild`. Pivot declaration order, constness and a
