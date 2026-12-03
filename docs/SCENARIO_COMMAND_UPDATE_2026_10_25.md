@@ -100,6 +100,17 @@ iterator gives consistent reuse at `esp+10`, but frame `270` and incorrect
 event/outgoing-string cleanup slots (`ebp-268` / `ebp-274`). Its 6,208-byte
 payload still first differs at +22. The current local-lifetime source is
 retained; reuse may reflect different original lifetimes or compiler packing.
+Sharing only the four scans inside the switch also lowers the COFF frame
+from `0x288` to `0x270` (`shared-switch-scans.json`). The three maintenance
+iterators do not account for that 24-byte reduction. Direct-initializing just
+the first iterator changes its store order but leaves the saved receiver at
+`esp+0x30`.
+
+Using the SDK deque directly for the locked peek outlines `.front()` or the
+iterator dereference in ordinary COFF. In the closed CIL graph, `*begin()`
+retains 216 direct relocations, the 6,248-byte section and the same frame and
+first mismatch (`NativeDequeBegin-compare.json`). Keep the current peek
+source for now; it still exposes the target's inline checks in both builds.
 
 The generated lower-bound (153 bytes), tree advance (126) and node allocation
 (100) still pass their complete comparisons. The 122-byte linked find still
