@@ -7,6 +7,11 @@ Use `gpt-6.2-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`CollisionContext::resolve_general_attack_hit @ 0x0046BF80` matches
+1,579/1,579. The explicit unboosted surface exit puts the common action
+assignment at the native address. The 285-byte attack-candidate caller
+also replays. See [the resolver note](GENERAL_HIT_RESOLVER_2026_10_27.md).
+
 `NetworkWinsock_accept_connection @ 0x00415AB0` matches 223/223 plus
 95 cleanup EH bytes. The shared guard restores both unwind calls; the
 owner-first declaration lets VC8 recover ECX sender and EDX owner at the

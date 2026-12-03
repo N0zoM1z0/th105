@@ -3136,20 +3136,6 @@ required_body_hashes = [{ address = "0x00414D50", size = 140, sha256 = "70b69513
 required_direct_edges = [{ caller = "0x00418040", site = "0x00418044", target = "0x00414D50", caller_status = "matching" }]
 
 [[rules]]
-id = "general-hit-resolver-authored-106a"
-addresses = ["0x0046BF80"]
-expected_count = 1
-expected_bytes = 1579
-expected_names = ["sub_46BF80"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Canonical-exact attack-candidate resolver46DA10 calls this complete395-instruction1579-byte RET8 root at46DB22. Threshold/guard-break action selection, practice-mode gate, hit/resource scaling, owner/victim counters, depletion/action virtuals and collision effects establish authored game policy. Typed source1581 remains nonexact+449. docs/GENERAL_HIT_RESOLVER_2026_10_27.md."
-required_body_hashes = [{ address = "0x0046BF80", size = 1579, sha256 = "6b8c8e4f782020e3225e7aba799448ba3a4cc0cc6bffda61da9a9a52345d5f4e" }]
-required_direct_edges = [{ caller = "0x0046DA10", site = "0x0046DB22", target = "0x0046BF80", caller_status = "matching" }]
-
-[[rules]]
 id = "profile-deck-constructor-authored-106a"
 addresses = ["0x0044AAC0"]
 expected_count = 1

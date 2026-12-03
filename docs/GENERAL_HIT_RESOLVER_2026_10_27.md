@@ -1,6 +1,26 @@
 # General hit resolver 0x0046BF80
 
-## State and target evidence
+## Exact result
+
+The unboosted surface-action branch now assigns the action and explicitly
+continues at `action_decided`. VC8 places the common assignment at
+`0x0046C18D`, where both native unboosted paths reach it. Writing that exit
+only on the other path leaves the old placement. Separate early exits from
+both the terminal and surface cases also match; the smaller source change
+is selected.
+
+The [prior C2 trace](#resource-conversion-and-isolated-action-tail-2026-12-02)
+identified the late merge; the selected ordinary COFF build now matches the
+whole 1,579-byte body, without any code or relocation exceptions. The
+285-byte attack-candidate caller at `0x0046DA10` replays, including the edge
+at `0x0046DB22`.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-general-hit-resolver --compare --json
+scripts/repo-python scripts/build.py --unit cross-v106a-candidate-fighter-resolver --compare --json
+```
+
+## Earlier source recovery and target evidence
 
 The Oct27 source correction in src/battle/GeneralHitResolver.cpp was
 unselected/nonexact and added no ledger credit at that checkpoint. The Oct29

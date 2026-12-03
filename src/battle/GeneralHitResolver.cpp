@@ -4,8 +4,7 @@
 #include "characters/AnimationSequenceVirtuals.hpp"
 
 namespace th105 {
-// Complete source-present JP1.06a hypothesis; canonical comparison remains nonexact.
-// docs/GENERAL_HIT_RESOLVER_2026_10_27.md.
+// JP1.06a general hit resolver; see docs/GENERAL_HIT_RESOLVER_2026_10_27.md.
 struct BattleInputGate;
 extern BattleInputGate *g_battle_input_gate;
 
@@ -86,7 +85,10 @@ threshold_done:
                     if (action == 0x47) selected_action = 0x4a;
                     else if (action == 0x49) selected_action = 0x58;
                     else selected_action = action;
-                } else selected_action = action;
+                } else {
+                    selected_action = action;
+                    goto action_decided;
+                }
             } else if ((fighter->frame_158->flags_4c & 1) != 0) {
                 if ((candidate->prepared_frame_1a4->flags_50 & 1) != 0)
                     selected_action = static_cast<unsigned short>(action_bias + 0x38);
@@ -112,6 +114,7 @@ threshold_done:
         fighter->field_4a4 = 0x14;
     }
 
+action_decided:
     if (static_cast<signed char>(
             is_state_13c_in_32_95(fighter)) == 0) {
         for (int i = 0; i <= action_bias && i < 3; ++i) {
