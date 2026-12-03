@@ -2932,7 +2932,7 @@ origin = "authored_game"
 subsystem = "render"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete291-byte/83-instruction ESI font begin and reviewed renderer412670 call412706 establish authored GDI/style/cursor/color/list policy. The selected genuine owner/render CIL body has target64-byte frame/full EDI save scope, remains nonexact+59 with10 differing publication/read/push bytes, and passes4320 bounded actual-instruction observer cases. Runtime/list helpers receive no separate credit. Native291/84/+7 remains diagnostic; no original nominal type/TU, real GDI/EH or exact claim. docs/TEXT_FONT_BEGIN_CONTEXT_2026_10_22.md."
+evidence = "Exact 291-byte font begin and renderer call at 0x00412706 establish the authored GDI initialization, cursor, color and list cleanup policy. The owner/render CIL graph recovers the private ESI entry. docs/TEXT_FONT_BEGIN_CONTEXT_2026_10_22.md."
 required_body_hashes = [
   { address = "0x004119A0", size = 291, sha256 = "1c9a673b94a0d9a20e34859f3dc3ef0841720700f1a13cb1e318b3314358cf00" },
 ]

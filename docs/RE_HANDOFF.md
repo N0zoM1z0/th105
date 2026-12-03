@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`start_text_render @ 0x004119A0` matches 291/291 through its real
+renderer call. A const reference to the HWND slot preserves font-handle
+publication before the window read. The native font routines and
+text-texture creation bodies replayed. See
+[the font begin note](TEXT_FONT_BEGIN_CONTEXT_2026_10_22.md).
+
 `D3DBackend::~D3DBackend @ 0x00414770` matches 103/103 plus all 101
 cleanup EH bytes. Compiling the existing COM shutdown separately
 preserves the call at `0x004147A2`; same-input LTCG inlined it.

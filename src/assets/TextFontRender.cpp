@@ -36,7 +36,8 @@ static void __stdcall start_text_render(TextTextureFontView *font)
     font->font_004 = CreateFontA(font->config_00c.height_108, 0, 0, 0,
         font->config_00c.weight_10c, font->config_00c.italic_110, 0, 0, 0x80, 4, 0, 2, 0x31,
         font->config_00c.face_000);
-    font->dc_000 = GetDC(g_main_window);
+    HWND__ *const &window = g_main_window;
+    font->dc_000 = GetDC(window);
     font->old_font_008 = SelectObject(font->dc_000, font->font_004);
     TextMetricsA metrics;
     GetTextMetricsA(font->dc_000, &metrics);

@@ -1,6 +1,21 @@
-# Font begin: actual CIL context and remaining publication window
+# Font begin: native handle publication and private ESI entry
 
-Begin 4119A0 now selects the real owner/render CIL body. It naturally reproduces
+`start_text_render @ 0x004119A0` now matches all 291 bytes in
+`gpt-web-text-font-color-linked`. Binding a const reference to
+`g_main_window` before calling `GetDC` preserves the actual HWND slot
+and makes VC8 publish the font handle before loading and pushing the
+window handle. Naming the new font or copying it with `memcpy` did not
+change the old instruction order.
+
+The comparison verifies four direct calls, five data references and the
+actual private call from the renderer at `0x00412706`. Color, reset and
+finish remain exact in the same DLL. The affected native font comparisons
+and both text-texture creation bodies also replayed. See
+`build/font-begin-order-work/formal-{linked,coff,texture}.json`.
+
+## Earlier nonexact comparison
+
+The initial selection used the real owner/render CIL body. It naturally reproduces
 the target 64-byte frame, full EDI save scope and 83-instruction boundary. It
 remains nonexact 291 bytes/+59: ten bytes reorder font-handle publication,
 HWND reading and the outgoing argument store. Every other byte agrees.
