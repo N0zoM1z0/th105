@@ -596,7 +596,7 @@ origin = "authored_game"
 subsystem = "characters"
 disposition = "authored"
 confidence = "observed"
-evidence = "All fifteen canonical-exact roster TObjectManagerBase destructors call this shared release_all_tracked_objects helper before destroying the list and class-specific handle pool. Existing ordinary std::list source compiles to the full 122-byte target extent; the only canonical residual is EAX-versus-EDX scheduling when reading the independently proved CharacterObject handle at +0x334. Its target body is instruction-isomorphic to effect release helper 0x0046EEB0 apart from that handle offset."
+evidence = "All fifteen exact roster manager destructors call this exact 122-byte helper before destroying the list and pool. It releases the actual CharacterObject token at +0x334 and clears the checked list."
 
 [[rules]]
 id = "komachi-object-pair-emitter-authored-106a"

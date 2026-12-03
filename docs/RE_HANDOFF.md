@@ -11,7 +11,8 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 119/119. A const reference to the actual token restores the EAX load.
 The exact specialized manager destructor and Scenario callers replayed.
 The same shape gives 122/122 for shared effect release `0x0046EEB0`;
-all thirteen accepted direct callers replayed.
+all thirteen accepted direct callers replayed. Roster release
+`0x0056DA90` also matches 122/122, with 31 accepted callers replayed.
 
 `SystemEffectObjectManager_update_and_prune @ 0x00456D70` matches
 201/201. A const reference to the real token recovers the native

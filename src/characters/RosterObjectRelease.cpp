@@ -32,7 +32,7 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::release_all_tracked_objects
     for (typename TrackedObjectList::iterator current = manager->linked_objects_54.begin();
          current != manager->linked_objects_54.end();
          ++current) {
-        unsigned handle_token = (*current)->handle_token_004;
+        const unsigned &handle_token = (*current)->handle_token_004;
         handle_pool_04.release_handle(handle_token);
     }
     manager->linked_objects_54.clear();

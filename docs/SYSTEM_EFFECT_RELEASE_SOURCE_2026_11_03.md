@@ -18,7 +18,11 @@ The same reference in the shared effect release at `0x0046EEB0`
 recovers its entire 122-byte body, using the real `+0x15C` token field.
 Thirteen accepted callers replayed across the effect/InfoManager units.
 See `build/system-release-work/formal-effect-release.json` and the
-`*-calls-0x0046EEB0.json` reports.
+`*-calls-0x0046EEB0.json` reports. Roster release `0x0056DA90` also
+matches 122/122 with a reference to its `+0x334` token. All 31 accepted
+direct callers, including the fifteen roster manager destructors, replayed.
+See `build/system-release-work/formal-roster-release.json` and the
+`*-calls-0x0056DA90.json` reports.
 
 ## Earlier comparison
 
