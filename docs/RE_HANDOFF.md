@@ -23,6 +23,11 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Recent verified checkpoints
 
+- `0x0053CEA0`, Youmu object update: **25,944/25,944 + full 26,576-byte
+  switch payload**. Two case-901 fade shapes fix the order of the label's
+  references, which decides which fades the final-flow merges pair. See
+  [the Youmu note](YOUMU_OBJECT_UPDATE_2026_10_25.md#exact-match-2026-12-03)
+  and the playbook section on label reference order.
 - `0x00412B10`, UDP owner constructor: **357/357 + 13-state cleanup EH**.
   The real endpoint vector, COFF token-deque destructor and `/Ob0` CIL
   `_Tree::_Tidy` members recover the four native cleanup receivers. The
@@ -50,9 +55,9 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Current focus: the four character action roots
 
-Alice `0x004FCAB0`, Reimu `0x00496540`, Udonge `0x005D46C0` and Youmu
-`0x0053CEA0` hold 74% of the remaining authored bytes. Alice and Youmu each
-fail on one VC8 tail-merge or register-coloring residual; Reimu still has broad
+Youmu `0x0053CEA0` is now exact (see recent checkpoints). Alice `0x004FCAB0`,
+Reimu `0x00496540` and Udonge `0x005D46C0` remain. Alice fails on one VC8
+tail-merge and one register-coloring residual; Reimu still has broad
 differences. See the per-root notes and
 [the giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md).
 

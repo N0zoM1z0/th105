@@ -597,3 +597,47 @@ resets that value, so it never reaches the 901/930 comparison. The original
 must therefore have compared this pair with at least 2 saved bytes. Either
 the comparison came through a path that does not reset, or a third
 predecessor of the same label merged first.
+
+## Exact match, 2026-12-03
+
+`YoumuObject_update_action_state @ 0x0053CEA0` is now **exact**: all 25,944
+callable bytes and the full 26,576-byte payload (12 tables, 108 words, 200
+index bytes; payload SHA-256 `4cc99136...`):
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-youmu-object-update --compare --json
+```
+
+The fix changes two source lines in case 901:
+
+```cpp
+case 0: ... if(color_a_113>=15) color_a_113-=15; else if(color_a_113<15) RETIRE(); break;
+case 2: ... if(time_counter_144<10) break; if(color_a_113>=20) color_a_113-=20; else RETIRE(); break;
+```
+
+Neither line changes the final instructions of its own phase. Both change the
+**reference order** of 901's post-switch `FRAME_EXIT` label, and that order
+decides the final-flow merges:
+
+1. `FgTryCommonHeadMerge` (`0x10B30F00`) runs once at that label because the
+   label follows `RADIAL_901`'s closing `RETIRE()`. It pairs the first two
+   unconditional jumps whose last instruction matches, with no size
+   threshold. With phase 0 first in the list, it took phase 0 with phase 3/4
+   (both end `mov [esi+0x113], al`). That pulled phase 3/4 out of the later
+   batch that merges every fade into case 823's 20-step host.
+2. The redundant `else if(color_a_113<15)` is folded only in c2. The nested
+   structure it leaves gives phase 0 a jump pad, so phase 0's jump is threaded
+   later and moves to the end of the reference list. The head merge then
+   takes phase 1 with phase 5 instead.
+3. The original phase-2 nesting (`if(time>=10){...} break;`) had the same
+   effect and moved phase 2 *behind* phase 3/4. With the early `break`,
+   phase 2 comes first, so case 823's block gains 20 saved bytes before it
+   meets phase 3/4. Phase 3/4 and 930 phase 4 therefore both keep their own
+   `sub al, 0xa`, and their checks merge at 21 bytes with 901 as host.
+
+Bounded gdb controls reproduced the target before the source was found.
+Vetoing the phase-0 head merges, or all head merges at that label, in the
+early-break build gives the exact bytes. Reproduce with
+`build/udonge-headmerge-work/{vetochm2,vetochm4,cascade,labels3}.gdb` and
+`ysweep.py`. Cast, `FADE` `do/while(0)`, `if(1)`, inner `default:` and
+per-case `FRAME_EXIT()` variants are byte-neutral or worse.

@@ -21716,7 +21716,7 @@ source = "src/characters/YoumuObjectActionState.cpp"
 object = "build/match-units/ExactFirst_YoumuObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a YoumuObject slot28 update53CEA0 compiling hypothesis;25944 callable/full26576 target. Unselected pending further instruction/source-shape review; no implemented or exact credit. docs/YOUMU_OBJECT_UPDATE_2026_10_25.md."
+notes = "Exact JP1.06a YoumuObject slot28 update 0x53CEA0: 25944 callable and 26576 payload bytes, 12 tables and the 200-byte index map. docs/YOUMU_OBJECT_UPDATE_2026_10_25.md."
 
 [[units.exact-first-youmu-object-update.functions]]
 address = "0x0053CEA0"

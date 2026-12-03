@@ -646,6 +646,20 @@ in minutes.
      symbols; only keep `__forceinline` on tiny non-returning helpers verified
      against target call counts, and never hide early `return;` inside them.
 
+### Label reference order drives final-flow merges
+
+The final-flow merges compare a label's jumps in reference-list order, so
+which jumps get paired, and which block becomes the host, depends on that
+order. A jump is moved to the end of the list when it is threaded late
+through a jump pad. Nested `if` blocks, and redundant conditions that only c2
+folds (`else if(a<n)` after `if(a>=n)`), create such pads. Literal constants
+(`if(1)`), `do/while(0)` and plain braces are folded by the front end and
+change nothing. Youmu `0x53CEA0` became exact by reordering two fades this way
+([note](YOUMU_OBJECT_UPDATE_2026_10_25.md#exact-match-2026-12-03)). To diagnose,
+print `[label+0x28]` reference lines at `FgTryCommonTailMerge` entry
+(`0x10B306C0`) and the threshold at `0x10B30B74`. Before searching for
+source, veto single merges in gdb to confirm the target state.
+
 ### Object-root `c2.dll` pitfalls & fast diagnosis
 
 - **Control `TryTailMerge` host selection via branch polarity (`0x10B307E0`).**

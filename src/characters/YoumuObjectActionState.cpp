@@ -655,13 +655,13 @@ void YoumuObjectUpdateView::update_action_state()
   switch(sequence_index_13e) {
   case 0:
    scale_y_120=scale_x_11c=static_cast<float>(scale_x_11c+D(0.35f));
-   if(color_a_113>=15) color_a_113-=15; else RETIRE(); break;
+   if(color_a_113>=15) color_a_113-=15; else if(color_a_113<15) RETIRE(); break;
   case 1:
    velocity_y_f8-=D(0.2f); velocity_x_f4*=D(0.98f); rotation_12c+=field_370; field_370*=D(0.95f);
    scale_y_120=scale_x_11c=static_cast<float>(scale_x_11c+D(0.001f)); if(color_a_113>=5) color_a_113-=5; else RETIRE(); STEP(); break;
   case 2:
    MOVE(); STEP(); scale_x_11c+=D(0.1f); scale_y_120*=D(0.98f);
-   if(time_counter_144>=10) { if(color_a_113>=20) color_a_113-=20; else RETIRE(); } break;
+   if(time_counter_144<10) break; if(color_a_113>=20) color_a_113-=20; else RETIRE(); break;
   case 3: case 4:
    scale_y_120=scale_x_11c=static_cast<float>(scale_x_11c+params_340[1]); params_340[1]*=D(0.95f); advance_six(0);
    if(color_a_113>=10) color_a_113-=10; else RETIRE(); break;
