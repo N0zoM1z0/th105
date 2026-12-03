@@ -373,3 +373,41 @@ The target also keeps five in EBX for the phase-state comparison and modulo
 operation; the current compiler still rematerializes the constant at those
 sites, so action 812 is not exact. The root remains nonexact and its remote
 ownership boundary remains provisional.
+
+## Action 817 residual traced to three late-pass decisions (2026-12-03)
+
+`casediff` reports 6 hunks. The 850 and 903 hunks are padding and table
+addresses that move with the size difference. The real residual is in
+action 817 and has three parts. An exact-operand branch diff
+(`build/udonge-headmerge-work/brdiff.py`) found the third.
+
+1. **Dispatch constant.** The target keeps `mov edi, 1`, while ours emits
+   `lea edi, [ebx+1]`. `MscClean` (PreEncode) rewrites the constant only when
+   `xor ebx, ebx` comes first. At MscClean time, our dispatch block enter-loads
+   0 before 1. The target must have enter-loaded 1 first, and the scheduler
+   later put both in the final order. Every other `xor`/`lea [reg+1]` and
+   `mov reg, 1` site in the function already matches. This order is set when
+   `AvoidAirlocks` inserts enter-loads at the 817 dispatch block.
+2. **Footer position.** The target places the footer's head (`call
+   advance_frame; test; je L1; or eax,-1; add [esi+0x330],eax; jmp L2`) after
+   case 6/7, which falls into it, and case 9 ends with `jmp` to it. In ours,
+   the head follows case 9. Only `FgCodeMotion` phase 1 can produce the target
+   layout. It runs once, after the final flow-opt loop.
+   `FgCanMoveCode` refuses to move a block that its layout predecessor falls
+   into (`FgSafeLocation`). Our case 9 falls into the head. A gdb override of
+   that check moves the head after case 0's `jmp` rather than after case 6/7.
+   So in the target, either the head became movable only partway through the
+   walk, or the earlier jumps did not qualify. The airlock block L1 is
+   always inserted directly before its destination L2
+   (`FgInsertAirlockBlock`).
+3. **Retire host.** In case 0, the `counter >= limit` retire branches to
+   `0x4971A0` in the target (a footer retire in an earlier action, 21
+   references) but to `0x4967E4` in ours (139 references). Case 9's identical
+   check goes to `0x4967E4` in both. In our build, case 0's retire merges with
+   action 800's retire (line offset 44) in the first final pass.
+
+Neither combining the two retire checks of cases 0 and 9 into one `||`
+condition nor adding an explicit trailing `default:` or `case 5:` changes
+anything, except that the combined form adds hunks in 869/901. All three
+parts are late-pass ordering effects and probably share one source
+difference in action 817.
