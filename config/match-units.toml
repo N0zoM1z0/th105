@@ -23848,39 +23848,13 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 
-[units.vc8-scene-input-deque-origin]
-kind = "probe"
-source = "src/library/SceneInputDeque.cpp"
-object = "build/match-units/VC8_SceneInputDequeOrigin.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = true
-notes = "Out-of-line VC8 pointer-deque append and map growth used by the scene bootstrap. Both are compiler-owned."
-
-[[units.vc8-scene-input-deque-origin.functions]]
-address = "0x00618290"
-symbol_base = "?_Growmap@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@IAEXI@Z"
-rel32_targets = [
-  "??$_Allocate@PAPAUSceneBootstrapInputBase@th105@@@std@@YAPAPAPAUSceneBootstrapInputBase@th105@@IPAPAPAU12@@Z=0x00439580",
-  "??3@YAXPAX@Z=0x006898EA",
-  "?_Xlen@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@KAXXZ=0x00449940",
-  "_memmove_s=0x00689EB0",
-]
-
-[[units.vc8-scene-input-deque-origin.functions]]
-address = "0x006183F0"
-symbol_base = "?push_back@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@QAEXABQAUSceneBootstrapInputBase@th105@@@Z"
-rel32_targets = [
-  "??2@YAPAXI@Z=0x00689DCB",
-  "?_Growmap@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@IAEXI@Z=0x00618290",
-]
-
 [units.exact-first-scene-resource-bootstrap]
 kind = "probe"
 source = "src/engine/SceneResourceBootstrap.cpp"
 object = "build/match-units/ExactFirst_SceneResourceBootstrap.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete3722-byte scene resource bootstrap43E2E0: character names,48 policy mappings, keyboard/gamepad input, profiles/score and config audio. First complete3895-byte source compared early; real deque-provider boundary, scalar52-byte binding view and native input constructor recover3722 bytes with11 stack-home byte differences. Source is registered nonexact. Native CFG821/823 reaches full RET0; two internal alignment operations pinned. docs/SCENE_RESOURCE_BOOTSTRAP_2026_10_26.md."
+notes = "Scene resource bootstrap matches 3722 callable bytes, with 10 alignment bytes excluded from authored ownership. Same-TU out-of-line pointer-deque providers also match and are compiler-owned. See docs/SCENE_RESOURCE_BOOTSTRAP_2026_10_26.md for the complete EH replay."
 
 [[units.exact-first-scene-resource-bootstrap.functions]]
 address = "0x0043E2E0"
@@ -23933,6 +23907,24 @@ dir32_targets = [
   "??_C@_06CFEFJHJP@ufotij?$AA@+0x6=??_C@_06CFEFJHJP@ufotij?$AA@$slice_6",
 ]
 
+
+[[units.exact-first-scene-resource-bootstrap.functions]]
+address = "0x00618290"
+symbol_base = "?_Growmap@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@IAEXI@Z"
+rel32_targets = [
+  "??$_Allocate@PAPAUSceneBootstrapInputBase@th105@@@std@@YAPAPAPAUSceneBootstrapInputBase@th105@@IPAPAPAU12@@Z=0x00439580",
+  "??3@YAXPAX@Z=0x006898EA",
+  "?_Xlen@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@KAXXZ=0x00449940",
+  "_memmove_s=0x00689EB0",
+]
+
+[[units.exact-first-scene-resource-bootstrap.functions]]
+address = "0x006183F0"
+symbol_base = "?push_back@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@QAEXABQAUSceneBootstrapInputBase@th105@@@Z"
+rel32_targets = [
+  "??2@YAPAXI@Z=0x00689DCB",
+  "?_Growmap@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@IAEXI@Z=0x00618290",
+]
 
 [units.exact-first-fighter-pat-resources]
 kind = "probe"

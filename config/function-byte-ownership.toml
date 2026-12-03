@@ -6,6 +6,21 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 # and remote chunks are target-hashed separately so compiler alignment and switch
 # metadata never enter authored byte counts.
 [[functions]]
+address = "0x0043E2E0"
+main_size = 3722
+main_end = "0x0043F169"
+main_excluded_bytes = 10
+owned_bytes = 3712
+exact_evidence = "exact-first-scene-resource-bootstrap; build/scene-bootstrap-work/exact-first-scene-resource-bootstrap.formal.json; docs/SCENE_RESOURCE_BOOTSTRAP_2026_10_26.md"
+evidence = "The direct jump at 0x0043F004 skips two alignment instructions; the rest of the body is reachable. The strict unit compares the entire physical span, including both skipped instructions."
+
+[[functions.main_exclusions]]
+start = "0x0043F006"
+end = "0x0043F00F"
+size = 10
+sha256 = "338c62f89c557364936e0223bd0addb4b73fd0000c621141e9fa39b98c286872"
+
+[[functions]]
 address = "0x004CADB0"
 main_size = 41511
 main_end = "0x004D4FD6"

@@ -1,12 +1,36 @@
 # Scene resource bootstrap 0x0043E2E0
 
-## Stack storage sharing and actual input types, 2026-12-02
+## Exact match
 
-Fresh complete relocation replay retains **3,722 bytes / 823 instructions and
-11 unequal bytes**, candidate hash
+A same-TU explicit `std::deque::push_back` instantiation marked `noinline`
+lets VC8 see that the pointer-reference argument does not escape while
+retaining both out-of-line calls. The device pointer now shares `ESP+0x14`
+with the policy pairs; the indices and keyboard pointer share `ESP+0x28`.
+An unchanged VC8 SP1 compiler matches all **3,722 callable bytes**, including
+213 relocations and the two skipped alignment instructions. The latter are
+excluded from the **3,712 authored bytes**. The same object matches the
+compiler-owned `push_back` at `0x006183F0` (117 bytes) and `_Growmap` at
+`0x00618290` (344 bytes). No compiler or linker workaround is used.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-scene-resource-bootstrap --compare --json
+```
+
+A complete relocation replay separately matches the **90-byte EH code** at
+`0x006B8F50` and the **68-byte unwind table and FuncInfo** at `0x006DEF70`.
+The four 11-byte funclets have parent states `[-1, 0, 1, -1]` and tail-call
+`0x00401E00`, `0x0043BEC0` (twice), and `0x0042C950`. The 46-byte handler
+checks both cookies and transfers to `__CxxFrameHandler3`. See
+`exact-first-scene-resource-bootstrap.formal.json`, `sol-formal-eh.json`
+and `sol-local-noinline-color.txt` under `build/scene-bootstrap-work/`.
+The scene-manager caller, result input accessor, input table initializer and
+all 13 existing generated-container origin anchors also replay successfully.
+
+## Earlier stack storage and actual input-type controls
+
+The former opaque-deque candidate was 3,722 bytes with eleven mismatches.
+Read-only C2 tracing reproduced its canonical hash
 `dd302ab4d718d3e410fedf672ea3caa5aadf75ba1daf3bdcf86e363d0ded2486`.
-The source is registered and nonexact. Read-only SP1 backend tracing completes
-normally and reproduces that same full candidate.
 
 The target and candidate share stack storage among different sets of values.
 At the end of `ColorStackElements`, C2 places the candidate's character index,
@@ -51,14 +75,6 @@ Evidence and reproduction are in `build/scene-bootstrap-work/`: `baseline.json`,
 `baseline-diff.txt`, the three control comparisons, `stack.gdb`, `stack-trace.txt`
 and `stack-trace-diff.txt`. `trace.py` uses hardware breakpoints in the unchanged
 SP1 compiler; it accepts the source and output label as arguments.
-
-Source registration was updated on 2026-11-04; see `LARGE_SOURCE_REGISTRATION_2026_11_04.md`. Earlier references to unselected status are historical.
-
-The complete source hypothesis in `src/engine/SceneResourceBootstrap.cpp` builds
-as `exact-first-scene-resource-bootstrap`. Full canonical replay compares all
-3722 bytes and leaves **11 unequal stack displacement bytes**. It remains
-identified/unselected: neither `implemented.csv` nor `matches.csv` gains a row.
-No exact authored bytes or functions are added.
 
 ## Observed target evidence
 
@@ -182,9 +198,7 @@ The full `scripts/repo-python scripts/verify-exact-units.py --all` replay passes
 525 cold accepted units/all1413 functions; receipt `cold-all.log` is in that
 same build directory. Exact authored totals remain 1413 functions/382816 bytes.
 
-Original variable identity, stack allocator/TU context, nominal map/input types
-and original source spelling remain unknown. The lane is parked until new
-independent evidence explains those stack homes.
+Nominal map/input specializations and original source spelling remain unknown.
 
 ## Follow-up: event-effect key width, 2026-11-09
 
@@ -202,15 +216,11 @@ sections are unchanged.
 
 ## Deque providers and the stack conflict
 
-Both input insertions now call `std::deque::push_back` directly. The VC8 SP1
-COFF instantiation in `src/library/SceneInputDeque.cpp` matches the native
-`push_back` at `0x006183F0` (117/117) and `_Growmap` at `0x00618290`
-(344/344), including all call relocations. The pointee type does not establish
-which specialization the original linker kept: several four-byte element
-specializations call the same address. The providers are compiler-owned.
-The bootstrap is byte-identical to the prior 3,722-byte candidate and still
-differs from the target at the same 11 positions. The result input accessor
-`0x0043B300` and input table initializer `0x0043C280` also replay exact.
+The separate COFF deque instantiation matched both providers without moving
+any bootstrap bytes. Several four-byte element specializations call the same
+native address, so the match does not identify which specialization the
+original linker kept. Moving the instantiation into the bootstrap TU retains
+both providers without a duplicate source file.
 
 A read-only SP1 C2 trace identifies the conflict before frame layout. In COFF,
 `colorElemental` considers the device temporary before the 48 policy pairs.
@@ -238,12 +248,11 @@ previously differing displacements now match. A full relocation replay leaves
 both `push_back` calls match. The opaque-deque control still misplaces the
 stack homes on top of those scheduling differences.
 
-See `sol-linked-replay.json` and
-`SolScene-LTCG-visible-noinline-public-tree-vector-trace.diff.txt`. The
-read-only `sol-eh.gdb` traces find the same EH transitions and surrounding
-lowered tuple opcodes in COFF and the final LTCG backend pass at
-`EhgUpdateEhState`; this places the remaining difference after the initial
-state insertion. `/EHs`, explicit default-gamepad lifetimes and visible
-out-of-line string assignment do not change the linked bytes. `/EHa` changes
-the frame and adds state writes. Keep the closer COFF probe selected while
-isolating the later EH and argument scheduling.
+The linked discrepancy was in the final scheduler. `sol-dag.gdb` saw extra
+ordering edges from the LTCG EH stores. `sol-c2opts.gdb` showed why:
+`/d2:-EHs` is accepted during setup, but VC8 LINK passes only `-GD` to the
+final DLL `CodeGen` call, resetting `_Synchronous_EH`. Linking as an EXE
+and switching to RTM did not change the linked body. Setting the flag in a
+private debugger diagnostic removed all 103 byte differences; that object was
+not used for acceptance. The ordinary same-TU COFF build preserves both the
+alias information and synchronous EH scheduling.

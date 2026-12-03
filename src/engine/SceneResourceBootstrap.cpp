@@ -93,8 +93,8 @@ void __cdecl initialize_player_profiles_from_game_config();
 
 } // namespace th105
 
-// Both calls use the out-of-line VC8 deque member.
-extern template void std::deque<th105::SceneBootstrapInputBase *>::push_back(
+// Keep the deque body visible to VC8's alias analysis, but retain both calls.
+template __declspec(noinline) void std::deque<th105::SceneBootstrapInputBase *>::push_back(
     th105::SceneBootstrapInputBase *const &);
 
 namespace th105 {

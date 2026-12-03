@@ -23,6 +23,10 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Recent verified checkpoints
 
+- `0x0043E2E0`, scene resource bootstrap: **3,722/3,722 + 158 EH bytes**.
+  The same-TU out-of-line deque instantiation recovers the native stack slots
+  without LTCG. Both deque providers revalidate in the same object. See
+  [the bootstrap note](SCENE_RESOURCE_BOOTSTRAP_2026_10_26.md#exact-match).
 - `0x0053CEA0`, Youmu object update: **25,944/25,944 + full 26,576-byte
   switch payload**. Two case-901 fade shapes fix the order of the label's
   references, which decides which fades the final-flow merges pair. See
@@ -82,13 +86,6 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   exact with its cleanup data; use it to preserve both out-of-line calls in
   the next linked control. See
   [the PAT note](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#ltcg-load-order-and-the-real-placement-copy).
-- **Scene resource bootstrap `0x0043E2E0`:** still 11 stack-displacement
-  differences across 3,722 bytes. The actual VC8 input deque providers
-  `0x006183F0` and `0x00618290` now replay exact. A 3,722-byte LTCG control
-  with opaque tree/vector providers and visible `push_back` recovers all
-  stack homes. Four moved EH stores and one reordered argument setup remain
-  in the linked control. See
-  [the bootstrap note](SCENE_RESOURCE_BOOTSTRAP_2026_10_26.md#deque-providers-and-the-stack-conflict).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong
