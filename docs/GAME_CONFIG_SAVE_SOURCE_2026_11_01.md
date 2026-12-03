@@ -44,6 +44,12 @@ declaration, volatile forcing, padding, copied native code or fake lifetime is
 used. The global GameConfig constructor's separate SSO/EH topology remains
 unresolved; this read/write-format view does not claim that constructor.
 
+A resolved CIL build with the real writer and the separately compiled replay
+version getter still emits 877 bytes and loads the count first at `0x4275D1`
+(callable offset `+577`). Binding the recent entry, its payload, or the whole
+deque to a local did not change that instruction pair. See
+`build/config-save-bounds-work/` for the ordinary comparisons and CIL disassembly.
+
 Reproduction:
 
     taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-game-config-save --compare --json
