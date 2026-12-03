@@ -147,8 +147,27 @@ code. This adds a source-present mapping, not a canonical exact function: the ta
 uses a private receiver and the real linked source has different code, switch layout
 and exception machinery. The source behavior above remains a reconstruction
 hypothesis; no full-game execution or independent parser runtime matrix is claimed.
-The focused current origin rule validated the native body and loader edge. A fresh
-real-context build preserved the 839-byte source span, and the already accepted CSV
-wrapper and iterator reset replayed exact. Target-independent CI passed 1,031 tests
-and progress checks. This scoped origin validation does not revalidate every
-unrelated origin rule.
+The focused origin rule validated the native body and loader edge. That
+checkpoint preserved the 839-byte source span and the exact CSV wrapper and
+iterator reset.
+
+## String clear restores the parser's frame
+
+The native parser calls a no-argument checked string clear at `0x0040F7D0`
+in its comma and row-commit cases. VC8's `std::string::clear()` performs the
+same `erase(begin(), end())` operation as the current source, but gives the
+compiler the right out-of-line boundary. In the real CSV link the explicit
+`value.clear()` control reduces the parser from 764 to 589 callable bytes
+(target 575) and restores the `0x68` local allocation. The combined spans
+are 823, 651 and 635 bytes. The six-way selector's 35 index bytes agree in
+both builds; the destination words are not yet exact.
+
+The loader still emits 176/native 170, first differing at `0x0040F166`.
+Its parse call passes the reader on the stack, unlike the native EDI
+receiver. Compiling the real parser separately with `/Ob0` gives a no-pop
+return, but places the receiver in EDX and outlines too many operations
+(500 callable bytes). Separate `/O2` and `/Ob1` inputs, a COFF nested-deque
+cleanup provider, and explicit COFF string `end`/`insert` instantiations
+leave the loader's frame and receiver unchanged. The selected source is
+unchanged. See `build/csv-load-work/parse-extents.txt` and the corresponding
+`*-load.txt` comparisons.
