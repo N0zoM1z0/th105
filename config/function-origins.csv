@@ -120,7 +120,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00405560,compiler_generated,assets,exclude,observed,vc8-generated-string28-equals-std-comdats-106a
 0x004055F0,authored_game,assets,authored,observed,canonical-exact-authored
 0x00405600,authored_game,battle,authored,observed,canonical-exact-authored
-0x00405650,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00405650,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-106a
 0x00405660,authored_game,battle,authored,observed,canonical-exact-authored
 0x004056C0,authored_game,battle,authored,observed,cscript-clear-commands-authored-106a
 0x00405770,authored_game,battle,authored,observed,canonical-exact-authored
@@ -457,7 +457,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004139D0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00413A50,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00413A90,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
-0x00413B00,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00413B00,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-106a
 0x00413B10,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00413BE0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00413C60,compiler_generated,network,exclude,observed,vc8-linked-peer-allocator-106a

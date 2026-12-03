@@ -1931,18 +1931,20 @@ required_direct_edges = [
 
 [[rules]]
 id = "generated-container-tail-aliases-106a"
-addresses = ["0x004021B0", "0x00413770", "0x00420B80", "0x00436470", "0x0045FD50", "0x0046B1F0"]
-expected_count = 6
-expected_bytes = 30
-expected_names = ["sub_4021B0", "sub_413770", "sub_420B80", "sub_436470", "sub_45FD50", "sub_46B1F0"]
+addresses = ["0x004021B0", "0x00405650", "0x00413770", "0x00413B00", "0x00420B80", "0x00436470", "0x0045FD50", "0x0046B1F0"]
+expected_count = 8
+expected_bytes = 40
+expected_names = ["sub_4021B0", "sub_405650", "sub_413770", "sub_413B00", "sub_420B80", "sub_436470", "sub_45FD50", "sub_46B1F0"]
 origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Each hash-attested target candidate is one complete five-byte E9 tail alias to an independently excluded VC8-generated container COMDAT. The six destinations have pinned VC8-generated anchor rules; these aliases contain no separate source body. See docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md."
+evidence = "Each hash-attested target candidate is one complete five-byte E9 tail alias to an independently excluded VC8-generated container COMDAT. Each destination has independent generator evidence. The CScript aliases are also reached by the two verified destructor unwind actions and emitted by the genuine map and deque destructors. See docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md and docs/SCRIPT_MAP_TIDY_ORIGIN_2026_11_04.md."
 required_tail_jumps = [
   { address = "0x004021B0", target = "0x004023E0", target_origin = "compiler_generated" },
+  { address = "0x00405650", target = "0x00405CD0", target_origin = "compiler_generated" },
   { address = "0x00413770", target = "0x00413A90", target_origin = "compiler_generated" },
+  { address = "0x00413B00", target = "0x00413E10", target_origin = "compiler_generated" },
   { address = "0x00420B80", target = "0x00420AF0", target_origin = "compiler_generated" },
   { address = "0x00436470", target = "0x00436420", target_origin = "compiler_generated" },
   { address = "0x0045FD50", target = "0x0045FC30", target_origin = "compiler_generated" },

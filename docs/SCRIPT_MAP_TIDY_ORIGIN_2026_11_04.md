@@ -29,3 +29,19 @@ additional target-backed corruption controls reject altered target/source
 bodies, owner, erase, delete ownership, symbol or inventory. The focused proof
 is `build/origin-anchors/linked-script-map-tidy/proof.json`. No full origin
 census, arbitrary exception execution or runtime gameplay is claimed.
+
+## Out-of-line destructor aliases
+
+The exact `CScript::~CScript` comparison also verifies both unwind actions.
+`0x006BE410` reads the receiver and jumps to `0x00405650`; `0x006BE418` reads
+its deque at `+0x14` and jumps to `0x00413B00`. Each destination is one
+five-byte jump followed by padding: the map alias targets `0x00405CD0` and
+the deque alias targets the separately verified `_Tidy` at `0x00413E10`.
+The fresh CIL map gives both ordinary STL destructors their own one-jump
+bodies, with the same `_Tidy` roles. The aliases belong to compiler-generated
+container cleanup, not to the authored destructor's byte count.
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-script-lifecycle-linked --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-script-lifecycle-linked --address 0x00405660 --json
+```
