@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`CsvReader::advance_row @ 0x0040F680` matches 167/167. Out-of-line SDK
+dereference `0x0040F950` matches 62/62 with its private EDI receiver in
+`exact-first-csv-advance-row`. The const instantiation is separate so the
+existing field readers keep their inlined accesses. All three older reader
+roots and the weather initializer replayed exactly.
+
 `parse_script_line @ 0x00405930` matches 399/399 plus all 79 cleanup bytes.
 A private link, one shared append block and an ordinary-COFF SDK string
 comparator recover the frame, stack-slot reuse and EDI map-find ABI. The

@@ -16214,6 +16214,31 @@ dir32_targets = [
   "___security_cookie=___security_cookie",
 ]
 
+[units.exact-first-csv-advance-row]
+kind = "linked_candidate"
+source = "src/assets/CsvReaderAdvanceRow.cpp"
+object = "build/match-units/ExactFirst_CsvAdvanceRow.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = false
+link_runtime = "static"
+link_data_targets = ["__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0"]
+linked_cil_sources = [{ source = "src/library/CsvRowDereference.cpp", inline_mode = "disabled" }]
+notes = "The separately instantiated SDK row dereference retains its private EDI receiver. Complete 167-byte advance and 62-byte compiler helper compare in the same image."
+
+[[units.exact-first-csv-advance-row.functions]]
+address = "0x0040F680"
+symbol_base = "?advance_row_40f680@CsvReaderNativeView@th105@@QAE_NXZ"
+rel32_targets = [
+  "__invalid_parameter_noinfo=0x0068A143",
+  "??D?$_Deque_const_iterator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@$00@std@@QBEABV?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@1@XZ=0x0040F950",
+]
+
+[[units.exact-first-csv-advance-row.functions]]
+address = "0x0040F950"
+symbol_base = "??D?$_Deque_const_iterator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@$00@std@@QBEABV?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@1@XZ"
+private_from = { caller = "0x0040F680", site = "0x0040F6FD", source_file = "src/assets/CsvReaderAdvanceRow.cpp", via = [], leaf_source = "src/library/CsvRowDereference.cpp" }
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
+
 [units.gpt-web-csv-reader-next-int]
 kind = "probe"
 source = "src/assets/CsvReaderRuntime.cpp"
@@ -16241,14 +16266,6 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
 ]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
-
-[[units.gpt-web-csv-reader-next-int.functions]]
-address = "0x0040F680"
-symbol_base = "?advance_row_40f680@CsvReaderNativeView@th105@@QAE_NXZ"
-rel32_targets = [
-  "__invalid_parameter_noinfo=0x0068A143",
-  "??C?$_Deque_iterator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@$00@std@@QBEPAV?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@1@XZ=0x0040F950",
-]
 
 [[units.gpt-web-csv-reader-next-int.functions]]
 address = "0x0040FDB0"

@@ -833,10 +833,13 @@ target lacks, so LTCG does not explain the register.
   `/O2` source changes. For the dead `push ecx` slot, a linked LTCG build of
   `bind_texture` with the real `TextureHandleRuntime.cpp` lookup still emits 102
   bytes without the slot, so LTCG alone does not explain that pattern.
-- **`CsvReader_advance_row` register roles.** 0x40F680 swaps ESI and EDI between
-  `this` and `&row_it_14`. A local `CsvRows::iterator &` reference moves the first
-  mismatch to +15, and `rows_00.end() == row_it_14` to +22 (163 bytes, against 167).
-  Neither matches.
+- **`CsvReader_advance_row` uses a private EDI deque access.** Ordinary COFF
+  swaps ESI/EDI and passes the iterator in ECX; default LTCG inlines the access.
+  An explicit SDK const dereference in a separate `/Ob0` CIL input gives the
+  native private EDI receiver through the unchanged mutable wrapper.
+  `exact-first-csv-advance-row` matches both 167-byte caller and 62-byte helper.
+  The extern instantiation is local to the advance TU so that the ordinary
+  COFF field readers can still inline their row accesses.
 - **Aligned-frame chain through `linear_gain_to_ds_volume` 0x418990.** The callee
   runs on a 64-byte-aligned frame (`and esp, -64; sub esp, 0x40`) and stores and
   reloads its float log10 result through `[esp+0x3c]` twice. Its LTCG caller

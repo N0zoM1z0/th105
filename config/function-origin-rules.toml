@@ -5998,6 +5998,20 @@ required_direct_edges = [
 ]
 
 [[rules]]
+id = "vc8-csv-row-dereference-106a"
+addresses = ["0x0040F950"]
+expected_count = 1
+expected_bytes = 62
+expected_names = ["sub_40F950"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The separate VC8 const deque iterator instantiation compares all 62 bytes with both invalid-parameter calls and the private EDI receiver. The accepted row-advance caller witnesses the actual unexported SDK member in exact-first-csv-advance-row."
+required_body_hashes = [{ address = "0x0040F950", size = 62, sha256 = "08c6b7dea1d5778b4acd418745080435753d8e9a9f8a8679aba5f271b7f38d4d" }]
+required_direct_edges = [{ caller = "0x0040F680", site = "0x0040F6FD", target = "0x0040F950", caller_status = "matching" }]
+
+[[rules]]
 id = "vc8-script-deque-dereference-106a"
 addresses = ["0x00405BB0"]
 expected_count = 1
