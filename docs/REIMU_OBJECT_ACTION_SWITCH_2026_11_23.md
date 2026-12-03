@@ -60,7 +60,7 @@ chunk compare exactly. The coverage audit does not promote any byte-exactness
 or original source-translation-unit claim.
 
 
-## Reconstruction progress
+## Earlier owner progress (2026-11-23)
 
 The source keeps the large action bodies as natural C++ and is recovering the
 original local packet lifetimes, shared exits, register lifetimes, and x87
@@ -113,24 +113,8 @@ groups after moving its two terminal packet calls into the health/burst
 branches. Packet arrays for 822, 869, 900, 902, 903, and 908 are scoped to
 their owning cases, allowing the compiler to reuse stack storage.
 
-## Current root status and next work
-
-The latest focused owner audit reports a 46,138-byte target callable extent,
-45,648 candidate main bytes, a 46,516-byte candidate section tail, and 1,054
-instruction-difference groups. The candidate main remains 490 bytes short and
-the whole root is nonexact: the first raw-byte mismatch remains at
-0x0049655F (offset +0x1F, target byte 0xF8, candidate byte 0x0C).
-Action 902 has an exact 2,998-byte owner extent; action 811 is +2 bytes,
-action 812 is -15 bytes with 28 difference groups, and action 908 is -5 bytes.
-Action 951 is now 547/547 bytes with two instruction-difference groups;
-its shared advance tail still has a different physical address from target
-action 807, despite the exact owner extent. The largest remaining
-deficits include 816, 817, 821, 822, 869, 900, 901, 905, and 906. Continue
-recovering their shared-tail, register, and x87 lifetimes together with the
-remote owner boundary. Do not substitute a full cold replay for focused
-changed-owner builds.
-
-The exact 66-byte helper at 0x004963A0 remains independently exact.
+The exact 66-byte helper at `0x004963A0` remains independently exact. For
+current root status, see [the remaining 811 branch](#817-closes-and-only-the-811-retire-branch-remains).
 
 ## Focused reproduction
 
@@ -615,5 +599,39 @@ are exit and scope-exit gotos. `RdrFunction` and `PtInlReplaceExitGotos` create
 them for the function exit or after noreturn calls, and
 `FgAdjustJumpToExitGoto` only rewrites jumps to them. This function has none.
 The reverse-postorder layout always puts the first block that reaches the head
-in depth-first order (here case 9's x-update) directly before it. So the
-pad the target needs must come from an IL shape we have not identified.
+in depth-first order (here case 9's x-update) directly before it. That
+analysis assumed the moved region started at the footer label. The next
+build showed that it can start at the fade instead.
+
+## 817 closes and only the 811 retire branch remains
+
+In action 817, case 1 and case 6/7 now set `color_fade` instead of each
+subtracting 20 from both color bytes. A single fade after the sequence
+switch precedes the advance call at `0x004993AB`. VC8 folds the flag into
+edges. `FgCodeMotion` moves **the fade and footer head together** into
+6/7's fade path; jumps to the footer alone do not select the move because
+the fade falls through into it. Case 9 keeps its jump to `0x004993A9`.
+`build/reimu-tail-work/817-fade-order.trace` shows the fade following case
+9's jump before `FgCodeMotion`, and following 6/7's alpha subtraction after
+it. Duplicating the advance call instead let `FgTryTailMerge` choose the
+later copy, after case 9.
+
+The explicit no-fade default restores `mov edi, 1` at `0x00498CEB`. The
+case-1 early alpha exit and direct owner-action reads in 822 restore the
+remaining commutative x87 operand orders in 817, 869, 901 and 908.
+
+The canonical build (`build/reimu-tail-work/sol-selected.json`) still fails.
+Across all 47,008 bytes after relocation replay, only `0x00497B1A..1B` differ
+(`sol-selected-full-delta.txt`): action 811's parent-sequence `je` retires
+through `0x004967E4`, not `0x00496C0C` in action 804. All 22 switch tables,
+their padding and both index maps have the target bytes. There is no new
+exact ledger entry.
+
+`FgDoCommonTailMerge` first folds that guard into action 800's retire under
+`FgTailMergeWithoutCheck`. Vetoing only that exception in a compiler trace
+leaves the ordinary threshold at 12 versus the required greater than 20;
+the compiler then selects the target host. The diagnostic object passes the
+full payload verifier but is not a source match. The remaining work is to
+recover a natural 811 branch shape that makes that one merge ineligible;
+a direct goto to 804's footer changes the optimizer's earlier graph and
+still selects the wrong host.

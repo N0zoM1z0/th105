@@ -1065,6 +1065,7 @@ advance_and_retire_on_completion:
             --_root_state.state_330;
             return;
         }
+        bool color_fade = false;
         switch (_root_state.sequence_13e) {
         case 0: {
             if (_root_state.counter_144 >= 30) {
@@ -1122,17 +1123,15 @@ advance_and_retire_on_completion:
             effect_000.reset_one_118 = static_cast<float>(effect_000.reset_one_118 + 0.5);
             effect_000.reset_one_11c = static_cast<float>(effect_000.reset_one_11c + 0.5);
             if (_root_state.channel_112 < 20) {
-                if (_root_state.alpha_113 >= 20) {
-                    _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
-                } else {
+                if (_root_state.alpha_113 < 20) {
                     --_root_state.state_330;
                     return;
                 }
+                _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
                 _root_state.channel_111 = _root_state.channel_112 = static_cast<unsigned char>(0);
                 break;
             } else {
-                _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
-                _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
+                color_fade = true;
             }
             break;
         case 2: {
@@ -1215,8 +1214,7 @@ advance_and_retire_on_completion:
                         return;
                     }
                     _root_state.alpha_113 = static_cast<unsigned char>(_root_state.alpha_113 - 20);
-                    _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
-                    _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
+                    color_fade = true;
                 }
             } else {
                 if (_root_state.counter_144 % 10 == 0) {
@@ -1307,6 +1305,13 @@ advance_and_retire_on_completion:
             effect_000.object_x_0e8 += static_cast<float>(effect_000.object_facing_100) * effect_000.motion_0f0.velocity_x;
             break;
         }
+        default:
+            color_fade = false;
+            break;
+        }
+        if (color_fade) {
+            _root_state.channel_111 = static_cast<unsigned char>(_root_state.channel_111 - 20);
+            _root_state.channel_112 = static_cast<unsigned char>(_root_state.channel_112 - 20);
         }
         if (reinterpret_cast<CharacterObjectRuntime *>(this)->advance_frame_and_dispatch())
             --_root_state.state_330;
@@ -1396,12 +1401,11 @@ advance_and_retire_on_completion:
             effect_000.object_y_0ec = static_cast<float>(*reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0xf0) + 100.0);
             // Target821 keeps these owner exits separate. The first two
             // retire through the shared812/821/822 tail; the last is private.
-            { const short owner_action_822 = *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c); // TRANSITIONAL (docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md): keeps optimizer-local numbering for 869/901/908
-            if (owner_action_822 != 530 &&
-                    owner_action_822 != 531) {
+            if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 530 &&
+                    *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13c) != 531) {
                 --_root_state.state_330;
                 return;
-            } }
+            }
             if (*reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 3 &&
                     *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x140) >= 4) {
                 --_root_state.state_330;

@@ -19670,7 +19670,7 @@ source = "src/characters/ReimuObjectActionStateStaging.cpp"
 object = "build/match-units/GptWeb_ReimuObjectActionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP 1.06a ReimuObject slot28 update 0x00496540 (46,138 B callable / 47,008 B payload, 22 tables). Only the action 817 footer-head placement remains: the target moves the head after case 6/7A in FgCodeMotion. Case 0 and 848 retire hosts and the 817 dispatch mov edi,1 are fixed (retire-host forms marked TRANSITIONAL). docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md."
+notes = "JP 1.06a ReimuObject slot28 update 0x00496540 (46,138 B callable / 47,008 B payload, 22 tables). Action 817 now matches. Action 811's parent-sequence retire branch at 0x00497B18 still targets 0x004967E4 instead of 0x00496C0C. See docs/REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md."
 
 [[units.gpt-web-reimu-object-action-state.functions]]
 address = "0x00496540"
@@ -19831,6 +19831,39 @@ dir32_targets = [
   "__real@c4200000=__real@c4200000",
 ]
 
+[units.gpt-web-reimu-object-action-state.functions.switch_payload]
+size = 47008
+sha256 = "473850c866f22423b5a51ae960a3d95134ad3b8a70108c58cac9ccb319b60462"
+alignment_hex = "8bff"
+load_offset = 35
+jump_offset = 42
+table_offset = 46140
+table_entries = 42
+map_offset = 46308
+map_size = 200
+additional_tables = [
+    { table_offset = 46508, jump_offset = 1037, table_entries = 4, alignment_hex = "" },
+    { table_offset = 46524, jump_offset = 6490, table_entries = 5, alignment_hex = "" },
+    { table_offset = 46544, jump_offset = 8583, table_entries = 8, alignment_hex = "" },
+    { table_offset = 46576, jump_offset = 10166, table_entries = 10, alignment_hex = "" },
+    { table_offset = 46616, jump_offset = 14341, table_entries = 7, alignment_hex = "" },
+    { table_offset = 46644, jump_offset = 16632, table_entries = 5, alignment_hex = "" },
+    { table_offset = 46664, jump_offset = 24077, table_entries = 6, alignment_hex = "" },
+    { table_offset = 46688, jump_offset = 25797, table_entries = 4, alignment_hex = "" },
+    { table_offset = 46704, jump_offset = 27029, table_entries = 7, alignment_hex = "" },
+    { table_offset = 46732, jump_offset = 29350, table_entries = 4, alignment_hex = "" },
+    { table_offset = 46748, jump_offset = 32368, table_entries = 3, alignment_hex = "", load_offset = 32361, map_offset = 46760, map_size = 9 },
+    { table_offset = 46772, jump_offset = 33761, table_entries = 6, alignment_hex = "8d4900" },
+    { table_offset = 46796, jump_offset = 34418, table_entries = 6, alignment_hex = "" },
+    { table_offset = 46820, jump_offset = 34869, table_entries = 4, alignment_hex = "" },
+    { table_offset = 46836, jump_offset = 36169, table_entries = 6, alignment_hex = "" },
+    { table_offset = 46860, jump_offset = 36618, table_entries = 4, alignment_hex = "" },
+    { table_offset = 46876, jump_offset = 38474, table_entries = 6, alignment_hex = "" },
+    { table_offset = 46900, jump_offset = 38911, table_entries = 4, alignment_hex = "" },
+    { table_offset = 46916, jump_offset = 40944, table_entries = 10, alignment_hex = "" },
+    { table_offset = 46956, jump_offset = 41728, table_entries = 4, alignment_hex = "" },
+    { table_offset = 46972, jump_offset = 45617, table_entries = 9, alignment_hex = "" },
+]
 
 [units.gpt-web-gage-lifetime]
 kind = "probe"

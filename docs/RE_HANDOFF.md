@@ -66,11 +66,12 @@ is still open:
   `select_sequence(2)` branch blocks the receiver-move head merge
   ([note](UDONGE_OBJECT_UPDATE_2026_10_28.md#exact-with-one-transitional-construct-2026-12-03)).
 
-Reimu `0x00496540` remains. Its residual is all in action 817: `mov edi, 1`,
-the footer position from `FgCodeMotion`, and a case 0 / 848 retire-host swap.
-Use an exact-operand diff (`build/udonge-headmerge-work/brdiff.py`) rather
-than `casediff` hunk counts there: `casediff` hides tail-merge host
-differences.
+Reimu `0x00496540` now reproduces action 817 by deferring its shared color
+fade until the switch exits. The complete 47,008-byte payload differs at
+only `0x00497B1A..1B`: action 811's parent-sequence retire branch must target
+804's `0x00496C0C` instead of 800's `0x004967E4`. Use the strict replay, not
+`casediff` hunk counts, to check this branch. See
+[the Reimu note](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md#817-closes-and-only-the-811-retire-branch-remains).
 
 See the per-root notes and
 [the giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md).
