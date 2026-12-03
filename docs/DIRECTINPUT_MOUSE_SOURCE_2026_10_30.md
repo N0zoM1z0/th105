@@ -1,6 +1,11 @@
 # Complete DirectInput mouse bootstrap source
 
-Mouse initialization 40D810 now has complete current-target source, including
+The current linked unit preserves the call to the [exact 22-byte
+reporter](DIRECTINPUT_ERROR_REPORT_2026_11_04.md). Its mouse initializer
+is 311 bytes and remains nonexact. The earlier 296-byte inline control is
+recorded below.
+
+Mouse initialization 40D810 has complete current-target source, including
 the previously omitted SetProperty failure notification. Genuine CIL emits 296
 bytes versus native 282; no new exact credit. Existing 1544 functions /437755
 exact bytes are preserved. All five affected platform/input exact roots pass.

@@ -7,6 +7,8 @@ int report_direct_input_error(const char *message)
     return MessageBoxA(g_direct_input_window,message,direct_input_error_title,0);
 }
 
+// Retain the native out-of-line property-error call in the linked probe.
+#pragma optimize("g", off)
 unsigned char initialize_mouse_device()
 {
     if (g_mouse_device != 0)
@@ -60,5 +62,6 @@ unsigned char initialize_mouse_device()
     g_mouse_device->vtable->acquire(g_mouse_device);
     return 1;
 }
+#pragma optimize("", on)
 
 } // namespace th105

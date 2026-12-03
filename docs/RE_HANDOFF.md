@@ -7,6 +7,12 @@ Use `gpt-6.1-sol: <summary>` for commits and keep compiler/analyzer jobs serial.
 
 ## Handoff state
 
+`report_direct_input_error @ 0x0040D540` matches 22/22 through the real
+mouse property-failure call. Scoped caller optimization keeps EAX as
+the message argument. The five system-utility roots replayed; the
+mouse initializer remains nonexact. See
+[the reporter note](DIRECTINPUT_ERROR_REPORT_2026_11_04.md).
+
 `PackageFileIndexNode::PackageFileIndexNode @ 0x0041B7F0` matches 84/84
 through both registration calls. The aligned live hash keeps the path on
 the stack; the size-oriented caller build retains both calls. Registration

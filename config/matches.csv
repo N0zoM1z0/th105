@@ -185,6 +185,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0040D160,read_clipboard_ansi,97,matching,100.00,cross-v106a-system-utilities,python3 scripts/build.py --unit cross-v106a-system-utilities --compare --json reports canonical exact 97/97 against TH105 1.06a
 0x0040D1D0,ModulePathTextView_extra_bytes,34,matching,100.00,cross-v106a-system-utilities,python3 scripts/build.py --unit cross-v106a-system-utilities --compare --json reports canonical exact 34/34 against TH105 1.06a
 0x0040D360,initialize_direct_input,138,matching,100.00,cross-v106a-system-utilities,python3 scripts/build.py --unit cross-v106a-system-utilities --compare --json reports canonical exact 138/138 against TH105 1.06a
+0x0040D540,report_direct_input_error,22,matching,100.00,exact-first-directinput-mouse-bootstrap,Canonical 22/22 with three data references through the real mouse property-error call.
 0x0040D560,initialize_keyboard_device,188,matching,100.00,cross-v106a-system-utilities,python3 scripts/build.py --unit cross-v106a-system-utilities --compare --json reports canonical exact 188/188 against TH105 1.06a
 0x0040D6D0,poll_direct_input_gamepads,312,matching,100.00,cross-v106a-input-manager,python3 scripts/build.py --unit cross-v106a-input-manager --compare --json reports canonical exact 312/312 against TH105 1.06a
 0x0040D930,is_raw_key_down,16,matching,100.00,cross-v106a-input-manager,python3 scripts/build.py --unit cross-v106a-input-manager --compare --json reports exact 16/16 against TH105 1.06a

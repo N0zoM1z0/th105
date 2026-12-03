@@ -6507,7 +6507,7 @@ origin = "authored_game"
 subsystem = "input"
 disposition = "authored"
 confidence = "observed"
-evidence = "The game DirectInput mouse initializer calls this helper for the native property-failure message; it forwards the game window and target-owned DirectInput title to MessageBoxA. Whole body and caller edge are pinned. Source remains nonexact due to the native private register input."
+evidence = "The exact 22-byte game reporter forwards the mouse property-failure message, game window and DirectInput title to MessageBoxA. The actual mouse initializer witnesses the private EAX entry."
 required_body_hashes = [
  { address = "0x0040D540", size = 22, sha256 = "25778b72befce238d77f475d00ff88b237cd2e8c3f1f17b592512599636d11bd" },
 ]
