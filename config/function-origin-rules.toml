@@ -6422,23 +6422,18 @@ required_dword_values = [
 ]
 
 [[rules]]
-id = "input-add-tracked-key-authored-106a"
-addresses = ["0x0040A6C0"]
+id = "vc8-tracked-key-vector-insert-106a"
+addresses = ["0x0040A7F0"]
 expected_count = 1
-expected_bytes = 202
-expected_names = ["sub_40A6C0"]
-origin = "authored_game"
-subsystem = "input"
-disposition = "authored"
+expected_bytes = 126
+expected_names = ["sub_40A7F0"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
 confidence = "observed"
-evidence = "The exact 202-byte input registration routine scans the checked byte vector and appends only a missing key. Scene bootstrap uses it for game-specific key registration; the body and two incoming call sites are pinned."
-required_body_hashes = [
- { address = "0x0040A6C0", size = 202, sha256 = "d216475e7dc02c57563922b36657dd6c8c3d58912cea295102f81b1b839f7839" },
-]
-required_direct_edges = [
- { caller = "0x0043E2E0", site = "0x0043EE3B", target = "0x0040A6C0", caller_status = "implemented" },
- { caller = "0x0043E2E0", site = "0x0043EE47", target = "0x0040A6C0", caller_status = "implemented" },
-]
+evidence = "The actual VC8 byte-vector insert instantiation reproduces all 126 bytes after five call relocations. Exact tracked-key registration calls the private EAX entry, which returns a checked iterator and delegates growth to _Insert_n."
+required_body_hashes = [{ address = "0x0040A7F0", size = 126, sha256 = "1ea2f5cd068bbdbd960ee4d3a4d20bec5561d00fe07a82463e68be92b150dae8" }]
+required_direct_edges = [{ caller = "0x0040A6C0", site = "0x0040A77C", target = "0x0040A7F0", caller_status = "matching" }]
 
 [[rules]]
 id = "package-index-node-constructor-authored-106a"

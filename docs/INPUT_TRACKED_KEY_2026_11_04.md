@@ -22,6 +22,8 @@ reset also replayed. Reports: `build/tracked-key-work/formal-*.json`.
 
 A separate bounded comparison reaches the actual VC8 `insert` body through
 the registration call. The body at `0x0040A7F0` reproduces 126/126 including
-its five call relocations. The `_Insert_n` edge at `0x0040A836` reaches
-`0x0040A920`; that next body and the durable library classification remain
-open. See `build/tracked-key-work/formal-byte-insert-witness.json`.
+its five call relocations and is classified as compiler-generated.
+The `_Insert_n` edge at `0x0040A836` reaches `0x0040A920`; that next
+body remains in review. The existing 78-byte allocator and 37-byte fill
+helper also replay in the new CIL context. See
+`build/tracked-key-work/formal-byte-insert-witness.json`.

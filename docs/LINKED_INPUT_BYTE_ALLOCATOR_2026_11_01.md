@@ -1,15 +1,14 @@
 # Complete byte allocator in the actual input-state CIL graph
 
-Native 40AB70/78 now canonically matches the original
-std::allocator<unsigned char>::allocate emitted from the unchanged
-InputStateTableUpdate/InputCluster source. The existing 40A550/266 input-update
-root is rebuilt and must remain completely exact before the helper proof runs.
+The native byte allocator at `0x0040AB70` matches all 78 bytes.
+The current proof uses the separate VC8 vector insertion input reached from
+the real tracked-key registration. The allocator now belongs to that CIL
+object, while the exception metadata and support methods remain in the main
+LTCG output. Both exact input roots (266 and 202 bytes) are replayed before
+qualifying the allocator.
 
-Its real add_tracked_key sibling remains the already-established public source
-method and export. No allocator/private helper is exported, no dummy caller is
-added, and no private-register declaration appears in source. VC8 naturally
-uses ECX for count. The add-key sibling 269/native202 remains nonexact and gets
-no credit. The new claim is only the data-independent byte-allocation family.
+The allocator remains unexported and receives its count in ECX, as in the
+original. No caller or allocation code is stubbed.
 
 ## Full code and imports
 
@@ -22,7 +21,7 @@ All five source runtime entries used by the allocator/support graph are complete
 FF25 import thunks with verified actual MSVCR80.dll IAT identities: operator
 new, exception(char const*&), CxxThrowException, exception destructor and copy.
 An entry with the same six bytes but another DLL or export is rejected.
-The existing input-unit compiler/runtime/source profile is unchanged.
+The compiler and runtime profile is unchanged.
 
 The source call passing ThrowInfo and the actual stack-object address/vptr are
 checked as instructions, not arbitrary DIR32 substitutions. Both complete CFGs
@@ -53,9 +52,7 @@ report are stored with the proof.
 
 ## Accounting and checks
 
-Only 40AB70 moves review to compiler-generated exclusion: excluded 2008/
-review 364. Authored exact 1431/443916 bytes, source 1635/authored1655/mapped1820/
-units 777 stay. There is no new authored or sibling exact claim.
+The 78-byte allocator remains a compiler-generated exclusion.
 
 - scripts/repo-python scripts/linked_byte_allocator_origins.py
 - Narrow vc8-linked-input-byte-allocator-106a origin replay.

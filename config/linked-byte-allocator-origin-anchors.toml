@@ -4,7 +4,9 @@ unit = "exact-first-input-state-update"
 [source_pins]
 "src/input/InputCluster.hpp" = "fd9a90451fc4d6bad1e9ebc337b2c149d10e05073a053255f23be665a6ecb602"
 "src/input/InputManager.hpp" = "4c9c25d1eb99945f190ec5fb163dd680e2f58607d1c50a7d388efd1368eafd08"
-"src/input/InputStateTableUpdate.cpp" = "d763776b6c063f634360fe4e26b4a76716acfbcd276c128e0c52dad16e676e9f"
+"src/input/InputStateTableUpdate.cpp" = "0a3c8be5927916ae96f444c894328a2b5a11768da05f39710278f6516e53180e"
+"src/input/InputStateTableUpdateLinked.cpp" = "aaaad426820e9c3fe7492c43f330753312392a5b91df512167636b2585d32064"
+"src/library/TrackedKeyVectorInsert.cpp" = "7204e97ee7f21b6379f48298d4da124b6fb3ea9f0e7d87a734d836d50d5b0c63"
 
 [[anchors]]
 address = "0x0040AB70"

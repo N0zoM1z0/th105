@@ -15,9 +15,10 @@ class LinkedByteAllocatorTests(unittest.TestCase):
         return s,[dict(address='0x0040AB70',size='78')],linked.load_manifest()['units']
     def test_only_existing_exact_source_context(self):
         s,rows,units=self.spec();u,a=linked.validate_spec(s,rows,units,s['target_sha256'])
-        self.assertEqual(a['size'],78);self.assertEqual(u['source'],'src/input/InputStateTableUpdate.cpp')
-    def test_different_root_profile_or_public_sibling_rejected(self):
-        for k,v in [('link_runtime','static'),('preserve_public_members',[]),('enable_gs',True)]:
+        self.assertEqual(a['address'],'0x0040AB70')
+        self.assertEqual({f['address'] for f in u['functions']},linked.ROOTS)
+    def test_different_root_profile_or_missing_insert_provider_rejected(self):
+        for k,v in [('link_runtime','static'),('linked_cil_sources',[]),('enable_gs',True)]:
             s,rows,units=self.spec();units=copy.deepcopy(units);units[linked.UNIT][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,rows,units,s['target_sha256'])
     def test_wrong_source_family_or_partial_extent_rejected(self):

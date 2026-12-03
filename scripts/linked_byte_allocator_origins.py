@@ -1,4 +1,4 @@
-"""Whole byte allocator in the unchanged exact input-update CIL context."""
+"""Whole byte allocator reached from the exact tracked-key CIL context."""
 import csv
 import json
 from pathlib import Path
@@ -17,7 +17,8 @@ ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-byte-allocator-origin-anchors.toml'
 UNIT='exact-first-input-state-update'
 SYMBOL='?allocate@?$allocator@E@std@@QAEPAEI@Z'
-SIBLING='?add_tracked_key@InputStateTableStorage@th105@@QAEXE@Z'
+INSERT_SOURCE='src/library/TrackedKeyVectorInsert.cpp'
+ROOTS={'0x0040A550','0x0040A6C0'}
 HEADERS={
  'include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b',
  'include/new':'f780d7ea19c2a9666ae5ad3ad7cc9e42d2fc91b0a182d48dbc4d40489c5f4a61',
@@ -46,10 +47,10 @@ def validate_spec(spec,selected,units,target_sha):
     u=units[UNIT]
     require(u.get('kind')=='linked_candidate'and u.get('profile')==core.PROFILE
             and u.get('link_runtime')=='import'and u.get('enable_gs')is False
-            and u.get('source')=='src/input/InputStateTableUpdate.cpp'
-            and u.get('preserve_public_members')==[SIBLING]
-            and len(u['functions'])==1 and u['functions'][0]['address']=='0x0040A550'
-            and not u.get('linked_coff_sources'),'byte allocator needs its actual existing owner context')
+            and u.get('source')=='src/input/InputStateTableUpdateLinked.cpp'
+            and u.get('linked_cil_sources')==[dict(source=INSERT_SOURCE,inline_mode='default')]
+            and len(u['functions'])==2 and {f['address'] for f in u['functions']}==ROOTS
+            and not u.get('linked_coff_sources'),'byte allocator needs its actual input owner context')
     expected={str(p.relative_to(ROOT))for p in source_dependencies(u)}
     require(isinstance(spec['source_pins'],dict)and set(spec['source_pins'])==expected
             and all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in spec['source_pins'].values()),
@@ -103,7 +104,7 @@ def canonical_allocator(raw,start,target,callmap,source_info,source_vtable):
     bad.allocator_cfg(bytes(b),target,nr.THROW,[11,51,74],body_size=78)
     return bytes(b),calls
 
-def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
+def qualify(pe,game,functions,symbols,owner,allocator_owner,anchor,rows,read):
     callmap={import_callable(pe,functions,symbols,n,exp):(n,target)for n,(exp,target)in IMPORTS.items()}
     throw=native_throw(game,read)
     sv=named(symbols,bad.VTABLE,owner)
@@ -122,8 +123,8 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
             (0x400000,0x706000),vtables=vt,tail=tail)
         require(b==read(target,size),'byte allocator complete support body differs')
         core.validate_body_relocations(pe,at,size,refs);support.append(dict(symbol=n,address=hex(target),size=size,sha256=digest(b)))
-    start=named(symbols,SYMBOL,'i '+owner)
-    require(functions.get(start)==[(SYMBOL,'i '+owner)],'byte allocator must have unique actual CIL ownership')
+    start=named(symbols,SYMBOL,'i '+allocator_owner)
+    require(functions.get(start)==[(SYMBOL,'i '+allocator_owner)],'byte allocator must have unique actual CIL ownership')
     require(all(core.IMAGE_BASE+e.address!=start for e in pe.DIRECTORY_ENTRY_EXPORT.symbols),
             'byte allocator may not be a forced export')
     raw=core.linked_body(pe,functions,start);require(len(raw)==78,'byte allocator complete extent differs')
@@ -135,29 +136,28 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
     hits=[r['address']for r in rows if int(r['size'],0)==78
           and canonical_allocator(raw,start,int(r['address'],0),callmap,source_info,sv)[0]==read(int(r['address'],0),78)]
     require(hits==['0x0040AB70'],'byte allocator whole canonical body is not inventory-unique')
-    sibling=named(symbols,SIBLING,owner)
-    require(any(core.IMAGE_BASE+e.address==sibling for e in pe.DIRECTORY_ENTRY_EXPORT.symbols),'actual public add-key sibling is not exported')
-    sibling_size=len(core.linked_body(pe,functions,sibling))
     return dict(address='0x0040AB70',size=78,symbol=SYMBOL,sha256=digest(canonical),source_va=hex(start),
-                unaccepted_sibling=dict(symbol=SIBLING,source_size=sibling_size,native_size=202),
-                calls=calls,inventory_hits=hits,throw=throw,metadata=metadata,support=support,masked_bytes=0,unequal_bytes=0)
+                source_owner=allocator_owner,calls=calls,inventory_hits=hits,throw=throw,metadata=metadata,
+                support=support,masked_bytes=0,unequal_bytes=0)
 
 def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_byte_allocator_anchor_file'])==ANCHORS,'unreviewed byte allocator anchor path')
         spec=tomllib.loads(ANCHORS.read_text());unit,anchor=validate_spec(spec,selected,load_manifest()['units'],target_sha)
         tools,pins=core.pinned_tools(False);verify_sources(spec,tools)
-        core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,{'0x0040A550'})
-        require(len(roots)==1 and roots[0]['result']=='exact'
-                and roots[0]['target_sha256']==roots[0]['object_compared_sha256'],'byte allocator existing exact owner failed fresh replay')
+        core.build_linked(UNIT,unit);roots=core.compare_linked(UNIT,unit,ROOTS)
+        require(len(roots)==len(ROOTS) and {r.get('address') for r in roots}==ROOTS
+                and all(r['result']=='exact' and r['target_sha256']==r['object_compared_sha256'] for r in roots),
+                'byte allocator exact input roots failed fresh replay')
         image=ROOT/unit['object'];pe=pefile.PE(str(image));game=pefile.PE(str(core.comparator().TARGET))
         maps=image.with_suffix('.map').read_text();functions=core.parse_map(maps);symbols=core.parse_map_symbols(maps)
-        proof=qualify(pe,game,functions,symbols,image.with_suffix('.ltcg.obj').name,anchor,rows,read)
+        proof=qualify(pe,game,functions,symbols,image.with_suffix('.ltcg.obj').name,
+                      image.with_suffix('.cil0.obj').name,anchor,rows,read)
         proof.update(unit=UNIT,roots=roots,source_pins=spec['source_pins'],headers=HEADERS,tool_pins=pins,
                      validator_sha256=core.sha(Path(__file__)),metadata_validator_sha256=core.sha(Path(bad.__file__)),
                      anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),
                      link_receipt_sha256=core.sha(image.with_suffix('.link.json')),
-                     scope='actual unexported source byte-allocation family; only78 new library bytes, no sibling or support credit')
+                     scope='complete unexported byte allocator and its exception metadata; no authored credit')
         output=ROOT/'build/origin-anchors/linked-byte-allocator.json';output.parent.mkdir(parents=True,exist_ok=True)
         output.write_text(json.dumps(proof,indent=2)+'\n');return []
     except (OSError,ValueError,KeyError,TypeError,RuntimeError,struct.error,pefile.PEFormatError)as exc:
