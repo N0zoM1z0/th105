@@ -3898,3 +3898,4 @@ __real@41e80000,0x006C3DD8,0000e841,0,Reimu action-state root 0x00478FA0 IEEE-75
 __real@bfc00000,0x006C3CAC,0000c0bf,0,Reimu action-state root 0x00478FA0 IEEE-754 literal; target bytes attested.,literal
 __real@c1c00000,0x006C3D78,0000c0c1,0,Reimu action-state root 0x00478FA0 IEEE-754 literal; target bytes attested.,literal
 __real@c2960000,0x006C3D18,000096c2,0,Reimu action-state root 0x00478FA0 IEEE-754 literal; target bytes attested.,literal
+_scenario_string_concat_shared_eh,0x006BDF18,8b5424088d42d88b4ad433c8e8fcbdfcffb8c0456e00e9b4bafcff,0,Hash-attested shared 27-byte handler entry used by VC8 string concatenation at408C40/408D00/429970. Address witness only; exception metadata remains outside this body comparison.,address

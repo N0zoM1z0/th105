@@ -9,7 +9,7 @@ Commit subjects use `gpt-6.1-sol: <summary>`. Keep compiler/analyzer jobs serial
 
 The bounded work remains `CScenarioData::update` at `00458440`. Its complete
 ordinary COFF and closed-source LTCG comparisons now resolve every root
-relocation and report a real byte mismatch at +22. No authored function or
+relocation and report a real byte mismatch at +81. No authored function or
 byte is newly accepted in this checkpoint.
 
 Preserve the unrelated, pre-existing changes in
@@ -20,63 +20,69 @@ Other worktrees and analyzer projects remain untouched; see
 
 ## Current scope: CScenarioData::update at 0x00458440
 
-The complete target contract remains 6,121 callable / 6,216 switch-payload
-bytes. The linked source now emits 6,122 callable bytes, two alignment bytes
-and 23 destinations, also totaling 6,216. Its first mismatch is still +22:
-frame `270` versus target `288`. Ordinary COFF emits a 6,000-byte section and
-has the same first mismatch. Authored exact accounting is unchanged.
+Both ordinary COFF and the closed source graph now recover frame `288` and
+first differ at +81 (`458491`): saved receiver displacement `30`, target `40`.
+The strict target remains 6,121 callable / 6,216 switch-payload bytes. Ordinary
+source emits a 6,248-byte section; CIL has 6,170 callable bytes, two alignment
+bytes and all 23 destinations, totaling 6,264. The root remains unselected;
+no authored function or byte is newly accepted.
 
-The source keeps checked map/list operations inline without extracting their
-loops. Find iterators have local lifetimes; the stand record is borrowed before
-path construction. Render commands read their filename before selecting the
-last entry and loading a texture. Their caller-owned temporary cleanup slots
-now have the target's state-7/state-8 order (`ebp-CC` / `ebp-168`). All nine EH
-parent relations agree, but other slots and receiver transport still differ.
+The source now preserves the true VC8 string/iterator call boundaries. New
+compiler-only unit `vc8-scenario-string-operations-origin` reproduces three
+concatenations (179/186/165), C-string compare45 and const-iterator advance89
+from unchanged headers. The concatenation handler address witness covers its
+27-byte entry, without extending the comparison to remote exception metadata.
+All five addresses were already excluded compiler code.
 
-The linked root has 216 direct / 14 indirect calls. All 23 cases have the native
-direct-call counts after subtracting shared continuations; instruction shapes
-remain different. Preserve the target's callable boundary, alignment and table
-in every full comparison.
+External template ownership selects the genuine native concatenation and
+160-byte growth objects. A checked eight-byte call view keeps actual iterator
+storage in the real std types and calls the real thiscall `operator+=` through
+a linked alias. Both root calls and the final 89-byte method body are verified,
+including its two call relocations. The actual selected iterator body comes
+from the real CSV CIL input; do not infer selection from provider presence.
+Event cleanup now uses ECX and reproduces the ten-byte remote fragment426080.
+It is not added as an independent candidate.
 
-The existing map-find probe is now also compiled as a native provider. That
-object passes find 122/122 and lower-bound 153/153 and restores normal ECX find
-calls in the root. Readback of the actual linked bodies is essential:
-lower-bound153, tree advance126 and node allocation100 are exact, but linked
-find122 differs at +2 in its local frame, and linked growth165 differs from the
-separately exact native growth160. A passing input provider or map-file label
-alone does not establish the final selected body.
+Seven map scans have local iterator lifetimes; the four finds stay local.
+Source cases appear in the observed native order. Typed `ShortDeque8` input
+reads preserve both range checks and ring-block indexing, removing four
+unwanted native-COFF front calls. Both paths still need complete root equality.
+The linked call census is 216 direct / 14 indirect, with 1,700 reached
+instructions versus native1,690.
 
-Next preserve the actual public string/template boundaries before tuning more
-stack allocation. Earlier generated string comparison used RET0 rather than
-native RET4, and concatenation helpers privately moved arguments/results into
-registers. Keep the genuine code providers and avoid binding those private
-forms to public native entries. The current interpreter note records useful
-failed controls and the earlier ordinary-COFF 137/139-byte prefix controls.
+Next recover actual stack lifetimes/spills at +81. Source retains THIS in EBX,
+but saves it at `esp+30` rather than `40`. The first iterator is `18/1C` rather
+than `14/18`; its end-node spill is `4C` rather than `40`. Event and outgoing
+string cleanup slots are `ebp-254` / `ebp-290`, native `25C` / `288`; two
+concatenation slots remain swapped. All nine parent states and the two render
+cleanup slots agree. Source RET0 / dispatch remain +1699 / +833 rather than
+native +525 / +83F. Do not add padding to relocate these roles.
 
 Current evidence under `build/scenario-command-work/`:
 
-- `build-native-text-map-provider.py` and
-  `scenario-text-map-native-provider-compare.json`;
+- `string-operations-origin-compare.json`, `current-standalone-compare.json`;
 - `build-current-root.py`, `RootCompleteRelocations-commands.json`,
   `RootCompleteRelocations-compare.json` and `-eh-actions.json`;
 - `current-cil-facts.json`, `current-case-shapes.txt`,
   `current-container-callee-comparisons.json`,
-  `current-linked-container-bodies.json` and `target-eh-actions.json`;
-- `current-standalone-compare.json`.
+  `current-linked-container-bodies.json`;
+- `check-current-iterator-boundary.py`, `current-linked-iterator-boundary.json`
+  and `current-event-cleanup-fragment.json`.
 
 ```bash
-scripts/repo-python scripts/audit-scenario-command-update-target.py
+scripts/repo-python scripts/build.py --unit vc8-scenario-string-operations-origin --compare --json
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 scripts/repo-python build/scenario-command-work/build-native-text-map-provider.py
 scripts/repo-python build/scenario-command-work/build-current-root.py
+scripts/repo-python build/scenario-command-work/check-current-iterator-boundary.py
 ```
 
-Both root comparisons remain nonexact. Details are in the
-[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md). This checkpoint changes
-only the interpreter CPP, ledger/unit notes and documentation. No shared header
-or accepted consumer changed; previous accepted-consumer receipts remain valid.
-Use hash-attested raw PE evidence or attest a fresh Factory-native IDA session.
-No compiler/analyzer job remains running.
+The compiler-only probe and iterator readback pass; both root attempts report
++81. See the [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for ABI
+contracts and failed controls. Shared headers and accepted consumers did not
+change; preserve their previous receipts. Use hash-attested raw PE evidence,
+or attest a fresh Factory-native IDA session. No compiler/analyzer job remains
+running.
 
 ## Retained CDesignBase::load frontier at 0x0040B000
 

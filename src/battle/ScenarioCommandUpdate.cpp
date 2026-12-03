@@ -11,6 +11,15 @@
 #include <string.h>
 #include <mbstring.h>
 
+extern template void std::list<th105::ScenarioRenderEntry9C>::_Incsize(
+    std::list<th105::ScenarioRenderEntry9C>::size_type);
+
+extern template std::string std::operator+(const char *, const std::string &);
+extern template std::string std::operator+(const std::string &, const char *);
+extern template std::string std::operator+(const std::string &, const std::string &);
+extern template int std::basic_string<char, std::char_traits<char>,
+    std::allocator<char> >::compare(const char *) const;
+
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
     void *, int, int, const char *);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
@@ -74,14 +83,35 @@ static __forceinline ScenarioCharacterView *scenario_character(int slot)
 typedef char ScenarioShortDeque_size[sizeof(std::deque<short>) == 0x14 ? 1 : -1];
 
 // The checked deque's real front read and pop are inlined at two native sites.
+typedef char ScenarioInputDeque_layout[
+    sizeof(ShortDeque8) == 0x14 &&
+    offsetof(ShortDeque8, blocks_04) == 4 &&
+    offsetof(ShortDeque8, block_capacity_08) == 8 &&
+    offsetof(ShortDeque8, head_0c) == 0x0c &&
+    offsetof(ShortDeque8, live_count_10) == 0x10 ? 1 : -1];
+
+static __forceinline const short &scenario_checked_input_front(
+    const ShortDeque8 &queue)
+{
+    unsigned position = queue.head_0c;
+    if (position > queue.head_0c + queue.live_count_10)
+        _invalid_parameter_noinfo();
+    unsigned block = position / 8;
+    unsigned within = position & 7;
+    if (position >= queue.head_0c + queue.live_count_10)
+        _invalid_parameter_noinfo();
+    if (queue.block_capacity_08 <= block)
+        block -= queue.block_capacity_08;
+    return queue.blocks_04[block][within];
+}
+
 static __forceinline unsigned short scenario_peek_inline()
 {
     BattleInputGate *input = get_player2_input();
     input->lock_124.enter();
-    std::deque<short> &queue = *reinterpret_cast<std::deque<short> *>(
-        &input->input_104->controls_3c);
-    unsigned short word = queue.empty() ? 0 :
-        static_cast<unsigned short>(queue.front());
+    const ShortDeque8 &queue = input->input_104->controls_3c;
+    unsigned short word = queue.live_count_10 == 0 ? 0 :
+        static_cast<unsigned short>(scenario_checked_input_front(queue));
     input->lock_124.leave();
     return word;
 }
@@ -90,18 +120,38 @@ static __forceinline void scenario_pop_inline()
 {
     BattleInputGate *input = get_player2_input();
     input->lock_124.enter();
-    std::deque<short> &queue = *reinterpret_cast<std::deque<short> *>(
-        &input->input_104->controls_3c);
+    ShortDeque8 &native_queue = input->input_104->controls_3c;
+    std::deque<short> &queue = *reinterpret_cast<std::deque<short> *>(&native_queue);
     if (!queue.empty()) {
-        queue.front();
+        scenario_checked_input_front(native_queue);
         queue.pop_front();
     }
     input->lock_124.leave();
 }
 
+// The linked alias preserves the verified VC8 iterator thiscall entry.
+struct ScenarioStringIteratorAdvanceView {
+    const std::string *owner_000;
+    const char *position_004;
+    std::string::const_iterator &add_offset(int);
+};
+
+typedef char ScenarioStringIteratorAdvanceView_layout[
+    sizeof(ScenarioStringIteratorAdvanceView) == 8 &&
+    offsetof(ScenarioStringIteratorAdvanceView, owner_000) == 0 &&
+    offsetof(ScenarioStringIteratorAdvanceView, position_004) == 4 ? 1 : -1];
+
+typedef char ScenarioStringIterator_size[sizeof(std::string::iterator) == 8 ? 1 : -1];
+typedef char ScenarioConstStringIterator_size[
+    sizeof(std::string::const_iterator) == 8 ? 1 : -1];
+
 static __forceinline void scenario_erase_suffix(std::string &text)
 {
-    text.erase(text.end() - 1, text.end());
+    std::string::iterator after = text.end();
+    std::string::iterator last = text.end();
+    reinterpret_cast<ScenarioStringIteratorAdvanceView *>(
+        static_cast<std::string::const_iterator *>(&last))->add_offset(-1);
+    text.erase(last, after);
 }
 
 static __forceinline void scenario_install_character(CScenarioData &s, CComCharacter *c)
@@ -180,11 +230,13 @@ signed char CScenarioData::update()
     s.system_effects_004.update_and_prune(&SystemEffectObjectBase::update_state);
     s.update_list(&s.render_entries_338);
     s.update_list(&s.render_entries_344);
-    ScenarioTextMap::iterator it;
-    it = s.text_entries_32c.begin();
-    while (scenario_text_available(it, s.text_entries_32c)) {
-        scenario_text_entry(it).update_dynamic_state();
-        scenario_next_text_entry(it);
+    {
+        ScenarioTextMap::iterator it;
+        it = s.text_entries_32c.begin();
+        while (scenario_text_available(it, s.text_entries_32c)) {
+            scenario_text_entry(it).update_dynamic_state();
+            scenario_next_text_entry(it);
+        }
     }
 
     if (s.state_50d) {
@@ -204,48 +256,51 @@ signed char CScenarioData::update()
         s.update_list(&s.render_entries_350);
     }
 
-    it = s.text_entries_32c.begin();
-    while (scenario_text_available(it, s.text_entries_32c)) {
-        if (scenario_text_entry(it).flag_0d8) {
-            if (get_session_setup_option() == 2) {
-                if (scenario_peek_inline() !=
-                    static_cast<unsigned short>(g_pair_state))
-                    return 1;
-                scenario_pop_inline();
-                if (!scenario_slot_state->is_slot_active(
-                        scenario_text_entry(it).flag_0d4)) {
-                    ScenarioEventHandle event;
-                    while (!reinterpret_cast<ScenarioSlotSetupView *>(
-                                scenario_slot_state)->finish(
-                                    scenario_text_entry(it).flag_0d4))
-                        event.wait();
+    {
+        ScenarioTextMap::iterator it;
+        it = s.text_entries_32c.begin();
+        while (scenario_text_available(it, s.text_entries_32c)) {
+            if (scenario_text_entry(it).flag_0d8) {
+                if (get_session_setup_option() == 2) {
+                    if (scenario_peek_inline() !=
+                        static_cast<unsigned short>(g_pair_state))
+                        return 1;
+                    scenario_pop_inline();
+                    if (!scenario_slot_state->is_slot_active(
+                            scenario_text_entry(it).flag_0d4)) {
+                        ScenarioEventHandle event;
+                        while (!reinterpret_cast<ScenarioSlotSetupView *>(
+                                    scenario_slot_state)->finish(
+                                        scenario_text_entry(it).flag_0d4))
+                            event.wait();
+                        ScenarioCharacterView *fighter =
+                            scenario_character(scenario_text_entry(it).flag_0d4);
+                        fighter->prepare_44();
+                        fighter->reset_for_roster(scenario_character(0));
+                    }
+                } else if (!scenario_slot_state->is_slot_active(
+                               scenario_text_entry(it).flag_0d4)) {
+                    if (!reinterpret_cast<ScenarioSlotSetupView *>(
+                             scenario_slot_state)->finish(
+                                 scenario_text_entry(it).flag_0d4))
+                        return 1;
                     ScenarioCharacterView *fighter =
                         scenario_character(scenario_text_entry(it).flag_0d4);
                     fighter->prepare_44();
                     fighter->reset_for_roster(scenario_character(0));
                 }
-            } else if (!scenario_slot_state->is_slot_active(
-                           scenario_text_entry(it).flag_0d4)) {
-                if (!reinterpret_cast<ScenarioSlotSetupView *>(
-                         scenario_slot_state)->finish(
-                             scenario_text_entry(it).flag_0d4))
-                    return 1;
-                ScenarioCharacterView *fighter =
-                    scenario_character(scenario_text_entry(it).flag_0d4);
-                fighter->prepare_44();
-                fighter->reset_for_roster(scenario_character(0));
+                if (get_session_setup_option() == 1)
+                    get_player2_input()->queue_control_word(
+                        static_cast<unsigned short>(g_pair_state));
+                scenario_text_entry(it).flag_0d8 = scenario_character(
+                    scenario_text_entry(it).flag_0d4)->action_4c(
+                        scenario_text_entry(it).value_0d0);
+                if (!scenario_text_entry(it).flag_0d8)
+                    s.state_50c = 0;
+                return 1;
             }
-            if (get_session_setup_option() == 1)
-                get_player2_input()->queue_control_word(
-                    static_cast<unsigned short>(g_pair_state));
-            scenario_text_entry(it).flag_0d8 = scenario_character(
-                scenario_text_entry(it).flag_0d4)->action_4c(
-                    scenario_text_entry(it).value_0d0);
-            if (!scenario_text_entry(it).flag_0d8)
-                s.state_50c = 0;
-            return 1;
+            scenario_next_text_entry(it);
         }
-        scenario_next_text_entry(it);
     }
 
     if (s.result_resources_390.update()) {
@@ -271,11 +326,14 @@ signed char CScenarioData::update()
         return 1;
     }
     if (s.state_50f) {
-        it = s.text_entries_32c.begin();
-        while (scenario_text_available(it, s.text_entries_32c)) {
-            if (scenario_text_entry(it).flag_0d9)
-                return -1;
-            scenario_next_text_entry(it);
+        {
+            ScenarioTextMap::iterator it;
+            it = s.text_entries_32c.begin();
+            while (scenario_text_available(it, s.text_entries_32c)) {
+                if (scenario_text_entry(it).flag_0d9)
+                    return -1;
+                scenario_next_text_entry(it);
+            }
         }
         s.reset_runtime_state();
         return 0;
@@ -318,18 +376,16 @@ signed char CScenarioData::update()
             return 0;
         int command_id = static_cast<CCommand0 *>(command)->command_id_04;
         switch (command_id) {
-        case 0:
-            if (static_cast<TCommand1<std::string> *>(command)->arg0_08
-                    .compare("Start") == 0)
-                return 1;
-            break;
         case 1: {
             if (s.state_510) {
                 s.string_4b8 = s.string_4d4;
-                it = s.text_entries_32c.begin();
-                while (scenario_text_available(it, s.text_entries_32c)) {
-                    scenario_text_entry(it).flag_0d7 = 0;
-                    scenario_next_text_entry(it);
+                {
+                    ScenarioTextMap::iterator it;
+                    it = s.text_entries_32c.begin();
+                    while (scenario_text_available(it, s.text_entries_32c)) {
+                        scenario_text_entry(it).flag_0d7 = 0;
+                        scenario_next_text_entry(it);
+                    }
                 }
                 s.trim_render_entries_and_begin_fade_455cd0();
                 s.state_510 = 0;
@@ -435,6 +491,33 @@ signed char CScenarioData::update()
                 ->stage_music(c->arg0_08, c->arg1);
             break;
         }
+        case 9:
+            play_bgm(scenario_string_data(static_cast<TCommand1<std::string> *>(command)->arg0_08));
+            break;
+        case 10:
+            stop_bgm();
+            break;
+        case 11: {
+            TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
+            set_bgm_volume(c->arg0_08, c->arg1);
+            break;
+        }
+        case 13: {
+            typedef TCommand3<std::string, int, bool> Sound;
+            Sound *c = static_cast<Sound *>(command);
+            transition_bgm(scenario_string_data(c->arg0_08), c->arg1, c->arg2);
+            break;
+        }
+        case 12: {
+            TCommand2<std::string, int> *c =
+                static_cast<TCommand2<std::string, int> *>(command);
+            ScenarioTextMap::iterator it = s.text_entries_32c.find(c->arg0_08);
+            if (!scenario_text_available(it, s.text_entries_32c))
+                dispatch_indexed_event(c->arg1);
+            else
+                scenario_character(scenario_text_entry(it).flag_0d4)->dispatch_wave(c->arg1);
+            break;
+        }
         case 7: {
             TCommand1<std::string> *c =
                 static_cast<TCommand1<std::string> *>(command);
@@ -496,39 +579,14 @@ signed char CScenarioData::update()
             }
             break;
         }
-        case 9:
-            play_bgm(scenario_string_data(static_cast<TCommand1<std::string> *>(command)->arg0_08));
-            break;
-        case 10:
-            stop_bgm();
-            break;
-        case 11: {
-            TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
-            set_bgm_volume(c->arg0_08, c->arg1);
-            break;
-        }
-        case 12: {
-            TCommand2<std::string, int> *c =
-                static_cast<TCommand2<std::string, int> *>(command);
-            ScenarioTextMap::iterator it = s.text_entries_32c.find(c->arg0_08);
-            if (!scenario_text_available(it, s.text_entries_32c))
-                dispatch_indexed_event(c->arg1);
-            else
-                scenario_character(scenario_text_entry(it).flag_0d4)->dispatch_wave(c->arg1);
-            break;
-        }
-        case 13: {
-            typedef TCommand3<std::string, int, bool> Sound;
-            Sound *c = static_cast<Sound *>(command);
-            transition_bgm(scenario_string_data(c->arg0_08), c->arg1, c->arg2);
-            break;
-        }
-        case 14:
-            s.field_518 = static_cast<TCommand1<int> *>(command)->arg0_08;
-            return 1;
         case 15:
             s.field_51c = static_cast<TCommand1<int> *>(command)->arg0_08;
             s.state_511 = 1;
+            break;
+        case 0:
+            if (static_cast<TCommand1<std::string> *>(command)->arg0_08
+                    .compare("Start") == 0)
+                return 1;
             break;
         case 16: {
             typedef TCommand4<std::string, int, int, int> Font;
@@ -565,20 +623,29 @@ signed char CScenarioData::update()
         }
         case 19:
             if (static_cast<TCommand1<int> *>(command)->arg0_08 == 0) {
-                it = s.text_entries_32c.begin();
-                while (scenario_text_available(it, s.text_entries_32c)) {
-                    scenario_text_entry(it).flag_0d6 = 1;
-                    scenario_next_text_entry(it);
+                {
+                    ScenarioTextMap::iterator it;
+                    it = s.text_entries_32c.begin();
+                    while (scenario_text_available(it, s.text_entries_32c)) {
+                        scenario_text_entry(it).flag_0d6 = 1;
+                        scenario_next_text_entry(it);
+                    }
                 }
             } else {
-                it = s.text_entries_32c.begin();
-                while (scenario_text_available(it, s.text_entries_32c)) {
-                    scenario_text_entry(it).flag_0d6 = 0;
-                    scenario_next_text_entry(it);
+                {
+                    ScenarioTextMap::iterator it;
+                    it = s.text_entries_32c.begin();
+                    while (scenario_text_available(it, s.text_entries_32c)) {
+                        scenario_text_entry(it).flag_0d6 = 0;
+                        scenario_next_text_entry(it);
+                    }
                 }
                 s.state_50d = 0;
             }
             break;
+        case 14:
+            s.field_518 = static_cast<TCommand1<int> *>(command)->arg0_08;
+            return 1;
         case 20:
             s.result_resources_390.start();
             return 1;
@@ -587,10 +654,13 @@ signed char CScenarioData::update()
             s.state_511 = 1;
             return 1;
         case 22:
-            it = s.text_entries_32c.begin();
-            while (scenario_text_available(it, s.text_entries_32c)) {
-                scenario_text_entry(it).flag_0d6 = 0;
-                scenario_next_text_entry(it);
+            {
+                ScenarioTextMap::iterator it;
+                it = s.text_entries_32c.begin();
+                while (scenario_text_available(it, s.text_entries_32c)) {
+                    scenario_text_entry(it).flag_0d6 = 0;
+                    scenario_next_text_entry(it);
+                }
             }
             s.state_50d = 0;
             s.state_50f = 1;

@@ -23581,7 +23581,7 @@ source = "src/battle/ScenarioCommandUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete unselected JP1.06a 23-command source. Target switch payload6216 remains pinned. Linked source also totals6216 with callable6122 and two alignment bytes; frame270/native288 first differs at +22. Checked operations now inline and case direct-call counts agree after shared continuations. Linked lower-bound153, tree advance126 and node copy100 pass separately; linked find122 and growth165 still differ. No authored exact credit. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+notes = "Complete unselected JP1.06a 23-command source; target payload6216 remains pinned. Verified VC8 call boundaries, local map scan lifetimes and typed queue reads recover frame288 in native and CIL builds. Both first differ at +81, saved THIS displacement30/native40. Native section6248; linked callable6170/payload6264. Actual linked iterator89 and both root call destinations are verified. No authored exact credit. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
@@ -23591,6 +23591,7 @@ rel32_targets = [
   "?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z=0x00455E50",
   "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@0@Z=0x0040FAE0",
   "??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z=0x00410360",
+  "?add_offset@ScenarioStringIteratorAdvanceView@th105@@QAEAAV?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@Z=0x00410360",
   "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "??8const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QBE_NABV012@@Z=0x006A0CE0",
   "??9?$_Const_iterator@$00@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@QBE_NABV012@@Z=0x0045A2B0",
@@ -32123,3 +32124,39 @@ address = "0x00455E50"
 symbol_base = "?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z"
 rel32_targets = ["?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z=0x00401670", "__CxxThrowException@8=0x0068A153"]
 dir32_targets = ["__ehhandler$?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z=__ehhandler$?_Incsize@?$list@UBattleRenderRequest@th105@@V?$allocator@UBattleRenderRequest@th105@@@std@@@std@@IAEXI@Z"]
+
+[units.vc8-scenario-string-operations-origin]
+kind = "probe"
+source = "scripts/probes/ScenarioStringOperationsOrigin.cpp"
+object = "build/match-units/Vc8ScenarioStringOperationsOrigin.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Actual VC8 string concatenation, C-string comparison and const-iterator advance used by the scenario interpreter. Shared concatenation handler binding is scoped to its 27-byte entry; remote exception metadata is not compared. Already excluded compiler code; no authored credit."
+
+[[units.vc8-scenario-string-operations-origin.functions]]
+address = "0x00429970"
+symbol_base = "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z"
+rel32_targets = ["?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0", "??3@YAXPAX@Z=0x006898EA"]
+dir32_targets = ["__ehhandler$??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z=_scenario_string_concat_shared_eh"]
+
+[[units.vc8-scenario-string-operations-origin.functions]]
+address = "0x00408C40"
+symbol_base = "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z"
+rel32_targets = ["?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50", "??3@YAXPAX@Z=0x006898EA"]
+dir32_targets = ["__ehhandler$??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=_scenario_string_concat_shared_eh"]
+
+[[units.vc8-scenario-string-operations-origin.functions]]
+address = "0x00408D00"
+symbol_base = "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z"
+rel32_targets = ["?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40", "??3@YAXPAX@Z=0x006898EA"]
+dir32_targets = ["__ehhandler$??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z=_scenario_string_concat_shared_eh"]
+
+[[units.vc8-scenario-string-operations-origin.functions]]
+address = "0x00412950"
+symbol_base = "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHPBD@Z"
+rel32_targets = ["?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00"]
+
+[[units.vc8-scenario-string-operations-origin.functions]]
+address = "0x00410360"
+symbol_base = "??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
