@@ -496,11 +496,20 @@ owner. The interpreter keeps the same 6,216-byte payload and 250 emitted EH
 bytes; all 28 entries across the six affected exact units replayed. See
 `sol158-*` under `build/scenario-command-work/`.
 
-`0x004321B0` is the genuine 71-byte VC8 `std::deque<short>::front()` operation,
-reproduced by `cross-v106a-short-deque-front`. Its former authored credit was
-withdrawn. `front_checked` remains a compatibility address alias, and the
-unmodified-header witness lives in `scripts/probes/DequeShortFrontOrigin.cpp`.
-Do not restore compiler code to authored totals.
+The interpreter's outlined input calls use the native checked deque too.
+`BattleInputGate::peek_front_control_word` (`0x004553C0`, 92 bytes) and
+`SynchronizedInputState::pop_control_word` (`0x00428930`, 100 bytes) now
+call the SDK's `std::deque<short>::front()` directly. The pop uses SDK
+`pop_front()` in place of handwritten head/count updates. The 240-byte
+control publisher in the same unit remains exact. In the peek, forming the
+deque receiver inside the nonempty arm preserves the native ESI state base;
+binding it before the guard changes the prologue of that arm. The interpreter
+object, switch payload and unwind actions are unchanged. See `sol193-*.json`
+under `build/scenario-command-work/`.
+
+The checked front at `0x004321B0` replays all 71 bytes from the unmodified
+VC8 header in `cross-v106a-short-deque-front`. It is compiler-owned;
+`front_checked` remains a compatibility alias for other consumers.
 
 ## Continuing from this checkout
 

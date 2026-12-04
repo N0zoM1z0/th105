@@ -1,5 +1,7 @@
 #include "BattleController.hpp"
 
+extern template short &std::deque<short>::front();
+
 namespace th105 {
 
 void __cdecl set_menu_input_state(unsigned char index, bool state);
@@ -8,17 +10,10 @@ unsigned short SynchronizedInputState::pop_control_word(
     unsigned short *output)
 {
     if (controls_3c.live_count_10 != 0) {
-        ShortDeque8 *queue = &controls_3c;
-        *output = static_cast<unsigned short>(*queue->front_checked());
-
-        if (queue->live_count_10 != 0) {
-            ++queue->head_0c;
-            if (queue->block_capacity_08 * 8 <= queue->head_0c)
-                queue->head_0c = 0;
-            --queue->live_count_10;
-            if (queue->live_count_10 == 0)
-                queue->head_0c = 0;
-        }
+        std::deque<short> &queue =
+            reinterpret_cast<std::deque<short> &>(controls_3c);
+        *output = static_cast<unsigned short>(queue.front());
+        queue.pop_front();
     } else {
         *output = 0;
     }

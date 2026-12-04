@@ -15689,12 +15689,12 @@ source = "src/battle/BattleInputQueue.cpp"
 object = "build/match-units/GptWeb_BattleInputQueue.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Target-pinned exact synchronized control dequeue and synchronized control publication path. The explicit five-dword ShortDeque8 layout is corroborated by the checked front helper and neighboring queue consumers."
+notes = "Target-pinned synchronized control dequeue and publication. The deque uses the VC8 front and pop_front operations on the native +0x3c member."
 
 [[units.gpt-web-battle-input-queue.functions]]
 address = "0x00428930"
 symbol_base = "?pop_control_word@SynchronizedInputState@th105@@QAEGPAG@Z"
-rel32_targets = ["?front_checked@ShortDeque8@th105@@QAEPAFXZ=0x004321B0"]
+rel32_targets = ["?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ=0x004321B0"]
 
 [[units.gpt-web-battle-input-queue.functions]]
 address = "0x004289A0"
@@ -15721,7 +15721,7 @@ symbol_base = "?peek_front_control_word@BattleInputGate@th105@@QAEGPAG@Z"
 rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
-  "?front_checked@ShortDeque8@th105@@QAEPAFXZ=0x004321B0",
+  "?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ=0x004321B0",
 ]
 
 [units.gpt-web-render-timeline-entry-lifetime]
