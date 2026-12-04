@@ -294,14 +294,18 @@ static int __stdcall parse_text_markup(
                 TextFontConfig128 config;
                 const int ruby_height = font->config_00c.height_108 / 3;
                 strcpy_s(config.face_000, 256, font->config_00c.face_000);
+                const unsigned char blue = font->config_00c.colors_100[4];
+                const unsigned char green = font->config_00c.colors_100[2];
+                const unsigned char red = font->config_00c.colors_100[0];
+                config.colors_100[4] = config.colors_100[5] = blue;
+                const int saved_y = font->saved_y_190;
                 config.height_108 = ruby_height;
-                config.colors_100[0] = config.colors_100[1] = font->config_00c.colors_100[0];
-                config.colors_100[2] = config.colors_100[3] = font->config_00c.colors_100[2];
-                config.colors_100[4] = config.colors_100[5] = font->config_00c.colors_100[4];
-                if (font->saved_y_190 >= ruby_height) {
+                config.colors_100[0] = config.colors_100[1] = red;
+                config.colors_100[2] = config.colors_100[3] = green;
+                if (saved_y >= ruby_height) {
                     TextSurfaceSize size = {font->surface_width_14c, font->surface_height_148};
                     set_font_surface(&ruby, static_cast<unsigned *>(font->surface_base_140) +
-                        (font->saved_y_190 - ruby_height) * font->surface_pitch_dwords_150 + font->saved_x_18c,
+                        (saved_y - ruby_height) * font->surface_pitch_dwords_150 + font->saved_x_18c,
                         size, font->surface_pitch_dwords_150);
                     const int span = font->cursor_x_134 - font->config_00c.spacing_x_120 - font->saved_x_18c;
                     if (span > 0) {

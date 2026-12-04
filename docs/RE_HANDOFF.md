@@ -39,8 +39,9 @@ Other large open functions:
   join. The rectangle fill constructor and three map helpers are already
   reproduced; check the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md)
   before changing their boundaries.
-- **Font markup `0x00411FA0` (1,744 bytes):** the private EDX/ECX entry is
-  recovered; the remaining frame and length lifetimes are covered in the
+- **Font markup `0x00411FA0` (1,744 bytes):** the private EDX/ECX entry and
+  ruby color load/store order are recovered. The eight-byte frame shortfall
+  and payload-length lifetime remain; see the
   [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
 - **Score load `0x0042F6F0` (1,672 bytes):** the complete candidate still has
   seven unequal SIB-order bytes. Keep the native 20-slot layout; see the

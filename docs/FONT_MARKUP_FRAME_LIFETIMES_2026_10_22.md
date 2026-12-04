@@ -6,7 +6,20 @@ v1.06a SHA256
 No control in this checkpoint is selected into reconstruction source and no
 exact credit is added. Work began October 21 and continued October 22.
 
-## Fresh observations
+## Ruby color setup
+
+The `/ruby` arm now reads the base color channels in blue, green, red order
+before publishing either red or green to the temporary configuration. It
+stores blue, reads the saved Y position, and then publishes the height, red,
+and green. This reproduces the native register use and ordering at
+`0x004122D5..0x00412322`; the configuration is still four bytes lower in the
+candidate frame. The complete 1,728-byte candidate has 1,231 unequal bytes
+(counting missing bytes), down from 1,246. The recorded COFF EH sections and
+relocations did not change. All accepted native and linked font peers remain
+exact. See `sol65-ruby-color-formal.json`, `sol65-ruby-color-linked.json` and
+`sol65-ruby-color-eh.json` under `build/font-markup-work/`.
+
+## Earlier frame observations
 
 The hash-attested raw target's entire 1744-byte main body decodes into 463
 reachable instructions. Every main branch stays inside instruction boundaries;
@@ -16,9 +29,10 @@ This closes normal main control flow, not remote EH metadata or unwinding.
 IDA preflight still rejects the wrong open executable, so no IDA semantics or
 metadata writes are used. Target, status and tracking checks pass.
 
-The selected source remains 1728 bytes /455 reachable instructions, canonical
-`a3c2e09c65e0af2c63da0a20950896721a938a3299bc3cf12b4ed600f99296ff`.
-It first differs at `411FB0 / +16`: target reserves 796 bytes, source 788.
+The baseline used for these traces was 1728 bytes /455 reachable instructions,
+canonical `a3c2e09c65e0af2c63da0a20950896721a938a3299bc3cf12b4ed600f99296ff`.
+Its first difference remains current at `411FB0 / +16`: target reserves 796
+bytes, source 788.
 The current EDX font/ECX height-output/two-stack-word entry and RET 8 remain.
 
 Fresh actual-instruction traces use `br>`, `/ruby>` and `color=012aEF>` with
