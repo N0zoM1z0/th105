@@ -132,8 +132,12 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
     strcpy_s(base,260,path);
     base[strlen(path)-4]=0;
     int levels=1;
-    if(g_bitmap_texture_palette)
-        for(int i=0;i<3;++i) bitmaps[i].field_18=g_bitmap_texture_palette;
+    if (g_bitmap_texture_palette) {
+        int index = 0;
+        do {
+            bitmaps[index].field_18 = g_bitmap_texture_palette;
+        } while (++index < 3);
+    }
     CBitmapData *bitmap=bitmaps;
     int level=g_bitmap_texture_base_level;
     bitmap->format_04=0;

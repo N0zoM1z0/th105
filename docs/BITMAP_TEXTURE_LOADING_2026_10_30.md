@@ -25,9 +25,19 @@ scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x00409080 --json
 ```
 
-All 17 accepted CSV peers and five standalone bitmap runtime entries replayed
-exact. See `sol113-{formal,peers,bitmap-runtime}.json` in
-`build/bitmap-texture-work/`.
+The palette override uses a counted `do` loop. The pretest `for` unrolled
+into three stores; the `do` loop restores all ten bytes at
+`[0x00409160,0x0040916A)` and uses the native address and count initialization,
+though loop alignment still differs. The whole body has 984 differences,
+down from 990, with the same extent and exact cleanup. Changing the upload
+loop to a pointer walk did not change its caller's bytes.
+
+All 17 accepted CSV peers stayed exact and the upload body and switch tables
+are unchanged. See `sol114-formal.json`, `sol114-peers.json`,
+`sol114-palette-cursor.txt` and `ExactFirst_CsvFileLoading-upload-proof.json`
+in `build/bitmap-texture-work/`.
+The five standalone bitmap runtime entries also passed after adding the
+callback proof (`sol113-bitmap-runtime.json`).
 
 ## BMP palette reader
 
