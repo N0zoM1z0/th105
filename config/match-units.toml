@@ -24170,7 +24170,7 @@ source = "src/config/ScoreLoad.cpp"
 object = "build/match-units/ExactFirst_ScoreLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete1672-byte ScoreData load42F6F0,521/521 reached and three RET0 sites. First full source compared immediately. Native EH74/cookie, real file/array lifetimes, reverse XOR, scalar/header/set/map/record restore recovered. October27 natural record-vector clear recovers1672 bytes with7 nonexact SIB-order positions, first42FBC9; four existing native/candidate observer cases agree. Genuine family TU is byte-neutral; no encoding normalization.20 map/vector slots independently pinned by native constructor43E1A0. Source registered as nonexact; no exact-byte credit. docs/SCORE_LOAD_2026_10_26.md."
+notes = "Complete 1672-byte score loader. Shared map/record loop index fixes the deduplication SIB operand; the six inlined vector-clear SIB operands still differ. Common ScoreBuffer cleanup is verified with the writer unit. See docs/SCORE_LOAD_2026_10_26.md."
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042F6F0"
@@ -24197,7 +24197,12 @@ source = "src/config/ScorePersist.cpp"
 object = "build/match-units/ExactFirst_ScorePersist.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete1155-byte score persist42D3F0. First full source1155 bytes/80 differences; one real shared15-character count closes all1155 bytes and19 checked-container guards. Native writer/two512KiB owners, full serialization, codec/reverse-XOR and unchecked write result preserved. Four native/candidate observer cases agree. Genuine three-peer TU leaves both exact roots and prior loader residual unchanged."
+notes = "Canonical exact 1155-byte score writer and 17-byte shared ScoreBuffer destructor. The loader and writer each have two cleanup funclets targeting the destructor."
+
+[[units.exact-first-score-persist.functions]]
+address = "0x0042C910"
+symbol_base = "??1ScoreBuffer@th105@@QAE@XZ"
+rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26"]
 
 [[units.exact-first-score-persist.functions]]
 address = "0x0042D3F0"

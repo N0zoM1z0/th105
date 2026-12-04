@@ -46,12 +46,12 @@ Other large open functions:
   four bytes short and the handler and funclet displacements still differ.
   The linked caller still closes and all exact font peers replay. See the
   [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
-- **Score load `0x0042F6F0` (1,672 bytes):** the complete candidate still has
-  seven unequal SIB-order bytes. The exact defaults sibling uses the same
-  SDK vector clear, but VC8 folds its copy address with the opposite operand
-  order before encoding. Keep the native 20-slot layout and investigate the
-  enclosing live ranges, not the vector implementation; see the
-  [score note](SCORE_LOAD_2026_10_26.md).
+- **Score load `0x0042F6F0` (1,672 bytes):** sharing the per-character loop
+  index fixes the deduplication operand. Six SIB bytes remain in the inlined
+  vector clear. The shared `ScoreBuffer` destructor and both EH graphs now
+  match, and the writer remains exact. The exact defaults sibling's clear
+  gives a control for recovering the address fold without replacing the SDK
+  operation. See the [score note](SCORE_LOAD_2026_10_26.md).
 
 Other linked blockers are the UDP endpoint list's owner/packet transport and
 vector ABI ([`0x00415C10`](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md)), the

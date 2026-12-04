@@ -1,6 +1,25 @@
 # Complete ScoreData loader 42F6F0
 
-## Clear-loop address folding and deduplication, 2026-12-02
+## Shared buffer cleanup and load loop index
+
+The loader and writer use the same eight-byte `ScoreBuffer`. Their four
+native buffer cleanup funclets tail-jump to `0x0042C910` (two per caller).
+The destructor clears the cursor at `+4` before calling array delete. With
+that store restored, the entire **17-byte destructor** and its REL32 match;
+it is part of `exact-first-score-persist`. The writer remains **1,155/1,155**.
+Separate replays match all the owned handler, unwind, and FuncInfo regions
+(117 loader bytes and 111 writer bytes).
+
+The loader now reuses the index for the two successive per-character loops
+(card counts and records). That changes only the second deduplication SIB
+byte at `0x0042FCE3`, which now matches. The full 1,672-byte candidate still
+differs at six SIB bytes in the SDK's inlined vector-clear copy loop. Hoisting
+the shared index across the common-count loop can bring the deduplication
+difference back, so keep the index scoped to one character. See
+`sol92-shared-exact-first-score-load.json`, `sol92-shared-index.txt`,
+`sol92-final-persist.json`, and `sol92-eh.txt` in `build/score-load-work/`.
+
+## Earlier clear-loop and deduplication diagnosis, 2026-12-02
 
 The complete loader still emits **1,672 bytes / 521 instructions with seven
 unequal bytes** under pinned VC8 SP1 `/O2 /GS /GR /EHsc /MT`. Fresh full

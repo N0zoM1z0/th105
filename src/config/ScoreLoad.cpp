@@ -1,23 +1,8 @@
 #include "ScoreDataDefaults.hpp"
-#include <cstring>
+#include "ScoreBuffer.hpp"
 #include "assets/PlainFileReader.hpp"
+
 namespace th105 {
-struct ScoreLoadBuffer {
-    unsigned char *data;
-    unsigned position;
-    explicit ScoreLoadBuffer(unsigned capacity) : position(0) { data = new unsigned char[capacity]; }
-    ~ScoreLoadBuffer() { delete[] data; }
-    unsigned read_u32() {
-        unsigned value;
-        std::memcpy(&value, data + position, sizeof(value));
-        position += 4;
-        return value;
-    }
-    void read(void *out, unsigned count) {
-        std::memcpy(out, data + position, count);
-        position += count;
-    }
-};
 unsigned __cdecl decode_score_payload_406890(const unsigned char *, unsigned, unsigned char *, unsigned);
 bool ScoreDataDefaultsView::load_42f6f0()
 {
@@ -26,8 +11,8 @@ bool ScoreDataDefaultsView::load_42f6f0()
         initialize_defaults_42ed70();
         return false;
     }
-    ScoreLoadBuffer decoded(0x80000);
-    ScoreLoadBuffer encoded(0x80000);
+    ScoreBuffer decoded(0x80000);
+    ScoreBuffer encoded(0x80000);
     unsigned count = file.size();
     file.read(decoded.data, count);
     for (unsigned index = 0; index < count; ++index)
@@ -66,14 +51,15 @@ bool ScoreDataDefaultsView::load_42f6f0()
     for (unsigned character = 0; character < characters; ++character) {
         character_counts_a8[character].clear();
         count = decoded.read_u32();
-        for (unsigned index = 0; index < count; ++index) {
+        unsigned index;
+        for (index = 0; index < count; ++index) {
             int key = static_cast<int>(decoded.read_u32());
             int value = static_cast<int>(decoded.read_u32());
             character_counts_a8[character].insert(std::pair<int, int>(key, value));
         }
         records_198[character].clear();
         count = decoded.read_u32();
-        for (unsigned index = 0; index < count; ++index) {
+        for (index = 0; index < count; ++index) {
             ScoreDefaultRecord24 record;
             decoded.read(&record, sizeof(record));
             bool found = false;
@@ -94,5 +80,4 @@ bool ScoreDataDefaultsView::load_42f6f0()
 }
 
 typedef char ScoreLoadFile_size[sizeof(th105::PlainFileReader) == 12 ? 1 : -1];
-typedef char ScoreLoadBuffer_size[sizeof(th105::ScoreLoadBuffer) == 8 ? 1 : -1];
 typedef char ScoreLoadRecord_size[sizeof(th105::ScoreDefaultRecord24) == 24 ? 1 : -1];

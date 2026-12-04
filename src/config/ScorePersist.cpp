@@ -1,21 +1,8 @@
 #include "ScoreDataDefaults.hpp"
+#include "ScoreBuffer.hpp"
 #include "assets/FileReader.hpp"
-#include <cstring>
+
 namespace th105 {
-struct ScoreSaveBuffer {
-    unsigned char *data;
-    unsigned position;
-    explicit ScoreSaveBuffer(unsigned capacity) : position(0) { data = new unsigned char[capacity]; }
-    ~ScoreSaveBuffer() { delete[] data; }
-    void write_u32(unsigned value) {
-        std::memcpy(data + position, &value, sizeof(value));
-        position += 4;
-    }
-    void write(const void *in, unsigned count) {
-        std::memcpy(data + position, in, count);
-        position += count;
-    }
-};
 int __cdecl get_current_replay_header_code();
 unsigned __cdecl encode_score_payload_4067f0(const unsigned char *, unsigned, unsigned char *, unsigned);
 void ScoreDataDefaultsView::persist_42d3f0()
@@ -23,7 +10,7 @@ void ScoreDataDefaultsView::persist_42d3f0()
     if (!initialized_00)
         return;
     CFileWriter file("score.dat");
-    ScoreSaveBuffer serialized(0x80000);
+    ScoreBuffer serialized(0x80000);
     serialized.write_u32(get_current_replay_header_code());
     serialized.write(&flags_04, sizeof(flags_04));
     serialized.write(event_columns_08, sizeof(event_columns_08));
@@ -54,7 +41,7 @@ void ScoreDataDefaultsView::persist_42d3f0()
              it != records_198[character].end(); ++it)
             serialized.write(&*it, sizeof(*it));
     }
-    ScoreSaveBuffer encoded(0x80000);
+    ScoreBuffer encoded(0x80000);
     unsigned count = encode_score_payload_4067f0(serialized.data, serialized.position, encoded.data, 0x80000);
     for (unsigned index = 0; index < count; ++index)
         serialized.data[count - index - 1] = encoded.data[index] ^ static_cast<unsigned char>(index * 7);
@@ -62,5 +49,4 @@ void ScoreDataDefaultsView::persist_42d3f0()
 }
 }
 
-typedef char ScoreSaveBuffer_size[sizeof(th105::ScoreSaveBuffer) == 8 ? 1 : -1];
 typedef char ScoreSaveWriter_size[sizeof(th105::CFileWriter) == 12 ? 1 : -1];

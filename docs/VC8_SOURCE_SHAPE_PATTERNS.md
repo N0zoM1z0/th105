@@ -699,10 +699,12 @@ target lacks, so LTCG does not explain the register.
   right - left` as `right -= left` moves its int-to-float conversion into the
   `right` parameter slot as in the target, so the dead `push ecx` is now its only
   difference (102 against 104 bytes).
-- **Register-preference residual.** `Fighter_initialize_battle_state` 0x460200
-  uses CL where ours uses AL for the `state_55b` copy; reading the pointer value
-  instead of a `char` view is neutral. (`BattlePhaseBlock_parse_scenario_event_row`
-  0x45A7A0 is now exact.)
+- **Separate an argument conversion from the call.** In the exact Fighter
+  reset `0x460200` (1,247 bytes), naming the two `int` lookup keys instead of
+  passing the signed deque IDs directly changes how VC8 assigns the
+  sign-extended values. Naming the second key also fixes the register choices
+  in both later virtual calls. A `const short &` leaves the old allocation.
+  See [the reset note](FIGHTER_BATTLE_RESET_2026_10_27.md).
 - **EH state store sunk past the first load after a lock guard.** In four
   functions (0x404330, 0x415340, 0x415B90, 0x417800) the target stores EH state 0
   straight after `call [EnterCriticalSection]`. VC8 sinks it below the next

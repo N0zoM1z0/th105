@@ -6029,7 +6029,7 @@ origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete Fighter base reset, game-specific state and spell operations, called by the exact extended reset. Source is registered but remains nonexact. docs/FIGHTER_BATTLE_RESET_2026_10_27.md."
+evidence = "Complete Fighter base reset, game-specific state and spell operations, called by the exact extended reset. docs/FIGHTER_BATTLE_RESET_2026_10_27.md."
 required_body_hashes = [{ address = "0x00460200", size = 1247, sha256 = "128d06d3b0200ca588b3edcb8a208df463546771ef8fdf8d82ae11b51821dd64" }]
 required_direct_edges = [{ caller = "0x004776D0", site = "0x004776D3", target = "0x00460200", caller_status = "matching" }]
 
