@@ -57,9 +57,9 @@ public:
     virtual void slot_38();
     virtual void slot_3c();
     virtual void slot_40();
-    virtual void prepare_44();
+    virtual int reset_character_state();
     virtual void slot_48();
-    virtual unsigned char action_4c(int);
+    virtual unsigned char handle_system_command(int command);
 };
 
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
@@ -79,7 +79,7 @@ static __forceinline ScenarioCharacterView *scenario_character(int slot)
 
 static __forceinline void scenario_prepare_fighter(ScenarioCharacterView *fighter)
 {
-    fighter->prepare_44();
+    fighter->reset_character_state();
     reinterpret_cast<Fighter *>(fighter)->reset_for_roster_45e040(
         reinterpret_cast<Fighter *>(scenario_character(0)));
 }
@@ -287,7 +287,7 @@ signed char CScenarioData::update()
                     get_player2_input()->queue_control_word(word);
                 }
                 scenario_text_entry(it).flag_0d8 = scenario_character(
-                    scenario_text_entry(it).flag_0d4)->action_4c(
+                    scenario_text_entry(it).flag_0d4)->handle_system_command(
                         scenario_text_entry(it).value_0d0);
                 if (!scenario_text_entry(it).flag_0d8)
                     s.state_50c = 0;
@@ -458,7 +458,7 @@ signed char CScenarioData::update()
                     it->second.flag_0d4 != 1)
                     goto keep_running;
                 scenario_text_entry(it).flag_0d8 = scenario_character(
-                    scenario_text_entry(it).flag_0d4)->action_4c(
+                    scenario_text_entry(it).flag_0d4)->handle_system_command(
                         scenario_text_entry(it).value_0d0);
                 if (scenario_text_entry(it).flag_0d8)
                     goto keep_running;

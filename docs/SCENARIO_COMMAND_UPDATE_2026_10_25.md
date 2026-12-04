@@ -140,7 +140,9 @@ Using the SDK `size()` or `empty()` for its outer guard instead loses the
 matched cursor prechecks (`sol125-result-pop.txt`). Moving the complete
 synchronized-result path into an inline helper or snapshotting the capacity
 before the inner guard leaves the deficit unchanged
-(`sol189-pop-lifetimes.txt`).
+(`sol189-pop-lifetimes.txt`). Binding an output word that the caller discards
+and rewriting the local-input continuation also leave the whole payload
+unchanged (`sol194-result-path.txt`).
 
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
@@ -495,6 +497,18 @@ with the same receiver and unsigned index. Both replay exact under their new
 owner. The interpreter keeps the same 6,216-byte payload and 250 emitted EH
 bytes; all 28 entries across the six affected exact units replayed. See
 `sol158-*` under `build/scenario-command-work/`.
+
+The two Scenario reset calls (`0x004587FA`, `0x004588A0`) take slot `+0x44`
+from the Fighter's primary vtable. The calls at `0x0045891E` and `0x004593D4`
+use slot `+0x4C` and publish its returned byte as the command's pending state.
+Across the 15 [roster vtables](../config/roster-fighter-vtable-origin-anchors.toml),
+slot `+0x44` reaches the 14 exact character resets (Remilia and Aya share one),
+and slot `+0x4C` always reaches `Fighter_handle_system_command` at `0x004773A0`.
+The root now names both operations and still dispatches them virtually. Its
+relocated bytes and EH are unchanged. The command provider compares the full
+791-byte envelope: 613 code bytes, three alignment bytes, 18 destinations and
+103 index bytes. See `sol196-virtuals.txt` and the focused `sol196-*.json`
+reports under `build/scenario-command-work/`.
 
 The interpreter's outlined input calls use the native checked deque too.
 `BattleInputGate::peek_front_control_word` (`0x004553C0`, 92 bytes) and

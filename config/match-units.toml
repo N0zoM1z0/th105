@@ -15307,7 +15307,7 @@ source = "src/characters/FighterSystemCommandRuntime.cpp"
 object = "build/match-units/GptWeb_FighterSystemCommandRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Shared current Fighter system-command virtual. Sparse ordinary C++ switch reproduces the two-level VC8 jump table, shared-event/fade/BGM cases and the case-200 return-tail merge; callable is canonical exact 613/613."
+notes = "Shared Fighter system-command virtual used by the Scenario interpreter. Compares the 613-byte callable plus the full compact switch payload."
 
 [[units.gpt-web-fighter-system-command-runtime.functions]]
 address = "0x004773A0"
@@ -15330,6 +15330,17 @@ dir32_targets = [
   "__real@44200000=__real@44200000",
   "??_C@_0BC@JLKFHCCB@data?1bgm?1st05?4ogg?$AA@=??_C@_0BC@JLKFHCCB@data?1bgm?1st05?4ogg?$AA@",
 ]
+
+[units.gpt-web-fighter-system-command-runtime.functions.switch_payload]
+size = 791
+sha256 = "00aa4f5575a6e22fbbcf1fbd22b290cd353c49d4bf6037781dba4872035b6665"
+alignment_hex = "8d4900"
+load_offset = 19
+jump_offset = 26
+table_offset = 616
+table_entries = 18
+map_offset = 688
+map_size = 103
 
 [units.gpt-web-fighter-sparse-reset-runtime]
 kind = "probe"

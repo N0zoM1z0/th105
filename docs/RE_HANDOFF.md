@@ -22,7 +22,7 @@ four bytes short. Cases 1 and 2 are displaced; preserve the 77-byte
 append/search span and the matched font and packed-color commands while
 working on the suffix iterators and outgoing strings. See the
 [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the rejected
-controls and `build/scenario-command-work/sol191-envelope.json` for the
+controls and `build/scenario-command-work/sol196-envelope.json` for the
 current payload, switch and unwind evidence.
 
 ```sh
@@ -33,8 +33,12 @@ A mismatch is expected. The command compares the callable body; the local
 `build/scenario-command-work/sol-scnext-envelope.py` also reports the switch
 destinations and cleanup receivers from the generated COFF object. The roster,
 character-wave, slot activation and stage/music edges use their actual
-providers. Use the COFF build for lifetime trials; the optional paired link
-uses `build/scenario-command-work/sol-link-trial.py` and the preserved
+providers. The reset and system-command virtual slots are attested across all
+15 Fighter vtables; the shared command handler matches its full 791-byte
+switch envelope. The outlined peek and pop now use the exact SDK deque
+provider. Neither change altered the interpreter payload. Use the COFF build
+for lifetime trials; the optional paired link uses
+`build/scenario-command-work/sol-link-trial.py` and the preserved
 [local inputs](ARTIFACTS.md).
 
 ## Other large open functions
