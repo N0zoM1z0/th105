@@ -44,8 +44,10 @@ Other large open functions:
 - **Font markup `0x00411FA0` (1,744 bytes):** rebuilding line-break X before
   advancing Y leaves 516 differences. The frame is still four bytes short.
   Assigning into a default-constructed token string matches the GS handler
-  in a control, but moves the deque home farther from native. All exact
-  font peers replay. See the [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
+  in a control, but moves the deque home farther from native. The accent
+  helper `0x00411DF0` now has a closed 417-byte body with 218 differences;
+  its glyph caller remains exact. See the
+  [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
 - **Score load `0x0042F6F0` (1,672 bytes):** sharing the per-character loop
   index fixes the deduplication operand. Six SIB bytes remain in the inlined
   vector clear. The shared `ScoreBuffer` destructor and both EH graphs now

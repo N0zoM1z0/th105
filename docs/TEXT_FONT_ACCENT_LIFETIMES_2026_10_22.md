@@ -2,10 +2,29 @@
 
 Scope: `TextFont_draw_text_accent_dot @ 0x00411DF0`, Japanese 1.06a target
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-Two source lifetimes are corrected from actual instructions. The selected
-complete native body is now 417 bytes/129 decoded instructions with a32-byte
-frame, matching the target's size/frame. It remains **nonexact+6**; no exact
-function or byte is added. The previous 433-byte body is retained as a control.
+## Coordinates kept together inside the helper
+
+Constructing an `AccentPosition` from the two incoming scalar coordinates
+reduces the 417-byte accent's differences from 308 to 218. The byte-array
+allocation and second GDI call return to their native offsets. The 24-byte
+span from the second call's metrics-address load through the call itself
+(`[0x00411E89, 0x00411EA1)`) is exact. The selected COFF and both caller-linked
+images replay to the same payload, with all 128 candidate instructions
+reachable; the previously skipped LEA is gone.
+
+Passing the position by value across the function boundary instead leaves
+27 differences in the previously exact glyph caller. Keeping the scalar
+interface and constructing the point in the helper preserves all 624 glyph
+bytes. An aggregate initializer in the helper is byte-neutral; the constructor
+is what changes VC8's lifetime. The early `top_y` load and pixel-loop
+registers still differ. See `build/font-markup-work/sol109-selected-render.json`,
+`sol109-selected-linked-accent.txt` and `sol109-local-point.txt`.
+
+## Earlier relative bearing and coverage changes
+
+The earlier complete native body was 417 bytes with a 32-byte frame, matching
+the target's size and frame but differing at offset 6. The previous 433-byte
+body remains a control.
 
 ## Target observations and the source correction
 
@@ -71,7 +90,7 @@ flag, type, padding, fake return, source ABI facade or private export is added.
 All controls include the real glyph and render callers. CIL controls include
 real owner definitions and export only the ordinary renderer.
 
-The selected complete canonical SHA256 is
+The earlier bearing-and-coverage comparison emitted canonical SHA256
 `5a5cbf13767ef9a3b4e4a951ac2fdc945161813eea135f78cee5f031d9cf8a1b`.
 All 417 bytes remain in comparisons, including the skipped 3-byte LEA at+253.
 It has 128 normally reachable instructions versus target 129. The old source
@@ -133,15 +152,7 @@ taskset -c 0 nice -n 10 python3 scripts/build.py \
   --unit gpt-web-text-font-color-linked --compare --json
 ```
 
-Mixed nonzero comparison exits remain expected for the pending functions. The full
-selected accent must be 417/5a5cbf13/nonexact+6; source-present remains distinct from
-exact. Baseline/selected formal comparisons, complete CFGs, canonical bodies,
-semantic/source/tool fingerprints and private native/CIL control receipts are in
-`build/font-accent-cil-20261022/`.
-
-Early topY promotion and reuse of its argument home, first-width spilling,
-pixel-loop placement and original compiler/TU ownership remain unresolved.
-Length/frame recovery alone is not acceptance. Keep glyph's14-byte integer
-residual, markup's8-byte frame residual and Reimu 496540's larger source/physical
-tail problem pending. Exact ledgers stay 1381 functions/234914 bytes (10.99%);
-the focused two-unit replay does not establish a new all-unit aggregate result.
+The full accent is still nonexact at offset 6. The older bearing-and-coverage
+comparisons and execution traces are under `build/font-accent-cil-20261022/`.
+Next, recover the early top-Y load and the first-width spill before tuning
+pixel-loop register allocation.
