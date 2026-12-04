@@ -18327,7 +18327,7 @@ source = "src/assets/CBitmapDataRuntime.cpp"
 object = "build/match-units/GptWeb_CBitmapDataRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "CBitmapData runtime: five accepted COFF siblings remain exact. BMP emits 2210 callable/2257 payload bytes in COFF. The narrow LTCG control matches all 88 cleanup/EH bytes and the complete compact switch suffix but differs in 26 of 2277 payload bytes, all in palette32 conversion. See docs/CBITMAP_BMP_EH_2026_10_19.md."
+notes = "CBitmapData runtime: five accepted COFF siblings remain exact. BMP emits 2210 callable/2257 payload bytes in COFF. The narrow LTCG control matches all 88 cleanup/EH bytes and the complete compact switch suffix but differs in 22 of 2277 payload bytes, all in palette32 conversion. See docs/CBITMAP_BMP_EH_2026_10_19.md."
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x00419F80"

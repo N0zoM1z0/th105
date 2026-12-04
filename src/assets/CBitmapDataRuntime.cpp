@@ -142,10 +142,10 @@ bool CBitmapData::load_bitmap(const char *path)
         } else if (format_04 == 24) {
             palette32 = new unsigned int[256];
             for (int index = 0; index < 256; ++index) {
-                palette32[index] =
-                    0xFF000000u | (palette[index].red << 16) |
-                    (palette[index].green << 8) |
-                    palette[index].blue;
+                const unsigned char &blue = palette[index].blue;
+                const unsigned char &green = palette[index].green;
+                const unsigned char &red = palette[index].red;
+                palette32[index] = 0xFF000000u | (red << 16) | (green << 8) | blue;
             }
             reinterpret_cast<unsigned char *>(palette32)[3] = 0;
         }

@@ -7,7 +7,7 @@ evidence.
 Original Japanese 1.06a SHA256 remains
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The 2,230-byte callable boundary is unchanged. The current narrow link
-matches the complete 88-byte cleanup region and differs in 26 payload bytes.
+matches the complete 88-byte cleanup region and differs in 22 payload bytes.
 
 ## Current narrow link
 
@@ -30,14 +30,16 @@ at `0x0041A4E4`; taking a pixel pointer for the black test keeps that change
 without losing the original channel load order. The narrow payload changed
 by just the one SIB byte, now matching the target.
 
-All 26 remaining differences are in the 32-bit palette conversion, starting
-at `0x0041A321`: VC8 keeps the red address delta in EDX for the third unrolled
-entry, while the target keeps the blue delta there. The read-only C2 trace
-shows six address deltas before register allocation, with red and green
-staying in registers in the current link. Changing channel OR association
-or moving the conversion into an inline helper does not change that choice.
-See `build/bmp-work/sol47-linked.json`, `sol47-linked.diff` and
-`Sol46BmpPublic-phase.txt`.
+All 22 remaining differences are in the 32-bit palette conversion, starting
+at `0x0041A321`. Binding blue, green and red by reference restores the three
+address delta homes used by the fourth unrolled entry. The third entry
+still keeps the red delta in EDX and spills blue; the target does the
+reverse. In the read-only C2 trace all six delta candidates have benefit 86
+and the same ranking before and after the new references. The last three
+candidates are bound to different channels; the first three are unchanged.
+Changing OR association or inlining a conversion helper does not fix the
+third entry. See `build/bmp-work/sol47-final-linked.json`,
+`sol47-final-linked.diff` and `Sol47a-bmp-chan-bgr-phase.txt`.
 
 This link's opener is not exact. In the full CSV link, the opener is exact
 but the BMP frame grows to 0x438, adding nine mismatched callable bytes and
