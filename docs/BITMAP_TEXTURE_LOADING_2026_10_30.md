@@ -23,17 +23,20 @@ exact. See `build/bitmap-texture-work/ExactFirst_CsvFileLoading-replay.json`,
 
 ## BMP palette reader
 
-`PaletteDataView::load_bmp_palette` at `0x00419A60` now has a complete linked
-comparison. Both images skip the same six-byte `lea ebx,[ebx+0]` at
-`0x00419BAA` and `0x00419D4A`. Each ends immediately before a reachable
-aligned loop instruction. The comparator verifies both spans as padding and
-compares all twelve bytes in place.
+`PaletteDataView::load_bmp_palette` at `0x00419A60` matches all 1,047
+callable bytes and its complete 88-byte EH graph. The real palette dispatcher
+at `0x00408F70` keeps the loader reachable without exporting it. This restores
+the native entry order: VC8 loads the format byte into BL before saving
+`this` in ESI. Exporting the loader reverses the two moves, accounting for
+all five former differences. Source and calling convention did not change.
 
-Of the 1,047 callable bytes, only `0x00419A92..0x00419A96` differ. The target
-loads the format byte into BL before saving `this` in ESI; the candidate
-saves `this` first. The complete 88-byte EH graph matches. The format guard
-and reader-alias controls did not fix that order. See
-`build/bmp-work/sol100-palette-full.json` and `sol100-entry-shapes.txt`.
+Both images skip the same six-byte `lea ebx,[ebx+0]` at `0x00419BAA` and
+`0x00419D4A`, each immediately before a reachable aligned loop instruction.
+The comparator verifies the padding shape and compares all twelve bytes
+in place. Replay with `scripts/repo-python scripts/compare-linked-unit.py
+exact-first-csv-file-loading --address 0x00419A60 --json`. The exact caller
+edge is `0x00408FF6`; `build/bmp-work/sol101-selected-compare.json` includes
+that witness, the EH regions and the 16 unchanged exact peers.
 
 ## Earlier source and comparisons
 
