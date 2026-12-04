@@ -2,11 +2,22 @@
 
 ## Current comparison
 
+The font command (case 16) now matches all 90 bytes at
+`[0x0045999A,0x004599F4)`. Reading the face name before binding the config
+reference puts the address calculation after the first copy argument is
+pushed. The height store stays relative to the scenario receiver; the
+remaining four stores use the config pointer that survives the copy.
+Reading each vertical parameter before its paired horizontal zero recovers
+the native load and store order. This change also recovers all 54 bytes of
+the following color command (case 18), without changing its source. Rewriting
+the color expression alone did not change its output. The complete relocated
+payload has 1,293 unequal bytes, down from 1,378; see `sol51-font-formal.json`
+and `sol51-font-envelope.json` under `build/scenario-command-work/`.
+
 Testing the two trailing markers with separate guarded assignments keeps
 ESI on the command and EDI on the accumulated text. The append and both
 multibyte searches match all 77 bytes at `0x00458DA4..0x00458DF0`. The
-complete payload has 1,378 unequal bytes, down from 1,394 with the shared
-predicate helper. The `@` branch still takes priority over `\`.
+`@` branch still takes priority over `\`.
 
 Of the 23 switch destinations, only commands 1 and 2 differ: `0x00458C82`
 instead of `0x00458C86`, and `0x00458FF6` instead of `0x00458FF3`.

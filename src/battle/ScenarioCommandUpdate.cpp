@@ -611,14 +611,18 @@ signed char CScenarioData::update()
         case 16: {
             typedef TCommand4<std::string, int, int, int> Font;
             Font *c = static_cast<Font *>(command);
-            strcpy_s(s.effect_config_1fc.text_000, 256, scenario_string_data(c->arg0_08));
+            const char *face = scenario_string_data(c->arg0_08);
+            ScenarioEffectConfig128 &config = s.effect_config_1fc;
+            strcpy_s(config.text_000, sizeof(config.text_000), face);
             s.effect_config_1fc.count_108 = c->arg1;
-            s.effect_config_1fc.mode_118 = 0;
-            s.effect_config_1fc.state_11c = c->arg2;
-            s.effect_config_1fc.option_120 = 0;
-            s.effect_config_1fc.option_124 = c->arg3;
+            const int origin_y = c->arg2;
+            config.mode_118 = 0;
+            config.state_11c = origin_y;
+            const int spacing_y = c->arg3;
+            config.option_120 = 0;
+            config.option_124 = spacing_y;
             scenario_font_owner(s.effect_owner_068).configure(
-                scenario_font_config(&s.effect_config_1fc));
+                scenario_font_config(&config));
             break;
         }
         case 17:
