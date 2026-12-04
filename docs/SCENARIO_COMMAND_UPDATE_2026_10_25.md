@@ -78,8 +78,18 @@ block is still four bytes short: VC8 keeps zero in EDX and moves the
 capacity to EBX. Replacing the mutation alone with the VC8 header's
 `std::deque<short>::pop_front()` emits the same complete payload as the
 typed mutation in the shared-predicate baseline (`SolSc42-secondpop-vc8-member`).
-Focus on the caller's register lifetimes rather than rewriting the head
-and count arithmetic. Anchoring the checked cursor directly to `ShortDeque8`
+A read-only VC8 SP1 trace shows that both pop sites still compare and store
+through the same zero pseudos at `Color` entry (`c2.dll` `0x10B0CF40`). On
+return from `Color` (`0x10C073F3`), the first pop already uses immediate-zero
+stores; the second has `mov edx, 0` and reuses EDX for both stores. Final
+lowering (`0x10C076C6`) changes that `mov` to `xor`, but the allocation choice
+is earlier. The traced object reproduces the current complete COFF payload
+byte for byte. See `sol55-trace.py`, `sol55-pop-color.gdb` and
+`sol55-pop-color.txt` under `build/scenario-command-work/`. Moving the capacity
+read ahead of the inner nonempty check was byte-neutral. Moving it before the
+checked read changed other blocks without restoring this mutation. Investigate how the allocator
+chooses the zero lifetime before rewriting the head/count arithmetic again.
+Anchoring the checked cursor directly to `ShortDeque8`
 instead of the enclosing state brings the first difference forward to `+81`.
 Using native `front()` or `begin()` in the peek either leaves an outlined
 operation or loses the matching span. The inline texture-result overload is
