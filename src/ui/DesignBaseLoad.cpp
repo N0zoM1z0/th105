@@ -72,6 +72,12 @@ static inline void read_design_position(CFileReader &reader,
     object.y_10 = static_cast<float>(coordinate);
 }
 
+static inline DesignTextureRectangle empty_design_rectangle()
+{
+    DesignTextureRectangle rectangle = {0, 0, 0, 0};
+    return rectangle;
+}
+
 void CDesignBase::load(const char *path)
 {
     FileReaderOwner file;
@@ -79,10 +85,13 @@ void CDesignBase::load(const char *path)
     char directory[260], filename[260], texture_path[260];
     _splitpath_s(path, 0, 0, directory, 260, 0, 0, filename, 256);
     CFileReader *reader = file.reader;
-    unsigned int signature, texture_count;
-    reader->read(&signature, 4);
+    unsigned int texture_count;
+    {
+        unsigned int signature;
+        reader->read(&signature, 4);
+    }
     reader->read(&texture_count, 4);
-    DesignTextureRectangle zero_rectangle = {0, 0, 0, 0};
+    const DesignTextureRectangle zero_rectangle = empty_design_rectangle();
     std::vector<DesignTextureRectangle> rectangles(texture_count, zero_rectangle);
     texture_handles_04.assign(texture_count, 0);
     for (unsigned int index = 0; index < texture_count; ++index) {
@@ -99,13 +108,13 @@ void CDesignBase::load(const char *path)
         reader->read(&rectangles.at(index).width, 4);
         reader->read(&rectangles.at(index).height, 4);
     }
+    int coordinate;
     reader->read(&texture_count, 4);
     for (unsigned int index = 0; index < texture_count; ++index) {
         unsigned int object_id;
         signed char kind;
         reader->read(&object_id, 4);
         reader->read(&kind, 1);
-        int coordinate;
         switch (kind) {
         case 0: {
             CDesignSprite *object = new CDesignSprite;

@@ -4,6 +4,31 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Native frame and file cleanup restored
+
+Limiting the ignored signature word to its read, sharing one coordinate word
+across the object loop, and returning the zero rectangle from a typed helper
+restore the loader's native `0x3E8` frame. The 46-byte GS handler and 11-byte
+file cleanup now replay exact. The 11-byte vector cleanup differs by one
+displacement: `[EBP-0x3D4]` instead of `[EBP-0x3D0]`. FuncInfo and both unwind
+parents agree.
+
+The selected loader emits 2,654 callable and 2,684 payload bytes. A bounded
+replay of the full body and table (49 REL32 and 24 HIGHLOW fields) reduces the
+payload differences from 2,477 to 1,735. The texture loop at
+`0x0040B120..0x0040B3DE` has its native 703-byte length and call locations,
+with 50 bytes still different. A longer-frame control reduced that loop to 23
+differences but lost the native handler and file receiver. The number argument
+groupings did not resolve either cleanup home or the list merge.
+
+The formal comparison now reaches the second cleanup funclet before it
+fails. The next useful discrepancy is the vector base at settled `ESP+0x30`
+instead of `+0x34`, alongside the saved receiver and handle-vector pointer.
+All 17 accepted CSV/design entries, four standalone gauge/base entries and
+the rectangle/list providers replay exact. See
+`build/design-load-work/ExactFirst_CsvFileLoading-replay.json` and
+`sol104-selected-{formal,peers,gauge,rectangle,list}.json`.
+
 ## Exact rectangle construction boundary
 
 The real loader's call at `0x0040B0E3` selects VC8's private
@@ -28,8 +53,8 @@ The local relocation replay is `build/design-load-work/sol-rectangle-proof.py`,
 run on `build/match-units/ExactFirst_CsvFileLoading` with loader extent `2653`.
 Its result is `build/design-load-work/sol21-rectangle-proof.json`.
 
-The selected loader now emits **2,653 callable / 2,684 payload bytes**, with
-860 instructions. None of the seven rebased switch destinations match. Its
+The earlier selected loader emitted **2,653 callable / 2,684 payload bytes**,
+with 860 instructions. None of the seven rebased switch destinations match. Its
 `0x3F0` frame is eight bytes larger than native, and both cleanup receivers
 move: file `EBP-0x3B4` and vector `EBP-0x3DC`, against native `-0x3A8` and
 `-0x3D0`. All 16 accepted peers and the six CSV deque witnesses replayed
@@ -72,9 +97,9 @@ three moved symbol references. A control giving the helper its own local
 at each inlining site instead grows the frame to `0x3F8` and shifts both
 cleanup receivers.
 
-All 16 accepted CSV/design peers, the four standalone gauge/base entries,
-and the rectangle and list providers replay exact. The loader's target
-comparison still stops at the cleanup handler. Count-only rectangle
+At that checkpoint, all 16 accepted CSV/design peers, the four standalone
+gauge/base entries, and the rectangle and list providers replayed exact.
+The loader's target comparison still stopped at the cleanup handler. Count-only rectangle
 construction still introduces a skipped nine-byte texture-loop alignment
 region; a distinct object-count local changes the cleanup homes without
 closing that gap. See `sol87-selected-position.txt`, `sol87-selected-peers.json`,

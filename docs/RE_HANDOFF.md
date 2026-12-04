@@ -34,13 +34,13 @@ copy. [Local inputs](ARTIFACTS.md) lists what the link needs.
 
 Other large open functions:
 
-- **Design loader `0x0040B000`:** `exact-first-csv-file-loading` currently
-  emits 2,653/2,666 callable bytes. Its vector/owner live ranges and cleanup
-  homes differ, and late flow merges two list allocations before the native
-  join. The four cases now share a typed position read without changing the
-  linked payload. An independent scratch word in each case grows the frame;
-  keep the shared word while recovering the vector and file-owner lifetimes.
-  See the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+- **Design loader `0x0040B000`:** scoping the signature and sharing one
+  coordinate word restores the native `0x3E8` frame, handler and file
+  cleanup. The 2,654/2,666-byte callable still differs, and the vector
+  funclet has one bad displacement. Restore the vector home at
+  `ESP+0x34` and the common list tail. The 703-byte texture loop has the
+  native call locations with 50 bytes still different. See the
+  [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Font markup `0x00411FA0` (1,744 bytes):** grouping the ruby text span and
   returning from `accent` reduces the difference to 530 bytes. The frame is
   four bytes short and the handler and funclet displacements still differ.
