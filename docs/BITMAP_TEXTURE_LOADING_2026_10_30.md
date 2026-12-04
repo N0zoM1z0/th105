@@ -1,32 +1,30 @@
 # Bitmap texture fallback and pixel upload source
 
-## DDS fallback scope
+## DDS fallback result and scope
 
-Keeping the bitmap array and its resources inside the named DDS-failure
-branch restores native offsets through most of the base-image and mip loops.
-Against the Japanese 1.06a target, the candidate is now 1,100 of 1,106 bytes
-with 414 differences, down from 984 in 1,116 bytes. The 290-byte span
-`[0x00409160,0x00409282)` and the 175-byte span
-`[0x0040928C,0x0040933B)` match in place. The DDS call is still at
-`0x004090D8`; the actual DDS callee and all 17 accepted entries in the
-linked CSV unit replayed exact. The upload body and switch payload are
-unchanged.
+An unsupported bitmap format leaves the DDS failure status in place. Let
+that path reach the common status test instead of returning separately.
+With the DDS error checked directly in the `if`, VC8 preserves `CMP EAX`,
+the saved status at `ESP+0x14`, and the long `JNE` after the call at
+`0x004090D8`. Changing only the `if` let VC8 discard that status home and
+shifted the loops; changing only the format path retained the extra `SETE`
+and byte test. The bitmap array stays scoped to the fallback branch.
 
-The first mismatch remains `0x004090CD`: the candidate spills the output
-cell first, while the target saves it after the width and height pointers.
-Grouping or aliasing the arguments did not change the spills. The named
-condition buys loop alignment but emits `SETE` and a byte test after the
-call; writing that same condition directly in the `if` reverts to the
-1,116-byte body. Keep the matched middle as a control while solving that
-branch and the creation tail: the native tail caches the DWORD square
-capability in ESI, and the two formats share the D3DX call after pushing
-their dimensions and mip count.
+The selected 1,097-byte body has 294 differences against the 1,106-byte
+original, including nine missing bytes. The 409-byte span
+`[0x004090E9,0x00409282)` now matches in place, as do the next 175 bytes from
+`0x0040928C`. The first difference is still `0x004090CD`: the target spills
+output, width, then height, while the candidate spills height first.
+Grouping the output pointers did not change those stores. The texture
+creation tail still needs the cached DWORD square capability in ESI and
+the two format arms' argument setup before their shared D3DX call.
 
-See `sol179-formal.json`, `sol179-peers.json`, and
-`ExactFirst_CsvFileLoading-replay.json` under `build/bitmap-texture-work/`.
-The replay includes the full body and all 112 EH bytes. Argument-homing,
-branch and square-capability controls are in `sol174-dds-spills.txt` through
-`sol178-select.txt`.
+`build/bitmap-texture-work/sol255-bitmap.json` compares the complete linked
+body and all 112 exact cleanup bytes. `sol255-peers.json` confirms all 17
+accepted entries, including the real DDS loader. `sol255-upload-proof.json`
+confirms that the 1,041-byte upload envelope is unchanged. The two result
+controls and the rejected mip and capability variants are in
+`sol255-format-status.txt` and `sol255-branch-controls.txt` in the same directory.
 
 ## Mip cursor and base-variant check
 

@@ -125,8 +125,7 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
 {
     long status=load_dds_texture(output,path,width_out,height_out);
     const long invalid_call = static_cast<long>(0x8876086c);
-    const bool fallback = status == invalid_call;
-    if (fallback) {
+    if (status == invalid_call) {
         CBitmapData bitmaps[3];
         char source[261];
         char encoded[261];
@@ -185,7 +184,7 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
             status=create_file_texture(width,height,levels,21,output);
         else if(bitmap->format_04==8 || bitmap->format_04==16)
             status=create_file_texture(width,height,levels,25,output);
-        else return status;
+        // An unsupported format keeps the failed DDS status.
         if(status>=0) {
             for(int i=0;i<levels;++i) {
                 DdsLockedRect locked;

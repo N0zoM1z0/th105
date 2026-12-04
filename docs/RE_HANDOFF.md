@@ -65,11 +65,11 @@ for lifetime trials; the optional paired link uses
   [frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md),
   [SDK provider note](TEXT_FONT_MARKUP_CHECKED_2026_10_21.md), and
   [renderer note](TEXT_FONT_PACKED_INPUT_2026_10_22.md).
-- **Bitmap texture load `0x00409080`:** 414 differences across the shared
-  extent; the 1,100-byte candidate is six bytes short. The DDS-failure scope
-  restores most of the base-image and mip loops and preserves exact EH.
-  Work on the DDS argument spills at `0x004090CD`, then the result branch and
-  texture-creation tail. Upload `0x0041AE60` has 619 differences in the native
+- **Bitmap texture load `0x00409080`:** 294 differences, including nine missing
+  bytes. Letting unsupported formats keep the DDS failure status restores the
+  native result test and saved status, with exact EH and a 409-byte match from
+  `0x004090E9`. Work on the DDS spills at `0x004090CD` and the texture-creation
+  tail. Upload `0x0041AE60` still has 619 differences in the native
   1,041-byte envelope, with both index maps matching. The related palette
   reader `0x00419A60` is exact. See the
   [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
