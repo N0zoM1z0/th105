@@ -255,3 +255,24 @@ unsigned load from its byte allocation. The fixed four-byte copy is fully inline
 complete COFF contents and relocations are unchanged. All four existing observer
 cases agree; the full 1672-byte body retains exactly seven SIB-encoding differences
 and is still nonexact. The paired writer remains 1155/1155 exact.
+
+## The exact defaults sibling isolates the vector-clear mismatch
+
+`initialize_defaults_42ed70` uses the same VC8 `vector<ScoreDefaultRecord24>::clear()`
+as the loader. Its copy at `0x0042F2D4`–`0x0042F2FC` has the source cursor as
+SIB base and the destination delta as index, as the loader target does.
+A read-only SP1 `c2.dll` trace at `Color` entry and after codegen shows that
+the defaults LEA already takes the cursor first, while the loader LEA takes
+the delta first. The folded stores inherit those operand orders. This is
+not a last-stage binary encoding difference or evidence for a custom vector.
+The traced defaults object still compares exact at `0x0042ED70` and
+`0x0042D320`.
+
+The second deduplication access at `0x0042FCE1` shows the same native operand
+order in the defaults function, but naming the loader record/reference or
+using the const subscript does not change its SIB byte. Keep the genuine
+checked operations. The next useful control would test whether the loader's
+address formation changes in a resolved LTCG context. Evidence is in
+`build/score-load-work/sol69-{defaults,load}-clear.txt`,
+`sol69-baseline-formal.json` and `sol70-variants.txt`; the pinned RTM build
+also retains all seven differences (`sol70-rtm.txt`).
