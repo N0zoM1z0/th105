@@ -85,8 +85,6 @@ static __forceinline ScenarioCharacterView *scenario_character(int slot)
         scenario_slot_state->get_slot_character(slot));
 }
 
-typedef char ScenarioShortDeque_size[sizeof(std::deque<short>) == 0x14 ? 1 : -1];
-
 // The checked deque's real front read and pop are inlined at two native sites.
 typedef char ScenarioInputDeque_layout[
     offsetof(SynchronizedInputState, controls_3c) == 0x3c &&
@@ -96,20 +94,28 @@ typedef char ScenarioInputDeque_layout[
     offsetof(ShortDeque8, head_0c) == 0x0c &&
     offsetof(ShortDeque8, live_count_10) == 0x10 ? 1 : -1];
 
-static __forceinline const short &scenario_checked_input_front(
-    const SynchronizedInputState &state)
-{
-    unsigned position = state.controls_3c.head_0c;
-    if (position > state.controls_3c.head_0c + state.controls_3c.live_count_10)
-        _invalid_parameter_noinfo();
-    unsigned block = position / 8;
-    unsigned within = position & 7;
-    if (position >= state.controls_3c.head_0c + state.controls_3c.live_count_10)
-        _invalid_parameter_noinfo();
-    if (state.controls_3c.block_capacity_08 <= block)
-        block -= state.controls_3c.block_capacity_08;
-    return state.controls_3c.blocks_04[block][within];
-}
+struct ScenarioCheckedCursor {
+    const SynchronizedInputState &state;
+    unsigned position;
+
+    __forceinline explicit ScenarioCheckedCursor(const SynchronizedInputState &source)
+        : state(source), position(source.controls_3c.head_0c)
+    {
+        if (position > state.controls_3c.head_0c + state.controls_3c.live_count_10)
+            _invalid_parameter_noinfo();
+    }
+
+    __forceinline const short &get() const
+    {
+        unsigned block = position / 8;
+        unsigned within = position & 7;
+        if (position >= state.controls_3c.head_0c + state.controls_3c.live_count_10)
+            _invalid_parameter_noinfo();
+        if (state.controls_3c.block_capacity_08 <= block)
+            block -= state.controls_3c.block_capacity_08;
+        return state.controls_3c.blocks_04[block][within];
+    }
+};
 
 static __forceinline unsigned short scenario_peek_inline()
 {
@@ -120,7 +126,7 @@ static __forceinline unsigned short scenario_peek_inline()
     if (state.controls_3c.live_count_10 != 0) {
         // TRANSITIONAL: retain the separate count load in the checked read.
         _ReadBarrier();
-        word = static_cast<unsigned short>(scenario_checked_input_front(state));
+        word = static_cast<unsigned short>(ScenarioCheckedCursor(state).get());
     } else {
         word = 0;
     }
@@ -132,11 +138,21 @@ static __forceinline void scenario_pop_inline()
 {
     BattleInputGate *input = get_player2_input();
     input->lock_124.enter();
-    ShortDeque8 &native_queue = input->input_104->controls_3c;
-    std::deque<short> &queue = *reinterpret_cast<std::deque<short> *>(&native_queue);
-    if (!queue.empty()) {
-        scenario_checked_input_front(*input->input_104);
-        queue.pop_front();
+    SynchronizedInputState &state = *input->input_104;
+    ShortDeque8 &queue = state.controls_3c;
+    if (queue.live_count_10 != 0) {
+        // Pop keeps the checked read's guards, even though its value is discarded.
+        const ScenarioCheckedCursor cursor(state);
+        cursor.get();
+        if (queue.live_count_10 != 0) {
+            ++queue.head_0c;
+            if (queue.block_capacity_08 * 8 <= queue.head_0c)
+                queue.head_0c = 0;
+            const unsigned next = queue.live_count_10 - 1;
+            queue.live_count_10 = next;
+            if (next == 0)
+                queue.head_0c = 0;
+        }
     }
     input->lock_124.leave();
 }

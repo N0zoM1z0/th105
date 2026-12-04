@@ -14,10 +14,16 @@ test. This retains the second count load and the jump over the event retry
 loop's six alignment bytes. Together with the ready exit, it moves the first
 difference from the branch at `0x004585EE` to the stack operand at
 `0x00458662` (`+0x222`): the saved head is at `ESP+0x20`, not `+0x24`, and
-the within-block index is at `+0x1C`, not `+0x28`. Pop still reverses the
-strict check's head/count loads. Calling the header's `begin()` and
-dereference explicitly outlines the dereference instead of restoring the
-native inlined checks.
+the within-block index is at `+0x1C`, not `+0x28`.
+
+Giving the checked cursor separate construction and dereference operations,
+then updating the typed `ShortDeque8` directly on pop, recovers the native
+count-first order at `0x004586FF` and `0x00458A43`. The first strict guard now
+matches all 15 bytes through its failure call. The second matches the load
+and add but still uses EDI rather than EBX for the saved head. Exactly four
+payload bytes changed from the previous COFF checkpoint, all at those two
+loads and adds (`sol31-pop-guard-windows.json`). Calling the header's
+`begin()` and dereference directly instead outlines the dereference.
 
 The current COFF body is **6,122 callable / 6,216 payload bytes**, versus
 6,121 / 6,216 native. The full replay includes 280 relocations and all 23
@@ -33,8 +39,9 @@ The footer `_ReadBarrier()` still keeps the native `state_50c` reload and
 both suffix bodies inside command 1. The diagnostic link also places the
 return at `+0x525`, but chooses frame `0x290` and a nonexact `find`. Both
 suffix calls still reach the exact iterator provider. Continue stack-lifetime
-trials in COFF. Evidence under `build/scenario-command-work/`: the
-`sol26-selected-*` replay, stack homes and linked provider readback.
+trials in COFF. Under `build/scenario-command-work/`, the current full replay
+is `sol31-final-envelope.json` and the preceding linked provider readback is
+`sol26-selected-link-providers.json`.
 The interpreter remains unselected.
 
 ## Earlier continuation and frame controls

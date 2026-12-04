@@ -82,9 +82,10 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
 
 - **Scenario interpreter `0x00458440`:** unselected. The checked peek and
   the ready-slot exit restore the scan-owner reload at `0x00458851` and
-  the `RET` at `+0x525`. First difference: saved head at `0x00458662`.
-  Continue with the checked peek's stack homes; the outgoing
-  `install_character` string and all 23 switch destinations still differ.
+  the `RET` at `+0x525`. The typed cursor and pop now reload count before
+  head at both strict checks. Continue from the saved-head slot at
+  `0x00458662`; the outgoing `install_character` string and all 23 switch
+  destinations still differ.
   See [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
