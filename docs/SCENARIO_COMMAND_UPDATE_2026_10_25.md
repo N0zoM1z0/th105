@@ -2,6 +2,14 @@
 
 ## Current comparison
 
+A pretest `while (!s.state_50c)` replaces the guarded `do` loop. VC8 no
+longer inserts the eight-byte entry jump and alignment sequence, and still
+emits the footer load without `_ReadBarrier()`. The idle path jumps directly
+into dispatch, as the target does. Keeping a barrier on the pretest would
+send that path through a redundant status check. The dispatcher is now four
+bytes early, not four late; the second synchronized pop is still four bytes
+short before that point.
+
 The Stand command (case 3) now has the native **620-byte span and 148-instruction
 layout**. `CSprite::set_scale` restores the floating-point store and reload
 before the scale write, and the inlined key accessor restores the iterator
@@ -14,7 +22,7 @@ Comparing the corresponding Stand instructions leaves eleven differences
 besides the relative calls and jumps to already identified destinations.
 Ten are stack operands: width and height are at `ESP+0x2C/+0x44` instead of
 `+0x28/+0x2C`, and the facing conversion uses `+0x24` instead of `+0x1C`.
-The last difference is the loop back-edge to `0x00458C60` instead of
+The last difference is the loop back-edge to `0x00458C58` instead of
 `0x00458C5C`. Grouping the dimensions grows the frame and loses a cleanup
 home. The path holder's COFF destructor matches all 38 bytes of the native
 string destructor at `0x00401E00`; LTCG instead links a 34-byte private
@@ -38,29 +46,26 @@ Giving the checked cursor separate construction and dereference operations,
 then updating the typed `ShortDeque8` directly on pop, recovers the native
 count-first order at `0x004586FF` and `0x00458A43`. The first strict guard now
 matches all 15 bytes through its failure call. The second matches the load
-and add but still uses EDI rather than EBX for the saved head. Exactly four
-payload bytes changed from the previous COFF checkpoint, all at those two
-loads and adds (`sol31-pop-guard-windows.json`). Calling the header's
+and add but still uses EDI rather than EBX for the saved head. The typed
+pop checkpoint changed four bytes in those two loads and adds
+(`sol31-pop-guard-windows.json`). Calling the header's
 `begin()` and dereference directly instead outlines the dereference.
 
-The current COFF body is **6,137 callable / 6,232 payload bytes**, versus
-6,121 / 6,216 native. The full replay includes 280 relocations and all 23
-switch destinations; none of the destinations match yet. The frame is
-`0x288`; the saved receiver at settled `ESP+0x38`, all seven scan arguments
-at `+0x14`, and the event and suffix iterator homes are unchanged. All nine
-unwind parents and eight cleanup receivers agree. State 1 uses
-`[EBP-0x280]` instead of `[EBP-0x288]` for the first constructed outgoing
+COFF now emits the native **6,121 callable / 6,216 payload bytes**. Of the
+23 dispatch destinations, IDs 0 and 14–22 match after the 280-relocation
+replay. The frame `0x288`, saved receiver at settled `ESP+0x38`, seven scan
+arguments at `+0x14`, and event and suffix iterator homes are unchanged.
+All nine unwind parents and eight cleanup receivers agree. State 1 still
+uses `[EBP-0x280]` instead of `[EBP-0x288]` for the first constructed outgoing
 string. Explicit copies leave that slot unchanged; a direct call outlines
 the copy constructor, which the target inlines.
 
-The footer `_ReadBarrier()` still keeps the native `state_50c` reload and
-both suffix bodies inside command 1. The diagnostic link also places the
-return at `+0x525`, but chooses frame `0x290` and a nonexact `find`. Both
-suffix calls still reach the exact iterator provider. Continue stack-lifetime
-trials in COFF. Under `build/scenario-command-work/`, see
-`sol36-current-envelope.json` for the full replay, `sol36-current-stand.json`
-for the Stand comparison, and `sol36-current-linked-stand-dtor.json` for
-the linked cleanup. The interpreter remains unselected.
+The diagnostic link also returns at `+0x525`, but chooses frame `0x290`
+and a nonexact `find`. Both suffix calls still reach the exact iterator
+provider. Continue stack-lifetime trials in COFF. Evidence under
+`build/scenario-command-work/`: `sol38-current-envelope.json`,
+`sol38-current-stand.json` and `sol38-current-link-providers.json`. The
+interpreter remains unselected.
 
 ## Earlier continuation and frame controls
 

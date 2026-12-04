@@ -392,10 +392,7 @@ signed char CScenarioData::update()
         s.field_51c = 0;
         s.state_50c = 0;
     }
-    if (s.state_50c)
-        goto keep_running;
-
-    do {
+    while (!s.state_50c) {
         CCommandBase *command = s.script_35c.next_command();
         if (!command)
             return 0;
@@ -685,9 +682,7 @@ signed char CScenarioData::update()
             s.state_50f = 1;
             return -1;
         }
-    // TRANSITIONAL: keep the native reload at the command-loop footer.
-    // See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md.
-    } while ((_ReadBarrier(), !s.state_50c));
+    }
 keep_running:
     return 1;
 }
