@@ -19,6 +19,15 @@ difference back, so keep the index scoped to one character. See
 `sol92-shared-exact-first-score-load.json`, `sol92-shared-index.txt`,
 `sol92-final-persist.json`, and `sol92-eh.txt` in `build/score-load-work/`.
 
+The exact scene bootstrap now calls `ScoreDataDefaultsView::load_42f6f0`
+through its typed score receiver. The native direct call is `0x0043F0ED`,
+after loading the global score object `0x006FCC98` into ECX. The bootstrap's
+3,722 callable bytes, 158 EH bytes, and both deque providers still match.
+Compiling the real caller and loader in one COFF translation unit, in either
+source order, leaves the loader's same six SIB differences. See
+`sol116-bootstrap.txt` and `sol116-selected-bootstrap*.json` in
+`build/score-load-work/`.
+
 ## Earlier clear-loop and deduplication diagnosis, 2026-12-02
 
 The complete loader still emits **1,672 bytes / 521 instructions with seven

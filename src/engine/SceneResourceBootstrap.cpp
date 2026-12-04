@@ -9,6 +9,7 @@
 #include "input/InputManager.hpp"
 #include "battle/EventEffectRecords.hpp"
 #include "battle/CharacterPolicyMaps.hpp"
+#include "config/ScoreDataDefaults.hpp"
 #include "ui/ConfigAudioHelpers.hpp"
 
 namespace th105 {
@@ -69,9 +70,6 @@ struct SceneBootstrapDeckRefresh {
     unsigned char reload_common_resources(unsigned char red, unsigned char green,
                                            unsigned char blue);
 };
-struct SceneBootstrapScore {
-    bool load();
-};
 extern std::map<int, std::string> g_bootstrap_character_names;
 extern SceneBootstrapKeyTable g_bootstrap_keys;
 extern SceneBootstrapInputBase g_bootstrap_keyboard;
@@ -81,7 +79,7 @@ extern int g_input_source_limit;
 extern signed char g_selected_input_sources[2];
 extern void *g_bootstrap_selected_inputs[2];
 extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
-extern SceneBootstrapScore g_bootstrap_score;
+extern ScoreDataDefaultsView g_bootstrap_score;
 extern bool g_bootstrap_send_enter;
 extern HWND g_main_window;
 extern int g_bootstrap_bgm_percent;
@@ -219,7 +217,7 @@ void __cdecl initialize_scene_resources_43e2e0()
     initialize_scene_auxiliary_6654a0();
     initialize_player_profiles_from_game_config();
     g_bootstrap_deck_refresh.reload_common_resources(255, 96, 96);
-    g_bootstrap_score.load();
+    g_bootstrap_score.load_42f6f0();
     if (g_bootstrap_send_enter)
         SendMessageA(g_main_window, 0x104, 13, 0);
     const float volume = static_cast<float>(

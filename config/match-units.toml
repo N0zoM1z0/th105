@@ -23909,7 +23909,7 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHE@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@Z=0x0043DD10",
-  "?load@SceneBootstrapScore@th105@@QAE_NXZ=0x0042F6F0",
+  "?load_42f6f0@ScoreDataDefaultsView@th105@@QAE_NXZ=0x0042F6F0",
   "?push_back@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@QAEXABQAUSceneBootstrapInputBase@th105@@@Z=0x006183F0",
   "?reload_common_resources@SceneBootstrapDeckRefresh@th105@@QAEEEEE@Z=0x00434AC0",
   "?reset@SceneBootstrapKeyTable@th105@@QAEXXZ=0x0040A510",
@@ -23919,6 +23919,7 @@ rel32_targets = [
   "_memset=0x0068A440",
 ]
 dir32_targets = [
+  "?g_bootstrap_score@th105@@3UScoreDataDefaultsView@1@A=?g_score_data@th105@@3UScoreData@1@A",
   "??_C@_05LKEOIMOD@sfjnv?$AA@+0x4=??_C@_05LKEOIMOD@sfjnv?$AA@$slice_4",
   "??_C@_06BCPMPNLJ@nbsjtb?$AA@+0x4=??_C@_06BCPMPNLJ@nbsjtb?$AA@$slice_4",
   "??_C@_06BCPMPNLJ@nbsjtb?$AA@+0x6=??_C@_06BCPMPNLJ@nbsjtb?$AA@$slice_6",
