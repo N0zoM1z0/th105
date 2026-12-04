@@ -36,10 +36,10 @@ Other large open functions:
 
 - **Design loader `0x0040B000`:** the guarded posttest object loop and
   explicit number-list insertion recover the four allocation calls, one
-  shared growth call and native vector cleanup. The 2,642/2,666-byte callable
-  still differs. The 703-byte texture loop is down to 23 differences; the
-  file cleanup now uses `EBP-0x3B0` instead of `-0x3A8`. Restore that home and
-  the saved receiver while keeping the shared tail. See the
+  shared growth call. Naming the sprite pivots restores both cleanup homes.
+  The 2,658/2,666-byte callable still differs, and formal replay needs typed
+  internal-address bindings. Keep both cleanup homes while restoring the
+  saved receiver and per-case code. See the
   [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Font markup `0x00411FA0` (1,744 bytes):** rebuilding line-break X before
   advancing Y leaves 516 differences. The frame is still four bytes short.

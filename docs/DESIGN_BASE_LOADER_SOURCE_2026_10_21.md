@@ -13,28 +13,31 @@ The selected source retains the native node and head registers (EDI and ESI)
 after the shared growth call. Its list receiver spill is still `ESP+0x20`
 rather than `+0x54`.
 
-The linked loader emits 2,642 callable and 2,672 payload bytes against
-2,666/2,696 native. Full diagnostic replay (48 REL32, 24 HIGHLOW) reduces
-payload differences from 1,735 to 1,593. The 703-byte texture loop has the
-native call locations and now differs at 23 bytes, down from 50. The sprite
-case lands at its native address. The 46-byte GS handler, rectangle cleanup,
-FuncInfo and both unwind parents match. The file cleanup instead uses
-`EBP-0x3B0` rather than `-0x3A8`, so formal comparison stops there. The first
-body difference also reflects a stack home: the saved receiver is at
-`ESP+0x14` rather than `+0x1C`.
+Naming the sprite's two negated pivot coordinates before the virtual call
+restores the file cleanup home as well. The 46-byte GS handler, both 11-byte
+funclets, FuncInfo and unwind map now match. The whole candidate emits
+2,658 callable and 2,688 payload bytes against 2,666/2,696 native, with 1,616
+payload differences. The 703-byte texture loop now differs at 30 bytes, down
+from 50 before the posttest loop. The sprite case lands at its native address.
+The first body difference remains the saved receiver at `ESP+0x14` instead
+of `+0x1C`. Formal comparison proceeds past EH and stops at an unresolved
+internal address or literal; the bounded diagnostic replays the complete
+body and table (48 REL32, 24 HIGHLOW).
 
 The earlier 2,654-byte control matched the file cleanup but placed the vector
 four bytes too low. Grouping the vector with the filename length reached its
 native home only by growing the frame and selecting a private ESI destructor.
-The posttest loop restores the vector without either change. Simple buffer
-scopes, typed texture returns and number argument groupings did not restore
-both cleanup homes. See `sol106-vector-home.txt` and
-`sol115-matched-list-shape.txt` under `build/design-load-work/`.
+The posttest loop restores the vector without either change. Before naming
+the pivots, the file receiver was eight bytes too low and the texture loop
+was down to 23 differences. Binding the checked texture handle before the
+pivot calculations also loses the file cleanup, even though the sprite and
+number cases then both land at their native addresses. Keep the named pivots
+without that extra reference. See `sol115-pivot-lifetimes.txt`.
 
 All 17 accepted CSV/design entries, four standalone gauge/base entries and
 the rectangle/list providers replay exact. See
 `build/design-load-work/ExactFirst_CsvFileLoading-replay.json` and the
-`sol115-selected-*` reports.
+`sol118-*` reports.
 
 ## Exact rectangle construction boundary
 
