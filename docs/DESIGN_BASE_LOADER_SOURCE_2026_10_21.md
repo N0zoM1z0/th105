@@ -54,6 +54,16 @@ stay 11 bytes late. Keep the selected loader until the handle address can
 remain a base and index without regressing the dispatch. See
 `build/design-load-work/SolDesign240-rbast-replay.json`.
 
+In the current build the base-object arm has the native 58 instructions;
+VC8 moves the object-pointer spill before the first coordinate read instead
+of after the second. Binding a typed base entry and replacing `make_pair`
+with the map's `value_type` do not change that schedule. In the gauge arm,
+delaying the signed kind read until after the handle check removes the early
+spill but shortens the full payload to 2,688 bytes and shifts the dispatch.
+Keep the common coordinate outside the object loop: moving it inside loses
+both cleanup homes without moving the sprite insertion calls. See
+`build/design-load-work/sol265-{gauge-arm,coordinate,map-pairs}.txt`.
+
 The earlier 2,654-byte control matched the file cleanup but placed the vector
 four bytes too low. Grouping the vector with the filename length reached its
 native home only by growing the frame and selecting a private ESI destructor.

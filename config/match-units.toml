@@ -25411,11 +25411,11 @@ dir32_targets = [
 
 [units.exact-first-info-combo-load]
 kind = "probe"
-source = "src/battle/InfoComboResourceLoad.cpp"
+source = "src/battle/InfoComboResourceLoadContext.cpp"
 object = "build/match-units/ExactFirst_InfoComboResourceLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete 46A8C0 loader shares the observed 0x6C combo layout and actual CDesignBase/CDesignNumber owners with rendering. Calls the real 118-byte bind_object_alt provider at 420B90. Full candidate remains 427/native413; docs/INFO_COMBO_SHARED_OWNER_2026_11_09.md."
+notes = "Complete 413-byte combo loader through the real CDesignBase/CDesignNumber owners. Same-TU visibility of the actual binder restores the native number-owner lifetime without inlining the binder. See docs/INFO_COMBO_LOAD_2026_10_28.md."
 
 [[units.exact-first-info-combo-load.functions]]
 address = "0x0046A8C0"

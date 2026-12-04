@@ -1,5 +1,8 @@
 # Shared combo design and number owners
 
+The 427-byte candidate described here predates the
+[complete 413-byte loader match](INFO_COMBO_LOAD_2026_10_28.md).
+
 The combo loader and renderer now use one 0x6C layout with the actual
 CDesignBase prefix. Short-record rendering uses that same design object's
 color method. The old independent derived loader and eight-slot renderer

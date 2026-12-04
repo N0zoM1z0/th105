@@ -93,7 +93,9 @@ reads and map `value_type` construction restore the SDK vector-clear ordering.
 now matches all 924 body bytes and 120 EH bytes. Copy the handle object after
 both checked vector lookups, then pass its `.value` to the sprite setter.
 [CMenuBattle `0x00440B50`](BATTLE_MENU_CONSTRUCTOR_2026_10_29.md) matches
-800 body bytes and 117 EH bytes when VC8 sees the real object binder.
+800 body bytes and 117 EH bytes when VC8 sees the real object binder. The same
+context choice matches the entire [combo design loader `0x0046A8C0`](INFO_COMBO_LOAD_2026_10_28.md)
+without changing its four adapter bindings.
 
 To rank the remaining authored functions by size, run
 `scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size`.
