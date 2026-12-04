@@ -10,8 +10,9 @@ ownership, selected source and canonical exactness.
 **Scenario interpreter `0x00458440`** is the largest known unmatched authored
 function. Start with `src/battle/ScenarioCommandUpdate.cpp` and the
 [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md). The current
-candidate has the native 6,121-byte callable and 6,216-byte payload, but 1,285
-bytes differ. The font and packed-color command spans now match. Of the 23
+candidate has the native 6,121-byte callable and 6,216-byte payload, with
+1,275 bytes still different. The local slot-activation and first control-word
+send paths now match, as do the font and packed-color commands. Of the 23
 switch destinations, only cases 1 and 2 are displaced. The first mismatch is
 the saved deque head at `0x00458662`. Both locked pops now use the SDK's
 checked const iterator and `pop_front()` without changing the payload or
@@ -27,7 +28,7 @@ scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update 
 ```
 
 Expect this comparison to fail until the full payload and cleanup match. The
-latest replay is `build/scenario-command-work/sol158-formal.json`.
+latest replay is `build/scenario-command-work/sol188-formal.json`.
 The roster, character-wave and slot activation calls target their real
 providers. The nine slot accessor calls now resolve on `FighterPhaseContext`
 as well, with no change to the payload or EH regions. For a diagnostic link,

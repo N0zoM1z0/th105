@@ -278,16 +278,17 @@ signed char CScenarioData::update()
                     if (g_fighter_phase_context->is_slot_active(
                             scenario_text_entry(it).flag_0d4))
                         goto character_slot_ready;
-                    if (!g_fighter_phase_context->finish_fighter_slot_setup(
-                            scenario_text_entry(it).flag_0d4))
+                    const int slot = scenario_text_entry(it).flag_0d4;
+                    if (!g_fighter_phase_context->finish_fighter_slot_setup(slot))
                         goto keep_running;
                     scenario_prepare_fighter(
                         scenario_character(scenario_text_entry(it).flag_0d4));
                 }
             character_slot_ready:
-                if (get_session_setup_option() == 1)
-                    get_player2_input()->queue_control_word(
-                        static_cast<unsigned short>(g_pair_state));
+                if (get_session_setup_option() == 1) {
+                    const unsigned short word = static_cast<unsigned short>(g_pair_state);
+                    get_player2_input()->queue_control_word(word);
+                }
                 scenario_text_entry(it).flag_0d8 = scenario_character(
                     scenario_text_entry(it).flag_0d4)->action_4c(
                         scenario_text_entry(it).value_0d0);

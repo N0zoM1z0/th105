@@ -2,6 +2,22 @@
 
 ## Current comparison
 
+Binding the inactive slot index before calling `finish_fighter_slot_setup`
+restores the native global receiver load and argument push. The 33-byte
+span `[0x00458851,0x00458872)` now matches. Reading the control word before
+resolving the queue receiver also closes the 32-byte send path
+`[0x004588B7,0x004588D7)`. The full 6,216-byte payload has 1,275 differences,
+down by ten with no other bytes changed. The 23 switch entries and all
+250 emitted EH bytes are unchanged; the first difference is still
+`0x00458662`. See `sol188-{formal,envelope,ready-proof,slot-edges}.*`
+under `build/scenario-command-work/`.
+
+Naming the later locked peek result reduced the raw distance by shifting the
+following dispatch three bytes, but inserted a non-native `MOVZX` and
+reversed the comparison operands. It did not fix the four-byte deficit in
+the second pop. Keep the original peek compare for that site
+(`sol185-argument-homes.txt`, `sol187-ready.txt`).
+
 The font command (case 16) now matches all 90 bytes at
 `[0x0045999A,0x004599F4)`. Reading the face name before binding the config
 reference puts the address calculation after the first copy argument is
@@ -88,7 +104,7 @@ needed here.
 The complete 6,216-byte payload, all 280 relocation destinations, handler,
 nine funclets, FuncInfo and unwind table are unchanged. Only the local COFF
 label name for the table changed; it still resolves to `update+6124`.
-The full target replay still has 1,285 differences, first at `0x00458662`.
+That SDK change left the first difference at `0x00458662`.
 See `sol94-selected-formal.json`, `sol94-selected-envelope.json` and
 `sol94-selected-coff-lifetimes.txt` under `build/scenario-command-work/`.
 
