@@ -1,7 +1,6 @@
 #include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
 #include "BattleController.hpp"
-#include "BattleSetup.hpp"
 #include "Collision.hpp"
 #include "FighterPhaseContext.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
@@ -75,15 +74,10 @@ struct ScenarioEventHandle {
     void wait() { WaitForSingleObject(handle, wait_ms); }
 };
 
-static __forceinline BattleSlotState *scenario_slots()
-{
-    return reinterpret_cast<BattleSlotState *>(g_fighter_phase_context);
-}
-
 static __forceinline ScenarioCharacterView *scenario_character(int slot)
 {
     return reinterpret_cast<ScenarioCharacterView *>(
-        scenario_slots()->get_slot_character(slot));
+        g_fighter_phase_context->get_slot_character(slot));
 }
 
 static __forceinline void scenario_prepare_fighter(ScenarioCharacterView *fighter)
@@ -271,7 +265,7 @@ signed char CScenarioData::update()
                         scenario_peek_inline())
                         goto keep_running;
                     scenario_pop_inline();
-                    if (!scenario_slots()->is_slot_active(
+                    if (!g_fighter_phase_context->is_slot_active(
                             scenario_text_entry(it).flag_0d4)) {
                         ScenarioEventHandle event;
                         while (!g_fighter_phase_context->finish_fighter_slot_setup(
@@ -281,7 +275,7 @@ signed char CScenarioData::update()
                             scenario_character(scenario_text_entry(it).flag_0d4));
                     }
                 } else {
-                    if (scenario_slots()->is_slot_active(
+                    if (g_fighter_phase_context->is_slot_active(
                             scenario_text_entry(it).flag_0d4))
                         goto character_slot_ready;
                     if (!g_fighter_phase_context->finish_fighter_slot_setup(

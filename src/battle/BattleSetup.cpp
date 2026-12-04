@@ -1,15 +1,16 @@
 #include "BattleSetup.hpp"
+#include "FighterPhaseContext.hpp"
 
 namespace th105 {
 
-Character *BattleSlotState::get_slot_character(unsigned slot) const
+FighterPhaseObjectView *FighterPhaseContext::get_slot_character(unsigned slot) const
 {
-    return slot_characters[slot];
+    return owned_slots_028[slot];
 }
 
-unsigned char BattleSlotState::is_slot_active(unsigned slot) const
+unsigned char FighterPhaseContext::is_slot_active(unsigned slot) const
 {
-    return slot_active[slot];
+    return active_slots_034[slot];
 }
 
 int get_battle_setup_task()

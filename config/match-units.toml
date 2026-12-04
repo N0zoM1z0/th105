@@ -93,11 +93,11 @@ notes = "TH105 1.06a cross-version raw-identity candidate promoted only after fr
 
 [[units.cross-v106a-battle-setup.functions]]
 address = "0x00464290"
-symbol_base = "get_slot_character"
+symbol_base = "?get_slot_character@FighterPhaseContext@th105@@QBEPAUFighterPhaseObjectView@2@I@Z"
 
 [[units.cross-v106a-battle-setup.functions]]
 address = "0x004642A0"
-symbol_base = "is_slot_active"
+symbol_base = "?is_slot_active@FighterPhaseContext@th105@@QBEEI@Z"
 
 [units.cross-v106a-body-collision]
 kind = "probe"
@@ -23744,10 +23744,10 @@ rel32_targets = [
   "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
-  "?get_slot_character@BattleSlotState@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
+  "?get_slot_character@FighterPhaseContext@th105@@QBEPAUFighterPhaseObjectView@2@I@Z=0x00464290",
   "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAEXXZ=0x00435C00",
   "?install_character@CScenarioData@th105@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HHHEEE@Z=0x00456EB0",
-  "?is_slot_active@BattleSlotState@th105@@QBEEI@Z=0x004642A0",
+  "?is_slot_active@FighterPhaseContext@th105@@QBEEI@Z=0x004642A0",
   "?leave@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC40",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?next_command@CScript@@QAEPAVCCommandBase@@XZ=0x00405AC0",

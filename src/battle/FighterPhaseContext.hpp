@@ -17,6 +17,8 @@ struct FighterPhaseContext {
     unsigned char reserved_037;
     std::vector<FighterPhaseObjectView *> fighters_038;
 
+    FighterPhaseObjectView *get_slot_character(unsigned slot) const;
+    unsigned char is_slot_active(unsigned slot) const;
     unsigned char finish_fighter_slot_setup(int slot);
     void reset_slot_state_465040();
     void phase_463820();

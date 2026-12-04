@@ -164,8 +164,11 @@ named before the erase call. With native flag order, naming
 `[0x00458DF1,0x00458E43)` matches in this control, including the flag spill
 at `ESP+0x44`. It still advances the iterator before evaluating the final
 end, and neither dispatch nor case 2 is exact. Putting the final end first
-loses the prefix and the flag home. See `sol112-end-values.txt` and
-`sol112-advanced-end-values.txt` under `build/scenario-command-work/`.
+loses the prefix and the flag home. Explicit checked-iterator construction
+from `data() + size()` reproduces `end()` byte for byte. Advancing through
+a by-value helper is also neutral; advancing by reference adds 16 bytes and
+shifts the switch. See `sol112-*` and `sol157-suffix-checks.txt` under
+`build/scenario-command-work/`.
 
 The diagnostic link with the font-command change and native CSV/tree
 providers also returns at `+0x525`, but chooses frame `0x290` (first difference
@@ -458,6 +461,14 @@ at `0x00465040` to rebuild the active vector at `+0x38`. Both helpers and
 their directly affected units replay exact. The interpreter payload and all
 250 emitted EH bytes are unchanged (`sol126-*` under
 `build/scenario-command-work/`).
+
+The interpreter's seven character lookups and two activity checks also use
+`FighterPhaseContext`. The complete 11-byte getters at `0x00464290` and
+`0x004642A0` read the pointer array at `+0x28` and the byte array at `+0x34`
+with the same receiver and unsigned index. Both replay exact under their new
+owner. The interpreter keeps the same 6,216-byte payload and 250 emitted EH
+bytes; all 28 entries across the six affected exact units replayed. See
+`sol158-*` under `build/scenario-command-work/`.
 
 `0x004321B0` is the genuine 71-byte VC8 `std::deque<short>::front()` operation,
 reproduced by `cross-v106a-short-deque-front`. Its former authored credit was
