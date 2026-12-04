@@ -198,9 +198,26 @@ five-slot groups into actual array members did not reproduce the improvement.
 Neither alias trial replaces the current source: the useful finding is that a
 later use of the slot array can restore both loop allocations without changing
 the loops. Look for the original slot grouping or binding context that does so
-without tying an early bind to that address. Full cleanup/EH still needs replay
-before promoting this constructor.
+without tying an early bind to that address.
 
 Focused evidence in `build/profile-ctor-work/`: `sol49-formal.json` (current
 source and the exact 7/15-byte getters), `Sol49-{num-array,num-range-three}.txt`
 (full relocated diffs), and `sol49-phases-{baseline,num-array,range-three}.txt`.
+
+### The cleanup graph matches
+
+The current object and both alias trials reproduce all twelve cleanup actions
+(**202 bytes** at `0x006B9EF0`), the **46-byte** GS handler at `0x006B9FBA`, and
+all **132 bytes** of `FuncInfo` and unwind entries at `0x006DFB14`. The replay
+checks the cleanup receiver offsets, references to the array destructor and
+its `GuideOverlay` callback, and all twelve unwind parent links.
+
+The same COFF objects emit exact VC8 cleanup callees: the map destructor at
+`0x0043DED0` (52 bytes) and its range erase at `0x0043D100` (201), the iterator
+deque destructor at `0x00448DE0` (5) and its `_Tidy` at `0x00420A80` (104),
+and the string destructor at `0x00401E00` (38). The five-byte deque wrapper
+agrees with the already identified `deque<unsigned short>` cleanup at the
+same address. These helpers are excluded from authored progress already.
+`build/profile-ctor-work/sol49-eh.py` and `sol49-eh.json` record the focused
+relocation replay. The constructor's remaining problem is in the callable,
+not these out-of-line regions.
