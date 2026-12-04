@@ -30286,7 +30286,7 @@ source = "src/config/GameConfigSave.cpp"
 object = "build/match-units/ExactFirst_GameConfigSave.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete877-byte GameConfig save candidate using actual std::string/deque and real CFileWriter lifetime. Native GS/EH and both exact tail owners are independently pinned; source remains nonexact in checked-deque bound operand order. No constructor/global-lifetime or exact credit. docs/GAME_CONFIG_SAVE_SOURCE_2026_11_01.md."
+notes = "GameConfig save matches all 877 bytes using the native SDK containers, real CFileWriter lifetime and one serialized-length word for both loops. Separately verified 35 bytes of GS/cleanup code and 44 bytes of EH metadata. docs/GAME_CONFIG_SAVE_SOURCE_2026_11_01.md."
 [[units.exact-first-game-config-save.functions]]
 address = "0x00427390"
 symbol_base = "?save_427390@GameConfigSaveView@th105@@QAEXXZ"

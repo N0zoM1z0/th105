@@ -1,9 +1,16 @@
-# Complete GameConfig save source registration
+# GameConfig save at 0x00427390
 
-Original Japanese 1.06a GameConfig save 427390 is now authored and source-present,
-not exact. The complete target [427390,4276FD) is 877 bytes, with 334 decoded
-instructions and RET 0 at 4276FC. Its SHA256 is
-ad633c071c15bf198ec6c453d794d3f513e30d8aa7ceae7d3d95d522e6ee0880.
+Share one `length` local between the profile-path and recent-entry loops.
+This restores the last two bytes: the final checked deque bound loads the
+head at `[ESI+0x54]` and adds the size at `[ESI+0x58]`, not the other way
+around. Both loops still assign `length` before serializing it. The SDK
+container code is unchanged.
+
+The original Japanese 1.06a body matches all 877 bytes through the `RET` at
+`0x004276FC`. Its canonical SHA-256 is
+`ad633c071c15bf198ec6c453d794d3f513e30d8aa7ceae7d3d95d522e6ee0880`.
+The separate 35-byte GS/cleanup section at `0x006B7A30` and 44-byte
+unwind/FuncInfo section at `0x006DDB80` also match.
 
 ## Ownership and ordinary source
 
@@ -29,34 +36,22 @@ section at 6DDB80, including every relocation. The global CFileWriter type,
 complete four-slot vtable and all six RTTI records also compare equal.
 The config.dat literal binding remains 6C0F5C.
 
-## Full comparison and bounded residual
+## Compiler evidence and replay
 
-The complete ordinary source is 877 bytes, canonical SHA256
-f66c8b19a454923fdea0740dd07b36dbd18bf1dbcc177912085ef0ff76194be9.
-Only offsets 579 and 582 differ, first at 4275D3: the native checked-deque
-bound loads [ESI+54], then adds [ESI+58]; the source swaps these operands.
-This remains a failed whole-function comparison. There is no prefix credit.
+The prior 877-byte build differed only at offsets `+579` and `+582`. A
+read-only VC8 SP1 trace shows `FactCanonSort` reorders the third deque bound
+in both builds. The difference is later: at code generation the shared-local
+build loads the head into the temporary and leaves size as the memory operand;
+the separate-local build does the reverse. Binding the entry or payload to a
+local and switching to the const deque overload did not fix it. The global
+GameConfig constructor's string and EH layout are separate from this serializer.
 
-A private const-method control, motivated by read-only serialization and the
-genuine const deque overload, is byte-neutral and unselected. Earlier GS-disabled
-real-string, manual-view and MenuString28 controls are not selected. No register
-declaration, volatile forcing, padding, copied native code or fake lifetime is
-used. The global GameConfig constructor's separate SSO/EH topology remains
-unresolved; this read/write-format view does not claim that constructor.
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-game-config-save --compare --json
+scripts/repo-python scripts/build.py --unit cross-v106a-config-close --compare --json
+scripts/repo-python scripts/build.py --unit exact-first-scene-resource-shutdown --compare --json
+```
 
-A resolved CIL build with the real writer and the separately compiled replay
-version getter still emits 877 bytes and loads the count first at `0x4275D1`
-(callable offset `+577`). Binding the recent entry, its payload, or the whole
-deque to a local did not change that instruction pair. See
-`build/config-save-bounds-work/` for the ordinary comparisons and CIL disassembly.
-
-Reproduction:
-
-    taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-game-config-save --compare --json
-    taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit cross-v106a-config-close --compare --json
-    taskset -c 0 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-scene-resource-shutdown --compare --json
-
-Receipts are under build/frontier-config-save-source-20261101:
-formal.json, close.json, shutdown.json and first-canonical.json.
-Source 1785, authored 1805, mapped 1812, excluded 1798, review 424, units 765.
-Exact 1585 / 449721 authored bytes is unchanged; matches.csv is unchanged.
+`build/config-save-bounds-work/` contains `sol236-formal.json`, the EH replay
+in `sol236-eh.{py,json}`, the traced phase dumps, and `sol235-record-loop.txt`
+for the source controls.

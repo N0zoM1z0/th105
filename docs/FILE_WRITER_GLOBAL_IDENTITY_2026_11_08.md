@@ -27,10 +27,10 @@ The checks resolve every relocation and compare the full type name.
 GameConfig save also has complete local equality for its 35-byte cleanup/EH
 code at `0x006B7A30` and 44-byte unwind/FuncInfo section at `0x006DDB80`.
 The destructor action, security-cookie check, handler entry and CxxFrameHandler3
-tail all have the native ownership and destinations. The main body remains
-877 bytes with exactly the existing two differences at +579 and +582: reversed
-loads of the two checked-deque bound operands. Global writer identity does not
-explain that residue, and no new authored exact function is recorded.
+tail all have the native ownership and destinations. At this checkpoint the
+main body still differed in two checked-deque bound bytes, at `+579` and
+`+582`. Sharing the serialized-length local later resolved that difference;
+see the [complete save comparison](GAME_CONFIG_SAVE_SOURCE_2026_11_01.md).
 
 ## Affected comparisons
 

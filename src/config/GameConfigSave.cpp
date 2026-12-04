@@ -1,4 +1,4 @@
-// Complete original-JP1.06a configuration save; source-present, nonexact.
+// Original JP1.06a configuration save at 0x00427390.
 // See docs/GAME_CONFIG_SAVE_SOURCE_2026_11_01.md.
 #include "assets/FileReader.hpp"
 #include <string>
@@ -29,8 +29,9 @@ void GameConfigSaveView::save_427390()
     CFileWriter writer("config.dat");
     unsigned version = get_current_replay_header_code();
     writer.write(&version, sizeof(version));
+    unsigned length;
     for (int i=0;i<2;++i) {
-        unsigned length = profile_paths_00[i].size() > 260 ? 260 : profile_paths_00[i].size();
+        length = profile_paths_00[i].size() > 260 ? 260 : profile_paths_00[i].size();
         writer.write(&length, sizeof(length));
         if (length != 0)
             writer.write(profile_paths_00[i].c_str(), length);
@@ -42,7 +43,7 @@ void GameConfigSaveView::save_427390()
     unsigned count = recent_entries_48.size() > 10 ? 10 : recent_entries_48.size();
     writer.write(&count, sizeof(count));
     for (unsigned i=0;i<count;++i) {
-        unsigned length = recent_entries_48[i].size() > 1024 ? 1024 : recent_entries_48[i].size();
+        length = recent_entries_48[i].size() > 1024 ? 1024 : recent_entries_48[i].size();
         writer.write(&length, sizeof(length));
         if (length != 0)
             writer.write(recent_entries_48[i].c_str(), length);

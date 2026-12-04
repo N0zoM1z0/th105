@@ -74,9 +74,11 @@ for lifetime trials; the optional paired link uses
   reader `0x00419A60` is exact. See the
   [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
 
-[Score load `0x0042F6F0`](SCORE_LOAD_2026_10_26.md) is now exact: direct count
-reads plus direct construction of the map's `value_type` restore the six
-remaining SIB bytes in the SDK's unchanged vector clear.
+[GameConfig save `0x00427390`](GAME_CONFIG_SAVE_SOURCE_2026_11_01.md) now
+matches its 877-byte body and 79-byte EH envelope. Sharing the serialized
+length between both loops restores the last checked-deque operand order.
+[Score load `0x0042F6F0`](SCORE_LOAD_2026_10_26.md) also matches: direct count
+reads and map `value_type` construction restore the SDK vector-clear ordering.
 
 To rank the remaining authored functions by size, run
 `scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size`.
