@@ -31,14 +31,18 @@ insertion and SDK list insertion the same typed entry. VC8 now saves the
 entry before the branch, as in the target, and both calls land at their
 native addresses. Only seven stack displacements differ in the 83-byte
 span `[0x0040B987,0x0040B9DA)`. The rest of the payload is unchanged, reducing
-the complete comparison from 1,411 to **1,355 unequal bytes**.
+the complete comparison from 1,411 to 1,355 unequal bytes. The same typed
+entry in the sprite case restores the order of the pointer spill before the
+ID branch and the list head load before the receiver adjustment. Only
+`[0x0040B56E,0x0040B5AA)` changes, bringing the payload to **1,353 unequal
+bytes**. Both sprite insertion calls still start 11 bytes late.
 
 Formal replay verifies all 48 REL32 and 24 HIGHLOW fields, including the
 seven switch words. It checks the eight installed vtables against their
 primary RTTI and all 54 virtual slots before replaying vptr stores. The
 complete `%s%s` and IEEE `-1.0f` literals are checked separately. Formal
 and local replay give the same canonical payload SHA-256
-`32296ec1588d2e46bdb105037e2663f0ca5ee17b885976f0d62eb1bec55e8acb`.
+`9e4254b4514c61d84948f37b4c29ba6001c9e40a21f906000612ff15c09ea76a`.
 
 The earlier 2,654-byte control matched the file cleanup but placed the vector
 four bytes too low. Grouping the vector with the filename length reached its
@@ -51,8 +55,8 @@ number cases then both land at their native addresses. Keep the named pivots
 without that extra reference. See `sol115-pivot-lifetimes.txt`.
 
 All 17 accepted CSV/design peers and four standalone gauge/base entries
-replay exact. The rectangle and list providers and the nine generated
-anchors still match. See `sol133-*` under `build/design-load-work/`.
+replay exact. The handle and rectangle vectors, list providers, and nine
+generated anchors still match. See `sol155-*` under `build/design-load-work/`.
 
 ## Stack slot reuse in the current build
 
@@ -94,9 +98,8 @@ records match all 167 bytes. The allocator and the private move, fill and
 copy callees also match their full bodies. See `sol151-insert-proof.json`
 under `build/design-load-work/` for the scoped replay of the CSV unit.
 
-The loader's 2,696-byte payload is unchanged at 1,355 differences. Its
-17 accepted linked peers and the rectangle and list providers still match.
-Reading coordinates by reference, by pointer or directly into members
+Restoring the allocator edge did not change the loader payload. Reading
+coordinates by reference, by pointer or directly into members
 did not move the saved receiver. Returning the coordinate pair by value
 grew the payload to 2,760 bytes without moving the receiver
 (`sol145-coordinate.txt`). The next useful question is which other live

@@ -134,12 +134,12 @@ void CDesignBase::load(const char *path)
                 object->sprite_18.scale_x_88 = -1;
                 object->sprite_18.scale_y_8c = 1;
             }
+            CDesignObjectBase *const entry = object;
             if (object_id != 0) {
-                object_tree_20.insert(std::make_pair(object_id,
-                    static_cast<CDesignObjectBase *>(object)));
+                object_tree_20.insert(std::make_pair(object_id, entry));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(static_cast<CDesignObjectBase *>(object));
+            objects_14.push_back(entry);
             break;
         }
         case 1: {
