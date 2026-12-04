@@ -95,7 +95,9 @@ both checked vector lookups, then pass its `.value` to the sprite setter.
 [CMenuBattle `0x00440B50`](BATTLE_MENU_CONSTRUCTOR_2026_10_29.md) matches
 800 body bytes and 117 EH bytes when VC8 sees the real object binder. The same
 context choice matches the entire [combo design loader `0x0046A8C0`](INFO_COMBO_LOAD_2026_10_28.md)
-without changing its four adapter bindings.
+without changing its four adapter bindings. [CGage render `0x0041B3F0`](GAGE_RENDER_CONTEXT_2026_10_21.md)
+matches all 1,010 bytes: reusing the mode 0 edge coordinate changes VC8's
+operand ranking for the last mode 1 multiply.
 
 To rank the remaining authored functions by size, run
 `scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size`.

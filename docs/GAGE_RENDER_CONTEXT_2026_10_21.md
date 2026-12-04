@@ -1,11 +1,34 @@
-# CGage render context: one multiplication pair remains
+# CGage render: complete match through the shared edge coordinate
 
-`CGage_render @41B3F0` remains **nonexact**. A live-height field reference now
-restores the complete 41B549/41B54F multiplication pair. The selected source is
-still 1010 bytes/323 instructions, but now 321 instructions are identical to
-the target. Only the fraction/height load-order pair remains different; the
-first unequal byte moves from 41B54A/+15A to 41B580/+190. No exact or partial
-match credit is added.
+`CGage::render` at `0x0041B3F0` matches all **1,010 bytes** and 323
+instructions. In mode 0, reuse one edge coordinate for the top, bottom and
+left U calculations. This keeps the same float assignments and vertex writes
+but removes two distinct locals. Mode 1 still binds the actual height field
+by reference, which preserves the first vertical multiplication pair.
+
+The final difference was not in mode 0. In a read-only VC8 SP1 trace, the
+shared edge moves the mode 1 height reference from local symbol 10 to 8.
+`OptHashNode` shifts the base hash into the based operand's 16-bit hash;
+its low part changes from `0x4008` to `0x0008`. At `FactCanonSort`, converted
+height drops from `0x24025` to `0x20025`, below the unchanged fraction rank
+`0x2009D`. Mode 1 now emits `fld st(3); fmul dword ptr [esi+0x7C]` at
+`0x0041B57F`. Reusing only the vertical coordinate left the four-byte gap;
+chaining vertex assignments gave the native pair but changed the full body.
+
+Reproduce with `scripts/repo-python scripts/build.py --unit gpt-web-gage-render
+--compare --json`. The complete body and all three REL32 and six DIR32
+fields replay to SHA-256
+`67b9378f09e92621dad4bba0410f9aa4905bf24a8a73dd3e4440489bf860eedb`.
+See `build/gage-render-work/sol273-{selected-formal,selected-ranks,traced-formal}.*`.
+All 17 accepted CSV-link peers and the three standalone design renderer
+entries remain exact. The linked Design loader's nonexact payload is unchanged.
+
+## Earlier recovery: the last multiplication pair
+
+The previous live-height control restored the complete `0x0041B549` /
+`0x0041B54F` multiplication pair. It matched 321 instructions and first
+differed at `0x0041B580` (`+0x190`). The following sections describe that
+baseline and the controls used to isolate the remaining pair.
 
 Only original Japanese TH10.5 v1.06a is used, SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
