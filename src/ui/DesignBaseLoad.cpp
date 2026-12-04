@@ -194,14 +194,14 @@ void CDesignBase::load(const char *path)
             object->number_18.initialize(texture_handles_04[texture], 0, 0,
                 width, height, columns, static_cast<float>(spacing),
                 integer_digits, fractional_digits, 0);
+            CDesignObjectBase *const entry = object;
             if (object_id != 0) {
-                object_tree_20.insert(std::make_pair(object_id,
-                    static_cast<CDesignObjectBase *>(object)));
+                object_tree_20.insert(std::make_pair(object_id, entry));
                 object->enabled_14 = false;
             }
             const std::list<CDesignObjectBase *>::iterator end = objects_14.end();
             // This is the SDK insertion used by push_back, without a returned iterator.
-            objects_14._Insert(end, object);
+            objects_14._Insert(end, entry);
             break;
         }
         default:

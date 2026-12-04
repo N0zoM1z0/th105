@@ -40,8 +40,9 @@ Other large open functions:
   shared growth call. Naming the sprite pivots restores both cleanup homes.
   Keeping the sign-extended gauge kind before reading the texture index
   restores the native 2,696-byte payload and the complete pre-dispatch block.
-  1,411 bytes still differ, first at the saved receiver (`0x0040B04A`). Keep
-  both cleanup homes while restoring that receiver and the per-case code.
+  Binding the number entry before the ID test aligns the final map and list
+  calls. 1,355 bytes still differ, first at the saved receiver (`0x0040B04A`).
+  Keep both cleanup homes while restoring that receiver and the per-case code.
   See the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Font markup `0x00411FA0` (1,744 bytes):** rebuilding line-break X before
   advancing Y leaves 516 differences. The frame is still four bytes short.
