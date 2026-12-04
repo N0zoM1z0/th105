@@ -1,5 +1,33 @@
 # Bitmap texture fallback and pixel upload source
 
+## DDS fallback scope
+
+Keeping the bitmap array and its resources inside the named DDS-failure
+branch restores native offsets through most of the base-image and mip loops.
+Against the Japanese 1.06a target, the candidate is now 1,100 of 1,106 bytes
+with 414 differences, down from 984 in 1,116 bytes. The 290-byte span
+`[0x00409160,0x00409282)` and the 175-byte span
+`[0x0040928C,0x0040933B)` match in place. The DDS call is still at
+`0x004090D8`; the actual DDS callee and all 17 accepted entries in the
+linked CSV unit replayed exact. The upload body and switch payload are
+unchanged.
+
+The first mismatch remains `0x004090CD`: the candidate spills the output
+cell first, while the target saves it after the width and height pointers.
+Grouping or aliasing the arguments did not change the spills. The named
+condition buys loop alignment but emits `SETE` and a byte test after the
+call; writing that same condition directly in the `if` reverts to the
+1,116-byte body. Keep the matched middle as a control while solving that
+branch and the creation tail: the native tail caches the DWORD square
+capability in ESI, and the two formats share the D3DX call after pushing
+their dimensions and mip count.
+
+See `sol179-formal.json`, `sol179-peers.json`, and
+`ExactFirst_CsvFileLoading-replay.json` under `build/bitmap-texture-work/`.
+The replay includes the full body and all 112 EH bytes. Argument-homing,
+branch and square-capability controls are in `sol174-dds-spills.txt` through
+`sol178-select.txt`.
+
 ## Mip cursor and base-variant check
 
 The bitmap loader `0x00409080` now advances a `CBitmapData *` through the
@@ -11,8 +39,6 @@ its selected base level before publishing the dimensions, as the target does
 at `0x0040924E`. Format and dimensions remain fields of the first bitmap, not
 separate snapshots across later virtual reads.
 
-The formal comparison now reaches the loader body: 1,116/1,106 bytes,
-first difference `0x004090CD` in the argument spills before the DDS call.
 The 46-byte handler, 22-byte array cleanup, 36-byte FuncInfo and eight-byte
 unwind map all match. The loader passes the actual `CBitmapData` constructor
 and destructor to the VC8 array helpers. The comparator checks both complete
@@ -28,9 +54,9 @@ scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading 
 The palette override uses a counted `do` loop. The pretest `for` unrolled
 into three stores; the `do` loop restores all ten bytes at
 `[0x00409160,0x0040916A)` and uses the native address and count initialization,
-though loop alignment still differs. The whole body has 984 differences,
-down from 990, with the same extent and exact cleanup. Changing the upload
-loop to a pointer walk did not change its caller's bytes.
+though loop alignment still differed before the fallback scope change.
+Changing the upload loop to a pointer walk did not change its caller's
+bytes.
 
 All 17 accepted CSV peers stayed exact and the upload body and switch tables
 are unchanged. See `sol114-formal.json`, `sol114-peers.json`,

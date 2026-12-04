@@ -66,11 +66,13 @@ Other large open functions:
   bytes. The writer and shared buffer cleanup remain exact. The exact defaults
   sibling's clear gives a control for recovering the address fold without
   replacing the SDK operation. See the [score note](SCORE_LOAD_2026_10_26.md).
-- **Bitmap texture load `0x00409080` (1,106 bytes):** advancing the actual
-  mip cursor restores the indirect load call. The 1,116-byte candidate and
-  complete EH replay are in the [bitmap loader note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
-  The formal comparison now checks the array callbacks and all EH, then
-  reports the first differing spill at `0x004090CD`. The pixel upload helper `0x0041AE60` now has the native `0x10` frame and
+- **Bitmap texture load `0x00409080` (1,106 bytes):** scoping the bitmap
+  array to the DDS-failure path restores most of the base-image and mip loop
+  bytes in place. The 1,100-byte candidate has 414 differences and exact EH.
+  The first differing spill remains `0x004090CD`; the DDS result branch and
+  square-capability/creation tail are next. See the
+  [bitmap loader note](BITMAP_TEXTURE_LOADING_2026_10_30.md). Pixel upload
+  `0x0041AE60` still has the native `0x10` frame and
   1,041-byte envelope, with 619 bytes still different. Its callable is one
   byte short; both index maps match and four of eight destinations agree.
   The related BMP palette reader `0x00419A60` is exact (1,047 body bytes,

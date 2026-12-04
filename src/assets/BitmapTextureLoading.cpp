@@ -124,76 +124,80 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
 long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,DdsTexture9 **output,unsigned *width_out)
 {
     long status=load_dds_texture(output,path,width_out,height_out);
-    if(status!=static_cast<long>(0x8876086c)) return status;
-    CBitmapData bitmaps[3];
-    char source[261];
-    char encoded[261];
-    char base[261];
-    strcpy_s(base,260,path);
-    base[strlen(path)-4]=0;
-    int levels=1;
-    if (g_bitmap_texture_palette) {
-        int index = 0;
-        do {
-            bitmaps[index].field_18 = g_bitmap_texture_palette;
-        } while (++index < 3);
-    }
-    CBitmapData *bitmap=bitmaps;
-    int level=g_bitmap_texture_base_level;
-    bitmap->format_04=0;
-    for(;level>=0;--level) {
-        if(level==0) strcpy_s(source,261,path);
-        else wsprintfA(source,"%s_%d.bmp",base,level);
-        bool loaded;
-        if(g_bitmap_texture_encoded) {
-            unsigned length=strlen(source);
-            strcpy_s(encoded,260,source);
-            memcpy(encoded+length-4,".cv2",4);
-            loaded=bitmap->load_from_file(encoded);
-        } else loaded=bitmap->load_bitmap(source);
-        if(loaded) break;
-        if(level==0) return 0x8876086c;
-    }
-    const bool load_mipmaps=level==g_bitmap_texture_base_level;
-    if(width_out) *width_out=bitmap->field_08;
-    if(height_out) *height_out=bitmap->field_0c;
-    if(load_mipmaps) {
-        CBitmapData *mip=bitmaps+1;
-        for(int i=1;i<g_bitmap_texture_levels;++i,++mip) {
-            if(i>=3) break;
-            wsprintfA(source,"%s_%d.bmp",base,i+g_bitmap_texture_base_level);
-            mip->format_04=0;
+    const long invalid_call = static_cast<long>(0x8876086c);
+    const bool fallback = status == invalid_call;
+    if (fallback) {
+        CBitmapData bitmaps[3];
+        char source[261];
+        char encoded[261];
+        char base[261];
+        strcpy_s(base,260,path);
+        base[strlen(path)-4]=0;
+        int levels=1;
+        if (g_bitmap_texture_palette) {
+            int index = 0;
+            do {
+                bitmaps[index].field_18 = g_bitmap_texture_palette;
+            } while (++index < 3);
+        }
+        CBitmapData *bitmap=bitmaps;
+        int level=g_bitmap_texture_base_level;
+        bitmap->format_04=0;
+        for(;level>=0;--level) {
+            if(level==0) strcpy_s(source,261,path);
+            else wsprintfA(source,"%s_%d.bmp",base,level);
             bool loaded;
             if(g_bitmap_texture_encoded) {
                 unsigned length=strlen(source);
                 strcpy_s(encoded,260,source);
                 memcpy(encoded+length-4,".cv2",4);
-                loaded=mip->load_from_file(encoded);
-            } else loaded=mip->load_bitmap(source);
-            if(!loaded) break;
-            ++levels;
+                loaded=bitmap->load_from_file(encoded);
+            } else loaded=bitmap->load_bitmap(source);
+            if(loaded) break;
+            if(level==0) return invalid_call;
         }
-    }
-    unsigned width=bitmap->field_08,height=bitmap->field_0c;
-    if(g_d3d_backend.caps_028.bytes_000[0x3c]&0x20) {
-        if(width<height) width=height;
-        else height=width;
-    }
-    if(bitmap->format_04==32 || bitmap->format_04==24)
-        status=create_file_texture(width,height,levels,21,output);
-    else if(bitmap->format_04==8 || bitmap->format_04==16)
-        status=create_file_texture(width,height,levels,25,output);
-    else return status;
-    if(status>=0) {
-        for(int i=0;i<levels;++i) {
-            DdsLockedRect locked;
-            if((*output)->LockRect(i,&locked,0,0)==0) {
-                if(bitmaps[i].format_04==8 && g_bitmap_texture_palette)
-                    bitmaps[i].field_18=g_bitmap_texture_palette;
-                upload(locked.pitch,bitmaps[i].format_04,&bitmaps[i],locked.bits);
-                (*output)->UnlockRect(0);
+        const bool load_mipmaps=level==g_bitmap_texture_base_level;
+        if(width_out) *width_out=bitmap->field_08;
+        if(height_out) *height_out=bitmap->field_0c;
+        if(load_mipmaps) {
+            CBitmapData *mip=bitmaps+1;
+            for(int i=1;i<g_bitmap_texture_levels;++i,++mip) {
+                if(i>=3) break;
+                wsprintfA(source,"%s_%d.bmp",base,i+g_bitmap_texture_base_level);
+                mip->format_04=0;
+                bool loaded;
+                if(g_bitmap_texture_encoded) {
+                    unsigned length=strlen(source);
+                    strcpy_s(encoded,260,source);
+                    memcpy(encoded+length-4,".cv2",4);
+                    loaded=mip->load_from_file(encoded);
+                } else loaded=mip->load_bitmap(source);
+                if(!loaded) break;
+                ++levels;
             }
         }
+        unsigned width=bitmap->field_08,height=bitmap->field_0c;
+        if(g_d3d_backend.caps_028.bytes_000[0x3c]&0x20) {
+            if(width<height) width=height;
+            else height=width;
+        }
+        if(bitmap->format_04==32 || bitmap->format_04==24)
+            status=create_file_texture(width,height,levels,21,output);
+        else if(bitmap->format_04==8 || bitmap->format_04==16)
+            status=create_file_texture(width,height,levels,25,output);
+        else return status;
+        if(status>=0) {
+            for(int i=0;i<levels;++i) {
+                DdsLockedRect locked;
+                if((*output)->LockRect(i,&locked,0,0)==0) {
+                    if(bitmaps[i].format_04==8 && g_bitmap_texture_palette)
+                        bitmaps[i].field_18=g_bitmap_texture_palette;
+                    upload(locked.pitch,bitmaps[i].format_04,&bitmaps[i],locked.bits);
+                    (*output)->UnlockRect(0);
+                }
+            }
+        }
+        return status;
     }
     return status;
 }
