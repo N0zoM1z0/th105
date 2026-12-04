@@ -28646,6 +28646,7 @@ rel32_targets = ["?load_raw_palette@PaletteDataView@th105@@QAE_NPBD@Z=0x00419E80
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x00419A60"
 symbol_base = "?load_bmp_palette@PaletteDataView@th105@@QAE_NPBDE@Z"
+alignment_sites = ["0x00419BAA", "0x00419D4A"]
 eh_cleanup = { handler = "0x006BDC9B", info = "0x006E430C" }
 rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20", "??_U@YAPAXI@Z=0x00665B8A", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 

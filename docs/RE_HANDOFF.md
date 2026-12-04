@@ -56,6 +56,8 @@ Other large open functions:
   mip cursor restores the indirect load call. The 1,116-byte candidate and
   complete EH replay are in the [bitmap loader note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
   The formal comparison still needs typed constructor/destructor operands.
+  The related BMP palette reader `0x00419A60` now compares its full body and
+  EH. Only the order of the two entry argument moves differs.
 
 Other linked blockers are the UDP endpoint list's owner/packet transport and
 vector ABI ([`0x00415C10`](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md)), the

@@ -21,6 +21,20 @@ and the other 15 accepted entries of `exact-first-csv-file-loading` replay
 exact. See `build/bitmap-texture-work/ExactFirst_CsvFileLoading-replay.json`,
 `sol97-selected-formal.json` and `sol97-selected-peers.json` in the same directory.
 
+## BMP palette reader
+
+`PaletteDataView::load_bmp_palette` at `0x00419A60` now has a complete linked
+comparison. Both images skip the same six-byte `lea ebx,[ebx+0]` at
+`0x00419BAA` and `0x00419D4A`. Each ends immediately before a reachable
+aligned loop instruction. The comparator verifies both spans as padding and
+compares all twelve bytes in place.
+
+Of the 1,047 callable bytes, only `0x00419A92..0x00419A96` differ. The target
+loads the format byte into BL before saving `this` in ESI; the candidate
+saves `this` first. The complete 88-byte EH graph matches. The format guard
+and reader-alias controls did not fix that order. See
+`build/bmp-work/sol100-palette-full.json` and `sol100-entry-shapes.txt`.
+
 ## Earlier source and comparisons
 
 Complete source now covers bitmap/mipmap loader 409080 and pixel upload 41AE60.

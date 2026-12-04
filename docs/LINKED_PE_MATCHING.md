@@ -273,6 +273,9 @@ address operands and every table word need source PE HIGHLOW relocations.
 The complete replay includes both relocations, the original alignment and
 index bytes, and all destinations. `alignment_sites` can name unreachable
 VC8 loop padding inside the callable; those bytes are still compared.
+For example, Palette BMP load uses two six-byte `lea ebx,[ebx+0]`
+instructions before its aligned loop headers, with both displacements
+encoded as four zero bytes.
 `eh_cleanup` checks the same closed switch CFG before comparing its handler
 and cleanup records. The [BMP loader](CBITMAP_BMP_EH_2026_10_19.md) is a
 complete example.

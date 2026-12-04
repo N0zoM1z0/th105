@@ -778,8 +778,9 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
         instruction = by_address[site]
         # Keep the original bytes, including any compound VC8 loop padding.
         operands = instruction.operands
-        loop_lea = (instruction.id == capstone.x86.X86_INS_LEA and instruction.size == 3
-                    and instruction.bytes[0] == 0x8d and instruction.bytes[-1] == 0
+        loop_lea = (instruction.id == capstone.x86.X86_INS_LEA and instruction.size in {3, 6}
+                    and instruction.bytes[0] == 0x8d and instruction.disp_offset == 2
+                    and instruction.disp_size == instruction.size - 2
                     and len(operands) == 2 and operands[0].type == capstone.x86.X86_OP_REG
                     and operands[1].type == capstone.x86.X86_OP_MEM
                     and operands[0].reg == operands[1].mem.base

@@ -37,33 +37,36 @@ class LinkedNoreturnTests(unittest.TestCase):
 
     def test_explicit_loop_alignment_is_still_byte_compared(self):
         start = core.IMAGE_BASE + 0x1000
-        code = b"\x90" * 11 + b"\xeb\x03\x8d\x49\x00\xc3"
-        site = start + 13
-        with self.assertRaises(ValueError):
-            core.decode_closed_body(code, start)
-        rows = core.decode_closed_body(code, start, alignment_sites={site})
-        self.assertEqual(sum(row.size for row in rows), len(code))
-        canonical, _, _ = core.canonicalize(code, start, 0x401000, [],
-            lambda _: ("unused", 0), (start, start + 0x1000), (0x400000, 0x706000),
-            alignment_sites={site})
-        self.assertEqual(canonical, code)
-        # Another neutral register spelling is not normalized away.
-        changed = code[:13] + b"\x8d\x40\x00" + code[16:]
-        other, _, _ = core.canonicalize(changed, start, 0x401000, [],
-            lambda _: ("unused", 0), (start, start + 0x1000), (0x400000, 0x706000),
-            alignment_sites={site})
-        self.assertNotEqual(canonical, other)
-        for bad, sites in [
-            (code, {start}), (code, {site + 1}), (code, {site, start}),
-            (code[:13] + b"\x8d\x41\x00" + code[16:], {site}),
-            (code[:13] + b"\x8d\x49\x01" + code[16:], {site}),
-            (code[:13] + b"\x90\x90\x90" + code[16:], {site}),
-            (code[:11] + b"\xeb\x00" + code[13:], {site})
-        ]:
-            with self.subTest(bad=bad, sites=sites), self.assertRaises(ValueError):
-                core.decode_closed_body(bad, start, alignment_sites=sites)
-        with self.assertRaises(ValueError):
-            core.decode_closed_body(code, start + 1, alignment_sites={site + 1})
+        for displacement_size, modrm in ((1, 0x49), (4, 0x89)):
+            lea = bytes((0x8d, modrm)) + bytes(displacement_size)
+            prefix = b"\x90" * (14 - len(lea)) + bytes((0xeb, len(lea)))
+            code = prefix + lea + b"\xc3"
+            site = start + len(prefix)
+            def replay(raw):
+                canonical, _, _ = core.canonicalize(raw, start, 0x401000, [],
+                    lambda _: ("unused", 0), (start, start + 0x1000), (0x400000, 0x706000),
+                    alignment_sites={site})
+                return canonical
+            with self.subTest(displacement_size=displacement_size):
+                with self.assertRaises(ValueError):
+                    core.decode_closed_body(code, start)
+                rows = core.decode_closed_body(code, start, alignment_sites={site})
+                self.assertEqual(sum(row.size for row in rows), len(code))
+                self.assertEqual(replay(code), code)
+                # Another neutral register spelling is not normalized away.
+                changed = prefix + bytes((0x8d, modrm - 9)) + bytes(displacement_size) + b"\xc3"
+                self.assertEqual(replay(changed), changed)
+                for bad, sites in [
+                    (code, {start}), (code, {site + 1}), (code, {site, start}),
+                    (prefix + bytes((0x8d, modrm - 8)) + bytes(displacement_size) + b"\xc3", {site}),
+                    (prefix + lea[:-1] + b"\x01\xc3", {site}),
+                    (prefix + b"\x90" * len(lea) + b"\xc3", {site}),
+                    (prefix[:-1] + b"\x00" + lea + b"\xc3", {site}),
+                ]:
+                    with self.subTest(bad=bad, sites=sites), self.assertRaises(ValueError):
+                        core.decode_closed_body(bad, start, alignment_sites=sites)
+                with self.assertRaises(ValueError):
+                    core.decode_closed_body(code, start + 1, alignment_sites={site + 1})
 
     def fixture(self):
         pe = VTablePe(); pe.OPTIONAL_HEADER.SizeOfImage = 0x4000
