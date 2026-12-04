@@ -3,8 +3,34 @@
 Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-No control in this checkpoint is selected into reconstruction source and no
-exact credit is added. Work began October 21 and continued October 22.
+The complete parser remains nonexact.
+
+## Ruby text span and the accent exit
+
+Keeping the ruby byte count and text pointer together recovers the native
+size-before-`c_str()` evaluation and gives VC8 a real eight-byte local span.
+The frame grows from `0x314` to `0x318`, four bytes short of the target. The
+single-byte-first lead test preserves the original Shift-JIS ranges. Returning
+from the recognized `accent` arm restores the later layout: the color call,
+`/color` comparison and missing-delimiter path start at their native addresses
+`0x004125DB`, `0x004125F2` and `0x00412626`. The full 1,744-byte COFF candidate
+now has **530 unequal bytes**, down from 862.
+
+The span by itself improves the COFF result but still makes the linked parser
+jump over alignment in the missing-delimiter loop. The selected lead test and
+accent exit keep the linked CFG closed. All five exact COFF entries and all
+four exact linked leaves replay unchanged. The COFF FuncInfo and unwind map
+compare equal, but the handler and funclets still differ at seven displacement
+bytes. The deque home moves from `EBP-0x31C` to `-0x324`, across the native
+`-0x320`; the `strncpy_s` allocation argument is still pending. Recover these
+lifetimes rather than enlarging the font owner.
+
+See `sol81-selected-gpt-web-text-font-{render,color-linked}.json`,
+`sol81-selected-diff.txt` and `sol81-selected-eh.json` under
+`build/font-markup-work/`. An earlier trial returning a named end pointer
+from inside `/ruby` also reaches frame `0x31C`, but tracing shows that it does
+so by spilling the cursor and closing-delimiter pointer. It does not move the
+ruby or configuration homes (`sol77-stack-ruby-return-local.txt`).
 
 ## Recovering the consumed length
 
@@ -19,12 +45,11 @@ runs with the allocation argument pending. EH section bytes and relocations
 are unchanged. See `sol66-length-formal.json`, `sol66-length-linked.json`
 and `sol66-length-eh.json` under `build/font-markup-work/`.
 
-Two later controls explain why the source still keeps its original read and
-construction expressions. Reading the ruby byte count before `c_str()`
-restores the native load sequence in COFF and reduces the mismatch to 834
-bytes, but adds an unreachable alignment `lea` to the linked parser's
-missing-delimiter loop. The accepted linked leaf comparisons require a closed
-path through that parser and reject this candidate. Naming the deque's string
+Reading the ruby byte count before `c_str()` in isolation restored the native
+load sequence in COFF and reduced the mismatch to 834 bytes, but added an
+unreachable alignment `lea` to the linked parser's missing-delimiter loop.
+The accepted linked leaf comparisons require a closed path through that
+parser. Naming the deque's string
 temporary in a nested scope moves its settled ESP home to `+0x44`, but moves
 its actual unwind receiver away from the target (`EBP-0x2F0` instead of
 `-0x2F8`) and changes the placement-delete pointer home. Neither control is

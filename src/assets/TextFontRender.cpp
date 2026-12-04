@@ -309,19 +309,24 @@ static int __stdcall parse_text_markup(
                         size, font->surface_pitch_dwords_150);
                     const int span = font->cursor_x_134 - font->config_00c.spacing_x_120 - font->saved_x_18c;
                     if (span > 0) {
-                        const char *text = font->text_170.c_str();
-                        const int bytes = static_cast<int>(font->text_170.size());
+                        struct RubyText {
+                            int bytes;
+                            const char *text;
+                        };
+                        const RubyText source = {
+                            static_cast<int>(font->text_170.size()), font->text_170.c_str()
+                        };
                         int offset = 0;
                         int characters = 0;
-                        while (offset < bytes) {
-                            const unsigned char lead = static_cast<unsigned char>(text[offset]);
-                            if ((lead >= 0x81 && lead < 0xa0) || (lead >= 0xe0 && lead < 0xff))
-                                offset += 2;
-                            else
+                        while (offset < source.bytes) {
+                            const unsigned char lead = static_cast<unsigned char>(source.text[offset]);
+                            if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0) || lead == 0xff)
                                 ++offset;
+                            else
+                                offset += 2;
                             ++characters;
                         }
-                        const int gap = (span - bytes * ruby_height / 2) / (characters + 1);
+                        const int gap = (span - source.bytes * ruby_height / 2) / (characters + 1);
                         config.origin_x_118 = gap;
                         config.origin_y_11c = 0;
                         config.spacing_x_120 = gap;
@@ -334,6 +339,7 @@ static int __stdcall parse_text_markup(
             }
         } else if (words[0] == "accent") {
             font->accent_16c = 1;
+            return static_cast<int>((close + 1) - cursor);
         } else if (words[0] == "/accent") {
             font->accent_16c = 0;
         } else if (words[0] == "color") {
