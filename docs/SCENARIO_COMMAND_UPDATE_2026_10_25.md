@@ -144,6 +144,19 @@ before the inner guard leaves the deficit unchanged
 and rewriting the local-input continuation also leave the whole payload
 unchanged (`sol194-result-path.txt`).
 
+The two pop sites enter `Color` with the same zero pseudo, but its split
+ranges differ. In a read-only SP1 trace, the second pop's range still covers
+both zero stores and the outer empty test when `SpillOrDefer` first sees it.
+The first pop's stores initially share a different split range. By the time
+`Spill` runs, the second store of that first pop has its own range;
+`Spill` replaces its register operand with an immediate through
+`TupReplaceSrc`. Look for a source change that separates the second pop's
+empty test and stores during live-range splitting without changing the
+emitted cursor checks. `sol229-zero-uses.txt` records the split ranges and
+`sol223-watch-zero.txt` records the operand write. The traced and ordinary
+objects have the same relocated payload hash, switch entries and unwind
+receivers (`sol229-traced-envelope.json`, `sol230-envelope.json`).
+
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
 `ESP+0x38`, seven scan arguments at `+0x14`, and event and suffix iterator

@@ -18,12 +18,14 @@ destinations and eight of nine cleanup receiver encodings agree.
 Start at `0x00458662`, the first different saved deque-head displacement.
 Both locked operations already use the SDK's checked iterator and
 `pop_front()`. The second pop matches the cursor checks but its mutation is
-four bytes short. Cases 1 and 2 are displaced; preserve the 77-byte
-append/search span and the matched font and packed-color commands while
-working on the suffix iterators and outgoing strings. See the
-[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the rejected
-controls and `build/scenario-command-work/sol196-envelope.json` for the
-current payload, switch and unwind evidence.
+four bytes short. In the compiler trace, its outer empty test and both zero
+stores share one split live range. The first pop separates its final store
+before `Spill` substitutes immediate zero. Use that difference to guide
+control-flow trials instead of trying more deque receiver aliases. Cases 1
+and 2 are displaced; preserve the 77-byte append/search span and the matched
+font and packed-color commands. See the
+[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) and
+`build/scenario-command-work/sol230-envelope.json` for the current evidence.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json

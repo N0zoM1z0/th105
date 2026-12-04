@@ -49,6 +49,21 @@ including all branches, vertex/UV publications, rotation, real calls and the
 complete graphics tail. This is a diagnostic comparison, not an alternative
 acceptance boundary or a general floating-point equivalence proof.
 
+## Where VC8 chooses the operand order
+
+In the pinned SP1 standalone `/O2 /fp:strict` build, `OptExpr` receives the
+operands in source order. Even when the source reads `fraction * height`,
+`FactCanonSort` at `0x10B269E9` puts the converted height first (rank
+147,493 versus 131,229). The height is still the first virtual operand when
+`X87MapGFxToSTx` starts, and the resulting `fld` fetches height from memory.
+Reversing those factors in source produces the same multiply. Using the
+height field directly just in the top expression preserves the later
+mismatch and adds eight unequal bytes at the earlier product. In that
+control, the earlier product no longer gets a second operand swap in
+`FactCanonSort`. Test for a change in the optimized tree or its ranks before
+trying more operand spellings. See `sol226-{base,height}-order.txt` and
+`sol231-{ref,direct}-{top,bottom}.txt` under `build/gage-render-work/`.
+
 ## Bounded context controls
 
 The fresh baseline reproduces the old 1010-byte canonical 1c7e7946... body.
