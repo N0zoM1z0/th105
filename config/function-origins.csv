@@ -276,7 +276,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C040,authored_game,ui,authored,observed,canonical-exact-authored
 0x0040C0A0,authored_game,ui,authored,observed,canonical-exact-authored
 0x0040C100,compiler_generated,runtime,exclude,observed,vc8-vector-uint-at-caller-identity-106a
-0x0040C160,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040C160,compiler_generated,vc8_stl,exclude,observed,vc8-design-loader-map-helpers-106a
 0x0040C240,compiler_generated,battle,exclude,observed,vc8-generated-pat-nested-value-erase-106a
 0x0040C270,compiler_generated,runtime,exclude,observed,checked-vector-range-erase-clones-generated-106a
 0x0040C2E0,compiler_generated,runtime,exclude,observed,vc8-design-handle-vector-assign-106a
@@ -286,11 +286,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C6D0,compiler_generated,vc8_stl,exclude,observed,linked-bgm-list-growth-106a
 0x0040C770,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a
 0x0040C7C0,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a
-0x0040C820,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040C820,compiler_generated,vc8_stl,exclude,observed,vc8-design-loader-map-helpers-106a
 0x0040C860,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0040C8B0,compiler_generated,runtime,exclude,observed,vc8-generated-network-winsock-receive-thread-emitted-106a
 0x0040C8F0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x0040CB70,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040CB70,compiler_generated,vc8_stl,exclude,observed,vc8-design-loader-map-helpers-106a
 0x0040CBF0,compiler_generated,runtime,exclude,observed,vc8-generated-design-base-load-emitted-106a
 0x0040CC30,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a
 0x0040CC50,authored_game,ui,authored,observed,canonical-exact-authored

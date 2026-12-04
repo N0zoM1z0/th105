@@ -52,6 +52,31 @@ more pointer and reference spellings. Native buffer starts are 264 bytes
 apart despite the 260-byte clears; packing them into an ordinary struct
 loses those gaps.
 
+## Map providers and list tail
+
+The selected link reaches the same VC8 `std::map<unsigned int,
+CDesignObjectBase *>` insertion entry from all four object cases. Full
+relocation replay gives `insert` **224/224** at `0x0040C160`, `_Buynode`
+**56/56** at `0x0040C820`, and checked `const_iterator::_Dec` **119/119** at
+`0x0040CB70`. `_Dec` receives its iterator in ESI and has one call and two
+jumps to the invalid-parameter handler. These are compiler exclusions.
+See `build/design-load-work/ExactFirst_CsvFileLoading-sol45-providers.json`.
+
+The inner `_Insert` still emits 582 bytes against 562 native. The target
+calls each rotation only in the inner child test and inlines the rotation
+at the end of each arm. Marking either rotation noinline loses that
+selection; compiling `_Insert` as native COFF gives 509 bytes with three
+rotation calls. Neither change is selected.
+
+The read-only C2 trace (`ExactFirst_CsvFileLoading-sol45-trace.txt`) shows
+four list `_Buynode` calls after code generation and three after late flow:
+case 1 joins case 6 at the final push before allocation. The target joins
+only after allocation, at `0x0040B9DA`, and uses ESI for the head and EDI
+for the new node. Binding the list before the object loop keeps all four
+allocations, but puts the head in EDI, calls `_Incsize` four times and grows
+the frame (`SolDesign45-lists-cache`). Seek consistent head and node homes
+across the four cases before changing the shared tail.
+
 ## Target observations
 
 The callable is 2,666 bytes / 860 instructions, SHA-256
@@ -233,10 +258,8 @@ and coordinate word at +14 are distinct, whereas source reuses +10. These
 are concrete leads for the missing frame storage and register roles. Merely
 moving a declaration or introducing an alias has not recovered them.
 
-The inner tree insertion still inlines left rotation (582/native562), while
-right rotation is out of line. A native left-rotation definition alone was
-neutral. The older all-CIL assignment cost **82 < 84** was traced in pinned
-SP1 C2 at `b15fa0e8`; the current mixed assignment is already 105/105. Keep the
+The older all-CIL assignment cost **82 < 84** was traced in pinned SP1 C2
+at `b15fa0e8`; the current mixed assignment is already 105/105. Keep the
 historical GDB traces and `build/bgm-frame-work/c2.pdb` for compiler questions.
 
 Gauge initialization `0x0041B280` now matches 360/360, with its private

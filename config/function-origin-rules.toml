@@ -5821,6 +5821,31 @@ required_body_hashes = [{ address = "0x0040C610", size = 180, sha256 = "ccde2c4d
 required_direct_edges = [{ caller = "0x0040B000", site = "0x0040B0E3", target = "0x0040C610" }]
 
 [[rules]]
+id = "vc8-design-loader-map-helpers-106a"
+addresses = ["0x0040C160", "0x0040C820", "0x0040CB70"]
+expected_count = 3
+expected_bytes = 399
+expected_names = ["sub_40C160", "sub_40C820", "sub_40CB70"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The VC8 link used by CDesignBase::load reproduces the complete std::map insertion entry, tree node allocator and checked iterator decrement, including both invalid-parameter tails. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
+required_body_hashes = [
+ { address = "0x0040C160", size = 224, sha256 = "4f726e80ce428f78eff041e97f7f777388fde7dad98d3013e48bfa74a98900db" },
+ { address = "0x0040C820", size = 56, sha256 = "bb10b0db7f513d241cb8783b2f54fb3c37a6d1c685335641274b09b29a9fe918" },
+ { address = "0x0040CB70", size = 119, sha256 = "ca6595fb9407c20b9700f2b0b054c5c3d652fe2ef5c708bd4334e6ac8e0d50b9" },
+]
+required_direct_edges = [
+ { caller = "0x0040B000", site = "0x0040B589", target = "0x0040C160" },
+ { caller = "0x0040B000", site = "0x0040B63E", target = "0x0040C160" },
+ { caller = "0x0040B000", site = "0x0040B7BE", target = "0x0040C160" },
+ { caller = "0x0040B000", site = "0x0040B9B0", target = "0x0040C160" },
+ { caller = "0x0040C160", site = "0x0040C1E6", target = "0x0040CB70" },
+ { caller = "0x0040C3D0", site = "0x0040C459", target = "0x0040C820" },
+]
+
+[[rules]]
 id = "system-effect-tracked-release-authored-106a"
 addresses = ["0x00436E60"]
 expected_count = 1

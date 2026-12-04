@@ -97,9 +97,10 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   which controls changed the frame or switch layout.
 - **Design loader `0x0040B000`:** the actual rectangle fill constructor
   `0x0040C610` is now **180/180 + 115 EH bytes** and classified as VC8 STL.
-  The loader is still nonexact at 2,653/2,666 bytes. Its frame, cleanup
-  receivers and list tail differ; start with the cached handle-vector pointer
-  at `0x0040B1C5`. See [the design loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+  The selected link also reproduces three map helpers at `0x0040C160`,
+  `0x0040C820` and `0x0040CB70`. The loader remains nonexact at 2,653/2,666
+  bytes: frame and cleanup homes differ, and late flow merges one list
+  allocation too early. See [the design loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **BGM stream start `0x00402A00`:** the separate-volume control recovers
   call scheduling but not the aligned frame, gain slot or first resource
   check. The `align-separate-volume-public-handoff` context is retained.
