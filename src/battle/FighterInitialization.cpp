@@ -8,16 +8,27 @@
 #include <cstring>
 #include <deque>
 
+// The target outlines these two checked deque operations.
+extern template th105::FighterSequenceSlot &
+    std::deque<th105::FighterSequenceSlot>::operator[](unsigned int);
+extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
+
 namespace th105 {
 extern int g_fighter_state_4b8_default;
 
 void __fastcall initialize_fighter_phase_62380(Fighter *fighter);
 void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
 
-struct FighterSequenceClearView { void clear_45fc80(); };
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
 namespace {
+
+typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;
+typedef char FighterSequenceDeque_size[
+    sizeof(FighterSequenceDeque) == sizeof(FighterSequenceController) ? 1 : -1];
+typedef char FighterSelectionCount_offset[
+    offsetof(Fighter, spell_lookup_4f0) + offsetof(SpellDataOwner, selection_ids_34) +
+        offsetof(ShortDeque8, live_count_10) == 0x534 ? 1 : -1];
 
 struct OwnedManagerInitializationView {
     virtual void slot_00();
@@ -35,7 +46,7 @@ typedef char FighterAnimation_action_offset[
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     FighterSequenceController *controller)
 {
-    return &reinterpret_cast<std::deque<FighterSequenceSlot> *>(controller)->begin()[0];
+    return &reinterpret_cast<FighterSequenceDeque *>(controller)->begin()[0];
 }
 
 __forceinline void store_word(Fighter *fighter, unsigned offset, short value)
@@ -213,9 +224,9 @@ void Fighter::initialize_fighter_battle_state()
             reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0);
         lookup->set_sequence_mode(0);
         state_55b = static_cast<signed char>(
-            *reinterpret_cast<unsigned char *>(&spell_nonzero_gate_534));
+            reinterpret_cast<const SpellDataOwner *>(spell_lookup_4f0)->selection_ids_34.size());
         state_55a = 0;
-        reinterpret_cast<FighterSequenceClearView *>(&sequence_controller_55c)->clear_45fc80();
+        reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
         for (int i = 0; i < state_55b; ++i) {
             prepare_next_spell_sequence_entry();
         }
@@ -229,10 +240,9 @@ void Fighter::initialize_fighter_battle_state()
 
         front = checked_front_sequence_slot(&sequence_controller_55c);
         if (front->record_id_00 < 200) {
-            FighterSequenceSlot *selected =
-                sequence_controller_55c.entry_at_checked(0);
-            record = lookup->find_local_then_common_spell_record(
-                selected->record_id_00);
+            const FighterSequenceSlot &selected =
+                (*reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c))[0];
+            record = lookup->find_local_then_common_spell_record(selected.record_id_00);
             post_advance_value_650 = record->value_3c;
             reinterpret_cast<AnimationSequenceObjectView *>(this)
                 ->set_action_and_finalize(700);
@@ -247,7 +257,7 @@ void Fighter::initialize_fighter_battle_state()
     reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0)->set_sequence_mode(1);
     state_55b = 5;
     state_55a = 0;
-    reinterpret_cast<FighterSequenceClearView *>(&sequence_controller_55c)->clear_45fc80();
+    reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
     store_byte(this, 0x6a2, 0);
     statistic_candidate_64c = -1;
     post_advance_value_650 = -1;

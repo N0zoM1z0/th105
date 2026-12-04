@@ -1,5 +1,27 @@
 # Fighter battle reset 0x00460200
 
+## Native sequence deque
+
+The two calls to `0x0045FC80` now come from the SDK's `deque::clear()`,
+and the out-of-line read at `0x004399C0` comes from its checked subscript.
+`cross-v106a-sequence-enqueue` explicitly instantiates the real
+`deque<FighterSequenceSlot>::_Tidy` and compares all 135 bytes, including
+its `IColor` vtable relocation and both `operator delete` calls. The existing
+114-byte `push_back` and 94-byte checked subscript also replay exact. These
+are generated providers, not authored matches.
+
+The byte copied at `0x00460554` is the selection deque's narrowed size:
+`Fighter+0x4F0 + SpellDataOwner+0x34 + deque+0x10 = Fighter+0x534`.
+The exact `set_sequence_mode(0)` immediately before that load replaces the
+selection deque with the loaded spell IDs. Reading `.size()` through the
+Fighter storage view and narrowing to `signed char` reproduces the native
+byte load. Reusing the previous call's local receiver for the size instead
+keeps the receiver live and changes the prologue or branch entry.
+
+The full reset still emits 1,247 bytes with the same 13 differences at
+`0x004605DD` and later. The same-source `fighter-input-phase` remains exact.
+Replays are in `build/fighter-battle-reset-work/sol76-final-*.json`.
+
 ## Actual action virtual interface, 2026-12-02
 
 Using the existing `AnimationSequenceObjectView::set_action_and_finalize(short)`
@@ -98,8 +120,8 @@ was used only as a provisional guide.
   declaration omitted ECX and is removed.
 - Sequence clear 45FC80 is a no-argument member operating on the native 20-byte
   deque header; its native body destroys sprite members and releases blocks.
-  A declaration-only local member view replaces the historical fastcall name.
-  This caller does not implement or confer credit on that helper.
+  The earlier declaration-only receiver view has since been replaced by the
+  exact SDK provider above.
 - The native first-element access has three checked-iterator predicates.
   The real VC8 deque begin()[0] reproduces these checks without manually
   copying the STL guards. Bare *begin() omits one guard and is not selected.

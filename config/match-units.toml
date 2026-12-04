@@ -692,7 +692,7 @@ source = "src/battle/SequenceEnqueue.cpp"
 object = "build/match-units/CrossV106a_SequenceEnqueue.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Real deque<FighterSequenceSlot>::push_back provider at 45DBA0, complete 114 bytes. Compiler-generated, excluded from authored credit; docs/SEQUENCE_DEQUE_PROVIDER_2026_11_09.md."
+notes = "Native deque<FighterSequenceSlot> providers: push_back at 45DBA0 (114 bytes) and _Tidy at 45FC80 (135 bytes). Both are compiler-generated and excluded from authored credit. See docs/SEQUENCE_DEQUE_PROVIDER_2026_11_09.md and docs/FIGHTER_BATTLE_RESET_2026_10_27.md."
 
 [[units.cross-v106a-sequence-enqueue.functions]]
 address = "0x0045DBA0"
@@ -702,6 +702,12 @@ rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
   "??0CSprite@@QAE@ABV0@@Z=0x00455160",
 ]
+
+[[units.cross-v106a-sequence-enqueue.functions]]
+address = "0x0045FC80"
+symbol_base = "?_Tidy@?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@IAEXXZ"
+rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
+dir32_targets = ["??_7IColor@@6B@=??_7IColor@@6B@"]
 
 [units.cross-v106a-command-gate-lookup]
 kind = "probe"
@@ -31527,7 +31533,7 @@ notes = "Complete Fighter base reset uses the actual short-action virtual interf
 [[units.exact-first-fighter-battle-reset.functions]]
 address = "0x00460200"
 symbol_base = "?initialize_fighter_battle_state@Fighter@th105@@QAEXXZ"
-rel32_targets = ["?reset_counters@CInputManager@@QAEXXZ=0x00409F40", "?initialize_fighter_phase_62380@th105@@YIXPAUFighter@1@@Z=0x004633A0", "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200", "?reset_fighter_action_scratch@FighterActionScratch@th105@@QAEXXZ=0x00435110", "?set_sequence_mode@SpellDataOwner@th105@@QAEXE@Z=0x00432520", "?clear_45fc80@FighterSequenceClearView@th105@@QAEXXZ=0x0045FC80", "?prepare_next_spell_sequence_entry@Fighter@th105@@QAEXXZ=0x0045DC90", "__invalid_parameter_noinfo=0x0068A143", "?find_local_then_common_spell_record@SpellDataOwner@th105@@QAEPAUSpellRecordView@2@H@Z=0x00432D20", "?entry_at_checked@FighterSequenceController@th105@@QAEPAUFighterSequenceSlot@2@H@Z=0x004399C0"]
+rel32_targets = ["?reset_counters@CInputManager@@QAEXXZ=0x00409F40", "?initialize_fighter_phase_62380@th105@@YIXPAUFighter@1@@Z=0x004633A0", "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200", "?reset_fighter_action_scratch@FighterActionScratch@th105@@QAEXXZ=0x00435110", "?set_sequence_mode@SpellDataOwner@th105@@QAEXE@Z=0x00432520", "?_Tidy@?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@IAEXXZ=0x0045FC80", "?prepare_next_spell_sequence_entry@Fighter@th105@@QAEXXZ=0x0045DC90", "__invalid_parameter_noinfo=0x0068A143", "?find_local_then_common_spell_record@SpellDataOwner@th105@@QAEPAUSpellRecordView@2@H@Z=0x00432D20", "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0"]
 
 [units.exact-first-profile-key-capture]
 kind = "probe"
