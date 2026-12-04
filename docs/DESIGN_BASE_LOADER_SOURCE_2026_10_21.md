@@ -40,12 +40,17 @@ both total sizes but not the frame. Grouping paths and reusing the loop index
 recovers the frame but not both cleanup homes or the buffer offsets. These
 are controls, not alternate sources to select.
 
-Next, recover the lifetime of the cached handle-vector pointer across the
-texture loop. At the bounds check at `0x0040B1C5`, the target reloads that
-pointer; the selected CIL reloads the owner and recomputes `+4`. That changes
-both the saved receiver's lifetime and the stack homes available to the two
-loops. Native buffer starts are 264 bytes apart despite the 260-byte clears;
-packing the buffers into an ordinary struct loses those gaps.
+At `0x0040B101`, the target saves the handle-vector pointer before calling
+`_Assign_n`; the bounds check at `0x0040B1C5` reloads that pointer. Binding
+one reference before the rectangle constructor and using it in both loops
+(`SolDesign42-handles-before-ctor`) keeps the vector in EDI across the
+constructor. It puts the bounds check at the correct offset and emits
+2,666/2,696 bytes, but still reloads the owner and recomputes `+4` in the
+loop. The cleanup homes and frame do not change. Investigate why the owner
+and vector split into separate live ranges in the target, rather than trying
+more pointer and reference spellings. Native buffer starts are 264 bytes
+apart despite the 260-byte clears; packing them into an ordinary struct
+loses those gaps.
 
 ## Target observations
 
