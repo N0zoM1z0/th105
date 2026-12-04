@@ -1,7 +1,6 @@
 #include "SpellTexturePool.hpp"
 #include "CompositeTextMarkup.hpp"
-#include "String28.hpp"
-
+#include <string>
 #include <string.h>
 
 namespace th105 {
@@ -135,11 +134,7 @@ unsigned char __cdecl decode_text_hex_nibble(unsigned char value)
     return 0;
 }
 
-bool __cdecl string28_equals_c_string(
-    const String28 *value,
-    const char *text)
-{
-    return value->compare(text) == 0;
-}
-
 } // namespace th105
+
+// Native SDK instantiation for the checked-string comparison anchors.
+template int std::string::compare(const char *) const;

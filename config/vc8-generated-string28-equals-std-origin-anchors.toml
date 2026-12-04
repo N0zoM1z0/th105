@@ -8,8 +8,7 @@ min_nonreloc_bytes = 24
 max_alignment_tail = 1
 alignment_tail_hex = "cc"
 
-# Discovery came from an already-exact match-unit object. Acceptance still
-# recompiles this source and verifies the complete current-inventory hit set.
+# Recompile the SDK comparison instantiation and check its inventory hits.
 
 [[anchors]]
 address = "0x00405560"

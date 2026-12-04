@@ -611,19 +611,6 @@ rel32_targets = ["CInputManager_update_player_input_counters_from_raw=0x00409DA0
 # REL32 destination below was reconciled against current 1.06a target/IDA
 # evidence and then accepted by a fresh canonical zero-difference comparison.
 
-[units.cross-v106a-string28-equals]
-kind = "probe"
-source = "src/assets/CompositeTextGlyph.cpp"
-object = "build/match-units/CrossV106a_CompositeTextGlyph.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "TH105 1.06a structural-remap exact String28/C-string predicate; current compare helper is target-backed, not delta-derived."
-
-[[units.cross-v106a-string28-equals.functions]]
-address = "0x00412A20"
-symbol_base = "?string28_equals_c_string@th105@@YA_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD@Z"
-rel32_targets = ["compare=0x00405C00"]
-
 [units.cross-v106a-fixed-slot-select]
 kind = "probe"
 source = "src/battle/BattleSetupSlots.cpp"
@@ -2318,7 +2305,7 @@ rel32_targets = [
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "_dispatch_indexed_event=0x0043B1A0",
   "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString28@2@@Z=0x0044C0E0",
-  "_profile_string_equals=0x00412A20",
+  "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z=0x00412A20",
   "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
   "?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
@@ -20276,6 +20263,11 @@ symbol_base = "?set_font_surface@th105@@YGXPAUTextFontOwner194@1@PAXUTextSurface
 address = "0x004127C0"
 symbol_base = "?blend_font_surface@th105@@YGPAEPAUTextFontOwner194@1@PBIPAI@Z"
 
+[[units.gpt-web-text-font-render.functions]]
+address = "0x00412A20"
+symbol_base = "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z"
+rel32_targets = ["?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00"]
+
 [units.gpt-web-text-font-owner]
 kind = "linked_candidate"
 source = "src/assets/TextFontOwner.cpp"
@@ -31757,7 +31749,7 @@ rel32_targets = [
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "_dispatch_indexed_event=0x0043B1A0",
   "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString28@2@@Z=0x0044C0E0",
-  "_profile_string_equals=0x00412A20",
+  "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z=0x00412A20",
   "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
   "?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",

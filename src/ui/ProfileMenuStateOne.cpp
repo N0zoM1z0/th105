@@ -5,7 +5,7 @@ extern "C" const char profile_file_extension[];
 extern "C" const char profile_copy_suffix[];
 extern "C" int __cdecl update_profile_confirmation();
 extern "C" int __cdecl update_profile_message();
-extern "C" bool __cdecl profile_string_equals(const th105::MenuString28 *, const char *);
+extern template bool std::operator==(const std::string &, const char *);
 extern "C" void __cdecl dispatch_indexed_event(unsigned);
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
     const th105::MenuString28 &, const char *);
@@ -20,7 +20,7 @@ bool CProfileMenu::update_state_one()
             dispatch_indexed_event(0x28);
             label_37c->enabled = false;
             editor_3b0.read_profile_name(reinterpret_cast<MenuString28 *>(&string_56c));
-            if (!profile_string_equals(reinterpret_cast<MenuString28 *>(&string_56c), profile_name_empty)) {
+            if (!(string_56c == profile_name_empty)) {
                 reinterpret_cast<MenuString28 *>(&string_550)->assign(
                     concatenate_profile_string(*reinterpret_cast<MenuString28 *>(&string_56c), profile_file_extension));
                 if (g_profile_name_list.contains(reinterpret_cast<MenuString28 *>(&string_550))) {

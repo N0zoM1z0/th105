@@ -23,6 +23,22 @@ Rebuild `gpt-web-text-font-color-linked` and see
 all six edges. The accepted font leaves and the text-texture caller and
 backend replayed without changes.
 
+## SDK string equality at 0x00412A20
+
+The markup parser's five C-string equality calls use the actual VC8
+`std::operator==(std::string const &, char const *)`. The emitted overload
+matches all 53 bytes, including the call to `string::compare` at
+`0x00405C00`. Both profile-menu states now use the same operator on their
+real string members. Their calls at `0x0044CB05` and `0x0044D081` stay at the
+native addresses and both complete functions remain exact.
+
+This replaces the formerly authored `string28_equals_c_string` wrapper
+with its SDK provider in `gpt-web-text-font-render`. The former wrapper's
+three comparison anchors still replay from an explicit SDK instantiation.
+The helper moves out of authored accounting, without losing its exact
+comparison. See `sol202-native-formal.json`, `sol202-equality-edges.txt` and
+`sol202-anchors.txt` in `build/font-markup-work/`.
+
 ## Standalone comparison
 
 The real checked-character operation called by markup 411FA0 reproduces

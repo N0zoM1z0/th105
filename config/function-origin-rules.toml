@@ -1007,7 +1007,25 @@ origin = "compiler_generated"
 subsystem = "assets"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/assets/CompositeTextGlyph.cpp regenerates 3 standard-library COMDAT fingerprints whose complete current-inventory hit sets contain exactly 3 review candidates / 297 bytes; target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed"
+evidence = "The pinned VC8 SP1 explicit string::compare instantiation in src/assets/CompositeTextGlyph.cpp reproduces three checked-string COMDATs."
+
+[[rules]]
+id = "vc8-c-string-equality-operator-106a"
+addresses = ["0x00412A20"]
+expected_count = 1
+expected_bytes = 53
+expected_names = ["string28_equals_c_string"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The actual VC8 std::operator==(std::string const &, char const *) emitted by the markup parser matches all 53 bytes with the string::compare relocation. Both exact profile-menu callers resolve directly to that same SDK symbol. See docs/TEXT_FONT_MARKUP_CHECKED_2026_10_21.md."
+required_body_hashes = [{ address = "0x00412A20", size = 53, sha256 = "4f801ca65116dccb23dd5cf4f21c6902c99227dd13c8858c6921ffe3e0ddb207" }]
+required_direct_edges = [
+ { caller = "0x00411FA0", site = "0x00412274", target = "0x00412A20" },
+ { caller = "0x0044CA80", site = "0x0044CB05", target = "0x00412A20", caller_status = "matching" },
+ { caller = "0x0044CF70", site = "0x0044D081", target = "0x00412A20", caller_status = "matching" },
+]
 
 [[rules]]
 id = "vc8-generated-ui-selection-state-std-comdats-106a"

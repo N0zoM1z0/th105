@@ -20,6 +20,15 @@ See `sol165-render-{cross,switch}.txt` and `sol166-linked-formal.json` in
 `build/font-markup-work/`. Both parser candidates and their EH are
 unchanged, and the accepted font and texture entries replay exact.
 
+An unsigned single-byte-first test ending in `lead >= 0xff` restores the
+35-byte decode span `[0x0041271E,0x00412741)` in a 324-byte control. The
+remaining differences in the glyph block are the comparison orientation
+and its target. After the glyph call, the linked private markup ABI uses
+a pushed font and an EDX cursor, two bytes shorter than the native setup.
+Naming the receiver, cursor or consumed length at that call is byte-neutral
+(`sol197-lead-dispatch.txt`, `sol200-common-decoder.txt`). Keep the selected
+326-byte body until that private entry is recovered.
+
 ## Packed load correction
 
 The selected `TextTextureFontView::render_text @ 412670` source now loads a

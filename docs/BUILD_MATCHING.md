@@ -212,12 +212,12 @@ operands (for example branch destinations and large absolute immediates). Rank
 candidates by instruction/operand shape, then return to the normal bounded
 function loop. A structural score is never a mapping or exact-match claim.
 
-The first target-backed use of this method recovered seven additional authored
-functions / 1,069 bytes: `0x00412A20`, `0x004284C0`, `0x0042B2F0`,
-`0x0042B460`, `0x0045DBA0`, `0x00493D40`, and `0x0053CDF0`. For every one,
-current-target call destinations were reconciled from the 1.06a instruction
-stream and IDA call graph before the canonical comparator was run; all seven
-then reached zero differences under fresh VC8 builds.
+The first target-backed use of this method recovered bodies including
+`0x004284C0`, `0x0042B2F0`, and `0x0042B460`. Current-target call
+destinations were reconciled from the 1.06a instruction stream and IDA call
+graph before the canonical comparison. Later ownership evidence identified
+another exact body from that batch, `0x00412A20`, as the VC8
+[C-string equality operator](TEXT_FONT_MARKUP_CHECKED_2026_10_21.md#sdk-string-equality-at-0x00412a20).
 
 Normalized signatures are intentionally non-unique for template and clone
 families. The roster object-manager spawn bodies and manager-base constructors,

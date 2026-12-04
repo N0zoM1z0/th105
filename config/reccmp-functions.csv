@@ -9,7 +9,7 @@ is_initial_press,0x0040A660,function
 set_input_state_table_entry,0x0040A6B0,function
 FileReaderOwner_dtor,0x0040CF20,function
 is_raw_key_down,0x0040D930,function
-string28_equals_c_string,0x00412A20,function
+std_string_equals_c_string,0x00412A20,library
 CPackageFileReader_size,0x0041B880,function
 set_target_20_enabled_2c,0x00427290,function
 FixedSlotStoreView_select_slot,0x004284C0,function

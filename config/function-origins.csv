@@ -428,7 +428,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00412950,compiler_generated,assets,exclude,observed,vc8-generated-string28-equals-std-comdats-106a
 0x00412980,compiler_generated,ui,exclude,observed,vc8-generated-cfile-list-std-comdats-106a
 0x004129E0,compiler_generated,runtime,exclude,observed,vc8-generated-list-voidptr-buynode-106a
-0x00412A20,authored_game,assets,authored,observed,canonical-exact-authored
+0x00412A20,compiler_generated,vc8_stl,exclude,observed,vc8-c-string-equality-operator-106a
 0x00412A60,authored_game,network,authored,observed,network-winsock-peer-removal-authored-106a
 0x00412B10,authored_game,network,authored,observed,canonical-exact-authored
 0x00412C80,compiler_generated,runtime,exclude,observed,network-udp-scalar-deleting-wrapper-106a
