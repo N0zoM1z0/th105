@@ -1,4 +1,5 @@
 #include "Collision.hpp"
+#include "FighterPhaseContext.hpp"
 #include "GlobalBattlePairState.hpp"
 
 #include <math.h>
@@ -255,23 +256,13 @@ void PairInputState::reset()
     value_28 = 3;
 }
 
-struct FighterPhaseContextSetupState {
-    unsigned char unknown_00[0x28];
-    Fighter *fighters_28[3];
-    unsigned char active_34[3];
-
-    void publish_slots();
-    unsigned char finish_fighter_slot_setup(int slot);
-};
-
-unsigned char FighterPhaseContextSetupState::finish_fighter_slot_setup(
-    int slot)
+unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)
 {
-    if (active_34[slot])
+    if (active_slots_034[slot])
         return 1;
-    if (fighters_28[slot]) {
-        active_34[slot] = 1;
-        publish_slots();
+    if (owned_slots_028[slot]) {
+        active_slots_034[slot] = 1;
+        reset_slot_state_465040();
         return 1;
     }
     return 0;

@@ -111,7 +111,10 @@ mutation selected, either a separate network continuation or a positive
 agreement test reproduces the same full payload. Sharing the phase-three
 call in source also leaves the pop deficit: a two-byte receiver move after
 unlock merely shifts the dispatcher (`sol73-result.txt` under
-`build/scenario-command-work/`).
+`build/scenario-command-work/`). Explicitly inlining mutable `front()` or
+mutable iterator dereference at the second pop alone is byte-neutral.
+Using the SDK `size()` or `empty()` for its outer guard instead loses the
+matched cursor prechecks (`sol125-result-pop.txt`).
 
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
@@ -446,6 +449,15 @@ Both provider units replay exact. The full interpreter payload and the 250
 bytes of emitted EH code and tables (including their 23 relocations) are
 unchanged from the prior candidate. See the `sol122-*` reports in
 `build/scenario-command-work/`.
+
+The slot activation paths also use the real `g_fighter_phase_context`.
+The calls at `0x004587BC` and `0x0045886D` reach the 38-byte
+`FighterPhaseContext::finish_fighter_slot_setup` at `0x00465100`. First
+activation sets the slot byte at `+0x34` and calls the 103-byte publisher
+at `0x00465040` to rebuild the active vector at `+0x38`. Both helpers and
+their directly affected units replay exact. The interpreter payload and all
+250 emitted EH bytes are unchanged (`sol126-*` under
+`build/scenario-command-work/`).
 
 `0x004321B0` is the genuine 71-byte VC8 `std::deque<short>::front()` operation,
 reproduced by `cross-v106a-short-deque-front`. Its former authored credit was

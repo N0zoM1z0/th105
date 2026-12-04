@@ -3,6 +3,7 @@
 #include "BattleController.hpp"
 #include "BattleSetup.hpp"
 #include "Collision.hpp"
+#include "FighterPhaseContext.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
 #include "ui/Title.hpp"
 #include "input/InputManager.hpp"
@@ -36,7 +37,6 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 namespace th105 {
 
 extern int g_pair_state;
-extern BattleSlotState *scenario_slot_state;
 
 class ScenarioCharacterView {
 public:
@@ -62,10 +62,6 @@ public:
     virtual unsigned char action_4c(int);
 };
 
-struct ScenarioSlotSetupView {
-    unsigned char finish(int slot);
-};
-
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
 struct ScenarioEffectOperations {
     void stage_music(int, int);
@@ -79,10 +75,15 @@ struct ScenarioEventHandle {
     void wait() { WaitForSingleObject(handle, wait_ms); }
 };
 
+static __forceinline BattleSlotState *scenario_slots()
+{
+    return reinterpret_cast<BattleSlotState *>(g_fighter_phase_context);
+}
+
 static __forceinline ScenarioCharacterView *scenario_character(int slot)
 {
     return reinterpret_cast<ScenarioCharacterView *>(
-        scenario_slot_state->get_slot_character(slot));
+        scenario_slots()->get_slot_character(slot));
 }
 
 static __forceinline void scenario_prepare_fighter(ScenarioCharacterView *fighter)
@@ -270,23 +271,21 @@ signed char CScenarioData::update()
                         scenario_peek_inline())
                         goto keep_running;
                     scenario_pop_inline();
-                    if (!scenario_slot_state->is_slot_active(
+                    if (!scenario_slots()->is_slot_active(
                             scenario_text_entry(it).flag_0d4)) {
                         ScenarioEventHandle event;
-                        while (!reinterpret_cast<ScenarioSlotSetupView *>(
-                                    scenario_slot_state)->finish(
-                                        scenario_text_entry(it).flag_0d4))
+                        while (!g_fighter_phase_context->finish_fighter_slot_setup(
+                                   scenario_text_entry(it).flag_0d4))
                             event.wait();
                         scenario_prepare_fighter(
                             scenario_character(scenario_text_entry(it).flag_0d4));
                     }
                 } else {
-                    if (scenario_slot_state->is_slot_active(
+                    if (scenario_slots()->is_slot_active(
                             scenario_text_entry(it).flag_0d4))
                         goto character_slot_ready;
-                    if (!reinterpret_cast<ScenarioSlotSetupView *>(
-                             scenario_slot_state)->finish(
-                                 scenario_text_entry(it).flag_0d4))
+                    if (!g_fighter_phase_context->finish_fighter_slot_setup(
+                            scenario_text_entry(it).flag_0d4))
                         goto keep_running;
                     scenario_prepare_fighter(
                         scenario_character(scenario_text_entry(it).flag_0d4));

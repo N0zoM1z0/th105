@@ -13553,7 +13553,7 @@ dir32_targets = [
 
 [[units.gpt-web-fighter-phase-context-lifetime.functions]]
 address = "0x00465040"
-symbol_base = "?reset_slot_state_465040@FighterPhaseContextLifetime@th105@@QAEXXZ"
+symbol_base = "?reset_slot_state_465040@FighterPhaseContext@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?erase@?$vector@PAUFighterPhaseObjectView@th105@@V?$allocator@PAUFighterPhaseObjectView@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUFighterPhaseObjectView@th105@@V?$allocator@PAUFighterPhaseObjectView@th105@@@std@@@2@V32@0@Z=0x00464B40",
@@ -15855,9 +15855,9 @@ symbol_base = "?reset@PairInputState@th105@@QAEXXZ"
 
 [[units.gpt-web-battle-setup-state-helpers.functions]]
 address = "0x00465100"
-symbol_base = "?finish_fighter_slot_setup@FighterPhaseContextSetupState@th105@@QAEEH@Z"
+symbol_base = "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z"
 rel32_targets = [
-  "?publish_slots@FighterPhaseContextSetupState@th105@@QAEXXZ=0x00465040",
+  "?reset_slot_state_465040@FighterPhaseContext@th105@@QAEXXZ=0x00465040",
 ]
 
 [units.gpt-web-battle-phase-block-runtime]
@@ -23741,7 +23741,7 @@ rel32_targets = [
   "?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30",
   "?enter_phase_three@ScenarioResultResource@th105@@QAEXXZ=0x00454840",
   "?find@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z=0x00455A00",
-  "?finish@ScenarioSlotSetupView@th105@@QAEEH@Z=0x00465100",
+  "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_slot_character@BattleSlotState@th105@@QBEPAVCharacter@2@I@Z=0x00464290",
@@ -23779,7 +23779,7 @@ rel32_targets = [
 dir32_targets = [
   "__ehhandler$?update@CScenarioData@th105@@UAECXZ=_scenario_update_eh_458440",
   "??_9SystemEffectObjectBase@@$B3AE=_scenario_update_virtual4_thunk",
-  "?scenario_slot_state@th105@@3PAUBattleSlotState@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
+  "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
 ]
 
 [units.exact-first-scenario-command-update.functions.switch_payload]

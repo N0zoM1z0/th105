@@ -11,9 +11,14 @@ struct FighterPhaseObjectView;
 // begins at +0x38; its begin/end pointers therefore appear at +0x3c/+0x40 in
 // target code.  Keep this layout shared by the phase caller and phase methods.
 struct FighterPhaseContext {
-    unsigned char reserved_000[0x38];
+    unsigned char reserved_000[0x28];
+    FighterPhaseObjectView *owned_slots_028[3];
+    unsigned char active_slots_034[3];
+    unsigned char reserved_037;
     std::vector<FighterPhaseObjectView *> fighters_038;
 
+    unsigned char finish_fighter_slot_setup(int slot);
+    void reset_slot_state_465040();
     void phase_463820();
     void phase_463970();
     void phase_463a00(int value);
@@ -21,7 +26,9 @@ struct FighterPhaseContext {
     void phase_463ab0();
 };
 
-typedef char FighterPhaseContext_vector_offset_must_be_0x38[
+typedef char FighterPhaseContext_slot_layout[
+    offsetof(FighterPhaseContext, owned_slots_028) == 0x28 &&
+    offsetof(FighterPhaseContext, active_slots_034) == 0x34 &&
     offsetof(FighterPhaseContext, fighters_038) == 0x38 ? 1 : -1];
 
 extern FighterPhaseContext *g_fighter_phase_context;

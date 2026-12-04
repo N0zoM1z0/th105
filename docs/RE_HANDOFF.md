@@ -27,10 +27,10 @@ scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update 
 ```
 
 Expect this comparison to fail until the full payload and cleanup match. The
-latest replay is `build/scenario-command-work/sol122-exact-first-scenario-command-update.json`.
-The roster and character-wave calls now target their real providers, with the
-same payload and EH regions. For a diagnostic link, use the current CSV inputs
-with `build/scenario-command-work/sol-link-trial.py`.
+latest replay is `build/scenario-command-work/sol126-exact-first-scenario-command-update.json`.
+The roster, character-wave and slot activation calls now target their real
+providers, with the same payload and EH regions. For a diagnostic link,
+use the current CSV inputs with `build/scenario-command-work/sol-link-trial.py`.
 [Local inputs](ARTIFACTS.md) lists what the link needs.
 
 Other large open functions:

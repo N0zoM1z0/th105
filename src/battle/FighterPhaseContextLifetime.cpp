@@ -46,7 +46,6 @@ struct FighterPhaseContextLifetime {
     void pending_worker_loop_464d40();
     void released_worker_loop_464dd0();
     void release_slots_and_signal_464f90();
-    void reset_slot_state_465040();
     void initialize_slot_sync(unsigned slot, MatchSetup::Side *side);
     void swap_slots_4642b0(unsigned first, unsigned second);
 };
@@ -173,14 +172,13 @@ void FighterPhaseContextLifetime::released_worker_loop_464dd0()
     }
 }
 
-void FighterPhaseContextLifetime::reset_slot_state_465040()
+void FighterPhaseContext::reset_slot_state_465040()
 {
-    fighters_38.clear();
+    fighters_038.clear();
     for (int i = 0; i < 3; ++i) {
-        FighterPhaseObjectView *&owned =
-            *reinterpret_cast<FighterPhaseObjectView **>(&owned_28[i]);
-        if (owned != 0 && active_34[i] != 0)
-            fighters_38.push_back(owned);
+        FighterPhaseObjectView *&owned = owned_slots_028[i];
+        if (owned != 0 && active_slots_034[i] != 0)
+            fighters_038.push_back(owned);
     }
 }
 
