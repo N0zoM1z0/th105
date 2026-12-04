@@ -10,9 +10,12 @@ remaining four stores use the config pointer that survives the copy.
 Reading each vertical parameter before its paired horizontal zero recovers
 the native load and store order. This change also recovers all 54 bytes of
 the following color command (case 18), without changing its source. Rewriting
-the color expression alone did not change its output. The complete relocated
-payload has 1,293 unequal bytes, down from 1,378; see `sol51-font-formal.json`
-and `sol51-font-envelope.json` under `build/scenario-command-work/`.
+the color expression alone did not change its output. Binding the backdrop
+name to a string reference for the `BLACK` comparison also restores the
+native argument push order. Case 8 still differs at two register operands and
+three stack operands. The complete relocated payload has 1,285 unequal bytes,
+down from 1,378 before the two changes; see `sol54-backdrop-formal.json` and
+`sol54-backdrop-envelope.json` under `build/scenario-command-work/`.
 
 Testing the two trailing markers with separate guarded assignments keeps
 ESI on the command and EDI on the accumulated text. The append and both
@@ -21,6 +24,11 @@ multibyte searches match all 77 bytes at `0x00458DA4..0x00458DF0`. The
 
 Of the 23 switch destinations, only commands 1 and 2 differ: `0x00458C82`
 instead of `0x00458C86`, and `0x00458FF6` instead of `0x00458FF3`.
+Command 2 has the same instruction sequence, but its second outgoing string
+uses settled `ESP+0x1C` instead of `+0x44`. With arguments pushed, this is
+`[ESP+0x6C]` in the candidate and `[ESP+0x94]` in the target. The resulting
+short displacement accounts for all three bytes of the command's size deficit.
+The first outgoing string instead lives at settled `+0x24` rather than `+0x1C`.
 
 A pretest `while (!s.state_50c)` replaces the guarded `do` loop. VC8 no
 longer inserts the eight-byte entry jump and alignment sequence, and still
@@ -96,9 +104,10 @@ end after the advance rather than before it. Neither control replaces the
 current source. See `sol40-both-if-color.trace.txt` and the
 `SolSc40-suffix-term-first` comparison.
 
-The diagnostic link also returns at `+0x525`, but chooses frame `0x290`
-and a nonexact `find`. Both suffix calls still reach the exact iterator
-provider. Continue stack-lifetime trials in COFF. Evidence under
+The diagnostic link with the font-command change and native CSV/tree
+providers also returns at `+0x525`, but chooses frame `0x290` (first difference
+`+0x16`) and advances all seven scans through `ESP+0x10` instead of `+0x14`.
+Use COFF for stack-lifetime trials. Earlier link evidence under
 `build/scenario-command-work/`: `sol42-final-envelope.json`,
 `sol42-final-stand.json` and `sol42-final-link-providers.json`. The
 interpreter remains unselected.

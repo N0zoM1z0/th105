@@ -576,7 +576,8 @@ signed char CScenarioData::update()
                 scenario_begin_entry_fade(p);
             scenario_append_render_entry(s.render_entries_344,
                 ScenarioRenderEntry9C());
-            if (c->arg0_08.compare(0, c->arg0_08.size(), "BLACK", 5) == 0) {
+            const std::string &name = c->arg0_08;
+            if (name.compare(0, name.size(), "BLACK", 5) == 0) {
                 scenario_last_render_entry(s.render_entries_344).resource_handle_000 = 0;
                 scenario_last_render_entry(s.render_entries_344).sprite_004.set_texture(0, 0, 0, 640, 480);
                 scenario_last_render_entry(s.render_entries_344).sprite_004.set_color(0);
