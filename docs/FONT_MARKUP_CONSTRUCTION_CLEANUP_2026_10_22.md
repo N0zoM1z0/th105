@@ -116,6 +116,25 @@ agreement alone does not establish a healthy manager/server connection. No
 binary is patched or foreign manager copied. The exact environmental cause,
 successful PDB context and its possible code-generation effect remain unknown.
 
+## Inlining the insertion does not recover the linked parser ABI
+
+A fresh resolved link with the current markup source outlines `push_back`
+and emits a 1,602-byte parser. Giving that real SDK instantiation explicit
+inline visibility emits a closed **1,714-byte** parser with all four cleanup
+states back in the root. Its frame is still `0x314`. The actual renderer
+puts the cursor in EDX and pushes the font; the native call at `0x0041276A`
+puts the font in EDX and pushes the cursor. Moving the text or outputs
+first in the declaration, or taking the font by reference, did not change
+that register assignment. The control is not selected.
+
+Both linked variants clear the four-byte `new[]` argument before pushing
+`strncpy_s`'s arguments, unlike current COFF. The independently exact script
+line parser uses the same source sequence and clears the allocation argument
+at `0x00405998` as well. A shared buffer span did not recover that cleanup in
+the markup COFF build. The useful distinction is the enclosing compiler
+context, not a different `strncpy_s` prototype. See `sol82-link-cfg.txt`,
+`sol83-linked.txt` and `sol83-linked-unwind.txt` in `build/font-markup-work/`.
+
 ## Reproduction and remaining work
 
 Build the two configured units serially if their products are absent/stale,
