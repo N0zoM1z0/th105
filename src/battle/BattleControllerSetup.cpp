@@ -1,5 +1,6 @@
 #include "BattleController.hpp"
 
+#include "BattleStageMusic.hpp"
 #include "Collision.hpp"
 #include "GlobalBattlePairState.hpp"
 #include "GameMode.hpp"
@@ -28,10 +29,6 @@ struct BattleRendererSetupView {
 
 struct BattleObjectSetupManagerView {
     void reset_battle_render_state_and_signal_465f70();
-};
-
-struct BattleAudioSetupView {
-    void set_stage_music_433860(int stage, int unused);
 };
 
 void __cdecl mt19937_seed_u32(unsigned seed);

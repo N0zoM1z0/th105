@@ -28,10 +28,12 @@ scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update 
 ```
 
 Expect this comparison to fail until the full payload and cleanup match. The
-latest replay is `build/scenario-command-work/sol188-formal.json`.
-The roster, character-wave and slot activation calls target their real
-providers. The nine slot accessor calls now resolve on `FighterPhaseContext`
-as well, with no change to the payload or EH regions. For a diagnostic link,
+latest replay is
+`build/scenario-command-work/sol191-exact-first-scenario-command-update.json`.
+The roster, character-wave, slot activation and stage/music calls target
+their real providers. The nine slot accessor calls resolve on
+`FighterPhaseContext`. The stage/music binding preserves the candidate
+payload and EH. For a diagnostic link,
 use the current CSV inputs with `build/scenario-command-work/sol-link-trial.py`.
 [Local inputs](ARTIFACTS.md) lists what the link needs.
 

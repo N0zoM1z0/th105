@@ -1,12 +1,10 @@
+#include "BattleStageMusic.hpp"
+
 #include "battle/BattleObjectManagerRuntime.hpp"
 #include "EventEffectState.hpp"
 #include "EventEffectStateData.hpp"
 
 namespace th105 {
-
-struct BattleAudioSetupView {
-    void set_stage_music_433860(int stage, int value);
-};
 
 void BattleAudioSetupView::set_stage_music_433860(int stage, int value)
 {

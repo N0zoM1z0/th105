@@ -1,6 +1,7 @@
 #include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
 #include "BattleController.hpp"
+#include "BattleStageMusic.hpp"
 #include "Collision.hpp"
 #include "FighterPhaseContext.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
@@ -62,10 +63,6 @@ public:
 };
 
 typedef std::map<std::string, ScenarioTextEntryDC> ScenarioTextMap;
-struct ScenarioEffectOperations {
-    void stage_music(int, int);
-};
-
 struct ScenarioEventHandle {
     void *handle;
     unsigned wait_ms;
@@ -478,8 +475,8 @@ signed char CScenarioData::update()
         }
         case 6: {
             TCommand2<int, int> *c = static_cast<TCommand2<int, int> *>(command);
-            reinterpret_cast<ScenarioEffectOperations *>(&s.system_effects_004)
-                ->stage_music(c->arg0_08, c->arg1);
+            reinterpret_cast<BattleAudioSetupView *>(&s.system_effects_004)
+                ->set_stage_music_433860(c->arg0_08, c->arg1);
             break;
         }
         case 9:

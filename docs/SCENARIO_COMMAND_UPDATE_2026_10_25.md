@@ -12,6 +12,13 @@ down by ten with no other bytes changed. The 23 switch entries and all
 `0x00458662`. See `sol188-{formal,envelope,ready-proof,slot-edges}.*`
 under `build/scenario-command-work/`.
 
+Case 6 now calls the actual stage/music provider `0x00434DE0` from
+`0x0045943F`. The caller still passes `this+4` in ECX; the provider does not
+read it. The 21-byte command span and the complete 40-byte provider match,
+and both battle-controller setup functions remain exact. The interpreter
+payload and EH are unchanged. See `sol191-stage-provider.txt` and
+`sol191-envelope.json` under `build/scenario-command-work/`.
+
 Naming the later locked peek result reduced the raw distance by shifting the
 following dispatch three bytes, but inserted a non-native `MOVZX` and
 reversed the comparison operands. It did not fix the four-byte deficit in
@@ -130,7 +137,10 @@ unlock merely shifts the dispatcher (`sol73-result.txt` under
 `build/scenario-command-work/`). Explicitly inlining mutable `front()` or
 mutable iterator dereference at the second pop alone is byte-neutral.
 Using the SDK `size()` or `empty()` for its outer guard instead loses the
-matched cursor prechecks (`sol125-result-pop.txt`).
+matched cursor prechecks (`sol125-result-pop.txt`). Moving the complete
+synchronized-result path into an inline helper or snapshotting the capacity
+before the inner guard leaves the deficit unchanged
+(`sol189-pop-lifetimes.txt`).
 
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
