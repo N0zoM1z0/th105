@@ -23674,7 +23674,7 @@ source = "src/battle/ScenarioCommandUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Unselected JP 1.06a Scenario interpreter. The pretest loop retains the footer state load and restores the native 6216-byte payload length. Ten switch destinations match; first difference +0x222. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+notes = "Unselected JP 1.06a Scenario interpreter. The pretest loop and checked suffix predicate emit 6216 payload bytes with 21 of 23 switch destinations matching. First difference +0x222. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"

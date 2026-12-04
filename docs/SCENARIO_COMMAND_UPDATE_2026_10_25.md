@@ -2,6 +2,13 @@
 
 ## Current comparison
 
+Computing each trailing-marker predicate with the same inline helper moves
+21 of the 23 switch destinations to their native addresses. Only commands 1
+and 2 still start at different addresses: `0x00458C82` instead of
+`0x00458C86`, and `0x00458FF6` instead of `0x00458FF3`. Both searches and the
+priority of `@` over `\` are unchanged. The complete canonical payload now
+has 1,394 unequal bytes, down from 2,908; the first difference is unchanged.
+
 A pretest `while (!s.state_50c)` replaces the guarded `do` loop. VC8 no
 longer inserts the eight-byte entry jump and alignment sequence, and still
 emits the footer load without `_ReadBarrier()`. The idle path jumps directly
@@ -51,20 +58,30 @@ pop checkpoint changed four bytes in those two loads and adds
 (`sol31-pop-guard-windows.json`). Calling the header's
 `begin()` and dereference directly instead outlines the dereference.
 
-COFF now emits the native **6,121 callable / 6,216 payload bytes**. Of the
-23 dispatch destinations, IDs 0 and 14–22 match after the 280-relocation
-replay. The frame `0x288`, saved receiver at settled `ESP+0x38`, seven scan
-arguments at `+0x14`, and event and suffix iterator homes are unchanged.
-All nine unwind parents and eight cleanup receivers agree. State 1 still
-uses `[EBP-0x280]` instead of `[EBP-0x288]` for the first constructed outgoing
-string. Explicit copies leave that slot unchanged; a direct call outlines
-the copy constructor, which the target inlines.
+COFF still emits the native **6,121 callable / 6,216 payload bytes** and
+replays all 280 relocations. The frame `0x288`, saved receiver at settled
+`ESP+0x38`, seven scan arguments at `+0x14`, and event and suffix iterator
+homes are unchanged. All nine unwind parents and eight cleanup receivers
+agree. State 1 still uses `[EBP-0x280]` instead of `[EBP-0x288]` for the first
+constructed outgoing string.
+
+The separate control with explicit false flags and guarded assignments in
+native order recovers **all nine** cleanup receiver encodings and both
+checked-peek homes, but shifts the saved receiver from `ESP+0x38` to `+0x3C`.
+The read-only stack-color trace shows the continuation flag, wait word, two
+saved string ends and second outgoing string sharing `+0x2C`; the target
+uses `+0x44` for the flag, word and second outgoing string. Materializing
+the advanced suffix iterator first restores the receiver and keeps all nine
+cleanup homes, giving a 928-byte common prefix, but emits the second checked
+end after the advance rather than before it. Neither control replaces the
+current source. See `sol40-both-if-color.trace.txt` and the
+`SolSc40-suffix-term-first` comparison.
 
 The diagnostic link also returns at `+0x525`, but chooses frame `0x290`
 and a nonexact `find`. Both suffix calls still reach the exact iterator
 provider. Continue stack-lifetime trials in COFF. Evidence under
-`build/scenario-command-work/`: `sol38-current-envelope.json`,
-`sol38-current-stand.json` and `sol38-current-link-providers.json`. The
+`build/scenario-command-work/`: `sol40-final-envelope.json`,
+`sol40-final-stand.json` and `sol40-final-link-providers.json`. The
 interpreter remains unselected.
 
 ## Earlier continuation and frame controls

@@ -80,12 +80,13 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
 
 ## Next large functions
 
-- **Scenario interpreter `0x00458440`:** unselected. The pretest loop restores
-  the native 6,121 callable / 6,216 payload lengths and 10 of 23 dispatch
-  destinations without a footer barrier. Root COFF still first differs at the
-  saved-head slot `0x00458662`; the second synchronized pop is four bytes
-  short and the outgoing `install_character` cleanup receiver differs.
-  See [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+- **Scenario interpreter `0x00458440`:** unselected. The shared suffix
+  predicate puts 21 of 23 destinations at their native addresses in the
+  6,216-byte payload. Commands 1 and 2 still start at different addresses.
+  First difference is the saved head at `0x00458662`. A separate flag and
+  iterator control reaches a 928-byte matching prefix and all nine cleanup
+  receiver encodings, but changes the suffix checks' order. See
+  [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong
