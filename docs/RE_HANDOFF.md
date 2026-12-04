@@ -34,12 +34,12 @@ copy. [Local inputs](ARTIFACTS.md) lists what the link needs.
 
 Other large open functions:
 
-- **Design loader `0x0040B000`:** scoping the signature and sharing one
-  coordinate word restores the native `0x3E8` frame, handler and file
-  cleanup. The 2,654/2,666-byte callable still differs, and the vector
-  funclet has one bad displacement. Restore the vector home at
-  `ESP+0x34` and the common list tail. The 703-byte texture loop has the
-  native call locations with 50 bytes still different. See the
+- **Design loader `0x0040B000`:** the guarded posttest object loop and
+  explicit number-list insertion recover the four allocation calls, one
+  shared growth call and native vector cleanup. The 2,642/2,666-byte callable
+  still differs. The 703-byte texture loop is down to 23 differences; the
+  file cleanup now uses `EBP-0x3B0` instead of `-0x3A8`. Restore that home and
+  the saved receiver while keeping the shared tail. See the
   [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Font markup `0x00411FA0` (1,744 bytes):** rebuilding line-break X before
   advancing Y leaves 516 differences. The frame is still four bytes short.

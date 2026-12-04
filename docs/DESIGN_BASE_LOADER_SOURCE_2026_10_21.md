@@ -4,36 +4,37 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
-## Native frame and file cleanup restored
+## Native list growth and rectangle cleanup
 
-Limiting the ignored signature word to its read, sharing one coordinate word
-across the object loop, and returning the zero rectangle from a typed helper
-restore the loader's native `0x3E8` frame. The 46-byte GS handler and 11-byte
-file cleanup now replay exact. The 11-byte vector cleanup differs by one
-displacement: `[EBP-0x3D4]` instead of `[EBP-0x3D0]`. FuncInfo and both unwind
-parents agree.
+A guarded posttest object loop and the SDK's insertion at the explicit list
+end in the number case recover the native four `_Buynode` calls and one
+shared `_Incsize` call. The posttest loop alone merged all four allocations.
+The selected source retains the native node and head registers (EDI and ESI)
+after the shared growth call. Its list receiver spill is still `ESP+0x20`
+rather than `+0x54`.
 
-The selected loader emits 2,654 callable and 2,684 payload bytes. A bounded
-replay of the full body and table (49 REL32 and 24 HIGHLOW fields) reduces the
-payload differences from 2,477 to 1,735. The texture loop at
-`0x0040B120..0x0040B3DE` has its native 703-byte length and call locations,
-with 50 bytes still different. A longer-frame control reduced that loop to 23
-differences but lost the native handler and file receiver. The number argument
-groupings did not resolve either cleanup home or the list merge.
+The linked loader emits 2,642 callable and 2,672 payload bytes against
+2,666/2,696 native. Full diagnostic replay (48 REL32, 24 HIGHLOW) reduces
+payload differences from 1,735 to 1,593. The 703-byte texture loop has the
+native call locations and now differs at 23 bytes, down from 50. The sprite
+case lands at its native address. The 46-byte GS handler, rectangle cleanup,
+FuncInfo and both unwind parents match. The file cleanup instead uses
+`EBP-0x3B0` rather than `-0x3A8`, so formal comparison stops there. The first
+body difference also reflects a stack home: the saved receiver is at
+`ESP+0x14` rather than `+0x1C`.
 
-The formal comparison now reaches the second cleanup funclet before it
-fails. The next useful discrepancy is the vector base at settled `ESP+0x30`
-instead of `+0x34`, alongside the saved receiver and handle-vector pointer.
-Grouping the vector with the filename length reaches the native displacement,
-but grows the frame and sends cleanup through a private ESI entry rather than
-the native ECX destructor. A scoped signature helper and passing the zero
-rectangle directly to the vector constructor both preserve the selected bytes. See
-`build/design-load-work/sol106-vector-home.txt`.
+The earlier 2,654-byte control matched the file cleanup but placed the vector
+four bytes too low. Grouping the vector with the filename length reached its
+native home only by growing the frame and selecting a private ESI destructor.
+The posttest loop restores the vector without either change. Simple buffer
+scopes, typed texture returns and number argument groupings did not restore
+both cleanup homes. See `sol106-vector-home.txt` and
+`sol115-matched-list-shape.txt` under `build/design-load-work/`.
 
 All 17 accepted CSV/design entries, four standalone gauge/base entries and
 the rectangle/list providers replay exact. See
-`build/design-load-work/ExactFirst_CsvFileLoading-replay.json` and
-`sol104-selected-{formal,peers,gauge,rectangle,list}.json`.
+`build/design-load-work/ExactFirst_CsvFileLoading-replay.json` and the
+`sol115-selected-*` reports.
 
 ## Exact rectangle construction boundary
 
@@ -131,8 +132,9 @@ The loader's actual linked list providers match: pointer `_Buynode` is
 **51/51** at `0x004129E0`, and constant-one `_Incsize` is **154/154** at
 `0x0040C6D0`, including the latter's handler, unwind action, FuncInfo, unwind
 map and `length_error` throw metadata. See `sol64-list-proof.json` under
-`build/design-load-work/`. The caller is still nonexact: it emits three
-allocation and three growth calls; the target emits four and one.
+`build/design-load-work/`. Both the native caller and the current candidate
+use four allocation calls and one growth call. The caller differs in the
+argument homes and layout of those sites.
 
 The read-only C2 trace (`ExactFirst_CsvFileLoading-sol45-trace.txt`) shows
 four list `_Buynode` calls after code generation and three after late flow:

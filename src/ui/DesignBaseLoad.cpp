@@ -110,7 +110,8 @@ void CDesignBase::load(const char *path)
     }
     int coordinate;
     reader->read(&texture_count, 4);
-    for (unsigned int index = 0; index < texture_count; ++index) {
+    unsigned int index = 0;
+    if (index < texture_count) do {
         unsigned int object_id;
         signed char kind;
         reader->read(&object_id, 4);
@@ -195,13 +196,15 @@ void CDesignBase::load(const char *path)
                     static_cast<CDesignObjectBase *>(object)));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(static_cast<CDesignObjectBase *>(object));
+            const std::list<CDesignObjectBase *>::iterator end = objects_14.end();
+            // This is the SDK insertion used by push_back, without a returned iterator.
+            objects_14._Insert(end, object);
             break;
         }
         default:
             break;
         }
-    }
+    } while (++index < texture_count);
     current_2c = objects_14.begin();
 }
 
