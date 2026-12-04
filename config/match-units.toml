@@ -18327,7 +18327,7 @@ source = "src/assets/CBitmapDataRuntime.cpp"
 object = "build/match-units/GptWeb_CBitmapDataRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "CBitmapData runtime: five accepted siblings remain exact. BMP target is 2230 callable bytes plus 2 alignment, 20 destination and 25 index bytes; the complete 2277-byte switch payload is required. Direct row indexing, conventional RGB555 and an uncached palette bound emit 2210 callable/2257 payload bytes under standalone COFF, nonexact at +52. A minimal same-TU reader-open LTCG control reaches 2230 bytes/672 instructions and the target 430h frame, but retains palette32 spill/address-order differences and one SIB byte. It is diagnostic, not exact credit; the general linked comparator does not support this switch. Full normal/EH ownership and five accepted COFF siblings are unchanged. See docs/CBITMAP_BMP_EH_2026_10_19.md."
+notes = "CBitmapData runtime: five accepted COFF siblings remain exact. BMP emits 2210 callable/2257 payload bytes in COFF. The narrow LTCG control matches all 88 cleanup/EH bytes and the complete compact switch suffix but differs in 27 of 2277 payload bytes. See docs/CBITMAP_BMP_EH_2026_10_19.md."
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x00419F80"

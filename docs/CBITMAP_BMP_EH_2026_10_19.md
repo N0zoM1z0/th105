@@ -6,7 +6,37 @@ checks the remaining lifetime assumptions against current target and compiler
 evidence.
 Original Japanese 1.06a SHA256 remains
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-**No new authored exact credit.** The 2230-byte callable boundary is unchanged.
+The 2,230-byte callable boundary is unchanged. The current narrow link
+matches the complete 88-byte cleanup region and differs in 27 payload bytes.
+
+## Current narrow link
+
+A CIL input containing `assets/CsvFileLoading.cpp` and
+`assets/CBitmapDataRuntime.cpp` has the 0x430 frame. Use the static VC8 SP1
+linked profile, `TH105_USE_SOURCE_PNG_LIBRARIES`, the real PNG and reader
+providers, and exports for the BMP member and `FileReaderOwner::open` and
+`~FileReaderOwner`. `build/bmp-work/sol46-context.py minimal public-dtor`
+rebuilds this diagnostic with the current sources. Its unit and commands
+are beside `Sol46BmpPublic.dll`.
+
+Exporting the real destructor preserves its ECX entry, so the cleanup
+funclet at `0x006BDC30` also uses ECX instead of EAX. The selected destructor
+matches all 15 bytes; the complete handler, funclet, FuncInfo and unwind map
+match **88/88**. The body comparison checks the 2,230-byte callable, 10
+REL32 calls, four in-body HIGHLOW fields, and the complete aligned switch
+suffix. All five destination DWORDs and 25 index bytes match. The remaining
+27 differing bytes start at `0x0041A321`: VC8 keeps the red address delta in
+EDX in the third unrolled palette conversion, while the target keeps the
+blue delta there. The only difference outside that conversion is the
+base/index encoding of the byte load at `0x0041A4E4`. See
+`build/bmp-work/sol46-public.json` and `sol46-public.diff`.
+
+This link's opener is not exact. In the full CSV link, the opener is exact
+but the BMP frame grows to 0x438, adding nine mismatched callable bytes and
+displacing the cleanup records. The standalone COFF recipe still verifies
+all five accepted siblings. Keep the narrow link for the remaining palette
+and row-address work; the linked comparator currently only accepts dense
+switch tables, so the compact switch replay here is a private diagnostic.
 
 ## Target EH chain and compiler observations
 
