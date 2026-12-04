@@ -61,6 +61,25 @@ unreached alignment before the texture loop. None replaces the current source.
 See `sol62-loader-baseline-formal.json` and the `SolDesign62-*-diagnostic.json`
 controls under `build/design-load-work/`.
 
+## One coordinate word for all four object cases
+
+Each native case reads X and Y through the same signed DWORD at settled
+`ESP+0x14`. The loader now passes one shared scratch word to the typed
+`read_design_position` helper. VC8 inlines the two virtual reads and the
+position stores at all four sites. The complete 2,684-byte linked payload,
+seven dispatch entries and both cleanup actions are unchanged after rebasing
+three moved symbol references. A control giving the helper its own local
+at each inlining site instead grows the frame to `0x3F8` and shifts both
+cleanup receivers.
+
+All 16 accepted CSV/design peers, the four standalone gauge/base entries,
+and the rectangle and list providers replay exact. The loader's target
+comparison still stops at the cleanup handler. Count-only rectangle
+construction still introduces a skipped nine-byte texture-loop alignment
+region; a distinct object-count local changes the cleanup homes without
+closing that gap. See `sol87-selected-position.txt`, `sol87-selected-peers.json`,
+`sol85-controls.txt` and `sol86-design.txt` under `build/design-load-work/`.
+
 ## Map providers and list tail
 
 The selected link reaches the same VC8 `std::map<unsigned int,

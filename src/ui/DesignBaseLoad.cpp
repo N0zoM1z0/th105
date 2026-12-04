@@ -62,6 +62,16 @@ static void __stdcall initialize_design_gage(CGage *gage,
 
 namespace th105 {
 
+// Both coordinate reads reuse the record's integer scratch word.
+static inline void read_design_position(CFileReader &reader,
+    CDesignObjectBase &object, int &coordinate)
+{
+    reader.read(&coordinate, 4);
+    object.x_0c = static_cast<float>(coordinate);
+    reader.read(&coordinate, 4);
+    object.y_10 = static_cast<float>(coordinate);
+}
+
 void CDesignBase::load(const char *path)
 {
     FileReaderOwner file;
@@ -105,10 +115,7 @@ void CDesignBase::load(const char *path)
             object->sprite_18.set_texture_options(texture_handles_04[texture],
                 rectangle.x, rectangle.y, rectangle.width, rectangle.height,
                 -rectangle.x, -rectangle.y);
-            reader->read(&coordinate, 4);
-            object->x_0c = static_cast<float>(coordinate);
-            reader->read(&coordinate, 4);
-            object->y_10 = static_cast<float>(coordinate);
+            read_design_position(*reader, *object, coordinate);
             unsigned int flags;
             reader->read(&flags, 4);
             if (flags & 1) {
@@ -125,10 +132,7 @@ void CDesignBase::load(const char *path)
         }
         case 1: {
             CDesignObjectBase *object = new CDesignObjectBase;
-            reader->read(&coordinate, 4);
-            object->x_0c = static_cast<float>(coordinate);
-            reader->read(&coordinate, 4);
-            object->y_10 = static_cast<float>(coordinate);
+            read_design_position(*reader, *object, coordinate);
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id,
                     static_cast<CDesignObjectBase *>(object)));
@@ -144,10 +148,7 @@ void CDesignBase::load(const char *path)
             const DesignTextureRectangle &rectangle = rectangles[texture];
             initialize_design_gage(&object->gage_18, kind - 2,
                 texture_handles_04[texture], rectangle.width, rectangle.height);
-            reader->read(&coordinate, 4);
-            object->x_0c = static_cast<float>(coordinate);
-            reader->read(&coordinate, 4);
-            object->y_10 = static_cast<float>(coordinate);
+            read_design_position(*reader, *object, coordinate);
             unsigned int flags;
             reader->read(&flags, 4);
             if (flags & 1) {
@@ -169,10 +170,7 @@ void CDesignBase::load(const char *path)
             // The original validates this index even though number dimensions
             // are supplied separately, rather than using the rectangle value.
             static_cast<void>(rectangles[texture]);
-            reader->read(&coordinate, 4);
-            object->x_0c = static_cast<float>(coordinate);
-            reader->read(&coordinate, 4);
-            object->y_10 = static_cast<float>(coordinate);
+            read_design_position(*reader, *object, coordinate);
             int width, height, columns, spacing, integer_digits, fractional_digits;
             reader->read(&width, 4);
             reader->read(&height, 4);
