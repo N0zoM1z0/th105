@@ -77,6 +77,13 @@ at the end of each arm. Marking either rotation noinline loses that
 selection; compiling `_Insert` as native COFF gives 509 bytes with three
 rotation calls. Neither change is selected.
 
+The loader's actual linked list providers match: pointer `_Buynode` is
+**51/51** at `0x004129E0`, and constant-one `_Incsize` is **154/154** at
+`0x0040C6D0`, including the latter's handler, unwind action, FuncInfo, unwind
+map and `length_error` throw metadata. See `sol64-list-proof.json` under
+`build/design-load-work/`. The caller is still nonexact: it emits three
+allocation and three growth calls; the target emits four and one.
+
 The read-only C2 trace (`ExactFirst_CsvFileLoading-sol45-trace.txt`) shows
 four list `_Buynode` calls after code generation and three after late flow:
 case 1 joins case 6 at the final push before allocation. The target joins
@@ -269,8 +276,14 @@ Resume the entry receiver and stack lifetimes. The target stores `this` at
 ESP+1C and caches the handle-vector address at +18; source stores `this` at
 +14 and recomputes the vector address. The target's first loop index at +20
 and coordinate word at +14 are distinct, whereas source reuses +10. These
-are concrete leads for the missing frame storage and register roles. Merely
-moving a declaration or introducing an alias has not recovered them.
+are concrete leads for the frame and register allocation. The current
+read-only stack-color trace (`ExactFirst_CsvFileLoading-sol63-frame.txt`)
+confirms that `_this$GSCopy` is distinct from the other locals, but the
+texture index and object coordinate share one DWORD. The arrays already
+have the native 264-byte spacing, so shrinking their scopes cannot separate
+those scalar live ranges. Using const vector reads in the object loop left
+the full linked bytes unchanged; two coordinate words in the number case
+grew the frame instead of recovering the native shared word.
 
 The older all-CIL assignment cost **82 < 84** was traced in pinned SP1 C2
 at `b15fa0e8`; the current mixed assignment is already 105/105. Keep the
