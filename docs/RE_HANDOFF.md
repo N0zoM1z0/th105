@@ -90,6 +90,10 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   synchronized pop matches both cursor checks; VC8's zero register makes the
   mutation four bytes short even with the real VC8 `pop_front()`. See
   [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+- **Profile deck editor constructor `0x0044AAC0`:** a later design-slot alias
+  restores both loop allocations and the deque load order in the complete
+  2,136-byte callable. Ten bytes still differ in the initial binding calls;
+  the alias trial is not selected. See [the constructor note](PROFILE_DECK_CONSTRUCTOR_2026_10_29.md#late-design-slot-addressing-changes-the-earlier-register-choices).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong

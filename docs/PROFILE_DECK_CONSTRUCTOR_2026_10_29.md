@@ -178,3 +178,29 @@ bounded compiler observation without modifying compiler or target state.
 The next useful route is the genuine surrounding compilation graph or evidence
 for the upstream loop-cost difference; equivalent loop-spelling retries have
 not justified another source change.
+
+## Late design-slot addressing changes the earlier register choices
+
+Using a local reference to the design-slot array for the three numeric bindings
+(IDs 130, 1002 and 1001) restores EDI/EBP allocation in both five-item loops
+and the later tree/number code. It also restores the deque's count-before-head
+addition at `0x0044B209`. The complete relocated callable is still 2,136 bytes,
+but only **10 byte positions differ**, all in the initial design bindings at
+`0x0044AE24..0x0044AE53`. The first slot's address is computed before the push
+of ID 100, and the first, third and fourth calls use different scratch registers.
+
+A pointer based at the fourth slot moves the first difference to `0x0044AE4B`.
+This version gets the first three bindings right but computes `[esi+0x50]`
+before pushing ID 141 and again reverses the deque loads. The read-only C2 trace
+already shows the fourth-slot address ahead of the push at `Color` entry, so the
+final scheduler is not where that ordering first changes. Separating the two
+five-slot groups into actual array members did not reproduce the improvement.
+Neither alias trial replaces the current source: the useful finding is that a
+later use of the slot array can restore both loop allocations without changing
+the loops. Look for the original slot grouping or binding context that does so
+without tying an early bind to that address. Full cleanup/EH still needs replay
+before promoting this constructor.
+
+Focused evidence in `build/profile-ctor-work/`: `sol49-formal.json` (current
+source and the exact 7/15-byte getters), `Sol49-{num-array,num-range-three}.txt`
+(full relocated diffs), and `sol49-phases-{baseline,num-array,range-three}.txt`.
