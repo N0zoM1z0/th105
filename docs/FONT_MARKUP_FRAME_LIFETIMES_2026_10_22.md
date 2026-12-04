@@ -6,6 +6,19 @@ v1.06a SHA256
 No control in this checkpoint is selected into reconstruction source and no
 exact credit is added. Work began October 21 and continued October 22.
 
+## Recovering the consumed length
+
+Returning the distance from the start to the character after `>` keeps the
+payload length distinct from the allocation size. VC8 now keeps `length + 1`
+in EBP across `new[]`, spills the payload length separately, and adds one
+when returning from the recognized markup arms. The full candidate now has
+the target's **1,744-byte** extent and **862 unequal bytes**, down from 1,231.
+The first difference is still the eight-byte frame shortfall at `0x00411FB0`.
+The length lives at settled `ESP+0x30`, not `+0x3C`, and `strncpy_s` still
+runs with the allocation argument pending. EH section bytes and relocations
+are unchanged. See `sol66-length-formal.json`, `sol66-length-linked.json`
+and `sol66-length-eh.json` under `build/font-markup-work/`.
+
 ## Ruby color setup
 
 The `/ruby` arm now reads the base color channels in blue, green, red order
@@ -13,8 +26,8 @@ before publishing either red or green to the temporary configuration. It
 stores blue, reads the saved Y position, and then publishes the height, red,
 and green. This reproduces the native register use and ordering at
 `0x004122D5..0x00412322`; the configuration is still four bytes lower in the
-candidate frame. The complete 1,728-byte candidate has 1,231 unequal bytes
-(counting missing bytes), down from 1,246. The recorded COFF EH sections and
+candidate frame. This step alone reduced the complete 1,728-byte candidate's
+unequal bytes (counting missing bytes) from 1,246 to 1,231. The COFF EH sections and
 relocations did not change. All accepted native and linked font peers remain
 exact. See `sol65-ruby-color-formal.json`, `sol65-ruby-color-linked.json` and
 `sol65-ruby-color-eh.json` under `build/font-markup-work/`.

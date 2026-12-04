@@ -346,7 +346,8 @@ static int __stdcall parse_text_markup(
         } else if (words[0] == "/color") {
             reset_markup_color(font);
         }
-        return length + 1;
+        // The caller resumes at the character after the closing delimiter.
+        return static_cast<int>((close + 1) - cursor);
     }
     return static_cast<int>(strlen(cursor));
 }
