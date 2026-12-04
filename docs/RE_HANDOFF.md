@@ -23,6 +23,10 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Recent verified checkpoints
 
+- `0x00419FF0`, BMP loader: **2,230/2,230 callable, 2,277/2,277 payload
+  and 88/88 EH bytes**. Four-entry palette groups recover the final spill
+  order in the narrow reader LTCG input. The 21 compared alignment bytes
+  are excluded from authored progress. See [the BMP note](CBITMAP_BMP_EH_2026_10_19.md).
 - `0x005AC680`, Suika control mode: **3,292/3,292 callable and 3,568/3,568
   payload bytes**, including both switch tables and external tails. Publishing
   motion and returning in each branch keeps the shared tail after the edge
@@ -101,10 +105,6 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   `0x0040C820` and `0x0040CB70`. The loader remains nonexact at 2,653/2,666
   bytes: frame and cleanup homes differ, and late flow merges one list
   allocation too early. See [the design loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- **Bitmap loader `0x00419FF0`:** the narrow VC8 link matches all 88 EH
-  bytes and the compact switch suffix. The indexed-row SIB and fourth
-  unrolled palette entry now match. The remaining 22 differences are in the
-  third entry's red/blue spills. See [the bitmap loader note](CBITMAP_BMP_EH_2026_10_19.md).
 - **BGM stream start `0x00402A00`:** the separate-volume control recovers
   call scheduling but not the aligned frame, gain slot or first resource
   check. The `align-separate-volume-public-handoff` context is retained.

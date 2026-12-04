@@ -6,6 +6,45 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 # and remote chunks are target-hashed separately so compiler alignment and switch
 # metadata never enter authored byte counts.
 [[functions]]
+address = "0x00419FF0"
+main_size = 2230
+main_end = "0x0041A8A5"
+main_excluded_bytes = 21
+owned_bytes = 2209
+exact_evidence = "exact-first-cbitmap-bmp; build/bmp-work/sol48-formal.json; docs/CBITMAP_BMP_EH_2026_10_19.md"
+evidence = "The complete linked comparison includes all six neutral alignment instructions in five unreachable gaps. The callable owns the remaining 2209 bytes. Switch alignment and data and the separately compared EH regions earn no authored credit."
+
+[[functions.main_exclusions]]
+start = "0x0041A1F7"
+end = "0x0041A1FF"
+size = 9
+sha256 = "6459fd2f45d34e666a89a2e00fd1a87a546358d47dfcb9ac22a2b4965690c28e"
+
+[[functions.main_exclusions]]
+start = "0x0041A53D"
+end = "0x0041A53F"
+size = 3
+sha256 = "53e090edb4fca0626d458dbefa0ae1bcbffc511ed159f1a70641610ad0d9a200"
+
+[[functions.main_exclusions]]
+start = "0x0041A64D"
+end = "0x0041A64F"
+size = 3
+sha256 = "53e090edb4fca0626d458dbefa0ae1bcbffc511ed159f1a70641610ad0d9a200"
+
+[[functions.main_exclusions]]
+start = "0x0041A6AD"
+end = "0x0041A6AF"
+size = 3
+sha256 = "53e090edb4fca0626d458dbefa0ae1bcbffc511ed159f1a70641610ad0d9a200"
+
+[[functions.main_exclusions]]
+start = "0x0041A6BD"
+end = "0x0041A6BF"
+size = 3
+sha256 = "53e090edb4fca0626d458dbefa0ae1bcbffc511ed159f1a70641610ad0d9a200"
+
+[[functions]]
 address = "0x0043E2E0"
 main_size = 3722
 main_end = "0x0043F169"

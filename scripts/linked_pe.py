@@ -729,7 +729,12 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
                 or jump.operands[0].mem.scale != 4 or jump.operands[0].mem.segment
                 or (jump.operands[0].mem.disp & 0xffffffff) != switch["table"]
                 or not switch["destinations"]):
-            raise ValueError("qualified dense-switch dispatch disagrees with its table")
+            raise ValueError("qualified switch dispatch disagrees with its table")
+        if "map" in switch:
+            from linked_switch_payload import compact_selector
+            selector = compact_selector(by_address.get(switch.get("load")), jump)
+            if (selector.disp & 0xffffffff) != switch["map"]:
+                raise ValueError("qualified compact selector disagrees with its byte map")
     external_exits = external_exits or {}
     for site, destination in external_exits.items():
         instruction = by_address.get(site)
@@ -768,20 +773,23 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
     alignment_sites = alignment_sites or set()
     if set(by_address) - reached != alignment_sites:
         raise ValueError("linked body has unaccounted unreachable bytes")
+    compact = any("map" in switch for switch in switches.values())
     for site in alignment_sites:
         instruction = by_address[site]
-        # VC8's three-byte LEA reg,[same-reg+0] before a 16-byte loop entry.
-        # These bytes remain in the canonical stream and are never masked.
+        # Keep the original bytes, including any compound VC8 loop padding.
         operands = instruction.operands
-        if (instruction.id != capstone.x86.X86_INS_LEA or instruction.size != 3
-                or instruction.bytes[0] != 0x8d or instruction.bytes[-1] != 0
-                or len(operands) != 2 or operands[0].type != capstone.x86.X86_OP_REG
-                or operands[1].type != capstone.x86.X86_OP_MEM
-                or operands[0].reg != operands[1].mem.base
-                or operands[1].mem.index or operands[1].mem.disp
-                or operands[1].mem.segment or (site + instruction.size) % 16
-                or site + instruction.size not in reached):
-            raise ValueError("declared alignment is not an unreachable neutral VC8 loop LEA")
+        loop_lea = (instruction.id == capstone.x86.X86_INS_LEA and instruction.size == 3
+                    and instruction.bytes[0] == 0x8d and instruction.bytes[-1] == 0
+                    and len(operands) == 2 and operands[0].type == capstone.x86.X86_OP_REG
+                    and operands[1].type == capstone.x86.X86_OP_MEM
+                    and operands[0].reg == operands[1].mem.base
+                    and not (operands[1].mem.index or operands[1].mem.disp or operands[1].mem.segment))
+        compound_nop = compact and instruction.bytes.hex() in {"8bff", "8da42400000000"}
+        if not (loop_lea or compound_nop):
+            raise ValueError("declared alignment is not unreachable neutral VC8 loop padding")
+        resume = site + instruction.size
+        if not (compact and resume in alignment_sites) and (resume % 16 or resume not in reached):
+            raise ValueError("declared loop padding does not end at a reachable aligned instruction")
     return instructions
 
 
@@ -873,14 +881,17 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
             widths[binding["address"] + addend] = max(widths.get(binding["address"] + addend, 0), len(bytes.fromhex(binding["data_hex"])))
     replayed, references = [], []
     canonical = bytearray(code)
+    tables = {site: ("switch_table", switch["table"]) for site, switch in (switches or {}).items()}
+    tables.update({switch["load"]: ("switch_index_map", switch["map"])
+                   for switch in (switches or {}).values() if "map" in switch})
     for instruction in instructions:
         offset = instruction.address - start
-        if instruction.address in (switches or {}):
-            table = switches[instruction.address]["table"]
+        if instruction.address in tables:
+            kind, table = tables[instruction.address]
             field = offset + instruction.disp_offset
             rebased = target + table - start
             struct.pack_into("<I", canonical, field, rebased)
-            references.append({"kind": "switch_table", "offset": offset,
+            references.append({"kind": kind, "offset": offset,
                 "field_offset": field, "source_address": table, "address": rebased})
             continue
         control_immediate = False
@@ -1578,6 +1589,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             return resolve_linked_call(destination, pe, functions, imports, targets, sdk_imports)
 
         address = int(function["address"], 0)
+        target_alignment = {int(site, 0) for site in function.get("alignment_sites", [])}
+        source_alignment = {start + site - address for site in target_alignment}
         size = int(ledger[function["address"]]["size"], 0)
         target = c.target_bytes(address, size)
         switch_source = switch_target = switch_native = None
@@ -1605,7 +1618,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         if "eh_cleanup" in function:
             refs, eh_reports = cleanup_eh(function, pe, game, functions, exports, cil_owner,
                 start, raw, target, internal_refs, bindings, vtables, resolve, game_range, c.target_bytes,
-                source_switches=source_switches, target_switches=target_switches)
+                source_switches=source_switches, target_switches=target_switches,
+                source_alignment=source_alignment, target_alignment=target_alignment)
         seed = None
         if "vptr_seed" in function:
             seed_spec = function["vptr_seed"]
@@ -1616,8 +1630,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         code, calls, data_refs = canonicalize(raw, start, address, bindings, resolve,
             (IMAGE_BASE, IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), game_range, vtables,
             internal_refs=refs, external_exits=error_exits,
-            alignment_sites={start + int(site, 0) - address for site in function.get("alignment_sites", [])},
-            switches=source_switches, extra_entries=extra_entries, vptr_seed=seed)
+            alignment_sites=source_alignment, switches=source_switches,
+            extra_entries=extra_entries, vptr_seed=seed)
         validate_body_relocations(pe, start, len(raw), data_refs)
         if function.get("private_from", {}).get("relocation_free_member") is True:
             from linked_member_leaf import validate_canonical_identity
@@ -1625,11 +1639,11 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         if "stdcall_graph" in function.get("private_from", {}):
             from linked_stdcall_graph import validate_leaf_replay
             validate_leaf_replay(calls, data_refs)
-        if function.get("alignment_sites"):
+        if target_alignment:
             decode_closed_body(target, address,
                 external_exits={int(report["target_site"], 0): int(report["target_helper"], 0)
                                 for report in error_reports},
-                alignment_sites={int(site, 0) for site in function["alignment_sites"]})
+                alignment_sites=target_alignment, switches=target_switches)
         switch_report = None
         if switch_source is not None:
             from linked_switch_payload import finish

@@ -141,11 +141,32 @@ bool CBitmapData::load_bitmap(const char *path)
             palette16[0] &= 0x7FFF;
         } else if (format_04 == 24) {
             palette32 = new unsigned int[256];
-            for (int index = 0; index < 256; ++index) {
-                const unsigned char &blue = palette[index].blue;
-                const unsigned char &green = palette[index].green;
-                const unsigned char &red = palette[index].red;
-                palette32[index] = 0xFF000000u | (red << 16) | (green << 8) | blue;
+            // Convert the palette in four-entry groups.
+            for (int index = 0; index < 256; index += 4) {
+                {
+                    const unsigned char &blue = palette[index].blue;
+                    const unsigned char &green = palette[index].green;
+                    const unsigned char &red = palette[index].red;
+                    palette32[index] = 0xFF000000u | (red << 16) | (green << 8) | blue;
+                }
+                {
+                    const unsigned char &blue = palette[index + 1].blue;
+                    const unsigned char &green = palette[index + 1].green;
+                    const unsigned char &red = palette[index + 1].red;
+                    palette32[index + 1] = 0xFF000000u | (red << 16) | (green << 8) | blue;
+                }
+                {
+                    const unsigned char &blue = palette[index + 2].blue;
+                    const unsigned char &green = palette[index + 2].green;
+                    const unsigned char &red = palette[index + 2].red;
+                    palette32[index + 2] = 0xFF000000u | (red << 16) | (green << 8) | blue;
+                }
+                {
+                    const unsigned char &blue = palette[index + 3].blue;
+                    const unsigned char &green = palette[index + 3].green;
+                    const unsigned char &red = palette[index + 3].red;
+                    palette32[index + 3] = 0xFF000000u | (red << 16) | (green << 8) | blue;
+                }
             }
             reinterpret_cast<unsigned char *>(palette32)[3] = 0;
         }
@@ -186,8 +207,9 @@ bool CBitmapData::load_bitmap(const char *path)
                     destination[x + field_10 * (field_0c - y - 1)] |=
                         static_cast<unsigned short>(
                             (source[x * 3 + y * source_stride + 2] & ~7) << 7);
-                    const unsigned char *pixel = source + x * 3 + y * source_stride;
-                    if ((pixel[0] | pixel[1] | pixel[2]) == 0)
+                    if ((source[x * 3 + y * source_stride] |
+                         source[x * 3 + y * source_stride + 1] |
+                         source[x * 3 + y * source_stride + 2]) == 0)
                         destination[x + field_10 * (field_0c - y - 1)] &= 0x7FFF;
                     else
                         destination[x + field_10 * (field_0c - y - 1)] |= 0x8000;

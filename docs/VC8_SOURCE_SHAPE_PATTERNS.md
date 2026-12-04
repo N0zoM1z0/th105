@@ -800,19 +800,13 @@ target lacks, so LTCG does not explain the register.
     local drops `push ebp` (`first` `2 -> 42`) but reloads `found` (437 B); a
     direct-offset struct view without `+0x18` adjustment still CSEs
     `lea edi, [eax+0x3c]; mov ebp, eax` (427 B).
-  - `CBitmapData::load_bitmap` (`0x00419FF0`, 2,230 B, LTCG
-    `exact-first-csv-file-loading`): same-TU visibility of
-    `FileReaderOwner::open` (`0x0040CF40`) lets LTCG prove `&file` does not
-    escape across virtual `load_png`, eliminating both the reload and null check
-    in inlined `~FileReaderOwner()` (`+175`, `+2185`) and fixing EH-state `-1`
-    scheduling (`+81`, `+162`, `+2174`). Direct `source[x + y * source_stride]`
-    / `source[x * 3 + y * source_stride + k]` indexing (without mutating
-    `source` or caching `pixel`), `unsigned short` RGB555
-    `((red >> 3) << 10) | ((green >> 3) << 5) | (blue >> 3) | 0x8000`,
-    `(r | b | g) == 0` in `case 16`, and inline `1 << source_bpp` in the palette
-    copy loop reach the target length (2,230 B) and 672/672 instructions (`sub esp, 0x430`,
-    0 diffs on `+0..+813` and `+1272..+2230`), leaving 12 `palette32` unroll
-    spill instructions (`+814..+969`) and 1 SIB byte (`+1268`).
+  - `CBitmapData::load_bitmap` (`0x00419FF0`, `exact-first-cbitmap-bmp`)
+    matches 2,230 callable, 2,277 compact payload and 88 cleanup/EH bytes.
+    The narrow LTCG input keeps the real reader-open lifetime visible and
+    preserves the public destructor's ECX entry. Explicit four-entry palette
+    groups recover a spill choice not reproduced by VC8's automatic unroll,
+    with direct indexing in the subsequent black test. See
+    [the BMP loader note](CBITMAP_BMP_EH_2026_10_19.md).
   - `CollisionContext_resolve_general_attack_hit` (`0x0046BF80`, 1,579 B):
     `short selected_action = -1;` reaches exact `1,579/1,579` (fixing `+1339`
     `fild`/`fmul`), leaving `+485..+655` (`boosted_path` branch layout) and

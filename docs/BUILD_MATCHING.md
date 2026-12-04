@@ -1630,7 +1630,12 @@ aligned EBP frame. The shipped root uses a four-byte temporary frame.
 `/Z7`, `/Gy±`, `/Oi-` and `/Ob0` preserved the earlier 51/52 fold.
 The exact build uses the pinned ordinary VC8 SP1 profile.
 
-The CBitmapData lane now also demonstrates a mixed exact/nonexact unit. `/GS` source keeps ctor/scalar-dtor/dtor/copy exact and adds an exact 33-byte libpng read callback, while the two large file loaders remain deliberately nonexact on FileReaderOwner late-inline/EH scheduling. A matching section size produced by an LTCG experiment is still not acceptance: `load_from_file` can link to exactly 448 bytes while simultaneously private-specializing `FileReaderOwner::open` into the wrong ABI. Always replay the canonical target relocations and compare the actual callable bytes.
+The CBitmapData lane shows why callable size and call ABI need separate checks.
+An earlier `load_from_file` trial linked to the native 448 bytes but
+private-specialized `FileReaderOwner::open` into the wrong ABI. The exact
+[BMP unit](CBITMAP_BMP_EH_2026_10_19.md) keeps the actual reader lifetime
+visible, preserves the public destructor, and replays the complete compact
+switch payload and cleanup EH.
 
 ### Destructor exception/profile contracts
 

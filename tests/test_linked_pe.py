@@ -1174,6 +1174,58 @@ class LinkedPeTests(unittest.TestCase):
             dense.envelope(linked, function, pe, game, raw + b'\x90',
                            self.start, self.target, 19, read)
 
+    def test_compact_switch_replays_selector_destinations_and_padding(self):
+        import linked_switch_payload as switch
+
+        def body(base, indices=b'\x00\x01\x01'):
+            return (bytes.fromhex('83f802771b0fb688') + struct.pack('<I', base + 44)
+                    + bytes.fromhex('ff248d') + struct.pack('<I', base + 36)
+                    + bytes.fromhex('33c9eb098da424000000008bff8bc8c390')
+                    + struct.pack('<II', base + 19, base + 32) + indices)
+
+        raw, native = body(self.start), body(self.target)
+        pe, game = VTablePe(), VTablePe(base=0x400000)
+        for image, blob in ((pe, raw), (game, native)):
+            image.data[0x1000:0x1000 + len(blob)] = blob
+            image.DIRECTORY_ENTRY_BASERELOC = [SimpleNamespace(entries=[
+                SimpleNamespace(rva=0x1000 + at, type=3) for at in (8, 15, 36, 40)])]
+        function = {'alignment_sites': [hex(self.target + i) for i in (23, 30)],
+                    'switch_payload': {'size': 47, 'sha256': hashlib.sha256(native).hexdigest(),
+                    'alignment_hex': '90', 'jump_offset': 12, 'table_offset': 36,
+                    'table_entries': 2, 'load_offset': 5, 'map_offset': 44, 'map_size': 3}}
+        read = lambda at, size: game.get_data(at - 0x400000, size)
+
+        def compare(blob):
+            source, _, _ = switch.envelope(linked, function, pe, game, blob,
+                                           self.start, self.target, 35, read)
+            code, calls, refs = linked.canonicalize(blob[:35], self.start, self.target,
+                [], lambda _: self.fail('unexpected call'), self.image, self.game,
+                alignment_sites={self.start + 23, self.start + 30}, switches=source['switches'])
+            self.assertEqual(calls, [])
+            self.assertEqual([(r['kind'], r['field_offset']) for r in refs],
+                             [('switch_index_map', 8), ('switch_table', 15)])
+            linked.validate_body_relocations(pe, self.start, 35, refs)
+            return switch.finish(source, blob, code, self.start, self.target, native)
+
+        payload, report = compare(raw)
+        self.assertEqual(payload, native)
+        self.assertEqual(report['result'], 'exact')
+        self.assertEqual(report['source_index_map'], {'offset': 44, 'bytes_hex': '000101'})
+        self.assertEqual(compare(body(self.start, b'\x00\x01\x00'))[1]['result'], 'mismatch')
+        for off, data in [
+            (2, b'\x01'), (3, b'\x7f'), (7, b'\x90'),
+            (8, struct.pack('<I', self.start + 45)),
+            (19, b'\xeb\xf0'),                       # Direct jump bypassing CMP and JA.
+            (26, b'\x01'),                           # Padding changes ESP.
+            (36, struct.pack('<I', self.start + 5)),  # Table bypasses the guard.
+            (44, b'\x02'),
+        ]:
+            with self.subTest(off=off), self.assertRaises(ValueError):
+                compare(raw[:off] + data + raw[off + len(data):])
+        pe.DIRECTORY_ENTRY_BASERELOC[0].entries.pop(0)
+        with self.assertRaisesRegex(ValueError, 'HIGHLOW'):
+            compare(raw)
+
     def test_source_only_switch_allows_one_flag_neutral_guard_store(self):
         dense, pe, game, function, raw, _, read = self.dense_fixture()
         raw = (raw[:3] + bytes.fromhex('894c2404') + raw[3:8]

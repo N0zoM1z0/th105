@@ -265,6 +265,18 @@ the unique unexported source callee. This does not compare or accept caller/EH
 bytes, and grants no field waiver in the accepted callee. Legacy `site` and
 two-`sites` behavior is unchanged. See CSV_FILE_LOADING_2026_10_29.md.
 
+## Public compact switch with a shared return
+
+`switch_payload` can describe one compact table: an unsigned range guard,
+`MOVZX` through a byte map, and the adjacent indexed indirect jump. Both
+address operands and every table word need source PE HIGHLOW relocations.
+The complete replay includes both relocations, the original alignment and
+index bytes, and all destinations. `alignment_sites` can name unreachable
+VC8 loop padding inside the callable; those bytes are still compared.
+`eh_cleanup` checks the same closed switch CFG before comparing its handler
+and cleanup records. The [BMP loader](CBITMAP_BMP_EH_2026_10_19.md) is a
+complete example.
+
 ## Single private edge from a source-only switch caller
 
 The existing `source_only_caller` witness for a normal constructor or

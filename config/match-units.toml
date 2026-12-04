@@ -18327,7 +18327,7 @@ source = "src/assets/CBitmapDataRuntime.cpp"
 object = "build/match-units/GptWeb_CBitmapDataRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "CBitmapData runtime: five accepted COFF siblings remain exact. BMP emits 2210 callable/2257 payload bytes in COFF. The narrow LTCG control matches all 88 cleanup/EH bytes and the complete compact switch suffix but differs in 22 of 2277 payload bytes, all in palette32 conversion. See docs/CBITMAP_BMP_EH_2026_10_19.md."
+notes = "Five exact CBitmapData COFF members. The BMP loader uses exact-first-cbitmap-bmp for its LTCG reader lifetime and complete switch comparison."
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x00419F80"
@@ -18347,22 +18347,6 @@ rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26"]
 dir32_targets = ["??_7CBitmapData@th105@@6B@=??_7CBitmapData@th105@@6B@"]
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
-address = "0x00419FF0"
-symbol_base = "?load_bitmap@CBitmapData@th105@@UAE_NPBD@Z"
-switch_payload = { size = 2277, sha256 = "202e6627e36cbac6554aa366b53570c913e099afdedf82ec39c6bd8bd2886c25", alignment_hex = "8bff", load_offset = 1069, jump_offset = 1076, table_offset = 2232, table_entries = 5, map_offset = 2252, map_size = 25 }
-rel32_targets = [
-  "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
-  "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20",
-  "??_U@YAPAXI@Z=0x00665B8A",
-  "??_V@YAXPAX@Z=0x0068AA26",
-  "@__security_check_cookie@4=0x00689D25",
-]
-dir32_targets = [
-  "__ehhandler$?load_bitmap@CBitmapData@th105@@UAE_NPBD@Z=__ehhandler$?load_bitmap@CBitmapData@th105@@UAE_NPBD@Z",
-  "___security_cookie=___security_cookie",
-]
-
-[[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x0041ABD0"
 symbol_base = "?copy_from@CBitmapData@th105@@UAEXPBUCBitmapSourceView@2@@Z"
 rel32_targets = ["??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30"]
@@ -18373,6 +18357,47 @@ address = "0x0041A8E0"
 symbol_base = "?CBitmapData_png_read@th105@@YAXPAUPngStruct@1@PAEK@Z"
 rel32_targets = ["_png_get_io_ptr=0x0066BEF0"]
 
+[units.exact-first-cbitmap-bmp]
+kind = "linked_candidate"
+source = "src/assets/CBitmapDataLinked.cpp"
+object = "build/match-units/ExactFirst_CBitmapBmp.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_png_sdk = true
+link_runtime_data = ["___security_cookie"]
+preserve_public_members = ["??1FileReaderOwner@th105@@QAE@XZ", "?open@FileReaderOwner@th105@@QAE_NPBD@Z"]
+link_data_targets = [
+  "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA",
+  "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A",
+  "__imp__CreateFileA@28=__imp__CreateFileA@28",
+]
+notes = "Exact reader/BMP LTCG input: 2230 callable, 2277 compact switch payload and 88 cleanup/EH bytes."
+
+[[units.exact-first-cbitmap-bmp.link_reader_vtables]]
+family = "CFileReader"
+target = "??_7CFileReader@@6B@"
+entries = ["0x0041B890", "0x0040CED0", "0x00407C40", "0x00407C50", "0x0040CF00"]
+
+[[units.exact-first-cbitmap-bmp.link_reader_vtables]]
+family = "CPackageFileReader"
+target = "??_7CPackageFileReader@@6B@"
+entries = ["0x0041B890", "0x0041C110", "0x00407C40", "0x0041C180", "0x0041B880"]
+
+[[units.exact-first-cbitmap-bmp.functions]]
+address = "0x00419FF0"
+symbol_base = "?load_bitmap@CBitmapData@th105@@UAE_NPBD@Z"
+alignment_sites = ["0x0041A1F7", "0x0041A1FE", "0x0041A53D", "0x0041A64D", "0x0041A6AD", "0x0041A6BD"]
+switch_payload = { size = 2277, sha256 = "202e6627e36cbac6554aa366b53570c913e099afdedf82ec39c6bd8bd2886c25", alignment_hex = "8bff", load_offset = 1069, jump_offset = 1076, table_offset = 2232, table_entries = 5, map_offset = 2252, map_size = 25 }
+eh_cleanup = { handler = "0x006BDC3B", info = "0x006E42B4" }
+rel32_targets = [
+  "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
+  "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20",
+  "??_U@YAPAXI@Z=0x00665B8A",
+  "??_V@YAXPAX@Z=0x0068AA26",
+  "@__security_check_cookie@4=0x00689D25",
+  "___CxxFrameHandler3=0x006899E7",
+]
 
 [units.gpt-web-package-file-index-runtime]
 kind = "probe"

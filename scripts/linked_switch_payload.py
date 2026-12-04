@@ -1,4 +1,4 @@
-"""Complete PE envelopes for one guarded dense switch with a shared return."""
+"""Complete PE envelopes for one guarded switch with a shared return."""
 import hashlib
 import struct
 
@@ -18,8 +18,20 @@ def relocations(pe, start, size):
             if start <= base + entry.rva < start + size and entry.type]
 
 
+def compact_selector(load, jump):
+    if (load is None or load.mnemonic != 'movzx' or len(load.operands) != 2
+            or load.address + load.size != jump.address):
+        raise ValueError('compact switch requires its adjacent byte selector load')
+    dst, src = load.operands
+    if (dst.type != x.X86_OP_REG or dst.size != 4 or dst.reg != jump.operands[0].mem.index
+            or src.type != x.X86_OP_MEM or src.size != 1 or not src.mem.base
+            or src.mem.index or src.mem.segment or load.disp_size != 4):
+        raise ValueError('compact switch selector and dispatch registers differ')
+    return src.mem
+
+
 def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
-           allow_guard_stack_store=False):
+           allow_guard_stack_store=False, map_size=0, alignment_sites=()):
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = True
     rows = []
@@ -44,32 +56,51 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
             or memory.segment or memory.scale != 4 or jump.disp_size != 4 or index < 2):
         raise ValueError('dense switch dispatch must index absolute dword destinations')
     compare, above = rows[index - 2:index]
-    protected = {above.address, jump.address}
-    if allow_guard_stack_store and index >= 3 and compare.mnemonic == 'mov':
+    protected = {jump.address}
+    load = None
+    selector = memory.index
+    if map_size:
+        if index < 3:
+            raise ValueError('compact switch lacks its unsigned index bound')
+        load = rows[index - 1]
+        selector = compact_selector(load, jump).base
+        protected.add(load.address)
+        compare, above = rows[index - 3:index - 1]
+    if not map_size and allow_guard_stack_store and index >= 3 and compare.mnemonic == 'mov':
         dst, src = compare.operands
         if (dst.type != x.X86_OP_MEM or dst.size != 4 or dst.mem.base != x.X86_REG_ESP
                 or dst.mem.index or dst.mem.segment or src.type != x.X86_OP_REG):
             raise ValueError('switch caller guard only permits a flag-neutral stack store')
         protected.add(compare.address)
         compare = rows[index - 3]
+    protected.add(above.address)
     if (compare.mnemonic != 'cmp' or len(compare.operands) != 2
             or compare.operands[0].type != x.X86_OP_REG
-            or compare.operands[0].reg != memory.index
+            or compare.operands[0].reg != selector
             or compare.operands[0].size != 4
             or compare.operands[1].type != x.X86_OP_IMM
-            or compare.operands[1].imm != entries - 1
+            or compare.operands[1].imm != (map_size or entries) - 1
             or above.mnemonic != 'ja' or above.operands[0].type != x.X86_OP_IMM):
         raise ValueError('dense switch lacks its unsigned index bound')
     offset = (memory.disp & 0xffffffff) - start
     alignment = raw[size:offset]
+    map_offset = offset + entries * 4
     if (offset < size or (start + offset) % 4
             or alignment not in (b'', b'\x90', b'\x8b\xff', b'\x8d\x49\x00')
-            or len(raw) != offset + entries * 4):
+            or len(raw) != map_offset + map_size):
         raise ValueError('dense switch has unaccounted alignment or trailing bytes')
     if expected is not None and (
             expected['table_offset'] != offset or expected['jump_offset'] != jump.address - start
             or expected['alignment_hex'] != alignment.hex()):
         raise ValueError('dense switch target table/dispatch/alignment differs')
+    if load is not None and (
+            (load.operands[1].mem.disp & 0xffffffff) != start + map_offset
+            or set(raw[map_offset:]) != set(range(entries))
+            or expected is not None and (expected['map_offset'] != map_offset
+                                         or expected['load_offset'] != load.address - start)):
+        raise ValueError('compact switch index map differs or escapes its destinations')
+    if load is not None and not any(i.address == above.operands[0].imm for i in rows):
+        raise ValueError('compact switch default is not an owned instruction')
     words = struct.unpack_from('<' + 'I' * entries, raw, offset)
     by = {instruction.address: instruction for instruction in rows}
     if any(destination not in by or destination in protected for destination in words):
@@ -85,7 +116,9 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
         if instruction.group(capstone.CS_GRP_CALL) and start <= destination < end:
             raise ValueError('dense switch has an internal call boundary')
     fields = {offset + i * 4 for i in range(entries)}
-    field = jump.address - start + jump.disp_offset
+    dispatch_fields = [jump.address - start + jump.disp_offset]
+    if load is not None:
+        dispatch_fields.append(load.address - start + load.disp_offset)
     records = relocations(pe, start, len(raw))
     suffix = [(at, kind) for at, kind in records if at >= size]
     directories = getattr(pe.OPTIONAL_HEADER, 'DATA_DIRECTORY', [])
@@ -97,32 +130,39 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
     # The compiler-generated comparison DLL must still own every HIGHLOW field.
     if not fixed_target and (len(suffix) != entries or {at for at, _ in suffix} != fields
             or any(kind != 3 for _, kind in suffix)
-            or [(at, kind) for at, kind in records if at == field] != [(field, 3)]):
-        raise ValueError('dense switch needs every PE HIGHLOW dispatch/table relocation')
-    switches = {jump.address: {'table': start + offset, 'destinations': list(words)}}
-    core.decode_closed_body(raw[:size], start, switches=switches)
+            or any([kind for at, kind in records if at == field] != [3]
+                   for field in dispatch_fields)):
+        raise ValueError('switch needs every PE HIGHLOW dispatch/table relocation')
+    dispatch = {'table': start + offset, 'destinations': list(words)}
+    if load is not None:
+        dispatch.update(load=load.address, map=start + map_offset)
+    switches = {jump.address: dispatch}
+    core.decode_closed_body(raw[:size], start, switches=switches, alignment_sites=set(alignment_sites))
     return {'code_size': size, 'table_offset': offset, 'jump_offset': jump.address - start,
-            'alignment_hex': alignment.hex(), 'destinations': list(words), 'switches': switches}
+            'alignment_hex': alignment.hex(), 'destinations': list(words), 'switches': switches,
+            **({'map_offset': map_offset} if load is not None else {})}
 
 
 def envelope(core, function, pe, game, raw, start, address, code_size, read_target,
              *, caller_only=False):
     contract = function['switch_payload']
     tables = validate_contract(contract, code_size)
-    if (len(tables) != 1 or set(tables[0]) != {
-            'table_offset', 'jump_offset', 'table_entries', 'alignment_hex'}
-            or any(key in contract for key in ('tail_jumps', 'virtual_tail_jumps'))
+    map_size = contract.get('map_size', 0)
+    alignment = {int(site, 0) for site in function.get('alignment_sites', [])}
+    if (len(tables) != 1 or any(key in contract for key in ('tail_jumps', 'virtual_tail_jumps'))
+            or (map_size and caller_only) or (alignment and not map_size)
             or any(key in function for key in (
                 'private_from', 'private_global', 'private_texture_global', 'vtable_entry',
-                'error_tails', 'alignment_sites', 'contiguous_span', 'owned_extent'))):
-        raise ValueError('linked dense switch requires one public shared-return envelope')
+                'error_tails', 'contiguous_span', 'owned_extent'))):
+        raise ValueError('linked switch requires one public shared-return envelope')
     native = read_target(address, contract['size'])
     if len(native) != contract['size'] or hashlib.sha256(native).hexdigest() != contract['sha256']:
-        raise ValueError('complete dense-switch target size/hash differs')
+        raise ValueError('complete switch target size/hash differs')
     target = layout(core, game, native, address, contract['table_entries'],
-                    code_size=code_size, expected=contract)
+                    code_size=code_size, expected=contract, map_size=map_size, alignment_sites=alignment)
     source = layout(core, pe, raw, start, contract['table_entries'],
-                    allow_guard_stack_store=caller_only)
+                    allow_guard_stack_store=caller_only, map_size=map_size,
+                    alignment_sites={start + site - address for site in alignment})
     return source, target, native
 
 
@@ -130,6 +170,8 @@ def finish(source, raw, canonical, start, address, native):
     suffix = raw[source['code_size']:source['table_offset']]
     rebased = [address + destination - start for destination in source['destinations']]
     payload = canonical + suffix + struct.pack('<' + 'I' * len(rebased), *rebased)
+    indices = raw[source['map_offset']:] if 'map_offset' in source else b''
+    payload += indices
     return payload, {
         'result': 'exact' if payload == native else 'mismatch',
         'target_payload_sha256': hashlib.sha256(native).hexdigest(),
@@ -138,6 +180,7 @@ def finish(source, raw, canonical, start, address, native):
         'source_code_size': source['code_size'],
         'source_table_offset': source['table_offset'],
         'source_alignment_hex': source['alignment_hex'],
+        **({'source_index_map': {'offset': source['map_offset'], 'bytes_hex': indices.hex()}} if indices else {}),
         'replayed_jump_words': [{'source_address': destination, 'address': rebased[i]}
                                for i, destination in enumerate(source['destinations'])],
     }
