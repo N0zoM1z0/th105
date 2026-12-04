@@ -54,6 +54,28 @@ All 17 accepted CSV/design peers and four standalone gauge/base entries
 replay exact. The rectangle and list providers and the nine generated
 anchors still match. See `sol133-*` under `build/design-load-work/`.
 
+## Stack slot reuse in the current build
+
+Tracking ESP through native calls and switch edges finds no access to settled
+`ESP+0x10` before the epilogue. The native coordinate word is at `+0x14`, and
+`+0x18` is reused for the texture-vector receiver, three list receivers and
+the number height argument. In the number tail, `+0x54` changes from the
+column argument to the list receiver; `+0x58` changes from the width argument
+to the list entry.
+
+A read-only VC8 stack-color trace reproduces the current candidate. It places
+the saved receiver at `+0x14`, and the number entry at `+0x18` with other
+short-lived objects. It also coalesces the ignored signature with the number
+columns at `+0x58`, unlike the native signature at `+0xAC`. Keeping the
+signature in function scope grows the frame and loses cleanup equality, so
+leave it scoped. See `sol137-target-homes.txt`, `sol137-frame-selected.txt`
+and `sol138-header-homes.txt` in `build/design-load-work/`.
+
+Moving just the real loader to its own CIL input, with its constructor in one
+translation unit and the same reader/bitmap providers, produces the same
+complete canonical payload in either link order. This partition is not a
+route to different stack coloring (`sol139-partition.txt`).
+
 ## Exact rectangle construction boundary
 
 The real loader's call at `0x0040B0E3` selects VC8's private

@@ -87,9 +87,12 @@ original caller at `0x004442E3` does not read ECX after the call, so there is no
 evidence for a private ECX-preservation requirement. The calls and whole bodies
 are in `build/cnumber-frame-work/`.
 
-The loader directly includes the selected definition. Its complete root
-remains **2,644/2,666 callable bytes**, with both cleanup funclets exact but
-an eight-byte frame shortfall. See [the loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+The loader includes and inlines the same definition. Its current candidate
+has the native **2,666 callable bytes** and exact cleanup, but still differs
+in the initialization and insertion stack homes. Computing the height before
+the field stores leaves the standalone 102-byte initializer unchanged and
+only reschedules the inlined case. See `sol132-standalone.txt` under
+`build/design-load-work/` and [the loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 
 ```bash
 scripts/repo-python scripts/build.py --unit gpt-web-cnumber-runtime --compare --json
