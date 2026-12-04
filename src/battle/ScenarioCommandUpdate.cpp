@@ -2,6 +2,8 @@
 #include "ScenarioData.hpp"
 #include "BattleController.hpp"
 #include "BattleSetup.hpp"
+#include "Collision.hpp"
+#include "characters/AnimationSequenceVirtuals.hpp"
 #include "ui/Title.hpp"
 #include "input/InputManager.hpp"
 #include "audio/BgmPlayback.hpp"
@@ -58,8 +60,6 @@ public:
     virtual void prepare_44();
     virtual void slot_48();
     virtual unsigned char action_4c(int);
-    void reset_for_roster(ScenarioCharacterView *);
-    void dispatch_wave(unsigned int);
 };
 
 struct ScenarioSlotSetupView {
@@ -83,6 +83,13 @@ static __forceinline ScenarioCharacterView *scenario_character(int slot)
 {
     return reinterpret_cast<ScenarioCharacterView *>(
         scenario_slot_state->get_slot_character(slot));
+}
+
+static __forceinline void scenario_prepare_fighter(ScenarioCharacterView *fighter)
+{
+    fighter->prepare_44();
+    reinterpret_cast<Fighter *>(fighter)->reset_for_roster_45e040(
+        reinterpret_cast<Fighter *>(scenario_character(0)));
 }
 
 // The synchronization state still exposes a layout view of the native deque.
@@ -270,10 +277,8 @@ signed char CScenarioData::update()
                                     scenario_slot_state)->finish(
                                         scenario_text_entry(it).flag_0d4))
                             event.wait();
-                        ScenarioCharacterView *fighter =
-                            scenario_character(scenario_text_entry(it).flag_0d4);
-                        fighter->prepare_44();
-                        fighter->reset_for_roster(scenario_character(0));
+                        scenario_prepare_fighter(
+                            scenario_character(scenario_text_entry(it).flag_0d4));
                     }
                 } else {
                     if (scenario_slot_state->is_slot_active(
@@ -283,10 +288,8 @@ signed char CScenarioData::update()
                              scenario_slot_state)->finish(
                                  scenario_text_entry(it).flag_0d4))
                         goto keep_running;
-                    ScenarioCharacterView *fighter =
-                        scenario_character(scenario_text_entry(it).flag_0d4);
-                    fighter->prepare_44();
-                    fighter->reset_for_roster(scenario_character(0));
+                    scenario_prepare_fighter(
+                        scenario_character(scenario_text_entry(it).flag_0d4));
                 }
             character_slot_ready:
                 if (get_session_setup_option() == 1)
@@ -509,7 +512,9 @@ signed char CScenarioData::update()
             if (!scenario_text_available(it, s.text_entries_32c))
                 dispatch_indexed_event(c->arg1);
             else
-                scenario_character(scenario_text_entry(it).flag_0d4)->dispatch_wave(c->arg1);
+                reinterpret_cast<AnimationSequenceObjectView *>(
+                    scenario_character(scenario_text_entry(it).flag_0d4))
+                    ->dispatch_character_wave_handle(c->arg1);
             break;
         }
         case 7: {

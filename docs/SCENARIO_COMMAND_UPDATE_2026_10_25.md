@@ -439,6 +439,14 @@ interpreter's 6,216-byte payload, dispatch and all emitted EH regions are
 unchanged after replay; the new calls still reach `0x00456760`. See the
 `sol121-*` reports in `build/scenario-command-work/`.
 
+The two roster paths now call the real `Fighter::reset_for_roster_45e040`
+at `0x0045F640`, and command 12 calls
+`AnimationSequenceObjectView::dispatch_character_wave_handle` at `0x0045C030`.
+Both provider units replay exact. The full interpreter payload and the 250
+bytes of emitted EH code and tables (including their 23 relocations) are
+unchanged from the prior candidate. See the `sol122-*` reports in
+`build/scenario-command-work/`.
+
 `0x004321B0` is the genuine 71-byte VC8 `std::deque<short>::front()` operation,
 reproduced by `cross-v106a-short-deque-front`. Its former authored credit was
 withdrawn. `front_checked` remains a compatibility address alias, and the
