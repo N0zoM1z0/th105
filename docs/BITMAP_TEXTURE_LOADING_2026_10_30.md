@@ -1,9 +1,27 @@
 # Bitmap texture fallback and pixel upload source
 
-Current update: the real library-backed graph now makes DDS 696 exact. Bitmap
-parent 1126/native1106 and upload remain nonexact. The old standalone probe was
-consolidated into exact-first-csv-file-loading; see
-The initial reports below are historical.
+## Mip cursor and base-variant check
+
+The bitmap loader `0x00409080` now advances a `CBitmapData *` through the
+additional mip images. The native loop advances ESI by `0x20` at `0x0040935C`
+and makes an indirect load call at `0x0040934E`. Indexing the concrete array
+in the previous source let LTCG turn that call into two direct calls. The
+explicit cursor restores a single indirect call. The loader also compares
+its selected base level before publishing the dimensions, as the target does
+at `0x0040924E`. Format and dimensions remain fields of the first bitmap, not
+separate snapshots across later virtual reads.
+
+The linked candidate is now 1,116/1,106 bytes and remains nonexact. A bounded
+relocation replay checks the whole body, the 46-byte handler, 22-byte array
+cleanup, FuncInfo and unwind map; the EH regions match. The formal linked
+comparison still rejects an unbound internal address: the parent needs typed
+replay of its actual constructor/destructor arguments and format literal.
+The 1,037-byte upload payload and all 12 HIGHLOW entries are unchanged. DDS
+and the other 15 accepted entries of `exact-first-csv-file-loading` replay
+exact. See `build/bitmap-texture-work/ExactFirst_CsvFileLoading-replay.json`,
+`sol97-selected-formal.json` and `sol97-selected-peers.json` in the same directory.
+
+## Earlier source and comparisons
 
 Complete source now covers bitmap/mipmap loader 409080 and pixel upload 41AE60.
 Both remain nonexact: loader 1161/native1106, upload 1037-byte emitted envelope

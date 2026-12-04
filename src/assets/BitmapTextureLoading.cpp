@@ -146,20 +146,22 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
         if(loaded) break;
         if(level==0) return 0x8876086c;
     }
+    const bool load_mipmaps=level==g_bitmap_texture_base_level;
     if(width_out) *width_out=bitmap->field_08;
     if(height_out) *height_out=bitmap->field_0c;
-    if(level==g_bitmap_texture_base_level) {
-        for(int i=1;i<g_bitmap_texture_levels;++i) {
+    if(load_mipmaps) {
+        CBitmapData *mip=bitmaps+1;
+        for(int i=1;i<g_bitmap_texture_levels;++i,++mip) {
             if(i>=3) break;
             wsprintfA(source,"%s_%d.bmp",base,i+g_bitmap_texture_base_level);
-            bitmaps[i].format_04=0;
+            mip->format_04=0;
             bool loaded;
             if(g_bitmap_texture_encoded) {
                 unsigned length=strlen(source);
                 strcpy_s(encoded,260,source);
                 memcpy(encoded+length-4,".cv2",4);
-                loaded=bitmaps[i].load_from_file(encoded);
-            } else loaded=bitmaps[i].load_bitmap(source);
+                loaded=mip->load_from_file(encoded);
+            } else loaded=mip->load_bitmap(source);
             if(!loaded) break;
             ++levels;
         }
