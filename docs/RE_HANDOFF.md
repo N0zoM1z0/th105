@@ -80,13 +80,12 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
 
 ## Next large functions
 
-- **Scenario interpreter `0x00458440`:** unselected. The footer reload keeps
-  both suffix bodies in command 1. COFF now has frame `0x288`, the native
-  receiver and all seven scan arguments. The first difference is the branch
-  displacement at `0x004585EE`; investigate the checked input peek and event
-  retry alignment first. The remaining cleanup receiver is the outgoing
-  `install_character` string. See
-  [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+- **Scenario interpreter `0x00458440`:** unselected. The checked peek and
+  the ready-slot exit restore the scan-owner reload at `0x00458851` and
+  the `RET` at `+0x525`. First difference: saved head at `0x00458662`.
+  Continue with the checked peek's stack homes; the outgoing
+  `install_character` string and all 23 switch destinations still differ.
+  See [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong

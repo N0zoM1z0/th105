@@ -2,41 +2,40 @@
 
 ## Current comparison
 
-The target reloads `state_50c` at the command-loop footer `0x004592CD`,
-even after the suffix cases store 1. VC8 was folding that test and moving
-both suffix bodies out of the command loop. A local `_ReadBarrier()` keeps
-that one reload and restores both bodies to command 1. The ordinary COFF
-build now places the first suffix iterator advance at its native `0x00458ED1`.
-The barrier is transitional; the original source form that kept this
-load is unknown. A volatile read also keeps it, but grows the frame to
-`0x298`.
+In the non-network path, jumping directly to the common continuation when
+`is_slot_active` succeeds restores the scan-owner reload at `0x00458851`.
+Previously, VC8 kept the owner in ESI across the call. The explicit ready
+exit separates those lifetimes and restores the `RET` at `0x00458965`
+(`+0x525`). Splitting the nested `if` or copying the checked iterator for
+just the test did not restore the reload.
 
-The COFF build uses the native `0x288` frame, saves the receiver at settled
-`ESP+0x38`, and passes `ESP+0x14` to all seven tree advances. The event and
-the two suffix iterators use their native homes (`+0x48`, `+0x58`, `+0x48`).
-Assigning Stand's texture result directly to the entry and reusing the
-scan iterator for just the first `find` help recover those slots. The first
-mismatch is the branch displacement at `0x004585EE` (`+0x1AE`); the emitted
-body loses two bytes in the first checked input peek and omits the event
-retry loop's jump over six alignment bytes. A separate peek control with
-`_ReadBarrier()` between the nonempty test and the checked read recovers
-both count loads and that retry alignment without changing the recovered
-stack homes. Its `ret` is at `+0x521` (target `+0x525`); the pop check still
-reverses the head/count loads, and the inactive-slot path reuses ESI rather
-than reloading the scan owner at `0x00458851`. See
-`SolScNext-input-peek-reload.prefix.diff.txt`.
+The checked peek uses a transitional `_ReadBarrier()` after the nonempty
+test. This retains the second count load and the jump over the event retry
+loop's six alignment bytes. Together with the ready exit, it moves the first
+difference from the branch at `0x004585EE` to the stack operand at
+`0x00458662` (`+0x222`): the saved head is at `ESP+0x20`, not `+0x24`, and
+the within-block index is at `+0x1C`, not `+0x28`. Pop still reverses the
+strict check's head/count loads. Calling the header's `begin()` and
+dereference explicitly outlines the dereference instead of restoring the
+native inlined checks.
 
-Both builds emit **6,106 callable / 6,200 payload bytes**, short of the native
-6,121 / 6,216. The full relocation replay covers all 23 dispatch entries.
-All nine unwind parents and eight COFF receiver encodings agree. Cleanup
-state 1 still loads the first outgoing string for `install_character` from
-`[EBP-0x280]` instead of `[EBP-0x288]`. The diagnostic link preserves both
-calls to the exact VC8 iterator advance but chooses frame `0x290` and the
-nonexact tree `find`; start the next layout trial from COFF.
+The current COFF body is **6,122 callable / 6,216 payload bytes**, versus
+6,121 / 6,216 native. The full replay includes 280 relocations and all 23
+switch destinations; none of the destinations match yet. The frame is
+`0x288`; the saved receiver at settled `ESP+0x38`, all seven scan arguments
+at `+0x14`, and the event and suffix iterator homes are unchanged. All nine
+unwind parents and eight cleanup receivers agree. State 1 uses
+`[EBP-0x280]` instead of `[EBP-0x288]` for the first constructed outgoing
+string. Explicit copies leave that slot unchanged; a direct call outlines
+the copy constructor, which the target inlines.
 
-See `sol-scnext-reload-formal-envelope.json`,
-`sol-scnext-reload-linked-envelope.json` and `sol-scnext-reload-link-providers.json`
-under `build/scenario-command-work/`. The interpreter remains unselected.
+The footer `_ReadBarrier()` still keeps the native `state_50c` reload and
+both suffix bodies inside command 1. The diagnostic link also places the
+return at `+0x525`, but chooses frame `0x290` and a nonexact `find`. Both
+suffix calls still reach the exact iterator provider. Continue stack-lifetime
+trials in COFF. Evidence under `build/scenario-command-work/`: the
+`sol26-selected-*` replay, stack homes and linked provider readback.
+The interpreter remains unselected.
 
 ## Earlier continuation and frame controls
 
@@ -309,4 +308,4 @@ under `build/`.
 
 Use hash-attested raw PE analysis, or attest a fresh Factory-native IDA session
 before using it. No active IDA semantic session was used for these comparisons.
-Preserve the unrelated dirty Suika files and private analyzer/worktree state.
+Keep private analyzer and worktree state isolated.

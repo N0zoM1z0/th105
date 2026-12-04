@@ -117,10 +117,13 @@ static __forceinline unsigned short scenario_peek_inline()
     input->lock_124.enter();
     const SynchronizedInputState &state = *input->input_104;
     unsigned short word;
-    if (state.controls_3c.live_count_10 != 0)
+    if (state.controls_3c.live_count_10 != 0) {
+        // TRANSITIONAL: retain the separate count load in the checked read.
+        _ReadBarrier();
         word = static_cast<unsigned short>(scenario_checked_input_front(state));
-    else
+    } else {
         word = 0;
+    }
     input->lock_124.leave();
     return word;
 }
@@ -270,8 +273,10 @@ signed char CScenarioData::update()
                         fighter->prepare_44();
                         fighter->reset_for_roster(scenario_character(0));
                     }
-                } else if (!scenario_slot_state->is_slot_active(
-                               scenario_text_entry(it).flag_0d4)) {
+                } else {
+                    if (scenario_slot_state->is_slot_active(
+                            scenario_text_entry(it).flag_0d4))
+                        goto character_slot_ready;
                     if (!reinterpret_cast<ScenarioSlotSetupView *>(
                              scenario_slot_state)->finish(
                                  scenario_text_entry(it).flag_0d4))
@@ -281,6 +286,7 @@ signed char CScenarioData::update()
                     fighter->prepare_44();
                     fighter->reset_for_roster(scenario_character(0));
                 }
+            character_slot_ready:
                 if (get_session_setup_option() == 1)
                     get_player2_input()->queue_control_word(
                         static_cast<unsigned short>(g_pair_state));
