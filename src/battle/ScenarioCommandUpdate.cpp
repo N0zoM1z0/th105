@@ -143,15 +143,7 @@ static __forceinline void scenario_pop_inline()
         // Pop keeps the checked read's guards, even though its value is discarded.
         const ScenarioCheckedCursor cursor(state);
         cursor.check_dereference();
-        if (queue.live_count_10 != 0) {
-            ++queue.head_0c;
-            if (queue.block_capacity_08 * 8 <= queue.head_0c)
-                queue.head_0c = 0;
-            const unsigned next = queue.live_count_10 - 1;
-            queue.live_count_10 = next;
-            if (next == 0)
-                queue.head_0c = 0;
-        }
+        reinterpret_cast<ScenarioControlDeque &>(queue).pop_front();
     }
     input->lock_124.leave();
 }

@@ -76,14 +76,19 @@ and `sol60-native-peek-rtm.json`). The first difference remains the saved head
 at `0x00458662` (`ESP+0x20` instead of `+0x24`); the within-block index is at
 `+0x1C` instead of `+0x28`.
 
-Giving the checked cursor separate construction and dereference operations,
-then updating the typed `ShortDeque8` directly, recovers the native
-count-first loads. The second pop's two cursor checks now match all 32
-bytes at `0x00458A32..0x00458A51`, with the saved head in EBX. The next
-block is still four bytes short: VC8 keeps zero in EDX and moves the
-capacity to EBX. Replacing the mutation alone with the VC8 header's
-`std::deque<short>::pop_front()` emits the same complete payload as the
-typed mutation in the shared-predicate baseline (`SolSc42-secondpop-vc8-member`).
+The handwritten cursor still supplies the two checks, but both sites now
+use SDK `std::deque<short>::pop_front()` for the mutation. The SDK's inner
+nonempty test, wrap and count update emit the same 6,216-byte COFF payload
+and the same 280 relocations as the handwritten mutation. The handler,
+nine funclets, function info and unwind table also retain their bytes and
+relocation destinations (`sol72-selected-coff-lifetimes.txt` under
+`build/scenario-command-work/`). The full target replay still has 1,285
+differences, first at `0x00458662`, in `sol72-selected-formal.json` and
+`sol72-selected-envelope.json`.
+
+The second pop's two cursor checks match all 32 bytes at
+`0x00458A32..0x00458A51`, with the saved head in EBX. The next block is
+still four bytes short: VC8 keeps zero in EDX and moves the capacity to EBX.
 A read-only VC8 SP1 trace shows that both pop sites still compare and store
 through the same zero pseudos at `Color` entry (`c2.dll` `0x10B0CF40`). On
 return from `Color` (`0x10C073F3`), the first pop already uses immediate-zero
@@ -247,6 +252,14 @@ receivers at the target `esp+14`, but the saved-receiver store still encodes
 `esp+34`, not `esp+40`. See `SolScenario-share-all-first-find.linked-compare.json`
 and `SolScenario-shape-share-all-first-find-flags.linked-compare.json`.
 Neither control replaces the current source.
+
+On the current source, splitting off the final iterator as
+`const iterator last = text.end()` before `erase(text.end() - 1, last)` is
+byte-neutral. Advancing the named first iterator in place emits ten extra
+bytes before case 2 and moves the dispatch table by sixteen. Neither spelling
+changes the flag or receiver homes; the arithmetic on the iterator is less
+promising than finding which other object shared those slots in the target
+(`sol71-suffix.txt` under `build/scenario-command-work/`).
 
 Keeping the current `keep_running` join in the shared-iterator control and
 hoisting Stand's three texture out-parameters above the empty-name check

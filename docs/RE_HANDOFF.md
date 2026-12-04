@@ -13,9 +13,10 @@ function. Start with `src/battle/ScenarioCommandUpdate.cpp` and the
 candidate has the native 6,121-byte callable and 6,216-byte payload, but 1,285
 bytes differ. The font and packed-color command spans now match. Of the 23
 switch destinations, only cases 1 and 2 are displaced. The first mismatch is
-the saved deque head at `0x00458662`. The second pop's
-two cursor checks match; its mutation comes out four bytes short because VC8
-keeps zero and capacity in different registers. The outgoing string for
+the saved deque head at `0x00458662`. Both pops now use the SDK deque mutation
+without changing the payload or unwind data. The second pop's two cursor
+checks match; its mutation is four bytes short because VC8 keeps zero and
+capacity in different registers. The outgoing string for
 `install_character` also uses the wrong unwind receiver home. Keep the exact
 77-byte append/search window while resolving those lifetimes. Switching Stand
 or case 7 to the inline texture-result overload is byte-neutral; it does not
@@ -26,7 +27,7 @@ scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update 
 ```
 
 Expect this comparison to fail until the full payload and cleanup match. The
-COFF baseline is in `build/scenario-command-work/sol60-pop-check-formal.json`; the
+COFF baseline is in `build/scenario-command-work/sol72-selected-formal.json`; the
 private `RootCompleteRelocations` link, command JSON and providers are retained
 for diagnosing provider choice. Use the current CSV link recipe, not an older
 copy. [Local inputs](ARTIFACTS.md) lists what the link needs.
@@ -45,7 +46,10 @@ Other large open functions:
   is still eight bytes short; see the
   [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
 - **Score load `0x0042F6F0` (1,672 bytes):** the complete candidate still has
-  seven unequal SIB-order bytes. Keep the native 20-slot layout; see the
+  seven unequal SIB-order bytes. The exact defaults sibling uses the same
+  SDK vector clear, but VC8 folds its copy address with the opposite operand
+  order before encoding. Keep the native 20-slot layout and investigate the
+  enclosing live ranges, not the vector implementation; see the
   [score note](SCORE_LOAD_2026_10_26.md).
 
 Other linked blockers are the UDP endpoint list's owner/packet transport and
