@@ -171,6 +171,14 @@ loses a cleanup home. Explicit iterator-copy controls also failed to keep
 both the prefix and the dispatch layout (`sol257-marker-color.txt`,
 `sol258-stand-scope.txt`). Keep the current candidate.
 
+Unlike the combo loader, the interpreter does not benefit from exposing its
+real input helpers in the same compiler input. With both outlined peek/pop
+definitions present it reproduces the same 6,216-byte payload and cleanup
+receivers; with the slot getters, setup option, input accessor or slot setup
+definition visible, VC8 inlines calls that the target keeps outlined. See
+`build/scenario-command-work/sol267-real-visibility.txt` and the corresponding
+`SolSc267-*.obj` relocation tables.
+
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
 `ESP+0x38`, seven scan arguments at `+0x14`, and event and suffix iterator
