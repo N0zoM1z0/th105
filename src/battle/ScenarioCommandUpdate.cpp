@@ -11,7 +11,7 @@
 #include <string.h>
 #include <mbstring.h>
 
-// The two inlined peeks use the SDK's checked iterator dereference.
+// The inlined peeks and pops use the SDK's checked iterator dereference.
 template __forceinline const short &
     std::deque<short>::const_iterator::operator*() const;
 
@@ -97,24 +97,6 @@ typedef char ScenarioInputDeque_layout[
     offsetof(ShortDeque8, head_0c) == 0x0c &&
     offsetof(ShortDeque8, live_count_10) == 0x10 ? 1 : -1];
 
-struct ScenarioCheckedCursor {
-    const SynchronizedInputState &state;
-    unsigned position;
-
-    __forceinline explicit ScenarioCheckedCursor(const SynchronizedInputState &source)
-        : state(source), position(source.controls_3c.head_0c)
-    {
-        if (position > state.controls_3c.head_0c + state.controls_3c.live_count_10)
-            _invalid_parameter_noinfo();
-    }
-
-    __forceinline void check_dereference() const
-    {
-        if (position >= state.controls_3c.head_0c + state.controls_3c.live_count_10)
-            _invalid_parameter_noinfo();
-    }
-};
-
 static __forceinline unsigned short scenario_peek_inline()
 {
     BattleInputGate *input = get_player2_input();
@@ -138,12 +120,14 @@ static __forceinline void scenario_pop_inline()
     BattleInputGate *input = get_player2_input();
     input->lock_124.enter();
     SynchronizedInputState &state = *input->input_104;
-    ShortDeque8 &queue = state.controls_3c;
-    if (queue.live_count_10 != 0) {
-        // Pop keeps the checked read's guards, even though its value is discarded.
-        const ScenarioCheckedCursor cursor(state);
-        cursor.check_dereference();
-        reinterpret_cast<ScenarioControlDeque &>(queue).pop_front();
+    ScenarioControlDeque &queue =
+        reinterpret_cast<ScenarioControlDeque &>(state.controls_3c);
+    if (state.controls_3c.live_count_10 != 0) {
+        const ScenarioControlDeque &read_queue = queue;
+        const ScenarioControlDeque::const_iterator first = read_queue.begin();
+        // Keep the checked read before mutation; this caller discards the word.
+        static_cast<void>(*first);
+        queue.pop_front();
     }
     input->lock_124.leave();
 }

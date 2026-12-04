@@ -76,15 +76,21 @@ and `sol60-native-peek-rtm.json`). The first difference remains the saved head
 at `0x00458662` (`ESP+0x20` instead of `+0x24`); the within-block index is at
 `+0x1C` instead of `+0x28`.
 
-The handwritten cursor still supplies the two checks, but both sites now
-use SDK `std::deque<short>::pop_front()` for the mutation. The SDK's inner
-nonempty test, wrap and count update emit the same 6,216-byte COFF payload
-and the same 280 relocations as the handwritten mutation. The handler,
-nine funclets, function info and unwind table also retain their bytes and
-relocation destinations (`sol72-selected-coff-lifetimes.txt` under
-`build/scenario-command-work/`). The full target replay still has 1,285
-differences, first at `0x00458662`, in `sol72-selected-formal.json` and
-`sol72-selected-envelope.json`.
+Both locked pops now use the SDK's checked const iterator for the discarded
+read and `std::deque<short>::pop_front()` for the mutation. Bind the mutable
+deque to the enclosing input state before the nonempty test, then take a
+const view for `begin()`. This preserves ESI as the state base, the checked
+comparisons and the two count reads. For comparison, mutable dereference
+outlined a call that is absent in the target. The explicit unsigned-short
+output controls emitted the same bytes as the discarded read and are not
+needed here.
+
+The complete 6,216-byte payload, all 280 relocation destinations, handler,
+nine funclets, FuncInfo and unwind table are unchanged. Only the local COFF
+label name for the table changed; it still resolves to `update+6124`.
+The full target replay still has 1,285 differences, first at `0x00458662`.
+See `sol94-selected-formal.json`, `sol94-selected-envelope.json` and
+`sol94-selected-coff-lifetimes.txt` under `build/scenario-command-work/`.
 
 The second pop's two cursor checks match all 32 bytes at
 `0x00458A32..0x00458A51`, with the saved head in EBX. The next block is
@@ -98,11 +104,9 @@ is earlier. The traced object reproduces the current complete COFF payload
 byte for byte. See `sol55-trace.py`, `sol55-pop-color.gdb` and
 `sol55-pop-color.txt` under `build/scenario-command-work/`. Moving the capacity
 read ahead of the inner nonempty check was byte-neutral. Moving it before the
-checked read changed other blocks without restoring this mutation. The
-native iterator in the pop, unlike in the peek, also makes VC8 rebase ESI
-onto the deque. It adds `add esi, 0x3C` before both checks and changes their
-member displacements. Keep the enclosing state receiver in the pop while
-investigating how the allocator chooses the zero lifetime. With the SDK
+checked read changed other blocks without restoring this mutation. Earlier iterator trials rebased ESI onto the deque, but the const view of
+the prebound deque removes that artifact. Investigate the allocator's choice
+of zero lifetime without changing the checked reads. With the SDK
 mutation selected, either a separate network continuation or a positive
 agreement test reproduces the same full payload. Sharing the phase-three
 call in source also leaves the pop deficit: a two-byte receiver move after
