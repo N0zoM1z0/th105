@@ -5821,6 +5821,20 @@ required_body_hashes = [{ address = "0x0040C610", size = 180, sha256 = "ccde2c4d
 required_direct_edges = [{ caller = "0x0040B000", site = "0x0040B0E3", target = "0x0040C610" }]
 
 [[rules]]
+id = "vc8-design-handle-vector-insert-106a"
+addresses = ["0x0040C8F0"]
+expected_count = 1
+expected_bytes = 628
+expected_names = ["sub_40C8F0"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The real vector<DesignTextureHandle>::_Assign_n calls _Insert_n. The linked SDK instantiation matches all 628 bytes and 167 EH bytes when the allocation remains a cdecl _Allocate call. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
+required_body_hashes = [{ address = "0x0040C8F0", size = 628, sha256 = "63bb2c0301a7d0cc18b2675fc7377da6d8ed37c3fa3e1723d8df7bce2b15bd9b" }]
+required_direct_edges = [{ caller = "0x0040C2E0", site = "0x0040C33B", target = "0x0040C8F0" }]
+
+[[rules]]
 id = "vc8-design-loader-map-helpers-106a"
 addresses = ["0x0040C160", "0x0040C820", "0x0040CB70"]
 expected_count = 3

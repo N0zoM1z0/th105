@@ -289,7 +289,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C820,compiler_generated,vc8_stl,exclude,observed,vc8-design-loader-map-helpers-106a
 0x0040C860,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0040C8B0,compiler_generated,runtime,exclude,observed,vc8-generated-network-winsock-receive-thread-emitted-106a
-0x0040C8F0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040C8F0,compiler_generated,vc8_stl,exclude,observed,vc8-design-handle-vector-insert-106a
 0x0040CB70,compiler_generated,vc8_stl,exclude,observed,vc8-design-loader-map-helpers-106a
 0x0040CBF0,compiler_generated,runtime,exclude,observed,vc8-generated-design-base-load-emitted-106a
 0x0040CC30,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a

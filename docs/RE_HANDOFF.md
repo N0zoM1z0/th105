@@ -41,7 +41,9 @@ Other large open functions:
   Keeping the sign-extended gauge kind before reading the texture index
   restores the native 2,696-byte payload and the complete pre-dispatch block.
   Binding the number entry before the ID test aligns the final map and list
-  calls. 1,355 bytes still differ, first at the saved receiver (`0x0040B04A`).
+  calls. The handle-vector insert provider `0x0040C8F0` now matches all 628
+  body and 167 EH bytes using the native SDK allocator edge. The loader itself
+  still differs by 1,355 bytes, first at the saved receiver (`0x0040B04A`).
   Keep both cleanup homes while restoring that receiver and the per-case code.
   See the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Font markup `0x00411FA0` (1,744 bytes):** rebuilding line-break X before

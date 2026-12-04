@@ -76,6 +76,32 @@ translation unit and the same reader/bitmap providers, produces the same
 complete canonical payload in either link order. This partition is not a
 route to different stack coloring (`sol139-partition.txt`).
 
+## Exact handle-vector insertion boundary
+
+The loader's `std::vector<DesignTextureHandle>::_Assign_n` at `0x0040C2E0`
+calls the SDK's `_Insert_n` at `0x0040C8F0` from `0x0040C33B`. The regular
+linked build had the correct 628-byte extent, but used a callee-cleanup
+`allocator::allocate` wrapper instead of calling cdecl `std::_Allocate`
+at `0x0040E5B0`. Supplying just that allocator instantiation in native
+COFF, with its declaration visible to CIL, restores both the null pointer
+argument and the caller's stack cleanup without changing the SDK source.
+
+The assignment's 105 bytes and the insert's 628 bytes now match after
+REL32 and HIGHLOW replay. The insert includes both catch entries at
+`0x0040CA88` and `0x0040CA94`, which share a terminal rethrow, and three
+`ret 16` paths. The GS handler, FuncInfo, unwind map, try map and both catch
+records match all 167 bytes. The allocator and the private move, fill and
+copy callees also match their full bodies. See `sol151-insert-proof.json`
+under `build/design-load-work/` for the scoped replay of the CSV unit.
+
+The loader's 2,696-byte payload is unchanged at 1,355 differences. Its
+17 accepted linked peers and the rectangle and list providers still match.
+Reading coordinates by reference, by pointer or directly into members
+did not move the saved receiver. Returning the coordinate pair by value
+grew the payload to 2,760 bytes without moving the receiver
+(`sol145-coordinate.txt`). The next useful question is which other live
+value uses the native receiver's `ESP+0x1C` in the current candidate.
+
 ## Exact rectangle construction boundary
 
 The real loader's call at `0x0040B0E3` selects VC8's private
