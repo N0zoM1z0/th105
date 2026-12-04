@@ -155,10 +155,11 @@ void CDesignBase::load(const char *path)
         }
         case 2: case 3: case 4: case 5: {
             CDesignGage *object = new CDesignGage;
+            const int gauge_kind = kind;
             unsigned int texture;
             reader->read(&texture, 4);
             const DesignTextureRectangle &rectangle = rectangles[texture];
-            initialize_design_gage(&object->gage_18, kind - 2,
+            initialize_design_gage(&object->gage_18, gauge_kind - 2,
                 texture_handles_04[texture], rectangle.width, rectangle.height);
             read_design_position(*reader, *object, coordinate);
             unsigned int flags;

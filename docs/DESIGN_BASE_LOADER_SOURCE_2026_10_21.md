@@ -10,22 +10,29 @@ A guarded posttest object loop and the SDK's insertion at the explicit list
 end in the number case recover the native four `_Buynode` calls and one
 shared `_Incsize` call. The posttest loop alone merged all four allocations.
 The selected source retains the native node and head registers (EDI and ESI)
-after the shared growth call. Its list receiver spill is still `ESP+0x20`
+after the shared growth call. Its list receiver spill is still `ESP+0x1C`
 rather than `+0x54`.
 
 Naming the sprite's two negated pivot coordinates before the virtual call
-restores the file cleanup home as well. The 46-byte GS handler, both 11-byte
-funclets, FuncInfo and unwind map now match. The whole candidate emits
-2,658 callable and 2,688 payload bytes against 2,666/2,696 native, with 1,616
-payload differences. The 703-byte texture loop now differs at 30 bytes, down
-from 50 before the posttest loop. The sprite case lands at its native address.
-The first body difference remains the saved receiver at `ESP+0x14` instead
-of `+0x1C` (`0x0040B04A`). The formal comparison now reaches this mismatch
-with all 48 REL32 and 24 HIGHLOW fields checked, including the seven switch
-destinations. It verifies the eight installed vtables against their primary
-RTTI and all 54 virtual slots before replaying vptr stores. The complete
-`%s%s` and IEEE `-1.0f` literals are checked separately. The formal and local
-replays produce the same canonical payload.
+restores the file cleanup home. The 46-byte GS handler, both 11-byte funclets,
+FuncInfo and unwind map all match.
+
+Keeping the sign-extended gauge kind before reading its texture index
+restores the native **2,666 callable / 2,696 payload bytes**, with **1,411
+unequal bytes** instead of 1,616. The 703-byte texture loop now differs at
+17 bytes instead of 30. Its index and rectangle-cursor spills return to the
+native slots. The entire 88-byte pre-dispatch block `[0x0040B3DF,0x0040B437)`
+matches, including the table address. The shared insertion tail and loop
+back-edge now match at `[0x0040B9DA,0x0040B9FE)`. Only the sprite destination
+matches; the gauge and number bodies still need work. The first difference
+remains the saved receiver at `ESP+0x14` instead of `+0x1C` (`0x0040B04A`).
+
+Formal replay verifies all 48 REL32 and 24 HIGHLOW fields, including the
+seven switch words. It checks the eight installed vtables against their
+primary RTTI and all 54 virtual slots before replaying vptr stores. The
+complete `%s%s` and IEEE `-1.0f` literals are checked separately. Formal
+and local replay give the same canonical payload SHA-256
+`573cab80e15f3d9a6053dabc54f3b30c445124d6fce5fc044a7cb41192c2ea60`.
 
 The earlier 2,654-byte control matched the file cleanup but placed the vector
 four bytes too low. Grouping the vector with the filename length reached its
@@ -37,11 +44,9 @@ pivot calculations also loses the file cleanup, even though the sprite and
 number cases then both land at their native addresses. Keep the named pivots
 without that extra reference. See `sol115-pivot-lifetimes.txt`.
 
-All 17 accepted CSV/design entries replay exact in the formal context;
-`sol120-formal.json` and `sol120-peers.json` are under
-`build/design-load-work/`. The four standalone gauge/base entries and the
-rectangle/list providers replayed exact after the last source change
-(`sol118-*`).
+All 17 accepted CSV/design peers and four standalone gauge/base entries
+replay exact. The rectangle and list providers and the nine generated
+anchors still match. See `sol130-*` under `build/design-load-work/`.
 
 ## Exact rectangle construction boundary
 
