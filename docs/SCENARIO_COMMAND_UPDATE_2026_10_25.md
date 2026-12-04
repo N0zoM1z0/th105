@@ -63,12 +63,13 @@ exit separates those lifetimes and restores the `RET` at `0x00458965`
 (`+0x525`). Splitting the nested `if` or copying the checked iterator for
 just the test did not restore the reload.
 
-The checked peek uses a transitional `_ReadBarrier()` after the nonempty
-test. This retains the second count load and the jump over the event retry
-loop's six alignment bytes. Together with the ready exit, it moves the first
-difference from the branch at `0x004585EE` to the stack operand at
-`0x00458662` (`+0x222`): the saved head is at `ESP+0x20`, not `+0x24`, and
-the within-block index is at `+0x1C`, not `+0x28`.
+The two inlined peeks now use genuine VC8 `std::deque<short>::begin()` and
+checked dereference. Explicit inline visibility for the SDK dereference keeps
+both cursor checks and the second count load without `_ReadBarrier()`. The
+complete relocated payload and all nine reported unwind actions are unchanged
+(`sol57-native-peek-envelope.json`). The first difference remains the saved
+head at `0x00458662` (`ESP+0x20` instead of `+0x24`); the within-block index is
+at `+0x1C` instead of `+0x28`.
 
 Giving the checked cursor separate construction and dereference operations,
 then updating the typed `ShortDeque8` directly, recovers the native
@@ -87,13 +88,11 @@ is earlier. The traced object reproduces the current complete COFF payload
 byte for byte. See `sol55-trace.py`, `sol55-pop-color.gdb` and
 `sol55-pop-color.txt` under `build/scenario-command-work/`. Moving the capacity
 read ahead of the inner nonempty check was byte-neutral. Moving it before the
-checked read changed other blocks without restoring this mutation. Investigate how the allocator
-chooses the zero lifetime before rewriting the head/count arithmetic again.
-Anchoring the checked cursor directly to `ShortDeque8`
-instead of the enclosing state brings the first difference forward to `+81`.
-Using native `front()` or `begin()` in the peek either leaves an outlined
-operation or loses the matching span. The inline texture-result overload is
-byte-neutral in Stand and case 7, so neither replaces the current source.
+checked read changed other blocks without restoring this mutation. The
+native iterator in the pop, unlike in the peek, also makes VC8 rebase ESI
+onto the deque. It adds `add esi, 0x3C` before both checks and changes their
+member displacements. Keep the enclosing state receiver in the pop while
+investigating how the allocator chooses the zero lifetime.
 
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
@@ -260,11 +259,10 @@ cleanup receiver encodings now match; the event and outgoing-string
 receivers still differed. See `SolSc10-suffix-real-hoist-expr.*`. This
 control provided the scan lifetimes for the footer-reload trial above.
 
-Using the SDK deque directly for the locked peek outlines `.front()` or the
-iterator dereference in ordinary COFF. In the closed CIL graph, `*begin()`
-retains 216 direct relocations, the 6,248-byte section and the same frame and
-first mismatch (`NativeDequeBegin-compare.json`). Keep the current peek
-source for now; it still exposes the target's inline checks in both builds.
+Without inline visibility for the SDK dereference, the locked peek outlined
+`.front()` or the dereference in ordinary COFF. In the earlier closed CIL
+graph, `*begin()` retained 216 direct relocations but emitted 6,248 bytes
+(`NativeDequeBegin-compare.json`).
 
 `vc8-scenario-text-tree-origin` now replays the actual native COFF `find`
 (`0x00455A00`, 122/122) and `_Lbound` (`0x00455270`, 153/153) from the existing

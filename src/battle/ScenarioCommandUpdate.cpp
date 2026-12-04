@@ -10,9 +10,10 @@
 
 #include <string.h>
 #include <mbstring.h>
-#include <intrin.h>
 
-#pragma intrinsic(_ReadBarrier)
+// The two inlined peeks use the SDK's checked iterator dereference.
+template __forceinline const short &
+    std::deque<short>::const_iterator::operator*() const;
 
 extern template void std::list<th105::ScenarioRenderEntry9C>::_Incsize(
     std::list<th105::ScenarioRenderEntry9C>::size_type);
@@ -85,10 +86,12 @@ static __forceinline ScenarioCharacterView *scenario_character(int slot)
         scenario_slot_state->get_slot_character(slot));
 }
 
-// The checked deque's real front read and pop are inlined at two native sites.
+// The synchronization state still exposes a layout view of the native deque.
+typedef std::deque<short> ScenarioControlDeque;
 typedef char ScenarioInputDeque_layout[
     offsetof(SynchronizedInputState, controls_3c) == 0x3c &&
     sizeof(ShortDeque8) == 0x14 &&
+    sizeof(ScenarioControlDeque) == sizeof(ShortDeque8) &&
     offsetof(ShortDeque8, blocks_04) == 4 &&
     offsetof(ShortDeque8, block_capacity_08) == 8 &&
     offsetof(ShortDeque8, head_0c) == 0x0c &&
@@ -122,11 +125,12 @@ static __forceinline unsigned short scenario_peek_inline()
     BattleInputGate *input = get_player2_input();
     input->lock_124.enter();
     const SynchronizedInputState &state = *input->input_104;
+    const ScenarioControlDeque &queue =
+        reinterpret_cast<const ScenarioControlDeque &>(state.controls_3c);
     unsigned short word;
     if (state.controls_3c.live_count_10 != 0) {
-        // TRANSITIONAL: retain the separate count load in the checked read.
-        _ReadBarrier();
-        word = static_cast<unsigned short>(ScenarioCheckedCursor(state).get());
+        const ScenarioControlDeque::const_iterator first = queue.begin();
+        word = static_cast<unsigned short>(*first);
     } else {
         word = 0;
     }
