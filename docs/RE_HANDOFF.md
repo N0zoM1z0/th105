@@ -75,6 +75,10 @@ for lifetime trials; the optional paired link uses
   1,041-byte envelope, with both index maps matching. The related palette
   reader `0x00419A60` is exact. See the
   [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
+- **BGM stream update `0x00402C10`:** 958 bytes versus native 943. The complete
+  relocated comparison isolates the aligned prologue and seven exits; C2
+  inherits alignment from both callers even with update in a separate CIL
+  input. See the [worker note](BGM_PLAYBACK_WORKER_2026_10_31.md#updates-shared-return).
 - **CTile renderer `0x004099F0`:** all 54 differences are stack-related; the
   texture and D3D tail matches. A grouped top-left corner gives the native
   frame but still differs at 14 scratch displacements. See the

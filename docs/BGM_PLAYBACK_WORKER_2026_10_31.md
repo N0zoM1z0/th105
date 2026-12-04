@@ -229,3 +229,21 @@ transition does not fix update. Aligning either actual transition level
 makes VC8 keep EBP without aligning ESP; it moves the buffer lanes and
 security cookie to EBP-relative addresses. Both controls emit 977 bytes
 and keep the 17 direct calls. The 958-byte baseline remains selected.
+
+The fresh worker build confirms that alignment is the only remaining update
+body difference. Pairing the instructions across the prologue and seven exit
+replacements gives 220 identical encodings, 17 calls to the same relocated
+providers, and 24 branches with unchanged widths and corresponding destinations.
+See `build/bgm-frame-work/sol264-frame-branches.txt`; the worker and its volume
+method still replay exact in `sol264-worker-formal.json`.
+
+At C2's inheritance decision, both `start` and the playback worker already
+have the alignable bit set. `start` inherits it from service `play`. Moving
+method definitions or compiling the real update in a separate default or
+`/Ob1` CIL input preserves both the graph decision and all 958 bytes.
+Making start public changes its own alignment decision, but update still
+inherits from it. The PCM buffer's byte or signed-sample type is byte-neutral;
+using double intermediates changes the arithmetic, not the frame. See
+`sol259-function-order.txt` through `sol262-SolBgm259-base.txt` in the same
+folder. Changing definition order or splitting the same CIL bodies is not
+an alignment lever in this graph.
