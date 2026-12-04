@@ -79,6 +79,9 @@ matches its 877-byte body and 79-byte EH envelope. Sharing the serialized
 length between both loops restores the last checked-deque operand order.
 [Score load `0x0042F6F0`](SCORE_LOAD_2026_10_26.md) also matches: direct count
 reads and map `value_type` construction restore the SDK vector-clear ordering.
+[BG02 `0x00467F90`](VC8_SOURCE_SHAPE_PATTERNS.md)
+now matches all 924 body bytes and 120 EH bytes. Copy the handle object after
+both checked vector lookups, then pass its `.value` to the sprite setter.
 
 To rank the remaining authored functions by size, run
 `scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size`.

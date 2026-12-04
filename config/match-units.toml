@@ -28465,7 +28465,7 @@ source = "src/battle/BG02Constructor.cpp"
 object = "build/match-units/ExactFirst_BG02Constructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Actual0xE8 CEffectSprite vector assignment and scoped texture setup. BG04 is335/335 exact; BG02 is924/924 nonexact with77 register/schedule byte differences."
+notes = "Exact 924-byte constructor. Bind the checked handle slot before the checked sprite, then copy the DesignTextureHandle and pass its value to the real texture setter. Separately replayed 68 code and 52 metadata bytes of EH."
 
 [[units.exact-first-bg02-constructor.functions]]
 address = "0x00467F90"
@@ -28487,7 +28487,7 @@ source = "src/battle/BG04Constructor.cpp"
 object = "build/match-units/ExactFirst_BG04Constructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Actual0xE8 CEffectSprite vector assignment and scoped texture setup. BG04 is335/335 exact; BG02 is924/924 nonexact with77 register/schedule byte differences."
+notes = "Exact 335-byte constructor using the actual 0xE8 CEffectSprite vector and a separate result local for each texture load."
 
 [[units.exact-first-bg04-constructor.functions]]
 address = "0x00468570"

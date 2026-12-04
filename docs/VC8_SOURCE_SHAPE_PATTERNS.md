@@ -280,13 +280,16 @@ to the load and assignment. That emits the same code as the previous
 struct-return view without relying on a second nominal receiver type. Sharing
 one result across calls changes the frame. BG04 (335 bytes) and BG16 (868 bytes)
 remain exact, including their shared 55-byte EH code and 52-byte metadata.
-BG02's separate 68-byte EH code and 52-byte metadata match, but its 924-byte
-body still differs at 77 bytes, starting at `0x0046810F` after the left sprite
-bounds check. The previously noted two-SIB result did not reproduce: both
-passing the typed handle and assigning it to the vector are byte-neutral in
-the current build. Naming the sprite before evaluating the handle reorders
-the two bounds checks, which the target performs handle first. See
-`build/bg02-constructor-work/sol213-*` for the focused comparisons.
+
+**Copy the handle object after both checked lookups.** BG02 (`0x00467F90`)
+binds a reference to the checked handle slot, then a reference to the
+checked sprite, then copies the `DesignTextureHandle`. Passing the copy's
+`.value` to the existing unsigned setter reproduces all 924 body bytes.
+Copying only the unsigned scalar after the same checks leaves 77 differences;
+checking the sprite first emits the checks in the wrong order. The 68-byte
+cleanup code and 52-byte metadata still match. See `sol238-stage-options.txt`,
+`sol238-argument-type.txt` and `sol239-bg02-{formal.json,eh.txt}` in
+`build/bg02-constructor-work/`.
 
 `CSprite::render_rectangle` 0x4070C0 binds a copy of its handle: the target
 loads `value_04` only after the vertex stores. Passing `value_04` directly lets
