@@ -1,5 +1,16 @@
 // Included after the real reader/bitmap providers in ScriptFileLoading.cpp.
 #include "TitleResourceLoad.cpp"
+#include "DesignTextureRectangle.hpp"
+#include <vector>
+
+// Keep the rectangle constructor's allocation and fill at their native ABI.
+// DesignRectangleVector.cpp emits the two VC8 templates.
+extern template th105::DesignTextureRectangle *std::_Allocate(
+    unsigned int, th105::DesignTextureRectangle *);
+extern template void std::_Uninit_fill_n(th105::DesignTextureRectangle *, unsigned int,
+    const th105::DesignTextureRectangle &, std::allocator<th105::DesignTextureRectangle> &,
+    std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
+
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
 #include "DesignBaseLoad.cpp"

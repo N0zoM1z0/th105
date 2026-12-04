@@ -4,6 +4,49 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Exact rectangle construction boundary
+
+The real loader's call at `0x0040B0E3` selects VC8's private
+`std::vector<DesignTextureRectangle>::_Construct_n` at `0x0040C610`. Supplying
+only `_Allocate` and `_Uninit_fill_n` as native COFF instantiations keeps their
+stack arguments intact. In the all-CIL version, LTCG specialized both calls,
+putting allocation's count in ECX and dropping unused fill arguments. The
+rectangle type and STL implementation are unchanged.
+
+The selected link matches the complete **180-byte** helper: 163 bytes through
+`ret 12` and the adjacent 17-byte catch through the terminal rethrow. The
+27-byte GS handler at `0x006BDEF0` and all 88 bytes of FuncInfo, unwind map,
+try map and catch record also match after relocation replay. There are two
+unwind states without actions and one catch-all pointing to `0x0040C6B3`.
+The actual fill and catch-cleanup destinations match **55/55** at `0x0040CE10`
+and **42/42** at `0x0040C240`. The callable SHA-256 is
+`ccde2c4dd16178c87e433010063034b83b723a2a862a6653af9af12645de8bbb`.
+This is a compiler exclusion, not a loader match.
+
+Rebuild with `scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json`.
+The local relocation replay is `build/design-load-work/sol-rectangle-proof.py`,
+run on `build/match-units/ExactFirst_CsvFileLoading` with loader extent `2653`.
+Its result is `build/design-load-work/sol21-rectangle-proof.json`.
+
+The selected loader now emits **2,653 callable / 2,684 payload bytes**, with
+860 instructions. None of the seven rebased switch destinations match. Its
+`0x3F0` frame is eight bytes larger than native, and both cleanup receivers
+move: file `EBP-0x3B4` and vector `EBP-0x3DC`, against native `-0x3A8` and
+`-0x3D0`. All 16 accepted peers and the six CSV deque witnesses replayed
+unchanged in that link. Outlining `_Tidy` as well was rejected: the
+loader then calls it on a normal exit where the target inlines cleanup.
+Count-only rectangle construction reproduces the target's EAX zeroing and
+both total sizes but not the frame. Grouping paths and reusing the loop index
+recovers the frame but not both cleanup homes or the buffer offsets. These
+are controls, not alternate sources to select.
+
+Next, recover the lifetime of the cached handle-vector pointer across the
+texture loop. At the bounds check at `0x0040B1C5`, the target reloads that
+pointer; the selected CIL reloads the owner and recomputes `+4`. That changes
+both the saved receiver's lifetime and the stack homes available to the two
+loops. Native buffer starts are 264 bytes apart despite the 260-byte clears;
+packing the buffers into an ordinary struct loses those gaps.
+
 ## Target observations
 
 The callable is 2,666 bytes / 860 instructions, SHA-256
@@ -40,7 +83,7 @@ conversions. Flag bit zero sets X scale to -1 and Y scale to 1. A nonzero ID
 inserts without replacing an existing key and disables the new object. Every
 recognized object enters the list; unknown tags consume no extra fields.
 
-## Current initialization and cleanup boundaries
+## Earlier initialization and cleanup boundaries
 
 `exact-first-csv-file-loading` keeps the actual `CDesignObjectBase *` list/map
 and native scenario-owner destructor recovered in `986e59ad`. The current
@@ -57,7 +100,7 @@ constructor and both six-byte getters. The class interface is compatible with
 the known caller; the earlier rejection was too broad. Its original spelling
 is still an inference from the shared handle model.
 
-The selected callable is **2,644 bytes / 860 instructions**, and all 860 are
+Before keeping the allocation and fill calls native, the callable was **2,644 bytes / 860 instructions**, and all 860 were
 reachable. Its complete switch payload is **2,672 bytes**, compared with
 2,696 native bytes. This replaces the 2,639-byte context whose first texture
 loop jumped over unreachable alignment bytes. Equal instruction counts do
@@ -100,20 +143,11 @@ complete **266-byte** tile initializer and **312-byte** integer renderer.
 Their current COFF comparisons are `native-number-tile.json` and
 `native-number-render.json` under the same working directory.
 
-## Reproduce the current comparison
+## Earlier cleanup comparison
 
-```bash
-scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
-scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
-scripts/repo-python build/design-load-work/inspect-context.py ../match-units/ExactFirst_CsvFileLoading
-scripts/repo-python build/design-load-work/compare-loader-cleanup.py
-scripts/repo-python build/design-load-work/map-helper-compare.py ../match-units/ExactFirst_CsvFileLoading CDesignObjectBase
-scripts/repo-python build/design-load-work/compare-assignment.py ../match-units/ExactFirst_CsvFileLoading
-```
-
-The second command rejects cleanup-handler equality. Full callable, switch,
-relocation and EH equality remains mandatory. The current complete attempt,
-CFG and cleanup results are `direct-number-current-compare.json`,
+`scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json`
+rejects cleanup-handler equality in both contexts. The earlier 2,644-byte
+attempt, CFG and cleanup results are `direct-number-current-compare.json`,
 `direct-number-current-diagnostic.json` and `native-cleanup-regions.json` under
 `build/design-load-work/`. The current header-consumer replay is `direct-number-consumer-replay.json`,
 with its selection and failure list beside it. The corrected class call is
