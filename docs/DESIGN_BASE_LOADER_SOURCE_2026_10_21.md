@@ -50,9 +50,13 @@ native home only by growing the frame and selecting a private ESI destructor.
 The posttest loop restores the vector without either change. Before naming
 the pivots, the file receiver was eight bytes too low and the texture loop
 was down to 23 differences. Binding the checked texture handle before the
-pivot calculations also loses the file cleanup, even though the sprite and
-number cases then both land at their native addresses. Keep the named pivots
-without that extra reference. See `sol115-pivot-lifetimes.txt`.
+pivot calculations can lose the file cleanup. An inline setter taking that
+reference and the rectangle preserves both cleanup homes and brings the two
+sprite insertion calls six bytes closer, but spills the computed handle
+address before pushing the arguments. It is still five bytes late, and the
+later switch destinations move. Keep the selected form until that address
+can be kept as the native base/index pair. See `sol115-pivot-lifetimes.txt`
+and `sol193-sprite-setup.txt`.
 
 All 17 accepted CSV/design peers and four standalone gauge/base entries
 replay exact. The handle and rectangle vectors, list providers, and nine
@@ -191,11 +195,20 @@ relocation replay gives `insert` **224/224** at `0x0040C160`, `_Buynode`
 jumps to the invalid-parameter handler. These are compiler exclusions.
 See `build/design-load-work/ExactFirst_CsvFileLoading-sol45-providers.json`.
 
-The inner `_Insert` still emits 582 bytes against 562 native. The target
-calls each rotation only in the inner child test and inlines the rotation
-at the end of each arm. Marking either rotation noinline loses that
-selection; compiling `_Insert` as native COFF gives 509 bytes with three
-rotation calls. Neither change is selected.
+The exact outer map insert calls the VC8 tree's internal `_Insert` twice,
+from `0x0040C1C2` and `0x0040C206`, in both the target and the linked
+image. At `0x0040C3D0`, the inner routine also matches the 27-byte GS
+handler, eight-byte string cleanup, FuncInfo and unwind map. The
+`map/set<T> too long` literal and the `length_error` throw metadata identify
+the same overflow path. These facts identify the SDK routine even though
+the complete body is still 582/562 bytes, first differing at `0x0040C402`.
+The target calls left and right rotations only in the inner child tests
+and inlines each outer rotation. The linked body inlines the inner left
+rotation as well; its outlined right rotation still matches all 82 bytes.
+An explicit CIL instantiation of the rotations is neutral. Forcing a
+separate rotation call loses the target's inlining pattern; native COFF
+emits 509 bytes with three rotation calls. See `sol196-tree-insert-proof.json`
+and `sol195-map-inline.txt` in `build/design-load-work/`.
 
 The loader's actual linked list providers match: pointer `_Buynode` is
 **51/51** at `0x004129E0`, and constant-one `_Incsize` is **154/154** at

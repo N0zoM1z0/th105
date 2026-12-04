@@ -5860,6 +5860,23 @@ required_direct_edges = [
 ]
 
 [[rules]]
+id = "vc8-design-loader-tree-node-insert-106a"
+addresses = ["0x0040C3D0"]
+expected_count = 1
+expected_bytes = 562
+expected_names = ["sub_40C3D0"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The exact VC8 design map insert calls its typed _Tree::_Insert twice. The linked SDK body preserves the length_error path, node allocator, rotation algorithm and all 79 EH bytes; the rotation inlining differs. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
+required_body_hashes = [{ address = "0x0040C3D0", size = 562, sha256 = "638c1c0bdf6f206fe997866fccd7668b46c2f41e9411651d07f23ee9dbb65ac0" }]
+required_direct_edges = [
+ { caller = "0x0040C160", site = "0x0040C1C2", target = "0x0040C3D0" },
+ { caller = "0x0040C160", site = "0x0040C206", target = "0x0040C3D0" },
+]
+
+[[rules]]
 id = "system-effect-tracked-release-authored-106a"
 addresses = ["0x00436E60"]
 expected_count = 1
