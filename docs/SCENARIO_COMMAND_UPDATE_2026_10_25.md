@@ -2,6 +2,24 @@
 
 ## Current comparison
 
+The Stand command (case 3) now has the native **620-byte span and 148-instruction
+layout**. `CSprite::set_scale` restores the floating-point store and reload
+before the scale write, and the inlined key accessor restores the iterator
+check after the color call. The scoped Stand path inlines its final cleanup
+without inlining the four concatenation temporaries. Testing the hide arm
+first in case 19 moves the shared command-loop footer from the visibility
+scan to the end of Stand, where it is in the target.
+
+Comparing the corresponding Stand instructions leaves eleven differences
+besides the relative calls and jumps to already identified destinations.
+Ten are stack operands: width and height are at `ESP+0x2C/+0x44` instead of
+`+0x28/+0x2C`, and the facing conversion uses `+0x24` instead of `+0x1C`.
+The last difference is the loop back-edge to `0x00458C60` instead of
+`0x00458C5C`. Grouping the dimensions grows the frame and loses a cleanup
+home. The path holder's COFF destructor matches all 38 bytes of the native
+string destructor at `0x00401E00`; LTCG instead links a 34-byte private
+ESI entry for cleanup state 2. Keep using COFF for the root.
+
 In the non-network path, jumping directly to the common continuation when
 `is_slot_active` succeeds restores the scan-owner reload at `0x00458851`.
 Previously, VC8 kept the owner in ESI across the call. The explicit ready
@@ -25,7 +43,7 @@ payload bytes changed from the previous COFF checkpoint, all at those two
 loads and adds (`sol31-pop-guard-windows.json`). Calling the header's
 `begin()` and dereference directly instead outlines the dereference.
 
-The current COFF body is **6,122 callable / 6,216 payload bytes**, versus
+The current COFF body is **6,137 callable / 6,232 payload bytes**, versus
 6,121 / 6,216 native. The full replay includes 280 relocations and all 23
 switch destinations; none of the destinations match yet. The frame is
 `0x288`; the saved receiver at settled `ESP+0x38`, all seven scan arguments
@@ -39,10 +57,10 @@ The footer `_ReadBarrier()` still keeps the native `state_50c` reload and
 both suffix bodies inside command 1. The diagnostic link also places the
 return at `+0x525`, but chooses frame `0x290` and a nonexact `find`. Both
 suffix calls still reach the exact iterator provider. Continue stack-lifetime
-trials in COFF. Under `build/scenario-command-work/`, the current full replay
-is `sol31-final-envelope.json` and the preceding linked provider readback is
-`sol26-selected-link-providers.json`.
-The interpreter remains unselected.
+trials in COFF. Under `build/scenario-command-work/`, see
+`sol36-current-envelope.json` for the full replay, `sol36-current-stand.json`
+for the Stand comparison, and `sol36-current-linked-stand-dtor.json` for
+the linked cleanup. The interpreter remains unselected.
 
 ## Earlier continuation and frame controls
 

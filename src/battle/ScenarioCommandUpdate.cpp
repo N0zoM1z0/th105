@@ -210,6 +210,11 @@ static __forceinline ScenarioTextEntryDC &scenario_text_entry(
     return it->second;
 }
 
+static __forceinline const std::string &scenario_text_key(ScenarioTextMap::iterator &it)
+{
+    return (*it).first;
+}
+
 static __forceinline bool scenario_text_available(
     const ScenarioTextMap::iterator &it, ScenarioTextMap &entries)
 {
@@ -234,6 +239,13 @@ static __forceinline void scenario_next_text_entry(
 {
     ++entry;
 }
+
+// The final path leaves scope inline; concatenation temporaries still use
+// the ordinary string destructor calls.
+struct ScenarioStandPath {
+    std::string text;
+    __forceinline ~ScenarioStandPath() {}
+};
 
 signed char CScenarioData::update()
 {
@@ -444,29 +456,27 @@ signed char CScenarioData::update()
             ScenarioTextMap::iterator it = s.text_entries_32c.find(c->arg0_08);
             if (scenario_text_available(it, s.text_entries_32c)) {
                 ScenarioTextEntryDC &entry = scenario_text_entry(it);
-                std::string path;
+                ScenarioStandPath path;
                 unsigned int width, height, handle;
-                if (c->arg1.empty()) {
-                    entry.flag_0d6 = 0;
-                } else {
+                if (!c->arg1.empty()) {
                     // The map key may be a role such as "win" or "lose".
                     // The record text holds the character resource directory.
-                    path = "data/character/" + entry.text_098 + "/stand/" +
-                           c->arg1 + ".bmp";
+                    path.text = "data/character/" + entry.text_098 + "/stand/" +
+                                c->arg1 + ".bmp";
                     g_title_resource_manager.release_title_resource_handle(
                         entry.resource_handle_000);
                     entry.resource_handle_000 = *g_title_resource_manager.load_texture(
-                        &handle, scenario_string_data(path), &width, &height);
+                        &handle, scenario_string_data(path.text), &width, &height);
                     entry.sprite_004.set_texture_options(
                         entry.resource_handle_000, 0, 0, width, height, width >> 1, height);
-                    entry.sprite_004.scale_x_88 =
-                            static_cast<float>(entry.flag_0d5);
-                    entry.sprite_004.scale_y_8c = 1.0f;
+                    entry.sprite_004.set_scale(static_cast<float>(entry.flag_0d5), 1.0f);
                     entry.flag_0d6 = 1;
+                } else {
+                    entry.flag_0d6 = 0;
                 }
                 s.set_effect_color_bytes(entry.flag_0b5,
                     entry.flag_0b6, entry.flag_0b7);
-                s.string_4f0 = it->first;
+                s.string_4f0 = scenario_text_key(it);
             }
             break;
         }
@@ -634,15 +644,7 @@ signed char CScenarioData::update()
             break;
         }
         case 19:
-            if (static_cast<TCommand1<int> *>(command)->arg0_08 == 0) {
-                {
-                    it = s.text_entries_32c.begin();
-                    while (scenario_text_available(it, s.text_entries_32c)) {
-                        scenario_text_entry(it).flag_0d6 = 1;
-                        scenario_next_text_entry(it);
-                    }
-                }
-            } else {
+            if (static_cast<TCommand1<int> *>(command)->arg0_08 != 0) {
                 {
                     it = s.text_entries_32c.begin();
                     while (scenario_text_available(it, s.text_entries_32c)) {
@@ -651,6 +653,14 @@ signed char CScenarioData::update()
                     }
                 }
                 s.state_50d = 0;
+            } else {
+                {
+                    it = s.text_entries_32c.begin();
+                    while (scenario_text_available(it, s.text_entries_32c)) {
+                        scenario_text_entry(it).flag_0d6 = 1;
+                        scenario_next_text_entry(it);
+                    }
+                }
             }
             break;
         case 14:

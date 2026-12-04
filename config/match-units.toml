@@ -23674,12 +23674,13 @@ source = "src/battle/ScenarioCommandUpdate.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Unselected JP 1.06a Scenario interpreter. COFF retains the footer and checked-peek reloads, the inactive-slot scan-owner reload and the return at +0x525. The 6216-byte payload is nonexact; first difference +0x222. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+notes = "Unselected JP 1.06a Scenario interpreter. The Stand case has the native instruction layout and inline path cleanup. The 6232-byte COFF payload is still nonexact; first difference +0x222. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
 symbol_base = "?update@CScenarioData@th105@@UAECXZ"
 rel32_targets = [
+  "??3@YAXPAX@Z=0x006898EA",
   "?_Buynode@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@2@PAU342@0ABUScenarioRenderEntry9C@th105@@@Z=0x00455BE0",
   "?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z=0x00455E50",
   "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@0@Z=0x0040FAE0",
