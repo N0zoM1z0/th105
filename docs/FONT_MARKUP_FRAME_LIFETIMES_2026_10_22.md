@@ -31,6 +31,13 @@ into independent locals restores the `0x314` frame, not the target `0x31C`.
 See `sol122-token-lifetimes.txt` and `sol122-ruby.txt` in
 `build/font-markup-work/`.
 
+Adding one used value (pixel span, ruby height or an iteration count) to
+`RubyText` grows the frame to `0x320`, past native. Keeping both iteration
+counts in it lets VC8 shrink the frame to `0x314` again. An inlined
+constructor that reads size before `c_str()` reproduces the selected body.
+The frame mismatch is not simply one missing DWORD in this aggregate
+(`sol163-ruby-{live,ctor}.txt`).
+
 ## Ruby text span and the accent exit
 
 Keeping the ruby byte count and text pointer together recovers the native

@@ -1,6 +1,31 @@
 # Font markup: complete checked-character comparison and live stack facts
 
-The real checked-character operation called by markup 411FA0 now reproduces
+## Direct SDK member in the font link
+
+The real font owner/render CIL input now calls `std::string::at` directly
+at all six color-nibble sites. VC8 specializes the member to the native
+EAX string / EDI index / RET0 entry. Its full 33-byte body matches
+`0x00412920`, including the rebound `std::_String_base::_Xran` call.
+The linked reference goes through the typed MSVCP80 import thunk; the
+target calls the pinned native runtime body at `0x00665B33`.
+
+The change from the local wrapper to the SDK member preserves the entire
+1,602-byte **linked candidate**, after rebinding 60 REL32 and 12 HIGHLOW
+fields, and preserves its handler, three cleanup actions and EH tables.
+The standalone COFF member instead emits 44 bytes with ECX, one stack
+argument and `RET 4`, so that diagnostic keeps the file-local wrapper and
+the closer 1,744-byte parser (516 differences). Neither parser matches
+the original. The same exact helper can be emitted by the library member
+or the wrapper; that ambiguity keeps its origin in review.
+
+Rebuild `gpt-web-text-font-color-linked` and see
+`build/font-markup-work/sol164-checked-member-proof.json` for the body and
+all six edges. The accepted font leaves and the text-texture caller and
+backend replayed without changes.
+
+## Standalone comparison
+
+The real checked-character operation called by markup 411FA0 reproduces
 **all 33 bytes /14 instructions at 412920**, canonical SHA256
 `9a726759df76947994237e1bf64c917c2581fbfe91fbc4e851c9b7076940121a`.
 It is configured in the same font-render unit and has six actual parent calls.

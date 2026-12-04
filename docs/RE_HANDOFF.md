@@ -52,8 +52,10 @@ Other large open functions:
   advancing Y leaves 516 differences. The frame is still four bytes short.
   Assigning into a default-constructed token string matches the GS handler
   in a control, but moves the deque home farther from native. The accent
-  helper `0x00411DF0` now has a closed 417-byte body with 218 differences;
-  its glyph caller remains exact. See the
+  helper `0x00411DF0` has a closed 417-byte body with 218 differences;
+  its glyph caller remains exact. The CIL parser now uses the real SDK
+  `std::string::at` edge to the exact 33-byte helper `0x00412920` without
+  changing its payload or EH. See the
   [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
 - **Score load `0x0042F6F0` (1,672 bytes):** sharing the per-character loop
   index fixes the deduplication operand. Six SIB bytes remain in the inlined
