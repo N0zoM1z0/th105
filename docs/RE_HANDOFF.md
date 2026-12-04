@@ -23,6 +23,10 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Recent verified checkpoints
 
+- `0x005AC680`, Suika control mode: **3,292/3,292 callable and 3,568/3,568
+  payload bytes**, including both switch tables and external tails. Publishing
+  motion and returning in each branch keeps the shared tail after the edge
+  conversion. See [the Suika note](SUIKA_CONTROL_MODE_2026_10_24.md).
 - `0x00461B70`, Fighter PAT and palette loader: **3,885/3,885 + 215 EH bytes**.
   Both post-append deque decrements now use the native head-offset lifetime.
   The exact caller and placement-copy provider also replay unchanged. See
@@ -83,12 +87,6 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   retry alignment first. The remaining cleanup receiver is the outgoing
   `install_character` string. See
   [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
-- **Suika control mode `0x005AC680`:** now emits the native 3,292 callable
-  and 3,568 total bytes. The second launch cycle's center uses RNG + 10,
-  and branch-local publications restore the native call and register layout.
-  The only remaining difference is which path hosts the shared last motion
-  tail: center in the candidate, edge at `0x005AD2E7` in the target.
-  See [the Suika note](SUIKA_CONTROL_MODE_2026_10_24.md).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong

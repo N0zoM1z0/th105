@@ -721,6 +721,13 @@ source, veto single merges in gdb to confirm the target state.
   `case 8`. Likewise, in 4-case difficulty switches (`Aya 902`), pairing
   `if (time > N || hp <= 0)` on `case 3/1` with `if (time <= N && hp > 0)
   break;` on `case 2/0` selects the exact `(3, 1)` / `(2, 0)` tail-merge host.
+- **Keep the phase write with each motion exit.** In
+  [Suika control mode `0x005AC680`](SUIKA_CONTROL_MODE_2026_10_24.md),
+  branch-local scale/action publication alone did not recover the shared tail.
+  Including the real phase write and returning from each edge branch made
+  `FgTryTailMerge` keep the tail after the edge conversion; the center path
+  then jumps backward to it. Moving labels or isolating the center exit did
+  not reproduce the callback count and layout together.
 - **Keep `float + float` operand order explicit (and watch global `FADD`/`FMUL`
   ties).**
   VC8 loads the RHS memory operand first for `float + float` when uncanonicalized

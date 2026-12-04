@@ -1,50 +1,39 @@
-# Suika control mode: one remaining motion-tail placement
+# Suika control mode: exact branch-local motion publication
 
-Suika Fighter primary slot `+0x5C @0x005AC680` now emits the native
-**3,292 callable / 3,568 total bytes** and all **75 calls**, including 18
-virtual calls. Each motion branch publishes its own action and phase through
-inline `publish_launch_motion`; hoisting that operation changes
-VC8's common tails and removes the native EBX, EBP and EDI constant lifetimes.
-The two sequence-5 exits each reset motion after their callback, which restores
-the native sequence-7/9 merge.
+Suika Fighter primary slot `+0x5C`, `0x005AC680`, matches all **3,292 callable
+bytes** and the complete **3,568-byte payload**. The comparison replays 135
+COFF relocations and checks the six destinations, 252 index bytes and two
+external tails. All code bytes are reachable; there is no authored alignment
+to subtract.
 
-The center of the second motion in records 0–3 uses **`R(4) + 10.0`**, not
-`+12.0`. Its jump at `0x005ACBC0` lands at `0x005ACD83`, sharing the 10.0
-conversion with the edge routes from records 4–7. A normalized diff that masks
-branch destinations hid this error.
+In records 16–19, each successful motion branch now calls the existing
+inline `publish_launch_motion(*this, 1)` and returns. Publishing the phase
+inside each of the four edge branches matters: publishing only the scale and
+callback there, with a shared phase write afterward, does not match. VC8 SP1
+now places the shared vertical store and callback after the edge conversion at
+`0x005AD2E7`; the center conversion jumps back from `0x005AD35A`.
 
-The remaining mismatch is in records 16–19. Both switch tables and index maps
-match in a replay of all 135 COFF relocations over the full payload. The first
-of **118 differing bytes** is the `0x005AD14E` jump's displacement, at
-`0x005AD14F`. The candidate correctly shares its callback with phase 0 but puts
-the vertical store and callback after the **center** conversion. The target
-hosts them after the **edge** conversion at `0x005AD2E7` and jumps back from
-`0x005AD35A`. Read-only `c2.dll` tracing shows both stores before final
-`FgDoLateFlowOpts`, and only the center store afterward. Inverting the right
-position guard gives the edge path the shared store but moves the center
-conversion ahead of the right edge, so it is not the target layout.
-A read-only watchpoint catches `FgTryTailMerge` removing the edge store and
-placing a branch to the center store (`sol-next-sites.txt`). Giving only the
-center path its own state store and return keeps the edge tail in place, but
-leaves a second callback and cleanup. An ordinary `/GL` diagnostic retains
-the same 118-byte difference as COFF, so changing the link mode alone does
-not address this fold.
+Previously, the final `FgDoLateFlowOptsOnce` pass passed the edge's jump and
+the center's fall-through block to `FgTryTailMerge`. It removed the edge
+store and merged into the center, leaving 118 differing bytes. The read-only
+trace is `build/suika-control-work/sol22-epilog.txt`. Moving a phase label is
+byte-neutral; isolating only the center's phase write duplicates a callback.
+Neither change replaces branch-local publication on all four edge routes.
+
+The same branch-local helper preserves EBX, EBP and EDI constant lifetimes in
+the earlier motion groups. The two sequence-5 exits reset motion after their
+callback, which restores the sequence-7/9 merge. The center of the second
+motion in records 0–3 uses **`R(4) + 10.0`**, not `+12.0`; the jump at
+`0x005ACBC0` lands at `0x005ACD83`. A diff that ignored branch destinations
+hid that error.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-suika-control-mode --compare --json
-scripts/repo-python build/suika-control-work/sol-cont12-strict.py build/match-units/ExactFirst_SuikaControlMode.obj
 ```
 
-The callable comparison is nonexact. See `sol-cont12-formal.json`,
-`sol-cont12-formal-full.txt` and `sol-cont12-last-lateflow.txt` under
-`build/suika-control-work/`. The early comparisons below are historical.
-
-Target callable SHA256:
-`00bbc2d3905fb8b53d8e8a6021c5666a82a9fadf99dd26938def8183d20e7a60`.
-Target full SHA256:
-`8373a0300127bccbc3f2dd49057dacd9264ff6f991e55cb844db3c915c72b279`.
-Current canonical full SHA256:
-`c29473241efb2c1f4f4f5c87de35353fbb1cd0ae12c599f1a48e6e99c8c728e7`.
+The focused receipt is `build/suika-control-work/sol22-exact-switch.json`.
+Callable SHA-256: `00bbc2d3905fb8b53d8e8a6021c5666a82a9fadf99dd26938def8183d20e7a60`.
+Payload SHA-256: `8373a0300127bccbc3f2dd49057dacd9264ff6f991e55cb844db3c915c72b279`.
 
 These are pointer-only call views; never construct or embed them. Existing
 slot 08/0C callees 45BFE0/45C390 support int returns and short/int arguments.
@@ -143,11 +132,7 @@ nine primary DB pins are unchanged. Decompiled output only corroborates raw
 facts and is not pasted into source. Own Ghidra uses 384MiB/one CPU; builds
 remain serial CPU 0/nice10 with memory/swap monitored.
 
-Source-present total becomes 1525 and configured graph 566 units/1534 functions. Exact
-ledger totals stay 1397 functions/327058 callable bytes, with no aggregate cold
-replay claim. Origin dispositions/denominator/selector stay unchanged.
-
-## Typed members, 2026-12-03
+## Earlier typed-member control, 2026-12-03
 
 The source now uses offset-checked typed members on `SuikaControlModeView`
 and a narrow `SuikaControlPeerView` for the `+0x170` peer, instead of raw

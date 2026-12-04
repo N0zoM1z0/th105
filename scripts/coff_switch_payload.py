@@ -391,6 +391,7 @@ def virtual_tail_setup(ins, index):
         raise ValueError('compact switch virtual tail is not a register jump with an epilogue')
     allowed_restores = (
         [('pop', 'edi'), ('pop', 'esi'), ('pop', 'ebx'), ('add', 'esp, 4')],
+        [('pop', 'esi'), ('pop', 'ebp'), ('pop', 'ebx'), ('add', 'esp, 4')],
         [('pop', 'edi'), ('pop', 'esi'), ('add', 'esp, 0x10')],
     )
     start = None

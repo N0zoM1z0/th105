@@ -352,6 +352,16 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'virtual tail'):
             payload.inspect(bad2, bad2, address2, size2, bad2_contract, relocs2)
 
+        # Suika restores ESI/EBP/EBX, not EDI/ESI/EBX, before the slot-58 jump.
+        body3, address3, size3, contract3, relocs3 = fixture(
+            default_code=bytes.fromhex('8b168b42588bce5e5d5b83c404ffe0'))
+        contract3 = dict(contract3, virtual_tail_jumps=[size3 - 2])
+        self.assertEqual(payload.inspect(body3, body3, address3, size3, contract3, relocs3)
+                         ['reachable_code_bytes'], size3)
+        bad3, bad3_contract = changed(body3, contract3, size3 - 7, b'\x5f')
+        with self.assertRaisesRegex(ValueError, 'virtual tail'):
+            payload.inspect(bad3, bad3, address3, size3, bad3_contract, relocs3)
+
     def test_two_tables_and_an_explicit_external_tail(self):
         address, external = 0x401000, 0x402000
         first = dict(alignment_hex='', table_offset=48, table_entries=2,

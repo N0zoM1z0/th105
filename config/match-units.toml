@@ -21174,7 +21174,7 @@ source = "src/characters/SuikaControlMode.cpp"
 object = "build/match-units/ExactFirst_SuikaControlMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Suika slot 5C at 0x005AC680 emits the native 3292 callable and 3568 total bytes. The last motion tail is hosted by the center path instead of the edge; first difference +0xACF. See docs/SUIKA_CONTROL_MODE_2026_10_24.md."
+notes = "Exact Suika slot 5C at 0x005AC680: 3292 callable and 3568 total bytes. Branch-local publication and returns keep the shared final motion tail on the edge path. Two compact tables, 252 index bytes and both external tails are checked. docs/SUIKA_CONTROL_MODE_2026_10_24.md."
 
 [[units.exact-first-suika-control-mode.functions]]
 address = "0x005AC680"
@@ -21183,12 +21183,15 @@ rel32_targets = [
     "selector_random_roll=0x004067D0",
     "SuikaControlSequenceView_at=0x004399C0",
     "SuikaControlModeView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
-    "SuikaControlModeView_zero_velocity_acceleration=0x0045AF40",
+    "?zero_velocity_acceleration@SuikaControlModeView@th105@@QAEXXZ=0x0045AF40",
 ]
 dir32_targets = [
     "__real@c024000000000000=suika_control_mode_double_minus10",
     "__real@c008000000000000=suika_control_mode_double_minus3",
 ]
+switch_payload = { size = 3568, sha256 = "8373a0300127bccbc3f2dd49057dacd9264ff6f991e55cb844db3c915c72b279", alignment_hex = "", table_offset = 3292, table_entries = 3, map_offset = 3304, map_size = 12, load_offset = 238, jump_offset = 246, tail_jumps = [2536], virtual_tail_jumps = [2729], additional_tables = [
+    { alignment_hex = "", table_offset = 3316, table_entries = 3, map_offset = 3328, map_size = 240, load_offset = 2681, jump_offset = 2688 },
+] }
 
 [units.exact-first-yuyuko-control-mode]
 kind = "probe"

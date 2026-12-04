@@ -192,28 +192,32 @@ void SuikaControlModeView::update_control_mode()
                 if (field_104==1) {
                     field_780=static_cast<float>(R(5))+3.0;
                     field_784=static_cast<float>(R(4))+10.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 } else {
                     field_780=-3.0-static_cast<float>(R(5));
                     field_784=static_cast<float>(R(4))+10.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 }
             } else if (field_0ec>960.0) {
                 if (field_104==1) {
                     field_780=-3.0-static_cast<float>(R(5));
                     field_784=static_cast<float>(R(4))+10.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 } else {
                     field_780=static_cast<float>(R(5))+3.0;
                     field_784=static_cast<float>(R(4))+10.0;
+                    publish_launch_motion(*this, 1);
+                    return;
                 }
             } else {
                 field_780=6.0-static_cast<float>(R(12));
                 field_784=static_cast<float>(R(4))+12.0;
-                field_788 = 0.5f;
-                set_action(701);
-                break;
+                publish_launch_motion(*this, 1);
+                return;
             }
-            field_788 = 0.5f;
-            set_action(701);
-            break;
         }
         return;
     default: return;
