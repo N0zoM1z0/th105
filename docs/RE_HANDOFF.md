@@ -52,11 +52,6 @@ Other large open functions:
   order before encoding. Keep the native 20-slot layout and investigate the
   enclosing live ranges, not the vector implementation; see the
   [score note](SCORE_LOAD_2026_10_26.md).
-- **Fighter battle reset `0x00460200` (1,247 bytes):** the reset now uses the
-  native sequence deque clear, subscript and narrowed selection size. The
-  complete `_Tidy` provider at `0x0045FC80` matches; the reset still differs
-  at 13 register-encoding bytes starting at `0x004605DD`. See the
-  [reset note](FIGHTER_BATTLE_RESET_2026_10_27.md).
 
 Other linked blockers are the UDP endpoint list's owner/packet transport and
 vector ABI ([`0x00415C10`](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md)), the
@@ -66,6 +61,10 @@ frame and first resource check ([`0x00402A00`](BGM_PLAYBACK_WORKER_2026_10_31.md
 
 ## Recent exact checkpoints
 
+- **Fighter battle reset `0x00460200`:** 1,247 callable bytes and all 21
+  relocations match. Naming the two `int` lookup keys removes the last 13
+  register-encoding differences. The exact extended-reset caller and deque
+  providers stayed exact. See the [reset note](FIGHTER_BATTLE_RESET_2026_10_27.md).
 - **Profile deck constructor `0x0044AAC0`:** 2,136 callable and 380 remote
   cleanup/EH bytes match. The real inline texture-result overload fixes
   later register allocation even though the early loader call already

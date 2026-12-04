@@ -233,8 +233,9 @@ void Fighter::initialize_fighter_battle_state()
 
         FighterSequenceSlot *front =
             checked_front_sequence_slot(&sequence_controller_55c);
+        const int first_id = front->record_id_00;
         SpellRecordView *record =
-            lookup->find_local_then_common_spell_record(front->record_id_00);
+            lookup->find_local_then_common_spell_record(first_id);
         health_174 = max_health_176 = record->value_1e;
         store_byte(this, 0x6a2, 0);
 
@@ -242,7 +243,8 @@ void Fighter::initialize_fighter_battle_state()
         if (front->record_id_00 < 200) {
             const FighterSequenceSlot &selected =
                 (*reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c))[0];
-            record = lookup->find_local_then_common_spell_record(selected.record_id_00);
+            const int selected_id = selected.record_id_00;
+            record = lookup->find_local_then_common_spell_record(selected_id);
             post_advance_value_650 = record->value_3c;
             reinterpret_cast<AnimationSequenceObjectView *>(this)
                 ->set_action_and_finalize(700);

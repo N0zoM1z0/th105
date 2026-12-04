@@ -1036,6 +1036,7 @@ address,name,size,status,match_percent,unit,evidence
 0x0045F8E0,AttackObject_dtor,78,matching,100.00,gpt-web-attack-object-lifetime,python3 scripts/build.py --unit gpt-web-attack-object-lifetime --compare --json reports canonical exact 78/78 against TH105 1.06a
 0x0045FA30,AttackObject_ctor,193,matching,100.00,cross-v106a-attack-object-ctor,python3 scripts/build.py --unit cross-v106a-attack-object-ctor --compare --json reports exact 193/193 against TH105 1.06a
 0x0045FFD0,PatRecord88_destroy,515,matching,100.00,cross-v106a-pat-record-lifetime,python3 scripts/build.py --unit cross-v106a-pat-record-lifetime --compare --json reports exact 515/515 against TH105 1.06a
+0x00460200,Fighter_initialize_battle_state,1247,matching,100.00,exact-first-fighter-battle-reset,scripts/repo-python scripts/build.py --unit exact-first-fighter-battle-reset --compare --json replays the complete 1247-byte body and 21 relocations.
 0x00460F90,PatRecord88_construct,300,matching,100.00,cross-v106a-pat-record-lifetime,python3 scripts/build.py --unit cross-v106a-pat-record-lifetime --compare --json reports exact 300/300 against TH105 1.06a
 0x00461520,PatGroup_construct,106,matching,100.00,cross-v106a-pat-group-lifetime,python3 scripts/build.py --unit cross-v106a-pat-group-lifetime --compare --json reports exact 106/106 against TH105 1.06a
 0x00461590,PatGroup_destroy,128,matching,100.00,cross-v106a-pat-group-lifetime,python3 scripts/build.py --unit cross-v106a-pat-group-lifetime --compare --json reports exact 128/128 against TH105 1.06a
