@@ -153,8 +153,16 @@ direct end calls until both checked values and stack homes agree. The
 its three remaining differences are the REL32 displacements of the two
 string assignments and the install call, all at shifted sites.
 Giving the SDK's `rbegin()` inline visibility makes reverse-iterator
-spellings equivalent to the direct end calls. These controls did not fix
-the suffix layout (`sol107-suffix-range.txt`).
+spellings equivalent to the direct end calls unless the adjusted iterator is
+named before the erase call. With native flag order, naming
+`const std::string::iterator preceding = text.end() + (-1)` retains the
+928-byte common prefix and all nine cleanup homes in 6,232 payload bytes,
+16 fewer than the named two-end control. The complete marker-test window
+`[0x00458DF1,0x00458E43)` matches in this control, including the flag spill
+at `ESP+0x44`. It still advances the iterator before evaluating the final
+end, and neither dispatch nor case 2 is exact. Putting the final end first
+loses the prefix and the flag home. See `sol112-end-values.txt` and
+`sol112-advanced-end-values.txt` under `build/scenario-command-work/`.
 
 The diagnostic link with the font-command change and native CSV/tree
 providers also returns at `+0x525`, but chooses frame `0x290` (first difference
