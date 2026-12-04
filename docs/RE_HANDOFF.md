@@ -102,10 +102,9 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   bytes: frame and cleanup homes differ, and late flow merges one list
   allocation too early. See [the design loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Bitmap loader `0x00419FF0`:** the narrow VC8 link matches all 88 EH
-  bytes and the complete compact switch suffix, with 27 differing callable
-  bytes. Recover the red/blue address delta spills in the 32-bit palette
-  loop and the SIB at `0x0041A4E4`. See
-  [the bitmap loader note](CBITMAP_BMP_EH_2026_10_19.md).
+  bytes and the compact switch suffix. Palette references and a pixel pointer
+  fixed the SIB at `0x0041A4E4`; all 26 differences are now in the 32-bit
+  palette conversion. See [the bitmap loader note](CBITMAP_BMP_EH_2026_10_19.md).
 - **BGM stream start `0x00402A00`:** the separate-volume control recovers
   call scheduling but not the aligned frame, gain slot or first resource
   check. The `align-separate-volume-public-handoff` context is retained.

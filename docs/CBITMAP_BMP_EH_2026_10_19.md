@@ -7,7 +7,7 @@ evidence.
 Original Japanese 1.06a SHA256 remains
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The 2,230-byte callable boundary is unchanged. The current narrow link
-matches the complete 88-byte cleanup region and differs in 27 payload bytes.
+matches the complete 88-byte cleanup region and differs in 26 payload bytes.
 
 ## Current narrow link
 
@@ -24,18 +24,27 @@ funclet at `0x006BDC30` also uses ECX instead of EAX. The selected destructor
 matches all 15 bytes; the complete handler, funclet, FuncInfo and unwind map
 match **88/88**. The body comparison checks the 2,230-byte callable, 10
 REL32 calls, four in-body HIGHLOW fields, and the complete aligned switch
-suffix. All five destination DWORDs and 25 index bytes match. The remaining
-27 differing bytes start at `0x0041A321`: VC8 keeps the red address delta in
-EDX in the third unrolled palette conversion, while the target keeps the
-blue delta there. The only difference outside that conversion is the
-base/index encoding of the byte load at `0x0041A4E4`. See
-`build/bmp-work/sol46-public.json` and `sol46-public.diff`.
+suffix. All five destination DWORDs and 25 index bytes match. Binding both
+palette entries by reference during the copy restores the base/index order
+at `0x0041A4E4`; taking a pixel pointer for the black test keeps that change
+without losing the original channel load order. The narrow payload changed
+by just the one SIB byte, now matching the target.
+
+All 26 remaining differences are in the 32-bit palette conversion, starting
+at `0x0041A321`: VC8 keeps the red address delta in EDX for the third unrolled
+entry, while the target keeps the blue delta there. The read-only C2 trace
+shows six address deltas before register allocation, with red and green
+staying in registers in the current link. Changing channel OR association
+or moving the conversion into an inline helper does not change that choice.
+See `build/bmp-work/sol47-linked.json`, `sol47-linked.diff` and
+`Sol46BmpPublic-phase.txt`.
 
 This link's opener is not exact. In the full CSV link, the opener is exact
 but the BMP frame grows to 0x438, adding nine mismatched callable bytes and
 displacing the cleanup records. The standalone COFF recipe still verifies
-all five accepted siblings. Keep the narrow link for the remaining palette
-and row-address work; the linked comparator currently only accepts dense
+all five accepted siblings; the full CSV replay also keeps all 16 accepted
+peers exact. Keep the narrow link for the remaining palette work. The linked
+comparator currently only accepts dense
 switch tables, so the compact switch replay here is a private diagnostic.
 
 ## Target EH chain and compiler observations

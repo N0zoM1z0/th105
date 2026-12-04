@@ -122,10 +122,12 @@ bool CBitmapData::load_bitmap(const char *path)
         BitmapSourcePaletteColor *source_palette =
             reinterpret_cast<BitmapSourcePaletteColor *>(file_data + 54);
         for (int index = 0; index < (1 << source_bpp); ++index) {
-            palette[index].red = source_palette[index].red;
-            palette[index].green = source_palette[index].green;
-            palette[index].blue = source_palette[index].blue;
-            palette[index].alpha = source_palette[index].alpha;
+            const BitmapSourcePaletteColor &input = source_palette[index];
+            BitmapPaletteColor &out = palette[index];
+            out.red = input.red;
+            out.green = input.green;
+            out.blue = input.blue;
+            out.alpha = input.alpha;
         }
 
         if (format_04 == 16) {
@@ -184,9 +186,8 @@ bool CBitmapData::load_bitmap(const char *path)
                     destination[x + field_10 * (field_0c - y - 1)] |=
                         static_cast<unsigned short>(
                             (source[x * 3 + y * source_stride + 2] & ~7) << 7);
-                    if ((source[x * 3 + y * source_stride] |
-                         source[x * 3 + y * source_stride + 1] |
-                         source[x * 3 + y * source_stride + 2]) == 0)
+                    const unsigned char *pixel = source + x * 3 + y * source_stride;
+                    if ((pixel[0] | pixel[1] | pixel[2]) == 0)
                         destination[x + field_10 * (field_0c - y - 1)] &= 0x7FFF;
                     else
                         destination[x + field_10 * (field_0c - y - 1)] |= 0x8000;
