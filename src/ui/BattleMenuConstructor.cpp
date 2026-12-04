@@ -1,4 +1,4 @@
-// JP1.06a CMenuBattle constructor; complete800-byte source remains six stack-home bytes nonexact.
+// Original JP1.06a CMenuBattle constructor at 0x00440B50.
 #include "ui/Menu.hpp"
 #include "ui/MenuCursor.hpp"
 #include "ui/MenuCursorBindings.cpp"

@@ -86,6 +86,8 @@ reads and map `value_type` construction restore the SDK vector-clear ordering.
 [BG02 `0x00467F90`](VC8_SOURCE_SHAPE_PATTERNS.md)
 now matches all 924 body bytes and 120 EH bytes. Copy the handle object after
 both checked vector lookups, then pass its `.value` to the sprite setter.
+[CMenuBattle `0x00440B50`](BATTLE_MENU_CONSTRUCTOR_2026_10_29.md) matches
+800 body bytes and 117 EH bytes when VC8 sees the real object binder.
 
 To rank the remaining authored functions by size, run
 `scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size`.

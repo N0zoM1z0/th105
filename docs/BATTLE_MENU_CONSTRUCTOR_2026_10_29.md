@@ -1,11 +1,14 @@
 # CMenuBattle constructor, JP1.06a
 
-440B50 now has complete 800-byte source selected. It is nonexact: six byte
-positions differ, all stack-home displacements. No 800-byte exact credit is
-awarded, and no matching-prefix credit is inferred.
+`CMenuBattle` at `0x00440B50` matches all **800 body bytes**, plus **57 bytes
+of cleanup code and 60 bytes of EH metadata**. Compile the real constructor
+and `CDesignBase::bind_object_alt` together through
+`src/ui/BattleMenuConstructorContext.cpp`. VC8 keeps the call outlined but
+can see the binder does not unwind, so it reuses the saved receiver slot.
+No exception specification was added.
 
-Native SHA256:bfad683902476e8223dda0facf17873bb1a3817ac23971f6ffbb2b0de1004e3c.
-Source SHA 256:89bfe7afd829bd1bcb5fe79e2cb75e2410e17678eff95d0e4ad9a32bfcad80fa.
+Canonical body SHA-256:
+`bfad683902476e8223dda0facf17873bb1a3817ac23971f6ffbb2b0de1004e3c`.
 
 ## Ownership and complete behavior
 
@@ -30,41 +33,36 @@ at 440C7D are compared strictly; the complete 800-byte body ends at RET4.
 The full 27-byte EH handler 6B90DE points to FuncInfo6DF0AC with three states
 and unwind map 6DF094: base, design+8 and vector+64 cleanup.
 
-## Residual and bounded controls
+## Stack homes and exception visibility
 
-Native saves this at stack+14, the clear end iterator at+18 and erase return
-temporary at+1C. Source chooses+1C,+14,+18 respectively. The same two later
-this reloads account for the remaining displacement differences. All other
-bytes, branches, calls, loop alignment and constant stores agree.
+The native constructor saves `this` at `ESP+0x14`, the clear end pointer at
+`+0x18` and the erase return temporary at `+0x1C`. The former standalone
+build chose `+0x1C`, `+0x14` and `+0x18` respectively. Those stores, the end
+pointer reload, the return temporary address and the two later `this`
+reloads account for all six prior differences.
 
-In a read-only VC8 SP1 trace, the allocator puts the two spilled loop IDs
-in the same color as the vector-clear temporaries. That 8-byte color has
-weight 11; the separate 4-byte `this` color has weight 3. `StkColorCmp`
-sorts these colors by weight per byte, so the clear temporaries come first.
-The target instead reuses the `this` home for the loop IDs in the two arms
-that skip the final `this` reload. Naming those IDs, sharing the loop index
-or push-back value, and moving cursor initialization into the arms did not
-get that coalescing. The pinned RTM build also reproduced the original six
-mismatches. See `sol244-stack-*.txt`, `sol245-rtm.json` and
-`sol246-cursor-joins.txt` under `build/battle-menu-home-work/`.
+The native loop IDs overwrite the saved receiver in the two arms that
+skip its final reload, even across the `bind_object_alt` call. The standalone
+compiler keeps the receiver live for unwinding across that call. A read-only
+SP1 trace (`sol251-stack-graph.txt`) shows both IDs interfering with `this`.
+The allocator instead groups them with the clear temporaries and puts that
+color before the standalone receiver. The same-TU binder is a checked map
+lookup with no allocation or throwing comparator. With its body visible,
+VC8 can omit the receiver's unwind liveness at those calls. The outlined
+binder also remains exact at `0x00420B90` (118 bytes).
 
-Owner initialization in the initializer list, explicit erase(begin,end), and
-the existing owner's vector<int> element type leave those six differences
-unchanged. The selected source keeps vector<int>, natural clear and owner
-initialization. The initial GS-off probe was 783 bytes; native EH-cookie
-prologue establishes the standard GS-enabled profile used for the 800-byte
-comparison. No artificial stack locals, alignment, lifetime extension or
-register forcing is added.
+Explicit `erase(begin,end)`, named loop IDs and shared push-back locals did
+not change the saved receiver slot. Pinned VC8 RTM also reproduces the same
+six mismatches. The selected source keeps `clear()`, the real vector type and
+the original `/GS` prologue. No shared header or accepted caller changed.
 
-No shared header or accepted caller changed. The constructor-facing source
-uses the existing real CDesignBase and MenuCursorBindings definitions. Native
-data/RTTI/handler aliases are isolated, with all bytes fingerprinted.
-
-Focused command:
+```sh
 scripts/repo-python scripts/build.py --unit exact-first-battle-menu-constructor --compare --json
+```
 
-Receipts and raw facts are under build/frontier-battle-menu-constructor-20261029/.
-Default CI and whitespace checks cover final tracking/progress changes.
+See `build/battle-menu-home-work/sol253-{constructor,visible-provider,eh}.json`
+for the selected comparison and the separate relocation replay of both EH
+regions. The four incoming constructor callers also replay exact.
 
 ## Independently exact Menu base destructor
 
@@ -75,7 +73,4 @@ Native constructor cleanup 6B90C0 tail-calls440730; the existing exact scalar
 deleting destructor 440750 independently contains the same destruction policy.
 This is an authored base-class lifecycle action, not an empty generated thunk.
 
-The complete 17-byte symbol has no suffix and grants 17 new bytes only.
-The 800-byte constructor remains unchanged with six differences. Receipt:
-formal-with-menu-base.json in the same evidence directory. No source or
-shared header edit was required to emit this already-defined method.
+The base destructor remains exact in the same combined constructor unit.

@@ -27769,11 +27769,11 @@ rel32_targets = ["?lookup_token_417800@CHandleManagerLookupView@th105@@QAEPAPAXI
 
 [units.exact-first-battle-menu-constructor]
 kind = "probe"
-source = "src/ui/BattleMenuConstructor.cpp"
+source = "src/ui/BattleMenuConstructorContext.cpp"
 object = "build/match-units/ExactFirst_BattleMenuConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete800-byte CMenuBattle constructor, six unequal saved-this/clear-iterator stack-home bytes. Real Menu/CDesignBase/vector and vertical cursor; three mode-specific layouts. docs/BATTLE_MENU_CONSTRUCTOR_2026_10_29.md."
+notes = "Exact 800-byte constructor. Same-TU visibility of the real object binder lets VC8 reuse the saved receiver slot in two mode branches without adding an exception specification. docs/BATTLE_MENU_CONSTRUCTOR_2026_10_29.md."
 
 [[units.exact-first-battle-menu-constructor.functions]]
 address = "0x00440B50"
