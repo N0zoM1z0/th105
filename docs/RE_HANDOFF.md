@@ -56,6 +56,9 @@ Other large open functions:
   mip cursor restores the indirect load call. The 1,116-byte candidate and
   complete EH replay are in the [bitmap loader note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
   The formal comparison still needs typed constructor/destructor operands.
+  The pixel upload helper `0x0041AE60` now has the native `0x10` frame and
+  1,041-byte envelope, with 619 bytes still different. Its callable is one
+  byte short; both index maps match and four of eight destinations agree.
   The related BMP palette reader `0x00419A60` is exact (1,047 body bytes,
   88 EH bytes). Keeping it unexported through the exact dispatcher
   `0x00408F70` restores the entry load order; both loop padding spans match.

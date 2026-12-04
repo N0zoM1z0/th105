@@ -13,7 +13,7 @@ struct TextureFileLoading {
 };
 void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits)
 {
-    unsigned *destination=static_cast<unsigned *>(bits);
+    void *destination = bits;
     if(bitmap->explicit_size_14) {
         switch(format) {
         case 8: {
@@ -21,12 +21,13 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             unsigned run=source[0],count=0;
             int index=0;
             unsigned short color=reinterpret_cast<unsigned short *>(bitmap->field_18)[source[1]];
-            unsigned short *row=reinterpret_cast<unsigned short *>(destination);
+            unsigned short *row = static_cast<unsigned short *>(destination);
             unsigned stride=pitch/2;
             for(int y=0;y<bitmap->field_0c;++y) {
-                for(int x=0;x<bitmap->field_08;++x) {
+                unsigned short *pixel = row;
+                for(int x=0;x<bitmap->field_08;++x, ++pixel) {
                     ++count;
-                    row[x]=color;
+                    *pixel = color;
                     if(count>=run) {
                         index+=2;
                         count=run<count;
@@ -43,7 +44,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             const unsigned short *source=reinterpret_cast<const unsigned short *>(bitmap->buffer_1c);
             int run=source[0],count=0,index=0;
             unsigned short color=source[1];
-            unsigned short *row=reinterpret_cast<unsigned short *>(destination);
+            unsigned short *row = static_cast<unsigned short *>(destination);
             unsigned stride=pitch/2;
             for(int y=0;y<bitmap->field_0c;++y) {
                 for(int x=0;x<bitmap->field_08;++x) {
@@ -63,7 +64,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             const int *source=reinterpret_cast<const int *>(bitmap->buffer_1c);
             int run=source[0],count=0,index=0;
             unsigned color=source[1];
-            unsigned *row=destination;
+            unsigned *row = static_cast<unsigned *>(destination);
             unsigned stride=pitch/4;
             for(int y=0;y<bitmap->field_0c;++y) {
                 for(int x=0;x<bitmap->field_08;++x) {
@@ -83,33 +84,36 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
         switch(format) {
         case 8: {
             const unsigned char *source=bitmap->buffer_1c;
-            unsigned short *row=reinterpret_cast<unsigned short *>(destination);
             unsigned stride=pitch/2;
             for(int y=0;y<bitmap->field_0c;++y) {
+                unsigned short *row = static_cast<unsigned short *>(destination);
                 for(int x=0;x<bitmap->field_08;++x)
                     row[x]=reinterpret_cast<unsigned short *>(bitmap->field_18)[source[x]];
-                row+=stride;source+=bitmap->field_10;
+                destination = row + stride;
+                source += bitmap->field_10;
             }
             break;
         }
         case 16: {
             const unsigned *source=reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
-            unsigned *row=destination;
             unsigned stride=pitch/4;
             int width=bitmap->field_08>>1,source_stride=bitmap->field_10>>1;
             for(int y=0;y<bitmap->field_0c;++y) {
+                unsigned *row = static_cast<unsigned *>(destination);
                 for(int x=0;x<width;++x) row[x]=source[x];
-                row+=stride;source+=source_stride;
+                destination = row + stride;
+                source += source_stride;
             }
             break;
         }
         case 24: case 32: {
             const unsigned *source=reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
-            unsigned *row=destination;
             unsigned stride=pitch/4;
             for(int y=0;y<bitmap->field_0c;++y) {
+                unsigned *row = static_cast<unsigned *>(destination);
                 for(int x=0;x<bitmap->field_08;++x) row[x]=source[x];
-                row+=stride;source+=bitmap->field_10;
+                destination = row + stride;
+                source += bitmap->field_10;
             }
             break;
         }

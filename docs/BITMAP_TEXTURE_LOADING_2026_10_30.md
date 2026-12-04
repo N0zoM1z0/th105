@@ -16,10 +16,11 @@ relocation replay checks the whole body, the 46-byte handler, 22-byte array
 cleanup, FuncInfo and unwind map; the EH regions match. The formal linked
 comparison still rejects an unbound internal address: the parent needs typed
 replay of its actual constructor/destructor arguments and format literal.
-The 1,037-byte upload payload and all 12 HIGHLOW entries are unchanged. DDS
-and the other 15 accepted entries of `exact-first-csv-file-loading` replay
-exact. See `build/bitmap-texture-work/ExactFirst_CsvFileLoading-replay.json`,
-`sol97-selected-formal.json` and `sol97-selected-peers.json` in the same directory.
+Changing upload's row pointers leaves the parent body and its EH replay
+unchanged. All 17 accepted entries of `exact-first-csv-file-loading`, including
+DDS and the palette reader, remain exact. See
+`build/bitmap-texture-work/ExactFirst_CsvFileLoading-replay.json` and
+`sol103-selected-peers.json`.
 
 ## BMP palette reader
 
@@ -38,12 +39,23 @@ exact-first-csv-file-loading --address 0x00419A60 --json`. The exact caller
 edge is `0x00408FF6`; `build/bmp-work/sol101-selected-compare.json` includes
 that witness, the EH regions and the 16 unchanged exact peers.
 
-## Earlier source and comparisons
+## Pixel upload frame and case boundaries
 
-Complete source now covers bitmap/mipmap loader 409080 and pixel upload 41AE60.
-Both remain nonexact: loader 1161/native1106, upload 1037-byte emitted envelope
-versus native 954 callable bytes plus 87 bytes of table/alignment metadata.
-There is no new exact credit. Existing 1538 functions /435475 exact bytes remain.
+Advancing a typed pixel pointer in the 8-bit RLE loop and taking a typed row
+view inside each raw copy loop restore the upload's native `0x10` frame and
+1,041-byte envelope. The relocated mismatch count falls from 943 to 619,
+including the old size difference. Both 25-byte index maps match; four of eight
+jump table entries now land at native offsets. The callable itself is still
+953/954 bytes. Its first difference is at `0x0041AE68`: the candidate saves
+EBP before extending the format byte and loads the destination into EDI
+instead of ESI.
+
+`build/bitmap-texture-work/sol103-upload-proof.py` closes both switch graphs,
+checks all 12 HIGHLOW fields, and compares the full body and switch payload.
+The result is in `ExactFirst_CsvFileLoading-upload-proof.json`. Keeping the
+selected upload unexported in the real parent's link does not fix the entry.
+In the older source the same visibility change shortened the upload by 28
+bytes, so keep export state fixed when testing row lifetimes.
 
 ## Target observations
 

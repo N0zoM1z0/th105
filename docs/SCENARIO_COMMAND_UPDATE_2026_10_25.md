@@ -143,9 +143,12 @@ cleanup homes, giving a 928-byte common prefix, but emits the second checked
 end after the advance rather than before it. Naming both ends before
 `std::advance(last, -1)` keeps that prefix and emits the calls in native order,
 but introduces iterator stores before the second check and grows the payload
-by 32 bytes (`SolSc59-native-flags+advance-after-first.json`). Keep the
-expression with the two direct end calls until both their checked values and
-stack homes agree.
+by 32 bytes (`SolSc59-native-flags+advance-after-first.json`). A named
+last iterator with `+= -1` reaches the same 928-byte prefix and all nine
+cleanup homes but still emits a 6,248-byte payload. Naming the locked
+word, deque count or result receiver does not change the selected payload
+(`sol102-suffix-lifetimes.txt`, `sol102-input-lifetimes.txt`). Keep the two
+direct end calls until both checked values and stack homes agree.
 
 The diagnostic link with the font-command change and native CSV/tree
 providers also returns at `+0x525`, but chooses frame `0x290` (first difference
