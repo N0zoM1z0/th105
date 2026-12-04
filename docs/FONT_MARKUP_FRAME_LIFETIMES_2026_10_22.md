@@ -19,14 +19,17 @@ now has **530 unequal bytes**, down from 862.
 The span by itself improves the COFF result but still makes the linked parser
 jump over alignment in the missing-delimiter loop. The selected lead test and
 accent exit keep the linked CFG closed. All five exact COFF entries and all
-four exact linked leaves replay unchanged. The COFF FuncInfo and unwind map
+four exact linked leaves replay unchanged. The enclosing text-texture wrapper
+and private backend remain exact at `0x00404D00` and `0x004097A0`.
+The COFF FuncInfo and unwind map
 compare equal, but the handler and funclets still differ at seven displacement
 bytes. The deque home moves from `EBP-0x31C` to `-0x324`, across the native
 `-0x320`; the `strncpy_s` allocation argument is still pending. Recover these
 lifetimes rather than enlarging the font owner.
 
 See `sol81-selected-gpt-web-text-font-{render,color-linked}.json`,
-`sol81-selected-diff.txt` and `sol81-selected-eh.json` under
+`sol81-selected-gpt-web-text-texture-runtime.json`, `sol81-selected-diff.txt`
+and `sol81-selected-eh.json` under
 `build/font-markup-work/`. An earlier trial returning a named end pointer
 from inside `/ruby` also reaches frame `0x31C`, but tracing shows that it does
 so by spilling the cursor and closing-delimiter pointer. It does not move the
