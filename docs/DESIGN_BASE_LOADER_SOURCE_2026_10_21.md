@@ -24,6 +24,12 @@ groupings did not resolve either cleanup home or the list merge.
 The formal comparison now reaches the second cleanup funclet before it
 fails. The next useful discrepancy is the vector base at settled `ESP+0x30`
 instead of `+0x34`, alongside the saved receiver and handle-vector pointer.
+Grouping the vector with the filename length reaches the native displacement,
+but grows the frame and sends cleanup through a private ESI entry rather than
+the native ECX destructor. A scoped signature helper and passing the zero
+rectangle directly to the vector constructor both preserve the selected bytes. See
+`build/design-load-work/sol106-vector-home.txt`.
+
 All 17 accepted CSV/design entries, four standalone gauge/base entries and
 the rectangle/list providers replay exact. See
 `build/design-load-work/ExactFirst_CsvFileLoading-replay.json` and
