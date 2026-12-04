@@ -429,6 +429,16 @@ exact at 133 bytes in `gpt-web-scenario-text-entry-release`; it releases the
 texture before implicit string and sprite cleanup. Their acceptance is
 independent of the unselected interpreter.
 
+Both suffix branches now call `CScenarioData::rebuild_text` directly. The
+helper remains exact at `0x00456760` (563 callable and 110 cleanup/EH bytes)
+using the real text render list and embedded font. Keeping it in the same
+translation unit as `ScenarioRenderEntry9C`'s destructor preserves the native
+inline cleanup. With only the destructor declaration visible, the helper
+emitted 531 bytes and outlined cleanup that is inline in the target. The
+interpreter's 6,216-byte payload, dispatch and all emitted EH regions are
+unchanged after replay; the new calls still reach `0x00456760`. See the
+`sol121-*` reports in `build/scenario-command-work/`.
+
 `0x004321B0` is the genuine 71-byte VC8 `std::deque<short>::front()` operation,
 reproduced by `cross-v106a-short-deque-front`. Its former authored credit was
 withdrawn. `front_checked` remains a compatibility address alias, and the

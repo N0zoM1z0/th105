@@ -10,8 +10,8 @@ Seven bodies have complete, inventory-unique non-relocation fingerprints:
 
 - 451BD0/94: deque<CSpriteEx>::push_back, SceneTimelineLoader.cpp.
 - 4519E0/107: checked timeline multiset insert, SceneTimelineLoader.cpp.
-- 455BE0/100: list<RebuildEntryView>::_Buynode, ScenarioTextRebuild.cpp.
-- 455E50/160: list<RebuildEntryView>::_Incsize, ScenarioTextRebuild.cpp.
+- 455BE0/100: `list<ScenarioRenderEntry9C>::_Buynode`, window-text rebuild in `ScenarioRenderEntryFade.cpp`.
+- 455E50/160: `list<ScenarioRenderEntry9C>::_Incsize`, same source.
 - 42DFC0/160: vector<ScoreDefaultRecord24>::push_back, ScoreDefaults.cpp.
 - 4285C0/191: basic_string<char>::find, ReplayFilename.cpp.
 - 4229E0/256: vector<FrameData>::_Assign_n, EffectResourceLoading.cpp.

@@ -1,4 +1,3 @@
-#include "ScenarioTextRebuild.hpp"
 #include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
 #include "BattleController.hpp"
@@ -405,12 +404,12 @@ signed char CScenarioData::update()
                 wait = at - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
             if (wait) {
                 scenario_erase_suffix(s.string_4b8);
-                reinterpret_cast<ScenarioTextRebuildView *>(this)->rebuild_text(&s.string_4b8);
+                s.rebuild_text(&s.string_4b8);
                 s.string_4b8.append("<br>", 4);
                 s.state_50c = 1;
             } else if (continuation) {
                 scenario_erase_suffix(s.string_4b8);
-                reinterpret_cast<ScenarioTextRebuildView *>(this)->rebuild_text(&s.string_4b8);
+                s.rebuild_text(&s.string_4b8);
                 s.state_510 = 1;
                 s.state_50c = 1;
             } else {

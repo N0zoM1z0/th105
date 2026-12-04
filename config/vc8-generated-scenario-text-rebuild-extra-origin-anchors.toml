@@ -1,7 +1,7 @@
 schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
-source = "src/battle/ScenarioTextRebuild.cpp"
+source = "src/battle/ScenarioRenderEntryFade.cpp"
 enable_gs = true
 min_nonreloc_coverage = 0.70
 min_nonreloc_bytes = 24
@@ -11,9 +11,9 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x00455BE0"
 size = 100
-symbol = "?_Buynode@?$list@URebuildEntryView@th105@@V?$allocator@URebuildEntryView@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@URebuildEntryView@th105@@V?$allocator@URebuildEntryView@th105@@@std@@@2@PAU342@0ABURebuildEntryView@th105@@@Z"
+symbol = "?_Buynode@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@2@PAU342@0ABUScenarioRenderEntry9C@th105@@@Z"
 
 [[anchors]]
 address = "0x00455E50"
 size = 160
-symbol = "?_Incsize@?$list@URebuildEntryView@th105@@V?$allocator@URebuildEntryView@th105@@@std@@@std@@IAEXI@Z"
+symbol = "?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z"

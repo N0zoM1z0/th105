@@ -202,6 +202,7 @@ public:
     void reset_runtime_state();
     unsigned char select_label(std::string label);
     void trim_render_entries_and_begin_fade_455cd0();
+    void rebuild_text(std::string *text);
     void update_list(std::list<ScenarioRenderEntry9C> *entries);
     void install_character(std::string name, std::string text, int slot,
                            int x, int y, unsigned char red,

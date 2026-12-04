@@ -23755,7 +23755,7 @@ rel32_targets = [
   "_play_bgm=0x0043CF80",
   "?pop_control_word@SynchronizedInputState@th105@@QAEGPAG@Z=0x00428930",
   "?queue_control_word@BattleInputGate@th105@@QAEXG@Z=0x0042B270",
-  "?rebuild_text@ScenarioTextRebuildView@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00456760",
+  "?rebuild_text@CScenarioData@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00456760",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?reset_for_roster@ScenarioCharacterView@th105@@QAEXPAV12@@Z=0x0045F640",
   "?reset_runtime_state@CScenarioData@th105@@QAEXXZ=0x00457E40",
@@ -28291,7 +28291,7 @@ rel32_targets = [
 
 [units.exact-first-scenario-text-rebuild]
 kind = "probe"
-source = "src/battle/ScenarioTextRebuild.cpp"
+source = "src/battle/ScenarioRenderEntryFade.cpp"
 object = "build/match-units/ExactFirst_ScenarioTextRebuild.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28299,12 +28299,12 @@ notes = "Complete563-byte scenario window-text replacement with genuine sprite/h
 
 [[units.exact-first-scenario-text-rebuild.functions]]
 address = "0x00456760"
-symbol_base = "?rebuild_text@ScenarioTextRebuildView@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+symbol_base = "?rebuild_text@CScenarioData@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
- "??1RebuildEntryView@th105@@QAE@XZ=0x00434C60",
+ "??1ScenarioRenderEntry9C@th105@@QAE@XZ=0x00434C60",
  "??3@YAXPAX@Z=0x006898EA",
- "?_Buynode@?$list@URebuildEntryView@th105@@V?$allocator@URebuildEntryView@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@URebuildEntryView@th105@@V?$allocator@URebuildEntryView@th105@@@std@@@2@PAU342@0ABURebuildEntryView@th105@@@Z=0x00455BE0",
- "?_Incsize@?$list@URebuildEntryView@th105@@V?$allocator@URebuildEntryView@th105@@@std@@@std@@IAEXI@Z=0x00455E50",
+ "?_Buynode@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@2@PAU342@0ABUScenarioRenderEntry9C@th105@@@Z=0x00455BE0",
+ "?_Incsize@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@IAEXI@Z=0x00455E50",
  "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "__invalid_parameter_noinfo=0x0068A143",
