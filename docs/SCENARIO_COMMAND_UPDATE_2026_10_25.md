@@ -148,7 +148,13 @@ last iterator with `+= -1` reaches the same 928-byte prefix and all nine
 cleanup homes but still emits a 6,248-byte payload. Naming the locked
 word, deque count or result receiver does not change the selected payload
 (`sol102-suffix-lifetimes.txt`, `sol102-input-lifetimes.txt`). Keep the two
-direct end calls until both checked values and stack homes agree.
+direct end calls until both checked values and stack homes agree. The
+928-byte prefix control also reproduces the case 2 outgoing argument block;
+its three remaining differences are the REL32 displacements of the two
+string assignments and the install call, all at shifted sites.
+Giving the SDK's `rbegin()` inline visibility makes reverse-iterator
+spellings equivalent to the direct end calls. These controls did not fix
+the suffix layout (`sol107-suffix-range.txt`).
 
 The diagnostic link with the font-command change and native CSV/tree
 providers also returns at `+0x525`, but chooses frame `0x290` (first difference

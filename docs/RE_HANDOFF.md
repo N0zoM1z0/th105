@@ -41,11 +41,11 @@ Other large open functions:
   `ESP+0x34` and the common list tail. The 703-byte texture loop has the
   native call locations with 50 bytes still different. See the
   [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- **Font markup `0x00411FA0` (1,744 bytes):** grouping the ruby text span and
-  returning from `accent` reduces the difference to 530 bytes. The frame is
-  four bytes short and the handler and funclet displacements still differ.
-  The linked caller still closes and all exact font peers replay. See the
-  [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
+- **Font markup `0x00411FA0` (1,744 bytes):** rebuilding line-break X before
+  advancing Y leaves 516 differences. The frame is still four bytes short.
+  Assigning into a default-constructed token string matches the GS handler
+  in a control, but moves the deque home farther from native. All exact
+  font peers replay. See the [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
 - **Score load `0x0042F6F0` (1,672 bytes):** sharing the per-character loop
   index fixes the deduplication operand. Six SIB bytes remain in the inlined
   vector clear. The shared `ScoreBuffer` destructor and both EH graphs now

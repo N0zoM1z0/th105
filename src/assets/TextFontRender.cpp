@@ -279,8 +279,8 @@ static int __stdcall parse_text_markup(
         }
         delete[] buffer;
         if (words[0] == "br") {
-            font->cursor_y_138 += font->config_00c.height_108 + font->config_00c.spacing_y_124;
             font->cursor_x_134 = font->config_00c.origin_x_118 + font->config_00c.outline_111;
+            font->cursor_y_138 += font->config_00c.height_108 + font->config_00c.spacing_y_124;
         } else if (words[0] == "ruby") {
             if (words.size() > 1) {
                 font->saved_x_18c = font->cursor_x_134;

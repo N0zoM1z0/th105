@@ -5,6 +5,24 @@ v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete parser remains nonexact.
 
+## Line break read order and frame control
+
+Assigning the horizontal cursor before advancing the vertical cursor lets
+VC8 compute X in EDX and the Y increment in EAX, as in the target. In the
+58-byte line-break arm `[0x004121AC, 0x004121E6)`, only the deque and
+consumed-length displacements still differ. The full 1,744-byte candidate
+drops from 530 to 516 unequal bytes with no EH changes.
+
+Assigning the token to a default-constructed temporary string before deque
+insertion is a useful separate control: the frame becomes `0x31C` and the
+46-byte GS handler matches. The body still has 537 differences with the
+line-break change, and five cleanup displacements remain. The deque home
+moves farther from native, so keep the string constructor for now.
+
+See `build/font-markup-work/sol108-selected-diff.txt`,
+`sol108-selected-eh.json` and `sol108-br-and-exits.txt`. Five exact COFF
+entries, four linked leaves and both text-texture entries replay unchanged.
+
 ## Ruby text span and the accent exit
 
 Keeping the ruby byte count and text pointer together recovers the native
