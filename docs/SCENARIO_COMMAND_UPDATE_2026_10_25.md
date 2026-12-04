@@ -102,7 +102,12 @@ checked read changed other blocks without restoring this mutation. The
 native iterator in the pop, unlike in the peek, also makes VC8 rebase ESI
 onto the deque. It adds `add esi, 0x3C` before both checks and changes their
 member displacements. Keep the enclosing state receiver in the pop while
-investigating how the allocator chooses the zero lifetime.
+investigating how the allocator chooses the zero lifetime. With the SDK
+mutation selected, either a separate network continuation or a positive
+agreement test reproduces the same full payload. Sharing the phase-three
+call in source also leaves the pop deficit: a two-byte receiver move after
+unlock merely shifts the dispatcher (`sol73-result.txt` under
+`build/scenario-command-work/`).
 
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
