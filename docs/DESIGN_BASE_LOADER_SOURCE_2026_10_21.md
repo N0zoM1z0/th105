@@ -44,6 +44,16 @@ complete `%s%s` and IEEE `-1.0f` literals are checked separately. Formal
 and local replay give the same canonical payload SHA-256
 `9e4254b4514c61d84948f37b4c29ba6001c9e40a21f906000612ff15c09ea76a`.
 
+A staged handle copy, as in BG02, recovers the first 116 bytes of the
+sprite case (`0x0040B437..0x0040B4AB`). Look up the handle slot before
+computing the pivots, then bind the sprite and copy the typed handle. The
+complete diagnostic improves from 1,353 to 1,298 unequal bytes and preserves
+both cleanup homes, but moves the kind byte from `ESP+0x27` to `+0x2F` and
+still spills the computed handle address. The two sprite insertion calls
+stay 11 bytes late. Keep the selected loader until the handle address can
+remain a base and index without regressing the dispatch. See
+`build/design-load-work/SolDesign240-rbast-replay.json`.
+
 The earlier 2,654-byte control matched the file cleanup but placed the vector
 four bytes too low. Grouping the vector with the filename length reached its
 native home only by growing the frame and selecting a private ESI destructor.
