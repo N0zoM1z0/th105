@@ -375,6 +375,7 @@ static int __stdcall parse_text_markup(
 static unsigned char *__stdcall blend_font_surface(TextFontOwner194 *, const unsigned *, unsigned *);
 void TextTextureFontView::render_text(const char *text, unsigned *width_out, unsigned *height_out)
 {
+    int offset = 0;
     int length = static_cast<int>(strlen(text));
     unsigned *intermediate = 0;
     if (config_00c.outline_111 != 0) {
@@ -388,8 +389,7 @@ void TextTextureFontView::render_text(const char *text, unsigned *width_out, uns
         *height_out = 0;
     start_text_render(this);
 
-    int offset = 0;
-    while (offset < length) {
+    while (length > offset) {
         const unsigned char lead = static_cast<unsigned char>(text[offset]);
         unsigned character;
         unsigned char consumed;
@@ -405,12 +405,17 @@ void TextTextureFontView::render_text(const char *text, unsigned *width_out, uns
             consumed = 1;
         }
         offset += consumed;
-        if (character == 0)
-            length = 0;
-        else if (character == '<')
+        switch (character) {
+        case '<':
             offset += th105::parse_text_markup(this, text + offset, width_out, height_out);
-        else if (offset <= length)
-            draw_font_glyph(this, character, width_out, height_out);
+            break;
+        case 0:
+            length = 0;
+            break;
+        default:
+            if (offset <= length)
+                draw_font_glyph(this, character, width_out, height_out);
+        }
     }
 
     finish_text_render(this);

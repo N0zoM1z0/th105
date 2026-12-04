@@ -55,8 +55,10 @@ Other large open functions:
   helper `0x00411DF0` has a closed 417-byte body with 218 differences;
   its glyph caller remains exact. The CIL parser now uses the real SDK
   `std::string::at` edge to the exact 33-byte helper `0x00412920` without
-  changing its payload or EH. See the
-  [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
+  changing its payload or EH. The linked renderer `0x00412670` recovers
+  the native 326-byte extent and now differs by 80 bytes, first at its
+  Shift-JIS range branch. See the [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md)
+  and [renderer note](TEXT_FONT_PACKED_INPUT_2026_10_22.md).
 - **Score load `0x0042F6F0` (1,672 bytes):** sharing the per-character loop
   index fixes the deduplication operand. Six SIB bytes remain in the inlined
   vector clear. The shared `ScoreBuffer` destructor and both EH graphs now

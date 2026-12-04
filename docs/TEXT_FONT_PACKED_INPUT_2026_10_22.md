@@ -1,5 +1,27 @@
 # Text rendering: restore the observed packed input read
 
+## Native extent in the linked renderer
+
+Initializing the cursor before measuring the string lets VC8 share the
+zero register with the intermediate-buffer initialization and both output
+stores. The explicit zero/markup/glyph dispatch restores the native
+326-byte extent and the address of the markup call at `0x0041276A`.
+After replaying all eight REL32 fields, differences fall from 297 to 80
+and the first 169 bytes `[0x00412670,0x00412719)` match. The packed DWORD
+read and the truncated-pair check are still present.
+
+The first difference is the branch at `0x00412719`, where the linked code
+starts the compressed upper lead-byte test. An explicit single-byte-first
+test eliminates the compression but moves the later dispatch again. The
+remaining private markup call still passes the cursor in EDX instead of
+the font. The closest linked candidate is
+`1f8225d252b9879029ead54e5ad41e175070e4a007cd5284500a67d054d6c254`.
+See `sol165-render-{cross,switch}.txt` and `sol166-linked-formal.json` in
+`build/font-markup-work/`. Both parser candidates and their EH are
+unchanged, and the accepted font and texture entries replay exact.
+
+## Packed load correction
+
 The selected `TextTextureFontView::render_text @ 412670` source now loads a
 32-bit packed word on its multibyte path, then exchanges the low two bytes.
 The preceding source read the lead byte and trail byte separately. Both gave
