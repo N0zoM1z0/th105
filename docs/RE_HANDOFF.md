@@ -26,7 +26,7 @@ scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update 
 ```
 
 Expect this comparison to fail until the full payload and cleanup match. The
-COFF baseline is in `build/scenario-command-work/sol54-backdrop-formal.json`; the
+COFF baseline is in `build/scenario-command-work/sol60-pop-check-formal.json`; the
 private `RootCompleteRelocations` link, command JSON and providers are retained
 for diagnosing provider choice. Use the current CSV link recipe, not an older
 copy. [Local inputs](ARTIFACTS.md) lists what the link needs.

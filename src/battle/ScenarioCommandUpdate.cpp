@@ -108,15 +108,10 @@ struct ScenarioCheckedCursor {
             _invalid_parameter_noinfo();
     }
 
-    __forceinline const short &get() const
+    __forceinline void check_dereference() const
     {
-        unsigned block = position / 8;
-        unsigned within = position & 7;
         if (position >= state.controls_3c.head_0c + state.controls_3c.live_count_10)
             _invalid_parameter_noinfo();
-        if (state.controls_3c.block_capacity_08 <= block)
-            block -= state.controls_3c.block_capacity_08;
-        return state.controls_3c.blocks_04[block][within];
     }
 };
 
@@ -147,7 +142,7 @@ static __forceinline void scenario_pop_inline()
     if (queue.live_count_10 != 0) {
         // Pop keeps the checked read's guards, even though its value is discarded.
         const ScenarioCheckedCursor cursor(state);
-        cursor.get();
+        cursor.check_dereference();
         if (queue.live_count_10 != 0) {
             ++queue.head_0c;
             if (queue.block_capacity_08 * 8 <= queue.head_0c)

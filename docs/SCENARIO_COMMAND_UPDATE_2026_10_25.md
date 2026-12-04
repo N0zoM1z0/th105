@@ -66,10 +66,15 @@ just the test did not restore the reload.
 The two inlined peeks now use genuine VC8 `std::deque<short>::begin()` and
 checked dereference. Explicit inline visibility for the SDK dereference keeps
 both cursor checks and the second count load without `_ReadBarrier()`. The
-complete relocated payload and all nine reported unwind actions are unchanged
-(`sol57-native-peek-envelope.json`). The first difference remains the saved
-head at `0x00458662` (`ESP+0x20` instead of `+0x24`); the within-block index is
-at `+0x1C` instead of `+0x28`.
+complete relocated payload and all nine reported unwind actions are unchanged.
+Using `queue.empty()` for the outer test instead merges the two count reads
+in VC8 and shortens each peek. Keep the existing state-view test. With the
+peeks on SDK iterators, the handwritten pop cursor only needs its two checks;
+removing the unused element lookup is byte-neutral. The complete result is
+also identical with the pinned VC8 RTM compiler (`sol60-pop-check-envelope.json`
+and `sol60-native-peek-rtm.json`). The first difference remains the saved head
+at `0x00458662` (`ESP+0x20` instead of `+0x24`); the within-block index is at
+`+0x1C` instead of `+0x28`.
 
 Giving the checked cursor separate construction and dereference operations,
 then updating the typed `ShortDeque8` directly, recovers the native
@@ -109,9 +114,12 @@ saved string ends and second outgoing string sharing `+0x2C`; the target
 uses `+0x44` for the flag, word and second outgoing string. Materializing
 the advanced suffix iterator first restores the receiver and keeps all nine
 cleanup homes, giving a 928-byte common prefix, but emits the second checked
-end after the advance rather than before it. Neither control replaces the
-current source. See `sol40-both-if-color.trace.txt` and the
-`SolSc40-suffix-term-first` comparison.
+end after the advance rather than before it. Naming both ends before
+`std::advance(last, -1)` keeps that prefix and emits the calls in native order,
+but introduces iterator stores before the second check and grows the payload
+by 32 bytes (`SolSc59-native-flags+advance-after-first.json`). Keep the
+expression with the two direct end calls until both their checked values and
+stack homes agree.
 
 The diagnostic link with the font-command change and native CSV/tree
 providers also returns at `+0x525`, but chooses frame `0x290` (first difference
