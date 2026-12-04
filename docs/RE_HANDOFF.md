@@ -27,10 +27,11 @@ scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update 
 ```
 
 Expect this comparison to fail until the full payload and cleanup match. The
-COFF baseline is in `build/scenario-command-work/sol94-selected-formal.json`; the
-private `RootCompleteRelocations` link, command JSON and providers are retained
-for diagnosing provider choice. Use the current CSV link recipe, not an older
-copy. [Local inputs](ARTIFACTS.md) lists what the link needs.
+latest replay is `build/scenario-command-work/sol122-exact-first-scenario-command-update.json`.
+The roster and character-wave calls now target their real providers, with the
+same payload and EH regions. For a diagnostic link, use the current CSV inputs
+with `build/scenario-command-work/sol-link-trial.py`.
+[Local inputs](ARTIFACTS.md) lists what the link needs.
 
 Other large open functions:
 

@@ -23,6 +23,14 @@ See `build/font-markup-work/sol108-selected-diff.txt`,
 `sol108-selected-eh.json` and `sol108-br-and-exits.txt`. Five exact COFF
 entries, four linked leaves and both text-texture entries replay unchanged.
 
+Calling `::operator new[]` directly, naming the allocation count, and
+inlining a helper for allocation and copy all reproduce the same complete
+1,744-byte candidate. The pending stack argument is not sensitive to those
+allocation spellings. Splitting the ruby byte count and text pointer back
+into independent locals restores the `0x314` frame, not the target `0x31C`.
+See `sol122-token-lifetimes.txt` and `sol122-ruby.txt` in
+`build/font-markup-work/`.
+
 ## Ruby text span and the accent exit
 
 Keeping the ruby byte count and text pointer together recovers the native

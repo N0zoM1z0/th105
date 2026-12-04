@@ -28,6 +28,13 @@ source order, leaves the loader's same six SIB differences. See
 `sol116-bootstrap.txt` and `sol116-selected-bootstrap*.json` in
 `build/score-load-work/`.
 
+The six clear-loop differences survive grouping the real record fields into
+key and counter subobjects, including assignment through a nested POD. Those
+controls reproduce the full current candidate. Explicit field-by-field
+assignment generates a different 1,698-byte loader with a different vector
+copy loop. Keep the implicit record copy and investigate how VC8 forms the
+address before the fold. See `sol124-record-copy.txt` in `build/score-load-work/`.
+
 ## Earlier clear-loop and deduplication diagnosis, 2026-12-02
 
 The complete loader still emits **1,672 bytes / 521 instructions with seven
