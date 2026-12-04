@@ -80,12 +80,11 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
 
 ## Next large functions
 
-- **Scenario interpreter `0x00458440`:** unselected. The shared suffix
-  predicate puts 21 of 23 destinations at their native addresses in the
-  6,216-byte payload. Commands 1 and 2 still start at different addresses.
-  First difference is the saved head at `0x00458662`. A separate flag and
-  iterator control reaches a 928-byte matching prefix and all nine cleanup
-  receiver encodings, but changes the suffix checks' order. See
+- **Scenario interpreter `0x00458440`:** unselected. All 77 bytes of the
+  command 1 append and marker searches match, with 21 of 23 destinations
+  exact. The first difference is the saved head at `0x00458662`. The second
+  synchronized pop matches both cursor checks; VC8's zero register makes the
+  mutation four bytes short even with the real VC8 `pop_front()`. See
   [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet

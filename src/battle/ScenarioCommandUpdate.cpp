@@ -247,15 +247,6 @@ struct ScenarioStandPath {
     __forceinline ~ScenarioStandPath() {}
 };
 
-static __forceinline bool scenario_suffix_is_last(const std::string &line,
-    const char *marker)
-{
-    bool found = false;
-    if (marker)
-        found = marker - scenario_string_data(line) + 1 == line.size();
-    return found;
-}
-
 signed char CScenarioData::update()
 {
     CScenarioData &s = *this;
@@ -431,8 +422,12 @@ signed char CScenarioData::update()
                 reinterpret_cast<const unsigned char *>(scenario_string_data(text->arg0_08)), '@'));
             const char *slash = reinterpret_cast<const char *>(_mbsrchr(
                 reinterpret_cast<const unsigned char *>(scenario_string_data(text->arg0_08)), '\\'));
-            const bool continuation = scenario_suffix_is_last(text->arg0_08, slash);
-            const bool wait = scenario_suffix_is_last(text->arg0_08, at);
+            bool continuation = false;
+            if (slash)
+                continuation = slash - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
+            bool wait = false;
+            if (at)
+                wait = at - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
             if (wait) {
                 scenario_erase_suffix(s.string_4b8);
                 reinterpret_cast<ScenarioTextRebuildView *>(this)->rebuild_text(&s.string_4b8);

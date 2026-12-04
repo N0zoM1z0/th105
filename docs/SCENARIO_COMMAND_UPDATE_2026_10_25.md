@@ -2,12 +2,14 @@
 
 ## Current comparison
 
-Computing each trailing-marker predicate with the same inline helper moves
-21 of the 23 switch destinations to their native addresses. Only commands 1
-and 2 still start at different addresses: `0x00458C82` instead of
-`0x00458C86`, and `0x00458FF6` instead of `0x00458FF3`. Both searches and the
-priority of `@` over `\` are unchanged. The complete canonical payload now
-has 1,394 unequal bytes, down from 2,908; the first difference is unchanged.
+Testing the two trailing markers with separate guarded assignments keeps
+ESI on the command and EDI on the accumulated text. The append and both
+multibyte searches match all 77 bytes at `0x00458DA4..0x00458DF0`. The
+complete payload has 1,378 unequal bytes, down from 1,394 with the shared
+predicate helper. The `@` branch still takes priority over `\`.
+
+Of the 23 switch destinations, only commands 1 and 2 differ: `0x00458C82`
+instead of `0x00458C86`, and `0x00458FF6` instead of `0x00458FF3`.
 
 A pretest `while (!s.state_50c)` replaces the guarded `do` loop. VC8 no
 longer inserts the eight-byte entry jump and alignment sequence, and still
@@ -50,13 +52,16 @@ difference from the branch at `0x004585EE` to the stack operand at
 the within-block index is at `+0x1C`, not `+0x28`.
 
 Giving the checked cursor separate construction and dereference operations,
-then updating the typed `ShortDeque8` directly on pop, recovers the native
-count-first order at `0x004586FF` and `0x00458A43`. The first strict guard now
-matches all 15 bytes through its failure call. The second matches the load
-and add but still uses EDI rather than EBX for the saved head. The typed
-pop checkpoint changed four bytes in those two loads and adds
-(`sol31-pop-guard-windows.json`). Calling the header's
-`begin()` and dereference directly instead outlines the dereference.
+then updating the typed `ShortDeque8` directly, recovers the native
+count-first loads. The second pop's two cursor checks now match all 32
+bytes at `0x00458A32..0x00458A51`, with the saved head in EBX. The next
+block is still four bytes short: VC8 keeps zero in EDX and moves the
+capacity to EBX. Replacing the mutation alone with the VC8 header's
+`std::deque<short>::pop_front()` emits the same complete payload as the
+typed mutation in the shared-predicate baseline (`SolSc42-secondpop-vc8-member`).
+Focus on the caller's register lifetimes rather than rewriting the head
+and count arithmetic. Replacing the checked read as well either outlines
+`front()` or emits an unmatched iterator dereference.
 
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
@@ -80,8 +85,8 @@ current source. See `sol40-both-if-color.trace.txt` and the
 The diagnostic link also returns at `+0x525`, but chooses frame `0x290`
 and a nonexact `find`. Both suffix calls still reach the exact iterator
 provider. Continue stack-lifetime trials in COFF. Evidence under
-`build/scenario-command-work/`: `sol40-final-envelope.json`,
-`sol40-final-stand.json` and `sol40-final-link-providers.json`. The
+`build/scenario-command-work/`: `sol42-final-envelope.json`,
+`sol42-final-stand.json` and `sol42-final-link-providers.json`. The
 interpreter remains unselected.
 
 ## Earlier continuation and frame controls
