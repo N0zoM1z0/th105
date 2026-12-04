@@ -1,116 +1,89 @@
 # TH10.5 reconstruction handoff
 
-Work against the original Japanese TH10.5 v1.06a only. The target SHA-256 is
-`56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-[Generated progress](PROGRESS.md) and the ledgers distinguish reviewed
-ownership, selected source and canonical exactness.
+Reconstruct only the original Japanese TH10.5 v1.06a executable
+(`resources/th105.exe`, SHA-256
+`56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`).
+[Generated progress](PROGRESS.md) is the current count. The origin ledger
+separates authored code from compiler output; `implemented.csv` records
+selected source and `matches.csv` records exact authored bodies.
 
-## Resume here
+## Resume with the Scenario interpreter
 
-**Scenario interpreter `0x00458440`** is the largest known unmatched authored
-function. Start with `src/battle/ScenarioCommandUpdate.cpp` and the
-[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md). The current
-candidate has the native 6,121-byte callable and 6,216-byte payload, with
-1,275 bytes still different. The local slot-activation and first control-word
-send paths now match, as do the font and packed-color commands. Of the 23
-switch destinations, only cases 1 and 2 are displaced. The first mismatch is
-the saved deque head at `0x00458662`. Both locked pops now use the SDK's
-checked const iterator and `pop_front()` without changing the payload or
-unwind data. The second pop's cursor checks match; its mutation is four bytes
-short because VC8 keeps zero and capacity in different registers. The outgoing string for
-`install_character` also uses the wrong unwind receiver home. Keep the exact
-77-byte append/search window while resolving those lifetimes. Switching Stand
-or case 7 to the inline texture-result overload is byte-neutral; it does not
-repeat the constructor fix below.
+`CScenarioData::update` at `0x00458440` is the largest known unmatched authored
+function. Its [source](../src/battle/ScenarioCommandUpdate.cpp) is a diagnostic
+candidate, not a selected implementation. It has the native 6,121-byte body
+and 6,216-byte payload, with 1,275 differences. Twenty-one of 23 switch
+destinations and eight of nine cleanup receiver encodings agree.
+
+Start at `0x00458662`, the first different saved deque-head displacement.
+Both locked operations already use the SDK's checked iterator and
+`pop_front()`. The second pop matches the cursor checks but its mutation is
+four bytes short. Cases 1 and 2 are displaced; preserve the 77-byte
+append/search span and the matched font and packed-color commands while
+working on the suffix iterators and outgoing strings. See the
+[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the rejected
+controls and `build/scenario-command-work/sol191-envelope.json` for the
+current payload, switch and unwind evidence.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 ```
 
-Expect this comparison to fail until the full payload and cleanup match. The
-latest replay is
-`build/scenario-command-work/sol191-exact-first-scenario-command-update.json`.
-The roster, character-wave, slot activation and stage/music calls target
-their real providers. The nine slot accessor calls resolve on
-`FighterPhaseContext`. The stage/music binding preserves the candidate
-payload and EH. For a diagnostic link,
-use the current CSV inputs with `build/scenario-command-work/sol-link-trial.py`.
-[Local inputs](ARTIFACTS.md) lists what the link needs.
+A mismatch is expected. The command compares the callable body; the local
+`build/scenario-command-work/sol-scnext-envelope.py` also reports the switch
+destinations and cleanup receivers from the generated COFF object. The roster,
+character-wave, slot activation and stage/music edges use their actual
+providers. Use the COFF build for lifetime trials; the optional paired link
+uses `build/scenario-command-work/sol-link-trial.py` and the preserved
+[local inputs](ARTIFACTS.md).
 
-Other large open functions:
+## Other large open functions
 
-- **Design loader `0x0040B000`:** the guarded posttest object loop and
-  explicit number-list insertion recover the four allocation calls, one
-  shared growth call. Naming the sprite pivots restores both cleanup homes.
-  Keeping the sign-extended gauge kind before reading the texture index
-  restores the native 2,696-byte payload and the complete pre-dispatch block.
-  Binding the number entry before the ID test aligns the final map and list
-  calls. The same binding in the sprite case restores the spill order. The
-  handle-vector insert provider `0x0040C8F0` matches all 628 body and 167 EH
-  bytes with the native SDK allocator edge. The loader still differs by 1,353
-  bytes, first at the saved receiver (`0x0040B04A`).
-  Keep both cleanup homes while restoring that receiver and the per-case code.
-  See the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- **Font markup `0x00411FA0` (1,744 bytes):** rebuilding line-break X before
-  advancing Y leaves 516 differences. The frame is still four bytes short.
-  Assigning into a default-constructed token string matches the GS handler
-  in a control, but moves the deque home farther from native. The accent
-  helper `0x00411DF0` has a closed 417-byte body with 218 differences;
-  its glyph caller remains exact. The CIL parser now uses the real SDK
-  `std::string::at` edge to the exact 33-byte helper `0x00412920` without
-  changing its payload or EH. The linked renderer `0x00412670` recovers
-  the native 326-byte extent and now differs by 80 bytes, first at its
-  Shift-JIS range branch. See the [markup frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md)
-  and [renderer note](TEXT_FONT_PACKED_INPUT_2026_10_22.md).
-- **Score load `0x0042F6F0` (1,672 bytes):** sharing the per-character loop
-  index fixes the deduplication operand. Six SIB bytes remain in the inlined
-  vector clear. The actual SDK insertion chain through `0x0042DFC0`,
-  `0x0042DF10` and `0x0042DBE0` matches all bodies and the insert's 167 EH
-  bytes. The writer and shared buffer cleanup remain exact. The exact defaults
-  sibling's clear gives a control for recovering the address fold without
-  replacing the SDK operation. See the [score note](SCORE_LOAD_2026_10_26.md).
-- **Bitmap texture load `0x00409080` (1,106 bytes):** scoping the bitmap
-  array to the DDS-failure path restores most of the base-image and mip loop
-  bytes in place. The 1,100-byte candidate has 414 differences and exact EH.
-  The first differing spill remains `0x004090CD`; the DDS result branch and
-  square-capability/creation tail are next. See the
-  [bitmap loader note](BITMAP_TEXTURE_LOADING_2026_10_30.md). Pixel upload
-  `0x0041AE60` still has the native `0x10` frame and
-  1,041-byte envelope, with 619 bytes still different. Its callable is one
-  byte short; both index maps match and four of eight destinations agree.
-  The related BMP palette reader `0x00419A60` is exact (1,047 body bytes,
-  88 EH bytes). Keeping it unexported through the exact dispatcher
-  `0x00408F70` restores the entry load order; both loop padding spans match.
+- **Design loader `0x0040B000`:** 1,353 differences in a 2,696-byte payload.
+  The first is the saved receiver at `0x0040B04A`. Keep the matched pre-dispatch
+  block and loop back-edge, both cleanup homes, and four list allocations
+  followed by one shared growth call. A sprite control checks the texture
+  handle earlier but spills its address; both insertion calls are still
+  five bytes late in that control. The handle-vector insert `0x0040C8F0`
+  matches; the map's inner `_Insert` `0x0040C3D0` is an identified VC8 provider
+  with exact EH but different rotation inlining. See the
+  [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+- **Font markup `0x00411FA0`:** 516 differences in 1,744 bytes. The standalone
+  COFF candidate has the target argument roles but a frame four bytes short.
+  The linked parser passes the cursor in EDX instead of the font. Its six
+  checked-character calls reach the exact SDK `at` body at
+  `0x00412920`; its original ownership is still in review. The exact
+  `std::string` C-string equality overload `0x00412A20` is compiler-owned;
+  both profile-menu callers now use it directly. Renderer `0x00412670`
+  retains native extent with 80 differences. See the
+  [frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md),
+  [SDK provider note](TEXT_FONT_MARKUP_CHECKED_2026_10_21.md), and
+  [renderer note](TEXT_FONT_PACKED_INPUT_2026_10_22.md).
+- **Score load `0x0042F6F0`:** six SIB differences in 1,672 bytes, all in the
+  SDK's inlined vector clear. The exact defaults sibling uses the target
+  operand order. Compiling defaults and load in the same TU in either order,
+  or sharing a typed inline clear helper, leaves the loader unchanged.
+  The outlined growth chain, its 167 EH bytes, the writer and the shared
+  buffer destructor already match. See the [score note](SCORE_LOAD_2026_10_26.md).
+- **Bitmap texture load `0x00409080`:** 414 differences across the shared
+  extent; the 1,100-byte candidate is six bytes short. The DDS-failure scope
+  restores most of the base-image and mip loops and preserves exact EH.
+  Work on the DDS argument spills at `0x004090CD`, then the result branch and
+  texture-creation tail. Upload `0x0041AE60` has 619 differences in the native
+  1,041-byte envelope, with both index maps matching. The related palette
+  reader `0x00419A60` is exact. See the
+  [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
 
-Other linked blockers are the UDP endpoint list's owner/packet transport and
-vector ABI ([`0x00415C10`](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md)), the
-CSV parser's caller-private EDI/RET0 and default-branch inlining
-([`0x0040F200`](CSV_FILE_LOADING_2026_10_29.md)), and BGM stream start's aligned
-frame and first resource check ([`0x00402A00`](BGM_PLAYBACK_WORKER_2026_10_31.md#stream-start-calls-directsound-directly)).
-
-## Recent exact checkpoints
-
-- **Fighter battle reset `0x00460200`:** 1,247 callable bytes and all 21
-  relocations match. Naming the two `int` lookup keys removes the last 13
-  register-encoding differences. The exact extended-reset caller and deque
-  providers stayed exact. See the [reset note](FIGHTER_BATTLE_RESET_2026_10_27.md).
-- **Profile deck constructor `0x0044AAC0`:** 2,136 callable and 380 remote
-  cleanup/EH bytes match. The real inline texture-result overload fixes
-  later register allocation even though the early loader call already
-  compared equal. See the [constructor note](PROFILE_DECK_CONSTRUCTOR_2026_10_29.md).
-- **BMP loader `0x00419FF0`:** 2,230 callable, 2,277 payload and 88 EH bytes
-  match. The narrow reader link and four-entry palette groups recover the
-  stack and spills; comparison includes the compact dispatch map. See the
-  [BMP note](CBITMAP_BMP_EH_2026_10_19.md).
-- **Reimu action root `0x00496540`:** 46,138 callable and 47,008 payload bytes
-  match, including all 22 jump tables and remote code. See the
-  [Reimu note](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md#complete-match-801-and-811-share-a-retire-tail)
-  and [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md) for the method.
+To rank the remaining authored functions by size, run
+`scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size`.
+For a completed large root, see [Reimu `0x00496540`](REIMU_OBJECT_ACTION_SWITCH_2026_11_23.md#complete-match-801-and-811-share-a-retire-tail)
+and the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md): the comparison
+includes all 22 jump tables and the owned remote code.
 
 ## Before editing source
 
 Read [AGENTS.md](../AGENTS.md) and the [matching contract](BUILD_MATCHING.md).
-Check the shared worktree and pinned inputs:
+Check the worktree and current target with:
 
 ```sh
 git status --short --branch
@@ -119,8 +92,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 scripts/repo-python scripts/validate-tracking.py --require-target
 ```
 
-Run one bounded VC8/analyzer job at a time. Replay the affected unit and
-accepted consumers rather than the whole corpus. Compare the complete owned
-code, relocations, dispatch data and applicable EH before giving exact credit.
-Preserve both Wine prefixes, analyzer projects and detached worktrees. Commit
-verified checkpoints as `gpt-6.2-sol: <summary>`.
+Keep VC8 trials serial and use `nice -n 10`. Replay only the affected units and
+accepted consumers; compare complete owned code, relocations, switch data and
+applicable EH before giving exact credit. Preserve both Wine prefixes, analyzer
+projects and detached worktrees. Commit verified checkpoints as
+`gpt-6.2-sol: <summary>`.

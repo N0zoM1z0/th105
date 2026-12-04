@@ -35,10 +35,10 @@ extents and relocations. Historical objects or receipts do not replace it.
   `build/reimu-object-owner-closure-20261022/` and its provider inputs retain a
   qualified 48-object compiler context. Related private recipes remain under
   `.analysis/`.
-- `build/design-load-work/` retains the active loader diagnostics, including
-  `ExactFirst_CsvFileLoading-sol45-trace.*`. Rebuild the selected graph with
-  `exact-first-csv-file-loading`; the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md)
-  distinguishes the unmatched loader from its exact linked peers.
+- Design's C2 stack and list-growth traces remain in `build/design-load-work/`.
+  Rebuild the selected graph with `exact-first-csv-file-loading`; the
+  [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md) distinguishes the
+  unmatched loader from its exact linked peers.
 - `build/scenario-command-work/` retains the `RootCompleteRelocations` link,
   `RootCompleteRelocations-commands.json`, real provider objects and the stack
   listing. Its scoped link uses the current `ExactFirst_CsvFileLoading.link.json`
@@ -46,13 +46,15 @@ extents and relocations. Historical objects or receipts do not replace it.
   old trial objects; see the [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 - C2 traces use `build/bgm-frame-work/c2.pdb`, its symbol map, `c2dis.py` and
   `build/reimu-tail-work/opnames.json`. Keep these shared diagnostic inputs even
-  if the old Reimu or BGM trial images are discarded.
+  if the old Reimu or BGM trial images are discarded. Score's active address
+  formation traces (`sol69-*` and `sol98-*`, including the traced objects)
+  remain under `build/score-load-work/`.
 - Keep the best unresolved BGM start graph
   (`build/bgm-loading-work/align-separate-volume-public-handoff*`) and the
   UDP owner cleanup trial (`build/udp-ctor-work/address-deque-tidy-ob0*`).
-  Their current questions are in [the handoff](RE_HANDOFF.md). Ordinary
-  discarded trial binaries can be regenerated from the retained source
-  recipes when needed.
+  See the [BGM stream start](BGM_PLAYBACK_WORKER_2026_10_31.md#stream-start-calls-directsound-directly)
+  and [UDP endpoint list](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md) notes for
+  the unresolved frame and ABI details.
 - Font native witnesses and execution inputs remain under
   `build/font-markup-stack-20261021/` and `build/font-blend-20261021/`.
   In particular, `local.bin` in the latter is a harness input.
@@ -63,9 +65,11 @@ Generated products belong under `build/`; private analysis belongs under
 `.analysis/`. `build/match-units/` and `build/origin-anchors/` contain regenerable
 working outputs. Rebuild the affected units when fresh proof is
 needed. The closed BMP and profile-deck roots replay through
-`exact-first-cbitmap-bmp` and `exact-first-profile-deck-constructor`; old trial
-objects are not inputs. The original Boost link driver recompiles every
-`original-*.obj` from pinned inputs before linking.
+`exact-first-cbitmap-bmp` and `exact-first-profile-deck-constructor`; the BMP
+palette reader replays through `exact-first-csv-file-loading`. Their numbered
+experimental link images, object files and maps are not inputs to those
+commands. The original Boost link driver recompiles every `original-*.obj`
+from pinned inputs before linking.
 Keep reference SDK/library inputs required by the configured tools. The optional VC8
 manual cache can be downloaded again with `scripts/repo-python
 scripts/reference-vc8.py --fetch`; its source manifest and page index stay in Git.

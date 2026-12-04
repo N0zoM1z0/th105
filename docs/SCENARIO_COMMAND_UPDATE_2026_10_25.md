@@ -36,8 +36,8 @@ the following color command (case 18), without changing its source. Rewriting
 the color expression alone did not change its output. Binding the backdrop
 name to a string reference for the `BLACK` comparison also restores the
 native argument push order. Case 8 still differs at two register operands and
-three stack operands. The complete relocated payload has 1,285 unequal bytes,
-down from 1,378 before the two changes; see `sol54-backdrop-formal.json` and
+three stack operands. At that checkpoint, differences across the full payload
+fell from 1,378 to 1,285; see `sol54-backdrop-formal.json` and
 `sol54-backdrop-envelope.json` under `build/scenario-command-work/`.
 
 Testing the two trailing markers with separate guarded assignments keeps
@@ -340,15 +340,15 @@ The target's other suffix iterator uses `esp+58`. Separate assignments to
 the real suffix iterators can restore the missing 16 frame bytes, but only
 in variants that outline `std::string::end()`, a call absent from the target.
 The checked inline constructor control removes that call and loses the frame
-increase. See `SolSc10-frame-hoist.*` and `SolSc10-suf-AB-assign-after.*`.
+increase.
 
 With the direct external iterator call, `erase(end() - 1, end())` retains
 both native calls in the focused link and reduces the shared-iterator
 control to a 6,224-byte payload. The frame and scan/receiver slots are
 unchanged. All nine cleanup parents agree, and the seven Stand/render
 cleanup receiver encodings now match; the event and outgoing-string
-receivers still differed. See `SolSc10-suffix-real-hoist-expr.*`. This
-control provided the scan lifetimes for the footer-reload trial above.
+receivers still differed. This control provided the scan lifetimes for the
+footer-reload trial above.
 
 Without inline visibility for the SDK dereference, the locked peek outlined
 `.front()` or the dereference in ordinary COFF. In the earlier closed CIL
@@ -504,16 +504,14 @@ Do not restore compiler code to authored totals.
 
 ## Continuing from this checkout
 
-Source checkpoints are `a8f54b17` and `3332d45b`. Current strict results and the
-private source graph remain under `build/scenario-command-work/`. The handoff
-link command predates the added CSV `ScriptCommandTree` CIL and
-`ScriptStringCompare` COFF inputs. `sol-link-trial.py` takes the current ordered
-CSV objects from `build/match-units/ExactFirst_CsvFileLoading.link.json`;
-with those inputs the baseline links and reproduces the +81 mismatch
-(`ScenarioCommandUpdate.linked-compare.json`). To regenerate the assembly
-listing, omit `/GL` from the compile command in
-`RootCompleteRelocations-commands.json` and add `/FAs` and a `/Fa` path
-under `build/`.
+Start with the COFF diagnostic in [the handoff](RE_HANDOFF.md). For a focused
+LTCG control, `build/scenario-command-work/sol-link-trial.py` substitutes the
+ordered CSV objects from `build/match-units/ExactFirst_CsvFileLoading.link.json`
+into the preserved `RootCompleteRelocations` recipe. The resulting link is a
+separate compiler context; use `sol191-envelope.json` for the current COFF
+payload. To regenerate the assembly listing, omit `/GL` from the compile
+command in `RootCompleteRelocations-commands.json` and add `/FAs` and a `/Fa`
+path under `build/`.
 
 Use hash-attested raw PE analysis, or attest a fresh Factory-native IDA session
 before using it. No active IDA semantic session was used for these comparisons.

@@ -148,10 +148,9 @@ are controls, not alternate sources to select.
 At `0x0040B101`, the target saves the handle-vector pointer before calling
 `_Assign_n`; the bounds check at `0x0040B1C5` reloads that pointer. Binding
 one reference before the rectangle constructor and using it in both loops
-(`SolDesign42-handles-before-ctor`) keeps the vector in EDI across the
-constructor. It puts the bounds check at the correct offset and emits
-2,666/2,696 bytes, but still reloads the owner and recomputes `+4` in the
-loop. The cleanup homes and frame do not change. Native buffer starts are
+keeps the vector in EDI across the constructor. The bounds check lands at
+its native offset and the sizes are 2,666/2,696 bytes, but the loop still
+reloads the owner and recomputes `+4`. The cleanup homes and frame do not change. Native buffer starts are
 264 bytes apart despite the 260-byte clears; packing them into an ordinary
 struct loses those gaps.
 
@@ -224,9 +223,8 @@ case 1 joins case 6 at the final push before allocation. The target joins
 only after allocation, at `0x0040B9DA`, and uses ESI for the head and EDI
 for the new node. Binding the list before the object loop keeps all four
 allocations, but puts the head in EDI, calls `_Incsize` four times and grows
-the frame (`SolDesign45-lists-cache`). In the native number case, the pointer
-for the list node's by-reference argument is already saved at `ESP+0x58`
-before testing the ID at `0x0040B98B`. The other three cases use `ESP+0x2C`
+the frame. In the native number case, the list node's by-reference argument
+is already saved at `ESP+0x58` before the ID test at `0x0040B98B`. The other three cases use `ESP+0x2C`
 for that argument. Giving the number object a named base pointer before the
 ID test, or before the number reads, still gives three allocation calls;
 the compiler delays materializing its address until the list operation.
