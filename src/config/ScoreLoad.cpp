@@ -27,38 +27,38 @@ bool ScoreDataDefaultsView::load_42f6f0()
     decoded.read(primary_available_1c, sizeof(primary_available_1c));
     decoded.read(secondary_available_30, sizeof(secondary_available_30));
     music_paths_44.clear();
-    count = decoded.read_u32();
+    decoded.read(&count, sizeof(count));
     for (unsigned index = 0; index < count; ++index) {
         unsigned key;
         decoded.read(&key, sizeof(key));
         music_paths_44.insert(key);
     }
     available_items_50.clear();
-    count = decoded.read_u32();
+    decoded.read(&count, sizeof(count));
     for (unsigned index = 0; index < count; ++index) {
         unsigned key;
         decoded.read(&key, sizeof(key));
         available_items_50.insert(key);
     }
     common_counts_9c.clear();
-    count = decoded.read_u32();
+    decoded.read(&count, sizeof(count));
     for (unsigned index = 0; index < count; ++index) {
         int key = static_cast<int>(decoded.read_u32());
         int value = static_cast<int>(decoded.read_u32());
-        common_counts_9c.insert(std::pair<int, int>(key, value));
+        common_counts_9c.insert(std::map<int, int>::value_type(key, value));
     }
     unsigned characters = decoded.read_u32();
     for (unsigned character = 0; character < characters; ++character) {
         character_counts_a8[character].clear();
-        count = decoded.read_u32();
+        decoded.read(&count, sizeof(count));
         unsigned index;
         for (index = 0; index < count; ++index) {
             int key = static_cast<int>(decoded.read_u32());
             int value = static_cast<int>(decoded.read_u32());
-            character_counts_a8[character].insert(std::pair<int, int>(key, value));
+            character_counts_a8[character].insert(std::map<int, int>::value_type(key, value));
         }
         records_198[character].clear();
-        count = decoded.read_u32();
+        decoded.read(&count, sizeof(count));
         for (index = 0; index < count; ++index) {
             ScoreDefaultRecord24 record;
             decoded.read(&record, sizeof(record));

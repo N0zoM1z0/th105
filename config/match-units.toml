@@ -24174,7 +24174,7 @@ source = "src/config/ScoreLoad.cpp"
 object = "build/match-units/ExactFirst_ScoreLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete 1672-byte score loader with six remaining SIB differences in vector clear. The actual SDK push_back, insert and _Insert_n bodies match at 0x0042DFC0, 0x0042DF10 and 0x0042DBE0. Shared buffer cleanup is verified with the writer. See docs/SCORE_LOAD_2026_10_26.md."
+notes = "Exact 1672-byte score loader. Direct count reads and map value_type construction restore the checked vector-clear operand order. The SDK push_back, insert and _Insert_n bodies also match; loader and insertion EH replay separately. See docs/SCORE_LOAD_2026_10_26.md."
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042F6F0"

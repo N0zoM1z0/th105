@@ -63,12 +63,6 @@ for lifetime trials; the optional paired link uses
   [frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md),
   [SDK provider note](TEXT_FONT_MARKUP_CHECKED_2026_10_21.md), and
   [renderer note](TEXT_FONT_PACKED_INPUT_2026_10_22.md).
-- **Score load `0x0042F6F0`:** six SIB differences in 1,672 bytes, all in the
-  SDK's inlined vector clear. The exact defaults sibling uses the target
-  operand order. Compiling defaults and load in the same TU in either order,
-  or sharing a typed inline clear helper, leaves the loader unchanged.
-  The outlined growth chain, its 167 EH bytes, the writer and the shared
-  buffer destructor already match. See the [score note](SCORE_LOAD_2026_10_26.md).
 - **Bitmap texture load `0x00409080`:** 414 differences across the shared
   extent; the 1,100-byte candidate is six bytes short. The DDS-failure scope
   restores most of the base-image and mip loops and preserves exact EH.
@@ -77,6 +71,10 @@ for lifetime trials; the optional paired link uses
   1,041-byte envelope, with both index maps matching. The related palette
   reader `0x00419A60` is exact. See the
   [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
+
+[Score load `0x0042F6F0`](SCORE_LOAD_2026_10_26.md) is now exact: direct count
+reads plus direct construction of the map's `value_type` restore the six
+remaining SIB bytes in the SDK's unchanged vector clear.
 
 To rank the remaining authored functions by size, run
 `scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size`.

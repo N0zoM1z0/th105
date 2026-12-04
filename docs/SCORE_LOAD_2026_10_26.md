@@ -1,53 +1,43 @@
 # ScoreData loader `0x0042F6F0`
 
-`src/config/ScoreLoad.cpp` is registered as source-present, not exact. Under
-VC8 SP1 with `/O2 /GS /GR /EHsc /MT`, all 1,672 bytes compare with six SIB
-encoding differences. The target body begins at `0x0042F6F0`, has 521 reached
-instructions and returns at `0x0042F795`, `0x0042F876` and `0x0042FD77`.
+`src/config/ScoreLoad.cpp` matches all **1,672 bytes** under VC8 SP1
+`/O2 /GS /GR /EHsc /MT`. The body has 521 reached instructions and returns
+at `0x0042F795`, `0x0042F876` and `0x0042FD77`. Its relocated SHA-256 is
+`603c5bbb9b498dd93944cab66f78b15ad41887b5fa3ec77b890ba47dd1e54ccf`.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-score-load --compare --json
 ```
 
-Expect the loader comparison to report a mismatch; its compared SDK
-providers match. The canonical candidate SHA-256 is
-`0ecc22bb37fefc5aab1b4c8b9ec7eb12b4a8fb49f3350782f30da517c20176ce`.
-See `sol171-formal.json` and `sol203-clear-inputs.txt` under
-`build/score-load-work/`.
+The loader's 33-byte GS handler, three cleanup funclets and 60-byte EH
+metadata also match, along with the vector insertion chain and the bootstrap
+caller. See `sol220-exact-first-*.json`, `sol220-eh.txt` and
+`sol220-insertion.json` under `build/score-load-work/`.
 
-## The exact defaults sibling isolates the vector-clear mismatch
+## Count and map decoding restore the vector-clear operand order
 
-The six SIB bytes at `0x0042FBC9`, `0x0042FBCF`, `0x0042FBD6`,
-`0x0042FBDD`, `0x0042FBE4` and `0x0042FBEB` belong to the generic copy
-loop left by VC8's inlined, checked `vector::clear()`. The target uses the
-source cursor (EAX) as base and destination delta (ECX) as index; the candidate
-reverses them. This is not the copy that reads a record from the file. The
-older seventh difference, at `0x0042FCE3` in the second deduplication key
-lookup, was fixed by sharing the count and record loop index within each
-character. Sharing that index with the common-count loop brings it back.
+Read the five container counts directly into the reused `count` with
+`ScoreBuffer::read`. Construct the two maps' `value_type` directly from the
+key and value rather than converting a `pair<int, int>`. Each change alone
+leaves the six mismatches; together they reproduce the whole function. The
+SDK's checked `vector::clear()` and the implicit record copy are unchanged.
 
-The exact defaults function `0x0042ED70` uses the same library operation. Its
-stores at `0x0042F2D4` through `0x0042F2FC` have the target operand order. In a
-read-only SP1 backend trace, the `LEA` already takes the cursor first in
-Defaults and the delta first in Load at entry to `Color`. `CmdDoFoldDef`
-(`0x10C246D0`) transfers that order to the six stores. Compare the earlier
-formation of those `LEA` operands using `sol98-*-address-origin.txt`,
-`sol98-*-machine-pass.txt` and `sol69-clear-phase.gdb` in
-`build/score-load-work/`. The final store fold is not where the orders diverge.
+The inlined clear's generic copy loop uses the source cursor (EAX) as the
+SIB base and the destination delta (ECX) as the index. A read-only VC8 SP1
+trace shows both the loader and the already exact defaults function start
+with cursor first after loop induction elimination. `FactCanonSort`
+(`0x10B26860`) reverses the loader's `OPADD` when its delta ranks 91,392
+against the cursor's 87,872. Count reads alone narrow the gap to 32. With
+both source changes the cursor ranks 87,648 and the delta 84,224, so the
+compiler keeps cursor first. `BuildAddr` carries that order into the `LEA`,
+and `CmdDoFoldDef` copies it into all six stores. See `sol218-{load,defaults}.txt`,
+`sol219-trace-counts-read.txt` and `sol220-rank-selected.txt`.
 
-Keep the genuine clear and implicit record copy. Explicit `erase` with
-checked-iterator locals shrinks the body to 1,666 bytes and still swaps the
-SIB operands. A vector reference across clear, lookup and insertion outlines
-an exact 31-byte SDK `size()` at `0x0042C960` but worsens the loader. A record
-returned by value, nested POD assignment, separate key/value reads and the
-RTM headers are byte-neutral; copying each field individually changes the
-loop. Naming counts and using a signed or const character count are also
-neutral. The actual bootstrap caller and the defaults sibling were each
-compiled with the loader in both source orders without changing the body.
-A shared typed inline clear and outlining the defaults call were neutral.
-Combining the writer with the loader in a single TU hit conflicting Win32
-declarations, so that control did not produce a comparison. See `sol98-*`,
-`sol116-bootstrap.txt`, `sol124-record-copy.txt` and `sol203-*`/`sol204-*`.
+Explicit `erase` with separate iterator locals lost six bytes. Compiling
+alongside the bootstrap or defaults, binding the record-vector receiver,
+and changing the record copy did not solve the operand order. Keep the
+character-map and record loops' shared `index`; sharing it with the common
+map loop changes the second deduplication lookup at `0x0042FCE3`.
 
 ## Exact surrounding code
 
@@ -60,9 +50,8 @@ declarations, so that control did not produce a comparison. See `sol98-*`,
 - Both load and persist use an eight-byte `ScoreBuffer`. Its 17-byte
   destructor at `0x0042C910` clears the cursor at `+4` before array delete.
   Four native cleanup funclets tail-jump to that destructor. The writer
-  `0x0042D3F0` matches all 1,155 callable bytes. The loader's own 117 EH bytes
-  and writer's 111 EH bytes match separately. See `sol92-eh.txt` and
-  `sol92-final-persist.json`.
+  `0x0042D3F0` matches all 1,155 callable bytes and 111 EH bytes. See
+  `sol92-final-persist.json` and `sol220-eh.txt`.
 - The exact scene bootstrap `0x0043E2E0` calls the loader at `0x0043F0ED`
   with ECX set to the score object at `0x006FCC98`. Its 3,722 callable and
   158 EH bytes match with the typed receiver. See `sol116-bootstrap.txt`.
