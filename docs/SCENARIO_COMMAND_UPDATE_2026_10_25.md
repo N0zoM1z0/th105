@@ -60,8 +60,11 @@ capacity to EBX. Replacing the mutation alone with the VC8 header's
 `std::deque<short>::pop_front()` emits the same complete payload as the
 typed mutation in the shared-predicate baseline (`SolSc42-secondpop-vc8-member`).
 Focus on the caller's register lifetimes rather than rewriting the head
-and count arithmetic. Replacing the checked read as well either outlines
-`front()` or emits an unmatched iterator dereference.
+and count arithmetic. Anchoring the checked cursor directly to `ShortDeque8`
+instead of the enclosing state brings the first difference forward to `+81`.
+Using native `front()` or `begin()` in the peek either leaves an outlined
+operation or loses the matching span. The inline texture-result overload is
+byte-neutral in Stand and case 7, so neither replaces the current source.
 
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled

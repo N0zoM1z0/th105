@@ -1,11 +1,10 @@
 # CBitmapData BMP loader: fresh boundary and source-form audit
 
-Scope: original Japanese TH10.5 v1.06a, SHA256
-`56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-Address `0x00419FF0`, authored/source-present in
-`src/assets/CBitmapDataRuntime.cpp`, unit `gpt-web-cbitmap-data-runtime`.
-This checkpoint adds **no exact credit**. Historical prose is a hypothesis;
-current target instructions and fresh comparisons take precedence.
+The BMP loader at `0x00419FF0` is now exact in `exact-first-cbitmap-bmp`
+(`src/assets/CBitmapDataLinked.cpp`). See [the final complete comparison](CBITMAP_BMP_EH_2026_10_19.md)
+for payload and EH ownership. This note records the earlier
+`gpt-web-cbitmap-data-runtime` boundary and source-form controls against the
+same original Japanese 1.06a target.
 
 ## Exact target observations
 

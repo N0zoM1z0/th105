@@ -33,9 +33,10 @@ list behavior, allocation failures and whole-game execution are not proved.
 
 ## Closed LTCG control (2026-12-02)
 
-A direct typed manager view, a const end query and a named erase result all
-reproduce the selected 201-byte candidate. The erase register rotation remains
-at `+159`; these source controls were discarded.
+Before the const-reference token fix, a direct typed manager view, a const
+end query and a named erase result all reproduced the old 201-byte candidate
+with its erase register rotation at `+159`. The selected COFF source above
+supersedes these controls.
 
 A genuine closed graph now links under VC8 SP1 `/GL`: the unchanged update,
 the actual handle-release body and the actual critical-section methods, with
@@ -44,10 +45,7 @@ independently remains exact at 170/170. The exported update becomes 231 bytes,
 with an aligned frame, and retains the erase register rotation. Its missing
 Scenario caller context remains relevant.
 
-The linker's `/LTCGOUT:filename` emits a native COFF object after successful
-code generation. Reproduce with
-`scripts/repo-python build/scenario-command-work/tracked-ltcg.py`; the script
-extracts the release definition from the existing source and uses this game's
-Wine prefix and pinned static CRT. `tracked-commands.json`,
-`tracked-ltcg-compare.json` and `release-provider.json` retain the commands and
-complete comparisons. No production source or accepted receipt changed.
+The linker emitted a native COFF object with `/LTCGOUT:filename` for this
+control. The standalone release-provider comparison is retained at
+`build/scenario-command-work/release-provider.json`; the old private link
+recipe is not needed for the selected COFF unit above.

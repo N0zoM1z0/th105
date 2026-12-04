@@ -35,17 +35,18 @@ extents and relocations. Historical objects or receipts do not replace it.
   `build/reimu-object-owner-closure-20261022/` and its provider inputs retain a
   qualified 48-object compiler context. Related private recipes remain under
   `.analysis/`.
-- Rebuild the selected design-loader graph with
-  `exact-first-csv-file-loading`. Current diagnostics are under
-  `build/design-load-work/`; see the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- The current Scenario interpreter graph lives in `build/scenario-command-work/`.
-  Keep its command JSON, real provider objects and source/binding inputs,
-  `RootCompleteRelocations` outputs, current comparisons and stack listing.
-  Its link also needs prebuilt inputs under `build/match-units/`; do not clear
-  that directory wholesale before handoff. See the
-  [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
-- Pinned C2 tracing uses `build/bgm-frame-work/c2.pdb`, its symbol map and
-  `c2dis.py`; retain those inputs and the relevant private GDB recipes.
+- `build/design-load-work/` retains the active loader diagnostics, including
+  `ExactFirst_CsvFileLoading-sol45-trace.*`. Rebuild the selected graph with
+  `exact-first-csv-file-loading`; the [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md)
+  distinguishes the unmatched loader from its exact linked peers.
+- `build/scenario-command-work/` retains the `RootCompleteRelocations` link,
+  `RootCompleteRelocations-commands.json`, real provider objects and the stack
+  listing. Its scoped link uses the current `ExactFirst_CsvFileLoading.link.json`
+  and prebuilt providers in `build/match-units/`. Keep these when pruning the
+  old trial objects; see the [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+- C2 traces use `build/bgm-frame-work/c2.pdb`, its symbol map, `c2dis.py` and
+  `build/reimu-tail-work/opnames.json`. Keep these shared diagnostic inputs even
+  if the old Reimu or BGM trial images are discarded.
 - Keep the best unresolved BGM start graph
   (`build/bgm-loading-work/align-separate-volume-public-handoff*`) and the
   UDP owner cleanup trial (`build/udp-ctor-work/address-deque-tidy-ob0*`).
@@ -61,9 +62,10 @@ extents and relocations. Historical objects or receipts do not replace it.
 Generated products belong under `build/`; private analysis belongs under
 `.analysis/`. `build/match-units/` and `build/origin-anchors/` contain regenerable
 working outputs. Rebuild the affected units when fresh proof is
-needed. The original Boost link driver recompiles every `original-*.obj`
-from its pinned inputs before linking, so those intermediates can be removed
-after the linked image, map and receipt are recorded.
+needed. The closed BMP and profile-deck roots replay through
+`exact-first-cbitmap-bmp` and `exact-first-profile-deck-constructor`; old trial
+objects are not inputs. The original Boost link driver recompiles every
+`original-*.obj` from pinned inputs before linking.
 Keep reference SDK/library inputs required by the configured tools. The optional VC8
 manual cache can be downloaded again with `scripts/repo-python
 scripts/reference-vc8.py --fetch`; its source manifest and page index stay in Git.

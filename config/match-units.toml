@@ -1998,7 +1998,7 @@ source = "src/characters/CommandGates.cpp"
 object = "build/match-units/CrossV106a_CommandGatesFamily.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Eight original command-gate family roots remain canonical exact. Additional complete front-card gate494450 emits950/native950 but is nonexact+72 and source-present only. Current fighter-phase/counter/lookup callees are independently bound."
+notes = "Nine exact command-gate roots. The 950-byte front-card gate at 0x00494450 compares the window directly, reads action_id_13c in the 696 range test, and uses literal lookup keys that reuse the dead parameter slot."
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493AC0"
@@ -13067,7 +13067,7 @@ source = "src/ui/ReplayMenuUpdate.cpp"
 object = "build/match-units/GptWeb_ReplayMenuUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current 132-byte CMenuReplay dispatcher. Two GuideOverlay updates publish the active guide, initial-press cancel exits early, and byte-sized state dispatch forwards to exact mode/delete and the separately reconstructed nonexact browse root through call-site bool ABI views."
+notes = "Exact 132-byte replay menu dispatcher. Two GuideOverlay updates publish the active guide before byte-sized dispatch through the mode, delete and browse call sites. The browse root is compared separately in exact-first-replay-menu-browse."
 
 [[units.gpt-web-replay-menu-update.functions]]
 address = "0x00446C90"
@@ -18128,7 +18128,7 @@ source = "src/ui/ProfileMenuCleanup.cpp"
 object = "build/match-units/GptWeb_ProfileMenuCleanup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Current ProfileMenuBaseData cleanup @ 0x00431390, called by the canonical-exact CProfileMenu destructor. Existing lifetime source proves texture handle +0 and exact TitleResourceManager release. Natural source is 28/29: standalone VC8 hoists the handle load before the null test, while target compares memory then reloads. Keep nonexact; do not use volatile or fake reloads."
+notes = "Exact 29-byte ProfileMenuBaseData cleanup at 0x00431390. Releasing its DesignTextureHandle through the handle-class overload preserves the native check and reload."
 
 [[units.gpt-web-profile-menu-base-cleanup.functions]]
 address = "0x00431390"
@@ -18176,7 +18176,7 @@ source = "src/config/ScoreObservations.cpp"
 object = "build/match-units/GptWeb_ScoreObservations.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Second-order ScoreData observed-record statistic updater reached from the source-recovered Fighter spell-sequence consumer. The exact-owner direct-edge census does not reach this callee, so the unit preserves nested call-graph boundary evidence. Natural checked-vector source is 182/191 and remains nonexact."
+notes = "Exact 191-byte observed-record statistic updater. This is a second-order callee of the Fighter spell-sequence consumer; the checked-vector source is verified independently."
 
 [[units.gpt-web-score-observations.functions]]
 address = "0x0042D010"
@@ -18478,7 +18478,7 @@ source = "src/audio/BgmServiceRuntime.cpp"
 object = "build/match-units/GptWeb_BgmServiceRuntime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
-notes = "BGM fade 70/70, set-level 69/69 and transition 153/153. The used aligned gain input restores the native frame in the actual private transition call path. Scheduling and stop remain nonexact."
+notes = "Exact linked BGM scheduling (143 bytes), stop (98), fade (70), set-level (69), and transition (153). Embedded buffer members reproduce the scheduling and stop paths; the aligned gain input restores the private transition frame."
 link_runtime = "static"
 link_data_targets = [
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
@@ -20704,7 +20704,7 @@ source = "src/characters/MarisaInputPolicy.cpp"
 object = "build/match-units/ExactFirst_MarisaInputPolicy.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Marisa primary slot50 input policy4B9FA0;7664 callable bytes/full7768-byte payload. Nonexact full-body checkpoint; reviewed Sakuya-family changes with pointer-only views; no complete owner layout claim."
+notes = "Exact 7664-byte Marisa primary slot 50 input policy at 0x004B9FA0. The action 412 alternatives choose 431 or 412 with if/else and share the reset/return, preserving the native merge."
 
 [[units.exact-first-marisa-input-policy.functions]]
 address = "0x004B9FA0"
@@ -21915,7 +21915,7 @@ source = "src/battle/CommonFighterActionInitialization.cpp"
 object = "build/match-units/ExactFirst_CommonFighterActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a shared action initializer477830;4849 callable/full5521 payload. Two remapped action tables and one16-way card-level table. Main remains nonexact; no helper or exact credit from declaration-only interfaces."
+notes = "Exact shared action initializer at 0x00477830: 4849 callable and 5521 total payload bytes, including two remapped action tables and the 16-way card-level table."
 
 [[units.exact-first-common-fighter-action-initialization.functions]]
 address = "0x00477830"
@@ -22100,7 +22100,7 @@ source = "src/characters/SuikaActionInitialization.cpp"
 object = "build/match-units/ExactFirst_SuikaActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Suika primary slot3C5AD4A0;2577 callable/full3171 target payload. Correct unsigned-to-float RNG transport and complete eight-spawn packet loop. Whole3139 remains nonexact after two neutral controls; preserve residual."
+notes = "Exact Suika slot 3C action initializer at 0x005AD4A0: 2577 callable and 3171 payload bytes. Includes unsigned-to-float RNG transport and the eight-spawn loop."
 
 [[units.exact-first-suika-action-initialization.functions]]
 address = "0x005AD4A0"
@@ -22412,7 +22412,7 @@ source = "src/characters/KomachiActionInitialization.cpp"
 object = "build/match-units/ExactFirst_KomachiActionInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete JP1.06a Komachi primary slot3C5F6700;1971 callable/full2496 target payload. Full2496 source remains nonexact at49 unmasked bytes in550/551 block placement and its destinations. Preserve finite publication/join controls; source-present only."
+notes = "Exact Komachi slot 3C action initializer at 0x005F6700: 1971 callable and 2496 payload bytes, including the action 550/551 join and dispatch data."
 
 [[units.exact-first-komachi-action-initialization.functions]]
 address = "0x005F6700"
@@ -24075,7 +24075,7 @@ source = "src/ui/ProfileDeckRender.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete2521-byte CProfileDeckEdit render448F60,744 target instructions. First complete source compared immediately. Typed sprite storage, native GS/EH, actual reused/default-assigned count iterator and independent half-scale stores recover2521/D4. Complete source remains nonexact1622 positions; first449268. Missing-count stack-offset inference was rejected by native/candidate 32-event fixture; zero default retained. Finite FP/store/visibility controls recorded."
+notes = "Exact 2521-byte profile deck render callable at 0x00448F60. Computing the row offset as 16.0f * row emits the native fimul and restores the deque operand order. The missing-count default is zero."
 
 [[units.exact-first-profile-deck-render.functions]]
 address = "0x00448F60"
@@ -27558,7 +27558,7 @@ source = "src/engine/LinePrimitive.cpp"
 object = "build/match-units/ExactFirst_LinePrimitive.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete148-byte line renderer with two20-byte XYZRHW/diffuse vertices. Native Z0, RHW1, single-precision half-pixel subtractions; real D3D9 calls. Whole148/148 remains nonexact+20 scheduling/zero-argument formation. No exact credit or register forcing."
+notes = "Exact 148-byte line renderer with two 20-byte XYZRHW/diffuse vertices. Passing a default DesignTextureHandle to the real binder preserves the native unbind sequence."
 
 [[units.exact-first-line-primitive.functions]]
 address = "0x00401180"
@@ -27693,7 +27693,7 @@ source = "src/ui/ProfileDeckDisplay.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckDisplay.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete439-byte selected-card display root; source440 remains nonexact+95 due optional-resource CSE/virtual-call scheduling. Actual typed sprite interface and class-return texture result; no header changes or artificial liveness."
+notes = "Exact 439-byte selected-card display callable at 0x00448B40. Class-typed record texture handles preserve the optional sprite-texture call sequence."
 
 [[units.exact-first-profile-deck-display.functions]]
 address = "0x00448B40"
@@ -27817,7 +27817,7 @@ source = "src/characters/CharacterDestructor.cpp"
 object = "build/match-units/ExactFirst_CharacterDestructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete905-byte Character destruction including remote checked-deque loop and both cold range-error tails. Real four-byte handle-class vector restores native erase boundary; parent remains one SIB byte nonexact. Spell owner4619C0 is independently canonical101 with all117 EH bytes.."
+notes = "Exact 905-byte Character destructor with the checked-deque tail paths. The four-byte handle class restores the vector erase boundary. The 101-byte spell owner destructor at 0x004619C0 replays independently with its 117 EH bytes."
 
 [[units.exact-first-character-destructor.functions]]
 address = "0x00462CE0"
@@ -27902,7 +27902,7 @@ source = "src/ui/ProfileMessageUpdate.cpp"
 object = "build/match-units/ExactFirst_ProfileMessageUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete source for298-byte message update: choice visibility, accept and cancel paths. Natural294-byte source remains nonexact due zero-return sharing; no exact credit."
+notes = "Exact 298-byte profile message update. An else-if chain with one trailing return 0 preserves the native visibility, accept and cancel joins."
 
 [[units.exact-first-profile-message-update.functions]]
 address = "0x0043F6E0"
@@ -29274,7 +29274,7 @@ source = "src/ui/MenuConnectJoinState.cpp"
 object = "build/match-units/ExactFirst_ConnectJoinState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete699-byte middle-state policy and60-byte switch tables. Full source remains nonexact on branch sharing and receiver preparation; no prefix or helper credit."
+notes = "Exact 699-byte connection join-state callable. Switch cases break to one trailing true return, using the typed local status object."
 
 [[units.exact-first-connect-join-state.functions]]
 address = "0x00444490"
@@ -31221,7 +31221,7 @@ source = "src/ui/ProfileCharacterSelectPreview.cpp"
 object = "build/match-units/ExactFirst_ProfileCharacterPreview.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete178-byte preview policy using actual CProfileCharacterSelect and CSprite. Existing clear-versus-character-load scheduling mismatch remains; no exact credit."
+notes = "Exact 178-byte character preview callable. Uses the actual CProfileCharacterSelect, CSprite and TitleResourceManager release helper."
 
 [[units.exact-first-profile-character-preview.functions]]
 address = "0x004484F0"
@@ -31441,7 +31441,7 @@ source = "src/battle/ScenarioEventParser.cpp"
 object = "build/match-units/ExactFirst_ScenarioEventParser.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Native scenario event parser45A7A0; source present and nonexact. EH handler address is a prologue witness only; no cleanup EH equality is inferred."
+notes = "Exact 543-byte scenario event parser callable at 0x0045A7A0. The selected-column local and source-value local have disjoint lifetimes. The callable comparison binds the handler address; it does not compare remote EH."
 
 [[units.exact-first-scenario-event-parser.functions]]
 address = "0x0045A7A0"
@@ -31576,7 +31576,7 @@ source = "src/battle/SpellDataFinalize.cpp"
 object = "build/match-units/ExactFirst_SpellFinalizeNatural.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete natural checked-deque spell finalization candidate; no exact credit without a whole-body match."
+notes = "Exact 260-byte spell finalization callable with checked deque operations, including three compared alignment bytes."
 
 [[units.exact-first-spell-finalize-natural.functions]]
 address = "0x00432200"
@@ -31628,7 +31628,7 @@ source = "src/ui/ProfileEditorSelection.cpp"
 object = "build/match-units/ExactFirst_ProfileEditorSelection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "ProfileEditor selection update follows the verified controller mode/reset and text publication paths; whole 330-byte source candidate remains nonexact against the 333-byte target. No exact-byte credit."
+notes = "Exact 333-byte ProfileEditor selection update. DesignTextureHandle release preserves the native controller mode/reset and text publication paths."
 
 [[units.exact-first-profile-editor-selection.functions]]
 address = "0x00427C60"
@@ -31649,7 +31649,7 @@ source = "src/ui/ProfileMenuPrimary.cpp"
 object = "build/match-units/ExactFirst_ProfileMenuPrimary.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Profile menu primary state policy is source-present; callable remains 246 bytes against 256 target, with a 2-byte alignment and 28-byte source switch table. No exact-byte credit."
+notes = "Exact 256-byte primary profile menu update. Break cases inside an else-if chain share one trailing true return."
 
 [[units.exact-first-profile-menu-primary.functions]]
 address = "0x0044BCF0"
@@ -31861,7 +31861,7 @@ source = "src/ui/MenuConfigSecondary.cpp"
 object = "build/match-units/GptWeb_MenuConfigSecondary.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Five-case CMenuConfig secondary selection 0x00440FF0 with real cursor binder; source remains nonexact and its switch table is not accepted. No exact credit."
+notes = "Exact 413-byte CMenuConfig secondary selection callable at 0x00440FF0. Uses the real cursor binder and TH105_CLAMP for the three option clamps."
 
 [[units.gpt-web-menu-config-secondary.functions]]
 address = "0x00440FF0"
@@ -32067,7 +32067,7 @@ source = "src/ui/MenuConnectRender.cpp"
 object = "build/match-units/ExactFirst_MenuConnectRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete Connect menu render candidate including its switch table; remains nonexact."
+notes = "Exact 752-byte Connect menu render callable. The cursor column sum rereads cursor_3f8.selection in each term."
 
 [[units.exact-first-menu-connect-render.functions]]
 address = "0x004418D0"
@@ -32108,7 +32108,7 @@ source = "src/ui/TitleRender.cpp"
 object = "build/match-units/ExactFirst_TitleRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete title-screen render candidate; remains nonexact."
+notes = "Exact 417-byte title-screen render callable. Uses CSprite::set_scale and direct indexed menu-row reads."
 
 [[units.exact-first-title-render.functions]]
 address = "0x00425740"
@@ -32128,7 +32128,7 @@ source = "src/network/NetworkClientSnapshotImport.cpp"
 object = "build/match-units/ExactFirst_NetworkClientSnapshotImport.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete client snapshot import candidate with scoped critical-section guard; remains nonexact."
+notes = "Exact 399-byte client snapshot import callable. The scoped critical-section guard encloses the import; the sequence is stored before clearing both pacing values."
 
 [[units.exact-first-network-client-snapshot-import.functions]]
 address = "0x0044F200"
