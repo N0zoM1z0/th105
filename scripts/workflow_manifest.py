@@ -356,6 +356,11 @@ def unit_input_digest(name: str, unit: dict[str, Any]) -> tuple[str, list[str]]:
     if not source.is_relative_to(ROOT / "src"):
         paths.update(source.parent.glob("*.h"))
     if unit["kind"] == "linked_candidate":
+        linked_functions = unit.get("functions", [])
+        if any(f.get("bitmap_array_callbacks") for f in linked_functions):
+            paths.add(ROOT / "scripts" / "linked_bitmap_callbacks.py")
+        if any(f.get("design_object_vtables") for f in linked_functions):
+            paths.add(ROOT / "scripts" / "linked_design_vtables.py")
         paths.update(repository_path(path) for path in unit.get("linked_coff_sources", []))
         paths.update(repository_path(entry["source"]) for entry in unit.get("linked_cil_sources", []))
         paths.update(ROOT / path for path in (

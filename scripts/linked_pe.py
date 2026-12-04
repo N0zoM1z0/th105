@@ -186,8 +186,10 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
     functions = unit.get("functions")
     if not isinstance(functions, list) or not functions or any(not isinstance(f, dict) for f in functions):
         raise ValueError("linked unit needs function contracts")
+    from linked_design_vtables import validate as validate_design_vtables
     for function in functions:
         validate_error_tails(function)
+        validate_design_vtables(unit, function)
         alignment = function.get("alignment_sites", [])
         if (not isinstance(alignment, list) or len(alignment) > 8
                 or len(set(alignment)) != len(alignment)
@@ -1615,6 +1617,13 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             sys.modules[__name__], function, pe, game, functions, exports,
             cil_owner, start, raw, target, c.target_bytes)
         refs, eh_reports, extra_entries = internal_refs, [], ()
+        function_vtables = vtables
+        if function.get("design_object_vtables"):
+            from linked_design_vtables import witnesses as design_vtable_witnesses
+            function_vtables = [*vtables, *design_vtable_witnesses(pe, game,
+                parse_map_symbols(map_text), functions, cil_owner, ledger)]
+            if len({v["source_address"] for v in function_vtables}) != len(function_vtables):
+                raise ValueError("design vtable witnesses overlap another contract")
         bitmap_callbacks = []
         if function.get("bitmap_array_callbacks"):
             from linked_bitmap_callbacks import witnesses as bitmap_callback_witnesses
@@ -1629,7 +1638,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
                 internal_refs, bindings, resolve, game_range, c.target_bytes)
         if "eh_cleanup" in function:
             refs, eh_reports = cleanup_eh(function, pe, game, functions, exports, cil_owner,
-                start, raw, target, refs, bindings, vtables, resolve, game_range, c.target_bytes,
+                start, raw, target, refs, bindings, function_vtables, resolve, game_range, c.target_bytes,
                 source_switches=source_switches, target_switches=target_switches,
                 source_alignment=source_alignment, target_alignment=target_alignment)
         seed = None
@@ -1640,7 +1649,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             seed = (offset, table["source_address"],
                     vptr_seed_stores(decode_closed_body(target, address), offset, table["target_address"]))
         code, calls, data_refs = canonicalize(raw, start, address, bindings, resolve,
-            (IMAGE_BASE, IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), game_range, vtables,
+            (IMAGE_BASE, IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), game_range, function_vtables,
             internal_refs=refs, external_exits=error_exits,
             alignment_sites=source_alignment, switches=source_switches,
             extra_entries=extra_entries, vptr_seed=seed)
@@ -1671,7 +1680,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             "first_mismatch": mismatch, "failure": None,
             "target_executable_sha256": target_hash, "target_sha256": hashlib.sha256(target).hexdigest(),
             "object_compared_sha256": hashlib.sha256(code).hexdigest(), "replayed_rel32": calls,
-            "validated_data_references": data_refs, "validated_vtables": vtables,
+            "validated_data_references": data_refs, "validated_vtables": function_vtables,
             "global_lifecycle_witness": (texture_witness if function.get("private_texture_global")
                 else globals_witnesses.get(function.get("private_global", {}).get("object"))),
             "validated_cleanup_eh": eh_reports,

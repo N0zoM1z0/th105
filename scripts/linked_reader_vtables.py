@@ -39,24 +39,25 @@ def validate(unit, data_keys):
 
 def inspect_table(pe, address, expected, type_name, candidates=None):
     import linked_pe as core
-    raw = core.readonly_data(pe, address, 20)
-    entries = list(struct.unpack("<5I", raw))
-    if address % 4 or entries != expected or core.primary_type_name(pe, address) != type_name:
-        raise ValueError("reader vtable entries or primary RTTI disagree")
+    size = 4 * len(expected)
+    raw = core.readonly_data(pe, address, size)
+    entries = list(struct.unpack(f"<{len(expected)}I", raw))
+    if not entries or address % 4 or entries != expected or core.primary_type_name(pe, address) != type_name:
+        raise ValueError("vtable entries or primary RTTI disagree")
     for entry in entries:
         section = pe.get_section_by_rva(entry - pe.OPTIONAL_HEADER.ImageBase)
         if (section is None or not section.Characteristics & 0x20000000
                 or (candidates is not None and entry not in candidates)):
-            raise ValueError("reader vtable slot is not an executable candidate")
-    following, = struct.unpack("<I", core.readonly_data(pe, address + 20, 4))
+            raise ValueError("vtable slot is not an executable candidate")
+    following, = struct.unpack("<I", core.readonly_data(pe, address + size, 4))
     section = pe.get_section_by_rva(following - pe.OPTIONAL_HEADER.ImageBase)
     if section is not None and section.Characteristics & 0x20000000:
-        raise ValueError("reader vtable has an unsupported sixth slot")
+        raise ValueError("vtable has an extra executable slot")
     # The fixed-base target has stripped relocations; its complete table bytes
-    # above are pinned. The relocatable source must own all five HIGHLOW fields.
+    # above are pinned. The relocatable source must own every HIGHLOW field.
     if candidates is None:
-        core.validate_body_relocations(pe, address, 20,
-                                      [{"field_offset": 4 * i} for i in range(5)])
+        core.validate_body_relocations(pe, address, size,
+                                      [{"field_offset": 4 * i} for i in range(len(entries))])
     return raw
 
 

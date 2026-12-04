@@ -1035,6 +1035,43 @@ class LinkedPeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             reader.inspect_table(bad, vt, entries, ".?AVCFileReader@@")
 
+    def test_design_vtables_require_the_real_loader_contract(self):
+        from linked_design_vtables import LOADER, validate
+
+        unit = dict(source="src/battle/ScriptFileLoading.cpp", link_runtime="static")
+        function = dict(symbol_base=LOADER, address="0x0040B000", design_object_vtables=True,
+                        eh_cleanup=dict(handler="0x006BE6A6", info="0x006E4E68"), switch_payload={})
+        validate(unit, function)
+        for change in (dict(address="0x00409080"), dict(design_object_vtables=1),
+                       dict(eh_cleanup={}), dict(vptr_seed={})):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "design vtables"):
+                validate(unit, dict(function, **change))
+        with self.assertRaisesRegex(ValueError, "design vtables"):
+            validate(dict(unit, source="src/other.cpp"), function)
+
+    def test_nine_slot_vtable_rejects_last_slot_and_relocation_changes(self):
+        from linked_reader_vtables import inspect_table
+
+        pe = VTablePe()
+        base = linked.IMAGE_BASE
+        vt, col, desc = [base + v for v in (0x2010, 0x2050, 0x3020)]
+        slots = [base + 0x1010 + 16 * i for i in range(9)]
+        struct.pack_into("<I9I", pe.data, 0x200c, col, *slots)
+        struct.pack_into("<5I", pe.data, 0x2050, 0, 0, 0, desc, col + 20)
+        name = b".?AVCSprite@@\0"
+        pe.data[0x3028:0x3028 + len(name)] = name
+        pe.DIRECTORY_ENTRY_BASERELOC = [SimpleNamespace(entries=[
+            SimpleNamespace(rva=0x2010 + 4 * i, type=3) for i in range(9)])]
+        inspect_table(pe, vt, slots, ".?AVCSprite@@")
+        for offset in (0x2030, 0x2034):
+            bad = copy.deepcopy(pe)
+            struct.pack_into("<I", bad.data, offset, slots[0])
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                inspect_table(bad, vt, slots, ".?AVCSprite@@")
+        pe.DIRECTORY_ENTRY_BASERELOC[0].entries.pop()
+        with self.assertRaises(ValueError):
+            inspect_table(pe, vt, slots, ".?AVCSprite@@")
+
     def test_native_vtable_owner_rtti_slot_and_readonly_storage_are_independent(self):
         pe = VTablePe()
         vt, col, descriptor, entry = [linked.IMAGE_BASE + v for v in (0x2010, 0x2040, 0x3020, 0x1010)]

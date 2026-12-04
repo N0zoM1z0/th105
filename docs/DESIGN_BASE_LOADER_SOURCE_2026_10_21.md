@@ -20,9 +20,12 @@ funclets, FuncInfo and unwind map now match. The whole candidate emits
 payload differences. The 703-byte texture loop now differs at 30 bytes, down
 from 50 before the posttest loop. The sprite case lands at its native address.
 The first body difference remains the saved receiver at `ESP+0x14` instead
-of `+0x1C`. Formal comparison proceeds past EH and stops at an unresolved
-internal address or literal; the bounded diagnostic replays the complete
-body and table (48 REL32, 24 HIGHLOW).
+of `+0x1C` (`0x0040B04A`). The formal comparison now reaches this mismatch
+with all 48 REL32 and 24 HIGHLOW fields checked, including the seven switch
+destinations. It verifies the eight installed vtables against their primary
+RTTI and all 54 virtual slots before replaying vptr stores. The complete
+`%s%s` and IEEE `-1.0f` literals are checked separately. The formal and local
+replays produce the same canonical payload.
 
 The earlier 2,654-byte control matched the file cleanup but placed the vector
 four bytes too low. Grouping the vector with the filename length reached its
@@ -34,10 +37,11 @@ pivot calculations also loses the file cleanup, even though the sprite and
 number cases then both land at their native addresses. Keep the named pivots
 without that extra reference. See `sol115-pivot-lifetimes.txt`.
 
-All 17 accepted CSV/design entries, four standalone gauge/base entries and
-the rectangle/list providers replay exact. See
-`build/design-load-work/ExactFirst_CsvFileLoading-replay.json` and the
-`sol118-*` reports.
+All 17 accepted CSV/design entries replay exact in the formal context;
+`sol120-formal.json` and `sol120-peers.json` are under
+`build/design-load-work/`. The four standalone gauge/base entries and the
+rectangle/list providers replayed exact after the last source change
+(`sol118-*`).
 
 ## Exact rectangle construction boundary
 

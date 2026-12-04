@@ -37,9 +37,9 @@ Other large open functions:
 - **Design loader `0x0040B000`:** the guarded posttest object loop and
   explicit number-list insertion recover the four allocation calls, one
   shared growth call. Naming the sprite pivots restores both cleanup homes.
-  The 2,658/2,666-byte callable still differs, and formal replay needs typed
-  internal-address bindings. Keep both cleanup homes while restoring the
-  saved receiver and per-case code. See the
+  The formal replay now covers the complete body and switch table, with the
+  first difference at the saved receiver (`0x0040B04A`). Keep both cleanup
+  homes while restoring that receiver and the per-case code. See the
   [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Font markup `0x00411FA0` (1,744 bytes):** rebuilding line-break X before
   advancing Y leaves 516 differences. The frame is still four bytes short.
