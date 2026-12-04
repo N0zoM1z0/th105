@@ -24171,7 +24171,7 @@ source = "src/config/ScoreLoad.cpp"
 object = "build/match-units/ExactFirst_ScoreLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete 1672-byte score loader. Shared map/record loop index fixes the deduplication SIB operand; the six inlined vector-clear SIB operands still differ. Common ScoreBuffer cleanup is verified with the writer unit. See docs/SCORE_LOAD_2026_10_26.md."
+notes = "Complete 1672-byte score loader with six remaining SIB differences in vector clear. The actual SDK push_back, insert and _Insert_n bodies match at 0x0042DFC0, 0x0042DF10 and 0x0042DBE0. Shared buffer cleanup is verified with the writer. See docs/SCORE_LOAD_2026_10_26.md."
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042F6F0"
@@ -24191,6 +24191,40 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 dir32_targets = ["??_7PlainFileReader@th105@@6B@=??_7CFileReader@@6B@"]
+
+[[units.exact-first-score-load.functions]]
+address = "0x0042DFC0"
+symbol_base = "?push_back@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAEXABUScoreDefaultRecord24@th105@@@Z"
+rel32_targets = [
+  "??$_Uninit_fill_n@PAUScoreDefaultRecord24@th105@@IU12@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@YAXPAUScoreDefaultRecord24@th105@@IABU12@AAV?$allocator@UScoreDefaultRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CEA0",
+  "__invalid_parameter_noinfo=0x0068A143",
+  "?insert@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@V32@ABUScoreDefaultRecord24@th105@@@Z=0x0042DF10",
+]
+
+[[units.exact-first-score-load.functions]]
+address = "0x0042DF10"
+symbol_base = "?insert@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@V32@ABUScoreDefaultRecord24@th105@@@Z"
+rel32_targets = [
+  "__invalid_parameter_noinfo=0x0068A143",
+  "?_Insert_n@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@IABUScoreDefaultRecord24@th105@@@Z=0x0042DBE0",
+]
+
+[[units.exact-first-score-load.functions]]
+address = "0x0042DBE0"
+symbol_base = "?_Insert_n@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@IABUScoreDefaultRecord24@th105@@@Z"
+rel32_targets = [
+  "?_Xlen@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@KAXXZ=0x004298F0",
+  "?size@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QBEIXZ=0x0042C960",
+  "??$_Allocate@UScoreDefaultRecord24@th105@@@std@@YAPAUScoreDefaultRecord24@th105@@IPAU12@@Z=0x0042CAD0",
+  "??$_Uninit_copy@PAUScoreDefaultRecord24@th105@@PAU12@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@YAPAUScoreDefaultRecord24@th105@@PAU12@00AAV?$allocator@UScoreDefaultRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CDD0",
+  "?_Ufill@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEPAUScoreDefaultRecord24@th105@@PAU34@IABU34@@Z=0x0042D220",
+  "??3@YAXPAX@Z=0x006898EA",
+  "__CxxThrowException@8=0x0068A153",
+  "??$_Umove@PAUScoreDefaultRecord24@th105@@@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEPAUScoreDefaultRecord24@th105@@PAU23@00@Z=0x0042D8F0",
+  "??$_Fill@PAUScoreDefaultRecord24@th105@@U12@@std@@YAXPAUScoreDefaultRecord24@th105@@0ABU12@@Z=0x0042CB30",
+  "??$_Unchecked_move_backward@PAUScoreDefaultRecord24@th105@@PAU12@@stdext@@YAPAUScoreDefaultRecord24@th105@@PAU12@00@Z=0x0042CEF0",
+]
+dir32_targets = ["__ehhandler$?_Insert_n@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@IABUScoreDefaultRecord24@th105@@@Z=score_record_vector_insert_handler"]
 
 [units.exact-first-score-persist]
 kind = "probe"

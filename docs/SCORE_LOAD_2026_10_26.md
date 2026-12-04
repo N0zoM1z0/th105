@@ -35,6 +35,31 @@ assignment generates a different 1,698-byte loader with a different vector
 copy loop. Keep the implicit record copy and investigate how VC8 forms the
 address before the fold. See `sol124-record-copy.txt` in `build/score-load-work/`.
 
+## Exact record-vector growth path
+
+The loader's call at `0x0042FCFB` reaches the actual SDK
+`std::vector<ScoreDefaultRecord24>::push_back` at `0x0042DFC0`. All
+160 bytes match, including the call to `insert` at `0x0042DF10` (170
+bytes), which calls `_Insert_n` at `0x0042DBE0` (713 bytes). The three
+complete bodies are now compared from the loader's own VC8 object by
+`exact-first-score-load`, not inferred from a masked fingerprint in
+the defaults sibling.
+
+The replay also matches the insert's 167 EH bytes: the 27-byte GS handler,
+FuncInfo, unwind and try maps, and two catch-all records targeting
+`0x0042DDB0` and `0x0042DDBC` inside its compared body. Ten additional
+allocator, move, copy and fill destinations match from the same object.
+See `build/score-load-work/sol171-{formal,insertion}.json`. No compiler
+provider is counted as authored code. This rules out the outlined growth
+path as the source of the mismatch; all six differing bytes are still
+in the separate inlined clear path.
+
+Naming the adjacent count pairs or hoisting the real record before the
+inner loop did not change the six SIB encodings. The complete body was
+also unchanged under `/Z7`, `/Ox`, `/Ob1` and `/arch:SSE`. See
+`sol168-named-lifetimes.txt` and `sol169-native-profiles.txt` in the
+same directory.
+
 ## Earlier clear-loop and deduplication diagnosis, 2026-12-02
 
 The complete loader still emits **1,672 bytes / 521 instructions with seven
