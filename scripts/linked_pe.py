@@ -871,6 +871,7 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
                 or vptr_seed_stores(instructions, seed_offset, seed_value) != seed_stores):
             raise ValueError("source vptr seed stores differ from the target")
     from linked_wave_callbacks import typed_push_allowed as wave_callback_push_allowed
+    from linked_bitmap_callbacks import typed_push_allowed as bitmap_callback_push_allowed
     typed = {ref["source_address"]: ref for ref in internal_refs}
     if len(typed) != len(internal_refs) or set(typed) & set(native_vtables):
         raise ValueError("typed internal address roles overlap")
@@ -977,6 +978,9 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
                                or (ref["kind"] == "wave_lifetime_callback"
                                    and instruction.mnemonic == "push"
                                    and wave_callback_push_allowed(ref))
+                               or (ref["kind"] == "bitmap_array_callback"
+                                   and instruction.mnemonic == "push"
+                                   and bitmap_callback_push_allowed(ref))
                                or (ref["kind"] == "eh_handler" and instruction.mnemonic == "push")
                                or (ref["kind"] in {"eh_info", "eh_resume"} and instruction.mnemonic == "mov"
                                    and instruction.operands[0].type == capstone.x86.X86_OP_REG
@@ -1611,6 +1615,13 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             sys.modules[__name__], function, pe, game, functions, exports,
             cil_owner, start, raw, target, c.target_bytes)
         refs, eh_reports, extra_entries = internal_refs, [], ()
+        bitmap_callbacks = []
+        if function.get("bitmap_array_callbacks"):
+            from linked_bitmap_callbacks import witnesses as bitmap_callback_witnesses
+            bitmap_callbacks = bitmap_callback_witnesses(pe, game, functions,
+                parse_map_symbols(map_text), exports, cil_owner, imports, sdk_imports,
+                ledger, c.known_data_targets(), c.target_bytes)
+            refs = [*refs, *bitmap_callbacks]
         if "eh_int_catch" in function:
             from linked_lifecycle import int_catch_eh
             raw, extra_entries, refs, eh_reports = int_catch_eh(function, pe, game, functions,
@@ -1618,7 +1629,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
                 internal_refs, bindings, resolve, game_range, c.target_bytes)
         if "eh_cleanup" in function:
             refs, eh_reports = cleanup_eh(function, pe, game, functions, exports, cil_owner,
-                start, raw, target, internal_refs, bindings, vtables, resolve, game_range, c.target_bytes,
+                start, raw, target, refs, bindings, vtables, resolve, game_range, c.target_bytes,
                 source_switches=source_switches, target_switches=target_switches,
                 source_alignment=source_alignment, target_alignment=target_alignment)
         seed = None
@@ -1667,6 +1678,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             "validated_static_runtime_initializers": runtime_initializers,
             "validated_error_tails": error_reports,
             **({"validated_switch_payload": switch_report} if switch_report is not None else {}),
+            **({"validated_bitmap_callbacks": bitmap_callbacks} if bitmap_callbacks else {}),
             "compared_alignment_sites": function.get("alignment_sites", []),
             "preserved_public_members": preserved_members,
             "private_caller_witness": witness})

@@ -11,16 +11,23 @@ its selected base level before publishing the dimensions, as the target does
 at `0x0040924E`. Format and dimensions remain fields of the first bitmap, not
 separate snapshots across later virtual reads.
 
-The linked candidate is now 1,116/1,106 bytes and remains nonexact. A bounded
-relocation replay checks the whole body, the 46-byte handler, 22-byte array
-cleanup, FuncInfo and unwind map; the EH regions match. The formal linked
-comparison still rejects an unbound internal address: the parent needs typed
-replay of its actual constructor/destructor arguments and format literal.
-Changing upload's row pointers leaves the parent body and its EH replay
-unchanged. All 17 accepted entries of `exact-first-csv-file-loading`, including
-DDS and the palette reader, remain exact. See
-`build/bitmap-texture-work/ExactFirst_CsvFileLoading-replay.json` and
-`sol103-selected-peers.json`.
+The formal comparison now reaches the loader body: 1,116/1,106 bytes,
+first difference `0x004090CD` in the argument spills before the DDS call.
+The 46-byte handler, 22-byte array cleanup, 36-byte FuncInfo and eight-byte
+unwind map all match. The loader passes the actual `CBitmapData` constructor
+and destructor to the VC8 array helpers. The comparator checks both complete
+callback bodies (23 and 21 bytes) in the same image before replaying their
+addresses on `PUSH`. It verifies the primary class RTTI and all five vtable
+slots for the vptr stores, and checks the full `%s_%d.bmp` literal separately.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x00409080 --json
+```
+
+All 17 accepted CSV peers and five standalone bitmap runtime entries replayed
+exact. See `sol113-{formal,peers,bitmap-runtime}.json` in
+`build/bitmap-texture-work/`.
 
 ## BMP palette reader
 

@@ -57,8 +57,8 @@ Other large open functions:
 - **Bitmap texture load `0x00409080` (1,106 bytes):** advancing the actual
   mip cursor restores the indirect load call. The 1,116-byte candidate and
   complete EH replay are in the [bitmap loader note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
-  The formal comparison still needs typed constructor/destructor operands.
-  The pixel upload helper `0x0041AE60` now has the native `0x10` frame and
+  The formal comparison now checks the array callbacks and all EH, then
+  reports the first differing spill at `0x004090CD`. The pixel upload helper `0x0041AE60` now has the native `0x10` frame and
   1,041-byte envelope, with 619 bytes still different. Its callable is one
   byte short; both index maps match and four of eight destinations agree.
   The related BMP palette reader `0x00419A60` is exact (1,047 body bytes,

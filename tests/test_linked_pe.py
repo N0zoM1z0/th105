@@ -36,6 +36,45 @@ class LinkedPeTests(unittest.TestCase):
     game = (0x400000, 0x706000)
     image = (linked.IMAGE_BASE, linked.IMAGE_BASE + 0x5000)
 
+    def test_bitmap_callbacks_require_real_loader_eh(self):
+        from linked_bitmap_callbacks import LOADER, VTABLE
+        from linked_lifecycle import validate_contract
+
+        function = dict(address="0x00409080", symbol_base=LOADER, bitmap_array_callbacks=True,
+                        eh_cleanup=dict(handler="0x006BD9C6", info="0x006E4010"))
+        unit = dict(source="src/battle/ScriptFileLoading.cpp", link_runtime="static",
+                    link_runtime_data=["___security_cookie"], enable_gs=True,
+                    functions=[function])
+        validate_contract(unit, {VTABLE})
+        for change in [dict(address="0x00419F80"), dict(bitmap_array_callbacks=1),
+                       dict(eh_cleanup=dict(handler="0x006BD9C6", info="0x006E4014")),
+                       dict(export_name="arbitrary")]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "bitmap callbacks"):
+                validate_contract(dict(unit, functions=[dict(function, **change)]), {VTABLE})
+
+    def test_bitmap_callback_replays_only_proven_push(self):
+        from linked_bitmap_callbacks import CALLBACKS
+
+        symbol, (target, size) = next(iter(CALLBACKS.items()))
+        source = self.start + 0x100
+        ref = dict(kind="bitmap_array_callback", symbol=symbol, source_address=source,
+                   address=target, size=size, callback_exact=True)
+        operand = struct.pack("<I", source)
+
+        def replay(opcode, witness):
+            return linked.canonicalize(opcode + operand + b"\x58\xc3", self.start,
+                self.target, [], lambda _: None, self.image, self.game,
+                internal_refs=[witness])
+
+        body, _, refs = replay(b"\x68", ref)
+        self.assertEqual(body, b"\x68" + struct.pack("<I", target) + b"\x58\xc3")
+        self.assertEqual([r["field_offset"] for r in refs], [1])
+        for opcode, witness in [(b"\xb8", ref), (b"\xa1", ref),
+                                (b"\x68", dict(ref, size=size - 1)),
+                                (b"\x68", dict(ref, callback_exact=False))]:
+            with self.subTest(opcode=opcode, witness=witness), self.assertRaises(ValueError):
+                replay(opcode, witness)
+
     def test_zero_exit_linker_warning_rejects_build_phase(self):
         # Actual /Os CIL trial: link.exe returned zero despite an unhandled
         # CRT initialization section in the NOENTRY comparison image.

@@ -28556,7 +28556,10 @@ preserve_public_members = ["?clear_commands@CScript@@QAEXXZ"]
 
 link_literals = [
   { symbol = "??_C@_05OHLMCMDJ@1?45?42?$AA@", target = "??_C@_05OHLMCMDJ@1?45?42?$AA@", read_offsets = [0], allow_pointer_push = true },
-  { symbol = "??_C@_07GLGIIGGC@failed?6?$AA@", target = "??_C@_07GLGIIGGC@failed?6?$AA@", read_offsets = [0], allow_pointer_push = true },{ symbol = "??_C@_02PCIJFNDE@?$AN?6?$AA@", target = "??_C@_02PCIJFNDE@?$AN?6?$AA@", read_offsets = [0, 2] }]
+  { symbol = "??_C@_07GLGIIGGC@failed?6?$AA@", target = "??_C@_07GLGIIGGC@failed?6?$AA@", read_offsets = [0], allow_pointer_push = true },
+  { symbol = "??_C@_09HOCHJFHI@?$CFs_?$CFd?4bmp?$AA@", target = "??_C@_09HOCHJFHI@?$CFs_?$CFd?4bmp?$AA@", read_offsets = [0], allow_pointer_push = true },
+  { symbol = "??_C@_02PCIJFNDE@?$AN?6?$AA@", target = "??_C@_02PCIJFNDE@?$AN?6?$AA@", read_offsets = [0, 2] },
+]
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0040F150"
@@ -28998,7 +29001,16 @@ dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_obj
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x00409080"
 symbol_base = "?load@TextureFileLoading@th105@@SIJPAIPBDPAPAUDdsTexture9@2@0@Z"
-rel32_targets = ["?load_dds_texture@th105@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z=0x004094E0", "?upload@TextureFileLoading@th105@@SIXIEPAVCBitmapData@2@PAX@Z=0x0041AE60", "_strcpy_s=0x0068AD95", "_D3DXCreateTexture@32=0x0068989C"]
+bitmap_array_callbacks = true
+eh_cleanup = { handler = "0x006BD9C6", info = "0x006E4010" }
+rel32_targets = [
+  "?load_dds_texture@th105@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z=0x004094E0",
+  "?upload@TextureFileLoading@th105@@SIXIEPAVCBitmapData@2@PAX@Z=0x0041AE60",
+  "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
+  "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
+  "_strcpy_s=0x0068AD95", "_D3DXCreateTexture@32=0x0068989C",
+  "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7",
+]
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0041AE60"

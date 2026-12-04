@@ -78,9 +78,11 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                 != "??1" + match[1] + "@@QAE@XZ")):
             raise ValueError("global symbol and natural lifecycle class identities disagree")
         names.add(symbol)
+    from linked_bitmap_callbacks import validate as validate_bitmap_callbacks
     for f in functions:
         if not isinstance(f, dict):
             continue  # The base contract diagnoses malformed function records.
+        bitmap_loader = validate_bitmap_callbacks(unit, f, data_keys)
         if "eh_int_catch" in f:
             catch = f["eh_int_catch"]
             if (runtime != "static" or runtime_data != ["___security_cookie"]
@@ -113,7 +115,7 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                             ("export_name", "private_global", "private_static_leaf", "vtable_entry")))
             if (not isinstance(eh, dict) or set(eh) != {"handler", "info"}
                     or any(not isinstance(v, str) or not ADDRESS.fullmatch(v) for v in eh.values())
-                    or (not objects and not public_lifetime and not f.get("private_texture_global"))):
+                    or (not (objects or public_lifetime or bitmap_loader or f.get("private_texture_global")))):
                 raise ValueError("cleanup EH requires exact handler/FuncInfo fields and either "
                                  "a global witness or a source member with static CRT cookie and export/private-lifetime-caller proof")
         if "private_global" not in f:
