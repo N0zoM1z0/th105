@@ -16,7 +16,9 @@ and 6,216-byte payload, with 1,275 differences. Twenty-one of 23 switch
 destinations and eight of nine cleanup receiver encodings agree.
 
 Start at `0x00458662`, the first different saved deque-head displacement.
-Both locked operations already use the SDK's checked iterator and
+The prefix control moves both SDK offset spills from the `@` search result's
+home to the Stand width's home without changing the deque source. Both
+locked operations already use the SDK's checked iterator and
 `pop_front()`. The second pop matches the cursor checks but its mutation is
 four bytes short. In the compiler trace, its outer empty test and both zero
 stores share one split live range. The first pop separates its final store

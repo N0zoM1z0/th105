@@ -157,6 +157,20 @@ emitted cursor checks. `sol229-zero-uses.txt` records the split ranges and
 objects have the same relocated payload hash, switch entries and unwind
 receivers (`sol229-traced-envelope.json`, `sol230-envelope.json`).
 
+The first peek's stack differences come from frame packing, not from the
+checked deque operation. In the current SP1 build, both SDK `__Off` spills
+share the DWORD home at settled `ESP+0x1C` with the `@` search result. In the
+928-byte-prefix control, both spills instead share `ESP+0x28` with the Stand
+texture width. Its continuation flag shares `ESP+0x44` with the synchronized
+word, displacing the Stand height to `+0x2C`. The prologue frame size is the
+same in both builds. See the read-only color graphs and relocated bodies in
+`build/scenario-command-work/sol256-{base,native-prefix}-frame.{txt,json}`.
+Moving the Stand outputs into the nonempty branch or into a real inline
+texture setup helper leaves the peek homes unchanged; grouping the outputs
+loses a cleanup home. Explicit iterator-copy controls also failed to keep
+both the prefix and the dispatch layout (`sol257-marker-color.txt`,
+`sol258-stand-scope.txt`). Keep the current candidate.
+
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
 `ESP+0x38`, seven scan arguments at `+0x14`, and event and suffix iterator
