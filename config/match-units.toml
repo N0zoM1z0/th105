@@ -28478,7 +28478,7 @@ rel32_targets = [
  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
  "__invalid_parameter_noinfo=0x0068A143",
  "@__security_check_cookie@4=0x00689D25",
- "?load_texture@BG02TextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+ "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
 ]
 
 [units.exact-first-bg04-constructor]
@@ -28500,7 +28500,7 @@ rel32_targets = [
  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
  "__invalid_parameter_noinfo=0x0068A143",
  "@__security_check_cookie@4=0x00689D25",
- "?load_texture@BG04TextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+ "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
 ]
 
 [units.exact-first-bg16-constructor]
@@ -28520,7 +28520,7 @@ rel32_targets = [
  "?_Assign_n@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@IAEXIABUDesignTextureHandle@th105@@@Z=0x0040C2E0",
  "?_Assign_n@?$vector@VCEffectSprite@@V?$allocator@VCEffectSprite@@@std@@@std@@IAEXIABVCEffectSprite@@@Z=0x004663E0",
  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
- "?load_texture@BG16TextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+ "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
  "__invalid_parameter_noinfo=0x0068A143",
  "@__security_check_cookie@4=0x00689D25",
 ]

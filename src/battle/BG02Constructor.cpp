@@ -4,9 +4,6 @@
 #include "ui/Title.hpp"
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 namespace th105 {
-struct BG02TextureLoadView {
-    DesignTextureHandle load_texture(const char *,unsigned *,unsigned *);
-};
 BG02::BG02() : BackgroundBase()
 {
     initialize_common_4664a0(2,0);
@@ -16,13 +13,25 @@ BG02::BG02() : BackgroundBase()
     for(int i=0;i<16;++i) {
         char path[260];
         wsprintfA(path,"data/background/BG02/left/a%02d.bmp",i);
-        handles_b_24[i*3].value=reinterpret_cast<BG02TextureLoadView *>(&g_title_resource_manager)->load_texture(path,&width,&height).value;
+        {
+            unsigned result;
+            handles_b_24[i*3].value = *g_title_resource_manager.load_texture(
+                &result, path, &width, &height);
+        }
         sprites_b_34[i*3].set_texture_options(handles_b_24[i*3].value,0,0,width,height,0,0);
         wsprintfA(path,"data/background/BG02/center/b%02d.bmp",i);
-        handles_b_24[i*3+1].value=reinterpret_cast<BG02TextureLoadView *>(&g_title_resource_manager)->load_texture(path,&width,&height).value;
+        {
+            unsigned result;
+            handles_b_24[i*3+1].value = *g_title_resource_manager.load_texture(
+                &result, path, &width, &height);
+        }
         sprites_b_34[i*3+1].set_texture_options(handles_b_24[i*3+1].value,0,0,width,height,0,0);
         wsprintfA(path,"data/background/BG02/right/c%02d.bmp",i);
-        handles_b_24[i*3+2].value=reinterpret_cast<BG02TextureLoadView *>(&g_title_resource_manager)->load_texture(path,&width,&height).value;
+        {
+            unsigned result;
+            handles_b_24[i*3+2].value = *g_title_resource_manager.load_texture(
+                &result, path, &width, &height);
+        }
         sprites_b_34[i*3+2].set_texture_options(handles_b_24[i*3+2].value,0,0,width,height,0,0);
     }
     state_64=0;

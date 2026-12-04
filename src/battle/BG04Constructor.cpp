@@ -4,9 +4,6 @@
 #include "ui/Title.hpp"
 
 namespace th105 {
-struct BG04TextureLoadView {
-    DesignTextureHandle load_texture(const char *,unsigned *,unsigned *);
-};
 static const char bg04_cloud2_path[]="data/background/BG04/cloud2.bmp";
 BG04::BG04() : BackgroundBase()
 {
@@ -14,8 +11,11 @@ BG04::BG04() : BackgroundBase()
     handles_b_24.assign(1,0);
     sprites_b_34.assign(1,CEffectSprite());
     unsigned width,height;
-    handles_b_24[0].value=reinterpret_cast<BG04TextureLoadView *>(&g_title_resource_manager)
-        ->load_texture(bg04_cloud2_path,&width,&height).value;
+    {
+        unsigned result;
+        handles_b_24[0].value = *g_title_resource_manager.load_texture(
+            &result, bg04_cloud2_path, &width, &height);
+    }
     sprites_b_34[0].set_texture_options(handles_b_24[0].value,0,0,640,192,320,80);
     state_64=0;
 }

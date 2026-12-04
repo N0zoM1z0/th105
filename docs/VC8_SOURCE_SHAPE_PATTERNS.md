@@ -271,9 +271,22 @@ overloads on `CSpriteEx::set_texture` and `CSpriteEx::set_texture_options` in
 and `CSprite`, while keeping the `unsigned` overloads for existing callers) with
 same-TU forwarding in `src/ui/SelectConstructor.cpp` closed `CSelect_ctor`
 `0x004231A0` to canonical exact 4,247/4,247 main + 461 EH code + 188 EH
-metadata (`fb54df86`, all 12 `CSpriteEx` consumer units verified exact), and
-drops `BG02_ctor` `0x00467F90` from 77 diffs to 2 SIB bytes when paired with
-`std::vector<DesignTextureHandle>`. The binder 0x404DF0 itself is still nonexact.
+metadata (`fb54df86`, all 12 `CSpriteEx` consumer units verified exact).
+
+**Each background texture load has a separate result lifetime.** At
+`0x00467F90`, `0x00468570` and `0x00469100`, call the real
+`TitleResourceManager::load_texture` at `0x00404C90` with a result local scoped
+to the load and assignment. That emits the same code as the previous
+struct-return view without relying on a second nominal receiver type. Sharing
+one result across calls changes the frame. BG04 (335 bytes) and BG16 (868 bytes)
+remain exact, including their shared 55-byte EH code and 52-byte metadata.
+BG02's separate 68-byte EH code and 52-byte metadata match, but its 924-byte
+body still differs at 77 bytes, starting at `0x0046810F` after the left sprite
+bounds check. The previously noted two-SIB result did not reproduce: both
+passing the typed handle and assigning it to the vector are byte-neutral in
+the current build. Naming the sprite before evaluating the handle reorders
+the two bounds checks, which the target performs handle first. See
+`build/bg02-constructor-work/sol213-*` for the focused comparisons.
 
 `CSprite::render_rectangle` 0x4070C0 binds a copy of its handle: the target
 loads `value_04` only after the vertex stores. Passing `value_04` directly lets
