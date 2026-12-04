@@ -60,6 +60,21 @@ size = 10
 sha256 = "338c62f89c557364936e0223bd0addb4b73fd0000c621141e9fa39b98c286872"
 
 [[functions]]
+address = "0x0044AAC0"
+main_size = 2136
+main_end = "0x0044B317"
+main_excluded_bytes = 3
+owned_bytes = 2133
+exact_evidence = "exact-first-profile-deck-constructor; scripts/audit-profile-deck-constructor-eh.py"
+evidence = "The direct jump at 0x0044AF2B skips one neutral loop alignment instruction. Strict replay compares those three bytes along with the reachable callable and separately owned cleanup/EH."
+
+[[functions.main_exclusions]]
+start = "0x0044AF2D"
+end = "0x0044AF2F"
+size = 3
+sha256 = "53e090edb4fca0626d458dbefa0ae1bcbffc511ed159f1a70641610ad0d9a200"
+
+[[functions]]
 address = "0x00461B70"
 main_size = 3885
 main_end = "0x00462A9C"

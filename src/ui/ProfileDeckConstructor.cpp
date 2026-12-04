@@ -1,7 +1,5 @@
 #include "PlayerSlotDeckView.hpp"
-// JP1.06a CProfileDeckEdit constructor-facing model; full root remains nonexact.
-// Actual global CSprite/CTile types and signed-char value adapters.
-// Runtime views and their accepted consumers remain unchanged.
+// JP1.06a CProfileDeckEdit constructor, using CSprite/CTile and signed number bindings.
 #include "ui/Menu.hpp"
 #include "ui/Title.hpp"
 #include "ui/GuideOverlay.hpp"
@@ -25,9 +23,6 @@ extern "C" const char profile_ui_effect_label[];
 extern "C" const char deck_disabled_text[39];
 
 namespace th105 {
-struct TitleResourceManagerValueView { TextureHandleResult load_texture_value(const char *,unsigned *,unsigned *); };
-extern TitleResourceManagerValueView g_title_resource_manager_value;
-
 const char *__cdecl character_key_to_name(int);
 extern TextFontOwner194 g_profile_deck_font;
 
@@ -96,7 +91,7 @@ ProfileDeckConstructorView::ProfileDeckConstructorView(
     char path[260];
     wsprintfA(path, deck_name_path_format, character_key_to_name(character));
     unsigned width, height;
-    texture_300 = g_title_resource_manager_value.load_texture_value(path, &width, &height).value;
+    texture_300 = g_title_resource_manager.load_texture(path, &width, &height);
     sprite_304.set_texture(texture_300, 0, 0, width, height);
 
     TextFontConfig128 config;

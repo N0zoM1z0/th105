@@ -1,15 +1,40 @@
 # Profile deck editor constructor 44AAC0
 
-Actual global CSprite (nine slots) and CTile now replace the local views below.
-Fresh current measurements and initialization corrections are recorded in
-PROFILE_DECK_REAL_SPRITES_2026_11_02.md; older slot/prefix descriptions are historical.
+The constructor is **2,136/2,136 callable + 380/380 cleanup/EH bytes**.
+The existing inline `TitleResourceManager::load_texture` overload closes the
+register-allocation residual without changing the binding loops. The callable
+includes three bytes of unreachable loop alignment, leaving **2,133 authored
+bytes**. The two independently compared number getters remain exact at 7 and
+15 bytes.
 
-Complete constructor source is now present in ProfileDeckConstructor.cpp.
-The current full root is 2136/native2136 with 58 unequal byte positions,
-first+1127/44AF27. See the December 2 input-guard and allocation findings below.
-Earlier control sizes are historical. Two separately
-bounded number-adapter virtuals are canonical exact 7/15; only those 22 bytes
-enter matches.csv. Unit: exact-first-profile-deck-constructor.
+## Exact match: the texture result belongs to the real resource manager
+
+`src/ui/ProfileDeckConstructor.cpp` now calls the shared inline value overload
+instead of declaring a separate opaque function returning `TextureHandleResult`.
+The wrapper creates a scalar out slot, calls the real loader at `0x00404C90`,
+and constructs the value from the returned pointer. Both forms emitted the
+same canonical bytes in the early texture window, but the read-only C2 trace
+shows different interference costs later: the two binding-loop counters retain
+priorities 79 and 80 and now receive EDI, with their advancing slot pointers in
+EBP. No design-slot alias or loop rewrite is needed. Calling the explicit out
+form directly is not equivalent for codegen; that control first differs at
+`+16` in the prologue.
+
+Reproduce the full result with:
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-profile-deck-constructor --compare --json
+scripts/repo-python scripts/audit-profile-deck-constructor-eh.py
+```
+
+The complete callable replays 62 REL32 and 24 DIR32 operands and matches
+SHA-256 `676347f8efb9b309b9813cad58a5acad51732fc7573a85f3dfe8a3ffb2a14012`.
+The audit also compares the 12 cleanup actions, the handler, the unwind table
+and five emitted container/string helpers. Evidence is in
+`build/profile-ctor-work/sol50-{formal,full-audit}.json` and
+`sol50-selected-color.txt`. The rejected alias trials below are historical.
+The actual CSprite and CTile layout recovery is recorded in
+[the sprite note](PROFILE_DECK_REAL_SPRITES_2026_11_02.md).
 
 ## Native ownership and boundaries
 

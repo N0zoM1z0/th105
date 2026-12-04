@@ -23,6 +23,10 @@ Keep the detached worktrees, analyzer projects and both local Wine prefixes. See
 
 ## Recent verified checkpoints
 
+- `0x0044AAC0`, profile deck editor constructor: **2,136/2,136 callable +
+  380/380 cleanup/EH bytes**. The real inline texture-result overload fixes
+  the binding-loop register allocation; 2,133 bytes are authored. See
+  [the constructor note](PROFILE_DECK_CONSTRUCTOR_2026_10_29.md#exact-match-the-texture-result-belongs-to-the-real-resource-manager).
 - `0x00419FF0`, BMP loader: **2,230/2,230 callable, 2,277/2,277 payload
   and 88/88 EH bytes**. Four-entry palette groups recover the final spill
   order in the narrow reader LTCG input. The 21 compared alignment bytes
@@ -90,11 +94,6 @@ barrier remain open; see the [giant-root playbook](GIANT_ACTION_ROOT_PLAYBOOK.md
   synchronized pop matches both cursor checks; VC8's zero register makes the
   mutation four bytes short even with the real VC8 `pop_front()`. See
   [the interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
-- **Profile deck editor constructor `0x0044AAC0`:** a later design-slot alias
-  restores both loop allocations and the deque load order in the complete
-  2,136-byte callable, leaving ten byte differences in the initial binding
-  calls. The alias trial is unselected; both it and the current source replay
-  all 380 cleanup/EH bytes. See [the constructor note](PROFILE_DECK_CONSTRUCTOR_2026_10_29.md#late-design-slot-addressing-changes-the-earlier-register-choices).
 - **UDP endpoint list `0x00415C10`:** separate real VC8 member `push_back`
   restores the append call but does not recover the native owner/packet
   transport and both vector call ABIs. Its 315-byte trial has the wrong

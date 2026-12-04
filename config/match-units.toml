@@ -27613,17 +27613,15 @@ source = "src/ui/ProfileDeckConstructor.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete2136-byte CProfileDeckEdit constructor; actual CSprite/CTile handle initializations, real design lookup, texture-return temporary and explicit input guard give2136 bytes with58 EDI/EBP allocation byte differences beginning+1127. Typed CDesignNumber member bindings are byte-neutral. docs/PROFILE_DECK_REAL_SPRITES_2026_11_02.md. RTTI-backed signed-char number getters448B20/448B30 independently match7/15. No constructor or provider credit inferred from the leaves. docs/PROFILE_DECK_CONSTRUCTOR_2026_10_29.md. Shared actual CProfileCharacterSelect and real CSprite/CDesignBase members; docs/PROFILE_CHARACTER_REAL_OWNER_2026_11_02.md."
+notes = "Complete 2136-byte CProfileDeckEdit constructor and the two signed-char number getters (7 and 15 bytes). The existing inline TitleResourceManager::load_texture overload produces the native early texture result and later register allocation. Includes compared loop alignment; remote EH replay documented in docs/PROFILE_DECK_CONSTRUCTOR_2026_10_29.md."
 
 [[units.exact-first-profile-deck-constructor.functions]]
 address = "0x0044AAC0"
 symbol_base = "ProfileDeckConstructorView_ctor"
 dir32_targets = [
-  "?g_title_resource_manager_value@th105@@3UTitleResourceManagerValueView@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
   "__ehhandler$??0ProfileDeckConstructorView@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z=__ehhandler$??0ProfileDeckConstructorView@th105@@QAE@PAUPlayerSlotRecord@1@HPAUUiSprite94@1@@Z",
 ]
 rel32_targets = [
-  "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0",
   "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
   "??0ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E880",
