@@ -116,6 +116,18 @@ homes are unchanged. All nine unwind parents and eight cleanup receivers
 agree. State 1 still uses `[EBP-0x280]` instead of `[EBP-0x288]` for the first
 constructed outgoing string.
 
+Several later differences come from the same DWORD home. The native case 2
+first outgoing string, Stand facing conversion, case 7 filename spill and
+case 8 sprite receiver all reuse settled `ESP+0x1C`; the candidate puts those
+lifetimes at `+0x24`. The case 8 filename already uses the native `+0x1C`,
+so the two case 8 values can reuse one home, rather than needing independent
+storage. Merely naming the sprite or wrapping the `BLACK` comparison
+preserves the original allocation. Passing a shared word by reference to
+both inline peeks and the later locked peek/pop increases the payload from
+6,216 to 6,264 bytes without restoring the native homes. The instruction
+pairs and controls are in `sol88-render-diff.txt`, `sol88-lifetimes.txt` and
+`sol88-textures.txt` under `build/scenario-command-work/`.
+
 The separate control with explicit false flags and guarded assignments in
 native order recovers **all nine** cleanup receiver encodings and both
 checked-peek homes, but shifts the saved receiver from `ESP+0x38` to `+0x3C`.
