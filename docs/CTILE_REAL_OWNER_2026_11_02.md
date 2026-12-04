@@ -48,6 +48,17 @@ exact. A preliminary private build accidentally selected default FP and
 emitted 728 for both forms; it was not used as the strict-FP proof. Corrected
 before/after provenance explicitly records the strict profile.
 
+In the current 756-byte probe, all 54 unequal bytes are frame displacements
+or the reservation/release. The texture binding and D3D submission now
+match from `0x00409C60` through the final register restores. Grouping just
+left and top as a coordinate pair gives the native 12-byte reservation,
+but leaves 14 unequal scratch displacements: the aggregate uses both of
+its fields where the target rounds through one word. This control stays
+unselected. The real inlined texture binder, pinned RTM and `/Ob1` all
+reproduce the existing 8-byte frame. The CSV link still emits an aligned
+EBP prologue. See `build/ctile-render-work/sol248-{target,base}.asm` and
+`sol249-pairs.txt`; the native extra word still has no observed access.
+
 ## Verification and accounting
 
 - Fresh formal wrapper 37/copy164/Growmap341 comparisons pass.

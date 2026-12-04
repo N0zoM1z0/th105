@@ -37,6 +37,17 @@ temporary at+1C. Source chooses+1C,+14,+18 respectively. The same two later
 this reloads account for the remaining displacement differences. All other
 bytes, branches, calls, loop alignment and constant stores agree.
 
+In a read-only VC8 SP1 trace, the allocator puts the two spilled loop IDs
+in the same color as the vector-clear temporaries. That 8-byte color has
+weight 11; the separate 4-byte `this` color has weight 3. `StkColorCmp`
+sorts these colors by weight per byte, so the clear temporaries come first.
+The target instead reuses the `this` home for the loop IDs in the two arms
+that skip the final `this` reload. Naming those IDs, sharing the loop index
+or push-back value, and moving cursor initialization into the arms did not
+get that coalescing. The pinned RTM build also reproduced the original six
+mismatches. See `sol244-stack-*.txt`, `sol245-rtm.json` and
+`sol246-cursor-joins.txt` under `build/battle-menu-home-work/`.
+
 Owner initialization in the initializer list, explicit erase(begin,end), and
 the existing owner's vector<int> element type leave those six differences
 unchanged. The selected source keeps vector<int>, natural clear and owner

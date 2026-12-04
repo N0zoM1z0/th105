@@ -73,6 +73,10 @@ for lifetime trials; the optional paired link uses
   1,041-byte envelope, with both index maps matching. The related palette
   reader `0x00419A60` is exact. See the
   [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
+- **CTile renderer `0x004099F0`:** all 54 differences are stack-related; the
+  texture and D3D tail matches. A grouped top-left corner gives the native
+  frame but still differs at 14 scratch displacements. See the
+  [renderer note](CTILE_REAL_OWNER_2026_11_02.md).
 
 [GameConfig save `0x00427390`](GAME_CONFIG_SAVE_SOURCE_2026_11_01.md) now
 matches its 877-byte body and 79-byte EH envelope. Sharing the serialized
