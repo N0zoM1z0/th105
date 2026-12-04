@@ -19,6 +19,17 @@ runs with the allocation argument pending. EH section bytes and relocations
 are unchanged. See `sol66-length-formal.json`, `sol66-length-linked.json`
 and `sol66-length-eh.json` under `build/font-markup-work/`.
 
+Two later controls explain why the source still keeps its original read and
+construction expressions. Reading the ruby byte count before `c_str()`
+restores the native load sequence in COFF and reduces the mismatch to 834
+bytes, but adds an unreachable alignment `lea` to the linked parser's
+missing-delimiter loop. The accepted linked leaf comparisons require a closed
+path through that parser and reject this candidate. Naming the deque's string
+temporary in a nested scope moves its settled ESP home to `+0x44`, but moves
+its actual unwind receiver away from the target (`EBP-0x2F0` instead of
+`-0x2F8`) and changes the placement-delete pointer home. Neither control is
+selected. See `sol67-count-only-linked.json` and `sol68-token-formal.json`.
+
 ## Ruby color setup
 
 The `/ruby` arm now reads the base color channels in blue, green, red order
