@@ -90,10 +90,11 @@ for lifetime trials; the optional paired link uses
   [renderer note](CTILE_REAL_OWNER_2026_11_02.md).
 
 [BGM stream update `0x00402C10`](BGM_PLAYBACK_WORKER_2026_10_31.md#updates-aligned-frame)
-now matches all 943 bytes, 17 REL32 and six DIR32 operands. Local optimization
-of `start` gives update its own aligned frame without changing the worker's
-private EDI call. The worker, stop helper, and volume helper still match;
-`start` itself is open.
+matches all 943 bytes through the playback worker's private EDI call.
+[Stream start `0x00402A00`](BGM_PLAYBACK_WORKER_2026_10_31.md#start-in-the-loading-worker-link)
+matches all 358 bytes in the loading-worker link. Local optimization of
+service `play` makes `start` align its own stack; the real calls from
+`start` through Ogg open and SFL loading still match, including SFL's cleanup EH.
 
 [Audio scheduler lifecycle](AUDIO_SCHEDULER_INITIALIZATION_2026_11_09.md)
 now matches the global constructor (`0x00418F00`, 249 bytes plus 98 EH),

@@ -275,7 +275,7 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                     raise ValueError("source-only caller requires a normal constructor/stdcall function and complete cleanup EH")
             if through_exact:
                 parent = callers[0].get("private_from", {})
-                if (not supports_exact_parent(witness, parent) or "caller_eh" in witness):
+                if (not supports_exact_parent(witness, parent, functions) or "caller_eh" in witness):
                     raise ValueError("exact caller extension needs a bounded direct caller chain")
         elif "vtable_entry" in function:
             continue
@@ -1283,11 +1283,19 @@ def private_path_witness(function: dict, unit: dict, pe, functions: dict, export
             "scope": "complete normal caller CFG and source address-role/relocation witnesses only; no caller byte or EH equality"}
 
 
-def supports_exact_parent(contract: dict, parent: dict) -> bool:
-    # A cleanup may follow one already-witnessed exact direct call. The
-    # direct edge cannot extend another such edge, so the chain is bounded.
-    return "via" not in parent and ("through_exact_caller" not in parent
-        or "cleanup" in contract and "cleanup" not in parent)
+def supports_exact_parent(contract: dict, parent: dict, functions: list[dict]) -> bool:
+    # Replay at most two exact-caller edges. Only single direct call sites,
+    # or an existing cleanup witness, may extend an exact caller edge.
+    if "via" in parent:
+        return False
+    if "through_exact_caller" not in parent:
+        return True
+    direct = {"caller", "site", "through_exact_caller"}
+    if not (set(contract) == set(parent) == direct
+            or "cleanup" in contract and "cleanup" not in parent):
+        return False
+    ancestors = [f.get("private_from", {}) for f in functions if f.get("address") == parent.get("caller")]
+    return len(ancestors) == 1 and not {"via", "through_exact_caller"}.intersection(ancestors[0])
 
 
 def private_direct_sites(contract: dict) -> list[str]:
@@ -1584,7 +1592,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         if contract.get("through_exact_caller") is True:
             parents = [f for f in unit["functions"] if f["address"] == contract["caller"]]
             if (len(parents) != 1
-                    or not supports_exact_parent(contract, parents[0].get("private_from", {}))):
+                    or not supports_exact_parent(contract, parents[0].get("private_from", {}), unit["functions"])):
                 raise ValueError("exact private caller replay needs a bounded direct caller chain")
             parent_reports = compare_linked(name, unit, {contract["caller"]}, image)
             if len(parent_reports) != 1 or parent_reports[0].get("result") != "exact":

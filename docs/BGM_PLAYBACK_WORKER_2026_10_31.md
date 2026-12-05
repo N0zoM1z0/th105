@@ -279,8 +279,8 @@ and six DIR32 operands. Canonical SHA-256:
 `6cb0f82e49c6b4b2b1222b1f4c5f4a7270b4d43e2914fbd16f376fc8a4b2f854`.
 The same link verifies the worker, the 45-byte `stop_if_playing` through
 `0x00402C85`, and the 19-byte `set_volume` through all three update calls.
-The separate stream-runtime link still matches handoff, gain conversion,
-Ogg open, and SFL loading. `start` is still unmatched in the selected unit.
+The separate stream-runtime link still matches handoff and gain conversion.
+The loading-worker link matches [start, Ogg open, and SFL loading](#start-in-the-loading-worker-link).
 
 ```sh
 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-bgm-playback-worker --compare --json
@@ -292,20 +292,28 @@ See `build/bgm-frame-work/sol354-worker-formal.json` for the full replay,
 
 ## Start in the loading-worker link
 
-A scratch loading-worker link also matches all 358 bytes of `start`, with six
+`exact-first-bgm-loading-worker` matches all 358 bytes of `start`, with six
 REL32 and two DIR32 operands. Keep `start` optimized normally but expose
 service `play` under `#pragma optimize("g", off)`; then `start` aligns its
 own frame. It also needs a `BgmBufferRuntime &` for the initial guard,
 volume slot, and position reset. Without the reference VC8 uses a single
 load and register test instead of the native `[esi+4]` test and reload,
-shortening the function by one byte. The trial retains the separate volume
-CIL input and public handoff. The 461-byte loading worker stays exact.
+shortening the function by one byte. This link separates the volume CIL
+input and keeps handoff public.
 
-The exact update stays in the playback-worker unit: the start trial's update
-is back to 958 bytes, and its exported service `play` is 291 bytes rather
-than the native 351. The useful exact caller for `start` is the loading
-worker at `0x00403D4C`, not this copy of `play`. Before moving `start`'s
-comparison to that link, preserve its existing private Ogg open and SFL
-comparisons, which use `start` as their caller anchor in the stream-runtime
-unit. See `build/bgm-frame-work/sol359-loading-context.txt`,
-`sol358-service-effects.txt`, and `sol360-loading-worker-canonical.txt`.
+The 461-byte loading worker calls `start` at `0x00403D4B`. `start` in turn
+calls Ogg open at `0x00402A1E` (291 bytes and four callback pointers), which
+calls SFL loading at `0x00418B25` (484 bytes plus all 101 bytes of cleanup EH).
+Each private body is compared in full; the SFL comparison freshly replays
+its two exact ancestors in the same image. `start`'s canonical SHA-256 is
+`73f7ccb4f53ae4cfd1a71d3dcd4ca8f76bd5f215370a0ff11904425c21919ac2`.
+`update` and service `play` are still compared in their own units: the copies
+here are 958 and 291 bytes rather than the native 943 and 351.
+
+```sh
+nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-bgm-loading-worker --compare --json
+```
+
+See `build/bgm-frame-work/sol364-loading-formal.json` for the full replay,
+`sol365-*` for the shared-source consumers, and `sol359-loading-context.txt`
+for the alignment and receiver trials.

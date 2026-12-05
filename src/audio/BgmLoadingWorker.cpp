@@ -1,4 +1,8 @@
+#define TH105_BGM_SEPARATE_BUFFER_VOLUME
+#define TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 #include "audio/BgmServiceLoad.cpp"
+#undef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
+#undef TH105_BGM_SEPARATE_BUFFER_VOLUME
 
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *, unsigned long);

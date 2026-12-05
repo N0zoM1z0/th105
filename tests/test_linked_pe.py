@@ -383,9 +383,21 @@ class LinkedPeTests(unittest.TestCase):
         linked.validate_contract(u,set())
         public_parent=copy.deepcopy(u);public_parent['functions'][1].pop('private_from')
         linked.validate_contract(public_parent,set())
+        two_exact = copy.deepcopy(u)
+        two_exact['functions'][1]['private_from']['through_exact_caller'] = True
+        linked.validate_contract(two_exact, set())
+        original_parent = next(f for f in two_exact['functions'] if f['address'] == '0x00401000')
+        original_parent['private_from'] = {'caller':'0x00404000','site':'0x00404000'}
+        two_exact['functions'].append({'address':'0x00404000','symbol_base':'_outer'})
+        linked.validate_contract(two_exact, set())
+        original_parent['private_from']['through_exact_caller'] = True
+        with self.assertRaisesRegex(ValueError, 'bounded direct caller chain'):
+            linked.validate_contract(two_exact, set())
+        original_parent['private_from'].update(caller='0x00403000', site='0x00403000')
+        with self.assertRaisesRegex(ValueError, 'bounded direct caller chain'):
+            linked.validate_contract(two_exact, set())
         changes = [lambda u:u['functions'][2]['private_from'].update(through_exact_caller=False),
             lambda u:u['functions'][1].update(private_global={'object':'missing','role':'constructor'}),
-            lambda u:u['functions'][1]['private_from'].update(through_exact_caller=True),
             lambda u:u['functions'][2]['private_from'].update(caller_eh={'handler':'0x00404000','info':'0x00405000'})]
         for change in changes:
             v=copy.deepcopy(u);change(v)

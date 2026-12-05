@@ -57,6 +57,10 @@ void BgmStreamRuntime::prepare(std::string path, float master, float gain)
     start_135c = gain;
     next_136c = 0;
 }
+#ifdef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
+// Keep the immediate-start caller visible without making start inherit its alignment.
+#pragma optimize("g", off)
+#endif
 bool BgmLoadServiceView::play(BgmHandleResult handle, const char *path, bool queued, float gain)
 {
     BgmStreamRuntime *stream = manager_38.lookup(handle.value);
@@ -78,6 +82,9 @@ bool BgmLoadServiceView::play(BgmHandleResult handle, const char *path, bool que
     }
     return true;
 }
+#ifdef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
+#pragma optimize("", on)
+#endif
 }
 
 namespace th105 {
