@@ -107,6 +107,30 @@ changing its other bytes. See `build/bitmap-texture-work/sol501-peers.json`,
 `sol501-bitmap-replay.txt`, `sol501-upload-proof.txt`, and
 `sol501-design-replay.txt`.
 
+### The advancing pointer already produces the native bias
+
+An inline loop over actual `CBitmapData*` values advances ESI from
+`format_04` and uses EAX for the array destructor argument. In this build
+VC8 exchanges EBX and EDI: the upload index is in EBX and the texture cell
+in EDI. The earlier width and height also exchange those registers, and
+merging the two format creation arms takes nine bytes out of the loader.
+The 101-byte guarded loop agrees after rebasing and exchanging those two
+registers for diagnosis; the 73-byte cleanup tail needs only rebasing.
+Grouping the creation dimensions in either field order reproduces the same
+1,097-byte body. An explicit byte view of the format field does not recover
+the earlier creation arms either.
+
+Putting the cell, level and advancing pointer in a constructed cursor
+preserves the original creation arms and EDI level, but places the cursor
+LEA before the level guard and bases it at the object, not `format_04`. The
+result is 1,104 bytes. A separate array-owner wrapper keeps the normal
+cleanup schedule but adds an outlined destructor to the unwind path.
+Keep the 1,106-byte source. The next useful comparison is which lifetime
+allows EBX to carry the cell and EDI the level *with* the advancing pointer,
+not another spelling of the format address. See
+`build/bitmap-texture-work/sol502-mip-publish-cursor.txt` and
+`sol502-mip-register-exchange.txt`.
+
 ## Earlier: recover the upload index and its level test
 
 Keeping the upload level and bitmap pointer together in a local cursor lets
