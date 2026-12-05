@@ -179,6 +179,13 @@ definition visible, VC8 inlines calls that the target keeps outlined. See
 `build/scenario-command-work/sol267-real-visibility.txt` and the corresponding
 `SolSc267-*.obj` relocation tables.
 
+Making the real `ScenarioResultResource::update` and `enter_phase_three`
+definitions visible is also byte-neutral: all three calls stay outlined and
+the second pop still uses 96 bytes from enter to leave, versus 100 native.
+Putting local input before synchronized input shifts all 23 switch entries.
+Calling the actual pop provider stays outlined and loses the native cursor
+checks in this path. See `build/scenario-command-work/sol275-result-owner.txt`.
+
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
 `ESP+0x38`, seven scan arguments at `+0x14`, and event and suffix iterator

@@ -5,6 +5,18 @@ v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete parser remains nonexact.
 
+## Ruby cleanup and destructor visibility
+
+Making the real `TextFontOwner194` destructor visible to the standalone
+parser removes the extra EH-state store just before ruby teardown. The call
+stays outlined at `0x004114C0`, and the ruby cleanup funclet remains in the
+object. This is not a frame fix: the reservation is still `0x318`, and
+other scheduling changes shorten the body to 1,728 bytes. Exposing just the
+constructor or `configure` leaves the whole parser byte-identical. Keep the
+1,744-byte baseline and use the destructor control to isolate the state-store
+difference. See `build/font-markup-work/sol276-font-owner.txt` and
+`SolFont276-owner-dtor.{txt,eh.json}`.
+
 ## Line break read order and frame control
 
 Assigning the horizontal cursor before advancing the vertical cursor lets
