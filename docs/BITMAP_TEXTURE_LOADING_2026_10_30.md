@@ -1,5 +1,27 @@
 # Bitmap texture fallback and pixel upload source
 
+## Cache the texture-capabilities DWORD
+
+`TextureFileLoading::load` now passes the raw capabilities DWORD to the
+shared creation routine instead of reading the square bit independently at
+both levels. VC8 keeps `caps & 0x20` in ESI across both format branches and
+matches all 33 bytes at `[0x0040936B,0x0040938C)`. Passing the already-masked
+integer or a bool instead produced 1,125 or 1,127 bytes and shifted the tail.
+The DDS-only entry still reads one byte and its outlined helper at
+`0x00409020` matches all 88 bytes.
+
+The complete bitmap body remains 1,097 bytes; differences fell from 294 to
+288. The DDS argument-home order is still the first mismatch. For the
+creation tail, track where the two format branches merge: the candidate
+shares the pushes after the format constant, while the target prepares both
+pairs of dimensions and merges at `0x00409404`, the device load. The target
+also swaps the width and height registers between those branches.
+
+See `build/bitmap-texture-work/sol274-bitmap.json` for the body and all 112
+exact EH bytes. `sol274-dds-helper.json` and `sol274-peers.json` confirm the
+helper and all 17 accepted linked entries; `sol274-upload-proof.json` is
+unchanged from the previous 1,041-byte upload comparison.
+
 ## DDS fallback result and scope
 
 An unsupported bitmap format leaves the DDS failure status in place. Let
@@ -10,14 +32,12 @@ the saved status at `ESP+0x14`, and the long `JNE` after the call at
 shifted the loops; changing only the format path retained the extra `SETE`
 and byte test. The bitmap array stays scoped to the fallback branch.
 
-The selected 1,097-byte body has 294 differences against the 1,106-byte
-original, including nine missing bytes. The 409-byte span
+That change brought the 1,097-byte body to 294 differences against the
+1,106-byte original, including nine missing bytes. The 409-byte span
 `[0x004090E9,0x00409282)` now matches in place, as do the next 175 bytes from
 `0x0040928C`. The first difference is still `0x004090CD`: the target spills
 output, width, then height, while the candidate spills height first.
-Grouping the output pointers did not change those stores. The texture
-creation tail still needs the cached DWORD square capability in ESI and
-the two format arms' argument setup before their shared D3DX call.
+Grouping the output pointers did not change those stores.
 
 `build/bitmap-texture-work/sol255-bitmap.json` compares the complete linked
 body and all 112 exact cleanup bytes. `sol255-peers.json` confirms all 17

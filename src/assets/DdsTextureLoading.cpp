@@ -17,9 +17,11 @@ struct DdsHeader124 {
 };
 typedef char DdsHeaderSize[sizeof(DdsHeader124)==124?1:-1];
 extern "C" long __stdcall D3DXCreateTexture(D3DDevice9 *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,DdsTexture9 **);
-static long __stdcall create_file_texture(unsigned width,unsigned height,unsigned levels,unsigned format,DdsTexture9 **texture)
+static inline long create_file_texture_with_caps(
+    unsigned width, unsigned height, unsigned levels, unsigned format,
+    DdsTexture9 **texture, unsigned caps)
 {
-    if (g_d3d_backend.caps_028.bytes_000[0x3c]&0x20) {
+    if (caps & 0x20) {
         if (width<height) width=height;
         else height=width;
     }
@@ -28,6 +30,13 @@ static long __stdcall create_file_texture(unsigned width,unsigned height,unsigne
     LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
     return status;
 }
+
+static long __stdcall create_file_texture(unsigned width,unsigned height,unsigned levels,unsigned format,DdsTexture9 **texture)
+{
+    return create_file_texture_with_caps(width,height,levels,format,texture,
+        g_d3d_backend.caps_028.bytes_000[0x3c]);
+}
+
 long __stdcall load_dds_texture(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out)
 {
     FileReaderOwner file;

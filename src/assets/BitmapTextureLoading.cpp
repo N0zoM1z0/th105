@@ -176,14 +176,17 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
             }
         }
         unsigned width=bitmap->field_08,height=bitmap->field_0c;
-        if(g_d3d_backend.caps_028.bytes_000[0x3c]&0x20) {
+        // Both creation paths reuse the same texture-capabilities DWORD.
+        unsigned caps;
+        memcpy(&caps, g_d3d_backend.caps_028.bytes_000 + 0x3c, sizeof(caps));
+        if (caps & 0x20) {
             if(width<height) width=height;
             else height=width;
         }
         if(bitmap->format_04==32 || bitmap->format_04==24)
-            status=create_file_texture(width,height,levels,21,output);
+            status=create_file_texture_with_caps(width,height,levels,21,output,caps);
         else if(bitmap->format_04==8 || bitmap->format_04==16)
-            status=create_file_texture(width,height,levels,25,output);
+            status=create_file_texture_with_caps(width,height,levels,25,output,caps);
         // An unsupported format keeps the failed DDS status.
         if(status>=0) {
             for(int i=0;i<levels;++i) {

@@ -67,11 +67,12 @@ for lifetime trials; the optional paired link uses
   [frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md),
   [SDK provider note](TEXT_FONT_MARKUP_CHECKED_2026_10_21.md), and
   [renderer note](TEXT_FONT_PACKED_INPUT_2026_10_22.md).
-- **Bitmap texture load `0x00409080`:** 294 differences, including nine missing
-  bytes. Letting unsupported formats keep the DDS failure status restores the
-  native result test and saved status, with exact EH and a 409-byte match from
-  `0x004090E9`. Work on the DDS spills at `0x004090CD` and the texture-creation
-  tail. Upload `0x0041AE60` still has 619 differences in the native
+- **Bitmap texture load `0x00409080`:** 288 differences, including nine missing
+  bytes. Caching the raw capabilities DWORD restores the square-mask register
+  and all 33 bytes at `0x0040936B`; the 409-byte span from `0x004090E9` and all
+  112 EH bytes still match. The DDS helper stays exact. Work on the DDS spills
+  at `0x004090CD` and the format branches' distinct argument setups before
+  their shared D3DX call. Upload `0x0041AE60` has 619 differences in the native
   1,041-byte envelope, with both index maps matching. The related palette
   reader `0x00419A60` is exact. See the
   [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
