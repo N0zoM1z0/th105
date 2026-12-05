@@ -116,6 +116,14 @@ that frame and extent. Keep the six-difference COFF shape; switching this
 unit to the linked profile alone does not recover the unaddressed word.
 See `build/ctile-render-work/sol499-strict{,-scalar}-compare.json`.
 
+A pair of real cell indices for the next UV edges also recovers the 12-byte
+frame. Its initializer spills the incremented column and row before the
+geometry writes; the target keeps them in EAX and ECX until UV evaluation.
+Moving that initialization later returns to the eight-byte frame. Three-field
+geometry records can reserve 12 bytes, but they move the early round-trip
+slots and both trig spills. None beats the six-difference candidate. See
+`build/ctile-render-work/sol-turn10-{geometry-records,cell-registers,geometry-triplets}.txt`.
+
 ## Owner-consolidation checks
 
 The wrapper (37 bytes), implicit copy (164) and SDK Growmap (341) matched
