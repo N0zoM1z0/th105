@@ -15835,8 +15835,8 @@ rel32_targets = [
 address = "0x00426DF0"
 symbol_base = "?update_second@GlobalBattlePairState@th105@@QAEXXZ"
 rel32_targets = [
-  "battle_camera_wave_x=0x004063D0",
-  "battle_camera_wave_y=0x00406360",
+  "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
+  "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
 ]
 
 [[units.gpt-web-battle-setup-state-helpers.functions]]

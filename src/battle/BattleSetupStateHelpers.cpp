@@ -6,8 +6,8 @@
 
 namespace th105 {
 
-double __cdecl battle_camera_wave_y(float phase);
-double __cdecl battle_camera_wave_x(float phase);
+float __cdecl lookup_orientation_sine_quantized_abs(float phase);
+float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 
 // Static storage starts zeroed; pair setup supplies the live state later.
 GlobalBattlePairState::GlobalBattlePairState()
@@ -153,8 +153,8 @@ void GlobalBattlePairState::update_second()
         mirrored_1c = 0.0f;
 
     if (target_40 >= 1.0f) {
-        target_30 = static_cast<float>(battle_camera_wave_x(target_38) * target_40);
-        target_34 = static_cast<float>(battle_camera_wave_y(target_3c) * target_40);
+        target_30 = lookup_orientation_cosine_quantized_abs(target_38) * target_40;
+        target_34 = lookup_orientation_sine_quantized_abs(target_3c) * target_40;
         target_38 = static_cast<float>(target_38 + 83.0);
         if (target_38 >= 360.0f)
             target_38 = static_cast<float>(target_38 - 360.0);

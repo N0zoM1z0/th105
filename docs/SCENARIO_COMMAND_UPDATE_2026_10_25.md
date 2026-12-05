@@ -39,6 +39,27 @@ leaves ten differences in case 12. The diagnostic `_ReadBarrier()` isolated
 the read motion, but the current call context reaches the same bytes without
 it. See `sol420-wave-provider.txt` and `sol426-slot-width.txt`.
 
+## Current-provider link
+
+The camera update at `0x00426DF0` calls the same float-returning orientation
+lookups as the rest of the game (`0x004063D0` and `0x00406360`). Calling those
+functions by their real names replaces the two comparison-only aliases and
+preserves all 948 bytes of the update, as well as the other six functions in
+`gpt-web-battle-setup-state-helpers`.
+
+The updated private `sol-next-current-ltcg.py` links against the current CSV
+aggregate, the SDK equality object from the font unit, and a separate native
+build of the actual `FighterPhaseContext::reset_slot_state_465040` definition
+(103/103 in `sol-next-slot-reset.json`). It uses the exact setup provider and
+no longer needs the older slot-setup stand-in. Ordinary LTCG leaves two
+out-of-line render-list `push_back` calls that the target inlines. Forcing the
+SDK operation inline, either through `push_back` or `_Insert`, gives a fully
+relocatable 6,264-byte payload. The second pop is still 96 rather than 100
+bytes from lock to unlock, and the seven tree-advance calls move to `ESP+0x10`
+instead of `+0x14`. Keep COFF for the next source trials. See
+`sol-next-current-ltcg*.txt` and `sol-next-current-ltcg-push-envelope.json`
+under `build/scenario-command-work/`.
+
 ## Earlier source changes
 
 Binding the inactive slot index before calling `finish_fighter_slot_setup`

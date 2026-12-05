@@ -50,11 +50,12 @@ immediate stores. Inlining the real pop and SDK `front()` did not change it.
 Case 2's outgoing string homes also affect its size and one unwind receiver;
 explicit copies did not move them. Preserve the later dispatch destinations.
 
-The historical `RootCompleteRelocations` link is useful for provider comparisons,
-not as a current baseline. The newer private `sol507-current-ltcg.py` recipe
-still needs the real `battle_camera_wave_x`, `battle_camera_wave_y`, and
-`FighterPhaseContext::reset_slot_state_465040` providers. Continue with COFF
-rather than substituting stand-ins. [Interpreter notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+The current-provider LTCG link now succeeds. It uses the real quantized angle
+lookups, the exact reset-slot body, and the current SDK string equality
+provider. LTCG outlines both render-list insertions; forcing `push_back`
+inline exposes a 6,264-byte payload but leaves the same four-byte deficit in
+the second pop and changes the frame's stack homes. Continue with COFF.
+[Interpreter notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md#current-provider-link).
 
 ## Other open roots and the next useful comparison
 
