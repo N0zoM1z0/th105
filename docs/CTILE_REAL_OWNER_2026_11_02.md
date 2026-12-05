@@ -75,6 +75,24 @@ Adding the real angle helpers before or after the renderer and explicitly
 enabling `fenv_access` both leave the selected payload unchanged. See
 `sol299-sample-lifetimes.txt` and `sol300-{angle,fenv}.txt`.
 
+## Scalar rounding isolates the frame size
+
+Keeping the corner and UV samples in independent scalar locals, and using the
+pair only for cosine and sine, makes VC8 reuse one slot for all six early
+round trips. The 756-byte trial has the same 246 instruction boundaries as
+native. Its only differences are the 8-byte instead of 12-byte frame at entry
+and exit, and 52 ESP displacements that are all exactly four bytes lower.
+The selected six-difference build remains unchanged.
+
+The read-only SP1 stack-packing trace groups all six scalars with `_samples`
+at `-8`; the selected source instead assigns `_right` and `_v_top` to a separate
+`-12` home. Grouping rotation state into a 12-byte record adds a separate
+scalar color and grows the frame to 16 bytes. RTM and SP1 `/Z7` leave the
+8-byte trial unchanged. See `build/ctile-render-work/sol402-rounding-locals.txt`,
+`SolTile402-scalar-constused-ltbu.{cpp,obj,bin}`, and the two stack traces
+`sol400-{base,scalar-constused-ltbu}.txt`. The next question is which live
+value or compiler context accounts for the remaining frame word.
+
 ## Verification and accounting
 
 - Fresh formal wrapper 37/copy164/Growmap341 comparisons pass.

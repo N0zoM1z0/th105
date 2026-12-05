@@ -83,8 +83,10 @@ See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#private-loader-and-mi
   frame, merged cdecl cleanup, and GS handler still differ.
   [Details](APPLICATION_CONTROL_WORKER_2026_10_16.md).
 - **CTile render `0x004099F0`:** six x87 stack displacement differences in
-  756 bytes. Preserve the live left sample and the exact suffix from
-  `0x00409AC6`. [Details](CTILE_REAL_OWNER_2026_11_02.md).
+  756 bytes. The scalar trial has the native instruction schedule and one
+  shared rounding slot, but reserves 8 bytes instead of 12; all 52 changed
+  ESP displacements are four bytes lower. Keep the selected body while
+  tracing stack packing. [Details](CTILE_REAL_OWNER_2026_11_02.md#scalar-rounding-isolates-the-frame-size).
 
 BGM start and update no longer need a separate scratch graph for verification.
 `exact-first-bgm-loading-worker` checks start and its Ogg/SFL chain;
