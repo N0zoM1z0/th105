@@ -1,8 +1,9 @@
 # Factory-native IDA workflow
 
-The registered th105-ida provider now exposes 46 allowlisted operations through
-Factory-owned stdio. A fresh read-only preflight succeeded on 2026-10-29 at
-21:12..21:14 UTC. No database metadata or target byte was changed.
+On 2026-10-29 at 21:12–21:14 UTC the registered `th105-ida` provider
+exposed 46 allowlisted operations through Factory-owned stdio and passed a
+read-only preflight. This records that session, not the identity of the
+database a later session opens.
 
 The metadata hash is canonical JP1.06a SHA256
 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e,
@@ -17,12 +18,10 @@ database byte scan. The inventory probe returns 401000 with provisional size 52;
 its 17 disassembly lines and nonempty decompilation work, as do callers/callees.
 The byte-read fallback followed failed global-value queries for the code probe.
 
-Private responses and comparison:
-
-The legacy repository bridge still fails before connecting because its Python
-runtime lacks mcp 1.26.0. The Factory-native provider is a separate session;
-it does not depend on that runtime. Do not repeatedly reinstall or poll the
-legacy bridge when the native provider has independently passed preflight.
+The legacy repository bridge failed before connecting during that check
+because its Python runtime lacked `mcp` 1.26.0. The Factory-native provider
+is independent of that runtime. Use the pinned raw PE if neither session
+passes the current preflight.
 
 For the next bounded scope, re-attest metadata/entry/sample bytes and retain
 fresh results. Use the discovered schemas, not assumed tool arguments. Factory

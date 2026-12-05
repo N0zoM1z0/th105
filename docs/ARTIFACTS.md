@@ -49,12 +49,12 @@ extents and relocations. Historical objects or receipts do not replace it.
   if the old Reimu or BGM trial images are discarded. Score's active address
   formation traces (`sol69-*` and `sol98-*`, including the traced objects)
   remain under `build/score-load-work/`.
-- Keep the best unresolved BGM start graph
-  (`build/bgm-loading-work/align-separate-volume-public-handoff*`) and the
-  UDP owner cleanup trial (`build/udp-ctor-work/address-deque-tidy-ob0*`).
-  See the [BGM stream start](BGM_PLAYBACK_WORKER_2026_10_31.md#stream-start-calls-directsound-directly)
-  and [UDP endpoint list](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md) notes for
-  the unresolved frame and ABI details.
+- Keep the remaining [bitmap guard trial](BITMAP_TEXTURE_LOADING_2026_10_30.md#private-loader-and-mip-loop-trial)
+  (`build/bitmap-texture-work/SolBitmap378-s-opwh+mips-do.*`) and the
+  [UDP owner cleanup trial](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md)
+  (`build/udp-ctor-work/address-deque-tidy-ob0*`). The old BGM start trial
+  images are no longer needed: the exact BGM call chains replay through
+  `exact-first-bgm-loading-worker` and `exact-first-bgm-playback-worker`.
 - Font native witnesses and execution inputs remain under
   `build/font-markup-stack-20261021/` and `build/font-blend-20261021/`.
   In particular, `local.bin` in the latter is a harness input.

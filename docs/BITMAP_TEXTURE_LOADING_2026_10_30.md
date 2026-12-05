@@ -20,7 +20,38 @@ merges the format arms too early. Binding the output cell before the guard
 is neutral in that variant. See `build/bitmap-texture-work/sol377-bitmap-formal.json`,
 `sol377-peers.txt`, and `sol376-combined-tail.txt`.
 
-## Recover the upload loop's register assignment
+## Private loader and mip loop trial
+
+With `TextureFileLoading::load` left unexported, a normal `__stdcall`
+declaration in DDS order (output cell, path, width, height) lets LTCG infer
+the native argument registers and `RET 8`. The three parameter spills and
+the full 99-byte `TitleResourceManager::load_texture` caller match. A guarded
+posttest mip-load loop matches the cursor LEA at `0x00409288` after the guard;
+calculating `bitmaps + i` inside the guarded loop produces the same bytes.
+
+The combined trial has 169 differences at 1,107 bytes. Its only unmatched
+instruction group, apart from shifted branches and call operands, is the
+upload preheader at `0x00409425`: it compares `levels` with immediate zero
+before clearing EDI. The target clears EDI first and compares against it.
+The nested guard puts the clear before the comparison but allocates EBX to
+the index and merges the format arms before the dimension pushes. The C2
+trace shows this register choice is already made at the end of coloring, not
+introduced by late instruction lowering. Moving the initialization into the
+condition has the same problem. Keep the selected source until the guard
+and the existing DDS child comparison both close.
+
+The retained trial is `build/bitmap-texture-work/SolBitmap378-s-opwh+mips-do.*`
+(canonical SHA-256 `8d8140e71e062d6031292daa219992a858d34238368759b5b5952a74dd7023a5`).
+Recreate it after building `exact-first-csv-file-loading`:
+
+```sh
+nice -n 10 scripts/repo-python build/bitmap-texture-work/sol378-bitmap-private.py s-opwh+mips-do
+```
+
+See `sol379-bitmap-loop-forms.txt` for the scope trials and
+`sol380-s-opwh+mips-do.txt` and `sol380-s-opwh+upload-nested.txt` for the trace.
+
+## Earlier: recover the upload loop's register assignment
 
 A guarded `do` loop with separate mip and index cursors keeps the output cell
 in EBX and the level index in EDI. All 89 bytes of the loop, including both
@@ -54,8 +85,9 @@ The DDS-only entry still reads one byte and its outlined helper at
 `0x00409020` matches all 88 bytes.
 
 The complete bitmap body remains 1,097 bytes; differences fell from 294 to
-288. The DDS argument-home order is still the first mismatch. In that build the creation arms merged after pushing the format constant,
-rather than at the device load `0x00409404`. The guarded upload loop later
+288 at this stage. In that build the creation arms merged after pushing the
+format constant, rather than at the device load `0x00409404`. The guarded
+upload loop later
 restored the native join, and the const references above fix the last four
 bytes in the two dimension copies.
 
@@ -263,17 +295,12 @@ build emits 1037 including switch data, differing at its frame allocation. A
 shared destination-pointer control is byte-neutral. Neither gets partial credit.
 The actual DDS/creation source is included, not replaced by mock functions.
 
-New unit exact-first-bitmap-texture-loading resolves every code/data relocation
-and reports both whole bodies as mismatches, with no unresolved-binding failures.
-Only CBitmapData's friend access changes a shared header. Both affected accepted
-units were rebuilt: all 16 previous exact functions remain exact. Other source
-receipts are retained. No full-corpus rebuild or generic harness was added.
-
-Raw proof, complete canonical reports and private controls are under
-build/frontier-bitmap-texture-20261030 and the matching .analysis directory.
-Semantic source evidence is retained with the DDS scope. Reproduce with
-scripts/repo-python scripts/build.py --unit exact-first-bitmap-texture-loading
---compare --json; the expected nonzero exit reflects the documented mismatches.
+The current comparison unit is `exact-first-csv-file-loading`. Build it,
+then select loader `0x00409080` with `scripts/compare-linked-unit.py` as shown
+above. The upload owns two compact switch tables; use
+`build/bitmap-texture-work/sol103-upload-proof.py` on the linked image for
+its full payload. Both functions still differ. Earlier semantic evidence is
+in `build/frontier-bitmap-texture-20261030` and the matching `.analysis` scope.
 
 ## Pixel-cursor source control, 2026-11-09
 
