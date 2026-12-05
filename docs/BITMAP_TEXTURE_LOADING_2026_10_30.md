@@ -190,6 +190,23 @@ exact-first-csv-file-loading --address 0x00419A60 --json`. The exact caller
 edge is `0x00408FF6`; `build/bmp-work/sol101-selected-compare.json` includes
 that witness, the EH regions and the 16 unchanged exact peers.
 
+## Share the DWORD row stride between the raw formats
+
+The raw 16-bit arm copies two source pixels per DWORD, and the raw 24/32-bit
+arm copies one expanded pixel per DWORD. They now share the destination
+stride variable but assign it inside each arm, where the target divides
+`pitch` by four. Hoisting the calculation itself before the switch changes
+the dispatch and is worse.
+
+The full 1,041-byte payload falls from 479 to **467 differences**. All 89
+bytes of raw 24/32-bit (`0x0041B1B7..0x0041B210`) match, and raw 16-bit has
+only three remaining operand differences: its row index is at `ESP+0x14`
+instead of `ESP+0x18`. Both selector maps, all eight destination words and
+the 954-byte callable extent are unchanged. All 17 accepted peers replay
+exact; the nonexact bitmap loader and Design loader payload hashes are
+unchanged. See `sol436-upload-proof.json` and `sol436-peers.json` under
+`build/bitmap-texture-work/`.
+
 ## Bind the 8-bit RLE pixel after the width guard
 
 The `jle` at `0x0041AED6` now precedes the `ESP+0x28` pixel spill, as in the

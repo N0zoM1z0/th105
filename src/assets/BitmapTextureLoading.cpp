@@ -87,6 +87,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
         }
         }
     } else {
+        unsigned dword_stride;
         switch(format) {
         case 8: {
             const unsigned char *source=bitmap->buffer_1c;
@@ -102,23 +103,23 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
         }
         case 16: {
             const unsigned *source=reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
-            unsigned stride=pitch/4;
+            dword_stride=pitch/4;
             int width=bitmap->field_08>>1,source_stride=bitmap->field_10>>1;
             for(int y=0;y<bitmap->field_0c;++y) {
                 unsigned *row = static_cast<unsigned *>(destination);
                 for(int x=0;x<width;++x) row[x]=source[x];
-                destination = row + stride;
+                destination = row + dword_stride;
                 source += source_stride;
             }
             break;
         }
         case 24: case 32: {
             const unsigned *source=reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
-            unsigned stride=pitch/4;
+            dword_stride=pitch/4;
             unsigned *row = static_cast<unsigned *>(destination);
             for(int y=0;y<bitmap->field_0c;++y) {
                 for(int x=0;x<bitmap->field_08;++x) row[x]=source[x];
-                row += stride;
+                row += dword_stride;
                 source += bitmap->field_10;
             }
             break;
