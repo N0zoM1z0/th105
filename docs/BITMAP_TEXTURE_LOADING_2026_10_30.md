@@ -1,5 +1,22 @@
 # Bitmap texture fallback and pixel upload source
 
+## Restore the indexed RLE extent and switch destinations
+
+Advancing the row index before the indexed row pointer restores the
+206-byte indexed RLE arm and puts the WORD RLE destination at `0x0041AF64`.
+Advancing the column index before the pixel pointer restores its inner
+loop's cursor-update order. The full 1,041-byte payload drops from 183 to
+**105 differences**. Both selector maps and all eight switch destinations
+match, as do the two raw direct-color arms.
+
+The remaining differences are 34 bytes each in indexed and WORD RLE, six
+in DWORD RLE, and 31 in indexed raw. The indexed RLE difference starts at
+`0x0041AE97`: VC8 puts the source in ESI and the run length in EDI instead
+of native EBX and ESI. The bitmap loader, Design loader and 17 accepted
+peers retain their canonical body hashes. See
+`build/bitmap-texture-work/sol471-{upload-proof,peers}.json` and
+`sol470-indexed-rle-position.txt` for the cursor controls.
+
 ## Match the DWORD RLE inner loop
 
 Reuse the row pointer between the WORD and DWORD RLE arms and compute the

@@ -45,11 +45,13 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
                             run = source[index];
                             color = reinterpret_cast<unsigned short *>(bitmap->field_18)[source[index+1]];
                         }
+                        ++x;
                         ++pixel;
-                    } while (++x < bitmap->field_08);
+                    } while (x < bitmap->field_08);
                 }
+                ++y;
                 row += word_stride;
-            } while (++y < bitmap->field_0c);
+            } while (y < bitmap->field_0c);
             break;
         }
         case 16: {

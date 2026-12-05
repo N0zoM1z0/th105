@@ -72,13 +72,13 @@ See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-loaders-n
   frame alone did not restore allocator argument cleanup or the deque homes.
   The linked parser receives the cursor in EDX instead of the font.
   [Frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
-- **Bitmap upload `0x0041AE60`:** 183 differences in the native 954-byte
-  callable / 1,041-byte envelope. The DWORD RLE arm has six operand
-  differences for the row/stride setup and update; its 85-byte inner loop
-  matches. The raw dispatch and both raw direct-color arms remain exact.
-  The indexed RLE arm runs two bytes long, leaving seven of eight switch
-  destinations exact.
-  [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#match-the-dword-rle-inner-loop).
+- **Bitmap upload `0x0041AE60`:** 105 differences in the native 954-byte
+  callable / 1,041-byte envelope. The index-first row and pixel updates
+  restore the indexed RLE extent and the last displaced switch entry. Both
+  selector maps, all eight destinations and both direct-color raw arms
+  match. The remaining differences are in register allocation and stack
+  homes across the RLE and indexed raw arms.
+  [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-indexed-rle-extent-and-switch-destinations).
 - **Application worker `0x004081E0`:** 680 differences in 783 bytes versus
   771 native. The worker record restores the EBP base and catch receiver.
   The frame is still four bytes short at `0x004081F3`; the first two cdecl
