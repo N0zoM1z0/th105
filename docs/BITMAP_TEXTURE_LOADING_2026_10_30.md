@@ -1,6 +1,27 @@
 # Bitmap texture fallback and pixel upload source
 
-## Recover the upload index and its level test
+## Restore the loader's native extent
+
+Pairing the output cell with the level index, in that order, makes VC8
+keep the native level guard and emit a **1,106-byte** body. The complete
+comparison falls from 143 to **89 differences**. Placing the level first
+instead puts it in EBX and merges the creation arms. Adding a separate
+bitmap pointer to the record does not recover the native loop either.
+
+The selected source calculates the mip address inside the loop with a
+shift by five. The target instead initializes ESI to `format_04` after
+the guard and advances it by `0x20` at the bottom. Of the remaining 89
+differences, 81 are in that loop, six are in the DDS argument spills, and
+two encode the destructor argument in ECX instead of EAX. The private
+`__stdcall` ordering removes the six DDS spill differences, so its first
+mismatch is the mip cursor at `0x0040942D`. It is not selected.
+
+All 112 cleanup EH bytes and all 17 accepted peers still match. Bitmap
+upload and Design payload hashes and the CSV parser comparison are
+unchanged. See `build/bitmap-texture-work/sol453-{bitmap-envelope,peers,upload-proof}.json`
+and `sol450-upload-array-cursor.txt` through `sol452-upload-cursor-order.txt`.
+
+## Earlier: recover the upload index and its level test
 
 Keeping the upload level and bitmap pointer together in a local cursor lets
 VC8 clear EDI before comparing the level count at `0x00409425`. The previous

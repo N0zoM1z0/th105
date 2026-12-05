@@ -200,20 +200,20 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
         // An unsupported format keeps the failed DDS status.
         if (status >= 0) {
             struct MipUploadCursor {
+                DdsTexture9 **destination;
                 int level;
-                CBitmapData *bitmap;
-            } cursor = {0, bitmaps};
+            } cursor = {output, 0};
             if (cursor.level < levels) {
                 do {
+                    CBitmapData *mip = bitmaps + cursor.level;
                     DdsLockedRect locked;
-                    if ((*output)->LockRect(cursor.level, &locked, 0, 0) == 0) {
-                        if (cursor.bitmap->format_04 == 8 && g_bitmap_texture_palette)
-                            cursor.bitmap->field_18 = g_bitmap_texture_palette;
-                        upload(locked.pitch, cursor.bitmap->format_04, cursor.bitmap, locked.bits);
-                        (*output)->UnlockRect(0);
+                    if ((*cursor.destination)->LockRect(cursor.level, &locked, 0, 0) == 0) {
+                        if (mip->format_04 == 8 && g_bitmap_texture_palette)
+                            mip->field_18 = g_bitmap_texture_palette;
+                        upload(locked.pitch, mip->format_04, mip, locked.bits);
+                        (*cursor.destination)->UnlockRect(0);
                     }
                     ++cursor.level;
-                    ++cursor.bitmap;
                 } while (cursor.level < levels);
             }
         }

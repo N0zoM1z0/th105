@@ -51,15 +51,14 @@ complete payload and all EH records. See the
 
 ## Closest large closure: bitmap texture loader
 
-`TextureFileLoading::load` (`0x00409080`) has 143 differences in the selected
-1,104-byte body versus 1,106 native. A local cursor pairs the upload index
-and bitmap, restoring the EDI clear and level comparison at `0x00409425`
-without merging the format creation arms. All 112 EH bytes and the exact
-Title caller and DDS child still match. The target branches before setting
-ESI to `format_04`; the candidate computes the bitmap base before branching.
-Recover that pointer bias and the DDS parameter spills next. The private
-`__stdcall` cursor trial reaches 137 differences but is not selected.
-See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-upload-index-and-its-level-test).
+`TextureFileLoading::load` (`0x00409080`) has 89 differences at the native
+1,106-byte extent. Pair the output cell and level index, in that order, to
+keep the native guard and cleanup address. The candidate scales the level
+inside the loop; the target advances ESI from `format_04`. The private
+`__stdcall` trial removes six parameter-spill differences and first diverges
+at `0x0040942D`. The destructor argument still uses ECX instead of EAX.
+All 112 EH bytes, the 99-byte Title caller and the 696-byte DDS child match.
+See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-loaders-native-extent).
 
 ## Other open work
 
