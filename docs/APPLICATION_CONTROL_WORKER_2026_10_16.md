@@ -20,6 +20,15 @@ EH while recovering the normal loop. The three thread entries still match.
 See `sol-next-worker-{formal.json,selected-link.txt,selected-eh.txt,entries.json}`
 under `build/application-control-work/`.
 
+An alternative frame puts the live previous timestamp in `WorkerState` and
+keeps readiness as a scalar. It also reserves `0x11C` and restores the native
+BL computation through the fade call. It still combines the FP cleanups and
+zeros EBX after the loop test instead of on both back-edges. The catch is eight
+bytes late in the 779-byte link. In the selected frame, making the scene test
+assign the masked render result directly still spills readiness to the stack
+and moves the catch five bytes early. See `sol-next-worker-clock-link.txt`
+and `sol-next-worker-ready-link.txt` in the same directory.
+
 ## Earlier: keep the catch receiver with the worker state
 
 Putting the application owner, floating-control word, listener and title
