@@ -198,14 +198,18 @@ stride variable but assign it inside each arm, where the target divides
 `pitch` by four. Hoisting the calculation itself before the switch changes
 the dispatch and is worse.
 
-The full 1,041-byte payload falls from 479 to **467 differences**. All 89
-bytes of raw 24/32-bit (`0x0041B1B7..0x0041B210`) match, and raw 16-bit has
-only three remaining operand differences: its row index is at `ESP+0x14`
-instead of `ESP+0x18`. Both selector maps, all eight destination words and
-the 954-byte callable extent are unchanged. All 17 accepted peers replay
-exact; the nonexact bitmap loader and Design loader payload hashes are
-unchanged. See `sol436-upload-proof.json` and `sol436-peers.json` under
-`build/bitmap-texture-work/`.
+This first change reduces the 1,041-byte payload from 479 to 467 differences
+and closes all 89 bytes of raw 24/32-bit (`0x0041B1B7..0x0041B210`). Sharing
+an independent WORD stride between the indexed raw arm and the two WORD RLE
+arms puts the 16-bit raw row index at its native `ESP+0x18`. That closes all
+132 bytes of raw 16-bit (`0x0041B133..0x0041B1B7`) and reduces the full payload
+to **458 differences**. The indexed RLE pixel spill changes away from its
+native home; that arm remains open.
+
+Both selector maps, all eight destination words and the 954-byte callable
+extent are unchanged. All 17 accepted peers replay exact; the bitmap loader
+and Design loader payload hashes are unchanged. See `sol439-upload-proof.json`
+and `sol439-peers.json` under `build/bitmap-texture-work/`.
 
 ## Bind the 8-bit RLE pixel after the width guard
 

@@ -14,6 +14,7 @@ struct TextureFileLoading {
 void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits)
 {
     void *destination = bits;
+    unsigned word_stride;
     if(bitmap->explicit_size_14) {
         switch(format) {
         case 8: {
@@ -21,7 +22,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             unsigned run=source[0],count=0;
             int index=0;
             unsigned short color=reinterpret_cast<unsigned short *>(bitmap->field_18)[source[1]];
-            unsigned stride=pitch/2;
+            word_stride=pitch/2;
             int y = 0;
             if (y >= bitmap->field_0c) break;
             unsigned short *row = static_cast<unsigned short *>(destination);
@@ -42,7 +43,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
                         ++pixel;
                     } while (++x < bitmap->field_08);
                 }
-                row += stride;
+                row += word_stride;
             } while (++y < bitmap->field_0c);
             break;
         }
@@ -51,7 +52,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             int run=source[0],count=0,index=0;
             unsigned short color=source[1];
             unsigned short *row = static_cast<unsigned short *>(destination);
-            unsigned stride=pitch/2;
+            word_stride=pitch/2;
             for(int y=0;y<bitmap->field_0c;++y) {
                 for(int x=0;x<bitmap->field_08;++x) {
                     ++count;
@@ -62,7 +63,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
                         run=source[index];color=source[index+1];
                     }
                 }
-                row+=stride;
+                row+=word_stride;
             }
             break;
         }
@@ -91,12 +92,12 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
         switch(format) {
         case 8: {
             const unsigned char *source=bitmap->buffer_1c;
-            unsigned stride=pitch/2;
+            word_stride=pitch/2;
             for(int y=0;y<bitmap->field_0c;++y) {
                 unsigned short *row = static_cast<unsigned short *>(destination);
                 for(int x=0;x<bitmap->field_08;++x)
                     row[x]=reinterpret_cast<unsigned short *>(bitmap->field_18)[source[x]];
-                destination = row + stride;
+                destination = row + word_stride;
                 source += bitmap->field_10;
             }
             break;

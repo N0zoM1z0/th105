@@ -76,11 +76,11 @@ See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#private-loader-and-mi
   frame alone did not restore allocator argument cleanup or the deque homes.
   The linked parser receives the cursor in EDX instead of the font.
   [Frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
-- **Bitmap upload `0x0041AE60`:** 467 differences in the native 954-byte
-  callable / 1,041-byte envelope. Raw 24/32-bit matches all 89 bytes; raw
-  16-bit differs only in three row-index operands. The first mismatch at
-  `0x0041AE7B` branches to the raw dispatch one byte early. Both selector
-  maps and six of eight destinations match.
+- **Bitmap upload `0x0041AE60`:** 458 differences in the native 954-byte
+  callable / 1,041-byte envelope. Raw 16-bit (132 bytes) and raw 24/32-bit
+  (89 bytes) match. The first mismatch at `0x0041AE7B` branches to the raw
+  dispatch one byte early. Both selector maps and six of eight destinations
+  match.
   [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#share-the-dword-row-stride-between-the-raw-formats).
 - **Application worker `0x004081E0`:** 680 differences in 783 bytes versus
   771 native. The worker record restores the EBP base and catch receiver.
