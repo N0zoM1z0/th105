@@ -9,11 +9,15 @@ All **85 bytes** at `0x0041B040..0x0041B095` match, including the width guard,
 run transitions and inner back edge. The DWORD row pointer and stride
 homes are still wrong in the preheader and outer loop.
 
-The full upload payload goes from 227 to **204 differences**. All 12 switch
-relocations replay, the raw dispatch and direct-color arms remain exact,
-and the loader and all 17 accepted peers are unchanged. See
-`build/bitmap-texture-work/sol466-{upload-proof,peers}.json` and the
-`sol463-*` through `sol465-*` controls.
+The shared-row change reduced the complete payload from 227 to 204
+differences. Testing the height before binding the DWORD row, then advancing
+the row index first, recovers another 21 bytes. The whole DWORD arm now has
+just six differing operand bytes, all in the row/stride setup and outer
+update. No byte outside that arm changes. The complete payload has **183
+differences**, with all 12 switch relocations replayed. The exact raw spans,
+loader payload and all 17 accepted peers are unchanged. See
+`build/bitmap-texture-work/sol468-{upload-proof,peers}.json` and
+`sol467-dword-rle-row-join.txt` for the guard and join controls.
 
 ## Separate the RLE pixel cursor from the row cursor
 

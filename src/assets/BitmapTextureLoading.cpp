@@ -86,8 +86,10 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             RlePosition position = {0, 0};
             int run = source[0];
             unsigned color = source[1];
+            int y = 0;
+            if (y >= bitmap->field_0c) break;
             rle_row = destination;
-            for (int y = 0; y < bitmap->field_0c; ++y) {
+            do {
                 int x = 0;
                 if (x < bitmap->field_08) {
                     unsigned *pixel = static_cast<unsigned *>(rle_row);
@@ -104,8 +106,9 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
                         ++pixel;
                     } while (++x < bitmap->field_08);
                 }
+                ++y;
                 rle_row = static_cast<unsigned *>(rle_row) + stride;
-            }
+            } while (y < bitmap->field_0c);
             break;
         }
         }
