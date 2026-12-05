@@ -5,6 +5,21 @@ v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete parser remains nonexact.
 
+## Cursor records do not recover the private entry
+
+The linked renderer passes the cursor in EDX both when exported for the
+font comparison and when reached through the actual text-texture backend.
+Saving `length + 1` on every recognized return does not move it. A one-word
+cursor record puts the cursor on the stack, but also pushes the font and
+leaves only height output in ECX. Pairing the cursor with the width output
+makes all four words stack arguments. These controls do not explain the
+native font-in-EDX entry. See `build/font-markup-work/sol409-parser-cursor-abi.txt`.
+
+The empty deque built with an explicit allocator or by copy elision, and
+splitting the token buffer's allocation and copy into inline members, all
+reproduce the selected 1,744-byte COFF payload. None restores the two missing
+early deque stores or the allocation stack cleanup (`sol408-deque-token-state.txt`).
+
 ## Returning a saved length does not restore the tokenizer
 
 Using the saved payload length on the `br`, active `/ruby`, or `accent`
