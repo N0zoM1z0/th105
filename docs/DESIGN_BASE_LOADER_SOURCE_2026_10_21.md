@@ -101,6 +101,12 @@ payloads are unchanged. The nearby case 1 controls did not improve the spill:
 naming Y added eight bytes, and binding the list before the ID test merged
 allocation paths. See `sol292-receiver-schedule.txt`.
 
+Returning the placed object from the coordinate helper changes the base
+arm's spill but does not reproduce its placement between conversion and
+storing Y. The same return in the number arm moves both cleanup receivers.
+Binding the read destination or using the map's `value_type` explicitly is
+byte-neutral. See `build/design-load-work/sol-next-design-position-out.txt`.
+
 In case 1, bind the base-object pointer for the list insertion after the map
 branch. Using that lvalue instead of a cast temporary moves the pointer spill
 past the two coordinate reads, but later than the target: VC8 now spills it

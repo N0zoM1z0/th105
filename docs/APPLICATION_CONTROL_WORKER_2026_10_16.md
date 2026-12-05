@@ -4,9 +4,10 @@
 
 Putting the live render-readiness byte at the start of `WorkerState`
 recovers the `0x11C` frame without moving the owner, FP word, listener or
-buffer. VC8 keeps the flag in a register during rendering. The real-provider
-link emits all **771 bytes**, down from 668 to 577 differences, and the first
-87 bytes match. The linked catch and continuation now match all 78 bytes at
+buffer. The linked candidate keeps the flag at `EBP-0x128`; the native loop
+keeps it in BL. The real-provider link emits **771 bytes**. Differences fall
+from 668 to 577, and the first 87 bytes match. The catch and continuation match
+all 78 bytes at
 `0x00408495`, with no rebasing. So do the complete GS handler, FuncInfo,
 unwind map, try record, catch descriptor and int type descriptor.
 
