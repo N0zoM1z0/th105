@@ -196,6 +196,12 @@ also failed to retain both the frame and the marker schedule. Keep the reset
 scan and revisit its entry after fixing the upstream extent. See
 `build/scenario-command-work/sol291-case1-scope.txt`.
 
+The pinned VC8 RTM compiler and headers, and separately SP1 with `/Ob1`,
+produce the same relocated COFF payload as the baseline (`cbb12263…`).
+Both keep the first mismatch at `0x00458662`, the same switch destinations
+and the same cleanup receivers. See `sol294-{rtm,sp1-ob1}.json` in the same
+build directory. The mismatch survives these compiler controls.
+
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
 `ESP+0x38`, seven scan arguments at `+0x14`, and event and suffix iterator
