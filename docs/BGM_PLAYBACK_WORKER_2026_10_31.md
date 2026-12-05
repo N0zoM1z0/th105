@@ -247,3 +247,13 @@ using double intermediates changes the arithmetic, not the frame. See
 `sol259-function-order.txt` through `sol262-SolBgm259-base.txt` in the same
 folder. Changing definition order or splitting the same CIL bodies is not
 an alignment lever in this graph.
+
+Replacing the worker export with its real COM thread entry also leaves
+update at the same 958 bytes. The wrapper and worker match all 28 and 326
+bytes with the wrapper before or after the worker, or in a separate CIL
+module. Rebuilding that graph with the pinned RTM compiler and the same
+SP1 runtime libraries reproduces the same update payload. Disabling frame
+pointer omission makes update save EBP but still does not align ESP.
+See `build/bgm-frame-work/sol278-thread-entry.txt` and
+`sol279-frame-profile.txt`. Neither the worker export nor the SP1 revision
+explains this alignment difference.
