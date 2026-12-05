@@ -64,6 +64,20 @@ within handle transport is at `0x0040B4CB`: the candidate materializes and
 spills the checked slot address, while the target keeps the index and reloads
 the vector base just before pushing the handle value.
 
+Separating the SDK subscript's range check from the backing-array read confirms
+that the late indexed load does not require a different handle type. Using
+`begin()._Checked_iterator_base()` adds an invalid-parameter edge from iterator
+construction. Reading the SDK backing pointer directly after the same range
+check avoids that edge. Passing the element by value directly in the virtual
+call then keeps the index until the argument push and restores the call to
+`0x0040B4FC`. That control still moves both cleanup receivers and shortens the
+payload to 2,680 bytes. Expressing the pivots directly restores both cleanup
+receivers, but spills the backing pointer and puts the call eight bytes late.
+Keep the existing subscript and investigate the receiver/pivot lifetimes, rather
+than retaining the split SDK access. The serial probes and complete payload
+comparisons are in `build/design-load-work/sol-next-checked-slot.py` and
+`SolNextDesign-sdk-data-*-replay.json`.
+
 In this build the saved receiver at `0x0040B04A` is `ESP+0x18`, rather than
 native `+0x1C`; the earlier `+0x14` result predates the staged handle copy.
 The selected payload SHA-256 is
