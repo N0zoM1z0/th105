@@ -95,6 +95,14 @@ index operands, but moves the file cleanup receiver. These two controls give
 separate leads for the call schedule and frame packing (`SolNextSprite-*-replay.json`
 under `build/design-load-work/`).
 
+Copying the checked handle before computing the pivots restores all eight
+texture-loop index operands. Only the vector receiver at `0x0040B1C8` still
+misses in that 703-byte span (`ESP+0x2C` instead of `+0x18`). The same change
+makes the complete payload eight bytes short and moves the file cleanup
+receiver. An explicit range test followed by ordinary SDK subscript adds a
+second invalid-parameter call, so VC8 does not fold the two checks here.
+Keep the present call order (`build/design-load-work/sol-turn12-position-and-slot.txt`).
+
 In this build the saved receiver at `0x0040B04A` is `ESP+0x18`, rather than
 native `+0x1C`; the earlier `+0x14` result predates the staged handle copy.
 The selected payload SHA-256 is
@@ -110,7 +118,10 @@ Returning the placed object from the coordinate helper changes the base
 arm's spill but does not reproduce its placement between conversion and
 storing Y. The same return in the number arm moves both cleanup receivers.
 Binding the read destination or using the map's `value_type` explicitly is
-byte-neutral. See `build/design-load-work/sol-next-design-position-out.txt`.
+byte-neutral. Naming the converted Y before binding the base pointer adds
+eight bytes and moves the later cases instead of recovering the native
+spill. See `build/design-load-work/sol-next-design-position-out.txt` and
+`sol-turn12-position-and-slot.txt` in the same directory.
 
 In case 1, bind the base-object pointer for the list insertion after the map
 branch. Using that lvalue instead of a cast temporary moves the pointer spill
