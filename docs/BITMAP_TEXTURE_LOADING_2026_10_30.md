@@ -189,6 +189,23 @@ exact-first-csv-file-loading --address 0x00419A60 --json`. The exact caller
 edge is `0x00408FF6`; `build/bmp-work/sol101-selected-compare.json` includes
 that witness, the EH regions and the 16 unchanged exact peers.
 
+## Keep the raw 24/32-bit row cursor across rows
+
+Binding the typed row once, before the outer loop, recovers the native
+format extension and loads the destination into ESI before saving EDI.
+The first 27 bytes match; the displacement at `0x0041AE7B` still sends the
+raw branch one byte early. The callable extent is now the native 954 bytes.
+Across the full 1,041 bytes, differences fall from **600 to 484**, and six
+of eight switch destinations and both selector maps match.
+
+The raw 16-bit arm has ten differences, all in spill operands. Raw 24/32-bit
+has five, all on stack homes for the stride and row index. The separate RLE
+bodies and the one-byte raw dispatch shift still differ. Lifting the raw
+switch into an inline helper instead delays the destination load; lifting
+the RLE switch alone is byte-neutral. See `build/bitmap-texture-work/sol38{7,8}-*.txt`
+for those controls and `sol389-*` for the full replay, 17 exact linked peers,
+and unchanged bitmap and Design loader hashes.
+
 ## Guard the indexed RLE row cursor
 
 In the 8-bit RLE arm of `TextureFileLoading::upload`, initialize the row

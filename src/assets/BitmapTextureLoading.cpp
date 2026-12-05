@@ -111,10 +111,10 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
         case 24: case 32: {
             const unsigned *source=reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
             unsigned stride=pitch/4;
+            unsigned *row = static_cast<unsigned *>(destination);
             for(int y=0;y<bitmap->field_0c;++y) {
-                unsigned *row = static_cast<unsigned *>(destination);
                 for(int x=0;x<bitmap->field_08;++x) row[x]=source[x];
-                destination = row + stride;
+                row += stride;
                 source += bitmap->field_10;
             }
             break;
