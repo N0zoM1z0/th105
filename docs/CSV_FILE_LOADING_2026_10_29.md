@@ -27,11 +27,14 @@ It emits 511 callable / 571 payload bytes, versus 575 / 635 native. It calls
 `end()` on the default arm too, where the target inlines the checked iterator
 constructor. Constructing that iterator directly only in the default arm and
 also outlining the inner row `_Tidy` brings the callable to 577 bytes while
-preserving the loader's call shape. That control adds an unreachable branch
-beside the loop alignment and reserves `0x60` instead of `0x68`. Close its
-loop CFG and compare the argument homes before choosing a new parser source.
-See `build/csv-load-work/sol-turn5-csv-{outer-tidy,minimal-tidy}.txt` and
-`build/csv-load-work/sol418-SolTurn5CsvFinal.dll-envelope.json`.
+preserving the loader's call shape. A private CFG replay keeps its unreachable
+short jump and adjacent alignment bytes in the comparison. It finds 508
+payload differences, both cleanup funclets exact, and two GS-handler bytes
+still different. The frame is `0x60` instead of `0x68`; the candidate also
+spills the input character before dispatch instead of preserving AL until an
+insertion arm. Keep the current source and solve those homes before tuning
+branch alignment. See `build/csv-load-work/sol-turn6-hop-csv-local-end-coff-outertidy-end-data-rowtidy.dll.json`
+and `sol418-SolTurn5CsvFinal.dll-envelope.json` in the same directory.
 
 The checked `end()` provider also matches its native 90-byte body at
 `0x0040FBF0` in the actual COFF input. Leaving either the mutable iterator

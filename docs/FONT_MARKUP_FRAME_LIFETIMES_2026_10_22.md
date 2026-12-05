@@ -42,6 +42,12 @@ complete comparison to 1,499 differences; don't select that control yet.
 See `build/font-markup-work/sol-turn3-assign-*` and
 `sol-turn3-font-grow-alignment.txt`.
 
+Outlining just the real row `_Tidy` in the color link saves 52 callable bytes
+but keeps the wrong cursor-in-EDX entry. Grouping the buffer, deque, length
+and scan context puts the deque at the native `ESP+0x1C`, but grows the frame
+to `0x324` and emits an extra owner destructor. Neither control improves the
+complete parser. See `build/font-markup-work/sol-turn6-parser-{context,record}.txt`.
+
 ## Cursor records do not recover the private entry
 
 The linked renderer passes the cursor in EDX both when exported for the

@@ -236,6 +236,13 @@ selection as a `switch` moves the local input arm ahead of the network arm
 without changing the 96-byte network pop. Keep the SDK operation. See
 `build/scenario-command-work/sol506-pop-count-edges.txt`.
 
+Direct returns on the result path reproduce the whole 6,216-byte candidate.
+An inline member on the `ShortDeque8` subobject is also byte-neutral, whether
+it calls the SDK pop or expresses the same count and head updates. Saving
+the count locally makes the arm two bytes shorter without recovering the
+native zero stores. See `sol-turn6-{result-edge,pop-member}.txt` under
+`build/scenario-command-work/`.
+
 The two pop sites enter `Color` with the same zero pseudo, but its split
 ranges differ. In a read-only SP1 trace, the second pop's range still covers
 both zero stores and the outer empty test when `SpillOrDefer` first sees it.
@@ -311,9 +318,11 @@ build directory. The mismatch survives these compiler controls.
 With the outlined slot providers, case 7 now matches 405 of 407 bytes.
 The two differences at `0x004595D8` and `0x004595E1` are one slot: the SDK's
 new node lives at settled `ESP+0x24` instead of `+0x1C` across `_Incsize`.
-Direct `push_back` with forced SDK inline visibility emits the same bytes;
-a named render entry changes the cleanup frame. Sharing the texture output
-locals across Stand and the backdrop commands shrinks the frame, loses a
+Direct `push_back` with forced SDK inline visibility emits the same bytes,
+as does calling the SDK's `_Insert(end(), entry)` inline in both arms.
+Naming the end iterator worsens the local comparison, and naming the render
+entry changes the cleanup frame (`sol-turn6-list-insert.txt`). Sharing the
+texture output locals across Stand and the backdrop commands shrinks the frame, loses a
 cleanup home and moves the dispatch. Keep the independent lifetimes.
 Case 8 remains 670/675: naming its sprite is byte-neutral, and an explicit
 zero-handle object shortens the arm by 11 bytes instead of fixing its stack

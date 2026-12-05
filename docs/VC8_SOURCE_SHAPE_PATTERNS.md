@@ -732,9 +732,12 @@ target lacks, so LTCG does not explain the register.
   offset-0 handle-test cluster — `0x43F330`, `0x465420`, `0x431390`, `0x42BC40`,
   `0x448B40`, `0x45DC90` — was resolved by class-typed `DesignTextureHandle` /
   reference-parameter helpers; see above.)
-- **Commutative sum order in `advance_frame` 0x44EAD0.** The target loads +0x88
-  before adding +0x84. The operand order in source, `+=`, a local, an `int` type,
-  a two-element array and a manual LTCG build all emit +0x84 first.
+- **An inline subobject member can change commutative operand order.**
+  `CNetworkClient::advance_frame` (`0x0044EAD0`, 573/573) loads `+0x88` before
+  adding `+0x84` when the sample uses an inline method on the real three-count
+  subobject. Reversing source operands, naming the loads, and passing the
+  counters to an inline free function all loaded `+0x84` first. Merely grouping
+  the fields without the member did not help. See [the pacing note](NETWORK_CLIENT_PACING_2026_11_04.md).
 - **Stack slot order in `EventEffectState_initialize_resources` 0x46A260
   (resolved 2026-12-01, exact in `9fb1b424`).** Matched 941/941 B.
 - **No PGO in the target.** Its Rich header lists `Utc1400_LTCG_CPP` (0x72,

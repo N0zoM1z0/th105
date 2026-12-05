@@ -95,8 +95,8 @@ the second pop and changes the frame's stack homes. Continue with COFF.
 - **CSV parser `0x0040F200`:** native COFF outer deque cleanup and string
   `end()` restore ECX text/EDI owner and make the caller `0x0040F150` exact
   (170 bytes plus 79 EH bytes). The parser is still 511 versus 575 callable
-  bytes. A private control that inlines the checked end only in the default
-  arm emits 577 bytes with a short frame and an extra loop-edge jump.
+  bytes. Inlining the checked end only in the default arm emits 577 bytes and
+  recovers both cleanup funclets, but the frame and character spill still differ.
   [CSV notes](CSV_FILE_LOADING_2026_10_29.md#the-native-parser-call-makes-csvreaderload-exact).
 
 Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild this unit
