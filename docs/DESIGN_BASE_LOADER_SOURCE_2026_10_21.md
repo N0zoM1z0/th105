@@ -78,6 +78,18 @@ than retaining the split SDK access. The serial probes and complete payload
 comparisons are in `build/design-load-work/sol-next-checked-slot.py` and
 `SolNextDesign-sdk-data-*-replay.json`.
 
+An inlined check that returns the validated index keeps both cleanup
+receivers while retaining the late backing-array read. It moves the sprite
+insertion calls to `0x0040B587` and `0x0040B5A8`, two bytes before their native
+sites rather than eleven bytes after. The base and gauge destinations are
+also two bytes early, but the number destination is one byte late and the
+payload is 2,684 bytes. The sprite's vtable lookup remains after the argument
+loads instead of before them. Separately, calling the setter directly through
+`object->sprite_18` with the original checked slot restores all eight texture
+index operands, but moves the file cleanup receiver. These two controls give
+separate leads for the call schedule and frame packing (`SolNextSprite-*-replay.json`
+under `build/design-load-work/`).
+
 In this build the saved receiver at `0x0040B04A` is `ESP+0x18`, rather than
 native `+0x1C`; the earlier `+0x14` result predates the staged handle copy.
 The selected payload SHA-256 is
@@ -149,9 +161,12 @@ recover the native four stores from a single zero register. The signature
 read still addresses `ESP+0x58`, three encoding bytes shorter than native
 `+0xAC`. VC8 emits a short jump over a three-byte LEA before the texture loop
 at `0x0040B120`; the original falls through. A guarded `do` loop, byte-array
-signature, or inlined header reader does not remove that jump. Focus on the
-signature's stack home, not another way to zero the rectangle. See
-`sol340-header-layout.txt` and `sol341-signature-displacements.txt`.
+signature, or inlined header reader does not remove that jump. With the
+selected rectangle seed, all five signature types tested (byte arrays,
+`unsigned short[2]`, `unsigned long`, and a four-byte record) emit identical
+payloads and still put the signature at `+0x58`. Focus on what can share that
+home, not the type spelling. See `sol340-header-layout.txt`,
+`sol341-signature-displacements.txt` and `sol-next-design-header.txt`.
 
 The native number arm reuses the rectangle seed's `ESP+0x94` for the
 map insertion result. The sprite, base and gauge results instead occupy
