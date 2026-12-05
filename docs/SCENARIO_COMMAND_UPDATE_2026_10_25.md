@@ -280,7 +280,12 @@ named before the erase call. With native flag order, naming
 `[0x00458DF1,0x00458E43)` matches in this control, including the flag spill
 at `ESP+0x44`. It still advances the iterator before evaluating the final
 end, and neither dispatch nor case 2 is exact. Putting the final end first
-loses the prefix and the flag home. Explicit checked-iterator construction
+loses the prefix and the flag home. Passing both checked ends through an
+inline erase helper also loses those homes: the first difference returns to
+`0x00458491`, and case 2 drops to 129 bytes instead of 132. A reference
+parameter for the final end and a delayed iterator copy give the same
+result (`build/scenario-command-work/sol367-checked-erase-arguments.txt`).
+Explicit checked-iterator construction
 from `data() + size()` reproduces `end()` byte for byte. Advancing through
 a by-value helper is also neutral; advancing by reference adds 16 bytes and
 shifts the switch. See `sol112-*` and `sol157-suffix-checks.txt` under
@@ -295,9 +300,13 @@ full payload to 6,248 bytes instead of the preceding iterator's 6,232. Both
 still enter case 1 four bytes early. Keep the current unit; the useful next
 comparison is the iterator materialization between the marker test and
 case 2, not another provider-visibility trial. The real lock wrappers and
-the synchronization state's empty test are already byte-neutral. See
-`sol327-string-end-order.txt`, `sol328-lock-visibility.txt`,
-`sol330-input-ownership.txt`, and `sol331-prefix-and-case7.txt`.
+the synchronization state's empty test are already byte-neutral. Forcing the
+real `pop_control_word` and its SDK `front()` to inline leaves the same 96-byte
+second pop (100 native), including the shared zero register for both stores;
+it makes the rest of the payload larger. The checked SDK `front()` alone
+reproduces the active payload. See `sol327-string-end-order.txt`,
+`sol331-prefix-and-case7.txt`, and `sol368-real-inline-deque.txt` through
+`sol369-second-pop-window.txt`.
 
 The diagnostic link with the font-command change and native CSV/tree
 providers also returns at `+0x525`, but chooses frame `0x290` (first difference
