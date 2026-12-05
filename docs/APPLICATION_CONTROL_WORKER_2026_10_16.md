@@ -1,13 +1,33 @@
 # Application control worker `0x004081E0`
 
-## Frame pacing and FPS snapshots
+## Keep the catch receiver with the worker state
+
+Putting the application owner, floating-control word, listener and title
+buffer in one live record restores the ordinary EBP frame and the four native
+homes at `EBP-0x124`, `-0x120`, `-0x11C` and `-0x118`. The normal loop still
+uses the singleton directly; the catch reloads the saved owner. The first
+mismatch is now the frame reservation at `0x004081F3`: `0x118` instead of
+`0x11C`. The full replay improves from 717 to **680 differences**; the emitted
+body grows from 761 to 783 bytes against 771 native. One of 40 GS-handler
+bytes and the displaced catch entry still differ. The first two cdecl stack
+cleanups still merge, and both paths out of the try/catch add a state reset
+absent in the target. All three thread callbacks still match. See
+`build/application-control-work/sol415-*`.
+
+Using a true member or a typed pointer/reference in the separate real CIL
+context lets VC8 specialize away the callback's receiver argument, but leaves
+the worker's biased frame unchanged. Reading the whole loop through the record
+instead of just saving the catch receiver reloads the pointer after calls and
+is worse. See `sol411-worker-receiver.txt` and `sol412-worker-scope.txt`.
+
+## Earlier: frame pacing and FPS snapshots
 
 The pending-presentation branch and failed immediate presentation now share
 one graphics notification. Keep the separate wait after successful immediate
 presentation: VC8 emits the two native pacing calls, down from three. Capturing
 the three FPS counts before publishing them follows the native read order.
 
-The selected COFF body is **761 bytes versus 771 native**, with 717 differences
+That COFF body was **761 bytes versus 771 native**, with 717 differences
 instead of 757. The first difference is still the biased EBP frame at
 `0x004081E1`. Full replay includes the local catch and its continuation. The
 FuncInfo, unwind map, try descriptor and `.H` record match; the 40-byte GS
@@ -119,13 +139,10 @@ store remain useful differences to isolate.
 All target-range relocations are resolved; the overlong candidate is never an
 accepted boundary or executable replacement.
 
-A local frame-pointer-retention control produces 803 bytes and restores the
-target's ordinary EBP base, but still reserves 280 bytes versus target 284 and
-retains other differences. It is not selected. No padding or buffer increase
-addresses that four-byte residual. Post-try state writes may depend on original
-callee visibility or exception contracts; no unproved nothrow annotation or
-C-linkage substitution is added to erase them. Original TU, frame and exception
-optimization remain unknown. No match row or exact bytes are added.
+The earlier frame-pointer-retention control produced 803 bytes and reserved
+280 bytes versus the native 284. The record now restores that frame shape
+without changing flags. The remaining frame word and post-try state writes
+need evidence from the original local lifetimes or call context.
 
 An independent authored-origin rule checks the exact callback edge, exact
 input/thread-wait/presentation calls, existing scheduler source, complete body, FP

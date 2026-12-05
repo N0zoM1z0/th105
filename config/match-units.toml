@@ -18872,7 +18872,7 @@ source = "src/platform/ApplicationControlWorker.cpp"
 object = "build/match-units/CrossV106a_ApplicationControlWorker.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete singleton control loop from exact callback 0x00408800. The 761-byte candidate has both native pacing calls and a typed int catch, but remains nonexact against 771 bytes with a biased frame and different cdecl cleanup and EH scheduling."
+notes = "Complete singleton control loop from exact callback 0x00408800. The 783-byte candidate recovers the native EBP base and worker local homes. Frame size, cdecl cleanup and the int catch still differ from the 771-byte target."
 
 [[units.cross-v106a-application-control-worker.functions]]
 address = "0x004081E0"

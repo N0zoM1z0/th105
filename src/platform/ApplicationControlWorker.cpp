@@ -79,12 +79,18 @@ extern ApplicationControlView g_application_control;
 
 extern "C" void __cdecl application_control_worker()
 {
+    struct WorkerState {
+        ApplicationControlView *owner;
+        unsigned fp_state;
+        void *listener;
+        char title[260];
+    };
+    WorkerState state;
+    state.owner = &g_application_control;
+    state.listener = create_audio_scheduler_listener_event();
     ApplicationControlView &self = g_application_control;
-    char title[260];
-    unsigned fp_state;
-    void *listener = create_audio_scheduler_listener_event();
-    _controlfp_s(&fp_state, 0, 0);
-    _controlfp_s(&fp_state, _RC_UP, _MCW_RC);
+    _controlfp_s(&state.fp_state, 0, 0);
+    _controlfp_s(&state.fp_state, _RC_UP, _MCW_RC);
     try {
         while (self.running_04c) {
             unsigned long previous_time = self.timestamp_038;
@@ -100,9 +106,9 @@ extern "C" void __cdecl application_control_worker()
                 self.render_count_044 = 0;
                 self.present_count_048 = 0;
                 if (self.options_08.flag_26) {
-                    wsprintfA(title, control_fps_format, control_fps_prefix,
+                    wsprintfA(state.title, control_fps_format, control_fps_prefix,
                         self.control_fps_030, self.render_fps_03c, self.present_fps_040);
-                    SetWindowTextA(self.window_00, title);
+                    SetWindowTextA(self.window_00, state.title);
                 }
             }
             if (self.options_08.input_enabled_21) {
@@ -165,19 +171,19 @@ extern "C" void __cdecl application_control_worker()
             LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
             if (present_d3d_frame()) {
                 ++self.render_count_044;
-                wait_audio_scheduler_listener_event(listener);
+                wait_audio_scheduler_listener_event(state.listener);
                 continue;
             }
         notify_graphics:
             SetEvent(self.event_060);
         frame_wait:
-            wait_audio_scheduler_listener_event(listener);
+            wait_audio_scheduler_listener_event(state.listener);
         }
     } catch (int) {
-        self.running_04c = false;
+        state.owner->running_04c = false;
     }
-    _controlfp_s(&fp_state, _CW_DEFAULT, 0xffffffffu);
-    remove_audio_scheduler_listener_event(listener);
+    _controlfp_s(&state.fp_state, _CW_DEFAULT, 0xffffffffu);
+    remove_audio_scheduler_listener_event(state.listener);
 }
 typedef char ControlWorkerMouseSize[sizeof(ControlMouseState20) == 20 ? 1 : -1];
 typedef char ControlWorkerTimestampOffset[offsetof(ApplicationControlView, timestamp_038) == 0x38 ? 1 : -1];

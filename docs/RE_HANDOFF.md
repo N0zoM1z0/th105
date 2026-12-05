@@ -79,9 +79,10 @@ See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#private-loader-and-mi
   pixel spill. The first mismatch at `0x0041AE7B` branches to the raw dispatch
   one byte early. Both selector maps and six of eight destinations match.
   [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#bind-the-8-bit-rle-pixel-after-the-width-guard).
-- **Application worker `0x004081E0`:** 761 bytes versus 771. The biased EBP
-  frame, merged cdecl cleanup, and GS handler still differ.
-  [Details](APPLICATION_CONTROL_WORKER_2026_10_16.md).
+- **Application worker `0x004081E0`:** 680 differences in 783 bytes versus
+  771 native. The worker record restores the EBP base and catch receiver.
+  The frame is still four bytes short at `0x004081F3`; the first two cdecl
+  cleanups merge. [Details](APPLICATION_CONTROL_WORKER_2026_10_16.md).
 - **CTile render `0x004099F0`:** six x87 stack displacement differences in
   756 bytes. The scalar trial has the native instruction schedule and one
   shared rounding slot, but reserves 8 bytes instead of 12; all 52 changed
