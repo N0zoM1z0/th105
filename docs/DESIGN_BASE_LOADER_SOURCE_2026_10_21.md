@@ -54,14 +54,22 @@ stay 11 bytes late. Keep the selected loader until the handle address can
 remain a base and index without regressing the dispatch. See
 `build/design-load-work/SolDesign240-rbast-replay.json`.
 
-In the current build the base-object arm has the native 58 instructions;
-VC8 moves the object-pointer spill before the first coordinate read instead
-of after the second. Binding a typed base entry and replacing `make_pair`
-with the map's `value_type` do not change that schedule. In the gauge arm,
-delaying the signed kind read until after the handle check removes the early
-spill but shortens the full payload to 2,688 bytes and shifts the dispatch.
-Keep the common coordinate outside the object loop: moving it inside loses
-both cleanup homes without moving the sprite insertion calls. See
+In case 1, bind the base-object pointer for the list insertion after the map
+branch. Using that lvalue instead of a cast temporary moves the pointer spill
+past the two coordinate reads, but later than the target: VC8 now spills it
+while setting up the list node, whereas the native spill at `0x0040B609` falls
+between converting and storing Y. Binding the same pointer for both containers
+before the branch keeps the early spill. Only `[0x0040B5F7,0x0040B65F)` changes,
+reducing the full 2,696-byte payload from 1,353 to **1,347 differences** without
+moving the switch, shared tail, or either cleanup home. The four standalone
+entries, 17 accepted linked peers and the list/rectangle/handle SDK bodies
+replay exact. See `build/design-load-work/sol277-loader-payload.json` and
+`sol277-{base-position,gauge-peers,csv-peers,rectangle,list,insert}.*`.
+
+In the gauge arm, delaying the signed kind read until after the handle check
+removes the early spill but shortens the full payload to 2,688 bytes and shifts
+the dispatch. Keep the common coordinate outside the object loop: moving it
+inside loses both cleanup homes without moving the sprite insertion calls. See
 `build/design-load-work/sol265-{gauge-arm,coordinate,map-pairs}.txt`.
 
 The earlier 2,654-byte control matched the file cleanup but placed the vector

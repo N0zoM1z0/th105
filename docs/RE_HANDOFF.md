@@ -47,11 +47,12 @@ for lifetime trials; the optional paired link uses
 
 ## Other large open functions
 
-- **Design loader `0x0040B000`:** 1,353 differences in a 2,696-byte payload.
-  The first is the saved receiver at `0x0040B04A`. Keep the matched pre-dispatch
-  block and loop back-edge, both cleanup homes, and four list allocations
-  followed by one shared growth call. A sprite control checks the texture
-  handle earlier but spills its address; both insertion calls are still
+- **Design loader `0x0040B000`:** 1,347 differences in a 2,696-byte payload.
+  The first is the saved receiver at `0x0040B04A`. Case 1 now spills the list
+  entry after the coordinate reads, but later than the native Y store. Keep
+  the matched pre-dispatch block and loop back-edge, both cleanup homes, and
+  four list allocations followed by one shared growth call. A sprite control
+  checks the texture handle earlier but spills its address; both insertion calls are still
   five bytes late in that control. The handle-vector insert `0x0040C8F0`
   matches; the map's inner `_Insert` `0x0040C3D0` is an identified VC8 provider
   with exact EH but different rotation inlining. See the

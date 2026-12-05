@@ -150,7 +150,8 @@ void CDesignBase::load(const char *path)
                     static_cast<CDesignObjectBase *>(object)));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(static_cast<CDesignObjectBase *>(object));
+            CDesignObjectBase *const entry = object;
+            objects_14.push_back(entry);
             break;
         }
         case 2: case 3: case 4: case 5: {
