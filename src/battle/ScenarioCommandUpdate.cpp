@@ -275,7 +275,7 @@ signed char CScenarioData::update()
                     if (g_fighter_phase_context->is_slot_active(
                             scenario_text_entry(it).flag_0d4))
                         goto character_slot_ready;
-                    const int slot = scenario_text_entry(it).flag_0d4;
+                    const signed char slot = scenario_text_entry(it).flag_0d4;
                     if (!g_fighter_phase_context->finish_fighter_slot_setup(slot))
                         goto keep_running;
                     const signed char active_slot = scenario_text_entry(it).flag_0d4;

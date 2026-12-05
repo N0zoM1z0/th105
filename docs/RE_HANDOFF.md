@@ -30,10 +30,10 @@ changes, run `python3 scripts/ci.py`. Commit verified checkpoints as
 `CScenarioData::update` is the largest open authored function. It is a
 [diagnostic candidate](../src/battle/ScenarioCommandUpdate.cpp), not a selected
 implementation. COFF emits the native 6,121-byte callable and 6,216-byte
-payload, with 1,208 differences, 21 of 23 switch destinations, and 249 of 250 EH
-bytes matching. Cases 4 and 12 match completely, as do the two slot-query
-helpers in their own unit. Leave the slot activity provider outlined and the
-character lookup external.
+payload, with 1,200 differences, 21 of 23 switch destinations, and 249 of 250 EH
+bytes matching. Cases 4 and 12 and the 102-byte local slot-setup arm match
+completely, as do the two slot-query helpers in their own unit. Leave the slot
+activity provider outlined and the character lookup external.
 
 ```sh
 nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
@@ -41,8 +41,9 @@ scripts/repo-python build/scenario-command-work/sol-scnext-envelope.py build/mat
 ```
 
 The first command is expected to report a mismatch; the second diagnoses the
-switch and unwind receivers. `build/scenario-command-work/sol427-full-proof.json`
-records the complete payload and EH replay. The first difference at `0x00458662`
+switch and unwind receivers.
+`build/scenario-command-work/sol-next-signed-slot-proof.json` records the
+complete payload and EH replay. The first difference at `0x00458662`
 is the saved deque head. Focus on the separate four-byte deficit in the second
 pop: the checked read matches, but VC8 shares a zero register for two native
 immediate stores. Inlining the real pop and SDK `front()` did not change it.

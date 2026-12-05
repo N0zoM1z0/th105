@@ -2,6 +2,21 @@
 
 ## Current comparison
 
+Keep the inactive slot as a signed byte until passing it to
+`finish_fighter_slot_setup`. Widening it at the local declaration makes VC8
+load the slot for the *following* character lookup into EAX and push it
+*after* loading the global receiver. With the narrow local, the lookup at
+`0x00458892` instead receives the signed byte extended through ECX and pushed
+before that receiver load. The entire 102-byte local slot-setup arm
+`[0x00458851,0x004588B7)` now matches. Changing the width of the later lookup
+local rather than the setup local does not recover this order.
+
+The complete 6,216-byte comparison drops from 1,208 to **1,200 differences**.
+Only eight bytes change, all matching their target positions; switch destinations
+and the 250-byte EH comparison are unchanged.
+See `sol-next-signed-slot-{formal,proof}.json` under
+`build/scenario-command-work/`.
+
 The [COFF probe](../src/battle/ScenarioCommandUpdateContext.cpp) now exposes
 only the real slot activity query, with auto-inlining disabled. The character
 lookup stays external. Binding the signed slot byte before lookup in the
@@ -27,8 +42,8 @@ it. See `sol420-wave-provider.txt` and `sol426-slot-width.txt`.
 ## Earlier source changes
 
 Binding the inactive slot index before calling `finish_fighter_slot_setup`
-restores the native global receiver load and argument push. The 33-byte
-span `[0x00458851,0x00458872)` now matches. Reading the control word before
+restored the native global receiver load and argument push in the first
+33 bytes of this arm. Reading the control word before
 resolving the queue receiver also closes the 32-byte send path
 `[0x004588B7,0x004588D7)`. The full 6,216-byte payload has 1,275 differences,
 down by ten with no other bytes changed. The 23 switch entries and all
