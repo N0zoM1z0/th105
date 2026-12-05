@@ -111,6 +111,17 @@ color link. Keep the internal deque subscript. See
 `build/font-markup-work/sol519-sdk.json`, `sol519-{color,texture}-parser.json`
 and `sol518-comparison-boundaries.txt`.
 
+Native COFF `_Growmap` and subscript together produce a closed 1,733-byte
+body and restore ECX at both calls and the pushed grow count. The deque
+still sits four bytes below its native home, and the full comparison rises
+from 1,334 to 1,477 differences. A real second caller distinguishes the
+calling convention from explicit instantiation: adding the existing
+`GameConfig_load_config` as CIL is byte-neutral, while adding its COFF body
+puts the growth call at `0x004120CF` with the native argument order. The
+COFF context still uses the low deque home and produces 1,366 differences.
+Neither changes the parser's EDX cursor. See
+`build/font-markup-work/sol-turn13-{parser-token-loop,shared-deque}.txt`.
+
 ## LTCG already restores the deque initialization and allocation cleanup
 
 The 1,744-byte COFF body omits two of the early deque stores and leaves the
