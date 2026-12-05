@@ -17,6 +17,16 @@ and the 250-byte EH comparison are unchanged.
 See `sol-next-signed-slot-{formal,proof}.json` under
 `build/scenario-command-work/`.
 
+With the narrow slot in place, the earlier ordered-marker and named-iterator
+control matches the first **1,339** bytes and all nine cleanup receivers. Its
+first mismatch at `0x0045897B` is a branch displacement caused by the short
+second pop. This is still a separate control: it shifts the later cases and
+emits 6,232 payload bytes. Adding a second layout-level nonempty test before
+SDK `pop_front()` makes the lock-to-unlock span 101 rather than 96 bytes, but
+inserts a third count comparison and leaves both zero stores register-based.
+An extra SDK `size()` test is byte-neutral. Keep the current candidate. See
+`sol-turn3-suffix-prefix.txt` and `sol-turn3-pop-scopes.txt` in the same directory.
+
 The [COFF probe](../src/battle/ScenarioCommandUpdateContext.cpp) now exposes
 only the real slot activity query, with auto-inlining disabled. The character
 lookup stays external. Binding the signed slot byte before lookup in the
