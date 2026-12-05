@@ -19,10 +19,19 @@ FuncInfo and unwind map all match.
 
 Keeping the sign-extended gauge kind before reading its texture index
 restores the native **2,666 callable / 2,696 payload bytes**. The current
-703-byte texture loop differs at 18 bytes. The shared insertion tail and
-loop back-edge match at `[0x0040B9DA,0x0040B9FE)`. Only the sprite destination
-matches; the gauge and number bodies still need work. The first difference
-remains the saved receiver at `ESP+0x14` instead of `+0x1C` (`0x0040B04A`).
+703-byte texture loop differs at 18 bytes: nine in the order of the height
+zero and path address before the loader call at `0x0040B1A2`, one in the
+saved texture-vector receiver (`ESP+0x20` instead of native `+0x18`), and
+eight in the index home (`ESP+0x24` instead of `+0x20`). Naming the path,
+return value, checked slot, or index reproduces the complete canonical
+payload; reusing the later object index does not recover the native homes
+(`build/design-load-work/sol486-texture-loop-lifetimes.txt`). The receiver
+and index are already spilled before the loop, so changing only the
+per-texture call arguments does not address those differences.
+
+The shared insertion tail and loop back-edge match at
+`[0x0040B9DA,0x0040B9FE)`. Only the sprite destination matches; the gauge and
+number bodies still need work.
 
 Binding the number object's base pointer before the ID test gives the map
 insertion and SDK list insertion the same typed entry. VC8 now saves the

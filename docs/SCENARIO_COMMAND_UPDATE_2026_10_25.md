@@ -181,6 +181,14 @@ emitted cursor checks. `sol229-zero-uses.txt` records the split ranges and
 objects have the same relocated payload hash, switch entries and unwind
 receivers (`sol229-traced-envelope.json`, `sol230-envelope.json`).
 
+The named send-word control reports one fewer unequal byte in the whole
+payload, but that byte at `0x00458BF9` belongs to a displaced instruction.
+Aligning the wait-path blocks at their lock calls shows the control pushes
+`&word` before loading the queue receiver; native and the selected source
+load the receiver first. Keep that order while closing the four-byte pop
+shortfall (`SolSc429-whole-send-helper.bin` and
+`SolSc488-result-exit-positive.bin` under `build/scenario-command-work/`).
+
 The first peek's stack differences come from frame packing, not from the
 checked deque operation. In the current SP1 build, both SDK `__Off` spills
 share the DWORD home at settled `ESP+0x1C` with the `@` search result. In the
