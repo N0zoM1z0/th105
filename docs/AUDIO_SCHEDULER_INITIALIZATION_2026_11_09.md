@@ -3,8 +3,10 @@
 The 249-byte native entry at `0x418F00` initializes the audio scheduler at
 `0x703864`. Its newly recovered source is retained as an unselected lifecycle
 candidate. A natural whole-owner compile reproduces the 249-byte instruction
-shape, but strict callback and lifecycle replay is not complete. The function
-remains in origin review and receives no source-selection or exact credit.
+shape, but the constructor and destructor have not been matched. The scheduler
+callback now [matches in its own linked unit](AUDIO_SCHEDULER_THREAD_2026_10_28.md).
+Replay it inside the real lifecycle link before using its address in a strict
+constructor comparison. The initializer remains in origin review.
 
 ## Original initialization order
 

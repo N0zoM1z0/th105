@@ -26973,12 +26973,30 @@ additional_tables = [
 ]
 
 [units.exact-first-audio-scheduler-thread]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/audio/AudioSchedulerThread.cpp"
-object = "build/match-units/ExactFirst_AudioSchedulerThread.obj"
-profile = "vc8-sp1-probe-o2-fp-strict"
+object = "build/match-units/ExactFirst_AudioSchedulerThread.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
-notes = "Canonical CreateThread-owned 419100 scheduler; complete cadence, correction, checked listener iteration and event lifetime source. Strict rounding with exception scheduling disabled follows observed single-precision stores; whole replay remains nonexact and grants no byte credit."
+link_runtime = "static"
+notes = "Complete 591-byte scheduler callback. Float assignment in the drift branches preserves native single-precision stores, checked const iterators keep all four listener diagnostics, and VC8 LTCG restores the aligned frame."
+link_numeric_literals = [{ symbol = "__real@42700000", target = "__real@42700000" }]
+link_data_targets = [
+  "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A=?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A",
+  "__imp__CreateEventA@16=__imp__CreateEventA@16",
+  "__imp__SetEvent@4=__imp__SetEvent@4",
+  "__imp__CloseHandle@4=__imp__CloseHandle@4",
+  "__imp__TryEnterCriticalSection@4=__imp__TryEnterCriticalSection@4",
+  "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
+  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
+  "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
+  "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
+  "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
+  "__imp__timeGetTime@0=__imp__timeGetTime@0",
+]
 
 [[units.exact-first-audio-scheduler-thread.functions]]
 address = "0x00419100"

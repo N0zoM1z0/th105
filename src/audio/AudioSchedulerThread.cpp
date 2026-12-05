@@ -10,8 +10,6 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(void *,unsigned long);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-#define GREATER(a,b) (((a)>(b))?(a):(b))
-#define LESSER(a,b) (((a)>(b))?(b):(a))
 unsigned long __stdcall AudioScheduler_thread_main(void *)
 {
  void *event=CreateEventA(0,0,0,0);
@@ -27,7 +25,16 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
   if(elapsed>=0) {
    if(adjusted) adjusted=false;
    else {
-    previous=LESSER(GREATER(previous,(float)(count-g_audio_scheduler_state.tick_interval_24*60.0f-elapsed)),limit);
+    // Round each comparison to float and re-evaluate the selected drift.
+    float high;
+    if (previous > static_cast<float>(count - g_audio_scheduler_state.tick_interval_24 * 60.0f - elapsed))
+     high = previous;
+    else
+     high = count - g_audio_scheduler_state.tick_interval_24 * 60.0f - elapsed;
+    if (limit < high)
+     previous = static_cast<float>(limit);
+    else if (!(previous > static_cast<float>(count - g_audio_scheduler_state.tick_interval_24 * 60.0f - elapsed)))
+     previous = count - g_audio_scheduler_state.tick_interval_24 * 60.0f - elapsed;
     correction=previous/60.0f;
    }
    count=0;
@@ -43,8 +50,8 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
    adjusted=true;
   } else WaitForSingleObject(event,g_audio_scheduler_state.tick_interval_24+extra);
   EnterCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
-  std::list<void *>::iterator it=g_audio_scheduler_state.listeners_2c.begin();
-  std::list<void *>::iterator end=g_audio_scheduler_state.listeners_2c.end();
+  std::list<void *>::const_iterator it=g_audio_scheduler_state.listeners_2c.begin();
+  std::list<void *>::const_iterator end=g_audio_scheduler_state.listeners_2c.end();
   for(;it!=end;++it) SetEvent(*it);
   LeaveCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
  }

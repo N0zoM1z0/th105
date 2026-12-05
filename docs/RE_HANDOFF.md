@@ -86,6 +86,11 @@ for lifetime trials; the optional paired link uses
   frame but still differs at 14 scratch displacements. See the
   [renderer note](CTILE_REAL_OWNER_2026_11_02.md).
 
+[Audio scheduler `0x00419100`](AUDIO_SCHEDULER_THREAD_2026_10_28.md) matches
+all 591 bytes: explicit float assignments preserve the drift evaluations,
+const iterators retain all four listener checks, and LTCG restores alignment.
+The scheduler's global constructor remains unselected.
+
 [GameConfig save `0x00427390`](GAME_CONFIG_SAVE_SOURCE_2026_11_01.md) now
 matches its 877-byte body and 79-byte EH envelope. Sharing the serialized
 length between both loops restores the last checked-deque operand order.

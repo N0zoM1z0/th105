@@ -1,4 +1,28 @@
-# Audio scheduler thread 00419100
+# Audio scheduler thread `0x00419100`
+
+`AudioScheduler_thread_main` matches all **591 bytes** under the pinned VC8
+SP1 LTCG profile. The complete comparison replays four calls to the checked
+iterator diagnostic and 25 absolute fields, including the scheduler state,
+IAT slots and the single-precision `60.0f` constant.
+
+Keep the explicit float assignments in the drift clamp. Round the drift for
+each comparison, then assign the chosen result directly to its float home.
+A ternary with an uncast value arm gives VC8 a double-width temporary and a
+`0x30` frame; casting the value arm introduces a second store and reload.
+Explicit assignments keep all four native drift evaluations and the DWORD
+stores. Iterate the listeners with the SDK's `const_iterator`, initialized
+from the mutable list. The former mutable iterator allowed VC8 to eliminate
+two of the four checked-owner calls. The same source under standalone COFF
+has 591 bytes but omits alignment. The linked profile emits the native
+`and esp, -8`, `0x28` reservation, and tail with all four checks.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-audio-scheduler-thread --compare --json
+```
+
+See `build/audio-scheduler-thread-work/sol281-selected.json` for the complete
+replay and `sol280-cadence-and-iterator.txt` and `sol281-linked-owner.txt` for
+the source controls. The scheduler state layout and initializer are unchanged.
 
 The canonical Japanese 1.06a raw PE establishes the entire 591-byte stdcall
 callable [419100,41934F), SHA256
@@ -29,21 +53,12 @@ This is a reconstruction hypothesis, not proof of the original compiler switches
 Full first default source produced 489 bytes; unsuffixed-double arithmetic produced
 473 and a rounded-double variant 522. Strict default arithmetic produced 553;
 exception scheduling disabled produced 555. Explicit single-precision drift
-conversion and native clamp polarity produce the selected 576 bytes. A standard
+conversion and native clamp polarity produced the earlier 576-byte candidate. A standard
 for_each trial removed native checked-iterator diagnostics and was not selected.
 These are bounded whole-function controls, not credited fragments. Native frame
 alignment, checked-iterator retention and scalar allocation remain unrecovered.
 
-Selected unit: exact-first-audio-scheduler-thread. Selected complete candidate
-SHA256: `e2e19578441e5e424183b78eb0f38bea753271f63c8f78db2f4f0afcd1927e52`. First
-mismatch is the prologue at+0; candidate 576 versus native 591 is **nonexact**.
-Mapping existed already; source presence advances, matches.csv does not change. No
-shared header, alias or compiler profile changed; no corpus rebuild is needed.
-
-2026-11-09 follow-up: precise arithmetic and floating-point environment access
-are now scoped in the source, preserving these semantics in the real global
-LTCG context as well as the selected strict profile. The selected complete body
-and all 21 non-debug COFF sections remain unchanged. The global candidate improves
-from 523 to 577 bytes but is still nonexact against 591; the complete code-pointer
-identity evidence and remaining differences are recorded in
-`AUDIO_SCHEDULER_INITIALIZATION_2026_11_09.md`.
+Scoping precise arithmetic and floating-point environment access in the source
+later brought the real-global candidate from 523 to 577 bytes. That earlier
+callback and constructor context is documented in
+[AUDIO_SCHEDULER_INITIALIZATION_2026_11_09.md](AUDIO_SCHEDULER_INITIALIZATION_2026_11_09.md).
