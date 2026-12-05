@@ -26,19 +26,23 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             if (y >= bitmap->field_0c) break;
             unsigned short *row = static_cast<unsigned short *>(destination);
             do {
-                unsigned short *pixel = row;
-                for(int x=0;x<bitmap->field_08;++x, ++pixel) {
-                    ++count;
-                    *pixel = color;
-                    if(count>=run) {
-                        index+=2;
-                        count=run<count;
-                        if(x==bitmap->field_08-1 && y==bitmap->field_0c-1) break;
-                        run=source[index];
-                        color=reinterpret_cast<unsigned short *>(bitmap->field_18)[source[index+1]];
-                    }
+                int x = 0;
+                if (x < bitmap->field_08) {
+                    unsigned short *pixel = row;
+                    do {
+                        ++count;
+                        *pixel = color;
+                        if (count >= run) {
+                            index += 2;
+                            count = run < count;
+                            if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
+                            run = source[index];
+                            color = reinterpret_cast<unsigned short *>(bitmap->field_18)[source[index+1]];
+                        }
+                        ++pixel;
+                    } while (++x < bitmap->field_08);
                 }
-                row+=stride;
+                row += stride;
             } while (++y < bitmap->field_0c);
             break;
         }

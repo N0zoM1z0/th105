@@ -63,8 +63,9 @@ The guarded mip-load source is now selected. To rebuild the private ABI
 trial from it, build `exact-first-csv-file-loading` and run
 `sol378-bitmap-private.py s-opwh` without the old `mips-do` override.
 
-See `sol379-bitmap-loop-forms.txt` for the scope trials and
-`sol380-s-opwh+mips-do.txt` and `sol380-s-opwh+upload-nested.txt` for the trace.
+Reusing the base-level, mip-load, or palette loop index for uploads does not
+recover the guard without the EBX allocation. See `sol393-upload-index-reuse.txt`
+and the before/after coloring trace in `sol380-s-opwh+upload-nested.txt`.
 
 ## Earlier: recover the upload loop's register assignment
 
@@ -188,6 +189,15 @@ in place. Replay with `scripts/repo-python scripts/compare-linked-unit.py
 exact-first-csv-file-loading --address 0x00419A60 --json`. The exact caller
 edge is `0x00408FF6`; `build/bmp-work/sol101-selected-compare.json` includes
 that witness, the EH regions and the 16 unchanged exact peers.
+
+## Bind the 8-bit RLE pixel after the width guard
+
+The `jle` at `0x0041AED6` now precedes the `ESP+0x28` pixel spill, as in the
+original. Its destination is still two bytes early because of the inner
+loop's cursor update. Nothing else changes in the 1,041-byte payload, which
+falls from 484 to **479 differences**. `sol395-*` in
+`build/bitmap-texture-work/` records the switch/relocation replay, the 17
+exact peers, and the unchanged bitmap and Design loader payloads.
 
 ## Keep the raw 24/32-bit row cursor across rows
 

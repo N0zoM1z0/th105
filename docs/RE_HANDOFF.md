@@ -74,11 +74,11 @@ See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#private-loader-and-mi
   frame alone did not restore allocator argument cleanup or the deque homes.
   The linked parser receives the cursor in EDX instead of the font.
   [Frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
-- **Bitmap upload `0x0041AE60`:** 484 differences in the native 954-byte
-  callable / 1,041-byte envelope. Binding the 24/32-bit row across rows
-  restores the entry's ESI destination. The first mismatch at `0x0041AE7B`
-  branches to the raw dispatch one byte early. Both selector maps and six
-  of eight destinations match. [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#keep-the-raw-2432-bit-row-cursor-across-rows).
+- **Bitmap upload `0x0041AE60`:** 479 differences in the native 954-byte
+  callable / 1,041-byte envelope. The 8-bit RLE width guard now precedes the
+  pixel spill. The first mismatch at `0x0041AE7B` branches to the raw dispatch
+  one byte early. Both selector maps and six of eight destinations match.
+  [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#bind-the-8-bit-rle-pixel-after-the-width-guard).
 - **Application worker `0x004081E0`:** 761 bytes versus 771. The biased EBP
   frame, merged cdecl cleanup, and GS handler still differ.
   [Details](APPLICATION_CONTROL_WORKER_2026_10_16.md).
