@@ -1,18 +1,37 @@
 # CSV file dispatch and iterator reset
 
-Later same-day result: both file loaders are now exact 234/267 with full cleanup
-EH; The initial checkpoint and
-controls below remain historical evidence.
+## The native parser call makes `CsvReader::load` exact
 
-Two complete authored functions are now canonical exact in the real CIL context:
+`CsvReader_load` (`0x0040F150`) now matches all **170 callable bytes** and
+**79 cleanup EH bytes**. Supplying the SDK's outer `deque<Row>::_Tidy()` and
+checked `std::string::end()` as native COFF inputs leaves ECX and EDI available
+for the parser's text and owner at `0x0040F1CC`. Outlining only the outer
+cleanup leaves the text on the stack; outlining only `end()` does not close
+that call either. The two providers together let VC8 choose the native
+registers without a source-level private calling convention. The loader's
+cleanup tail at `0x006BE380` reaches the exact EAX-receiver `FileBuffer`
+destructor at `0x004055F0`.
 
--408E40, FileBuffer_load_csv,140 bytes:
- 307c2e312bd8c97d0cb197ea1dabc28ef22560efa4cfb48adc84344cb4ce2525.
--40F730, CsvReader_reset_iterators,151 bytes:
- 4baeccc6540c6f698be3d89e497f44dd296c8a0046367190e622c891e7da46b7.
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040F150 --json
+```
 
-The 291 bytes add no acceptance for the file/CSV loader bodies, parser, library
-providers or caller EH. No partial-function or size-only credit is used.
+`build/csv-load-work/sol-turn5-csv-final-compare.json` verifies the loader and
+all 18 accepted peers, including `0x00408E40`, `0x0040F730`, both file-buffer
+loaders and the bitmap loader. The Design loader and bitmap upload retain
+their previous full-payload results.
+
+The parser itself now uses the native input registers and a no-pop return.
+It emits 511 callable / 571 payload bytes, versus 575 / 635 native. It calls
+`end()` on the default arm too, where the target inlines the checked iterator
+constructor. Constructing that iterator directly only in the default arm and
+also outlining the inner row `_Tidy` brings the callable to 577 bytes while
+preserving the loader's call shape. That control adds an unreachable branch
+beside the loop alignment and reserves `0x60` instead of `0x68`. Close its
+loop CFG and compare the argument homes before choosing a new parser source.
+See `build/csv-load-work/sol-turn5-csv-{outer-tidy,minimal-tidy}.txt` and
+`build/csv-load-work/sol418-SolTurn5CsvFinal.dll-envelope.json`.
 
 ## Raw target and actual source context
 
@@ -33,7 +52,7 @@ CsvContext owns deque<deque<string>>, its 12-byte row iterator, its 12-byte fiel
 iterator, and comment/quote bytes. load owns the file buffer, returns false on
 file-load failure, then parses and resets iterators on success. The raw 170-byte
 caller is independently reached by exact default-deck loader 431E80 at 431FCC.
-Its current complete source emits 176 bytes and remains unaccepted.
+Before recovering the private parser call, the caller emitted 176 bytes.
 
 reset assigns rows.begin() and, only if there is a row, assigns that row's
 begin() to the field iterator. This jointly controls two reader-owned iterator
@@ -52,9 +71,8 @@ public member interfaces.
 
 ## Parser and provider limits
 
-The full parser is included in the actual caller graph but is not exact. Its
-linked source callable is 777 bytes versus the native 575; their complete spans
-including switch data are 839 and 635 bytes respectively. The recovered policy keeps
+The initial linked parser emitted 777 callable bytes versus the native 575;
+their complete spans including switch data were 839 and 635 bytes. The recovered policy keeps
 '#' as comment activation even inside quotes; quotes toggle even in comments;
 commas commit a field regardless of quote state when not in a comment. Quoted
 CR/LF are appended unless in a comment. Unquoted LF commits the field/row only
@@ -168,9 +186,8 @@ unchanged canonical payload hashes. The parser is unreferenced and absent
 from the separate wave-resource-dispatch image. See `sol424-*` and
 `sol418-ExactFirst_CsvFileLoading-envelope.json` in `build/csv-load-work/`.
 
-The loader still emits 176/native 170, first differing at `0x0040F166`.
-Its parse call passes the reader on the stack, unlike the native EDI
-receiver. Compiling the real parser separately with `/Ob0` gives a no-pop
+In that build the loader emitted 176/native 170, first differing at
+`0x0040F166`. Its parse call passed the reader on the stack rather than in EDI. Compiling the real parser separately with `/Ob0` gives a no-pop
 return, but places the receiver in EDX and outlines too many operations
 (500 callable bytes). Separate `/O2` and `/Ob1` inputs, a COFF nested-deque
 cleanup provider, and explicit COFF string `end`/`insert` instantiations

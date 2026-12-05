@@ -1,3 +1,10 @@
+#include <deque>
+#include <string>
+
+// Keep the outer CSV deque cleanup and checked string end in native COFF.
+extern template void std::deque<std::deque<std::string> >::_Tidy();
+extern template std::string::iterator std::string::end();
+
 #define TH105_USE_SOURCE_PNG_LIBRARIES
 #include "assets/CsvFileLoading.cpp"
 #include "battle/ScriptLifecycle.cpp"
