@@ -134,9 +134,13 @@ by value or by reference for the index, breaks the otherwise exact 116-byte
 prefix without moving the late insertion calls. Splitting the bounds check from a
 read through the SDK's iterator base adds a second check in `begin()`.
 Sharing the index between sprite and gauge or the base pointer between
-sprite and plain-object arms moves both cleanup receivers. Keep the checked
-slot binding while investigating the late load. See `sol371-sprite-index-provider.txt`,
-`sol333-indexed-call.txt`, and `sol338-visual-lifetimes.txt`.
+sprite and plain-object arms moves both cleanup receivers. Changing the real
+sprite setter's by-value parameter to `unsigned int` while leaving the typed
+vector unchanged does not recover the late load, either: the best scalar
+trial has 1,297 differences and both insertion calls remain 11 bytes late.
+Keep the typed setter and checked slot binding. See
+`sol421-sprite-parameter.txt`, `sol371-sprite-index-provider.txt` and
+`sol338-visual-lifetimes.txt`.
 
 Moving just the real loader to its own CIL input, with its constructor in one
 translation unit and the same reader/bitmap providers, produces the same
