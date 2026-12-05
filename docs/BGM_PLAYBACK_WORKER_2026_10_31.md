@@ -280,7 +280,7 @@ and six DIR32 operands. Canonical SHA-256:
 The same link verifies the worker, the 45-byte `stop_if_playing` through
 `0x00402C85`, and the 19-byte `set_volume` through all three update calls.
 The separate stream-runtime link still matches handoff, gain conversion,
-Ogg open, and SFL loading. `start` remains unmatched.
+Ogg open, and SFL loading. `start` is still unmatched in the selected unit.
 
 ```sh
 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-bgm-playback-worker --compare --json
@@ -289,3 +289,23 @@ nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-bgm-playback-
 See `build/bgm-frame-work/sol354-worker-formal.json` for the full replay,
 `sol355-*` for the other stream consumers, and `sol351-eligibility.txt` and
 `sol356-start-alignment.txt` for the C2 trace.
+
+## Start in the loading-worker link
+
+A scratch loading-worker link also matches all 358 bytes of `start`, with six
+REL32 and two DIR32 operands. Keep `start` optimized normally but expose
+service `play` under `#pragma optimize("g", off)`; then `start` aligns its
+own frame. It also needs a `BgmBufferRuntime &` for the initial guard,
+volume slot, and position reset. Without the reference VC8 uses a single
+load and register test instead of the native `[esi+4]` test and reload,
+shortening the function by one byte. The trial retains the separate volume
+CIL input and public handoff. The 461-byte loading worker stays exact.
+
+The exact update stays in the playback-worker unit: the start trial's update
+is back to 958 bytes, and its exported service `play` is 291 bytes rather
+than the native 351. The useful exact caller for `start` is the loading
+worker at `0x00403D4C`, not this copy of `play`. Before moving `start`'s
+comparison to that link, preserve its existing private Ogg open and SFL
+comparisons, which use `start` as their caller anchor in the stream-runtime
+unit. See `build/bgm-frame-work/sol359-loading-context.txt`,
+`sol358-service-effects.txt`, and `sol360-loading-worker-canonical.txt`.
