@@ -73,11 +73,12 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   `gpt-web-text-font-render` and both linked consumers
   (`gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`) after
   changing shared source. [Font notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
-- **Bitmap upload `0x0041AE60`:** 98 differences in 954 callable / 1,041 payload
+- **Bitmap upload `0x0041AE60`:** 91 differences in 954 callable / 1,041 payload
   bytes. Both selector maps, all eight destinations and the two direct-color
-  raw arms match. Work on register ownership and stack homes in the RLE and
-  indexed raw arms. Its caller `0x00409080` is now exact at 1,106 bytes plus
-  112 cleanup EH bytes. Recheck that caller when changing upload source.
+  raw arms match. The indexed raw height test now matches; the destination
+  and source still need EDI and ESI, respectively. Its caller `0x00409080` is
+  exact at 1,106 bytes plus 112 cleanup EH bytes. Recheck that caller when
+  changing upload source.
   [Bitmap notes](BITMAP_TEXTURE_LOADING_2026_10_30.md).
 - **Application worker `0x004081E0`:** 680 differences in COFF; the real-provider
   link emits 767 of 771 bytes. It matches the catch and continuation only after

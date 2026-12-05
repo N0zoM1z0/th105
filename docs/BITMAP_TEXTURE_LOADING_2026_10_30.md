@@ -14,11 +14,28 @@ The strict comparison follows the exact Title caller at `0x00404CBC`, verifies
 both array callbacks, replays all relocations, and matches all 112 bytes of
 cleanup handler, funclet, FuncInfo and unwind map. All 17 previously accepted
 peers in the same build, including the 696-byte DDS loader, still match.
-The upload's complete 1,041-byte payload remains at 98 differences. See
+This checkpoint left the upload payload unchanged. See
 `build/bitmap-texture-work/sol-next-formal-0x00409080.json` and
 `sol-next-exact-loader-peers.json` in that directory.
 
-## Restore the indexed RLE extent and switch destinations
+## Recover the indexed raw height test
+
+Testing the height before binding the indexed source and using a posttest
+row loop restores the first seven bytes of the indexed raw arm at
+`0x0041B0D2`. The following branch still precedes the source load, and VC8
+keeps the destination in ESI and source in EDI instead of the reverse.
+Binding a typed row pointer before the loop regresses the common entry;
+keep the guarded loop with its per-row view.
+
+The complete upload comparison drops from 98 to **91 differences**. All
+changes are within the 97-byte indexed raw arm. Its entry and the seven
+other switch destinations stay at their native addresses, and all 12
+switch relocations replay. All 18 accepted peers, including the bitmap
+loader and its cleanup, still match. See
+`build/bitmap-texture-work/sol-next-raw-indexed-upload-proof.json` and
+`sol-next-upload-peers.json`.
+
+## Earlier: restore the indexed RLE extent and switch destinations
 
 Advancing the row index before the indexed row pointer restores the
 206-byte indexed RLE arm and puts the WORD RLE destination at `0x0041AF64`.
@@ -34,8 +51,8 @@ run position restores the shift ahead of the index clear at `0x0041AF75`.
 The two changes lower the full comparison to **98 differences**; only
 those eight bytes change, and seven become exact.
 
-The remaining differences are 30 in indexed RLE, 31 in WORD RLE, six in
-DWORD RLE, and 31 in indexed raw. Indexed RLE first differs at `0x0041AE97`:
+At that checkpoint the differences were 30 in indexed RLE, 31 in WORD RLE,
+six in DWORD RLE, and 31 in indexed raw. Indexed RLE first differs at `0x0041AE97`:
 VC8 puts the source in ESI and the run length in EDI instead of EBX and ESI.
 The bitmap loader, Design loader and all 17 accepted peers retain their
 canonical body hashes. See `build/bitmap-texture-work/sol477-{upload-proof,peers}.json`
