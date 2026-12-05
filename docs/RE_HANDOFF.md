@@ -73,15 +73,12 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   `gpt-web-text-font-render` and both linked consumers
   (`gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`) after
   changing shared source. [Font notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
-- **Bitmap loader `0x00409080`:** 11 differences in 1,106 bytes. Three are
-  in the 16-bit square-sizing arm at `0x004093AE`; the other eight exchange
-  the upload level and texture cell between EDI and EBX. All 112 loader EH
-  bytes, the 99-byte Title caller and the 696-byte DDS child match.
-  [Loader notes](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-advancing-mip-cursor).
 - **Bitmap upload `0x0041AE60`:** 98 differences in 954 callable / 1,041 payload
   bytes. Both selector maps, all eight destinations and the two direct-color
   raw arms match. Work on register ownership and stack homes in the RLE and
-  indexed raw arms. [Upload notes](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-indexed-rle-extent-and-switch-destinations).
+  indexed raw arms. Its caller `0x00409080` is now exact at 1,106 bytes plus
+  112 cleanup EH bytes. Recheck that caller when changing upload source.
+  [Bitmap notes](BITMAP_TEXTURE_LOADING_2026_10_30.md).
 - **Application worker `0x004081E0`:** 680 differences in COFF; the real-provider
   link emits 767 of 771 bytes. It matches the catch and continuation only after
   rebasing them four bytes. The frame, merged FP stack cleanups and loop entry

@@ -1,5 +1,23 @@
 # Bitmap texture fallback and pixel upload source
 
+## Bitmap loader exact at `0x00409080`
+
+Naming the `LockRect` result puts the mip index in EDI and the texture
+cell in EBX without changing the advancing ESI cursor. That change alone
+merges the two creation arms nine bytes early. Comparing the 16-bit arm's own
+dimension copies keeps the arms separate and restores the native branch and
+assignments. The two changes together match all **1,106 bytes**.
+
+Build `exact-first-csv-file-loading`, then run
+`scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x00409080 --json`.
+The strict comparison follows the exact Title caller at `0x00404CBC`, verifies
+both array callbacks, replays all relocations, and matches all 112 bytes of
+cleanup handler, funclet, FuncInfo and unwind map. All 17 previously accepted
+peers in the same build, including the 696-byte DDS loader, still match.
+The upload's complete 1,041-byte payload remains at 98 differences. See
+`build/bitmap-texture-work/sol-next-formal-0x00409080.json` and
+`sol-next-exact-loader-peers.json` in that directory.
+
 ## Restore the indexed RLE extent and switch destinations
 
 Advancing the row index before the indexed row pointer restores the
@@ -114,7 +132,7 @@ changing its other bytes. See `build/bitmap-texture-work/sol501-peers.json`,
 `sol501-bitmap-replay.txt`, `sol501-upload-proof.txt`, and
 `sol501-design-replay.txt`.
 
-## Recover the advancing mip cursor
+## Earlier: recover the advancing mip cursor
 
 Keep the two texture-creation arms separate when advancing the upload
 bitmap pointer. With the same inlined helper in both arms, VC8 puts the
@@ -124,7 +142,7 @@ its square-size test height-first (`width >= height`) gives the arms
 opposite register assignments. The pushes, shared D3DX call and both branch
 boundaries then agree with the target.
 
-The 1,106-byte loader now differs in only 11 bytes. Three are in the
+At this checkpoint the 1,106-byte loader still differed in 11 bytes. Three are in the
 16-bit square test at `0x004093AE`, `0x004093B1`, and `0x004093B5`: the
 condition and its two equivalent assignments are reversed relative to the
 target. The other eight exchange EBX (candidate level) and EDI (candidate

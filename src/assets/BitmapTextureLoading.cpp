@@ -223,10 +223,10 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
         else if (bitmap->format_04 == 8 || bitmap->format_04 == 16) {
             unsigned create_width = width, create_height = height;
             if (caps & 0x20) {
-                if (width >= height) {
-                    create_height = width;
-                } else {
+                if (create_width < create_height) {
                     create_width = height;
+                } else {
+                    create_height = width;
                 }
             }
             EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
@@ -242,7 +242,8 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                 CBitmapData *mip = bitmaps;
                 do {
                     DdsLockedRect locked;
-                    if ((*output)->LockRect(level, &locked, 0, 0) == 0) {
+                    const long lock_status = (*output)->LockRect(level, &locked, 0, 0);
+                    if (lock_status == 0) {
                         if (mip->format_04 == 8 && g_bitmap_texture_palette)
                             mip->field_18 = g_bitmap_texture_palette;
                         upload(locked.pitch, mip->format_04, mip, locked.bits);
