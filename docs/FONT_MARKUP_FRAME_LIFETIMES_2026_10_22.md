@@ -5,6 +5,24 @@ v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete parser remains nonexact.
 
+## Keep placement delete outside the parser's CIL input
+
+The native deque unwind funclet passes two pointers to placement delete at
+`0x00402810`, which is a single `RET`. With the empty inline definition visible,
+LTCG discards both arguments and turns the funclet into a five-byte jump.
+`src/library/FontMarkupPlacementDelete.cpp` emits the pinned SDK definition as
+COFF. `src/assets/TextFontLinked.cpp` keeps placement allocation inline, so the
+normal construction still uses the destination pointer directly.
+
+Both links now reproduce the 23-byte funclet's call, cleanup and return; only
+its two frame displacements differ. The full 46-byte GS handler and the `0x31C`
+frame match, as do FuncInfo and the unwind map. The color link emits 1,734 bytes
+with 1,371 differences, and the text-texture link emits 1,735 with 1,327, both
+against 1,744 native bytes. The renderer stays at 326 bytes and 80 differences;
+it still puts the cursor rather than the font in EDX. The four exact font
+leaves and both exact text-texture entries remain exact. See
+`build/font-markup-work/sol-turn3-{color,texture}-formal-{parser,peers}.json`.
+
 ## Cursor records do not recover the private entry
 
 The linked renderer passes the cursor in EDX both when exported for the

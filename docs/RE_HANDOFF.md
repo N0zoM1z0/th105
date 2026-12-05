@@ -65,14 +65,14 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   keeps the index for a late vector-base reload. The signature home and reuse of the
   number rectangle seed as the map result are separate questions.
   [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- **Font markup `0x00411FA0`:** both real links emit 1,730 of 1,744 bytes,
-  with the native two direct string compares and five SDK equality calls.
-  Their FuncInfo and unwind maps match; placement cleanup and entry allocation
-  do not. The renderer passes the cursor in EDX, where the target passes the
-  font. Standalone COFF remains at 516 differences. Replay the standalone
+- **Font markup `0x00411FA0`:** the color and text-texture links emit 1,734
+  and 1,735 of 1,744 bytes. A separate SDK placement-delete input restores the
+  GS handler and the 23-byte cleanup call; two cleanup stack displacements
+  remain. The renderer still passes the cursor in EDX instead of the font.
+  Standalone COFF remains at 516 differences. Replay the standalone
   `gpt-web-text-font-render` and both linked consumers
   (`gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`) after
-  changing shared source. [Font notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
+  changing shared render source. [Font notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
 - **Bitmap upload `0x0041AE60`:** 91 differences in 954 callable / 1,041 payload
   bytes. Both selector maps, all eight destinations and the two direct-color
   raw arms match. The indexed raw height test now matches; the destination
