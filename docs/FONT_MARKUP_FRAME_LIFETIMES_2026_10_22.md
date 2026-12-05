@@ -23,6 +23,25 @@ it still puts the cursor rather than the font in EDX. The four exact font
 leaves and both exact text-texture entries remain exact. See
 `build/font-markup-work/sol-turn3-{color,texture}-formal-{parser,peers}.json`.
 
+## Restore the token constructor's counted assignment
+
+The native token constructor calls `string::assign(const char *, size_t)` at
+`0x004120B1` with a normal ECX receiver and two stack arguments. The color
+link had specialized that call to an ESI receiver and a register count.
+The separate SDK instantiation restores the native call site and argument
+setup except for the string receiver's stack displacement. The complete
+193-byte COFF provider at `0x004021C0` matches after replaying all four calls.
+
+The color parser now emits 1,735 bytes with 1,334 differences, down from
+1,371. The text-texture link already used the ordinary assign interface from
+another SDK input and keeps the same full parser bytes, with 1,327 differences.
+Both preserve the restored placement cleanup and all accepted peers. Separately
+instantiating `_Growmap` in the color build restores its receiver and count
+interface but adds a skipped loop alignment instruction and worsens the
+complete comparison to 1,499 differences; don't select that control yet.
+See `build/font-markup-work/sol-turn3-assign-*` and
+`sol-turn3-font-grow-alignment.txt`.
+
 ## Cursor records do not recover the private entry
 
 The linked renderer passes the cursor in EDX both when exported for the

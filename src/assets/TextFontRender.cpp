@@ -11,6 +11,7 @@
 template __forceinline void std::deque<std::string>::push_back(const std::string &);
 extern template int std::string::compare(size_t, size_t, const char *, size_t) const;
 extern template bool std::operator==(const std::string &, const char *);
+extern template std::string &std::string::assign(const char *, size_t);
 #endif
 
 struct HWND__;
