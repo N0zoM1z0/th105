@@ -1372,6 +1372,15 @@ class LinkedPeTests(unittest.TestCase):
         self.assertEqual(report['result'], 'exact')
         self.assertEqual(report['source_index_map'], {'offset': 44, 'bytes_hex': '000101'})
         self.assertEqual(compare(body(self.start, b'\x00\x01\x00'))[1]['result'], 'mismatch')
+        private = {'caller': '0x00402000', 'site': '0x00402010', 'through_exact_caller': True}
+        function['private_from'] = private
+        self.assertEqual(compare(raw)[0], native)
+        for witness in [dict(private, through_exact_caller=False),
+                        dict(private, source_only_caller=True)]:
+            function['private_from'] = witness
+            with self.subTest(witness=witness), self.assertRaisesRegex(ValueError, 'direct exact caller'):
+                compare(raw)
+        del function['private_from']
         for off, data in [
             (2, b'\x01'), (3, b'\x7f'), (7, b'\x90'),
             (8, struct.pack('<I', self.start + 45)),

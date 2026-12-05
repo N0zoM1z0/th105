@@ -109,34 +109,59 @@ void CsvContext::reset()
 }
 void CsvContext::parse(const char *text)
 {
- comment=false;quote=false;
- clear_rows();
- Row pending;
- std::string value;
- for(const char *cursor=text;*cursor;++cursor){
-  // Native40F284 captures this byte before checked-iterator/helper calls.
-  char character=*cursor;
-  switch(character){
-  case '#':comment=true;break;
-  case ',':
-   if(!comment){pending.push_back(value);value.clear();}
-   break;
-  case '"':quote=!quote;break;
-  case '\r':
-   if(quote && !comment)value.insert(value.end(),character);
-   break;
-  case '\n':
-   if(quote){
-    if(!comment)value.insert(value.end(),character);
-   }else{
-    if(!comment){pending.push_back(value);value.clear();rows.push_back(pending);pending.clear();}
-    comment=false;
-   }
-   break;
-  default:
-   if(!comment)value.insert(value.end(),character);
-   break;
-  }
- }
+    comment = false;
+    quote = false;
+    const char *cursor = text;
+    clear_rows();
+    Row pending;
+    std::string value;
+    for (; *cursor; ++cursor) {
+        switch (*cursor) {
+        case '#':
+            comment = true;
+            break;
+        case ',':
+            if (!comment) {
+                pending.push_back(value);
+                value.clear();
+            }
+            break;
+        case '"':
+            quote = !quote;
+            break;
+        case '\r':
+            if (quote && !comment) {
+                const char character = *cursor;
+                value.insert(value.end(), character);
+            }
+            break;
+        case '\n':
+            if (quote) {
+                if (!comment) {
+                    const char character = *cursor;
+                    value.insert(value.end(), character);
+                }
+            } else {
+                if (!comment) {
+                    pending.push_back(value);
+                    value.clear();
+                    rows.push_back(pending);
+                    pending.clear();
+                }
+                comment = false;
+            }
+            break;
+        default:
+            if (!comment) {
+                const char character = *cursor;
+                // The ordinary character path constructs the checked end
+                // iterator here; the quoted line endings call end().
+                value.insert(std::string::iterator(
+                    const_cast<char *>(value.data()) + value.size(), &value),
+                    character);
+            }
+            break;
+        }
+    }
 }
 }

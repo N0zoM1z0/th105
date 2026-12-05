@@ -132,6 +132,12 @@ private symbol must have exactly one CIL-owned map entry, without any function
 alias or export, including ordinal-only export aliases. Implicit private chains,
 self-witnesses and simultaneous export declarations are rejected.
 
+A private compact switch, such as `CsvReader::parse` at `0x0040F200`, requires
+one direct `through_exact_caller` edge. The caller is replayed in the same
+image before checking the private entry. The parser then gets the same complete
+CFG, alignment, selector, jump-word and relocation checks as a public compact
+switch, followed by its declared cleanup EH replay.
+
 Its caller must have reviewed implemented/matching source in that TU. Source
 and target caller bodies must both close through complete CFGs. Each must have
 exactly one ordinary E8 call to the respective private entry, and the target

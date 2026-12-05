@@ -1,9 +1,11 @@
 #include <deque>
 #include <string>
 
-// Keep the outer CSV deque cleanup and checked string end in native COFF.
+// Keep the parser's observed SDK call interfaces in native COFF.
 extern template void std::deque<std::deque<std::string> >::_Tidy();
 extern template std::string::iterator std::string::end();
+extern template void std::deque<std::string>::push_back(const std::string &);
+extern template std::string::iterator std::string::insert(std::string::iterator, char);
 
 #define TH105_USE_SOURCE_PNG_LIBRARIES
 #include "assets/CsvFileLoading.cpp"

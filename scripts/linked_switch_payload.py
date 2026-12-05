@@ -149,12 +149,20 @@ def envelope(core, function, pe, game, raw, start, address, code_size, read_targ
     tables = validate_contract(contract, code_size)
     map_size = contract.get('map_size', 0)
     alignment = {int(site, 0) for site in function.get('alignment_sites', [])}
+    if 'private_from' in function:
+        witness = function['private_from']
+        # The linked comparator independently replays the exact caller and
+        # proves its direct edge before comparing this compact switch body.
+        if (caller_only or not map_size or not isinstance(witness, dict)
+                or set(witness) != {'caller', 'site', 'through_exact_caller'}
+                or witness['through_exact_caller'] is not True):
+            raise ValueError('private linked switch requires a direct exact caller and a compact selector')
     if (len(tables) != 1 or any(key in contract for key in ('tail_jumps', 'virtual_tail_jumps'))
             or (map_size and caller_only) or (alignment and not map_size)
             or any(key in function for key in (
-                'private_from', 'private_global', 'private_texture_global', 'vtable_entry',
+                'private_global', 'private_texture_global', 'vtable_entry',
                 'error_tails', 'contiguous_span', 'owned_extent'))):
-        raise ValueError('linked switch requires one public shared-return envelope')
+        raise ValueError('linked switch requires one shared-return envelope')
     native = read_target(address, contract['size'])
     if len(native) != contract['size'] or hashlib.sha256(native).hexdigest() != contract['sha256']:
         raise ValueError('complete switch target size/hash differs')

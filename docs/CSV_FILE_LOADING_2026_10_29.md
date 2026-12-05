@@ -1,5 +1,30 @@
 # CSV file dispatch and iterator reset
 
+## `CsvReader::parse` exact at `0x0040F200`
+
+Capturing the character inside the guarded insertion arms lets VC8 keep the
+original read in AL across dispatch. Bind the cursor after clearing the two
+flags but before clearing the rows. Only the default arm constructs the
+checked end iterator inline; the quoted line endings still call `end()`.
+
+Native COFF instantiations of row `push_back` and string `insert` preserve
+the native argument order. Leave the inner row `_Tidy` visible to LTCG: with
+that body outlined in COFF, the compiler adds an 11-byte final unwind-state
+reset that the target does not have. With the inner cleanup visible, the full
+**575-byte callable, 60 bytes of switch data and alignment, and 108 cleanup EH
+bytes** all match. The actual loader's exact call at `0x0040F1CC` witnesses
+ECX text and EDI owner without exporting or changing the parser's source ABI.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040F200 --json
+```
+
+See `build/csv-load-work/sol-turn11-parser-formal.json` and
+`sol-turn11-parser-and-peers.json`. All 19 previously accepted aggregate entries
+and 21 accepted entries in the affected bitmap and audio units still match.
+The Design loader and bitmap upload payloads are unchanged.
+
 ## The native parser call makes `CsvReader::load` exact
 
 `CsvReader_load` (`0x0040F150`) now matches all **170 callable bytes** and
@@ -22,19 +47,10 @@ all 18 accepted peers, including `0x00408E40`, `0x0040F730`, both file-buffer
 loaders and the bitmap loader. The Design loader and bitmap upload retain
 their previous full-payload results.
 
-The parser itself now uses the native input registers and a no-pop return.
-It emits 511 callable / 571 payload bytes, versus 575 / 635 native. It calls
-`end()` on the default arm too, where the target inlines the checked iterator
-constructor. Constructing that iterator directly only in the default arm and
-also outlining the inner row `_Tidy` brings the callable to 577 bytes while
-preserving the loader's call shape. A private CFG replay keeps its unreachable
-short jump and adjacent alignment bytes in the comparison. It finds 508
-payload differences, both cleanup funclets exact, and two GS-handler bytes
-still different. The frame is `0x60` instead of `0x68`; the candidate also
-spills the input character before dispatch instead of preserving AL until an
-insertion arm. Keep the current source and solve those homes before tuning
-branch alignment. See `build/csv-load-work/sol-turn6-hop-csv-local-end-coff-outertidy-end-data-rowtidy.dll.json`
-and `sol418-SolTurn5CsvFinal.dll-envelope.json` in the same directory.
+That loader checkpoint emitted only 511 of the parser's 575 callable bytes.
+The later control with a checked default-arm iterator and COFF inner row
+cleanup emitted 577 bytes, but its frame was `0x60` instead of `0x68` and it
+spilled the character before dispatch. Neither issue was a caller ABI defect.
 
 The checked `end()` provider also matches its native 90-byte body at
 `0x0040FBF0` in the actual COFF input. Leaving either the mutable iterator

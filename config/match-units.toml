@@ -28612,7 +28612,7 @@ link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
 link_runtime_data = ["___security_cookie"]
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/BackgroundInitializeCommon.cpp", "src/ui/CNumberNativeProviders.cpp", "src/battle/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp"]
 include_dirs = ["src/ui"]
-notes = "Real reader/bitmap/design context with native background, number, scenario-owner and rectangle-vector providers. Native COFF outer CSV deque cleanup and checked string end restore the private parser call and make CsvReader_load exact, including its FileBuffer destructor cleanup. The CSV parser, Design loader and bitmap upload remain nonexact; see their focused notes."
+notes = "Real reader/bitmap/design context with native background, number, scenario-owner and rectangle-vector providers. The CSV loader witnesses the private parser entry. The parser comparison includes its compact switch table and full cleanup EH. The Design loader and bitmap upload remain nonexact; see their focused notes."
 link_data_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__wsprintfA=__imp__wsprintfA", "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA", "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA", "?g_bitmap_texture_palette@th105@@3IA=?g_bitmap_texture_palette@th105@@3IA", "?g_bitmap_texture_encoded@th105@@3_NA=?g_bitmap_texture_encoded@th105@@3_NA", "__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA", "?g_ui_tile_texture_manager@th105@@3UCHandleManager4@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_ui_tile_texture_device@th105@@3PAUD3DDevice9@1@A=?g_title_texture_cache_host@th105@@3PAXA", "?g_sprite_texture_manager@th105@@3UCHandleManager4@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_sprite_texture_device@th105@@3PAUD3DDevice9@1@A=?g_title_texture_cache_host@th105@@3PAXA", "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base"]
 preserve_public_members = ["?clear_commands@CScript@@QAEXXZ"]
 
@@ -28630,6 +28630,29 @@ address = "0x0040F150"
 symbol_base = "?load@CsvContext@th105@@QAE_NPBD@Z"
 eh_cleanup = { handler = "0x006BE388", info = "0x006E4B40" }
 rel32_targets = ["?load_csv@FileBufferContext@th105@@QAE_NPBD@Z=0x00408E40", "?reset@CsvContext@th105@@QAEXXZ=0x0040F730", "?parse@CsvContext@th105@@QAEXPBD@Z=0x0040F200", "??_V@YAXPAX@Z=0x0068AA26", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1FileBufferContext@th105@@QAE@XZ=0x004055F0"]
+
+[[units.exact-first-csv-file-loading.functions]]
+address = "0x0040F200"
+symbol_base = "?parse@CsvContext@th105@@QAEXPBD@Z"
+private_from = { caller = "0x0040F150", site = "0x0040F1CC", through_exact_caller = true }
+eh_cleanup = { handler = "0x006BE350", info = "0x006E4B14" }
+alignment_sites = ["0x0040F27E"]
+switch_payload = { size = 635, sha256 = "3de32d5729bd987d293f11ba8162796b6dd9cbe48b060b1dbbae803439e86ba1", alignment_hex = "90", table_offset = 576, table_entries = 6, map_offset = 600, map_size = 35, load_offset = 150, jump_offset = 157 }
+rel32_targets = [
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
+  "??1?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ=0x0040F8E0",
+  "??3@YAXPAX@Z=0x006898EA",
+  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
+  "?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ=0x0040FDB0",
+  "?clear@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXXZ=0x0040F7D0",
+  "?end@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@XZ=0x0040FBF0",
+  "?insert@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE?AV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@V32@D@Z=0x0040F9E0",
+  "?push_back@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z=0x0040F8F0",
+  "?push_back@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@QAEXABV?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@2@@Z=0x0040F840",
+  "@__security_check_cookie@4=0x00689D25",
+  "___CxxFrameHandler3=0x006899E7",
+  "__invalid_parameter_noinfo=0x0068A143",
+]
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x00408E40"

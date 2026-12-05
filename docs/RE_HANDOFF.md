@@ -97,12 +97,9 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   the selected 756-byte COFF body. The scalar trial shares the correct round-trip
   slot but reserves eight rather than twelve bytes. The real strict LTCG context
   emits an aligned EBP frame instead. [Tile notes](CTILE_REAL_OWNER_2026_11_02.md#scalar-rounding-isolates-the-frame-size).
-- **CSV parser `0x0040F200`:** native COFF outer deque cleanup and string
-  `end()` restore ECX text/EDI owner and make the caller `0x0040F150` exact
-  (170 bytes plus 79 EH bytes). The parser is still 511 versus 575 callable
-  bytes. Inlining the checked end only in the default arm emits 577 bytes and
-  recovers both cleanup funclets, but the frame and character spill still differ.
-  [CSV notes](CSV_FILE_LOADING_2026_10_29.md#the-native-parser-call-makes-csvreaderload-exact).
+**Completed:** `CsvReader_parse` at `0x0040F200` now matches all 575 callable
+bytes, its compact switch data, and cleanup EH. The exact loader still witnesses
+its ECX text/EDI owner entry. [CSV notes](CSV_FILE_LOADING_2026_10_29.md#csvreaderparse-exact-at-0x0040f200).
 
 Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild this unit
 once for a change in that aggregate. The unit checks accepted peers; use the
