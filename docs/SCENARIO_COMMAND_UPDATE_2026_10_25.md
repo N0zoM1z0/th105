@@ -168,6 +168,15 @@ before the inner guard leaves the deficit unchanged
 and rewriting the local-input continuation also leave the whole payload
 unchanged (`sol194-result-path.txt`).
 
+At the second pop, an early unlock edge for an empty count still leaves a
+zero register shared across the wrap and empty resets. Clearing the wrapped
+head with `memset` instead of assignment emits the same 94-byte diagnostic
+span. Testing the previous count against one moves the test before the
+count store and still shares the zero register. Expressing the result input
+selection as a `switch` moves the local input arm ahead of the network arm
+without changing the 96-byte network pop. Keep the SDK operation. See
+`build/scenario-command-work/sol506-pop-count-edges.txt`.
+
 The two pop sites enter `Color` with the same zero pseudo, but its split
 ranges differ. In a read-only SP1 trace, the second pop's range still covers
 both zero stores and the outer empty test when `SpillOrDefer` first sees it.
@@ -266,8 +275,14 @@ case 8 sprite receiver all reuse settled `ESP+0x1C`; the candidate puts those
 lifetimes at `+0x24`. The case 8 filename already uses the native `+0x1C`,
 so the two case 8 values can reuse one home, rather than needing independent
 storage. Merely naming the sprite or wrapping the `BLACK` comparison
-preserves the original allocation. Passing a shared word by reference to
-both inline peeks and the later locked peek/pop increases the payload from
+preserves the original allocation. Naming the count after binding the
+string is also byte-neutral. Taking the count first moves the string
+receiver LEA after the count push without changing EAX to ECX, worsening
+case 8 from 5 to 13 differences. Binding the result resource by reference
+from `update()` through case 20 leaves its `+0x20` home unchanged; binding
+it before the maintenance passes instead shifts the dispatcher
+(`sol508-backdrop-count.txt`). Passing a shared word by reference to both
+inline peeks and the later locked peek/pop increases the payload from
 6,216 to 6,264 bytes without restoring the native homes. The instruction
 pairs and controls are in `sol88-render-diff.txt`, `sol88-lifetimes.txt` and
 `sol88-textures.txt` under `build/scenario-command-work/`.
