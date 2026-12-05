@@ -65,6 +65,17 @@ ECX height and the two native stack arguments to its own parser. It emits
 This reproduces the argument assignment without an export but not the linked
 caller's frame. See `build/font-markup-work/GptWeb_TextFontRender.compiled.txt`.
 
+An eight-byte-aligned local holding the text length and outline buffer,
+initialized after the cursor, gives `/Ob1` COFF the native `AND ESP,-8`,
+12-byte frame and both stack homes. Holding the newly allocated pixels in
+a branch-local pointer until after `memset` gives a 326-byte body with 98
+differences. The first 50 bytes match, as do the complete markup call and
+function exit. COFF still merges `new[]` and `memset` stack cleanup and
+compresses the lead-byte tests. The same aligned record in CIL keeps the
+wrong parser argument roles, so neither form replaces the selected source.
+See `build/font-markup-work/sol-turn13-render-frame-ordered.txt` and
+`sol-turn13-render-linked-frame.txt` in the same directory.
+
 ## Packed load correction
 
 The selected `TextTextureFontView::render_text @ 412670` source now loads a
