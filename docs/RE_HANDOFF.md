@@ -68,12 +68,13 @@ for lifetime trials; the optional paired link uses
   [frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md),
   [SDK provider note](TEXT_FONT_MARKUP_CHECKED_2026_10_21.md), and
   [renderer note](TEXT_FONT_PACKED_INPUT_2026_10_22.md).
-- **Bitmap texture load `0x00409080`:** 189 differences at 1,107 bytes versus
-  native 1,106. The guarded upload loop matches the native 89-byte span at
-  `0x00409431` after rebasing its upload call; it starts one byte late because
-  of the level-count guard. Both loader loops, the 33-byte capabilities block,
-  and all 112 EH bytes still match. Next isolate the DDS spills at `0x004090CD`
-  and the format arms' argument setup. Upload `0x0041AE60` has 600
+- **Bitmap texture load `0x00409080`:** 185 differences at 1,107 bytes versus
+  native 1,106. Both format arms now match through the creation and lock
+  calls (`0x004093A4..0x00409423`). The 89-byte upload loop matches one byte
+  late after rebasing its upload call. Next isolate the DDS spills at
+  `0x004090CD`, the mip cursor LEA around the load guard, and the upload-index
+  clear that the target emits before comparing the level count. All 112 EH
+  bytes still match. Upload `0x0041AE60` has 600
   differences in the native 1,041-byte envelope. The indexed row guard now
   puts the destination load after the height branch; both selector maps
   still match. The next mismatch to isolate is the entry allocation of the

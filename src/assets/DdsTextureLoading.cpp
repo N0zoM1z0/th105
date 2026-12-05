@@ -18,9 +18,10 @@ struct DdsHeader124 {
 typedef char DdsHeaderSize[sizeof(DdsHeader124)==124?1:-1];
 extern "C" long __stdcall D3DXCreateTexture(D3DDevice9 *,unsigned,unsigned,unsigned,unsigned,unsigned,unsigned,DdsTexture9 **);
 static inline long create_file_texture_with_caps(
-    unsigned width, unsigned height, unsigned levels, unsigned format,
-    DdsTexture9 **texture, unsigned caps)
+    const unsigned &input_width, const unsigned &input_height,
+    unsigned levels, unsigned format, DdsTexture9 **texture, unsigned caps)
 {
+    unsigned width = input_width, height = input_height;
     if (caps & 0x20) {
         if (width<height) width=height;
         else height=width;

@@ -1,5 +1,25 @@
 # Bitmap texture fallback and pixel upload source
 
+## Match both texture creation arms
+
+Passing the dimensions by const reference into `create_file_texture_with_caps`
+and copying them there restores the register-copy order in both format arms.
+The 127-byte span `[0x004093A4, 0x00409423)` now matches, including both
+argument lists, their join at the device load, and the lock/create/unlock
+sequence. Only four bytes changed, reducing the complete loader from 189 to
+**185 differences** at 1,107 bytes versus 1,106 native. The 112 EH bytes,
+88-byte DDS creation helper, and 17 linked peers all still match; the upload
+and Design payloads are unchanged.
+
+The remaining instruction changes are the three DDS parameter spills, the
+placement of the mip cursor LEA around the mip-load guard, and the initial
+upload-index clear versus the level-count comparison. The last guard still
+shifts the upload loop by one byte. Nesting the count test shares a zero
+register with the loop but chooses EBX for the index instead of EDI, and
+merges the format arms too early. Binding the output cell before the guard
+is neutral in that variant. See `build/bitmap-texture-work/sol377-bitmap-formal.json`,
+`sol377-peers.txt`, and `sol376-combined-tail.txt`.
+
 ## Recover the upload loop's register assignment
 
 A guarded `do` loop with separate mip and index cursors keeps the output cell
@@ -34,11 +54,10 @@ The DDS-only entry still reads one byte and its outlined helper at
 `0x00409020` matches all 88 bytes.
 
 The complete bitmap body remains 1,097 bytes; differences fell from 294 to
-288. The DDS argument-home order is still the first mismatch. For the
-creation tail, track where the two format branches merge: the candidate
-shares the pushes after the format constant, while the target prepares both
-pairs of dimensions and merges at `0x00409404`, the device load. The target
-also swaps the width and height registers between those branches.
+288. The DDS argument-home order is still the first mismatch. In that build the creation arms merged after pushing the format constant,
+rather than at the device load `0x00409404`. The guarded upload loop later
+restored the native join, and the const references above fix the last four
+bytes in the two dimension copies.
 
 See `build/bitmap-texture-work/sol274-bitmap.json` for the body and all 112
 exact EH bytes. `sol274-dds-helper.json` and `sol274-peers.json` confirm the
