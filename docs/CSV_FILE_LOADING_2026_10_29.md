@@ -33,6 +33,13 @@ loop CFG and compare the argument homes before choosing a new parser source.
 See `build/csv-load-work/sol-turn5-csv-{outer-tidy,minimal-tidy}.txt` and
 `build/csv-load-work/sol418-SolTurn5CsvFinal.dll-envelope.json`.
 
+The checked `end()` provider also matches its native 90-byte body at
+`0x0040FBF0` in the actual COFF input. Leaving either the mutable iterator
+constructor or its const base outlined produced a 39-byte caller instead.
+Inlining both keeps the range check in `end()` without inlining `end()` into
+its callers. `sol-turn5-csv-checked-end-coff.json` records the SDK comparison;
+`sol-turn5-csv-checked-end-accepted.json` verifies the unchanged authored peers.
+
 ## Raw target and actual source context
 
 Factory-native IDA passed a fresh metadata/entry, five mapped-byte samples and
@@ -206,10 +213,10 @@ selected. See `sol419-native-row-abi.txt` and the
 
 The checked string `end()` at `0x0040FBF0` is now exact and classified as
 VC8-generated. The normal SDK instantiation in `vc8-string-range-erase-origin`
-emits all 90 bytes, including the invalid-parameter call. A standalone COFF
-instantiation outlines the iterator constructor, whereas LTCG inlines it; both
-const and mutable overloads reproduce the linked body, so the bytes do not pick
-one overload. The existing 257-byte range erase replayed unchanged. See
+emits all 90 bytes, including the invalid-parameter call. The initial COFF
+trial outlined the iterator constructor, whereas LTCG inlined it. Both const
+and mutable overloads reproduce the linked body, so the bytes do not pick one
+overload. The existing 257-byte range erase replayed unchanged. See
 `build/csv-load-work/formal-string-end-and-erase.json`.
 
 The adjacent iterator insertion at `0x0040F9E0` remains nonexact. Outlining
