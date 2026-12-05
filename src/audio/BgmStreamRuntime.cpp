@@ -605,6 +605,11 @@ typedef char StreamSource[offsetof(BgmStreamRuntime,source_30)==0x30?1:-1];
 typedef char StreamCursor[offsetof(BgmStreamRuntime,cursor_1340)==0x1340?1:-1];
 typedef char StreamGain[offsetof(BgmStreamRuntime,gain_1358)==0x1358?1:-1];
 
+#ifdef TH105_BGM_START_LOCAL_OPTIMIZATION
+// In the playback link, start must not pass an alignment assumption to update.
+// Keep this scope local so VC8 can still infer update's private receiver.
+#pragma optimize("g", off)
+#endif
 bool BgmStreamRuntime::start()
 {
     if (!source_30.open(name_00.c_str())) return false;
@@ -630,6 +635,9 @@ bool BgmStreamRuntime::start()
     } else update();
     return true;
 }
+#ifdef TH105_BGM_START_LOCAL_OPTIMIZATION
+#pragma optimize("", on)
+#endif
 
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)

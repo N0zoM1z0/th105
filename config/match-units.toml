@@ -28767,9 +28767,9 @@ link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 link_ogg_callbacks = true
 link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }, { symbol = "__real@40e0000000000000", target = "__real@40e0000000000000" }, { symbol = "__real@4f800000", target = "__real@4f800000" }]
-preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ"]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?update@BgmStreamRuntime@th105@@QAE_NXZ"]
 link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
-notes = "Private Ogg open291 is exact in the real stream-start/reader/Xiph CIL graph. SFL484 is exact with native118h frame and complete EH. Stream handoff 806/806 is exact with BgmBufferRuntime inline play/position helpers and scoped fenv_access(on)/float_control(except,off). DirectSound gain conversion is canonical 103/103 with the genuine VC8 log10(float) overload and aligned input. Stream start 357/358 and exported update 941/943 remain nonexact; PCM418B70 is now compared in the actual service caller graph rather than exported here. Private stop4185E0 is also canonical45 under the separate complete relocation-free-member proof. No private register declaration, padding or caller-byte waiver."
+notes = "Private Ogg open291 is exact in the real stream-start/reader/Xiph CIL graph. SFL484 is exact with native118h frame and complete EH. Stream handoff 806/806 is exact with BgmBufferRuntime inline play/position helpers and scoped fenv_access(on)/float_control(except,off). DirectSound gain conversion is canonical 103/103 with the genuine VC8 log10(float) overload and aligned input. Stream start 357/358 remains nonexact. Update stays exported here to preserve this link context; its exact comparison is in the playback-worker unit. PCM418B70 is compared through its service caller graph. The stop helper now compares through the exact update caller in the playback-worker unit."
 
 [[units.exact-first-bgm-stream-runtime.functions]]
 address = "0x00402A00"
@@ -28791,11 +28791,6 @@ address = "0x00418A10"
 symbol_base = "?open@OggStreamSource@th105@@QAE_NPBD@Z"
 private_from = { caller = "0x00402A00", site = "0x00402A1E" }
 rel32_targets = ["_ov_clear=0x0067A890", "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "_ov_open_callbacks=0x0067A990", "_ov_info=0x0067C7B0", "?load_sfl_metadata@OggStreamSource@th105@@QAEXPBD@Z=0x00418D10"]
-
-[[units.exact-first-bgm-stream-runtime.functions]]
-address = "0x00402C10"
-symbol_base = "?update@BgmStreamRuntime@th105@@QAE_NXZ"
-rel32_targets = ["?stop_if_playing@BgmBufferRuntime@th105@@QAEJXZ=0x004185E0", "__chkstk=0x0068D880", "_memcpy=0x0068AA30", "@__security_check_cookie@4=0x00689D25", "?fill_ogg_pcm_block@th105@@YGIPAUOggStreamSource@1@PAX@Z=0x00418B70", "?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990"]
 
 [[units.exact-first-bgm-stream-runtime.functions]]
 address = "0x00418D10"
@@ -29568,13 +29563,24 @@ link_ogg_callbacks = true
 link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }, { symbol = "__real@40e0000000000000", target = "__real@40e0000000000000" }, { symbol = "__real@4f800000", target = "__real@4f800000" }]
 preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?lookup@BgmLoadManagerView@th105@@QAEPAUBgmStreamRuntime@2@I@Z", "?play@BgmLoadServiceView@th105@@QAE_NUBgmHandleResult@2@PBD_NM@Z", "?handoff@BgmStreamRuntime@th105@@QAEXPAU12@@Z"]
 link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB", "__imp__SetEvent@4=__imp__SetEvent@4", "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8", "?g_bgm_playback_worker_service@th105@@3UBgmLoadServiceView@1@A=?g_bgm_playback_worker_service@th105@@3UBgmPlaybackWorkerView@1@A"]
-notes = "Canonical 326-byte playback worker through the real BGM service/stream/handle graph. The separate volume-method CIL input uses /Ob1; its natural private EAX/EDX entry permits stream update to use EDI and restores all 98 worker instructions. Full target byte and relocation equality is required. The supporting stream update remains nonexact. The separately emitted volume helper is compared via all three update call sites."
+notes = "Canonical playback worker and stream update through the real BGM service, handle and stream graph. The separate /Ob1 volume CIL preserves the private EDI update receiver. Local optimization around start makes update align its own frame. The volume helper is compared via all three update call sites."
 linked_cil_sources = [{ source = "src/audio/BgmBufferVolume.cpp", inline_mode = "explicit" }]
 
 [[units.exact-first-bgm-playback-worker.functions]]
 address = "0x00403B90"
 symbol_base = "?run_bgm_playback_worker@th105@@YAXXZ"
 rel32_targets = ["?lookup@BgmLoadManagerView@th105@@QAEPAUBgmStreamRuntime@2@I@Z=0x00404330", "?update@BgmStreamRuntime@th105@@QAE_NXZ=0x00402C10", "__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA", "?_Buynode@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@2@PAU342@0ABUBgmHandleResult@th105@@@Z=0x004129E0", "?_Incsize@?$list@UBgmHandleResult@th105@@V?$allocator@UBgmHandleResult@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0"]
+
+[[units.exact-first-bgm-playback-worker.functions]]
+address = "0x00402C10"
+symbol_base = "?update@BgmStreamRuntime@th105@@QAE_NXZ"
+private_from = { caller = "0x00403B90", site = "0x00403C20" }
+rel32_targets = ["?stop_if_playing@BgmBufferRuntime@th105@@QAEJXZ=0x004185E0", "__chkstk=0x0068D880", "_memcpy=0x0068AA30", "@__security_check_cookie@4=0x00689D25", "?fill_ogg_pcm_block@th105@@YGIPAUOggStreamSource@1@PAX@Z=0x00418B70", "?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990", "?set_volume@BgmBufferRuntime@th105@@QAEXJ@Z=0x00401830"]
+
+[[units.exact-first-bgm-playback-worker.functions]]
+address = "0x004185E0"
+symbol_base = "?stop_if_playing@BgmBufferRuntime@th105@@QAEJXZ"
+private_from = { caller = "0x00402C10", site = "0x00402C85", through_exact_caller = true }
 
 [[units.exact-first-bgm-playback-worker.functions]]
 address = "0x00401830"
@@ -30252,11 +30258,6 @@ rel32_targets = ["?_Erase@?$_Tree@V?$_Tmap_traits@IUPackageFileIndexNode@th105@@
 address = "0x0046EA40"
 symbol_base = "??0InfoRecord154Lifecycle@th105@@QAE@XZ"
 dir32_targets = ["??_7InfoRecordSprite94@th105@@6B@=??_7ProfileCSpriteLifetime@th105@@6B@"]
-
-[[units.exact-first-bgm-stream-runtime.functions]]
-address = "0x004185E0"
-symbol_base = "?stop_if_playing@BgmBufferRuntime@th105@@QAEJXZ"
-private_from = { caller = "0x00402C10", site = "0x00402C85", relocation_free_member = true }
 
 [[units.exact-first-bgm-load-service.functions]]
 address = "0x00418B70"

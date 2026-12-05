@@ -79,10 +79,6 @@ for lifetime trials; the optional paired link uses
   still match. The next mismatch to isolate is the entry allocation of the
   destination to EDI instead of ESI. See the
   [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
-- **BGM stream update `0x00402C10`:** 958 bytes versus native 943. The complete
-  relocated comparison isolates the aligned prologue and seven exits; C2
-  inherits alignment from both callers even with update in a separate CIL
-  input. See the [worker note](BGM_PLAYBACK_WORKER_2026_10_31.md#updates-shared-return).
 - **Application control worker `0x004081E0`:** 761 bytes versus native 771.
   Two pacing calls now match the native count. The biased EBP frame, merged
   cdecl cleanup and GS handler still differ. See the
@@ -92,6 +88,12 @@ for lifetime trials; the optional paired link uses
   gives the native frame and matches the complete suffix from `0x00409AC6`.
   Keep the live left sample through the top calculation. See the
   [renderer note](CTILE_REAL_OWNER_2026_11_02.md).
+
+[BGM stream update `0x00402C10`](BGM_PLAYBACK_WORKER_2026_10_31.md#updates-aligned-frame)
+now matches all 943 bytes, 17 REL32 and six DIR32 operands. Local optimization
+of `start` gives update its own aligned frame without changing the worker's
+private EDI call. The worker, stop helper, and volume helper still match;
+`start` itself is open.
 
 [Audio scheduler lifecycle](AUDIO_SCHEDULER_INITIALIZATION_2026_11_09.md)
 now matches the global constructor (`0x00418F00`, 249 bytes plus 98 EH),

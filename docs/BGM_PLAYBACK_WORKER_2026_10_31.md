@@ -1,8 +1,9 @@
 # Complete BGM playback-worker source, JP1.06a
 
-The playback polling worker at 403B90 is canonical exact, 326/326 bytes. The
-December 2 completion below records its source context and full comparison;
-the earlier sections describe the initial nonexact builds.
+The playback polling worker (`0x00403B90`, 326 bytes) and its stream update
+(`0x00402C10`, 943 bytes) both match in `exact-first-bgm-playback-worker`.
+[Update's aligned frame](#updates-aligned-frame) records the final comparison;
+the earlier sections follow the source and compiler trials.
 
 Native [403B90,403CD6) is 326 bytes, with 98 instructions, all reachable, 15
 calls and one final RET at 403CD5. Whole body SHA-256:
@@ -257,3 +258,34 @@ pointer omission makes update save EBP but still does not align ESP.
 See `build/bgm-frame-work/sol278-thread-entry.txt` and
 `sol279-frame-profile.txt`. Neither the worker export nor the SP1 revision
 explains this alignment difference.
+
+## Update's aligned frame
+
+Scoping VC8 `#pragma optimize("g", off)` to `BgmStreamRuntime::start` in the
+playback link makes `update` align its own stack while keeping the private EDI
+receiver. A read-only C2 trace shows that `start` no longer qualifies as an
+aligned caller, so update takes the local-alignment path. The result is the
+native `and esp,-8`, `0x8024` probe, cookie at `[esp+0x8020]`, and all seven
+native exits. `update` itself still uses the normal optimization profile.
+Addressing update through a pointer-to-member also made it align locally, but
+changed the receiver to ECX and made the worker differ. Size/speed hints,
+`noinline`, and scoped floating-point controls on `start` did not change
+update's inherited frame.
+
+The [playback-worker source](../src/audio/BgmPlaybackWorker.cpp) enables the
+scoped pragma; other stream builds leave `start` unchanged. The worker call
+at `0x00403C20` now witnesses all 943 bytes of `update`, including 17 REL32
+and six DIR32 operands. Canonical SHA-256:
+`6cb0f82e49c6b4b2b1222b1f4c5f4a7270b4d43e2914fbd16f376fc8a4b2f854`.
+The same link verifies the worker, the 45-byte `stop_if_playing` through
+`0x00402C85`, and the 19-byte `set_volume` through all three update calls.
+The separate stream-runtime link still matches handoff, gain conversion,
+Ogg open, and SFL loading. `start` remains unmatched.
+
+```sh
+nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-bgm-playback-worker --compare --json
+```
+
+See `build/bgm-frame-work/sol354-worker-formal.json` for the full replay,
+`sol355-*` for the other stream consumers, and `sol351-eligibility.txt` and
+`sol356-start-alignment.txt` for the C2 trace.

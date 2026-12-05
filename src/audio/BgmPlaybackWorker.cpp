@@ -1,6 +1,8 @@
 // JP1.06a 403B90: actual service, stream and token-queue call graph.
 #define TH105_BGM_SEPARATE_BUFFER_VOLUME
+#define TH105_BGM_START_LOCAL_OPTIMIZATION
 #include "audio/BgmServiceLoad.cpp"
+#undef TH105_BGM_START_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *, unsigned long);
