@@ -186,6 +186,16 @@ Putting local input before synchronized input shifts all 23 switch entries.
 Calling the actual pop provider stays outlined and loses the native cursor
 checks in this path. See `build/scenario-command-work/sol275-result-owner.txt`.
 
+The Case 1 reset scan already rejoins the target at `0x00458CC0`. Its entry
+is four bytes early because of the preceding code; VC8 fills the resulting
+alignment gap with a short jump and a three-byte LEA instead of the target's
+one-byte NOP. Rewriting the scan as a `for`, spelling out the break, or binding
+the map is byte-neutral. A fresh local iterator shifts the dispatch and loses
+the current comparison. The marker predicate and string-reference controls
+also failed to retain both the frame and the marker schedule. Keep the reset
+scan and revisit its entry after fixing the upstream extent. See
+`build/scenario-command-work/sol291-case1-scope.txt`.
+
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
 `ESP+0x38`, seven scan arguments at `+0x14`, and event and suffix iterator
