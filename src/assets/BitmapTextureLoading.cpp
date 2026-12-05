@@ -188,16 +188,20 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
         else if(bitmap->format_04==8 || bitmap->format_04==16)
             status=create_file_texture_with_caps(width,height,levels,25,output,caps);
         // An unsupported format keeps the failed DDS status.
-        if(status>=0) {
-            for(int i=0;i<levels;++i) {
+        if (status >= 0 && levels > 0) {
+            int i = 0;
+            CBitmapData *mip = bitmaps;
+            do {
                 DdsLockedRect locked;
-                if((*output)->LockRect(i,&locked,0,0)==0) {
-                    if(bitmaps[i].format_04==8 && g_bitmap_texture_palette)
-                        bitmaps[i].field_18=g_bitmap_texture_palette;
-                    upload(locked.pitch,bitmaps[i].format_04,&bitmaps[i],locked.bits);
+                if ((*output)->LockRect(i, &locked, 0, 0) == 0) {
+                    if (mip->format_04 == 8 && g_bitmap_texture_palette)
+                        mip->field_18 = g_bitmap_texture_palette;
+                    upload(locked.pitch, mip->format_04, mip, locked.bits);
                     (*output)->UnlockRect(0);
                 }
-            }
+                ++i;
+                ++mip;
+            } while (i < levels);
         }
         return status;
     }

@@ -1,5 +1,28 @@
 # Bitmap texture fallback and pixel upload source
 
+## Recover the upload loop's register assignment
+
+A guarded `do` loop with separate mip and index cursors keeps the output cell
+in EBX and the level index in EDI. All 89 bytes of the loop, including both
+virtual texture calls, its back edge, and the relocated upload call, match
+`[0x00409431, 0x0040948A)` one byte later in the candidate. The remaining byte
+of displacement starts at the level-count guard: VC8 compares `levels` with
+an immediate zero before clearing EDI, while the target clears EDI first.
+
+The full loader is **1,107 bytes versus 1,106 native**, with **189 differences**
+(down from 288). The existing 409-, 175- and 33-byte spans, all 112 EH bytes,
+and the 17 accepted linked peers still match. The DDS helper is still exact
+and the upload routine's own switch payload is unchanged. See
+`build/bitmap-texture-work/sol289-bitmap.json`, `sol289-bitmap-spans.json`,
+`sol289-peers.json`, and `sol289-upload-proof.json`.
+
+Expanding both creation branches into direct calls changes their argument
+schedule but still merges the two arms before the dimension pushes. Splitting
+the 16-bit arm's square test into two guards gives 141 differences at the
+native extent, but repeats the capability/size tests and loses the recovered
+upload register assignment. Keep the guarded loop and isolate the creation
+arms' register assignments instead. See `sol288-creation-order.txt`.
+
 ## Cache the texture-capabilities DWORD
 
 `TextureFileLoading::load` now passes the raw capabilities DWORD to the
