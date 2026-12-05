@@ -51,18 +51,15 @@ complete payload and all EH records. See the
 
 ## Closest large closure: bitmap texture loader
 
-`TextureFileLoading::load` (`0x00409080`) has 175 differences in the selected
-1,107-byte body versus 1,106 native. The guarded mip load, both format
-creation arms and all 112 cleanup bytes match. The private `__stdcall`
-parameter order in the retained `s-opwh+mips-do` trial reduces that to 169.
-In the selected unit, the 99-byte Title caller and the 696-byte DDS child
-still match. The guard at `0x00409425` is the
-only remaining instruction-shape difference in that trial. Clearing EDI
-first and comparing against it instead of an immediate zero would remove
-the one-byte shift. A nested branch gives the index to EBX and merges
-the format arms too early. This trial is not selected. Before moving it
-into the unit, preserve the exact DDS child comparison at `0x004094E0`.
-See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#private-loader-and-mip-loop-trial).
+`TextureFileLoading::load` (`0x00409080`) has 143 differences in the selected
+1,104-byte body versus 1,106 native. A local cursor pairs the upload index
+and bitmap, restoring the EDI clear and level comparison at `0x00409425`
+without merging the format creation arms. All 112 EH bytes and the exact
+Title caller and DDS child still match. The target branches before setting
+ESI to `format_04`; the candidate computes the bitmap base before branching.
+Recover that pointer bias and the DDS parameter spills next. The private
+`__stdcall` cursor trial reaches 137 differences but is not selected.
+See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-upload-index-and-its-level-test).
 
 ## Other open work
 

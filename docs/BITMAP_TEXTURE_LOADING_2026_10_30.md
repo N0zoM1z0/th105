@@ -1,5 +1,31 @@
 # Bitmap texture fallback and pixel upload source
 
+## Recover the upload index and its level test
+
+Keeping the upload level and bitmap pointer together in a local cursor lets
+VC8 clear EDI before comparing the level count at `0x00409425`. The previous
+nested guard with separate locals chose EBX and merged the two creation arms
+early. The cursor keeps both creation arms, the 168-byte mip-load span, and
+the lock call through `TEST EAX,EAX` at `0x00409449` byte-exact.
+
+The complete loader comparison improves from 175 to **143 differences**
+(1,104 linked bytes versus 1,106 native). The conditional branch and cursor
+LEA are still in the opposite order: VC8 points ESI at the bitmap base,
+while the target points it at `format_04`. The resulting field accesses
+and the shorter argument setup displace the cleanup tail. The earlier DDS
+parameter spills also still differ.
+
+All 112 cleanup EH bytes and all 17 accepted peers still match, including
+the 99-byte Title caller and the 696-byte DDS loader reached at `0x004090D8`.
+Bitmap upload and Design loader payload hashes are unchanged. See
+`build/bitmap-texture-work/sol449-{bitmap-envelope,peers,upload-proof}.json`
+and `sol449-0x00409080.json` in the same directory.
+
+The private output/path/width/height trial with the cursor reaches 137
+differences. Using a reference to the format byte gives 135 but reorders the
+load and comparison. Keep the existing fastcall declaration for now. See
+`sol446-upload-range.txt` and `sol447-upload-range-bias.txt`.
+
 ## Match the guarded mip load
 
 Testing for more than one level before initializing the mip cursor, then
