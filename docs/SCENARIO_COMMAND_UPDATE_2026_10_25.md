@@ -62,6 +62,15 @@ therefore lowers differently at the two inlined sites. The baseline remains
 at 1,200 differences. See `build/scenario-command-work/sol-turn9-envelope.json`
 and `sol-turn8-marker-arms.txt` in the same directory.
 
+Reusing one used `unsigned short` across the second peek and pop is
+byte-neutral, whether the peek returns it or writes an output reference.
+Wrapping the same two lock acquisitions in an inline acknowledgement
+predicate is also neutral. The 96-byte pop is not missing a live control-word
+local. A range record initialized with the advanced iterator before the final
+end reproduces the older ordered-marker control; initializing both checked
+ends before advancing instead grows the payload and loses cleanup homes.
+See `build/scenario-command-work/sol-turn10-{result-sync,suffix-range}.txt`.
+
 ## Current-provider link
 
 The camera update at `0x00426DF0` calls the same float-returning orientation

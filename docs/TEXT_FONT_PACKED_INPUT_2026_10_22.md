@@ -59,6 +59,12 @@ export, but reschedules the caller from its prologue and shortens it to
 `sol494-coff-parser-provider.txt` record the trials. The one-byte candidate is
 `SolFont491-params-hfcw+export-fastcall+leadtest-single-max+glyph-bound.bin`.
 
+The current standalone `/Ob1` COFF renderer naturally passes EDX font,
+ECX height and the two native stack arguments to its own parser. It emits
+322 bytes and uses EBP for the text rather than as the aligned frame pointer.
+This reproduces the argument assignment without an export but not the linked
+caller's frame. See `build/font-markup-work/GptWeb_TextFontRender.compiled.txt`.
+
 ## Packed load correction
 
 The selected `TextTextureFontView::render_text @ 412670` source now loads a

@@ -178,6 +178,11 @@ selected rectangle seed, all five signature types tested (byte arrays,
 payloads and still put the signature at `+0x58`. Focus on what can share that
 home, not the type spelling. See `sol340-header-layout.txt`,
 `sol341-signature-displacements.txt` and `sol-next-design-header.txt`.
+Changing only the ignored signature's scope or inlining its read is also
+byte-neutral. Copying the texture count before the zero seed changes the loop's
+spills and the file cleanup home; reading the count through an inline return
+moves both cleanup receivers. Neither recovers the signature at `+0xAC`.
+See `build/design-load-work/sol-turn10-header-count.txt`.
 
 The native number arm reuses the rectangle seed's `ESP+0x94` for the
 map insertion result. The sprite, base and gauge results instead occupy

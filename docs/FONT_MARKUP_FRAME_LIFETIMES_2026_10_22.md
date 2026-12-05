@@ -145,6 +145,13 @@ reproduces 516 differences, with the four accepted entries and the 33-byte
 checked access unchanged. See `build/font-markup-work/sol344-token-width.txt`,
 `sol345-token-capacity.txt`, `sol346-consumed-paths.txt`, and `sol348-*`.
 
+The standalone parser already emits both native counted comparisons and all
+five equality calls through the SDK. Spelling the two counted comparisons
+explicitly leaves those call counts unchanged and increases full-body
+COFF differences from 516 to 531. Binding one checked `words[0]` reference
+for all tags also removes checks that the target repeats. Keep the current
+comparison source (`build/font-markup-work/sol-turn10-coff-compare-shape.txt`).
+
 ## Ruby locals and output pointers
 
 The adjacent native width and height output homes do not point to a simple
