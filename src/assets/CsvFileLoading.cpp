@@ -119,7 +119,7 @@ void CsvContext::parse(const char *text)
   switch(character){
   case '#':comment=true;break;
   case ',':
-   if(!comment){pending.push_back(value);value.erase(value.begin(),value.end());}
+   if(!comment){pending.push_back(value);value.clear();}
    break;
   case '"':quote=!quote;break;
   case '\r':
@@ -129,7 +129,7 @@ void CsvContext::parse(const char *text)
    if(quote){
     if(!comment)value.insert(value.end(),character);
    }else{
-    if(!comment){pending.push_back(value);value.erase(value.begin(),value.end());rows.push_back(pending);pending.clear();}
+    if(!comment){pending.push_back(value);value.clear();rows.push_back(pending);pending.clear();}
     comment=false;
    }
    break;

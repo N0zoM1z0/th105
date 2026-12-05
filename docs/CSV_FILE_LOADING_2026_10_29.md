@@ -154,13 +154,19 @@ iterator reset.
 ## String clear restores the parser's frame
 
 The native parser calls a no-argument checked string clear at `0x0040F7D0`
-in its comma and row-commit cases. VC8's `std::string::clear()` performs the
-same `erase(begin(), end())` operation as the current source, but gives the
-compiler the right out-of-line boundary. In the real CSV link the explicit
-`value.clear()` control reduces the parser from 764 to 589 callable bytes
-(target 575) and restores the `0x68` local allocation. The combined spans
-are 823, 651 and 635 bytes. The six-way selector's 35 index bytes agree in
-both builds; the destination words are not yet exact.
+in its comma and row-commit cases. The selected source now uses
+`std::string::clear()`, which performs `erase(begin(), end())` in VC8 and
+retains that call boundary. The callable body shrinks from 764 to 589 bytes
+(target 575), and the local allocation returns to `0x68`. The 651-byte
+payload still differs at 574 bytes from the 635-byte target payload. All 35
+selector bytes match, but the destination words do not. FuncInfo and the
+unwind map match; the handler and both funclets still differ.
+
+All 38 accepted functions across the CSV, bitmap and dependent audio units
+replay exact. The Design loader, bitmap loader and bitmap upload have
+unchanged canonical payload hashes. The parser is unreferenced and absent
+from the separate wave-resource-dispatch image. See `sol424-*` and
+`sol418-ExactFirst_CsvFileLoading-envelope.json` in `build/csv-load-work/`.
 
 The loader still emits 176/native 170, first differing at `0x0040F166`.
 Its parse call passes the reader on the stack, unlike the native EDI
@@ -168,9 +174,18 @@ receiver. Compiling the real parser separately with `/Ob0` gives a no-pop
 return, but places the receiver in EDX and outlines too many operations
 (500 callable bytes). Separate `/O2` and `/Ob1` inputs, a COFF nested-deque
 cleanup provider, and explicit COFF string `end`/`insert` instantiations
-leave the loader's frame and receiver unchanged. The selected source is
-unchanged. See `build/csv-load-work/parse-extents.txt` and the corresponding
-`*-load.txt` comparisons.
+leave the loader's frame and receiver unchanged. See
+`build/csv-load-work/parse-extents.txt` and the corresponding `*-load.txt`
+comparisons.
+
+Supplying the SDK row `push_back` and row `_Tidy` together as COFF inputs
+removes the parser's `RET 4` and matches both cleanup funclets. The parser
+still receives the owner in EDX and reserves `0x64` instead of `0x68`; the
+handler differs at one byte. Outlining the string insert as COFF in that
+context gives a 579-byte callable / 639-byte payload with 524 differences,
+but the loader grows from 176 to 177 bytes. This diagnostic link is not
+selected. See `sol419-native-row-abi.txt` and the
+`sol418-csv-native-coff-rowpush-rowtidy-insert-envelope.json` replay.
 
 The checked string `end()` at `0x0040FBF0` is now exact and classified as
 VC8-generated. The normal SDK instantiation in `vc8-string-range-erase-origin`

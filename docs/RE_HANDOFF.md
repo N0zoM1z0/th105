@@ -43,8 +43,10 @@ with the separate four-byte deficit in the second pop: its checked read
 matches, but the compiler shares a zero register across the two stores.
 Forcing the real pop and SDK `front()` inline did not change that span.
 The ordered-marker control gives a 1,094-byte common prefix but moves all
-switch destinations. Retain the selected comparison context until the
-iterator lifetimes and dispatch agree. See the
+switch destinations. The case 12 scheduling control proves that moving the
+wave-index read back after the slot getter closes that case without moving
+any other bytes. Keep the source unchanged until an ordinary call context
+can also retain exact case 4. See the
 [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 
 ## Closest large closure: bitmap texture loader
@@ -88,6 +90,11 @@ See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#private-loader-and-mi
   shared rounding slot, but reserves 8 bytes instead of 12; all 52 changed
   ESP displacements are four bytes lower. Keep the selected body while
   tracing stack packing. [Details](CTILE_REAL_OWNER_2026_11_02.md#scalar-rounding-isolates-the-frame-size).
+- **CSV parser `0x0040F200`:** `std::string::clear()` restores the checked
+  helper boundary and reduces the selected body to 589 bytes versus 575
+  native. The EDI receiver and switch destinations remain open. The row
+  provider control recovers the no-pop return and both funclets.
+  [Details](CSV_FILE_LOADING_2026_10_29.md#string-clear-restores-the-parsers-frame).
 
 BGM start and update no longer need a separate scratch graph for verification.
 `exact-first-bgm-loading-worker` checks start and its Ogg/SFL chain;
