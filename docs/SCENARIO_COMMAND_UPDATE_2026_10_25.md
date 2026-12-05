@@ -2,6 +2,25 @@
 
 ## Current comparison
 
+The [COFF probe](../src/battle/ScenarioCommandUpdateContext.cpp) now includes
+`BattleSetup.cpp` with auto-inlining disabled around the provider definitions.
+VC8 sees what the real slot queries do without inlining their calls. This
+recovers the complete 288-byte case 4 (`0x004592E3..0x00459403`), including the
+checked dereferences after the `get_slot_character` call. Both slot-query
+bodies match all 11 bytes in the same object; all nine calls still target
+`0x00464290` or `0x004642A0`.
+
+The full 6,216-byte envelope falls from 1,275 to **1,230 differences**. The
+first mismatch remains at `0x00458662`, and the 23 switch words and all 250
+bytes of emitted EH stay unchanged. Case 12 still differs: VC8 moves the
+wave-index read before the slot getter. A named receiver, argument reference
+or direct call to the getter does not put that read back after the call.
+Giving the input accessor or setup-option getter the same visibility shifts
+earlier allocations and is worse. See `build/scenario-command-work/sol322-*.json`,
+`sol319-real-slot-peers.txt` and `sol321-real-slot-wave.txt`.
+
+## Earlier source changes
+
 Binding the inactive slot index before calling `finish_fighter_slot_setup`
 restores the native global receiver load and argument push. The 33-byte
 span `[0x00458851,0x00458872)` now matches. Reading the control word before
@@ -171,13 +190,11 @@ loses a cleanup home. Explicit iterator-copy controls also failed to keep
 both the prefix and the dispatch layout (`sol257-marker-color.txt`,
 `sol258-stand-scope.txt`). Keep the current candidate.
 
-Unlike the combo loader, the interpreter does not benefit from exposing its
-real input helpers in the same compiler input. With both outlined peek/pop
-definitions present it reproduces the same 6,216-byte payload and cleanup
-receivers; with the slot getters, setup option, input accessor or slot setup
-definition visible, VC8 inlines calls that the target keeps outlined. See
-`build/scenario-command-work/sol267-real-visibility.txt` and the corresponding
-`SolSc267-*.obj` relocation tables.
+Exposing both outlined input peek/pop definitions reproduces the same payload
+and cleanup receivers. Exposing the slot getters without restricting inlining,
+or adding the setup option, input accessor or slot setup definitions the same
+way, inlines calls the target keeps outlined. See
+`build/scenario-command-work/sol267-real-visibility.txt`.
 
 Making the real `ScenarioResultResource::update` and `enter_phase_three`
 definitions visible is also byte-neutral: all three calls stay outlined and

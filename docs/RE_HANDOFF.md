@@ -12,7 +12,7 @@ selected source and `matches.csv` records exact authored bodies.
 `CScenarioData::update` at `0x00458440` is the largest known unmatched authored
 function. Its [source](../src/battle/ScenarioCommandUpdate.cpp) is a diagnostic
 candidate, not a selected implementation. It has the native 6,121-byte body
-and 6,216-byte payload, with 1,275 differences. Twenty-one of 23 switch
+and 6,216-byte payload, with 1,230 differences. Twenty-one of 23 switch
 destinations and eight of nine cleanup receiver encodings agree.
 
 Start at `0x00458662`, the first different saved deque-head displacement.
@@ -27,7 +27,9 @@ control-flow trials instead of trying more deque receiver aliases. Cases 1
 and 2 are displaced; preserve the 77-byte append/search span and the matched
 font and packed-color commands. See the
 [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) and
-`build/scenario-command-work/sol230-envelope.json` for the current evidence.
+`build/scenario-command-work/sol322-context-envelope.json` for the current
+comparison. The probe exposes the actual slot-query bodies without inlining
+them. Both 11-byte providers and the complete 288-byte case 4 now match.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json

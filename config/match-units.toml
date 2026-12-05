@@ -23685,11 +23685,11 @@ additional_tables = [
 
 [units.exact-first-scenario-command-update]
 kind = "probe"
-source = "src/battle/ScenarioCommandUpdate.cpp"
+source = "src/battle/ScenarioCommandUpdateContext.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Unselected JP 1.06a Scenario interpreter. COFF emits 6216 payload bytes with 21 of 23 switch destinations matching. The append and marker search window matches. First difference +0x222. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+notes = "Unselected JP 1.06a Scenario interpreter with the real outlined slot queries in view. COFF emits 6216 payload bytes with 21 of 23 switch destinations matching. First difference +0x222. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
