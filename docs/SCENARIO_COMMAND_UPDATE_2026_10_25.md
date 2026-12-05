@@ -258,6 +258,13 @@ selection as a `switch` moves the local input arm ahead of the network arm
 without changing the 96-byte network pop. Keep the SDK operation. See
 `build/scenario-command-work/sol506-pop-count-edges.txt`.
 
+An explicit wrap/else-if-empty update still keeps zero in EDX and capacity
+in EBX. It merges the two head clears and makes the enter-to-leave span
+93 bytes rather than the native 100. The full payload still has 6,216 bytes
+and happens to have one fewer difference, but the pop is farther from
+native. Binding the input gate by reference is byte-neutral
+(`build/scenario-command-work/sol-turn12-local-shapes.txt`).
+
 Direct returns on the result path reproduce the whole 6,216-byte candidate.
 An inline member on the `ShortDeque8` subobject is also byte-neutral, whether
 it calls the SDK pop or expresses the same count and head updates. Saving
@@ -410,9 +417,15 @@ named before the erase call. With native flag order, naming
 `[0x00458DF1,0x00458E43)` matches in this control, including the flag spill
 at `ESP+0x44`. It still advances the iterator before evaluating the final
 end, and neither dispatch nor case 2 is exact. Putting the final end first
-loses the prefix and the flag home. Passing both checked ends through an
-inline erase helper also loses those homes: the first difference returns to
-`0x00458491`, and case 2 drops to 129 bytes instead of 132. A reference
+loses the prefix and the flag home. Naming the preceding iterator in just
+one arm does not retain the 1,339-byte prefix: with native marker order,
+either arm moves every case from case 2 onward by exactly 16 bytes and
+changes the saved receiver. Binding just one final `end()` by reference
+is byte-neutral. This ties the prefix recovery to both preceding-iterator
+lifetimes together (`build/scenario-command-work/sol-turn12-local-shapes.txt`).
+Passing both checked ends through an inline erase helper also loses those
+homes: the first difference returns to `0x00458491`, and case 2 drops to
+129 bytes instead of 132. A reference
 parameter for the final end and a delayed iterator copy give the same
 result (`build/scenario-command-work/sol367-checked-erase-arguments.txt`).
 Explicit checked-iterator construction
