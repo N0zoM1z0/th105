@@ -72,7 +72,7 @@ See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-loaders-n
   frame alone did not restore allocator argument cleanup or the deque homes.
   The linked parser receives the cursor in EDX instead of the font.
   [Frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
-- **Bitmap upload `0x0041AE60`:** 105 differences in the native 954-byte
+- **Bitmap upload `0x0041AE60`:** 98 differences in the native 954-byte
   callable / 1,041-byte envelope. The index-first row and pixel updates
   restore the indexed RLE extent and the last displaced switch entry. Both
   selector maps, all eight destinations and both direct-color raw arms

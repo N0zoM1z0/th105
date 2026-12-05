@@ -9,13 +9,20 @@ loop's cursor-update order. The full 1,041-byte payload drops from 183 to
 **105 differences**. Both selector maps and all eight switch destinations
 match, as do the two raw direct-color arms.
 
-The remaining differences are 34 bytes each in indexed and WORD RLE, six
-in DWORD RLE, and 31 in indexed raw. The indexed RLE difference starts at
-`0x0041AE97`: VC8 puts the source in ESI and the run length in EDI instead
-of native EBX and ESI. The bitmap loader, Design loader and 17 accepted
-peers retain their canonical body hashes. See
-`build/bitmap-texture-work/sol471-{upload-proof,peers}.json` and
-`sol470-indexed-rle-position.txt` for the cursor controls.
+Deriving the indexed RLE pixel row from `y * word_stride` still lets VC8
+emit an advancing pointer, but restores the order of the stride and row
+spills at `0x0041AEC9`. Computing the WORD stride before initializing the
+run position restores the shift ahead of the index clear at `0x0041AF75`.
+The two changes lower the full comparison to **98 differences**; only
+those eight bytes change, and seven become exact.
+
+The remaining differences are 30 in indexed RLE, 31 in WORD RLE, six in
+DWORD RLE, and 31 in indexed raw. Indexed RLE first differs at `0x0041AE97`:
+VC8 puts the source in ESI and the run length in EDI instead of EBX and ESI.
+The bitmap loader, Design loader and all 17 accepted peers retain their
+canonical body hashes. See `build/bitmap-texture-work/sol477-{upload-proof,peers}.json`
+and the cursor controls in `sol470-indexed-rle-position.txt`,
+`sol473-word-rle-guard-and-update.txt` and `sol476-rle-row-induction.txt`.
 
 ## Match the DWORD RLE inner loop
 

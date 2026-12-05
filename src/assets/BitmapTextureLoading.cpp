@@ -30,11 +30,10 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             word_stride=pitch/2;
             int y = 0;
             if (y >= bitmap->field_0c) break;
-            unsigned short *row = static_cast<unsigned short *>(destination);
             do {
                 int x = 0;
                 if (x < bitmap->field_08) {
-                    unsigned short *pixel = row;
+                    unsigned short *pixel = static_cast<unsigned short *>(destination) + y * word_stride;
                     do {
                         ++count;
                         *pixel = color;
@@ -50,17 +49,16 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
                     } while (x < bitmap->field_08);
                 }
                 ++y;
-                row += word_stride;
             } while (y < bitmap->field_0c);
             break;
         }
         case 16: {
             const unsigned short *source=reinterpret_cast<const unsigned short *>(bitmap->buffer_1c);
+            word_stride = pitch / 2;
             RlePosition position = {0, 0};
             int run = source[0];
             unsigned short color = source[1];
             rle_row = destination;
-            word_stride = pitch / 2;
             for (int y = 0; y < bitmap->field_0c; ++y) {
                 int x = 0;
                 if (x < bitmap->field_08) {
