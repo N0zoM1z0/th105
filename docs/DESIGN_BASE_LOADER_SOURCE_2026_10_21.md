@@ -109,11 +109,15 @@ the number height argument. In the number tail, `+0x54` changes from the
 column argument to the list receiver; `+0x58` changes from the width argument
 to the list entry.
 
-The earlier VC8 stack-color trace coalesces the ignored signature with the
-number columns at `+0x58`, unlike the native signature at `+0xAC`. Widening
-the signature's lexical scope grows the frame and loses cleanup equality.
-See `sol137-target-homes.txt`, `sol137-frame-selected.txt` and
-`sol138-header-homes.txt` in `build/design-load-work/`.
+VC8 coalesces the ignored signature with the number columns at `+0x58`,
+unlike the native signature at `+0xAC`. Grouping the digits and columns in a
+record merely makes VC8 share the signature with the width at `+0x58`;
+grouping the six reads in native slot order reuses the gauge flags at
+`+0x54`. Neither improves
+the number arm. Explicitly aligning the signature to eight bytes grows the
+frame from `0x3E8` to `0x3F0` and moves the read only to `+0x5C`. See
+`sol137-target-homes.txt`, `sol137-frame-SolDesign372-*.txt`, and
+`sol373-native-alignment.txt` in `build/design-load-work/`.
 
 The count-only rectangle constructor and an explicitly zeroed seed both
 recover the native four stores from a single zero register. The signature
@@ -125,12 +129,14 @@ signature's stack home, not another way to zero the rectangle. See
 `sol340-header-layout.txt` and `sol341-signature-displacements.txt`.
 
 For the sprite call, an explicit handle constructed from `slot.value` is
-byte-neutral. Splitting the bounds check from a read through the SDK's
-iterator base adds a second check in `begin()`; it does not reproduce the
-native base/index reload. Sharing the index between sprite and gauge or the
-base pointer between sprite and plain-object arms also moves both cleanup
-receivers. See `sol333-indexed-call.txt`, `sol338-visual-lifetimes.txt` and
-`sol339-handle-materialization.txt`.
+byte-neutral. Passing the vector and index into an inline texture setter,
+by value or by reference for the index, breaks the otherwise exact 116-byte
+prefix without moving the late insertion calls. Splitting the bounds check from a
+read through the SDK's iterator base adds a second check in `begin()`.
+Sharing the index between sprite and gauge or the base pointer between
+sprite and plain-object arms moves both cleanup receivers. Keep the checked
+slot binding while investigating the late load. See `sol371-sprite-index-provider.txt`,
+`sol333-indexed-call.txt`, and `sol338-visual-lifetimes.txt`.
 
 Moving just the real loader to its own CIL input, with its constructor in one
 translation unit and the same reader/bitmap providers, produces the same
