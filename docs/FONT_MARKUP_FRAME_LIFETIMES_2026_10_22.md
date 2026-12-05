@@ -15,10 +15,31 @@ leaves only height output in ECX. Pairing the cursor with the width output
 makes all four words stack arguments. These controls do not explain the
 native font-in-EDX entry. See `build/font-markup-work/sol409-parser-cursor-abi.txt`.
 
-The empty deque built with an explicit allocator or by copy elision, and
-splitting the token buffer's allocation and copy into inline members, all
-reproduce the selected 1,744-byte COFF payload. None restores the two missing
-early deque stores or the allocation stack cleanup (`sol408-deque-token-state.txt`).
+Spelling the native parameter order as `(height_out, font, cursor, width_out)`
+with `__fastcall` changes the decorated name but not the private linked
+parser or its caller. LTCG still puts the cursor in EDX. Exporting the same
+trial makes the caller pass the font in EDX and height output in ECX, with
+cursor and width on the stack. But that caller is now 328 bytes instead of
+326 and calls two bytes late; the compiler also gives the exported parser a
+frame pointer. Keep the private entry and use the export only to distinguish
+an ABI override from the native register allocation.
+
+## LTCG already restores the deque initialization and allocation cleanup
+
+The 1,744-byte COFF body omits two of the early deque stores and leaves the
+`new[]` argument on the stack through `strncpy_s`. The linked renderer
+control with the same tokenizer emits four deque stores before `strchr`,
+pops the allocation argument before `strncpy_s`, and reclaims `0x1C` bytes
+of arguments after `strtok_s`, like the target. It still puts the deque at
+`ESP+0x1C` instead of `+0x20` and keeps the buffer in EBX instead of spilling
+it at `ESP+0x18`. This moves the next useful test to the linked parser's buffer and argument
+lifetimes rather than another COFF allocator spelling. See
+`build/font-markup-work/sol491-{parser-register-abi,early-parser-witness}.txt`
+for the trials and the native instruction windows.
+
+Explicit deque allocators, copy elision and inline buffer allocation/copy
+members all reproduce the selected COFF payload
+(`sol408-deque-token-state.txt`).
 
 ## Returning a saved length does not restore the tokenizer
 
