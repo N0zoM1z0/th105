@@ -160,9 +160,10 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
         const bool load_mipmaps=level==g_bitmap_texture_base_level;
         if(width_out) *width_out=bitmap->field_08;
         if(height_out) *height_out=bitmap->field_0c;
-        if(load_mipmaps) {
-            CBitmapData *mip=bitmaps+1;
-            for(int i=1;i<g_bitmap_texture_levels;++i,++mip) {
+        if (load_mipmaps && g_bitmap_texture_levels > 1) {
+            int i = 1;
+            CBitmapData *mip = bitmaps + 1;
+            do {
                 if(i>=3) break;
                 wsprintfA(source,"%s_%d.bmp",base,i+g_bitmap_texture_base_level);
                 mip->format_04=0;
@@ -175,7 +176,8 @@ long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,D
                 } else loaded=mip->load_bitmap(source);
                 if(!loaded) break;
                 ++levels;
-            }
+                ++mip;
+            } while (++i < g_bitmap_texture_levels);
         }
         unsigned width=bitmap->field_08,height=bitmap->field_0c;
         // Both creation paths reuse the same texture-capabilities DWORD.

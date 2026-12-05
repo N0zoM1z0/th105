@@ -49,11 +49,12 @@ iterator lifetimes and dispatch agree. See the
 
 ## Closest large closure: bitmap texture loader
 
-`TextureFileLoading::load` (`0x00409080`) has 185 differences in the selected
-1,107-byte body versus 1,106 native. Both format creation arms and all 112
-cleanup bytes match. The private `__stdcall` parameter order and guarded
-mip-load loop in the retained `s-opwh+mips-do` trial reduce that to 169. The
-real 99-byte Title caller still matches, and the guard at `0x00409425` is the
+`TextureFileLoading::load` (`0x00409080`) has 175 differences in the selected
+1,107-byte body versus 1,106 native. The guarded mip load, both format
+creation arms and all 112 cleanup bytes match. The private `__stdcall`
+parameter order in the retained `s-opwh+mips-do` trial reduces that to 169.
+In the selected unit, the 99-byte Title caller and the 696-byte DDS child
+still match. The guard at `0x00409425` is the
 only remaining instruction-shape difference in that trial. Clearing EDI
 first and comparing against it instead of an immediate zero would remove
 the one-byte shift. A nested branch gives the index to EBX and merges

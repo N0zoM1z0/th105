@@ -1,5 +1,22 @@
 # Bitmap texture fallback and pixel upload source
 
+## Match the guarded mip load
+
+Testing for more than one level before initializing the mip cursor, then
+using a posttest loop, recovers all 168 bytes at `[0x00409278, 0x00409320)`.
+The 1,107-byte candidate now differs from the 1,106-byte target at **175
+bytes**, down from 185. The creation arms and all 112 EH bytes still match.
+The existing fastcall declaration stays selected; the private stdcall trial
+below only improves the DDS parameter spills further.
+
+`build/bitmap-texture-work/sol385-*` records the complete loader replay, all
+17 exact linked peers (including the 99-byte Title caller and the 696-byte
+DDS child with EH), and the unchanged upload and Design payload hashes.
+Within the private trial, using `bitmaps + i` or a `for` loop with separate
+index and pointer produces the same 1,097-byte body as the nested guard.
+VC8 strength-reduces the array subscript, but still chooses EBX for the index
+and merges the creation arms early. See `sol384-upload-cursor.txt`.
+
 ## Match both texture creation arms
 
 Passing the dimensions by const reference into `create_file_texture_with_caps`
@@ -42,11 +59,9 @@ and the existing DDS child comparison both close.
 
 The retained trial is `build/bitmap-texture-work/SolBitmap378-s-opwh+mips-do.*`
 (canonical SHA-256 `8d8140e71e062d6031292daa219992a858d34238368759b5b5952a74dd7023a5`).
-Recreate it after building `exact-first-csv-file-loading`:
-
-```sh
-nice -n 10 scripts/repo-python build/bitmap-texture-work/sol378-bitmap-private.py s-opwh+mips-do
-```
+The guarded mip-load source is now selected. To rebuild the private ABI
+trial from it, build `exact-first-csv-file-loading` and run
+`sol378-bitmap-private.py s-opwh` without the old `mips-do` override.
 
 See `sol379-bitmap-loop-forms.txt` for the scope trials and
 `sol380-s-opwh+mips-do.txt` and `sol380-s-opwh+upload-nested.txt` for the trace.
