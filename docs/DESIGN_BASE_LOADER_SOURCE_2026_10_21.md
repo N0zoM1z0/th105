@@ -19,15 +19,17 @@ FuncInfo and unwind map all match.
 
 Keeping the sign-extended gauge kind before reading its texture index
 restores the native **2,666 callable / 2,696 payload bytes**. The current
-703-byte texture loop differs at 18 bytes: nine in the order of the height
-zero and path address before the loader call at `0x0040B1A2`, one in the
-saved texture-vector receiver (`ESP+0x20` instead of native `+0x18`), and
-eight in the index home (`ESP+0x24` instead of `+0x20`). Naming the path,
-return value, checked slot, or index reproduces the complete canonical
-payload; reusing the later object index does not recover the native homes
-(`build/design-load-work/sol486-texture-loop-lifetimes.txt`). The receiver
-and index are already spilled before the loop, so changing only the
-per-texture call arguments does not address those differences.
+703-byte texture loop now differs at nine bytes: one in the saved
+texture-vector receiver (`ESP+0x20` instead of native `+0x18`) and eight in
+the index home (`ESP+0x24` instead of `+0x20`). Selecting the bitmap loader's
+private declaration restores the order of the height zero and path address
+at `[0x0040B197,0x0040B1A0)`. Those are the only nine changed bytes in the
+full payload, reducing differences from 1,292 to **1,283**
+(`build/bitmap-texture-work/sol501-design-replay.txt`). The receiver and
+index are already spilled before the loop. Naming the per-texture path,
+return value, checked slot or index was byte-neutral, and reusing the later
+object index did not recover the homes (`sol486-texture-loop-lifetimes.txt`
+under `build/design-load-work/`).
 
 The shared insertion tail and loop back-edge match at
 `[0x0040B9DA,0x0040B9FE)`. Only the sprite destination matches; the gauge and

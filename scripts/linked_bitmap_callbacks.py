@@ -4,6 +4,8 @@ import struct
 
 
 LOADER = "?load@TextureFileLoading@th105@@SIJPAIPBDPAPAUDdsTexture9@2@0@Z"
+PRIVATE_LOADER = "?load@TextureFileLoading@th105@@SGJPAPAUDdsTexture9@2@PBDPAI2@Z"
+PRIVATE_CALLER = {"caller": "0x00404C90", "site": "0x00404CBC", "through_exact_caller": True}
 VTABLE = "??_7CBitmapData@th105@@6B@"
 CALLBACKS = {
     "??0CBitmapData@th105@@QAE@XZ": (0x00419F80, 23),
@@ -18,19 +20,36 @@ SLOTS = {
 }
 
 
+def private_dds_parent(function, parent):
+    # The loader is not exact. Anchor it in the exact Title caller, then
+    # verify the DDS edge from its complete source and native bodies.
+    return (parent.get("address") == "0x00409080"
+            and parent.get("symbol_base") == PRIVATE_LOADER
+            and parent.get("bitmap_array_callbacks") is True
+            and parent.get("private_from") == PRIVATE_CALLER
+            and function.get("address") == "0x004094E0"
+            and function.get("symbol_base") == "?load_dds_texture@th105@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z"
+            and function.get("eh_cleanup") == {"handler": "0x006BD98B", "info": "0x006E3FE4"}
+            and function.get("private_from") == {"caller": "0x00409080", "site": "0x004090D8",
+                                                 "source_only_caller": True})
+
+
 def validate(unit, function, data_keys):
     if "bitmap_array_callbacks" not in function:
         return False
+    loader_ok = ((function.get("symbol_base") == LOADER and "private_from" not in function)
+                 or (function.get("symbol_base") == PRIVATE_LOADER
+                     and function.get("private_from") == PRIVATE_CALLER))
     if (function["bitmap_array_callbacks"] is not True
             or unit.get("source") != "src/battle/ScriptFileLoading.cpp"
             or unit.get("link_runtime") != "static"
             or unit.get("link_runtime_data") != ["___security_cookie"]
             or unit.get("enable_gs") is not True
             or function.get("address") != "0x00409080"
-            or function.get("symbol_base") != LOADER
+            or not loader_ok
             or function.get("eh_cleanup") != {"handler": "0x006BD9C6", "info": "0x006E4010"}
             or VTABLE not in data_keys
-            or any(k in function for k in ("eh_int_catch", "private_from", "private_global",
+            or any(k in function for k in ("eh_int_catch", "private_global",
                                            "private_texture_global", "vtable_entry", "export_name"))):
         raise ValueError("bitmap callbacks need their real loader and array cleanup")
     return True

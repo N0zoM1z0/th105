@@ -28727,7 +28727,7 @@ rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileR
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x00404C90"
 symbol_base = "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z"
-rel32_targets = ["?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z=0x00405090", "?load@TextureFileLoading@th105@@SIJPAIPBDPAPAUDdsTexture9@2@0@Z=0x00409080", "?release@TextureTokenManager@th105@@QAEXI@Z=0x00405200"]
+rel32_targets = ["?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z=0x00405090", "?load@TextureFileLoading@th105@@SGJPAPAUDdsTexture9@2@PBDPAI2@Z=0x00409080", "?release@TextureTokenManager@th105@@QAEXI@Z=0x00405200"]
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0040B000"
@@ -28741,7 +28741,7 @@ rel32_targets = [
   "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20",
   "??1?$vector@UDesignTextureRectangle@th105@@V?$allocator@UDesignTextureRectangle@th105@@@std@@@std@@QAE@XZ=0x0040C240",
   "?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z=0x00405090",
-  "?load@TextureFileLoading@th105@@SIJPAIPBDPAPAUDdsTexture9@2@0@Z=0x00409080",
+  "?load@TextureFileLoading@th105@@SGJPAPAUDdsTexture9@2@PBDPAI2@Z=0x00409080",
   "?release@TextureTokenManager@th105@@QAEXI@Z=0x00405200",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?initialize_design_gage@th105@@YGXPAVCGage@@HUDesignTextureHandle@1@HH@Z=0x0041B280",
@@ -29079,7 +29079,8 @@ dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_obj
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x00409080"
-symbol_base = "?load@TextureFileLoading@th105@@SIJPAIPBDPAPAUDdsTexture9@2@0@Z"
+symbol_base = "?load@TextureFileLoading@th105@@SGJPAPAUDdsTexture9@2@PBDPAI2@Z"
+private_from = { caller = "0x00404C90", site = "0x00404CBC", through_exact_caller = true }
 bitmap_array_callbacks = true
 eh_cleanup = { handler = "0x006BD9C6", info = "0x006E4010" }
 rel32_targets = [

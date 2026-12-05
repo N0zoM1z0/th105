@@ -34,7 +34,7 @@ unsigned *TitleResourceManager::load_texture(unsigned *result,const char *path,
     TextureTokenManager *manager = reinterpret_cast<TextureTokenManager *>(this);
     void **cell = manager->acquire(*reinterpret_cast<ResourceHandleToken *>(&token));
     *cell = 0;
-    if (TextureFileLoading::load(height,path,reinterpret_cast<DdsTexture9 **>(cell),width)<0) {
+    if (TextureFileLoading::load(reinterpret_cast<DdsTexture9 **>(cell),path,width,height)<0) {
         manager->release(token);
         *result = 0;
         return result;

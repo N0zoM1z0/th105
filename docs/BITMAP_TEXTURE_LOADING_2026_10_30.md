@@ -80,39 +80,32 @@ loader and Design loader payload hashes, and the CSV parser comparison are
 unchanged. See `sol459-rle-run-pair.txt` through `sol461-word-dword-rle-pair.txt`
 for the field and arm controls.
 
-## Restore the loader's native extent
+## Restore the loader's native extent and DDS setup
 
-Pairing the output cell with the level index, in that order, makes VC8
-keep the native level guard and emit a **1,106-byte** body. The complete
-comparison falls from 143 to **89 differences**. Placing the level first
-instead puts it in EBX and merges the creation arms. Adding a separate
-bitmap pointer to the record does not recover the native loop either.
+Pairing the output cell with the level index, in that order, makes VC8 keep
+the native level guard and emit 1,106 bytes. This reduced differences from
+143 to 89. Placing the level first instead puts it in EBX and merges the
+creation arms. Adding a bitmap pointer to the record does not recover the
+native loop (`sol450-upload-array-cursor.txt` through
+`sol452-upload-cursor-order.txt`).
 
-The selected source calculates the mip address inside the loop with a
-shift by five. The target instead initializes ESI to `format_04` after
-the guard and advances it by `0x20` at the bottom. Of the remaining 89
-differences, 81 are in that loop, six are in the DDS argument spills, and
-two encode the destructor argument in ECX instead of EAX. The private
-`__stdcall` ordering removes the six DDS spill differences, so its first
-mismatch is the mip cursor at `0x0040942D`. A fresh private build with the
-selected upload source reproduces **83 differences**. The Title caller at
-`0x00404C90` is still exact after all three REL32 replays. The private call at
-`0x004090D8` still reaches the exact 696-byte DDS body and its 88 cleanup
-bytes, and the full upload comparison remains at 98 differences with both
-selector maps and all eight destinations intact.
+The selected unexported `__stdcall` declaration takes output, path, width
+and height. In the actual Title call context, LTCG infers the native ECX
+height, EDX path and two stack arguments. This recovers the DDS argument
+spills and leaves **83 differences in 1,106 bytes**. The first is now
+`0x0040942D`: the target initializes ESI to `format_04` after the guard and
+advances it by `0x20`, while the source scales the level inside the loop.
+There are 81 differing bytes in the mip loop and two in the destructor setup.
 
-Keep the current declaration until the ordinary linked proof can follow the
-Title → bitmap → DDS chain. The bitmap-array contract currently requires
-an exported loader, and the multi-edge private witness is restricted to the
-import-CRT context. The private build uses a static CRT and the two callers
-live in separate files included in the same CIL aggregate. Evidence is in
-`build/bitmap-texture-work/sol500-bitmap-private-current.txt`,
-`sol500-private-dds-witness.json`, and `sol500-bitmap-private-upload.json`.
-
-All 112 cleanup EH bytes and all 17 accepted peers still match. Bitmap
-upload and Design payload hashes and the CSV parser comparison are
-unchanged. See `build/bitmap-texture-work/sol453-{bitmap-envelope,peers,upload-proof}.json`
-and `sol450-upload-array-cursor.txt` through `sol452-upload-cursor-order.txt`.
+The linked proof starts at the complete exact 99-byte Title caller and
+follows its call at `0x00404CBC`. From the loader's complete CFG it then
+checks `0x004090D8` and replays the exact 696-byte DDS body and all 88 cleanup
+bytes. All 112 loader EH bytes and all 17 accepted peers match. Bitmap upload
+and the CSV parser comparison are unchanged. The same private declaration
+recovers the nine-byte loader-call setup in Design's texture loop without
+changing its other bytes. See `build/bitmap-texture-work/sol501-peers.json`,
+`sol501-bitmap-replay.txt`, `sol501-upload-proof.txt`, and
+`sol501-design-replay.txt`.
 
 ## Earlier: recover the upload index and its level test
 

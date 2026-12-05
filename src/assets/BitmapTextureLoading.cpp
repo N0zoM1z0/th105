@@ -9,7 +9,7 @@ extern bool g_bitmap_texture_encoded;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 struct TextureFileLoading {
     static void __fastcall upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits);
-    static long __fastcall load(unsigned *height_out,const char *path,DdsTexture9 **output,unsigned *width_out);
+    static long __stdcall load(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out);
 };
 void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits)
 {
@@ -154,7 +154,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
     }
 }
 
-long __fastcall TextureFileLoading::load(unsigned *height_out,const char *path,DdsTexture9 **output,unsigned *width_out)
+long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out)
 {
     long status=load_dds_texture(output,path,width_out,height_out);
     const long invalid_call = static_cast<long>(0x8876086c);

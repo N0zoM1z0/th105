@@ -52,6 +52,24 @@ class LinkedPeTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "bitmap callbacks"):
                 validate_contract(dict(unit, functions=[dict(function, **change)]), {VTABLE})
 
+    def test_private_bitmap_loader_still_requires_title_anchor_and_array_eh(self):
+        from linked_bitmap_callbacks import PRIVATE_CALLER, PRIVATE_LOADER, VTABLE
+        from linked_lifecycle import validate_contract
+
+        function = dict(address="0x00409080", symbol_base=PRIVATE_LOADER,
+                        bitmap_array_callbacks=True, private_from=PRIVATE_CALLER,
+                        eh_cleanup=dict(handler="0x006BD9C6", info="0x006E4010"))
+        unit = dict(source="src/battle/ScriptFileLoading.cpp", link_runtime="static",
+                    link_runtime_data=["___security_cookie"], enable_gs=True,
+                    functions=[function])
+        validate_contract(unit, {VTABLE})
+        for change in [dict(private_from=None),
+                       dict(private_from=dict(PRIVATE_CALLER, through_exact_caller=False)),
+                       dict(private_from=dict(PRIVATE_CALLER, site="0x00404CBD")),
+                       dict(eh_cleanup=None)]:
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "bitmap callbacks"):
+                validate_contract(dict(unit, functions=[dict(function, **change)]), {VTABLE})
+
     def test_bitmap_callback_replays_only_proven_push(self):
         from linked_bitmap_callbacks import CALLBACKS
 
@@ -325,6 +343,55 @@ class LinkedPeTests(unittest.TestCase):
                 self.assertEqual(linked.private_caller_witness(**f)['target_site'], '0x00401000')
             with patch('workflow_manifest.source_dependencies', return_value=set()), self.assertRaises(ValueError):
                 linked.private_caller_witness(**f)
+
+    def test_private_dds_edge_requires_fresh_title_and_complete_bitmap_body(self):
+        from linked_bitmap_callbacks import PRIVATE_CALLER, PRIVATE_LOADER
+
+        root, bitmap, dds = self.start, self.start + 0x40, self.start + 0xA0
+        source = "src/battle/ScriptFileLoading.cpp"
+        title = dict(address="0x00404C90", symbol_base="_title",
+                     rel32_targets=[PRIVATE_LOADER + "=0x00409080"])
+        dds_symbol = "?load_dds_texture@th105@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z"
+        parent = dict(address="0x00409080", symbol_base=PRIVATE_LOADER, bitmap_array_callbacks=True,
+                      private_from=PRIVATE_CALLER, rel32_targets=[dds_symbol + "=0x004094E0"])
+        fn = dict(address="0x004094E0", symbol_base=dds_symbol,
+                  eh_cleanup={"handler": "0x006BD98B", "info": "0x006E3FE4"},
+                  private_from={"caller": "0x00409080", "site": "0x004090D8", "source_only_caller": True})
+
+        def body(at, offset, target):
+            return b"\x90" * offset + b"\xe8" + struct.pack("<i", target - at - offset - 5) + b"\xc3"
+
+        native = {0x404C90: body(0x404C90, 0x2C, 0x409080),
+                  0x409080: body(0x409080, 0x58, 0x4094E0)}
+        pe = VTablePe()
+        pe.data[0x1000:0x10B0] = b"\xcc" * 0xB0
+        for address, data in ((root, body(root, 0x2C, bitmap)),
+                              (bitmap, body(bitmap, 0x58, dds)), (dds, b"\xc3")):
+            off = address - linked.IMAGE_BASE
+            pe.data[off:off+len(data)] = data
+        symbols = {root: [(title["symbol_base"], "i root.ltcg.obj")],
+                   bitmap: [(PRIVATE_LOADER, "root.ltcg.obj")],
+                   dds: [(dds_symbol, "root.ltcg.obj")], dds + 0x10: [("_next", "root.ltcg.obj")]}
+        h = hashlib.sha256(native[0x404C90]).hexdigest()
+        report = dict(result="exact", address=title["address"], linked_function_va=f"0x{root:08X}",
+                      source_body_sha256=hashlib.sha256(body(root, 0x2C, bitmap)).hexdigest(),
+                      target_sha256=h, object_compared_sha256=h, validated_data_references=[],
+                      private_caller_witness=None)
+        args = dict(function=fn, unit=dict(source=source, functions=[title, parent, fn]),
+                    pe=pe, functions=symbols, exports={"_title": root}, cil_owner="root.ltcg.obj",
+                    ledger={x["address"]: dict(source_file=source, size=str(len(native[int(x["address"], 0)])),
+                              status="matching" if x is title else "implemented") for x in (title, parent)},
+                    read_target=lambda a, n: native[a][:n], exact_caller_replay=report)
+        proof = linked.private_caller_witness(**args)
+        self.assertEqual(proof["target_site"], "0x004090D8")
+        self.assertEqual(proof["private_bitmap_caller"]["target_site"], "0x00404CBC")
+        self.assertIn("no caller byte or EH equality", proof["scope"])
+        for bad in (None, dict(report, result="mismatch"), dict(report, source_body_sha256="stale")):
+            with self.subTest(report=bad), self.assertRaises(ValueError):
+                linked.private_caller_witness(**dict(args, exact_caller_replay=bad))
+        pe.data[0x1099:0x109D] = struct.pack("<i", root - (bitmap + 0x58 + 5))
+        with self.assertRaisesRegex(ValueError, "direct calls"):
+            linked.private_caller_witness(**args)
 
     def test_private_constructor_pair_requires_both_complete_edges(self):
         f = self.private_fixture()

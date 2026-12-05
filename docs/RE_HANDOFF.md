@@ -51,18 +51,17 @@ complete payload and all EH records. See the
 
 ## Closest large closure: bitmap texture loader
 
-`TextureFileLoading::load` (`0x00409080`) has 89 differences at the native
-1,106-byte extent. Pair the output cell and level index, in that order, to
-keep the native guard and cleanup address. The candidate scales the level
-inside the loop; the target advances ESI from `format_04`. The private
-`__stdcall` trial removes six parameter-spill differences and first diverges
-at `0x0040942D`. The destructor argument still uses ECX instead of EAX.
-All 112 EH bytes, the 99-byte Title caller and the 696-byte DDS child match.
+`TextureFileLoading::load` (`0x00409080`) has 83 differences at the native
+1,106-byte extent. The selected private declaration recovers the DDS spills
+and moves the first difference to `0x0040942D`. The candidate scales the
+level inside the loop; the target advances ESI from `format_04`. The
+final destructor argument still uses ECX instead of EAX. All 112 loader EH
+bytes, the 99-byte Title caller and the 696-byte DDS child match.
 See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-loaders-native-extent).
 
 ## Other open work
 
-- **Design loader `0x0040B000`:** 1,292 differences in 2,696 bytes. Preserve
+- **Design loader `0x0040B000`:** 1,283 differences in 2,696 bytes. Preserve
   the complete cleanup EH and exact 116-byte sprite prefix. The candidate
   spills a handle address at `0x0040B4CB`; the native code keeps the index
   for a late vector-base reload. Grouping number fields only made the

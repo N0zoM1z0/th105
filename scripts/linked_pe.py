@@ -22,6 +22,8 @@ from functools import lru_cache
 import capstone
 import pefile
 
+from linked_bitmap_callbacks import private_dds_parent
+
 ROOT = Path(__file__).resolve().parents[1]
 PROFILE = "vc8-sp1-ltcg-o2"
 IMAGE_BASE = 0x10000000
@@ -264,7 +266,8 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                 from linked_global_caller import validate as validate_global_caller
                 validate_global_caller(function, callers[0], unit)
             if (len(callers) != 1 or callers[0] is function
-                    or ("private_from" in callers[0] and not through_exact)
+                    or ("private_from" in callers[0] and not through_exact
+                        and not private_dds_parent(function, callers[0]))
                     or ("private_global" in callers[0] and not through_exact)
                     or "vtable_entry" in callers[0]):
                 raise ValueError("private linked function needs a distinct configured exported caller")
@@ -1352,9 +1355,15 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
                                     ledger, read_target, map_text, bindings, game_range, cil_objects)
     callers = [f for f in unit["functions"] if f["address"] == contract["caller"]]
     through_exact = contract.get("through_exact_caller") is True
-    if len(callers) != 1 or ("private_from" in callers[0] and not through_exact):
+    bitmap_parent = len(callers) == 1 and private_dds_parent(function, callers[0])
+    if len(callers) != 1 or ("private_from" in callers[0] and not through_exact and not bitmap_parent):
         raise ValueError("private linked witness has no configured exported caller")
     caller = callers[0]
+    bitmap_anchor = None
+    if bitmap_parent:
+        bitmap_anchor = private_caller_witness(caller, unit, pe, functions, exports, cil_owner,
+            ledger, read_target, bindings=bindings, game_range=game_range,
+            exact_caller_replay=exact_caller_replay)
     global_parent = "private_global" in caller
     if global_parent:
         from linked_global_caller import validate as validate_global_caller
@@ -1446,6 +1455,8 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
         edge["scope"] = "complete caller CFG and source address roles only; no caller byte or EH equality"
         if source_switches:
             edge["caller_switch"] = {"source": source_switches, "target": target_switches}
+    if bitmap_anchor is not None:
+        edge["private_bitmap_caller"] = bitmap_anchor
     if through_exact:
         edge["exact_caller"] = {key: exact_caller_replay[key] for key in
             ("address", "source_body_sha256", "object_compared_sha256", "target_sha256",
@@ -1589,12 +1600,17 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         cil_owner = image.with_suffix(".ltcg.obj").name
         exact_parent = None
         contract = function.get("private_from", {})
-        if contract.get("through_exact_caller") is True:
-            parents = [f for f in unit["functions"] if f["address"] == contract["caller"]]
+        parents = [f for f in unit["functions"] if f["address"] == contract.get("caller")]
+        exact_anchor = None
+        if len(parents) == 1 and private_dds_parent(function, parents[0]):
+            exact_anchor = parents[0]["private_from"]["caller"]
+        elif contract.get("through_exact_caller") is True:
             if (len(parents) != 1
                     or not supports_exact_parent(contract, parents[0].get("private_from", {}), unit["functions"])):
                 raise ValueError("exact private caller replay needs a bounded direct caller chain")
-            parent_reports = compare_linked(name, unit, {contract["caller"]}, image)
+            exact_anchor = contract["caller"]
+        if exact_anchor is not None:
+            parent_reports = compare_linked(name, unit, {exact_anchor}, image)
             if len(parent_reports) != 1 or parent_reports[0].get("result") != "exact":
                 raise ValueError("private caller does not replay exact in the current image")
             exact_parent = parent_reports[0]
