@@ -18306,25 +18306,6 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 
-[units.gpt-web-audio-scheduler-finalizer]
-kind = "probe"
-source = "src/audio/AudioSchedulerFinalizer.cpp"
-object = "build/match-units/GptWeb_AudioSchedulerFinalizer.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "IDA-missed 241-byte atexit finalizer body @ 0x00419000. Raw dynamic initializer 0x006BE8A0 registers wrapper 0x006BEED0, which tail-jumps here. Natural no-arg global finalizer reproduces scheduler stop/listener cleanup/member destruction semantics. The native cached end iterator is now retained. Ordinary273/native241 and actual thread/critical-section provider CIL304/native241 remain nonexact; the private ESI list destructor is not fabricated. docs/AUDIO_SCHEDULER_FINALIZER_2026_10_31.md."
-
-[[units.gpt-web-audio-scheduler-finalizer.functions]]
-address = "0x00419000"
-symbol_base = "?finalize_audio_scheduler_state@th105@@YAXXZ"
-rel32_targets = [
-  "??3@YAXPAX@Z=0x006898EA",
-  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
-  "?_Tidy@?$list@PAXV?$allocator@PAX@std@@@std@@IAEXXZ=0x00408A00",
-  "??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10",
-  "__invalid_parameter_noinfo=0x0068A143",
-]
-
 [units.gpt-web-cbitmap-data-runtime]
 kind = "probe"
 source = "src/assets/CBitmapDataRuntime.cpp"
@@ -26972,17 +26953,20 @@ additional_tables = [
     { table_offset = 63228, jump_offset = 61923, table_entries = 5, alignment_hex = "" },
 ]
 
-[units.exact-first-audio-scheduler-thread]
+[units.exact-first-audio-scheduler-lifecycle]
 kind = "linked_candidate"
-source = "src/audio/AudioSchedulerThread.cpp"
-object = "build/match-units/ExactFirst_AudioSchedulerThread.dll"
+source = "src/audio/AudioSchedulerLifecycle.cpp"
+object = "build/match-units/ExactFirst_AudioSchedulerLifecycle.dll"
 profile = "vc8-sp1-ltcg-o2"
-enable_gs = false
+enable_gs = true
 link_runtime = "static"
-notes = "Complete 591-byte scheduler callback. Float assignment in the drift branches preserves native single-precision stores, checked const iterators keep all four listener diagnostics, and VC8 LTCG restores the aligned frame."
+link_runtime_data = ["___security_cookie"]
 link_numeric_literals = [{ symbol = "__real@42700000", target = "__real@42700000" }]
+linked_cil_sources = [{ source = "src/library/AudioListenerListTidy.cpp", inline_mode = "disabled" }, { source = "src/platform/BattleThreadWait.cpp", inline_mode = "explicit" }]
+preserve_public_members = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ"]
+link_vtables = [{ symbol = "??_7CriticalSectionWrapper@th105@@6B@", target = "??_7CriticalSectionWrapper@th105@@6B@", entry = "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", target_type_name = ".?AVCCriticalSection@@" }]
+link_objects = [{ symbol = "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A", target = "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A", size = 60, layout_source = "src/audio/AudioSchedulerLifecycle.cpp", initializer = "0x006BE8A0", initializer_table = "0x006C0390", atexit = "0x0068AF1E", destructor_callback = "0x006BEED0" }]
 link_data_targets = [
-  "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A=?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A",
   "__imp__CreateEventA@16=__imp__CreateEventA@16",
   "__imp__SetEvent@4=__imp__SetEvent@4",
   "__imp__CloseHandle@4=__imp__CloseHandle@4",
@@ -26996,9 +26980,30 @@ link_data_targets = [
   "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
   "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
   "__imp__timeGetTime@0=__imp__timeGetTime@0",
+  "__imp__InitializeCriticalSection@4=__imp__InitializeCriticalSection@4",
+  "__imp__DeleteCriticalSection@4=__imp__DeleteCriticalSection@4",
+  "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8",
+  "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8",
+  "__imp__CreateThread@24=__imp__CreateThread@24",
+  "__imp__timeBeginPeriod@4=__imp__timeBeginPeriod@4",
 ]
+notes = "Scheduler global constructor 249 plus 98 EH bytes, complete no-EH destructor 241, and the actual 591-byte CreateThread callback. Separate SDK tidy and wait providers retain the native teardown edges."
 
-[[units.exact-first-audio-scheduler-thread.functions]]
+[[units.exact-first-audio-scheduler-lifecycle.functions]]
+address = "0x00418F00"
+symbol_base = "??0AudioSchedulerState@th105@@QAE@XZ"
+private_global = { object = "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A", role = "constructor" }
+eh_cleanup = { handler = "0x006BD8A3", info = "0x006E3E98" }
+rel32_targets = ["?_Buynode@?$list@PAXV?$allocator@PAX@std@@@std@@IAEPAU_Node@?$_List_nod@PAXV?$allocator@PAX@std@@@2@XZ=0x004040B0", "??3@YAXPAX@Z=0x006898EA", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10", "??1BattleThreadHandle@th105@@QAE@XZ=0x004145F0"]
+
+[[units.exact-first-audio-scheduler-lifecycle.functions]]
+address = "0x00419000"
+symbol_base = "??1AudioSchedulerState@th105@@QAE@XZ"
+private_global = { object = "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A", role = "destructor" }
+alignment_sites = ["0x0041903D", "0x0041909D"]
+rel32_targets = ["?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA", "?_Tidy@?$list@PAXV?$allocator@PAX@std@@@std@@IAEXXZ=0x00408A00"]
+
+[[units.exact-first-audio-scheduler-lifecycle.functions]]
 address = "0x00419100"
 symbol_base = "?AudioScheduler_thread_main@th105@@YGKPAX@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]

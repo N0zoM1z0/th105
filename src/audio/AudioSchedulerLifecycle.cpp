@@ -1,8 +1,12 @@
 // The real global owner gives VC8 its constant-receiver lifecycle context.
-#include "audio/AudioSchedulerInitialization.cpp"
-#include "platform/BattleThreadHandleRuntime.cpp"
-#include "engine/CriticalSectionWrapper.cpp"
+#include <list>
+extern template void std::list<void *>::_Tidy();
 
+#include "audio/AudioSchedulerInitialization.cpp"
+#define TH105_SEPARATE_BATTLE_THREAD_WAIT
+#include "platform/BattleThreadHandleRuntime.cpp"
+#undef TH105_SEPARATE_BATTLE_THREAD_WAIT
+#include "engine/CriticalSectionWrapper.cpp"
 
 namespace th105 {
 
@@ -29,8 +33,8 @@ AudioSchedulerState::~AudioSchedulerState()
         &critical_section_00.critical_section_04);
 }
 
+AudioSchedulerState g_audio_scheduler_state;
+
 } // namespace th105
 
-namespace th105 {
-AudioSchedulerState g_audio_scheduler_state;
-}
+#include "audio/AudioSchedulerThread.cpp"

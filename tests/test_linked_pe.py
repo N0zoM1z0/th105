@@ -210,6 +210,11 @@ class LinkedPeTests(unittest.TestCase):
         exports = {symbol: self.start}
         result = linked.preserved_member_witnesses(unit, pe, functions, exports, "Ctx.ltcg.obj")
         self.assertEqual(result[0]["source_address"], self.start)
+        split = {**functions, self.start: [(symbol, "Ctx.cil0.obj")]}
+        self.assertEqual(linked.preserved_member_witnesses(
+            unit, pe, split, exports, "Ctx.ltcg.obj", ["Ctx.cil0.obj"]), result)
+        with self.assertRaises(ValueError):
+            linked.preserved_member_witnesses(unit, pe, split, exports, "Ctx.ltcg.obj", ["Ctx.cil1.obj"])
         for bad_functions, bad_exports in [(functions, {}), (functions, {symbol: self.start + 1}),
                 ({**functions, self.start: [(symbol, "Other.obj")]}, exports),
                 ({**functions, self.start: [(symbol, "Ctx.ltcg.obj"), ("_alias", "Ctx.ltcg.obj")]}, exports)]:

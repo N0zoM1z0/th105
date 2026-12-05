@@ -17,12 +17,13 @@ has 591 bytes but omits alignment. The linked profile emits the native
 `and esp, -8`, `0x28` reservation, and tail with all four checks.
 
 ```sh
-scripts/repo-python scripts/build.py --unit exact-first-audio-scheduler-thread --compare --json
+scripts/repo-python scripts/build.py --unit exact-first-audio-scheduler-lifecycle --compare --json
 ```
 
-See `build/audio-scheduler-thread-work/sol281-selected.json` for the complete
-replay and `sol280-cadence-and-iterator.txt` and `sol281-linked-owner.txt` for
-the source controls. The scheduler state layout and initializer are unchanged.
+`build/audio-scheduler-thread-work/sol283-lifecycle-formal.json` compares the
+callback in the real scheduler owner image. `sol281-selected.json` records the
+earlier standalone linked comparison; `sol280-cadence-and-iterator.txt` and
+`sol281-linked-owner.txt` record the source controls.
 
 The canonical Japanese 1.06a raw PE establishes the entire 591-byte stdcall
 callable [419100,41934F), SHA256

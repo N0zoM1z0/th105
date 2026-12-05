@@ -874,6 +874,7 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
             raise ValueError("source vptr seed stores differ from the target")
     from linked_wave_callbacks import typed_push_allowed as wave_callback_push_allowed
     from linked_bitmap_callbacks import typed_push_allowed as bitmap_callback_push_allowed
+    from linked_lifecycle import SCHEDULER_GLOBAL, SCHEDULER_THREAD, SCHEDULER_THREAD_HASH
     typed = {ref["source_address"]: ref for ref in internal_refs}
     if len(typed) != len(internal_refs) or set(typed) & set(native_vtables):
         raise ValueError("typed internal address roles overlap")
@@ -967,6 +968,14 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
                     field, width = instruction.disp_offset, instruction.disp_size
                 else:
                     allowed = ((ref["kind"] == "object" and instruction.mnemonic in {"mov", "push"})
+                               or (ref["kind"] == "object" and ref.get("symbol") == SCHEDULER_GLOBAL
+                                   and ref.get("addend") == 0x2C and instruction.mnemonic == "cmp"
+                                   and instruction.operands[0].type == capstone.x86.X86_OP_REG)
+                               or (ref["kind"] == "scheduler_thread_callback" and instruction.mnemonic == "push"
+                                   and instruction.address == ref.get("source_site")
+                                   and ref.get("symbol") == SCHEDULER_THREAD and ref.get("address") == 0x419100
+                                   and ref.get("size") == 591 and ref.get("callback_exact") is True
+                                   and ref.get("canonical_sha256") == ref.get("target_sha256") == SCHEDULER_THREAD_HASH)
                                or (ref["kind"] == "literal" and ref.get("allow_pointer_push") is True
                                    and instruction.mnemonic == "push"
                                    and ref.get("read_offset") == 0
@@ -1446,12 +1455,17 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
             "target_caller_sha256": hashlib.sha256(target).hexdigest()}
 
 
-def preserved_member_witnesses(unit: dict, pe, functions: dict, exports: dict, cil_owner: str) -> list[dict]:
+def preserved_member_witnesses(unit: dict, pe, functions: dict, exports: dict,
+                               cil_owner: str, cil_objects=()) -> list[dict]:
     result = []
     for symbol in unit.get("preserve_public_members", []):
-        member = source_function_start({"symbol_base": symbol}, functions, exports, cil_owner)
-        if len(functions[member]) != 1:
+        aliases = functions.get(exports.get(symbol), [])
+        if len(aliases) > 1:
             raise ValueError("preserved public member has an aliased source entry")
+        owner = aliases[0][1].split()[-1] if aliases else cil_owner
+        if owner not in {cil_owner, *cil_objects}:
+            raise ValueError("preserved public member is not owned by a configured CIL object")
+        member = source_function_start({"symbol_base": symbol}, functions, exports, owner)
         body = linked_body(pe, functions, member)
         if not body:
             raise ValueError("preserved public member has no native implementation")
@@ -1523,7 +1537,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         exports[export] = IMAGE_BASE + entry.address
     imports = {entry.address: (dll.dll.decode("ascii").lower(), import_identity(entry))
                for dll in getattr(pe, "DIRECTORY_ENTRY_IMPORT", []) for entry in dll.imports}
-    preserved_members = preserved_member_witnesses(unit, pe, functions, exports, image.with_suffix(".ltcg.obj").name)
+    preserved_members = preserved_member_witnesses(unit, pe, functions, exports,
+        image.with_suffix(".ltcg.obj").name, [i["object"] for i in expected.get("cil_inputs", [])])
     with (ROOT / "config/functions.csv").open(newline="") as stream:
         ledger = {row["address"]: row for row in csv.DictReader(stream)}
     game = pefile.PE(str(c.TARGET), fast_load=True)
@@ -1555,6 +1570,10 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
     internal_refs += wave_callback_witnesses(unit, pe, game, functions, exports,
         image.with_suffix(".ltcg.obj").name, imports, bindings, vtables, internal_refs,
         sdk_imports, ledger, c.target_bytes, globals_witnesses)
+    from linked_lifecycle import SCHEDULER_GLOBAL, scheduler_thread_witness
+    internal_refs += scheduler_thread_witness(unit, globals_witnesses.get(SCHEDULER_GLOBAL),
+        pe, functions, exports, image.with_suffix(".ltcg.obj").name, imports, bindings,
+        internal_refs, game_range, c.target_bytes)
     reports = []
     for function in unit["functions"]:
         if addresses and function["address"] not in addresses:

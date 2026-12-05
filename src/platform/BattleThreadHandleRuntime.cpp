@@ -30,17 +30,13 @@ bool BattleThreadHandle::start(
     return handle_ != 0;
 }
 
-void BattleThreadHandle::wait_for_exit()
-{
-    if (handle_ != 0) {
-        SetThreadPriority(handle_, 15);
-        unsigned long exit_code = 259;
-        while (exit_code == 259)
-            GetExitCodeThread(handle_, &exit_code);
-        CloseHandle(handle_);
-        handle_ = 0;
-    }
-}
+} // namespace th105
+
+#ifndef TH105_SEPARATE_BATTLE_THREAD_WAIT
+#include "platform/BattleThreadWait.cpp"
+#endif
+
+namespace th105 {
 
 int BattleThreadHandle::set_priority(int priority)
 {

@@ -86,10 +86,11 @@ for lifetime trials; the optional paired link uses
   frame but still differs at 14 scratch displacements. See the
   [renderer note](CTILE_REAL_OWNER_2026_11_02.md).
 
-[Audio scheduler `0x00419100`](AUDIO_SCHEDULER_THREAD_2026_10_28.md) matches
-all 591 bytes: explicit float assignments preserve the drift evaluations,
-const iterators retain all four listener checks, and LTCG restores alignment.
-The scheduler's global constructor remains unselected.
+[Audio scheduler lifecycle](AUDIO_SCHEDULER_INITIALIZATION_2026_11_09.md)
+now matches the global constructor (`0x00418F00`, 249 bytes plus 98 EH),
+destructor (`0x00419000`, 241 bytes), and thread (`0x00419100`, 591 bytes)
+in one image. Separate real SDK list teardown and thread-wait definitions
+keep the destructor's native call edges.
 
 [GameConfig save `0x00427390`](GAME_CONFIG_SAVE_SOURCE_2026_11_01.md) now
 matches its 877-byte body and 79-byte EH envelope. Sharing the serialized

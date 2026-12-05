@@ -17,6 +17,10 @@ import linked_pe as core
 ADDRESS = re.compile(r"0x[0-9A-Fa-f]{8}$")
 OBJECT_FIELDS = {"symbol", "target", "size", "layout_source", "initializer", "initializer_table",
                  "atexit", "destructor_callback"}
+SCHEDULER_GLOBAL = "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A"
+SCHEDULER_THREAD = "?AudioScheduler_thread_main@th105@@YGKPAX@Z"
+SCHEDULER_DESTRUCTOR = "??1AudioSchedulerState@th105@@QAE@XZ"
+SCHEDULER_THREAD_HASH = "eec67e8897b41ffe61272030da24a17a0897d62a4e72d2bf827de6dcea376409"
 
 
 def validate_contract(unit: dict, data_keys: set[str]) -> None:
@@ -121,10 +125,14 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
         if "private_global" not in f:
             continue
         witness = f["private_global"]
+        scheduler_dtor = (witness == {"object": SCHEDULER_GLOBAL, "role": "destructor"}
+                          and f.get("address") == "0x00419000"
+                          and f.get("symbol_base") == SCHEDULER_DESTRUCTOR)
         if (not isinstance(witness, dict) or set(witness) != {"object", "role"}
                 or not isinstance(witness["object"], str) or witness["object"] not in names
                 or not isinstance(witness["role"], str) or witness["role"] not in {"constructor", "destructor"}
-                or any(k in f for k in ("export_name", "private_from")) or "eh_cleanup" not in f):
+                or any(k in f for k in ("export_name", "private_from"))
+                or ("eh_cleanup" not in f and not scheduler_dtor)):
             raise ValueError("private global entry requires its unique startup role and complete EH")
 
 
@@ -479,6 +487,49 @@ def target_handler(read_target, start: int) -> bytes:
         if instruction.group(capstone.CS_GRP_RET):
             break
     raise ValueError("cleanup handler has no bounded full terminal jump")
+
+
+def scheduler_thread_witness(unit, proof, pe, functions, exports, cil_owner, imports,
+                             bindings, refs, game_range, read_target):
+    """The scheduler constructor passes its exact local stdcall body to CreateThread."""
+    if proof is None:
+        return []
+    from workflow_manifest import ROOT, source_dependencies
+    if (proof["target_address"], proof["size"], proof["target_initializer"],
+            proof["target_initializer_slot"], proof["target_callback"]) != (0x703864, 60, 0x6BE8A0, 0x6C0390, 0x6BEED0):
+        raise ValueError("scheduler callback lacks the native startup witness")
+    if ROOT / "src/audio/AudioSchedulerThread.cpp" not in source_dependencies(unit):
+        raise ValueError("scheduler callback needs its real source")
+    thread, = [f for f in unit["functions"] if (f["address"], f["symbol_base"]) == ("0x00419100", SCHEDULER_THREAD)]
+    ctor, = [f for f in unit["functions"] if f.get("private_global") == {"object": SCHEDULER_GLOBAL, "role": "constructor"}]
+    if (ctor["address"] != "0x00418F00" or any(name == "__ehhandler$" + SCHEDULER_DESTRUCTOR
+            for entries in functions.values() for name, _ in entries)):
+        raise ValueError("scheduler lifecycle requires its native ctor and no-EH destructor")
+    start = core.source_function_start(thread, functions, exports, cil_owner)
+    ctor_va = core.source_function_start(ctor, functions, exports, cil_owner)
+    raw = core.linked_body(pe, functions, start)
+    target = read_target(0x419100, 591)
+    def resolve(destination):
+        return core.resolve_linked_call(destination, pe, functions, imports,
+                                        {"__invalid_parameter_noinfo": 0x68A143})
+    image = (pe.OPTIONAL_HEADER.ImageBase, pe.OPTIONAL_HEADER.ImageBase + pe.OPTIONAL_HEADER.SizeOfImage)
+    code, calls, data = core.canonicalize(raw, start, 0x419100, bindings, resolve,
+                                         image, game_range, internal_refs=refs)
+    core.validate_body_relocations(pe, start, len(raw), data)
+    if code != target or hashlib.sha256(target).hexdigest() != SCHEDULER_THREAD_HASH:
+        raise ValueError("complete scheduler thread callback differs")
+    for body, base, callback in ((core.linked_body(pe, functions, ctor_va), ctor_va, start),
+                                 (read_target(0x418F00, 249), 0x418F00, 0x419100)):
+        ins = {i.address - base: i for i in core.decode_closed_body(body, base)}
+        push = ins.get(0xC7)
+        call = ins.get(0xCE)
+        if (push is None or push.bytes != b"\x68" + struct.pack("<I", callback)
+                or call is None or call.bytes != b"\xff\x15\x38\x01\x6c\x00"):
+            raise ValueError("scheduler constructor does not pass its real callback to CreateThread")
+    return [{"kind": "scheduler_thread_callback", "symbol": SCHEDULER_THREAD,
+             "source_address": start, "source_site": ctor_va + 0xC7, "address": 0x419100,
+             "size": 591, "callback_exact": True, "canonical_sha256": SCHEDULER_THREAD_HASH,
+             "target_sha256": SCHEDULER_THREAD_HASH, "replayed_rel32": calls, "data_references": data}]
 
 
 def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_owner: str,

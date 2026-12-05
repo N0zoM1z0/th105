@@ -1175,7 +1175,8 @@ tell_ogg_data_source
 OggDataSource_open
 fill_ogg_pcm_block
 load_sfl_loop_metadata
-finalize_audio_scheduler_state
+AudioSchedulerState_ctor
+AudioSchedulerState_dtor
 create_audio_scheduler_listener_event
 remove_audio_scheduler_listener_event
 wait_audio_scheduler_listener_event
