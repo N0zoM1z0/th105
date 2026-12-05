@@ -53,6 +53,8 @@ within handle transport is at `0x0040B4CB`: the candidate materializes and
 spills the checked slot address, while the target keeps the index and reloads
 the vector base just before pushing the handle value.
 
+In this build the saved receiver at `0x0040B04A` is `ESP+0x18`, rather than
+native `+0x1C`; the earlier `+0x14` result predates the staged handle copy.
 The selected payload SHA-256 is
 `be5006fe1a43ec63b8e78dfaa2ef220d0719f20a4dab6e7c5be13e126283725f`.
 `build/design-load-work/sol293-loader-payload.json` records the complete replay.
@@ -107,13 +109,28 @@ the number height argument. In the number tail, `+0x54` changes from the
 column argument to the list receiver; `+0x58` changes from the width argument
 to the list entry.
 
-A read-only VC8 stack-color trace reproduces the current candidate. It places
-the saved receiver at `+0x14`, and the number entry at `+0x18` with other
-short-lived objects. It also coalesces the ignored signature with the number
-columns at `+0x58`, unlike the native signature at `+0xAC`. Keeping the
-signature in function scope grows the frame and loses cleanup equality, so
-leave it scoped. See `sol137-target-homes.txt`, `sol137-frame-selected.txt`
-and `sol138-header-homes.txt` in `build/design-load-work/`.
+The earlier VC8 stack-color trace coalesces the ignored signature with the
+number columns at `+0x58`, unlike the native signature at `+0xAC`. Widening
+the signature's lexical scope grows the frame and loses cleanup equality.
+See `sol137-target-homes.txt`, `sol137-frame-selected.txt` and
+`sol138-header-homes.txt` in `build/design-load-work/`.
+
+The count-only rectangle constructor and an explicitly zeroed seed both
+recover the native four stores from a single zero register. The signature
+read still addresses `ESP+0x58`, three encoding bytes shorter than native
+`+0xAC`. VC8 emits a short jump over a three-byte LEA before the texture loop
+at `0x0040B120`; the original falls through. A guarded `do` loop, byte-array
+signature, or inlined header reader does not remove that jump. Focus on the
+signature's stack home, not another way to zero the rectangle. See
+`sol340-header-layout.txt` and `sol341-signature-displacements.txt`.
+
+For the sprite call, an explicit handle constructed from `slot.value` is
+byte-neutral. Splitting the bounds check from a read through the SDK's
+iterator base adds a second check in `begin()`; it does not reproduce the
+native base/index reload. Sharing the index between sprite and gauge or the
+base pointer between sprite and plain-object arms also moves both cleanup
+receivers. See `sol333-indexed-call.txt`, `sol338-visual-lifetimes.txt` and
+`sol339-handle-materialization.txt`.
 
 Moving just the real loader to its own CIL input, with its constructor in one
 translation unit and the same reader/bitmap providers, produces the same
