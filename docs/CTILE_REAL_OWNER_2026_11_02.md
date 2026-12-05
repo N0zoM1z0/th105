@@ -68,6 +68,13 @@ bytes. Reusing the same sample for top as well changes the x87 schedule:
 VC8 drops the live left value before evaluating top. Keep the current
 shape while examining that lifetime. See `sol297-rotation-state.txt`.
 
+Keeping a separate `const float left` while reusing the first sample for
+top recovers the top store/reload but moves the left pair to `ESP+0x08`.
+The two diffs move rather than disappear; right and top V are unchanged.
+Adding the real angle helpers before or after the renderer and explicitly
+enabling `fenv_access` both leave the selected payload unchanged. See
+`sol299-sample-lifetimes.txt` and `sol300-{angle,fenv}.txt`.
+
 ## Verification and accounting
 
 - Fresh formal wrapper 37/copy164/Growmap341 comparisons pass.
