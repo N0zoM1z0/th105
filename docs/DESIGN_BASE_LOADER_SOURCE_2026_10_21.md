@@ -139,6 +139,23 @@ signature, or inlined header reader does not remove that jump. Focus on the
 signature's stack home, not another way to zero the rectangle. See
 `sol340-header-layout.txt` and `sol341-signature-displacements.txt`.
 
+The native number arm reuses the rectangle seed's `ESP+0x94` for the
+map insertion result. The sprite, base and gauge results instead occupy
+`+0xB0`, `+0xBC` and `+0xC8`. The selected build places the number result
+at `+0xC8` and leaves the seed unshared. Both an inline map-publishing
+helper and an aggregate zero initializer leave that number result at
+`+0xC8`. The initializer restores the four zero stores, but changes only
+the header and loop alignment and adds four full-payload differences.
+See `build/design-load-work/sol509-design-selected-homes.txt` and
+`sol509-load-inputs.txt`.
+
+The texture loop itself differs only at its saved handle-vector receiver
+(`+0x20` instead of `+0x18`) and eight index operands (`+0x24` instead of
+`+0x20`). Binding the vector before `assign()` changes the header schedule
+but nothing from `0x0040B120` onward. Moving the four checked rectangle
+reads into an inline helper is byte-neutral. Keep the current loop while
+resolving the shared frame layout.
+
 For the sprite call, an explicit handle constructed from `slot.value` is
 byte-neutral. Passing the vector and index into an inline texture setter,
 by value or by reference for the index, breaks the otherwise exact 116-byte
