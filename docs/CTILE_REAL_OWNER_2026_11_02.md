@@ -97,6 +97,18 @@ column and row arguments for their increments is byte-neutral; adding a
 used cell index to the sample record grows the frame to 16 bytes and
 reschedules UV evaluation (`sol498-tile-sample-cell.txt`).
 
+With the six early rounds expressed as scalars, moving the cosine/sine pair
+inside the rotation branch, constructing it directly, or using two separate
+locals gives the same eight-byte frame. A record that also carries the actual
+phase into either trig call instead reserves 16 bytes and spills the phase
+before copying it to the outgoing argument. Using the third member for the
+texture handle or final U value also reserves 16 bytes, without changing the
+instruction sequence apart from stack displacements. These controls rule out
+trig-pair scope as the source of the missing word; keep the existing register
+and rotation sequence while investigating coalescing across the early rounds.
+See `sol-next-phase-samples.txt` and `sol-next-tile-pack.txt` under
+`build/ctile-render-work/`.
+
 A `/fp:strict` LTCG build in the real `DesignNumberRender` context preserves
 all four exact number-render entries but emits a 754-byte tile with an
 aligned EBP frame. The scalar-rounding trial in the same context also has
