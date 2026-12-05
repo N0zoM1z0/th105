@@ -80,6 +80,7 @@ extern ApplicationControlView g_application_control;
 extern "C" void __cdecl application_control_worker()
 {
     struct WorkerState {
+        unsigned char ready;
         ApplicationControlView *owner;
         unsigned fp_state;
         void *listener;
@@ -154,15 +155,15 @@ extern "C" void __cdecl application_control_worker()
             g_render_mode_manager.reset_flag_2a = 0;
             LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
             {
-                unsigned char ready = 1;
+                state.ready = 1;
                 if (self.previous_scene_07c)
-                    ready &= static_cast<unsigned char>(self.previous_scene_07c->render());
+                    state.ready &= static_cast<unsigned char>(self.previous_scene_07c->render());
                 else
-                    ready = 0;
-                ready &= self.manager_074->render();
+                    state.ready = 0;
+                state.ready &= self.manager_074->render();
                 if (self.fade_078)
-                    ready &= static_cast<unsigned char>(self.fade_078->render());
-                if (!ready)
+                    state.ready &= static_cast<unsigned char>(self.fade_078->render());
+                if (!state.ready)
                     goto frame_wait;
             }
 

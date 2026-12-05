@@ -80,10 +80,11 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   exact at 1,106 bytes plus 112 cleanup EH bytes. Recheck that caller when
   changing upload source.
   [Bitmap notes](BITMAP_TEXTURE_LOADING_2026_10_30.md).
-- **Application worker `0x004081E0`:** 680 differences in COFF; the real-provider
-  link emits 767 of 771 bytes. It matches the catch and continuation only after
-  rebasing them four bytes. The frame, merged FP stack cleanups and loop entry
-  still differ. [Worker notes](APPLICATION_CONTROL_WORKER_2026_10_16.md).
+- **Application worker `0x004081E0`:** the real-provider link emits 771/771
+  bytes with 577 differences. The frame, catch, continuation and all EH now
+  match at native addresses. The linked prefix ends at the missing cdecl
+  cleanup at `0x00408237`; work on the two FP calls and the normal loop.
+  [Worker notes](APPLICATION_CONTROL_WORKER_2026_10_16.md).
 - **CTile render `0x004099F0`:** six x87 stack displacement differences in
   the selected 756-byte COFF body. The scalar trial shares the correct round-trip
   slot but reserves eight rather than twelve bytes. The real strict LTCG context

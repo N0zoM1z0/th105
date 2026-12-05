@@ -1,6 +1,25 @@
 # Application control worker `0x004081E0`
 
-## Keep the catch receiver with the worker state
+## Match the linked frame and unwind paths
+
+Putting the live render-readiness byte at the start of `WorkerState`
+recovers the `0x11C` frame without moving the owner, FP word, listener or
+buffer. VC8 keeps the flag in a register during rendering. The real-provider
+link emits all **771 bytes**, down from 668 to 577 differences, and the first
+87 bytes match. The linked catch and continuation now match all 78 bytes at
+`0x00408495`, with no rebasing. So do the complete GS handler, FuncInfo,
+unwind map, try record, catch descriptor and int type descriptor.
+
+COFF emits 787 bytes with 659 differences; it also matches through the first
+`_controlfp_s` call. The first mismatch in both builds is at `0x00408237`,
+where the compiler merges that call's cleanup with the second call's cleanup.
+The linked loop already clears EBX before the first call, but still compares
+the running flag with BL instead of an immediate zero. Keep the exact frame and
+EH while recovering the normal loop. The three thread entries still match.
+See `sol-next-worker-{formal.json,selected-link.txt,selected-eh.txt,entries.json}`
+under `build/application-control-work/`.
+
+## Earlier: keep the catch receiver with the worker state
 
 Putting the application owner, floating-control word, listener and title
 buffer in one live record restores the ordinary EBP frame and the four native
@@ -20,7 +39,7 @@ the worker's biased frame unchanged. Reading the whole loop through the record
 instead of just saving the catch receiver reloads the pointer after calls and
 is worse. See `sol411-worker-receiver.txt` and `sol412-worker-scope.txt`.
 
-## Real linked providers recover the catch and continuation
+## Earlier: real linked providers recover the catch and continuation
 
 Linking the current worker record with the actual scene, scheduler and
 callback providers removes both COFF-only EH state resets. This build emits
