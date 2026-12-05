@@ -32202,7 +32202,7 @@ source = "src/network/NetworkClientPacing.cpp"
 object = "build/match-units/ExactFirst_NetworkClientPacing.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete client frame pacing policy; remains nonexact."
+notes = "Canonical exact 573-byte client frame pacing body with the periodic counts sampled through their typed subobject. Preserves both locked peer reads and both queue advances."
 
 [[units.exact-first-network-client-pacing.functions]]
 address = "0x0044EAD0"

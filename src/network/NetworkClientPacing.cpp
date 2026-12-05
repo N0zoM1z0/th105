@@ -18,7 +18,10 @@ public:
     signed char delay_081;
     signed char pacing_082;
     unsigned char wait_083;
-    unsigned int ahead_count_084, behind_count_088, sampled_count_08c;
+    struct FrameCounters {
+        unsigned int ahead, behind, sampled;
+        void sample() { sampled = behind + ahead; }
+    } counters_084;
     unsigned char reserved_090[0x4c];
     CriticalSectionWrapper critical_0dc;
     NetworkInputEndpoint7C endpoints_0f8[2];
@@ -32,6 +35,11 @@ public:
     int mode_6e0;
 };
 typedef char ClientPacingSize[sizeof(ClientPacingView)==0x6e4?1:-1];
+typedef char ClientPacingCounters[
+    offsetof(ClientPacingView, counters_084) == 0x84 &&
+    offsetof(ClientPacingView::FrameCounters, behind) == 4 &&
+    offsetof(ClientPacingView::FrameCounters, sampled) == 8 &&
+    sizeof(ClientPacingView::FrameCounters) == 0xc ? 1 : -1];
 typedef char ClientPacingCrit[offsetof(ClientPacingView,critical_0dc)==0xdc?1:-1];
 typedef char ClientPacingInputs[offsetof(ClientPacingView,endpoints_0f8)==0xf8?1:-1];
 typedef char ClientPacingPeer[offsetof(ClientPacingView,input_gate_6b4)==0x6b4?1:-1];
@@ -73,11 +81,11 @@ bool ClientPacingView::advance_frame()
     if (queued) {
         if (pacing_082) {
             if (queued >= delay_081 + 1) {
-                ++ahead_count_084;
+                ++counters_084.ahead;
                 if (pacing_082 > 1) { pacing_082 = 0; return false; }
             } else {
                 pacing_082 = 0;
-                if (queued < delay_081) { ++behind_count_088; ++wait_083; }
+                if (queued < delay_081) { ++counters_084.behind; ++wait_083; }
                 return false;
             }
         }
@@ -89,12 +97,14 @@ bool ClientPacingView::advance_frame()
         ++pacing_082;
         g_network_frame_tick = ++tick;
         if (tick == 60) {
-            sampled_count_08c = behind_count_088 + ahead_count_084;
-            behind_count_088 = 0; ahead_count_084 = 0; g_network_frame_tick = 0;
+            counters_084.sample();
+            counters_084.behind = 0;
+            counters_084.ahead = 0;
+            g_network_frame_tick = 0;
         }
         return true;
     }
-    if (!pacing_082) { ++behind_count_088; wait_083 = delay_081; }
+    if (!pacing_082) { ++counters_084.behind; wait_083 = delay_081; }
     pacing_082 = 0;
     return false;
 }
