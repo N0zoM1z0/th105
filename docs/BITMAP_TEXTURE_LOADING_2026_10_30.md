@@ -1,5 +1,20 @@
 # Bitmap texture fallback and pixel upload source
 
+## Match the DWORD RLE inner loop
+
+Reuse the row pointer between the WORD and DWORD RLE arms and compute the
+DWORD stride before initializing the run state. The DWORD color and run
+length now occupy `ESP+0x14` and `ESP+0x18`, and the row index is at `+0x24`.
+All **85 bytes** at `0x0041B040..0x0041B095` match, including the width guard,
+run transitions and inner back edge. The DWORD row pointer and stride
+homes are still wrong in the preheader and outer loop.
+
+The full upload payload goes from 227 to **204 differences**. All 12 switch
+relocations replay, the raw dispatch and direct-color arms remain exact,
+and the loader and all 17 accepted peers are unchanged. See
+`build/bitmap-texture-work/sol466-{upload-proof,peers}.json` and the
+`sol463-*` through `sol465-*` controls.
+
 ## Separate the RLE pixel cursor from the row cursor
 
 For the WORD and DWORD RLE arms, pair the consumed-pixel count with the

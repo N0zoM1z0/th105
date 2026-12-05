@@ -18,6 +18,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
         int index;
     };
     void *destination = bits;
+    void *rle_row;
     unsigned word_stride;
     if(bitmap->explicit_size_14) {
         switch(format) {
@@ -56,12 +57,12 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             RlePosition position = {0, 0};
             int run = source[0];
             unsigned short color = source[1];
-            unsigned short *row = static_cast<unsigned short *>(destination);
+            rle_row = destination;
             word_stride = pitch / 2;
             for (int y = 0; y < bitmap->field_0c; ++y) {
                 int x = 0;
                 if (x < bitmap->field_08) {
-                    unsigned short *pixel = row;
+                    unsigned short *pixel = static_cast<unsigned short *>(rle_row);
                     do {
                         ++position.count;
                         *pixel = color;
@@ -75,21 +76,21 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
                         ++pixel;
                     } while (++x < bitmap->field_08);
                 }
-                row += word_stride;
+                rle_row = static_cast<unsigned short *>(rle_row) + word_stride;
             }
             break;
         }
         case 24: case 32: {
-            const int *source=reinterpret_cast<const int *>(bitmap->buffer_1c);
+            const int *source = reinterpret_cast<const int *>(bitmap->buffer_1c);
+            unsigned stride = pitch / 4;
             RlePosition position = {0, 0};
             int run = source[0];
             unsigned color = source[1];
-            unsigned *row = static_cast<unsigned *>(destination);
-            unsigned stride = pitch / 4;
+            rle_row = destination;
             for (int y = 0; y < bitmap->field_0c; ++y) {
                 int x = 0;
                 if (x < bitmap->field_08) {
-                    unsigned *pixel = row;
+                    unsigned *pixel = static_cast<unsigned *>(rle_row);
                     do {
                         ++position.count;
                         *pixel = color;
@@ -103,7 +104,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
                         ++pixel;
                     } while (++x < bitmap->field_08);
                 }
-                row += stride;
+                rle_row = static_cast<unsigned *>(rle_row) + stride;
             }
             break;
         }
