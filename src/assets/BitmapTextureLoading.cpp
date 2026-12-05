@@ -13,6 +13,10 @@ struct TextureFileLoading {
 };
 void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits)
 {
+    struct RlePosition {
+        int count;
+        int index;
+    };
     void *destination = bits;
     unsigned word_stride;
     if(bitmap->explicit_size_14) {
@@ -49,40 +53,57 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
         }
         case 16: {
             const unsigned short *source=reinterpret_cast<const unsigned short *>(bitmap->buffer_1c);
-            int run=source[0],count=0,index=0;
-            unsigned short color=source[1];
+            RlePosition position = {0, 0};
+            int run = source[0];
+            unsigned short color = source[1];
             unsigned short *row = static_cast<unsigned short *>(destination);
-            word_stride=pitch/2;
-            for(int y=0;y<bitmap->field_0c;++y) {
-                for(int x=0;x<bitmap->field_08;++x) {
-                    ++count;
-                    row[x]=color;
-                    if(count>=run) {
-                        index+=2;count=0;
-                        if(x==bitmap->field_08-1 && y==bitmap->field_0c-1) break;
-                        run=source[index];color=source[index+1];
-                    }
+            word_stride = pitch / 2;
+            for (int y = 0; y < bitmap->field_0c; ++y) {
+                int x = 0;
+                if (x < bitmap->field_08) {
+                    unsigned short *pixel = row;
+                    do {
+                        ++position.count;
+                        *pixel = color;
+                        if (position.count >= run) {
+                            position.index += 2;
+                            position.count = 0;
+                            if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
+                            run = source[position.index];
+                            color = source[position.index + 1];
+                        }
+                        ++pixel;
+                    } while (++x < bitmap->field_08);
                 }
-                row+=word_stride;
+                row += word_stride;
             }
             break;
         }
         case 24: case 32: {
             const int *source=reinterpret_cast<const int *>(bitmap->buffer_1c);
-            int run=source[0],count=0,index=0;
-            unsigned color=source[1];
+            RlePosition position = {0, 0};
+            int run = source[0];
+            unsigned color = source[1];
             unsigned *row = static_cast<unsigned *>(destination);
-            unsigned stride=pitch/4;
-            for(int y=0;y<bitmap->field_0c;++y) {
-                for(int x=0;x<bitmap->field_08;++x) {
-                    ++count;row[x]=color;
-                    if(count>=run) {
-                        index+=2;count=0;
-                        if(x==bitmap->field_08-1 && y==bitmap->field_0c-1) break;
-                        run=source[index];color=source[index+1];
-                    }
+            unsigned stride = pitch / 4;
+            for (int y = 0; y < bitmap->field_0c; ++y) {
+                int x = 0;
+                if (x < bitmap->field_08) {
+                    unsigned *pixel = row;
+                    do {
+                        ++position.count;
+                        *pixel = color;
+                        if (position.count >= run) {
+                            position.index += 2;
+                            position.count = 0;
+                            if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
+                            run = source[position.index];
+                            color = source[position.index + 1];
+                        }
+                        ++pixel;
+                    } while (++x < bitmap->field_08);
                 }
-                row+=stride;
+                row += stride;
             }
             break;
         }

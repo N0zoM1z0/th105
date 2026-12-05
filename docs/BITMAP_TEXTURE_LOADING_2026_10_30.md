@@ -1,5 +1,29 @@
 # Bitmap texture fallback and pixel upload source
 
+## Separate the RLE pixel cursor from the row cursor
+
+For the WORD and DWORD RLE arms, pair the consumed-pixel count with the
+source index in `RlePosition`. After the width test, advance a typed pixel
+pointer separately from the row pointer. Together these changes preserve
+VC8's native `0x10` frame and reduce the complete 1,041-byte comparison from
+458 to **227 differences**. Bundling the run length and color into the
+record instead caused larger stack frames. Applying the new shape only to
+DWORD RLE recovered the raw dispatch but left 354 differences.
+
+The entire raw dispatch, both selector maps and seven of eight destinations
+now match at native addresses. The two raw direct-color arms remain exact.
+The DWORD RLE arm has the native 172-byte extent: its inner loop at
+`0x0041B040..0x0041B095` has only five differing stack operands. The outer
+row update still orders the loads and stores differently. The indexed RLE
+arm is two bytes too long, so WORD RLE still starts two bytes late. The
+first difference is at `0x0041AE97` in the indexed arm's source register.
+
+`build/bitmap-texture-work/sol462-upload-proof.json` replays all 12 switch
+relocations and the complete payload. All 17 accepted peers, the bitmap
+loader and Design loader payload hashes, and the CSV parser comparison are
+unchanged. See `sol459-rle-run-pair.txt` through `sol461-word-dword-rle-pair.txt`
+for the field and arm controls.
+
 ## Restore the loader's native extent
 
 Pairing the output cell with the level index, in that order, makes VC8
