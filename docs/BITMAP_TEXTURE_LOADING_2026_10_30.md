@@ -94,7 +94,20 @@ the guard and advances it by `0x20` at the bottom. Of the remaining 89
 differences, 81 are in that loop, six are in the DDS argument spills, and
 two encode the destructor argument in ECX instead of EAX. The private
 `__stdcall` ordering removes the six DDS spill differences, so its first
-mismatch is the mip cursor at `0x0040942D`. It is not selected.
+mismatch is the mip cursor at `0x0040942D`. A fresh private build with the
+selected upload source reproduces **83 differences**. The Title caller at
+`0x00404C90` is still exact after all three REL32 replays. The private call at
+`0x004090D8` still reaches the exact 696-byte DDS body and its 88 cleanup
+bytes, and the full upload comparison remains at 98 differences with both
+selector maps and all eight destinations intact.
+
+Keep the current declaration until the ordinary linked proof can follow the
+Title → bitmap → DDS chain. The bitmap-array contract currently requires
+an exported loader, and the multi-edge private witness is restricted to the
+import-CRT context. The private build uses a static CRT and the two callers
+live in separate files included in the same CIL aggregate. Evidence is in
+`build/bitmap-texture-work/sol500-bitmap-private-current.txt`,
+`sol500-private-dds-witness.json`, and `sol500-bitmap-private-upload.json`.
 
 All 112 cleanup EH bytes and all 17 accepted peers still match. Bitmap
 upload and Design payload hashes and the CSV parser comparison are
