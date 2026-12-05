@@ -25,6 +25,28 @@ bytes plus 56 switch bytes. Its real switch is used as a caller witness in
 helpers including their cleanup EH. The socket+28/running+74/worker+64
 fields agree with the separately reviewed Winsock constructor and shutdown.
 
+## Recover both reads of the forward port
+
+Keeping the first port read as a DWORD and re-reading its low WORD after
+`ntohs` reproduces the native read widths and 16-bit add. The linked code
+still zero-extends AX before `htons`, unlike the target. It retains all three
+`sendto` calls; the shorter control that kept a single live DWORD through
+conversion merged the two one-byte reply call sites and was rejected.
+
+The selected link emits 1,449 callable / 1,508 payload bytes, down from
+1,455 / 1,512. The complete byte comparison drops from 1,294 to 1,284
+unequal bytes. The four-state FuncInfo and unwind map match. The frame
+reservation, four cleanup receivers and physical switch destinations remain
+open. A 1,024-byte reply-buffer control still reserves `0x858` instead of
+`0x890` and moves the receive buffer farther from its native home. Keep the
+minimum known reply storage until its capacity is supported independently.
+
+`build/receive-loop-work/sol-turn4-selected-receive-proof.json` replays the
+complete envelope and EH. This diagnostic admits the same intervening
+stack `MOV` in the dispatch guard as the exact caller witness; the formal
+root comparator still rejects that non-native guard order. The exact thread
+entry, lock constructor/destructor, acceptance and rejection all replay.
+
 ## Complete main control flow
 
 The initial direct-edge audit reached only 226 bytes because dispatch at

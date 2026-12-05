@@ -73,6 +73,9 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   `gpt-web-text-font-render` and both linked consumers
   (`gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`) after
   changing shared render source. [Font notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
+- **Winsock receive loop `0x0041D7C0`:** 1,449 callable bytes versus 1,424 native.
+  The forward-port reads now match their native widths; the frame and physical
+  switch layout remain open. [Receive notes](NETWORK_WINSOCK_RECEIVE_2026_10_16.md#recover-both-reads-of-the-forward-port).
 - **Bitmap upload `0x0041AE60`:** 91 differences in 954 callable / 1,041 payload
   bytes. Both selector maps, all eight destinations and the two direct-color
   raw arms match. The indexed raw height test now matches; the destination

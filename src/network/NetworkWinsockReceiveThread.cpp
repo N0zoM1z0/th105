@@ -536,11 +536,12 @@ void NetworkWinsockReceiveView::receive_loop()
                 } else {
                     reply[0] = 2;
                     memcpy(reply + 1, &sender, sizeof(sender));
-                    unsigned short port = static_cast<unsigned short>(route->port_20);
-                    if (port < 1024)
-                        port = static_cast<unsigned short>(ntohs(sender.port_02) + port);
-                    port = htons(port);
-                    memcpy(reply + 3, &port, sizeof(port));
+                    const unsigned port = route->port_20;
+                    const unsigned short host_port = static_cast<unsigned short>(port) < 1024
+                        ? static_cast<unsigned short>(ntohs(sender.port_02) + route->port_20)
+                        : static_cast<unsigned short>(port);
+                    const unsigned short network_port = htons(host_port);
+                    memcpy(reply + 3, &network_port, sizeof(network_port));
                     sendto(socket_028, reinterpret_cast<const char *>(reply), 21, 0,
                            &route->second_10, 16);
                 }
