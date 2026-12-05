@@ -12,12 +12,27 @@ bodies match all 11 bytes in the same object; all nine calls still target
 
 The full 6,216-byte envelope falls from 1,275 to **1,230 differences**. The
 first mismatch remains at `0x00458662`, and the 23 switch words and all 250
-bytes of emitted EH stay unchanged. Case 12 still differs: VC8 moves the
-wave-index read before the slot getter. A named receiver, argument reference
-or direct call to the getter does not put that read back after the call.
-Giving the input accessor or setup-option getter the same visibility shifts
-earlier allocations and is worse. See `build/scenario-command-work/sol322-*.json`,
-`sol319-real-slot-peers.txt` and `sol321-real-slot-wave.txt`.
+bytes of emitted EH stay unchanged. Giving the input accessor or setup-option
+getter the same visibility shifts earlier allocations and is worse.
+See `build/scenario-command-work/sol322-*.json` and `sol319-real-slot-peers.txt`.
+
+### Case 12: the slot getter changes load scheduling
+
+The target reads the wave index after `get_slot_character` at `0x0045951C`.
+When VC8 sees the getter body, it reads and pushes the index before that call.
+Exposing just `get_slot_character` reproduces this schedule and keeps case 4
+exact; exposing just `is_slot_active` does neither. Hiding the getter restores
+the late read in case 12, but leaves ten register/operand differences there
+and regresses case 4. Exposing either wave dispatch callee is byte-neutral.
+
+A diagnostic `_ReadBarrier()` after the getter reproduces all 130 bytes of
+case 12 (`0x004594AF..0x00459531`), with no changes elsewhere in the relocated
+payload (1,230 to 1,208 differences). This isolates the motion of the load;
+it is not evidence that the original used a barrier. Keep the source as-is
+and look for a call context that preserves the case 4 register allocation
+without advancing the wave-index read. See
+`build/scenario-command-work/sol420-wave-provider.txt` and
+`SolSc420-{base,no-slots,barrier}.case12.txt` in the same directory.
 
 ## Earlier source changes
 
