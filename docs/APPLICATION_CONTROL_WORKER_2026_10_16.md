@@ -1,4 +1,26 @@
-# Application control worker: complete source, nonexact 787/771
+# Application control worker `0x004081E0`
+
+## Frame pacing and FPS snapshots
+
+The pending-presentation branch and failed immediate presentation now share
+one graphics notification. Keep the separate wait after successful immediate
+presentation: VC8 emits the two native pacing calls, down from three. Capturing
+the three FPS counts before publishing them follows the native read order.
+
+The selected COFF body is **761 bytes versus 771 native**, with 717 differences
+instead of 757. The first difference is still the biased EBP frame at
+`0x004081E1`. Full replay includes the local catch and its continuation. The
+FuncInfo, unwind map, try descriptor and `.H` record match; the 40-byte GS
+handler and catch entry address still differ. See
+`build/application-control-work/sol287-selected.json` and
+`sol287-selected-eh.json`. All three application thread entries remain exact.
+
+A linked control with the actual scheduler, scene, input and presentation
+providers and the two real control/creation callbacks leaves the biased frame.
+Forcing an ordinary EBP frame in that control gives a 767-byte body but adds
+unreachable loop alignment; it is not selected. See `sol286-real-worker-context.txt`
+for those results. The native first two `_controlfp_s` calls still clean up
+separately, unlike either current build.
 
 ## Observed target and complete boundary
 
@@ -72,8 +94,8 @@ lock. Successful immediate `401060` presentation increments render count+44
 and follows the fast listener-wait/continue path. Failed presentation signals
 the graphics event. Every completed iteration reaches scheduler pacing.
 Normal and caught-int exits reset floating control and remove the listener.
-The three scheduler helpers already have complete source but remain nonexact;
-this worker does not promote them.
+The listener creation and wait helpers have their own exact comparisons.
+The listener removal helper is still nonexact.
 
 `src/platform/ApplicationControlWorker.cpp` contains the entire ordinary C++
 loop, real API outputs, typed callbacks, manual lock ownership and int catch.
@@ -91,10 +113,9 @@ python3 scripts/build.py --unit cross-v106a-application-control-worker --compare
 ```
 
 The boundary report exposes
-the EH-only interval; the tables above reconcile it. The complete COFF tail
-is 787 bytes versus target 771, nonexact at **+1**. The candidate uses a biased
-EBP frame, combines the first two cdecl argument cleanups, emits three pacing
-tails versus two, and clears EH state explicitly before post-try cleanup.
+the EH-only interval; the tables above reconcile it. The earlier 787-byte COFF candidate had three pacing tails. Its biased frame,
+combined first two cdecl argument cleanups, and explicit post-try EH state
+store remain useful differences to isolate.
 All target-range relocations are resolved; the overlong candidate is never an
 accepted boundary or executable replacement.
 

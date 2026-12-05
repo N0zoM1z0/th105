@@ -89,9 +89,12 @@ extern "C" void __cdecl application_control_worker()
         while (self.running_04c) {
             unsigned long previous_time = self.timestamp_038;
             if (timeGetTime() - previous_time >= 1000) {
-                self.control_fps_030 = self.control_count_034;
-                self.render_fps_03c = self.render_count_044;
-                self.present_fps_040 = self.present_count_048;
+                const int control_count = self.control_count_034;
+                const int render_count = self.render_count_044;
+                const int present_count = self.present_count_048;
+                self.control_fps_030 = control_count;
+                self.render_fps_03c = render_count;
+                self.present_fps_040 = present_count;
                 self.timestamp_038 = previous_time + 1000;
                 self.control_count_034 = 0;
                 self.render_count_044 = 0;
@@ -136,34 +139,38 @@ extern "C" void __cdecl application_control_worker()
                 application_commit_pending_scene();
             }
         frame_pacing:
-            if (!self.options_08.graphics_flag_25) {
-                if (!g_render_mode_manager.reset_flag_2a) {
-                    EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                    g_render_mode_manager.reset_flag_2a = 0;
-                    LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                    unsigned char ready = 1;
-                    if (self.previous_scene_07c)
-                        ready &= static_cast<unsigned char>(self.previous_scene_07c->render());
-                    else
-                        ready = 0;
-                    ready &= self.manager_074->render();
-                    if (self.fade_078)
-                        ready &= static_cast<unsigned char>(self.fade_078->render());
-                    if (ready) {
-                        EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                        g_render_mode_manager.reset_flag_2a = 1;
-                        LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-                        if (present_d3d_frame()) {
-                            ++self.render_count_044;
-                            wait_audio_scheduler_listener_event(listener);
-                            continue;
-                        }
-                        SetEvent(self.event_060);
-                    }
-                } else {
-                    SetEvent(self.event_060);
-                }
+            if (self.options_08.graphics_flag_25)
+                goto frame_wait;
+            if (g_render_mode_manager.reset_flag_2a)
+                goto notify_graphics;
+
+            EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+            g_render_mode_manager.reset_flag_2a = 0;
+            LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+            {
+                unsigned char ready = 1;
+                if (self.previous_scene_07c)
+                    ready &= static_cast<unsigned char>(self.previous_scene_07c->render());
+                else
+                    ready = 0;
+                ready &= self.manager_074->render();
+                if (self.fade_078)
+                    ready &= static_cast<unsigned char>(self.fade_078->render());
+                if (!ready)
+                    goto frame_wait;
             }
+
+            EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+            g_render_mode_manager.reset_flag_2a = 1;
+            LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+            if (present_d3d_frame()) {
+                ++self.render_count_044;
+                wait_audio_scheduler_listener_event(listener);
+                continue;
+            }
+        notify_graphics:
+            SetEvent(self.event_060);
+        frame_wait:
             wait_audio_scheduler_listener_event(listener);
         }
     } catch (int) {

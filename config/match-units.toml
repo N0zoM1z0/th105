@@ -18872,7 +18872,7 @@ source = "src/platform/ApplicationControlWorker.cpp"
 object = "build/match-units/CrossV106a_ApplicationControlWorker.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete singleton control loop from exact callback408800. Normal CFG755 plus table-referenced16-byte catch(int) close771 bytes. Preserves scheduler-event pacing, explicit upward rounding/default reset, input polling, FPS publication, scene/fade updates and asynchronous presentation. Natural candidate787/771 remains nonexact on biased frame, stack cleanup, branch-tail and EH-state scheduling. No buffer inflation, ABI facade or forced nothrow contract."
+notes = "Complete singleton control loop from exact callback 0x00408800. The 761-byte candidate has both native pacing calls and a typed int catch, but remains nonexact against 771 bytes with a biased frame and different cdecl cleanup and EH scheduling."
 
 [[units.cross-v106a-application-control-worker.functions]]
 address = "0x004081E0"

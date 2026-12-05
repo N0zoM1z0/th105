@@ -81,6 +81,10 @@ for lifetime trials; the optional paired link uses
   relocated comparison isolates the aligned prologue and seven exits; C2
   inherits alignment from both callers even with update in a separate CIL
   input. See the [worker note](BGM_PLAYBACK_WORKER_2026_10_31.md#updates-shared-return).
+- **Application control worker `0x004081E0`:** 761 bytes versus native 771.
+  Two pacing calls now match the native count. The biased EBP frame, merged
+  cdecl cleanup and GS handler still differ. See the
+  [worker note](APPLICATION_CONTROL_WORKER_2026_10_16.md).
 - **CTile renderer `0x004099F0`:** all 54 differences are stack-related; the
   texture and D3D tail matches. A grouped top-left corner gives the native
   frame but still differs at 14 scratch displacements. See the
