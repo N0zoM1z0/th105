@@ -27,9 +27,9 @@ Commit verified checkpoints as `gpt-6.2-sol: <summary>`.
 `CScenarioData::update` (`0x00458440`) is still a diagnostic candidate in
 [`ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp), not a
 selected implementation. The current COFF build has the native 6,121-byte
-body and 6,216-byte payload, with 1,230 differences, 21 of 23 switch destinations
-and eight of nine unwind receivers matching. Both real slot-query helpers
-and the full 288-byte case 4 match.
+body and 6,216-byte payload, with 1,208 differences, 21 of 23 switch destinations
+and eight of nine unwind receivers matching. Cases 4 (288 bytes) and 12
+(130 bytes) match, as do both slot-query helpers in their own unit.
 
 ```sh
 nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
@@ -43,10 +43,10 @@ with the separate four-byte deficit in the second pop: its checked read
 matches, but the compiler shares a zero register across the two stores.
 Forcing the real pop and SDK `front()` inline did not change that span.
 The ordered-marker control gives a 1,094-byte common prefix but moves all
-switch destinations. The case 12 scheduling control proves that moving the
-wave-index read back after the slot getter closes that case without moving
-any other bytes. Keep the source unchanged until an ordinary call context
-can also retain exact case 4. See the
+switch destinations. Keep the newly recovered call context: binding the
+signed slot byte and leaving the character getter external closes case 12
+without changing any other bytes. `sol427-full-proof.json` records the
+complete payload and all EH records. See the
 [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 
 ## Closest large closure: bitmap texture loader

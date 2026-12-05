@@ -268,8 +268,8 @@ signed char CScenarioData::update()
                         while (!g_fighter_phase_context->finish_fighter_slot_setup(
                                    scenario_text_entry(it).flag_0d4))
                             event.wait();
-                        scenario_prepare_fighter(
-                            scenario_character(scenario_text_entry(it).flag_0d4));
+                        const signed char active_slot = scenario_text_entry(it).flag_0d4;
+                        scenario_prepare_fighter(scenario_character(active_slot));
                     }
                 } else {
                     if (g_fighter_phase_context->is_slot_active(
@@ -278,17 +278,17 @@ signed char CScenarioData::update()
                     const int slot = scenario_text_entry(it).flag_0d4;
                     if (!g_fighter_phase_context->finish_fighter_slot_setup(slot))
                         goto keep_running;
-                    scenario_prepare_fighter(
-                        scenario_character(scenario_text_entry(it).flag_0d4));
+                    const signed char active_slot = scenario_text_entry(it).flag_0d4;
+                    scenario_prepare_fighter(scenario_character(active_slot));
                 }
             character_slot_ready:
                 if (get_session_setup_option() == 1) {
                     const unsigned short word = static_cast<unsigned short>(g_pair_state);
                     get_player2_input()->queue_control_word(word);
                 }
-                scenario_text_entry(it).flag_0d8 = scenario_character(
-                    scenario_text_entry(it).flag_0d4)->handle_system_command(
-                        scenario_text_entry(it).value_0d0);
+                const signed char command_slot = scenario_text_entry(it).flag_0d4;
+                scenario_text_entry(it).flag_0d8 = scenario_character(command_slot)
+                    ->handle_system_command(scenario_text_entry(it).value_0d0);
                 if (!scenario_text_entry(it).flag_0d8)
                     s.state_50c = 0;
                 goto keep_running;
@@ -457,9 +457,10 @@ signed char CScenarioData::update()
                 if (scenario_text_entry(it).flag_0d4 != 0 &&
                     it->second.flag_0d4 != 1)
                     goto keep_running;
-                scenario_text_entry(it).flag_0d8 = scenario_character(
-                    scenario_text_entry(it).flag_0d4)->handle_system_command(
-                        scenario_text_entry(it).value_0d0);
+                const signed char slot = scenario_text_entry(it).flag_0d4;
+                ScenarioCharacterView *fighter = scenario_character(slot);
+                scenario_text_entry(it).flag_0d8 = fighter->handle_system_command(
+                    scenario_text_entry(it).value_0d0);
                 if (scenario_text_entry(it).flag_0d8)
                     goto keep_running;
                 s.state_50c = 0;
@@ -502,10 +503,11 @@ signed char CScenarioData::update()
             ScenarioTextMap::iterator it = s.text_entries_32c.find(c->arg0_08);
             if (!scenario_text_available(it, s.text_entries_32c))
                 dispatch_indexed_event(c->arg1);
-            else
-                reinterpret_cast<AnimationSequenceObjectView *>(
-                    scenario_character(scenario_text_entry(it).flag_0d4))
+            else {
+                const signed char slot = scenario_text_entry(it).flag_0d4;
+                reinterpret_cast<AnimationSequenceObjectView *>(scenario_character(slot))
                     ->dispatch_character_wave_handle(c->arg1);
+            }
             break;
         }
         case 7: {

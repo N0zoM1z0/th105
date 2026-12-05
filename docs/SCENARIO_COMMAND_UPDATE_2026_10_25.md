@@ -2,37 +2,27 @@
 
 ## Current comparison
 
-The [COFF probe](../src/battle/ScenarioCommandUpdateContext.cpp) now includes
-`BattleSetup.cpp` with auto-inlining disabled around the provider definitions.
-VC8 sees what the real slot queries do without inlining their calls. This
-recovers the complete 288-byte case 4 (`0x004592E3..0x00459403`), including the
-checked dereferences after the `get_slot_character` call. Both slot-query
-bodies match all 11 bytes in the same object; all nine calls still target
-`0x00464290` or `0x004642A0`.
+The [COFF probe](../src/battle/ScenarioCommandUpdateContext.cpp) now exposes
+only the real slot activity query, with auto-inlining disabled. The character
+lookup stays external. Binding the signed slot byte before lookup in the
+state scan and commands 4 and 12 recovers all 130 bytes of case 12
+(`0x004594AF..0x00459531`) and preserves the exact 288-byte case 4
+(`0x004592E3..0x00459403`). The target reads the wave index after the
+`get_slot_character` call at `0x0045951C`. When VC8 sees that getter's body,
+it moves the read and push before the call.
 
-The full 6,216-byte envelope falls from 1,275 to **1,230 differences**. The
-first mismatch remains at `0x00458662`, and the 23 switch words and all 250
-bytes of emitted EH stay unchanged. Giving the input accessor or setup-option
-getter the same visibility shifts earlier allocations and is worse.
-See `build/scenario-command-work/sol322-*.json` and `sol319-real-slot-peers.txt`.
+Only the 22 bytes in case 12 change. The full 6,216-byte envelope falls from
+1,230 to **1,208 differences**; the first remains at `0x00458662`. All 23
+switch words are unchanged, and 21 match. Of the 250 EH bytes, only the
+outgoing-string unwind operand at `0x006BAADD` still differs. The original
+slot-query unit still matches both 11-byte helpers. See `sol427-formal.json`,
+`sol427-full-proof.json`, and `sol427-battle-setup.json` under
+`build/scenario-command-work/`.
 
-### Case 12: the slot getter changes load scheduling
-
-The target reads the wave index after `get_slot_character` at `0x0045951C`.
-When VC8 sees the getter body, it reads and pushes the index before that call.
-Exposing just `get_slot_character` reproduces this schedule and keeps case 4
-exact; exposing just `is_slot_active` does neither. Hiding the getter restores
-the late read in case 12, but leaves ten register/operand differences there
-and regresses case 4. Exposing either wave dispatch callee is byte-neutral.
-
-A diagnostic `_ReadBarrier()` after the getter reproduces all 130 bytes of
-case 12 (`0x004594AF..0x00459531`), with no changes elsewhere in the relocated
-payload (1,230 to 1,208 differences). This isolates the motion of the load;
-it is not evidence that the original used a barrier. Keep the source as-is
-and look for a call context that preserves the case 4 register allocation
-without advancing the wave-index read. See
-`build/scenario-command-work/sol420-wave-provider.txt` and
-`SolSc420-{base,no-slots,barrier}.case12.txt` in the same directory.
+Hiding both queries without binding the slot bytes regresses case 4 and
+leaves ten differences in case 12. The diagnostic `_ReadBarrier()` isolated
+the read motion, but the current call context reaches the same bytes without
+it. See `sol420-wave-provider.txt` and `sol426-slot-width.txt`.
 
 ## Earlier source changes
 
