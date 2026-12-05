@@ -118,14 +118,19 @@ successful PDB context and its possible code-generation effect remain unknown.
 
 ## Inlining the insertion does not recover the linked parser ABI
 
-A fresh resolved link with the current markup source outlines `push_back`
-and emits a 1,602-byte parser. Giving that real SDK instantiation explicit
-inline visibility emits a closed **1,714-byte** parser with all four cleanup
-states back in the root. Its frame is still `0x314`. The actual renderer
+The earlier link outlined `push_back` and emitted a 1,602-byte parser.
+The selected SDK inline instantiation emits **1,714 bytes** with all four
+cleanup states back in the root. Its frame is still `0x314`. The renderer
 puts the cursor in EDX and pushes the font; the native call at `0x0041276A`
 puts the font in EDX and pushes the cursor. Moving the text or outputs
 first in the declaration, or taking the font by reference, did not change
-that register assignment. The control is not selected.
+that register assignment.
+
+The linked placement cleanup still jumps to the no-op delete without
+passing its arguments. Declaring the same two-argument overload `noinline`
+before the SDK headers leaves the full body and EH unchanged. The call is
+already outlined; the remaining differences are its argument and tail
+lowering (`build/font-markup-work/sol513-placement-delete.txt`).
 
 Both linked variants clear the four-byte `new[]` argument before pushing
 `strncpy_s`'s arguments, unlike current COFF. The independently exact script
@@ -151,13 +156,8 @@ Four in-memory negative controls reject an unsupported state count, try map, cyc
 unwind edge and unterminated action; the original four-state packet passes. No
 executable/database is patched.
 
-The selected native markup still differs+16:1728/frame788 versus 1744/frame796.
-Its current ABI and four cleanups already agree in role with the target.
-Focus subsequent work on that native lifetime/frame residual or on an
-independently evidenced real compiler context. Do not add dummy RAII, padding,
-arguments or larger owner storage to force a state count. The CIL state split
-is explained, rather than an independent reason to change authored behavior.
-
-Strict ledgers remain 1381 functions/234914 bytes out of 2136806 authored bytes
-(10.99%). The two relevant units receive a fresh serial cold replay of their
-six accepted functions. This is no new aggregate all-unit cold replay claim.
+The COFF comparison has the native entry ABI and the four cleanup roles,
+but still reserves `0x318` instead of `0x31C`. The linked comparisons have
+all four cleanup roles as well; their private entry and their generated
+placement cleanup remain open. See the [current frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md)
+for the selected replay evidence.
