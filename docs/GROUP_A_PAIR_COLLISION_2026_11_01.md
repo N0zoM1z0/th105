@@ -4,6 +4,21 @@
 read-lifetime correction to the older unselected GeometryGroups.cpp hypothesis,
 not another register-allocation spelling experiment.
 
+## DWORD arithmetic in both group predicates
+
+Both 398-byte predicates now subtract the coarse box gaps as `unsigned`
+values before testing bit 31. This preserves the native DWORD wraparound
+when a signed difference is out of range. The two relocated candidates are
+byte-identical to the previous builds and still have 44 differences each.
+The exact resolver at `0x0046DA10` replays unchanged.
+
+The remaining bytes are confined to the second-receiver save/restore and the
+order of the coarse separation arithmetic. Naming the receiver pointers,
+regrouping the horizontal and vertical separations, and using an inline
+method on a box-pair view did not move either window. Copying the boxes into
+snapshots changes the frame and is farther from the target. See
+`build/primary-collision-work/sol-turn7-pair-shape.txt` for the bounded tests.
+
 ## Complete target and independent ownership
 
 The complete [46BB10,46BC9E) body has 398 bytes, all 112 instructions reachable,

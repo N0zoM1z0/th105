@@ -57,11 +57,11 @@ int CollisionContext::test_group_b_against_group_b(
                             (&group_b(second)->boxes[second_index]), second_descriptor, first_box);
                     } else {
                         CollisionAabb *second_box = (&group_b(second)->boxes[second_index]);
-                        int overlap = second_box->top - first_box->bottom;
-                        overlap &= first_box->top - second_box->bottom;
-                        overlap &= first_box->left - second_box->right;
-                        overlap &= second_box->left - first_box->right;
-                        if ((static_cast<unsigned>(overlap) & 0x80000000u) != 0) {
+                        unsigned overlap = static_cast<unsigned>(second_box->top) - first_box->bottom;
+                        overlap &= static_cast<unsigned>(first_box->top) - second_box->bottom;
+                        overlap &= static_cast<unsigned>(first_box->left) - second_box->right;
+                        overlap &= static_cast<unsigned>(second_box->left) - first_box->right;
+                        if ((overlap & 0x80000000u) != 0) {
                             accumulate_collision_extents(
                                 first_box, second_box);
                             hit = 1;
