@@ -24,6 +24,19 @@ canonical body hashes. See `build/bitmap-texture-work/sol477-{upload-proof,peers
 and the cursor controls in `sol470-indexed-rle-position.txt`,
 `sol473-word-rle-guard-and-update.txt` and `sol476-rle-row-induction.txt`.
 
+The indexed RLE register mismatch is coupled to the raw destination's
+lifetime. An inline helper for indexed raw that takes the destination by
+value leaves the indexed RLE operations unchanged before VC8's `Color`
+pass. After coloring, the helper trial keeps the incoming destination in
+EDI instead of ESI and gives indexed RLE its native EBX source, ESI run
+length and EDI index. The 206-byte arm then differs only in the order of
+`SHR ECX,1` and `XOR EDI,EDI` at `0x0041AEAE`. The full payload is worse
+(128 differences), including regressions in both raw direct-color arms.
+Passing the destination by reference is byte-neutral. Keep the selected
+source and look for a lifetime split that preserves ESI at entry. The
+read-only traces `sol484-{base,raw-context-value}.txt` reproduce both
+ordinary payload hashes and their switch layouts.
+
 ## Match the DWORD RLE inner loop
 
 Reuse the row pointer between the WORD and DWORD RLE arms and compute the
