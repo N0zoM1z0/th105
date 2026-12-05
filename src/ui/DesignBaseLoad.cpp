@@ -122,11 +122,13 @@ void CDesignBase::load(const char *path)
             unsigned int texture;
             reader->read(&texture, 4);
             const DesignTextureRectangle &rectangle = rectangles[texture];
+            const DesignTextureHandle &slot = texture_handles_04[texture];
             const int pivot_y = -rectangle.y;
             const int pivot_x = -rectangle.x;
-            object->sprite_18.set_texture_options(texture_handles_04[texture],
-                rectangle.x, rectangle.y, rectangle.width, rectangle.height,
-                pivot_x, pivot_y);
+            CSprite &sprite = object->sprite_18;
+            const DesignTextureHandle handle = slot;
+            sprite.set_texture_options(handle, rectangle.x, rectangle.y,
+                rectangle.width, rectangle.height, pivot_x, pivot_y);
             read_design_position(*reader, *object, coordinate);
             unsigned int flags;
             reader->read(&flags, 4);

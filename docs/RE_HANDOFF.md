@@ -47,15 +47,13 @@ for lifetime trials; the optional paired link uses
 
 ## Other large open functions
 
-- **Design loader `0x0040B000`:** 1,347 differences in a 2,696-byte payload.
-  The first is the saved receiver at `0x0040B04A`. Case 1 now spills the list
-  entry after the coordinate reads, but later than the native Y store. Keep
-  the matched pre-dispatch block and loop back-edge, both cleanup homes, and
-  four list allocations followed by one shared growth call. A sprite control
-  checks the texture handle earlier but spills its address; both insertion calls are still
-  five bytes late in that control. The handle-vector insert `0x0040C8F0`
-  matches; the map's inner `_Insert` `0x0040C3D0` is an identified VC8 provider
-  with exact EH but different rotation inlining. See the
+- **Design loader `0x0040B000`:** 1,292 differences in a 2,696-byte payload.
+  The first is the saved receiver at `0x0040B04A`. Checking the handle slot
+  before the pivots recovers all 116 bytes at `0x0040B437`. The remaining
+  handle-address spill starts at `0x0040B4CB`; pre-dispatch differs at two
+  kind-byte displacements. Keep the shared list tail, back-edge and both
+  cleanup homes. The handle-vector insert `0x0040C8F0` matches; the map's inner
+  `_Insert` `0x0040C3D0` has exact EH but different rotation inlining. See the
   [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Font markup `0x00411FA0`:** 516 differences in 1,744 bytes. The standalone
   COFF candidate has the target argument roles but a frame four bytes short.

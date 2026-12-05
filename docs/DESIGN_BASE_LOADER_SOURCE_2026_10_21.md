@@ -18,11 +18,9 @@ restores the file cleanup home. The 46-byte GS handler, both 11-byte funclets,
 FuncInfo and unwind map all match.
 
 Keeping the sign-extended gauge kind before reading its texture index
-restores the native **2,666 callable / 2,696 payload bytes**. The 703-byte
-texture loop now differs at 17 bytes instead of 30. Its index and
-rectangle-cursor spills return to the native slots. The 88-byte pre-dispatch block `[0x0040B3DF,0x0040B437)`
-matches, including the table address. The shared insertion tail and loop
-back-edge now match at `[0x0040B9DA,0x0040B9FE)`. Only the sprite destination
+restores the native **2,666 callable / 2,696 payload bytes**. The current
+703-byte texture loop differs at 18 bytes. The shared insertion tail and
+loop back-edge match at `[0x0040B9DA,0x0040B9FE)`. Only the sprite destination
 matches; the gauge and number bodies still need work. The first difference
 remains the saved receiver at `ESP+0x14` instead of `+0x1C` (`0x0040B04A`).
 
@@ -44,15 +42,25 @@ complete `%s%s` and IEEE `-1.0f` literals are checked separately. Formal
 and local replay give the same canonical payload SHA-256
 `9e4254b4514c61d84948f37b4c29ba6001c9e40a21f906000612ff15c09ea76a`.
 
-A staged handle copy, as in BG02, recovers the first 116 bytes of the
-sprite case (`0x0040B437..0x0040B4AB`). Look up the handle slot before
-computing the pivots, then bind the sprite and copy the typed handle. The
-complete diagnostic improves from 1,353 to 1,298 unequal bytes and preserves
-both cleanup homes, but moves the kind byte from `ESP+0x27` to `+0x2F` and
-still spills the computed handle address. The two sprite insertion calls
-stay 11 bytes late. Keep the selected loader until the handle address can
-remain a base and index without regressing the dispatch. See
-`build/design-load-work/SolDesign240-rbast-replay.json`.
+The loader now looks up the checked handle slot before computing either
+pivot, then binds the sprite and copies the typed handle. This recovers all
+116 bytes at the start of the sprite case (`0x0040B437..0x0040B4AB`) and reduces
+the full comparison from 1,347 to **1,292 differences**. The frame, cleanup,
+switch words and shared list tail are unchanged. In the 88-byte pre-dispatch
+block, only the two kind-byte displacements regress (`ESP+0x27` to `+0x2F`).
+The two sprite insertion calls remain 11 bytes late. The next divergence
+within handle transport is at `0x0040B4CB`: the candidate materializes and
+spills the checked slot address, while the target keeps the index and reloads
+the vector base just before pushing the handle value.
+
+The selected payload SHA-256 is
+`be5006fe1a43ec63b8e78dfaa2ef220d0719f20a4dab6e7c5be13e126283725f`.
+`build/design-load-work/sol293-loader-payload.json` records the complete replay.
+The four standalone entries and 17 accepted linked peers stay exact, as do
+the previously exact SDK rectangle, list and handle providers. Both bitmap
+payloads are unchanged. The nearby case 1 controls did not improve the spill:
+naming Y added eight bytes, and binding the list before the ID test merged
+allocation paths. See `sol292-receiver-schedule.txt`.
 
 In case 1, bind the base-object pointer for the list insertion after the map
 branch. Using that lvalue instead of a cast temporary moves the pointer spill
