@@ -309,9 +309,12 @@ the synchronization state's empty test are already byte-neutral. Forcing the
 real `pop_control_word` and its SDK `front()` to inline leaves the same 96-byte
 second pop (100 native), including the shared zero register for both stores;
 it makes the rest of the payload larger. The checked SDK `front()` alone
-reproduces the active payload. See `sol327-string-end-order.txt`,
-`sol331-prefix-and-case7.txt`, and `sol368-real-inline-deque.txt` through
-`sol369-second-pop-window.txt`.
+reproduces the active payload. In the current call context, replacing the
+layout view with a real `std::deque<short>` member and testing `empty()` or
+`size()` also reproduces the whole payload, including the short pop. The
+container view is not responsible for the four-byte deficit. See
+`sol368-real-inline-deque.txt`, `sol369-second-pop-window.txt` and
+`sol431-deque-member.txt`.
 
 The diagnostic link with the font-command change and native CSV/tree
 providers also returns at `+0x525`, but chooses frame `0x290` (first difference
