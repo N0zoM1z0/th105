@@ -201,9 +201,11 @@ sprite and plain-object arms moves both cleanup receivers. Changing the real
 sprite setter's by-value parameter to `unsigned int` while leaving the typed
 vector unchanged does not recover the late load, either: the best scalar
 trial has 1,297 differences and both insertion calls remain 11 bytes late.
-Keep the typed setter and checked slot binding. See
+A constant pointer-to-member is not a way to move the vtable load earlier:
+VC8 emits a separate virtual-dispatch thunk, while the target dispatches in
+`load()` itself. Keep the typed setter and checked slot binding. See
 `sol421-sprite-parameter.txt`, `sol371-sprite-index-provider.txt` and
-`sol338-visual-lifetimes.txt`.
+`sol-turn5-sprite-member.txt`.
 
 Moving just the real loader to its own CIL input, with its constructor in one
 translation unit and the same reader/bitmap providers, produces the same

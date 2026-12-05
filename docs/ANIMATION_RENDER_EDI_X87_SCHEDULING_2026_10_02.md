@@ -39,4 +39,14 @@ A separate single-TU `/GL` plus `/LTCG` export/include diagnostic retained the s
 externals and is **noncanonical**, so it cannot support byte acceptance or rule out
 a different original TU/link context.
 
+A later link of `0x00435360` with the real sprite, angle and background
+providers reproduces the same five-byte defect when the sprite methods are
+COFF inputs. Making those methods visible to LTCG either exchanges the ESI
+and EDI assignments (433 bytes) or inlines away call boundaries (660 bytes).
+The same defect at `0x0045E6FC` in the 570-byte fighter renderer survives VC8
+RTM, `/Ob0` and `/Ob1`, and moving the two conversions and reset into an
+inline helper. The remaining question is what makes VC8 schedule the EDI
+save across that first `FILD`, not which of these helper boundaries to use.
+See `build/fighter-render-work/sol-turn5-{animation-link,fild-common,fild-flags}.txt`.
+
 **Unknown:** the original source grouping, TU ownership, and scheduler context that places the first `FILD` before saving EDI. The retained natural C++ source, helper ABI, match unit and relocation ledgers remain unchanged. No exact credit is added; do not force the order with assembly, volatile state, dead locals or register constraints.
