@@ -54,8 +54,13 @@ or sharing erase/rebuild between the marker arms did not preserve the native
 switch layout. Sharing erase/rebuild merges work the target duplicates and
 shortens the 6,216-byte payload to 6,032 bytes. Ordered marker tests can still
 recover the ninth unwind receiver, but the tested exit shapes all shift
-later cases. The selected comparison remains at 1,200 differences. See
-`build/scenario-command-work/sol-turn8-marker-arms.txt`.
+later cases. A fresh replay also confirms that the first pop already emits
+both immediate zero stores: it differs only in the saved head and lock
+receiver homes. The second pop keeps the checked head in EBX, and VC8 then
+reuses EBX for capacity so it can keep zero in EDX. The same SDK mutation
+therefore lowers differently at the two inlined sites. The baseline remains
+at 1,200 differences. See `build/scenario-command-work/sol-turn9-envelope.json`
+and `sol-turn8-marker-arms.txt` in the same directory.
 
 ## Current-provider link
 
@@ -331,7 +336,11 @@ as does calling the SDK's `_Insert(end(), entry)` inline in both arms.
 Naming the end iterator worsens the local comparison, and naming the render
 entry changes the cleanup frame (`sol-turn6-list-insert.txt`). Sharing the
 texture output locals across Stand and the backdrop commands shrinks the frame, loses a
-cleanup home and moves the dispatch. Keep the independent lifetimes.
+cleanup home and moves the dispatch. A complete `{width, height, handle}`
+record also changes unrelated cases when used in just one arm. Reusing the
+backdrop name for the path is byte-neutral; using it for the emptiness test
+adds two differences. Keep the independent lifetimes
+(`sol-turn9-texture-arms.txt`).
 Case 8 remains 670/675: naming its sprite is byte-neutral, and an explicit
 zero-handle object shortens the arm by 11 bytes instead of fixing its stack
 homes. See `build/scenario-command-work/sol323-shared-lifetimes.txt`,
