@@ -37,6 +37,28 @@ candidate. Changing the C++ declaration alone does not recover the native
 EDX font. See `build/font-markup-work/sol342-parser-call-order.txt` and
 `sol343-parser-method.txt`.
 
+## One remaining renderer byte with the native argument order
+
+A diagnostic export of the markup parser preserves its observed ABI:
+ECX receives height, EDX receives the font, and cursor and width are on
+the stack. Combine that call with the single-byte-first test and the
+explicit `length < offset` guard before drawing a glyph. The linked
+renderer then has the native 326-byte extent, its call at `0x0041276A`,
+and one unequal byte after replaying all eight REL32 fields. The short
+branch at `0x0041271C` lands at the `0xff` check instead of skipping to
+`0x00412726`. The extra check cannot change the result for `0x81..0x9F`.
+
+The strict-partition expression moves the call two bytes past its native
+site; explicit dispatch labels also regress the decode. An unexported
+namespace-scope definition still passes the cursor in EDX. A separate COFF
+object with the real parser keeps the native argument locations without an
+export, but reschedules the caller from its prologue and shortens it to
+320 bytes. Keep the selected private parser and renderer.
+
+`build/font-markup-work/sol493-renderer-decode-and-parser-call.txt` and
+`sol494-coff-parser-provider.txt` record the trials. The one-byte candidate is
+`SolFont491-params-hfcw+export-fastcall+leadtest-single-max+glyph-bound.bin`.
+
 ## Packed load correction
 
 The selected `TextTextureFontView::render_text @ 412670` source now loads a
