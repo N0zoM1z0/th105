@@ -41,17 +41,24 @@ call. The import-runtime parser has 1,421 callable differences and the static
 parser has 1,408 after replaying their 62 REL32 and 12 DIR32 fields. See
 `build/font-markup-work/sol512-{color,texture}-parser.json`.
 
-The linked parser still takes the cursor in EDX. Naming the allocation
-capacity or making the token loop posttest does not change the linked body;
-a buffer/context/length record moves the frame without changing either end
-of the call. Explicit `br` and `ruby` comparisons through the real SDK
-string provider nearly restore the callable length (1,730 bytes), but the
-compiler also replaces the `/ruby` equality call with a direct compare.
-Keep the selected command
-comparisons while recovering their two native call boundaries. See
-`sol510-linked-parser-call-spans.txt` and
-`SolFont510-commands-native-compare+sdk-compare-boundary+sdk-inline-push.parser-replay.json`
-under `build/font-markup-work/`.
+## Restore both string-comparison boundaries
+
+`br` and `ruby` call the four-argument `string::compare`; the other five
+tags call `std::operator==(string const &, char const *)`. Supplying those
+two real SDK instantiations as COFF inputs preserves the distinction in both
+links. Without the separate equality operator, LTCG also substitutes a
+four-argument compare for `/ruby`. The 53-byte equality operator, 110-byte
+string compare and 142-byte character-traits compare all match.
+
+The two selected linked bodies now emit 1,730 of 1,744 bytes, with 1,414
+unequal bytes in the color link and 1,402 in the static text-texture link.
+The renderer and all four cleanup states are unchanged. The parser still
+takes the cursor in EDX. Separately supplying the exact 94-byte deque
+subscript restores its ECX receiver, but changes surrounding register
+lifetimes and increases the body comparison to 1,542 differences in the
+color link. Keep the internal deque subscript. See
+`build/font-markup-work/sol519-sdk.json`, `sol519-{color,texture}-parser.json`
+and `sol518-comparison-boundaries.txt`.
 
 ## LTCG already restores the deque initialization and allocation cleanup
 

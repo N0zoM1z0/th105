@@ -9,6 +9,8 @@
 #ifdef TH105_TEXT_FONT_LINKED
 // The tokenizer owns the SDK insertion and its placement-construction cleanup.
 template __forceinline void std::deque<std::string>::push_back(const std::string &);
+extern template int std::string::compare(size_t, size_t, const char *, size_t) const;
+extern template bool std::operator==(const std::string &, const char *);
 #endif
 
 struct HWND__;
@@ -271,8 +273,18 @@ static char &__cdecl checked_markup_character(std::string *text, unsigned index)
 }
 #endif
 
-// Real caller visibility and positive delimiter flow recover the native private
-// EDX font / ECX height output / two-stack-word entry without an ABI facade.
+// The early br and ruby checks use the counted SDK comparison directly.
+static __forceinline bool markup_is(const std::string &tag, const char *name, size_t length)
+{
+#ifdef TH105_TEXT_FONT_LINKED
+    return tag.compare(0, tag.size(), name, length) == 0;
+#else
+    return tag == name;
+#endif
+}
+
+// The standalone compiler recovers the private register entry; LTCG still
+// chooses a different register for the cursor.
 static int __stdcall parse_text_markup(
     TextFontOwner194 *font, const char *cursor, unsigned *width_out, unsigned *height_out)
 {
@@ -291,10 +303,10 @@ static int __stdcall parse_text_markup(
             token = strtok_s(0, delimiters, &context);
         }
         delete[] buffer;
-        if (words[0] == "br") {
+        if (markup_is(words[0], "br", 2)) {
             font->cursor_x_134 = font->config_00c.origin_x_118 + font->config_00c.outline_111;
             font->cursor_y_138 += font->config_00c.height_108 + font->config_00c.spacing_y_124;
-        } else if (words[0] == "ruby") {
+        } else if (markup_is(words[0], "ruby", 4)) {
             if (words.size() > 1) {
                 font->saved_x_18c = font->cursor_x_134;
                 font->saved_y_190 = font->cursor_y_138;
