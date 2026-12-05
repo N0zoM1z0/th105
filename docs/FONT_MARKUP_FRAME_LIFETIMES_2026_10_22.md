@@ -5,6 +5,23 @@ v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete parser remains nonexact.
 
+## Returning a saved length does not restore the tokenizer
+
+Using the saved payload length on the `br`, active `/ruby`, or `accent`
+exit grows the frame to the native `0x31C`. It still leaves the allocation
+argument on the stack through `strncpy_s`, and shifts the token loop and later
+branches. Using a byte-count/capacity pair for just allocation and copy is
+byte-neutral; returning the pair's capacity shrinks the parser to 1,716 bytes.
+Neither reaches the native allocation/copy sequence.
+
+The token `std::string().assign(token)` control still reaches the native
+frame and GS handler at 1,744 bytes. Passing an explicit `strlen(token)`
+shortens it to 1,736 bytes without correcting the deque or temporary-string
+cleanup homes. Keep the string-constructor version. A fresh COFF comparison
+reproduces 516 differences, with the four accepted entries and the 33-byte
+checked access unchanged. See `build/font-markup-work/sol344-token-width.txt`,
+`sol345-token-capacity.txt`, `sol346-consumed-paths.txt`, and `sol348-*`.
+
 ## Ruby locals and output pointers
 
 The adjacent native width and height output homes do not point to a simple

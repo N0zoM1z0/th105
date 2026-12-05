@@ -29,6 +29,14 @@ Naming the receiver, cursor or consumed length at that call is byte-neutral
 (`sol197-lead-dispatch.txt`, `sol200-common-decoder.txt`). Keep the selected
 326-byte body until that private entry is recovered.
 
+Reordering the typed parser parameters can change which output pointer is
+in ECX and the order of the stack arguments, but every tested order still
+passes the text cursor in EDX. A real private member, a static member and
+an outlined private member all reproduce the full original 326-byte
+candidate. Changing the C++ declaration alone does not recover the native
+EDX font. See `build/font-markup-work/sol342-parser-call-order.txt` and
+`sol343-parser-method.txt`.
+
 ## Packed load correction
 
 The selected `TextTextureFontView::render_text @ 412670` source now loads a
