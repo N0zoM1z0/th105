@@ -56,6 +56,13 @@ loader payload and all 17 accepted peers are unchanged. See
 `build/bitmap-texture-work/sol468-{upload-proof,peers}.json` and
 `sol467-dword-rle-row-join.txt` for the guard and join controls.
 
+The remaining DWORD row is in the candidate's `ESP+0x28` instead of
+`+0x10`, and the stride is in `+0x1C` instead of `+0x28`. The first two
+preheader stores also exchange order. Reusing `pitch` for the stride is
+byte-neutral, while pairing the row and stride grows the frame from
+`0x10` to `0x14`. The byte-stride form also changes the otherwise matching
+inner loop. Keep the typed row step (`sol515-upload-row-stride.txt`).
+
 ## Separate the RLE pixel cursor from the row cursor
 
 For the WORD and DWORD RLE arms, pair the consumed-pixel count with the
@@ -128,6 +135,14 @@ accepted functions in this aggregate retain their exact hashes, including
 Title and DDS; the upload, Design and CSV parser comparisons are unchanged.
 See `build/bitmap-texture-work/sol504-private-callers.json` and
 `sol504-peers.json`.
+
+A separate height-first helper for the 16-bit creation path still merges
+its pushes with the 32-bit arm when both test `width < height`. Moving the
+DDS success return before bitmap setup, sharing the final status return,
+or reusing the base level for uploads all reproduce the same 1,106-byte
+body. The register choice is not sensitive to those scope changes.
+`build/bitmap-texture-work/sol514-creation-upload-lifetimes.txt` records the
+controls.
 
 ### Earlier: isolate the register exchange
 
