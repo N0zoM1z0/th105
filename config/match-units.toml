@@ -31304,7 +31304,7 @@ source = "src/ui/UiTileRender.cpp"
 object = "build/match-units/ExactFirst_CTileRender.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = false
-notes = "Actual CTile render member with existing complete strict-FP source. Whole756 remains nonexact (native12/source8 frame and COM scheduling); no fake padding or class-spelling matching claim."
+notes = "Actual CTile render member under strict FP. The full 756-byte candidate has the native 12-byte frame and differs only at three x87 scratch store/reload pairs."
 
 [[units.exact-first-ctile-render.functions]]
 address = "0x004099F0"

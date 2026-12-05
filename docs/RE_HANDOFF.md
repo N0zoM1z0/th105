@@ -82,9 +82,10 @@ for lifetime trials; the optional paired link uses
   Two pacing calls now match the native count. The biased EBP frame, merged
   cdecl cleanup and GS handler still differ. See the
   [worker note](APPLICATION_CONTROL_WORKER_2026_10_16.md).
-- **CTile renderer `0x004099F0`:** all 54 differences are stack-related; the
-  texture and D3D tail matches. A grouped top-left corner gives the native
-  frame but still differs at 14 scratch displacements. See the
+- **CTile renderer `0x004099F0`:** six differences in 756 bytes, all in the
+  scratch displacements for top, right and top V. Reusing the corner samples
+  gives the native frame and matches the complete suffix from `0x00409AC6`.
+  Keep the live left sample through the top calculation. See the
   [renderer note](CTILE_REAL_OWNER_2026_11_02.md).
 
 [Audio scheduler lifecycle](AUDIO_SCHEDULER_INITIALIZATION_2026_11_09.md)

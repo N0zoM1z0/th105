@@ -48,16 +48,25 @@ exact. A preliminary private build accidentally selected default FP and
 emitted 728 for both forms; it was not used as the strict-FP proof. Corrected
 before/after provenance explicitly records the strict profile.
 
-In the current 756-byte probe, all 54 unequal bytes are frame displacements
-or the reservation/release. The texture binding and D3D submission now
-match from `0x00409C60` through the final register restores. Grouping just
-left and top as a coordinate pair gives the native 12-byte reservation,
-but leaves 14 unequal scratch displacements: the aggregate uses both of
-its fields where the target rounds through one word. This control stays
-unselected. The real inlined texture binder, pinned RTM and `/Ob1` all
-reproduce the existing 8-byte frame. The CSV link still emits an aligned
-EBP prologue. See `build/ctile-render-work/sol248-{target,base}.asm` and
-`sol249-pairs.txt`; the native extra word still has no observed access.
+## Shared rounding samples
+
+Reusing the two corner samples for cosine and sine recovers the native
+12-byte frame and the rotation spills. Once a sample has been published
+in a vertex, read it back from that vertex and reuse the sample for the
+next edge or UV. Using this path for bottom and left U leaves **six unequal
+bytes in 756**, down from 54. The three remaining store/reload pairs round
+top, right and top V through `ESP+0x10`, `+0x08` and `+0x08`, respectively;
+the target rounds all three through `+0x0C`. The entire suffix from
+`0x00409AC6` matches, including the rotation and D3D submission.
+
+The complete COFF replay checks all 246 instructions, 3 REL32 and 9 DIR32
+fields. The four exact number-render functions and 17 accepted CSV peers
+still match. The Design and bitmap loader payloads are unchanged. See
+`build/ctile-render-work/sol298-{ctile,ctile-bytes,number,csv-peers}.json`.
+Grouping left and top without sharing the rotation samples left 14 unequal
+bytes. Reusing the same sample for top as well changes the x87 schedule:
+VC8 drops the live left value before evaluating top. Keep the current
+shape while examining that lifetime. See `sol297-rotation-state.txt`.
 
 ## Verification and accounting
 
