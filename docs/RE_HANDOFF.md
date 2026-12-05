@@ -51,13 +51,13 @@ complete payload and all EH records. See the
 
 ## Closest large closure: bitmap texture loader
 
-`TextureFileLoading::load` (`0x00409080`) has 83 differences at the native
-1,106-byte extent. The selected private declaration recovers the DDS spills
-and moves the first difference to `0x0040942D`. The candidate scales the
-level inside the loop; the target advances ESI from `format_04`. The
-final destructor argument still uses ECX instead of EAX. All 112 loader EH
-bytes, the 99-byte Title caller and the 696-byte DDS child match.
-See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-loaders-native-extent).
+`TextureFileLoading::load` (`0x00409080`) has 11 differences at the native
+1,106-byte extent. The advancing ESI cursor and EAX destructor argument
+now match. The 16-bit square-sizing branch has three differences starting
+at `0x004093AE`; its two dimension assignments are in the opposite order.
+The upload level and texture cell still exchange EDI and EBX (eight bytes).
+All 112 loader EH bytes, the 99-byte Title caller and the 696-byte DDS child
+match. [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-advancing-mip-cursor).
 
 ## Other open work
 

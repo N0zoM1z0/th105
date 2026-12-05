@@ -220,26 +220,37 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
         }
         if(bitmap->format_04==32 || bitmap->format_04==24)
             status=create_file_texture_with_caps(width,height,levels,21,output,caps);
-        else if(bitmap->format_04==8 || bitmap->format_04==16)
-            status=create_file_texture_with_caps(width,height,levels,25,output,caps);
+        else if (bitmap->format_04 == 8 || bitmap->format_04 == 16) {
+            unsigned create_width = width, create_height = height;
+            if (caps & 0x20) {
+                if (width >= height) {
+                    create_height = width;
+                } else {
+                    create_width = height;
+                }
+            }
+            EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+            const long creation_status = D3DXCreateTexture(g_d3d_backend.device_020,
+                create_width, create_height, levels, 0, 25, 1, output);
+            LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+            status = creation_status;
+        }
         // An unsupported format keeps the failed DDS status.
         if (status >= 0) {
-            struct MipUploadCursor {
-                DdsTexture9 **destination;
-                int level;
-            } cursor = {output, 0};
-            if (cursor.level < levels) {
+            int level = 0;
+            if (level < levels) {
+                CBitmapData *mip = bitmaps;
                 do {
-                    CBitmapData *mip = bitmaps + cursor.level;
                     DdsLockedRect locked;
-                    if ((*cursor.destination)->LockRect(cursor.level, &locked, 0, 0) == 0) {
+                    if ((*output)->LockRect(level, &locked, 0, 0) == 0) {
                         if (mip->format_04 == 8 && g_bitmap_texture_palette)
                             mip->field_18 = g_bitmap_texture_palette;
                         upload(locked.pitch, mip->format_04, mip, locked.bits);
-                        (*cursor.destination)->UnlockRect(0);
+                        (*output)->UnlockRect(0);
                     }
-                    ++cursor.level;
-                } while (cursor.level < levels);
+                    ++level;
+                    ++mip;
+                } while (level < levels);
             }
         }
         return status;

@@ -107,7 +107,29 @@ changing its other bytes. See `build/bitmap-texture-work/sol501-peers.json`,
 `sol501-bitmap-replay.txt`, `sol501-upload-proof.txt`, and
 `sol501-design-replay.txt`.
 
-### The advancing pointer already produces the native bias
+## Recover the advancing mip cursor
+
+Keep the two texture-creation arms separate when advancing the upload
+bitmap pointer. With the same inlined helper in both arms, VC8 puts the
+width and height in the same registers and merges their argument pushes
+nine bytes early. Writing the 16-bit arm with its own dimensions and doing
+its square-size test height-first (`width >= height`) gives the arms
+opposite register assignments. The pushes, shared D3DX call and both branch
+boundaries then agree with the target.
+
+The 1,106-byte loader now differs in only 11 bytes. Three are in the
+16-bit square test at `0x004093AE`, `0x004093B1`, and `0x004093B5`: the
+condition and its two equivalent assignments are reversed relative to the
+target. The other eight exchange EBX (candidate level) and EDI (candidate
+texture cell) throughout the upload loop. ESI advances from `format_04`
+with the native bias and stride, and the final destructor uses EAX. The
+11 REL32 and 28 DIR32 fields and all 112 cleanup bytes match. The 17
+accepted functions in this aggregate retain their exact hashes, including
+Title and DDS; the upload, Design and CSV parser comparisons are unchanged.
+See `build/bitmap-texture-work/sol504-private-callers.json` and
+`sol504-peers.json`.
+
+### Earlier: isolate the register exchange
 
 An inline loop over actual `CBitmapData*` values advances ESI from
 `format_04` and uses EAX for the array destructor argument. In this build
@@ -125,9 +147,9 @@ preserves the original creation arms and EDI level, but places the cursor
 LEA before the level guard and bases it at the object, not `format_04`. The
 result is 1,104 bytes. A separate array-owner wrapper keeps the normal
 cleanup schedule but adds an outlined destructor to the unwind path.
-Keep the 1,106-byte source. The next useful comparison is which lifetime
-allows EBX to carry the cell and EDI the level *with* the advancing pointer,
-not another spelling of the format address. See
+The remaining question is which lifetime allows EBX to carry the cell and
+EDI the level with the advancing pointer, not another spelling of the format
+address. See
 `build/bitmap-texture-work/sol502-mip-publish-cursor.txt` and
 `sol502-mip-register-exchange.txt`.
 
