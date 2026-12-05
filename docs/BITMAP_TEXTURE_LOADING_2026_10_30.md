@@ -251,11 +251,9 @@ introduced by late instruction lowering. Moving the initialization into the
 condition has the same problem. Keep the selected source until the guard
 and the existing DDS child comparison both close.
 
-The retained trial is `build/bitmap-texture-work/SolBitmap378-s-opwh+mips-do.*`
-(canonical SHA-256 `8d8140e71e062d6031292daa219992a858d34238368759b5b5952a74dd7023a5`).
-The guarded mip-load source is now selected. To rebuild the private ABI
-trial from it, build `exact-first-csv-file-loading` and run
-`sol378-bitmap-private.py s-opwh` without the old `mips-do` override.
+The 1,107-byte trial predates the selected advancing-cursor source. For the
+current private ABI and cleanup, build `exact-first-csv-file-loading` and
+replay its linked image; the older standalone trial is not required.
 
 Reusing the base-level, mip-load, or palette loop index for uploads does not
 recover the guard without the EBX allocation. See `sol393-upload-index-reuse.txt`
@@ -552,12 +550,16 @@ build emits 1037 including switch data, differing at its frame allocation. A
 shared destination-pointer control is byte-neutral. Neither gets partial credit.
 The actual DDS/creation source is included, not replaced by mock functions.
 
-The current comparison unit is `exact-first-csv-file-loading`. Build it,
-then select loader `0x00409080` with `scripts/compare-linked-unit.py` as shown
-above. The upload owns two compact switch tables; use
-`build/bitmap-texture-work/sol103-upload-proof.py` on the linked image for
-its full payload. Both functions still differ. Earlier semantic evidence is
-in `build/frontier-bitmap-texture-20261030` and the matching `.analysis` scope.
+Build `exact-first-csv-file-loading` and compare the loader as shown above.
+The upload owns two compact switch tables and needs this separate replay:
+
+```sh
+scripts/repo-python build/bitmap-texture-work/sol103-upload-proof.py build/match-units/ExactFirst_CsvFileLoading
+```
+
+The selected loader still differs at 11 bytes and the upload at 98. Earlier
+semantic evidence is in `build/frontier-bitmap-texture-20261030` and the
+matching `.analysis` scope.
 
 ## Pixel-cursor source control, 2026-11-09
 

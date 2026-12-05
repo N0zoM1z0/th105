@@ -524,7 +524,9 @@ all four calls select the exact native provider, but changes the root frame,
 cleanup and dispatch; that variant is not selected. The 126-byte tree advance
 and 100-byte node allocation remain exact. All are compiler-owned.
 
-Current evidence under `build/scenario-command-work/`:
+The `RootCompleteRelocations` files below describe the earlier linked provider
+experiment; use the COFF comparison at the top for the current interpreter.
+Its evidence is under `build/scenario-command-work/`:
 
 - `string-operations-origin-compare.json`, `current-standalone-compare.json`;
 - `build-current-root.py`, `RootCompleteRelocations-commands.json`,
@@ -546,8 +548,9 @@ scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update 
 For the focused linked comparison, the retained `sol-link-trial.py` takes a
 copy of the current root as its source argument. Set
 `TH105_SCENARIO_OPAQUE_CSV=1 TH105_SCENARIO_STRICT_COFF_TREE=1` to use the
-native CSV and text-tree providers. The two root comparisons report the +81
-mismatch. `sol-cont10-linked-boundaries.py` reads the selected bodies out of
+native CSV and text-tree providers. The earlier linked and COFF comparisons
+at that checkpoint both reported a mismatch at `+0x51` (81 bytes).
+`sol-cont10-linked-boundaries.py` reads the selected bodies out of
 the linked PE; it verifies both iterator calls, reports the `find` mismatch,
 and checks the unchanged root EH sections.
 The earlier padding correction, caller-owned render temporaries and exact

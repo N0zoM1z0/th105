@@ -39,19 +39,21 @@ extents and relocations. Historical objects or receipts do not replace it.
   Rebuild the selected graph with `exact-first-csv-file-loading`; the
   [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md) distinguishes the
   unmatched loader from its exact linked peers.
-- `build/scenario-command-work/` retains the `RootCompleteRelocations` link,
-  `RootCompleteRelocations-commands.json`, real provider objects and the stack
-  listing. Its scoped link uses the current `ExactFirst_CsvFileLoading.link.json`
-  and prebuilt providers in `build/match-units/`. Keep these when pruning the
-  old trial objects; see the [interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+- `build/scenario-command-work/` retains the historical
+  `RootCompleteRelocations` link, its commands, provider objects and stack
+  listing for provider comparisons. Use the current COFF recipe in the
+  [handoff](RE_HANDOFF.md) for the interpreter baseline. The private linked
+  recipes also read the CSV link manifest and provider objects in
+  `build/match-units/`; regenerate those with their owning units if missing.
 - C2 traces use `build/bgm-frame-work/c2.pdb`, its symbol map, `c2dis.py` and
   `build/reimu-tail-work/opnames.json`. Keep these shared diagnostic inputs even
   if the old Reimu or BGM trial images are discarded. Score's active address
   formation traces (`sol69-*` and `sol98-*`, including the traced objects)
   remain under `build/score-load-work/`.
-- Keep the remaining [bitmap guard trial](BITMAP_TEXTURE_LOADING_2026_10_30.md#private-loader-and-mip-loop-trial)
-  (`build/bitmap-texture-work/SolBitmap378-s-opwh+mips-do.*`) and the
-  [UDP owner cleanup trial](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md)
+- The bitmap loader and upload diagnostics in `build/bitmap-texture-work/`
+  use the selected `exact-first-csv-file-loading` link. Keep the replay recipes
+  and current reports, not numbered copies of that link's trial objects and maps.
+- Keep the [UDP owner cleanup trial](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md)
   (`build/udp-ctor-work/address-deque-tidy-ob0*`). The old BGM start trial
   images are no longer needed: the exact BGM call chains replay through
   `exact-first-bgm-loading-worker` and `exact-first-bgm-playback-worker`.

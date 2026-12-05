@@ -42,11 +42,11 @@ The strict-FP render source is 756 bytes both before and after, byte-identical
 SHA256 `d07d00e4dd3183071fce35c2fd4567568b1edf70a5629763248c5caeac38a3cf`.
 Target SHA256 remains
 `c521a6318217f285e593bff562969f8b7b7ef4687b7e26884df446cb476416eb`.
-Native 12/source8 frame and COM scheduling remain unresolved. The renderer is
-now reproducible in `exact-first-ctile-render`, not newly source-present or
-exact. A preliminary private build accidentally selected default FP and
-emitted 728 for both forms; it was not used as the strict-FP proof. Corrected
-before/after provenance explicitly records the strict profile.
+At the owner-consolidation checkpoint the target reserved 12 bytes and the
+source reserved eight; COM scheduling also differed. `exact-first-ctile-render`
+reproduces the strict-FP comparison. A preliminary default-FP build emitted
+728 bytes for both forms and was not used as evidence. The selected source
+has since recovered the frame and COM schedule, as described below.
 
 ## Shared rounding samples
 
@@ -104,19 +104,9 @@ that frame and extent. Keep the six-difference COFF shape; switching this
 unit to the linked profile alone does not recover the unaddressed word.
 See `build/ctile-render-work/sol499-strict{,-scalar}-compare.json`.
 
-## Verification and accounting
+## Owner-consolidation checks
 
-- Fresh formal wrapper 37/copy164/Growmap341 comparisons pass.
-- Full page 1155/1106 and render 756/756 comparisons remain explicit mismatches.
-- `audit-ctile-real-owner.py`: full RTTI247, table 16, weak fallback/scalar31,
-  copy 164, wrapper 37 and actual native/source copy ownership pass.
-- Existing unchanged generic implicit-lifetime gate freshly validates 17 roots,
-  1434 bytes; source pins now point to the actual owner/Tile/base/color headers.
-- Existing unchanged Growmap gate freshly validates 341, with actual CTile
-  decorated symbols. Thresholds, matching rules and origin policy unchanged.
-- Five table tests reject extra slots, wrong roles, hidden addends and each
-  of 16 one-byte native-slot mutations.
-- No matches.csv or function-origins.csv changes. Exact 1429/443911,
-  source 1636/authored1655/mapped1823/review300/excluded2072 stay. Units 812.
-
-Native work serial CPU 0/nice10, original pinned target, no IDA semantics or push.
+The wrapper (37 bytes), implicit copy (164) and SDK Growmap (341) matched
+with the real owner. `audit-ctile-real-owner.py` also checked the 247-byte RTTI
+closure, 16-byte table and 31-byte deleting fallback. The page and renderer
+remained nonexact. See [generated progress](PROGRESS.md) for current totals.

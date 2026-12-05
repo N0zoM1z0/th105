@@ -43,6 +43,17 @@ context rather than trying to remove COFF-only state resets in source.
 the focused EH replay; see also `sol497-worker-current-provider-link.txt`
 and `sol496-tick-readiness.txt` in the same directory.
 
+Moving just the second `_controlfp_s` into the try block moves the EH state
+store but still merges the stack cleanups. Grouping the FPS counts and next
+clock value in a snapshot likewise leaves the 767-byte link and 668-difference
+count unchanged. Separate graphics notifications grow the link to 790 bytes
+and emit a third listener wait rather than the target's two. None of these
+controls is selected. Native code clears EBX before the first FP call and on
+both back-edges to the running test at `0x00408256`. The linked candidate
+instead clears it after the timestamp subtraction on each trip. Compare that
+zero lifetime before revisiting the catch.
+See `build/application-control-work/sol520-startup.txt`.
+
 ## Earlier: frame pacing and FPS snapshots
 
 The pending-presentation branch and failed immediate presentation now share

@@ -1,14 +1,14 @@
 # TH10.5 reconstruction handoff
 
-Target only the original Japanese TH10.5 v1.06a executable,
+Reconstruct only the original Japanese TH10.5 v1.06a executable,
 `resources/th105.exe`, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-[Generated progress](PROGRESS.md) comes from the ledgers. `implemented.csv`
-records selected source; `matches.csv` records exact authored bodies.
+[Generated progress](PROGRESS.md) comes from the ledgers: `implemented.csv`
+records selected source; `matches.csv` records exact authored bodies. A
+locally matching span or a rebased diagnostic is not an exact entry.
 
 Read [AGENTS.md](../AGENTS.md), the [matching contract](BUILD_MATCHING.md),
-and the [local artifact notes](ARTIFACTS.md). Before changing reconstruction
-source, check the worktree, target, and current ledger:
+and [local artifact notes](ARTIFACTS.md). Before changing reconstruction source:
 
 ```sh
 git status --short --branch
@@ -17,87 +17,85 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
 ```
 
-Run VC8 builds serially with `nice -n 10`. Compare only affected units and
-accepted consumers, including all owned relocations, switch data, and EH.
-Use the pinned raw PE when there is no freshly attested analyzer session.
-Commit verified checkpoints as `gpt-6.2-sol: <summary>`.
+Check `uptime` and `free -m` before native builds. Run VC8 jobs one at a time,
+with a timeout and low priority; defer them under memory or swap pressure.
+Use pinned raw PE bytes when no analyzer session has passed the target and
+mapped-byte checks. Compare the affected units and accepted consumers, including
+owned relocations, switch data and EH. Before committing source or ledger
+changes, run `python3 scripts/ci.py`. Commit verified checkpoints as
+`gpt-6.2-sol: <summary>`.
 
-## Largest open function: Scenario interpreter
+## Start here: Scenario interpreter `0x00458440`
 
-`CScenarioData::update` (`0x00458440`) is still a diagnostic candidate in
-[`ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp), not a
-selected implementation. The current COFF build has the native 6,121-byte
-body and 6,216-byte payload, with 1,208 differences, 21 of 23 switch destinations
-and eight of nine unwind receivers matching. Cases 4 (288 bytes) and 12
-(130 bytes) match, as do both slot-query helpers in their own unit.
+`CScenarioData::update` is the largest open authored function. It is a
+[diagnostic candidate](../src/battle/ScenarioCommandUpdate.cpp), not a selected
+implementation. COFF emits the native 6,121-byte callable and 6,216-byte
+payload, with 1,208 differences, 21 of 23 switch destinations, and 249 of 250 EH
+bytes matching. Cases 4 and 12 match completely, as do the two slot-query
+helpers in their own unit. Leave the slot activity provider outlined and the
+character lookup external.
 
 ```sh
-nice -n 10 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
+nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 scripts/repo-python build/scenario-command-work/sol-scnext-envelope.py build/match-units/ExactFirst_ScenarioCommandUpdate.obj
 ```
 
-The callable comparison is expected to fail. The second command checks the
-switch data and cleanup receivers as well. `sol370-current-envelope.json`
-records the first difference at `0x00458662`, the saved deque head. Start
-with the separate four-byte deficit in the second pop: its checked read
-matches, but the compiler shares a zero register across the two stores.
-Forcing the real pop and SDK `front()` inline did not change that span.
-The ordered-marker control gives a 1,094-byte common prefix but moves all
-switch destinations. Keep the newly recovered call context: binding the
-signed slot byte and leaving the character getter external closes case 12
-without changing any other bytes. `sol427-full-proof.json` records the
-complete payload and all EH records. See the
-[interpreter note](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
+The first command is expected to report a mismatch; the second diagnoses the
+switch and unwind receivers. `build/scenario-command-work/sol427-full-proof.json`
+records the complete payload and EH replay. The first difference at `0x00458662`
+is the saved deque head. Focus on the separate four-byte deficit in the second
+pop: the checked read matches, but VC8 shares a zero register for two native
+immediate stores. Inlining the real pop and SDK `front()` did not change it.
+Case 2's outgoing string homes also affect its size and one unwind receiver;
+explicit copies did not move them. Preserve the later dispatch destinations.
 
-## Closest large closure: bitmap texture loader
+The historical `RootCompleteRelocations` link is useful for provider comparisons,
+not as a current baseline. The newer private `sol507-current-ltcg.py` recipe
+still needs the real `battle_camera_wave_x`, `battle_camera_wave_y`, and
+`FighterPhaseContext::reset_slot_state_465040` providers. Continue with COFF
+rather than substituting stand-ins. [Interpreter notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 
-`TextureFileLoading::load` (`0x00409080`) has 11 differences at the native
-1,106-byte extent. The advancing ESI cursor and EAX destructor argument
-now match. The 16-bit square-sizing branch has three differences starting
-at `0x004093AE`; its two dimension assignments are in the opposite order.
-The upload level and texture cell still exchange EDI and EBX (eight bytes).
-All 112 loader EH bytes, the 99-byte Title caller and the 696-byte DDS child
-match. [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-advancing-mip-cursor).
+## Other open roots and the next useful comparison
 
-## Other open work
-
-- **Design loader `0x0040B000`:** 1,283 differences in 2,696 bytes. Preserve
-  the complete cleanup EH and exact 116-byte sprite prefix. The candidate
-  spills a handle address at `0x0040B4CB`; the native code keeps the index
-  for a late vector-base reload. Grouping number fields only made the
-  signature share another stack slot instead of reaching `ESP+0xAC`.
-  [Details](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- **Font markup `0x00411FA0`:** both linked consumers emit 1,730 of 1,744
-  bytes and use the native two direct string compares and five SDK equality
-  calls. They retain all four unwind states and parents. The separate COFF
-  body is unchanged at 516 differences; the linked renderer still passes
-  the cursor in EDX instead of the font. Next address that entry allocation
-  and the placement cleanup. [Frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
-- **Bitmap upload `0x0041AE60`:** 98 differences in the native 954-byte
-  callable / 1,041-byte envelope. The index-first row and pixel updates
-  restore the indexed RLE extent and the last displaced switch entry. Both
-  selector maps, all eight destinations and both direct-color raw arms
-  match. The remaining differences are in register allocation and stack
-  homes across the RLE and indexed raw arms.
-  [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-indexed-rle-extent-and-switch-destinations).
-- **Application worker `0x004081E0`:** the COFF body remains at 680
-  differences. The real-provider link emits 767 of 771 bytes and recovers
-  the complete catch and continuation four bytes early. The frame, merged
-  FP cleanups and loop-entry code remain open.
-  [Details](APPLICATION_CONTROL_WORKER_2026_10_16.md).
+- **Design loader `0x0040B000`:** 1,283 differences in the 2,696-byte payload.
+  Preserve the complete cleanup EH and exact 116-byte sprite prefix. The
+  candidate reloads a saved handle address near `0x0040B4CB`; the native code
+  keeps the index for a late vector-base reload. The signature home and reuse of the
+  number rectangle seed as the map result are separate questions.
+  [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+- **Font markup `0x00411FA0`:** both real links emit 1,730 of 1,744 bytes,
+  with the native two direct string compares and five SDK equality calls.
+  Their FuncInfo and unwind maps match; placement cleanup and entry allocation
+  do not. The renderer passes the cursor in EDX, where the target passes the
+  font. Standalone COFF remains at 516 differences. Replay the standalone
+  `gpt-web-text-font-render` and both linked consumers
+  (`gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`) after
+  changing shared source. [Font notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
+- **Bitmap loader `0x00409080`:** 11 differences in 1,106 bytes. Three are
+  in the 16-bit square-sizing arm at `0x004093AE`; the other eight exchange
+  the upload level and texture cell between EDI and EBX. All 112 loader EH
+  bytes, the 99-byte Title caller and the 696-byte DDS child match.
+  [Loader notes](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-advancing-mip-cursor).
+- **Bitmap upload `0x0041AE60`:** 98 differences in 954 callable / 1,041 payload
+  bytes. Both selector maps, all eight destinations and the two direct-color
+  raw arms match. Work on register ownership and stack homes in the RLE and
+  indexed raw arms. [Upload notes](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-indexed-rle-extent-and-switch-destinations).
+- **Application worker `0x004081E0`:** 680 differences in COFF; the real-provider
+  link emits 767 of 771 bytes. It matches the catch and continuation only after
+  rebasing them four bytes. The frame, merged FP stack cleanups and loop entry
+  still differ. [Worker notes](APPLICATION_CONTROL_WORKER_2026_10_16.md).
 - **CTile render `0x004099F0`:** six x87 stack displacement differences in
-  756 bytes. The scalar trial has the native instruction schedule and one
-  shared rounding slot, but reserves 8 bytes instead of 12; all 52 changed
-  ESP displacements are four bytes lower. Keep the selected body while
-  tracing stack packing. [Details](CTILE_REAL_OWNER_2026_11_02.md#scalar-rounding-isolates-the-frame-size).
-- **CSV parser `0x0040F200`:** `std::string::clear()` restores the checked
-  helper boundary and reduces the selected body to 589 bytes versus 575
-  native. The EDI receiver and switch destinations remain open. The row
-  provider control recovers the no-pop return and both funclets.
-  [Details](CSV_FILE_LOADING_2026_10_29.md#string-clear-restores-the-parsers-frame).
+  the selected 756-byte COFF body. The scalar trial shares the correct round-trip
+  slot but reserves eight rather than twelve bytes. The real strict LTCG context
+  emits an aligned EBP frame instead. [Tile notes](CTILE_REAL_OWNER_2026_11_02.md#scalar-rounding-isolates-the-frame-size).
+- **CSV parser `0x0040F200`:** selecting `std::string::clear()` restores the
+  checked-helper boundary. Its callable is 589 bytes versus 575 native. The EDI
+  receiver and switch destinations remain open; the outlined row-provider trial
+  recovers the no-pop return and both funclets.
+  [CSV notes](CSV_FILE_LOADING_2026_10_29.md#string-clear-restores-the-parsers-frame).
 
-BGM start and update no longer need a separate scratch graph for verification.
-`exact-first-bgm-loading-worker` checks start and its Ogg/SFL chain;
-`exact-first-bgm-playback-worker` checks update, stop, and volume. See the
-[BGM note](BGM_PLAYBACK_WORKER_2026_10_31.md) for why the scoped VC8 settings
-are different in the two links.
+Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild this unit
+once for a change in that aggregate. The unit checks accepted peers; use the
+scoped recipes in the topic notes for the nonexact roots, including upload's
+complete switch graph. The ordinary linked callable comparison alone does not
+close that upload boundary.
