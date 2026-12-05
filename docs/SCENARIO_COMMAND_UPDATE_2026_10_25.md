@@ -216,15 +216,23 @@ Putting local input before synchronized input shifts all 23 switch entries.
 Calling the actual pop provider stays outlined and loses the native cursor
 checks in this path. See `build/scenario-command-work/sol275-result-owner.txt`.
 
-The Case 1 reset scan already rejoins the target at `0x00458CC0`. Its entry
-is four bytes early because of the preceding code; VC8 fills the resulting
-alignment gap with a short jump and a three-byte LEA instead of the target's
-one-byte NOP. Rewriting the scan as a `for`, spelling out the break, or binding
-the map is byte-neutral. A fresh local iterator shifts the dispatch and loses
-the current comparison. The marker predicate and string-reference controls
-also failed to retain both the frame and the marker schedule. Keep the reset
-scan and revisit its entry after fixing the upstream extent. See
-`build/scenario-command-work/sol291-case1-scope.txt`.
+Case 1 enters four bytes early, but its reset scan rejoins the target at
+`0x00458CC0`. VC8 fills the gap with a short jump and three-byte LEA instead
+of the target's one-byte NOP. The next 305 bytes, through both suffix searches,
+match at their native addresses. Of the 1,208 unequal payload bytes, only 19
+are in the 2,994 callable bytes from case 3 onward. Address the second pop's
+four-byte deficit and the independent suffix tail before revisiting those
+later cases. Rewriting the reset scan as a `for`, spelling out the break, or
+binding the map was byte-neutral; a fresh iterator displaced the dispatch.
+See `sol291-case1-scope.txt` and `SolSc488-result-exit-positive.bin` under
+`build/scenario-command-work/`.
+
+In the ordered-marker control with a named preceding iterator, moving just
+the continuation flag's initialization before the second `_mbsrchr` keeps
+the 1,094-byte prefix and all nine unwind receivers, but makes both suffix
+arms start 12 bytes later. VC8 spills the zero before the search and emits
+two separate continuation test tails instead of sharing the test. Keep the
+flag initialization after both searches (`sol495-suffix-flag-initialization.txt`).
 
 The pinned VC8 RTM compiler and headers, and separately SP1 with `/Ob1`,
 produce the same relocated COFF payload as the baseline (`cbb12263…`).
