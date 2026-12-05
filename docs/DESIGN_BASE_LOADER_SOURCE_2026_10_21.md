@@ -33,7 +33,12 @@ under `build/design-load-work/`).
 
 The shared insertion tail and loop back-edge match at
 `[0x0040B9DA,0x0040B9FE)`. Only the sprite destination matches; the gauge and
-number bodies still need work.
+number bodies still need work. Moving the gauge kind read after the checked texture access
+shortens the payload by eight bytes even when height is captured first as in
+the target. Naming the width or copying the index does not prevent that change.
+The cleanup regions stay exact, but the number destination moves. Keep the
+early kind read while investigating how the target retains the checked index
+across the argument setup (`build/design-load-work/sol-turn8-gauge-arguments.txt`).
 
 Binding the number object's base pointer before the ID test gives the map
 insertion and SDK list insertion the same typed entry. VC8 now saves the

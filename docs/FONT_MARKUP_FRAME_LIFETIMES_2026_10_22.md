@@ -67,6 +67,14 @@ cursor and width on the stack. But that caller is now 328 bytes instead of
 frame pointer. Keep the private entry and use the export only to distinguish
 an ABI override from the native register allocation.
 
+Two exported-ABI controls isolate the renderer's byte-classification shape
+from the private parser call. Both match 325 of 326 renderer bytes, including
+that call at `0x0041276A`. One targets the wrong successor after `CMP AL,0xA0`
+(`0x0041271D`); the other uses `JE` rather than `JAE` after `CMP AL,0xFF`
+(`0x00412724`). Explicit branch labels did not recover both edges. Keep the
+private parser: without the export the call still puts the cursor in EDX.
+See `build/font-markup-work/sol-turn{7-lead-partition,8-lead-edges}.txt`.
+
 ## Inline the SDK token insertion in the linked parser
 
 The target constructs the deque element inside the token loop and calls

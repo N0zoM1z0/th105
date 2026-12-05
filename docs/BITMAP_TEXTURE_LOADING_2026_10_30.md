@@ -96,7 +96,10 @@ The remaining DWORD row is in the candidate's `ESP+0x28` instead of
 preheader stores also exchange order. Reusing `pitch` for the stride is
 byte-neutral, while pairing the row and stride grows the frame from
 `0x10` to `0x14`. The byte-stride form also changes the otherwise matching
-inner loop. Keep the typed row step (`sol515-upload-row-stride.txt`).
+inner loop. Sharing the stride across the RLE arms is byte-neutral. Sharing
+it with the raw DWORD-pixel loops moves ten bytes in the previously exact
+raw arms without recovering the DWORD RLE spills. Keep the typed row step
+(`sol515-upload-row-stride.txt` and `sol-turn8-upload-dword-stride.txt`).
 
 ## Separate the RLE pixel cursor from the row cursor
 

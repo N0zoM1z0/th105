@@ -49,6 +49,14 @@ leaves ten differences in case 12. The diagnostic `_ReadBarrier()` isolated
 the read motion, but the current call context reaches the same bytes without
 it. See `sol420-wave-provider.txt` and `sol426-slot-width.txt`.
 
+Separating the marker exits with `break`, testing the plain-text arm first,
+or sharing erase/rebuild between the marker arms did not preserve the native
+switch layout. Sharing erase/rebuild merges work the target duplicates and
+shortens the 6,216-byte payload to 6,032 bytes. Ordered marker tests can still
+recover the ninth unwind receiver, but the tested exit shapes all shift
+later cases. The selected comparison remains at 1,200 differences. See
+`build/scenario-command-work/sol-turn8-marker-arms.txt`.
+
 ## Current-provider link
 
 The camera update at `0x00426DF0` calls the same float-returning orientation
