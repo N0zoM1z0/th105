@@ -5,6 +5,17 @@ v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete parser remains nonexact.
 
+## Ruby locals and output pointers
+
+The adjacent native width and height output homes do not point to a simple
+pair fix. Grouping those two live pointers in an aggregate leaves all 1,744
+bytes of the candidate unchanged. Giving the pair a constructor instead
+shrinks the frame to `0x314`, farther from the native `0x31C`. Grouping the
+ruby font and its configuration in a single object keeps `0x318` and makes
+the unwind funclet call the new object's destructor instead of the font's.
+Keep the separate locals and follow the tokenizer's allocation/copy lifetimes
+instead. Results are in `build/font-markup-work/sol295-ruby-record.txt`.
+
 ## Ruby cleanup and destructor visibility
 
 Making the real `TextFontOwner194` destructor visible to the standalone

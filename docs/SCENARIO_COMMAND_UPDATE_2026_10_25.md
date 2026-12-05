@@ -202,6 +202,14 @@ Both keep the first mismatch at `0x00458662`, the same switch destinations
 and the same cleanup receivers. See `sol294-{rtm,sp1-ob1}.json` in the same
 build directory. The mismatch survives these compiler controls.
 
+Both texture cases retain the same payload when their checked list entry's
+sprite is named before the virtual call. Case 8 already matches 670 of its
+675 bytes; its differences are the `BLACK` length register and the two
+handle homes. An explicit zero-handle object shortens that arm by 11 bytes
+and moves the later cases, rather than fixing the outgoing handle home at
+`0x0045982B`. Do not replace the implicit conversion in this candidate.
+See `build/scenario-command-work/sol296-render-handles.txt`.
+
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
 `ESP+0x38`, seven scan arguments at `+0x14`, and event and suffix iterator
