@@ -1,5 +1,25 @@
 # UDP request routing and peer admission
 
+## Keep report selection as an unsigned threshold
+
+Testing the report with `> 0` rather than `!= 0` restores the two native
+`JBE` encodings at `0x004156C1` and `0x00415782`. The 1,265-byte COFF
+body drops from 891 to 889 differences; all 38 relocations and the complete
+cleanup regions are unchanged. LTCG also switches both branches to `JBE`,
+but they are still displaced in its 1,290-byte body. All three `sendto` sites
+remain. The receive-loop payload is unchanged. The thread and lock entries,
+and the linked acceptance and rejection bodies with their cleanup EH, still
+match.
+
+A 1,024-byte reply storage control gives a `0x444` frame rather than native
+`0x468`, without changing callable size. The exact original request reply
+capacity is still unknown. In the redirect loop, forcing the SDK index inline
+restores one checked access pattern, but does not recover both adjacent native
+bounds checks. The direct assignment also merges two send sites; its fixed-size
+`memcpy` variant keeps all three but moves more of the body. Keep the outlined
+accessor for now. See `build/receive-loop-work/sol-turn9-request-{selected-coff,eh,link,linked-peers}.json`
+and the `sol-turn9-request-{shape,inline}.txt` trials in the same directory.
+
 ## Observed boundary and ABI
 
 The original Japanese TH10.5 v1.06a executable has SHA-256

@@ -404,7 +404,7 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
             for (unsigned int index = 0; index < owner->peer_records_108.size(); ++index) {
                 if (request_peer(owner->peer_records_108, index).slot_10 != -1
                     && request_peer(owner->peer_records_108, index).reported_value_1c < best
-                    && request_peer(owner->peer_records_108, index).reported_value_1c != 0) {
+                    && request_peer(owner->peer_records_108, index).reported_value_1c > 0) {
                     best = request_peer(owner->peer_records_108, index).reported_value_1c;
                     selected = index;
                 }
@@ -417,7 +417,7 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
                  offset < owner->peer_records_108.size() && offset < 4; ++offset) {
                 unsigned int index = (selected + offset) % owner->peer_records_108.size();
                 if (request_peer(owner->peer_records_108, index).slot_10 != -1
-                    && request_peer(owner->peer_records_108, index).reported_value_1c != 0) {
+                    && request_peer(owner->peer_records_108, index).reported_value_1c > 0) {
                     reply.redirect.endpoints_05[count] = request_peer(owner->peer_records_108, index).endpoint_00;
                     ++count;
                 }
