@@ -77,6 +77,16 @@ uses settled `ESP+0x1C` instead of `+0x44`. With arguments pushed, this is
 short displacement accounts for all three bytes of the command's size deficit.
 The first outgoing string instead lives at settled `+0x24` rather than `+0x1C`.
 
+Explicit copy construction, a full-range substring copy, and a direct call
+from case 2 with the SDK copy constructor inlined all reproduce the same
+payload and unwind operand. Naming the slot and color fields instead
+reschedules the pushes without moving either string home. The missing
+long displacement depends on the enclosing frame, not on implicit versus
+explicit copies (`build/scenario-command-work/sol517-outgoing-string-sources.txt`).
+Computing the `@` flag first fixes the first string's home and its unwind
+operand, but the second only moves to `+0x2C` and the dispatcher shifts
+(`sol517-marker-flow.txt`).
+
 A pretest `while (!s.state_50c)` replaces the guarded `do` loop. VC8 no
 longer inserts the eight-byte entry jump and alignment sequence, and still
 emits the footer load without `_ReadBarrier()`. The idle path jumps directly
