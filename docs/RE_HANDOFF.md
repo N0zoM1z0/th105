@@ -71,9 +71,12 @@ for lifetime trials; the optional paired link uses
   `0x00409431` after rebasing its upload call; it starts one byte late because
   of the level-count guard. Both loader loops, the 33-byte capabilities block,
   and all 112 EH bytes still match. Next isolate the DDS spills at `0x004090CD`
-  and the format arms' argument setup. Upload `0x0041AE60` still has 619
-  differences in the native 1,041-byte envelope, with both index maps matching.
-  See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
+  and the format arms' argument setup. Upload `0x0041AE60` has 600
+  differences in the native 1,041-byte envelope. The indexed row guard now
+  puts the destination load after the height branch; both selector maps
+  still match. The next mismatch to isolate is the entry allocation of the
+  destination to EDI instead of ESI. See the
+  [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md).
 - **BGM stream update `0x00402C10`:** 958 bytes versus native 943. The complete
   relocated comparison isolates the aligned prologue and seven exits; C2
   inherits alignment from both callers even with update in a separate CIL

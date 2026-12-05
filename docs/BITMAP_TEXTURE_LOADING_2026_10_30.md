@@ -123,6 +123,34 @@ exact-first-csv-file-loading --address 0x00419A60 --json`. The exact caller
 edge is `0x00408FF6`; `build/bmp-work/sol101-selected-compare.json` includes
 that witness, the EH regions and the 16 unchanged exact peers.
 
+## Guard the indexed RLE row cursor
+
+In the 8-bit RLE arm of `TextureFileLoading::upload`, initialize the row
+index before testing the height, then bind the destination row only after
+that test. The guarded `do` loop restores the order of the row-index spill,
+height branch and output-pointer load seen at `0x0041AEB9..0x0041AEC7`.
+Testing height before initializing the row index puts its spill on the wrong
+side of the branch. The stack homes and the EBX/EDI assignment still differ.
+
+The linked payload remains 1,041 bytes (953 callable, 88 alignment and
+tables) and drops from 619 to **600 differences**. Both 25-byte selector
+maps and the same four of eight destinations match. `sol315-upload-proof.json`
+compares all 12 HIGHLOW fields and the full payload; `sol315-peers.json`
+confirms all 17 exact peers. The bitmap loader and Design loader reproduce
+their prior canonical payloads, including their cleanup comparisons. See
+`build/bitmap-texture-work/sol315-bitmap-replay.json` and
+`sol315-neighbor-replay.json`.
+
+At the remaining entry mismatch `0x0041AE68`, native schedules the format
+extension before saving EBP and reads the destination into ESI before saving
+EDI; the source loads it into EDI after the saves. The raw 16-bit arm already
+has the native 132-byte extent and copy loop, but its row registers and
+stride homes are reversed. Byte-pointer stepping for the raw buffers is
+byte-neutral. Guarded cursors in both remaining RLE arms add two reachable
+instructions but move the case boundaries; keep those changes out of the
+selected source. See `sol306-upload-branches.txt`, `sol310-upload-byte-steps.txt`
+and `sol311-upload-cfg.txt`.
+
 ## Pixel upload frame and case boundaries
 
 Advancing a typed pixel pointer in the 8-bit RLE loop and taking a typed row
