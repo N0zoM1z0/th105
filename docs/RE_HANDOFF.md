@@ -80,10 +80,11 @@ See the [bitmap note](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-loaders-n
   match. The remaining differences are in register allocation and stack
   homes across the RLE and indexed raw arms.
   [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#restore-the-indexed-rle-extent-and-switch-destinations).
-- **Application worker `0x004081E0`:** 680 differences in 783 bytes versus
-  771 native. The worker record restores the EBP base and catch receiver.
-  The frame is still four bytes short at `0x004081F3`; the first two cdecl
-  cleanups merge. [Details](APPLICATION_CONTROL_WORKER_2026_10_16.md).
+- **Application worker `0x004081E0`:** the COFF body remains at 680
+  differences. The real-provider link emits 767 of 771 bytes and recovers
+  the complete catch and continuation four bytes early. The frame, merged
+  FP cleanups and loop-entry code remain open.
+  [Details](APPLICATION_CONTROL_WORKER_2026_10_16.md).
 - **CTile render `0x004099F0`:** six x87 stack displacement differences in
   756 bytes. The scalar trial has the native instruction schedule and one
   shared rounding slot, but reserves 8 bytes instead of 12; all 52 changed

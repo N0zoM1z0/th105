@@ -20,6 +20,29 @@ the worker's biased frame unchanged. Reading the whole loop through the record
 instead of just saving the catch receiver reloads the pointer after calls and
 is worse. See `sol411-worker-receiver.txt` and `sol412-worker-scope.txt`.
 
+## Real linked providers recover the catch and continuation
+
+Linking the current worker record with the actual scene, scheduler and
+callback providers removes both COFF-only EH state resets. This build emits
+767 bytes versus 771 native. With the catch span rebased for diagnosis, all
+78 bytes of the catch and continuation match, including FP cleanup, listener
+removal and the GS check. The catch is still four bytes early in the full
+body, so its descriptor differs at `0x006E4C0C`. FuncInfo, unwind map, try
+record and the int type descriptor match after relocation; the GS handler
+still reads the cookie four bytes too high.
+
+The full linked comparison keeps a seven-byte ESP self-LEA skipped by the
+initial loop-entry jump and has 668 differences. The extra jump/alignment,
+merged FP stack cleanup and missing EBX zero before the loop remain. An
+explicit loop exit changes COFF but reproduces all 767 linked bytes. Moving
+the rendering flag to tick or worker scope loses the plain EBP frame;
+wrapping the two FP calls in inline members is byte-neutral in COFF. Keep
+the selected worker and investigate the normal loop in the real linked
+context rather than trying to remove COFF-only state resets in source.
+`build/application-control-work/sol497-worker-catch-relocated.txt` records
+the focused EH replay; see also `sol497-worker-current-provider-link.txt`
+and `sol496-tick-readiness.txt` in the same directory.
+
 ## Earlier: frame pacing and FPS snapshots
 
 The pending-presentation branch and failed immediate presentation now share
