@@ -219,13 +219,18 @@ Both keep the first mismatch at `0x00458662`, the same switch destinations
 and the same cleanup receivers. See `sol294-{rtm,sp1-ob1}.json` in the same
 build directory. The mismatch survives these compiler controls.
 
-Both texture cases retain the same payload when their checked list entry's
-sprite is named before the virtual call. Case 8 already matches 670 of its
-675 bytes; its differences are the `BLACK` length register and the two
-handle homes. An explicit zero-handle object shortens that arm by 11 bytes
-and moves the later cases, rather than fixing the outgoing handle home at
-`0x0045982B`. Do not replace the implicit conversion in this candidate.
-See `build/scenario-command-work/sol296-render-handles.txt`.
+With the outlined slot providers, case 7 now matches 405 of 407 bytes.
+The two differences at `0x004595D8` and `0x004595E1` are one slot: the SDK's
+new node lives at settled `ESP+0x24` instead of `+0x1C` across `_Incsize`.
+Direct `push_back` with forced SDK inline visibility emits the same bytes;
+a named render entry changes the cleanup frame. Sharing the texture output
+locals across Stand and the backdrop commands shrinks the frame, loses a
+cleanup home and moves the dispatch. Keep the independent lifetimes.
+Case 8 remains 670/675: naming its sprite is byte-neutral, and an explicit
+zero-handle object shortens the arm by 11 bytes instead of fixing its stack
+homes. See `build/scenario-command-work/sol323-shared-lifetimes.txt`,
+`sol326-list-owner.txt`, `sol331-prefix-and-case7.txt`, and
+`sol296-render-handles.txt`.
 
 COFF still emits the native **6,121 callable / 6,216 payload bytes** and
 replays all 280 relocations. The frame `0x288`, saved receiver at settled
@@ -280,6 +285,19 @@ from `data() + size()` reproduces `end()` byte for byte. Advancing through
 a by-value helper is also neutral; advancing by reference adds 16 bytes and
 shifts the switch. See `sol112-*` and `sol157-suffix-checks.txt` under
 `build/scenario-command-work/`.
+
+The real outlined slot providers extend the ordered-marker control's exact
+prefix to 1,094 bytes, ending at `0x00458886`. Both the named preceding
+iterator and the separately checked final end bound by reference retain that
+prefix and all nine cleanup receiver encodings. The reference gives the
+native 132-byte case 2 with only three displaced call operands, but grows the
+full payload to 6,248 bytes instead of the preceding iterator's 6,232. Both
+still enter case 1 four bytes early. Keep the current unit; the useful next
+comparison is the iterator materialization between the marker test and
+case 2, not another provider-visibility trial. The real lock wrappers and
+the synchronization state's empty test are already byte-neutral. See
+`sol327-string-end-order.txt`, `sol328-lock-visibility.txt`,
+`sol330-input-ownership.txt`, and `sol331-prefix-and-case7.txt`.
 
 The diagnostic link with the font-command change and native CSV/tree
 providers also returns at `+0x525`, but chooses frame `0x290` (first difference
