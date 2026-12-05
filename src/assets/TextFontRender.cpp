@@ -6,6 +6,11 @@
 #include <deque>
 #include <string.h>
 
+#ifdef TH105_TEXT_FONT_LINKED
+// The tokenizer owns the SDK insertion and its placement-construction cleanup.
+template __forceinline void std::deque<std::string>::push_back(const std::string &);
+#endif
+
 struct HWND__;
 
 namespace th105 {

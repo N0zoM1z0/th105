@@ -67,10 +67,12 @@ match. [Details](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-advancing-mip-
   for a late vector-base reload. Grouping number fields only made the
   signature share another stack slot instead of reaching `ESP+0xAC`.
   [Details](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- **Font markup `0x00411FA0`:** 516 differences in the 1,744-byte COFF body.
-  LTCG restores the four early deque stores and separate `new[]` cleanup,
-  but keeps the buffer in EBX and passes the cursor in EDX instead of the
-  font. An explicit private `__fastcall` does not change that allocation.
+- **Font markup `0x00411FA0`:** the linked parser now inlines the SDK
+  deque insertion and matches all four unwind states and parents. The color
+  link emits 1,714 of 1,744 bytes; the static text-texture link emits 1,687.
+  The separate COFF comparison is unchanged at 516 differences. The linked
+  renderer still passes the cursor in EDX instead of the font. Next isolate
+  the two native string-compare boundaries and the placement cleanup.
   [Frame note](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
 - **Bitmap upload `0x0041AE60`:** 98 differences in the native 954-byte
   callable / 1,041-byte envelope. The index-first row and pixel updates

@@ -24,6 +24,35 @@ cursor and width on the stack. But that caller is now 328 bytes instead of
 frame pointer. Keep the private entry and use the export only to distinguish
 an ABI override from the native register allocation.
 
+## Inline the SDK token insertion in the linked parser
+
+The target constructs the deque element inside the token loop and calls
+`_Growmap` when it needs another block. The linked build instead outlined
+all of `push_back`. An explicit inline instantiation of the SDK method
+restores that boundary in both real linked consumers, without changing the
+COFF build. The color link grows from 1,602 to 1,714 bytes; the text-texture
+backend emits 1,687. The selected renderer is unchanged in both links
+(326 bytes, 80 differences).
+
+Both linked parsers recover the four unwind states, including the placement
+construction, and match the complete FuncInfo and unwind map. The placement
+cleanup is still a jump rather than the target's 23-byte argument setup and
+call. The import-runtime parser has 1,421 callable differences and the static
+parser has 1,408 after replaying their 62 REL32 and 12 DIR32 fields. See
+`build/font-markup-work/sol512-{color,texture}-parser.json`.
+
+The linked parser still takes the cursor in EDX. Naming the allocation
+capacity or making the token loop posttest does not change the linked body;
+a buffer/context/length record moves the frame without changing either end
+of the call. Explicit `br` and `ruby` comparisons through the real SDK
+string provider nearly restore the callable length (1,730 bytes), but the
+compiler also replaces the `/ruby` equality call with a direct compare.
+Keep the selected command
+comparisons while recovering their two native call boundaries. See
+`sol510-linked-parser-call-spans.txt` and
+`SolFont510-commands-native-compare+sdk-compare-boundary+sdk-inline-push.parser-replay.json`
+under `build/font-markup-work/`.
+
 ## LTCG already restores the deque initialization and allocation cleanup
 
 The 1,744-byte COFF body omits two of the early deque stores and leaves the
