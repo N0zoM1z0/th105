@@ -4,6 +4,22 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Recover the coordinate store order through guarded publication
+
+Keep the nonzero-ID test, map insertion and disable store together in an
+inline helper for the plain, gauge and number arms. VC8 now loads the next
+reader vtable slot before storing X in the plain arm and before storing both
+coordinates in the number arm. All 42 changed bytes match the target, bringing
+the full payload from 337 to **295 differences**. The plain arm now differs
+only at seven stack displacements. The gauge arm is unchanged. Keep the
+sprite's registration inline at its current site: using the helper there
+moves its coordinate stores out of order.
+
+All seven switch words and 120 EH bytes are exact. The 22 linked peers and
+four standalone entries still match. See `pi-design-object-publication-replay.json`
+and `pi-design-object-publication-exact-first-csv-file-loading.json` under
+`build/design-load-work/`.
+
 ## Restore the sprite's checked texture setup
 
 Bind the sprite receiver before looking up the checked rectangle. This

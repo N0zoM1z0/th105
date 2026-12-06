@@ -88,6 +88,16 @@ static __forceinline void read_design_gage_flip(CFileReader &reader,
     }
 }
 
+static __forceinline void publish_design_entry(
+    std::map<unsigned int, CDesignObjectBase *> &tree, unsigned int id,
+    CDesignObjectBase *entry)
+{
+    if (id != 0) {
+        tree.insert(std::make_pair(id, entry));
+        entry->enabled_14 = false;
+    }
+}
+
 void CDesignBase::load(const char *path)
 {
     FileReaderOwner file;
@@ -163,10 +173,7 @@ void CDesignBase::load(const char *path)
             CDesignObjectBase *object = new CDesignObjectBase;
             read_design_position(*reader, *object, coordinate);
             CDesignObjectBase *const entry = object;
-            if (object_id != 0) {
-                object_tree_20.insert(std::make_pair(object_id, entry));
-                object->enabled_14 = false;
-            }
+            publish_design_entry(object_tree_20, object_id, entry);
             objects_14.push_back(entry);
             break;
         }
@@ -183,10 +190,7 @@ void CDesignBase::load(const char *path)
             read_design_position(*reader, *object, coordinate);
             read_design_gage_flip(*reader, *object, input.gauge_flags);
             CDesignObjectBase *const entry = object;
-            if (object_id != 0) {
-                object_tree_20.insert(std::make_pair(object_id, entry));
-                object->enabled_14 = false;
-            }
+            publish_design_entry(object_tree_20, object_id, entry);
             objects_14.push_back(entry);
             break;
         }
@@ -207,10 +211,7 @@ void CDesignBase::load(const char *path)
                 input.width, input.height, input.columns, static_cast<float>(input.spacing),
                 input.integer_digits, input.fractional_digits, 0);
             CDesignObjectBase *const entry = object;
-            if (object_id != 0) {
-                object_tree_20.insert(std::make_pair(object_id, entry));
-                object->enabled_14 = false;
-            }
+            publish_design_entry(object_tree_20, object_id, entry);
             const std::list<CDesignObjectBase *>::iterator end = objects_14.end();
             // This is the SDK insertion used by push_back, without a returned iterator.
             objects_14._Insert(end, entry);
