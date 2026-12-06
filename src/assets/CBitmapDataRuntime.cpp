@@ -3,6 +3,7 @@
 #include "Png125Runtime.hpp"
 
 #include <new>
+#include <stddef.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -20,9 +21,10 @@ void __cdecl CBitmapData_png_read(
 
 CBitmapData::CBitmapData()
 {
+    typedef char PaletteOffset[offsetof(CBitmapData, palette_18) == 0x18 ? 1 : -1];
     format_04 = 0;
     buffer_1c = 0;
-    field_18 = 0;
+    palette_18 = 0;
     explicit_size_14 = 0;
 }
 
@@ -109,7 +111,7 @@ bool CBitmapData::load_bitmap(const char *path)
     }
     if (format_04 == 32 && source_bpp <= 24)
         format_04 = 24;
-    if (format_04 == 8 && field_18 == 0)
+    if (format_04 == 8 && palette_18 == 0)
         format_04 = 16;
 
     field_08 = info->width_04;

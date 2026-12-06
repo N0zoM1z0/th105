@@ -26,7 +26,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             const unsigned char *source=bitmap->buffer_1c;
             unsigned run=source[0],count=0;
             int index=0;
-            unsigned short color=reinterpret_cast<unsigned short *>(bitmap->field_18)[source[1]];
+            unsigned short color=bitmap->palette_18[source[1]];
             word_stride=pitch/2;
             int y = 0;
             if (y >= bitmap->field_0c) break;
@@ -42,7 +42,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
                             count = run < count;
                             if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
                             run = source[index];
-                            color = reinterpret_cast<unsigned short *>(bitmap->field_18)[source[index+1]];
+                            color = bitmap->palette_18[source[index+1]];
                         }
                         ++x;
                         ++pixel;
@@ -123,7 +123,7 @@ void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,C
             do {
                 unsigned short *row = static_cast<unsigned short *>(destination);
                 for(int x=0;x<bitmap->field_08;++x)
-                    row[x]=reinterpret_cast<unsigned short *>(bitmap->field_18)[source[x]];
+                    row[x]=bitmap->palette_18[source[x]];
                 destination = row + word_stride;
                 source += bitmap->field_10;
             } while (++y < bitmap->field_0c);
@@ -171,7 +171,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
         if (g_bitmap_texture_palette) {
             int index = 0;
             do {
-                bitmaps[index].field_18 = g_bitmap_texture_palette;
+                bitmaps[index].palette_18 = reinterpret_cast<const unsigned short *>(g_bitmap_texture_palette);
             } while (++index < 3);
         }
         CBitmapData *bitmap=bitmaps;
@@ -247,7 +247,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                     const long lock_status = (*output)->LockRect(level, &locked, 0, 0);
                     if (lock_status == 0) {
                         if (mip->format_04 == 8 && g_bitmap_texture_palette)
-                            mip->field_18 = g_bitmap_texture_palette;
+                            mip->palette_18 = reinterpret_cast<const unsigned short *>(g_bitmap_texture_palette);
                         upload(locked.pitch, mip->format_04, mip, locked.bits);
                         (*output)->UnlockRect(0);
                     }

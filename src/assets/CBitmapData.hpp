@@ -30,7 +30,7 @@ private:
     int field_0c;
     int field_10;
     unsigned int explicit_size_14;
-    unsigned int field_18;
+    const unsigned short *palette_18;
     unsigned char *buffer_1c;
 };
 

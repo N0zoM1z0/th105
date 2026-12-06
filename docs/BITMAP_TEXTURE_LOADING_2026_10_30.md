@@ -117,6 +117,13 @@ and raises the count to 153. Keep the row and stride separate and keep the
 inner pixel increment rather than indexing from the row start
 (`sol-turn21-upload-cursors.txt`).
 
+The native WORD row and DWORD row both use settled `ESP+0x10`. The native
+WORD y and DWORD stride share `+0x28`, which the candidate assigns to the
+row instead. Using one C++ local for the WORD y and DWORD stride does not
+change the emitted homes. Giving just the WORD arm its own row preserves
+all destinations but raises the payload from 91 to 106 differences.
+See `sol-turn27-row-ownership.txt`.
+
 ## Separate the RLE pixel cursor from the row cursor
 
 For the WORD and DWORD RLE arms, pair the consumed-pixel count with the
@@ -579,6 +586,14 @@ silently corrected. Lock failure skips that level without replacing the creation
 HRESULT. Array destruction runs on every return.
 
 ## Pixel semantics
+
+`CBitmapData::palette_18` is a borrowed pointer to 16-bit colors. The loader
+copies the global palette address into this slot; the uploader indexes it
+with a byte in both indexed arms. The bitmap destructor frees only the pixel
+buffer at `+0x1C`. Typing the palette member leaves the constructor, BMP
+loader, and the linked bitmap loader and its cleanup exact. The complete
+upload and Design payloads are byte-identical to their previous candidates.
+See `sol-turn27-palette-*.json` under `build/bitmap-texture-work/`.
 
 Nonzero explicit_size selects run-length decoding. Eight-bit input uses byte
 run lengths and palette-index colors;16-bit uses WORD runs/colors;24/32-bit
