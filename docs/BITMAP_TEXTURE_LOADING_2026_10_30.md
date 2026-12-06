@@ -133,7 +133,11 @@ WORD y and DWORD stride share `+0x28`, which the candidate assigns to the
 row instead. Using one C++ local for the WORD y and DWORD stride does not
 change the emitted homes. Giving just the WORD arm its own row preserves
 all destinations but raises the payload from 91 to 106 differences.
-See `sol-turn27-row-ownership.txt`.
+A shared union of the two typed row pointers or one shared byte pointer
+reproduces the selected payload byte for byte. Using a byte pointer in only
+one arm raises the count to 106, like an independent typed row. The shared
+lifetime, not the pointer type, accounts for this change. See
+`sol-turn27-row-ownership.txt` and `sol-turn32-row-union.txt`.
 
 ## Separate the RLE pixel cursor from the row cursor
 
