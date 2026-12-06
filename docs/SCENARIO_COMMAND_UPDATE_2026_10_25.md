@@ -14,6 +14,26 @@ payload has **17 differences**, with all 23 switch destinations, 250 EH bytes
 and 230 ordered call sites preserved. See `pi-scenario-black-overload-proof.json`
 and `pi-scenario-black-overload-formal.json` under `build/scenario-command-work/`.
 
+## Keep the narrow caller declaration for queue publication
+
+The exact queue provider at `0x0042B270` consumes a DWORD slot and clears its
+upper half before passing it by address. That does not recover the caller's
+source type. Declaring `queue_control_word(unsigned int)` in the two callers
+moves the Scenario payload to 6,232 bytes and displaces all 23 switch entries,
+even with the explicit 16-bit cast left in place. The exact collector at
+`0x0042B460` also loses its narrow mask/merge sequence. Restoring the existing
+declaration gives 17 differences in Scenario and 224/224 in the collector.
+See `pi-scenario-packed-dword*.json` and
+`pi-scenario-width-control-restored-*.json` under `build/scenario-command-work/`.
+
+The result-pop control using the exact provider's front-read and publication
+logic still generates the 96-byte SDK mutation when the output is unused.
+Keeping or returning that dead output does not change the mutation. The
+older capacity snapshot puts the head and capacity in the right registers,
+but hoists the capacity load over the nonempty branch and still uses `SUB`.
+See `pi-scenario-pop-publication.txt` and
+`SolResultPopCountTransport-transport-capacity-before.bin` in the same directory.
+
 ## Stage the queued word in the text wait
 
 Read the 16-bit control word before getting the queue receiver in the text

@@ -26,6 +26,22 @@ named allocation endpoint. Using that expression for the allocation too
 emits 1,716 bytes and still does not restore early cleanup. Do not undo the
 named endpoint to match the arithmetic in isolation.
 
+## Separate Ruby's scan and cleanup from the allocation prefix
+
+The selected scan after `0x0041235E` is four bytes shorter than native. It
+joins the two small-string pointer paths before spilling the pointer; native
+spills in each path. The selected teardown's extra EH-state store brings the
+following case bodies back into alignment. A single C++ local reused for the
+initial allocation and the Ruby reading does not reproduce the native shared
+stack home: the best such control gives 540 rather than 526 differences.
+
+Moving allocation, copy and termination together into a force-inlined helper
+also keeps the 526-difference payload byte-identical when the caller supplies
+both length and capacity. Deriving capacity from length in that helper does
+not restore early argument cleanup. Keep the scan and prefix as independent
+reconstruction problems. See `pi-font-buffer-reading-storage.txt` and
+`pi-font-prefix-ownership.txt` under `build/font-markup-work/`.
+
 ## Restore the native checked character entry
 
 The separate COFF parser uses the same file-local checked operation as
