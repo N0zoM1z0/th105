@@ -143,10 +143,26 @@ those calls and no longer matches its own body. Linking the same integer
 source as ordinary COFF instead recovers all 312 caller bytes, but the tile
 is then called through its public ABI and uses the 754-byte aligned EBP
 frame again. The private one-byte result is a diagnostic, not a replacement
-for the selected COFF unit. The next useful control must keep both the
-native caller and the unaligned tile frame. See
+for the selected COFF unit. See
 `build/ctile-render-work/SolTilePrivate-strict-scalar.private-readback.json`
 and `SolTileNativeCaller-strict-coff-number.private-readback.json`.
+
+## Separate the angle lookups from tile LTCG
+
+`CFileList::render_item` passes the checked deque result in ECX at
+`0x00439A51`. With that real caller in ordinary COFF, all 57 caller bytes
+and both calls match in the strict-FP link. Keeping the quantized angle
+lookups in CIL gives the tile a 754-byte aligned EBP frame, just as with the
+integer number caller. Moving either quantized lookup to COFF removes the
+aligned frame without changing the caller. Moving both to COFF reproduces
+the standalone result: scalar rounding uses an eight-byte frame and differs
+at 54 bytes; the selected sample reuse gives the 12-byte frame and six
+unequal bytes. Each tile comparison covers the full body, three REL32 and
+nine absolute references. Moving the texture lookup alone does not remove
+the alignment. The next issue remains coalescing the three round-trip slots
+without losing the extra frame word, not making the caller private.
+See `build/ctile-render-work/sol-tile-angle-boundary.txt` and
+`SolTileFileList-nativecaller-{scalar,selected}-angle.readback.json`.
 
 ## Owner-consolidation checks
 

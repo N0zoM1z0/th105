@@ -124,9 +124,10 @@ verified in `vc8-scenario-string-operations-origin`. See the
 - **[CTile render](CTILE_REAL_OWNER_2026_11_02.md#private-ltcg-separates-the-frame-from-the-receiver-register)
   `0x004099F0`:** six stack displacements differ in the selected 756-byte COFF
   body. Private strict LTCG with scalar rounding leaves only EAX instead of ECX
-  at entry, but changes the integer caller. Keeping all 312 native caller bytes
-  through an ordinary COFF caller restores ECX and brings back the aligned tile
-  frame. Neither link replaces COFF.
+  at entry, but changes the integer caller. The exact `CFileList::render_item`
+  caller preserves ECX. Putting either quantized angle lookup in COFF removes
+  the aligned EBP frame; with both in COFF the tile returns to the same six
+  differences as standalone. Keep the standalone unit.
 
 Design, bitmap, the package opener and exact CSV loader/parser share
 `exact-first-csv-file-loading`. Rebuild that link once, then use
