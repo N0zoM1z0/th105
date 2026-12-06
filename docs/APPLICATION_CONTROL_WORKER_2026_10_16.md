@@ -7,16 +7,23 @@ The real `BattleThreadHandle::start` inlines the native wait/CreateThread
 sequence; `wait_for_exit` remains a separate call. The linked worker still
 emits the same 771 bytes with 577 differences, and its catch, continuation,
 GS handler and EH records are unchanged. The COFF probe still emits 787
-bytes, with the first difference at `0x00408237`. The three thread callbacks
-and the six thread-handle unit comparisons replay exact. See
+bytes, with the first difference at `0x00408237`. The actual linked control
+callback is exact at 28/28 with its call to the worker. The three standalone
+callbacks and six thread-handle unit comparisons also replay exact. See
 `build/application-control-work/sol-worker-selected-real-owner-link.txt`.
 
-Separate inline wrappers for the two FP calls are byte-neutral. Reading the
-running flag through a volatile view worsens the full comparison rather than
-restoring the native immediate-zero test. Reloading only the control FPS in
-the title arguments also leaves the linked body unchanged; the compiler still
-forwards the published value. See `sol-worker-real-owner.txt` in the same
-build directory.
+Separate wrappers for the two FP calls are byte-neutral, even when compiled
+as `__cdecl` or `__stdcall` functions in another CIL input and inlined by the
+linker. Reading the running flag through a volatile view does not recover the
+native immediate-zero test. Reloading only control FPS in the title arguments
+leaves the compiler forwarding the published value. See `sol-worker-real-owner.txt`
+and `sol-worker-controlfp-boundaries.txt` in the same build directory.
+
+Capturing the record's timestamp into a scalar before `timeGetTime` removes
+the post-call reload and shortens the clock control from 779 to 773 bytes.
+It still moves the catch two bytes late and has 674 differences. Binding the
+event separately on both notification paths still merges the argument setup.
+Keep the selected readiness field. See `sol-worker-clock-and-notify.txt`.
 
 ## Match the linked frame and unwind paths
 
