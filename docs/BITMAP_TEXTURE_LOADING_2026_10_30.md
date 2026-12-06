@@ -102,6 +102,17 @@ raw arm release ESI *after* the common entry. See
 `sol-turn37-raw-indexed-snapshots.txt` and `sol-turn37-upload-scanline-helpers.txt`
 in the same directory.
 
+Reusing the RLE row variable in raw WORD reproduces the four-difference
+indexed RLE arm, but also moves the incoming destination to EDI and breaks
+both raw direct-color comparisons. Reusing it in raw DWORD is byte-neutral.
+Caching the bitmap source ahead of dispatch also changes the common entry;
+keep the per-arm reads. The complete selected payload is byte-identical with
+`/Ob1` and in an RTM control that recompiles both CIL inputs while retaining
+native COFF and library inputs. The register differences are not specific to
+the SP1 CIL backend. See `sol-upload-scan-ownership.txt`,
+`sol-upload-source-snapshots.txt` and `sol-upload-rtm.txt` under
+`build/bitmap-texture-work/`.
+
 ## Earlier: restore the indexed RLE extent and switch destinations
 
 Advancing the row index before the indexed row pointer restores the
