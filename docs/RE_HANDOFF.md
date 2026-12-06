@@ -72,15 +72,15 @@ verified in `vc8-scenario-string-operations-origin`. See the
   schedule after `0x0040B704`; preserve the 116-byte sprite prefix and EH in
   the selected loader. [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#the-gauges-late-handle-load-and-the-shared-list-tail).
 - **Font markup `0x00411FA0`:** the native-ABI COFF parser inside
-  `exact-first-text-font-renderer` emits 1,735 of 1,744 bytes with 901
-  differences. The standalone `gpt-web-text-font-render` probe is a different
-  ABI/context. Preserve the exact renderer (326 bytes), Ruby setter (45 bytes)
-  and all 63 parser calls. Work on early `new[]` argument cleanup and the
+  `exact-first-text-font-renderer` emits the full 1,744 bytes with 582
+  differences. The file-local wrapper restores the six checked character calls
+  and their 33-byte callee. Preserve those calls, the 326-byte renderer and
+  the 45-byte Ruby setter. Work on early `new[]` argument cleanup and the
   `0x318` versus `0x31C` frame. The parser itself owns SDK `_Growmap` (341
   bytes, 35 differences) with the real cdecl allocator. For shared changes,
   replay the renderer unit, `gpt-web-text-font-render`,
   `gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`.
-  [Parser notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#restore-the-ruby-surface-call-in-the-native-parser).
+  [Parser notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#restore-the-native-checked-character-entry).
 - **Winsock receive loop `0x0041D7C0`:** the `exact-first-network-rejection`
   link emits 1,449 callable / 1,508 payload bytes versus 1,424 / 1,480 native.
   The 1,284 differences come from a bounded replay; the formal root comparison

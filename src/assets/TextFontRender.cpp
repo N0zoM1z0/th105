@@ -271,9 +271,9 @@ struct TextSurfaceSize {
 };
 static void __stdcall set_font_surface(TextFontOwner194 *, void *, TextSurfaceSize, int);
 static unsigned char __cdecl decode_markup_hex(unsigned char);
-#ifndef TH105_TEXT_FONT_LINKED
-// The standalone comparison lacks LTCG's private std::string::at entry.
-// Keep the equivalent file-local operation for that parser diagnostic.
+#if !defined(TH105_TEXT_FONT_LINKED) || defined(TH105_FONT_MARKUP_PROVIDER)
+// In a native object the SDK member itself keeps the public thiscall ABI.
+// The file-local checked operation preserves the private string/index entry.
 static char &__cdecl checked_markup_character(std::string *text, unsigned index)
 {
     return text->at(index);
@@ -384,7 +384,7 @@ static int __stdcall parse_text_markup(
             font->accent_16c = 0;
         } else if (words[0] == "color") {
             if (words.size() > 1) {
-#ifdef TH105_TEXT_FONT_LINKED
+#if defined(TH105_TEXT_FONT_LINKED) && !defined(TH105_FONT_MARKUP_PROVIDER)
                 const unsigned char r = (decode_markup_hex(words[1].at(0)) << 4) | decode_markup_hex(words[1].at(1));
                 const unsigned char g = (decode_markup_hex(words[1].at(2)) << 4) | decode_markup_hex(words[1].at(3));
                 const unsigned char b = (decode_markup_hex(words[1].at(4)) << 4) | decode_markup_hex(words[1].at(5));

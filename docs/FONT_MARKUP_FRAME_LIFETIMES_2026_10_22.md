@@ -5,6 +5,25 @@ v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete parser remains nonexact.
 
+## Restore the native checked character entry
+
+The separate COFF parser now uses the same file-local checked operation as
+its standalone probe. Direct SDK `string::at` worked in the combined CIL
+build, but the native object passed ECX and a stack index. The local wrapper
+naturally passes the string in EAX and index in EDI, and matches all 33 bytes
+at `0x00412920` including the `_Xran` relocation. All six calls now land at
+`0x00412513`, `0x00412534`, `0x00412555`, `0x00412576`, `0x00412598` and
+`0x004125B9`, with the native argument setup. The deque address supplying
+those strings still uses the wrong stack home.
+
+The full comparison goes from 1,735 bytes and 901 differences to the native
+**1,744-byte extent with 582 differences**. All 63 direct-call destinations,
+12 absolute relocation fields and the full EH result are preserved, as is
+the renderer at 326/326. The standalone, color and text-texture comparisons
+retain their accepted functions. The allocation argument is still reclaimed
+late and the frame is still `0x318` instead of `0x31C`.
+See `build/font-markup-work/sol-color-local-proof.json`.
+
 ## Restore the ruby surface call in the native parser
 
 The exact renderer's COFF parser now keeps `set_font_surface` out of line.
