@@ -24,6 +24,15 @@ retain their accepted functions. The allocation argument is still reclaimed
 late and the frame is still `0x318` instead of `0x31C`.
 See `build/font-markup-work/sol-color-local-proof.json`.
 
+Exporting the real `__fastcall` parser in a CIL control fixes the renderer's
+argument roles without a native parser object. The renderer is 326/326 and
+`new[]`'s four bytes are reclaimed before the copy. The parser instead uses
+an aligned EBP frame, reserves `0x328` and emits 1,742 bytes with 1,560
+unequal bytes. Flattening the surface dimensions or the Ruby text record
+leaves the aligned prologue in place. This isolates the allocator cleanup
+from the parser's register interface, but does not replace the selected
+COFF body. See `build/font-markup-work/sol-parser-export.txt`.
+
 ## Restore the ruby surface call in the native parser
 
 The exact renderer's COFF parser now keeps `set_font_surface` out of line.
@@ -88,7 +97,12 @@ it. Declaring `_Xlen` external moves the saves but introduces other changes
 and grows the method to 357 bytes. The selected 1,735-byte parser body and
 its entire EH comparison are unchanged, and the renderer stays 326/326.
 See `sol-turn39-growth-proof.json` and `sol-turn39-growmap-coff-diff.txt`
-under `build/font-markup-work/`.
+under `build/font-markup-work/`. Instantiating only `_Growmap` as CIL with
+`_Allocate` supplied by COFF yields the same 341 bytes and 35 differences
+as the COFF diagnostic. It does not move the saves earlier. Outlining `_Xlen`
+in that split graph again produces 357 bytes, and splitting ownership moves
+the parser's growth call six bytes early. Keep the selected native owner;
+see `build/font-markup-work/sol-split-growth.txt`.
 
 A separate buffer/context record combined with the earlier pixel-pointer
 calculation restores the parser's 1,744-byte extent and reduces the body
