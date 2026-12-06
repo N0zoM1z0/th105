@@ -35,6 +35,14 @@ loader and its cleanup, still match. See
 `build/bitmap-texture-work/sol-next-raw-indexed-upload-proof.json` and
 `sol-next-upload-peers.json`.
 
+Giving just the raw 16-bit arm an independent typed row changes the indexed
+RLE registers even though its source is untouched. Its indexed RLE arm drops
+from 30 to four differing bytes, but the common entry and previously exact
+raw 16-bit arm regress. Sharing only the source cursor across raw formats
+is byte-neutral. The useful discriminator is the destination lifetime, not
+which branch owns the input cursor. See
+`build/bitmap-texture-work/sol-turn14-upload-raw-ownership.txt`.
+
 ## Earlier: restore the indexed RLE extent and switch destinations
 
 Advancing the row index before the indexed row pointer restores the
