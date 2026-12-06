@@ -216,6 +216,13 @@ regresses the payload and EH. A plain owner reference keeps EH exact, but
 still loads the vector base before pushing height. See
 `build/design-load-work/sol-gage-{order-proof.json,member.txt,index-owner.txt}`.
 
+Keep the typed handle by value. Passing its scalar token or a const reference
+changes the private initializer to 359 or 363 bytes, respectively, without
+recovering the loader's 39-byte post-check setup. The mode-last variant still
+emits 37 bytes when the mode is an enum, the dimensions are named references,
+or the rectangle gets its own index copy. Those three controls preserve the
+360-byte initializer. See `build/design-load-work/sol-design-gauge-transport.txt`.
+
 The native gauge reads the texture index at `0x0040B6B2`, checks the rectangle
 and handle bounds, and only then reads the signed kind byte at `0x0040B707`.
 The selected loader reads the kind before the index. Splitting the handle
