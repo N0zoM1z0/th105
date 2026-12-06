@@ -231,6 +231,18 @@ the checked index instead produces 34 bytes after the check and moves the
 number arm earlier. Both controls preserve the complete initializer and EH.
 See `build/design-load-work/sol-design-gauge-argument-stage.txt`.
 
+Returning the checked handle index from an inline validator moves the
+index reload after both dimension pushes, but leaves the vector base load
+before the height push. Returning a one-field record gives the same body
+as returning the value; returning the original index by reference also
+changes the pre-check stack homes. All three have a 37-byte late setup
+and keep the 360-byte initializer exact. Binding `object->gage_18` early
+and using that reference through the scale updates is byte-neutral;
+using `CSprite::set_scale` instead outlines a call absent from the target.
+Keep the current SDK subscript and direct scale stores. See
+`sol-design-gauge-checked-value.txt` and `sol-design-member-render-scale.txt`
+under `build/design-load-work/`.
+
 The native gauge reads the texture index at `0x0040B6B2`, checks the rectangle
 and handle bounds, and only then reads the signed kind byte at `0x0040B707`.
 The selected loader reads the kind before the index. Splitting the handle

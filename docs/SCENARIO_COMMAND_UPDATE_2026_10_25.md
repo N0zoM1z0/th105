@@ -616,6 +616,18 @@ comparing markers against the one-past-end pointer also moves that receiver.
 The excess in the suffix arms survives these changes to their enclosing
 string lifetimes. See `build/scenario-command-work/sol-scenario-marker-storage.txt`.
 
+Passing the already checked range end to an inline erase helper, either
+by value or by const reference, emits the same 6,248 bytes as copying an
+explicit temporary in the call. All three controls retain 250/250 EH bytes,
+but differ at `0x00458491` and move every dispatch destination. Passing the
+mutable iterator by reference retains the longer common prefix to
+`0x0045897B`, but still puts case 2 30 bytes late. The separately compiled
+SDK `end()` and range `erase` remain 90/90 and 257/257. The inline problem
+is the lifetime between the two checks, not the SDK checks themselves.
+Use the 6,232-byte copy-bound control for comparison rather than introducing
+another erase helper. See `sol-suffix-range-evaluation.txt` and
+`sol-suffix-range-provider-formal.json` under `build/scenario-command-work/`.
+
 ### Verified library calls and iterator lifetimes
 
 The small `scripts/probes/ScenarioStringOperationsOrigin.cpp` explicitly
