@@ -32560,7 +32560,22 @@ source = "scripts/probes/ScenarioStringOperationsOrigin.cpp"
 object = "build/match-units/Vc8ScenarioStringOperationsOrigin.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Actual VC8 string concatenation, C-string comparison and const-iterator advance used by the scenario interpreter. Shared concatenation handler binding is scoped to its 27-byte entry; remote exception metadata is not compared. Already excluded compiler code; no authored credit."
+notes = "Actual VC8 string assignment, append, concatenation, C-string comparison and const-iterator advance used by the scenario interpreter. Shared concatenation handler binding is scoped to its 27-byte entry; remote exception metadata is not compared. Already excluded compiler code; no authored credit."
+
+[[units.vc8-scenario-string-operations-origin.functions]]
+address = "0x004020D0"
+symbol_base = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z"
+rel32_targets = ["?_Xran@_String_base@std@@SAXXZ=0x00665B33", "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z=0x00402290", "?_Xlen@_String_base@std@@SAXXZ=0x00665AF4", "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z=0x00402430", "_memcpy_s=0x00689E35"]
+
+[[units.vc8-scenario-string-operations-origin.functions]]
+address = "0x00408A50"
+symbol_base = "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z"
+rel32_targets = ["?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40", "?_Xlen@_String_base@std@@SAXXZ=0x00665AF4", "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z=0x00402430", "_memcpy_s=0x00689E35"]
+
+[[units.vc8-scenario-string-operations-origin.functions]]
+address = "0x00408B40"
+symbol_base = "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z"
+rel32_targets = ["?_Xran@_String_base@std@@SAXXZ=0x00665B33", "?_Xlen@_String_base@std@@SAXXZ=0x00665AF4", "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z=0x00402430", "_memcpy_s=0x00689E35"]
 
 [[units.vc8-scenario-string-operations-origin.functions]]
 address = "0x00429970"

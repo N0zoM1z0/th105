@@ -1,5 +1,10 @@
 #include <string>
 
+typedef std::string::size_type StringSize;
+template std::string &std::string::assign(const std::string &, StringSize, StringSize);
+template std::string &std::string::append(const std::string &, StringSize, StringSize);
+template std::string &std::string::append(const char *, StringSize);
+
 template std::string std::operator+(const char *, const std::string &);
 template std::string std::operator+(const std::string &, const char *);
 template std::string std::operator+(const std::string &, const std::string &);

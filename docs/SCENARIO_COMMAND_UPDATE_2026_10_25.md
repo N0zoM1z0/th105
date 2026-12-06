@@ -524,20 +524,46 @@ but first differed at `0x00458491`: saved receiver displacement `0x30`, not
 See `sol-keep-running-coff.json` and `ScenarioCommandUpdate.linked-compare.json`
 in the same build directory.
 
+### Case 2's string homes depend on case 1
+
+With the `@` test evaluated before the `\` test, two signed-byte flags,
+and `first = text.end(); text.erase(first += -1, text.end());` in both
+suffix arms, VC8 restores both outgoing string-pointer homes in case 2:
+`ESP+0x1C` and `ESP+0x44` relative to the settled frame. It also
+restores the state-1 cleanup at `EBP-0x288`; all 250 EH bytes match in this
+control. Returning the erase result or discarding it generates the same
+code. Applying the iterator change to just one arm, or leaving the flags
+in the selected order, does not reproduce the whole case.
+
+All 132 case-2 bytes then agree after rebasing its three real call relocations
+(two substring assignments and `install_character`) to `0x00458FF3`. The
+control actually starts the case 30 bytes late, at `0x00459011`, and its
+6,248-byte payload shifts every switch destination. Keep the selected COFF
+candidate. The outgoing constructor expressions already suffice; recover the
+preceding suffix layout instead of adding temporary strings to case 2. See
+`sol-turn36-ordered-advance-case2.json` and `sol-turn36-erase-result-controls.txt`
+in `build/scenario-command-work/`.
+
 ### Verified library calls and iterator lifetimes
 
 The small `scripts/probes/ScenarioStringOperationsOrigin.cpp` explicitly
 instantiates unchanged VC8 header definitions. Canonical unit
-`vc8-scenario-string-operations-origin` passes all five complete comparisons:
+`vc8-scenario-string-operations-origin` passes all eight callable comparisons:
 
 | Address | Operation | Bytes |
 | --- | --- | ---: |
+| `4020D0` | substring assignment (both case-2 copies) | 218 |
+| `408A50` | counted byte append (case-1 `<br>`) | 237 |
+| `408B40` | substring append (case-1 command text) | 251 |
 | `429970` | C string + string | 179 |
 | `408C40` | string + C string | 186 |
 | `408D00` | string + string | 165 |
 | `412950` | compare with C string | 45 |
 | `410360` | const-iterator `operator+=` | 89 |
 
+The three assignment and append bodies replay six, five and five relative
+calls, respectively, through all their returns. The counted append also
+calls the exact substring append when the source points into the string.
 The concatenations share the target's `6BDF18` handler entry. The relocation
 witness covers its 27 code bytes; remote exception metadata is outside these
 body comparisons. These functions already have compiler exclusions and add
