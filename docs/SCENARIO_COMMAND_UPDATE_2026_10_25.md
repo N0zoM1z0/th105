@@ -570,6 +570,13 @@ an inline advance helper still gives the inferior last-end-first result.
 See `build/scenario-command-work/sol-popwork-suffix-proof.json` and
 `sol-suffix-transport.txt` in the same directory.
 
+Building the two checked endpoints from one `data() + size()` snapshot
+shortens case 1, but already changes the prologue at `0x00458491` and loses
+an unwind receiver match. Putting the endpoints in a range record also
+changes the prologue and cleanup homes. Neither is the missing seven-byte
+reduction per arm in copy-bound-first. See
+`build/scenario-command-work/sol-scenario-suffix-endpoints.txt`.
+
 ### Verified library calls and iterator lifetimes
 
 The small `scripts/probes/ScenarioStringOperationsOrigin.cpp` explicitly

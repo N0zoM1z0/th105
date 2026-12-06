@@ -51,3 +51,10 @@ compares via EAX; the target carries it across the lock in EBX. A typed
 predicate, `bind2nd`, and separately initialized checked endpoints did not
 move that load. Keep the existing source and focus on the argument's
 lifetime across the lock. See `build/d3d-listener-work/sol-d3d-stack-erase.txt`.
+
+Linking the actual effect shutdown against a private `D3DBackend` member does
+not restore that lifetime. Both `__thiscall` and `__stdcall` member declarations
+specialize to a receiver-free entry taking the effect in EAX. The shutdown call
+then moves the effect to EAX instead of pushing it at `0x00418043`; the removal
+body shrinks to 138 bytes and still first differs at `0x00414D5A`. Keep the
+stack-argument facade. See `build/d3d-listener-work/sol-d3d-erase-owner-edge.txt`.

@@ -97,6 +97,12 @@ helper is also neutral. Keep the ordinary output arguments. See
 accepted consumers of the selected source retain their bytes and EH, and
 the Design/upload diagnostic payloads are unchanged.
 
+Changing either output parameter to a reference, taking the address of
+`entry_offset` in an inline seek helper, and grouping the two output stores
+all reproduce the same 353 bytes. None brings back the reload at `0x0041C0DD`.
+The private lookup still matches 117/117 in these controls; see
+`build/package-node-work/sol-opener-output-direction.txt`.
+
 ```bash
 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0041C450 --json
