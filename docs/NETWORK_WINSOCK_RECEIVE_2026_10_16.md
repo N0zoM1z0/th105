@@ -47,6 +47,21 @@ stack `MOV` in the dispatch guard as the exact caller witness; the formal
 root comparator still rejects that non-native guard order. The exact thread
 entry, lock constructor/destructor, acceptance and rejection all replay.
 
+## Separate the receive result from the dispatch length
+
+Native code saves the unadjusted receive result at `ESP+0x14` before the
+first guard's branch. It decrements EAX for the case checks and independently
+reloads and decrements the saved count for each callback. VC8 instead
+computes and spills one adjusted count in the selected link. Spelling
+`received - 1` separately in the callbacks, changing signedness, or using
+postdecrement gives the same full 1,508-byte payload. Computing the size
+inside every case restores ECX as the switch index, but removes the shared
+decrement before dispatch and grows the payload to 1,536 bytes. Keep the
+current source rather than moving the formal guard check. The fresh link
+still has 1,284 differences and retains the exact lock destructor,
+acceptance and rejection helpers. See `pi-receive-dispatch-size.txt` and
+`pi-receive-current-peers.json` under `build/receive-loop-work/`.
+
 ## Complete main control flow
 
 The initial direct-edge audit reached only 226 bytes because dispatch at

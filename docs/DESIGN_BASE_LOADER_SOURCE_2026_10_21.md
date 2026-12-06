@@ -400,6 +400,13 @@ generated anchors still match. See `sol155-*` under `build/design-load-work/`.
 
 ## The gauge's late handle load and the shared list tail
 
+On the 172-difference source, binding the `CGage` receiver before computing
+the mode leaves the initializer argument setup byte-identical. It loses
+32 matching bytes in the following position and flip reads. The older
+improvement from early receiver binding does not apply after guarded
+publication. See `pi-design-gauge-receiver-current.txt` under
+`build/design-load-work/`.
+
 Passing `kind - 2` directly, without a `gauge_kind` local, keeps both SDK
 subscripts and recovers the gauge's 151-byte setup through the second bounds
 check. After rebasing the three direct calls to the native gauge entry, only
