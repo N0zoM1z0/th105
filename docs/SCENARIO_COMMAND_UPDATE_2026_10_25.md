@@ -278,6 +278,13 @@ and writes the second clear from EAX. Keep the SDK pop in the candidate.
 See `build/scenario-command-work/sol-turn16-pop-count-ownership.txt` and
 `SolTurn16Pop-guarded-remaining.pop.txt` in the same directory.
 
+Signed 16-bit equality on either locked peek emits the same payload as
+unsigned equality. Widening the second peek's zero-extended result instead
+adds differences without changing the mutation. Restricting the deque owner
+or the individual mutation fields likewise leaves the shared-zero choice
+intact. Do not revisit the peek's signedness to fix the pop; see
+`sol-turn20-peek-type.txt` and `sol-turn20-pop-alias.txt`.
+
 Direct returns on the result path reproduce the whole 6,216-byte candidate.
 An inline member on the `ShortDeque8` subobject is also byte-neutral, whether
 it calls the SDK pop or expresses the same count and head updates. Saving

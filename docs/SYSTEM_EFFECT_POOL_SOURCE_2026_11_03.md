@@ -19,9 +19,12 @@ The published WORD writes and generation extraction are not driving the
 allocation: the `memcpy`/shift form used by the exact weather pools compiles
 byte-identically here. So do RTM, visibility of the actual animation-state
 constructor, and putting this specialization alongside the exact CSelect
-and InfoEffect pools. Compare `sol304-sibling-shape.txt` and
-`sol305-{rtm.json,real-ctor.txt,sibling-context.txt}`. Use the actual caller
-and cleanup-provider graph for the next context trial.
+and InfoEffect pools. Bundling the slot with the object or generation in
+an acquisition record adds four or eight frame bytes without restoring the
+register roles. Keep the independent locals. Compare `sol304-sibling-shape.txt`,
+`sol305-{rtm.json,real-ctor.txt,sibling-context.txt}` and
+`sol-turn20-pool-state.txt`. Use the actual caller and cleanup-provider
+graph for the next context trial.
 
 ## Cleanup envelope
 
