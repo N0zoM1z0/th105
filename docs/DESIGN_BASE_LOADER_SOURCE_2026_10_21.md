@@ -16,13 +16,18 @@ sprite setter window at `[0x0040B4CB,0x0040B4FE)` differs at two bytes; the
 older form differed at 42.
 
 The number entry remains five bytes late (`0x0040B7F2` instead of
-`0x0040B7ED`). Trace the eight extra bytes before the gauge initializer and
-the three-byte deficit in the flags read before changing the cleanup frame
-again. The texture-loop window has 25 differing bytes instead of nine;
-leave its independent check for the frame-home pass. The linked unit's
+`0x0040B7ED`). Passing the whole `CDesignGage` to the flip helper restores
+the initializer call at `0x0040B72B` and the object-relative scale stores.
+That control retains exact EH but the flags are still at `ESP+0x74` instead
+of `+0x7C`, so its read is three bytes shorter and the payload falls to
+2,688 bytes. Splitting or moving the number dimension and precision records
+does not fix that control. Compare the flags home next. See
+`PiDesignLayout-flip-object-replay.json` and `pi-design-intact-gauge-flags-homes.txt`.
+
+The texture loop has 25 differing bytes instead of nine. The linked unit's
 22 exact peers and four standalone entries remain exact, and the other two
-nonexact linked payloads are unchanged. See `pi-design-number-layout-{formal,replay,standalone}.json`
-under `build/design-load-work/`.
+nonexact linked payloads are unchanged. See
+`pi-design-number-layout-{formal,replay,standalone}.json` under `build/design-load-work/`.
 
 ## Earlier: restore the callable extent in the sprite/gauge control
 
