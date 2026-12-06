@@ -552,6 +552,16 @@ from the underlying string end pointer directly is byte-neutral. See
 `sol-turn36-copy-before-case2.json` and `sol-turn36-case1-copy-compare.txt`
 in `build/scenario-command-work/`.
 
+When the ordered marker tests are kept, binding the erase endpoints by
+reference, taking the adjusted reverse iterator's `base()`, and advancing
+an iterator through a by-value helper all reproduce the same 6,232-byte
+*last-end-first* control. All 250 EH bytes still match, but case 3 starts
+11 bytes late and the prologue already differs at `0x00458491`. This is not
+the copy-bound-first control above: it shares the case 2 destination but
+loses that control's rebased case 2 body and matching prefix. Keep those two
+controls separate and use copy-bound-first for the next bounds-check trial.
+See `build/scenario-command-work/sol-popwork-suffix-proof.json`.
+
 ### Verified library calls and iterator lifetimes
 
 The small `scripts/probes/ScenarioStringOperationsOrigin.cpp` explicitly
