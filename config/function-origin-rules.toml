@@ -2745,6 +2745,20 @@ required_body_hashes = [{ address = "0x0041D320", size = 82, sha256 = "afd728b99
 required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BDF7", target = "0x0041D320" }]
 
 [[rules]]
+id = "vc8-package-map-insert-106a"
+addresses = ["0x0041C360"]
+expected_count = 1
+expected_bytes = 230
+expected_names = ["sub_41C360"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "inferred"
+evidence = "The full unique-key insertion control flow agrees with the independently exact VC8 Design map insert at 0x0040C160. The package variant changes the node's nil-byte offset and the argument setup for both private _Insert calls. Its checked iterator decrement matches in the actual registration link. See docs/PACKAGE_INDEX_UPDATE_2026_10_19.md."
+required_body_hashes = [{ address = "0x0041C360", size = 230, sha256 = "3fb679ae80dbc5367cfa1cd8c34c48a37721caf0de418d3cf29ad7f669e96bbb" }]
+required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BE0E", target = "0x0041C360" }]
+
+[[rules]]
 id = "vc8-package-map-iterator-decrement-106a"
 addresses = ["0x0041D1A0"]
 expected_count = 1

@@ -114,8 +114,10 @@ nine-byte wrapper and both store lifecycle methods also match.
 [Archive notes](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader).
 Registration at `0x0041BCF0` remains nonexact. The speed `/Ob1` control
 keeps the inlined first copy, both filename tests, and the exact constructor,
-const-key conversion and lookup bodies in the same link. Its 640-byte variant
-still uses the wrong frame and cleanup calls and emits four returns.
+const-key conversion and lookup bodies. The SDK iterator decrement now also
+matches 119/119 through the real insertion path. The enclosing `insert` still
+elides its hidden result (`RET 8` instead of `RET 12`); the registration
+control still uses the wrong frame and cleanup calls and emits four returns.
 [Registration notes](PACKAGE_INDEX_UPDATE_2026_10_19.md#compiler-controls-and-exactness-limits).
 The package opener now emits 353 of 356 bytes with 59 differences; its map
 lookup stays exact. Focus on the output pointer reloaded at the seek.

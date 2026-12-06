@@ -92,10 +92,21 @@ iterator, both normal exits use `RET 0`, and one direct call and two tail
 jumps resolve to `_invalid_parameter_noinfo`. This is VC8 STL code, excluded
 from authored progress. See `build/package-node-work/sol-turn34-map-decrement.json`.
 
-The intervening SDK `insert` is not exact. The target emits 230 bytes and
-receives the map, hidden result and input pair on the stack (`RET 12`).
-The selected link discards the result, emits only two stack arguments
-(`RET 8`), and produces a 217-byte body. Its `_Dec` path is preserved.
+The intervening SDK `insert` has the same complete control flow as the
+[exact Design map instantiation](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#map-providers-and-list-tail).
+Only the node's nil-byte offset (`+0x25` rather than `+0x15`) and the setup
+for the two `_Insert` calls differ. The two bodies have 87 ordered
+operations and identical internal branch edges after accounting for those
+differences. This identifies the package instantiation as VC8 STL.
+
+The 230-byte target receives the map, hidden result and input pair on the
+stack (`RET 12`). The selected link discards the result, emits only two
+stack arguments (`RET 8`), and produces a 217-byte body. Naming the result
+or instantiating `insert` in a separate CIL input leaves that boundary
+unchanged. Preserving the public member emits a different, 192-byte body
+with the ordinary member ABI. Keep the existing provider; the outer
+`insert` is not exact. See `sol-turn34-native-insert-relationship.txt` and
+`sol-turn34-map-insert-controls.txt` under `build/package-node-work/`.
 
 ## Three temporary lifetimes
 
