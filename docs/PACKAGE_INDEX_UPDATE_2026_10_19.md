@@ -108,6 +108,20 @@ with the ordinary member ABI. Keep the existing provider; the outer
 `insert` is not exact. See `sol-turn34-native-insert-relationship.txt` and
 `sol-turn34-map-insert-controls.txt` under `build/package-node-work/`.
 
+A separate VC8 SP1 CIL control returned the SDK insertion result through an
+outlined `__stdcall` member. It restored `RET 12`, the three native exits,
+and both `_Insert` calls plus `_Dec`. Canonicalizing all three calls still
+leaves 199 differences over the 230-byte target extent (the control emits
+227 bytes). The result pointer is the last stack argument in the control;
+the target puts it between the map and the input pair. Both control calls
+to `_Insert` push the map, while the target passes it in EDI. Compiling the
+same member as COFF emits 187 bytes and merges the two `_Insert` calls.
+Do not replace the SDK call with this wrapper: matching the cleanup count
+alone does not recover either private ABI. The selected link still compares
+the node constructor and converting constructor at 84/84 and 82/82.
+See `SolPackageInsertResult-member-cil-inline.insert-proof.json` and
+`sol-register-resume-leaves.json` under `build/package-node-work/`.
+
 ## Three temporary lifetimes
 
 At a missing key, the target constructs three complete owners before insert:
