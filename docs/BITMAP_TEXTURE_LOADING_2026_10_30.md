@@ -207,6 +207,18 @@ one arm raises the count to 106, like an independent typed row. The shared
 lifetime, not the pointer type, accounts for this change. See
 `sol-turn27-row-ownership.txt` and `sol-turn32-row-union.txt`.
 
+Moving the WORD row step into `for`'s increment, after `++y`, matches
+all register operands and the instruction order at `0x0041AFE9..0x0041B005`.
+The four stack displacements there are still exchanged: the target puts
+`y` at `ESP+0x28` and the row at `+0x10`. This change trades four matching
+bytes for four others and leaves the full 1,041-byte payload at 91
+differences, with all 12 relocations and eight destinations intact. Keep it
+as a control for the stack-home work. Grouping the row and `y` in a local
+record instead grows the frame to `0x14`; deriving the row from `y * stride`
+loses the separate inner cursor and moves the DWORD entry one byte early.
+See `PiUploadWordState-word-loop-step-upload-proof.json` and
+`pi-upload-word-{row-record,derived-row}.txt` under `build/bitmap-texture-work/`.
+
 Using the same scalar storage for WORD y and DWORD stride, and reciprocally
 for WORD stride and DWORD y, leaves all 1,041 bytes unchanged. A record with
 both pairs instead grows the frame to `0x14`. Overlaying the indexed row
