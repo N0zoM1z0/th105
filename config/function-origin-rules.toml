@@ -2745,6 +2745,20 @@ required_body_hashes = [{ address = "0x0041D320", size = 82, sha256 = "afd728b99
 required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BDF7", target = "0x0041D320" }]
 
 [[rules]]
+id = "vc8-package-map-iterator-decrement-106a"
+addresses = ["0x0041D1A0"]
+expected_count = 1
+expected_bytes = 119
+expected_names = ["sub_41D1A0"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The real registration link instantiates checked VC8 tree iterator _Dec through the SDK map insert. All 119 bytes match after one call and two tail-jump relocations to _invalid_parameter_noinfo. See docs/PACKAGE_INDEX_UPDATE_2026_10_19.md."
+required_body_hashes = [{ address = "0x0041D1A0", size = 119, sha256 = "f451e8ea412152e80a2a96eb5f21ded6a874ddd91b85eabb7a2f0df2f8e2bdb2" }]
+required_direct_edges = [{ caller = "0x0041C360", site = "0x0041C3E9", target = "0x0041D1A0" }]
+
+[[rules]]
 id = "vc8-package-map-find-106a"
 addresses = ["0x0041C450"]
 expected_count = 1

@@ -622,7 +622,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041CDB0,140,0x0041CE3B,sub_41CDB0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0041CE40,786,0x0041D151,sub_41CE40,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0041D160,55,0x0041D196,sub_41D160,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x0041D1A0,119,0x0041D216,sub_41D1A0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x0041D1A0,119,0x0041D216,sub_41D1A0,PackageFileIndexMap_iterator_decrement,vc8_stl,identified,0.00,compiler-private ESI iterator / RET0,,false,,Genuine VC8 checked tree iterator _Dec matches all 119 bytes through the registration and insert caller chain.,helper,Two return paths and two invalid-parameter tails. docs/PACKAGE_INDEX_UPDATE_2026_10_19.md.
 0x0041D220,99,0x0041D282,sub_41D220,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0041D290,28,0x0041D2AB,sub_41D290,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0041D2B0,97,0x0041D310,sub_41D2B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

@@ -82,6 +82,21 @@ scripts/repo-python scripts/compare-linked-unit.py gpt-web-package-index-node-co
 
 See `build/package-node-work/sol-turn17-exact-construction.json`.
 
+## Exact checked iterator decrement
+
+The registration call at `0x0041BE0E` reaches the SDK map's unique-key
+`insert` at `0x0041C360`. Its predecessor path calls the checked iterator
+`_Dec` at `0x0041C3E9`. The same two calls occur in the real registration link.
+The linked `_Dec` matches all 119 bytes at `0x0041D1A0`: ESI holds the
+iterator, both normal exits use `RET 0`, and one direct call and two tail
+jumps resolve to `_invalid_parameter_noinfo`. This is VC8 STL code, excluded
+from authored progress. See `build/package-node-work/sol-turn34-map-decrement.json`.
+
+The intervening SDK `insert` is not exact. The target emits 230 bytes and
+receives the map, hidden result and input pair on the stack (`RET 12`).
+The selected link discards the result, emits only two stack arguments
+(`RET 8`), and produces a 217-byte body. Its `_Dec` path is preserved.
+
 ## Three temporary lifetimes
 
 At a missing key, the target constructs three complete owners before insert:
