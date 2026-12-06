@@ -32,8 +32,9 @@ inputs and regenerable outputs. Files under `build/` are not shipped by Git.
 largest nonexact authored root. Its source is selected after review of all 23
 commands and the pre-dispatch paths. The ordinary COFF diagnostic emits 6,121
 callable / 6,216 payload bytes with 1,200 differences, 21 of 23 switch
-destinations matching, and 249 of 250 EH bytes matching. The first difference is the saved deque-head
-slot at `0x00458662`. Cases 4 and 12 and the 102-byte slot setup match locally.
+destinations matching, and 249 of 250 EH bytes matching. The first difference
+is the saved deque-head slot at `0x00458662`. Cases 4 and 12 and the 102-byte
+slot setup match locally.
 Keep the activity provider outlined and character lookup external.
 
 ```sh
@@ -73,10 +74,11 @@ verified in `vc8-scenario-string-operations-origin`. See the
   schedule after `0x0040B704`; preserve the 116-byte sprite prefix and EH in
   the selected loader. [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#the-gauges-late-handle-load-and-the-shared-list-tail).
 - **Font markup `0x00411FA0`:** the native-ABI COFF parser inside
-  `exact-first-text-font-renderer` emits the full 1,744 bytes with 582
-  differences. The file-local wrapper restores the six checked character calls
-  and their 33-byte callee. Preserve those calls, the 326-byte renderer and
-  the 45-byte Ruby setter. Work on early `new[]` argument cleanup and the
+  `exact-first-text-font-renderer` emits the full 1,744 bytes with 529
+  differences. Keep the named allocation endpoint in the native parser: it
+  aligns the first tokenizer call and its loop. Preserve the six checked
+  character calls, their 33-byte callee, the 326-byte renderer and the 45-byte
+  Ruby setter. Work on early `new[]` argument cleanup and the
   `0x318` versus `0x31C` frame. The parser itself owns SDK `_Growmap` (341
   bytes, 35 differences) with the real cdecl allocator. For shared changes,
   replay the renderer unit, `gpt-web-text-font-render`,

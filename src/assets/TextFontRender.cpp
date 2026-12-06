@@ -306,9 +306,17 @@ static int __stdcall parse_text_markup(
     std::deque<std::string> words;
     const char *close = strchr(cursor, '>');
     if (close) {
+#ifdef TH105_FONT_MARKUP_PROVIDER
+        const char *after_close = close + 1;
+#endif
         const int length = static_cast<int>(close - cursor);
-        char *buffer = new char[length + 1];
-        strncpy_s(buffer, length + 1, cursor, length);
+#ifdef TH105_FONT_MARKUP_PROVIDER
+        const int capacity = static_cast<int>(after_close - cursor);
+#else
+        const int capacity = length + 1;
+#endif
+        char *buffer = new char[capacity];
+        strncpy_s(buffer, capacity, cursor, length);
         buffer[length] = 0;
         char delimiters[] = " =\t\n";
         char *context;

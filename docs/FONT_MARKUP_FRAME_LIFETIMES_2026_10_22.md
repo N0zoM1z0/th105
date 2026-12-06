@@ -33,14 +33,27 @@ leaves the aligned prologue in place. This isolates the allocator cleanup
 from the parser's register interface, but does not replace the selected
 COFF body. See `build/font-markup-work/sol-parser-export.txt`.
 
-Naming `close + 1` for the allocation capacity aligns the first tokenizer
-call and its loop entry, lowering the full count to 529. It does so by
-computing a second pointer difference before `new[]`, rather than recovering
-the native early argument cleanup. Widening just the parsed red channel
-instead recovers `0x31C` and the GS handler at 1,744 bytes but moves four of
-the six checked-character calls and leaves 802 differences. Neither replaces
-the selected parser. See `build/font-markup-work/sol-parser-span-and-exit.txt`
-and `sol-parser-color-homes.txt` in the same directory.
+The native COFF parser now names `close + 1` before measuring the text.
+This aligns the first `strtok_s` at `0x00412075` and the token loop at
+`0x00412085`, reducing the full 1,744-byte body from 582 to **529 differences**.
+All six checked-character calls, the 33-byte helper, the 45-byte Ruby setter,
+and the 326-byte renderer retain their matches. All 63 REL32 and 12 absolute
+fields replay, and the complete EH result is unchanged. Keep this expression
+in the native provider only; using it in both CIL links lengthens their
+parser from 1,735 to 1,738 bytes and raises the count from 1,327 to 1,540.
+All eleven accepted entries in the four affected units still replay exact.
+See `build/font-markup-work/sol-font-scoped-endpoint-proof.json`.
+
+The named endpoint adds a second pointer difference, so `new[]` moves four
+bytes late and VC8 still defers its argument cleanup. Widening red on top of
+this change restores the `0x31C` frame and handler at 1,744 bytes, but again
+moves four checked-character calls and leaves 752 differences. Carrying the
+tokenizer context and output pointers in one record reaches 521 differences
+but worsens placement cleanup. Moving the actual renderer to COFF and the
+parser to CIL leaves the parser's aligned EBP frame in place and shrinks the
+renderer to 323 bytes. See `sol-font-span-byte-colors.txt`,
+`sol-font-parser-state.txt` and `sol-font-reverse-partition.txt` in the same
+build directory.
 
 ## Restore the ruby surface call in the native parser
 
