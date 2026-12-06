@@ -34,6 +34,24 @@ still match. See `sol-turn29-selected-native-parser.json`,
 `sol-turn29-surface-pointer.txt`, `sol-turn29-token-lifetimes.txt` and
 `sol-turn29-native-scratch.txt` under `build/font-markup-work/`.
 
+Moving the separate parser from COFF to CIL preserves the 326-byte renderer
+and all 63 parser calls, but shrinks the parser to 1,717 bytes with 1,513
+differences. It still leaves the `new[]` argument pending through
+`strncpy_s`. Combining parser and renderer in one CIL input restores early
+argument reclamation and the `0x31C` frame, but puts the cursor, not the font,
+in EDX and shortens the renderer to 324 bytes. Changing the declaration
+order or using `__fastcall` in that combined input does not recover the
+renderer.
+
+Returning the saved byte count on the active `/ruby` path gives the separate
+COFF parser both the 1,744-byte extent and an exact GS handler, but shifts the
+surface call eight bytes late and leaves 1,510 body differences. A temporary
+string assigned through `assign(token)` also matches the GS handler but
+leaves the body ten bytes short. Keep the separate COFF parser and use the
+allocation-to-copy window to distinguish future frame changes. The replay
+logs are `sol-turn30-{token-owner,cil-abi,consumed-exit,token-assign}.txt`
+under `build/font-markup-work/`.
+
 ## Keep placement delete outside the parser's CIL input
 
 The native deque unwind funclet passes two pointers to placement delete at
