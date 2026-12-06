@@ -51,9 +51,10 @@ immediate stores. An unsigned `count >= 1u` control recovers both stores and
 the native `TEST EAX,EAX; JE`. Keep the SDK pop pending a change that recovers
 both the guard and the stores. In a separate suffix-order control, case 2
 matches all 132 bytes after rebasing its three calls, and the entire 250-byte
-EH region matches. The control moves case 2 by 30 bytes and disrupts the
-switch layout, so keep it diagnostic. Its string homes come from case 1's
-iterator lifetimes, not extra case-2 copies. The three SDK assignment/append
+EH region matches. Copying a separately bound `end()` into the iterator
+before advancing it removes eight excess bytes per suffix arm. The control
+still moves case 2 by 14 bytes and disrupts the switch layout. Its string
+homes come from case 1's iterator lifetimes, not extra case-2 copies. The three SDK assignment/append
 providers now have complete exact comparisons in
 `vc8-scenario-string-operations-origin`.
 

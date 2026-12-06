@@ -540,8 +540,16 @@ All 132 case-2 bytes then agree after rebasing its three real call relocations
 control actually starts the case 30 bytes late, at `0x00459011`, and its
 6,248-byte payload shifts every switch destination. Keep the selected COFF
 candidate. The outgoing constructor expressions already suffice; recover the
-preceding suffix layout instead of adding temporary strings to case 2. See
-`sol-turn36-ordered-advance-case2.json` and `sol-turn36-erase-result-controls.txt`
+preceding suffix layout instead of adding temporary strings to case 2.
+
+Copying a separately bound `end()` into `first` before advancing it removes
+one eight-byte iterator-owner zero store in each suffix arm. The 6,232-byte
+control keeps the same rebased case and complete EH, moving case 2 only 14
+bytes late (`0x00459001`). The remaining excess is seven bytes per suffix
+arm: the first bounds check takes four extra bytes, and the second `end()`
+and iterator materialization take three. Constructing the checked iterators
+from the underlying string end pointer directly is byte-neutral. See
+`sol-turn36-copy-before-case2.json` and `sol-turn36-case1-copy-compare.txt`
 in `build/scenario-command-work/`.
 
 ### Verified library calls and iterator lifetimes
