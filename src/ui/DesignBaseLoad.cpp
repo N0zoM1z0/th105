@@ -78,12 +78,26 @@ static inline DesignTextureRectangle empty_design_rectangle()
     return rectangle;
 }
 
+static __forceinline void read_design_gage_flip(CFileReader &reader, CGage &gage)
+{
+    unsigned int flags;
+    reader.read(&flags, 4);
+    if (flags & 1) {
+        gage.scale_x_88 = -1;
+        gage.scale_y_8c = 1;
+    }
+}
+
 void CDesignBase::load(const char *path)
 {
     FileReaderOwner file;
     file.open(path);
-    char directory[260], filename[260], texture_path[260];
-    _splitpath_s(path, 0, 0, directory, 260, 0, 0, filename, 256);
+    struct TexturePaths {
+        char filename[260];
+        char directory[260];
+        char path[260];
+    } paths;
+    _splitpath_s(path, 0, 0, paths.directory, 260, 0, 0, paths.filename, 256);
     CFileReader *reader = file.reader;
     unsigned int texture_count;
     {
@@ -95,13 +109,13 @@ void CDesignBase::load(const char *path)
     std::vector<DesignTextureRectangle> rectangles(texture_count, zero_rectangle);
     texture_handles_04.assign(texture_count, 0);
     for (unsigned int index = 0; index < texture_count; ++index) {
-        memset(filename, 0, sizeof(filename));
+        memset(paths.filename, 0, sizeof(paths.filename));
         unsigned int filename_size;
         reader->read(&filename_size, 4);
-        reader->read(filename, filename_size);
-        wsprintfA(texture_path, "%s%s", directory, filename);
+        reader->read(paths.filename, filename_size);
+        wsprintfA(paths.path, "%s%s", paths.directory, paths.filename);
         unsigned int handle;
-        g_title_resource_manager.load_texture(&handle, texture_path, 0, 0);
+        g_title_resource_manager.load_texture(&handle, paths.path, 0, 0);
         texture_handles_04.at(index) = handle;
         reader->read(&rectangles.at(index).x, 4);
         reader->read(&rectangles.at(index).y, 4);
@@ -109,9 +123,10 @@ void CDesignBase::load(const char *path)
         reader->read(&rectangles.at(index).height, 4);
     }
     int coordinate;
-    reader->read(&texture_count, 4);
+    unsigned int object_count;
+    reader->read(&object_count, 4);
     unsigned int index = 0;
-    if (index < texture_count) do {
+    if (index < object_count) do {
         unsigned int object_id;
         signed char kind;
         reader->read(&object_id, 4);
@@ -122,13 +137,9 @@ void CDesignBase::load(const char *path)
             unsigned int texture;
             reader->read(&texture, 4);
             const DesignTextureRectangle &rectangle = rectangles[texture];
-            const DesignTextureHandle &slot = texture_handles_04[texture];
-            const int pivot_y = -rectangle.y;
-            const int pivot_x = -rectangle.x;
             CSprite &sprite = object->sprite_18;
-            const DesignTextureHandle handle = slot;
-            sprite.set_texture_options(handle, rectangle.x, rectangle.y,
-                rectangle.width, rectangle.height, pivot_x, pivot_y);
+            sprite.set_texture_options(texture_handles_04[texture], rectangle.x, rectangle.y,
+                rectangle.width, rectangle.height, -rectangle.x, -rectangle.y);
             read_design_position(*reader, *object, coordinate);
             unsigned int flags;
             reader->read(&flags, 4);
@@ -158,19 +169,16 @@ void CDesignBase::load(const char *path)
         }
         case 2: case 3: case 4: case 5: {
             CDesignGage *object = new CDesignGage;
-            const int gauge_kind = kind;
             unsigned int texture;
             reader->read(&texture, 4);
             const DesignTextureRectangle &rectangle = rectangles[texture];
-            initialize_design_gage(&object->gage_18, gauge_kind - 2,
-                texture_handles_04[texture], rectangle.width, rectangle.height);
+            const DesignTextureHandle &handle = texture_handles_04[texture];
+            const int height = rectangle.height;
+            const int gauge_kind = kind;
+            const int width = rectangle.width;
+            initialize_design_gage(&object->gage_18, gauge_kind - 2, handle, width, height);
             read_design_position(*reader, *object, coordinate);
-            unsigned int flags;
-            reader->read(&flags, 4);
-            if (flags & 1) {
-                object->gage_18.scale_x_88 = -1;
-                object->gage_18.scale_y_8c = 1;
-            }
+            read_design_gage_flip(*reader, object->gage_18);
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id,
                     static_cast<CDesignObjectBase *>(object)));
@@ -181,24 +189,23 @@ void CDesignBase::load(const char *path)
         }
         case 6: {
             CDesignNumber *object = new CDesignNumber;
-            unsigned int texture;
-            reader->read(&texture, 4);
+            struct NumberLayout { unsigned int texture; int columns, spacing; } layout;
+            reader->read(&layout.texture, 4);
             // The original validates this index even though number dimensions
             // are supplied separately, rather than using the rectangle value.
-            static_cast<void>(rectangles[texture]);
+            static_cast<void>(rectangles[layout.texture]);
             read_design_position(*reader, *object, coordinate);
-            struct NumberArguments {
-                int width, height, columns, spacing, integer_digits, fractional_digits;
-            } params;
-            reader->read(&params.width, 4);
-            reader->read(&params.height, 4);
-            reader->read(&params.columns, 4);
-            reader->read(&params.spacing, 4);
-            reader->read(&params.integer_digits, 4);
-            reader->read(&params.fractional_digits, 4);
-            object->number_18.initialize(texture_handles_04[texture], 0, 0,
-                params.width, params.height, params.columns, static_cast<float>(params.spacing),
-                params.integer_digits, params.fractional_digits, 0);
+            struct NumberDimensions { int width, height; } dimensions;
+            struct NumberPrecision { int integer_digits, fractional_digits; } precision;
+            reader->read(&dimensions.width, 4);
+            reader->read(&dimensions.height, 4);
+            reader->read(&layout.columns, 4);
+            reader->read(&layout.spacing, 4);
+            reader->read(&precision.integer_digits, 4);
+            reader->read(&precision.fractional_digits, 4);
+            object->number_18.initialize(texture_handles_04[layout.texture], 0, 0,
+                dimensions.width, dimensions.height, layout.columns, static_cast<float>(layout.spacing),
+                precision.integer_digits, precision.fractional_digits, 0);
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id, entry));
@@ -212,7 +219,7 @@ void CDesignBase::load(const char *path)
         default:
             break;
         }
-    } while (++index < texture_count);
+    } while (++index < object_count);
     current_2c = objects_14.begin();
 }
 

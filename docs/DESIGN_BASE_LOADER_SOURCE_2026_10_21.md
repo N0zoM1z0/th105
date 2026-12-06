@@ -4,7 +4,27 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
-## Restore the callable extent in the sprite/gauge control
+## Select the sprite/gauge form with the native cleanup frame
+
+Put the number texture index in the same local record as its columns and
+spacing. Keep the independent dimensions and precision records and the
+inline gauge flip operation. This moves the file owner back to `EBP-0x3A8`
+without losing the native 2,666-byte callable extent. The selected linked
+payload has **902 differences in 2,696 bytes** (previously 1,277), all 120
+cleanup EH bytes match, and six of seven switch words are exact. The late
+sprite setter window at `[0x0040B4CB,0x0040B4FE)` differs at two bytes; the
+older form differed at 42.
+
+The number entry remains five bytes late (`0x0040B7F2` instead of
+`0x0040B7ED`). Trace the eight extra bytes before the gauge initializer and
+the three-byte deficit in the flags read before changing the cleanup frame
+again. The texture-loop window has 25 differing bytes instead of nine;
+leave its independent check for the frame-home pass. The linked unit's
+22 exact peers and four standalone entries remain exact, and the other two
+nonexact linked payloads are unchanged. See `pi-design-number-layout-{formal,replay,standalone}.json`
+under `build/design-load-work/`.
+
+## Earlier: restore the callable extent in the sprite/gauge control
 
 Starting from the direct sprite setter control below, bind the checked gauge
 handle before taking the height, kind and width. That puts the gauge call
@@ -19,11 +39,9 @@ This control restores the 2,666-byte callable extent and 2,696-byte payload,
 with **933 differences** and six matching switch words. Inlining just the
 flag read does not do this. The file cleanup still uses `EBP-0x3AC`, and the
 initializer call and number entry are now eight and five bytes late,
-respectively. Keep the selected source and use the height/kind/width control
-for the call schedule and the full-size control for the stack-home work.
-See `pi-design-gauge-placement-inline.txt` and the `+flip-gage` replay under
-`build/design-load-work/`. A fresh replay of the selected CSV unit still has
-22 exact entries; the selected loader has 1,277 differences and exact EH.
+respectively. This isolated the call schedule and stack homes before the
+number layout was changed. See `pi-design-gauge-placement-inline.txt` and
+the `+flip-gage` replay under `build/design-load-work/`.
 
 ## Recover the sprite's late indexed handle load
 
