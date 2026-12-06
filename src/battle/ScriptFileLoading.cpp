@@ -6,6 +6,8 @@ extern template void std::deque<std::deque<std::string> >::_Tidy();
 extern template std::string::iterator std::string::end();
 extern template void std::deque<std::string>::push_back(const std::string &);
 extern template std::string::iterator std::string::insert(std::string::iterator, char);
+// Keep the string deque's map allocator at the native cdecl boundary.
+extern template std::string **std::_Allocate(unsigned int, std::string **);
 
 #define TH105_USE_SOURCE_PNG_LIBRARIES
 #include "assets/CsvFileLoading.cpp"

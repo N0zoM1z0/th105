@@ -14,3 +14,4 @@ template __declspec(noinline) std::string::iterator std::string::end();
 
 template __declspec(noinline) void std::deque<std::string>::push_back(const std::string &);
 template __declspec(noinline) std::string::iterator std::string::insert(std::string::iterator, char);
+template std::string **std::_Allocate(unsigned int, std::string **);

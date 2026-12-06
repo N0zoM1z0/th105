@@ -28679,6 +28679,16 @@ rel32_targets = [
 ]
 
 [[units.exact-first-csv-file-loading.functions]]
+address = "0x0040FE30"
+symbol_base = "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z"
+rel32_targets = [
+  "?_Xlen@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@KAXXZ=0x004101F0",
+  "??$_Allocate@PAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@YAPAPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@IPAPAV10@@Z=0x0040E5B0",
+  "_memmove_s=0x00689EB0",
+  "??3@YAXPAX@Z=0x006898EA",
+]
+
+[[units.exact-first-csv-file-loading.functions]]
 address = "0x00408E40"
 symbol_base = "?load_csv@FileBufferContext@th105@@QAE_NPBD@Z"
 private_from = { caller = "0x0040F150", site = "0x0040F193", caller_eh = { handler = "0x006BE388", info = "0x006E4B40" } }

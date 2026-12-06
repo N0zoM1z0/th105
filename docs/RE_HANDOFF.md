@@ -82,9 +82,11 @@ verified in `vc8-scenario-string-operations-origin`. See the
   aligns the first tokenizer call and its loop. Preserve the six checked
   character calls, their 33-byte callee, the 326-byte renderer and the 45-byte
   Ruby setter. Work on early `new[]` argument cleanup and the
-  `0x318` versus `0x31C` frame. The parser itself owns SDK `_Growmap` (341
-  bytes, 35 differences) with the real cdecl allocator. For shared changes,
-  replay the renderer unit, `gpt-web-text-font-render`,
+  `0x318` versus `0x31C` frame. The isolated parser's SDK `_Growmap`
+  differs by 35 bytes; the same target now matches 341/341 in
+  `exact-first-csv-file-loading`, with the allocator in COFF and the growth
+  routine in CIL. Keep the native parser boundary. For shared changes, replay
+  the renderer unit, `gpt-web-text-font-render`,
   `gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`.
   [Parser notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#restore-the-native-checked-character-entry).
 - **Winsock receive loop `0x0041D7C0`:** the `exact-first-network-rejection`

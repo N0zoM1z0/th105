@@ -111,6 +111,28 @@ allocation-to-copy window to distinguish future frame changes. The replay
 logs are `sol-turn30-{token-owner,cil-abi,consumed-exit,token-assign}.txt`
 under `build/font-markup-work/`.
 
+## The CSV graph recovers the shared deque growth routine
+
+`std::deque<std::string>::_Growmap` at `0x0040FE30` now matches all 341
+bytes in `exact-first-csv-file-loading`. The earlier 338-byte CSV CIL
+body already saved EBP, ESI and EDI before the length-error branch, but
+called `allocator::allocate` instead of the free helper. Declaring SDK
+`_Allocate<std::string*>` external there and supplying its
+ordinary COFF instantiation in `CsvParserContainers.cpp` restores the
+cdecl call to `0x0040E5B0` without changing those saves. All seven REL32
+fields match: the length-error call, allocation, four `memmove_s` calls,
+and scalar delete. The same-image SDK `push_back` body independently
+replays 91/91, including its edge at `0x0040F901` to `_Growmap`. The CSV
+parser and its other 20 exact peers still pass. The three nonexact package,
+Design and bitmap bodies retain their canonical candidate hashes.
+
+COFF alone still schedules the saves late: both the real MusicList and
+ConnectHistoryList callers produce the same 341-byte, 35-difference
+provider as the font parser. Keep the font partition as-is for now; it
+still needs the same-image parser and renderer timing. The new match is
+compiler-owned. See `sol-csv-growth-selected-formal.json` and
+`sol-csv-growth-caller-witness.json` under `build/font-markup-work/`.
+
 ## Keep deque growth in the native parser object
 
 The separate renderer had been instantiating string-deque `push_back` even
