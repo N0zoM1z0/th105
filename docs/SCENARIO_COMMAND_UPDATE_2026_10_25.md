@@ -1,6 +1,26 @@
 # Scenario command interpreter 00458440
 
-## Restore the result-phase pop extent
+## Inline the SDK operations at the two erase calls
+
+Use `display.erase(display.end() - 1, display.end())` directly in both
+marker arms. Make the VC8 SDK's mutable `end()` and iterator `operator-`
+inline at those calls, and test `@` before `\` with separate byte flags.
+The first checked end now supplies the unchanged bound; the second supplies
+the iterator copied and advanced just before erase. Forcing `end()` alone
+leaves the subtraction outlined. Replacing it with `-=` inlines both
+checks but advances the operand itself rather than the SDK's copy; that
+control still moves case 2.
+
+The 6,216-byte relocated payload drops from 622 to **25 differences**.
+The first 1,562 bytes, all 23 switch destinations, all 250 EH bytes and the
+complete case 2 match. The remaining differences are eight bytes in the
+result pop, four in the two queued-word arguments, eleven in case 1, and
+two in case 8's `BLACK` comparison. The remaining case-1 differences are
+register encodings; both suffix arms have the correct extent and iterator
+homes. See `pi-scenario-callsite-formal.json` and
+`sol-scenario-source-coverage.json` under `build/scenario-command-work/`.
+
+## Earlier: restore the result-phase pop extent
 
 In the result phase, keep the checked front read, reload the count, and advance
 and wrap the head through an inline operation that takes capacity by value.

@@ -17,6 +17,10 @@
 template __forceinline const short &
     std::deque<short>::const_iterator::operator*() const;
 
+// Keep the checked end evaluations and iterator copy in each erase caller.
+template __forceinline std::string::iterator std::string::end();
+template __forceinline std::string::iterator std::string::iterator::operator-(int) const;
+
 extern template void std::list<th105::ScenarioRenderEntry9C>::_Incsize(
     std::list<th105::ScenarioRenderEntry9C>::size_type);
 
@@ -147,11 +151,6 @@ static __forceinline void scenario_result_pop()
 typedef char ScenarioStringIterator_size[sizeof(std::string::iterator) == 8 ? 1 : -1];
 typedef char ScenarioConstStringIterator_size[
     sizeof(std::string::const_iterator) == 8 ? 1 : -1];
-
-static __forceinline void scenario_erase_suffix(std::string &text)
-{
-    text.erase(text.end() - 1, text.end());
-}
 
 static __forceinline void scenario_install_character(CScenarioData &s, CComCharacter *c)
 {
@@ -404,19 +403,19 @@ signed char CScenarioData::update()
                 reinterpret_cast<const unsigned char *>(scenario_string_data(text->arg0_08)), '@'));
             const char *slash = reinterpret_cast<const char *>(_mbsrchr(
                 reinterpret_cast<const unsigned char *>(scenario_string_data(text->arg0_08)), '\\'));
-            bool continuation = false;
-            if (slash)
-                continuation = slash - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
-            bool wait = false;
+            signed char continuation = false;
+            signed char wait = false;
             if (at)
                 wait = at - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
+            if (slash)
+                continuation = slash - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
             if (wait) {
-                scenario_erase_suffix(s.string_4b8);
+                s.string_4b8.erase(s.string_4b8.end() - 1, s.string_4b8.end());
                 s.rebuild_text(&s.string_4b8);
                 s.string_4b8.append("<br>", 4);
                 s.state_50c = 1;
             } else if (continuation) {
-                scenario_erase_suffix(s.string_4b8);
+                s.string_4b8.erase(s.string_4b8.end() - 1, s.string_4b8.end());
                 s.rebuild_text(&s.string_4b8);
                 s.state_510 = 1;
                 s.state_50c = 1;
