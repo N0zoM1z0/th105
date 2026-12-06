@@ -366,9 +366,10 @@ signed char CScenarioData::update()
             CInputManager *input = s.input_064;
             if (input->hold.buttons[0] != 1 && input->hold.buttons[2] == 0)
                 goto keep_running;
-            if (get_session_setup_option() == 1)
-                get_player2_input()->queue_control_word(
-                    static_cast<unsigned short>(g_pair_state));
+            if (get_session_setup_option() == 1) {
+                const unsigned short word = static_cast<unsigned short>(g_pair_state);
+                get_player2_input()->queue_control_word(word);
+            }
         }
         s.field_51c = 0;
         s.state_50c = 0;

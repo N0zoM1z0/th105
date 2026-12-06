@@ -1,5 +1,16 @@
 # Scenario command interpreter 00458440
 
+## Stage the queued word in the text wait
+
+Read the 16-bit control word before getting the queue receiver in the text
+wait. This matches the EAX load/push at `0x00458C2A` and also restores four
+register operands in case 1's reset setup. The complete payload drops from
+25 to **19 differences** without changing dispatch or the 250 matching EH
+bytes. Staging the result-phase word also matches both queue arguments, but
+changes the checked-end register allocation and regresses the whole body.
+See `pi-scenario-queued-word-formal.json` and
+`pi-scenario-remnant-setup.txt` under `build/scenario-command-work/`.
+
 ## Inline the SDK operations at the two erase calls
 
 Use `display.erase(display.end() - 1, display.end())` directly in both
