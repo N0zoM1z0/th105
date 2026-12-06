@@ -52,6 +52,33 @@ allocation-to-copy window to distinguish future frame changes. The replay
 logs are `sol-turn30-{token-owner,cil-abi,consumed-exit,token-assign}.txt`
 under `build/font-markup-work/`.
 
+## Keep deque growth in the native parser object
+
+The separate renderer had been instantiating string-deque `push_back` even
+though it does not tokenize markup. The linker picked its CIL `_Growmap`,
+which is 338 bytes and calls a callee-cleanup `allocator::allocate` wrapper.
+Instantiating the insertion only where the parser is defined keeps the
+actual `0x004120CF` call and selects the parser's COFF `_Growmap` instead.
+It restores the 341-byte extent and the cdecl `_Allocate` call with two
+stack arguments and caller cleanup. The allocator at `0x0040E5B0` matches
+all 90 bytes after replaying the three calls and two `bad_alloc` references.
+
+After replaying its seven calls, `_Growmap` still differs at 35 bytes:
+VC8 saves EBP, ESI and EDI after the length-error guard rather than before
+it. Declaring `_Xlen` external moves the saves but introduces other changes
+and grows the method to 357 bytes. The selected 1,735-byte parser body and
+its entire EH comparison are unchanged, and the renderer stays 326/326.
+See `sol-turn39-growth-proof.json` and `sol-turn39-growmap-coff-diff.txt`
+under `build/font-markup-work/`.
+
+A separate buffer/context record combined with the earlier pixel-pointer
+calculation restores the parser's 1,744-byte extent and reduces the body
+comparison to 860 differences. It still moves the surface call by two
+bytes and worsens the placement cleanup. Scoping that buffer/context record
+instead keeps the native setter site and restores the deque cleanup action,
+but shrinks the frame to `0x314` and leaves 912 body differences. Neither is
+selected. See `sol-turn39-parser-buffer-context.txt` in the same directory.
+
 ## Keep placement delete outside the parser's CIL input
 
 The native deque unwind funclet passes two pointers to placement delete at

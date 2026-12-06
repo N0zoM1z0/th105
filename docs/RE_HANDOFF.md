@@ -77,7 +77,9 @@ the second pop and changes the frame's stack homes. Continue with COFF.
 - **Font markup `0x00411FA0`:** the native-ABI graph now emits 1,735 of
   1,744 bytes with 901 differences. The outlined ruby surface setter is
   45/45, and all 63 parser calls reach their native targets in order.
-  The frame and tokenizer spill layout still differ. **Renderer `0x00412670`
+  The parser now owns the SDK `_Growmap` instantiation and calls the real
+  cdecl allocator; growth's three register saves still differ. The frame
+  and tokenizer spill layout remain open. **Renderer `0x00412670`
   remains exact (326/326)**. After shared render changes, replay
   `exact-first-text-font-renderer`, `gpt-web-text-font-render`,
   `gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`.

@@ -7,8 +7,10 @@
 #include <string.h>
 
 #ifdef TH105_TEXT_FONT_LINKED
-// The tokenizer owns the SDK insertion and its placement-construction cleanup.
+#ifndef TH105_SEPARATE_FONT_MARKUP
+// Instantiate the checked insertion only where the tokenizer is defined.
 template __forceinline void std::deque<std::string>::push_back(const std::string &);
+#endif
 extern template int std::string::compare(size_t, size_t, const char *, size_t) const;
 extern template bool std::operator==(const std::string &, const char *);
 extern template std::string &std::string::assign(const char *, size_t);
