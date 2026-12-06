@@ -24,21 +24,24 @@ Every required float 32 rounding and signed facing conversion is retained.
 Positive signed hitstop 186 in the actual state 32..95 hexadecimal gate adds
 2-4*(hitstop%2) to world X. Branch-local translate calls naturally share their
 native call suffix. No ternary/artificial precomputed world coordinate is used.
-When own hitstop and peer 48C are both zero, append the sprite to render history
-at 674 with blend 2; a nonpositive countdown 670 pops twice. The 14-byte history
-uses a real checked list of sprite-plus-blend entries and its period/divisor/
-color fields, consistent with the complete Character lifetime reconstruction.
-Finally the battle-layout singleton 6FBCC0 transforms the sprite.
+When own hitstop and peer `+0x48C` are both zero, append the sprite to the
+real `FighterPhaseRenderState` at `+0x674` with blend 2. A nonpositive
+countdown at `+0x670` pops twice. The 0x14-byte history owns the checked list,
+period, divisor and color fields. The renderer now names the same history
+methods as the verified 0x0045AD40 enqueue and 0x0045AC30 pop bodies. The final
+step calls the battle-layout singleton at `0x006FBCC0` to transform the sprite.
 
-This is a pointer-only method view, not a new claim about unused fields or the
-complete Fighter allocation. Shared headers and other selected units are unchanged.
-The old private 570-byte scheduling observation is reproduced with current
-tracked sprite/layout types; no declaration/liveness or compiler-flag grid was
-restarted and no instruction/padding workaround was introduced.
+After replacing the duplicate history declaration, the complete renderer
+replays to the same 570 bytes, including all 12 REL32 and one DIR32 fields.
+All six `cross-v106a-fighter-phase-render-state` entries still match.
+Making just the actual `CSpriteEx::reset_transform` definition visible with
+inlining off leaves those five differences unchanged; exposing the real
+state gate instead changes its later call setup, not the opening save.
+See `build/fighter-render-work/sol-fighter-real-owner-proof.json` and
+`sol-fighter-real-owners.txt` in the same directory.
 
 ## Reproduce
 
 scripts/repo-python scripts/build.py --unit exact-first-fighter-render --compare --json
 
-Source:src/battle/FighterRender.cpp. Private full-section diagnostic:compare.json in
-the same directory.
+Source: [`src/battle/FighterRender.cpp`](../src/battle/FighterRender.cpp).

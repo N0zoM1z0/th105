@@ -1,17 +1,9 @@
 #include "AnimationSpriteState.hpp"
 #include "BattleRenderHelpers.hpp"
-#include <list>
+#include "FighterPhaseRenderState.hpp"
+
 namespace th105 {
 struct FighterRenderFrame { unsigned char prefix_00[4]; short x_04,y_06; };
-struct FighterHistoryEntry { CSpriteEx sprite; signed char blend; };
-struct FighterRenderHistory {
- std::list<FighterHistoryEntry> entries;
- signed char period;
- short alpha_divisor;
- unsigned color_mask;
- void enqueue(const CSpriteEx *,signed char);
- void pop_front_if_any();
-};
 struct FighterRenderView {
  void *vptr;
  AnimationSpriteState sprite_004;
@@ -25,11 +17,12 @@ struct FighterRenderView {
  short peer_gate_48c;
  unsigned char pad_48e[0x1e2];
  int countdown_670;
- FighterRenderHistory history_674;
+ FighterPhaseRenderState history_674;
  void render();
 };
 typedef char FrameOffset[offsetof(FighterRenderView,frame_158)==0x158?1:-1];
 typedef char HistoryOffset[offsetof(FighterRenderView,history_674)==0x674?1:-1];
+typedef char HistorySize[sizeof(FighterPhaseRenderState)==0x14?1:-1];
 void FighterRenderView::render()
 {
     float frame_x=frame_158->x_04;
@@ -51,7 +44,7 @@ void FighterRenderView::render()
     else
         sprite_004.sprite_000.translate(sprite_004.object_x_0e8,-sprite_004.object_y_0ec,0.0f);
     if(hitstop_186==0 && peer_170->peer_gate_48c==0) {
-        history_674.enqueue(&sprite_004.sprite_000,2);
+        history_674.enqueue_45ad40(&sprite_004.sprite_000,2);
         if(countdown_670<=0) {
             history_674.pop_front_if_any();
             history_674.pop_front_if_any();

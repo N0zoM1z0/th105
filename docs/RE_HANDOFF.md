@@ -105,6 +105,10 @@ verified in `vc8-scenario-string-operations-origin`. See the
   at `0x00408237`: VC8 merges the FP call cleanups. Listener removal `0x00419400` now matches all 193 bytes with
   the stack-passed erase receiver. The separate 96-byte erase provider at
   `0x00414DE0` is still open.
+- **[Fighter render transform](FIGHTER_RENDER_2026_10_29.md) `0x0045E6E0`:**
+  calls the real history owner now; the 570-byte comparison still differs
+  only in the first `FILD` / `PUSH EDI` order. The two Animation render roots
+  have the same ordering difference.
 - **[Audio bootstrap](APPLICATION_BOOTSTRAP_2026_10_16.md#abi-accepted-result-and-remaining-unknowns)
   `0x00418670`:** 587/583, first difference after 452 bytes. Keep the `0x8C`
   frame, `dwSize=96` and the successful listener `Release` while investigating
