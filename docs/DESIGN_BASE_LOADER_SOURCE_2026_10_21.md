@@ -245,9 +245,21 @@ under `build/design-load-work/`.
 
 The native gauge reads the texture index at `0x0040B6B2`, checks the rectangle
 and handle bounds, and only then reads the signed kind byte at `0x0040B707`.
-The selected loader reads the kind before the index. Splitting the handle
-bounds check from the indexed load restores the late kind read and much of
-the reader and rectangle sequence: 87 bytes in matching ordered instructions,
+The selected loader reads the kind before the index. With the current number
+argument record, passing the direct `kind - 2` reduces the gauge entry through
+the initializer call from 201 to 193 bytes (195 native). Naming the checked
+slot and all three scalars reaches 195 bytes, but materializes the slot early;
+it still shifts the number arm. Naming the converted Y with the direct
+`kind - 2` restores the full payload size and the selected switch destinations,
+but introduces an x87 spill/reload absent from the target and raises the
+comparison to 1,288 differences. Keep the selected source. The next useful
+comparison is the sprite's late base/index load before `0x0040B4FC`, which
+precedes the 17-byte displacement of both the plain and gauge entries. See
+`pi-design-gauge-handoff.txt` and `pi-design-gauge-position-coupling.txt` in
+`build/design-load-work/`.
+
+Splitting the handle bounds check from the indexed load restores the late kind
+read and much of the reader and rectangle sequence: 87 bytes in matching ordered instructions,
 up from 42 when ignoring local branch displacements. The setup
 is 139 bytes instead of the native 140. It still spills the backing pointer
 across the pushes, while native spills the index at `ESP+0x2C` and reloads

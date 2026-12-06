@@ -17,10 +17,15 @@ second restores `ADD EAX,-1`, but VC8 keeps zero in EDX across the two head
 stores, uses EBX for capacity, and compares the count to EDX instead of using
 ADD's flags. The window shrinks from 100 bytes to 96. Keep the selected
 100-byte form and investigate why the second expansion can reuse that zero
-register. The RTM and SP1 `/Ob1` controls generate the same relocated payload
-as the selected build. The mixed LTCG control keeps the same pop differences
-and changes the frame to `0x290`; it does not solve the scheduling problem.
-See `pi-scenario-pop-sdk.txt` and `pi-scenario-current-linked-envelope.json`.
+register. The read-only C2 trace shows both SDK expansions sharing a virtual
+zero before coloring. After coloring, the first expansion uses immediates,
+while the second reserves EDX for that zero. Inlining the second call directly
+into `update()` does not change that allocation. The RTM and SP1 `/Ob1`
+controls generate the same relocated payload as the selected build. The mixed
+LTCG control keeps the same pop differences and changes the frame to `0x290`.
+See `PiScenarioResultFlow-pop-shared-sdk-pop-color.txt`,
+`pi-scenario-next.txt` and `pi-scenario-current-linked-envelope.json` under
+`build/scenario-command-work/`.
 
 ## Inline the SDK operations at the two erase calls
 
