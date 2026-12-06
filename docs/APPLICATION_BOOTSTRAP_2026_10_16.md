@@ -94,7 +94,15 @@ observed field addends; earlier accepted backend mappings are unchanged.
 The root still uses EBP as receiver in the candidate, whereas the target has an
 eight-byte-aligned frame and EBX receiver. Graphics retains HWND in ESI but the
 candidate passes width in ECX, sync in AL and only height on the stack/RET4;
-the target additionally has a 16-byte-aligned 72-byte frame.
+the target additionally has a 16-byte-aligned 72-byte frame. A by-value
+height/sync record restores EAX width, ESI window and both stack words
+(`RET 8`). Putting the actual clear depth and window-info buffer in a
+16-byte-aligned local record also restores `AND ESP,-16`, the 72-byte
+frame and the native `GetWindowInfo` buffer displacement. The emitted body
+is 530 bytes and leaves the sync byte on the stack until late; native
+loads BL at entry. Grouping sync with the buffer introduces a spill, and
+storing width in each branch can push width as a third stack word. Keep
+the selected graphics source (`sol-turn20-graphics-frame.txt`).
 
 The four-byte `BootstrapAudioOptions` value restores the native audio call:
 window in ECX, the options word on the stack, and `RET 4` on all six exits.
@@ -106,6 +114,11 @@ other instruction and edge corresponds to native, but the whole comparison
 still has 105 differences. The path helper stays exact; graphics is unchanged.
 See `build/application-bootstrap-work/sol-turn19-audio-formal.json` and
 `sol-turn19-selected-summary.json` in the same directory.
+
+A restricted pointer to the caps record removes the listener-status store
+while preserving the `0x8C` frame, but also removes the required `dwSize = 96`
+write before `GetCaps`. Restricting the status pointer alone is byte-neutral.
+Keep the ordinary caps access (`sol-turn20-audio-alias.txt`).
 
 A single diagnostic /GL /GS compilation and two serial LTCG links, exported
 versus retained-only, preserved the three nonexact entries. Both audio probes
