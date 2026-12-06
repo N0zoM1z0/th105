@@ -109,6 +109,14 @@ it with the raw DWORD-pixel loops moves ten bytes in the previously exact
 raw arms without recovering the DWORD RLE spills. Keep the typed row step
 (`sol515-upload-row-stride.txt` and `sol-turn8-upload-dword-stride.txt`).
 
+In the current 91-difference payload, sharing a pixel cursor or the x index
+between WORD and DWORD RLE is byte-neutral. Sharing the y index changes
+stack homes without fixing either arm. Grouping row and stride into one
+record preserves the switch destinations but grows the frame to `0x14`
+and raises the count to 153. Keep the row and stride separate and keep the
+inner pixel increment rather than indexing from the row start
+(`sol-turn21-upload-cursors.txt`).
+
 ## Separate the RLE pixel cursor from the row cursor
 
 For the WORD and DWORD RLE arms, pair the consumed-pixel count with the

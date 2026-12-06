@@ -115,10 +115,15 @@ still has 105 differences. The path helper stays exact; graphics is unchanged.
 See `build/application-bootstrap-work/sol-turn19-audio-formal.json` and
 `sol-turn19-selected-summary.json` in the same directory.
 
-A restricted pointer to the caps record removes the listener-status store
-while preserving the `0x8C` frame, but also removes the required `dwSize = 96`
-write before `GetCaps`. Restricting the status pointer alone is byte-neutral.
-Keep the ordinary caps access (`sol-turn20-audio-alias.txt`).
+A restricted caps pointer removes both the unwanted listener-status store
+and the required `dwSize = 96` write. Forcing the size write through a
+volatile field restores the native 583-byte length, but moves the write
+past the virtual target load. Only the 22 bytes at `0x0041877A..0x00418790`
+differ in this control. An ordinary pointer with the status in a base
+class, a 32-bit bit field or an inline setter retains the unwanted store.
+Keep ordinary caps access and look for a compiler context that preserves the
+size write without aliasing the status. See `sol-turn20-audio-alias.txt` and
+`sol-turn21-audio-{pointer,size,status}.txt` under `build/application-bootstrap-work/`.
 
 A single diagnostic /GL /GS compilation and two serial LTCG links, exported
 versus retained-only, preserved the three nonexact entries. Both audio probes
