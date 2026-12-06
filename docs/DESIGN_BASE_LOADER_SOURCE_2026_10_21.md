@@ -4,6 +4,27 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Restore the callable extent in the sprite/gauge control
+
+Starting from the direct sprite setter control below, bind the checked gauge
+handle before taking the height, kind and width. That puts the gauge call
+back at `0x0040B72B`: only four stack operands differ in the preceding
+151-byte gauge prefix. The flags read still uses a short stack displacement
+(`ESP+0x68` at the read address calculation instead of `+0x80`), so the
+number entry starts three bytes early.
+
+Separate the number dimensions, layout and precision into three small
+records, then inline the gauge flag read **together with** its scale updates.
+This control restores the 2,666-byte callable extent and 2,696-byte payload,
+with **933 differences** and six matching switch words. Inlining just the
+flag read does not do this. The file cleanup still uses `EBP-0x3AC`, and the
+initializer call and number entry are now eight and five bytes late,
+respectively. Keep the selected source and use the height/kind/width control
+for the call schedule and the full-size control for the stack-home work.
+See `pi-design-gauge-placement-inline.txt` and the `+flip-gage` replay under
+`build/design-load-work/`. A fresh replay of the selected CSV unit still has
+22 exact entries; the selected loader has 1,277 differences and exact EH.
+
 ## Recover the sprite's late indexed handle load
 
 Keeping ordinary `vector::operator[]` in the setter call, with both negated
