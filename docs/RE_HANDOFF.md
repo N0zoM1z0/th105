@@ -95,6 +95,8 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   bytes with 577 differences. The frame, catch, continuation and all EH now
   match at native addresses. The linked prefix ends at the missing cdecl
   cleanup at `0x00408237`; work on the two FP calls and the normal loop.
+  Its listener-removal dependency `0x00419400` now has the native 193-byte
+  layout with 16 differences, mostly the EBX/EDI roles around SDK erase.
   [Worker notes](APPLICATION_CONTROL_WORKER_2026_10_16.md).
 - **Audio initialization `0x00418670`:** the private call, `0x8C` frame and
   first 452 bytes match. The selected body is four bytes long because VC8

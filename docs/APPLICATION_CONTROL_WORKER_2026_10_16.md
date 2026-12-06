@@ -35,6 +35,25 @@ entry. An explicit top-of-loop break or a comma expression joining the
 FP calls reproduces the selected 771-byte payload, including the merged
 cleanup. See `sol-turn22-worker-link.txt` in the same directory.
 
+## Recover the listener-removal loop and frame
+
+`remove_audio_scheduler_listener_event` (`0x00419400`), called by the worker
+at `0x004084C2`, now emits the native 193 bytes with **16 differences**,
+down from 188 differences in 198 bytes. Assigning the current and end
+iterators separately into one search record retains the checked iterator
+comparisons, the aligned loop and the native branch destinations. Initializing
+that record as an aggregate still lets VC8 eliminate the checks. A real,
+outlined VC8 `std::list<void *>::erase` restores the `0xC` frame and hidden
+iterator result.
+
+The target keeps the result in EBX and the iterator owner in EDI. The linked
+candidate reverses them because it passes the erase receiver in EBX rather
+than on the stack. All seven relative calls and ten absolute references
+replay. Creation and wait remain 169/169 and 184/184; the complete worker
+body and its EH compare identically to the previous link. See
+`sol-turn35-listener-selected.json`, `sol-turn35-listener-delta.txt` and
+`sol-turn35-worker-eh-after-listener.txt` under `build/application-control-work/`.
+
 ## Earlier: keep the catch receiver with the worker state
 
 Putting the application owner, floating-control word, listener and title
@@ -184,7 +203,7 @@ and follows the fast listener-wait/continue path. Failed presentation signals
 the graphics event. Every completed iteration reaches scheduler pacing.
 Normal and caught-int exits reset floating control and remove the listener.
 The listener creation and wait helpers have their own exact comparisons.
-The listener removal helper is still nonexact.
+Listener removal still has the register and erase-boundary differences noted above.
 
 `src/platform/ApplicationControlWorker.cpp` contains the entire ordinary C++
 loop, real API outputs, typed callbacks, manual lock ownership and int catch.
