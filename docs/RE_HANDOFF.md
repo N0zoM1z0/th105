@@ -115,9 +115,10 @@ verified in `vc8-scenario-string-operations-origin`. See the
   only in the first `FILD` / `PUSH EDI` order. The two Animation render roots
   have the same ordering difference.
 - **[Audio bootstrap](APPLICATION_BOOTSTRAP_2026_10_16.md#abi-accepted-result-and-remaining-unknowns)
-  `0x00418670`:** 587/583, first difference after 452 bytes. Keep the `0x8C`
-  frame, `dwSize=96` and the successful listener `Release` while investigating
-  argument scheduling and the extra result store.
+  `0x00418670`:** 587/583, first difference after 452 bytes. The extra
+  result store is a consequence of grouping a value with the escaped caps
+  buffer; putting the DirectSound receiver there moves the store instead of
+  removing it. Keep the `0x8C` frame, `dwSize=96` and listener `Release`.
 - **[Archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md#compiler-controls-and-exactness-limits)
   `0x0041BCF0`:** the SDK decrement is exact, but the enclosing insert elides
   its hidden result (`RET 8` vs. `RET 12`). The speed control still has the

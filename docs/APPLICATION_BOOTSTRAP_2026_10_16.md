@@ -128,6 +128,22 @@ still loses the size write. Keep ordinary caps access. See
 `sol-turn24-audio-com-view.txt` and `sol-turn26-audio-args.txt` under
 `build/application-bootstrap-work/`.
 
+Following ESP through all six exits shows that the native function never
+accesses the word at settled `ESP+4`, just before the caps buffer at `+8`.
+Moving the DirectSound receiver into the probe record removes the late
+listener-status store but puts another store in that same word. Capturing
+the receiver before `memset` adds a spill and reload and emits 588 bytes;
+reloading it afterward writes the word at `0x00418781` and emits 587.
+Separating the status from the caps still emits 580 bytes, even when the same
+scalar is used for both COM creation and the listener result. Grouping the
+caps and buffer descriptor with no status changes the early return joins
+(four returns instead of six); explicit descriptor clearing keeps the six
+returns but still emits 580 bytes. Keep the current 587-byte body and ordinary
+`dwSize` store. The current full bootstrap comparison still gives 137/137
+for the path helper. See `sol-audio-caps-owner.txt`,
+`sol-audio-caps-frame-word.json` and `sol-audio-caps-selected-formal.json`
+in `build/application-bootstrap-work/`.
+
 A single diagnostic /GL /GS compilation and two serial LTCG links, exported
 versus retained-only, preserved the three nonexact entries. Both audio probes
 reserved 140 bytes, but through an eight-byte-aligned EBP frame absent from the
