@@ -143,10 +143,20 @@ byte-neutral; in the speed build with `/Ob1`, it retains both `_stricmp`
 sites, keeps both node construction calls, and emits the native 117-byte
 `find` (now verified in the [opener link](PACKAGE_FILE_ENTRY_2026_10_19.md#the-private-map-lookup-matches)).
 That 512-byte body still realigns the stack and outlines both pair-value copies.
-Forcing the node copy inline opens both copies and loses the native
-const-key conversion call. Keep its verified boundary while working on
-visibility of the first copy and the three normal destructors. See
-`build/package-node-work/sol-turn17-register-trials.txt`.
+Forcing the node copy inline alone opens both copies. Explicitly outlining
+only the SDK's const-key converting constructor instead retains that call
+and keeps the first copy inline. This speed `/Ob1` control emits 568 bytes.
+Inlining normal destruction too gives 640 bytes. In both links, all 84 bytes
+of the node constructor, 82 bytes of the pair conversion, and 117 bytes of
+`find` match after relocation replay; both `_stricmp` calls are present.
+
+The 640-byte body still aligns the stack, emits four returns instead of one,
+and calls a generated deleting destructor during each inline cleanup. The
+native cleanup uses the ordinary destructor followed by scalar delete.
+Spelling a shared exit or using an `else` does not merge the returns. Keep the
+selected source while recovering the native frame and cleanup boundary. See
+`sol-turn22-register-{cleanups,control,helper-proof}.txt` under
+`build/package-node-work/`.
 
 ## Execution and verification
 

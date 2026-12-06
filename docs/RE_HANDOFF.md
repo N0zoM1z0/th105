@@ -112,10 +112,11 @@ its ECX text/EDI owner entry. [CSV notes](CSV_FILE_LOADING_2026_10_29.md#csvread
 bytes plus 101 cleanup EH bytes in `gpt-web-package-archive-store`. The
 nine-byte wrapper and both store lifecycle methods also match.
 [Archive notes](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader).
-Registration at `0x0041BCF0` remains nonexact, but its compiler-owned
-const-key pair conversion at `0x0041D320` matches all 82 bytes. Preserve that
-call while recovering the inlined first copy and the separate filename tests.
-[Registration notes](PACKAGE_INDEX_UPDATE_2026_10_19.md#exact-const-key-pair-conversion).
+Registration at `0x0041BCF0` remains nonexact. The speed `/Ob1` control
+keeps the inlined first copy, both filename tests, and the exact constructor,
+const-key conversion and lookup bodies in the same link. Its 640-byte variant
+still uses the wrong frame and cleanup calls and emits four returns.
+[Registration notes](PACKAGE_INDEX_UPDATE_2026_10_19.md#compiler-controls-and-exactness-limits).
 The package opener now emits 353 of 356 bytes with 59 differences; its map
 lookup stays exact. Focus on the output pointer reloaded at the seek.
 [Opener notes](PACKAGE_FILE_ENTRY_2026_10_19.md#the-private-map-lookup-matches).
