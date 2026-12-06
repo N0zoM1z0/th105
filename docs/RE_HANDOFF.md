@@ -66,9 +66,11 @@ verified in `vc8-scenario-string-operations-origin`. See the
 - **Design loader `0x0040B000`:** 1,277 differences in the 2,696-byte payload.
   Grouping the number arguments restores their coordinate home in all four
   arms. Early sprite-handle copying fixes eight texture-loop displacements but
-  shifts dispatch and the list tail. Preserve the exact 116-byte sprite prefix
-  and EH; investigate the live checked index and late vector-base reload at
-  `0x0040B4CB`. [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+  shifts dispatch and the list tail. A direct `kind - 2` gauge argument
+  recovers the bounds-check setup to two rebased stack displacements in 151
+  bytes, but shifts the number arm. Use that control for the gauge argument
+  schedule after `0x0040B704`; preserve the 116-byte sprite prefix and EH in
+  the selected loader. [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#the-gauges-late-handle-load-and-the-shared-list-tail).
 - **Font markup `0x00411FA0`:** the native-ABI COFF parser inside
   `exact-first-text-font-renderer` emits 1,735 of 1,744 bytes with 901
   differences. The standalone `gpt-web-text-font-render` probe is a different

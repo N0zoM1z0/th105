@@ -181,6 +181,24 @@ generated anchors still match. See `sol155-*` under `build/design-load-work/`.
 
 ## The gauge's late handle load and the shared list tail
 
+Passing `kind - 2` directly, without a `gauge_kind` local, keeps both SDK
+subscripts and recovers the gauge's 151-byte setup through the second bounds
+check. After rebasing the three direct calls to the native gauge entry, only
+`0x0040B6E4` and `0x0040B6F0` differ: the saved owner and saved index stack
+operands. The kind read is now after both checks, as in the target. It is
+still too late within the argument sequence: the target reads it between
+loading and pushing height; the control reads it after both dimension pushes
+and the indexed handle load. Binding the kind after the rectangle lookup
+instead reads it before the handle check. Forwarding it through an inline
+helper does not restore the native argument order.
+
+The direct-expression control preserves the 120 EH bytes but emits only
+2,688 payload bytes and shifts the number arm, so the selected loader keeps
+the early kind local. Use the direct expression to isolate post-check argument
+scheduling. See `build/design-load-work/sol-argument-gauge-witness.json` for the
+rebased span, and `SolArgumentDesign-gage-kind-inline-replay.json` in the same
+directory for the complete comparison.
+
 The native gauge reads the texture index at `0x0040B6B2`, checks the rectangle
 and handle bounds, and only then reads the signed kind byte at `0x0040B707`.
 The selected loader reads the kind before the index. Splitting the handle
