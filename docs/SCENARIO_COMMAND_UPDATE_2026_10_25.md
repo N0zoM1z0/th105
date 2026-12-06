@@ -387,8 +387,11 @@ texture output locals across Stand and the backdrop commands shrinks the frame, 
 cleanup home and moves the dispatch. A complete `{width, height, handle}`
 record also changes unrelated cases when used in just one arm. Reusing the
 backdrop name for the path is byte-neutral; using it for the emptiness test
-adds two differences. Keep the independent lifetimes
-(`sol-turn9-texture-arms.txt`).
+adds two differences. The handle-returning `TitleResourceManager::load_texture`
+overload is byte-neutral in Stand and the foreground arm, but stays out of
+line in the backdrop arm, which calls the four-argument entry directly in
+native code. Keep the independent lifetimes and the direct calls
+(`sol-turn9-texture-arms.txt`, `sol-scenario-texture-result.txt`).
 Case 8 remains 670/675: naming its sprite is byte-neutral, and an explicit
 zero-handle object shortens the arm by 11 bytes instead of fixing its stack
 homes. See `build/scenario-command-work/sol323-shared-lifetimes.txt`,
@@ -560,7 +563,12 @@ an iterator through a by-value helper all reproduce the same 6,232-byte
 the copy-bound-first control above: it shares the case 2 destination but
 loses that control's rebased case 2 body and matching prefix. Keep those two
 controls separate and use copy-bound-first for the next bounds-check trial.
-See `build/scenario-command-work/sol-popwork-suffix-proof.json`.
+In that control, ESI retains the SSO storage address through both end checks.
+The first native check instead consumes its EAX storage address in place,
+avoiding the extra short jump and register copy. Passing both endpoints to
+an inline advance helper still gives the inferior last-end-first result.
+See `build/scenario-command-work/sol-popwork-suffix-proof.json` and
+`sol-suffix-transport.txt` in the same directory.
 
 ### Verified library calls and iterator lifetimes
 
