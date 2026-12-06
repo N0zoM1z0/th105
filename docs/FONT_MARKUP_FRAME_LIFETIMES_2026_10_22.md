@@ -42,6 +42,22 @@ not restore early argument cleanup. Keep the scan and prefix as independent
 reconstruction problems. See `pi-font-buffer-reading-storage.txt` and
 `pi-font-prefix-ownership.txt` under `build/font-markup-work/`.
 
+In a read-only SP1 C2 trace, the COFF parser still has separate caller
+adjustments after `new[]` and `strncpy_s` immediately after register coloring.
+The `new[]` adjustment has disappeared by final lowering. Computing capacity
+as `length + 1` recovers the native arithmetic and puts the allocation call
+back at `0x00412029`, but the same late merge still happens and the whole
+body regresses to 579 differences. Binding the CRT functions by reference
+is byte-neutral. Diagnose the late stack adjustment separately from the
+length arithmetic.
+
+The CIL parser still aligns ESP to eight bytes when the real renderer moves
+to COFF, even without the renderer's aligned local. That control emits 1,756
+bytes with a `0x330` reservation; keeping both in CIL reserves `0x328`.
+The parser does not derive the aligned frame solely from the renderer's
+visible body or aligned local. See `pi-font-prefix-color-{base,single-length}.txt`
+and `pi-font-cil-caller-boundary.txt` under `build/font-markup-work/`.
+
 ## Restore the native checked character entry
 
 The separate COFF parser uses the same file-local checked operation as

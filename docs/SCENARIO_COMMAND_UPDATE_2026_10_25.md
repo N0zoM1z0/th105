@@ -34,6 +34,15 @@ but hoists the capacity load over the nonempty branch and still uses `SUB`.
 See `pi-scenario-pop-publication.txt` and
 `SolResultPopCountTransport-transport-capacity-before.bin` in the same directory.
 
+On the 17-difference baseline, reversing the advance helper's arguments or
+passing capacity by const `unsigned long &` is byte-neutral, including
+when the decremented count is named before publication. Using an independent
+`count - 1u` result instead changes allocation before the checked read and
+moves case 1 two bytes early. Rewriting the inner arithmetic alone has not
+preserved the 100-byte window while recovering its register and decrement
+encodings.
+See `pi-scenario-pop-scalar-joint.txt` under `build/scenario-command-work/`.
+
 ## Stage the queued word in the text wait
 
 Read the 16-bit control word before getting the queue receiver in the text
