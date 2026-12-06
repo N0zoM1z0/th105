@@ -4,6 +4,17 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Restore the sprite's checked texture setup
+
+Bind the sprite receiver before looking up the checked rectangle. This
+recovers exactly 24 bytes, all between `0x0040B47F` and `0x0040B4C3`.
+The 116-byte sprite prefix matches again, and the late setter window
+`[0x0040B4CB,0x0040B4FE)` has one mismatching byte, the saved index
+operand. The full payload drops from 361 to **337 differences** without
+changing dispatch, cleanup or other cases. See `pi-design-sprite-check-replay.json`
+and `pi-design-sprite-check-exact-first-csv-file-loading.json` under
+`build/design-load-work/`.
+
 ## Restore the plain object's insertion schedule
 
 Bind the plain object's pointer after reading its position, and use that

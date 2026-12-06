@@ -141,8 +141,8 @@ void CDesignBase::load(const char *path)
             CDesignSprite *object = new CDesignSprite;
             unsigned int texture;
             reader->read(&texture, 4);
-            const DesignTextureRectangle &rectangle = rectangles[texture];
             CSprite &sprite = object->sprite_18;
+            const DesignTextureRectangle &rectangle = rectangles[texture];
             sprite.set_texture_options(texture_handles_04[texture], rectangle.x, rectangle.y,
                 rectangle.width, rectangle.height, -rectangle.x, -rectangle.y);
             read_design_position(*reader, *object, coordinate);
