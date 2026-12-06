@@ -420,9 +420,11 @@ first outgoing string, Stand facing conversion, case 7 filename spill and
 case 8 sprite receiver all reuse settled `ESP+0x1C`; the candidate puts those
 lifetimes at `+0x24`. The case 8 filename already uses the native `+0x1C`,
 so the two case 8 values can reuse one home, rather than needing independent
-storage. Merely naming the sprite or wrapping the `BLACK` comparison
-preserves the original allocation. Naming the count after binding the
-string is also byte-neutral. Taking the count first moves the string
+storage. Naming the sprite or wrapping the `BLACK` comparison preserves the
+original allocation. Declaring the four-argument SDK `compare` external is
+also byte-neutral; it still loads the count through EAX rather than ECX.
+Naming the count after binding the string leaves the body unchanged. Taking
+the count first moves the string
 receiver LEA after the count push without changing EAX to ECX, worsening
 case 8 from 5 to 13 differences. Binding the result resource by reference
 from `update()` through case 20 leaves its `+0x20` home unchanged; binding
@@ -431,7 +433,9 @@ it before the maintenance passes instead shifts the dispatcher
 inline peeks and the later locked peek/pop increases the payload from
 6,216 to 6,264 bytes without restoring the native homes. The instruction
 pairs and controls are in `sol88-render-diff.txt`, `sol88-lifetimes.txt` and
-`sol88-textures.txt` under `build/scenario-command-work/`. Grouping only the
+`sol88-textures.txt` under `build/scenario-command-work/`. See also
+`sol-scenario-backdrop-binding.txt` for the external `compare` control.
+Grouping only the
 Stand width and height into a record, with the handle separate, also regresses:
 either field order shortens the Stand arm by six bytes and loses a matching
 switch destination and cleanup receiver. Keep the separate locals. See
