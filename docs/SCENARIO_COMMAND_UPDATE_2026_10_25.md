@@ -257,8 +257,13 @@ needed here.
 The complete 6,216-byte payload, all 280 relocation destinations, handler,
 nine funclets, FuncInfo and unwind table are unchanged. Only the local COFF
 label name for the table changed; it still resolves to `update+6124`.
-That SDK change left the first difference at `0x00458662`.
-See `sol94-selected-formal.json`, `sol94-selected-envelope.json` and
+That SDK change left the first difference at `0x00458662`. A later control
+that explicitly copies only the first peek iterator leaves its own code
+unchanged but swaps two operand bytes in the result-phase peek at
+`0x004589C4` and `0x004589C7`. Passing that iterator by value or reference
+through an inline dereference helper is byte-neutral.
+See `sol-scenario-peek-iterator-materialization.txt` and the earlier
+`sol94-selected-formal.json`, `sol94-selected-envelope.json` and
 `sol94-selected-coff-lifetimes.txt` under `build/scenario-command-work/`.
 
 The second pop's two cursor checks match all 32 bytes at
@@ -653,6 +658,18 @@ mutable iterator by reference retains the longer common prefix to
 `0x0045897B`, but still puts case 2 30 bytes late. The separately compiled
 SDK `end()` and range `erase` remain 90/90 and 257/257. The inline problem
 is the lifetime between the two checks, not the SDK checks themselves.
+In the native wait arm, the checked value spilled at `0x00458E5F` is
+loaded for `erase` after the advance at `0x00458ED1`. The iterator passed to
+`+= -1` instead comes from the **second** check and is stored immediately
+before the advance. In the copy-bound control the first check supplies the
+iterator to advance; its owner/pointer stores sit **between** the checks.
+The read-only VC8 `Color` trace already shows that split, before final
+instruction layout. Traced and ordinary compiles replay the same complete
+payload, relocations and 250 EH bytes. Reversing the operands in
+`data() + size()` does not change the control. Naming the size in its own
+inline helper grows it to 6,248 bytes. See `sol-scenario-suffix-phase-case2.json` and
+`SolSuffixDataSizeOrder-ordered+erase-both-copy-bound-first.color.txt`.
+
 Use the 6,232-byte copy-bound control for comparison rather than introducing
 another erase helper. See `sol-suffix-range-evaluation.txt` and
 `sol-suffix-range-provider-formal.json` under `build/scenario-command-work/`.
