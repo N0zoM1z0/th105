@@ -434,6 +434,12 @@ a by-value helper is also neutral; advancing by reference adds 16 bytes and
 shifts the switch. See `sol112-*` and `sol157-suffix-checks.txt` under
 `build/scenario-command-work/`.
 
+Declaring the genuine range erase as an external template keeps both calls
+but grows the frame from `0x288` to `0x290` and changes five cleanup homes.
+The same visibility change for counted compare, string assignment or render
+node allocation is byte-neutral. Keep range erase visible to the compiler
+(`build/scenario-command-work/sol-turn14-provider-visibility.txt`).
+
 The real outlined slot providers extend the ordered-marker control's exact
 prefix to 1,094 bytes, ending at `0x00458886`. Both the named preceding
 iterator and the separately checked final end bound by reference retain that
