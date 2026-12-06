@@ -25,12 +25,14 @@ retained in the comparison. The target has no skipped instruction there.
 Capturing the pixel pointer before the dimension record gives a second
 1,744-byte candidate with 875 differences, but moves the setter call two
 bytes late. Scoping the tokenizer restores the exact deque cleanup action
-and 1,744-byte extent in a different control, with 930 differences. Keep the
-outlined setter and its native call site; the frame and tokenizer spill
-layout are still open. The renderer remains 326/326, and all ten accepted
-peers in the other font units still match. See `sol-turn29-selected-native-parser.json`,
-`sol-turn29-surface-pointer.txt` and `sol-turn29-token-lifetimes.txt`
-under `build/font-markup-work/`.
+and 1,744-byte extent in a different control, with 930 differences. Pairing
+the buffer and tokenizer context removes the skipped LEA, but moves the
+buffer farther from its native home and adds one differing byte to the
+placement cleanup. Keep the outlined setter and its native call site.
+The renderer remains 326/326; all ten accepted peers in the other font units
+still match. See `sol-turn29-selected-native-parser.json`,
+`sol-turn29-surface-pointer.txt`, `sol-turn29-token-lifetimes.txt` and
+`sol-turn29-native-scratch.txt` under `build/font-markup-work/`.
 
 ## Keep placement delete outside the parser's CIL input
 
