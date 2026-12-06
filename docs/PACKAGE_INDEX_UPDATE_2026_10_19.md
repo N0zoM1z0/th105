@@ -140,8 +140,9 @@ an exact metadata result. No new exact function or partial-byte credit is added.
 The current size-oriented linked registration emits 459 bytes and merges
 both filename comparisons into one call. A guarded `do` loop alone is
 byte-neutral; in the speed build with `/Ob1`, it retains both `_stricmp`
-sites, outlines `find`, and keeps both node construction calls. That
-512-byte body still realigns the stack and outlines both pair-value copies.
+sites, keeps both node construction calls, and emits the native 117-byte
+`find` (now verified in the [opener link](PACKAGE_FILE_ENTRY_2026_10_19.md#the-private-map-lookup-matches)).
+That 512-byte body still realigns the stack and outlines both pair-value copies.
 Forcing the node copy inline opens both copies and loses the native
 const-key conversion call. Keep its verified boundary while working on
 visibility of the first copy and the three normal destructors. See

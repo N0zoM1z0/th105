@@ -66,6 +66,29 @@ becomes zero, leaving the published outputs intact. Otherwise the target
 calls `SetFilePointer` through IAT `6C0090` with the output offset, null high
 word and FILE_BEGIN0. The seek result is ignored; it returns the file handle.
 
+## The private map lookup matches
+
+The current file/CSV/script link emits **117/117 bytes** of the package map
+`find` at `0x0041C450`, with no relocations. The real opener witnesses the
+call at `0x0041BFDB`: ESI holds the map, EAX points to the result iterator,
+and the stack holds the key reference (`RET 4`). The speed-oriented
+registration control independently emits the same lookup. The size-oriented
+registration link instead inlines it, so keep that control separate from
+its exact const-key pair conversion.
+
+With the native `SetFilePointer` IAT cell and the map lookup now bound,
+the comparator reaches a real mismatch in the opener: 342 bytes against
+356, starting at `0x0041BFAA`. The linked CRC call still passes the path in
+EAX instead of keeping it in EBX and pushing it. Preserve the lookup when
+restoring that call's interface.
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0041C450 --json
+```
+
+See `build/package-node-work/sol-turn17-csv-0x0041C450.json`.
+
 ## Source and compiler experiments
 
 `src/assets/PackageFileEntry.cpp` now implements that policy with native

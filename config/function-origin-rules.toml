@@ -2745,6 +2745,20 @@ required_body_hashes = [{ address = "0x0041D320", size = 82, sha256 = "afd728b99
 required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BDF7", target = "0x0041D320" }]
 
 [[rules]]
+id = "vc8-package-map-find-106a"
+addresses = ["0x0041C450"]
+expected_count = 1
+expected_bytes = 117
+expected_names = ["sub_41C450"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The actual package opener emits all 117 bytes of the VC8 package map find with its ESI map, EAX iterator result and stack key. The same function appears in the speed-oriented registration link. docs/PACKAGE_FILE_ENTRY_2026_10_19.md."
+required_body_hashes = [{ address = "0x0041C450", size = 117, sha256 = "4ca7b126ac065046c073c205b40bea47487efb4b33af14c041ecf6f8bc8ab8a4" }]
+required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BD49", target = "0x0041C450" }, { caller = "0x0041BFA0", site = "0x0041BFDB", target = "0x0041C450" }]
+
+[[rules]]
 id = "package-archive-loader-authored-106a"
 addresses = ["0x0041BA70"]
 expected_count = 1
