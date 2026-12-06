@@ -4,12 +4,29 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
-## Select the full-size loader with all seven switch destinations
+## Restore the plain object's insertion schedule
+
+Bind the plain object's pointer after reading its position, and use that
+same pointer for both map and list insertion. VC8 spills it just before the
+Y store at `0x0040B609`, puts the map call back at `0x0040B63E`, and loads the
+list head before adjusting the receiver. The plain arm at
+`[0x0040B5B8,0x0040B66D)` drops from 85 to 21 differing bytes; no bytes outside
+that arm change. The complete payload has **361 differences** with all seven
+switch destinations and 120 EH bytes still exact.
+
+The remaining plain-arm differences are the X-store schedule around the
+second read and seven stack operands through insertion. The linked peers and
+four standalone design entries are unchanged. See
+`pi-design-base-position-replay.json` and
+`pi-design-base-position-exact-first-csv-file-loading.json` under
+`build/design-load-work/`.
+
+## Earlier: select the full-size loader with all seven switch destinations
 
 Use the same count word for both sections, as the target does at `ESP+0x44`.
 On the typed-input form below, that is enough to restore the rectangle
-cleanup receiver at `EBP-0x3D0`. The selected 2,696-byte payload now has
-**425 differences** instead of 902. All 120 EH bytes, all seven switch words,
+cleanup receiver at `EBP-0x3D0`. That 2,696-byte payload fell from 902 to
+**425 differences**. All 120 EH bytes, all seven switch words,
 and the final shared tail at `[0x0040B9DA,0x0040BA6A)` match. The gauge and
 tile initializer calls and all four list allocations are back at their
 native addresses. The first mismatch is the filename buffer at `0x0040B068`.

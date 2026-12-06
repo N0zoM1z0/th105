@@ -162,12 +162,11 @@ void CDesignBase::load(const char *path)
         case 1: {
             CDesignObjectBase *object = new CDesignObjectBase;
             read_design_position(*reader, *object, coordinate);
+            CDesignObjectBase *const entry = object;
             if (object_id != 0) {
-                object_tree_20.insert(std::make_pair(object_id,
-                    static_cast<CDesignObjectBase *>(object)));
+                object_tree_20.insert(std::make_pair(object_id, entry));
                 object->enabled_14 = false;
             }
-            CDesignObjectBase *const entry = object;
             objects_14.push_back(entry);
             break;
         }
