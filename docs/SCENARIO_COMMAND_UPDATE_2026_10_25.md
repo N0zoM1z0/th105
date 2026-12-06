@@ -265,6 +265,19 @@ and happens to have one fewer difference, but the pop is farther from
 native. Binding the input gate by reference is byte-neutral
 (`build/scenario-command-work/sol-turn12-local-shapes.txt`).
 
+Guarding the second mutation with unsigned `count >= 1u` frees EDX for
+capacity and recovers both immediate head clears. The 44 bytes from the
+capacity load through unlock receiver setup match native
+`[0x00458A59,0x00458A85)` one byte late: the trial uses `CMP EAX,1; JB`
+instead of `TEST EAX,EAX; JE`. The full payload has 1,190 rather than 1,200
+differences, but case 1 goes from four bytes early to one byte late.
+Replacing the predicate with `count != 0` restores the shared zero register.
+Changing the first pop's guard does not fix the second. The predecrement
+underflow test also frees EDX, but moves the decrement before the wrap check
+and writes the second clear from EAX. Keep the SDK pop in the candidate.
+See `build/scenario-command-work/sol-turn16-pop-count-ownership.txt` and
+`SolTurn16Pop-guarded-remaining.pop.txt` in the same directory.
+
 Direct returns on the result path reproduce the whole 6,216-byte candidate.
 An inline member on the `ShortDeque8` subobject is also byte-neutral, whether
 it calls the SDK pop or expresses the same count and head updates. Saving
@@ -423,6 +436,11 @@ either arm moves every case from case 2 onward by exactly 16 bytes and
 changes the saved receiver. Binding just one final `end()` by reference
 is byte-neutral. This ties the prefix recovery to both preceding-iterator
 lifetimes together (`build/scenario-command-work/sol-turn12-local-shapes.txt`).
+Grouping the two checked ends in `std::pair` before advancing is not neutral:
+construction and `make_pair` emit 6,264 bytes and lose two cleanup homes.
+Constructing the pair from the already advanced first iterator retains nine
+cleanup homes but loses the 1,339-byte prefix. See
+`build/scenario-command-work/sol-turn16-suffix-pair.txt`.
 Passing both checked ends through an inline erase helper also loses those
 homes: the first difference returns to `0x00458491`, and case 2 drops to
 129 bytes instead of 132. A reference

@@ -46,9 +46,12 @@ switch and unwind receivers.
 complete payload and EH replay. The first difference at `0x00458662`
 is the saved deque head. Focus on the separate four-byte deficit in the second
 pop: the checked read matches, but VC8 shares a zero register for two native
-immediate stores. Inlining the real pop and SDK `front()` did not change it.
-Case 2's outgoing string homes also affect its size and one unwind receiver;
-explicit copies did not move them. Preserve the later dispatch destinations.
+immediate stores. An unsigned `count >= 1u` control recovers both stores and
+44 consecutive mutation bytes one byte late, but its `CMP EAX,1; JB` is not
+the native `TEST EAX,EAX; JE`. Keep the SDK pop pending a change that recovers
+both the guard and the stores. Case 2's outgoing string homes also affect its
+size and one unwind receiver; explicit copies did not move them. Preserve
+the later dispatch destinations.
 
 The current-provider LTCG link now succeeds. It uses the real quantized angle
 lookups, the exact reset-slot body, and the current SDK string equality
