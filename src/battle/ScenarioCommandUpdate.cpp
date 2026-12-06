@@ -38,27 +38,12 @@ namespace th105 {
 
 extern int g_pair_state;
 
-class ScenarioCharacterView {
+// The roster's primary animation slots precede these shared Fighter slots.
+class ScenarioCharacterView : public AnimationSequenceObjectView {
 public:
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void slot_0c();
-    virtual void slot_10();
-    virtual void slot_14();
-    virtual void slot_18();
-    virtual void slot_1c();
-    virtual void slot_20();
-    virtual void slot_24();
-    virtual void slot_28();
-    virtual void slot_2c();
-    virtual void slot_30();
-    virtual void slot_34();
-    virtual void slot_38();
-    virtual void slot_3c();
-    virtual void slot_40();
+    virtual void update_shared_state_40();
     virtual int reset_character_state();
-    virtual void slot_48();
+    virtual void update_movement_action_state();
     virtual unsigned char handle_system_command(int command);
 };
 
@@ -505,8 +490,7 @@ signed char CScenarioData::update()
                 dispatch_indexed_event(c->arg1);
             else {
                 const signed char slot = scenario_text_entry(it).flag_0d4;
-                reinterpret_cast<AnimationSequenceObjectView *>(scenario_character(slot))
-                    ->dispatch_character_wave_handle(c->arg1);
+                scenario_character(slot)->dispatch_character_wave_handle(c->arg1);
             }
             break;
         }

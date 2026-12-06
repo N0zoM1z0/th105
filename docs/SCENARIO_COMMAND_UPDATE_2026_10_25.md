@@ -17,6 +17,15 @@ and the 250-byte EH comparison are unchanged.
 See `sol-next-signed-slot-{formal,proof}.json` under
 `build/scenario-command-work/`.
 
+The interpreter's fighter view now extends `AnimationSequenceObjectView`
+instead of repeating its 16 primary slots. The remaining slots at `+0x40`,
+`+0x44`, `+0x48` and `+0x4C` come from the 15 native roster tables. Command
+12 passes the character from `0x00464290` directly to the inherited wave
+helper at `0x0045C030`, with no receiver adjustment. The full payload and
+all 250 EH bytes are unchanged, and the wave, reset and system-command
+providers still match. See `sol-turn26-primary-view-proof.json` in the same
+directory.
+
 With the narrow slot in place, the earlier ordered-marker and named-iterator
 control matches the first **1,339** bytes and all nine cleanup receivers. Its
 first mismatch at `0x0045897B` is a branch displacement caused by the short
@@ -453,9 +462,11 @@ cleanup homes but loses the 1,339-byte prefix. See
 `build/scenario-command-work/sol-turn16-suffix-pair.txt`.
 Passing both checked ends through an inline erase helper also loses those
 homes: the first difference returns to `0x00458491`, and case 2 drops to
-129 bytes instead of 132. A reference
-parameter for the final end and a delayed iterator copy give the same
-result (`build/scenario-command-work/sol367-checked-erase-arguments.txt`).
+129 bytes instead of 132. Naming the final end before constructing the
+preceding iterator also loses that prefix with ordered flags, whether the
+end is bound by value or by reference. With the selected flag order, both
+forms reproduce the baseline bytes. See `sol367-checked-erase-arguments.txt`
+and `sol-turn26-erase-call.txt` under `build/scenario-command-work/`.
 Explicit checked-iterator construction
 from `data() + size()` reproduces `end()` byte for byte. Advancing through
 a by-value helper is also neutral; advancing by reference adds 16 bytes and
