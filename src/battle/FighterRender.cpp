@@ -25,8 +25,8 @@ typedef char HistoryOffset[offsetof(FighterRenderView,history_674)==0x674?1:-1];
 typedef char HistorySize[sizeof(FighterPhaseRenderState)==0x14?1:-1];
 void FighterRenderView::render()
 {
-    const float frame_x = static_cast<short>(frame_158->pivot_x_bits_04);
-    const float frame_y = static_cast<short>(frame_158->pivot_y_bits_06);
+    const float &frame_x = static_cast<short>(frame_158->pivot_x_bits_04);
+    const float &frame_y = static_cast<short>(frame_158->pivot_y_bits_06);
     sprite_004.sprite_000.reset_transform();
     sprite_004.sprite_000.scale_x(static_cast<float>(sprite_004.object_facing_100));
     sprite_004.sprite_000.scale_x(sprite_004.reset_one_118,

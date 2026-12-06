@@ -28030,7 +28030,7 @@ source = "src/battle/FighterRender.cpp"
 object = "build/match-units/ExactFirst_FighterRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete 570-byte shared roster render transform/history virtual. Uses CEffectSprite and the real FighterPhaseRenderState; the first FILD and PUSH EDI still differ in order. See docs/FIGHTER_RENDER_2026_10_29.md."
+notes = "Exact 570-byte shared roster render transform/history virtual. Const references keep the signed pivots in converted float temporaries and reproduce the first FILD before the EDI save. See docs/FIGHTER_RENDER_2026_10_29.md."
 
 [[units.exact-first-fighter-render.functions]]
 address = "0x0045E6E0"

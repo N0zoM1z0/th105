@@ -1,17 +1,16 @@
 # Shared Fighter render transform, JP1.06a
 
-45E6E0 now has complete selected 570-byte C++ source. All fifteen roster primary
-vtable slot 34 anchors independently identify the shared authored body; see
-config/roster-fighter-vtable-origin-anchors.toml. Ownership is unchanged.
+`Fighter_render_sprite_transform` at `0x0045E6E0` matches **570/570 bytes**.
+Binding each signed pivot conversion to a const float reference materializes
+both float temporaries. VC8 emits the first `FILD` at `0x0045E6FC`, before
+saving EDI at `0x0045E700`. Plain float locals reverse those instructions and
+change the stack displacement. No other bytes change.
 
-Native SHA256:
-1f3cbc48a0cc641a0472d763622a87eeeb5e3a3a35c80e9659d7c5d4feffcca3.
-Source SHA256:
-da3c9faddd8a05f8c2d9a9d4723065608c163a0e7b60cb70a4c080532c4d127a.
-Only five bytes differ at offsets 28..32. Target loads signed frame X to x87
-before saving EDI; source saves EDI then loads the same value from its adjusted
-stack displacement. All bytes from+33 through the complete RET agree. This is
-not an exact function and contributes no exact-byte credit.
+The complete canonical body, including 12 REL32 and one DIR32 relocation, has
+SHA-256 `1f3cbc48a0cc641a0472d763622a87eeeb5e3a3a35c80e9659d7c5d4feffcca3`.
+All fifteen primary vtables independently point to this entry at slot offset
+`0x34`; see `config/roster-fighter-vtable-origin-anchors.toml`. The focused
+comparison is `build/fighter-render-work/pi-fighter-pivot-reference-formal.json`.
 
 ## Complete behavior and actual types
 
@@ -44,8 +43,10 @@ providers reproduces the same five-byte gap when those providers are COFF.
 Making only `CSpriteEx::reset_transform` visible to CIL with inlining disabled
 is also byte-neutral. Moving all transforms into CIL exchanges the owner's
 register; moving the history provider into CIL instead aligns the frame.
-Neither partition recovers the native opening. See `sol-fighter-real-owner-proof.json`,
-`sol-fighter-pat-pivot.txt` and `sol-fighter-closed-link.txt` under
+Neither partition recovers the native opening with plain float locals. The
+const-reference change above works in the selected COFF unit without changing
+provider visibility. See `sol-fighter-real-owner-proof.json`,
+`sol-fighter-closed-link.txt` and `pi-fighter-pivot-receiver.txt` under
 `build/fighter-render-work/`.
 
 ## Reproduce
