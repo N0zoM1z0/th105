@@ -18263,7 +18263,8 @@ source = "src/audio/AudioSchedulerListeners.cpp"
 object = "build/match-units/GptWeb_AudioSchedulerListeners.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
-notes = "Real listener API and checked VC8 list bodies. Creation and wait match 169 and 184 bytes. Explicit search iterator assignment and the outlined SDK erase recover the 193-byte removal extent and native branch layout; removal still differs at 16 bytes."
+linked_coff_sources = ["src/audio/AudioSchedulerListenerErase.cpp"]
+notes = "Exact 169-byte creation, 193-byte removal, and 184-byte wait. The ordinary COFF listener-list member preserves the native erase receiver and hidden result on the stack; the separate erase body is nonexact."
 link_data_targets = [
   "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A=?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A",
   "__imp__CreateEventA@16=__imp__CreateEventA@16",
@@ -18294,7 +18295,7 @@ address = "0x00419400"
 symbol_base = "?remove_audio_scheduler_listener_event@th105@@YGHPAX@Z"
 rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
-  "?erase@?$list@PAXV?$allocator@PAX@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x00414DE0",
+  "?erase_handle@ListenerHandles@th105@@QAG?AV?$_Iterator@$00@?$list@PAXV?$allocator@PAX@std@@@std@@V345@@Z=0x00414DE0",
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 

@@ -1,9 +1,5 @@
 #include "AudioSchedulerRuntime.hpp"
 
-// The removal path calls the checked SDK erase rather than inlining it.
-template __declspec(noinline) std::list<void *>::iterator
-std::list<void *>::erase(std::list<void *>::iterator);
-
 namespace th105 {
 
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(
@@ -33,7 +29,7 @@ int __stdcall remove_audio_scheduler_listener_event(void *handle)
 {
     int result = 0;
     EnterCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
-    std::list<void *> &listeners = g_audio_scheduler_state.listeners_2c;
+    ListenerHandles &listeners = g_audio_scheduler_state.listeners_2c;
     struct ListenerSearch {
         std::list<void *>::iterator current, end;
     } search;
@@ -43,7 +39,7 @@ int __stdcall remove_audio_scheduler_listener_event(void *handle)
         if (*search.current == handle) {
             SetEvent(*search.current);
             result = CloseHandle(*search.current);
-            listeners.erase(search.current);
+            listeners.erase_handle(search.current);
             break;
         }
     }

@@ -326,7 +326,7 @@ required_selected_body_calls = [
   { owner = "0x004081E0", site = "0x00408452", target = "0x00401060", target_status = "matching" },
   { owner = "0x004081E0", site = "0x0040821C", target = "0x00419350", target_status = "matching" },
   { owner = "0x004081E0", site = "0x00408466", target = "0x004194D0", target_status = "matching" },
-  { owner = "0x004081E0", site = "0x004084C2", target = "0x00419400", target_status = "implemented" },
+  { owner = "0x004081E0", site = "0x004084C2", target = "0x00419400", target_status = "matching" },
 ]
 required_dword_values = [
   { address = "0x004081E6", value = "0x006BE3E0" },
@@ -1701,18 +1701,6 @@ subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
 evidence = "Current raw audio ownership closes this game-side Ogg/scheduler island independently of exactness. OggDataSource open 0x00418A10 copies the writable callback table 0x006FA194 into separately pinned Xiph ov_open_callbacks and is called with a private ESI receiver by 0x00402A1E. PCM wrapper0x00418B70 is now canonical252 through its actual service graph and is skipped along with open/SFL. Only scheduler419100 remains in this authored-origin rule. Open success calls SFL metadata loader 0x00418D10, whose FileReader/cue/adtl semantics are source-recovered. Startup audio initialization passes 0x00419100 directly to CreateThread; its body implements game cadence and listener signaling."
-
-[[rules]]
-id = "audio-scheduler-runtime-authored-106a"
-addresses = ["0x00419400", "0x004194D0"]
-skip_matching = true
-expected_count = 1
-expected_bytes = 193
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Current audio scheduler ownership is closed independently of IDA boundaries. Dynamic initializer 0x006BE8A0 calls scheduler construction then registers atexit wrapper 0x006BEED0, whose sole tail target is the independently padded IDA-missed 241-byte finalizer at 0x00419000. Main loop 0x004081E0 calls 0x00419350 to create a listener event, passes the returned handle to 0x004194D0 during frames, and closes it through 0x00419400 at exit. All four use the same target-proved global CriticalSection + checked std::list<void*> state at 0x00703864."
 
 [[rules]]
 id = "cbitmap-data-loaders-authored-106a"

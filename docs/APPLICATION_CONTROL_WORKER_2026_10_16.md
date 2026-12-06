@@ -40,26 +40,27 @@ and catch location but adds five differences. Keep the current loop. See
 `sol-turn22-worker-link.txt`, `sol-turn35-worker-reset-linked.txt` and
 `sol-turn35-worker-linked.txt` in the same directory.
 
-## Recover the listener-removal loop and frame
+## Match the listener-removal caller
 
 `remove_audio_scheduler_listener_event` (`0x00419400`), called by the worker
-at `0x004084C2`, now emits the native 193 bytes with **16 differences**,
-down from 188 differences in 198 bytes. Assigning the current and end
-iterators separately into one search record retains the checked iterator
-comparisons, the aligned loop and the native branch destinations. Initializing
-that record as an aggregate still lets VC8 eliminate the checks. A real,
-outlined VC8 `std::list<void *>::erase` restores the `0xC` frame and hidden
-iterator result.
+at `0x004084C2`, now matches **193/193 bytes** with seven relative calls and
+ten absolute references. The call at `0x004194A6` passes the list, hidden
+iterator result and by-value iterator on the stack. An ordinary `__stdcall`
+member on the typed listener-list subobject reproduces that edge in a COFF
+provider and leaves EBX free for the saved `CloseHandle` result. The
+object layout is unchanged. The provider still calls the real SDK erase;
+its 90-byte body does not match the shared native 96-byte `0x00414DE0` entry.
 
-The target keeps the result in EBX and the iterator owner in EDI. The linked
-candidate reverses them because it passes the erase receiver in EBX rather
-than on the stack. Scoped size, speed and global-optimization pragmas around
-the explicit erase instantiation leave the caller unchanged. All seven
-relative calls and ten absolute references replay. Creation and wait remain
-169/169 and 184/184; the complete worker
-body and its EH compare identically to the previous link. See
-`sol-turn35-listener-selected.json`, `sol-turn35-listener-delta.txt` and
-`sol-turn35-worker-eh-after-listener.txt` under `build/application-control-work/`.
+The separate assignments to the current and end iterators still matter:
+aggregate initialization lets VC8 eliminate checks the native loop retains.
+When both native callers are linked with the actual SDK instantiations,
+identical COMDAT folding can share their body, but LTCG still passes the
+list in EBX and emits `RET 12` instead of the native `RET 16`.
+
+Creation (169 bytes), wait (184), scheduler construction/teardown/thread
+(249/241/591), and BGM service initialization (133) remain exact. See
+`sol-listener-selected-gpt-web-audio-scheduler-listeners.json` and
+`sol-listener-shared-provider.txt` under `build/application-control-work/`.
 
 ## Earlier: keep the catch receiver with the worker state
 

@@ -99,8 +99,9 @@ verified in `vc8-scenario-string-operations-origin`. See the
 - **[Application worker](APPLICATION_CONTROL_WORKER_2026_10_16.md) `0x004081E0`:**
   the real-provider link emits 771/771 with 577 differences; catch, continuation
   and EH match. First difference at `0x00408237`: VC8 merges the FP call
-  cleanups. Listener removal `0x00419400` has 16 differences in 193 bytes;
-  recover the real SDK erase argument and EBX/EDI roles, keeping create/wait exact.
+  cleanups. Listener removal `0x00419400` now matches all 193 bytes with
+  the stack-passed erase receiver. The separate 96-byte erase provider at
+  `0x00414DE0` is still open.
 - **[Audio bootstrap](APPLICATION_BOOTSTRAP_2026_10_16.md#abi-accepted-result-and-remaining-unknowns)
   `0x00418670`:** 587/583, first difference after 452 bytes. Keep the `0x8C`
   frame, `dwSize=96` and the successful listener `Release` while investigating
