@@ -67,6 +67,13 @@ assign the masked render result directly still spills readiness to the stack
 and moves the catch five bytes early. See `sol-next-worker-clock-link.txt`
 and `sol-next-worker-ready-link.txt` in the same directory.
 
+Moving the readiness reset to a `for` latch shortens the field-based worker
+by seven bytes. Carrying scalar readiness through that latch with the clock
+in the record instead brings back the biased EBP frame. Neither preserves
+the catch location. Binding the two listener arguments separately and passing
+the caption arguments through an inline formatter leave the 771-byte payload
+unchanged. See `sol-worker-fps-and-pacing.txt` in the same directory.
+
 Using the current tick or the sampled render count as the record's extra
 member gives 773 bytes and moves the catch two bytes past its native
 entry. An explicit top-of-loop break or a comma expression joining the
