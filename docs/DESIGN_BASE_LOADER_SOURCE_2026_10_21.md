@@ -14,13 +14,18 @@ at their native addresses without a jump over alignment before the texture
 loop. The full payload drops from 295 to **181 differences**. All seven
 switch words, all 120 EH bytes and every object arm are unchanged.
 
-The remaining header differences are 12 stack operands. The signature is
-at `ESP+0xDC` rather than `+0xAC`, and the compiler places the output path
-record before the two split-path buffers. That placement raises the texture
-loop's differences from 22 to 30. All 22 exact linked peers and four standalone
-entries still match. See `pi-design-signature-typed-replay.json` and
-`pi-design-signature-typed-exact-first-csv-file-loading.json` under
-`build/design-load-work/`.
+Keep all three path buffers together in that scratch record. This brings
+back both native combined-path operands and reduces the full payload to
+**172 differences**. The target spaces the buffers 264 bytes apart, while
+the record spaces them 260 bytes apart; the filename and directory still
+start eight and four bytes late, respectively. A record with explicitly
+aligned buffers shifts the EH receivers instead. The signature still needs
+its native `ESP+0xAC` home, and the rectangle seed is eight bytes late.
+
+All 22 exact linked peers and four standalone entries keep their canonical
+bodies. See `pi-design-file-scratch-replay.json`,
+`pi-design-file-scratch-exact-first-csv-file-loading.json` and
+`pi-design-native-path-ownership.txt` under `build/design-load-work/`.
 
 ## Recover the coordinate store order through guarded publication
 
