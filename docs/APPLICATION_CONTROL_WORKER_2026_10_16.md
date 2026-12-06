@@ -29,6 +29,12 @@ assign the masked render result directly still spills readiness to the stack
 and moves the catch five bytes early. See `sol-next-worker-clock-link.txt`
 and `sol-next-worker-ready-link.txt` in the same directory.
 
+Using the current tick or the sampled render count as the record's extra
+member gives 773 bytes and moves the catch two bytes past its native
+entry. An explicit top-of-loop break or a comma expression joining the
+FP calls reproduces the selected 771-byte payload, including the merged
+cleanup. See `sol-turn22-worker-link.txt` in the same directory.
+
 ## Earlier: keep the catch receiver with the worker state
 
 Putting the application owner, floating-control word, listener and title

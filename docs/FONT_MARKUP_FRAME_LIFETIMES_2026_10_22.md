@@ -75,6 +75,13 @@ that call at `0x0041276A`. One targets the wrong successor after `CMP AL,0xA0`
 private parser: without the export the call still puts the cursor in EDX.
 See `build/font-markup-work/sol-turn{7-lead-partition,8-lead-edges}.txt`.
 
+A font reference instead of a pointer is byte-neutral in the stdcall
+link. With the reordered private fastcall, LTCG chooses ECX width and EDX
+cursor; grouping the cursor into a value puts it and the font on the
+stack. Changing the renderer's inline scope is also neutral. Neither
+control preserves the native call. See `sol-turn22-parser-input-abi.txt`
+and `sol-turn22-render-profile.txt` in `build/font-markup-work/`.
+
 ## Inline the SDK token insertion in the linked parser
 
 The target constructs the deque element inside the token loop and calls

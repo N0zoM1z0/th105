@@ -174,10 +174,13 @@ scan to the end of Stand, where it is in the target.
 Comparing the corresponding Stand instructions leaves eleven differences
 besides the relative calls and jumps to already identified destinations.
 Ten are stack operands: width and height are at `ESP+0x2C/+0x44` instead of
-`+0x28/+0x2C`, and the facing conversion uses `+0x24` instead of `+0x1C`. All six declaration orders of width, height and
-handle emit identical bytes. Moving the declarations into the texture branch
-changes the arm but not its size; the arm regresses from 11 to 49 differences.
-See `build/scenario-command-work/sol-next-stand-and-markers.txt`.
+`+0x28/+0x2C`, and the facing conversion uses `+0x24` instead of `+0x1C`.
+Declaration order, a named float for facing, and grouping the two sprite
+calls in an inline helper leave the payload unchanged. Moving the texture
+outputs into the branch keeps the size but raises the local count from 11 to
+49 differences. Binding a sprite reference before loading shrinks the frame
+and moves the dispatch. See `sol-next-stand-and-markers.txt` and
+`sol-turn22-stand-sprite.txt` in `build/scenario-command-work/`.
 The last difference is the loop back-edge to `0x00458C58` instead of
 `0x00458C5C`. Grouping the dimensions grows the frame and loses a cleanup
 home. The path holder's COFF destructor matches all 38 bytes of the native

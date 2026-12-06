@@ -88,10 +88,14 @@ The output stores and some register operands still differ.
 
 A separate native COFF CRC provider gives the same call-interface improvement
 as preserving cdecl in CIL. Naming the length, archive string or seek offset
-does not change the resulting register choices. See
-`build/package-node-work/sol-turn18-opener-formal.json` and
-`sol-turn18-opener-outputs.txt`. All 41 accepted consumers retain their
-bytes and EH, and the Design/upload diagnostic payloads are unchanged.
+does not change the resulting register choices. Replacing the two output
+arguments with a by-value pair at the real reader call likewise reproduces
+all 353 candidate bytes and leaves the offset pointer in EBX. An inline seek
+helper is also neutral. Keep the ordinary output arguments. See
+`sol-turn18-opener-formal.json`, `sol-turn18-opener-outputs.txt` and
+`sol-turn22-opener-outputs.txt` under `build/package-node-work/`. All 41
+accepted consumers of the selected source retain their bytes and EH, and
+the Design/upload diagnostic payloads are unchanged.
 
 ```bash
 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
