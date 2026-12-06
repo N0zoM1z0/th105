@@ -61,10 +61,13 @@ and 364/364, including the acquisition's cleanup EH. See
 `sol-turn24-selected-00408ED0.json`, `sol-turn24-selected-directsound.json`
 and `sol-turn24-selected-service-peers.json` in `build/wave-dispatch-work/`.
 
-The same link emits 460 of 459 RIFF bytes and 248 of 247 CV3 bytes. Both free
-functions still differ in their GS handler and cleanup receiver, although
-FuncInfo and unwind maps match after relocation. The RIFF action uses EAX
-with `EBP-0x18` instead of ECX with `EBP-0x28`. See the separate callable and
-EH comparisons in `sol-turn24-selected-reader-0x00419{590,690}.json`. The
-former standalone aggregate-API control is superseded by this linked reader
-context.
+The same link emits 460 of 459 RIFF bytes and 248 of 247 CV3 bytes. Naming the
+four tags separately restores the RIFF `0x1C` frame and the cleanup receiver
+at `EBP-0x28`; the action still passes it in EAX instead of ECX. The linked
+reader saves EBP where native does not, shifting the body’s stack operands.
+Preserving the public `FileReaderOwner::open` entry ends that EBP save, but
+emits a 450-byte reader and regresses the dispatcher to 152 bytes. Keep the
+current boundary. Both readers’ FuncInfo and unwind maps match after
+relocation. See `sol-turn24-riff-headers-visibility.txt` and
+`sol-turn24-ExactFirst_WaveResourceDispatch-reader-0x00419{590,690}.json` in
+`build/wave-dispatch-work/`.

@@ -42,27 +42,27 @@ bool __cdecl load_wave_data(RiffFileName name, unsigned char *&payload,
         return false;
 
     CFileReader *reader = file.reader;
-    unsigned int chunk;
-    reader->read(&chunk, 4);
-    if (chunk != 0x46464952u)
+    unsigned int riff_tag, wave_tag, format_tag, data_tag;
+    reader->read(&riff_tag, 4);
+    if (riff_tag != 0x46464952u)
         return false;
 
     unsigned int riff_size;
     reader->read(&riff_size, 4);
-    reader->read(&chunk, 4);
-    if (chunk != 0x45564157u)
+    reader->read(&wave_tag, 4);
+    if (wave_tag != 0x45564157u)
         return false;
 
-    reader->read(&chunk, 4);
-    if (chunk != 0x20746D66u)
+    reader->read(&format_tag, 4);
+    if (format_tag != 0x20746D66u)
         return false;
 
     unsigned int format_size;
     reader->read(&format_size, 4);
     reader->read(&format, format_size);
 
-    reader->read(&chunk, 4);
-    if (chunk != 0x61746164u)
+    reader->read(&data_tag, 4);
+    if (data_tag != 0x61746164u)
         return false;
 
     reader->read(&payload_size, 4);
