@@ -1,19 +1,24 @@
 // Complete singleton control loop; target/EH facts and residuals in
 // docs/APPLICATION_CONTROL_WORKER_2026_10_16.md.
-#include "platform/ApplicationStartupOptions.hpp"
+#include "platform/ApplicationState.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "engine/SceneBase.hpp"
+#include "engine/SceneManager.hpp"
 #include "input/InputManager.hpp"
+#include "ui/Fade.hpp"
 #include <float.h>
 #include <string.h>
+
+// The worker inlines start(), but calls the separate wait_for_exit entry.
+#define TH105_SEPARATE_BATTLE_THREAD_WAIT
+#include "platform/BattleThreadHandleRuntime.cpp"
+#undef TH105_SEPARATE_BATTLE_THREAD_WAIT
 
 namespace th105 {
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 extern "C" __declspec(dllimport) int __stdcall SetWindowTextA(void *, const char *);
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-extern "C" __declspec(dllimport) void *__stdcall CreateThread(void *, unsigned long,
-    unsigned long (__stdcall *)(void *), void *, unsigned long, unsigned long *);
 extern "C" unsigned long __stdcall bootstrap_scene_creation_thread(void *);
 extern "C" void __cdecl application_commit_pending_scene();
 void *__cdecl create_audio_scheduler_listener_event();
@@ -38,58 +43,21 @@ struct ControlMouseState20 {
     unsigned char buttons[8];
 };
 extern ControlMouseState20 g_control_mouse_state;
-struct ControlThread8 {
-    void *handle;
-    unsigned long id;
-    void wait_for_exit();
-};
-struct ControlSceneManager {
-    virtual void initialize();
-    virtual void shutdown();
-    virtual void update();
-    virtual unsigned char render();
-    virtual IScene *create_scene(int);
-};
-struct ControlFade {
-    virtual bool initialize();
-    virtual void shutdown();
-    virtual bool update();
-    virtual bool is_ready();
-    virtual bool render();
-};
-struct ApplicationControlView {
-    void *window_00, *instance_04;
-    ApplicationStartupOptions options_08;
-    int control_fps_030, control_count_034;
-    unsigned long timestamp_038;
-    int render_fps_03c, present_fps_040, render_count_044, present_count_048;
-    bool running_04c;
-    unsigned char unknown_04d[3];
-    ControlThread8 control_050, graphics_058;
-    void *event_060;
-    ControlThread8 scene_creation_064, scene_disposal_06c;
-    ControlSceneManager *manager_074;
-    ControlFade *fade_078;
-    IScene *previous_scene_07c, *pending_scene_080;
-    unsigned char unknown_084[0x10];
-    CriticalSectionWrapper scene_lock_094;
-    int requested_state_0b0, active_state_0b4;
-};
-extern ApplicationControlView g_application_control;
+extern ApplicationState g_application_state;
 
 extern "C" void __cdecl application_control_worker()
 {
     struct WorkerState {
         unsigned char ready;
-        ApplicationControlView *owner;
+        ApplicationState *owner;
         unsigned fp_state;
         void *listener;
         char title[260];
     };
     WorkerState state;
-    state.owner = &g_application_control;
+    state.owner = &g_application_state;
     state.listener = create_audio_scheduler_listener_event();
-    ApplicationControlView &self = g_application_control;
+    ApplicationState &self = g_application_state;
     _controlfp_s(&state.fp_state, 0, 0);
     _controlfp_s(&state.fp_state, _RC_UP, _MCW_RC);
     try {
@@ -128,7 +96,7 @@ extern "C" void __cdecl application_control_worker()
             self.manager_074->update();
             if (self.active_state_0b4 == self.requested_state_0b0) {
                 if (self.fade_078)
-                    self.fade_078->update();
+                    self.fade_078->update_fade();
                 if (self.previous_scene_07c) {
                     self.requested_state_0b0 = self.previous_scene_07c->update();
                     if (self.requested_state_0b0 == -1) {
@@ -138,11 +106,9 @@ extern "C" void __cdecl application_control_worker()
                     ++self.control_count_034;
                 }
                 if (self.requested_state_0b0 != self.active_state_0b4) {
-                    self.scene_creation_064.wait_for_exit();
-                    self.scene_creation_064.handle = CreateThread(0, 0,
-                        bootstrap_scene_creation_thread, 0, 0, &self.scene_creation_064.id);
+                    self.scene_creation_064.start(bootstrap_scene_creation_thread, 0);
                 }
-            } else if (!self.fade_078 || self.fade_078->is_ready()) {
+            } else if (!self.fade_078 || self.fade_078->advance_to_midpoint()) {
                 application_commit_pending_scene();
             }
         frame_pacing:
@@ -187,10 +153,10 @@ extern "C" void __cdecl application_control_worker()
     remove_audio_scheduler_listener_event(state.listener);
 }
 typedef char ControlWorkerMouseSize[sizeof(ControlMouseState20) == 20 ? 1 : -1];
-typedef char ControlWorkerTimestampOffset[offsetof(ApplicationControlView, timestamp_038) == 0x38 ? 1 : -1];
-typedef char ControlWorkerRunningOffset[offsetof(ApplicationControlView, running_04c) == 0x4c ? 1 : -1];
-typedef char ControlWorkerSceneThreadOffset[offsetof(ApplicationControlView, scene_creation_064) == 0x64 ? 1 : -1];
-typedef char ControlWorkerManagerOffset[offsetof(ApplicationControlView, manager_074) == 0x74 ? 1 : -1];
-typedef char ControlWorkerSceneOffset[offsetof(ApplicationControlView, previous_scene_07c) == 0x7c ? 1 : -1];
-typedef char ControlWorkerStateOffset[offsetof(ApplicationControlView, requested_state_0b0) == 0xb0 ? 1 : -1];
+typedef char ControlWorkerTimestampOffset[offsetof(ApplicationState, timestamp_038) == 0x38 ? 1 : -1];
+typedef char ControlWorkerRunningOffset[offsetof(ApplicationState, running_04c) == 0x4c ? 1 : -1];
+typedef char ControlWorkerSceneThreadOffset[offsetof(ApplicationState, scene_creation_064) == 0x64 ? 1 : -1];
+typedef char ControlWorkerManagerOffset[offsetof(ApplicationState, manager_074) == 0x74 ? 1 : -1];
+typedef char ControlWorkerSceneOffset[offsetof(ApplicationState, previous_scene_07c) == 0x7c ? 1 : -1];
+typedef char ControlWorkerStateOffset[offsetof(ApplicationState, requested_state_0b0) == 0xb0 ? 1 : -1];
 } // namespace th105

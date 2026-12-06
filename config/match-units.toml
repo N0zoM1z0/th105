@@ -18862,7 +18862,7 @@ rel32_targets = [
   "?remove_audio_scheduler_listener_event@th105@@YGHPAX@Z=0x00419400",
   "__controlfp_s=0x0068BCB9",
   "?poll_direct_input_gamepads@th105@@YAXXZ=0x0040D6D0",
-  "?wait_for_exit@ControlThread8@th105@@QAEXXZ=0x00414640",
+  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
   "_application_commit_pending_scene=0x00408080",
   "?present_d3d_frame@th105@@YA_NXZ=0x00401060",
   "_memset=0x0068A440",
@@ -18871,6 +18871,7 @@ rel32_targets = [
 dir32_targets = [
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A+0x2A=g_render_mode_manager_reset_flag",
   "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=application_control_input_base",
+  "?g_application_state@th105@@3UApplicationState@1@A=?g_application_control@th105@@3UApplicationControlView@1@A",
 ]
 
 [units.cross-v106a-application-scene-lifecycle]

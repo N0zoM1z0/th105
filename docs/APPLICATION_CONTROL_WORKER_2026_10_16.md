@@ -1,5 +1,23 @@
 # Application control worker `0x004081E0`
 
+## Use the actual application and thread owners
+
+The worker uses `ApplicationState`, `CSceneManager` and `CFade` directly.
+The real `BattleThreadHandle::start` inlines the native wait/CreateThread
+sequence; `wait_for_exit` remains a separate call. The linked worker still
+emits the same 771 bytes with 577 differences, and its catch, continuation,
+GS handler and EH records are unchanged. The COFF probe still emits 787
+bytes, with the first difference at `0x00408237`. The three thread callbacks
+and the six thread-handle unit comparisons replay exact. See
+`build/application-control-work/sol-worker-selected-real-owner-link.txt`.
+
+Separate inline wrappers for the two FP calls are byte-neutral. Reading the
+running flag through a volatile view worsens the full comparison rather than
+restoring the native immediate-zero test. Reloading only the control FPS in
+the title arguments also leaves the linked body unchanged; the compiler still
+forwards the published value. See `sol-worker-real-owner.txt` in the same
+build directory.
+
 ## Match the linked frame and unwind paths
 
 Putting the live render-readiness byte at the start of `WorkerState`
@@ -210,8 +228,8 @@ lock. Successful immediate `401060` presentation increments render count+44
 and follows the fast listener-wait/continue path. Failed presentation signals
 the graphics event. Every completed iteration reaches scheduler pacing.
 Normal and caught-int exits reset floating control and remove the listener.
-The listener creation and wait helpers have their own exact comparisons.
-Listener removal still has the register and erase-boundary differences noted above.
+Listener creation, wait and removal each have an exact comparison. The
+shared erase helper reached by removal still differs.
 
 `src/platform/ApplicationControlWorker.cpp` contains the entire ordinary C++
 loop, real API outputs, typed callbacks, manual lock ownership and int catch.

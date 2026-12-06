@@ -100,9 +100,9 @@ verified in `vc8-scenario-string-operations-origin`. See the
   ESI-to-EDI destination handoff; investigate RLE stack homes separately.
   [Bitmap notes](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-uploader-as-a-private-call).
 - **[Application worker](APPLICATION_CONTROL_WORKER_2026_10_16.md) `0x004081E0`:**
-  the real-provider link emits 771/771 with 577 differences; catch, continuation
-  and EH match. First difference at `0x00408237`: VC8 merges the FP call
-  cleanups. Listener removal `0x00419400` now matches all 193 bytes with
+  now uses the real application and thread owners. The linked 771-byte body
+  still has 577 differences; catch, continuation and EH match. First difference
+  at `0x00408237`: VC8 merges the FP call cleanups. Listener removal `0x00419400` now matches all 193 bytes with
   the stack-passed erase receiver. The separate 96-byte erase provider at
   `0x00414DE0` is still open.
 - **[Audio bootstrap](APPLICATION_BOOTSTRAP_2026_10_16.md#abi-accepted-result-and-remaining-unknowns)
