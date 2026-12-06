@@ -1,5 +1,33 @@
 # Actual CTile owner and inherited interface
 
+## Exact renderer with native caller and angle lookups
+
+`gpt-web-design-number-render` matches all 756 bytes of `CTile::render`
+(`0x004099F0`), replaying three calls and nine absolute fields. Named scalar
+rounds for the corner coordinates and left U share the native x87 scratch
+slot. Keep the real `CNumber::render` caller and the angle lookups in COFF:
+the caller retains ECX, while the angle lookups no longer propagate their
+64-byte alignment into the tile frame. Together those boundaries give the
+native 12-byte frame without an extra local or a changed signature.
+
+The same link preserves all four design-number bodies. Its native inputs
+also match the 312-byte integer caller and all four angle helpers, including
+quantized sine and cosine at 100 and 94 bytes. A separate two-caller link
+also matches the 57-byte `CFileList::render_item`; it passes the checked
+deque result in ECX. The accepted FileList unit is unchanged. The shared
+CSV/FileLoading replay retains 22 exact functions and its three known
+nonexact roots.
+
+```sh
+scripts/repo-python scripts/build.py --unit gpt-web-design-number-render --compare --json
+```
+
+Local evidence under `build/ctile-render-work/`: `sol-two-callers-selected-formal.json`,
+`sol-tile-native-{number,angle}-*.json` and
+`SolTileTwoCallers-merged-nativenumber-cofffile-singleindex-anglepragma-public-defaultfp-ancestors.two-caller.json`.
+The history below records the controls that separated rounding, alignment
+and calling convention.
+
 ## Scope and native identity
 
 `src/ui/Tile.hpp` declares the actual global CTile, directly derived from the
@@ -43,8 +71,8 @@ SHA256 `d07d00e4dd3183071fce35c2fd4567568b1edf70a5629763248c5caeac38a3cf`.
 Target SHA256 remains
 `c521a6318217f285e593bff562969f8b7b7ef4687b7e26884df446cb476416eb`.
 At the owner-consolidation checkpoint the target reserved 12 bytes and the
-source reserved eight; COM scheduling also differed. `exact-first-ctile-render`
-reproduces the strict-FP comparison. A preliminary default-FP build emitted
+source reserved eight; COM scheduling also differed. The former standalone
+`exact-first-ctile-render` unit covered the strict-FP comparison. A preliminary default-FP build emitted
 728 bytes for both forms and was not used as evidence. The selected source
 has since recovered the frame and COM schedule, as described below.
 

@@ -131,13 +131,11 @@ verified in `vc8-scenario-string-operations-origin`. See the
   459-byte control recovers all EH but displaces the EBX load and regresses the
   151-byte dispatcher. CV3 `0x00419590` is 248/247 and still lacks the native
   reader-owner reuse of the incoming output slot.
-- **[CTile render](CTILE_REAL_OWNER_2026_11_02.md#private-ltcg-separates-the-frame-from-the-receiver-register)
-  `0x004099F0`:** six stack displacements differ in the selected 756-byte COFF
-  body. Private strict LTCG with scalar rounding leaves only EAX instead of ECX
-  at entry, but changes the integer caller. The exact `CFileList::render_item`
-  caller preserves ECX. Putting either quantized angle lookup in COFF removes
-  the aligned EBP frame; with both in COFF the tile returns to the same six
-  differences as standalone. Keep the standalone unit.
+**Recently closed:** [CTile render](CTILE_REAL_OWNER_2026_11_02.md#exact-renderer-with-native-caller-and-angle-lookups)
+`0x004099F0` is exact in `gpt-web-design-number-render` (756 bytes,
+3 REL32, 9 absolute fields). Keep the integer caller and quantized angle
+lookups in COFF. The four accepted design-number bodies, integer caller,
+and FileList caller remain exact.
 
 Design, bitmap, the package opener and exact CSV loader/parser share
 `exact-first-csv-file-loading`. Rebuild that link once, then use

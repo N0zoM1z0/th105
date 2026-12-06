@@ -118,4 +118,6 @@ typedef char NumberMemberOffset[offsetof(CDesignNumber, number_18) == 0x18 ? 1 :
 
 #include "DesignNumberRenderProviders.cpp"
 
+#ifndef TH105_ANGLE_LOOKUPS_COFF
 #include "engine/AngleLookup.cpp"
+#endif
