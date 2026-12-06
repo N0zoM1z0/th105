@@ -86,10 +86,17 @@ the handler, cleanup action, FuncInfo and unwind map all match in this
 
 The output view preserves the dispatcher's length and call site, but the
 caller now forms the payload address in EAX before pushing the format. The
-original pushes the format first and adjusts ESI in place. Pointer and
-reference fields in the view made no difference; grouping multiple stack
-arguments changed the dispatcher frame. A separate COFF `open` provider
-with the genuine path constructors emits a 430-byte RIFF reader instead.
-Keep the selected exact dispatcher. See `sol-turn25-riff-aligned.txt`,
-`sol-turn25-riff-packed-args.txt` and `sol-turn25-riff-providers.txt` in
-`build/wave-dispatch-work/`.
+original pushes the format first and adjusts ESI in place. An inline
+adapter, a constructor for the one-word view, and an early reference binding
+leave that order unchanged. Grouping multiple stack arguments changes the
+frame, and a separate COFF `open` provider with the genuine path constructors
+emits a 430-byte RIFF reader. Keep the selected exact dispatcher. See
+`sol-turn33-riff-aligned-public-dtor.txt`, `sol-turn33-riff-argument-order.txt`
+and `sol-turn25-riff-providers.txt` in `build/wave-dispatch-work/`.
+
+For CV3, one-word views of either input preserve the 248-byte candidate and
+exact dispatcher. Naming the final byte count after allocation is also
+byte-neutral. Naming the result of `open` shrinks the body to 242 bytes by
+sharing the initial zero stores; it does not recover the reader owner in the
+incoming output slot. See `sol-turn33-readers.txt` and
+`sol-turn33-cv3-length.txt`.
