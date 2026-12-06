@@ -223,6 +223,14 @@ emits 37 bytes when the mode is an enum, the dimensions are named references,
 or the rectangle gets its own index copy. Those three controls preserve the
 360-byte initializer. See `build/design-load-work/sol-design-gauge-transport.txt`.
 
+Grouping height, width and the signed tag into a local record (without
+changing the initializer's ABI) reproduces the same 39-byte setup as naming
+those arguments separately. The SDK subscript still materializes the slot
+before the tag read. Splitting its check from the fetch and keeping a copy of
+the checked index instead produces 34 bytes after the check and moves the
+number arm earlier. Both controls preserve the complete initializer and EH.
+See `build/design-load-work/sol-design-gauge-argument-stage.txt`.
+
 The native gauge reads the texture index at `0x0040B6B2`, checks the rectangle
 and handle bounds, and only then reads the signed kind byte at `0x0040B707`.
 The selected loader reads the kind before the index. Splitting the handle
@@ -289,7 +297,12 @@ Changing only the ignored signature's scope or inlining its read is also
 byte-neutral. Copying the texture count before the zero seed changes the loop's
 spills and the file cleanup home; reading the count through an inline return
 moves both cleanup receivers. Neither recovers the signature at `+0xAC`.
-See `build/design-load-work/sol-turn10-header-count.txt`.
+Spelling the seed helper's zero stores as assignments or supplying the
+vector's default allocator explicitly leaves the complete payload unchanged.
+Turning off `fenv_access` only for `load` outlines the sprite constructor,
+which is inline in the native loader. See `sol-turn10-header-count.txt`,
+`sol-design-header-ownership.txt` and `sol-design-loader-fp.txt` under
+`build/design-load-work/`.
 
 The native number arm reuses the rectangle seed's `ESP+0x94` for the
 map insertion result. The sprite, base and gauge results instead occupy
