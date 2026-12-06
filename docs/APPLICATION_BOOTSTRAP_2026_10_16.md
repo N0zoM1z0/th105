@@ -119,11 +119,14 @@ A restricted caps pointer removes both the unwanted listener-status store
 and the required `dwSize = 96` write. Forcing the size write through a
 volatile field restores the native 583-byte length, but moves the write
 past the virtual target load. Only the 22 bytes at `0x0041877A..0x00418790`
-differ in this control. An ordinary pointer with the status in a base
-class, a 32-bit bit field or an inline setter retains the unwanted store.
-Keep ordinary caps access and look for a compiler context that preserves the
-size write without aliasing the status. See `sol-turn20-audio-alias.txt` and
-`sol-turn21-audio-{pointer,size,status}.txt` under `build/application-bootstrap-work/`.
+differ in this control. A C COM interface view with a volatile table pointer
+reduces this to nine differences: VC8 pushes the caps pointer before writing
+`dwSize` and loading the table, unlike the target. Moving the write into the
+call's pointer, receiver or target expression leaves the same schedule.
+An inlined typed pointer or reference helper does too; without volatile it
+still loses the size write. Keep ordinary caps access. See
+`sol-turn24-audio-com-view.txt` and `sol-turn26-audio-args.txt` under
+`build/application-bootstrap-work/`.
 
 A single diagnostic /GL /GS compilation and two serial LTCG links, exported
 versus retained-only, preserved the three nonexact entries. Both audio probes
