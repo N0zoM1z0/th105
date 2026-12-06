@@ -20,9 +20,13 @@ ADD's flags. The window shrinks from 100 bytes to 96. Keep the selected
 register. The read-only C2 trace shows both SDK expansions sharing a virtual
 zero before coloring. After coloring, the first expansion uses immediates,
 while the second reserves EDX for that zero. Inlining the second call directly
-into `update()` does not change that allocation. The RTM and SP1 `/Ob1`
-controls generate the same relocated payload as the selected build. The mixed
-LTCG control keeps the same pop differences and changes the frame to `0x290`.
+into `update()` does not change that allocation. Giving the first pop the
+manual tail and keeping the SDK in the second leaves the second window
+byte-identical to the two-SDK control, so removing the first SDK expansion
+alone does not fix the second. See `pi-scenario-pop-both-ownership.txt`.
+The RTM and SP1 `/Ob1` controls generate the same relocated payload as the
+selected build. The mixed LTCG control keeps the same pop differences and
+changes the frame to `0x290`.
 See `PiScenarioResultFlow-pop-shared-sdk-pop-color.txt`,
 `pi-scenario-next.txt` and `pi-scenario-current-linked-envelope.json` under
 `build/scenario-command-work/`.
