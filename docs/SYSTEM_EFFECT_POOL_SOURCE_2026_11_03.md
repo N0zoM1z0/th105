@@ -43,6 +43,17 @@ invalid-parameter calls. The pool calls it for placement construction and
 again for the final return. The helper remains excluded as compiler-generated.
 See `build/system-pool-work/sol-pool-with-checked-at.json`.
 
+The pool's generation-vector append at `0x0040DCF0` needs a different
+compiler context. Standalone COFF emits 105 bytes; LTCG emits the native
+110-byte aligned body when `push_back` retains its ordinary member ABI.
+Preserving `insert`'s ABI restores the argument-push order on the growth
+path. One edge deeper, emitting `_Insert_n` in ordinary COFF restores all
+143 bytes of `insert` at `0x0040DEE0` without exporting a protected SDK
+member. Reproduce both with
+`scripts/repo-python scripts/build.py --unit vc8-unsigned-vector-append-origin --compare --json`.
+`_Insert_n` at `0x0040E060` is a resolved destination, not an exact body in
+this unit; its 475-byte growth path still needs provider recovery.
+
 ## Cleanup envelope
 
 The target FuncInfo at `0x006E19FC` has three unwind states. The 27-byte GS

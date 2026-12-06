@@ -32614,6 +32614,33 @@ address = "0x00410360"
 symbol_base = "??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
+[units.vc8-unsigned-vector-append-origin]
+kind = "linked_candidate"
+source = "scripts/probes/UnsignedVectorAppendOrigin.cpp"
+object = "build/match-units/Vc8UnsignedVectorAppendOrigin.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_data_targets = []
+linked_coff_sources = ["src/library/UnsignedVectorGrowthProvider.cpp"]
+notes = "Pinned VC8 checked vector<unsigned>: public push_back and insert ABI, with the ordinary COFF _Insert_n boundary preserved. The complete 110- and 143-byte bodies match; both are compiler-generated."
+
+[[units.vc8-unsigned-vector-append-origin.functions]]
+address = "0x0040DCF0"
+symbol_base = "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z"
+rel32_targets = [
+ "?insert@?$vector@IV?$allocator@I@std@@@std@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@2@V32@ABI@Z=0x0040DEE0",
+ "__invalid_parameter_noinfo=0x0068A143",
+]
+
+[[units.vc8-unsigned-vector-append-origin.functions]]
+address = "0x0040DEE0"
+symbol_base = "?insert@?$vector@IV?$allocator@I@std@@@std@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@2@V32@ABI@Z"
+rel32_targets = [
+ "?_Insert_n@?$vector@IV?$allocator@I@std@@@std@@IAEXV?$_Vector_iterator@IV?$allocator@I@std@@@2@IABI@Z=0x0040E060",
+ "__invalid_parameter_noinfo=0x0068A143",
+]
+
 [units.vc8-scenario-text-tree-origin]
 kind = "probe"
 source = "scripts/probes/scenario_text_map_find.cpp"

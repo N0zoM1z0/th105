@@ -1626,6 +1626,20 @@ confidence = "observed"
 evidence = "Seventeen canonical-exact CHandleManagerEx acquire roots across roster/effect pools all carry the same full VC8 decorated std::vector<unsigned>::push_back identity to 0x0040DCF0. Target code performs checked capacity testing, direct four-byte append, and the shared growth helper path. This repeated exact-caller template identity proves compiler ownership independently of IDA naming."
 
 [[rules]]
+id = "vc8-vector-uint-insert-106a"
+addresses = ["0x0040DEE0"]
+expected_count = 1
+expected_bytes = 143
+expected_names = ["sub_40DEE0"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+required_body_hashes = [{ address = "0x0040DEE0", size = 143, sha256 = "87fb25b43616db229aa94c107902eed7799753c7fe7e32d944ec91232c995f8a" }]
+required_direct_edges = [{ caller = "0x0040DCF0", site = "0x0040DD51", target = "0x0040DEE0" }]
+evidence = "The pinned VC8 SDK's checked vector<unsigned>::insert matches all 143 bytes and five calls in vc8-unsigned-vector-append-origin. Its exact push_back caller uses this entry on the growth path."
+
+[[rules]]
 id = "existing-object-battle-source-stops-authored-106a"
 addresses = ["0x0042BAF0", "0x0045D040", "0x0045D230", "0x0046C930"]
 expected_count = 4

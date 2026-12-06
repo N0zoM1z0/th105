@@ -335,7 +335,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040DDC0,99,0x0040DE22,sub_40DDC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040DE30,31,0x0040DE4E,sub_40DE30,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040DE50,132,0x0040DED3,sub_40DE50,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x0040DEE0,143,0x0040DF6E,sub_40DEE0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x0040DEE0,143,0x0040DF6E,sub_40DEE0,,,unclassified,0.00,,,false,,Pinned VC8 vector<unsigned>::insert matches 143/143 with all five calls in vc8-unsigned-vector-append-origin; compiler-generated.,,
 0x0040DF70,90,0x0040DFC9,sub_40DF70,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040DFD0,46,0x0040DFFD,sub_40DFD0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040E000,84,0x0040E053,sub_40E000,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
