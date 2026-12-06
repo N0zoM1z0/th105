@@ -38,6 +38,22 @@ It still moves the catch two bytes late and has 674 differences. Binding the
 event separately on both notification paths still merges the argument setup.
 Keep the selected readiness field. See `sol-worker-clock-and-notify.txt`.
 
+## Separate the render mask from the frame reservation
+
+Putting the caption-window snapshot in `WorkerState` instead of the
+readiness byte leaves readiness in BL and reproduces all 50 render-mask
+bytes from the scene lookup through the last fade mask. That span is twelve
+bytes late. The whole candidate is 773 bytes: it has the native `0x11C`
+frame and immediate running-flag test, but still merges the FP stack cleanups,
+puts a jump over alignment before the loop, and clears EBX near the timer
+instead of on both back edges.
+
+Using the same record field for a device or notification handle has the same
+773-byte extent. Carrying the live readiness mask around the loop instead
+brings back the biased EBP frame. Keep the current 771-byte candidate and
+its EH layout. See `pi-worker-state-live-field.txt` and
+`pi-worker-carried-readiness.txt` under `build/application-control-work/`.
+
 ## Match the linked frame and unwind paths
 
 Putting the live render-readiness byte at the start of `WorkerState`

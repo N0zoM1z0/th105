@@ -113,6 +113,15 @@ the SP1 CIL backend. See `sol-upload-scan-ownership.txt`,
 `sol-upload-source-snapshots.txt` and `sol-upload-rtm.txt` under
 `build/bitmap-texture-work/`.
 
+Naming the indexed raw height predicate is byte-neutral when the source
+bind remains after it. Binding the source before the branch makes only the
+raw arm worse; binding a separate destination changes the common-entry
+register and the RLE arms too. Replacing every arm-exit `break` with `return`
+also leaves the baseline unchanged, while reordering the case bodies moves
+switch destinations. The common exit does not account for the cursor handoff.
+See `pi-upload-guard-lifetimes.txt` and `pi-upload-dispatch-ownership.txt` under
+`build/bitmap-texture-work/`.
+
 ## Earlier: restore the indexed RLE extent and switch destinations
 
 Advancing the row index before the indexed row pointer restores the
