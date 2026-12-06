@@ -15,7 +15,7 @@ float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 using namespace th105;
 
 // The target materializes shared geometry/UV values as float before reuse.
-// Build this pending root with the documented strict-FP profile.
+// The exact comparison uses the gpt-web-design-number-render link.
 #pragma float_control(except, off, push)
 void CTile::render(float x, float y, int column, int row)
 {

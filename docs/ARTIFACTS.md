@@ -35,11 +35,11 @@ above are for specific investigations, not general build prerequisites.
 ## What can be rebuilt
 
 `build/match-units/` and `build/origin-anchors/` contain working outputs.
-Rebuild the affected unit for fresh proof. Numbered trial COFF objects, DLLs,
-link maps and import libraries can be discarded once the useful conclusion,
-replay recipe or diagnostic evidence survives. Keep the actual provider inputs
-when a live private recipe depends on them. `--reuse` requires that trial's
-original products; rerun its build step if they were discarded.
+Rebuild the affected unit for fresh proof. Older per-trial COFF/CIL objects,
+DLLs, link maps and import libraries may be absent even when the trial's
+source, recipe and diagnostic report are present. Rerun the trial's build
+step before using `--reuse`; it needs the original products. Keep the actual
+provider inputs when a private recipe consumes them and cannot regenerate them.
 
 The Design loader, bitmap upload and CSV parser rebuild together through
 `exact-first-csv-file-loading`. The completed BGM call chains use

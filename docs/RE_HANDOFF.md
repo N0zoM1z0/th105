@@ -1,144 +1,93 @@
 # TH10.5 reconstruction handoff
 
-The target is the original Japanese TH10.5 v1.06a `resources/th105.exe`,
+Work against the original Japanese TH10.5 v1.06a `resources/th105.exe`,
 SHA-256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-Use [generated progress](PROGRESS.md) for totals: `implemented.csv` records
-selected source, and `matches.csv` records accepted exact bodies. Local spans,
-rebased diagnostics and compiler-owned helpers do not add authored credit.
+[Generated progress](PROGRESS.md) derives from the tracking ledgers.
+`implemented.csv` means source-present; `matches.csv` records accepted exact
+bodies. Local byte matches and compiler helpers do not add authored credit.
 
-## Resume from the ledgers
+## Resume
 
 Read [AGENTS.md](../AGENTS.md) and the [matching contract](BUILD_MATCHING.md).
-From the repository root, before starting reconstruction:
+For reconstruction, start from the worktree and current ledgers:
 
 ```sh
 git status --short --branch
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
+uptime; free -m
 ```
 
-Check `uptime` and `free -m` before native builds. Run VC8 jobs serially with a
-bounded timeout and `nice -n 19`. Use hash-verified raw PE bytes if no analyzer
-session has passed the mapped-byte checks. Compare the complete affected scope
-and accepted consumers, including owned relocations, dispatch data and EH.
-Run `python3 scripts/ci.py` for source or ledger checkpoints; commit as
-`gpt-6.2-sol: <summary>`. See [local artifact notes](ARTIFACTS.md) for private
-inputs and regenerable outputs. Files under `build/` are not shipped by Git.
+Run VC8 jobs serially with `timeout` and `nice -n 19`. Replay only the edited
+unit and affected accepted consumers, including relocations, owned dispatch
+and EH. Run `python3 scripts/ci.py` before committing source or ledger changes;
+use `gpt-6.2-sol: <summary>`. Use pinned raw PE bytes unless the analyzer
+session has passed the mapped-byte checks. [Local artifact notes](ARTIFACTS.md)
+explain what can be rebuilt if an old trial object is missing.
 
-## Start here: Scenario interpreter `0x00458440`
+## Start with `CScenarioData::update` at `0x00458440`
 
-[`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
-largest nonexact authored root. Its source is selected after review of all 23
-commands and the pre-dispatch paths. The ordinary COFF diagnostic emits 6,121
-callable / 6,216 payload bytes with 622 differences, 22 of 23 switch
-destinations matching, and 249 of 250 EH bytes matching. The first difference
-is the saved deque-head slot at `0x00458662`. Cases 4 and 12 and the 102-byte
-slot setup match locally.
-Keep the activity provider outlined and character lookup external.
+[`src/battle/ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp)
+contains the largest nonexact authored function. The selected COFF probe
+emits 6,121 callable / 6,216 payload bytes: **622 differences**, 22/23 switch
+destinations and 249/250 EH bytes match. Cases 4 and 12 and the 102-byte slot
+setup match locally. The first difference is the deque-head spill at
+`0x00458662`. Keep the slot activity query outlined and character lookup
+external.
 
 ```sh
 timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 ```
 
-A mismatch is expected. In this workspace, the optional
-`build/scenario-command-work/sol-scnext-envelope.py` takes
-`build/match-units/ExactFirst_ScenarioCommandUpdate.obj` and reports the
-23 destinations and unwind receivers. `sol-scenario-source-coverage.json` in
-the same directory records the full payload and EH replay, plus the ordered
-call comparison by command region.
+A mismatch is expected. If working in the existing workspace, pass the rebuilt
+`build/match-units/ExactFirst_ScenarioCommandUpdate.obj` to
+`build/scenario-command-work/sol-scnext-envelope.py` with `scripts/repo-python`
+for jump destinations and cleanup receivers. `sol-scenario-source-coverage.json`
+in that directory additionally checks the 230 ordered calls.
 
-- **Second deque pop:** passing block capacity by value to the inline wrap
-  and publishing `--count` restores the 100-byte span, both immediate clears,
-  and the final branch on the decrement flags. The capacity and head registers
-  are swapped and `SUB EAX,1` replaces `ADD EAX,-1` (eight unequal bytes).
-- **Case 1 → case 2:** case 1 now starts at the native address; case 2 starts
-  three bytes late. The earlier ordered-marker control recovered case 2's
-  string and cleanup homes and all 250 EH bytes, but moved that case by 14
-  bytes. The native second check supplies the iterator for `+= -1`; the
-  copy-bound control uses the first check and starts storing that iterator
-  before the second. The VC8 trace shows this difference before final layout.
-  Focus on which checked value survives to the advance, not `data() + size()`
-  operand order.
+- The result-phase deque pop has the native 100-byte extent. Its remaining
+  eight bytes are the capacity/head register exchange and `SUB EAX,1` in place
+  of `ADD EAX,-1`. Do not reopen the earlier 96-byte form.
+- Case 1 starts at its native address; case 2 is three bytes late. The ordered
+  marker/copy-bound control instead matches the first 1,562 bytes and all
+  250 EH bytes, but puts case 2 fourteen bytes late. It is diagnostic only.
+  The target advances the iterator from the **second** checked `end()`; this
+  control advances the first and stores its iterator between the two checks.
+  Investigate that lifetime rather than the order of `data() + size()`.
 
-The earlier real-provider LTCG link changed the stack homes. Stay on COFF. The three SDK assign/append providers are already
-verified in `vc8-scenario-string-operations-origin`. See the
-[interpreter notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md#current-provider-link).
+See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the selected
+baseline, the trace, and the earlier linked control that changed stack homes.
 
-## Other difficult roots
+## Other high-priority functions
 
-- **Design loader `0x0040B000`:** 1,277 differences in the 2,696-byte payload.
-  Grouping the number arguments restores their coordinate home in all four
-  arms. Early sprite-handle copying fixes eight texture-loop displacements but
-  shifts dispatch and the list tail. A direct `kind - 2` gauge argument
-  recovers the bounds-check setup to two rebased stack displacements in 151
-  bytes, but shifts the number arm. Use that control for the gauge argument
-  schedule after `0x0040B704`; preserve the 116-byte sprite prefix and EH in
-  the selected loader. [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#the-gauges-late-handle-load-and-the-shared-list-tail).
-- **Font markup `0x00411FA0`:** the native-ABI COFF parser inside
-  `exact-first-text-font-renderer` emits the full 1,744 bytes with 529
-  differences. Keep the named allocation endpoint in the native parser: it
-  aligns the first tokenizer call and its loop. Preserve the six checked
-  character calls, their 33-byte callee, the 326-byte renderer and the 45-byte
-  Ruby setter. Work on early `new[]` argument cleanup and the
-  `0x318` versus `0x31C` frame. The isolated parser's SDK `_Growmap`
-  differs by 35 bytes; the same target now matches 341/341 in
-  `exact-first-csv-file-loading`, with the allocator in COFF and the growth
-  routine in CIL. Keep the native parser boundary. For shared changes, replay
-  the renderer unit, `gpt-web-text-font-render`,
-  `gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`.
-  [Parser notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#restore-the-native-checked-character-entry).
-- **Winsock receive loop `0x0041D7C0`:** the `exact-first-network-rejection`
-  link emits 1,449 callable / 1,508 payload bytes versus 1,424 / 1,480 native.
-  The 1,284 differences come from a bounded replay; the formal root comparison
-  rejects the guard order. Keep the exact accept/reject helpers and 14-byte
-  thread entry. [Receive notes](NETWORK_WINSOCK_RECEIVE_2026_10_16.md#recover-both-reads-of-the-forward-port).
-  The [request](NETWORK_UDP_REQUEST_2026_10_16.md) `0x00415560` still needs the
-  adjacent redirect vector checks; the [connection worker](NETWORK_UDP_CONNECTION_2026_10_16.md)
-  `0x00415D60` still needs the native buffer and count homes. Both have COFF
-  probes in `cross-v106a-network-winsock-receive-thread`.
-- **Bitmap upload `0x0041AE60`:** the exact bitmap loader now witnesses the
-  private uploader at `0x0040946D`. The 954 callable / 1,041 payload bytes
-  still have 91 differences. Both selector maps, all eight destinations and
-  both direct-color raw arms match. Indexed raw still needs the native
-  ESI-to-EDI destination handoff; investigate RLE stack homes separately.
-  [Bitmap notes](BITMAP_TEXTURE_LOADING_2026_10_30.md#recover-the-uploader-as-a-private-call).
-- **[Application worker](APPLICATION_CONTROL_WORKER_2026_10_16.md) `0x004081E0`:**
-  now uses the real application and thread owners. The linked 771-byte body
-  still has 577 differences; catch, continuation and EH match. First difference
-  at `0x00408237`: VC8 merges the FP call cleanups. Listener removal `0x00419400` now matches all 193 bytes with
-  the stack-passed erase receiver. The separate 96-byte erase provider at
-  `0x00414DE0` is still open.
-- **[Fighter render transform](FIGHTER_RENDER_2026_10_29.md) `0x0045E6E0`:**
-  calls the real history owner now; the 570-byte comparison still differs
-  only in the first `FILD` / `PUSH EDI` order. The two Animation render roots
-  have the same ordering difference.
-- **[Application bootstrap](APPLICATION_BOOTSTRAP_2026_10_16.md#abi-accepted-result-and-remaining-unknowns):**
-  `0x00407DA0` now uses the shared `ApplicationState` and thread owners.
-  It emits 458/472 bytes; WinMain, message loop, shutdown, and singleton
-  construction replay exact. Audio `0x00418670` remains 587/583 with a
-  four-byte extra result store. Keep the `0x8C` frame, `dwSize=96` and
-  listener `Release`.
-- **[Archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md#compiler-controls-and-exactness-limits)
-  `0x0041BCF0`:** the SDK decrement is exact, but the enclosing insert elides
-  its hidden result (`RET 8` vs. `RET 12`). The speed control still has the
-  wrong frame, cleanup and returns. The [opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-private-map-lookup-matches)
-  `0x0041BFA0` is 353/356 with 59 differences; focus on the output-address
-  reload before the seek. Keep the exact archive loader in
-  `gpt-web-package-archive-store`.
-- **[Wave readers](WAVE_RESOURCE_DISPATCH_2026_10_31.md#verification-and-remaining-reader-work):**
-  RIFF `0x00419690` is 460/459; its selected unwind action is exact. The
-  459-byte control recovers all EH but displaces the EBX load and regresses the
-  151-byte dispatcher. CV3 `0x00419590` is 248/247 and still lacks the native
-  reader-owner reuse of the incoming output slot.
-**Recently closed:** [CTile render](CTILE_REAL_OWNER_2026_11_02.md#exact-renderer-with-native-caller-and-angle-lookups)
-`0x004099F0` is exact in `gpt-web-design-number-render` (756 bytes,
-3 REL32, 9 absolute fields). Keep the integer caller and quantized angle
-lookups in COFF. The four accepted design-number bodies, integer caller,
-and FileList caller remain exact.
+| Root | Current evidence and useful next step |
+| --- | --- |
+| [`CDesignBase::load` `0x0040B000`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#the-gauges-late-handle-load-and-the-shared-list-tail) | 1,277 differences in the 2,696-byte payload. Keep the number coordinate home and 120 EH bytes. Recover the gauge's handle fetch after `0x0040B704` without shifting dispatch. |
+| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#restore-the-native-checked-character-entry) | The COFF parser in `exact-first-text-font-renderer` emits 1,744 bytes with 529 differences. Keep the named allocation endpoint and six checked calls. Work on early `new[]` cleanup and the `0x318` versus `0x31C` frame; preserve the exact 326-byte renderer. |
+| [Winsock receive loop `0x0041D7C0`](NETWORK_WINSOCK_RECEIVE_2026_10_16.md#recover-both-reads-of-the-forward-port) | Linked diagnostic: 1,449 callable / 1,508 payload versus 1,424 / 1,480 native. The formal root comparison rejects the guard order. Work on frame/dispatch without losing the exact accept/reject helpers and thread entry. The [request](NETWORK_UDP_REQUEST_2026_10_16.md) and [connection worker](NETWORK_UDP_CONNECTION_2026_10_16.md) also remain open. |
+| [Bitmap uploader `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md#compare-both-upload-switches-in-the-linked-unit) | 91 differences in 954 callable / 1,041 payload bytes. Both switch tables and the direct-color raw arms match. Separate the indexed raw source/destination handoff from the RLE stack-home work. The exact loader at `0x00409080` proves the private ABI. |
 
-Design, bitmap, the package opener and exact CSV loader/parser share
-`exact-first-csv-file-loading`. Rebuild that link once, then use
-`scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json`
-(or the relevant address) to isolate a diagnostic. Replay the accepted peers
-before selecting a shared source change.
+Design, bitmap, the package opener, and accepted CSV peers share
+`exact-first-csv-file-loading`. Build it once, then compare the address of
+interest:
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
+```
+
+Replay accepted peers before selecting a shared source change. For shared font
+changes, check the renderer, glyph/markup, color and text-texture units listed
+in the font notes.
+
+Other useful leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md),
+[shared bootstrap owner and its private helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),
+[Fighter/Animation x87 scheduling](FIGHTER_RENDER_2026_10_29.md),
+[system-effect pool slot versus object lifetime](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md),
+and [archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md).
+
+[CTile::render](CTILE_REAL_OWNER_2026_11_02.md#exact-renderer-with-native-caller-and-angle-lookups)
+`0x004099F0` is already exact in `gpt-web-design-number-render`. Keep the integer
+caller and quantized angle lookups in COFF when touching this link. The former
+standalone tile unit and earlier frame diagnostics are not the accepted build.

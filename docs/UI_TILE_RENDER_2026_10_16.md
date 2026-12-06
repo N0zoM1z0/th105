@@ -1,4 +1,13 @@
-# UI tile renderer: complete source, pending exactness
+# UI tile renderer at `0x004099F0`
+
+`CTile::render` is **756/756 exact** in `gpt-web-design-number-render`.
+The accepted link keeps the integer number renderer and the angle lookups
+in native COFF. See [the matching checkpoint](CTILE_REAL_OWNER_2026_11_02.md#exact-renderer-with-native-caller-and-angle-lookups)
+for the rounding and frame changes that closed the standalone probe's gaps.
+
+```sh
+scripts/repo-python scripts/build.py --unit gpt-web-design-number-render --compare --json
+```
 
 ## Observed target facts
 
@@ -22,8 +31,9 @@ the implicit receiver, and 16-byte purge. Full mapped `.text` SHA-256 remains
 `f5cb09ff0a54362356d8c4cce853cbcb14552499cce12cf7390d0868db9ebe97`.
 Decompiler output is only a hypothesis; raw instructions establish the facts
 below. Both runs used a 768 MiB Java heap limit and two active processors.
-No factory adapter or IDA analysis was used. The mandatory IDA preflight still
-finds the wrong executable, SHA-256 beginning `10350095`.
+These observations came from Ghidra and pinned raw bytes. The legacy IDA
+session then loaded a different executable (SHA-256 beginning `10350095`)
+and was not used. Attest any new analyzer session separately.
 
 The explicit stack arguments are **float x, float y, signed int column,
 signed int row**. The first two are loaded by `FLD`; the latter by signed
@@ -60,58 +70,16 @@ primitives, four vertices at receiver+8, stride `0x1C`. COM slot offsets
 
 ## Source and strict comparison
 
-`src/ui/UiTileRender.cpp` contains the complete ordinary C++ implementation,
-an isolated physical view, and layout assertions. Existing caller and
-constructor facades are separate contracts. In particular the unselected
-`UiTileA4::render(int,int,float,float)` declaration in UiPrimitives.hpp is
-not evidence for this target's argument order. Existing exact callers already
-use the supported `(float,float,int,int)` views; no shared header was changed.
+[`src/ui/UiTileRender.cpp`](../src/ui/UiTileRender.cpp) implements the real
+`CTile` from [`Tile.hpp`](../src/ui/Tile.hpp). Use the `(float, float, int, int)`
+method, not the older unselected `UiTileA4` facade.
 
-Reproduce the current pending body without adding it to the accepted manifest:
-
-```bash
-TH105_FP_MODE=strict bash scripts/compile-unit.sh \
-  src/ui/UiTileRender.cpp build/tile-render-final.obj
-python3 scripts/compare-function.py 0x004099F0 build/tile-render-final.obj \
-  --symbol-base '?render@UiTileRenderView@th105@@QAEXMMHH@Z' \
-  --rel32-target '?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z=0x00417800' \
-  --rel32-target '?lookup_orientation_cosine_quantized_abs@th105@@YANM@Z=0x004063D0' \
-  --rel32-target '?lookup_orientation_sine_quantized_abs@th105@@YANM@Z=0x00406360' \
-  --dir32-target '?g_ui_tile_texture_manager@th105@@3UCHandleManager4@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A' \
-  --dir32-target '?g_ui_tile_texture_device@th105@@3PAUD3DDevice9@1@A=?g_title_texture_cache_host@th105@@3PAXA' \
-  --dir32-target '?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base' \
-  --json
-```
-
-Result: **756-byte candidate / 756-byte target, nonexact at +2**. The target
-reserves 12 bytes; source reserves eight. Before texture binding at `+270`,
-all 201 instructions occupy the same offsets and have the same operations,
-registers, literals and edges. There are 53 differing instructions in that
-region, consisting solely of frame allocation and corresponding ESP-relative
-homes. This is diagnostic normalization, **not canonical exact credit**.
-The remaining tail additionally differs in SetTexture and SetFVF method-load,
-push and register scheduling. The final four-argument return contract agrees.
-
-Recorded controls, all bounded and sequential:
-
-- Direct member rereads under ordinary FP: 686 bytes. Strict FP with local
-  exception scheduling disabled: 714 bytes. Restoring real shared float
-  edge locals, and using member accesses instead of a pervasive quad alias,
-  gives the current 756-byte instruction topology and receiver allocation.
-- Plain strict exception scheduling: 748 bytes. Local fenv_access(on) and
-  moving the real cosine/sine/old-position declarations outside the branch
-  are each byte-neutral relative to the 756-byte control.
-- Restoring ordinary bind_texture and submit_textured_primitive source calls
-  in one probe leaves bind_texture out of line: 692 bytes, first difference
-  still +2. Adding ordinary `inline` to the binder does not change that.
-  This does not establish the original inline/TU boundary or justify forced
-  inlining, fake stack storage, register forcing, or a global compiler change.
-
-The root advances to **source-present** only. No match-unit or matches.csv entry is
-added. Original TU/compiler-phase provenance, the extra four-byte frame reservation,
-and the tail call scheduling remain unknown. The quantized helpers' original return
-spelling remains underconstrained; this caller observes their explicit float
-materialization.
+The former standalone strict-FP probe also emitted 756 bytes, but reserved
+eight stack bytes instead of twelve and scheduled the final COM calls
+differently. Normalizing ESP offsets in that probe localized the differences;
+it was not the accepted comparison. Direct member rereads shortened the
+body, and spelling the texture binder as an ordinary call left it outlined.
+The linked unit above supersedes that probe.
 
 ## TH075 cross-check
 

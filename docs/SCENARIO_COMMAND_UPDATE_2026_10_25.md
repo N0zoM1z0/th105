@@ -96,8 +96,8 @@ later cases. A fresh replay also confirms that the first pop already emits
 both immediate zero stores: it differs only in the saved head and lock
 receiver homes. The second pop keeps the checked head in EBX, and VC8 then
 reuses EBX for capacity so it can keep zero in EDX. The same SDK mutation
-therefore lowers differently at the two inlined sites. The baseline remains
-at 1,200 differences. See `build/scenario-command-work/sol-turn9-envelope.json`
+therefore lowered differently at the two inlined sites. This earlier
+baseline had 1,200 differences. See `build/scenario-command-work/sol-turn9-envelope.json`
 and `sol-turn8-marker-arms.txt` in the same directory.
 
 Reusing one used `unsigned short` across the second peek and pop is
@@ -111,6 +111,7 @@ See `build/scenario-command-work/sol-turn10-{result-sync,suffix-range}.txt`.
 
 ## Current-provider link
 
+This is an earlier mixed-link control, not the selected COFF probe at the top.
 The camera update at `0x00426DF0` calls the same float-returning orientation
 lookups as the rest of the game (`0x004063D0` and `0x00406360`). Calling those
 functions by their real names replaces the two comparison-only aliases and

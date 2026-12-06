@@ -339,8 +339,9 @@ still loads into EAX, and the dead `push ecx` slot remains. The guarded 29-byte
 `void **texture = lookup_token(handle); device->SetTexture(0, *texture);`.
 Dereferencing into a `void *` local first loads the COM slot into EAX instead
 of ECX, 610/610 nonexact at +541. Passing the lookup inline loads the device
-before the lookup. The same spelling is byte-neutral in `CTile::render`
-0x4099F0, whose only residual is a dead 4-byte frame slot.
+before the lookup. The spelling was byte-neutral in the standalone
+`CTile::render` probe. The [accepted tile link](CTILE_REAL_OWNER_2026_11_02.md#exact-renderer-with-native-caller-and-angle-lookups)
+recovered the frame through its native caller and angle providers.
 
 **Same-shape LTCG trial for `release_all_tracked`.** The three 122-byte list
 releases (0x46EEB0, 0x56DA90; 0x436E60 is similar) differ only in EAX/EDX for the

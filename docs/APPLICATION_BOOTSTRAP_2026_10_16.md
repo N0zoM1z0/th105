@@ -24,9 +24,9 @@ matching bytes. Only the path helper receives an exact row. Body SHA-256s:
 418670 32326c72192f86557516f3f1e32b2ca738cf97e8ff35c0f27d0121e1ece7504e
 ```
 
-Source-present WinMain calls the root at `665A6A`, passing application singleton
-`702820` in ECX and the 40-byte startup value on the stack. Raw incoming E8
-searches find only the root's `407E12`, `407E43` and `407EBE` calls to the three
+Exact WinMain calls the root at `665A6A`, passing the application singleton
+`702820` in ECX and a pointer to the 40-byte startup options on the stack.
+Raw incoming E8 searches find only the root's `407E12`, `407E43` and `407EBE` calls to the three
 helpers, respectively; no aligned .rdata/.data helper pointers were found.
 These observations support testing a closed TU; they do not prove the original
 source partition or exclude computed references.
@@ -163,10 +163,8 @@ remain unknown. Do not add padding, inflated buffers or forced registers.
 ## Reproduction and durable state
 
 ```bash
-python3 scripts/audit-candidate-boundaries.py 0x00407DA0 0x0040D020 0x004147E0 0x00418670 --json
-python3 scripts/build.py --unit cross-v106a-application-bootstrap --json
-python3 scripts/compare-unit-object.py cross-v106a-application-bootstrap build/match-units/CrossV106a_ApplicationBootstrap.obj --json
-python3 scripts/compare-unit-object.py cross-v106a-application-bootstrap build/match-units/CrossV106a_ApplicationBootstrap.obj --address 0x0040D020 --json
+scripts/repo-python scripts/build.py --unit cross-v106a-application-bootstrap --compare --json
+scripts/repo-python scripts/compare-unit-object.py cross-v106a-application-bootstrap build/match-units/CrossV106a_ApplicationBootstrap.obj --address 0x0040D020 --json
 ```
 
 The complete comparison intentionally reports three mismatches. The final
