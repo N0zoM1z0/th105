@@ -427,6 +427,22 @@ class LinkedPeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "direct calls"):
             linked.private_caller_witness(**args)
 
+    def test_one_site_list_checks_caller_data_without_claiming_caller_equality(self):
+        f = self.private_fixture()
+        mov = b"\xa1" + struct.pack("<I", 0x702820)
+        raw = mov + b"\xe8" + struct.pack("<i", 0x20 - 10) + b"\xc3"
+        f["pe"].data[0x1000:0x1000 + len(raw)] = raw
+        f.update(bindings=[self.binding()], game_range=(0x400000, 0x800000))
+        f["function"]["private_from"] = {"caller": "0x00401000", "sites": ["0x00401000"]}
+        proof = linked.private_caller_witness(**f)
+        self.assertEqual(proof["target_sites"], ["0x00401000"])
+        self.assertEqual(proof["source_sites"], [f"0x{self.start + 5:08X}"])
+        self.assertEqual(proof["source_only_address_fields"], [
+            {"offset": 0, "address": 0x702820, "kind": "binding"},
+        ])
+        with self.assertRaisesRegex(ValueError, "unattested external address"):
+            linked.private_caller_witness(**dict(f, bindings=[]))
+
     def test_private_constructor_pair_requires_both_complete_edges(self):
         f = self.private_fixture()
         root, child = self.start, self.start + 0x20

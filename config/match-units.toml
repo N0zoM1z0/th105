@@ -32046,13 +32046,14 @@ link_runtime = "static"
 link_png_sdk = true
 linked_coff_sources = ["src/assets/CaseInsensitivePathHash.cpp"]
 link_data_targets = ["?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A"]
-notes = "Package node constructor 84/84 through both actual calls in the size-oriented registration build. The used aligned hash local leaves the path on the stack. The registration body remains nonexact."
+notes = "Exact private node constructor and SDK const-key pair conversion from the actual registration caller. The registration body remains nonexact. docs/PACKAGE_INDEX_UPDATE_2026_10_19.md."
 
 [[units.gpt-web-package-index-node-constructor.functions]]
 address = "0x0041BCF0"
 symbol_base = "?register_package_file_entry@th105@@YGXPBDIII@Z"
 rel32_targets = [
  "??0PackageFileIndexNode@th105@@QAE@PBDIII@Z=0x0041B7F0",
+ "??$?0IUPackageFileIndexNode@th105@@@?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@QAE@ABU?$pair@IUPackageFileIndexNode@th105@@@1@@Z=0x0041D320",
  "?case_insensitive_crc32@th105@@YAIPBEH@Z=0x00406930",
  "__invalid_parameter_noinfo=0x0068A143",
  "__stricmp=0x0068B038",
@@ -32067,6 +32068,12 @@ address = "0x0041B7F0"
 symbol_base = "??0PackageFileIndexNode@th105@@QAE@PBDIII@Z"
 private_from = { caller = "0x0041BCF0", sites = ["0x0041BD8D", "0x0041BF42"] }
 alignment_sites = ["0x0041B7FD"]
+rel32_targets = ["??_U@YAPAXI@Z=0x00665B8A", "_strcpy_s=0x0068AD95"]
+
+[[units.gpt-web-package-index-node-constructor.functions]]
+address = "0x0041D320"
+symbol_base = "??$?0IUPackageFileIndexNode@th105@@@?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@QAE@ABU?$pair@IUPackageFileIndexNode@th105@@@1@@Z"
+private_from = { caller = "0x0041BCF0", sites = ["0x0041BDF7"] }
 rel32_targets = ["??_U@YAPAXI@Z=0x00665B8A", "_strcpy_s=0x0068AD95"]
 
 [units.gpt-web-profile-ime-window-init]

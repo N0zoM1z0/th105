@@ -1333,7 +1333,7 @@ def private_direct_sites(contract: dict) -> list[str]:
     exact_sites = (set(contract) == {"caller", "sites", "through_exact_caller"}
                    and contract["through_exact_caller"] is True)
     if ((not exact_sites and set(contract) != {"caller", "sites"}) or not isinstance(sites, list)
-            or len(sites) not in ((2, 3) if exact_sites else (2,)) or any(not address(site) for site in sites)
+            or len(sites) not in ((2, 3) if exact_sites else (1, 2)) or any(not address(site) for site in sites)
             or [int(site, 0) for site in sites] != sorted({int(site, 0) for site in sites})):
         raise ValueError("private multi-site witness needs every distinct ordered call site")
     return sites

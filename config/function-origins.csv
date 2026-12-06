@@ -626,7 +626,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041D220,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D290,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D2B0,compiler_generated,assets,exclude,observed,vc8-linked-checked-package-iterator-106a
-0x0041D320,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0041D320,compiler_generated,vc8_stl,exclude,observed,vc8-package-const-key-pair-conversion-106a
 0x0041D380,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D3B0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D3E0,unknown,,review,unknown,ida-1.06a-initial-inventory

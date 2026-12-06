@@ -12,7 +12,7 @@ instruction starts and the sole normal exit is RET 16 at 41BF61. The four
 stack arguments are filename, archive index, entry size and entry offset.
 The caller at 41BA70:41BC9D supplies these from its archive-entry parsing loop.
 Only this incoming CALL was found in both candidate decoding and a complete
-raw `.text` E8-lead scan. The caller's full loader semantics remain unreviewed.
+raw `.text` E8-lead scan. The [loader now matches](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader).
 
 The root is game archive policy around the same container 702908 used by
 `open_package_file_entry @41BFA0`. It hashes the filename with exact 406930 and
@@ -61,6 +61,26 @@ two decoded/raw-E8 callers,41BCF0 and 41BFA0. No initialized PE absolute-dword
 references to either root, constructor, pair-copy or find entry were found.
 This bounds current reference evidence; it is not a proof about dynamically
 computed addresses or the original translation-unit boundary.
+
+## Exact const-key pair conversion
+
+`0x0041D320` is the VC8 converting constructor from
+`std::pair<unsigned, PackageFileIndexNode>` to the map's const-key
+`value_type`. The real registration link reproduces all **82 bytes**,
+including the reachable six-byte `LEA` before the filename-length loop.
+The two calls resolve to array new and `strcpy_s`; there are no absolute
+fields. The closed registration CFG witnesses the ESI destination and EDI
+source through the one call at `0x0041BDF7`. This is compiler-owned, not
+new authored exact credit. The 84-byte node constructor still matches
+through both calls.
+
+```bash
+scripts/repo-python scripts/build.py --unit gpt-web-package-index-node-constructor --json
+scripts/repo-python scripts/compare-linked-unit.py gpt-web-package-index-node-constructor \
+  --address 0x0041B7F0 --address 0x0041D320 --json
+```
+
+See `build/package-node-work/sol-turn17-exact-construction.json`.
 
 ## Three temporary lifetimes
 
@@ -116,6 +136,16 @@ CRC/CRT calls, the accepted destructor, data and handler identity; it fails
 closed on `relocation.rel32.unknown_target` for find. Constructor and insert
 ABI mappings are deliberately absent too. Handler address identity is not
 an exact metadata result. No new exact function or partial-byte credit is added.
+
+The current size-oriented linked registration emits 459 bytes and merges
+both filename comparisons into one call. A guarded `do` loop alone is
+byte-neutral; in the speed build with `/Ob1`, it retains both `_stricmp`
+sites, outlines `find`, and keeps both node construction calls. That
+512-byte body still realigns the stack and outlines both pair-value copies.
+Forcing the node copy inline opens both copies and loses the native
+const-key conversion call. Keep its verified boundary while working on
+visibility of the first copy and the three normal destructors. See
+`build/package-node-work/sol-turn17-register-trials.txt`.
 
 ## Execution and verification
 

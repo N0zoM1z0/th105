@@ -89,8 +89,11 @@ A direct call (`via = []`) supports a separately instantiated SDK checked deque
 const dereference. `CScript::next_command` uses it at `0x00405AF9`; the leaf's
 source ledger row is identified as compiler-owned.
 
-The direct `private_from` witness can name two or three ordered sites in
-a freshly exact caller. BGM allocation uses two for fresh/reused stream
+With a nonexact caller, `sites` names one or two ordered calls and checks
+all mapped source address operands as well as the complete caller CFG.
+The package-index registration caller uses one site for the SDK pair
+conversion. In a freshly exact caller, `sites` can name two or three calls.
+BGM allocation uses two for fresh/reused stream
 construction; shutdown uses three for token release. A cleanup witness
 can follow one exact
 direct caller edge, as for the BGM manager → stream → reader destructors.

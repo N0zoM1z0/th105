@@ -106,9 +106,12 @@ its ECX text/EDI owner entry. [CSV notes](CSV_FILE_LOADING_2026_10_29.md#csvread
 
 **Completed:** `load_package_archive_impl` at `0x0041BA70` matches all 629
 bytes plus 101 cleanup EH bytes in `gpt-web-package-archive-store`. The
-nine-byte wrapper and both store lifecycle methods also match. The next
-open archive root is registration at `0x0041BCF0`.
+nine-byte wrapper and both store lifecycle methods also match.
 [Archive notes](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader).
+Registration at `0x0041BCF0` remains nonexact, but its compiler-owned
+const-key pair conversion at `0x0041D320` matches all 82 bytes. Preserve that
+call while recovering the inlined first copy and the separate filename tests.
+[Registration notes](PACKAGE_INDEX_UPDATE_2026_10_19.md#exact-const-key-pair-conversion).
 
 Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild this unit
 once for a change in that aggregate. The unit checks accepted peers; use the
