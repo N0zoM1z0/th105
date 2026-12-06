@@ -421,7 +421,11 @@ it before the maintenance passes instead shifts the dispatcher
 inline peeks and the later locked peek/pop increases the payload from
 6,216 to 6,264 bytes without restoring the native homes. The instruction
 pairs and controls are in `sol88-render-diff.txt`, `sol88-lifetimes.txt` and
-`sol88-textures.txt` under `build/scenario-command-work/`.
+`sol88-textures.txt` under `build/scenario-command-work/`. Grouping only the
+Stand width and height into a record, with the handle separate, also regresses:
+either field order shortens the Stand arm by six bytes and loses a matching
+switch destination and cleanup receiver. Keep the separate locals. See
+`sol-scenario-stand-output.txt` in the same directory.
 
 The separate control with explicit false flags and guarded assignments in
 native order recovers **all nine** cleanup receiver encodings and both
@@ -576,6 +580,15 @@ an unwind receiver match. Putting the endpoints in a range record also
 changes the prologue and cleanup homes. Neither is the missing seven-byte
 reduction per arm in copy-bound-first. See
 `build/scenario-command-work/sol-scenario-suffix-endpoints.txt`.
+
+Binding the display string before the append, after the marker tests, or
+inside each erase arm leaves the copy-bound-first payload unchanged. Writing
+out the erase arms with the SDK `end()` forced inline produces the same
+6,232 bytes and all nine unwind receiver encodings. A single cached command
+buffer shortens the body but changes the saved receiver in the prologue;
+comparing markers against the one-past-end pointer also moves that receiver.
+The excess in the suffix arms survives these changes to their enclosing
+string lifetimes. See `build/scenario-command-work/sol-scenario-marker-storage.txt`.
 
 ### Verified library calls and iterator lifetimes
 
