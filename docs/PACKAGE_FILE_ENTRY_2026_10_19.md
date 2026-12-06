@@ -76,11 +76,22 @@ registration control independently emits the same lookup. The size-oriented
 registration link instead inlines it, so keep that control separate from
 its exact const-key pair conversion.
 
-With the native `SetFilePointer` IAT cell and the map lookup now bound,
-the comparator reaches a real mismatch in the opener: 342 bytes against
-356, starting at `0x0041BFAA`. The linked CRC call still passes the path in
-EAX instead of keeping it in EBX and pushing it. Preserve the lookup when
-restoring that call's interface.
+Keep the CRC's public cdecl entry, snapshot the checked collision successor
+before assigning it, and put the successful seek and return inside the valid
+handle branch. The selected opener now matches the first 97 bytes, including
+both the CRC and private lookup calls. Its complete comparison improves from
+316 to **59 differences** in 353 of 356 bytes. Both filename comparisons and
+`CreateFileA` are at their native addresses. The three-byte shortfall is at
+the seek: the candidate caches
+`entry_offset` in EBX; native reloads the parameter and then the value.
+The output stores and some register operands still differ.
+
+A separate native COFF CRC provider gives the same call-interface improvement
+as preserving cdecl in CIL. Naming the length, archive string or seek offset
+does not change the resulting register choices. See
+`build/package-node-work/sol-turn18-opener-formal.json` and
+`sol-turn18-opener-outputs.txt`. All 41 accepted consumers retain their
+bytes and EH, and the Design/upload diagnostic payloads are unchanged.
 
 ```bash
 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json

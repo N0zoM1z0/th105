@@ -112,6 +112,9 @@ Registration at `0x0041BCF0` remains nonexact, but its compiler-owned
 const-key pair conversion at `0x0041D320` matches all 82 bytes. Preserve that
 call while recovering the inlined first copy and the separate filename tests.
 [Registration notes](PACKAGE_INDEX_UPDATE_2026_10_19.md#exact-const-key-pair-conversion).
+The package opener now emits 353 of 356 bytes with 59 differences; its map
+lookup stays exact. Focus on the output pointer reloaded at the seek.
+[Opener notes](PACKAGE_FILE_ENTRY_2026_10_19.md#the-private-map-lookup-matches).
 
 Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild this unit
 once for a change in that aggregate. The unit checks accepted peers; use the
