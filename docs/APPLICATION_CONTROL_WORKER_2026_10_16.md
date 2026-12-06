@@ -33,7 +33,12 @@ Using the current tick or the sampled render count as the record's extra
 member gives 773 bytes and moves the catch two bytes past its native
 entry. An explicit top-of-loop break or a comma expression joining the
 FP calls reproduces the selected 771-byte payload, including the merged
-cleanup. See `sol-turn22-worker-link.txt` in the same directory.
+cleanup. Keeping the zero readiness flag live across the listener waits
+instead collapses the clock control to an EBP-biased frame. In the selected
+frame, combining the fade result only at the final test preserves the size
+and catch location but adds five differences. Keep the current loop. See
+`sol-turn22-worker-link.txt`, `sol-turn35-worker-reset-linked.txt` and
+`sol-turn35-worker-linked.txt` in the same directory.
 
 ## Recover the listener-removal loop and frame
 
@@ -48,8 +53,10 @@ iterator result.
 
 The target keeps the result in EBX and the iterator owner in EDI. The linked
 candidate reverses them because it passes the erase receiver in EBX rather
-than on the stack. All seven relative calls and ten absolute references
-replay. Creation and wait remain 169/169 and 184/184; the complete worker
+than on the stack. Scoped size, speed and global-optimization pragmas around
+the explicit erase instantiation leave the caller unchanged. All seven
+relative calls and ten absolute references replay. Creation and wait remain
+169/169 and 184/184; the complete worker
 body and its EH compare identically to the previous link. See
 `sol-turn35-listener-selected.json`, `sol-turn35-listener-delta.txt` and
 `sol-turn35-worker-eh-after-listener.txt` under `build/application-control-work/`.
