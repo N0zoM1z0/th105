@@ -2,9 +2,10 @@
 
 The native system-effect pool acquisition at `0x456B70` is 499 bytes, SHA-256 `cefb3b0d53f5882470d1b170a6d2af2e44b77588a509a46b45cbedb6b7c1c012`, with 147 decoded instructions and `RET 4`. Exact tracked-object acquisition calls it at `0x457127`; that 91-byte caller freshly replayed. The actual SystemEffectObject vtable begins at `0x6C2860`.
 
-The source specializes the actual typed pool. Under an ordinary scoped lock it either creates a SystemEffectObject and appends its slot and generation, or reuses a free slot, updates the generation and reconstructs the object. It publishes the observed two-word handle and returns the checked slot. The guard uses normal C++ inlining rather than a forced inline directive. The current shared AnimationSpriteState constructor is bound to its independently exact native `0x421FF0`; no earlier obsolete class-name alias is used. See `SYSTEM_EFFECT_TRACKED_ACQUIRE_2026_10_29.md` for the prior private type and allocation evidence.
+The source specializes the actual typed pool. Under an ordinary scoped lock it either creates a SystemEffectObject and appends its slot and generation, or reuses a free slot, updates the generation and reconstructs the object. It publishes the observed two-word handle and returns the checked slot. The guard uses normal C++ inlining rather than a forced inline directive. The current shared AnimationSpriteState constructor is bound to its independently exact native `0x421FF0`; no earlier obsolete class-name alias is used. The caller is
+reproducible in `exact-first-system-effect-tracked-acquire`.
 
-## The remaining byte is a register-encoding difference
+## The acquisition differs by a register permutation
 
 The complete 498-byte probe has the same 147 instructions, 14 call roles,
 13 internal branch edges, stack homes and data operands as the 499-byte
@@ -23,8 +24,24 @@ and InfoEffect pools. Bundling the slot with the object or generation in
 an acquisition record adds four or eight frame bytes without restoring the
 register roles. Keep the independent locals. Compare `sol304-sibling-shape.txt`,
 `sol305-{rtm.json,real-ctor.txt,sibling-context.txt}` and
-`sol-turn20-pool-state.txt`. Use the actual caller and cleanup-provider
-graph for the next context trial.
+`sol-turn20-pool-state.txt`. Explicit default constructors for
+`SystemEffectObject` also leave the complete COFF payload unchanged.
+
+The actual tracked caller in a public or private LTCG link has a different
+97-byte aligned frame. Its pool acquisition grows to 635 bytes because VC8
+inlines the two checked `at()` calls. Keeping `at()` in native COFF restores
+both calls and reduces the body to 515 bytes, but the aligned pool frame
+and changed caller remain. Keep the ordinary COFF unit. See
+`build/system-pool-work/sol-pool-caller-link.txt`.
+
+## Checked vector lookup matches in the pool object
+
+The selected pool object emits all 90 bytes of the checked pointer-vector
+`at()` at `0x0056D450`. `exact-first-system-effect-pool-acquire` now compares
+this body and replays its four calls: one `_Xran` at `0x0056D3D0` and three
+invalid-parameter calls. The pool calls it for placement construction and
+again for the final return. The helper remains excluded as compiler-generated.
+See `build/system-pool-work/sol-pool-with-checked-at.json`.
 
 ## Cleanup envelope
 

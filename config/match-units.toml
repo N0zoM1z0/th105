@@ -31585,7 +31585,7 @@ source = "src/battle/SystemEffectPoolAcquire.cpp"
 object = "build/match-units/ExactFirst_SystemEffectPoolAcquire.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete499-byte system-effect pool acquisition source, actual typed pool and normal guard. Natural source remains nonexact; cleanup EH is not claimed exact. docs/SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md."
+notes = "The pool's native 499-byte acquisition remains nonexact. The same COFF object supplies the complete 90-byte checked vector::at COMDAT, including all four call relocations. The COMDAT is compiler-generated and excluded from authored progress. docs/SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md."
 
 [[units.exact-first-system-effect-pool-acquire.functions]]
 address = "0x00456B70"
@@ -31605,6 +31605,14 @@ dir32_targets = [
  "__ehhandler$?acquire@?$CHandleManagerEx@VSystemEffectObject@@@@QAEPAVSystemEffectObject@@PAI@Z=__ehhandler$?acquire@?$CHandleManagerEx@VSystemEffectObject@@@@QAEPAVSystemEffectObject@@PAI@Z",
  "___security_cookie=___security_cookie",
  "??_7SystemEffectObject@@6B@=??_7SystemEffectObject@@6B@",
+]
+
+[[units.exact-first-system-effect-pool-acquire.functions]]
+address = "0x0056D450"
+symbol_base = "?at@?$vector@PAVSystemEffectObject@@V?$allocator@PAVSystemEffectObject@@@std@@@std@@QAEAAPAVSystemEffectObject@@I@Z"
+rel32_targets = [
+ "?_Xran@?$vector@PAVSystemEffectObject@@V?$allocator@PAVSystemEffectObject@@@std@@@std@@KAXXZ=0x0056D3D0",
+ "__invalid_parameter_noinfo=0x0068A143",
 ]
 
 [units.exact-first-scenario-event-parser]
