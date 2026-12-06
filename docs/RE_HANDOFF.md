@@ -96,6 +96,10 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   match at native addresses. The linked prefix ends at the missing cdecl
   cleanup at `0x00408237`; work on the two FP calls and the normal loop.
   [Worker notes](APPLICATION_CONTROL_WORKER_2026_10_16.md).
+- **Audio initialization `0x00418670`:** the private call, `0x8C` frame and
+  first 452 bytes match. The selected body is four bytes long because VC8
+  stores the listener query result before branching. The success call is
+  `Release`, not `AddRef`. [Bootstrap notes](APPLICATION_BOOTSTRAP_2026_10_16.md#abi-accepted-result-and-remaining-unknowns).
 - **CTile render `0x004099F0`:** six x87 stack displacement differences in
   the selected 756-byte COFF body. The scalar trial shares the correct round-trip
   slot but reserves eight rather than twelve bytes. The real strict LTCG context

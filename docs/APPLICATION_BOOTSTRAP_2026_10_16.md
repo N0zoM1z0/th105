@@ -9,10 +9,10 @@ no overlapping decode, gaps, indirect jumps or outgoing direct branches:
 
 | Entry | Instructions | Target bytes | Returns | Canonical VC8 result |
 | --- | ---: | ---: | ---: | --- |
-| `Application_initialize @ 407DA0` | 164 | 472 | 2 | 447/472, first difference +2 |
+| `Application_initialize @ 407DA0` | 164 | 472 | 2 | 454/472, first difference +2 |
 | `Application_initialize_window_paths @ 40D020` | 36 | 137 | 1 | **137/137 exact** |
 | `Application_initialize_graphics @ 4147E0` | 180 | 547 | 4 | 539/547, first difference +0 |
-| `Application_initialize_audio @ 418670` | 174 | 583 | 6 | 561/583, first difference +2 |
+| `Application_initialize_audio @ 418670` | 174 | 583 | 6 | 587/583, first difference +452 |
 
 The last column gives complete candidate/target extents, not a percentage of
 matching bytes. Only the path helper receives an exact row. Body SHA-256s:
@@ -63,8 +63,9 @@ the actual Shift-JIS strings.
 Audio initialization creates and initializes DirectSound8, tries cooperative
 level 2 then 1, obtains native 96-byte capabilities, and creates a primary buffer
 from a real 36-byte descriptor. Option bit 0 enables flag 16 and listener
-QueryInterface; listener success also AddRefs the primary buffer. Play uses
-flags 1. The source reloads the global owner after COM calls, matching target
+QueryInterface. On listener success, the target calls `Release` on the
+primary buffer through vtable offset `+8` at `0x00418884`, not `AddRef` at
+`+4`. Play uses flags 1. The source reloads the global owner after COM calls, matching target
 storage lifetime observations. GUIDs and error strings are independently pinned.
 
 `src/platform/ApplicationBootstrap.cpp` keeps the root and all three complete
@@ -93,9 +94,18 @@ observed field addends; earlier accepted backend mappings are unchanged.
 The root still uses EBP as receiver in the candidate, whereas the target has an
 eight-byte-aligned frame and EBX receiver. Graphics retains HWND in ESI but the
 candidate passes width in ECX, sync in AL and only height on the stack/RET4;
-the target additionally has a 16-byte-aligned 72-byte frame. Audio's candidate
-passes flags in ECX and HWND in EDI/RET0, and reserves 136 GS bytes versus the
-target 140. Keep those caller/callee codegen differences explicit.
+the target additionally has a 16-byte-aligned 72-byte frame.
+
+The four-byte `BootstrapAudioOptions` value restores the native audio call:
+window in ECX, the options word on the stack, and `RET 4` on all six exits.
+Keeping the used listener query result with the capabilities record also
+restores the `0x8C` frame, both API-written record homes, and the first
+452 bytes. The compiler still emits one four-byte
+`MOV [ESP+4],EAX` at `0x0041884D`. After accounting for that store, every
+other instruction and edge corresponds to native, but the whole comparison
+still has 105 differences. The path helper stays exact; graphics is unchanged.
+See `build/application-bootstrap-work/sol-turn19-audio-formal.json` and
+`sol-turn19-selected-summary.json` in the same directory.
 
 A single diagnostic /GL /GS compilation and two serial LTCG links, exported
 versus retained-only, preserved the three nonexact entries. Both audio probes

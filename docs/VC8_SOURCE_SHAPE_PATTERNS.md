@@ -957,11 +957,10 @@ target lacks, so LTCG does not explain the register.
 - **Audio initializer flag composition (2026-11-14).** `initialize_audio`
   0x418670 builds the primary-buffer flags with `add ecx, 9` after the
   `neg/sbb/and` select, so the source is `9 + (listener ? 16 : 0)`, not `9 | ...`.
-  With that change its mnemonic sequence differs only by the stack load of
-  `flags`. The remaining residual is the private ABI: the target passes `window`
-  in ECX and `flags` on the stack (RET 4, one extra 4-byte local), while plain
-  `/O2` puts `flags` in ECX and `window` in EDI. The root 0x407DA0 also carries
-  an LTCG-style `and esp, -8` frame, so this cluster needs one linked context.
+  With a four-byte options value rather than a scalar, `/O2` COFF also keeps
+  the argument on the stack and uses ECX for the window. The complete audio
+  body still has an extra status store; see the
+  [bootstrap comparison](APPLICATION_BOOTSTRAP_2026_10_16.md#abi-accepted-result-and-remaining-unknowns).
 
 ## Pinned C2 x87 liveness investigation (2026-11-26)
 

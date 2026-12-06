@@ -81,7 +81,9 @@ struct BootstrapDirectSound8 : DirectSound8 {
 
 static void __stdcall initialize_window_paths(void *instance, void *window);
 static bool __stdcall initialize_graphics(void *window, int width, int height, bool synchronized);
-static bool __stdcall initialize_audio(void *window, unsigned flags);
+struct BootstrapAudioOptions { unsigned value; };
+typedef char BootstrapAudioOptionsSize[sizeof(BootstrapAudioOptions) == 4 ? 1 : -1];
+static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags);
 
 struct BootstrapThread8 {
     void *handle;
@@ -154,8 +156,11 @@ bool ApplicationBootstrapView::initialize(const ApplicationStartupOptions *optio
             return false;
         initialize_input_controllers();
     }
-    if (options_08.audio_enabled_22 && !initialize_audio(window_00, options_08.audio_option_10))
-        return false;
+    if (options_08.audio_enabled_22) {
+        const BootstrapAudioOptions audio_options = {options_08.audio_option_10};
+        if (!initialize_audio(window_00, audio_options))
+            return false;
+    }
     if (options_08.ime_enabled_23)
         initialize_ime_window_state();
     timestamp_038 = timeGetTime();
@@ -234,8 +239,12 @@ static bool __stdcall initialize_graphics(void *window, int width, int height, b
     return true;
 }
 
-static bool __stdcall initialize_audio(void *window, unsigned flags)
+static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags)
 {
+    struct AudioDeviceProbe {
+        HResult listener_status;
+        BootstrapSoundCaps96 caps;
+    } probe;
     if (CoCreateInstance(sound_class_id, 0, 3, sound_interface_id,
             reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound)) < 0) {
         MessageBoxA(0, sound_create_error, sound_error_title, 0);
@@ -249,11 +258,10 @@ static bool __stdcall initialize_audio(void *window, unsigned flags)
         MessageBoxA(0, sound_cooperative_error, sound_error_title, 0);
         return false;
     }
-    BootstrapSoundCaps96 caps;
-    memset(&caps, 0, sizeof(caps));
-    caps.size = sizeof(caps);
-    static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->get_caps(&caps);
-    unsigned listener = flags & 1;
+    memset(&probe.caps, 0, sizeof(probe.caps));
+    probe.caps.size = sizeof(probe.caps);
+    static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->get_caps(&probe.caps);
+    unsigned listener = flags.value & 1;
     DirectSoundBufferDescription description = {};
     description.size = sizeof(description);
     description.flags = 9 + (listener ? 16 : 0);
@@ -263,12 +271,13 @@ static bool __stdcall initialize_audio(void *window, unsigned flags)
         return false;
     }
     if (listener) {
-        if (g_direct_sound_globals.primary_sound_buffer->query_interface(&sound_listener_id,
-                reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound_listener)) < 0) {
+        probe.listener_status = g_direct_sound_globals.primary_sound_buffer->query_interface(
+            &sound_listener_id, reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound_listener));
+        if (probe.listener_status < 0) {
             MessageBoxA(0, sound_listener_error, sound_error_title, 0);
             return false;
         }
-        g_direct_sound_globals.primary_sound_buffer->add_ref();
+        g_direct_sound_globals.primary_sound_buffer->release();
     }
     g_direct_sound_globals.primary_sound_buffer->play(0, 0, 1);
     return true;
