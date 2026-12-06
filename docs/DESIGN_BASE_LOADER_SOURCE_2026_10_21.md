@@ -21,6 +21,20 @@ shared number initializer's standalone body is byte-identical to its prior
 remain exact. See `pi-design-native-dispatch-exact-first-csv-file-loading.json`
 and `pi-design-native-dispatch-replay.json` under `build/design-load-work/`.
 
+## Isolate the three-byte header drift
+
+Value-initializing the rectangle seed makes VC8 use one zero register for
+all four stores, in the native order. The first header read still takes a
+short stack displacement at `0x0040B095` (settled `ESP+0x4C` instead of
+`+0xAC`). The second read, constructor and vector assignment consequently
+land three bytes early. VC8 leaves a jump over an alignment LEA before the
+texture loop at `0x0040B120`, so all seven switch destinations stay in place.
+The formal closed-body comparison rejects that extra gap. Keep the selected
+seed and work on the signature's lifetime and storage; changing the seed to
+value initialization alone does not recover the header. See
+`pi-design-header-after-dispatch.txt` and the `seed-value-init` build under
+`build/design-load-work/`.
+
 ## Earlier: recover all seven switch destinations in a control
 
 One typed input record shared by the object arms puts the number fields
