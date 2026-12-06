@@ -21,6 +21,14 @@ match. The first difference is still the earlier checked head spill at
 `sol-scenario-source-coverage.json` and `sol-pop-member-operations.txt` under
 `build/scenario-command-work/`.
 
+Reapplying ordered marker tests and the copy-bound iterator after this change
+matches the first 1,562 bytes, through the capacity load's opcode at
+`0x00458A59`, and all 250 EH bytes. Case 1 starts at its native address, but
+case 2 is still 14 bytes late: the extra seven bytes in each suffix arm do
+not come from the pop. Use this control to compare the two checked `end()`
+evaluations without the earlier head-spill mismatch. See
+`sol-result-pop-suffix.txt` and `SolTurn36Erase-ordered+erase-both-copy-bound-first.json`.
+
 ## Earlier slot and continuation controls
 
 Keep the inactive slot as a signed byte until passing it to
