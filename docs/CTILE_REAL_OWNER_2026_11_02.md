@@ -128,6 +128,26 @@ geometry records can reserve 12 bytes, but they move the early round-trip
 slots and both trig spills. None beats the six-difference candidate. See
 `build/ctile-render-work/sol-turn10-{geometry-records,cell-registers,geometry-triplets}.txt`.
 
+## Private LTCG separates the frame from the receiver register
+
+In the `DesignNumberRender` link, omit the forced export of `CTile::render`
+and build the independent scalar rounding version with VC8 `/fp:strict`.
+The private body now has the native 12-byte frame and all six early round
+trips use the same slot. After replaying 3 REL32 and 9 DIR32 fields, only
+`0x004099F9` differs in 756 bytes: VC8 emits `mov esi,eax` for the private
+receiver, but the target emits `mov esi,ecx`.
+
+The native `CNumber::render` passes `this` in ECX at all three tile calls
+(`0x00414F89`, `0x00414FE9`, `0x0041503E`). The CIL integer caller changes
+those calls and no longer matches its own body. Linking the same integer
+source as ordinary COFF instead recovers all 312 caller bytes, but the tile
+is then called through its public ABI and uses the 754-byte aligned EBP
+frame again. The private one-byte result is a diagnostic, not a replacement
+for the selected COFF unit. The next useful control must keep both the
+native caller and the unaligned tile frame. See
+`build/ctile-render-work/SolTilePrivate-strict-scalar.private-readback.json`
+and `SolTileNativeCaller-strict-coff-number.private-readback.json`.
+
 ## Owner-consolidation checks
 
 The wrapper (37 bytes), implicit copy (164) and SDK Growmap (341) matched

@@ -117,10 +117,12 @@ verified in `vc8-scenario-string-operations-origin`. See the
   459-byte control recovers all EH but displaces the EBX load and regresses the
   151-byte dispatcher. CV3 `0x00419590` is 248/247 and still lacks the native
   reader-owner reuse of the incoming output slot.
-- **[CTile render](CTILE_REAL_OWNER_2026_11_02.md#scalar-rounding-isolates-the-frame-size)
+- **[CTile render](CTILE_REAL_OWNER_2026_11_02.md#private-ltcg-separates-the-frame-from-the-receiver-register)
   `0x004099F0`:** six stack displacements differ in the selected 756-byte COFF
-  body. Separate scalar rounding gives the right slot reuse but reserves eight
-  bytes instead of twelve. Strict LTCG gives a different, aligned EBP frame.
+  body. Private strict LTCG with scalar rounding leaves only EAX instead of ECX
+  at entry, but changes the integer caller. Keeping all 312 native caller bytes
+  through an ordinary COFF caller restores ECX and brings back the aligned tile
+  frame. Neither link replaces COFF.
 
 Design, bitmap, the package opener and exact CSV loader/parser share
 `exact-first-csv-file-loading`. Rebuild that link once, then use
