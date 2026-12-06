@@ -67,7 +67,17 @@ and `pi-design-native-dispatch-replay.json` under `build/design-load-work/`.
 
 ## Isolate the three-byte header drift
 
-Value-initializing the rectangle seed makes VC8 use one zero register for
+A control that reads the signature into the not-yet-used filename buffer
+and uses the vector's count-only constructor restores the header's native
+instruction boundaries and removes the extra alignment jump. It recovers
+124 bytes, all in the header, for **171 differences** in the full payload.
+All seven switch words and the cleanup regions still match. Keep this as a
+control: the target reads the signature into a separate stack word, not
+into either filename buffer. See `pi-design-signature-buffer-control.txt`
+and `PiDesignHeaderNow-sig-scratch-filename+seed-count-only-replay.json`
+under `build/design-load-work/`.
+
+Value-initializing the rectangle seed alone makes VC8 use one zero register for
 all four stores, in the native order. The first header read still takes a
 short stack displacement at `0x0040B095` (settled `ESP+0x4C` instead of
 `+0xAC`). The second read, constructor and vector assignment consequently
