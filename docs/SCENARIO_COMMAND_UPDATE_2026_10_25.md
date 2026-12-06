@@ -290,6 +290,16 @@ and writes the second clear from EAX. Keep the SDK pop in the candidate.
 See `build/scenario-command-work/sol-turn16-pop-count-ownership.txt` and
 `SolTurn16Pop-guarded-remaining.pop.txt` in the same directory.
 
+Assigning `count ? head : 0` after the decrement keeps the native `TEST`
+and the first immediate clear. From `0x00458A32` through the count store,
+only the branch displacement to unlock differs. But VC8 reloads and
+unconditionally stores the head at the join, so the pop takes 103 instead
+of 100 bytes and shifts the dispatch. Removing the redundant write with a
+conditional assignment or an early unlock brings back the selected 96-byte
+span and its shared zero register. Keep the SDK mutation. See
+`build/scenario-command-work/sol-scenario-control-checks.txt` and
+`sol-scenario-control-conditional-proof.json`.
+
 Signed 16-bit equality on either locked peek emits the same payload as
 unsigned equality. Widening the second peek's zero-extended result instead
 adds differences without changing the mutation. Restricting the deque owner
