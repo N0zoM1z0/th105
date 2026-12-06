@@ -1,5 +1,26 @@
 # Archive loader template ABI and persistent analysis, 2026-10-19
 
+## Match the complete archive loader
+
+Saving `names_1c.size()` before assigning `count_38` gives VC8 one store after
+both size branches join. The direct assignment emits a separate store on each
+branch and shifts the following reads. The named count also restores the
+three-byte loop-alignment instruction at `0x0041BC0D`.
+
+The [real archive input](../src/assets/PackageArchiveLoaderLinked.cpp) now
+matches all **629 bytes at `0x0041BA70`**, with 10 REL32 and 12 absolute fields
+replayed. The 46-byte handler, 11-byte cleanup, 36-byte FuncInfo and 8-byte
+unwind map match too. The complete nine-byte wrapper at `0x0040CF30` witnesses
+the private ECX entry through its tail jump. It stays in origin review. Both
+archive-store lifecycle bodies remain exact in this context. The registration
+body at `0x0041BCF0` remains nonexact.
+
+```bash
+scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --compare --json
+```
+
+See `build/package-loader-work/sol-turn15-store-and-loader-formal.json`.
+
 ## Recover the archive path frame
 
 Using VC8 `_MAX_PATH` for the buffer passed to filename registration restores
@@ -226,14 +247,8 @@ unknown. Continue the whole 629-byte caller and its real call/alias/frame
 constraints; the 162-byte helper witness does not resolve those residuals.
 
 Private scripts/hypotheses remain below `.analysis/archive-loader-shape-20261019/`.
-Reproduce the selected probe with:
-
-```bash
-python3 scripts/build.py --unit gpt-web-package-archive-loader --compare --json
-```
-
-The current formal outcome remains the supported unknown-vector-call block.
-No aggregate cold replay or exact percentage is claimed.
+The former COFF probe failed closed on the private vector call. The exact
+linked comparison above replaces it.
 
 ## Packed index-field reads, 2026-11-10
 
@@ -250,5 +265,5 @@ Fresh pinned builds preserve every byte in all 200 non-debug COFF sections and a
 variable-length record examples exercise every cursor alignment modulo four; the
 actual native load instructions recover the same offset/size words. The canonical
 whole-root comparison remains blocked at the existing private vector `push_back`
-binding, so this change adds no exact credit. Only `gpt-web-package-archive-loader`
-consumes the source.
+binding at that checkpoint. The exact linked comparison above retains both
+unaligned reads.

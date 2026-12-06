@@ -27,7 +27,8 @@ static bool load_package_archive_impl(const char *path)
 
     unsigned int archive_index = g_package_archive_store.names_1c.size();
     g_package_archive_store.names_1c.push_back(std::string(path));
-    g_package_archive_store.count_38 = g_package_archive_store.names_1c.size();
+    const unsigned int archive_count = g_package_archive_store.names_1c.size();
+    g_package_archive_store.count_38 = archive_count;
 
     // The target ignores read statuses/counts and trusts the index metadata.
     unsigned short entry_count;

@@ -198,17 +198,14 @@ uses CPU 0/nice10 and a384 MiB heap; all nine primary DB file hashes remain
 unchanged and aliases are removed. IDA fails identity preflight and supplies
 no semantic evidence.
 
-Reproduce the accepted lifecycle and the still-nonexact loader with:
+The [current linked unit](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader)
+replays both lifecycle bodies and the exact archive loader:
 
 ```bash
-python3 scripts/build.py --unit gpt-web-package-archive-store --compare --json
-python3 scripts/build.py --unit gpt-web-package-archive-loader --compare --json
+scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --compare --json
 ```
 
-Continue the loader's private vector-helper/EH/frame context and the
-registration, opener and reader/BMP residuals. Original archive class name,
-inheritance, TU partition and game-method ownership remain unknown. The formal
-byte/EH proof does not expand the execution model's OS/runtime coverage.
+Registration, opener and reader/BMP still have residual differences.
 
 The later [loader context review](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md)
 adds actual native allocator header-method support to this linked unit. A fresh

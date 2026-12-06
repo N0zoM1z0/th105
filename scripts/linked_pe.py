@@ -261,6 +261,10 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                 else:
                     private_direct_sites(witness)
             callers = [f for f in functions if f.get("address") == witness["caller"]]
+            if witness.get("tail") is True and (len(callers) != 1 or any(
+                    key in callers[0] for key in ("private_from", "private_global", "private_texture_global",
+                                                   "switch_payload", "error_tails", "eh_cleanup", "eh_int_catch"))):
+                raise ValueError("private tail edge requires an ordinary exported forwarding body")
             through_exact = witness.get("through_exact_caller") is True
             if len(callers) == 1 and "private_global" in callers[0]:
                 from linked_global_caller import validate as validate_global_caller
@@ -291,9 +295,10 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
     if (not isinstance(preserved, list)
             or any(not isinstance(symbol, str) or not SYMBOL.fullmatch(symbol)
                    or not (re.fullmatch(r"\?[A-Za-z_]\w*@[^?]+@@Q[AB]E.+", symbol)
-                    or re.fullmatch(r"\?\?1[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol))
+                    or re.fullmatch(r"\?\?1[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
+                    or re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)+@@Y[AG].+@Z", symbol))
                    for symbol in preserved)):
-        raise ValueError("preserved exports must be normal public thiscall members")
+        raise ValueError("preserved exports must use a normal public thiscall, cdecl or stdcall ABI")
     if len(preserved) != len(set(preserved)) or set(preserved) & (symbols | exports):
         raise ValueError("preserved public exports duplicate a configured entry")
     if not exports and not unit.get("link_objects"):
@@ -1315,6 +1320,9 @@ def private_direct_sites(contract: dict) -> list[str]:
         return [contract["site"]]
     if set(contract) == {"caller", "site"} and address(contract["site"]):
         return [contract["site"]]
+    if (set(contract) == {"caller", "site", "tail"} and contract["tail"] is True
+            and address(contract["site"])):
+        return [contract["site"]]
     if (set(contract) == {"caller", "site", "relocation_free_member"}
             and contract["relocation_free_member"] is True and address(contract["site"])):
         return [contract["site"]]
@@ -1376,14 +1384,46 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
             caller_in_source = repository_path(caller_row["source_file"]) in source_dependencies(unit)
         except OSError as exc:
             raise ValueError("private linked witness cannot read its source closure") from exc
-    if caller_row["status"] not in {"implemented", "matching"} or not caller_in_source:
+    tail = contract.get("tail") is True
+    statuses = {"implemented", "matching", "identified"} if tail else {"implemented", "matching"}
+    if caller_row["status"] not in statuses or not caller_in_source:
         raise ValueError("private linked witness caller must have reviewed source in this TU")
-    start = source_function_start(function, functions, exports, cil_owner)
+    if tail:
+        from linked_lifecycle import private_entry
+        start = private_entry(functions, exports, function["symbol_base"], cil_owner, compiler=True)
+        if functions[start][0][1] == "CIL library: CIL module":
+            marker = re.search(r"^\s*Static symbols\s*$", map_text, re.M)
+            if marker is None or parse_map(map_text[marker.end():]).get(start) != functions[start]:
+                raise ValueError("private tail destination must be the actual linker static symbol")
+    else:
+        start = source_function_start(function, functions, exports, cil_owner)
     parent = source_function_start(caller, functions, exports, cil_owner)
     source = linked_body(pe, functions, parent)
     target_parent, target_start = int(caller["address"], 0), int(function["address"], 0)
     target_size = int(caller_row["size"], 0)
     target = read_target(target_parent, target_size)
+    if tail:
+        target_site, = (int(site, 0) for site in private_direct_sites(contract))
+        source_body = decode_closed_body(source, parent, tail=True)
+        source_end = source_body[-1]
+        target_end = decode_closed_body(target, target_parent, tail=True)[-1]
+        expected = f"{function['symbol_base']}={function['address']}"
+        # Every byte of the forwarding body other than the resolved REL32
+        # must match, including the terminal opcode and its exact position.
+        if (caller.get("rel32_targets") != [expected] or source_end.bytes[0] != 0xe9
+                or target_end.bytes[0] != 0xe9 or source_end.operands[0].imm != start
+                or target_end.operands[0].imm != target_start or target_end.address != target_site
+                or len(source) != target_size or source[:-4] != target[:-4]
+                or any(is_branch(i) or i.group(capstone.CS_GRP_CALL) or i.group(capstone.CS_GRP_RET)
+                       for i in source_body[:-1])):
+            raise ValueError("private tail edge requires a complete exact direct forwarding body")
+        validate_body_relocations(pe, parent, len(source), [])
+        return {"caller": caller["address"], "tail": True,
+                "source_callee_va": f"0x{start:08X}",
+                "target_site": f"0x{target_site:08X}", "source_site": f"0x{source_end.address:08X}",
+                "source_caller_symbol": caller["symbol_base"], "source_caller_va": f"0x{parent:08X}",
+                "source_caller_sha256": hashlib.sha256(source).hexdigest(),
+                "target_caller_sha256": hashlib.sha256(target).hexdigest()}
     source_switches = target_switches = None
     if "switch_payload" in caller and contract.get("source_only_caller") is True:
         from linked_switch_payload import envelope
@@ -1601,6 +1641,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         exact_parent = None
         contract = function.get("private_from", {})
         parents = [f for f in unit["functions"] if f["address"] == contract.get("caller")]
+        forwarding = any(f.get("private_from", {}).get("caller") == function["address"]
+                         and f["private_from"].get("tail") is True for f in unit["functions"])
         exact_anchor = None
         if len(parents) == 1 and private_dds_parent(function, parents[0]):
             exact_anchor = parents[0]["private_from"]["caller"]
@@ -1627,6 +1669,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             if not witness or path_leaf not in witness:
                 raise ValueError("private leaf lacks its complete caller-path witness")
             start = int(witness[path_leaf]["source_va"], 0)
+        elif witness and witness.get("tail") is True:
+            start = int(witness["source_callee_va"], 0)
         else:
             start = source_function_start(function, functions, exports, cil_owner, vtables)
         raw = linked_body(pe, functions, start)
@@ -1693,7 +1737,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
                     vptr_seed_stores(decode_closed_body(target, address), offset, table["target_address"]))
         code, calls, data_refs = canonicalize(raw, start, address, bindings, resolve,
             (IMAGE_BASE, IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), game_range, function_vtables,
-            internal_refs=refs, external_exits=error_exits,
+            internal_refs=refs, external_exits=error_exits, tail=forwarding,
             alignment_sites=source_alignment, switches=source_switches,
             extra_entries=extra_entries, vptr_seed=seed)
         validate_body_relocations(pe, start, len(raw), data_refs)

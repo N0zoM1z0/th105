@@ -215,7 +215,8 @@ class LinkedPeTests(unittest.TestCase):
                 "preserve_public_members": [symbol]}
         linked.validate_contract(unit, set())
         linked.validate_contract({**unit, "preserve_public_members": ["??1Owner@game@@QAE@XZ"]}, set())
-        for preserved in [["??0Owner@game@@QAE@XZ"], ["??1Owner@game@@UAE@XZ"], [symbol, symbol], ["_cdecl"], ["??_GPool@@UAEPAXI@Z"],
+        linked.validate_contract({**unit, "preserve_public_members": ["?seed@game@@YAXI@Z", "?insert@game@@YGXPBD@Z"]}, set())
+        for preserved in [["?fake@game@@YIXI@Z"], ["??0Owner@game@@QAE@XZ"], ["??1Owner@game@@UAE@XZ"], [symbol, symbol], ["_cdecl"], ["??_GPool@@UAEPAXI@Z"],
                           ["?private@Pool@@AAEXXZ"], [{}], {}, [unit["functions"][0]["symbol_base"]]]:
             with self.subTest(preserved=preserved), self.assertRaises(ValueError):
                 linked.validate_contract({**unit, "preserve_public_members": preserved}, set())
@@ -321,6 +322,39 @@ class LinkedPeTests(unittest.TestCase):
             bad["read_target"] = lambda address, size, raw=raw: raw
             with self.subTest(target=raw.hex()), self.assertRaises(ValueError):
                 linked.private_caller_witness(**bad)
+
+    def test_private_tail_requires_complete_matching_forwarder(self):
+        target = bytes.fromhex("8b4c2404e9") + struct.pack("<i", 0x402000 - 0x401009)
+        source = bytes.fromhex("8b4c2404e9") + struct.pack("<i", 0x20 - 9)
+        for raw, site in ((source, "0x00401004"), (source, "0x00401003"),
+                          (source[:1] + b"\x54" + source[2:], "0x00401004"),
+                          (source[:4] + b"\xe8" + source[5:] + b"\xc3", "0x00401004"),
+                          (source + b"\xc3", "0x00401004")):
+            fixture = self.private_fixture()
+            witness = fixture["function"]["private_from"]
+            witness.update(site=site, tail=True)
+            fixture["ledger"]["0x00401000"].update(size="9", status="identified")
+            fixture["read_target"] = lambda address, size: target if (address, size) == (0x401000, 9) else b""
+            fixture["pe"].data[0x1000:0x1020] = raw + b"\xcc" * (0x20 - len(raw))
+            with self.subTest(raw=raw.hex(), site=site):
+                if raw == source and site == "0x00401004":
+                    proof = linked.private_caller_witness(**fixture)
+                    self.assertEqual(proof["source_callee_va"], f"0x{self.start + 0x20:08X}")
+                    self.assertTrue(proof["tail"])
+                    witness["tail"] = 1
+                    with self.assertRaises(ValueError): linked.private_caller_witness(**fixture)
+                else:
+                    with self.assertRaises(ValueError): linked.private_caller_witness(**fixture)
+        fixture = self.private_fixture()
+        fixture["function"]["private_from"].update(site="0x00401005", tail=True)
+        prefix = b"\xe8" + struct.pack("<i", 0x80)
+        target_call = prefix + b"\xe9" + struct.pack("<i", 0x402000 - 0x40100a)
+        source_call = prefix + b"\xe9" + struct.pack("<i", 0x20 - 10)
+        fixture["ledger"]["0x00401000"]["size"] = "10"
+        fixture["read_target"] = lambda address, size: target_call
+        fixture["pe"].data[0x1000:0x100a] = source_call
+        with self.assertRaisesRegex(ValueError, "complete exact direct forwarding body"):
+            linked.private_caller_witness(**fixture)
 
     def test_source_only_single_caller_keeps_exact_edge_checks(self):
         f = self.private_fixture()

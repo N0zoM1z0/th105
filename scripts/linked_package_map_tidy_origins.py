@@ -106,8 +106,8 @@ def validate_spec(spec, selected, unit, target_sha):
         'anchor body or symbol differs')
     require(unit.get('kind') == 'linked_candidate' and unit.get('profile') == core.PROFILE
         and unit.get('enable_gs') is True and unit.get('link_runtime') == 'static'
-        and unit.get('source') == 'src/assets/PackageArchiveStoreLinked.cpp'
-        and {f['address'] for f in unit['functions']} == {'0x0041B8C0', '0x0041B980'},
+        and unit.get('source') == 'src/assets/PackageArchiveLoaderLinked.cpp'
+        and {'0x0041B8C0', '0x0041B980'} <= {f['address'] for f in unit['functions']},
         'owner build context differs')
     pins = spec['source_pins']; expected = {str(p.relative_to(ROOT)) for p in inputs(unit)}
     require(set(pins) == expected and all(isinstance(h, str) and len(h) == 64 and all(x in '0123456789abcdef' for x in h) for h in pins.values()),
@@ -126,10 +126,10 @@ def validate(rule, selected, rows, read, target_sha):
         require(next(r for r in rows if r['address'] == '0x0041B980')['status'] == 'matching',
             'native destructor not accepted')
         build.build_unit(UNIT, unit, False, target_sha)
-        accepted = [f for f in unit['functions'] if f['address'] in ('0x0041B8C0', '0x0041B980')]
-        require(len(accepted) == 2, 'accepted owner selection differs')
-        rc, comparisons = build.compare_unit(dict(unit, functions=accepted), True)
-        require(rc == 0 and all(x['result'] == 'exact' for x in comparisons), 'accepted roots differ')
+        owners = {'0x0041B8C0', '0x0041B980'}
+        comparisons = core.compare_linked(UNIT, unit, owners)
+        require({x['address'] for x in comparisons if x['result'] == 'exact'} == owners,
+            'accepted roots differ')
         image = ROOT / unit['object']; pe = pefile.PE(str(image))
         functions = core.parse_map(image.with_suffix('.map').read_text())
         origins = {r['address']: r for r in csv.DictReader((ROOT / 'config/function-origins.csv').open())}

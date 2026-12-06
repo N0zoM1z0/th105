@@ -101,6 +101,12 @@ the second pop and changes the frame's stack homes. Continue with COFF.
 bytes, its compact switch data, and cleanup EH. The exact loader still witnesses
 its ECX text/EDI owner entry. [CSV notes](CSV_FILE_LOADING_2026_10_29.md#csvreaderparse-exact-at-0x0040f200).
 
+**Completed:** `load_package_archive_impl` at `0x0041BA70` matches all 629
+bytes plus 101 cleanup EH bytes in `gpt-web-package-archive-store`. The
+nine-byte wrapper and both store lifecycle methods also match. The next
+open archive root is registration at `0x0041BCF0`.
+[Archive notes](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader).
+
 Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild this unit
 once for a change in that aggregate. The unit checks accepted peers; use the
 scoped recipes in the topic notes for the nonexact roots, including upload's

@@ -49,8 +49,8 @@ error role. Both complete caller CFGs then close and the named E9 REL32 field
 is replayed normally. This authorizes no general escaped branch, helper/EH
 exactness, origin exclusion or literal allowance.
 
-Optional `preserve_public_members` keeps genuine normal public thiscall member
-ABIs exported without registering duplicate target functions. Unique source
+Optional `preserve_public_members` retains normal public thiscall, cdecl or
+stdcall ABIs without registering duplicate target functions. Unique source
 CIL ownership, actual export identity and native implementations are required;
 these roots add no match credit and cannot replace the comparison root.
 
@@ -285,6 +285,15 @@ encoded as four zero bytes.
 `eh_cleanup` checks the same closed switch CFG before comparing its handler
 and cleanup records. The [BMP loader](CBITMAP_BMP_EH_2026_10_19.md) is a
 complete example.
+
+## Private entry behind a tail forwarder
+
+The archive loader uses `private_from = { caller, site, tail = true }`.
+Its ordinary source wrapper is nine bytes: load the path into ECX and
+jump directly to the private entry. The comparator checks both complete
+forwarders, the declared terminal E9 destinations, the byte-identical
+prefix, and the unexported callee's map identity. This witnesses the
+loader without assigning authored credit to the wrapper.
 
 ## Single private edge from a source-only switch caller
 
