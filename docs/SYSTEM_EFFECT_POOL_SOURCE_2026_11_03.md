@@ -31,8 +31,23 @@ The actual tracked caller in a public or private LTCG link has a different
 97-byte aligned frame. Its pool acquisition grows to 635 bytes because VC8
 inlines the two checked `at()` calls. Keeping `at()` in native COFF restores
 both calls and reduces the body to 515 bytes, but the aligned pool frame
-and changed caller remain. Keep the ordinary COFF unit. See
-`build/system-pool-work/sol-pool-caller-link.txt`.
+and changed caller remain. See `build/system-pool-work/sol-pool-caller-link.txt`.
+
+Compiling that same caller in COFF instead preserves all **91 bytes** and
+its three call relocations in the mixed link. Moving the pool's checked
+`at()`, both vector `push_back` methods and the free-list `erase` to native
+COFF removes the aligned EBP frame; leaving any of those boundaries in CIL
+in the tested combinations does not. The pool still uses a `0x14` local
+frame instead of `0x0C`, and EBP and EDI still exchange their roles. Moving
+the real SDK placement delete to COFF restores the two placement-buffer
+stores and the 17-byte cleanup action's argument transport. That trial
+emits 498 bytes with 329 differences after replaying 14 calls and four
+absolute fields; the cleanup receiver and frame are still wrong. This
+separates the alignment and unwind visibility from the register allocation
+problem. Keep the ordinary COFF unit.
+
+See `sol-pool-native-consumer-partition.txt` and the `+placement.pool-compare.json`
+and `.pool-diff.txt` reports under `build/system-pool-work/`.
 
 ## Checked vector lookup matches in the pool object
 
