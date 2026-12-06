@@ -15,9 +15,10 @@ not an exact function and contributes no exact-byte credit.
 
 ## Complete behavior and actual types
 
-The method-facing view contains the real CEffectSprite at+4; its base CSpriteEx
-is the receiver for all transforms. Signed frame offsets at frame 158+4/+6 are
-converted to float. Transform order is reset, facing X scale, pivoted X/Y scale,
+The method view contains `CEffectSprite` at `+0x04`; its `CSpriteEx` base
+receives the transforms. The `FrameData` pointer at `+0x158` supplies the two
+raw pivot words. Interpret each as signed before converting to float.
+Transform order is reset, facing X scale, pivoted X/Y scale,
 three-angle rotation, negative frame pivot translation, then world translation.
 Every required float 32 rounding and signed facing conversion is retained.
 
@@ -34,11 +35,18 @@ step calls the battle-layout singleton at `0x006FBCC0` to transform the sprite.
 After replacing the duplicate history declaration, the complete renderer
 replays to the same 570 bytes, including all 12 REL32 and one DIR32 fields.
 All six `cross-v106a-fighter-phase-render-state` entries still match.
-Making just the actual `CSpriteEx::reset_transform` definition visible with
-inlining off leaves those five differences unchanged; exposing the real
-state gate instead changes its later call setup, not the opening save.
-See `build/fighter-render-work/sol-fighter-real-owner-proof.json` and
-`sol-fighter-real-owners.txt` in the same directory.
+Using `FrameData` instead of a local frame view also leaves the body
+unchanged. Returning the converted pivots together as a record moves several
+stack slots without fixing the save order.
+
+A closed LTCG diagnostic using the actual sprite, history, gate and background
+providers reproduces the same five-byte gap when those providers are COFF.
+Making only `CSpriteEx::reset_transform` visible to CIL with inlining disabled
+is also byte-neutral. Moving all transforms into CIL exchanges the owner's
+register; moving the history provider into CIL instead aligns the frame.
+Neither partition recovers the native opening. See `sol-fighter-real-owner-proof.json`,
+`sol-fighter-pat-pivot.txt` and `sol-fighter-closed-link.txt` under
+`build/fighter-render-work/`.
 
 ## Reproduce
 

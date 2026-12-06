@@ -1,14 +1,14 @@
 #include "AnimationSpriteState.hpp"
 #include "BattleRenderHelpers.hpp"
 #include "FighterPhaseRenderState.hpp"
+#include "PatResourceContracts.hpp"
 
 namespace th105 {
-struct FighterRenderFrame { unsigned char prefix_00[4]; short x_04,y_06; };
 struct FighterRenderView {
  void *vptr;
  AnimationSpriteState sprite_004;
  unsigned char pad_130[0x28];
- FighterRenderFrame *frame_158;
+ const FrameData *frame_158;
  unsigned char pad_15c[0x14];
  FighterRenderView *peer_170;
  unsigned char pad_174[0x12];
@@ -25,8 +25,8 @@ typedef char HistoryOffset[offsetof(FighterRenderView,history_674)==0x674?1:-1];
 typedef char HistorySize[sizeof(FighterPhaseRenderState)==0x14?1:-1];
 void FighterRenderView::render()
 {
-    float frame_x=frame_158->x_04;
-    float frame_y=frame_158->y_06;
+    const float frame_x = static_cast<short>(frame_158->pivot_x_bits_04);
+    const float frame_y = static_cast<short>(frame_158->pivot_y_bits_06);
     sprite_004.sprite_000.reset_transform();
     sprite_004.sprite_000.scale_x(static_cast<float>(sprite_004.object_facing_100));
     sprite_004.sprite_000.scale_x(sprite_004.reset_one_118,
