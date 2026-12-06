@@ -339,7 +339,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040DF70,90,0x0040DFC9,sub_40DF70,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040DFD0,46,0x0040DFFD,sub_40DFD0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040E000,84,0x0040E053,sub_40E000,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x0040E060,475,0x0040E23A,sub_40E060,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x0040E060,475,0x0040E23A,sub_40E060,,,unclassified,0.00,,,false,,Exact checked vector<unsigned>::insert calls its SDK _Insert_n here; 475 bytes through three RET 16 exits. Generated growth body remains nonexact.,,
 0x0040E240,715,0x0040E50A,sub_40E240,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040E510,75,0x0040E55A,sub_40E510,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040E560,48,0x0040E58F,sub_40E560,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

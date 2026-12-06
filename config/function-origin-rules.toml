@@ -1640,6 +1640,20 @@ required_direct_edges = [{ caller = "0x0040DCF0", site = "0x0040DD51", target = 
 evidence = "The pinned VC8 SDK's checked vector<unsigned>::insert matches all 143 bytes and five calls in vc8-unsigned-vector-append-origin. Its exact push_back caller uses this entry on the growth path."
 
 [[rules]]
+id = "vc8-vector-uint-insert-growth-106a"
+addresses = ["0x0040E060"]
+expected_count = 1
+expected_bytes = 475
+expected_names = ["sub_40E060"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+required_body_hashes = [{ address = "0x0040E060", size = 475, sha256 = "991619dccf37d049faa442431a0098d2705788dfcfc19bbb9b733c3d3ae27742" }]
+required_direct_edges = [{ caller = "0x0040DEE0", site = "0x0040DF36", target = "0x0040E060" }]
+evidence = "The exact pinned-SDK vector<unsigned>::insert body calls its concrete _Insert_n specialization here. Native count, 50 percent capacity growth, unsigned fill, and both in-place suffix paths agree with the SDK, including three RET 16 exits. The source-emitted growth body itself remains nonexact."
+
+[[rules]]
 id = "existing-object-battle-source-stops-authored-106a"
 addresses = ["0x0042BAF0", "0x0045D040", "0x0045D230", "0x0046C930"]
 expected_count = 4

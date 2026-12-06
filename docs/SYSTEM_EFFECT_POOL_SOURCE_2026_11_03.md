@@ -51,8 +51,15 @@ path. One edge deeper, emitting `_Insert_n` in ordinary COFF restores all
 143 bytes of `insert` at `0x0040DEE0` without exporting a protected SDK
 member. Reproduce both with
 `scripts/repo-python scripts/build.py --unit vc8-unsigned-vector-append-origin --compare --json`.
-`_Insert_n` at `0x0040E060` is a resolved destination, not an exact body in
-this unit; its 475-byte growth path still needs provider recovery.
+The exact `insert` calls `_Insert_n` at `0x0040E060`. Its 475-byte body has
+three `RET 16` exits and the SDK's reallocation and two in-place insertion
+paths. It is compiler-generated, but not exact. Native inlines the two
+moves around reallocation and keeps the moves in the in-place paths out of
+line. The ordinary COFF control outlines all four moves (437 bytes), while
+the default LTCG control inlines all four. Moving `_Ufill` to COFF also
+introduces unwind handling because the linker cannot see that it cannot
+throw; outlining it inside the CIL input avoids that change. See
+`build/system-pool-work/sol-uint-vector-growth-controls.txt`.
 
 ## Cleanup envelope
 
