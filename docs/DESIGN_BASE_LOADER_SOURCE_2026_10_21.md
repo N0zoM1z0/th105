@@ -208,8 +208,13 @@ the checked slot and then naming height, tag and width gives 39 bytes, but
 materializes the slot address before loading the tag instead of reloading the
 vector base late. Neither fits the complete loader. This separates source
 parameter order from the private ABI; keep the existing order and focus on
-the checked index lifetime rather than more parameter permutations. See
-`build/design-load-work/sol-gage-order-proof.json`.
+the checked index lifetime rather than more parameter permutations. A
+nonvirtual `CGage::initialize` emits the same initializer and loader bytes
+as the free helper with the same argument order. Holding the design owner
+and index in a checked record moves the handle load before the tag read and
+regresses the payload and EH. A plain owner reference keeps EH exact, but
+still loads the vector base before pushing height. See
+`build/design-load-work/sol-gage-{order-proof.json,member.txt,index-owner.txt}`.
 
 The native gauge reads the texture index at `0x0040B6B2`, checks the rectangle
 and handle bounds, and only then reads the signed kind byte at `0x0040B707`.
