@@ -13,9 +13,8 @@ the target. The canonical node/growth probe is `vc8-scenario-render-node-origin`
 Scenario rendering (930 bytes), list fading (431) and construction (1,527) are
 now exact in their configured units. Their old nonexact sizes and aggregate
 progress totals are superseded by the canonical ledgers. The
-[interpreter](SCENARIO_COMMAND_UPDATE_2026_10_25.md) remains unselected and
-nonexact, with resolved relocations; its former unresolved-string-constructor
-blocker no longer describes current work.
+[interpreter](SCENARIO_COMMAND_UPDATE_2026_10_25.md) has resolved relocations
+but remains nonexact.
 
 Existing copy, container, RTTI and EH support evidence remains compiler or
 support provenance rather than additional authored functions. Current source

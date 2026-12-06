@@ -28,7 +28,7 @@ malformed-state example.
 ## Current source and comparison
 
 The source retains this resource-name selection in command 3. The phase-five
-caller remains accepted at 991 bytes, while the interpreter remains unselected.
+caller remains exact at 991 bytes, while the interpreter is nonexact.
 Its former unresolved-constructor reports and removed before/after trial files
 are superseded by the [current complete comparisons](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
 The target field selection above is the durable evidence for the correction.

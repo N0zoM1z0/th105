@@ -10,7 +10,7 @@ until each boundary is reconciled with target control flow.
 | Confirmed authored functions | 1,725 |
 | Confirmed authored code bytes | 2,308,397 |
 | Classified exclusions | 2,130 |
-| Source-present authored mappings | 1,724 |
+| Source-present authored mappings | 1,725 |
 | Canonical exact functions | 1,666 |
 | Canonical exact authored bytes | 2,275,152 |
 

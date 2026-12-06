@@ -29,10 +29,10 @@ inputs and regenerable outputs. Files under `build/` are not shipped by Git.
 ## Start here: Scenario interpreter `0x00458440`
 
 [`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
-largest open authored root and the sole confirmed authored entry without
-selected source. The ordinary COFF diagnostic emits 6,121 callable / 6,216
-payload bytes with 1,200 differences, 21 of 23 switch destinations matching,
-and 249 of 250 EH bytes matching. The first difference is the saved deque-head
+largest nonexact authored root. Its source is selected after review of all 23
+commands and the pre-dispatch paths. The ordinary COFF diagnostic emits 6,121
+callable / 6,216 payload bytes with 1,200 differences, 21 of 23 switch
+destinations matching, and 249 of 250 EH bytes matching. The first difference is the saved deque-head
 slot at `0x00458662`. Cases 4 and 12 and the 102-byte slot setup match locally.
 Keep the activity provider outlined and character lookup external.
 
@@ -43,8 +43,9 @@ timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-s
 A mismatch is expected. In this workspace, the optional
 `build/scenario-command-work/sol-scnext-envelope.py` takes
 `build/match-units/ExactFirst_ScenarioCommandUpdate.obj` and reports the
-23 destinations and unwind receivers; `sol-next-signed-slot-proof.json` in
-the same directory records the full payload/EH replay.
+23 destinations and unwind receivers. `sol-scenario-source-coverage.json` in
+the same directory records the full payload and EH replay, plus the ordered
+call comparison by command region.
 
 - **Second deque pop:** the second pop is four bytes short. Keep the SDK pop:
   unsigned `count >= 1u` recovers both immediate zero stores but replaces the

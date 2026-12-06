@@ -507,8 +507,8 @@ providers also returns at `+0x525`, but chooses frame `0x290` (first difference
 `+0x16`) and advances all seven scans through `ESP+0x10` instead of `+0x14`.
 Use COFF for stack-lifetime trials. Earlier link evidence under
 `build/scenario-command-work/`: `sol42-final-envelope.json`,
-`sol42-final-stand.json` and `sol42-final-link-providers.json`. The
-interpreter remains unselected.
+`sol42-final-stand.json` and `sol42-final-link-providers.json`. The linked
+control was not selected.
 
 ## Earlier continuation and frame controls
 
@@ -789,10 +789,16 @@ scripts/repo-python scripts/audit-scenario-command-update-target.py
   establish AL as `00/01/FF`, without establishing upper EAX. The source uses
   the actual `CScenarioData::update` member with a signed-byte return.
 
-The source remains absent from `implemented.csv` and `matches.csv`. Its game
-policies establish authored ownership independently of the surrounding
-STL/CRT helpers. Earlier unresolved-constructor reports are superseded by the
-current fully resolved comparisons above.
+`implemented.csv` now selects the complete interpreter source. The review
+covers the input, result and termination paths and all 23 command handlers.
+The canonical COFF payload has the same ordered direct-call destinations,
+IAT calls and register-call sites by region: 230 calls in all. The command
+regions also agree on immediate field stores; the second deque pop stores its
+two zeros through a register rather than immediates. See
+`build/scenario-command-work/sol-scenario-source-coverage.json`.
+
+The complete 6,216-byte payload still has 1,200 differences and one of the 250
+EH bytes differs. The entry is not in `matches.csv`.
 
 ## Source facts to retain
 
@@ -823,8 +829,8 @@ input/result/wait/termination paths remain in the source. In particular:
 `gpt-web-scenario-character-install`. The actual nonthrowing entry constructor
 restores its initial EH state. The owned entry destructor at `0x00435F00` is
 exact at 133 bytes in `gpt-web-scenario-text-entry-release`; it releases the
-texture before implicit string and sprite cleanup. Their acceptance is
-independent of the unselected interpreter.
+texture before implicit string and sprite cleanup. Both helpers are verified
+in their own units.
 
 Both suffix branches now call `CScenarioData::rebuild_text` directly. The
 helper remains exact at `0x00456760` (563 callable and 110 cleanup/EH bytes)

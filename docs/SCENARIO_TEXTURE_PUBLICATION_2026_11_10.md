@@ -33,5 +33,4 @@ look up the sprite entry for later operations.
 
 The old unresolved-constructor reports and removed trial objects are
 superseded by the [current complete interpreter comparisons](SCENARIO_COMMAND_UPDATE_2026_10_25.md).
-The interpreter remains unselected and nonexact; these data-flow observations
-do not confer partial exact credit.
+The complete interpreter remains nonexact.
