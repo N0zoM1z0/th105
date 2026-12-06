@@ -25,8 +25,12 @@ bottom-top and two zero pivots. Original parameter spelling remains inferred.
 
 The target starts PUSH ECX and ends POP ECX before RET 40. Stack analysis with
 the actual callee cleanup finds no explicit operand addressing that saved
-word. Width conversion reuses the incoming right-argument home. Saving and
-restoring ECX is still a machine effect; the source reason remains unknown.
+word. Width conversion reuses the incoming right-argument home. Among 50
+exact functions with the same entry/exit instructions and fully resolved
+stack deltas in a 55–220 byte sample, every one accesses its reserved word.
+For example, `CDesignNumber::render` at `0x0040AF80` uses it for both x87
+coordinate conversions. That pattern does not explain the untouched word in
+`initialize` (`build/cnumber-frame-work/sol-turn38-entry-word-uses.txt`).
 
 ## Corrected handle caller
 
@@ -78,7 +82,9 @@ constructor/runtime TU. Their original canonical body was
 Strict FP produced 105 bytes and changed the renderer; strict without immediate
 exceptions remained 102. Changing CTile's argument to a class produced 106
 bytes with the integer interface, or 102 with the class interface. These
-controls do not explain the target's saved word.
+controls do not explain the target's saved word. By-value wrappers for
+spacing, columns plus spacing, and the trailing mode and digit words all
+reproduce the same 102 bytes (`sol-turn38-number-inputs.txt`).
 
 Binding the computed height by const reference yields 104 bytes, but it still
 has no entry stack word: the height lifetime changes the instruction schedule

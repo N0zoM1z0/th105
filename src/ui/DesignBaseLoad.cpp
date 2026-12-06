@@ -187,16 +187,18 @@ void CDesignBase::load(const char *path)
             // are supplied separately, rather than using the rectangle value.
             static_cast<void>(rectangles[texture]);
             read_design_position(*reader, *object, coordinate);
-            int width, height, columns, spacing, integer_digits, fractional_digits;
-            reader->read(&width, 4);
-            reader->read(&height, 4);
-            reader->read(&columns, 4);
-            reader->read(&spacing, 4);
-            reader->read(&integer_digits, 4);
-            reader->read(&fractional_digits, 4);
+            struct NumberArguments {
+                int width, height, columns, spacing, integer_digits, fractional_digits;
+            } params;
+            reader->read(&params.width, 4);
+            reader->read(&params.height, 4);
+            reader->read(&params.columns, 4);
+            reader->read(&params.spacing, 4);
+            reader->read(&params.integer_digits, 4);
+            reader->read(&params.fractional_digits, 4);
             object->number_18.initialize(texture_handles_04[texture], 0, 0,
-                width, height, columns, static_cast<float>(spacing),
-                integer_digits, fractional_digits, 0);
+                params.width, params.height, params.columns, static_cast<float>(params.spacing),
+                params.integer_digits, params.fractional_digits, 0);
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {
                 object_tree_20.insert(std::make_pair(object_id, entry));

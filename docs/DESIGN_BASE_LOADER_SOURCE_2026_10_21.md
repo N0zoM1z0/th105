@@ -4,7 +4,27 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
-## Native list growth and rectangle cleanup
+## Recover the shared coordinate home
+
+Keeping the six number arguments in one local record restores the settled
+`ESP+0x14` coordinate word in all four object arms. All eight `FILD`
+operands and their corresponding four-byte file reads use that home; the
+previous build used `+0x10`. The file fields are still read separately, in
+order. The complete 2,696-byte payload improves from 1,283 to **1,277
+differences**. The 116-byte sprite prefix, shared list tail, all 120 cleanup
+EH bytes and 20 linked peers remain exact, as do the four standalone gauge
+and base entries. The base and gauge arms start six bytes later than in the
+previous build, and the number arm still starts at `0x0040B7FB`.
+
+With the same record, copying the checked sprite handle before the pivots
+recovers all eight texture-loop index displacements *without* losing either
+cleanup receiver. Only the vector receiver at `0x0040B1C8` remains wrong in
+that 703-byte loop. That control still shortens the complete payload to
+2,688 bytes and shifts later code; keep the later handle copy. See
+`sol-turn38-selected-fields-formal.json`, `sol-turn38-selected-fields-proof.txt`
+and `sol-turn38-number-sprite-coupling.txt` in `build/design-load-work/`.
+
+## Earlier: native list growth and rectangle cleanup
 
 A guarded posttest object loop and the SDK's insertion at the explicit list
 end in the number case recover the native four `_Buynode` calls and one
@@ -18,8 +38,8 @@ restores the file cleanup home. The 46-byte GS handler, both 11-byte funclets,
 FuncInfo and unwind map all match.
 
 Keeping the sign-extended gauge kind before reading its texture index
-restores the native **2,666 callable / 2,696 payload bytes**. The current
-703-byte texture loop now differs at nine bytes: one in the saved
+restores the native **2,666 callable / 2,696 payload bytes**. The
+703-byte texture loop differs at nine bytes: one in the saved
 texture-vector receiver (`ESP+0x20` instead of native `+0x18`) and eight in
 the index home (`ESP+0x24` instead of `+0x20`). Selecting the bitmap loader's
 private declaration restores the order of the height zero and path address

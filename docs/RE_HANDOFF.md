@@ -67,11 +67,12 @@ the second pop and changes the frame's stack homes. Continue with COFF.
 
 ## Other open roots and the next useful comparison
 
-- **Design loader `0x0040B000`:** 1,283 differences in the 2,696-byte payload.
-  Preserve the complete cleanup EH and exact 116-byte sprite prefix. The
-  candidate reloads a saved handle address near `0x0040B4CB`; the native code
-  keeps the index for a late vector-base reload. The signature home and reuse of the
-  number rectangle seed as the map result are separate questions.
+- **Design loader `0x0040B000`:** 1,277 differences in the 2,696-byte payload.
+  The number argument record restores the coordinate home in all four arms.
+  Copying the sprite handle earlier also restores eight texture-loop index
+  displacements and keeps cleanup exact, but moves the dispatch and shared tail.
+  Preserve the 116-byte sprite prefix; at `0x0040B4CB`, the native code keeps
+  the index for a late vector-base reload rather than saving the slot address.
   [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 - **Font markup `0x00411FA0`:** the native-ABI graph now emits 1,735 of
   1,744 bytes with 901 differences. The outlined ruby surface setter is
