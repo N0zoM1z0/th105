@@ -209,8 +209,12 @@ The texture loop itself differs only at its saved handle-vector receiver
 (`+0x20` instead of `+0x18`) and eight index operands (`+0x24` instead of
 `+0x20`). Binding the vector before `assign()` changes the header schedule
 but nothing from `0x0040B120` onward. Moving the four checked rectangle
-reads into an inline helper is byte-neutral. Keep the current loop while
-resolving the shared frame layout.
+reads into an inline helper is byte-neutral. Passing typed rectangle member
+pointers to that helper, rebinding each checked rectangle separately, and
+clearing the filename with `std::fill_n` also reproduce the complete payload.
+Grouping the live index and texture handle instead grows it to 2,712 bytes,
+changes both cleanup receivers, and loses bytes from the entry. Keep the
+independent locals. See `build/design-load-work/sol-turn18-io-cursor.txt`.
 
 For the sprite call, an explicit handle constructed from `slot.value` is
 byte-neutral. Passing the vector and index into an inline texture setter,
