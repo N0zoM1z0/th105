@@ -1,4 +1,5 @@
 #pragma once
+#include <stddef.h>
 #include <windows.h>
 
 namespace th105 {
@@ -19,7 +20,9 @@ struct DirectInputDevice8VtableView {
     void *slots_00[6];
     long (__stdcall *set_property)(DirectInputDevice8View *, const GUID *, const void *);
     long (__stdcall *acquire)(DirectInputDevice8View *);
-    void *slots_20[3];
+    void *slot_20;
+    long (__stdcall *get_device_state)(DirectInputDevice8View *, unsigned long, void *);
+    void *slot_28;
     long (__stdcall *set_data_format)(DirectInputDevice8View *, const void *);
     void *slot_30;
     long (__stdcall *set_cooperative_level)(
@@ -27,7 +30,17 @@ struct DirectInputDevice8VtableView {
 };
 struct DirectInputDevice8View {
     DirectInputDevice8VtableView *vtable;
+
+    long acquire() { return vtable->acquire(this); }
+    long get_device_state(unsigned long bytes, void *output)
+    {
+        return vtable->get_device_state(this, bytes, output);
+    }
 };
+typedef char DirectInputDeviceAcquireSlot[
+    offsetof(DirectInputDevice8VtableView, acquire) == 0x1c ? 1 : -1];
+typedef char DirectInputDeviceGetStateSlot[
+    offsetof(DirectInputDevice8VtableView, get_device_state) == 0x24 ? 1 : -1];
 
 extern HWND g_direct_input_window;
 extern DirectInput8View *g_direct_input_interface;

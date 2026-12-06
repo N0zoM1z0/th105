@@ -12,12 +12,25 @@ callback is exact at 28/28 with its call to the worker. The three standalone
 callbacks and six thread-handle unit comparisons also replay exact. See
 `build/application-control-work/sol-worker-selected-real-owner-link.txt`.
 
+Keyboard and mouse polling now use the existing `DirectInputDevice8View`
+instead of a worker-local COM declaration. `Acquire` and `GetDeviceState`
+remain at vtable offsets `0x1C` and `0x24`. The worker captures each device
+for the guarded read and reloads its global on failure before reacquiring it.
+The complete linked worker remains byte-identical to the previous candidate,
+including the catch and continuation. The linked control callback still
+matches all 28 bytes, and the shared mouse-bootstrap unit still matches its
+22-byte error reporter. See `sol-worker-input-owner-*` under
+`build/application-control-work/`.
+
 Separate wrappers for the two FP calls are byte-neutral, even when compiled
 as `__cdecl` or `__stdcall` functions in another CIL input and inlined by the
 linker. Reading the running flag through a volatile view does not recover the
 native immediate-zero test. Reloading only control FPS in the title arguments
 leaves the compiler forwarding the published value. See `sol-worker-real-owner.txt`
 and `sol-worker-controlfp-boundaries.txt` in the same build directory.
+Separating either call's output word into a new local instead shrinks the
+linked worker to 740 bytes and loses the native frame. Another name for the
+same output pointer leaves the merge unchanged (`sol-worker-fp-lifetimes.txt`).
 
 Capturing the record's timestamp into a scalar before `timeGetTime` removes
 the post-call reload and shortens the clock control from 779 to 773 bytes.

@@ -4,6 +4,7 @@
 #include "engine/RenderModeManager.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
+#include "input/DirectInputDeviceViews.hpp"
 #include "input/InputManager.hpp"
 #include "ui/Fade.hpp"
 #include <float.h>
@@ -26,18 +27,6 @@ int __stdcall wait_audio_scheduler_listener_event(void *);
 int __stdcall remove_audio_scheduler_listener_event(void *);
 extern const char control_fps_format[], control_fps_prefix[];
 
-struct ControlInputDevice {
-    virtual long __stdcall QueryInterface(const void *, void **) = 0;
-    virtual unsigned long __stdcall AddRef() = 0;
-    virtual unsigned long __stdcall Release() = 0;
-    virtual long __stdcall GetCapabilities(void *) = 0;
-    virtual long __stdcall EnumObjects(void *, void *, unsigned) = 0;
-    virtual long __stdcall GetProperty(const void *, void *) = 0;
-    virtual long __stdcall SetProperty(const void *, const void *) = 0;
-    virtual long __stdcall Acquire() = 0;
-    virtual long __stdcall Unacquire() = 0;
-    virtual long __stdcall GetDeviceState(unsigned, void *) = 0;
-};
 struct ControlMouseState20 {
     long x, y, wheel;
     unsigned char buttons[8];
@@ -82,16 +71,20 @@ extern "C" void __cdecl application_control_worker()
             }
             if (self.options_08.input_enabled_21) {
                 poll_direct_input_gamepads();
-                if (g_direct_input_backend.keyboard_device
-                        && static_cast<ControlInputDevice *>(g_direct_input_backend.keyboard_device)->GetDeviceState(
-                            sizeof(g_direct_input_backend.raw_keyboard_state), g_direct_input_backend.raw_keyboard_state) < 0) {
-                    static_cast<ControlInputDevice *>(g_direct_input_backend.keyboard_device)->Acquire();
-                    memset(g_direct_input_backend.raw_keyboard_state, 0, sizeof(g_direct_input_backend.raw_keyboard_state));
+                DirectInputDevice8View *keyboard = static_cast<DirectInputDevice8View *>(
+                    g_direct_input_backend.keyboard_device);
+                if (keyboard && keyboard->get_device_state(
+                        sizeof(g_direct_input_backend.raw_keyboard_state),
+                        g_direct_input_backend.raw_keyboard_state) < 0) {
+                    static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device)->acquire();
+                    memset(g_direct_input_backend.raw_keyboard_state, 0,
+                        sizeof(g_direct_input_backend.raw_keyboard_state));
                 }
-                if (g_direct_input_backend.mouse_device
-                        && static_cast<ControlInputDevice *>(g_direct_input_backend.mouse_device)->GetDeviceState(
-                            sizeof(g_control_mouse_state), &g_control_mouse_state) < 0)
-                    static_cast<ControlInputDevice *>(g_direct_input_backend.mouse_device)->Acquire();
+                DirectInputDevice8View *mouse = static_cast<DirectInputDevice8View *>(
+                    g_direct_input_backend.mouse_device);
+                if (mouse && mouse->get_device_state(
+                        sizeof(g_control_mouse_state), &g_control_mouse_state) < 0)
+                    static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device)->acquire();
             }
             self.manager_074->update();
             if (self.active_state_0b4 == self.requested_state_0b0) {
