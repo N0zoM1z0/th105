@@ -2,7 +2,13 @@
 
 Scope: original Japanese TH105 v1.06a, executable SHA-256
 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e.
-No new authored exact bytes are claimed.
+
+`dispatch_wave_resource` now matches all 151 bytes at `0x00408ED0`.
+Passing the filename as a one-word `RiffFileName` puts the path on the stack.
+Capturing the payload size after `new[]`, immediately before the final read,
+then makes VC8 pass the size output in ECX rather than EDI. The other two
+output addresses and the path are on the stack, and the caller reclaims all
+12 argument bytes after the call at `0x00408F49`.
 
 ## Target observations
 
@@ -35,49 +41,30 @@ essential with VC8. Scoped function bindings now identify array delete 68AA26
 rather than incorrectly naming free. Full 304-byte DirectSound caller replay
 remains canonical exact, including its normal cleanup behavior.
 
-WaveResourceDispatch.cpp supplies the complete application policy, in the real
-existing reader/package/CRC source context. It invokes the natural WaveData API;
-the unchanged genuine compiler may specialize its private RIFF callee. No
-assembly, fabricated call target, special register ABI or exception barrier is
-introduced.
+The RIFF reader takes ordinary C++ references to the format, payload pointer
+and payload size. A four-argument version using a bare path pointer emitted a
+163-byte dispatcher; the filename record brought it to 152 bytes. Naming the
+final read length removes the remaining EDI save and restores the native call
+sequence. `WaveServiceLoad.cpp` uses the same RIFF entry.
 
-## Complete comparison results
+## Verification and remaining reader work
 
-- Existing DirectSound owner 4184B0:304/304 canonical exact after the shared type
-  and array-ownership correction.
-- New public dispatcher 408ED0:145/native151, first mismatch+27. Full canonical
-  source SHA 935cc3e54793e4e123cb40d4f6ddd29b298591bf214ec9c450fc86fa00990767.
-- CV3 ordinary stdcall entry 419590:248/native247 in the same actual CIL graph.
-  Focused canonical comparison is blocked on an unresolved internal EH address;
-  the free-function EH contract was not bypassed. This is not an exact result.
-- Existing standalone RIFF419690 remains a nonexact ordinary aggregate-API
-  control. Native private output splitting is not manually declared.
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-wave-resource-dispatch --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-wave-resource-dispatch --address 0x00408ED0 --json
+```
 
-Preserving that real entry gives 248 and dispatcher 145. A normal four-output C++ RIFF
-interface, chosen from the observed output addresses rather than forced registers,
-gives 444-byte RIFF and 163-byte dispatcher; it is rejected and not published.
-Array-ownership correction is byte-neutral in the selected CIL graph. No spelling
-grid followed.
+The closed dispatcher replays five REL32 fields and two absolute fields. Its
+canonical hash is the native hash above. The DirectSound load caller remains
+304/304; the wave-service load and private token acquisition remain 224/224
+and 364/364, including the acquisition's cleanup EH. See
+`sol-turn24-selected-00408ED0.json`, `sol-turn24-selected-directsound.json`
+and `sol-turn24-selected-service-peers.json` in `build/wave-dispatch-work/`.
 
-The new unit is exact-first-wave-resource-dispatch; the CV3 entry moved from
-the old standalone unit to this real caller graph. The old unit still retains
-the RIFF aggregate-API control. Compare the dispatcher specifically when
-reviewing its result: CV3's missing EH contract can block an aggregate report.
-
-## Accounting and validation
-
-The new 151-byte root is authored/source-present only. Its raw hash and direct
-edge from the freshly exact 304-byte caller pass the new focused origin rule.
-Existing unchanged ownership evidence is retained, not cold-regenerated.
-
-Totals:1556 exact /444236 authored bytes,1753 source-present,1773 authored,
-1780 mapped,1655 excluded,599 review,749 units. Compiler helpers receive no
-new exact or provenance credit.
-
-## Status reconciliation, 2026-11-04
-
-The existing source-present dispatcher was still marked `identified` in the
-function ledger. It is now marked `implemented`, consistent with its existing
-source mapping and without changing exact-credit accounting. A fresh scoped
-linked build reproduces the 145/151 mismatch at +27 and the same canonical
-candidate SHA-256 recorded above. The CV3 EH limitation remains unchanged.
+The same link emits 460 of 459 RIFF bytes and 248 of 247 CV3 bytes. Both free
+functions still differ in their GS handler and cleanup receiver, although
+FuncInfo and unwind maps match after relocation. The RIFF action uses EAX
+with `EBP-0x18` instead of ECX with `EBP-0x28`. See the separate callable and
+EH comparisons in `sol-turn24-selected-reader-0x00419{590,690}.json`. The
+former standalone aggregate-API control is superseded by this linked reader
+context.

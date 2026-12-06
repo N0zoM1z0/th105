@@ -23,7 +23,9 @@ extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *
         std::memcpy(filename + length - 4, ".cv3", 4);
         return load_cv3_wave_data(output, filename);
     }
-    return load_wave_data(output, path);
+    const RiffFileName name = {path};
+    return load_wave_data(name, output->data_14, output->format_00,
+        output->data_size_18);
 }
 
 bool BgmBufferRuntime::load_wave_file(const char *path)

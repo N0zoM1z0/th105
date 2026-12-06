@@ -28,10 +28,17 @@ bool __stdcall load_cv3_wave_data(WaveData *output, const char *path)
     return true;
 }
 
-bool __stdcall load_wave_data(WaveData *output, const char *path)
+struct RiffFileName {
+    const char *text;
+};
+
+typedef char RiffFileNameSize[sizeof(RiffFileName) == 4 ? 1 : -1];
+
+bool __cdecl load_wave_data(RiffFileName name, unsigned char *&payload,
+    WaveFormatExStorage20 &format, unsigned int &payload_size)
 {
     FileReaderOwner file;
-    if (!file.open(path))
+    if (!file.open(name.text))
         return false;
 
     CFileReader *reader = file.reader;
@@ -52,20 +59,21 @@ bool __stdcall load_wave_data(WaveData *output, const char *path)
 
     unsigned int format_size;
     reader->read(&format_size, 4);
-    reader->read(&output->format_00, format_size);
+    reader->read(&format, format_size);
 
     reader->read(&chunk, 4);
     if (chunk != 0x61746164u)
         return false;
 
-    reader->read(&output->data_size_18, 4);
-    if (output->data_size_18 == 0)
+    reader->read(&payload_size, 4);
+    if (payload_size == 0)
         return false;
 
-    if (output->data_14 != 0)
-        delete[] output->data_14;
-    output->data_14 = new unsigned char[output->data_size_18];
-    reader->read(output->data_14, output->data_size_18);
+    if (payload != 0)
+        delete[] payload;
+    payload = new unsigned char[payload_size];
+    const unsigned int bytes = payload_size;
+    reader->read(payload, bytes);
     return true;
 }
 

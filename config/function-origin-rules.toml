@@ -4127,7 +4127,7 @@ origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Complete151-byte wave dispatcher with two RET0 exits, exact DirectSound resource-load caller and resource-mode global7028D8. Encoded path preserves strlen/260-byte secure copy/four-byte .cv3 suffix policy; plain branch passes real WaveData output fields to the RIFF reader. Complete145-byte genuine reader/loader CIL source remains nonexact; no helper or exact credit. docs/WAVE_RESOURCE_DISPATCH_2026_10_31.md."
+evidence = "Exact 151-byte wave dispatcher with two RET0 exits, exact DirectSound resource-load caller and resource-mode global7028D8. Encoded path preserves strlen/260-byte secure copy/four-byte .cv3 suffix policy; plain branch passes size in ECX and three stack arguments to the RIFF reader. The two reader bodies remain nonexact. docs/WAVE_RESOURCE_DISPATCH_2026_10_31.md."
 required_body_hashes = [
  { address = "0x00408ED0", size = 151, sha256 = "f9f8f0ad2194ff0883e1f670e505df2337605b2ecd80a6440067d16a6e646e2c" },
 ]

@@ -121,6 +121,11 @@ The package opener now emits 353 of 356 bytes with 59 differences; its map
 lookup stays exact. Focus on the output pointer reloaded at the seek.
 [Opener notes](PACKAGE_FILE_ENTRY_2026_10_19.md#the-private-map-lookup-matches).
 
+**Completed:** wave dispatch `0x00408ED0` matches all 151 bytes. Its call at
+`0x00408F49` now witnesses the native RIFF size output in ECX and three stack
+arguments. RIFF `0x00419690` (460/459) and CV3 `0x00419590` (248/247) still
+need their native frame and cleanup. [Wave notes](WAVE_RESOURCE_DISPATCH_2026_10_31.md).
+
 Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild this unit
 once for a change in that aggregate. The unit checks accepted peers; use the
 scoped recipes in the topic notes for the nonexact roots, including upload's

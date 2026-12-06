@@ -11,8 +11,8 @@ until each boundary is reconciled with target control flow.
 | Confirmed authored code bytes | 2,308,397 |
 | Classified exclusions | 2,126 |
 | Source-present authored mappings | 1,724 |
-| Canonical exact functions | 1,663 |
-| Canonical exact authored bytes | 2,274,482 |
+| Canonical exact functions | 1,664 |
+| Canonical exact authored bytes | 2,274,633 |
 
 The former 1.06 reconstruction state is intentionally excluded. Exact totals
 count only 1.06a functions whose configured VC8 unit passes the canonical
