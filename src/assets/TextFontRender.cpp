@@ -331,8 +331,10 @@ static int __stdcall parse_text_markup(
             font->cursor_y_138 += font->config_00c.height_108 + font->config_00c.spacing_y_124;
         } else if (markup_is(words[0], "ruby", 4)) {
             if (words.size() > 1) {
-                font->saved_x_18c = font->cursor_x_134;
-                font->saved_y_190 = font->cursor_y_138;
+                const int x = font->cursor_x_134;
+                const int y = font->cursor_y_138;
+                font->saved_y_190 = y;
+                font->saved_x_18c = x;
                 font->text_170 = words[1];
                 font->unknown_flag_16d = 1;
             }

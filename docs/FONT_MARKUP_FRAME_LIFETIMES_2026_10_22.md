@@ -4,10 +4,27 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **529 differing bytes**. The neighboring
+1,744-byte extent but still has **526 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Capture the cursor before saving the Ruby origin
+
+Read both cursor coordinates before publishing the saved origin in the
+`ruby` arm. VC8 now loads X then Y and writes the native Y operand at
+`0x0041222E`. Only four bytes change; three become exact. The first saved
+coordinate store still precedes the deque argument setup, unlike the target.
+The complete body drops from 529 to 526 differences, with its 63 relative
+and 12 absolute fields, four unwind actions and all six checked-character
+call sites unchanged. All eleven accepted entries in the four font and
+texture units still match. See `pi-ruby-origin-parser-replay.json` and
+`pi-ruby-origin-*.json` under `build/font-markup-work/`.
+
+Returning the saved `length + 1` from both exits is byte-neutral with the
+named allocation endpoint. Using that expression for the allocation too
+emits 1,716 bytes and still does not restore early cleanup. Do not undo the
+named endpoint to match the arithmetic in isolation.
 
 ## Restore the native checked character entry
 
