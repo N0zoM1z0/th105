@@ -8,10 +8,10 @@ extern unsigned g_bitmap_texture_palette;
 extern bool g_bitmap_texture_encoded;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 struct TextureFileLoading {
-    static void __fastcall upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits);
+    static void __fastcall upload(unsigned pitch,unsigned char format,const CBitmapData *bitmap,void *bits);
     static long __stdcall load(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out);
 };
-void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,CBitmapData *bitmap,void *bits)
+void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,const CBitmapData *bitmap,void *bits)
 {
     struct RlePosition {
         int count;

@@ -29,6 +29,12 @@ the canonical payload hash agrees with the independent raw replay. Use the
 linked comparison for future upload changes. Both raw direct-color arms
 and all eight case destinations still match.
 
+The upload now takes `const CBitmapData *`. The loader supplies the palette
+before calling it; all six upload arms read the bitmap and write only the
+locked destination. The full upload payload is unchanged, and the 1,106-byte
+loader, its cleanup EH, and the other 19 accepted linked entries still match
+(`sol-turn37-const-peers.json` under `build/bitmap-texture-work/`).
+
 ## Recover the indexed raw height test
 
 Testing the height before binding the indexed source and using a posttest
@@ -53,6 +59,19 @@ raw 16-bit arm regress. Sharing only the source cursor across raw formats
 is byte-neutral. The useful discriminator is the destination lifetime, not
 which branch owns the input cursor. See
 `build/bitmap-texture-work/sol-turn14-upload-raw-ownership.txt`.
+
+The native indexed-raw preheader compares the height at `0x0041B0D6`, then
+copies the destination from ESI to EDI and loads the source into ESI before
+branching. Giving the scan its own destination, whether a typed pointer or
+a field in a row record, instead changes the common entry to load EDI. The
+best of these controls leaves 20 differences in indexed raw but raises the
+whole payload to 121. An early source load through the shared destination
+keeps the common entry yet still assigns the source to EDI. Factoring out
+one inline scanline or giving the input a one-pointer surface record is
+byte-neutral. Keep the shared destination and look for what lets the native
+raw arm release ESI *after* the common entry. See
+`sol-turn37-raw-indexed-snapshots.txt` and `sol-turn37-upload-scanline-helpers.txt`
+in the same directory.
 
 ## Earlier: restore the indexed RLE extent and switch destinations
 
