@@ -300,6 +300,18 @@ span and its shared zero register. Keep the SDK mutation. See
 `build/scenario-command-work/sol-scenario-control-checks.txt` and
 `sol-scenario-control-conditional-proof.json`.
 
+Testing whether the *old* count was at least two before leaving the pop
+also retains `TEST EAX,EAX` and both immediate head clears. It avoids the
+ternary control's redundant write, but VC8 now emits `CMP EAX,2` and
+`LEA ECX,[EAX-1]` before storing the count, instead of the native
+`ADD EAX,-1` and branch on its flags. This is still a 103-byte pop. Testing
+the *remaining* count against one, or using a `switch` on zero, brings
+back the shared zero register. The 6,232-byte old-count control matches
+none of the 23 destinations; it keeps the selected 249/250 EH bytes and
+all 216 call and 64 absolute relocations. Keep the SDK pop selected. See
+`sol-second-pop-empty-edge.txt` and `sol-second-pop-double-guard-proof.json`
+under `build/scenario-command-work/`.
+
 Signed 16-bit equality on either locked peek emits the same payload as
 unsigned equality. Widening the second peek's zero-extended result instead
 adds differences without changing the mutation. Restricting the deque owner

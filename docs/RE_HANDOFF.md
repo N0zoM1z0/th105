@@ -48,9 +48,12 @@ A mismatch is expected. In this workspace, the optional
 the same directory records the full payload and EH replay, plus the ordered
 call comparison by command region.
 
-- **Second deque pop:** the second pop is four bytes short. Keep the SDK pop:
-  unsigned `count >= 1u` recovers both immediate zero stores but replaces the
-  native `TEST EAX,EAX; JE` with `CMP EAX,1; JB`.
+- **Second deque pop:** the selected SDK pop is four bytes short. Testing
+  `count >= 1u` instead recovers both immediate clears but changes the entry
+  test to `CMP EAX,1; JB`. Testing the old count at the exit retains the
+  native entry test and both clears, but takes 103 bytes: it compares the old
+  count rather than reusing the decrement flags. Leave the pop selected;
+  the next distinct lead is the checked suffix iterator in case 1.
 - **Case 1 → case 2:** ordered suffix scans recover case 2's string and cleanup
   homes without adding case-2 copies. Copying a separately bound `end()` before
   advancing removes eight bytes per arm. The remaining four-byte bounds-check
