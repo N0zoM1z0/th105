@@ -137,7 +137,12 @@ for the trials and the native instruction windows.
 
 Explicit deque allocators, copy elision and inline buffer allocation/copy
 members all reproduce the selected COFF payload
-(`sol408-deque-token-state.txt`).
+(`sol408-deque-token-state.txt`). In the color link, `back_inserter` is
+also byte-neutral. Bundling the buffer with the tokenizer context or bundling
+context with the delimiter array changes a placement-cleanup operand without
+recovering the buffer home. Keep the separate locals (`sol-turn19-token-storage.txt`).
+Disabling intrinsics is neutral in COFF; size optimization instead adds
+`_EH_prolog3`, absent from the native parser (`sol-turn19-parser-profile.txt`).
 
 ## Returning a saved length does not restore the tokenizer
 
