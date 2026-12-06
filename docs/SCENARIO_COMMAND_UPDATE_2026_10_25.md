@@ -1,6 +1,27 @@
 # Scenario command interpreter 00458440
 
-## Current comparison
+## Restore the result-phase pop extent
+
+In the result phase, keep the checked front read, reload the count, and advance
+and wrap the head through an inline operation that takes capacity by value.
+Decrement the mutable count, publish it, and clear the head if it reaches zero.
+This is the SDK's pop for this eight-short block layout, but the separate
+capacity and count lifetimes recover the native 100-byte span. Both head clears
+are immediate stores, and the final branch uses the decrement's flags. Eight
+bytes still differ: VC8 exchanges ECX and EDX for the capacity and head, and
+emits `SUB EAX,1` instead of `ADD EAX,-1`. Writing `count += -1` is byte-neutral;
+inlining the wrap expression directly loses the immediate clears again.
+
+The complete 6,121 callable / 6,216 payload comparison drops from 1,200 to
+**622 differences**. Case 1 now starts at `0x00458C86`; only case 2's switch
+entry still differs (`0x00458FF6` instead of `0x00458FF3`). All 230 ordered
+call sites and the 249/250 EH result are unchanged, and cases 4 and 12 still
+match. The first difference is still the earlier checked head spill at
+`0x00458662`. See `sol-scenario-result-pop-formal.json`,
+`sol-scenario-source-coverage.json` and `sol-pop-member-operations.txt` under
+`build/scenario-command-work/`.
+
+## Earlier slot and continuation controls
 
 Keep the inactive slot as a signed byte until passing it to
 `finish_fighter_slot_setup`. Widening it at the local declaration makes VC8
@@ -848,7 +869,7 @@ regions also agree on immediate field stores; the second deque pop stores its
 two zeros through a register rather than immediates. See
 `build/scenario-command-work/sol-scenario-source-coverage.json`.
 
-The complete 6,216-byte payload still has 1,200 differences and one of the 250
+Before the result-pop change, the 6,216-byte payload had 1,200 differences and one of the 250
 EH bytes differs. The entry is not in `matches.csv`.
 
 ## Source facts to retain

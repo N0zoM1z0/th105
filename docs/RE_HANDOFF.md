@@ -31,7 +31,7 @@ inputs and regenerable outputs. Files under `build/` are not shipped by Git.
 [`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
 largest nonexact authored root. Its source is selected after review of all 23
 commands and the pre-dispatch paths. The ordinary COFF diagnostic emits 6,121
-callable / 6,216 payload bytes with 1,200 differences, 21 of 23 switch
+callable / 6,216 payload bytes with 622 differences, 22 of 23 switch
 destinations matching, and 249 of 250 EH bytes matching. The first difference
 is the saved deque-head slot at `0x00458662`. Cases 4 and 12 and the 102-byte
 slot setup match locally.
@@ -48,21 +48,17 @@ A mismatch is expected. In this workspace, the optional
 the same directory records the full payload and EH replay, plus the ordered
 call comparison by command region.
 
-- **Second deque pop:** the selected SDK pop is four bytes short. Testing
-  `count >= 1u` instead recovers both immediate clears but changes the entry
-  test to `CMP EAX,1; JB`. Testing the old count at the exit retains the
-  native entry test and both clears, but takes 103 bytes: it compares the old
-  count rather than reusing the decrement flags. Leave the pop selected;
-  the next distinct lead is the checked suffix iterator in case 1.
-- **Case 1 → case 2:** ordered suffix scans recover case 2's string and cleanup
-  homes without adding case-2 copies. Copying a separately bound `end()` before
-  advancing removes eight bytes per arm. The remaining four-byte bounds-check
-  difference and three-byte iterator materialization difference per arm still
-  move case 2 by 14 bytes. Case 2 matches 132 bytes only after rebasing three
-  calls; all 250 EH bytes match in that control. Do not select it as-is.
+- **Second deque pop:** passing block capacity by value to the inline wrap
+  and publishing `--count` restores the 100-byte span, both immediate clears,
+  and the final branch on the decrement flags. The capacity and head registers
+  are swapped and `SUB EAX,1` replaces `ADD EAX,-1` (eight unequal bytes).
+- **Case 1 → case 2:** case 1 now starts at the native address; case 2 starts
+  three bytes late. The earlier ordered-marker control recovered case 2's
+  string and cleanup homes and all 250 EH bytes, but moved that case by 14
+  bytes. Keep that control separate from the selected pop and compare its
+  iterator materialization in the corrected dispatch context.
 
-The real-provider LTCG link still changes the stack homes and does not close
-the second pop. Stay on COFF. The three SDK assign/append providers are already
+The earlier real-provider LTCG link changed the stack homes. Stay on COFF. The three SDK assign/append providers are already
 verified in `vc8-scenario-string-operations-origin`. See the
 [interpreter notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md#current-provider-link).
 
