@@ -168,6 +168,13 @@ the number height argument. In the number tail, `+0x54` changes from the
 column argument to the list receiver; `+0x58` changes from the width argument
 to the list entry.
 
+The sprite and gauge flag reads use separate native DWORDs at `+0x78` and
+`+0x7C`. Moving two independent locals out of the case scopes leaves the
+whole candidate unchanged. Sharing one local moves both cleanup receivers;
+grouping the flags in a two-field record preserves cleanup but moves the
+sprite insertion calls six bytes later. Keep the separate case locals.
+See `build/design-load-work/sol-turn27-flags-homes.txt`.
+
 VC8 coalesces the ignored signature with the number columns at `+0x58`,
 unlike the native signature at `+0xAC`. Grouping the digits and columns in a
 record merely makes VC8 share the signature with the width at `+0x58`;
