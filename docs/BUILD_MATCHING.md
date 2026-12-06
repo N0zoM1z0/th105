@@ -250,15 +250,12 @@ symbol has a cleaner durable name.
 
 ## Shared changes
 
-After any shared layout/header/flag/object-graph/relocation change, rebuild
-every affected accepted unit. Aggregate totals require:
-
-```bash
-python3 scripts/verify-exact-units.py --all
-```
-
-The replay is cold and sequential by default so stale or concurrent build
-products cannot support a published exact total.
+After a shared layout, header, flag, object-graph or relocation change, rebuild
+and compare the affected accepted units. Keep unchanged receipts and regenerate
+progress from the ledgers when their inputs change. Use
+`scripts/repo-python scripts/verify-exact-units.py --all` only on an explicit
+request or when an evidenced repository-wide impact cannot be narrowed. That
+full replay is cold and sequential by default.
 
 For shared runtime globals whose PE storage is genuinely uninitialized or whose
 file bytes are not meaningful evidence, use `validation=address` only after

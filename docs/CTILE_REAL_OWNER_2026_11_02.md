@@ -89,13 +89,14 @@ at `-8`; the selected source instead assigns `_right` and `_v_top` to a separate
 `-12` home. Grouping rotation state into a 12-byte record adds a separate
 scalar color and grows the frame to 16 bytes. RTM and SP1 `/Z7` leave the
 8-byte trial unchanged. See `build/ctile-render-work/sol402-rounding-locals.txt`,
-`SolTile402-scalar-constused-ltbu.{cpp,obj,bin}`, and the two stack traces
-`sol400-{base,scalar-constused-ltbu}.txt`. The native instructions address only the two upper local words: the first
-is shared by the early round trips and cosine, the second holds sine. The
-lowest of the three reserved words is never addressed. Reusing the actual
-column and row arguments for their increments is byte-neutral; adding a
-used cell index to the sample record grows the frame to 16 bytes and
-reschedules UV evaluation (`sol498-tile-sample-cell.txt`).
+`SolTile402-scalar-constused-ltbu.{cpp,bin}`, and the two stack traces
+`sol400-{base,scalar-constused-ltbu}.txt`. The native instructions address
+only the two upper local words: the first is shared by the early round
+trips and cosine, and the second holds sine. The lowest of the three
+reserved words is never addressed. Reusing the actual column and row
+arguments for their increments is byte-neutral; adding a used cell index
+to the sample record grows the frame to 16 bytes and reschedules UV
+evaluation (`sol498-tile-sample-cell.txt`).
 
 With the six early rounds expressed as scalars, moving the cosine/sine pair
 inside the rotation branch, constructing it directly, or using two separate
@@ -112,9 +113,12 @@ See `sol-next-phase-samples.txt` and `sol-next-tile-pack.txt` under
 A `/fp:strict` LTCG build in the real `DesignNumberRender` context preserves
 all four exact number-render entries but emits a 754-byte tile with an
 aligned EBP frame. The scalar-rounding trial in the same context also has
-that frame and extent. Keep the six-difference COFF shape; switching this
-unit to the linked profile alone does not recover the unaddressed word.
-See `build/ctile-render-work/sol499-strict{,-scalar}-compare.json`.
+that frame and extent. Splitting cosine and sine into separate locals
+also keeps the aligned frame. Enabling `fenv_access` under `/fp:precise`,
+with or without `/arch:IA32`, does not restore the native frame either.
+Keep the six-difference COFF shape. See
+`SolTile499-strict{,-scalar}-compare.json` and
+`sol-turn40-cil-tile-context.txt` in `build/ctile-render-work/`.
 
 A pair of real cell indices for the next UV edges also recovers the 12-byte
 frame. Its initializer spills the incremented column and row before the

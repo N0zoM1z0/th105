@@ -189,18 +189,22 @@ that the remaining source inputs would make the full loop exact.
 
 ## Reproduction and analysis state
 
+Build `cross-v106a-network-winsock-receive-thread` for the COFF probes, then
+compare the exact callback separately from the open request and connection
+functions:
+
 ```bash
-python3 scripts/audit-candidate-boundaries.py 0x0041D7B0 0x0041D7C0 --json
-python3 scripts/build.py --unit cross-v106a-network-winsock-receive-thread --json
-python3 scripts/compare-unit-object.py cross-v106a-network-winsock-receive-thread build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj --json
-python3 scripts/compare-unit-object.py cross-v106a-network-winsock-receive-thread build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj --address 0x0041D7B0 --json
+scripts/repo-python scripts/build.py --unit cross-v106a-network-winsock-receive-thread --json
+scripts/repo-python scripts/compare-unit-object.py cross-v106a-network-winsock-receive-thread build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj --address 0x0041D7B0 --json
 ```
 
-The ordinary boundary audit deliberately reports the unresolved switch rather than
-claiming full closure. The complete comparison intentionally returns 1 for the main;
-the accepted-only entry comparison returns 0. Fresh source/object hashes
-and the current unit-input digest are independently checked against the build
-record. No other accepted unit shares a changed source/header/flag.
+Build `exact-first-network-rejection` for the current linked receive-loop
+context. In that image, compare the accepted lock, acceptance and rejection
+functions at `0x00401870`, `0x00415AB0` and `0x00415B90`. Comparison of the
+loop itself at `0x0041D7C0` still rejects the source dispatch guard. The
+bounded payload/EH diagnostic above measures the remaining differences; it
+is not a strict root match. A boundary audit without the table cannot close
+the switch; use the table-seeded target CFG below.
 
 Direct Ghidra inspection independently attests executable/program SHA, base, entry
 marker, x86 Windows identity and every mapped .text byte before analysis. Decompiler
@@ -222,7 +226,7 @@ this link success adds no authored exact credit.
 
 ## Complete switch contract and expanded caller graph, 2026-12-02
 
-The receive unit now pins the entire 1,480-byte owned payload: 1,424 callable
+The linked receive context pins the entire 1,480-byte owned payload: 1,424 callable
 bytes followed immediately by fourteen DWORD destinations at 41DD50. Its hash
 is `02210eed5a0dd95eb01f1ec29486e561442657f4b1d27da797a928000ca74d55`.
 A fresh raw-PE traversal seeded by that exact table reaches all 364 instructions,

@@ -1,85 +1,53 @@
 # Local inputs and disposable outputs
 
-Keep the canonical `resources/th105.exe`, installed pinned toolchains, this
-game's Wine prefix and analyzer projects. Shared runtimes are selected through
-`.tools/shared-runtimes.json`; see [SHARED_TOOLS.md](SHARED_TOOLS.md).
-Keep `.venv` for the pinned repository Python environment.
+Keep `resources/th105.exe`, the pinned VC8 compiler/SDK/library inputs and
+`.venv`. Preserve this game's Wine prefixes, analyzer projects, private
+worktrees and uncommitted source. The shared runtime selection in
+`.tools/shared-runtimes.json` is described in [SHARED_TOOLS.md](SHARED_TOOLS.md).
+Do not trim an installed toolchain or prefix as part of build cleanup.
 
-The VC8 profile uses x86 compiler/linker tools, the locked complete header
-trees, release CRT libraries and x86 SDK libraries. Debug/CLR CRT libraries
-and other target architectures are unnecessary for the configured profiles.
-Trimming those components was checked by fully rebuilding and comparing
-`Collision.cpp`, `ScoreMusicLookup.cpp`, `TextureSizeQueryUnit.cpp` and
-`PackageArchiveStoreLinked.cpp`, covering COFF, STL and import/static CRT links.
-Keep resource tools and runtime dependencies. Host architecture alone does not
-determine whether a component is needed.
+## What to preserve in this workspace
 
-Optional MCP bridges retain their source and lock files; their virtualenv,
-`node_modules` and build caches can be regenerated when enabling them. Existing
-Ghidra extensions stay installed. Identical authentication dependencies can
-use the Factory copies; keep any additional local dependencies.
+- The primary Ghidra project is `.analysis/iku-vslot28-20261002/project/`.
+  Keep the pre-analysis archive-loader project and detached worktrees under
+  `.analysis/`; they are not generated build outputs.
+- Reimu's qualified 48-object closure in
+  `build/reimu-object-owner-closure-20261022/` and its recipes under `.analysis/`
+  preserve a compiler context worth retaining.
+- Scenario's COFF envelope script and target EH action packet are in
+  `build/scenario-command-work/`. That directory also holds the historical
+  `RootCompleteRelocations` link and its provider inputs for investigating
+  why the linked graph differs. The [handoff](RE_HANDOFF.md) points to the
+  current COFF baseline; the historical DLL is not that baseline.
+- Design's C2 stack/list-growth traces and the shared C2 symbols and trace
+  helpers in `build/bgm-frame-work/` and `build/reimu-tail-work/opnames.json`
+  are diagnostic inputs. Keep the Score address-formation trace inputs
+  (`sol69-*` and `sol98-*` in `build/score-load-work/`) and the UDP owner-cleanup
+  trial (`address-deque-tidy-ob0*` in `build/udp-ctor-work/`).
+- Font native witnesses are in `build/font-markup-stack-20261021/` and
+  `build/font-blend-20261021/`. The latter's `local.bin` is an execution input,
+  not a disposable compiler product.
 
-Current source and exact ledgers live in Git. `config/match-units.toml` and the
-repository build/comparison scripts reproduce configured comparisons. Exactness
-requires a complete fresh comparison of the affected scope, including owned
-extents and relocations. Historical objects or receipts do not replace it.
+These paths are local, not distributed with the repository. The configured
+builds use the tracked source and `config/match-units.toml`; the private paths
+above are for specific investigations, not general build prerequisites.
 
-## Private inputs still in use
+## What can be rebuilt
 
-- Primary Ghidra project: `.analysis/iku-vslot28-20261002/project/`.
-  Preserve other analyzer projects and the pre-analysis project at
-  `.analysis/archive-loader-shape-20261019/primary-before/`.
-- Detached worktrees under `.analysis/gptweb_*_wt` retain private source state.
-  Preserve them until their work is reconciled.
-- Reimu's linked owner closure under
-  `build/reimu-object-owner-closure-20261022/` and its provider inputs retain a
-  qualified 48-object compiler context. Related private recipes remain under
-  `.analysis/`.
-- Design's C2 stack and list-growth traces remain in `build/design-load-work/`.
-  Rebuild the selected graph with `exact-first-csv-file-loading`; the
-  [loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md) distinguishes the
-  unmatched loader from its exact linked peers.
-- `build/scenario-command-work/` retains the historical
-  `RootCompleteRelocations` link, its commands, provider objects and stack
-  listing for provider comparisons. Use the current COFF recipe in the
-  [handoff](RE_HANDOFF.md) for the interpreter baseline. The private linked
-  recipes also read the CSV link manifest and provider objects in
-  `build/match-units/`; regenerate those with their owning units if missing.
-- C2 traces use `build/bgm-frame-work/c2.pdb`, its symbol map, `c2dis.py` and
-  `build/reimu-tail-work/opnames.json`. Keep these shared diagnostic inputs even
-  if the old Reimu or BGM trial images are discarded. Score's active address
-  formation traces (`sol69-*` and `sol98-*`, including the traced objects)
-  remain under `build/score-load-work/`.
-- The bitmap loader and upload diagnostics in `build/bitmap-texture-work/`
-  use the selected `exact-first-csv-file-loading` link. Keep the replay recipes
-  and current reports, not numbered copies of that link's trial objects and maps.
-- Keep the [UDP owner cleanup trial](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md)
-  (`build/udp-ctor-work/address-deque-tidy-ob0*`). The old BGM start trial
-  images are no longer needed: the exact BGM call chains replay through
-  `exact-first-bgm-loading-worker` and `exact-first-bgm-playback-worker`.
-- Font native witnesses and execution inputs remain under
-  `build/font-markup-stack-20261021/` and `build/font-blend-20261021/`.
-  In particular, `local.bin` in the latter is a harness input.
+`build/match-units/` and `build/origin-anchors/` contain working outputs.
+Rebuild the affected unit for fresh proof. Numbered trial COFF objects, DLLs,
+link maps and import libraries can be discarded once the useful conclusion,
+replay recipe or diagnostic evidence survives. Keep the actual provider inputs
+when a live private recipe depends on them. `--reuse` requires that trial's
+original products; rerun its build step if they were discarded.
 
-## Routine cleanup
+The Design loader, bitmap upload and CSV parser rebuild together through
+`exact-first-csv-file-loading`. The completed BGM call chains use
+`exact-first-bgm-loading-worker` and `exact-first-bgm-playback-worker`. The
+original Boost link driver recompiles its `original-*.obj` from pinned inputs.
+An old result never replaces complete comparison of an affected body, its
+owned extents and relocations.
 
-Generated products belong under `build/`; private analysis belongs under
-`.analysis/`. `build/match-units/` and `build/origin-anchors/` contain regenerable
-working outputs. Rebuild the affected units when fresh proof is
-needed. The closed BMP and profile-deck roots replay through
-`exact-first-cbitmap-bmp` and `exact-first-profile-deck-constructor`; the BMP
-palette reader replays through `exact-first-csv-file-loading`. Their numbered
-experimental link images, object files and maps are not inputs to those
-commands. The original Boost link driver recompiles every `original-*.obj`
-from pinned inputs before linking.
-Keep reference SDK/library inputs required by the configured tools. The optional VC8
-manual cache can be downloaded again with `scripts/repo-python
-scripts/reference-vc8.py --fetch`; its source manifest and page index stay in Git.
-
-Delete obsolete archives, duplicate evidence, superseded trial outputs and
-cleanup reports when they no longer serve a concrete open question. Remove
-their documentation references too. A citation alone is not a retention reason.
-Record useful conclusions and failed approaches briefly in the relevant topic
-note. Do not create another archive, per-file inventory or cleanup report to
-justify deleting old output. Preserve a special compiler context only when an
-unresolved question actually depends on inputs that are difficult to recreate.
+Delete obsolete archives, duplicate evidence, superseded products and stale
+references together. Keep scripts, useful failed approaches and evidence for
+open questions rather than a separate archive of every experiment.

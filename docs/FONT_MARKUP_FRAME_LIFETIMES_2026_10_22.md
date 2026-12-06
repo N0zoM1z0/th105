@@ -18,9 +18,9 @@ The full parser improves from 1,760 bytes and 1,041 differences to **1,735
 bytes and 901 differences**. All 63 direct call targets now agree in order,
 and all 12 absolute fields replay. The FuncInfo and unwind map match, but
 the reserved frame remains `0x318` instead of `0x31C`, changing the GS
-handler and cleanup operands. The three-byte alignment LEA at parser
-offset `+0xFD` is skipped by the source's tokenizer loop entry and is
-retained in the comparison. The target has no skipped instruction there.
+handler and cleanup operands. At the first token-length scan, the selected
+build jumps over a three-byte `lea ecx, [ecx]` at `+0xFD`; native falls
+through a one-byte NOP at `+0xFF`. Both padding sequences are compared.
 
 Capturing the pixel pointer before the dimension record gives a second
 1,744-byte candidate with 875 differences, but moves the setter call two
