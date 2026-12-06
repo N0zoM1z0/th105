@@ -5,6 +5,33 @@ v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete parser remains nonexact.
 
+## Restore the ruby surface call in the native parser
+
+The exact renderer's COFF parser now keeps `set_font_surface` out of line.
+Limiting `auto_inline(off)` to the setter definition restores the actual
+call at `0x00412359`: EAX receives the ruby owner, ECX receives the surface,
+and width, height and pitch travel on the stack. The linked setter matches
+all 45 bytes at `0x00411760`, with no relocations. Changing inlining only
+around the parser definition does not restore the call.
+
+The full parser improves from 1,760 bytes and 1,041 differences to **1,735
+bytes and 901 differences**. All 63 direct call targets now agree in order,
+and all 12 absolute fields replay. The FuncInfo and unwind map match, but
+the reserved frame remains `0x318` instead of `0x31C`, changing the GS
+handler and cleanup operands. The three-byte alignment LEA at parser
+offset `+0xFD` is skipped by the source's tokenizer loop entry and is
+retained in the comparison. The target has no skipped instruction there.
+
+Capturing the pixel pointer before the dimension record gives a second
+1,744-byte candidate with 875 differences, but moves the setter call two
+bytes late. Scoping the tokenizer restores the exact deque cleanup action
+and 1,744-byte extent in a different control, with 930 differences. Keep the
+outlined setter and its native call site; the frame and tokenizer spill
+layout are still open. The renderer remains 326/326, and all ten accepted
+peers in the other font units still match. See `sol-turn29-selected-native-parser.json`,
+`sol-turn29-surface-pointer.txt` and `sol-turn29-token-lifetimes.txt`
+under `build/font-markup-work/`.
+
 ## Keep placement delete outside the parser's CIL input
 
 The native deque unwind funclet passes two pointers to placement delete at

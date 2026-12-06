@@ -480,6 +480,10 @@ static unsigned char __cdecl decode_markup_hex(unsigned char value)
     return 0;
 }
 
+#ifdef TH105_FONT_MARKUP_PROVIDER
+// The native ruby arm calls the separate surface setter at 0x00412359.
+#pragma auto_inline(off)
+#endif
 static void __stdcall set_font_surface(TextFontOwner194 *font,
     void *surface, TextSurfaceSize size, int pitch)
 {
@@ -488,6 +492,9 @@ static void __stdcall set_font_surface(TextFontOwner194 *font,
     font->surface_height_148 = size.height;
     font->surface_pitch_dwords_150 = pitch;
 }
+#ifdef TH105_FONT_MARKUP_PROVIDER
+#pragma auto_inline(on)
+#endif
 
 static unsigned char *__stdcall blend_font_surface(TextFontOwner194 *font,
     const unsigned *source, unsigned *destination)

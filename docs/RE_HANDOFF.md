@@ -68,15 +68,14 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   keeps the index for a late vector-base reload. The signature home and reuse of the
   number rectangle seed as the map result are separate questions.
   [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- **Font markup `0x00411FA0`:** both combined links emit 1,735 of 1,744 bytes.
-  The counted string assignment, GS handler and placement cleanup are
-  restored, with two placement cleanup displacements still wrong.
-  **Renderer `0x00412670` is exact (326/326)** with its aligned frame and
-  genuine COFF parser boundary. Its call passes the font in EDX, giving a
-  native-ABI context for further parser work. After shared render changes,
-  replay `exact-first-text-font-renderer`, `gpt-web-text-font-render`,
+- **Font markup `0x00411FA0`:** the native-ABI graph now emits 1,735 of
+  1,744 bytes with 901 differences. The outlined ruby surface setter is
+  45/45, and all 63 parser calls reach their native targets in order.
+  The frame and tokenizer spill layout still differ. **Renderer `0x00412670`
+  remains exact (326/326)**. After shared render changes, replay
+  `exact-first-text-font-renderer`, `gpt-web-text-font-render`,
   `gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`.
-  [Renderer notes](TEXT_FONT_PACKED_INPUT_2026_10_22.md#complete-renderer-match-at-0x00412670).
+  [Parser notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#restore-the-ruby-surface-call-in-the-native-parser).
 - **Winsock receive loop `0x0041D7C0`:** 1,449 callable bytes versus 1,424 native.
   The forward-port reads now match their native widths; the frame and physical
   switch layout remain open. [Receive notes](NETWORK_WINSOCK_RECEIVE_2026_10_16.md#recover-both-reads-of-the-forward-port).
