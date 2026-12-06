@@ -849,8 +849,10 @@ target lacks, so LTCG does not explain the register.
     `Fighter_load_pat_data_and_palette_resources` (`0x00461B70`, 3,885/3,885 B,
     4 B); `initialize_scene_resources_43e2e0` (`0x0043E2E0`, 3,722/3,722 B, 11 B
     `[esp+0x28]`/`[esp+0x14]` swap); `CNetworkClient_advance_frame` (`0x0044EAD0`,
-    573/573 B, 2 B `[esi+0x88]+[esi+0x84]` flip); and the shared 5-byte
-    `fild`/`push edi` schedule in `0x00435360`, `0x00435740`, and `0x0045E6E0`.
+    573/573 B, 2 B `[esi+0x88]+[esi+0x84]` flip).
+    The shared `FILD`/`PUSH EDI` difference at `0x00435360`, `0x00435740`,
+    and `0x0045E6E0` is now resolved by [binding the converted pivots to const
+    float references](ANIMATION_RENDER_EDI_X87_SCHEDULING_2026_10_02.md).
 
   **The cause is LTCG.** A trial `vc8-sp1-ltcg-o2` linked build of the unchanged
   `InputStateTableUpdate.cpp` reproduces the target prologue exactly (`push ebp;

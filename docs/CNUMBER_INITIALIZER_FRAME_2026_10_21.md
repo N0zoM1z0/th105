@@ -93,6 +93,12 @@ original caller at `0x004442E3` does not read ECX after the call, so there is no
 evidence for a private ECX-preservation requirement. The calls and whole bodies
 are in `build/cnumber-frame-work/`.
 
+The const-reference form that [matches the Fighter pivots](FIGHTER_RENDER_2026_10_29.md)
+does not recover this frame. Binding the converted glyph width adds an x87
+store/reload and grows `initialize` to 110 bytes without the entry `PUSH ECX`.
+Binding the converted mode or handle keeps the 102-byte body unchanged.
+See `pi-number-argument-references.txt` under `build/cnumber-frame-work/`.
+
 Publishing the glyph width before the columns and digit fields restores the
 inlined loader's tile call at `0x0040B982`, without changing the standalone
 102-byte candidate. The loader still differs in the argument schedule and
