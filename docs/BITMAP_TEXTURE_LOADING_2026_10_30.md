@@ -56,6 +56,14 @@ destination's pointee type leaves the payload unchanged. The open question
 remains how the raw arm ends the destination's ESI lifetime after the common
 entry, not how the pointer type is spelled.
 
+The complete 1,041-byte payload is also unchanged when the uploader is a
+nonvirtual `CBitmapData` member, takes the bitmap by const reference, or is
+compiled in a separate CIL input. Passing the real locked rectangle by
+reference instead gives `RET 4`; passing it by value keeps `RET 8` but moves
+pitch onto the stack and grows the frame. Keep the scalar boundary and work
+on the cursor lifetimes inside the body. See `sol-upload-native-owner.txt`
+and `sol-upload-separate-cil.txt` under `build/bitmap-texture-work/`.
+
 ## Recover the indexed raw height test
 
 Testing the height before binding the indexed source and using a posttest
@@ -178,6 +186,14 @@ reproduces the selected payload byte for byte. Using a byte pointer in only
 one arm raises the count to 106, like an independent typed row. The shared
 lifetime, not the pointer type, accounts for this change. See
 `sol-turn27-row-ownership.txt` and `sol-turn32-row-union.txt`.
+
+Using the same scalar storage for WORD y and DWORD stride, and reciprocally
+for WORD stride and DWORD y, leaves all 1,041 bytes unchanged. A record with
+both pairs instead grows the frame to `0x14`. Overlaying the indexed row
+counter with the direct-color row pointer keeps the `0x10` frame but worsens
+all three RLE arms. Keep the independent loop variables: their observed native
+stack-slot reuse does not require a shared source object. See
+`sol-upload-row-variant.txt` and `sol-upload-reciprocal-row.txt`.
 
 ## Separate the RLE pixel cursor from the row cursor
 
