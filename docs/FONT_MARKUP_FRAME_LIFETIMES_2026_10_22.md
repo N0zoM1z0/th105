@@ -33,6 +33,15 @@ leaves the aligned prologue in place. This isolates the allocator cleanup
 from the parser's register interface, but does not replace the selected
 COFF body. See `build/font-markup-work/sol-parser-export.txt`.
 
+Naming `close + 1` for the allocation capacity aligns the first tokenizer
+call and its loop entry, lowering the full count to 529. It does so by
+computing a second pointer difference before `new[]`, rather than recovering
+the native early argument cleanup. Widening just the parsed red channel
+instead recovers `0x31C` and the GS handler at 1,744 bytes but moves four of
+the six checked-character calls and leaves 802 differences. Neither replaces
+the selected parser. See `build/font-markup-work/sol-parser-span-and-exit.txt`
+and `sol-parser-color-homes.txt` in the same directory.
+
 ## Restore the ruby surface call in the native parser
 
 The exact renderer's COFF parser now keeps `set_font_surface` out of line.

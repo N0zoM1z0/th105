@@ -42,9 +42,12 @@ still passes the receiver in EBX rather than on the stack. The D3D body remains
 The shared pointer view is not selected. See `shared-ob0-414d50-diff.txt` and
 `shared-ob0-419400-diff.txt` in the same build directory.
 
-Private replay requires restoring the retained DeviceResetListenerList.cpp only for
-the unselected mixed trial; its temporary src/library file was removed after byte
-comparison. No native jobs or scratch sources are left active. Existing exact
-initializer/registration and five lifetime methods retain their acceptance; this
-scope adds 140 authored source bytes and zero exact bytes. Continue elsewhere until
-genuine missing caller/provider context resolves the two residuals.
+The audio caller now matches independently through an ordinary COFF
+listener-list member with the native stack ABI. Applying the same boundary
+in a D3D diagnostic restores the erase path and leaves 37 unequal bytes in
+140. All remaining differences are before or at the pointer comparison at
+`0x00414D84`. The compiler leaves the argument read after the lock and
+compares via EAX; the target carries it across the lock in EBX. A typed
+predicate, `bind2nd`, and separately initialized checked endpoints did not
+move that load. Keep the existing source and focus on the argument's
+lifetime across the lock. See `build/d3d-listener-work/sol-d3d-stack-erase.txt`.
