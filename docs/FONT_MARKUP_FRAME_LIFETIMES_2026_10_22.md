@@ -55,6 +55,15 @@ renderer to 323 bytes. See `sol-font-span-byte-colors.txt`,
 `sol-font-parser-state.txt` and `sol-font-reverse-partition.txt` in the same
 build directory.
 
+Computing the copy length after allocation puts `new[]` back at
+`0x00412029`, but still defers cleanup and shrinks the frame to `0x314`.
+Using `size_t` for the length and capacity leaves the selected body
+byte-identical. Deriving the copy length from capacity minus one recovers
+the GS handler but emits 58 direct calls instead of 63. Removing the
+renderer's explicit alignment does not remove the aligned frame in the
+exported fastcall CIL parser. Keep the selected COFF parser and renderer. See
+`build/font-markup-work/sol-font-token-copy-ownership.txt`.
+
 ## Restore the ruby surface call in the native parser
 
 The exact renderer's COFF parser now keeps `set_font_surface` out of line.
