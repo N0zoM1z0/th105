@@ -14,10 +14,10 @@ void CNumber::initialize(
     int mode)
 {
     int width = right - left;
+    glyph_width_04 = static_cast<float>(width);
     columns_14 = columns;
     reserved_18 = reserved_a;
     reserved_1c = reserved_b;
-    glyph_width_04 = static_cast<float>(width);
     mode_20 = static_cast<unsigned char>(mode);
     spacing_08 = spacing;
     scale_0c = secondary_scale_10 = 1.0f;

@@ -93,12 +93,12 @@ original caller at `0x004442E3` does not read ECX after the call, so there is no
 evidence for a private ECX-preservation requirement. The calls and whole bodies
 are in `build/cnumber-frame-work/`.
 
-The loader includes and inlines the same definition. Its current candidate
-has the native **2,666 callable bytes** and exact cleanup, but still differs
-in the initialization and insertion stack homes. Computing the height before
-the field stores leaves the standalone 102-byte initializer unchanged and
-only reschedules the inlined case. See `sol132-standalone.txt` under
-`build/design-load-work/` and [the loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+Publishing the glyph width before the columns and digit fields restores the
+inlined loader's tile call at `0x0040B982`, without changing the standalone
+102-byte candidate. The loader still differs in the argument schedule and
+stack homes. The 312-byte renderer, 728-byte menu constructor and both
+getters replay exact. See `pi-design-native-dispatch-gpt-web-cnumber-runtime.json`
+and [the loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
 
 ```bash
 scripts/repo-python scripts/build.py --unit gpt-web-cnumber-runtime --compare --json

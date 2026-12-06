@@ -4,7 +4,24 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
-## Recover all seven switch destinations in a control
+## Select the full-size loader with all seven switch destinations
+
+Use the same count word for both sections, as the target does at `ESP+0x44`.
+On the typed-input form below, that is enough to restore the rectangle
+cleanup receiver at `EBP-0x3D0`. The selected 2,696-byte payload now has
+**425 differences** instead of 902. All 120 EH bytes, all seven switch words,
+and the final shared tail at `[0x0040B9DA,0x0040BA6A)` match. The gauge and
+tile initializer calls and all four list allocations are back at their
+native addresses. The first mismatch is the filename buffer at `0x0040B068`.
+
+All 22 accepted linked peers and four standalone design entries replay
+exact, and the other two incomplete linked payloads are unchanged. The
+shared number initializer's standalone body is byte-identical to its prior
+102-byte candidate. Its renderer, the menu constructor and both getters
+remain exact. See `pi-design-native-dispatch-exact-first-csv-file-loading.json`
+and `pi-design-native-dispatch-replay.json` under `build/design-load-work/`.
+
+## Earlier: recover all seven switch destinations in a control
 
 One typed input record shared by the object arms puts the number fields
 and both flip flags in their native homes: sprite `ESP+0x78`, gauge `+0x7C`.
@@ -19,8 +36,8 @@ has **482 differences**. All seven switch words, four list allocation sites,
 48 REL32 and 24 HIGHLOW fields replay. The rectangle cleanup still takes
 `EBP-0x3D4` instead of `EBP-0x3D0`; a read-only C2 trace places the rectangle
 vector four bytes too low while leaving the file owner and input record at
-their native homes. Keep the current source until the cleanup and the shared
-`CNumber` consumers have been replayed for a replacement.
+their native homes. The shared section count above resolves that cleanup
+without changing the dispatch or the complete extent.
 
 See `pi-design-gauge-typed-input-scratch.txt`,
 `pi-design-rectangle-cleanup-headers.txt` and the `+entry-id+paths-separate-path`
