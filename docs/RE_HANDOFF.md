@@ -124,8 +124,9 @@ lookup stays exact. Focus on the output pointer reloaded at the seek.
 **Completed:** wave dispatch `0x00408ED0` matches all 151 bytes. Its call at
 `0x00408F49` now witnesses the native RIFF size output in ECX and three stack
 arguments. RIFF `0x00419690` remains nonexact: a separate diagnostic link
-recovers the 459-byte extent and GS handler, leaving one displaced EBX load
-and one cleanup register difference, but reschedules the dispatcher.
+recovers the 459-byte extent and complete EH. It still displaces one EBX load
+and reschedules the dispatcher. Preserving the public destructor in the
+selected link restores the RIFF unwind action without changing its caller.
 CV3 `0x00419590` still emits 248 of 247 bytes.
 [Wave notes](WAVE_RESOURCE_DISPATCH_2026_10_31.md#verification-and-remaining-reader-work).
 

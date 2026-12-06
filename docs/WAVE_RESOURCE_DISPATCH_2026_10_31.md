@@ -63,12 +63,14 @@ and `sol-turn24-selected-service-peers.json` in `build/wave-dispatch-work/`.
 
 The same link emits 460 of 459 RIFF bytes and 248 of 247 CV3 bytes. Naming the
 four tags separately restores the RIFF `0x1C` frame and the cleanup receiver
-at `EBP-0x28`; the action still passes it in EAX instead of ECX. The linked
-reader saves EBP where native does not, shifting the body’s stack operands.
-Preserving the public `FileReaderOwner::open` entry ends that EBP save, but
-emits a 450-byte reader and regresses the dispatcher to 152 bytes. Both
-readers’ FuncInfo and unwind maps match after relocation. See
-`sol-turn24-riff-headers-visibility.txt` and
+at `EBP-0x28`. Preserving the public `FileReaderOwner` destructor keeps its
+native ECX receiver and restores the complete eight-byte RIFF unwind action.
+The destructor itself matches all 15 bytes at `0x0040CF20`, and the dispatcher
+stays exact. The linked reader still saves EBP where native does not, shifting
+its stack operands. Preserving the public `FileReaderOwner::open` entry ends
+that EBP save, but emits a 450-byte reader and regresses the dispatcher to 152
+bytes. Both readers’ FuncInfo and unwind maps match after relocation. See
+`sol-turn24-riff-headers-visibility.txt`, `sol-turn33-reader-dtor.txt` and
 `sol-turn24-ExactFirst_WaveResourceDispatch-reader-0x00419{590,690}.json` in
 `build/wave-dispatch-work/`.
 
@@ -78,8 +80,9 @@ handler. The callable has one scheduling difference: it loads the payload
 output address into EBX at `0x00419807`, after validating the payload size,
 instead of at `0x004196B8`, before calling `open`. The four-byte load and
 all three surrounding spans compare equal when aligned at their instruction
-boundaries and the call to `open` is rebased. The eight-byte cleanup action
-still uses EAX instead of ECX. This is not a canonical match.
+boundaries and the call to `open` is rebased. With the public destructor,
+the handler, cleanup action, FuncInfo and unwind map all match in this
+459-byte control. The displaced load still prevents a callable match.
 
 The output view preserves the dispatcher's length and call site, but the
 caller now forms the payload address in EAX before pushing the format. The
