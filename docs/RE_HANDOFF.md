@@ -79,9 +79,12 @@ in the font notes.
 
 Other useful leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md),
 [shared bootstrap owner and its private helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),
-[Fighter/Animation x87 scheduling](FIGHTER_RENDER_2026_10_29.md),
 [system-effect pool slot versus object lifetime](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md),
 and [archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md).
+
+The [Fighter and two shared Animation renderers](ANIMATION_RENDER_EDI_X87_SCHEDULING_2026_10_02.md)
+are exact. Keep the const float references to the signed frame pivots; plain
+float locals move the EDI save across the first `FILD`.
 
 [CTile::render](CTILE_REAL_OWNER_2026_11_02.md#exact-renderer-with-native-caller-and-angle-lookups)
 `0x004099F0` is already exact in `gpt-web-design-number-render`. Keep the integer

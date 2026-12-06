@@ -43,8 +43,8 @@ struct AnimationRenderObjectView {
 void AnimationRenderObjectView::prepare_render_transform()
 {
     AnimationRenderFrame *const frame = frame_150;
-    float const pivot_x = static_cast<float>(frame->pivot_x_04);
-    float const pivot_y = static_cast<float>(frame->pivot_y_06);
+    const float &pivot_x = frame->pivot_x_04;
+    const float &pivot_y = frame->pivot_y_06;
 
     sprite_004.sprite_000.reset_transform();
     sprite_004.sprite_000.scale_x(static_cast<float>(sprite_004.object_facing_100));
@@ -86,8 +86,8 @@ void AnimationRenderObjectView::render_to_battle_scene()
         return;
 
     AnimationRenderFrame *const frame = frame_150;
-    float const pivot_x = static_cast<float>(frame->pivot_x_04);
-    float const pivot_y = static_cast<float>(frame->pivot_y_06);
+    const float &pivot_x = frame->pivot_x_04;
+    const float &pivot_y = frame->pivot_y_06;
 
     sprite_004.sprite_000.reset_transform();
     sprite_004.sprite_000.scale_x(static_cast<float>(sprite_004.object_facing_100));

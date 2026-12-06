@@ -9276,7 +9276,7 @@ source = "src/battle/AnimationRenderTransforms.cpp"
 object = "build/match-units/GptWeb_AnimationRenderTransforms.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "RTTI-owned shared AnimationObject/CharacterObject/Object render-transform vslots +0x30/+0x34. Fresh pinned VC8 emits exact-sized 439/456-byte candidates with complete helper/global relocation closure. Both remain nonexact only on the same early lazy-EDI scheduler window: target converts pivot-x before saving EDI, candidate saves EDI first. Common reset/scale/rotate/translate semantics are source-present; no partial authored-byte credit until canonical zero-difference."
+notes = "Exact 439-byte and 456-byte roster render-transform virtuals. Const references to the converted signed frame pivots reproduce FILD before the EDI save in both bodies. The battle-scene renderer retains its relocated tail jump to CSpriteEx::finalize_render."
 
 [[units.gpt-web-animation-render-transforms.functions]]
 address = "0x00435360"
