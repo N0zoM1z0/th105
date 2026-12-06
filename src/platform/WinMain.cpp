@@ -1,6 +1,6 @@
 #include <windows.h>
 #include <string.h>
-#include "platform/ApplicationStartupOptions.hpp"
+#include "platform/ApplicationState.hpp"
 #include "ui/Fade.hpp"
 #include "engine/SceneManager.hpp"
 
@@ -18,15 +18,6 @@ extern const char startup_error_title[];
 
 extern "C" LRESULT __stdcall application_window_proc(HWND, UINT, WPARAM, LPARAM);
 bool __cdecl load_package_archive(const char *path);
-
-// Only method-call ABI is used here. Full application layout remains
-// separate; this extern view does not allocate or construct an application.
-struct ApplicationEntryView {
-    bool initialize(const ApplicationStartupOptions *options);
-    void run();
-    void shutdown();
-};
-extern ApplicationEntryView g_application_entry;
 } // namespace th105
 
 extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
@@ -95,12 +86,12 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
         return 0;
     }
     th105::load_package_archive(th105::startup_package_c);
-    if (th105::g_application_entry.initialize(&options))
-        th105::g_application_entry.run();
+    if (th105::g_application_state.initialize(&options))
+        th105::g_application_state.run();
     else
         MessageBoxA(window, th105::startup_error_message, th105::startup_error_title, 0);
     ShowWindow(window, SW_HIDE);
-    th105::g_application_entry.shutdown();
+    th105::g_application_state.shutdown();
     CloseHandle(mutex);
     return 0;
 }

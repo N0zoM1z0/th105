@@ -1,4 +1,5 @@
 #include "engine/D3DBackend.hpp"
+#include "platform/ApplicationState.hpp"
 
 namespace th105 {
 struct ApplicationMessage28 {
@@ -17,12 +18,7 @@ extern "C" __declspec(dllimport) int __stdcall GetMessageA(ApplicationMessage28 
 extern "C" __declspec(dllimport) int __stdcall TranslateMessage(const ApplicationMessage28 *);
 extern "C" __declspec(dllimport) long __stdcall DispatchMessageA(const ApplicationMessage28 *);
 bool __cdecl reset_application_d3d_device();
-struct ApplicationMessageLoopView {
-    unsigned char unreviewed_000[0x4c];
-    bool running_04c;
-    void run();
-};
-void ApplicationMessageLoopView::run()
+void ApplicationState::run()
 {
     ApplicationMessage28 message;
     void *event = CreateEventA(0, 0, 0, 0);
@@ -44,5 +40,5 @@ void ApplicationMessageLoopView::run()
     CloseHandle(event);
 }
 typedef char ApplicationMessageSize[sizeof(ApplicationMessage28) == 28 ? 1 : -1];
-typedef char ApplicationRunningOffset[offsetof(ApplicationMessageLoopView, running_04c) == 0x4c ? 1 : -1];
+typedef char ApplicationRunningOffset[offsetof(ApplicationState, running_04c) == 0x4c ? 1 : -1];
 } // namespace th105

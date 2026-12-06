@@ -14,6 +14,9 @@ class CFade;
 // from the automatic member destruction registered with the CRT.
 struct ApplicationState {
     ApplicationState();
+    bool initialize(const ApplicationStartupOptions *options);
+    void run();
+    void shutdown();
 
     void *window_00, *instance_04;
     ApplicationStartupOptions options_08;
@@ -32,6 +35,8 @@ struct ApplicationState {
     CriticalSectionWrapper scene_lock_094;
     int requested_state_0b0, active_state_0b4;
 };
+
+extern ApplicationState g_application_state;
 
 typedef char ApplicationStateSize[sizeof(ApplicationState) == 0xb8 ? 1 : -1];
 typedef char ApplicationStateOptions[offsetof(ApplicationState, options_08) == 8 ? 1 : -1];

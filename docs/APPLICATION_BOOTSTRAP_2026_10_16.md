@@ -9,7 +9,7 @@ no overlapping decode, gaps, indirect jumps or outgoing direct branches:
 
 | Entry | Instructions | Target bytes | Returns | Canonical VC8 result |
 | --- | ---: | ---: | ---: | --- |
-| `Application_initialize @ 407DA0` | 164 | 472 | 2 | 454/472, first difference +2 |
+| `ApplicationState::initialize @ 407DA0` | 164 | 472 | 2 | 458/472, first difference +2 |
 | `Application_initialize_window_paths @ 40D020` | 36 | 137 | 1 | **137/137 exact** |
 | `Application_initialize_graphics @ 4147E0` | 180 | 547 | 4 | 539/547, first difference +0 |
 | `Application_initialize_audio @ 418670` | 174 | 583 | 6 | 587/583, first difference +452 |
@@ -68,13 +68,19 @@ primary buffer through vtable offset `+8` at `0x00418884`, not `AddRef` at
 `+4`. Play uses flags 1. The source reloads the global owner after COM calls, matching target
 storage lifetime observations. GUIDs and error strings are independently pinned.
 
-`src/platform/ApplicationBootstrap.cpp` keeps the root and all three complete
-static helpers together. Ordinary `static __stdcall` helper definitions allow
-VC8 to choose private register conventions naturally; there is no external
-thiscall facade for a free helper. Narrow COM views and native API-written
-records preserve actual slots and widths. Unobserved application fields remain
-opaque; the accessed prefix is not a complete-class size claim. Existing shared
-headers and compiler flags are unchanged.
+`ApplicationState::initialize` now shares the singleton with `WinMain`, the
+message loop, shutdown and the control worker. The scene and fade calls use
+`CSceneManager` and `CFade`, and the three thread starts use the real
+`BattleThreadHandle` operations. The bootstrap still keeps all three private
+`static __stdcall` helpers in its own translation unit, so VC8 selects their
+register conventions. The API-written COM and window records are unchanged.
+
+The whole bootstrap grows from 454 to 458 bytes and drops from 451 to 445
+unequal bytes. Graphics and audio retain their complete candidate hashes;
+the path helper remains exact. The same `ApplicationState` in WinMain,
+message loop and shutdown preserves **695/695**, **177/177** and **245/245**
+respectively. Singleton construction and its cleanup still match. See
+`build/application-bootstrap-work/sol-bootstrap-actual-*.json`.
 
 ## ABI, accepted result and remaining unknowns
 

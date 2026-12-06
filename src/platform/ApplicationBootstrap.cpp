@@ -1,11 +1,17 @@
 // Complete caller/private-helper island; keep these definitions in one TU.
 // Target ABI and nonexact residuals: docs/APPLICATION_BOOTSTRAP_2026_10_16.md.
-#include "platform/ApplicationStartupOptions.hpp"
+#include "platform/ApplicationState.hpp"
 #include "platform/SystemUtilities.hpp"
 #include "engine/D3DBackend.hpp"
 #include "engine/SceneBase.hpp"
+#include "engine/SceneManager.hpp"
+#include "ui/Fade.hpp"
 #include "audio/DirectSound.hpp"
 #include <string.h>
+
+#define TH105_SEPARATE_BATTLE_THREAD_WAIT
+#include "platform/BattleThreadHandleRuntime.cpp"
+#undef TH105_SEPARATE_BATTLE_THREAD_WAIT
 
 namespace th105 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *, char *, unsigned long);
@@ -16,8 +22,6 @@ extern "C" __declspec(dllimport) unsigned __stdcall timeBeginPeriod(unsigned);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
 extern "C" __declspec(dllimport) int __stdcall ShowCursor(int);
-extern "C" __declspec(dllimport) void *__stdcall CreateThread(void *, unsigned long, unsigned long (__stdcall *)(void *), void *, unsigned long, unsigned long *);
-extern "C" __declspec(dllimport) int __stdcall SetThreadPriority(void *, int);
 extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const Guid &, void *, unsigned long, const Guid &, void **);
 
 extern void *g_bootstrap_window;
@@ -85,51 +89,14 @@ struct BootstrapAudioOptions { unsigned value; };
 typedef char BootstrapAudioOptionsSize[sizeof(BootstrapAudioOptions) == 4 ? 1 : -1];
 static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags);
 
-struct BootstrapThread8 {
-    void *handle;
-    unsigned long id;
-    void wait_for_exit();
-};
-struct BootstrapSceneManager {
-    virtual void initialize();
-    virtual void shutdown();
-    virtual void update();
-    virtual unsigned char render();
-    virtual IScene *create_scene(unsigned);
-};
-struct BootstrapFade {
-    virtual bool initialize();
-};
-struct ApplicationBootstrapView {
-    void *window_00, *instance_04;
-    ApplicationStartupOptions options_08;
-    unsigned char unknown_030[8];
-    unsigned long timestamp_038;
-    unsigned char unknown_03c[0x10];
-    bool running_04c;
-    unsigned char unknown_04d[3];
-    BootstrapThread8 control_050, graphics_058;
-    void *event_060;
-    BootstrapThread8 worker_064, scene_06c;
-    BootstrapSceneManager *manager_074;
-    BootstrapFade *fade_078;
-    IScene *previous_scene_07c, *current_scene_080;
-    unsigned char unknown_084[0x0c];
-    void *event_090;
-    CriticalSectionWrapper scene_lock_094;
-    unsigned initial_state_0b0;
-    int transition_0b4;
-    bool initialize(const ApplicationStartupOptions *options);
-};
-
-bool ApplicationBootstrapView::initialize(const ApplicationStartupOptions *options)
+bool ApplicationState::initialize(const ApplicationStartupOptions *options)
 {
     options_08 = *options;
     window_00 = options_08.window_00;
     instance_04 = options_08.instance_04;
     g_bootstrap_mode = options_08.flag_27 != 0;
-    manager_074 = static_cast<BootstrapSceneManager *>(options_08.application_callbacks_14);
-    fade_078 = static_cast<BootstrapFade *>(options_08.secondary_callbacks_1c);
+    manager_074 = static_cast<CSceneManager *>(options_08.application_callbacks_14);
+    fade_078 = static_cast<CFade *>(options_08.secondary_callbacks_1c);
     timeBeginPeriod(1);
     mt19937_seed_u32(timeGetTime());
     if (CoInitialize(0) < 0)
@@ -142,9 +109,8 @@ bool ApplicationBootstrapView::initialize(const ApplicationStartupOptions *optio
         if (!initialize_graphics(window_00, options_08.graphics_option_08,
                 options_08.graphics_option_0c, options_08.graphics_flag_25))
             return false;
-        graphics_058.wait_for_exit();
-        graphics_058.handle = CreateThread(0, 0, bootstrap_graphics_thread, 0, 0, &graphics_058.id);
-        SetThreadPriority(graphics_058.handle, -15);
+        graphics_058.start(bootstrap_graphics_thread, 0);
+        graphics_058.set_priority(-15);
         initialize_default_render_state();
     }
     if (options_08.input_enabled_21) {
@@ -167,15 +133,13 @@ bool ApplicationBootstrapView::initialize(const ApplicationStartupOptions *optio
     manager_074->initialize();
     if (fade_078)
         fade_078->initialize();
-    initial_state_0b0 = options_08.initial_state_18;
-    previous_scene_07c = current_scene_080 = 0;
-    transition_0b4 = -1;
-    current_scene_080 = manager_074->create_scene(initial_state_0b0);
-    scene_06c.wait_for_exit();
-    scene_06c.handle = CreateThread(0, 0, bootstrap_scene_thread, 0, 0, &scene_06c.id);
-    SetThreadPriority(scene_06c.handle, -15);
-    control_050.wait_for_exit();
-    control_050.handle = CreateThread(0, 0, bootstrap_control_thread, 0, 0, &control_050.id);
+    requested_state_0b0 = options_08.initial_state_18;
+    previous_scene_07c = pending_scene_080 = 0;
+    active_state_0b4 = -1;
+    pending_scene_080 = static_cast<IScene *>(manager_074->create_scene(requested_state_0b0));
+    scene_disposal_06c.start(bootstrap_scene_thread, 0);
+    scene_disposal_06c.set_priority(-15);
+    control_050.start(bootstrap_control_thread, 0);
     return true;
 }
 
@@ -286,7 +250,7 @@ static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags
 typedef char BootstrapWindowInfoSize[sizeof(BootstrapWindowInfo60) == 60 ? 1 : -1];
 typedef char BootstrapSoundCapsSize[sizeof(BootstrapSoundCaps96) == 96 ? 1 : -1];
 typedef char BootstrapSoundDescriptionSize[sizeof(DirectSoundBufferDescription) == 36 ? 1 : -1];
-typedef char BootstrapRunningOffset[offsetof(ApplicationBootstrapView, running_04c) == 0x4c ? 1 : -1];
-typedef char BootstrapManagerOffset[offsetof(ApplicationBootstrapView, manager_074) == 0x74 ? 1 : -1];
-typedef char BootstrapInitialStateOffset[offsetof(ApplicationBootstrapView, initial_state_0b0) == 0xb0 ? 1 : -1];
+typedef char BootstrapRunningOffset[offsetof(ApplicationState, running_04c) == 0x4c ? 1 : -1];
+typedef char BootstrapManagerOffset[offsetof(ApplicationState, manager_074) == 0x74 ? 1 : -1];
+typedef char BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_state_0b0) == 0xb0 ? 1 : -1];
 }
