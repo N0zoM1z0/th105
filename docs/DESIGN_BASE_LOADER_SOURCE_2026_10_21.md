@@ -27,6 +27,25 @@ bodies. See `pi-design-file-scratch-replay.json`,
 `pi-design-file-scratch-exact-first-csv-file-loading.json` and
 `pi-design-native-path-ownership.txt` under `build/design-load-work/`.
 
+## Isolate the signature address from the frame size
+
+An eight-byte-aligned record containing the zero rectangle and then the
+signature puts the first read at the native `ESP+0xAC`. It keeps all seven
+switch words and both initializer calls in place. But it grows the frame
+from `0x3E8` to `0x3F0`, moves both EH receivers and leaves the seed at
+`ESP+0x9C` rather than `+0x94`. Aligning the record type or only its local
+instance gives the same 182-difference payload. The unaligned record moves
+the file receiver four bytes earlier; the shorter load forces a jump over
+unreached alignment before the texture loop.
+
+Returning the rectangle vector from an inline factory introduces an outlined
+call, so it does not isolate the native seed lifetime. Keep the selected
+172-difference source. The remaining problem is to fit the separate signature
+and zero seed into the native frame together. See
+`pi-design-header-align-object.txt`, `pi-design-rectangle-factory.txt` and
+`PiHeaderStorage-header-rectangle-first+align-seed-replay.json` under
+`build/design-load-work/`.
+
 ## Recover the coordinate store order through guarded publication
 
 Keep the nonzero-ID test, map insertion and disable store together in an
