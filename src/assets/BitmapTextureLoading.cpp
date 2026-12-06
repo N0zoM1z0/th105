@@ -11,6 +11,15 @@ struct TextureFileLoading {
     static void __stdcall upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char format);
     static long __stdcall load(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out);
 };
+// Encoded runs are stored in the bitmap's byte buffer, not an int array.
+template<class Field>
+static __forceinline Field bitmap_run_field(const unsigned char *source, int index)
+{
+    Field field;
+    memcpy(&field, source + index * static_cast<int>(sizeof(Field)), sizeof(Field));
+    return field;
+}
+
 // The private call from load lets VC8 pass pitch and format in registers.
 void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char format)
 {
@@ -82,11 +91,11 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             break;
         }
         case 24: case 32: {
-            const int *source = reinterpret_cast<const int *>(bitmap->buffer_1c);
+            const unsigned char *source = bitmap->buffer_1c;
             unsigned stride = pitch / 4;
             RlePosition position = {0, 0};
-            int run = source[0];
-            unsigned color = source[1];
+            int run = bitmap_run_field<int>(source, 0);
+            unsigned color = bitmap_run_field<unsigned>(source, 1);
             int y = 0;
             if (y >= bitmap->field_0c) break;
             rle_row = destination;
@@ -101,8 +110,8 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                             position.index += 2;
                             position.count = 0;
                             if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
-                            run = source[position.index];
-                            color = source[position.index + 1];
+                            run = bitmap_run_field<int>(source, position.index);
+                            color = bitmap_run_field<unsigned>(source, position.index + 1);
                         }
                         ++pixel;
                     } while (++x < bitmap->field_08);

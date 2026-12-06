@@ -169,6 +169,15 @@ loader payload and all 17 accepted peers are unchanged. See
 `build/bitmap-texture-work/sol468-{upload-proof,peers}.json` and
 `sol467-dword-rle-row-join.txt` for the guard and join controls.
 
+The DWORD RLE arm now reads the run count and color from the byte buffer
+with typed field copies. VC8 folds the four copy sites into the same signed
+count and unsigned color loads. All 1,041 upload bytes, the dispatch tables
+and the other 24 entries in the CSV unit keep their canonical hashes. Using
+the same copies for WORD runs changes the frame's slot use and shifts
+several destinations; keep the existing WORD source. See
+`sol-upload-dword-field-copy-formal.json` and `sol-upload-run-record.txt`
+under `build/bitmap-texture-work/`.
+
 The remaining DWORD row is in the candidate's `ESP+0x28` instead of
 `+0x10`, and the stride is in `+0x1C` instead of `+0x28`. The first two
 preheader stores also exchange order. Reusing `pitch` for the stride is
