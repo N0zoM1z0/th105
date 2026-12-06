@@ -19495,7 +19495,7 @@ source = "src/assets/PackageArchiveLoader.cpp"
 object = "build/match-units/GptWeb_PackageArchiveLoader.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete629-byte archive-loader policy and real nine-byte API caller reviewed. Ordinary typed static helper naturally has the target ECX path/RET0 boundary but is598 bytes with a138h frame; real-source closed GL graph is627 bytes/frame148h versus target150h. Public vector push_back165 has ECX this; target41C270162 uses private ESI. That false helper binding is intentionally absent. MT decoding, unsigned index parsing, archive-count publication and ownership ordering pass100 target/source instruction-model cases with202/204 reachable target instructions; Win32/STL/registration are modeled and exception controls stop before OS unwind. No exact credit. docs/PACKAGE_ARCHIVE_LOADER_2026_10_19.md."
+notes = "Ordinary COFF has the native private ECX path entry but fails closed on a standard ECX vector call where the target uses ESI. A focused real link with the _MAX_PATH buffer reproduces the native 0x150 frame, complete cleanup EH and nine-byte wrapper; the loader remains 628/629 with 265 differences. docs/PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md."
 
 [[units.gpt-web-package-archive-loader.functions]]
 address = "0x0041BA70"

@@ -2,6 +2,7 @@
 #include "PackageArchiveStore.hpp"
 #include <new>
 #include <cstring>
+#include <stdlib.h>
 #include <string>
 #include <vector>
 
@@ -51,9 +52,9 @@ static bool load_package_archive_impl(const char *path)
     }
 
     unsigned char *cursor = index;
-    // A one-byte stored length needs at most 255 bytes plus the terminator.
-    // The original buffer declaration remains unknown.
-    char entry_path[256];
+    // Use the VC8 path extent for the filename passed to registration.
+    // The loaded byte length still controls the copy and terminator.
+    char entry_path[_MAX_PATH];
     for (unsigned int i = 0; i < entry_count; ++i) {
         // Entries follow variable-length names, so DWORD fields may be unaligned.
         unsigned int offset;

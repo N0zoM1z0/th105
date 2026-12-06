@@ -1,6 +1,24 @@
 # Archive loader template ABI and persistent analysis, 2026-10-19
 
-## Result and evidence class
+## Recover the archive path frame
+
+Using VC8 `_MAX_PATH` for the buffer passed to filename registration restores
+`load_package_archive_impl`'s `0x150` frame. The byte length still bounds the
+same copy and terminator store; the buffer still starts at settled
+`ESP+0x4C`. The original spelling of the declaration is unknown.
+
+The real static-CRT link with string allocator support and ordinary
+registration and MT seed interfaces now matches the 46-byte GS handler,
+11-byte cleanup funclet, FuncInfo and unwind map. The 9-byte wrapper matches
+and the vector insertion still uses ESI at `0x0041BB47`. The full loader
+is 628/629 bytes with 265 differences after 10 REL32 and 13 absolute-field
+replays, down from 270. The first difference at `0x0041BAD5` is a branch
+displacement; the count publication and read/registration scheduling still
+differ. The standalone COFF comparison still rejects its incompatible vector
+call. See `build/package-loader-work/sol-turn15-selected-{coff.json,link.txt}`
+and `SolTurn15Archive-selected+public-reg+public-seed.replay.json` there.
+
+## Result and evidence class (October checkpoint)
 
 The authored loader `41BA70` remains **nonexact**, with its selected ordinary
 source unchanged. No authored match, byte increment, source selection or
@@ -129,10 +147,10 @@ unaligned 138h frame. Publishing seed restores its 61-byte normal cdecl body;
 its loader can remain 628 bytes because call-sequence growth changes alignment
 padding. Equal sizes are not equal payloads.
 
-The target still has frame 150h. The current aligned controls have frame 148h,
+At this checkpoint the target had frame 150h and the aligned controls had frame 148h,
 a different count-publication join and different register/stack scheduling.
-The path buffer remains 256 in every control; its original declaration is not
-recovered from stack slack or decompiler arrays. The ordinary selected probe
+The path buffer was 256 in these controls; stack slack and decompiler arrays
+did not recover its original declaration. The ordinary selected probe
 still has a conventional ECX vector call, so the new ESI witness is not added
 as a false binding to that unit.
 
