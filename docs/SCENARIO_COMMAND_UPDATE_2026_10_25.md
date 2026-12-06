@@ -1,5 +1,19 @@
 # Scenario command interpreter 00458440
 
+## Keep the `BLACK` comparison inline and `Start` outlined
+
+The `compare(const char *)` overload expands at `BLACK` to the target's
+four-argument call, with the name length loaded and pushed through ECX.
+Inlining the same overload at `Start` adds nine bytes before case 16 and
+moves four switch destinations. Bind the C-string overload as a const member
+pointer in the `Start` arm: VC8 resolves it to the original direct SDK call
+without inlining it or emitting a pointer load.
+
+Only `0x004597A5` and `0x004597B1` change; both now match. The full 6,216-byte
+payload has **17 differences**, with all 23 switch destinations, 250 EH bytes
+and 230 ordered call sites preserved. See `pi-scenario-black-overload-proof.json`
+and `pi-scenario-black-overload-formal.json` under `build/scenario-command-work/`.
+
 ## Stage the queued word in the text wait
 
 Read the 16-bit control word before getting the queue receiver in the text

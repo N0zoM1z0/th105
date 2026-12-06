@@ -27,8 +27,7 @@ extern template void std::list<th105::ScenarioRenderEntry9C>::_Incsize(
 extern template std::string std::operator+(const char *, const std::string &);
 extern template std::string std::operator+(const std::string &, const char *);
 extern template std::string std::operator+(const std::string &, const std::string &);
-extern template int std::basic_string<char, std::char_traits<char>,
-    std::allocator<char> >::compare(const char *) const;
+template __forceinline int std::string::compare(const char *) const;
 extern template std::string::const_iterator &
     std::string::const_iterator::operator+=(int);
 
@@ -562,7 +561,7 @@ signed char CScenarioData::update()
             scenario_append_render_entry(s.render_entries_344,
                 ScenarioRenderEntry9C());
             const std::string &name = c->arg0_08;
-            if (name.compare(0, name.size(), "BLACK", 5) == 0) {
+            if (name.compare("BLACK") == 0) {
                 scenario_last_render_entry(s.render_entries_344).resource_handle_000 = 0;
                 scenario_last_render_entry(s.render_entries_344).sprite_004.set_texture(0, 0, 0, 640, 480);
                 scenario_last_render_entry(s.render_entries_344).sprite_004.set_color(0);
@@ -589,11 +588,14 @@ signed char CScenarioData::update()
             s.field_51c = static_cast<TCommand1<int> *>(command)->arg0_08;
             s.state_511 = 1;
             break;
-        case 0:
-            if (static_cast<TCommand1<std::string> *>(command)->arg0_08
-                    .compare("Start") == 0)
+        case 0: {
+            // Bind the C-string overload here to keep the native outlined call.
+            int (std::string::*const compare)(const char *) const = &std::string::compare;
+            const std::string &name = static_cast<TCommand1<std::string> *>(command)->arg0_08;
+            if ((name.*compare)("Start") == 0)
                 goto keep_running;
             break;
+        }
         case 16: {
             typedef TCommand4<std::string, int, int, int> Font;
             Font *c = static_cast<Font *>(command);
