@@ -97,6 +97,7 @@ def load_manifest(*, binary_contracts: bool = True) -> dict[str, Any]:
         raise ValueError("config/match-units.toml units must be a table")
     object_names: set[str] = set()
     addresses: set[str] = set()
+    caller_witnesses: set[str] = set()
     for name, unit in units.items():
         if not isinstance(unit, dict):
             raise ValueError(f"match unit {name!r} must be a table")
@@ -176,15 +177,32 @@ def load_manifest(*, binary_contracts: bool = True) -> dict[str, Any]:
         functions = unit.get("functions")
         if not isinstance(functions, list) or not functions:
             raise ValueError(f"match unit {name!r} must define functions")
+        unit_addresses: set[str] = set()
         for function in functions:
             if not isinstance(function, dict):
                 raise ValueError(f"match unit {name!r} has invalid function row")
             address = canonical_address(str(function.get("address", "")))
             if address not in ledger:
                 raise ValueError(f"match unit {name!r} address {address} is absent from ledger")
-            if address in addresses:
-                raise ValueError(f"function {address} occurs in multiple match units")
-            addresses.add(address)
+            if address in unit_addresses:
+                raise ValueError(f"function {address} occurs twice in {name!r}")
+            unit_addresses.add(address)
+            if "caller_witness_only" in function:
+                if (function["caller_witness_only"] is not True
+                        or unit["kind"] != "linked_candidate"
+                        or any(key in function for key in ("private_from", "private_global",
+                                                           "private_texture_global", "vtable_entry"))
+                        or not any(isinstance(other, dict)
+                                   and isinstance(other.get("private_from"), dict)
+                                   and other["private_from"].get("caller") == address
+                                   and not other["private_from"].get("through_exact_caller")
+                                   for other in functions)):
+                    raise ValueError(f"function {address} needs a private callee in its witness-only linked unit")
+                caller_witnesses.add(address)
+            else:
+                if address in addresses:
+                    raise ValueError(f"function {address} occurs in multiple match units")
+                addresses.add(address)
             if "contiguous_span" in function and not isinstance(
                 function["contiguous_span"], bool
             ):
@@ -229,6 +247,8 @@ def load_manifest(*, binary_contracts: bool = True) -> dict[str, Any]:
                         f"match unit {name!r} function {address} references "
                         f"unknown DIR32 allowlist key {allowlist_key!r}"
                     )
+    if caller_witnesses - addresses:
+        raise ValueError(f"witness-only callers lack comparison owners: {sorted(caller_witnesses - addresses)}")
     audit_real_literals(relocation_rows, manifest)
     return manifest
 
@@ -254,7 +274,7 @@ def unit_for_address(
     wanted = canonical_address(address)
     for name, unit in manifest["units"].items():
         for function in unit["functions"]:
-            if canonical_address(function["address"]) == wanted:
+            if not function.get("caller_witness_only") and canonical_address(function["address"]) == wanted:
                 return name, unit, function
     return None
 

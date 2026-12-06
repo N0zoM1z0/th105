@@ -221,6 +221,9 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
     }
 }
 
+#ifdef TH105_FONT_MARKUP_PROVIDER
+void __stdcall set_markup_color(TextFontOwner194 *, unsigned char, unsigned char, unsigned char);
+#else
 void __stdcall set_markup_color(TextFontOwner194 *font,
     unsigned char red, unsigned char green, unsigned char blue)
 {
@@ -242,6 +245,7 @@ void __stdcall set_markup_color(TextFontOwner194 *font,
         font->fallback_color_168 = (red << 16) | (green << 8) | blue;
     }
 }
+#endif
 
 static void __stdcall reset_markup_color(TextFontOwner194 *font)
 {
@@ -284,10 +288,18 @@ static __forceinline bool markup_is(const std::string &tag, const char *name, si
 #endif
 }
 
-// The standalone compiler recovers the private register entry; LTCG still
-// chooses a different register for the cursor.
+// The separate COFF parser keeps this register interface at the CIL call.
+#ifdef TH105_SEPARATE_FONT_MARKUP
+int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner194 *font,
+    const char *cursor, unsigned *width_out);
+#else
+#ifdef TH105_FONT_MARKUP_PROVIDER
+int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner194 *font,
+    const char *cursor, unsigned *width_out)
+#else
 static int __stdcall parse_text_markup(
     TextFontOwner194 *font, const char *cursor, unsigned *width_out, unsigned *height_out)
+#endif
 {
     std::deque<std::string> words;
     const char *close = strchr(cursor, '>');
@@ -389,17 +401,22 @@ static int __stdcall parse_text_markup(
     }
     return static_cast<int>(strlen(cursor));
 }
+#endif
 
 static unsigned char *__stdcall blend_font_surface(TextFontOwner194 *, const unsigned *, unsigned *);
+#ifndef TH105_FONT_MARKUP_PROVIDER
 void TextTextureFontView::render_text(const char *text, unsigned *width_out, unsigned *height_out)
 {
     int offset = 0;
-    int length = static_cast<int>(strlen(text));
-    unsigned *intermediate = 0;
+    struct __declspec(align(8)) RenderState {
+        int length;
+        unsigned *intermediate;
+    };
+    RenderState state = {static_cast<int>(strlen(text)), 0};
     if (config_00c.outline_111 != 0) {
-        intermediate = new unsigned[surface_height_148 * surface_pitch_dwords_150];
-        memset(intermediate, 0, 4 * surface_height_148 * surface_pitch_dwords_150);
-        surface_base_140 = intermediate;
+        state.intermediate = new unsigned[surface_height_148 * surface_pitch_dwords_150];
+        memset(state.intermediate, 0, 4 * surface_height_148 * surface_pitch_dwords_150);
+        surface_base_140 = state.intermediate;
     }
     if (width_out)
         *width_out = 0;
@@ -407,11 +424,15 @@ void TextTextureFontView::render_text(const char *text, unsigned *width_out, uns
         *height_out = 0;
     start_text_render(this);
 
-    while (length > offset) {
+    while (state.length > offset) {
         const unsigned char lead = static_cast<unsigned char>(text[offset]);
         unsigned character;
         unsigned char consumed;
-        if ((lead >= 0x81 && lead < 0xa0) || (lead >= 0xe0 && lead < 0xff)) {
+        if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0)) {
+        single_byte:
+            character = static_cast<unsigned>(static_cast<int>(static_cast<signed char>(lead)));
+            consumed = 1;
+        } else if (lead < 0xa0 || (lead >= 0xe0 && lead < 0xff)) {
             // JP1.06a reads a DWORD before exchanging its low two bytes.
             unsigned packed;
             memcpy(&packed, text + offset, sizeof(packed));
@@ -419,29 +440,34 @@ void TextTextureFontView::render_text(const char *text, unsigned *width_out, uns
                 | (static_cast<unsigned>(static_cast<unsigned char>(packed)) << 8);
             consumed = 2;
         } else {
-            character = static_cast<unsigned>(static_cast<int>(static_cast<signed char>(lead)));
-            consumed = 1;
+            goto single_byte;
         }
         offset += consumed;
         switch (character) {
         case '<':
+#ifdef TH105_SEPARATE_FONT_MARKUP
+            offset += th105::parse_text_markup(height_out, this, text + offset, width_out);
+#else
             offset += th105::parse_text_markup(this, text + offset, width_out, height_out);
+#endif
             break;
         case 0:
-            length = 0;
+            state.length = 0;
             break;
         default:
-            if (offset <= length)
-                draw_font_glyph(this, character, width_out, height_out);
+            if (state.length < offset)
+                break;
+            draw_font_glyph(this, character, width_out, height_out);
         }
     }
 
     finish_text_render(this);
     if (config_00c.outline_111 != 0) {
-        blend_font_surface(this, intermediate, static_cast<unsigned *>(surface_cursor_144));
-        delete[] intermediate;
+        blend_font_surface(this, state.intermediate, static_cast<unsigned *>(surface_cursor_144));
+        delete[] state.intermediate;
     }
 }
+#endif
 
 static unsigned char __cdecl decode_markup_hex(unsigned char value)
 {

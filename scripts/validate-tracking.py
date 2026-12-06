@@ -211,7 +211,7 @@ def validate_matches(
             raise ValueError(f"matches.csv:{line}: unit and evidence are required")
         configured = [
             function for function in units[row["unit"]]["functions"]
-            if int(str(function["address"]), 0) == address
+            if int(str(function["address"]), 0) == address and not function.get("caller_witness_only")
         ]
         if len(configured) != 1:
             raise ValueError(f"matches.csv:{line}: exact function is not uniquely configured")

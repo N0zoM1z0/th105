@@ -68,14 +68,15 @@ the second pop and changes the frame's stack homes. Continue with COFF.
   keeps the index for a late vector-base reload. The signature home and reuse of the
   number rectangle seed as the map result are separate questions.
   [Design notes](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
-- **Font markup `0x00411FA0`:** both links emit 1,735 of 1,744 bytes. The
-  native counted string assignment, GS handler and 23-byte placement cleanup
-  are restored; two cleanup stack displacements remain. The renderer still
-  passes the cursor in EDX instead of the font.
-  Standalone COFF remains at 516 differences. Replay the standalone
-  `gpt-web-text-font-render` and both linked consumers
-  (`gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`) after
-  changing shared render source. [Font notes](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md).
+- **Font markup `0x00411FA0`:** both combined links emit 1,735 of 1,744 bytes.
+  The counted string assignment, GS handler and placement cleanup are
+  restored, with two placement cleanup displacements still wrong.
+  **Renderer `0x00412670` is exact (326/326)** with its aligned frame and
+  genuine COFF parser boundary. Its call passes the font in EDX, giving a
+  native-ABI context for further parser work. After shared render changes,
+  replay `exact-first-text-font-renderer`, `gpt-web-text-font-render`,
+  `gpt-web-text-font-color-linked` and `gpt-web-text-texture-runtime`.
+  [Renderer notes](TEXT_FONT_PACKED_INPUT_2026_10_22.md#complete-renderer-match-at-0x00412670).
 - **Winsock receive loop `0x0041D7C0`:** 1,449 callable bytes versus 1,424 native.
   The forward-port reads now match their native widths; the frame and physical
   switch layout remain open. [Receive notes](NETWORK_WINSOCK_RECEIVE_2026_10_16.md#recover-both-reads-of-the-forward-port).

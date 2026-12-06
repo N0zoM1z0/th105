@@ -61,6 +61,48 @@ class WorkflowToolingTests(unittest.TestCase):
         with mock.patch.object(self.validator,"require_header",return_value=[row]):
             self.assertEqual(self.validator.validate_matches(functions,mapped,units,{"Example"}),1)
 
+    def test_caller_witness_cannot_receive_exact_credit(self):
+        row, functions, mapped, units = self.exact_source_fixture()
+        units["example"]["functions"][0]["caller_witness_only"] = True
+        with mock.patch.object(self.validator, "require_header", return_value=[row]):
+            with self.assertRaisesRegex(ValueError, "not uniquely configured"):
+                self.validator.validate_matches(functions, mapped, units, {"Example"})
+
+    def test_alternate_linked_caller_has_one_comparison_owner(self):
+        target = self.manifest.TARGET_CONFIG
+        with target.open("rb") as stream:
+            sha = tomllib.load(stream)["target"]["sha256"]
+        caller = dict(address="0x00412670", symbol_base="?Render@@YAXXZ")
+        leaf = dict(address="0x004119A0", symbol_base="?Begin@@YAXXZ",
+                    private_from=dict(caller=caller["address"], site="0x00412706"))
+        base = dict(kind="linked_candidate", profile="vc8-sp1-ltcg-o2", enable_gs=True,
+                    source="src/assets/TextFontRender.cpp")
+        combined = base | dict(object="build/example-combined.dll",
+                               functions=[caller | {"caller_witness_only": True}, leaf])
+        selected = base | dict(object="build/example-render.dll", functions=[caller])
+        manifest = dict(schema_version=1, target_sha256=sha,
+                        units=dict(combined=combined, selected=selected))
+        read_toml = tomllib.load
+
+        def load(stream):
+            return manifest if Path(stream.name) == self.manifest.MANIFEST else read_toml(stream)
+
+        with mock.patch.object(self.manifest.tomllib, "load", side_effect=load):
+            m = self.manifest.load_manifest(binary_contracts=False)
+            self.assertEqual(self.manifest.unit_for_address(caller["address"], m)[0], "selected")
+            witness = combined["functions"][0]
+            witness.pop("caller_witness_only")
+            with self.assertRaisesRegex(ValueError, "multiple match units"):
+                self.manifest.load_manifest(binary_contracts=False)
+            witness["caller_witness_only"] = True
+            combined["functions"].pop()
+            with self.assertRaisesRegex(ValueError, "needs a private callee"):
+                self.manifest.load_manifest(binary_contracts=False)
+            combined["functions"].append(leaf)
+            manifest["units"].pop("selected")
+            with self.assertRaisesRegex(ValueError, "lack comparison owners"):
+                self.manifest.load_manifest(binary_contracts=False)
+
     def test_unrelated_selected_source_does_not_cover_exact_match(self):
         row,functions,mapped,units=self.exact_source_fixture()
         with mock.patch.object(self.validator,"require_header",return_value=[row]):

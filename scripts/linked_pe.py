@@ -1534,6 +1534,8 @@ def preserved_member_witnesses(unit: dict, pe, functions: dict, exports: dict,
 
 
 def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | None = None) -> list[dict]:
+    if addresses and any(f.get("caller_witness_only") and f["address"] in addresses for f in unit["functions"]):
+        raise ValueError("a witness-only caller must be compared in its owning unit")
     from linked_lifecycle import (layout_inputs, validate_static_entry, object_witnesses, cleanup_eh,
                                   validate_static_runtime_initializers)
     from linked_noreturn import witness as error_tail_witness
@@ -1635,7 +1637,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         internal_refs, game_range, c.target_bytes)
     reports = []
     for function in unit["functions"]:
-        if addresses and function["address"] not in addresses:
+        if function.get("caller_witness_only") or (addresses and function["address"] not in addresses):
             continue
         cil_owner = image.with_suffix(".ltcg.obj").name
         exact_parent = None

@@ -24,6 +24,7 @@ def accepted_functions(
         name: {
             canonical_address(str(function["address"]))
             for function in unit["functions"]
+            if not function.get("caller_witness_only")
         }
         for name, unit in units.items()
     }

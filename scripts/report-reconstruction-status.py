@@ -35,7 +35,8 @@ def load() -> tuple[list[dict[str, object]], dict[str, object]]:
     units: dict[str, list[str]] = {}
     for name, unit in manifest.get("units", {}).items():
         for function in unit.get("functions", []):
-            units.setdefault(function["address"], []).append(name)
+            if not function.get("caller_witness_only"):
+                units.setdefault(function["address"], []).append(name)
 
     rows: list[dict[str, object]] = []
     for function in functions:

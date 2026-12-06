@@ -1,6 +1,33 @@
 # Text rendering: restore the observed packed input read
 
-## Native extent in the linked renderer
+## Complete renderer match at `0x00412670`
+
+The renderer now matches all **326 bytes** in `exact-first-text-font-renderer`.
+An eight-byte-aligned record holds the text length and outline buffer. The
+two lead-byte ranges share the single-byte decode without executing the
+upper-range test for `0x81..0x9F`. This restores the four native branch
+destinations, the packed DWORD read and the truncated-pair guard.
+
+The separate, unexported COFF parser provides the real call at `0x0041276A`:
+height output in ECX, font in EDX, and cursor and width output on the stack.
+Both the actual parser body and its call from the renderer are present;
+there is no ABI stub. The build compares the closed renderer with all eight
+REL32 fields and reproduces SHA-256
+`5609c1c997c0d979f17f0c9e529e3df3d6d36c52456280dfc6dd04da877c3e36`.
+The parser itself and its EH remain open.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-text-font-renderer --compare --json
+```
+
+The combined color link still supplies its four exact private leaves, using
+its own renderer only as their caller witness. The four exact COFF render
+helpers and both exact text-texture entries also replay unchanged, including
+the native caller of the renderer at `0x00409883`.
+See `build/font-markup-work/sol-turn28-exact-first-text-font-renderer-final.json`
+and the adjacent `sol-turn28-*-final*.json` reports.
+
+## Earlier: native extent in the linked renderer
 
 Initializing the cursor before measuring the string lets VC8 share the
 zero register with the intermediate-buffer initialization and both output

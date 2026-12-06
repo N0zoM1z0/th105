@@ -20347,6 +20347,7 @@ link_data_targets = [
 
 [[units.gpt-web-text-font-color-linked.functions]]
 address = "0x00412670"
+caller_witness_only = true
 symbol_base = "?render_text@TextFontOwner194@th105@@QAEXPBDPAI1@Z"
 rel32_targets = [
   "??_U@YAPAXI@Z=0x00665B8A",
@@ -20402,6 +20403,47 @@ rel32_targets = [
   "??_V@YAXPAX@Z=0x0068AA26",
   "??3@YAXPAX@Z=0x006898EA",
   "__invalid_parameter_noinfo=0x0068A143",
+]
+
+[units.exact-first-text-font-renderer]
+kind = "linked_candidate"
+source = "src/assets/TextFontRendererLinked.cpp"
+object = "build/match-units/ExactFirst_TextFontRenderer.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringOperations.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontMarkupNative.cpp"]
+notes = "Exact 326-byte renderer through the genuine COFF markup parser, unexported, with ECX height output, EDX font, and two stack arguments. The existing combined font units retain their private leaf witnesses."
+link_data_targets = [
+  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
+  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
+  "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
+  "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
+  "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
+  "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
+  "?g_text_glyph_transform@th105@@3UGlyphTransform@1@A=?g_text_glyph_transform@th105@@3UGlyphTransform@1@A",
+  "?g_text_accent_transform@th105@@3UGlyphTransform@1@A=?g_text_accent_transform@th105@@3UGlyphTransform@1@A",
+  "__imp__CreateFontA@56=__imp__CreateFontA@56",
+  "__imp__GetDC@4=__imp__GetDC@4",
+  "__imp__SelectObject@8=__imp__SelectObject@8",
+  "__imp__GetTextMetricsA@8=__imp__GetTextMetricsA@8",
+  "__imp__DeleteObject@4=__imp__DeleteObject@4",
+  "__imp__ReleaseDC@8=__imp__ReleaseDC@8",
+  "__imp__GetGlyphOutlineA@28=__imp__GetGlyphOutlineA@28",
+]
+
+[[units.exact-first-text-font-renderer.functions]]
+address = "0x00412670"
+symbol_base = "?render_text@TextFontOwner194@th105@@QAEXPBDPAI1@Z"
+rel32_targets = [
+  "??_U@YAPAXI@Z=0x00665B8A",
+  "??_V@YAXPAX@Z=0x0068AA26",
+  "_memset=0x0068A440",
+  "memset=0x0068A440",
+  "?start_text_render@th105@@YGXPAUTextFontOwner194@1@@Z=0x004119A0",
+  "?finish_text_render@th105@@YGXPAUTextFontOwner194@1@@Z=0x00411AD0",
+  "?draw_font_glyph@th105@@YGXPAUTextFontOwner194@1@IPAI1@Z=0x00411B80",
+  "?parse_text_markup@th105@@YIHPAIPAUTextFontOwner194@1@PBD0@Z=0x00411FA0",
+  "?blend_font_surface@th105@@YGPAEPAUTextFontOwner194@1@PBIPAI@Z=0x004127C0",
 ]
 
 [units.cross-v106a-animation-sprite-frame]

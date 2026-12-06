@@ -252,6 +252,14 @@ SDK tests independently reject archive/member ABI changes, wrong thunk/IAT,
 ordinal/name confusion, unpinned symbols, map owners and nonexcluded targets.
 Actual compiler/linker comparisons remain target-dependent.
 
+### Alternate caller context
+
+A linked descriptor marked `caller_witness_only = true` can anchor a private
+callee in a second compiler context. Its address must have an independent
+comparison owner. The linker still retains the caller, but the alternate
+descriptor cannot be compared or receive exact credit in that unit. The font
+color graph uses this distinction for the renderer and its private leaves.
+
 ## One in-body `catch(int)`
 
 `eh_int_catch` names the native GS handler, FuncInfo, catch entry and resume

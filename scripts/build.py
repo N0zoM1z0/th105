@@ -156,12 +156,13 @@ def compare_unit(unit: dict[str, object], json_mode: bool) -> tuple[int, list[ob
     output = repository_path(str(unit["object"]), output=True)
     if unit["kind"] == "linked_candidate":
         from workflow_manifest import unit_for_address
-        found = unit_for_address(str(unit["functions"][0]["address"]), load_manifest())
+        selected = [f for f in unit["functions"] if not f.get("caller_witness_only")]
+        found = unit_for_address(str(selected[0]["address"]), load_manifest()) if selected else None
         if found is None:
             raise ValueError("linked unit is absent from the manifest")
         command = [sys.executable, str(ROOT / "scripts/compare-linked-unit.py"),
                    found[0], "--image", str(output.relative_to(ROOT)), "--json"]
-        for function in unit["functions"]:
+        for function in selected:
             command.extend(["--address", function["address"]])
         completed = subprocess.run(command, cwd=ROOT, capture_output=True, text=True)
         payload = json.loads(completed.stdout)
