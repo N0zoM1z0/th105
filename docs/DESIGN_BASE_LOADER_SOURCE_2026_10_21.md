@@ -4,6 +4,24 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Restore the header order with a separate signature word
+
+Give the signature its own word in the file scratch record and construct
+`rectangles` with the SDK's count-only constructor. The signature address
+now takes a long displacement, and VC8 zeros all four rectangle fields with
+one register. The second read, vector constructor and handle assignment land
+at their native addresses without a jump over alignment before the texture
+loop. The full payload drops from 295 to **181 differences**. All seven
+switch words, all 120 EH bytes and every object arm are unchanged.
+
+The remaining header differences are 12 stack operands. The signature is
+at `ESP+0xDC` rather than `+0xAC`, and the compiler places the output path
+record before the two split-path buffers. That placement raises the texture
+loop's differences from 22 to 30. All 22 exact linked peers and four standalone
+entries still match. See `pi-design-signature-typed-replay.json` and
+`pi-design-signature-typed-exact-first-csv-file-loading.json` under
+`build/design-load-work/`.
+
 ## Recover the coordinate store order through guarded publication
 
 Keep the nonzero-ID test, map insertion and disable store together in an
@@ -73,9 +91,10 @@ instruction boundaries and removes the extra alignment jump. It recovers
 124 bytes, all in the header, for **171 differences** in the full payload.
 All seven switch words and the cleanup regions still match. Keep this as a
 control: the target reads the signature into a separate stack word, not
-into either filename buffer. See `pi-design-signature-buffer-control.txt`
-and `PiDesignHeaderNow-sig-scratch-filename+seed-count-only-replay.json`
-under `build/design-load-work/`.
+into either filename buffer. The selected form above uses a separate word.
+See `pi-design-signature-buffer-control.txt` and
+`PiDesignHeaderNow-sig-scratch-filename+seed-count-only-replay.json` under
+`build/design-load-work/`.
 
 Value-initializing the rectangle seed alone makes VC8 use one zero register for
 all four stores, in the native order. The first header read still takes a

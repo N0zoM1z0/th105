@@ -72,12 +72,6 @@ static inline void read_design_position(CFileReader &reader,
     object.y_10 = static_cast<float>(coordinate);
 }
 
-static inline DesignTextureRectangle empty_design_rectangle()
-{
-    DesignTextureRectangle rectangle = {0, 0, 0, 0};
-    return rectangle;
-}
-
 static __forceinline void read_design_gage_flip(CFileReader &reader,
     CDesignGage &object, unsigned int &flags)
 {
@@ -106,26 +100,25 @@ void CDesignBase::load(const char *path)
         char filename[260];
         char directory[260];
     } paths;
-    char texture_path[260];
+    struct TextureFileScratch {
+        unsigned int signature;
+        char path[260];
+    } output;
     _splitpath_s(path, 0, 0, paths.directory, 260, 0, 0, paths.filename, 256);
     CFileReader *reader = file.reader;
     unsigned int section_count;
-    {
-        unsigned int signature;
-        reader->read(&signature, 4);
-    }
+    reader->read(&output.signature, 4);
     reader->read(&section_count, 4);
-    const DesignTextureRectangle zero_rectangle = empty_design_rectangle();
-    std::vector<DesignTextureRectangle> rectangles(section_count, zero_rectangle);
+    std::vector<DesignTextureRectangle> rectangles(section_count);
     texture_handles_04.assign(section_count, 0);
     for (unsigned int index = 0; index < section_count; ++index) {
         memset(paths.filename, 0, sizeof(paths.filename));
         unsigned int filename_size;
         reader->read(&filename_size, 4);
         reader->read(paths.filename, filename_size);
-        wsprintfA(texture_path, "%s%s", paths.directory, paths.filename);
+        wsprintfA(output.path, "%s%s", paths.directory, paths.filename);
         unsigned int handle;
-        g_title_resource_manager.load_texture(&handle, texture_path, 0, 0);
+        g_title_resource_manager.load_texture(&handle, output.path, 0, 0);
         texture_handles_04.at(index) = handle;
         reader->read(&rectangles.at(index).x, 4);
         reader->read(&rectangles.at(index).y, 4);
