@@ -159,6 +159,33 @@ All 17 accepted CSV/design peers and four standalone gauge/base entries
 replay exact. The handle and rectangle vectors, list providers, and nine
 generated anchors still match. See `sol155-*` under `build/design-load-work/`.
 
+## The gauge's late handle load and the shared list tail
+
+The native gauge reads the texture index at `0x0040B6B2`, checks the rectangle
+and handle bounds, and only then reads the signed kind byte at `0x0040B707`.
+The selected loader reads the kind before the index. Splitting the handle
+bounds check from the indexed load restores the late kind read and much of
+the reader and rectangle sequence: 87 bytes in matching ordered instructions,
+up from 42 when ignoring local branch displacements. The setup
+is 139 bytes instead of the native 140. It still spills the backing pointer
+across the pushes, while native spills the index at `ESP+0x2C` and reloads
+the backing pointer. The complete payload shrinks to 2,688 bytes and has
+1,526 differences, so keep the SDK subscript in the selected source.
+
+Passing width and height as one by-value pair keeps the gauge initializer's
+360-byte extent and `RET 12`, but changes eight bytes after relocation
+replay. Packing the handle with both dimensions changes its frame and grows
+it to 363 bytes. The selected CSV/Design link still reproduces all 360 bytes
+of the real initializer, including one call and seven constant references.
+
+Using `_Insert(end(), entry)` in one more case, as in the number case, merges
+one of the four native list-node allocation calls. Naming the end iterator
+or binding it by reference does not prevent that merge. Binding the actual
+list by reference in the plain case instead reproduces the selected payload
+byte for byte. Keep the mixed insertion forms. See
+`sol-turn31-{gauge-local,gauge-materialization,gauge-packs,gauge-provider,design-list-end}.txt`
+under `build/design-load-work/`.
+
 ## Stack slot reuse in the current build
 
 Tracking ESP through native calls and switch edges finds no access to settled
