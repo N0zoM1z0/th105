@@ -4,6 +4,28 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Recover all seven switch destinations in a control
+
+One typed input record shared by the object arms puts the number fields
+and both flip flags in their native homes: sprite `ESP+0x78`, gauge `+0x7C`.
+With the whole gauge object passed to the flip helper, all seven switch
+words and all 120 EH bytes match, but the number initializer calls the tile
+eight bytes early, leaving a 2,688-byte payload.
+
+Publishing the glyph width before the other number fields restores that
+call at `0x0040B982` and the native 2,696-byte extent. With the gauge entry
+bound before its ID test and a separate output path buffer, the full control
+has **482 differences**. All seven switch words, four list allocation sites,
+48 REL32 and 24 HIGHLOW fields replay. The rectangle cleanup still takes
+`EBP-0x3D4` instead of `EBP-0x3D0`; a read-only C2 trace places the rectangle
+vector four bytes too low while leaving the file owner and input record at
+their native homes. Keep the current source until the cleanup and the shared
+`CNumber` consumers have been replayed for a replacement.
+
+See `pi-design-gauge-typed-input-scratch.txt`,
+`pi-design-rectangle-cleanup-headers.txt` and the `+entry-id+paths-separate-path`
+replay under `build/design-load-work/`.
+
 ## Select the sprite/gauge form with the native cleanup frame
 
 Put the number texture index in the same local record as its columns and
