@@ -35,6 +35,27 @@ locked destination. The full upload payload is unchanged, and the 1,106-byte
 loader, its cleanup EH, and the other 19 accepted linked entries still match
 (`sol-turn37-const-peers.json` under `build/bitmap-texture-work/`).
 
+## Recover the uploader as a private call
+
+With the ordinary source order `upload(bitmap, bits, pitch, format)` and
+no export, VC8 lowers the `__stdcall` definition to the observed private
+ECX pitch / DL format / two stack arguments / `RET 8` entry. The exact
+bitmap loader proves the call at `0x0040946D`; its own caller is the exact
+Title loader. The comparison follows those two edges before checking both
+upload switches and all 12 relocations. The complete 1,041-byte upload
+payload is unchanged (91 differences), and all 21 accepted functions in the
+CSV link still match, including the loader's 112 EH bytes.
+See `build/bitmap-texture-work/sol-private-upload-selected-formal.json`.
+
+Leaving the existing fastcall declaration unexported, or changing only its
+convention spelling, changes the common entry. Putting the bitmap and bits
+first restores it without changing any later arm. This gives the upload a
+real caller boundary instead of an export constraint. For indexed raw, sharing
+the typed source across the three raw formats or changing the common
+destination's pointee type leaves the payload unchanged. The open question
+remains how the raw arm ends the destination's ESI lifetime after the common
+entry, not how the pointer type is spelled.
+
 ## Recover the indexed raw height test
 
 Testing the height before binding the indexed source and using a posttest
@@ -587,12 +608,11 @@ the callable comprise 82 table/index bytes plus 5 alignment bytes. Metadata
 cannot inflate authored exact credit; source table equality is not claimed.
 
 TitleResourceManager load 404C90 calls loader 409080 at 404CBC. The loader calls
-DDS 4094E0 at 4090D8, then pixel upload 41AE60 at 40946D. Actual arguments fit normal
-fastcall in both new entries: loader receives height output/path in ECX/EDX and
-texture cell/width output on stack; uploader receives pitch/format in ECX/DL
-and bitmap/destination on stack. Both pop 8. Source uses these ordinary typed
-four-input declarations, not custom-register wrappers. Caller ignores upload
-EAX; source does not fabricate a bitmap-pointer return from its incidental EAX.
+DDS 4094E0 at 4090D8, then pixel upload 41AE60 at 40946D. The loader receives
+height output/path in ECX/EDX and texture cell/width output on stack; the
+uploader receives pitch/format in ECX/DL and bitmap/destination on stack.
+Both pop 8, using compiler-private entries generated from ordinary typed
+`__stdcall` declarations. The caller ignores upload EAX.
 
 ## Loader semantics
 

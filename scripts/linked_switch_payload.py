@@ -178,7 +178,7 @@ def envelope(core, function, pe, game, raw, start, address, code_size, read_targ
             raise ValueError('private linked switch requires a direct exact caller and a compact selector')
     additional = tables[1:]
     if ((additional and (len(tables) != 2 or not all('map_size' in t for t in tables)
-                         or caller_only or 'private_from' in function))
+                         or caller_only))
             or any(key in contract for key in ('tail_jumps', 'virtual_tail_jumps'))
             or (map_size and caller_only) or (alignment and not map_size)
             or any(key in function for key in (

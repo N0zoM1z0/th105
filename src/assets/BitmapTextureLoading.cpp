@@ -8,10 +8,11 @@ extern unsigned g_bitmap_texture_palette;
 extern bool g_bitmap_texture_encoded;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 struct TextureFileLoading {
-    static void __fastcall upload(unsigned pitch,unsigned char format,const CBitmapData *bitmap,void *bits);
+    static void __stdcall upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char format);
     static long __stdcall load(DdsTexture9 **output,const char *path,unsigned *width_out,unsigned *height_out);
 };
-void __fastcall TextureFileLoading::upload(unsigned pitch,unsigned char format,const CBitmapData *bitmap,void *bits)
+// The private call from load lets VC8 pass pitch and format in registers.
+void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char format)
 {
     struct RlePosition {
         int count;
@@ -248,7 +249,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                     if (lock_status == 0) {
                         if (mip->format_04 == 8 && g_bitmap_texture_palette)
                             mip->palette_18 = reinterpret_cast<const unsigned short *>(g_bitmap_texture_palette);
-                        upload(locked.pitch, mip->format_04, mip, locked.bits);
+                        upload(mip, locked.bits, locked.pitch, mip->format_04);
                         (*output)->UnlockRect(0);
                     }
                     ++level;

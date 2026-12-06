@@ -1490,6 +1490,13 @@ class LinkedPeTests(unittest.TestCase):
         self.assertEqual(len(report['replayed_jump_words']), 4)
         self.assertEqual(len(report['source_index_maps']), 2)
         self.assertEqual(compare(raw[:-1] + b'\x00')[1]['result'], 'mismatch')
+        direct = {'caller': '0x00402000', 'site': '0x00402010', 'through_exact_caller': True}
+        function['private_from'] = dict(direct, through_exact_caller=False)
+        with self.assertRaisesRegex(ValueError, 'direct exact caller'):
+            compare(raw)
+        function['private_from'] = direct
+        self.assertEqual(compare(raw)[0], native)
+        self.assertEqual(compare(raw[:-1] + b'\x00')[1]['result'], 'mismatch')
         for offset, data in [(27, b'\x51'), (67, b'\xcc'), (78, b'\x02'),
                              (68, struct.pack('<I', self.start + 9))]:
             with self.subTest(offset=offset), self.assertRaises(ValueError):
