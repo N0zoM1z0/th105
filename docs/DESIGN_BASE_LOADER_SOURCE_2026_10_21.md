@@ -4,6 +4,31 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Recover the sprite's late indexed handle load
+
+Keeping ordinary `vector::operator[]` in the setter call, with both negated
+pivots in the argument expressions, restores the early virtual slot load and
+late backing-array read. At `[0x0040B4CB,0x0040B4FE)`, 49 of 51 bytes match in
+place. The two differing bytes are the saved owner and checked index
+operands. The control enters the plain case at `0x0040B5B8`, but the gauge
+arm is six bytes early, and both EH cleanup receivers move. Forcing either
+SDK subscript inline or returning the checked index by reference does not
+improve that form.
+
+Giving the object count its own read destination and putting the three path
+buffers in one record recovers six of seven switch words (sprite, plain and
+all gauge entries). Only the index displacement at `0x0040B4F4` differs in
+that 51-byte window. The complete control emits 2,664 callable / 2,692 payload
+bytes with 1,209 differences; the number entry is three bytes late, and the
+file cleanup still reads `EBP-0x3AC` instead of `EBP-0x3A8`. Aligning the
+record's buffers restores their native 264-byte spacing but grows the frame
+and loses the matching vector cleanup. The target reads both section counts
+into `ESP+0x44`; overlaying them in this control recovers the shared storage
+but loses the gauge destinations again. Keep the selected 2,696-byte build;
+work on the receiver/count lifetimes with the direct setter expression as a
+control. See `pi-design-sprite-transport.txt`, `pi-design-aligned-paths.txt`,
+and `pi-design-count-overlay.txt` under `build/design-load-work/`.
+
 ## Recover the shared coordinate home
 
 Keeping the six number arguments in one local record restores the settled
