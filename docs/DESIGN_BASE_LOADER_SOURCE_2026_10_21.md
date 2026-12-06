@@ -199,6 +199,18 @@ scheduling. See `build/design-load-work/sol-argument-gauge-witness.json` for the
 rebased span, and `SolArgumentDesign-gage-kind-inline-replay.json` in the same
 directory for the complete comparison.
 
+Moving the mode to the last source parameter, with receiver, handle, width
+and height still in that order, keeps the private initializer exact at
+360/360. VC8 still passes ESI/EAX and pops 12 bytes, but the loader now
+sign-extends the tag before pushing height. It loads width too soon and
+still emits 37 rather than 39 bytes from the second check to the call. Binding
+the checked slot and then naming height, tag and width gives 39 bytes, but
+materializes the slot address before loading the tag instead of reloading the
+vector base late. Neither fits the complete loader. This separates source
+parameter order from the private ABI; keep the existing order and focus on
+the checked index lifetime rather than more parameter permutations. See
+`build/design-load-work/sol-gage-order-proof.json`.
+
 The native gauge reads the texture index at `0x0040B6B2`, checks the rectangle
 and handle bounds, and only then reads the signed kind byte at `0x0040B707`.
 The selected loader reads the kind before the index. Splitting the handle
