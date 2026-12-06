@@ -1,4 +1,4 @@
-"""Complete PE envelopes for one guarded switch with a shared return."""
+"""Complete PE envelopes for guarded switches, including their selector data."""
 import hashlib
 import struct
 
@@ -30,26 +30,7 @@ def compact_selector(load, jump):
     return src.mem
 
 
-def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
-           allow_guard_stack_store=False, map_size=0, alignment_sites=()):
-    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
-    decoder.detail = True
-    rows = []
-    for instruction in decoder.disasm(raw, start):
-        rows.append(instruction)
-        if instruction.mnemonic == 'ret':
-            break
-    if not rows or rows[-1].mnemonic != 'ret':
-        raise ValueError('dense switch needs its complete shared RET boundary')
-    end = rows[-1].address + rows[-1].size
-    size = end - start
-    if code_size is not None and size != code_size:
-        raise ValueError('dense switch target callable boundary differs')
-    jumps = [(index, instruction) for index, instruction in enumerate(rows)
-             if core.is_branch(instruction) and instruction.operands[0].type == x.X86_OP_MEM]
-    if len(jumps) != 1:
-        raise ValueError('dense switch needs one indirect dispatch')
-    index, jump = jumps[0]
+def inspect_dispatch(rows, index, jump, start, entries, map_size, allow_guard_stack_store):
     operand = jump.operands[0]
     memory = operand.mem
     if (jump.mnemonic != 'jmp' or memory.base or not memory.index
@@ -82,28 +63,70 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
             or compare.operands[1].imm != (map_size or entries) - 1
             or above.mnemonic != 'ja' or above.operands[0].type != x.X86_OP_IMM):
         raise ValueError('dense switch lacks its unsigned index bound')
-    offset = (memory.disp & 0xffffffff) - start
-    alignment = raw[size:offset]
-    map_offset = offset + entries * 4
-    if (offset < size or (start + offset) % 4
-            or alignment not in (b'', b'\x90', b'\x8b\xff', b'\x8d\x49\x00')
-            or len(raw) != map_offset + map_size):
+    return (memory.disp & 0xffffffff) - start, load, protected
+
+
+def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
+           allow_guard_stack_store=False, map_size=0, alignment_sites=(), additional=()):
+    decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
+    decoder.detail = True
+    rows, jumps = [], []
+    extent = start + len(raw)
+    for instruction in decoder.disasm(raw, start):
+        if instruction.address >= extent:
+            break
+        rows.append(instruction)
+        if core.is_branch(instruction) and instruction.operands[0].type == x.X86_OP_MEM:
+            jumps.append((len(rows) - 1, instruction))
+            extent = min(extent, instruction.operands[0].mem.disp & 0xffffffff)
+        if not additional and instruction.mnemonic == 'ret':
+            break
+    return_index = next((i for i in reversed(range(len(rows))) if rows[i].mnemonic == 'ret'), None)
+    if return_index is None:
+        raise ValueError('dense switch needs its complete RET boundary')
+    rows = rows[:return_index + 1]
+    end = rows[-1].address + rows[-1].size
+    size = end - start
+    if code_size is not None and size != code_size:
+        raise ValueError('dense switch target callable boundary differs')
+    if len(jumps) != 1 + len(additional) or any(i > return_index for i, _ in jumps):
+        raise ValueError('switch envelope has an unexpected indirect dispatch count')
+
+    tables, switches, protected, fields, dispatch_fields = [], {}, set(), set(), set()
+    suffix_end = size
+    for (index, jump), table in zip(jumps, [{'table_entries': entries, 'map_size': map_size}, *additional]):
+        count, selectors = table['table_entries'], table.get('map_size', 0)
+        offset, load, guarded = inspect_dispatch(rows, index, jump, start, count, selectors,
+                                                allow_guard_stack_store)
+        alignment = raw[suffix_end:offset]
+        map_offset = offset + count * 4
+        if (offset < suffix_end or (start + offset) % 4 or map_offset + selectors > len(raw)
+                or alignment not in (b'', b'\x90', b'\x8b\xff', b'\x8d\x49\x00')):
+            raise ValueError('dense switch has unaccounted alignment or trailing bytes')
+        record = dict(table_offset=offset, jump_offset=jump.address - start,
+                      alignment_hex=alignment.hex(), table_entries=count)
+        words = list(struct.unpack_from('<' + 'I' * count, raw, offset))
+        dispatch = {'table': start + offset, 'destinations': words}
+        if load is not None:
+            if ((load.operands[1].mem.disp & 0xffffffff) != start + map_offset
+                    or set(raw[map_offset:map_offset + selectors]) != set(range(count))):
+                raise ValueError('compact switch index map differs or escapes its destinations')
+            record.update(map_offset=map_offset, map_size=selectors, load_offset=load.address - start)
+            dispatch.update(load=load.address, map=start + map_offset)
+            dispatch_fields.add(load.address - start + load.disp_offset)
+        tables.append(record)
+        switches[jump.address] = dispatch
+        protected.update(guarded)
+        fields.update(offset + i * 4 for i in range(count))
+        dispatch_fields.add(jump.address - start + jump.disp_offset)
+        suffix_end = map_offset + selectors
+    if suffix_end != len(raw):
         raise ValueError('dense switch has unaccounted alignment or trailing bytes')
-    if expected is not None and (
-            expected['table_offset'] != offset or expected['jump_offset'] != jump.address - start
-            or expected['alignment_hex'] != alignment.hex()):
-        raise ValueError('dense switch target table/dispatch/alignment differs')
-    if load is not None and (
-            (load.operands[1].mem.disp & 0xffffffff) != start + map_offset
-            or set(raw[map_offset:]) != set(range(entries))
-            or expected is not None and (expected['map_offset'] != map_offset
-                                         or expected['load_offset'] != load.address - start)):
-        raise ValueError('compact switch index map differs or escapes its destinations')
-    if load is not None and not any(i.address == above.operands[0].imm for i in rows):
-        raise ValueError('compact switch default is not an owned instruction')
-    words = struct.unpack_from('<' + 'I' * entries, raw, offset)
+    if expected is not None and expected != tables:
+        raise ValueError('switch target table/dispatch/alignment differs')
     by = {instruction.address: instruction for instruction in rows}
-    if any(destination not in by or destination in protected for destination in words):
+    if any(destination not in by or destination in protected
+           for s in switches.values() for destination in s['destinations']):
         raise ValueError('dense switch destination is not an owned case instruction')
     for instruction in rows:
         if not (core.is_branch(instruction) or instruction.group(capstone.CS_GRP_CALL)):
@@ -115,10 +138,6 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
             raise ValueError('dense switch branch bypasses its index guard')
         if instruction.group(capstone.CS_GRP_CALL) and start <= destination < end:
             raise ValueError('dense switch has an internal call boundary')
-    fields = {offset + i * 4 for i in range(entries)}
-    dispatch_fields = [jump.address - start + jump.disp_offset]
-    if load is not None:
-        dispatch_fields.append(load.address - start + load.disp_offset)
     records = relocations(pe, start, len(raw))
     suffix = [(at, kind) for at, kind in records if at >= size]
     directories = getattr(pe.OPTIONAL_HEADER, 'DATA_DIRECTORY', [])
@@ -128,19 +147,19 @@ def layout(core, pe, raw, start, entries, *, code_size=None, expected=None,
                     and (directories[5].VirtualAddress, directories[5].Size) == (0, 0))
     # The hash-pinned game is fixed at its original base and strips relocations.
     # The compiler-generated comparison DLL must still own every HIGHLOW field.
-    if not fixed_target and (len(suffix) != entries or {at for at, _ in suffix} != fields
+    if not fixed_target and (len(suffix) != len(fields) or {at for at, _ in suffix} != fields
             or any(kind != 3 for _, kind in suffix)
             or any([kind for at, kind in records if at == field] != [3]
                    for field in dispatch_fields)):
         raise ValueError('switch needs every PE HIGHLOW dispatch/table relocation')
-    dispatch = {'table': start + offset, 'destinations': list(words)}
-    if load is not None:
-        dispatch.update(load=load.address, map=start + map_offset)
-    switches = {jump.address: dispatch}
-    core.decode_closed_body(raw[:size], start, switches=switches, alignment_sites=set(alignment_sites))
-    return {'code_size': size, 'table_offset': offset, 'jump_offset': jump.address - start,
-            'alignment_hex': alignment.hex(), 'destinations': list(words), 'switches': switches,
-            **({'map_offset': map_offset} if load is not None else {})}
+    pads = set(alignment_sites)
+    # Different loop entries can skip different alignment in the two builds.
+    # The CFG checker still validates each skipped instruction and compares its bytes.
+    if additional and code_size is None:
+        core.decode_closed_body(raw[:size], start, switches=switches, inferred_alignment=pads)
+    else:
+        core.decode_closed_body(raw[:size], start, switches=switches, alignment_sites=pads)
+    return {'code_size': size, 'tables': tables, 'switches': switches, 'alignment_sites': pads}
 
 
 def envelope(core, function, pe, game, raw, start, address, code_size, read_target,
@@ -157,38 +176,52 @@ def envelope(core, function, pe, game, raw, start, address, code_size, read_targ
                 or set(witness) != {'caller', 'site', 'through_exact_caller'}
                 or witness['through_exact_caller'] is not True):
             raise ValueError('private linked switch requires a direct exact caller and a compact selector')
-    if (len(tables) != 1 or any(key in contract for key in ('tail_jumps', 'virtual_tail_jumps'))
+    additional = tables[1:]
+    if ((additional and (len(tables) != 2 or not all('map_size' in t for t in tables)
+                         or caller_only or 'private_from' in function))
+            or any(key in contract for key in ('tail_jumps', 'virtual_tail_jumps'))
             or (map_size and caller_only) or (alignment and not map_size)
             or any(key in function for key in (
                 'private_global', 'private_texture_global', 'vtable_entry',
                 'error_tails', 'contiguous_span', 'owned_extent'))):
-        raise ValueError('linked switch requires one shared-return envelope')
+        raise ValueError('unsupported linked switch envelope')
     native = read_target(address, contract['size'])
     if len(native) != contract['size'] or hashlib.sha256(native).hexdigest() != contract['sha256']:
         raise ValueError('complete switch target size/hash differs')
     target = layout(core, game, native, address, contract['table_entries'],
-                    code_size=code_size, expected=contract, map_size=map_size, alignment_sites=alignment)
+                    code_size=code_size, expected=tables, map_size=map_size,
+                    alignment_sites=alignment, additional=additional)
     source = layout(core, pe, raw, start, contract['table_entries'],
-                    allow_guard_stack_store=caller_only, map_size=map_size,
-                    alignment_sites={start + site - address for site in alignment})
+                    allow_guard_stack_store=caller_only, map_size=map_size, additional=additional,
+                    alignment_sites=() if additional else {start + site - address for site in alignment})
     return source, target, native
 
 
 def finish(source, raw, canonical, start, address, native):
-    suffix = raw[source['code_size']:source['table_offset']]
-    rebased = [address + destination - start for destination in source['destinations']]
-    payload = canonical + suffix + struct.pack('<' + 'I' * len(rebased), *rebased)
-    indices = raw[source['map_offset']:] if 'map_offset' in source else b''
-    payload += indices
-    return payload, {
+    payload = bytearray(canonical + raw[source['code_size']:])
+    jump_words, maps = [], []
+    for dispatch in source['switches'].values():
+        table_offset = dispatch['table'] - start
+        for i, destination in enumerate(dispatch['destinations']):
+            rebased = address + destination - start
+            struct.pack_into('<I', payload, table_offset + i * 4, rebased)
+            jump_words.append({'source_address': destination, 'address': rebased})
+    for table in source['tables']:
+        if 'map_offset' in table:
+            offset = table['map_offset']
+            maps.append({'offset': offset, 'bytes_hex': raw[offset:offset + table['map_size']].hex()})
+    first = source['tables'][0]
+    return bytes(payload), {
         'result': 'exact' if payload == native else 'mismatch',
         'target_payload_sha256': hashlib.sha256(native).hexdigest(),
         'canonical_payload_sha256': hashlib.sha256(payload).hexdigest(),
         'target_payload_size': len(native), 'source_payload_size': len(payload),
         'source_code_size': source['code_size'],
-        'source_table_offset': source['table_offset'],
-        'source_alignment_hex': source['alignment_hex'],
-        **({'source_index_map': {'offset': source['map_offset'], 'bytes_hex': indices.hex()}} if indices else {}),
-        'replayed_jump_words': [{'source_address': destination, 'address': rebased[i]}
-                               for i, destination in enumerate(source['destinations'])],
+        'source_table_offset': first['table_offset'],
+        'source_alignment_hex': first['alignment_hex'],
+        **({'source_index_map': maps[0]} if len(maps) == 1 else {}),
+        **({'source_tables': source['tables'], 'source_index_maps': maps,
+            'source_padding_offsets': sorted(site - start for site in source['alignment_sites'])}
+           if len(maps) > 1 else {}),
+        'replayed_jump_words': jump_words,
     }

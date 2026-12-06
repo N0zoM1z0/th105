@@ -18,6 +18,17 @@ This checkpoint left the upload payload unchanged. See
 `build/bitmap-texture-work/sol-next-formal-0x00409080.json` and
 `sol-next-exact-loader-peers.json` in that directory.
 
+## Compare both upload switches in the linked unit
+
+`exact-first-csv-file-loading --address 0x0041AE60` now compares the complete
+1,041-byte upload payload rather than stopping at the first return. It follows
+both guarded switches through six returns, replays four dispatch-operand and
+eight jump-word relocations, and compares the 50 selector bytes and all
+alignment. The result still has 91 differences, starting at `0x0041AE97`;
+the canonical payload hash agrees with the independent raw replay. Use the
+linked comparison for future upload changes. Both raw direct-color arms
+and all eight case destinations still match.
+
 ## Recover the indexed raw height test
 
 Testing the height before binding the indexed source and using a posttest

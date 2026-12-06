@@ -713,7 +713,8 @@ def is_branch(instruction) -> bool:
 def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
                        external_exits: dict[int, int] | None = None,
                        alignment_sites: set[int] | None = None,
-                       switches: dict | None = None, extra_entries: tuple[int, ...] = ()) -> list:
+                       switches: dict | None = None, extra_entries: tuple[int, ...] = (),
+                       inferred_alignment: set[int] | None = None) -> list:
     decoder = capstone.Cs(capstone.CS_ARCH_X86, capstone.CS_MODE_32)
     decoder.detail = True
     instructions = list(decoder.disasm(code, start))
@@ -780,8 +781,14 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
         if instruction.group(capstone.CS_GRP_INT) or instruction.mnemonic in {"int3", "hlt", "ud2"}:
             raise ValueError("linked trap/noreturn boundaries are unsupported")
         pending.append(address + instruction.size)
-    alignment_sites = alignment_sites or set()
-    if set(by_address) - reached != alignment_sites:
+    gaps = set(by_address) - reached
+    if inferred_alignment is not None:
+        if alignment_sites or len(switches) != 2 or any("map" not in s for s in switches.values()):
+            raise ValueError("inferred padding requires two qualified compact switches")
+        alignment_sites = gaps
+    else:
+        alignment_sites = alignment_sites or set()
+    if gaps != alignment_sites:
         raise ValueError("linked body has unaccounted unreachable bytes")
     compact = any("map" in switch for switch in switches.values())
     for site in alignment_sites:
@@ -795,12 +802,14 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
                     and operands[1].type == capstone.x86.X86_OP_MEM
                     and operands[0].reg == operands[1].mem.base
                     and not (operands[1].mem.index or operands[1].mem.disp or operands[1].mem.segment))
-        compound_nop = compact and instruction.bytes.hex() in {"8bff", "8da42400000000"}
+        compound_nop = compact and instruction.bytes.hex() in {"90", "8bff", "8da42400000000"}
         if not (loop_lea or compound_nop):
             raise ValueError("declared alignment is not unreachable neutral VC8 loop padding")
         resume = site + instruction.size
         if not (compact and resume in alignment_sites) and (resume % 16 or resume not in reached):
             raise ValueError("declared loop padding does not end at a reachable aligned instruction")
+    if inferred_alignment is not None:
+        inferred_alignment.update(alignment_sites)
     return instructions
 
 
@@ -1702,6 +1711,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             raw = raw[:switch_source["code_size"]]
             source_switches = switch_source["switches"]
             target_switches = switch_target["switches"]
+            source_alignment = switch_source["alignment_sites"]
         error_exits, _, error_reports = error_tail_witness(
             sys.modules[__name__], function, pe, game, functions, exports,
             cil_owner, start, raw, target, c.target_bytes)

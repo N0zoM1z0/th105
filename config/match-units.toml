@@ -29146,6 +29146,8 @@ rel32_targets = [
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0041AE60"
 symbol_base = "?upload@TextureFileLoading@th105@@SIXIEPAVCBitmapData@2@PAX@Z"
+alignment_sites = ["0x0041B0F8", "0x0041B0FF"]
+switch_payload = { size = 1041, sha256 = "14f3720a85d0c5d20753c343bb3e5e40fcf3786965d8f2361c1cf42a072f3b8f", alignment_hex = "8bff", table_offset = 956, table_entries = 4, map_offset = 972, map_size = 25, load_offset = 40, jump_offset = 47, additional_tables = [{ alignment_hex = "8d4900", table_offset = 1000, table_entries = 4, map_offset = 1016, map_size = 25, load_offset = 612, jump_offset = 619 }] }
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x004094E0"

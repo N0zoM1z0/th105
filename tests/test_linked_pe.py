@@ -1445,6 +1445,59 @@ class LinkedPeTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'HIGHLOW'):
             compare(raw)
 
+    def test_two_compact_switches_own_both_returns_and_selector_tables(self):
+        import linked_switch_payload as switch
+
+        def body(base):
+            def dispatch(table, default):
+                return (bytes.fromhex('83f80277') + bytes([default])
+                        + bytes.fromhex('0fb688') + struct.pack('<I', base + table + 8)
+                        + bytes.fromhex('ff248d') + struct.pack('<I', base + table))
+            return (bytes.fromhex('85d2751c') + dispatch(56, 16) + bytes.fromhex('33c9c38d49008d4900')
+                    + dispatch(68, 16) + bytes.fromhex('33c9c38bff')
+                    + struct.pack('<II', base + 23, base + 25) + b'\x00\x01\x01\x90'
+                    + struct.pack('<II', base + 51, base + 53) + b'\x00\x01\x01')
+
+        raw, native = body(self.start), body(self.target)
+        pe, game = VTablePe(), VTablePe(base=0x400000)
+        for image, blob in ((pe, raw), (game, native)):
+            image.data[0x1000:0x1000 + len(blob)] = blob
+            image.DIRECTORY_ENTRY_BASERELOC = [SimpleNamespace(entries=[
+                SimpleNamespace(rva=0x1000 + at, type=3) for at in (12, 19, 40, 47, 56, 60, 68, 72)])]
+        function = {'alignment_sites': [hex(self.target + i) for i in (26, 29)],
+                    'switch_payload': {'size': 79, 'sha256': hashlib.sha256(native).hexdigest(),
+                    'alignment_hex': '8bff', 'jump_offset': 16, 'table_offset': 56,
+                    'table_entries': 2, 'load_offset': 9, 'map_offset': 64, 'map_size': 3,
+                    'additional_tables': [{'alignment_hex': '90', 'jump_offset': 44,
+                                           'table_offset': 68, 'table_entries': 2,
+                                           'load_offset': 37, 'map_offset': 76, 'map_size': 3}]}}
+        read = lambda at, size: game.get_data(at - 0x400000, size)
+
+        def compare(blob):
+            source, _, _ = switch.envelope(linked, function, pe, game, blob,
+                                            self.start, self.target, 54, read)
+            canonical, calls, refs = linked.canonicalize(blob[:54], self.start, self.target,
+                [], lambda _: self.fail('unexpected call'), self.image, self.game,
+                alignment_sites=source['alignment_sites'], switches=source['switches'])
+            self.assertEqual(calls, [])
+            self.assertEqual({r['field_offset'] for r in refs}, {12, 19, 40, 47})
+            linked.validate_body_relocations(pe, self.start, 54, refs)
+            return switch.finish(source, blob, canonical, self.start, self.target, native)
+
+        complete, report = compare(raw)
+        self.assertEqual(complete, native)
+        self.assertEqual(report['result'], 'exact')
+        self.assertEqual(len(report['replayed_jump_words']), 4)
+        self.assertEqual(len(report['source_index_maps']), 2)
+        self.assertEqual(compare(raw[:-1] + b'\x00')[1]['result'], 'mismatch')
+        for offset, data in [(27, b'\x51'), (67, b'\xcc'), (78, b'\x02'),
+                             (68, struct.pack('<I', self.start + 9))]:
+            with self.subTest(offset=offset), self.assertRaises(ValueError):
+                compare(raw[:offset] + data + raw[offset + len(data):])
+        pe.DIRECTORY_ENTRY_BASERELOC[0].entries.pop()
+        with self.assertRaisesRegex(ValueError, 'HIGHLOW'):
+            compare(raw)
+
     def test_source_only_switch_allows_one_flag_neutral_guard_store(self):
         dense, pe, game, function, raw, _, read = self.dense_fixture()
         raw = (raw[:3] + bytes.fromhex('894c2404') + raw[3:8]

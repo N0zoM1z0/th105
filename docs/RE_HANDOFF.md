@@ -129,8 +129,7 @@ and one cleanup register difference, but reschedules the dispatcher.
 CV3 `0x00419590` still emits 248 of 247 bytes.
 [Wave notes](WAVE_RESOURCE_DISPATCH_2026_10_31.md#verification-and-remaining-reader-work).
 
-Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild this unit
-once for a change in that aggregate. The unit checks accepted peers; use the
-scoped recipes in the topic notes for the nonexact roots, including upload's
-complete switch graph. The ordinary linked callable comparison alone does not
-close that upload boundary.
+Design, bitmap and CSV share `exact-first-csv-file-loading`. Rebuild that
+unit once for a change in the aggregate. The linked comparison for upload
+now includes both selector maps, both jump tables and all six return paths;
+select `--address 0x0041AE60` to inspect the full nonexact result.

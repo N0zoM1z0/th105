@@ -282,7 +282,7 @@ the unique unexported source callee. This does not compare or accept caller/EH
 bytes, and grants no field waiver in the accepted callee. Legacy `site` and
 two-`sites` behavior is unchanged. See CSV_FILE_LOADING_2026_10_29.md.
 
-## Public compact switch with a shared return
+## Public compact switches
 
 `switch_payload` can describe one compact table: an unsigned range guard,
 `MOVZX` through a byte map, and the adjacent indexed indirect jump. Both
@@ -296,6 +296,13 @@ encoded as four zero bytes.
 `eh_cleanup` checks the same closed switch CFG before comparing its handler
 and cleanup records. The [BMP loader](CBITMAP_BMP_EH_2026_10_19.md) is a
 complete example.
+
+`TextureFileLoading::upload` uses `additional_tables` for its second compact
+switch. The comparator follows both guarded dispatches through all six
+returns and compares both maps, all eight table entries and the alignment
+between the tables. The target declares its internal alignment sites; the
+source may skip different neutral VC8 padding before an aligned instruction.
+Those bytes, too, are included in the comparison.
 
 ## Private entry behind a tail forwarder
 
