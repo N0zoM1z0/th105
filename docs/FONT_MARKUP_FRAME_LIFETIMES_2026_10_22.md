@@ -64,6 +64,24 @@ renderer's explicit alignment does not remove the aligned frame in the
 exported fastcall CIL parser. Keep the selected COFF parser and renderer. See
 `build/font-markup-work/sol-font-token-copy-ownership.txt`.
 
+The exact script line parser reclaims the array-allocation argument before
+`strncpy_s` at `0x00405998`. Linking the font with the same static CRT does
+not give the native COFF parser that schedule: its canonical 1,744 bytes
+are unchanged, including the deferred cleanup. CIL still reclaims the
+argument early, but retains the aligned frame. This is a compilation-context
+difference, not a choice of CRT linkage. See `sol-font-crt-boundary.txt`.
+
+## Keep the checked word lookup and teardown boundaries
+
+The parser's `std::deque<std::string>::operator[]` (`0x00412980`) and
+`_Tidy` (`0x0040FF90`) now have formal native-object comparisons in
+`gpt-web-text-font-render`. Both also match in the exact renderer's image:
+**94/94** with three invalid-parameter calls and **152/152** with three
+delete calls. The complete parser replay retains all 14 ordinary lookup
+calls and eight ordinary cleanup calls. The remaining receiver offsets and
+EH displacements belong to the parser, not to these SDK bodies. See
+`sol-parser-deque-leaves-{coff-formal,linked-proof}.json`.
+
 ## Restore the ruby surface call in the native parser
 
 The exact renderer's COFF parser now keeps `set_font_surface` out of line.
@@ -72,6 +90,15 @@ call at `0x00412359`: EAX receives the ruby owner, ECX receives the surface,
 and width, height and pitch travel on the stack. The linked setter matches
 all 45 bytes at `0x00411760`, with no relocations. Changing inlining only
 around the parser definition does not restore the call.
+
+Keep the two dimensions by value in one record. Splitting them into scalar
+arguments moves height to EDX and changes the setter from 45 to 41 bytes.
+Keeping the record but assigning height and width individually puts height
+in EDX for the push at the caller, as in the target; width now uses EBP,
+and the complete parser still has 529 differences. An explicit SDK small-
+string storage branch likewise merges its two output stores and does not
+recover the native Ruby scan. See `sol-font-ruby-dimension-staging.txt` and
+`sol-font-ruby-storage-choice.txt` under `build/font-markup-work/`.
 
 The full parser improves from 1,760 bytes and 1,041 differences to **1,735
 bytes and 901 differences**. All 63 direct call targets now agree in order,

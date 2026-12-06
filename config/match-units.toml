@@ -20226,6 +20226,16 @@ symbol_base = "?checked_markup_character@th105@@YAAADPAV?$basic_string@DU?$char_
 rel32_targets = ["?_Xran@_String_base@std@@SAXXZ=0x00665B33"]
 
 [[units.gpt-web-text-font-render.functions]]
+address = "0x0040FF90"
+symbol_base = "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ"
+rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
+
+[[units.gpt-web-text-font-render.functions]]
+address = "0x00412980"
+symbol_base = "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
+
+[[units.gpt-web-text-font-render.functions]]
 address = "0x004128F0"
 symbol_base = "?decode_markup_hex@th105@@YAEE@Z"
 
