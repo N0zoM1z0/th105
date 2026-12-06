@@ -84,5 +84,23 @@ source 1773, authored 1793 and mapped 1800 stay unchanged. Units 759. No authore
 matches, partial native prefixes or duplicate source instantiations are counted.
 
 The subsequent compact-switch follow-up also fully matches the two larger
-parser envelopes, including all metadata rather than treating section length
-as callable length; see BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md.
+parser envelopes, including their tables; see
+[compact switch payloads](BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md).
+
+## The two large `append_set` overloads
+
+`0x006AB3F0` (3,427 bytes) follows the narrow `basic_regex_creator::append_set`
+long-set (`mpl::false_`) path; `0x006AAC70` (1,918 bytes) follows the compact
+set (`mpl::true_`) path. Both native CFGs close through `RET 8`. Their 78 and
+46 direct calls, respectively, have the same order as the original Boost
+1.40 release COFF instances. The long-set path includes three raw-buffer
+resizes and four checked string inserts; the compact-set path has two
+`isctype` calls and no such inserts. The collating transforms in both also
+resolve to the already identified Boost traits family.
+
+SP1 with `/Ob1` and the RTM control reproduce the same nonexact 3,401- and
+1,870-byte shapes. The real original-Boost LTCG build instead emits 3,647 and
+1,854 bytes. Keep both addresses in review pending complete code and EH
+replay; the call-graph result identifies the overloads but does not select
+the compiler context. See `sol-turn23-set-{candidates,call-graph}.txt` in
+`build/boost-origin-work/`.

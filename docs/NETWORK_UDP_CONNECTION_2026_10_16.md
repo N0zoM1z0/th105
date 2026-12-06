@@ -107,8 +107,14 @@ capacity remains unknown. The worker's two packet addresses are 420 apart;
 this new independent observation justified one control using two genuine
 NetworkUdpPacketBuffer41C objects with views into their 1024-byte payloads.
 That control is 992/1009, frame 860 versus target 870, and is not selected.
-No 16-byte padding or larger guessed packet is added to make the frame agree.
-Selected ordinary worker source is 945/1009, first mismatch on the frame size.
+Grouping just the live request retry count and auxiliary socket address in
+that same control recovers the 1,009-byte length and spills the request count
+as in the target, while keeping the probe count in EBX. The request count
+lands at settled `ESP+0x24` rather than `+0x14`, and the frame is `0x864`.
+This separates the counter's storage from the packet capacity question.
+Keep the selected 945-byte worker; see `sol-turn23-connection-state.txt`
+and `SolTurn23Connect-packets+group-rl.connection.diff` in
+`build/receive-loop-work/`.
 
 ## Genuine linked control and verification
 
