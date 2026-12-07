@@ -29,6 +29,23 @@ in ECX and needs a second test after advancing the head. The total rises to
 head advance. See `pi-scenario-checked-address-cursor.txt` and
 `pi-scenario-pop-postcheck.txt` under `build/scenario-command-work/`.
 
+## The result-word register shift reaches case 1
+
+On the 15-difference baseline, staging the result word repairs `0x00458AB7`
+and `0x00458ABC` but introduces 45 new differences: 14 in the exit scan and
+text-wait setup, the rest in case 1. All 23 switch destinations stay put.
+Naming the countdown value at `0x00458AD5`, binding it by reference, and
+using a local predecrement all produce the same 58-difference payload.
+The countdown is not a useful place to recover the late scratch allocation
+lost when the word is staged. See `build/scenario-current/exit.txt`.
+
+Using the unsigned upper-address helper for both continuation endpoints
+is byte-neutral. Taking the string data before adding the length as an
+integer also leaves all five endpoint differences; evaluating the length
+first moves the erase arm. Keep the original ordering and trace the
+late allocation around the checked sums rather than changing the
+arithmetic again. See `build/scenario-current/{ends,cursor}.txt`.
+
 ## Keep the `BLACK` comparison inline and `Start` outlined
 
 The `compare(const char *)` overload expands at `BLACK` to the target's
