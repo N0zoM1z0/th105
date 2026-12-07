@@ -128,7 +128,10 @@ static void __stdcall draw_text_accent_dot(TextTextureFontView *font, int center
     const int height = static_cast<int>(metrics.gmBlackBoxY);
     const unsigned stride = (bytes / metrics.gmBlackBoxY) & ~3u;
     const int bearing_top = font->font_ascent_13c - metrics.gmptGlyphOrigin.y;
-    if (bearing_top + height + position.top_y >= static_cast<int>(font->surface_height_148) ||
+    int bottom = height;
+    bottom += bearing_top;
+    bottom += top_y;
+    if (bottom >= static_cast<int>(font->surface_height_148) ||
         bearing_top + position.top_y < 0 || bytes == 0)
         return;
     unsigned char *glyph = new unsigned char[bytes];

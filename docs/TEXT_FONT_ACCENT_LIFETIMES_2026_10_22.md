@@ -2,6 +2,17 @@
 
 Scope: `TextFont_draw_text_accent_dot @ 0x00411DF0`, Japanese 1.06a target
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
+## Keep the relative bearing until the upper clip has passed
+
+Start the bottom coordinate with the first GDI height, add the relative
+bearing, then add the incoming `top_y`. VC8 now adds into ECX for the
+upper clip and keeps the bearing in EAX until `ADD EAX,EBX; JS`. This
+fixes all five clipping bytes and leaves the other bytes unchanged:
+**68 differences in 417 bytes**, first at `0x00411EA6` in the destination
+setup. The complete glyph caller still matches at 624/624, and three
+linked contexts emit the same accent body. The markup parser remains at
+208 differences. See `build/markup-current/accent-complete.json`.
+
 ## Recover the GDI prefix and pixel stores
 
 Value-initialize the metrics and rebase the incoming Y through a reference
@@ -67,7 +78,8 @@ does ADD EAX,EBX form absolute top and JS test its sign. The predecessor source
 instead constructed absolute top before both tests. Its normal outputs agree
 in the tested range, but the target-observed live bearing is lost.
 
-The selected source therefore retains a used `bearing_top` in both checks:
+The earlier relative-bearing form retained `bearing_top` in both checks,
+but VC8 still combined it with the incoming Y before the upper clip:
 
 ```cpp
 const int bearing_top = font->font_ascent_13c - metrics.gmptGlyphOrigin.y;
