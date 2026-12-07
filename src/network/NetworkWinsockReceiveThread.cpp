@@ -152,30 +152,31 @@ static __forceinline const NetworkReceiveAddress16 &request_redirect_endpoint(
 void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sender,
     const NetworkReceiveRequest18 *packet, NetworkWinsockReceiveView *owner)
 {
-    if (!owner->running_074 || owner->peer_limit_11c == 0)
+    NetworkWinsockReceiveView &state = *owner;
+    if (!state.running_074 || state.peer_limit_11c == 0)
         return;
-    if (!request_key_matches(owner->key_004, packet->key_00)
-        && !request_key_matches(owner->key_014, packet->key_00))
+    if (!request_key_matches(state.key_004, packet->key_00)
+        && !request_key_matches(state.key_014, packet->key_00))
         return;
 
     void *reply_data = 0;
     unsigned short reply_size = 0;
     int response_code;
-    NetworkReceiveLock peer_lock(&owner->peer_lock_120);
+    NetworkReceiveLock peer_lock(&state.peer_lock_120);
     NetworkReceivePeerMap::iterator it = find_receive_peer(owner, *sender);
     NetworkReceivePeer20 *peer = 0;
     NetworkUdpPacketBuffer41C outgoing;
     NetworkRequestReply51 &reply =
         *reinterpret_cast<NetworkRequestReply51 *>(outgoing.payload_1c);
-    if (it == owner->peers_0fc.end()) {
-        if (owner->active_count_118 >= owner->peer_limit_11c) {
+    if (it == state.peers_0fc.end()) {
+        if (state.active_count_118 >= state.peer_limit_11c) {
             unsigned int best = 0xffffffffU;
             unsigned int selected;
-            for (unsigned int index = 0; index < owner->peer_records_108.size(); ++index) {
-                if (owner->peer_records_108[index].slot_10 != -1
-                    && owner->peer_records_108[index].reported_value_1c < best
-                    && request_peer(owner->peer_records_108, index).reported_value_1c > 0) {
-                    best = request_peer(owner->peer_records_108, index).reported_value_1c;
+            for (unsigned int index = 0; index < state.peer_records_108.size(); ++index) {
+                if (state.peer_records_108[index].slot_10 != -1
+                    && state.peer_records_108[index].reported_value_1c < best
+                    && request_peer(state.peer_records_108, index).reported_value_1c > 0) {
+                    best = request_peer(state.peer_records_108, index).reported_value_1c;
                     selected = index;
                 }
             }
@@ -185,48 +186,48 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
             unsigned int count = 0;
             NetworkReceiveAddress16 *next = reply.redirect.endpoints_05;
             for (unsigned int offset = 0;
-                 offset < owner->peer_records_108.size() && offset < 4; ++offset) {
-                unsigned int index = (selected + offset) % owner->peer_records_108.size();
-                if (owner->peer_records_108[index].slot_10 != -1
-                    && owner->peer_records_108[index].reported_value_1c > 0) {
+                 offset < state.peer_records_108.size() && offset < 4; ++offset) {
+                unsigned int index = (selected + offset) % state.peer_records_108.size();
+                if (state.peer_records_108[index].slot_10 != -1
+                    && state.peer_records_108[index].reported_value_1c > 0) {
                     const NetworkReceiveAddress16 &address =
-                        request_redirect_endpoint(owner->peer_records_108, index);
+                        request_redirect_endpoint(state.peer_records_108, index);
                     ++count;
                     *next++ = address;
                 }
             }
             reply.redirect.count_01 = count;
-            sendto(owner->socket_028, reinterpret_cast<const char *>(&reply), 69, 0, sender, 16);
+            sendto(state.socket_028, reinterpret_cast<const char *>(&reply), 69, 0, sender, 16);
             return;
         }
-        for (unsigned int slot = 0; slot < owner->peer_records_108.size(); ++slot) {
-            if (owner->peer_records_108[slot].slot_10 != -1)
+        for (unsigned int slot = 0; slot < state.peer_records_108.size(); ++slot) {
+            if (state.peer_records_108[slot].slot_10 != -1)
                 continue;
-            NetworkReceiveLock callback_lock(&owner->callback_lock_084);
-            if (owner->callback_080) {
-                int result = owner->callback_080->route_payload(slot, &response_code,
+            NetworkReceiveLock callback_lock(&state.callback_lock_084);
+            if (state.callback_080) {
+                int result = state.callback_080->route_payload(slot, &response_code,
                     reinterpret_cast<const unsigned char *>(packet + 1), packet->size_14,
                     &reply_data, &reply_size);
                 if (result == 0) {
-                    request_peer(owner->peer_records_108, slot).endpoint_00 = *sender;
-                    request_peer(owner->peer_records_108, slot).slot_10 = slot;
-                    request_peer(owner->peer_records_108, slot).probe_count_14 = 0;
-                    request_peer(owner->peer_records_108, slot).response_code_18 = response_code;
+                    request_peer(state.peer_records_108, slot).endpoint_00 = *sender;
+                    request_peer(state.peer_records_108, slot).slot_10 = slot;
+                    request_peer(state.peer_records_108, slot).probe_count_14 = 0;
+                    request_peer(state.peer_records_108, slot).response_code_18 = response_code;
                     // The target consumes .first from the native tree
                     // insertion result (iterator plus success byte).
                     NetworkReceivePeerMap::value_type value(sender->address_04,
-                        &request_peer(owner->peer_records_108, slot));
+                        &request_peer(state.peer_records_108, slot));
                     const ReceivePeerInsertBinding binding = {&value};
                     it = request_insert_peer(
-                        static_cast<NetworkReceivePeerMap::_Mybase &>(owner->peers_0fc), binding).first;
-                    peer = &request_peer(owner->peer_records_108, slot);
-                    ++owner->active_count_118;
+                        static_cast<NetworkReceivePeerMap::_Mybase &>(state.peers_0fc), binding).first;
+                    peer = &request_peer(state.peer_records_108, slot);
+                    ++state.active_count_118;
                     break;
                 }
                 if (result == 9) {
                     reply.rejected.opcode_00 = 7;
                     reply.rejected.code_01 = response_code;
-                    sendto(owner->socket_028, reinterpret_cast<const char *>(&reply), 5, 0, sender, 16);
+                    sendto(state.socket_028, reinterpret_cast<const char *>(&reply), 5, 0, sender, 16);
                     return;
                 }
             }
@@ -237,14 +238,15 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
     if (peer == 0)
         return;
     reply.accepted.header_00.opcode_00 = 6;
+    const int packet_size = reply_size + sizeof(NetworkRequestAcceptHeader0D);
     reply.accepted.header_00.slot_01 = static_cast<unsigned char>(it->second->slot_10);
-    reply.accepted.header_00.word_03 = owner->word_024;
+    reply.accepted.header_00.word_03 = state.word_024;
     reply.accepted.header_00.code_05 = it->second->response_code_18;
     reply.accepted.header_00.size_09 = reply_size;
     if (reply_data != 0)
         memcpy(reply.accepted.payload_0d, reply_data, reply_size);
-    sendto(owner->socket_028, reinterpret_cast<const char *>(&reply),
-           reply_size + 13, 0, peer, 16);
+    sendto(state.socket_028, reinterpret_cast<const char *>(&reply),
+           packet_size, 0, peer, 16);
 }
 
 typedef char RequestHeaderSize[sizeof(NetworkReceiveRequest18) == 24 ? 1 : -1];
@@ -365,8 +367,12 @@ void NetworkWinsockReceiveView::receive_loop()
             break;
         case 5: {
             const NetworkReceiveRequest18 *request = reinterpret_cast<const NetworkReceiveRequest18 *>(payload);
+            // Preserve the handler's argument convention through LTCG.
+            typedef void (__fastcall *RequestHandler)(const NetworkReceiveAddress16 *,
+                const NetworkReceiveRequest18 *, NetworkWinsockReceiveView *);
+            const RequestHandler route_request = &network_udp_receive_request;
             if (size == request->size_14 + 24)
-                network_udp_receive_request(&sender, request, this);
+                route_request(&sender, request, this);
             break;
         }
         case 6: {

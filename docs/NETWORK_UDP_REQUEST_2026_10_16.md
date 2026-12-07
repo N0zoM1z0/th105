@@ -1,6 +1,27 @@
 # UDP request routing and peer admission
 
-## Return early when there is no peer to accept
+## Preserve the request ABI when capturing the acceptance size
+
+In receive case 5, call through a local typed `__fastcall` handler. VC8
+still emits a direct call, but now keeps ECX for the sender, EDX for the
+packet and one stack argument for the owner. With a direct source call,
+LTCG moves the owner into EDX when the acceptance size is captured early.
+The typed call avoids that rewrite without exporting the handler or
+splitting it from the receive loop.
+
+The request captures the send size immediately after writing the acceptance
+opcode and binds the owner fields through a reference. Its complete
+1,355-byte COFF body now has **74 differences**, down from 295. All 38 call
+sites and 39 relocations replay. The callback still loads the same vtable
+slot through EAX instead of EDX. The frame still reserves `0x460` rather
+than `0x468`; the GS handler and both cleanup actions differ in stack
+operands, while FuncInfo and the unwind map match.
+
+The receive loop, including all 14 switch words and 158 EH bytes, its
+accepted helpers and the ordinary thread entry remain exact. See
+`build/receive-next/request-typed-handler-{coff,coverage,eh,root}.json`.
+
+## Earlier: return early when there is no peer to accept
 
 An explicit no-peer return at the acceptance tail restores the native
 branch direction and cleanup edge in the earlier no-redirect case. The
@@ -9,11 +30,10 @@ calls stay in place, and EH replay is unchanged. The linked receive loop
 and its helpers, and the ordinary thread entry, remain exact. See
 `build/receive-next/request-early-return-{coff,eh,root}.json`.
 
-With that guard and an early send-size capture, the best COFF control has
-**74 differences in 1,355 bytes**, with all 38 call sites in place. It still
-changes the linked case 5 ABI and is not selected. Parameter order, separate
-ordinary ownership and a real CIL constructor using the same tree do not
-recover the selected caller in that control. See
+The earlier send-size control reached **74 differences in 1,355 bytes**
+but changed the linked case 5 ABI. Changing parameter order, using separate
+ordinary ownership, and adding a real CIL constructor using the same tree
+all failed to recover the exact caller. See
 `build/receive-next/request-role-liveness-early.txt`,
 `request-template-ownership.txt` and `request-real-ctor.txt`.
 
@@ -53,8 +73,8 @@ the GS handler has three. The exact receive loop, its switch and EH, the
 linked acceptance/rejection/guard helpers, and the standalone thread entry
 all replay. See `build/receive-next/request-packet-selected-{coff,eh,root}.json`.
 
-Keep the late size expression: computing it before filling the reply still
-changes the request ABI in the linked caller. The retained CIL request has
+At this stage, computing the size before filling the reply changed the
+request ABI in the linked caller. The retained CIL request has
 an unreachable eight-byte loop-alignment sequence that the simple request
 replay does not accept. The COFF comparison is the request's selected body.
 
@@ -93,8 +113,8 @@ entry. See `build/receive-next/request-insert-selected-{coff,eh,root,linked}.jso
 Computing the final send size before filling the packet brings the COFF
 probe to 1,345 bytes and 713 differences, but changes the request ABI in
 the LTCG caller: case 5 passes the owner in EDX and pushes the sender.
-Keep the late size expression. Moving the whole request to COFF restores
-case 5's argument convention but changes the larger receive loop's
+Moving the whole request to COFF restored case 5's argument convention
+but changed the larger receive loop's
 register allocation. See `build/receive-next/request-insert-late.txt` and
 `request-native-boundary.txt`.
 
