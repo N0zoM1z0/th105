@@ -29,6 +29,31 @@ Bundling all three surface scalars keeps the setter exact but lengthens the
 parser by three bytes. The two-field row record preserves
 both boundaries (`pi-markup-current-surface-record.txt`).
 
+### Final stack optimization explains the deferred allocation cleanup
+
+VC8 SP1's `LoFinalStackOpt` (`0x10C2B1D0`) merges the pending `new[]`,
+`strncpy_s` and `strtok_s` adjustments in the selected COFF parser. At
+`0x10C2B627..0x10C2B63C`, the pass refuses to carry a pending adjustment
+that is not divisible by eight across a call when the C2 graph enables
+outgoing alignment (`0x100000`). With the bit set, the four bytes after
+`new[]` stay separate, while the 16 bytes after `strncpy_s` can still merge
+with the tokenizer's 12. The exported CIL parser has this bit and also
+realigns in its prologue. The exact 399-byte script parser at `0x00405930`
+has the bit, inherits alignment (`0x200000`), and needs no `AND ESP,-8`.
+This rules out the frame instruction itself as the cause of early cleanup.
+
+A separate unexported CIL parser lacks the bit and delays cleanup again,
+even with the exact renderer. A file-local fastcall parser in the renderer's
+own CIL input gets both alignment bits and reclaims `new[]`'s argument
+without a realigned prologue. It recovers the `0x31C` reservation, the
+allocation call at `0x00412029` and the 46-byte GS handler. It still emits only
+1,721 bytes and changes the renderer. Keep the 237-difference COFF baseline;
+use the same-input control to study how the real renderer call can carry
+alignment without changing the renderer's bytes. See the
+`pi-font-final-stack-opt-*.txt`, `pi-font-stack-gates-run.txt`,
+`pi-font-call-graph-align-run.txt`, `pi-font-align-same-owner-run.txt` and
+`pi-font-aligned-inheritance.txt` logs under `build/font-markup-work/`.
+
 ### Recovering the frame does not recover the allocation schedule
 
 Grouping the tokenizer context, output pointers and lengths in one record
