@@ -32,12 +32,31 @@ the seed keeps its home but moves the zero stores after the constructor's
 argument pushes. Keep the count-only constructor. See
 `pi-design-seed-map-colors.txt` in the same directory.
 
+Changing the one-byte tag's declaration scope or giving it a one-field
+record leaves the loader unchanged. Returning it by value from an inline
+reader keeps the payload size but moves case 6. C2 puts the selected tag at
+`ESP+0x2F`, after the list-entry slot; native puts it at `+0x27`, just before
+the cursor/object-ID slot. Follow those neighboring slots rather than trying
+more tag declarations. See `pi-design-tag-storage-order.txt` and
+`sol137-frame-PiDesignSelected88.txt`.
+
 All nine emitted Design origin anchors still verify. The separate CSV deque
 origin checker has stale source closure and caller offsets on both sides of
 this change. The actual three caller edges are unchanged at `+0x2DB`,
 `+0x44D` and `+0x4CB`; rechecking those edges and the six complete helper
 bodies gives the same exact results in both images. See
 `pi-fill-paths-csv-deque-replay.json`.
+
+### The vector range-error callee is a different frame variant
+
+The two SDK `_Xran` instantiations emitted for the loader have the same
+117-byte shape as the byte-vector helper at `0x0040A8A0`. Binding the call
+and data roles also reproduces that helper's GS handler and unwind action.
+The loader calls `0x0040C350` instead: it starts with a six-byte EBP setup and
+`AND ESP,-8`. After that prefix, only frame and local displacements differ.
+The throw message, exception types, FuncInfo fields and unwind state agree.
+Treat this as a frame-recovery issue, not a different exception path. See
+`pi-design-range-error-frame.txt` under `build/design-load-work/`.
 
 ## Capture the number's height with its width
 

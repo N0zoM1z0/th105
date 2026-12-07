@@ -48,6 +48,12 @@ inside the advance helper. See `pi-scenario-pop-scalar-joint.txt`,
 `pi-scenario-pop-lvalue-refs.txt` and `pi-scenario-pop-ownership-paths.txt`
 under `build/scenario-command-work/`.
 
+Writing `count += -1` still emits `SUB EAX,1`. Naming the incremented head
+or computing the remaining count before advancing it moves the checked-read
+path and case 1. Keep the current count lifetime and compare any future
+change from the checked read through dispatch, not just the eight residual
+bytes in the tail. See `pi-scenario-pop-value-flow.txt`.
+
 Staging the word in the first scan and the result phase, but not the text
 wait, restores the native EAX load and push at `0x00458AB5`. This variant
 has 29 differences: it trades the two queue operands for fourteen changed
