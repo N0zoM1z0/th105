@@ -25,7 +25,24 @@ bytes plus 56 switch bytes. Its real switch is used as a caller witness in
 helpers including their cleanup EH. The socket+28/running+74/worker+64
 fields agree with the separately reviewed Winsock constructor and shutdown.
 
-## Recover the packet frame and checked iterator calls
+## Preserve the native peer-removal call boundary
+
+Compile `NetworkWinsockPeerRemoval.cpp` as ordinary COFF in the receive
+link. The native case 11 call uses ECX and a stack slot for the peer index;
+the all-CIL build used ESI and EBX instead, which spilled the live lock
+pointer. With the COFF input, the caller keeps the lock in EBX and matches
+all four cleanup funclets. The 46-byte GS handler, 36-byte FuncInfo and
+32-byte unwind map still match. The entry and all of case 4 differ only in
+branch and table destinations.
+
+The complete payload drops from 917 to **884 differences**. The linked root
+is 1,415 callable / 1,472 payload bytes; its exact acceptance, rejection and
+lock destructor are unchanged. The connection-start call is still specialized.
+A diagnostic export of its real body restores the four stack arguments and
+brings the root to 1,428 callable bytes, but the export is not selected.
+See `build/receive-next/coff-peer-proof.json` and `case11-provider.txt`.
+
+## Earlier: recover the packet frame and checked iterator calls
 
 Use two independent `NetworkUdpPacketBuffer41C` objects and keep the VC8
 SDK's iterator arrow outlined in the linked receive unit. Dereference the
