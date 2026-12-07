@@ -1,5 +1,16 @@
 # UDP request routing and peer admission
 
+## Initialize the redirect offset before binding the write cursor
+
+Initialize the inspected-offset counter after the copied-entry count and
+before binding the first destination. That restores the native store and
+address calculation at `0x004156F5..0x004156FC`, fixing six bytes without
+losing any. The complete 1,355-byte request now has **68 differences**. All
+38 call sites and 39 relocations still replay; the request EH is unchanged.
+The exact receive loop, switch and cleanup EH, its accepted helpers, and the
+ordinary receive thread entry all replay. See
+`build/receive-next/request-redirect-offset-{coff,coverage,eh,root}.json`.
+
 ## Preserve the request ABI when capturing the acceptance size
 
 In receive case 5, call through a local typed `__fastcall` handler. VC8

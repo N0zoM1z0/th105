@@ -184,9 +184,9 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
                 return;
             reply.redirect.opcode_00 = 8;
             unsigned int count = 0;
+            unsigned int offset = 0;
             NetworkReceiveAddress16 *next = reply.redirect.endpoints_05;
-            for (unsigned int offset = 0;
-                 offset < state.peer_records_108.size() && offset < 4; ++offset) {
+            for (; offset < state.peer_records_108.size() && offset < 4; ++offset) {
                 unsigned int index = (selected + offset) % state.peer_records_108.size();
                 if (state.peer_records_108[index].slot_10 != -1
                     && state.peer_records_108[index].reported_value_1c > 0) {
