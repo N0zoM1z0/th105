@@ -11,6 +11,17 @@ displacements still differ in that window. The complete 1,355-byte body has
 replayed. The request EH and accepted receive code are unchanged. See
 `build/receive-next/request-callback-length-{coff,coverage,eh,root}.json`.
 
+A direct CIL call with the current body emits the native `0x468` frame
+reservation and cookie displacement, but not the native argument transport.
+The VC8 SP1 trace shows `MdmAllocateFlexParam` assigning registers to the
+packet and owner at the direct boundary; the caller pushes the sender
+instead. The typed call bypasses those assignments and keeps the receive
+loop exact, but the linked request then realigns ESP and reserves `0x470`.
+The typed caller's exactness and the separate COFF request comparison are
+therefore still distinct. Making the handler a normal member does not
+restore the native linked call in this graph. See
+`build/receive-next/request-{frame-inheritance,flex-params,member}.txt`.
+
 ## Earlier: initialize the redirect offset before binding the write cursor
 
 Initialize the inspected-offset counter after the copied-entry count and

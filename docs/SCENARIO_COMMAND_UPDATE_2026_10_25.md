@@ -71,6 +71,25 @@ screen source changes. See `build/scenario-next/addrmodes-stages.txt` and
 `build/scenario-command-work/{result-remaining-9,marker-window-at,marker-window-at-joined}.addrmodes.txt`.
 Each traced object reproduces its untraced canonical payload.
 
+The earlier swap is in `OptFuncExpr`: `OptLeftWeightTree` sorts `OPADD`
+children by descending 32-bit weight, and `OptRebuildTuples` writes that
+order back. For the continuation's unchanged endpoint, the selected build
+sorts data (`0x1e9c0`) before length (`0x1dae0`). The joined control sorts
+length (`0x1f880`) before data (`0x10040`), which recovers the native
+`ADD EDX,EAX` and `CMP ESI,EDX` at `0x00458F8B`. For these compiler-local
+leaves the low part of the weight is derived from the compiler symbol
+number, so reversing `a + b` in C++ does not fix it. Look for a genuine
+endpoint capture that gives length a different symbol without losing the
+wait check, not a later register assignment change.
+
+The read-only `*.suffix-global.txt` and `*.suffix-sort.txt` traces under
+`build/scenario-command-work/` bracket the initial sort and `GlobalOptimize`.
+Both traced variants replay the same 6,216-byte payloads as their untraced
+builds, with 23 switch destinations and 280 relocations each. Replacing the
+result pop with the same SDK call used at the earlier pop site moves one
+switch destination and leaves 600 differences; sharing that helper is not
+a byte-neutral change. See `build/scenario-next/pop-shared-sdk.txt`.
+
 ## Earlier: capture the continuation length after taking the string data
 
 In case 1's continuation arm, take the data pointer, then save the length

@@ -2,15 +2,13 @@
 
 Work against the original Japanese TH10.5 v1.06a `resources/th105.exe`,
 SHA-256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-[Generated progress](PROGRESS.md) covers confirmed authored code; unresolved
-origins and boundaries are tracked separately. `implemented.csv` records
-source selection, and `matches.csv` records accepted exact bodies. A probe
-that still differs does not add exact credit.
+See [generated progress](PROGRESS.md) for accepted authored bytes and
+[local artifacts](ARTIFACTS.md) for evidence that is not tracked in Git.
 
 ## Resume
 
 Read [AGENTS.md](../AGENTS.md) and the [matching contract](BUILD_MATCHING.md).
-For reconstruction, start from the worktree and current ledgers:
+For reconstruction, confirm the worktree, target and live ledgers:
 
 ```sh
 git status --short --branch
@@ -19,82 +17,65 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
 ```
 
-Run VC8 jobs serially with `timeout` and `nice -n 19`. Replay only the edited
-unit and affected accepted consumers, including relocations, owned dispatch
-and EH. Run `python3 scripts/ci.py` before committing source or ledger changes;
-use `gpt-6.2-sol: <summary>`. Use pinned raw PE bytes unless the analyzer
-session has passed the mapped-byte checks. [Local artifact notes](ARTIFACTS.md)
-explain what can be rebuilt if an old trial object is missing.
+Use the pinned raw PE unless the chosen analyzer session passes the target
+and mapped-byte checks. Run VC8 serially with `timeout` and `nice -n 19`.
+Replay the edited unit and affected accepted consumers, including their
+relocations, dispatch data and EH. Run `python3 scripts/ci.py` before committing
+source or ledger changes. Use `gpt-6.2-sol: <summary>` for commits.
 
-## Start with `CScenarioData::update` at `0x00458440`
+## Start with Scenario `0x00458440`
 
-[`src/battle/ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp)
-contains the largest nonexact authored function. The selected COFF probe
-emits 6,121 callable / 6,216 payload bytes: **9 differences**, all 23 switch
-destinations and all 250 EH bytes match. Keep the checked upper-address sum
-for the retreating suffix endpoint, the SDK `end()` for the unchanged bound,
-and the `@` test before the `\` test.
-The slot activity query and character lookup remain outlined.
+[`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
+largest nonexact authored function. Its selected COFF object has **9 differences
+in 6,216 bytes**: 6,121 callable bytes plus dispatch alignment and table.
+All 23 destinations, 250 EH bytes and 230 ordered calls match.
 
 ```sh
 timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 ```
 
-A mismatch is expected. This workspace also has the local envelope and
-ordered-call checks:
+A mismatch is expected. The local full EH and ordered-call witness is
+`build/scenario-command-work/sol-scenario-coverage.py`; the retained result is
+`build/scenario-next/result-remaining-coverage.json`.
 
-```sh
-scripts/repo-python build/scenario-command-work/sol-scnext-envelope.py build/match-units/ExactFirst_ScenarioCommandUpdate.obj
-scripts/repo-python build/scenario-command-work/sol-scenario-coverage.py
-```
+- **Result pop `0x00458A57`:** Move the capacity load after the zero-count
+  branch while keeping EAX for count, EDX for capacity, ECX for head and
+  `ADD EAX,-1`. The earlier SDK pop at `0x0045870E` is the native reference.
+  Substituting the same helper at the result site changed one switch
+  destination and the exit codegen; keep the selected snapshot and staged word.
+- **Continuation upper sums `0x00458F4F` and `0x00458F8B`:** Preserve the
+  matching wait arm while revisiting endpoint capture. VC8 sorts the additions
+  by expression weight before address formation. The shared raw-pointer
+  control fixes the latter sum at the cost of the wait check. See the
+  [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md#snapshot-the-result-deques-count-and-capacity).
 
-- At `0x00458A57`, put the zero-count branch before the capacity load
-  without losing the native EDX/ECX assignment or `ADD EAX,-1`. The
-  two-field deque snapshot and staged queued word recover those operations
-  and the exit scan together.
-- The remaining four bytes are in the continuation suffix's two upper-bound
-  sums. Keeping the post-pop count separate restores the wait suffix without
-  changing the result-pop instructions. A shared raw-pointer helper fixes
-  the continuation's second sum but loses the two wait operands.
+## Other high-priority roots
 
-See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) and
-`build/scenario-next/result-remaining-coverage.json` for the complete replay.
-
-## Other high-priority functions
-
-| Root | Current evidence and useful next step |
+| Root | Selected baseline and next action |
 | --- | --- |
-| [`CDesignBase::load` `0x0040B000`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#let-ltcg-see-the-rectangle-fill-without-changing-its-abi) | Selected: 88 differences in 2,696 bytes. All seven switch words and 120 EH bytes match. The three paths and signature occupy their native homes. Keep the public cdecl fill visible to LTCG. The number arm needs different stack groups before sorting: native shares converted spacing with the other arms' list entry, and columns with the number list receiver. Then track the three sort ties: tag/ID/list entry, map arguments plus seed, and map return buffers. The caller already materializes the gauge's slot address before C2 register allocation. Splitting the check from the indexed fetch recovers the fetch but moves case 6. Keep the 39-byte gauge call setup as the baseline. |
-| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#capture-the-ruby-byte-count-before-choosing-its-storage) | The COFF parser in `exact-first-text-font-renderer` emits 1,744 bytes with 208 differences. Keep the two-field surface row and the renderer's lead-byte split in the Ruby scan. Keep the parser-local destructor declaration. Same-input CIL adds four bytes in `MdmFixFrameAlignment` for scalar Ruby locals, restoring the shared `ESP+0x18` slot, `0x31C` frame and early `new[]` cleanup. Calling through a typed fastcall pointer restores the exact renderer and native argument registers, but loses inherited alignment and makes the parser realign ESP. Keep the COFF provider until the CIL form preserves both. The related [accent rasterizer `0x00411DF0`](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#recover-the-gdi-prefix-and-pixel-stores) is down to 68 differences in 417 bytes, with both clipping checks exact. |
-| [Winsock receive chain](NETWORK_WINSOCK_RECEIVE_2026_10_16.md#exact-receive-loop-pass-the-endpoint-list-view-by-value) | Receive loop `0x0041D7C0` is exact: 1,424 callable bytes, 14 switch destinations and 158 EH bytes. The separate endpoint-list body `0x00415C10` is 443 linked bytes vs. 315 native; its caller ABI is now fixed. The [request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#capture-the-promoted-payload-size-before-the-callback) emits all 1,355 COFF bytes with 53 differences. The redirect preheader and callback registers now match; all 38 call sites and targets are in place. Keep the typed fastcall handler in case 5. Recover the `0x468` frame, the remaining stack homes and the callback EH-state store order. The [connection worker `0x00415D60`](NETWORK_UDP_CONNECTION_2026_10_16.md#give-each-handshake-packet-its-own-aligned-storage) emits 1,009 bytes with 75 differences. Separate aligned packet owners restore the native payload homes and keep the scalar homes. Keep the worker's separate COFF TU so the request probe retains its codegen. Recover the last four frame bytes, the copy-path WORD reload and the initial vector check's schedule. Its [start helper `0x00415340`](NETWORK_UDP_CONNECTION_2026_10_16.md#align-the-connection-handoff-on-the-stack) now matches its 79 EH bytes and emits all 542 body bytes with 272 differences. |
-| [Bitmap uploader `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md#read-the-indexed-run-length-as-a-byte-field) | 65 differences in 954 callable / 1,041 payload bytes. The typed byte loads recover the indexed RLE registers, leaving four instruction-order bytes in that arm. Both switch tables and the direct-color raw arms match. A typed WORD row plus a DWORD pixel offset recovers the DWORD instruction order but moves both row counters into the incoming bits slot. Reproduce the native stack groups before selecting either loop. The indexed-raw cursor split changes registers, not stack packing. The exact loader at `0x00409080` proves the private ABI. |
+| [Design loader `0x0040B000`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#let-ltcg-see-the-rectangle-fill-without-changing-its-abi) | 88 differences / 2,696 bytes; seven switch destinations and 120 EH bytes match. Keep the genuine cdecl rectangle fill visible to LTCG and the 39-byte gauge setup. Start with the number arm's stack groups: converted spacing shares a word with the list entry, and columns with the list receiver in the target. |
+| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#a-typed-parser-call-preserves-the-abi-but-loses-inherited-alignment) | 208 differences / 1,744 bytes in the native-ABI COFF parser linked into `exact-first-text-font-renderer`. The configured linked comparison checks the exact 326-byte renderer; the parser itself is a separate body/EH diagnostic. Preserve the surface row and Ruby range split. Same-input CIL can recover early `new[]` cleanup, but the typed call restores the ABI at the cost of inherited stack alignment. The [accent rasterizer](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#recover-the-gdi-prefix-and-pixel-stores) has 68 differences / 417 bytes. |
+| [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#capture-the-promoted-payload-size-before-the-callback) | 53 differences / 1,355 COFF bytes; all 38 calls and 39 relocations replay. Keep typed case 5 in the exact receive loop. A direct CIL call restores the `0x468` frame reservation but moves the owner into EDX; do not select it. Trace COFF stack-group sharing and the callback EH-state store. |
+| [UDP worker `0x00415D60` and start `0x00415340`](NETWORK_UDP_CONNECTION_2026_10_16.md#give-each-handshake-packet-its-own-aligned-storage) | Worker: 75 differences / 1,009 bytes; preserve the separate aligned packet owners and COFF TU. Focus on the final frame word, WORD reload and first vector check schedule. Start: 272 differences / 542 bytes, all 79 EH bytes match. Start-call changes must preserve receive and MenuConnect. |
+| [Bitmap uploader `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md#read-the-indexed-run-length-as-a-byte-field) | 65 differences / 1,041 bytes; both switch tables and direct-color raw paths match. Recover indexed-raw cursor and row stack homes without changing the loader's private call ABI. |
 
-Design, bitmap, the package opener, and accepted CSV peers share
-`exact-first-csv-file-loading`. Build it once, then compare the address of
-interest:
+Design and bitmap share the CSV link; build it once, then compare the
+selected address (use `0x0041AE60` for bitmap):
 
 ```sh
-scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
 ```
 
-Replay accepted peers before selecting a shared source change. The CSV deque
-origin checker now validates the current linked graph: the six typed helpers
-and both accepted roots replay exact. The [range-insert parent `0x00410600`](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#complete-range-insert-parent-2026-12-02)
-is compiler-generated, not another authored root. For shared font changes,
-check the renderer, glyph/markup, color and text-texture units in the font notes.
+`exact-first-network-rejection` verifies the already exact receive loop
+`0x0041D7C0` (1,424 callable bytes, 14 destinations and 158 EH bytes) and
+its accepted linked helpers. Endpoint-list `0x00415C10` is still nonexact;
+443 linked bytes vs. 315 native. Do not alter its caller ABI to shape the body.
+The CSV deque [range-insert parent `0x00410600`](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#complete-range-insert-parent-2026-12-02)
+is compiler-generated, not another authored root.
 
-Other useful leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md#the-two-startup-cleanups-merge-in-late-stack-optimization),
+Other leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md#the-two-startup-cleanups-merge-in-late-stack-optimization),
 [scene commit ESI saves](APPLICATION_SCENE_LIFECYCLE_2026_10_16.md#keep-the-native-outlined-list-insertion),
-[shared bootstrap owner and its private helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),
-[system-effect pool slot versus object lifetime](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md),
-and [archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md).
-
-The [Fighter and two shared Animation renderers](ANIMATION_RENDER_EDI_X87_SCHEDULING_2026_10_02.md)
-are exact. Keep the const float references to the signed frame pivots; plain
-float locals move the EDI save across the first `FILD`.
-
-[CTile::render](CTILE_REAL_OWNER_2026_11_02.md#exact-renderer-with-native-caller-and-angle-lookups)
-`0x004099F0` is already exact in `gpt-web-design-number-render`. Keep the integer
-caller and quantized angle lookups in COFF when touching this link. The former
-standalone tile unit and earlier frame diagnostics are not the accepted build.
+[bootstrap helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),
+[system-effect pool](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md), and
+[archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md).

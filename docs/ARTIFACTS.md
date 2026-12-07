@@ -34,13 +34,14 @@ above are for specific investigations, not general build prerequisites.
 
 ## What can be rebuilt
 
-`build/match-units/` and `build/origin-anchors/` contain working outputs.
-Rebuild the affected unit for fresh proof. Superseded trial objects, linked
-images and maps were removed from the high-volume work directories. Their
-source variants, recipes and useful diagnostics remain. If a diagnostic
-references a missing trial binary, rerun its build step without `--reuse`.
-Keep provider inputs when a private recipe consumes them and cannot
-regenerate them.
+`build/match-units/` and `build/origin-anchors/` contain working outputs;
+rebuild only the affected unit when you need fresh proof. In the scratch
+work directories, keep the source and recipe, the diagnostics that explain
+an open question, and any provider input the recipe cannot recreate. Old
+trial objects, linked images, maps and import-library sidecars are
+convenience outputs. If a replay-only diagnostic needs a missing image or
+object, rebuild its specific trial from the retained inputs first. Do not
+use `--reuse` when regenerating a removed output.
 
 The Design loader, bitmap upload and CSV parser rebuild together through
 `exact-first-csv-file-loading`. The completed BGM call chains use
@@ -49,6 +50,6 @@ original Boost link driver recompiles its `original-*.obj` from pinned inputs.
 An old result never replaces complete comparison of an affected body, its
 owned extents and relocations.
 
-Delete obsolete archives, duplicate evidence, superseded products and stale
-references together. Keep scripts, useful failed approaches and evidence for
-open questions rather than a separate archive of every experiment.
+Remove obsolete archives and duplicate output together with references that
+no longer help reproduce a result. Do not use `git clean -x` across the
+workspace; it would include ignored inputs such as the target and tooling.
