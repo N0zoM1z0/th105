@@ -51,6 +51,16 @@ The helper is 106 bytes, but has 46 differences after replaying its call
 to the inner `_Insert` at `0x004163A0`; its inner call convention and frame
 still differ. See `build/receive-next/request-insert-helper-extent.json`.
 
+In the linked image, outlining either SDK rotation gives the outer insert
+its native call into `_Insert`, leaving only three bool-slot displacements
+in the 106-byte body. This also outlines both calls to that rotation inside
+`_Insert`. Native outlines only the inner right rotation at `0x00416556`.
+The 80-byte right rotation itself is exact in this control, but the inner
+insert shrinks to 511 bytes versus native 580. A separate node allocator
+instantiation still specializes the count to one, so it cannot explain
+native `0x00414530`, which checks overflow with a runtime ECX count. See
+`build/receive-next/request-tree-scope-proof.json`.
+
 The request's selected COFF body grows from 1,313 to **1,335 of 1,355
 bytes**, and falls from 826 to **729 differences**. All 39 relocations and
 all three sends replay. The GS handler and both unwind actions remain
