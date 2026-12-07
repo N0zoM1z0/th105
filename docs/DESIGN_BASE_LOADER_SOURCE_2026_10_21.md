@@ -61,6 +61,21 @@ callee bytes. Native COFF loses that caller shape. The scheduling gap is
 not explained by a CIL input boundary. See `pi-design-visible-fill-gage-member.txt`,
 `pi-design-visible-fill-gauge-values.txt` and `pi-design-gage-provider-boundary.txt`.
 
+The selected subscript already forms a slot address before the dimension
+loads at VC8 SP1 C2 `Color` entry. Separating the check and fetching through
+`_Checked_base(begin())` adds an iterator-construction guard. Reading the SDK
+backing pointer instead keeps the original number of checks and emits a single
+indexed fetch, but also folds the owner's `+4` vector adjustment into the base
+load. With a separate checked index, the post-check span shrinks from 39 to
+34 bytes and case 6 moves five bytes early. Computing the mode separately while
+binding width by reference keeps the 39-byte span and emits `SUB EAX,2`, but
+still materializes the slot and raises the count from 88 to 89 differences.
+All three traced links reproduce their untraced payloads, and the gauge
+initializer stays 360/360. Keep the SDK subscript; the slot-address difference
+starts before register allocation. See the `pi-design-gauge-*-access.txt`,
+`pi-design-gauge-argument-flow.txt` and `pi-design-gauge-color-*.txt` logs
+under `build/design-load-work/`.
+
 All nine emitted Design origin anchors still verify. The separate CSV deque
 origin checker has stale source closure and caller offsets on both sides of
 this change. The actual three caller edges are unchanged at `+0x2DB`,
