@@ -20201,7 +20201,7 @@ rel32_targets = [
   "??0TextFontOwner194@th105@@QAE@XZ=0x00411430",
   "??0TextFontConfig128@th105@@QAE@XZ=0x004113E0",
   "_strcpy_s=0x0068AD95",
-  "?set_font_surface@th105@@YGXPAUTextFontOwner194@1@PAXUTextSurfaceSize@1@H@Z=0x00411760",
+  "?set_font_surface@th105@@YGXPAUTextFontOwner194@1@PAXIUTextSurfaceRows@1@@Z=0x00411760",
   "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
   "?render_text@TextFontOwner194@th105@@QAEXPBDPAI1@Z=0x00412670",
   "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0",
@@ -20245,7 +20245,7 @@ symbol_base = "?decode_markup_hex@th105@@YAEE@Z"
 
 [[units.gpt-web-text-font-render.functions]]
 address = "0x00411760"
-symbol_base = "?set_font_surface@th105@@YGXPAUTextFontOwner194@1@PAXUTextSurfaceSize@1@H@Z"
+symbol_base = "?set_font_surface@th105@@YGXPAUTextFontOwner194@1@PAXIUTextSurfaceRows@1@@Z"
 
 [[units.gpt-web-text-font-render.functions]]
 address = "0x004127C0"

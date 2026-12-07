@@ -275,11 +275,11 @@ static void __stdcall reset_markup_color(TextFontOwner194 *font)
     }
 }
 
-struct TextSurfaceSize {
-    unsigned width;
+struct TextSurfaceRows {
     unsigned height;
+    int pitch;
 };
-static void __stdcall set_font_surface(TextFontOwner194 *, void *, TextSurfaceSize, int);
+static void __stdcall set_font_surface(TextFontOwner194 *, void *, unsigned, TextSurfaceRows);
 static unsigned char __cdecl decode_markup_hex(unsigned char);
 #if !defined(TH105_TEXT_FONT_LINKED) || defined(TH105_FONT_MARKUP_PROVIDER)
 // In a native object the SDK member itself keeps the public thiscall ABI.
@@ -374,10 +374,10 @@ static int __stdcall parse_text_markup(
                 config.colors_100[0] = config.colors_100[1] = color.red;
                 config.colors_100[2] = config.colors_100[3] = color.green;
                 if (saved_y >= ruby_height) {
-                    TextSurfaceSize size = {font->surface_width_14c, font->surface_height_148};
+                    const TextSurfaceRows rows = {font->surface_height_148, font->surface_pitch_dwords_150};
                     set_font_surface(&ruby, static_cast<unsigned *>(font->surface_base_140) +
-                        (saved_y - ruby_height) * font->surface_pitch_dwords_150 + font->saved_x_18c,
-                        size, font->surface_pitch_dwords_150);
+                        (saved_y - ruby_height) * rows.pitch + font->saved_x_18c,
+                        font->surface_width_14c, rows);
                     const int span = font->cursor_x_134 - font->config_00c.spacing_x_120 - font->saved_x_18c;
                     if (span > 0) {
                         struct RubyText {
@@ -517,12 +517,12 @@ static unsigned char __cdecl decode_markup_hex(unsigned char value)
 #pragma auto_inline(off)
 #endif
 static void __stdcall set_font_surface(TextFontOwner194 *font,
-    void *surface, TextSurfaceSize size, int pitch)
+    void *surface, unsigned width, TextSurfaceRows rows)
 {
     font->surface_base_140 = font->surface_cursor_144 = surface;
-    font->surface_width_14c = size.width;
-    font->surface_height_148 = size.height;
-    font->surface_pitch_dwords_150 = pitch;
+    font->surface_width_14c = width;
+    font->surface_height_148 = rows.height;
+    font->surface_pitch_dwords_150 = rows.pitch;
 }
 #ifdef TH105_FONT_MARKUP_PROVIDER
 #pragma auto_inline(on)

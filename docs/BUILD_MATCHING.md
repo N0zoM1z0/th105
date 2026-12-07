@@ -70,10 +70,11 @@ proved at the callee too: `consume_transition_code` returns an int even though
 its current caller consumes only AL.
 
 The font surface setter `0x00411760` also shows why stack words do not establish
-independent scalar parameters. A meaningful two-DWORD by-value dimension pair
-naturally keeps width/height on the stack while VC8 privately passes the font
-and surface in EAX/ECX, reproducing all 45 bytes and RET 12. Scalar signatures
-instead promote height to EDX. Its explicit local `vc8-sp1-probe-o2-ob1` profile
+independent scalar parameters. Passing height and pitch as a by-value row
+record keeps width, height and pitch on the stack while VC8 privately passes
+the font and surface in EAX/ECX, reproducing all 45 bytes and RET 12. The older
+width/height pair also matches the callee, but not the caller's surface setup;
+scalar signatures promote height to EDX. Its local `vc8-sp1-probe-o2-ob1` profile
 adds `/Ob1` after `/O2` and retains the one real parent E8 at the target callsite;
 an otherwise exact unused copy under default inlining is insufficient caller
 evidence. Only this unit selects the profile; default arguments remain unchanged

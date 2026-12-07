@@ -4,10 +4,30 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **277 differing bytes**. The neighboring
+1,744-byte extent but still has **237 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Pass Ruby height and pitch together
+
+Passing the height and pitch as a row record keeps the 45-byte surface setter
+in its native private ABI: EAX is the font, ECX is the surface, and width,
+height and pitch are on the stack, with `RET 12`. Unlike the width/height
+pair, this also reproduces the complete setup at `0x00412329..0x0041235E`,
+including the late width load and the call at `0x00412359`.
+
+The scan after the call now keeps the span in EBP, offset in EDX and lead
+byte in CL. Those changes fix another 16 bytes. The full payload drops from 277 to
+**237 differences**, all 40 changed bytes becoming exact. The 63 REL32 and
+12 absolute fields retain their sites and destinations, and the EH result
+is unchanged. The renderer and its checked-string, surface and destructor
+providers still match in the same image. See `pi-ruby-rows-parser-replay.json`
+and `pi-ruby-rows-linked-providers.json` under `build/font-markup-work/`.
+
+Bundling all three surface scalars keeps the setter exact but lengthens the
+parser by three bytes. The two-field row record preserves
+both boundaries (`pi-markup-current-surface-record.txt`).
 
 ## Snapshot the Ruby face and colors
 
