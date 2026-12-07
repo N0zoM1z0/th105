@@ -4,10 +4,31 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **329 differing bytes**. The neighboring
+1,744-byte extent but still has **277 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Snapshot the Ruby face and colors
+
+Capture the inherited height and face together, then capture blue, green and
+red in a three-byte value before updating the new config. The entire
+channel-copy window `0x004122D5..0x00412323` now matches. The face copy still
+uses EBP instead of ECX for the source, but restores the EDX destination and
+moves the source push between the shift and final addition.
+
+End the tokenizer context's lifetime when the token loop ends. The context
+for subsequent `strtok_s` calls and the red channel now share the native
+`ESP+0x30` slot. This does not restore the early allocation argument cleanup
+or the surrounding frame. In the same build, naming the token's temporary
+string regresses; default construction plus assignment moves later calls.
+
+Together these changes fix 52 bytes without losing any, taking the full
+payload from 329 to **277 differences**. All relocation fields and EH
+comparisons are unchanged, and the linked destructor, surface setter,
+checked-character helper and renderer still match. See
+`pi-ruby-palette-parser-replay.json`, `pi-ruby-palette-linked-providers.json`
+and `pi-markup-current-token-scope.txt` under `build/font-markup-work/`.
 
 ## Restore the Ruby scan and cleanup sites
 
@@ -108,13 +129,12 @@ body regresses to 579 differences. Binding the CRT functions by reference
 is byte-neutral. Diagnose the late stack adjustment separately from the
 length arithmetic.
 
-The read-only C2 trace shows that the selected parser shares the buffer slot
-with red in the `color` arm. Native reuses the buffer for the Ruby reading
-pointer instead, and red shares the tokenizer context slot. Scoping just the
-context makes it share with red in the candidate too, but at `ESP+0x34` rather
-than the native `+0x30`. Scoping the whole allocation/tokenizer moves the
-deque cleanup receiver to its native EH displacement but shrinks the frame to
-`0x314`. Neither change is an overall improvement. See
+An earlier C2 trace showed the buffer sharing a slot with red in the `color`
+arm. Native reuses the buffer for the Ruby reading pointer instead, and red
+shares the tokenizer context slot. In that earlier build, scoping just the
+context shared it with red at `ESP+0x34`, not the native `+0x30` recovered
+above. Scoping the whole allocation/tokenizer moved the deque cleanup receiver
+to its native EH displacement but shrank the frame to `0x314`. See
 `pi-font-markup-colors-base.txt` and `pi-font-markup-token-scope.txt`.
 
 The CIL parser still aligns ESP to eight bytes when the real renderer moves

@@ -329,11 +329,13 @@ static int __stdcall parse_text_markup(
         strncpy_s(buffer, capacity, cursor, length);
         buffer[length] = 0;
         char delimiters[] = " =\t\n";
-        char *context;
-        char *token = strtok_s(buffer, delimiters, &context);
-        while (token) {
-            words.push_back(std::string(token));
-            token = strtok_s(0, delimiters, &context);
+        {
+            char *context;
+            char *token = strtok_s(buffer, delimiters, &context);
+            while (token) {
+                words.push_back(std::string(token));
+                token = strtok_s(0, delimiters, &context);
+            }
         }
         delete[] buffer;
         if (markup_is(words[0], "br", 2)) {
@@ -355,17 +357,22 @@ static int __stdcall parse_text_markup(
             if (font->unknown_flag_16d) {
                 TextFontOwner194 ruby;
                 TextFontConfig128 config;
-                const int ruby_height = font->config_00c.height_108 / 3;
-                const char *const face = font->config_00c.face_000;
+                const struct RubyFace { int height; const char *face; } sample = {
+                    font->config_00c.height_108, font->config_00c.face_000
+                };
+                const int ruby_height = sample.height / 3;
+                const char *const face = sample.face;
                 strcpy_s(config.face_000, 256, face);
-                const unsigned char blue = font->config_00c.colors_100[4];
-                const unsigned char green = font->config_00c.colors_100[2];
-                const unsigned char red = font->config_00c.colors_100[0];
-                config.colors_100[4] = config.colors_100[5] = blue;
+                struct RubyColor { unsigned char blue, green, red; };
+                const RubyColor color = {
+                    font->config_00c.colors_100[4], font->config_00c.colors_100[2],
+                    font->config_00c.colors_100[0]
+                };
+                config.colors_100[4] = config.colors_100[5] = color.blue;
                 const int saved_y = font->saved_y_190;
                 config.height_108 = ruby_height;
-                config.colors_100[0] = config.colors_100[1] = red;
-                config.colors_100[2] = config.colors_100[3] = green;
+                config.colors_100[0] = config.colors_100[1] = color.red;
+                config.colors_100[2] = config.colors_100[3] = color.green;
                 if (saved_y >= ruby_height) {
                     TextSurfaceSize size = {font->surface_width_14c, font->surface_height_148};
                     set_font_surface(&ruby, static_cast<unsigned *>(font->surface_base_140) +
