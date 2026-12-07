@@ -40,8 +40,14 @@ when the decremented count is named before publication. Using an independent
 `count - 1u` result instead changes allocation before the checked read and
 moves case 1 two bytes early. Rewriting the inner arithmetic alone has not
 preserved the 100-byte window while recovering its register and decrement
-encodings.
-See `pi-scenario-pop-scalar-joint.txt` under `build/scenario-command-work/`.
+encodings. Mutable references to the count or head also leave the complete
+payload unchanged. See `pi-scenario-pop-scalar-joint.txt` and
+`pi-scenario-pop-lvalue-refs.txt` under `build/scenario-command-work/`.
+
+Forwarding the result-phase word through an inline queue helper is
+byte-neutral. Naming the word before getting the receiver fixes its two
+operand bytes but changes the later wait and string checks. See
+`pi-scenario-result-word-transport.txt` in the same directory.
 
 ## Stage the queued word in the text wait
 

@@ -133,7 +133,11 @@ The parser's `std::deque<std::string>::operator[]` (`0x00412980`) and
 **94/94** with three invalid-parameter calls and **152/152** with three
 delete calls. The complete parser replay retains all 14 ordinary lookup
 calls and eight ordinary cleanup calls. The remaining receiver offsets and
-EH displacements belong to the parser, not to these SDK bodies. See
+EH displacements belong to the parser, not to these SDK bodies. Putting
+the tokenizer context beside the deque in either a derived type or an
+aggregate instead emits a separate destructor thunk and a `0x314` frame.
+The native cleanup calls the deque's own routine directly. Keep those
+locals separate; see `pi-font-token-queue-context.txt` and
 `sol-parser-deque-leaves-{coff-formal,linked-proof}.json`.
 
 ## Restore the ruby surface call in the native parser

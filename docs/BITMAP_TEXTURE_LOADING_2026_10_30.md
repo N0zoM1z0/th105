@@ -119,8 +119,10 @@ raw arm worse; binding a separate destination changes the common-entry
 register and the RLE arms too. Replacing every arm-exit `break` with `return`
 also leaves the baseline unchanged, while reordering the case bodies moves
 switch destinations. The common exit does not account for the cursor handoff.
-See `pi-upload-guard-lifetimes.txt` and `pi-upload-dispatch-ownership.txt` under
-`build/bitmap-texture-work/`.
+Mutable cursor references and naming the indexed color are byte-neutral. Updating the raw
+source before the destination instead loses four matching bytes. Keep the
+observed destination-first row step. See `pi-upload-indexed-cursor-refs.txt`
+and `pi-upload-dispatch-ownership.txt` under `build/bitmap-texture-work/`.
 
 ## Earlier: restore the indexed RLE extent and switch destinations
 
