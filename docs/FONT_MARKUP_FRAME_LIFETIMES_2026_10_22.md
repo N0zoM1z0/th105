@@ -4,10 +4,21 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **526 differing bytes**. The neighboring
+1,744-byte extent but still has **517 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Bind the Ruby face before the copy
+
+Name the source face pointer before calling `strcpy_s`. VC8 now pushes it
+before finishing the height division, then computes the destination in EDX.
+Of the eleven changed bytes at `0x004122BD..0x004122CF`, nine become exact.
+Only the source register differs in that window (EAX instead of ECX).
+The 63 relative and 12 absolute fields and the entire EH comparison are
+unchanged. All eleven accepted entries in the four affected units remain
+exact. See `pi-face-copy-parser-replay.json` and `pi-face-copy-*.json`
+under `build/font-markup-work/`.
 
 ## Capture the cursor before saving the Ruby origin
 

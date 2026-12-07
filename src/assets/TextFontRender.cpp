@@ -353,7 +353,8 @@ static int __stdcall parse_text_markup(
                 TextFontOwner194 ruby;
                 TextFontConfig128 config;
                 const int ruby_height = font->config_00c.height_108 / 3;
-                strcpy_s(config.face_000, 256, font->config_00c.face_000);
+                const char *const face = font->config_00c.face_000;
+                strcpy_s(config.face_000, 256, face);
                 const unsigned char blue = font->config_00c.colors_100[4];
                 const unsigned char green = font->config_00c.colors_100[2];
                 const unsigned char red = font->config_00c.colors_100[0];
