@@ -119,7 +119,7 @@ struct AccentPosition {
 static void __stdcall draw_text_accent_dot(TextTextureFontView *font, int center_x, int top_y)
 {
     const AccentPosition position(center_x, top_y);
-    GlyphMetrics metrics = {0};
+    GlyphMetrics metrics = GlyphMetrics();
     const unsigned long bytes = GetGlyphOutlineA(font->dc_000, '.', 5,
         &metrics, 0, 0, &g_text_accent_transform);
     if (bytes == 0xffffffffu)
@@ -135,20 +135,30 @@ static void __stdcall draw_text_accent_dot(TextTextureFontView *font, int center
     unsigned char *coverage = glyph;
     GetGlyphOutlineA(font->dc_000, '.', 5, &metrics, bytes, coverage,
         &g_text_accent_transform);
-    unsigned *destination = static_cast<unsigned *>(font->surface_base_140) +
-        (position.top_y - metrics.gmptGlyphOrigin.y + font->font_ascent_13c) * font->surface_pitch_dwords_150 -
-        static_cast<int>(metrics.gmBlackBoxX >> 1) + position.center_x;
+    // Rebase the incoming Y coordinate using the second query's origin.
+    int &vertical = top_y;
+    vertical -= metrics.gmptGlyphOrigin.y;
+    vertical += font->font_ascent_13c;
+    vertical *= font->surface_pitch_dwords_150;
+    vertical += position.center_x - static_cast<int>(metrics.gmBlackBoxX >> 1);
+    unsigned *destination = static_cast<unsigned *>(font->surface_base_140) + vertical;
     if (font->active_color_154) {
         for (int y = 0; y < height; ++y) {
-            for (int x = 0; x < width; ++x)
-                *destination++ = ((0x0ff00000u * *coverage++) & 0xff000000u) | *font->active_color_154;
+            for (int x = 0; x < width; ++x) {
+                *destination = ((0x0ff00000u * *coverage++) & 0xff000000u) | *font->active_color_154;
+                ++destination;
+            }
             coverage += stride - width;
             destination += font->surface_pitch_dwords_150 - width;
         }
     } else {
         for (int y = 0; y < height; ++y) {
-            for (int x = 0; x < width; ++x)
-                *destination++ = ((0x0ff00000u * *coverage++) & 0xff000000u) | font->fallback_color_168;
+            for (int x = 0; x < width; ++x) {
+                const unsigned pixel = ((0x0ff00000u * *coverage) & 0xff000000u) | font->fallback_color_168;
+                *destination = pixel;
+                ++coverage;
+                ++destination;
+            }
             coverage += stride - width;
             destination += font->surface_pitch_dwords_150 - width;
         }

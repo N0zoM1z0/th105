@@ -2,7 +2,31 @@
 
 Scope: `TextFont_draw_text_accent_dot @ 0x00411DF0`, Japanese 1.06a target
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-## Coordinates kept together inside the helper
+## Recover the GDI prefix and pixel stores
+
+Value-initialize the metrics and rebase the incoming Y through a reference
+after the second query. VC8 now promotes top Y to EBX on entry, saves EBP,
+and writes all five zero DWORDs before the first GDI call. The initial
+105 bytes match, and both GDI calls, allocation and deletion stay at their
+native addresses. A direct reassignment of Y without the reference does not
+promote it.
+
+In the color arm, advance coverage in the pixel expression and advance the
+destination after the store. In the fallback arm, compute and store the
+pixel before stepping either cursor. Together with the coordinate change,
+this makes the fallback and teardown `[0x00411F31,0x00411F91)` exact.
+The complete body drops from 218 to **73 differences in 417 bytes**.
+The remaining differences are five clipping bytes starting at `0x00411E59`,
+the destination setup, and the active-color row preheader/back edge. The
+inner active-color pixel loop matches in place.
+
+The native glyph caller stays exact at 624/624. Three linked caller
+contexts reproduce the same 417-byte accent body with two REL32 and four
+data relocations. All eleven accepted entries in the four affected font
+and texture units still match. See `pi-accent-complete-replay.json` and
+`pi-accent-formal-*.json` under `build/font-markup-work/`.
+
+## Earlier: coordinates kept together inside the helper
 
 Constructing an `AccentPosition` from the two incoming scalar coordinates
 reduces the 417-byte accent's differences from 308 to 218. The byte-array
