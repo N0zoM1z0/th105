@@ -377,14 +377,14 @@ static int __stdcall parse_text_markup(
                             int bytes;
                             const char *text;
                         };
-                        const RubyText source = {
-                            static_cast<int>(font->text_170.size()), font->text_170.c_str()
-                        };
+                        RubyText source;
+                        source.text = font->text_170.c_str();
+                        source.bytes = static_cast<int>(font->text_170.size());
                         int offset = 0;
                         int characters = 0;
                         while (offset < source.bytes) {
                             const unsigned char lead = static_cast<unsigned char>(source.text[offset]);
-                            if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0) || lead == 0xff)
+                            if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0) || lead >= 0xff)
                                 ++offset;
                             else
                                 offset += 2;
@@ -403,7 +403,6 @@ static int __stdcall parse_text_markup(
             }
         } else if (words[0] == "accent") {
             font->accent_16c = 1;
-            return static_cast<int>((close + 1) - cursor);
         } else if (words[0] == "/accent") {
             font->accent_16c = 0;
         } else if (words[0] == "color") {

@@ -83,6 +83,10 @@ struct TextFontOwner194 {
     int saved_y_190;
 
     TextFontOwner194();
+#ifdef TH105_FONT_MARKUP_PROVIDER
+    // The native parser does not see the release-only CIL destructor body.
+    __declspec(nothrow)
+#endif
     ~TextFontOwner194();
     void configure(const TextFontConfig128 *config);
     void render_text(const char *text, unsigned *width_out, unsigned *height_out);

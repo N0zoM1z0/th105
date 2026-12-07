@@ -4,10 +4,35 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **510 differing bytes**. The neighboring
+1,744-byte extent but still has **329 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Restore the Ruby scan and cleanup sites
+
+Assign the Ruby reading pointer before capturing its byte count. VC8 now
+spills the pointer in both small-string paths. The scan setup starts at the
+native `0x0041239D`. Retain the byte range test at `0xFF`. Let `accent` use the
+shared consumed-length return to preserve the subsequent tag layout.
+
+Making the actual destructor visible in COFF removes the extra state store
+and puts its call back at `0x0041244E`, but replaces the 210-byte CIL
+provider with a 203-byte candidate. The release-only destructor's
+`nothrow` declaration in the native parser gives the same caller bytes
+without moving the definition. Marking it on all callers instead changes
+the exact Scenario destructor and FileList finalizer; keep the attribute
+local to the parser.
+
+The complete payload drops from 510 to **329 differences**. The scan drops
+from 121 to 48, and the subsequent teardown window from 100 to four. The
+Ruby setup regresses by 50 bytes, mostly before the scan. All 63 REL32 and
+12 absolute roles, the original six checked-character sites and the EH
+comparison are preserved. The mixed link still matches the 210-byte
+destructor, 45-byte Ruby surface setter, 33-byte checked character helper
+and 326-byte renderer. See `pi-ruby-closed-parser-replay.json`,
+`pi-ruby-closed-linked-providers.json` and `pi-ruby-parser-nothrow-status.txt`
+under `build/font-markup-work/`.
 
 ## Capture the line advance before moving the cursor
 
@@ -60,10 +85,10 @@ named endpoint to match the arithmetic in isolation.
 
 ## Separate Ruby's scan and cleanup from the allocation prefix
 
-The selected scan after `0x0041235E` is four bytes shorter than native. It
-joins the two small-string pointer paths before spilling the pointer; native
-spills in each path. The selected teardown's extra EH-state store brings the
-following case bodies back into alignment. A single C++ local reused for the
+Before the scan and cleanup changes above, the scan after `0x0041235E` was
+four bytes shorter than native: it joined the small-string paths before
+spilling the pointer. The extra EH-state store in the teardown compensated
+for that shift in the later cases. A single C++ local reused for the
 initial allocation and the Ruby reading does not reproduce the native shared
 stack home: the best such control gives 540 rather than 526 differences.
 
