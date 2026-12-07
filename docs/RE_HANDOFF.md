@@ -55,8 +55,9 @@ in that directory additionally checks the 230 ordered calls.
 See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the selected
 baseline and controls. Count type, queue helper spelling and fully inlined
 reverse-iterator arithmetic leave the payload unchanged. Staging the result
-word fixes its two bytes but changes register choices starting at the exit
-scan's tree head load (`0x00458AF6`); use that point to trace the coupling.
+word fixes its two bytes but skips a late scratch allocation, rotating the
+exit scan and wait registers. Follow the temporary allocation in the result
+phase; rewriting the scan leaves the rotation in place.
 
 ## Other high-priority functions
 

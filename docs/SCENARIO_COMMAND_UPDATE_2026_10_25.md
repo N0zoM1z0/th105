@@ -88,6 +88,20 @@ head load. Keep staging in the first scan and text wait. See
 `pi-scenario-shared-publication-word.txt` and `pi-scenario-queue-call-boundary.txt`
 under `build/scenario-command-work/`.
 
+The exit-scan registers are still unassigned after `Color`. VC8 SP1's
+`RegSimpleAssignBody` (`0x10BDA210`) chooses them using `_NextIntPos`.
+In the selected build, the result-word push needs a late EDX temporary
+and advances that cursor from 2 to 0. Staging the word assigns it EAX during
+`Color`, so the late pass starts the exit scan at 2 instead. This accounts
+for the cyclic register substitutions through the scan and wait arguments.
+Moving the exit block, changing its iterator view, or staging the earlier
+peek leaves the shift in place. Follow late temporary allocation in the
+preceding result phase rather than changing the scan's source spelling.
+The traced objects reproduce the untraced payloads. See
+`pi-scenario-exit-{color,simple,rotation}-*.txt` and
+`pi-scenario-{exit-block-layout,queue-scratch-flow,stage-peek-flow}.txt`
+under `build/scenario-command-work/`.
+
 ## Stage the queued word in the text wait
 
 Read the 16-bit control word before getting the queue receiver in the text
