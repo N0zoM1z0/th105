@@ -4,10 +4,21 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **209 differing bytes**. The neighboring
+1,744-byte extent but still has **208 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Use the renderer's lead-byte split in the Ruby scan
+
+The target skips the final `0xFF` test for lead bytes `0x81..0x9F`.
+Use the same three-way range split as `render_text`: single-byte ranges,
+then double-byte ranges, then the single-byte fallback for `0xFF`. This
+fixes the branch displacement at `0x004123B5` without changing any other
+canonical byte. The complete parser has 208 differences; its EH regions,
+63 REL32 and 12 absolute fields, the renderer and the native providers
+are unchanged. See `build/markup-current/scan-renderer-ranges.parser-replay.json`
+and `scan-providers.json` in the same directory.
 
 ## Capture the Ruby byte count before choosing its storage
 

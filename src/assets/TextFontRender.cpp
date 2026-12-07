@@ -391,10 +391,14 @@ static int __stdcall parse_text_markup(
                         int characters = 0;
                         while (offset < source.bytes) {
                             const unsigned char lead = static_cast<unsigned char>(source.text[offset]);
-                            if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0) || lead >= 0xff)
+                            if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0)) {
+                            single_byte:
                                 ++offset;
-                            else
+                            } else if (lead < 0xa0 || (lead >= 0xe0 && lead < 0xff)) {
                                 offset += 2;
+                            } else {
+                                goto single_byte;
+                            }
                             ++characters;
                         }
                         const int gap = (span - source.bytes * ruby_height / 2) / (characters + 1);
