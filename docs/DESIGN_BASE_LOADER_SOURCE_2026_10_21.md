@@ -24,16 +24,33 @@ standalone entries all replay unchanged. See `pi-fill-paths-design-replay.json`,
 `pi-fill-paths-rectangle-provider-replay.json` and the two unit reports in
 `build/design-load-work/`.
 
-The seed and sprite map argument now occupy the right combined space in
-reverse order: the 16-byte seed starts at `+0x8C` and the eight-byte sprite
-pair at `+0x9C`; native puts the pair at `+0x8C` and the seed at `+0x94`.
-Naming either value leaves the complete payload identical. Brace-initializing
-the seed keeps its home but moves the zero stores after the constructor's
-argument pushes. Keep the count-only constructor. See
-`pi-design-seed-map-colors.txt` in the same directory. Testing the sprite
-pair's key rather than the original ID is byte-neutral. Reusing its second
-member for the list append instead changes the frame and moves the case
-entries (`pi-design-sprite-binding-lifetime.txt`).
+The seed and three map arguments are tied in VC8 SP1's stack sort.
+`StkColorCmp` (`0x10BEBB30`) compares the buffer class first, then the
+integer score `1000 * references / size`. The seed shares a 16-byte group
+with the number's map result and has six references; the plain, sprite and
+gauge insertion arguments each have three references in eight bytes. All
+four score 375. `QSortColors` uses an unstable midpoint-pivot sort, so
+changing another group can reorder the tie without changing any of those
+four objects.
+
+Starting at `ESP+0x84`, the selected order is plain, seed, sprite, gauge;
+the native order is plain, sprite, seed, gauge. Grouping the ID and tag or
+splitting the sprite/gauge flags out of `ObjectInputs` gives plain, sprite,
+gauge, seed instead. Grouping the path buffers gives gauge, plain, seed,
+sprite: the seed reaches `+0x94`, but the sprite pair is still wrong.
+The read-only traces reproduce the ordinary linked payloads. The useful
+next step is a source change that recovers the native order while keeping
+the four path/signature homes and the current cleanup receivers. See
+`pi-design-stack-sort-*.txt` and `pi-design-record-partition.txt` under
+`build/design-load-work/`.
+
+Naming the seed or map pair, or assigning the pair's fields in a wider
+scope, leaves the payload unchanged. Brace-initializing the seed keeps its
+home but delays its zero stores past the constructor's argument pushes.
+Keep the count-only constructor. Reusing the sprite pair's second member
+for the list append changes the frame and moves case entries. See
+`pi-design-seed-map-colors.txt`, `pi-design-insertion-temporary.txt` and
+`pi-design-sprite-binding-lifetime.txt` in the same directory.
 
 Reading the object count into a different word recovers the five stores of
 the checked vector base at `ESP+0x50`, but moves the vector and count homes,
