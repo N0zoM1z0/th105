@@ -30,7 +30,16 @@ pair at `+0x9C`; native puts the pair at `+0x8C` and the seed at `+0x94`.
 Naming either value leaves the complete payload identical. Brace-initializing
 the seed keeps its home but moves the zero stores after the constructor's
 argument pushes. Keep the count-only constructor. See
-`pi-design-seed-map-colors.txt` in the same directory.
+`pi-design-seed-map-colors.txt` in the same directory. Testing the sprite
+pair's key rather than the original ID is byte-neutral. Reusing its second
+member for the list append instead changes the frame and moves the case
+entries (`pi-design-sprite-binding-lifetime.txt`).
+
+Reading the object count into a different word recovers the five stores of
+the checked vector base at `ESP+0x50`, but moves the vector and count homes,
+changes its cleanup receiver and raises the total to 185 differences. Reusing
+one loop index adds six differences without fixing any. Keep the count word
+shared and the indices separate. See `pi-design-load-cursor-scope.txt`.
 
 Changing the one-byte tag's declaration scope or giving it a one-field
 record leaves the loader unchanged. Returning it by value from an inline
@@ -46,8 +55,11 @@ handle lifetime matters more: a by-value local folds the indexed load but
 puts the call and case 6 two bytes early. Passing a width/height record by
 value keeps the caller's original schedule in the best control but changes
 eight bytes in the initializer. Keep the checked handle reference and scalar
-dimensions. See `pi-design-visible-fill-gage-member.txt` and
-`pi-design-visible-fill-gauge-values.txt`.
+dimensions. Moving the real initializer into another CIL input, before or
+after the loader, reproduces both the complete loader payload and all 360
+callee bytes. Native COFF loses that caller shape. The scheduling gap is
+not explained by a CIL input boundary. See `pi-design-visible-fill-gage-member.txt`,
+`pi-design-visible-fill-gauge-values.txt` and `pi-design-gage-provider-boundary.txt`.
 
 All nine emitted Design origin anchors still verify. The separate CSV deque
 origin checker has stale source closure and caller offsets on both sides of
@@ -61,11 +73,16 @@ bodies gives the same exact results in both images. See
 The two SDK `_Xran` instantiations emitted for the loader have the same
 117-byte shape as the byte-vector helper at `0x0040A8A0`. Binding the call
 and data roles also reproduces that helper's GS handler and unwind action.
-The loader calls `0x0040C350` instead: it starts with a six-byte EBP setup and
-`AND ESP,-8`. After that prefix, only frame and local displacements differ.
-The throw message, exception types, FuncInfo fields and unwind state agree.
-Treat this as a frame-recovery issue, not a different exception path. See
-`pi-design-range-error-frame.txt` under `build/design-load-work/`.
+The loader calls `0x0040C350` instead. This complete 123-byte body starts
+with an EBP setup and `AND ESP,-8` and ends at the `__CxxThrowException`
+call at `0x0040C3C6`. After the six-byte prologue, only frame and local
+displacements differ. The throw message, exception types, FuncInfo fields
+and unwind state agree. This identifies a generated VC8 vector `_Xran`
+variant, now excluded in the origin ledger. Its aligned frame is not yet
+reproduced. The exact Design cleanup at `0x0040BB40` independently uses this
+helper at `0x0040BC25`; its linked unit still matches both selected functions.
+See `pi-design-range-error-frame.txt` and `pi-design-xran-cleanup-formal.json`
+under `build/design-load-work/`.
 
 ## Capture the number's height with its width
 
@@ -89,8 +106,11 @@ native keeps converted spacing at `ESP+0x2C` and reuses the width spill at
 `ESP+0x58` for the list entry; the candidate uses `+0x50` and `+0x4C`.
 Snapshotting height in the loader before the checked handle lookup does not
 substitute for capturing it inside the initializer. Naming the map pair or
-restating the registration guard leaves these homes unchanged. See
-`pi-number-height-registration-readback.txt` in the same directory.
+restating the registration guard leaves these homes unchanged. In the
+current linked loader, binding the computed dimensions or the existing
+float parameter by reference inside `initialize` is also neutral. Binding
+converted spacing by reference in the loader instead adds 58 differences.
+See `pi-design-number-value-owners.txt` in the same directory.
 
 ## Restore the header order with a separate signature word
 

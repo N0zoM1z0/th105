@@ -1813,6 +1813,19 @@ confidence = "observed"
 evidence = "Canonical-exact CEffectManager_clear_effects_and_resources and CSelectScenario construction identify these 99-byte entries as checked vector range-erase helpers. Their raw instruction bodies are the same iterator validation/move/update-end implementation; source-level ownership belongs to the callers/containers, not standalone authored functions."
 
 [[rules]]
+id = "vc8-aligned-vector-xran-generated-106a"
+addresses = ["0x0040C350"]
+expected_count = 1
+expected_bytes = 123
+expected_names = ["sub_40C350"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+required_body_hashes = [{ address = "0x0040C350", size = 123, sha256 = "a02adc82307ea7507f3024cd6bb4d30229469d2464a73be1c15b8955745445e2" }]
+evidence = "Design cleanup reaches the terminal std::out_of_range provider at 0x0040BC25. The checked handle and rectangle instances of VC8 SP1 vector::_Xran in the loader share its message, throw types, unwind state and instruction sequence after the alignment prologue, except for stack displacements. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
+
+[[rules]]
 id = "input-tracked-key-vector-clear-generated-106a"
 addresses = ["0x0040A790"]
 expected_count = 1
