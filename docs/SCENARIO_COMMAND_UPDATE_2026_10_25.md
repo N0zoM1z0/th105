@@ -37,6 +37,20 @@ post-guard capacity EDX, rather than trying to move the branch in final
 scheduling. See `build/scenario-next/pop-pair-trace.txt` and the corresponding
 `*.pop-pair.txt` dumps under `build/scenario-command-work/`.
 
+A post-guard scalar load with an in-place decrement is a closer control
+than the fresh snapshot: it keeps the count in EAX, the branch at
+`0x00458A57`, and all 23 dispatch destinations. The final branch uses flags
+from `SUB EAX,1` without a separate test, but the target uses `ADD EAX,-1`.
+Capacity and head still trade registers at `Color` and the exit scan
+regresses. The full comparison is 57 differences.
+Spelling the decrement as addition of unsigned −1 still emits `SUB`.
+Moving the scaling across the inline boundary does not recover the native
+registers; passing the eager snapshot as two scalars reproduces the selected
+nine-difference payload. See `build/scenario-next/{pop-storage,pop-limit-call,pop-in-place}.txt`
+and the read-only
+`build/scenario-command-work/pop-storage-subassign.pop-pair.txt` trace, whose
+canonical payload matches the untraced control.
+
 ## Earlier: capture the continuation length after taking the string data
 
 In case 1's continuation arm, take the data pointer, then save the length
