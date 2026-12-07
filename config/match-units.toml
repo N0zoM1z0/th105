@@ -18922,6 +18922,7 @@ linked_coff_sources = [
   "src/network/NetworkReceiveLock.cpp",
   "src/network/NetworkWinsockPeerRemoval.cpp",
   "src/network/NetworkWinsockConnectionStart.cpp",
+  "src/network/NetworkWinsockConnectionWorker.cpp",
 ]
 linked_cil_sources = [
   { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
@@ -18994,7 +18995,7 @@ source = "src/network/NetworkWinsockReceiveThread.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "COFF controls for the full UDP receive/request TU. Thread entry is exact; key148 and checked-access33 remain origin-review controls. The receive loop, rejection and guard destructor are selected in exact-first-network-rejection. The request1355, endpoint-list315 and handshake worker remain nonexact."
+notes = "COFF controls for the UDP receive/request TU. Thread entry is exact; key148 and checked-access33 remain origin-review controls. The receive loop, rejection and guard destructor are selected in exact-first-network-rejection. The request1355 and endpoint-list315 remain nonexact."
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x0041D7B0"
@@ -19018,15 +19019,23 @@ symbol_base = "?request_peer@th105@@YGAAUNetworkReceivePeer20@1@AAV?$vector@UNet
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
-address = "0x00415D60"
-symbol_base = "_network_winsock_connection_thread@4"
-rel32_targets = ["_memcpy=0x0068AA30", "_htonl@4=0x006898DE", "_htons@4=0x006898D8", "_socket@12=0x006898B4", "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_ntohs@4=0x006898D2", "_sendto@24=0x006898CC", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25"]
-
-[[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x00415C10"
 symbol_base = "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@UReceiveEndpointListView@1@@Z"
 dir32_targets = ["__ehhandler$?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@UReceiveEndpointListView@1@@Z=__ehhandler$?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@UReceiveEndpointListView@1@@Z"]
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?push_back@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAEXABUNetworkReceiveAddress16@th105@@@Z=0x00416160"]
+
+[units.cross-v106a-network-winsock-connection-worker]
+kind = "probe"
+source = "src/network/NetworkWinsockConnectionWorker.cpp"
+object = "build/match-units/CrossV106a_NetworkWinsockConnectionWorker.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Bounded COFF probe for the native CreateThread handshake worker. The separate TU preserves the UDP request probe's frame and code generation."
+
+[[units.cross-v106a-network-winsock-connection-worker.functions]]
+address = "0x00415D60"
+symbol_base = "_network_winsock_connection_thread@4"
+rel32_targets = ["_memcpy=0x0068AA30", "_htonl@4=0x006898DE", "_htons@4=0x006898D8", "_socket@12=0x006898B4", "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_ntohs@4=0x006898D2", "_sendto@24=0x006898CC", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25"]
 
 [units.exact-first-network-connection-start]
 kind = "probe"

@@ -2,11 +2,29 @@
 
 The receive link now takes the connection-start implementation from
 [`NetworkWinsockConnectionStart.cpp`](../src/network/NetworkWinsockConnectionStart.cpp)
-as ordinary COFF. The worker remains in `NetworkWinsockReceiveThread.cpp`,
-and both use the same checked owner and handoff layout. The receive caller
-now passes all four stack arguments without exporting the start routine.
-The standalone start probe still emits 524 of 542 native bytes and is
-nonexact. See `build/receive-next/start-exact-first-network-connection-start.json`.
+as ordinary COFF. It registers the checked owner and handoff with the
+worker in [`NetworkWinsockConnectionWorker.cpp`](../src/network/NetworkWinsockConnectionWorker.cpp).
+The receive caller passes all four stack arguments without exporting the
+start routine.
+
+## Give each handshake packet its own aligned storage
+
+The native opcode stores put the probe at settled `ESP+0x54` and the
+request at `ESP+0x474`. Two independent 8-byte-aligned packet wrappers give
+the existing `0x41C` packet owners the native `0x420` spacing. Unlike one
+aligned pair, this keeps the pacing handle at `ESP+0x20`. The complete
+1,009-byte worker drops from 86 to **75 differences**: all 22 relocations
+replay, all 21 calls have their native destinations, and 20 calls also land
+at their native sites. The frame is now `0x86C` vs. native `0x870`, and the
+copy path still reloads the WORD with `MOVZX`, not `MOV AX`.
+
+In the shared COFF TU, introducing the aligned type changes the unrelated
+request's instruction scheduling (295 to 498 differences). Moving the
+actual CreateThread worker to its own TU preserves the request's callable
+and EH while retaining the 75-difference worker. The ordinary receive
+thread entry, linked receive loop with all 14 switch destinations and 158
+EH bytes, acceptance, rejection, and lock cleanup stay exact. See
+`build/receive-next/worker-separate-packets-{coff,coverage,receive-coff,request-eh,root}.json`.
 
 ## Align the connection handoff on the stack
 
@@ -213,18 +231,18 @@ complete 542-byte connection body; worker is 948 bytes. These lengths are not
 canonical exact claims. The main receive map extent also contains switch
 metadata, so its map extent is not an accepted callable boundary.
 
-The configured ordinary unit compares all seven functions. The previously
-accepted callback remains 14/14 exact. The 148/33 dependency controls remain
-exact in origin review, without authored/source/exclusion credit. Receive,
-request, connection and worker remain nonexact. The fully linked callback is
-also a14-byte canonical diagnostic; native EH/GS data ownership and switch
-metadata currently prevent canonical large-root acceptance.
+At this stage, the ordinary receive callback remained 14/14 exact, and the
+148/33 dependency controls remained exact in origin review. The receive
+loop, request, connection start and worker were not yet exact. The fully
+linked callback was also 14 bytes; the receive loop was later accepted with
+its EH and switch data.
 
 Reproduce the focused build and comparisons:
 
 ```bash
 python3 scripts/audit-candidate-boundaries.py 0x00415340 0x00415D60 --json
 scripts/repo-python scripts/build.py --unit exact-first-network-connection-start --compare --json
+scripts/repo-python scripts/build.py --unit cross-v106a-network-winsock-connection-worker --compare --json
 scripts/repo-python scripts/build.py --unit cross-v106a-network-winsock-receive-thread --compare --json
 ```
 
