@@ -13,11 +13,13 @@ nonexact. See `build/receive-next/start-exact-first-network-connection-start.jso
 Bind the checked vector entry before clearing the count and publishing the
 endpoint. The worker's entire candidate-rotation window
 `[0x00416062, 0x0041609C)` now matches, including the bounds-failure call and
-16-byte endpoint copy. This brings the 1,009-byte COFF body from **144 to 109
-differences**. Nineteen of its 21 calls now sit at native addresses. The
-socket call and the initial candidate bounds-failure call are still displaced.
-The receive loop, its switches and EH, and all exact peers replay unchanged.
-See `build/receive-next/worker-checked-candidate-selected-{coff,coverage,root}.json`.
+16-byte endpoint copy. This brought the 1,009-byte COFF body from 144 to 109
+differences. Initializing the bind flag before creating the auxiliary socket
+then restores the store and call at `0x00415E6B..0x00415E73`, leaving **96
+differences**. Twenty of 21 calls sit at native addresses; only the initial
+candidate bounds-failure call is still displaced. The receive loop, its
+switches and EH, and all exact peers replay unchanged. See
+`build/receive-next/worker-early-bound-selected-{coff,coverage,root}.json`.
 
 ## Use the probe count for the first send to the previous endpoint
 

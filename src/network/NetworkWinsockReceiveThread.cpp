@@ -109,8 +109,8 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     attempt.local.family_00 = 2;
     attempt.local.address_04 = htonl(0);
     attempt.local.port_02 = htons(static_cast<unsigned short>(timeGetTime()) % 1000 + 11000);
-    unsigned int auxiliary = socket(2, 2, 0);
     bool auxiliary_bound = false;
+    unsigned int auxiliary = socket(2, 2, 0);
     if (auxiliary != 0xffffffffU) {
         if (bind(auxiliary, &attempt.local, 16) >= 0)
             auxiliary_bound = true;
