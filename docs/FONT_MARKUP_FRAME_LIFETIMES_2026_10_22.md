@@ -117,6 +117,14 @@ untraced scalar payload; see `pi-font-frame-rounding-run.txt`,
 `pi-font-frame-rounded-scalar.txt` and `pi-font-stack-homes.txt` under
 `build/font-markup-work/`.
 
+A by-value cursor/width pair in the same-input scalar control keeps the
+`0x31C` frame and brings the parser to 1,737 bytes. The renderer also reaches
+its native 326-byte extent, but pushes all four parser arguments; the callee
+ends in `RET 16` instead of `RET 8`. Making the definition non-static or
+reordering the pair against the scalar parameters leaves that interface
+unchanged. Keep the COFF parser. See `build/markup-next/cil-input-record.txt`
+and `cil-input-record-next.txt`.
+
 ### Recovering the frame does not recover the allocation schedule
 
 Grouping the tokenizer context, output pointers and lengths in one record
