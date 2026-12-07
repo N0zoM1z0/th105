@@ -8,6 +8,29 @@ now passes all four stack arguments without exporting the start routine.
 The standalone start probe still emits 524 of 542 native bytes and is
 nonexact. See `build/receive-next/start-exact-first-network-connection-start.json`.
 
+## Use the real packet buffers in the connection worker
+
+`0x00415D60` now emits all **1,009 bytes**, with **433 differences** instead
+of 933 in the 945-byte build. The probe and request are views into two
+`NetworkUdpPacketBuffer41C` payloads rather than minimum-size wire objects.
+Keeping the local socket address with the request retry counter spills that
+counter and leaves the probe counter in EBX. Binding the published endpoint
+before the candidate loop restores the EBP save and puts the request copy
+and final socket close back at their native call sites.
+
+The complete COFF comparison replays 17 REL32 and five DIR32 fields. The
+21 ordered call targets match, with 11 calls at their native sites. The
+candidate's frame is `0x864` rather than `0x870`; its request starts at
+`ESP+0x470` rather than `+0x474` and the retry counter is at `+0x24` instead
+of `+0x14`. An 8-byte-aligned pair recovers the request's address but not the
+frame or the other homes; keep the separate packet owners. Still to recover:
+the size reload on the copy path, the frame homes and the pre-loop schedule.
+
+The exact receive loop retains all 14 switch destinations and 158 EH bytes;
+its three linked helpers and the ordinary thread entry also stay exact.
+The request's payload and cleanup replay are unchanged. See
+`build/receive-next/connection-packet-selected-{coff,coverage,root}.json`.
+
 ## Observed target and boundaries
 
 Only original Japanese 1.06a SHA-256
@@ -104,20 +127,11 @@ wire views, native vector operations, scoped connection lock and manual worker
 locks follow the target. No volatile flag, failure recovery or additional
 packet initialization is introduced without evidence.
 
-Selected source uses only the observed 37-byte probe and 65-byte request
-(25-byte header plus the only fresh caller's40-byte payload). Original stack
-capacity remains unknown. The worker's two packet addresses are 420 apart;
-this new independent observation justified one control using two genuine
-NetworkUdpPacketBuffer41C objects with views into their 1024-byte payloads.
-That control is 992/1009, frame 860 versus target 870, and is not selected.
-Grouping just the live request retry count and auxiliary socket address in
-that same control recovers the 1,009-byte length and spills the request count
-as in the target, while keeping the probe count in EBX. The request count
-lands at settled `ESP+0x24` rather than `+0x14`, and the frame is `0x864`.
-This separates the counter's storage from the packet capacity question.
-Keep the selected 945-byte worker; see `sol-turn23-connection-state.txt`
-and `SolTurn23Connect-packets+group-rl.connection.diff` in
-`build/receive-loop-work/`.
+The native packet addresses are `0x420` apart, which motivated the two
+packet-buffer views. The first control moved to 992/1,009 bytes with a
+`0x860` frame. Grouping the retry counter with the auxiliary address then
+restored the callable extent. See `build/receive-loop-work/sol-turn23-connection-state.txt`
+for those earlier controls.
 
 ## Genuine linked control and verification
 
