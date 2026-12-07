@@ -1,6 +1,33 @@
 # UDP request routing and peer admission
 
-## Inline the checked reads and retain the outlined peer accesses
+## Preserve the tree insertion's private return ABI
+
+Pass the insertion entry as a one-pointer view by value. The outlined SDK
+multimap insertion now takes both arguments on the stack, returns the
+iterator/bool pair through ESI and ends in `RET 8`, as at `0x00416220`.
+A scalar reference was promoted to EBX and left only one stack argument.
+The helper is 106 bytes, but has 46 differences after replaying its call
+to the inner `_Insert` at `0x004163A0`; its inner call convention and frame
+still differ. See `build/receive-next/request-insert-helper-extent.json`.
+
+The request's selected COFF body grows from 1,313 to **1,335 of 1,355
+bytes**, and falls from 826 to **729 differences**. All 39 relocations and
+all three sends replay. The GS handler and both unwind actions remain
+nonexact; the first action now uses a short stack displacement. The CIL
+request body is 1,286 bytes and has more differences than the COFF probe.
+The linked receive loop, its switch and EH,
+and all three accepted helpers stay exact, as does the standalone thread
+entry. See `build/receive-next/request-insert-selected-{coff,eh,root,linked}.json`.
+
+Computing the final send size before filling the packet brings the COFF
+probe to 1,345 bytes and 713 differences, but changes the request ABI in
+the LTCG caller: case 5 passes the owner in EDX and pushes the sender.
+Keep the late size expression. Moving the whole request to COFF restores
+case 5's argument convention but changes the larger receive loop's
+register allocation. See `build/receive-next/request-insert-late.txt` and
+`request-native-boundary.txt`.
+
+## Earlier: inline the checked reads and retain the outlined peer accesses
 
 Use the SDK vector subscript in the minimum-report and redirect scans and
 for the inactive-slot check. The target repeats its bounds check before

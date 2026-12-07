@@ -209,6 +209,10 @@ static NetworkReceivePeer20 &__stdcall request_peer(
 
 } // namespace th105
 
+typedef th105::NetworkReceivePeerMap::_Mybase ReceivePeerTree;
+template __forceinline std::pair<ReceivePeerTree::iterator, bool>
+    ReceivePeerTree::insert(const ReceivePeerTree::value_type &);
+
 // The request scans expand checked vector subscripting at the read sites.
 template __forceinline th105::NetworkReceivePeer20 &
     std::vector<th105::NetworkReceivePeer20>::operator[](size_t);
@@ -251,6 +255,18 @@ union NetworkRequestReply51 {
 static int __stdcall request_key_matches(const void *expected, const void *incoming)
 {
     return memcmp(expected, incoming, 16) == 0;
+}
+
+typedef std::pair<NetworkReceivePeerMap::iterator, bool> ReceivePeerInsertResult;
+
+struct ReceivePeerInsertBinding {
+    const NetworkReceivePeerMap::value_type *entry;
+};
+
+static __declspec(noinline) ReceivePeerInsertResult __stdcall request_insert_peer(
+    NetworkReceivePeerMap::_Mybase &tree, ReceivePeerInsertBinding binding)
+{
+    return tree.insert(*binding.entry);
 }
 
 static __forceinline const NetworkReceiveAddress16 &request_redirect_endpoint(
@@ -324,9 +340,12 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
                     request_peer(owner->peer_records_108, slot).response_code_18 = response_code;
                     // The target consumes .first from the native tree
                     // insertion result (iterator plus success byte).
-                    it = static_cast<NetworkReceivePeerMap::_Mybase &>(owner->peers_0fc)
-                        .insert(NetworkReceivePeerMap::value_type(sender->address_04,
-                            &request_peer(owner->peer_records_108, slot))).first;
+                    NetworkReceivePeerMap::value_type value(sender->address_04,
+                        &request_peer(owner->peer_records_108, slot));
+                    const ReceivePeerInsertBinding binding = {&value};
+                    const ReceivePeerInsertResult inserted = request_insert_peer(
+                        static_cast<NetworkReceivePeerMap::_Mybase &>(owner->peers_0fc), binding);
+                    it = inserted.first;
                     peer = &request_peer(owner->peer_records_108, slot);
                     ++owner->active_count_118;
                     break;
