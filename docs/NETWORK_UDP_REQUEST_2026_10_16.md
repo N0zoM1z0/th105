@@ -21,6 +21,16 @@ The receive loop, including all 14 switch words and 158 EH bytes, its
 accepted helpers and the ordinary thread entry remain exact. See
 `build/receive-next/request-typed-handler-{coff,coverage,eh,root}.json`.
 
+An aligned packet wrapper grows the frame to `0x464` and puts the cookie
+at its native displacement, but raises the difference count to 287.
+The C2 stack trace shows why alignment alone cannot recover the frame:
+both builds have the same 14 groups in the same order, with the redirect
+selection, acceptance size and peer guard all in one word. The native
+peer-guard pointer store at `0x004155F0` and redirect selection store at
+`0x004156CB` instead use `ESP+0x40` and `ESP+0x28`. Both traced objects
+reproduce their untraced payloads. See `NetworkWinsockReceiveThread.frame.txt`
+and `request-callback-align-type8.native.frame.txt` under `build/receive-next/`.
+
 ## Earlier: return early when there is no peer to accept
 
 An explicit no-peer return at the acceptance tail restores the native
