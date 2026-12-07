@@ -41,8 +41,12 @@ when the decremented count is named before publication. Using an independent
 moves case 1 two bytes early. Rewriting the inner arithmetic alone has not
 preserved the 100-byte window while recovering its register and decrement
 encodings. Mutable references to the count or head also leave the complete
-payload unchanged. See `pi-scenario-pop-scalar-joint.txt` and
-`pi-scenario-pop-lvalue-refs.txt` under `build/scenario-command-work/`.
+payload unchanged. Early unlock on either empty check is also byte-neutral.
+Passing the already scaled limit rather than raw capacity changes the code
+before the checked read and shifts case 1; keep the capacity multiplication
+inside the advance helper. See `pi-scenario-pop-scalar-joint.txt`,
+`pi-scenario-pop-lvalue-refs.txt` and `pi-scenario-pop-ownership-paths.txt`
+under `build/scenario-command-work/`.
 
 Staging the word in the first scan and the result phase, but not the text
 wait, restores the native EAX load and push at `0x00458AB5`. This variant

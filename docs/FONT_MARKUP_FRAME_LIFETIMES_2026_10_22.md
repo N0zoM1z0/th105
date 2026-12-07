@@ -20,6 +20,12 @@ unchanged. All eleven accepted entries in the four affected units remain
 exact. See `pi-face-copy-parser-replay.json` and `pi-face-copy-*.json`
 under `build/font-markup-work/`.
 
+Binding the whole source config for both height and face puts the face in
+ECX, but computes its address before the multiply and moves the height to
+EDX. Binding the config just for the copy is byte-neutral. Keep the named
+face without the shared config reference. See
+`pi-font-ruby-face-{owner,handoff}.txt` in the same directory.
+
 ## Capture the cursor before saving the Ruby origin
 
 Read both cursor coordinates before publishing the saved origin in the
@@ -451,8 +457,11 @@ object. This is not a frame fix: the reservation is still `0x318`, and
 other scheduling changes shorten the body to 1,728 bytes. Exposing just the
 constructor or `configure` leaves the whole parser byte-identical. Keep the
 1,744-byte baseline and use the destructor control to isolate the state-store
-difference. See `build/font-markup-work/sol276-font-owner.txt` and
-`SolFont276-owner-dtor.{txt,eh.json}`.
+difference. A declaration-only `nothrow` probe also removes the state store,
+but emits 1,729 bytes and increases the difference count. It does not recover
+the native cleanup layout. See `sol276-font-owner.txt`,
+`SolFont276-owner-dtor.{txt,eh.json}` and `pi-font-ruby-parse-contracts.txt`
+under `build/font-markup-work/`.
 
 ## Line break read order and frame control
 
