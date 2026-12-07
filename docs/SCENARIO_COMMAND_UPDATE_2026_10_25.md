@@ -28,11 +28,18 @@ See `pi-scenario-packed-dword*.json` and
 
 The result-pop control using the exact provider's front-read and publication
 logic still generates the 96-byte SDK mutation when the output is unused.
-Keeping or returning that dead output does not change the mutation. The
-older capacity snapshot puts the head and capacity in the right registers,
-but hoists the capacity load over the nonempty branch and still uses `SUB`.
-See `pi-scenario-pop-publication.txt` and
-`SolResultPopCountTransport-transport-capacity-before.bin` in the same directory.
+Keeping or returning that dead output does not change the mutation. Passing
+capacity by value into an inline mutator that owns the nonempty test restores
+EDX capacity and ECX head, but reads capacity before that branch. Passing a
+reference instead restores the selected payload, including the exchanged
+registers. The selected build and the by-value mutator already carry the
+register-count `SUB` into VC8 SP1 C2's `Color`. Decrementing the member directly
+emits `ADD [ESI+0x4C],-1`,
+retains zero in EDX, and moves the unlock call four bytes earlier. To recover
+the native `ADD EAX,-1`, look for value flow before coloring rather than
+another signed type or an equivalent subtraction spelling. See
+`pi-scenario-pop-field-owner.txt`, `pi-scenario-pop-capacity-owner.txt`, and
+`PiScenarioFieldPop-*.color.txt` under `build/scenario-command-work/`.
 
 On the 17-difference baseline, reversing the advance helper's arguments or
 passing capacity by const `unsigned long &` is byte-neutral, including
