@@ -362,17 +362,17 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
     } else {
         peer = it->second;
     }
-    if (peer != 0) {
-        reply.accepted.header_00.opcode_00 = 6;
-        reply.accepted.header_00.slot_01 = static_cast<unsigned char>(it->second->slot_10);
-        reply.accepted.header_00.word_03 = owner->word_024;
-        reply.accepted.header_00.code_05 = it->second->response_code_18;
-        reply.accepted.header_00.size_09 = reply_size;
-        if (reply_data != 0)
-            memcpy(reply.accepted.payload_0d, reply_data, reply_size);
-        sendto(owner->socket_028, reinterpret_cast<const char *>(&reply),
-               reply_size + 13, 0, peer, 16);
-    }
+    if (peer == 0)
+        return;
+    reply.accepted.header_00.opcode_00 = 6;
+    reply.accepted.header_00.slot_01 = static_cast<unsigned char>(it->second->slot_10);
+    reply.accepted.header_00.word_03 = owner->word_024;
+    reply.accepted.header_00.code_05 = it->second->response_code_18;
+    reply.accepted.header_00.size_09 = reply_size;
+    if (reply_data != 0)
+        memcpy(reply.accepted.payload_0d, reply_data, reply_size);
+    sendto(owner->socket_028, reinterpret_cast<const char *>(&reply),
+           reply_size + 13, 0, peer, 16);
 }
 
 typedef char RequestHeaderSize[sizeof(NetworkReceiveRequest18) == 24 ? 1 : -1];

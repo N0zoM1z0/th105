@@ -1,6 +1,23 @@
 # UDP request routing and peer admission
 
-## Consume the insertion result directly
+## Return early when there is no peer to accept
+
+An explicit no-peer return at the acceptance tail restores the native
+branch direction and cleanup edge in the earlier no-redirect case. The
+1,345-byte COFF body has **295 differences** instead of 299; the first 31
+calls stay in place, and EH replay is unchanged. The linked receive loop
+and its helpers, and the ordinary thread entry, remain exact. See
+`build/receive-next/request-early-return-{coff,eh,root}.json`.
+
+With that guard and an early send-size capture, the best COFF control has
+**74 differences in 1,355 bytes**, with all 38 call sites in place. It still
+changes the linked case 5 ABI and is not selected. Parameter order, separate
+ordinary ownership and a real CIL constructor using the same tree do not
+recover the selected caller in that control. See
+`build/receive-next/request-role-liveness-early.txt`,
+`request-template-ownership.txt` and `request-real-ctor.txt`.
+
+## Earlier: consume the insertion result directly
 
 Assign the returned pair's `.first` directly to the saved iterator. Using
 an intermediate pair local made VC8 reload both fields from its stack
@@ -58,8 +75,11 @@ in the 106-byte body. This also outlines both calls to that rotation inside
 The 80-byte right rotation itself is exact in this control, but the inner
 insert shrinks to 511 bytes versus native 580. A separate node allocator
 instantiation still specializes the count to one, so it cannot explain
-native `0x00414530`, which checks overflow with a runtime ECX count. See
-`build/receive-next/request-tree-scope-proof.json`.
+native `0x00414530`, which checks overflow with a runtime ECX count. Adding
+the real constructor reconnects the other native allocation path, from
+the tree's head-node builder at `0x00413E80`. Both calls still fold to the
+same 11-byte allocation of one 24-byte node. See
+`build/receive-next/request-tree-scope-proof.json` and `request-real-ctor.txt`.
 
 The request's selected COFF body grows from 1,313 to **1,335 of 1,355
 bytes**, and falls from 826 to **729 differences**. All 39 relocations and
