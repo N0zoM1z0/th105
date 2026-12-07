@@ -29,6 +29,18 @@ the canonical payload hash agrees with the independent raw replay. Use the
 linked comparison for future upload changes. Both raw direct-color arms
 and all eight case destinations still match.
 
+The indexed-raw cursor split changes register allocation without changing
+stack packing. In the selected VC8 SP1 link, the WORD/DWORD row pointer and
+indexed RLE pixel pointer share the incoming `bits` slot at settled
+`ESP+0x28`. Giving indexed raw its own typed row and loading its source before
+the height branch selects the native raw-loop registers, but pulls EDI into
+the common entry and raises the payload to 128 differences. C2 traces show
+the same six stack color groups in both images. Keeping one destination
+cursor per dispatch instead of one for the whole function is byte-neutral.
+The raw handoff and the RLE row slot need separate fixes. See
+`pi-upload-transport-color-{base,raw-by-rows-before}.txt` and
+`pi-upload-case-state.txt` under `build/bitmap-texture-work/`.
+
 Giving the three RLE formats one position record changes only the base/index
 encoding at `0x0041AF11`; it does not restore the indexed arm's register
 allocation. Giving just the direct-color formats that record is byte-neutral.
@@ -235,8 +247,18 @@ differences, with all 12 relocations and eight destinations intact. Keep it
 as a control for the stack-home work. Grouping the row and `y` in a local
 record instead grows the frame to `0x14`; deriving the row from `y * stride`
 loses the separate inner cursor and moves the DWORD entry one byte early.
-See `PiUploadWordState-word-loop-step-upload-proof.json` and
-`pi-upload-word-{row-record,derived-row}.txt` under `build/bitmap-texture-work/`.
+
+Combining the reordered step with an independent typed WORD row also
+restores both stack homes and makes the outer update at
+`0x0041AFE9..0x0041B005` byte-exact. Its preheader still saves the row before
+the height branch. The WORD arm drops from 31 differences to 27, but DWORD
+rises from six to 17: its row now takes `ESP+0x14` and the row index takes
+`+0x28`. The trace confirms the two row indices now share the incoming
+`bits` slot. Typing the DWORD row separately produces the same bytes;
+delaying the WORD row initialization moves the DWORD entry one byte early.
+Keep this control for the WORD loop, not as the selected payload. See
+`pi-upload-transport-color-word-typed-row-and-step.txt` and
+`pi-upload-word-tail-coupling.txt` under `build/bitmap-texture-work/`.
 
 Using the same scalar storage for WORD y and DWORD stride, and reciprocally
 for WORD stride and DWORD y, leaves all 1,041 bytes unchanged. A record with
