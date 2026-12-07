@@ -144,11 +144,12 @@ Separating the status from the caps still emits 580 bytes, even when the same
 scalar is used for both COM creation and the listener result. Grouping the
 caps and buffer descriptor with no status changes the early return joins
 (four returns instead of six); explicit descriptor clearing keeps the six
-returns but still emits 580 bytes. Keep the current 587-byte body and ordinary
-`dwSize` store. The current full bootstrap comparison still gives 137/137
-for the path helper. See `sol-audio-caps-owner.txt`,
-`sol-audio-caps-frame-word.json` and `sol-audio-caps-selected-formal.json`
-in `build/application-bootstrap-work/`.
+returns but still emits 580 bytes. Initializing the probe's result member
+from an earlier COM call, even as a const member, only moves the same
+four-byte store to that call. Keep the current 587-byte body and ordinary
+`dwSize` store. The path helper still matches 137/137. See
+`pi-audio-probe-actual-status.txt`, `pi-audio-status-current-formal.json`
+and `sol-audio-caps-frame-word.json` in `build/application-bootstrap-work/`.
 
 A single diagnostic /GL /GS compilation and two serial LTCG links, exported
 versus retained-only, preserved the three nonexact entries. Both audio probes
