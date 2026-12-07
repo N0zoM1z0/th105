@@ -29,6 +29,25 @@ Bundling all three surface scalars keeps the setter exact but lengthens the
 parser by three bytes. The two-field row record preserves
 both boundaries (`pi-markup-current-surface-record.txt`).
 
+### Recovering the frame does not recover the allocation schedule
+
+Grouping the tokenizer context, output pointers and lengths in one record
+and using `capacity - 1` for the copy and terminator recovers the `0x31C`
+frame and exact 46-byte GS handler. The body still has 307 differences:
+allocation is six bytes late, its argument is still reclaimed late, and
+the selected context/red slot is lost. C2 instead shares the buffer slot
+with blue. A single pointer reused for allocation and Ruby reading also
+regresses, to 301 differences; sharing a source record is byte-neutral
+because VC8 still assigns separate homes. Keep the independent lifetimes.
+
+The optimized COFF profile controls keep the pending allocation argument.
+Turning off global optimization brings back the early `ADD ESP,4`, but
+emits a 3,106-byte EBP-framed body. Follow the late stack-argument lowering
+rather than using a less optimized frame to recover this one instruction.
+See `pi-markup-context-count-237.txt`, `pi-ruby-rows-colors-cwhl-copy.txt`,
+`pi-markup-current-buffer-ownership.txt` and `pi-markup-coff-profiles.txt`
+under `build/font-markup-work/`.
+
 ## Snapshot the Ruby face and colors
 
 Capture the inherited height and face together, then capture blue, green and
