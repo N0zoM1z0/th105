@@ -38,6 +38,22 @@ It still moves the catch two bytes late and has 674 differences. Binding the
 event separately on both notification paths still merges the argument setup.
 Keep the selected readiness field. See `sol-worker-clock-and-notify.txt`.
 
+## The two startup cleanups merge in late stack optimization
+
+The selected 771-byte link was reproduced from the current worker and its
+real callback. In VC8 SP1's `LoFinalStackOpt`, the second `_controlfp_s` call
+sees 12 pending argument bytes from the first call and adds its own 12.
+The worker lacks the `0x100000` outgoing-alignment flag that prevents this
+merge in the [font parser's same-input control](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#final-stack-optimization-explains-the-deferred-allocation-cleanup).
+The read-only trace in `build/worker-current/fp-gates.txt` identifies the
+pass responsible; it does not establish the target's flag setting.
+
+Changing the loop's entry spelling is byte-neutral. Moving the render mask
+from the record to a scalar after the manager call restores a register
+accumulator but moves the catch to `0x004084A5` instead of `0x00408495`.
+The selected worker remains at 577 differences with the native catch and
+EH. See `build/worker-current/{flow,mask}.txt`.
+
 ## Separate the render mask from the frame reservation
 
 Putting the caption-window snapshot in `WorkerState` instead of the
