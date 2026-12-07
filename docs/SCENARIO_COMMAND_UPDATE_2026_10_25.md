@@ -53,8 +53,13 @@ with forced SDK inlining, mutable or const `front()` reproduces the selected
 payload byte for byte. Moving the head update into a member of `ShortDeque8`
 instead shifts the checked-read path and case 1. Keep the current count
 lifetime and compare from the checked read through dispatch when changing
-it. See `pi-scenario-result-pop-checked-read.txt`,
-`pi-scenario-pop-deque-owner.txt` and `pi-scenario-pop-value-flow.txt`.
+it. On the selected build, sourcing the count from SDK `size()` or changing
+its 32-bit scalar type leaves the payload identical. Passing capacity by
+value as the SDK's `size_type` is also neutral; passing it by const reference
+moves the checked-read path and case 1. See
+`pi-scenario-result-pop-checked-read.txt`, `pi-scenario-pop-deque-owner.txt`,
+`pi-scenario-pop-value-flow.txt` and `pi-scenario-pop-counter-types.txt`
+under `build/scenario-command-work/`.
 
 Staging the word in the first scan and the result phase, but not the text
 wait, restores the native EAX load and push at `0x00458AB5`. This variant
@@ -63,9 +68,18 @@ operands between `0x00458AF6` and `0x00458BFE`. The case 1 checked ends
 stay unchanged. Naming the exit-scan receiver or rewriting the scan as a
 `for` loop keeps those fourteen changes; giving the scan its own iterator
 affects earlier code as well. A const member pointer to the queue method
-leaves the selected 17-difference payload unchanged. Keep staging in the
-first scan and text wait. See `pi-scenario-phase-exit.txt` and
-`pi-scenario-result-providers.txt` under `build/scenario-command-work/`.
+leaves the selected 17-difference payload unchanged. Reusing one WORD
+local across the three publication sites reproduces those same outcomes
+according to which reads are staged; sharing that local with the text
+wait's peek/pop output also changes the frame. Moving the queue receiver
+lookup into an inline publisher is neutral with a direct narrow argument;
+passing the full state into that publisher and converting there changes
+case 1. The first downstream difference after recovering the EAX load is
+at `0x00458AF6`, where the exit scan uses EDX rather than EAX for the tree
+head load. Keep staging in the first scan and text wait. See
+`pi-scenario-phase-exit.txt`, `pi-scenario-result-providers.txt`,
+`pi-scenario-shared-publication-word.txt` and `pi-scenario-queue-call-boundary.txt`
+under `build/scenario-command-work/`.
 
 ## Stage the queued word in the text wait
 
@@ -118,10 +132,16 @@ register encodings; both suffix arms have the correct extent and iterator
 homes. In the current baseline, moving the erase into an inline
 `CScenarioData` member leaves those encodings unchanged. Giving the reset or
 lookup its own map iterator instead changes the frame before case 1. Keep
-the shared iterator and direct erase calls. See
-`pi-scenario-case1-{display-owner,entry-lifetimes}.txt` for those controls,
-and `pi-scenario-callsite-formal.json` and `sol-scenario-source-coverage.json`
-for the original comparison, under `build/scenario-command-work/`.
+the shared iterator and direct erase calls. On the 17-difference build,
+fully inlining `end() + (-1)` or `(rbegin() + 1).base()` also reproduces the
+entire payload. Explicit checked construction from `data()` and `size()`
+with the constructor inlined adds 16 bytes for one arm or 32 for both.
+See `pi-scenario-case1-{display-owner,entry-lifetimes}.txt`,
+`pi-scenario-suffix-current-sdk.txt` and `pi-scenario-suffix-sdk-constructors.txt`
+under `build/scenario-command-work/`. The refreshed selected replay
+(`sol-scenario-source-coverage.json`) still matches all 23 switch destinations,
+250 EH bytes and 230 ordered call sites; `pi-scenario-current-collector.json`
+confirms 224/224 at `0x0042B460`.
 
 ## Earlier: restore the result-phase pop extent
 

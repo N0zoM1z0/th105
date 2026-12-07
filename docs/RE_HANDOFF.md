@@ -53,7 +53,10 @@ in that directory additionally checks the 230 ordered calls.
   in place; retain the inline `BLACK` comparison and the outlined `Start` call.
 
 See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the selected
-baseline, the trace, and the earlier linked control that changed stack homes.
+baseline and controls. Count type, queue helper spelling and fully inlined
+reverse-iterator arithmetic leave the payload unchanged. Staging the result
+word fixes its two bytes but changes register choices starting at the exit
+scan's tree head load (`0x00458AF6`); use that point to trace the coupling.
 
 ## Other high-priority functions
 
