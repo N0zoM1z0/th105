@@ -124,6 +124,21 @@ static __forceinline void scenario_pop_inline()
     input->lock_124.leave();
 }
 
+struct ScenarioDequePop {
+    unsigned remaining;
+    unsigned capacity;
+};
+
+static __forceinline void scenario_pop_after_read(ShortDeque8 &deque, ScenarioDequePop pop)
+{
+    if (pop.remaining != 0) {
+        scenario_advance_deque_head(deque.head_0c, pop.capacity);
+        deque.live_count_10 = --pop.remaining;
+        if (pop.remaining == 0)
+            deque.head_0c = 0;
+    }
+}
+
 static __forceinline void scenario_result_pop()
 {
     BattleInputGate *input = get_player2_input();
@@ -136,13 +151,8 @@ static __forceinline void scenario_result_pop()
         static_cast<void>(*first);
         // The checked read precedes the pop's own count test.
         ShortDeque8 &controls = state.controls_3c;
-        unsigned count = controls.live_count_10;
-        if (count != 0) {
-            scenario_advance_deque_head(controls.head_0c, controls.block_capacity_08);
-            controls.live_count_10 = --count;
-            if (count == 0)
-                controls.head_0c = 0;
-        }
+        const ScenarioDequePop pop = {controls.live_count_10, controls.block_capacity_08};
+        scenario_pop_after_read(controls, pop);
     }
     input->lock_124.leave();
 }
@@ -357,9 +367,10 @@ signed char CScenarioData::update()
         } else {
             CInputManager *input = s.input_064;
             if (input->hold.buttons[0] == 1 || input->hold.buttons[2] != 0) {
-                if (get_session_setup_option() == 1)
-                    get_player2_input()->queue_control_word(
-                        static_cast<unsigned short>(g_pair_state));
+                if (get_session_setup_option() == 1) {
+                    const unsigned short word = static_cast<unsigned short>(g_pair_state);
+                    get_player2_input()->queue_control_word(word);
+                }
                 s.result_resources_390.enter_phase_three();
             }
         }

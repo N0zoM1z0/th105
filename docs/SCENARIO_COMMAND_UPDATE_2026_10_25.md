@@ -1,6 +1,21 @@
 # Scenario command interpreter 00458440
 
-## Capture the continuation length after taking the string data
+## Snapshot the result deque's count and capacity
+
+Pass the count and block capacity together after the checked read, and stage
+the result word before getting its queue receiver. Together these changes
+restore EDX for capacity, ECX for the advanced head, `ADD EAX,-1`, and both
+operands of the queued word. The earlier staged-word variant rotated the
+exit-scan registers; with this snapshot the scan matches again.
+
+The complete replay drops from 14 to **11 differences in 6,216 bytes**.
+The first five come from VC8 hoisting the capacity load before the
+zero-count branch at `0x00458A57`; moving the snapshot into the guarded
+block loses the native mutation schedule. The other six are upper-bound
+operands in the two suffix arms. All 23 switch destinations, 250 EH bytes
+and 230 ordered calls match. See `build/scenario-next/result-snapshot-coverage.json`.
+
+## Earlier: capture the continuation length after taking the string data
 
 In case 1's continuation arm, take the data pointer, then save the length
 and reuse it for the retreating endpoint's upper check. That reverses the

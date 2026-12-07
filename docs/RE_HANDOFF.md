@@ -30,7 +30,7 @@ explain what can be rebuilt if an old trial object is missing.
 
 [`src/battle/ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp)
 contains the largest nonexact authored function. The selected COFF probe
-emits 6,121 callable / 6,216 payload bytes: **14 differences**, all 23 switch
+emits 6,121 callable / 6,216 payload bytes: **11 differences**, all 23 switch
 destinations and all 250 EH bytes match. Keep the checked upper-address sum
 for the retreating suffix endpoint, the SDK `end()` for the unchanged bound,
 and the `@` test before the `\` test.
@@ -48,22 +48,16 @@ scripts/repo-python build/scenario-command-work/sol-scnext-envelope.py build/mat
 scripts/repo-python build/scenario-command-work/sol-scenario-coverage.py
 ```
 
-- The first mismatch at `0x00458A5A` is in the 100-byte result pop. Its
-  eight differences are the capacity/head register exchange and `SUB EAX,1`
-  in place of `ADD EAX,-1`. Do not reopen the earlier 96-byte form.
-- The other differences are two bytes in the result-phase queued-word
-  argument and four in the continuation marker's upper-bound sums. Its
-  retreating endpoint now has the native LEA operands. The wait marker,
-  cases 2 and 8, and the outlined `Start` call match in place.
+- At `0x00458A57`, put the zero-count branch before the capacity load
+  without losing the native EDX/ECX assignment or `ADD EAX,-1`. The
+  two-field deque snapshot and staged queued word recover those operations
+  and the exit scan together.
+- The remaining six bytes are in the two suffix arms' upper-bound sums.
+  Compare their late scratch allocation against the previous 14-difference
+  baseline before changing more source expressions.
 
-See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the selected
-baseline and controls. Count type, queue helper spelling and fully inlined
-reverse-iterator arithmetic leave the payload unchanged. A postfix count
-guard restores capacity/head registers only with the inline advance, but
-subtracts before the guard and needs a second test. Staging the queued word
-fixes both bytes but skips a late scratch allocation, rotating registers in
-the exit scan, text wait and case 1. Changing the countdown does not restore
-that allocation; trace the result-phase temporary itself.
+See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) and
+`build/scenario-next/result-snapshot-coverage.json` for the complete replay.
 
 ## Other high-priority functions
 
