@@ -337,14 +337,17 @@ static int __stdcall parse_text_markup(
         }
         delete[] buffer;
         if (markup_is(words[0], "br", 2)) {
-            font->cursor_x_134 = font->config_00c.origin_x_118 + font->config_00c.outline_111;
-            font->cursor_y_138 += font->config_00c.height_108 + font->config_00c.spacing_y_124;
+            const TextFontConfig128 &config = font->config_00c;
+            const int next_x = config.origin_x_118 + config.outline_111;
+            const int delta_y = config.height_108 + config.spacing_y_124;
+            font->cursor_y_138 += delta_y;
+            font->cursor_x_134 = next_x;
         } else if (markup_is(words[0], "ruby", 4)) {
             if (words.size() > 1) {
-                const int x = font->cursor_x_134;
-                const int y = font->cursor_y_138;
-                font->saved_y_190 = y;
-                font->saved_x_18c = x;
+                struct RubyOrigin { int y, x; };
+                const RubyOrigin origin = {font->cursor_y_138, font->cursor_x_134};
+                font->saved_y_190 = origin.y;
+                font->saved_x_18c = origin.x;
                 font->text_170 = words[1];
                 font->unknown_flag_16d = 1;
             }

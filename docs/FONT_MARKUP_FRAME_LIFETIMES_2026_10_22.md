@@ -4,10 +4,25 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **517 differing bytes**. The neighboring
+1,744-byte extent but still has **510 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Capture the line advance before moving the cursor
+
+Compute both the next X and the Y increment through the font's config before
+writing either cursor coordinate. Keep the Ruby starting coordinates in a
+single snapshot. Together these changes recover the two initial reads in
+`br` before the arithmetic and move the final X store to `0x004121CF`.
+Only the 58-byte `br` arm changes: nine bytes become exact and two regress,
+reducing the full payload from 517 to **510 differences**. Register choices,
+the deque home and consumed-length displacement still differ in this arm.
+All 63 call and 12 data relocations and the EH results are unchanged. The
+four affected units preserve all eleven authored exact entries, including
+the 326-byte renderer. See `pi-line-cursor-parser-replay.json`, the four
+`pi-line-cursor-*.json` unit reports and `pi-font-markup-cursor-handoff.txt`
+under `build/font-markup-work/`.
 
 ## Bind the Ruby face before the copy
 
@@ -67,6 +82,15 @@ back at `0x00412029`, but the same late merge still happens and the whole
 body regresses to 579 differences. Binding the CRT functions by reference
 is byte-neutral. Diagnose the late stack adjustment separately from the
 length arithmetic.
+
+The read-only C2 trace shows that the selected parser shares the buffer slot
+with red in the `color` arm. Native reuses the buffer for the Ruby reading
+pointer instead, and red shares the tokenizer context slot. Scoping just the
+context makes it share with red in the candidate too, but at `ESP+0x34` rather
+than the native `+0x30`. Scoping the whole allocation/tokenizer moves the
+deque cleanup receiver to its native EH displacement but shrinks the frame to
+`0x314`. Neither change is an overall improvement. See
+`pi-font-markup-colors-base.txt` and `pi-font-markup-token-scope.txt`.
 
 The CIL parser still aligns ESP to eight bytes when the real renderer moves
 to COFF, even without the renderer's aligned local. That control emits 1,756
