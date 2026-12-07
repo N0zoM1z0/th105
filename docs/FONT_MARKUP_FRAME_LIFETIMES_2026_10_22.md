@@ -9,6 +9,19 @@ The selected COFF parser in `exact-first-text-font-renderer` matches the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
 
+## A typed parser call preserves the ABI but loses inherited alignment
+
+A local typed `__fastcall` parser pointer in the shared CIL input restores
+all 326 renderer bytes and the parser's native argument transport and
+`RET 8`. The parser still reclaims the `new[]` argument immediately, but
+now establishes EBP, aligns ESP itself and reserves `0x328`. C2 retains the
+outgoing alignment bit `0x100000` and drops inherited alignment `0x200000`.
+The read-only trace reproduces the untraced 1,740-byte payload with 1,515
+byte differences. The COFF parser stays selected; the remaining CIL problem
+is preserving inherited alignment and the argument registers together.
+See `build/markup-next/cil-typed-parser-{local,frame}.txt` and
+`build/font-markup-work/pi-font-typed-parser-frame-typed-parser.parser-replay.json`.
+
 ## Use the renderer's lead-byte split in the Ruby scan
 
 The target skips the final `0xFF` test for lead bytes `0x81..0x9F`.
