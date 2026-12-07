@@ -19,13 +19,32 @@ returns through plain RET. No custom register convention is needed here.
 
 Natural C++ in `src/network/NetworkWinsockReceiveThread.cpp` compiles to
 **14/14 canonical exact**, with the complete COFF extent and one named REL32
-replay. The loop is source-present and nonexact against its 1,424 callable
-bytes plus 56 switch bytes. Its real switch is used as a caller witness in
-`exact-first-network-rejection`, which matches the acceptance and rejection
-helpers including their cleanup EH. The socket+28/running+74/worker+64
-fields agree with the separately reviewed Winsock constructor and shutdown.
+replay. The socket+28/running+74/worker+64 fields agree with the separately
+reviewed Winsock constructor and shutdown.
 
-## Write the converted port directly into the packed reply
+## Exact receive loop: pass the endpoint-list view by value
+
+Passing a one-pointer endpoint-list view by value keeps the private owner in
+EDI and pushes the payload pointer in case 8. With a scalar pointer, VC8
+instead put the packet in ECX; passing the view by reference added a spill.
+The single `PUSH` restores the native size of case 8 and puts the later
+cases, loop tail and switch table back at their native addresses.
+
+`exact-first-network-rejection` now compares **1,424/1,424 callable bytes**,
+all **14 switch destinations**, and **158 cleanup EH bytes** exactly. The
+root comparison replays 26 relative calls and checks 15 address fields.
+Acceptance, rejection and the lock destructor remain exact, as does the
+14-byte thread entry in the ordinary COFF unit. Reproduce with:
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-network-rejection --compare --json
+```
+
+See `build/receive-next/endpoint-view-exact.json`. The endpoint-list callee's
+own body still differs: it has the native EDI receiver, stack argument and
+`RET 4`, but emits 443 bytes compared with the target's 315.
+
+## Earlier: write the converted port directly into the packed reply
 
 Store the conversion result into the reply's two-byte port field in each
 branch, rather than merging it into a scalar local. VC8 folds the two
@@ -52,11 +71,10 @@ differences**. The first mismatch is again a branch displacement at
 `0x0041D824`. The three accepted linked helpers remain exact. See
 `build/receive-next/strict-endpoint-erase.json`.
 
-The endpoint-list helper now emits 435 bytes. The outlined erase body
+At this checkpoint the endpoint-list helper emitted 435 bytes. The outlined erase body
 contains the native copy loop and checked call, but is 120 of 125 bytes:
 VC8 still passes the vector in ECX and emits `RET 20` instead of the native
-stack receiver and `RET 24`. The endpoint-list append and case 8 argument
-transport also remain open. See `build/receive-next/endpoint-range-erase.json`.
+stack receiver and `RET 24`. The endpoint-list append remains open. See `build/receive-next/endpoint-range-erase.json`.
 
 ## Earlier: preserve the ordinary connection-start call
 

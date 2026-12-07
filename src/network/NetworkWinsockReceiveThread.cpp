@@ -350,9 +350,13 @@ void __stdcall receive_rejection(NetworkWinsockReceiveView *owner,
     owner->state_144 = 9;
 }
 
-static void __stdcall receive_endpoint_list(NetworkWinsockReceiveView *owner,
-                                            const NetworkReceiveEndpointList44 *packet)
+struct ReceiveEndpointListView {
+    const NetworkReceiveEndpointList44 *packet;
+};
+
+static void __stdcall receive_endpoint_list(NetworkWinsockReceiveView *owner, ReceiveEndpointListView view)
 {
+    const NetworkReceiveEndpointList44 *const packet = view.packet;
     NetworkReceiveLock lock(&owner->endpoint_lock_0e0);
     int count = packet->count_00;
     if (count > 4)
@@ -467,8 +471,10 @@ void NetworkWinsockReceiveView::receive_loop()
                 receive_rejection(this, reinterpret_cast<const NetworkReceiveReject4 *>(payload));
             break;
         case 8:
-            if (size == 68)
-                receive_endpoint_list(this, reinterpret_cast<const NetworkReceiveEndpointList44 *>(payload));
+            if (size == 68) {
+                const ReceiveEndpointListView view = {reinterpret_cast<const NetworkReceiveEndpointList44 *>(payload)};
+                receive_endpoint_list(this, view);
+            }
             break;
         case 11: {
             {
