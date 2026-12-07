@@ -51,6 +51,17 @@ and the read-only
 `build/scenario-command-work/pop-storage-subassign.pop-pair.txt` trace, whose
 canonical payload matches the untraced control.
 
+Capturing the `@` argument length before its data pointer leaves the
+marker test bytes unchanged but switches the wait upper sum back to EAX as
+its base before `RegSimpleAssignBody`. Neither continuation sum changes.
+The shared raw-pointer helper still repairs the continuation's second sum
+with that capture, but both forms choose EAX at the wait check, so the
+capture does not cancel the wait regression. See
+`build/scenario-next/marker-window-at-trace.txt`
+and the two `marker-window-at*.sum-final-lower.txt` traces under
+`build/scenario-command-work/`. Both reproduce the corresponding untraced
+payloads with all 23 destinations in place.
+
 ## Earlier: capture the continuation length after taking the string data
 
 In case 1's continuation arm, take the data pointer, then save the length
