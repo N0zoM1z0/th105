@@ -385,8 +385,8 @@ static int __stdcall parse_text_markup(
                             const char *text;
                         };
                         RubyText source;
-                        source.text = font->text_170.c_str();
                         source.bytes = static_cast<int>(font->text_170.size());
+                        source.text = font->text_170.c_str();
                         int offset = 0;
                         int characters = 0;
                         while (offset < source.bytes) {

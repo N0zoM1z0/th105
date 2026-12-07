@@ -4,10 +4,26 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **237 differing bytes**. The neighboring
+1,744-byte extent but still has **209 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Capture the Ruby byte count before choosing its storage
+
+With the two-field surface row record in place, read the Ruby string's byte
+count before its storage pointer. VC8 now loads the count into EAX between
+`CMP [ESI+0x188],0x10` and the small-string branch, and obtains the short-buffer
+address in ECX. This fixes **28 bytes with none lost**, all between `0x0041237F`
+and `0x0041239C`, taking the complete parser from 237 to 209 differences.
+The reading still uses `ESP+0x40` instead of `+0x18`; the Shift-JIS test at
+`0x004123B4` still has a different branch destination.
+
+The surface setup, 63 REL32 and 12 absolute fields, and all compared EH
+regions are unchanged. The renderer and the setter, destructor and
+checked-character providers remain exact. See `pi-font-scan-size-parser-replay.json`,
+`pi-font-scan-size-native-providers.json` and `pi-font-scan-size-focused.txt`
+under `build/font-markup-work/`.
 
 ## Pass Ruby height and pitch together
 
@@ -47,9 +63,9 @@ even with the exact renderer. A file-local fastcall parser in the renderer's
 own CIL input gets both alignment bits and reclaims `new[]`'s argument
 without a realigned prologue. It recovers the `0x31C` reservation, the
 allocation call at `0x00412029` and the 46-byte GS handler. It still emits only
-1,721 bytes and changes the renderer. Keep the 237-difference COFF baseline;
-use the same-input control to study how the real renderer call can carry
-alignment without changing the renderer's bytes. See the
+1,721 bytes and changes the renderer. Keep the selected COFF parser; use the
+same-input control to study how the real renderer call can carry alignment
+without changing the renderer's bytes. See the
 `pi-font-final-stack-opt-*.txt`, `pi-font-stack-gates-run.txt`,
 `pi-font-call-graph-align-run.txt`, `pi-font-align-same-owner-run.txt` and
 `pi-font-aligned-inheritance.txt` logs under `build/font-markup-work/`.
