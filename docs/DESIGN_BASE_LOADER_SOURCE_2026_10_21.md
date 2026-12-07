@@ -4,6 +4,23 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Capture the number's height with its width
+
+Compute `bottom - top` beside `right - left` in `CNumber::initialize`,
+before publishing the glyph fields. When VC8 inlines this initializer into
+the number arm, it recovers the native x87 store order, scale writes and
+tile arguments. All 61 changed bytes are between `0x0040B929` and
+`0x0040B971`: 57 now match, and the other four are stack displacements.
+The full payload drops from 172 to **115 differences**. The frame, all
+seven switch words, 120 EH bytes and other arms are unchanged.
+
+The standalone initializer is still the same 102-byte candidate. The
+312-byte number renderer, 728-byte menu constructor, both getters,
+four standalone design entries and all 22 linked CSV peers still match.
+The bitmap and package opener candidates are byte-identical to their
+previous linked comparisons. See `pi-number-height-design-replay.json`
+and `pi-number-height-*.json` under `build/design-load-work/`.
+
 ## Restore the header order with a separate signature word
 
 Give the signature its own word in the file scratch record and construct
@@ -43,9 +60,9 @@ call, so it does not isolate the native seed lifetime. Moving only the
 combined path buffer into the texture loop also grows the frame to `0x3F0`:
 its address moves by eight bytes and the signature stays outside its native
 slot. Naming the checked index, handle slot or individual rectangle
-receivers is byte-neutral. Keep the selected 172-difference source. The
-remaining problem is to fit the separate signature and zero seed into the
-native frame together. See `pi-design-header-align-object.txt`,
+receivers is byte-neutral. Keep the selected file scratch. The remaining
+problem is to fit the separate signature and zero seed into the native frame
+together. See `pi-design-header-align-object.txt`,
 `pi-design-rectangle-factory.txt` and `pi-design-texture-section-scope.txt`
 under `build/design-load-work/`.
 

@@ -100,11 +100,12 @@ Binding the converted mode or handle keeps the 102-byte body unchanged.
 See `pi-number-argument-references.txt` under `build/cnumber-frame-work/`.
 
 Publishing the glyph width before the columns and digit fields restores the
-inlined loader's tile call at `0x0040B982`, without changing the standalone
-102-byte candidate. The loader still differs in the argument schedule and
-stack homes. The 312-byte renderer, 728-byte menu constructor and both
-getters replay exact. See `pi-design-native-dispatch-gpt-web-cnumber-runtime.json`
-and [the loader note](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md).
+inlined loader's tile call at `0x0040B982`. Computing the height beside the
+width then restores the native instruction order around that call, leaving
+stack displacement differences. The standalone candidate is still the same
+102 bytes. The 312-byte renderer, 728-byte menu constructor and both getters
+replay exact. See `pi-number-height-gpt-web-cnumber-runtime.json` and
+[the loader comparison](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#capture-the-numbers-height-with-its-width).
 
 ```bash
 scripts/repo-python scripts/build.py --unit gpt-web-cnumber-runtime --compare --json

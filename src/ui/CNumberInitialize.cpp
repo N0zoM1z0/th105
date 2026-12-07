@@ -14,6 +14,7 @@ void CNumber::initialize(
     int mode)
 {
     int width = right - left;
+    const int height = bottom - top;
     glyph_width_04 = static_cast<float>(width);
     columns_14 = columns;
     reserved_18 = reserved_a;
@@ -27,7 +28,7 @@ void CNumber::initialize(
         left,
         top,
         width,
-        bottom - top,
+        height,
         0,
         0);
 }
