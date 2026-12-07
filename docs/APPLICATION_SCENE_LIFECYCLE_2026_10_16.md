@@ -57,7 +57,24 @@ private entry shapes differ from ordinary standalone template methods.
 Both helper origin rows remain in review; semantic corroboration alone is not
 new exclusion or authored credit.
 
-## Canonical result and compiler-phase evidence
+## Keep the native outlined list insertion
+
+`Application_commit_pending_scene` now emits the native 148 bytes instead of
+189, with **30 differences** after replaying its call and data relocations.
+Keep the checked `push_back` in a file-local outlined helper. The private
+insertion at `0x004089C0` aligns its frame to eight bytes and matches all
+53 bytes, including its `_Buynode` and `_Incsize` calls. The actual caller's
+call at `0x004080DF` matches in place. An explicit `end()` followed by
+`insert` preserves the caller but leaves an extra check in the helper.
+
+The parent still saves ESI on the taken path instead of before the pending
+scene branch, and restores it before the enter hook rather than at return.
+Linking through the real control worker does not change those save points.
+The 281-byte retirement callback stays exact; the control worker's 771-byte
+payload, catch and EH are unchanged. See `build/scene-current/selected-formal.json`,
+`selected-helper-replay.json` and `build/worker-current/scene-helper-consumer.txt`.
+
+## Earlier canonical result and compiler-phase evidence
 
 The initial ordinary COFF producer/consumer candidates are 186/148 and 278/281.
 The consumer already has 148 consecutive central bytes identical to the target,
@@ -71,8 +88,8 @@ eight-byte-aligned frame, saved frame-pointer/EBP=1 lifetime and the complete
 identical to the table above. Five named CRT REL32 fields (four invalid-parameter
 calls and operator delete) replay; all absolute data/IAT references are checked.
 The named linked extent and complete CFG independently agree on 281 bytes.
-The source producer remains **189/148 nonexact**, including a different frame
-and inlined insertion ownership. Original producer TU/inline context remains open.
+The earlier producer emitted 189 bytes for the 148-byte target, inlining
+the list insertion and moving the frame.
 
 ### Bounded visibility controls
 

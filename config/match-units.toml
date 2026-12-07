@@ -18878,7 +18878,7 @@ source = "src/platform/ApplicationSceneLifecycle.cpp"
 object = "build/match-units/CrossV106a_ApplicationSceneLifecycle.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
-notes = "Complete scene producer/consumer with native checked list<IScene*>. Pinned compile/GL and resolved LTCG link naturally reproduce the full281-byte retirement callback, including its8-byte-aligned dual-EBP frame. Scene commit remains nonexact189/148. Absolute symbols bind only attested game data/IAT; real VC8 import libraries resolve runtime references. Export/map ownership, closed CFG, full named-call replay and data-reference validation replace no instructions or bytes."
+notes = "Complete scene producer and consumer with a checked list<IScene*>. The 281-byte retirement callback is exact. The outlined insertion restores the 148-byte scene commit extent; its ESI save and restore still differ."
 link_data_targets = [
   "?g_application_scene_commit@th105@@3UApplicationSceneCommitView@1@A=?g_application_scene_commit@th105@@3UApplicationSceneCommitView@1@A",
   "__imp__CoInitialize@4=__imp__CoInitialize@4",
@@ -18901,8 +18901,7 @@ address = "0x00408080"
 symbol_base = "_application_commit_pending_scene"
 export_name = "application_commit_pending_scene"
 rel32_targets = [
-  "?_Buynode@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@2@PAU342@0ABQAVIScene@th105@@@Z=0x004129E0",
-  "?_Incsize@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0",
+  "?retire_scene@th105@@YGXAAV?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@ABQAVIScene@1@@Z=0x004089C0",
 ]
 
 [[units.cross-v106a-application-scene-lifecycle.functions]]

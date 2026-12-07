@@ -88,7 +88,8 @@ and both accepted roots replay exact. The [range-insert parent `0x00410600`](CSV
 is compiler-generated, not another authored root. For shared font changes,
 check the renderer, glyph/markup, color and text-texture units in the font notes.
 
-Other useful leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md),
+Other useful leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md#the-two-startup-cleanups-merge-in-late-stack-optimization),
+[scene commit ESI saves](APPLICATION_SCENE_LIFECYCLE_2026_10_16.md#keep-the-native-outlined-list-insertion),
 [shared bootstrap owner and its private helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),
 [system-effect pool slot versus object lifetime](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md),
 and [archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md).

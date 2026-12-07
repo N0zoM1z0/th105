@@ -24,6 +24,14 @@ struct ApplicationSceneCommitView {
 };
 extern ApplicationSceneCommitView g_application_scene_commit;
 
+// The native insertion is outlined and aligns its private frame to eight bytes.
+static __declspec(noinline) void __stdcall retire_scene(
+    std::list<IScene *> &retired, IScene *const &scene)
+{
+    __declspec(align(8)) std::list<IScene *> *const list = &retired;
+    list->push_back(scene);
+}
+
 extern "C" void __cdecl application_commit_pending_scene()
 {
     ApplicationSceneCommitView &self = g_application_scene_commit;
@@ -36,7 +44,7 @@ extern "C" void __cdecl application_commit_pending_scene()
     LeaveCriticalSection(&self.scene_lock_094.critical_section_04);
     if (old_scene) {
         old_scene->on_scene_exit(self.requested_state_0b0);
-        self.retired_scenes_084.push_back(old_scene);
+        retire_scene(self.retired_scenes_084, old_scene);
         SetEvent(self.retired_event_090);
     }
     if (self.previous_scene_07c)
