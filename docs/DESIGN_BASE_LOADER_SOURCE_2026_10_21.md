@@ -61,6 +61,19 @@ no one input-pair swap corrects two of the three groups. This narrows the
 search to changes that affect more than one group, not new spellings of
 one temporary.
 
+The number arm also needs different group membership, not just a different
+sort. With ESP measured after the prologue, the selected column spill
+(`0x0040B920`) shares `+0x28` with the gauge index spill and the plain
+object's list-entry pointer. Native puts the column at `+0x54` and the
+other two at `+0x2C`. The selected converted spacing (`0x0040B924`) shares
+`+0x50` with the number list receiver (`0x0040B9C7`); native puts spacing
+at `+0x2C` and the receiver at `+0x54`. The width and list entry already
+share a word in both builds. Use these pairs to check C2's grouping before
+working on the final sort. Staging columns and spacing before the checked
+handle lookup, or immediately after their file reads, does not fix any of
+these operands. See `build/design-current/number-stage.txt` and the
+selected stack-color trace `build/design-current/stack-sort-selected.txt`.
+
 Giving the number arm a separate list argument adds 84 byte differences
 without changing the presort scores or the sorted order. Reusing the
 plain arm's publication helper in the sprite arm likewise preserves the
