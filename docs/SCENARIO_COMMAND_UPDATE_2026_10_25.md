@@ -62,6 +62,15 @@ and the two `marker-window-at*.sum-final-lower.txt` traces under
 `build/scenario-command-work/`. Both reproduce the corresponding untraced
 payloads with all 23 destinations in place.
 
+VC8 SP1 `AddrModes` (`0x10C09CF0`) converts all six suffix additions to
+indexed LEAs without swapping their virtual operands. The wait and
+continuation controls already differ in the `OPADD` sources at the pass
+entry; the joined control's repaired continuation sum is length-first
+before `Lower` or register allocation. Use that earlier operand pair to
+screen source changes. See `build/scenario-next/addrmodes-stages.txt` and
+`build/scenario-command-work/{result-remaining-9,marker-window-at,marker-window-at-joined}.addrmodes.txt`.
+Each traced object reproduces its untraced canonical payload.
+
 ## Earlier: capture the continuation length after taking the string data
 
 In case 1's continuation arm, take the data pointer, then save the length
