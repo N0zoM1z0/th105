@@ -25,7 +25,24 @@ bytes plus 56 switch bytes. Its real switch is used as a caller witness in
 helpers including their cleanup EH. The socket+28/running+74/worker+64
 fields agree with the separately reviewed Winsock constructor and shutdown.
 
-## Recover both reads of the forward port
+## Recover the dispatch register roles and first case
+
+Capture the opcode before reducing the receive count to a payload length.
+For the two callbacks, measure from the payload start to the end of the
+received bytes instead of reusing the adjusted length. VC8 now spills the
+unadjusted count before the length branch and uses ECX for the switch index,
+while EAX carries the payload length. Putting case 4 first lands its entry
+at the native `0x0041D874`.
+
+The full diagnostic replay drops from 1,284 to **1,240 differences**, with
+1,455 callable and 1,512 payload bytes. The frame and cleanup displacements
+still differ; FuncInfo and the unwind map match. The strict root comparator
+now passes the switch guard and stops at an unbound internal address. The
+exact acceptance, rejection, lock destructor and thread entry still pass.
+See `build/receive-next/selected-proof.json` and the focused comparison
+reports beside it.
+
+## Earlier: recover both reads of the forward port
 
 Keeping the first port read as a DWORD and re-reading its low WORD after
 `ntohs` reproduces the native read widths and 16-bit add. The linked code
@@ -216,9 +233,9 @@ scripts/repo-python scripts/compare-unit-object.py cross-v106a-network-winsock-r
 Build `exact-first-network-rejection` for the current linked receive-loop
 context. In that image, compare the accepted lock, acceptance and rejection
 functions at `0x00401870`, `0x00415AB0` and `0x00415B90`. Comparison of the
-loop itself at `0x0041D7C0` still rejects the source dispatch guard. The
-bounded payload/EH diagnostic above measures the remaining differences; it
-is not a strict root match. A boundary audit without the table cannot close
+loop itself at `0x0041D7C0` now reaches internal-address resolution after
+validating the dispatch guard. The bounded payload/EH diagnostic above measures
+the remaining differences. A boundary audit without the table cannot close
 the switch; use the table-seeded target CFG below.
 
 Direct Ghidra inspection independently attests executable/program SHA, base, entry
