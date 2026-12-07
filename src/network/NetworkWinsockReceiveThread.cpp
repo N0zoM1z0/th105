@@ -26,6 +26,10 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *handle, unsigned long milliseconds);
 
 #pragma pack(push, 1)
+struct NetworkReceiveForwardReply17 {
+    unsigned char opcode_00;
+    NetworkReceiveAddress16 sender_01;
+};
 struct NetworkReceiveProbe4 { unsigned int reported_value_00; };
 struct NetworkReceiveReject4 { unsigned int code_00; };
 struct NetworkReceiveRoute24 {
@@ -415,14 +419,17 @@ void NetworkWinsockReceiveView::receive_loop()
                     reply[0] = 3;
                     sendto(socket_028, reinterpret_cast<const char *>(reply), 1, 0, &sender, 16);
                 } else {
-                    reply[0] = 2;
-                    memcpy(reply + 1, &sender, sizeof(sender));
+                    NetworkReceiveForwardReply17 &forward =
+                        *reinterpret_cast<NetworkReceiveForwardReply17 *>(reply);
+                    forward.opcode_00 = 2;
+                    forward.sender_01 = sender;
                     const unsigned port = route->port_20;
-                    const unsigned short host_port = static_cast<unsigned short>(port) < 1024
-                        ? static_cast<unsigned short>(ntohs(sender.port_02) + route->port_20)
-                        : static_cast<unsigned short>(port);
-                    const unsigned short network_port = htons(host_port);
-                    memcpy(reply + 3, &network_port, sizeof(network_port));
+                    if (static_cast<unsigned short>(port) < 1024) {
+                        forward.sender_01.port_02 = htons(static_cast<unsigned short>(
+                            ntohs(sender.port_02) + route->port_20));
+                    } else {
+                        forward.sender_01.port_02 = htons(static_cast<unsigned short>(port));
+                    }
                     sendto(socket_028, reinterpret_cast<const char *>(reply), 21, 0,
                            &route->second_10, 16);
                 }
@@ -521,6 +528,8 @@ extern "C" unsigned long __stdcall network_winsock_receive_thread(void *owner)
     return 0;
 }
 
+typedef char ReceiveForwardReplySize[sizeof(NetworkReceiveForwardReply17) == 17 ? 1 : -1];
+typedef char ReceiveForwardReplySenderOffset[offsetof(NetworkReceiveForwardReply17, sender_01) == 1 ? 1 : -1];
 typedef char ReceivePeerSize[sizeof(NetworkReceivePeer20) == 32 ? 1 : -1];
 typedef char ReceiveRouteSize[sizeof(NetworkReceiveRoute24) == 36 ? 1 : -1];
 typedef char ReceiveListSize[sizeof(NetworkReceiveEndpointList44) == 68 ? 1 : -1];

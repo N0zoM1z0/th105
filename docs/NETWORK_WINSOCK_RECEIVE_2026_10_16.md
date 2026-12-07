@@ -25,7 +25,24 @@ bytes plus 56 switch bytes. Its real switch is used as a caller witness in
 helpers including their cleanup EH. The socket+28/running+74/worker+64
 fields agree with the separately reviewed Winsock constructor and shutdown.
 
-## Outline the endpoint vector's checked range erase
+## Write the converted port directly into the packed reply
+
+Store the conversion result into the reply's two-byte port field in each
+branch, rather than merging it into a scalar local. VC8 folds the two
+`htons` expressions into the native single call and eliminates the extra
+`MOVZX`. The two reply sends and both conversion calls in case 1 now land
+at the native addresses. Only the jumps to the common continuation differ
+within that case.
+
+The complete payload drops from 869 to **532 differences**. Cases 1 through
+8 start at their native addresses, and all **158 EH bytes** match. The
+endpoint-list call is still one byte short, leaving the
+later destinations one byte early. The 1,480-byte payload includes one
+extra alignment byte; the callable body is 1,423 bytes, not 1,424. The strict
+replay and independent byte count agree on the payload hash. See
+`build/receive-next/strict-forward-word.json` and `forward-word-proof.json`.
+
+## Earlier: outline the endpoint vector's checked range erase
 
 Keep the SDK `erase(first, last)` call outlined in case 8's helper, but
 inline the element copy inside it. This restores EDI as the main receive
