@@ -17,6 +17,14 @@ mutation schedule. The other four are the two continuation upper sums.
 All 23 switch destinations, 250 EH bytes and 230 ordered calls match.
 See `build/scenario-next/result-remaining-coverage.json`.
 
+The read-only VC8 SP1 trace locates the wait improvement before late
+assignment: the unchanged endpoint's upper sum arrives at
+`RegSimpleAssignBody` with EDX (length) as its base instead of EAX (data).
+The pass assigns the result to that base, and final lowering emits the
+matching ADD/CMP. Both traced objects reproduce the untraced payload hashes.
+Follow the base/index ordering before that pass for the two continuation
+sums. See `build/scenario-command-work/result-{snapshot-11,remaining-9}.sum-final-lower.txt`.
+
 ## Earlier: capture the continuation length after taking the string data
 
 In case 1's continuation arm, take the data pointer, then save the length
