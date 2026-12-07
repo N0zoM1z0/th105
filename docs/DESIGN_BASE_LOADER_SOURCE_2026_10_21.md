@@ -52,6 +52,24 @@ for the list append changes the frame and moves case entries. See
 `pi-design-seed-map-colors.txt`, `pi-design-insertion-temporary.txt` and
 `pi-design-sprite-binding-lifetime.txt` in the same directory.
 
+Track three groups separately: tag/ID/list entry, map arguments plus seed,
+and map return buffers. The native tag goes before the ID and list-entry
+words; the native map return buffers are in sprite, plain, gauge order
+instead of gauge, plain, sprite. A model of C2's midpoint partition at
+`0x10BEBBB0` reproduces all 28 groups in the selected trace. In that model,
+no one input-pair swap corrects two of the three groups. This narrows the
+search to changes that affect more than one group, not new spellings of
+one temporary.
+
+Giving the number arm a separate list argument adds 84 byte differences
+without changing the presort scores or the sorted order. Reusing the
+plain arm's publication helper in the sprite arm likewise preserves the
+sort and adds 28 differences. Explicit map `value_type` temporaries are
+byte-neutral across all four arms. Keep the selected lifetimes; compare
+presort group order and membership before inspecting changed instructions.
+The traced links reproduce the untraced payloads. See
+`build/design-current/stack_order.py`, `stack-sort-*.txt` and `map.txt`.
+
 Reading the object count into a different word recovers the five stores of
 the checked vector base at `ESP+0x50`, but moves the vector and count homes,
 changes its cleanup receiver and raises the total to 185 differences. Reusing
