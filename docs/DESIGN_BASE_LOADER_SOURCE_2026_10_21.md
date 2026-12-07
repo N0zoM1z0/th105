@@ -24,6 +24,21 @@ standalone entries all replay unchanged. See `pi-fill-paths-design-replay.json`,
 `pi-fill-paths-rectangle-provider-replay.json` and the two unit reports in
 `build/design-load-work/`.
 
+The seed and sprite map argument now occupy the right combined space in
+reverse order: the 16-byte seed starts at `+0x8C` and the eight-byte sprite
+pair at `+0x9C`; native puts the pair at `+0x8C` and the seed at `+0x94`.
+Naming either value leaves the complete payload identical. Brace-initializing
+the seed keeps its home but moves the zero stores after the constructor's
+argument pushes. Keep the count-only constructor. See
+`pi-design-seed-map-colors.txt` in the same directory.
+
+All nine emitted Design origin anchors still verify. The separate CSV deque
+origin checker has stale source closure and caller offsets on both sides of
+this change. The actual three caller edges are unchanged at `+0x2DB`,
+`+0x44D` and `+0x4CB`; rechecking those edges and the six complete helper
+bodies gives the same exact results in both images. See
+`pi-fill-paths-csv-deque-replay.json`.
+
 ## Capture the number's height with its width
 
 Compute `bottom - top` beside `right - left` in `CNumber::initialize`,
