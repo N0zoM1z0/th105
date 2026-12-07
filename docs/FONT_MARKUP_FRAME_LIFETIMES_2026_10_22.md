@@ -25,6 +25,20 @@ checked-character providers remain exact. See `pi-font-scan-size-parser-replay.j
 `pi-font-scan-size-native-providers.json` and `pi-font-scan-size-focused.txt`
 under `build/font-markup-work/`.
 
+Separate scalar count and pointer locals let C2 share the Ruby reading and
+allocation at `ESP+0x14`. The deque, context, width and height follow at
+`+0x18/+0x2C/+0x30/+0x34`, each one word below native. The frame shrinks to
+`0x314` and the full comparison worsens to 233 differences. Grouping the
+outputs with the context and count brings that control to `0x318` and fixes
+the deque cleanup action, but does not move the shared pointer; it also folds
+blue into that slot and raises the count to 270. Merely sharing the record
+between source scopes leaves the selected payload byte-identical and still
+uses separate pointer slots. Keep the two-field reading record; the scalar
+control isolates the remaining placement problem from lifetime overlap. See
+`pi-font-reading-homes.txt`, `pi-font-reading-colors-*.txt`,
+`pi-font-scalar-color-control.txt` and `pi-font-shared-span.txt` under
+`build/font-markup-work/`.
+
 ## Pass Ruby height and pitch together
 
 Passing the height and pitch as a row record keeps the 45-byte surface setter
