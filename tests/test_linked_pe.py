@@ -1658,10 +1658,11 @@ class LinkedPeTests(unittest.TestCase):
     def test_sdk_contract_accepts_only_explicit_pinned_imports(self):
         unit = {"profile": linked.PROFILE, "object": "build/test.dll",
                 "link_data_targets": ["_app=app"], "functions": [{"symbol_base": "_worker@4"}],
-                "link_import_targets": ["_sendto@24=0x006898CC"]}
+                "link_import_targets": ["_sendto@24=0x006898CC", "_recvfrom@24=0x006898BA",
+                    "_ntohs@4=0x006898D2", "_htons@4=0x006898D8"]}
         linked.validate_contract(unit, {"app"})
         for imports in [None, "_sendto@24=0x006898CC", ["_sendto@24=6898CC"],
-                        ["_recvfrom@24=0x006898BA"], ["_sendto@24=0x006898CC"] * 2]:
+                        ["_closesocket@4=0x006898C6"], ["_sendto@24=0x006898CC"] * 2]:
             with self.subTest(imports=imports), self.assertRaises(ValueError):
                 linked.validate_contract({**unit, "link_import_targets": imports}, {"app"})
         with self.assertRaises(ValueError):

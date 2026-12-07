@@ -571,14 +571,26 @@ def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_o
     states = sv[1]
     s_map = core.readonly_data(pe, sv[2], states * 8)
     t_map = core.readonly_data(target, tv[2], states * 8)
+    prefix = "__unwindfunclet$" + symbol + "$"
+    first_action = 0
+    if source_switches is not None and states > 1:
+        # A removed nonthrowing case can leave the first action ordinal
+        # unused. The unwind map still indexes the surviving states from zero.
+        names = sorted(name for aliases in functions.values() for name, _ in aliases
+                       if name.startswith(prefix))
+        for bias in (0, 1):
+            if names == sorted(prefix + str(i + bias) for i in range(states)):
+                first_action = bias
+                break
+        else:
+            raise ValueError("switch cleanup needs a complete sequence of compiler actions")
     source_funcs, target_funcs = [], []
     for i in range(states):
         state, fn = struct.unpack_from("<iI", s_map, i * 8)
         target_state, target_fn = struct.unpack_from("<iI", t_map, i * 8)
         if state != target_state or not -1 <= state < i:
             raise ValueError("cleanup unwind state transition differs or is cyclic")
-        prefix = "__unwindfunclet$" + symbol + "$"
-        action = prefix + str(i)
+        action = prefix + str(i + first_action)
         if (states == 1 and function.get("private_from", {}).get("source_only_caller") is True
                 and re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@YG[A-Z].+@Z", symbol)):
             # Inlining the string constructor can number the surviving cleanup

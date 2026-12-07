@@ -36,6 +36,15 @@ PIN_FILES = ("bin/cl.exe", "bin/c1xx.dll", "bin/c2.dll", "bin/link.exe", "lib/ms
 PIN_DIRS = ("include", "PlatformSDK/Include")
 STATIC_LIBS = ("lib/libcmt.lib", "lib/libcpmt.lib", "lib/oldnames.lib", "PlatformSDK/Lib/Kernel32.Lib")
 SDK_IMPORTS = {
+    "_recvfrom@24": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 17,
+                     "iat": "__imp__recvfrom@24",
+                     "member_sha256": "51c9604b5c5dc748d2c8abc2bc6ac225a32f90ffd4ef0b4c74f113adeed8f890"},
+    "_ntohs@4": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 15,
+                 "iat": "__imp__ntohs@4",
+                 "member_sha256": "8a4ca799fc16d327dbd304cef7e564ec9da92150a668a2d82ad81e7c987e6de0"},
+    "_htons@4": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 9,
+                 "iat": "__imp__htons@4",
+                 "member_sha256": "6a356cf78a8c8550f1baede458762f8bde96aaa1cec8bd55e5e821469af8a832"},
     "_sendto@24": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 20,
                    "iat": "__imp__sendto@24",
                    "member_sha256": "677c886dace564fc7dd6ca26b7eec488a4b65d67c46847ba0da1b9396d261168"},

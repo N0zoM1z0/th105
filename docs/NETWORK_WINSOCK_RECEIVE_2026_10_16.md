@@ -40,6 +40,14 @@ case 1 by three bytes; the later endpoint-list call is one byte short.
 All EH regions and the exact acceptance, rejection, lock destructor and
 thread entry remain unchanged. See `build/receive-next/start-selected-proof.json`.
 
+The formal linked comparison now replays the full body, all fourteen switch
+words and all **158 EH bytes**. It binds the four Winsock ordinal thunks to
+their pinned SDK members and follows the actual unwind map: the compiler
+emits actions `$1` through `$4` after dropping the first nonthrowing guard
+scope. The strict comparison reports the first byte difference at
+`0x0041D80D`; the independent payload diagnostic produces the same canonical
+hash. See `build/receive-next/strict-coff-start.json`.
+
 ## Earlier: preserve the native peer-removal call boundary
 
 Compile `NetworkWinsockPeerRemoval.cpp` as ordinary COFF in the receive
@@ -313,9 +321,9 @@ scripts/repo-python scripts/compare-unit-object.py cross-v106a-network-winsock-r
 Build `exact-first-network-rejection` for the current linked receive-loop
 context. In that image, compare the accepted lock, acceptance and rejection
 functions at `0x00401870`, `0x00415AB0` and `0x00415B90`. Comparison of the
-loop itself at `0x0041D7C0` now reaches internal-address resolution after
-validating the dispatch guard. The bounded payload/EH diagnostic above measures
-the remaining differences. A boundary audit without the table cannot close
+loop at `0x0041D7C0` now produces a strict body and switch mismatch with
+all linked cleanup regions verified. The diagnostic above also counts the
+remaining byte differences. A boundary audit without the table cannot close
 the switch; use the table-seeded target CFG below.
 
 Direct Ghidra inspection independently attests executable/program SHA, base, entry

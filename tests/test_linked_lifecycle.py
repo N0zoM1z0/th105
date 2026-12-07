@@ -412,6 +412,31 @@ class LifecycleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "actual native funclet"):
             life.cleanup_eh(**f)
 
+    def test_switch_cleanup_allows_one_optimized_out_leading_action(self):
+        f = self.eh_fixture()
+        f["source_switches"] = {}
+        prefix = "__unwindfunclet$" + f["function"]["symbol_base"] + "$"
+        owner = "CIL library: CIL module"
+        for image in (f["pe"], f["target"]):
+            base = image.OPTIONAL_HEADER.ImageBase
+            image.put(0x2004, struct.pack("<I", 2))
+            image.put(0x2030, struct.pack("<iIiI", -1, base + 0x1100, -1, base + 0x1108))
+            image.put(0x1108, b"\x8b\x4d\xec\xe9" + struct.pack("<i", 0x1800 - 0x1110))
+        f["pe"].relocations(0x1001, 0x1111, 0x2008, 0x2034, 0x203c)
+        first, second = self.start + 0x100, self.start + 0x108
+        f["functions"].update({first: [(prefix + "1", owner)], second: [(prefix + "2", owner)]})
+        self.assertEqual(len(life.cleanup_eh(**f)[1]), 5)
+        for symbols in ({second: [(prefix + "3", owner)]},
+                        {first: [(prefix + "2", owner)], second: [(prefix + "1", owner)]},
+                        {second: [(prefix + "2", "other.obj")]},
+                        {self.start + 0x120: [(prefix + "0", owner)]}):
+            with self.subTest(symbols=symbols), patch.dict(f["functions"], symbols):
+                with self.assertRaises(ValueError):
+                    life.cleanup_eh(**f)
+        f["pe"].put(0x110a, b"\xe8")
+        with self.assertRaises(ValueError):
+            life.cleanup_eh(**f)
+
     def test_eh_pointer_replay_rejects_missing_extra_and_straddling_highlow_fields(self):
         pe = MemoryPE(); start = core.IMAGE_BASE + 0x2000
         raw = struct.pack("<II", 7, core.IMAGE_BASE + 0x2030)
