@@ -8,7 +8,23 @@ now passes all four stack arguments without exporting the start routine.
 The standalone start probe still emits 524 of 542 native bytes and is
 nonexact. See `build/receive-next/start-exact-first-network-connection-start.json`.
 
-## Check the next candidate before resetting the probe count
+## Give the retry count and socket address independent lifetimes
+
+Once the candidate rollover is in place, independent locals still spill the
+request count. The stack order now matches the target: retry count, socket,
+length, and pacing handle at settled `ESP+0x14/+0x18/+0x1C/+0x20`, then the
+local address at `+0x28`. The 1,009-byte body drops from 96 to **86 differences**.
+Twenty of 21 calls are still at native sites, and the accepted receive code
+is unchanged. See `build/receive-next/worker-scalar-selected-{coff,coverage,root}.json`.
+
+The read-only C2 trace shows the count merging with the address in the old
+build and sorting with the scalars in the new one. An aligned packet pair
+restores the request to `ESP+0x474` but swaps the pacing-handle group with
+an anonymous spill in the three-way sort tie. That control leaves 77
+differences and is not selected. Both traced builds reproduce their
+untraced hashes. See `build/receive-next/worker-scalar-frame.txt`.
+
+## Earlier: check the next candidate before resetting the probe count
 
 Bind the checked vector entry before clearing the count and publishing the
 endpoint. The worker's entire candidate-rotation window

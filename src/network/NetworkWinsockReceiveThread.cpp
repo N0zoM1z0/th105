@@ -75,10 +75,6 @@ struct NetworkConnectionRequestHeader19 {
 
 extern "C" unsigned long __stdcall network_winsock_connection_thread(void *parameter)
 {
-    struct ConnectionAttempt {
-        int request_count;
-        NetworkReceiveAddress16 local;
-    } attempt;
     NetworkConnectionHandoff10 *handoff =
         static_cast<NetworkConnectionHandoff10 *>(parameter);
     NetworkWinsockReceiveView *owner = handoff->owner_00;
@@ -103,16 +99,16 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     unsigned int request_size = payload_size + 25;
     int probe_count = 0;
     handoff->copied_0c = 1;
-    attempt.request_count = 0;
+    int request_count = 0;
 
-    attempt.local = NetworkReceiveAddress16();
-    attempt.local.family_00 = 2;
-    attempt.local.address_04 = htonl(0);
-    attempt.local.port_02 = htons(static_cast<unsigned short>(timeGetTime()) % 1000 + 11000);
+    NetworkReceiveAddress16 local = {};
+    local.family_00 = 2;
+    local.address_04 = htonl(0);
+    local.port_02 = htons(static_cast<unsigned short>(timeGetTime()) % 1000 + 11000);
     bool auxiliary_bound = false;
     unsigned int auxiliary = socket(2, 2, 0);
     if (auxiliary != 0xffffffffU) {
-        if (bind(auxiliary, &attempt.local, 16) >= 0)
+        if (bind(auxiliary, &local, 16) >= 0)
             auxiliary_bound = true;
         else
             closesocket(auxiliary);
@@ -142,7 +138,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                 sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
                     37, 0, &owner->previous_endpoint_04c, 16);
                 if (auxiliary_bound) {
-                    probe.port_21 = ntohs(attempt.local.port_02) + probe_count;
+                    probe.port_21 = ntohs(local.port_02) + probe_count;
                     sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
                         37, 0, &owner->previous_endpoint_04c, 16);
                 }
@@ -156,11 +152,11 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                         published = next;
                     }
                 }
-                attempt.request_count = 0;
+                request_count = 0;
             } else if (owner->state_144 == 3) {
                 sendto(owner->socket_028, reinterpret_cast<const char *>(request_storage.payload_1c),
                     request_size, 0, &published, 16);
-                if (attempt.request_count++ > 100)
+                if (request_count++ > 100)
                     owner->state_144 = 6;
                 probe_count = 0;
             } else {
