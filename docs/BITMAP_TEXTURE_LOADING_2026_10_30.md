@@ -29,6 +29,14 @@ the canonical payload hash agrees with the independent raw replay. Use the
 linked comparison for future upload changes. Both raw direct-color arms
 and all eight case destinations still match.
 
+Giving the three RLE formats one position record changes only the base/index
+encoding at `0x0041AF11`; it does not restore the indexed arm's register
+allocation. Giving just the direct-color formats that record is byte-neutral.
+Packing the active palette color into the indexed record grows the frame
+from `0x10` to `0x1C`. Keep the color separate. See
+`pi-bitmap-shared-run-lifetimes.txt` and `pi-bitmap-indexed-run-state.txt`
+under `build/bitmap-texture-work/`.
+
 The upload now takes `const CBitmapData *`. The loader supplies the palette
 before calling it; all six upload arms read the bitmap and write only the
 locked destination. The full upload payload is unchanged, and the 1,106-byte

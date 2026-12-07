@@ -40,6 +40,15 @@ the cursor/object-ID slot. Follow those neighboring slots rather than trying
 more tag declarations. See `pi-design-tag-storage-order.txt` and
 `sol137-frame-PiDesignSelected88.txt`.
 
+Making the gauge initializer a `CGage` member keeps its private ESI/EAX
+entry, all 360 callee bytes and the complete loader payload. The checked
+handle lifetime matters more: a by-value local folds the indexed load but
+puts the call and case 6 two bytes early. Passing a width/height record by
+value keeps the caller's original schedule in the best control but changes
+eight bytes in the initializer. Keep the checked handle reference and scalar
+dimensions. See `pi-design-visible-fill-gage-member.txt` and
+`pi-design-visible-fill-gauge-values.txt`.
+
 All nine emitted Design origin anchors still verify. The separate CSV deque
 origin checker has stale source closure and caller offsets on both sides of
 this change. The actual three caller edges are unchanged at `+0x2DB`,
