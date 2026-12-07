@@ -1,9 +1,12 @@
 # UDP connection and handshake-worker link closure
 
-The critical receive/connection chain now has all genuine implementation
-inputs for a resolved mixed COFF/LTCG link. This checkpoint adds complete
-connection 542 and worker 1009 source to `NetworkWinsockReceiveThread.cpp`.
-It adds no canonical authored exact bytes.
+The receive link now takes the connection-start implementation from
+[`NetworkWinsockConnectionStart.cpp`](../src/network/NetworkWinsockConnectionStart.cpp)
+as ordinary COFF. The worker remains in `NetworkWinsockReceiveThread.cpp`,
+and both use the same checked owner and handoff layout. The receive caller
+now passes all four stack arguments without exporting the start routine.
+The standalone start probe still emits 524 of 542 native bytes and is
+nonexact. See `build/receive-next/start-exact-first-network-connection-start.json`.
 
 ## Observed target and boundaries
 
@@ -141,9 +144,8 @@ Reproduce the focused build and comparisons:
 
 ```bash
 python3 scripts/audit-candidate-boundaries.py 0x00415340 0x00415D60 --json
-python3 scripts/build.py --unit cross-v106a-network-winsock-receive-thread --json
-python3 scripts/compare-unit-object.py cross-v106a-network-winsock-receive-thread build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj --json
-python3 scripts/compare-unit-object.py cross-v106a-network-winsock-receive-thread build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj --address 0x0041D7B0 --json
+scripts/repo-python scripts/build.py --unit exact-first-network-connection-start --compare --json
+scripts/repo-python scripts/build.py --unit cross-v106a-network-winsock-receive-thread --compare --json
 ```
 
 The direct Ghidra save and separate readback re-attest

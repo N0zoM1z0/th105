@@ -25,7 +25,22 @@ bytes plus 56 switch bytes. Its real switch is used as a caller witness in
 helpers including their cleanup EH. The socket+28/running+74/worker+64
 fields agree with the separately reviewed Winsock constructor and shutdown.
 
-## Preserve the native peer-removal call boundary
+## Preserve the ordinary connection-start call
+
+The receive link now uses the real `NetworkWinsockConnectionStart.cpp` as
+ordinary COFF, with the receiver and stack handoff shared with the worker
+in `NetworkWinsockReceiveView.hpp`. Case 11 passes all four native stack
+arguments and the ECX receiver with no export. Its 212-byte span now matches
+the native extent, as do both following callback spans. The start body
+itself remains nonexact at 524 of 542 bytes.
+
+The linked receive loop emits **1,426 callable / 1,484 payload bytes** and
+still has 884 differing bytes. The early forward-port conversion lengthens
+case 1 by three bytes; the later endpoint-list call is one byte short.
+All EH regions and the exact acceptance, rejection, lock destructor and
+thread entry remain unchanged. See `build/receive-next/start-selected-proof.json`.
+
+## Earlier: preserve the native peer-removal call boundary
 
 Compile `NetworkWinsockPeerRemoval.cpp` as ordinary COFF in the receive
 link. The native case 11 call uses ECX and a stack slot for the peer index;

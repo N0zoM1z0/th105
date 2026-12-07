@@ -2,7 +2,7 @@
 #include "network/NetworkReceiveLock.hpp"
 #include "network/NetworkUdpPacketPool.hpp"
 #include "network/NetworkWinsockPeerRemoval.hpp"
-#include "platform/BattleThreadHandle.hpp"
+#include "network/NetworkWinsockReceiveView.hpp"
 #include <map>
 #include <vector>
 #include <string.h>
@@ -22,42 +22,8 @@ extern "C" unsigned int __stdcall socket(int family, int type, int protocol);
 extern "C" int __stdcall bind(unsigned int socket, const void *address, int size);
 extern "C" int __stdcall closesocket(unsigned int socket);
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
-extern "C" unsigned long __stdcall inet_addr(const char *address);
-struct NetworkReceiveHostEntry {
-    char *name_00;
-    char **aliases_04;
-    short address_type_08;
-    short address_size_0a;
-    char **addresses_0c;
-};
-extern "C" NetworkReceiveHostEntry *__stdcall gethostbyname(const char *name);
-extern "C" __declspec(dllimport) int __stdcall GetExitCodeThread(
-    void *thread, unsigned long *exit_code);
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *handle, unsigned long milliseconds);
-
-struct NetworkReceiveWorker8 {
-    bool is_running()
-    {
-        if (handle_00 != 0) {
-            unsigned long exit_code;
-            GetExitCodeThread(handle_00, &exit_code);
-            return exit_code == 259;
-        }
-        return false;
-    }
-    void *handle_00;
-    unsigned long thread_id_04;
-};
-
-struct NetworkReceivePeer20 {
-    NetworkReceiveAddress16 endpoint_00;
-    int slot_10;
-    unsigned int probe_count_14;
-    unsigned int response_code_18;
-    unsigned int reported_value_1c;
-};
-typedef std::multimap<unsigned int, NetworkReceivePeer20 *> NetworkReceivePeerMap;
 
 #pragma pack(push, 1)
 struct NetworkReceiveProbe4 { unsigned int reported_value_00; };
@@ -84,56 +50,6 @@ struct NetworkReceiveAccept0C {
 };
 #pragma pack(pop)
 
-class NetworkWinsockReceiveView {
-public:
-    void receive_loop();
-    char start_connection(const char *endpoint, unsigned short port,
-                          const void *packet, unsigned short size);
-
-    unsigned char unreviewed_000[4];
-    unsigned char key_004[16];
-    unsigned char key_014[16];
-    unsigned short word_024;
-    unsigned char unreviewed_026[2];
-    unsigned int socket_028;
-    unsigned char unreviewed_02c[0x10];
-    NetworkReceiveAddress16 published_endpoint_03c;
-    NetworkReceiveAddress16 previous_endpoint_04c;
-    unsigned char unreviewed_05c[0x18];
-    unsigned char running_074;
-    unsigned char unreviewed_075[3];
-    unsigned char *request_data_078;
-    unsigned short request_size_07c;
-    unsigned char unreviewed_07e[2];
-    INetworkUDPEventProc *callback_080;
-    CriticalSectionWrapper callback_lock_084;
-    NetworkReceiveAddress16 connection_endpoint_0a0;
-    unsigned char unreviewed_0b0[0x10];
-    NetworkReceiveAddress16 primary_endpoint_0c0;
-    unsigned char unreviewed_0d0[4];
-    unsigned int probe_count_0d4;
-    unsigned char unreviewed_0d8[4];
-    unsigned int reported_value_0dc;
-    CriticalSectionWrapper endpoint_lock_0e0;
-    NetworkReceivePeerMap peers_0fc;
-    std::vector<NetworkReceivePeer20> peer_records_108;
-    unsigned int active_count_118;
-    unsigned int peer_limit_11c;
-    CriticalSectionWrapper peer_lock_120;
-    NetworkReceiveWorker8 connection_worker_13c;
-    unsigned int state_144;
-    unsigned int marker_148;
-    std::vector<NetworkReceiveAddress16> endpoints_14c;
-};
-
-struct NetworkConnectionHandoff10 {
-    NetworkWinsockReceiveView *owner_00;
-    unsigned short size_04;
-    const void *data_08;
-    int copied_0c;
-};
-extern "C" unsigned long __stdcall network_winsock_connection_thread(void *parameter);
-
 #pragma pack(push, 1)
 struct NetworkConnectionProbe25 {
     unsigned char opcode_00;
@@ -158,63 +74,6 @@ struct NetworkConnectionRequest41 {
     unsigned char payload_19[40];
 };
 #pragma pack(pop)
-
-static void __stdcall clear_connection_endpoints(
-    std::vector<NetworkReceiveAddress16> &endpoints)
-{
-    endpoints.clear();
-}
-
-char NetworkWinsockReceiveView::start_connection(const char *endpoint,
-    unsigned short port, const void *packet, unsigned short size)
-{
-    if (connection_worker_13c.is_running())
-        return 0;
-    NetworkReceiveLock endpoint_lock(&endpoint_lock_0e0);
-    if (state_144 == 2 || state_144 == 3)
-        return 0;
-    if (size < 0xffff) {
-        if (request_data_078)
-            delete[] request_data_078;
-        request_size_07c = size;
-        if (size) {
-            request_data_078 = new unsigned char[size];
-            memcpy(request_data_078, packet, request_size_07c);
-        } else {
-            request_data_078 = 0;
-        }
-    }
-    NetworkConnectionHandoff10 handoff;
-    handoff.copied_0c = 0;
-    handoff.owner_00 = this;
-    handoff.data_08 = request_data_078;
-    handoff.size_04 = request_size_07c;
-    if (endpoint) {
-        connection_endpoint_0a0.family_00 = 2;
-        connection_endpoint_0a0.port_02 = htons(port);
-        connection_endpoint_0a0.address_04 = inet_addr(endpoint);
-        if (connection_endpoint_0a0.address_04 == 0xffffffffU) {
-            NetworkReceiveHostEntry *host = gethostbyname(endpoint);
-            if (!host)
-                return 0;
-            const char *address = host->addresses_0c[0];
-            if (!address)
-                return 0;
-            connection_endpoint_0a0.address_04 =
-                *reinterpret_cast<const unsigned int *>(address);
-        }
-    }
-    published_endpoint_03c = connection_endpoint_0a0;
-    previous_endpoint_04c = connection_endpoint_0a0;
-    clear_connection_endpoints(endpoints_14c);
-    endpoints_14c.push_back(connection_endpoint_0a0);
-    state_144 = 2;
-    reinterpret_cast<BattleThreadHandle *>(&connection_worker_13c)->start(
-        network_winsock_connection_thread, &handoff);
-    while (handoff.copied_0c == 0)
-        WaitForSingleObject(connection_worker_13c.handle_00, 16);
-    return 1;
-}
 
 extern "C" unsigned long __stdcall network_winsock_connection_thread(void *parameter)
 {
