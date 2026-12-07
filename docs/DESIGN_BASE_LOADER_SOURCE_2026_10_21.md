@@ -21,6 +21,14 @@ The bitmap and package opener candidates are byte-identical to their
 previous linked comparisons. See `pi-number-height-design-replay.json`
 and `pi-number-height-*.json` under `build/design-load-work/`.
 
+The number arm has 15 remaining displacement differences. In particular,
+native keeps converted spacing at `ESP+0x2C` and reuses the width spill at
+`ESP+0x58` for the list entry; the candidate uses `+0x50` and `+0x4C`.
+Snapshotting height in the loader before the checked handle lookup does not
+substitute for capturing it inside the initializer. Naming the map pair or
+restating the registration guard leaves these homes unchanged. See
+`pi-number-height-registration-readback.txt` in the same directory.
+
 ## Restore the header order with a separate signature word
 
 Give the signature its own word in the file scratch record and construct
