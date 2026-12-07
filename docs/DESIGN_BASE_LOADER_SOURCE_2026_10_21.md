@@ -4,6 +4,26 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Let LTCG see the rectangle fill without changing its ABI
+
+Give filename, directory, combined path and signature independent locals.
+This recovers their native homes `ESP+0xD4`, `+0x1DC`, `+0x2E4` and `+0xAC`
+when LTCG can see the SDK's rectangle fill. The number's map insertion result
+now shares the rectangle seed slot, as in the target. The frame remains
+`0x3E8`. The payload drops from 115 to **88 differences**, with 27 bytes
+fixed and none lost. The first difference is now the seed store at
+`0x0040B0BA`: `ESP+0x8C` instead of `+0x94`.
+
+An unexported CIL fill changes the private call and shortens the rectangle
+constructor. Compare the public cdecl fill in `exact-first-csv-file-loading`
+to retain the original entry: the fill matches **55/55** at `0x0040CE10`,
+and its caller matches **180/180** at `0x0040C610`, including the catch and
+EH records. Neither compiler helper adds authored credit. The loader's
+seven switch words and 120 EH bytes, 22 exact linked peers and four exact
+standalone entries all replay unchanged. See `pi-fill-paths-design-replay.json`,
+`pi-fill-paths-rectangle-provider-replay.json` and the two unit reports in
+`build/design-load-work/`.
+
 ## Capture the number's height with its width
 
 Compute `bottom - top` beside `right - left` in `CNumber::initialize`,
@@ -68,9 +88,9 @@ call, so it does not isolate the native seed lifetime. Moving only the
 combined path buffer into the texture loop also grows the frame to `0x3F0`:
 its address moves by eight bytes and the signature stays outside its native
 slot. Naming the checked index, handle slot or individual rectangle
-receivers is byte-neutral. Keep the selected file scratch. The remaining
-problem is to fit the separate signature and zero seed into the native frame
-together. See `pi-design-header-align-object.txt`,
+receivers is byte-neutral. These are controls with the fill in native COFF;
+the visible-fill comparison above resolves the paths and signature without
+that extra frame space. See `pi-design-header-align-object.txt`,
 `pi-design-rectangle-factory.txt` and `pi-design-texture-section-scope.txt`
 under `build/design-load-work/`.
 

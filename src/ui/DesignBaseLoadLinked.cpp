@@ -4,13 +4,10 @@
 #include "engine/TextureHandleValue.hpp"
 #include <vector>
 
-// Keep the rectangle constructor's allocation and fill at their native ABI.
-// DesignRectangleVector.cpp emits the two VC8 templates.
+// The allocator remains in native COFF. The fill is visible to LTCG,
+// and the linked unit preserves its public cdecl entry.
 extern template th105::DesignTextureRectangle *std::_Allocate(
     unsigned int, th105::DesignTextureRectangle *);
-extern template void std::_Uninit_fill_n(th105::DesignTextureRectangle *, unsigned int,
-    const th105::DesignTextureRectangle &, std::allocator<th105::DesignTextureRectangle> &,
-    std::_Nonscalar_ptr_iterator_tag, std::_Range_checked_iterator_tag);
 
 // Keep the handle insert's SDK allocation call instead of outlining allocator::allocate.
 extern template th105::DesignTextureHandle *std::_Allocate(

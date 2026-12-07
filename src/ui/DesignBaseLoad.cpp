@@ -96,27 +96,25 @@ void CDesignBase::load(const char *path)
 {
     FileReaderOwner file;
     file.open(path);
-    struct TextureFileScratch {
-        char filename[260];
-        char directory[260];
-        char texture_path[260];
-        unsigned int signature;
-    } scratch;
-    _splitpath_s(path, 0, 0, scratch.directory, 260, 0, 0, scratch.filename, 256);
+    char filename[260];
+    char directory[260];
+    char texture_path[260];
+    unsigned int signature;
+    _splitpath_s(path, 0, 0, directory, 260, 0, 0, filename, 256);
     CFileReader *reader = file.reader;
     unsigned int section_count;
-    reader->read(&scratch.signature, 4);
+    reader->read(&signature, 4);
     reader->read(&section_count, 4);
     std::vector<DesignTextureRectangle> rectangles(section_count);
     texture_handles_04.assign(section_count, 0);
     for (unsigned int index = 0; index < section_count; ++index) {
-        memset(scratch.filename, 0, sizeof(scratch.filename));
+        memset(filename, 0, sizeof(filename));
         unsigned int filename_size;
         reader->read(&filename_size, 4);
-        reader->read(scratch.filename, filename_size);
-        wsprintfA(scratch.texture_path, "%s%s", scratch.directory, scratch.filename);
+        reader->read(filename, filename_size);
+        wsprintfA(texture_path, "%s%s", directory, filename);
         unsigned int handle;
-        g_title_resource_manager.load_texture(&handle, scratch.texture_path, 0, 0);
+        g_title_resource_manager.load_texture(&handle, texture_path, 0, 0);
         texture_handles_04.at(index) = handle;
         reader->read(&rectangles.at(index).x, 4);
         reader->read(&rectangles.at(index).y, 4);
