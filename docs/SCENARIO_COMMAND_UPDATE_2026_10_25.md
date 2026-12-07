@@ -25,6 +25,18 @@ matching ADD/CMP. Both traced objects reproduce the untraced payload hashes.
 Follow the base/index ordering before that pass for the two continuation
 sums. See `build/scenario-command-work/result-{snapshot-11,remaining-9}.sum-final-lower.txt`.
 
+A second trace isolates the pop problem at `Color`. The selected snapshot
+puts the count in EAX and capacity in EDX, but the capacity load is already
+above the guard. Constructing the snapshot below the guard puts the count
+in EDX and capacity in EAX. That forces `LEA EAX,[EDX-1]` and a separate
+`TEST`; the next block starts two bytes early. The older scalar-count
+form has the guard in place and the count in EAX, but gives capacity ECX
+and the head EDX. All three traced objects reproduce their untraced
+payloads. Look for a lifetime that keeps EAX for count while coloring the
+post-guard capacity EDX, rather than trying to move the branch in final
+scheduling. See `build/scenario-next/pop-pair-trace.txt` and the corresponding
+`*.pop-pair.txt` dumps under `build/scenario-command-work/`.
+
 ## Earlier: capture the continuation length after taking the string data
 
 In case 1's continuation arm, take the data pointer, then save the length
