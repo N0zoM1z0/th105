@@ -227,7 +227,19 @@ under `build/bitmap-texture-work/`.
 
 The remaining DWORD row is in the candidate's `ESP+0x28` instead of
 `+0x10`, and the stride is in `+0x1C` instead of `+0x28`. The first two
-preheader stores also exchange order. Reusing `pitch` for the stride is
+preheader stores also exchange order. Expressing the DWORD row as `base +
+y * stride`, or accumulating a pixel offset, makes VC8 put those stores
+back in native order. With the typed WORD row and its step in the `for`
+increment, the resulting DWORD arm differs only in 15 stack displacements:
+C2 reuses the incoming bits slot for both row counters, moves the DWORD
+row to `+0x14`, and moves the color and run spills as well. The WORD arm
+improves from 31 to 27 differences, but the full payload rises from 65 to
+70. Making the WORD row counter and DWORD stride one source variable does
+not change that payload. Compare the stack groups before changing either
+loop again. The traced links reproduce both untraced payloads; see
+`row-color-*.txt` and `joint-colors.txt` under `build/bitmap-current/`.
+
+Reusing `pitch` for the stride is
 byte-neutral, while pairing the row and stride grows the frame from
 `0x10` to `0x14`. The byte-stride form also changes the otherwise matching
 inner loop. Sharing the stride across the RLE arms is byte-neutral. Sharing
