@@ -84,6 +84,28 @@ without changing the renderer's bytes. See the
 `pi-font-call-graph-align-run.txt`, `pi-font-align-same-owner-run.txt` and
 `pi-font-aligned-inheritance.txt` logs under `build/font-markup-work/`.
 
+With scalar Ruby locals in the same-input CIL control, VC8 SP1's
+`MdmFixFrameAlignment` adds four bytes at `0x10C5477D..0x10C54784`. It
+sees eight-byte alignment and a stack level of `0x344`. The two-field
+control needs no adjustment at that point. This recovers both the shared
+buffer/reading slot at `ESP+0x18` and the deque at `+0x1C`. Tracking the
+native stack through all 63 calls finds no local access below `+0x18`
+once the frame is established. The preceding word is not a missing parser
+local. The scalar native-object and separate
+CIL controls both stay at `0x314`; the same-input scalar frame reaches
+`0x31C` with an exact GS handler.
+
+The same-input scalar control also reclaims `new[]`'s argument immediately
+and keeps the allocation, copy and first token call at their native sites.
+The first displaced call is `_Growmap`, one byte early. The whole parser
+is still 1,721 bytes and VC8 reassigns the renderer's call arguments:
+width and cursor go in ECX/EDX instead of height and font. Keep the
+1,744-byte COFF baseline while looking for a CIL boundary that preserves
+the renderer's actual private call. The debugger link reproduces the
+untraced scalar payload; see `pi-font-frame-rounding-run.txt`,
+`pi-font-frame-rounded-scalar.txt` and `pi-font-stack-homes.txt` under
+`build/font-markup-work/`.
+
 ### Recovering the frame does not recover the allocation schedule
 
 Grouping the tokenizer context, output pointers and lengths in one record
