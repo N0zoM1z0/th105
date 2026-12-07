@@ -8,6 +8,17 @@ now passes all four stack arguments without exporting the start routine.
 The standalone start probe still emits 524 of 542 native bytes and is
 nonexact. See `build/receive-next/start-exact-first-network-connection-start.json`.
 
+## Check the next candidate before resetting the probe count
+
+Bind the checked vector entry before clearing the count and publishing the
+endpoint. The worker's entire candidate-rotation window
+`[0x00416062, 0x0041609C)` now matches, including the bounds-failure call and
+16-byte endpoint copy. This brings the 1,009-byte COFF body from **144 to 109
+differences**. Nineteen of its 21 calls now sit at native addresses. The
+socket call and the initial candidate bounds-failure call are still displaced.
+The receive loop, its switches and EH, and all exact peers replay unchanged.
+See `build/receive-next/worker-checked-candidate-selected-{coff,coverage,root}.json`.
+
 ## Use the probe count for the first send to the previous endpoint
 
 The word at `0x00415FB4` is written from BX, the low 16 bits of the live probe
@@ -116,7 +127,7 @@ iteration, with no EH guard added:
 
 | State | Observed policy |
 | --- | --- |
-|2| Send 37-byte opcode 1 with both endpoints=published and port 0 through the main socket, and through the bound auxiliary socket when available. Replace the first endpoint with previous+4C; send main-socket probes to that previous address with the low WORD of the probe counter, then owner WORD24+probe counter, then ntohs(local auxiliary port)+counter when auxiliary bind succeeded. The second endpoint stays published. Signed `probe_count++ >32` advances candidate index; exhaustion sets state 6, otherwise reset count and copy the next checked native vector entry. Reset the request retry counter. |
+|2| Send 37-byte opcode 1 with both endpoints=published and port 0 through the main socket, and through the bound auxiliary socket when available. Replace the first endpoint with previous+4C; send main-socket probes to that previous address with the low WORD of the probe counter, then owner WORD24+probe counter, then ntohs(local auxiliary port)+counter when auxiliary bind succeeded. The second endpoint stays published. Signed `probe_count++ >32` advances the candidate index; exhaustion sets state 6. Otherwise check the next vector entry, reset the count, then copy the endpoint. Reset the request retry counter. |
 |3| Send the prepared opcode 5 request through the main socket to published+3C. Signed `request_count++ >100` sets state 6. Reset the probe counter. |
 |other| Clear the loop flag. |
 

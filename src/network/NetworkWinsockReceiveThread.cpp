@@ -151,8 +151,9 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                     if (owner->marker_148 >= owner->endpoints_14c.size())
                         owner->state_144 = 6;
                     else {
+                        const NetworkReceiveAddress16 &next = owner->endpoints_14c[owner->marker_148];
                         probe_count = 0;
-                        published = owner->endpoints_14c[owner->marker_148];
+                        published = next;
                     }
                 }
                 attempt.request_count = 0;
