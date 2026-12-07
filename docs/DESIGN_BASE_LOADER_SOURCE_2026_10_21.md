@@ -93,12 +93,10 @@ starts before register allocation. See the `pi-design-gauge-*-access.txt`,
 `pi-design-gauge-argument-flow.txt` and `pi-design-gauge-color-*.txt` logs
 under `build/design-load-work/`.
 
-All nine emitted Design origin anchors still verify. The separate CSV deque
-origin checker has stale source closure and caller offsets on both sides of
-this change. The actual three caller edges are unchanged at `+0x2DB`,
-`+0x44D` and `+0x4CB`; rechecking those edges and the six complete helper
-bodies gives the same exact results in both images. See
-`pi-fill-paths-csv-deque-replay.json`.
+All nine emitted Design origin anchors still verify. In both images, the
+CSV deque parent calls the typed helpers at `+0x2DB`, `+0x44D` and `+0x4CB`,
+and all six helper bodies match. The [CSV deque checker](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md)
+now derives those source call offsets from the linked image.
 
 ### The vector range-error callee is a different frame variant
 

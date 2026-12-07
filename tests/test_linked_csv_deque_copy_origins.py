@@ -1,5 +1,6 @@
 import copy
 from pathlib import Path
+import struct
 import sys
 import tomllib
 import unittest
@@ -28,8 +29,21 @@ class CsvDequeCopyTests(unittest.TestCase):
         for k,v in [('source','src/ui/SceneRenderClusterRuntime.cpp'),('enable_gs',False),('link_runtime','import'),('link_png_sdk',False)]:
             u=copy.deepcopy(self.unit);u[k]=v
             with self.assertRaises(ValueError):self.check(unit=u)
-    def test_source_closure_rejected(self):
-        s=copy.deepcopy(self.spec);s['source_pins'].pop(next(iter(s['source_pins'])))
-        with self.assertRaises(ValueError):self.check(spec=s)
+    def test_source_parent_checks_order_not_offsets(self):
+        parent=0x1000
+        helpers=[0x2000+i*0x10 for i in range(6)]
+
+        def body(order, padding):
+            raw=bytearray()
+            for index in order:
+                raw.extend(b'\x90'*padding)
+                raw.extend(b'\xe8'+struct.pack('<i',helpers[index]-parent-len(raw)-5))
+            return bytes(raw)+b'\xc3'
+
+        self.assertEqual(g.source_parent_edges(body([2,1,0],0),parent,helpers),[0,5,10])
+        self.assertEqual(g.source_parent_edges(body([2,1,0],2),parent,helpers),[2,9,16])
+        for order in ([2,0,1],[2,1],[2,1,0,3]):
+            with self.assertRaisesRegex(ValueError,'caller edges differ'):
+                g.source_parent_edges(body(order,0),parent,helpers)
 
 if __name__=='__main__':unittest.main()

@@ -2,9 +2,10 @@
 
 Work against the original Japanese TH10.5 v1.06a `resources/th105.exe`,
 SHA-256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-[Generated progress](PROGRESS.md) derives from the tracking ledgers.
-`implemented.csv` means source-present; `matches.csv` records accepted exact
-bodies. Local byte matches and compiler helpers do not add authored credit.
+[Generated progress](PROGRESS.md) covers confirmed authored code; unresolved
+origins and boundaries are tracked separately. `implemented.csv` records
+source selection, and `matches.csv` records accepted exact bodies. A probe
+that still differs does not add exact credit.
 
 ## Resume
 
@@ -16,7 +17,6 @@ git status --short --branch
 scripts/repo-python scripts/verify-target.py
 scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
-uptime; free -m
 ```
 
 Run VC8 jobs serially with `timeout` and `nice -n 19`. Replay only the edited
@@ -40,11 +40,13 @@ The slot activity query and character lookup remain outlined.
 timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 ```
 
-A mismatch is expected. If working in the existing workspace, pass the rebuilt
-`build/match-units/ExactFirst_ScenarioCommandUpdate.obj` to
-`build/scenario-command-work/sol-scnext-envelope.py` with `scripts/repo-python`
-for jump destinations and cleanup receivers. `sol-scenario-source-coverage.json`
-in that directory additionally checks the 230 ordered calls.
+A mismatch is expected. This workspace also has the local envelope and
+ordered-call checks:
+
+```sh
+scripts/repo-python build/scenario-command-work/sol-scnext-envelope.py build/match-units/ExactFirst_ScenarioCommandUpdate.obj
+scripts/repo-python build/scenario-command-work/sol-scenario-coverage.py
+```
 
 - The first mismatch at `0x00458A5A` is in the 100-byte result pop. Its
   eight differences are the capacity/head register exchange and `SUB EAX,1`
@@ -55,10 +57,12 @@ in that directory additionally checks the 230 ordered calls.
 
 See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the selected
 baseline and controls. Count type, queue helper spelling and fully inlined
-reverse-iterator arithmetic leave the payload unchanged. Staging the result
-word fixes its two bytes but skips a late scratch allocation, rotating the
-exit scan and wait registers. Follow the temporary allocation in the result
-phase; rewriting the scan leaves the rotation in place.
+reverse-iterator arithmetic leave the payload unchanged. A postfix count
+guard restores capacity/head registers only with the inline advance, but
+subtracts before the guard and needs a second test. For the queued word,
+staging fixes both bytes but skips a late scratch allocation, rotating the
+exit scan and wait registers. Trace the result-phase temporary rather than
+rewriting the downstream scan.
 
 ## Other high-priority functions
 
@@ -78,9 +82,11 @@ scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
 ```
 
-Replay accepted peers before selecting a shared source change. For shared font
-changes, check the renderer, glyph/markup, color and text-texture units listed
-in the font notes.
+Replay accepted peers before selecting a shared source change. The CSV deque
+origin checker now validates the current linked graph: the six typed helpers
+and both accepted roots replay exact. The [range-insert parent `0x00410600`](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#complete-range-insert-parent-2026-12-02)
+is compiler-generated, not another authored root. For shared font changes,
+check the renderer, glyph/markup, color and text-texture units in the font notes.
 
 Other useful leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md),
 [shared bootstrap owner and its private helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),

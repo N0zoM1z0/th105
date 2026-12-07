@@ -18,6 +18,17 @@ and 64 DIR32 fields, 23 switch destinations, 250 EH bytes and 230 ordered
 calls stay in place. See `pi-scenario-checked-address-envelope.json` and
 `pi-scenario-case1-sum-trace-run.txt` under `build/scenario-command-work/`.
 
+On this baseline, naming the endpoint's length, binding the cursor to a
+reference or moving the iterator assignments before validation leaves all
+five continuation differences. Naming the upper address before the checks
+changes their schedule and raises the total to 108. A postfix count guard
+in the result pop restores the target capacity/head registers only with the
+inline advance; it subtracts from EAX before the guard, tests the old count
+in ECX and needs a second test after advancing the head. The total rises to
+78 while the unlock and dispatch stay in place. Keep the decrement after
+head advance. See `pi-scenario-checked-address-cursor.txt` and
+`pi-scenario-pop-postcheck.txt` under `build/scenario-command-work/`.
+
 ## Keep the `BLACK` comparison inline and `Start` outlined
 
 The `compare(const char *)` overload expands at `BLACK` to the target's

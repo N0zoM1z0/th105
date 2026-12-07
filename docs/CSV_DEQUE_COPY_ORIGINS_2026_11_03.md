@@ -2,9 +2,9 @@
 
 The genuine CSV/file/script loading linked context emits two iterator specializations of `std::copy` and corresponding `_Copy_opt` implementations for `std::deque<std::string>`. Both specializations reproduce the whole 112-byte native body at `0x410ED0` and the whole 188-byte native body at `0x411040`, respectively, after only their named direct-call displacements are rebound. They are two physical native functions, not four. Both are classified as compiler-generated and excluded from authored-byte credit.
 
-The emitted const and nonconst chains each continue to a 170-byte forward-iterator implementation, whole-body equal to `0x411280`, which already had an independent compiler origin. Its direct string assignment target and the static invalid-parameter runtime also retain independent origin evidence. The validation checks the real typed symbols and owner, source and native direct call sites, pinned standard headers and source closure, complete bodies and relocation boundaries, and all same-size inventory entries. No bytes are masked. The source and native parent functions are not claimed exact or identical.
+The emitted const and nonconst chains each continue to a 170-byte forward-iterator implementation, whole-body equal to `0x411280`, which already had an independent compiler origin. Its string assignment target and the static invalid-parameter runtime also retain independent origin evidence.
 
-The actual CSV CIL is rebuilt and its already-accepted script load and reader open roots are rechecked. The two source overloads are witnesses for the same physical native bodies; they are not counted twice. This classification changes the review/exclusion inventory, not the authored exact-byte total.
+The checker rebuilds `exact-first-csv-file-loading` and uses the linked comparator's build provenance to verify the current source closure, including the CIL and COFF inputs. It rechecks the exact script load `0x00405810` and reader open `0x0040CF40`. The source parent's decoded MAP slice must contain the three calls to the typed helpers in order, independent of source offsets. The current slice has them at `+0x2DB`, `+0x44D` and `+0x4CB`. The native parent hash and target call offsets, pinned SDK headers, all six complete helper bodies, relocations and same-size inventory uniqueness are still checked. The current local proof is `build/origin-anchors/linked-csv-deque-copy/proof.json`.
 
 
 ## Complete range-insert parent, 2026-12-02
@@ -28,7 +28,7 @@ states and two try entries identify catch roots `0x410A4B` and `0x410DF7`.
 The sole observed direct caller is the range-forwarding wrapper `0x4105A0`,
 which calls it at `0x4105F6`; that wrapper retains its own review status.
 
-A fresh real CSV graph emits the decorated `_Insert` specialization with
+The December 2 CSV graph emits the decorated `_Insert` specialization with
 const deque-string iterators, the same private stack receiver and RET44
 contract, all four insertion branches and both rollback paths. Its complete
 physical span, including the two internal catch labels, is **1,764 bytes**.
@@ -38,11 +38,8 @@ only 973 bytes; it is not the complete parent. The separate unchanged-header
 instantiation folding and original inline visibility remain unresolved; the
 parent is **nonexact**.
 
-The existing provider qualification was rerun directly against the fresh
-image: all six complete typed copy witnesses still match. The accepted script
-load `0x405810` and reader open `0x40CF40` also replay exact. The focused origin
-rule binds the complete native body, real caller edge and EH fields. No
-validator or compiler setting changed. Evidence is in
+The separate range-insert origin rule binds the complete native body, its
+real caller edge and EH fields. Evidence for the parent is in
 `build/candidate-410600-work/`: `boundary.py` / `boundary.json`,
 `csv-build.json`, `copy-providers.json`, `accepted-roots.json`,
 `insert-probe.cpp` / `insert-probe.py`, `insert-probe.link.json`,

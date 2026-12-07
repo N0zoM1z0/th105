@@ -23728,7 +23728,7 @@ source = "src/battle/ScenarioCommandUpdateContext.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Source-selected JP 1.06a Scenario interpreter with the outlined slot activity query and external character lookup. COFF emits 6216 payload bytes with 19 differences and all 23 switch destinations matching; first difference +0x61A. All 250 EH bytes match in the focused replay. See docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+notes = "Source-selected JP 1.06a Scenario interpreter with an outlined slot activity query and external character lookup. This COFF probe is nonexact; see docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md for the current comparison, switch destinations and EH replay."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
