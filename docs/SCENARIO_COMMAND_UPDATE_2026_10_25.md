@@ -48,11 +48,13 @@ inside the advance helper. See `pi-scenario-pop-scalar-joint.txt`,
 `pi-scenario-pop-lvalue-refs.txt` and `pi-scenario-pop-ownership-paths.txt`
 under `build/scenario-command-work/`.
 
-Writing `count += -1` still emits `SUB EAX,1`. Naming the incremented head
-or computing the remaining count before advancing it moves the checked-read
-path and case 1. Keep the current count lifetime and compare any future
-change from the checked read through dispatch, not just the eight residual
-bytes in the tail. See `pi-scenario-pop-value-flow.txt`.
+The checked front read is not the source of the eight tail differences:
+with forced SDK inlining, mutable or const `front()` reproduces the selected
+payload byte for byte. Moving the head update into a member of `ShortDeque8`
+instead shifts the checked-read path and case 1. Keep the current count
+lifetime and compare from the checked read through dispatch when changing
+it. See `pi-scenario-result-pop-checked-read.txt`,
+`pi-scenario-pop-deque-owner.txt` and `pi-scenario-pop-value-flow.txt`.
 
 Staging the word in the first scan and the result phase, but not the text
 wait, restores the native EAX load and push at `0x00458AB5`. This variant
@@ -113,8 +115,13 @@ complete case 2 match. The remaining differences are eight bytes in the
 result pop, four in the two queued-word arguments, eleven in case 1, and
 two in case 8's `BLACK` comparison. The remaining case-1 differences are
 register encodings; both suffix arms have the correct extent and iterator
-homes. See `pi-scenario-callsite-formal.json` and
-`sol-scenario-source-coverage.json` under `build/scenario-command-work/`.
+homes. In the current baseline, moving the erase into an inline
+`CScenarioData` member leaves those encodings unchanged. Giving the reset or
+lookup its own map iterator instead changes the frame before case 1. Keep
+the shared iterator and direct erase calls. See
+`pi-scenario-case1-{display-owner,entry-lifetimes}.txt` for those controls,
+and `pi-scenario-callsite-formal.json` and `sol-scenario-source-coverage.json`
+for the original comparison, under `build/scenario-command-work/`.
 
 ## Earlier: restore the result-phase pop extent
 
