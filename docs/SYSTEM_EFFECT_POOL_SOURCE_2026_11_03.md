@@ -22,10 +22,12 @@ byte-identically here. So do RTM, visibility of the actual animation-state
 constructor, and putting this specialization alongside the exact CSelect
 and InfoEffect pools. Bundling the slot with the object or generation in
 an acquisition record adds four or eight frame bytes without restoring the
-register roles. Keep the independent locals. Compare `sol304-sibling-shape.txt`,
-`sol305-{rtm.json,real-ctor.txt,sibling-context.txt}` and
-`sol-turn20-pool-state.txt`. Explicit default constructors for
-`SystemEffectObject` also leave the complete COFF payload unchanged.
+register roles. Explicitly instantiating the primary member template
+instead of specializing it also produces the same body. Inverting the
+free-list test or using a `switch` can change block order but still leaves
+the slot in EBP. Keep the independent locals. See `sol304-sibling-shape.txt`,
+`sol-turn20-pool-state.txt` and `pi-effect-pool-branch-owner.txt` under
+`build/system-pool-work/`.
 
 The actual tracked caller in a public or private LTCG link has a different
 97-byte aligned frame. Its pool acquisition grows to 635 bytes because VC8

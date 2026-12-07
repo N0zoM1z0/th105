@@ -39,12 +39,15 @@ the file receiver four bytes earlier; the shorter load forces a jump over
 unreached alignment before the texture loop.
 
 Returning the rectangle vector from an inline factory introduces an outlined
-call, so it does not isolate the native seed lifetime. Keep the selected
-172-difference source. The remaining problem is to fit the separate signature
-and zero seed into the native frame together. See
-`pi-design-header-align-object.txt`, `pi-design-rectangle-factory.txt` and
-`PiHeaderStorage-header-rectangle-first+align-seed-replay.json` under
-`build/design-load-work/`.
+call, so it does not isolate the native seed lifetime. Moving only the
+combined path buffer into the texture loop also grows the frame to `0x3F0`:
+its address moves by eight bytes and the signature stays outside its native
+slot. Naming the checked index, handle slot or individual rectangle
+receivers is byte-neutral. Keep the selected 172-difference source. The
+remaining problem is to fit the separate signature and zero seed into the
+native frame together. See `pi-design-header-align-object.txt`,
+`pi-design-rectangle-factory.txt` and `pi-design-texture-section-scope.txt`
+under `build/design-load-work/`.
 
 ## Recover the coordinate store order through guarded publication
 

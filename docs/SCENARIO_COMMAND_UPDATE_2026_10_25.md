@@ -44,10 +44,16 @@ encodings. Mutable references to the count or head also leave the complete
 payload unchanged. See `pi-scenario-pop-scalar-joint.txt` and
 `pi-scenario-pop-lvalue-refs.txt` under `build/scenario-command-work/`.
 
-Forwarding the result-phase word through an inline queue helper is
-byte-neutral. Naming the word before getting the receiver fixes its two
-operand bytes but changes the later wait and string checks. See
-`pi-scenario-result-word-transport.txt` in the same directory.
+Staging the word in the first scan and the result phase, but not the text
+wait, restores the native EAX load and push at `0x00458AB5`. This variant
+has 29 differences: it trades the two queue operands for fourteen changed
+operands between `0x00458AF6` and `0x00458BFE`. The case 1 checked ends
+stay unchanged. Naming the exit-scan receiver or rewriting the scan as a
+`for` loop keeps those fourteen changes; giving the scan its own iterator
+affects earlier code as well. A const member pointer to the queue method
+leaves the selected 17-difference payload unchanged. Keep staging in the
+first scan and text wait. See `pi-scenario-phase-exit.txt` and
+`pi-scenario-result-providers.txt` under `build/scenario-command-work/`.
 
 ## Stage the queued word in the text wait
 
