@@ -25,7 +25,26 @@ bytes plus 56 switch bytes. Its real switch is used as a caller witness in
 helpers including their cleanup EH. The socket+28/running+74/worker+64
 fields agree with the separately reviewed Winsock constructor and shutdown.
 
-## Keep the case 4 guard constructor outlined
+## Recover the packet frame and checked iterator calls
+
+Use two independent `NetworkUdpPacketBuffer41C` objects and keep the VC8
+SDK's iterator arrow outlined in the linked receive unit. Dereference the
+iterator directly inside `find_receive_peer` so that lookup retains its
+private EAX owner argument. Together these changes recover the native
+`0x890` frame, receive and reply homes at settled `ESP+0x70` and `+0x490`,
+and the 46-byte GS handler. All five checked-arrow calls now target the
+same **32/32-byte** SDK body at `0x00413890`, with the native ESI receiver
+and both invalid-parameter calls. The guard call and the entries of cases 1
+and 4 also land at their native addresses.
+
+The complete payload drops from 1,157 to **917 differences**. It emits
+1,438 callable / 1,496 payload bytes against 1,424 / 1,480 native. The first
+difference is the sender length home at `0x0041D81D`; four cleanup receiver
+displacements and twelve switch destinations still differ. The exact
+acceptance, rejection, lock destructor and thread entry remain unchanged.
+See `build/receive-next/packets-proof.json` and `packet-peer-arrow.json`.
+
+## Earlier: keep the case 4 guard constructor outlined
 
 Case 4 calls `0x00401850` on the peer-miss path. Compiling that guard
 constructor as an ordinary COFF provider retains the native ECX receiver,
@@ -42,16 +61,16 @@ rejection, lock destructor and thread entry remain exact. See
 `build/receive-next/ref-selected-proof.json`, `ref-linked-guard.json` and
 `ref-exact-first-network-receive-lock.json` in the same directory.
 
-### The packet objects account for the larger frame
+### The packet storage controls before outlining the iterator
 
 At settled ESP the native receive and reply pointers are `+0x70` and
 `+0x490`. Two independent `NetworkUdpPacketBuffer41C` locals reproduce their
 `0x420` spacing; both pointers and the frame are eight bytes too high. A
 compact pair of the same packet type gives the native `0x890` frame and
 46-byte EH handler but places the reply four bytes before its required
-position relative to the receive pointer. Neither storage form is selected.
-Recover the earlier stack homes, especially the sender and the case 4
-iterator, rather than increasing the reply's assumed byte capacity. See
+position relative to the receive pointer. Outlining the iterator lets the
+independent packet objects keep their spacing while shifting both to the
+native homes. See
 `build/receive-next/packet-storage.txt` and `coff-guard.txt`.
 
 ## Earlier: recover the dispatch register roles and first case

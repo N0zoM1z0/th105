@@ -1,5 +1,6 @@
 #include "network/NetworkReceiveAddress.hpp"
 #include "network/NetworkReceiveLock.hpp"
+#include "network/NetworkUdpPacketPool.hpp"
 #include "network/NetworkWinsockPeerRemoval.hpp"
 #include "platform/BattleThreadHandle.hpp"
 #include <map>
@@ -332,7 +333,7 @@ static NetworkReceivePeerMap::iterator __stdcall find_receive_peer(
     std::pair<NetworkReceivePeerMap::iterator, NetworkReceivePeerMap::iterator> range =
         owner->peers_0fc.equal_range(sender.address_04);
     for (NetworkReceivePeerMap::iterator it = range.first; it != range.second; ++it)
-        if (it->second->endpoint_00.port_02 == sender.port_02)
+        if ((*it).second->endpoint_00.port_02 == sender.port_02)
             return it;
     return owner->peers_0fc.end();
 }
@@ -510,13 +511,13 @@ static void __stdcall receive_endpoint_list(NetworkWinsockReceiveView *owner,
 
 void NetworkWinsockReceiveView::receive_loop()
 {
-    unsigned char packet[1024];
+    NetworkUdpPacketBuffer41C incoming;
+    unsigned char (&packet)[1024] = incoming.payload_1c;
     memset(packet, 0, sizeof(packet));
     NetworkReceiveAddress16 sender;
     int sender_size = 16;
-    // Only the maximum transmitted reply extent is established. Its final
-    // four bytes are not written on the forwarding path in the target.
-    unsigned char reply[21];
+    NetworkUdpPacketBuffer41C outgoing;
+    unsigned char (&reply)[1024] = outgoing.payload_1c;
     while (running_074) {
         int received = recvfrom(socket_028, reinterpret_cast<char *>(packet),
                                 sizeof(packet), 0, &sender, &sender_size);

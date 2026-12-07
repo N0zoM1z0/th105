@@ -448,7 +448,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00413770,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-106a
 0x00413780,authored_game,network,authored,observed,canonical-exact-authored
 0x00413820,authored_game,network,authored,observed,canonical-exact-authored
-0x00413890,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00413890,compiler_generated,vc8_stl,exclude,observed,vc8-network-peer-checked-arrow-106a
 0x004138B0,compiler_generated,runtime,exclude,inferred,game-primary-vtable-scalar-deleting-destructors-106a
 0x004138D0,compiler_generated,network,exclude,observed,vc8-linked-pure-network-tree-106a
 0x00413920,unknown,,review,unknown,ida-1.06a-initial-inventory

@@ -6782,3 +6782,21 @@ required_dword_values = [
   { address = "0x006E4A4C", value = "0x00410A4B" },
   { address = "0x006E4A5C", value = "0x00410DF7" },
 ]
+
+[[rules]]
+id = "vc8-network-peer-checked-arrow-106a"
+addresses = ["0x00413890"]
+expected_count = 1
+expected_bytes = 32
+expected_names = ["sub_413890"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The live receive-loop link emits the 32-byte SDK tree iterator arrow with its private ESI entry and both invalid-parameter calls. Complete linked replay: build/receive-next/packet-peer-arrow.json; docs/NETWORK_WINSOCK_RECEIVE_2026_10_16.md."
+required_body_hashes = [{ address = "0x00413890", size = 32, sha256 = "7e5a9dc23624d2837868eaf4a4c0c64c9c77ef978a2613c6531838293d9e2040" }]
+required_direct_edges = [
+  { caller = "0x0041D7C0", site = "0x0041D8C2", target = "0x00413890" },
+  { caller = "0x0041D7C0", site = "0x0041DB6D", target = "0x00413890" },
+  { caller = "0x0041D7C0", site = "0x0041DCB1", target = "0x00413890" },
+]
