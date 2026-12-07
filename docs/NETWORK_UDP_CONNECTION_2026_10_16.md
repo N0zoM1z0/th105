@@ -24,6 +24,15 @@ an anonymous spill in the three-way sort tie. That control leaves 77
 differences and is not selected. Both traced builds reproduce their
 untraced hashes. See `build/receive-next/worker-scalar-frame.txt`.
 
+Binding the published endpoint after the initial vector check gives the
+native EDI socket register, but VC8 then delays the EBP save until the
+loop. Binding the lock before the empty-vector guard restores the entry
+save and keeps the socket register, but hoists the six-byte lock-address
+calculation before the first empty-vector branch. That control has 92
+differences. Keep
+the earlier endpoint binding until the lock address and save can be
+separated. See `build/receive-next/worker-first-lock-placement.txt`.
+
 ## Earlier: check the next candidate before resetting the probe count
 
 Bind the checked vector entry before clearing the count and publishing the
