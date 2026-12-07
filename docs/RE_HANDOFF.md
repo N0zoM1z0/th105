@@ -30,7 +30,7 @@ explain what can be rebuilt if an old trial object is missing.
 
 [`src/battle/ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp)
 contains the largest nonexact authored function. The selected COFF probe
-emits 6,121 callable / 6,216 payload bytes: **11 differences**, all 23 switch
+emits 6,121 callable / 6,216 payload bytes: **9 differences**, all 23 switch
 destinations and all 250 EH bytes match. Keep the checked upper-address sum
 for the retreating suffix endpoint, the SDK `end()` for the unchanged bound,
 and the `@` test before the `\` test.
@@ -52,12 +52,13 @@ scripts/repo-python build/scenario-command-work/sol-scenario-coverage.py
   without losing the native EDX/ECX assignment or `ADD EAX,-1`. The
   two-field deque snapshot and staged queued word recover those operations
   and the exit scan together.
-- The remaining six bytes are in the two suffix arms' upper-bound sums.
-  Compare their late scratch allocation against the previous 14-difference
-  baseline before changing more source expressions.
+- The remaining four bytes are in the continuation suffix's two upper-bound
+  sums. Keeping the post-pop count separate restores the wait suffix without
+  changing the result-pop instructions. A shared raw-pointer helper fixes
+  the continuation's second sum but loses the two wait operands.
 
 See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) and
-`build/scenario-next/result-snapshot-coverage.json` for the complete replay.
+`build/scenario-next/result-remaining-coverage.json` for the complete replay.
 
 ## Other high-priority functions
 

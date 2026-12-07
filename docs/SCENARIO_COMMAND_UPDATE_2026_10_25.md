@@ -8,12 +8,14 @@ restore EDX for capacity, ECX for the advanced head, `ADD EAX,-1`, and both
 operands of the queued word. The earlier staged-word variant rotated the
 exit-scan registers; with this snapshot the scan matches again.
 
-The complete replay drops from 14 to **11 differences in 6,216 bytes**.
-The first five come from VC8 hoisting the capacity load before the
-zero-count branch at `0x00458A57`; moving the snapshot into the guarded
-block loses the native mutation schedule. The other six are upper-bound
-operands in the two suffix arms. All 23 switch destinations, 250 EH bytes
-and 230 ordered calls match. See `build/scenario-next/result-snapshot-coverage.json`.
+Naming the remaining count separately from the snapshot leaves the pop
+instructions unchanged and restores the wait suffix's upper sum. The
+complete replay drops from 14 to **9 differences in 6,216 bytes**. Five
+come from VC8 hoisting the capacity load before the zero-count branch at
+`0x00458A57`; moving the snapshot into the guarded block loses the native
+mutation schedule. The other four are the two continuation upper sums.
+All 23 switch destinations, 250 EH bytes and 230 ordered calls match.
+See `build/scenario-next/result-remaining-coverage.json`.
 
 ## Earlier: capture the continuation length after taking the string data
 

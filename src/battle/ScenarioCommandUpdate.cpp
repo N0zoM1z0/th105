@@ -125,16 +125,17 @@ static __forceinline void scenario_pop_inline()
 }
 
 struct ScenarioDequePop {
-    unsigned remaining;
+    unsigned count;
     unsigned capacity;
 };
 
 static __forceinline void scenario_pop_after_read(ShortDeque8 &deque, ScenarioDequePop pop)
 {
-    if (pop.remaining != 0) {
+    if (pop.count != 0) {
         scenario_advance_deque_head(deque.head_0c, pop.capacity);
-        deque.live_count_10 = --pop.remaining;
-        if (pop.remaining == 0)
+        const unsigned remaining = pop.count - 1u;
+        deque.live_count_10 = remaining;
+        if (remaining == 0)
             deque.head_0c = 0;
     }
 }
