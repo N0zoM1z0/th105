@@ -1,6 +1,25 @@
 # UDP request routing and peer admission
 
-## Use the real UDP packet payload for replies
+## Consume the insertion result directly
+
+Assign the returned pair's `.first` directly to the saved iterator. Using
+an intermediate pair local made VC8 reload both fields from its stack
+slot. Using the temporary reads through EAX as the target does and removes
+three bytes immediately after `0x00415946`.
+
+The selected COFF body is **1,345 of 1,355 bytes** with **299 differences**,
+down from 453. The first 31 direct and indirect call sites are in place,
+including the rejection send and both checked accesses on the existing-peer
+path. All 39 relocations and the complete EH comparison replay, and the
+linked receive loop, its helpers and the standalone thread entry stay exact.
+See `build/receive-next/request-temporary-selected-{coff,eh,root}.json`.
+
+Capturing the send size just after writing the acceptance opcode now places
+all 38 calls in a 1,355-byte COFF body with 115 differences. It still moves the
+owner into EDX in linked case 5, so that control is not selected. See
+`build/receive-next/request-insert-temporary-probe.txt`.
+
+## Earlier: use the real UDP packet payload for replies
 
 Build all three replies in the `payload_1c` member of the same
 `NetworkUdpPacketBuffer41C` used by the receive loop. The reply base now

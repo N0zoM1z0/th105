@@ -345,9 +345,8 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
                     NetworkReceivePeerMap::value_type value(sender->address_04,
                         &request_peer(owner->peer_records_108, slot));
                     const ReceivePeerInsertBinding binding = {&value};
-                    const ReceivePeerInsertResult inserted = request_insert_peer(
-                        static_cast<NetworkReceivePeerMap::_Mybase &>(owner->peers_0fc), binding);
-                    it = inserted.first;
+                    it = request_insert_peer(
+                        static_cast<NetworkReceivePeerMap::_Mybase &>(owner->peers_0fc), binding).first;
                     peer = &request_peer(owner->peer_records_108, slot);
                     ++owner->active_count_118;
                     break;
