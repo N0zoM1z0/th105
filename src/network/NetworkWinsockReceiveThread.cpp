@@ -205,8 +205,9 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
                 continue;
             NetworkReceiveLock callback_lock(&state.callback_lock_084);
             if (state.callback_080) {
+                const int payload_size = packet->size_14;
                 int result = state.callback_080->route_payload(slot, &response_code,
-                    reinterpret_cast<const unsigned char *>(packet + 1), packet->size_14,
+                    reinterpret_cast<const unsigned char *>(packet + 1), payload_size,
                     &reply_data, &reply_size);
                 if (result == 0) {
                     request_peer(state.peer_records_108, slot).endpoint_00 = *sender;

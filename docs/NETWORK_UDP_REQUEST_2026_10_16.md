@@ -1,11 +1,22 @@
 # UDP request routing and peer admission
 
-## Initialize the redirect offset before binding the write cursor
+## Capture the promoted payload size before the callback
+
+Capture the packed WORD payload size as the `int` required by the callback.
+VC8 now loads the virtual target into EDX and prepares the arguments with
+EAX, matching all 15 previously differing register bytes in
+`0x00415889..0x004158B0`. Only the reply-data and response-code stack
+displacements still differ in that window. The complete 1,355-byte body has
+**53 differences**, with all 38 call sites and targets and all 39 relocations
+replayed. The request EH and accepted receive code are unchanged. See
+`build/receive-next/request-callback-length-{coff,coverage,eh,root}.json`.
+
+## Earlier: initialize the redirect offset before binding the write cursor
 
 Initialize the inspected-offset counter after the copied-entry count and
 before binding the first destination. That restores the native store and
 address calculation at `0x004156F5..0x004156FC`, fixing six bytes without
-losing any. The complete 1,355-byte request now has **68 differences**. All
+losing any. The complete 1,355-byte request fell to **68 differences**. All
 38 call sites and 39 relocations still replay; the request EH is unchanged.
 The exact receive loop, switch and cleanup EH, its accepted helpers, and the
 ordinary receive thread entry all replay. See
