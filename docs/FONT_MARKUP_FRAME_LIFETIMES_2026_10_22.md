@@ -19,9 +19,11 @@ moves the source push between the shift and final addition.
 
 End the tokenizer context's lifetime when the token loop ends. The context
 for subsequent `strtok_s` calls and the red channel now share the native
-`ESP+0x30` slot. This does not restore the early allocation argument cleanup
-or the surrounding frame. In the same build, naming the token's temporary
-string regresses; default construction plus assignment moves later calls.
+`ESP+0x30` slot. A fresh C2 trace puts the deque at `+0x14`, the allocation
+pointer at `+0x38` and the Ruby reading at `+0x40` (native `+0x1C`, `+0x18`
+and `+0x18`). The allocation and reading still have separate homes. Naming
+the token's temporary string regresses; default construction plus assignment
+moves later calls. See `pi-ruby-palette-colors-base.txt`.
 
 Together these changes fix 52 bytes without losing any, taking the full
 payload from 329 to **277 differences**. All relocation fields and EH
@@ -29,6 +31,12 @@ comparisons are unchanged, and the linked destructor, surface setter,
 checked-character helper and renderer still match. See
 `pi-ruby-palette-parser-replay.json`, `pi-ruby-palette-linked-providers.json`
 and `pi-markup-current-token-scope.txt` under `build/font-markup-work/`.
+
+Permuting the surface setter's four parameters while keeping dimensions
+before pitch preserves its 45 bytes in every control. Eight permutations
+leave the parser byte-identical; four add three differences. The setter's
+parameter order is not the source of the remaining surface setup schedule.
+See `pi-markup-surface-signature.txt`.
 
 ## Restore the Ruby scan and cleanup sites
 
