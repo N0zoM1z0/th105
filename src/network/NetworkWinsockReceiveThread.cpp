@@ -238,8 +238,8 @@ struct NetworkRequestReject05 {
     unsigned char opcode_00;
     unsigned int code_01;
 };
-// Both canonical secondary route implementations return exactly0x44 bytes on
-// success. This is minimum observed reply storage, not a recovered capacity.
+// Both canonical secondary route implementations return 0x44 bytes on
+// success. These views describe the written fields in the packet payload.
 union NetworkRequestReply51 {
     struct {
         NetworkRequestAcceptHeader0D header_00;
@@ -292,7 +292,9 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
     NetworkReceiveLock peer_lock(&owner->peer_lock_120);
     NetworkReceivePeerMap::iterator it = find_receive_peer(owner, *sender);
     NetworkReceivePeer20 *peer = 0;
-    NetworkRequestReply51 reply;
+    NetworkUdpPacketBuffer41C outgoing;
+    NetworkRequestReply51 &reply =
+        *reinterpret_cast<NetworkRequestReply51 *>(outgoing.payload_1c);
     if (it == owner->peers_0fc.end()) {
         if (owner->active_count_118 >= owner->peer_limit_11c) {
             unsigned int best = 0xffffffffU;

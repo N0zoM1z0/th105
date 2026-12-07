@@ -1,6 +1,28 @@
 # UDP request routing and peer admission
 
-## Preserve the tree insertion's private return ABI
+## Use the real UDP packet payload for replies
+
+Build all three replies in the `payload_1c` member of the same
+`NetworkUdpPacketBuffer41C` used by the receive loop. The reply base now
+lands at native `ESP+0x70` for every send. The redirect and rejection
+argument setup use the native displacements. A plain 1,024-byte union
+reaches only a `0x444` frame and still misplaces the payload; the real packet
+object reaches `0x460`, eight bytes short of the native reservation.
+
+The selected COFF body is **1,348 of 1,355 bytes**, down from 729 to **453
+byte differences**. The first 24 calls, through the tree insertion, are at
+native addresses. All 39 relocations replay. Cleanup action 0, FuncInfo and
+the unwind map are exact; action 1 has one differing stack displacement and
+the GS handler has three. The exact receive loop, its switch and EH, the
+linked acceptance/rejection/guard helpers, and the standalone thread entry
+all replay. See `build/receive-next/request-packet-selected-{coff,eh,root}.json`.
+
+Keep the late size expression: computing it before filling the reply still
+changes the request ABI in the linked caller. The retained CIL request has
+an unreachable eight-byte loop-alignment sequence that the simple request
+replay does not accept. The COFF comparison is the request's selected body.
+
+## Earlier: preserve the tree insertion's private return ABI
 
 Pass the insertion entry as a one-pointer view by value. The outlined SDK
 multimap insertion now takes both arguments on the stack, returns the
@@ -46,8 +68,8 @@ three accepted helpers still match. See `build/receive-next/request-access-{coff
 The frame still starts at `0x98` versus native `0x468`. Native uses one
 reply base at settled `ESP+0x70` for all three sends and stores the GS cookie
 at `+0x474`; the `0x404` interval does not by itself separate buffer bytes
-from other storage. Keep the minimum observed 81-byte reply until that
-layout is recovered.
+from other storage. The plain 81-byte union was the baseline for the
+packet-object test above.
 
 ## Earlier: keep report selection as an unsigned threshold
 
@@ -146,10 +168,9 @@ the UDP subobject+3B4. Their vtables 6C16CC/6C1734 dispatch slot+10 to the
 independently exact server 289-byte44F600 and client 93-byte44E880 route bodies.
 Both successful routes publish exactly `0x44` (68) bytes.
 The base table 6C1630 instead points to 43AA30, which returns 9/RET24 without
-writing outputs. The selected reply view therefore reserves the minimum
-observed 81 bytes: acceptance header 13 plus 68 data, covering redirect 69 too.
-This does not recover the original local capacity, and the target's variable
-copy/send lengths are not changed.
+writing outputs. The former 81-byte storage held the acceptance header (13)
+plus these 68 data bytes, and the 69-byte redirect. The wire views still cover
+those writes. The variable copy/send lengths are not changed.
 
 The initial direct native-container source emits 1275 bytes. Two boundary
 facts support the selected 1265-byte source: a complete file-local checked
