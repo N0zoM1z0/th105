@@ -18918,6 +18918,7 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
+linked_coff_sources = ["src/network/NetworkReceiveLock.cpp"]
 linked_cil_sources = [
   { source = "src/network/NetworkWinsockPeerRemoval.cpp", inline_mode = "default" },
   { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
@@ -18939,6 +18940,7 @@ notes = "Exact private acceptance and rejection with complete cleanup EH. The no
 address = "0x0041D7C0"
 symbol_base = "?receive_loop@NetworkWinsockReceiveView@th105@@QAEXXZ"
 rel32_targets = [
+  "??0NetworkReceiveLock@th105@@QAE@AAUCriticalSectionWrapper@1@@Z=0x00401850",
   "?network_udp_accept@th105@@YGXPAUNetworkUdpAcceptView@1@PBUNetworkAcceptAddress16@1@PBUNetworkAcceptPacketHeader0C@1@@Z=0x00415AB0",
   "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90",
 ]
@@ -18968,7 +18970,7 @@ source = "src/network/NetworkWinsockReceiveThread.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockReceiveThread.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "COFF controls for the full UDP receive/request TU. Thread entry and lock constructor are exact; key148 and checked-access33 remain origin-review controls. The receive loop, rejection and guard destructor are selected in exact-first-network-rejection. The request1355, endpoint-list315 and connection bodies remain nonexact."
+notes = "COFF controls for the full UDP receive/request TU. Thread entry is exact; key148 and checked-access33 remain origin-review controls. The receive loop, rejection and guard destructor are selected in exact-first-network-rejection. The request1355, endpoint-list315 and connection bodies remain nonexact."
 
 [[units.cross-v106a-network-winsock-receive-thread.functions]]
 address = "0x0041D7B0"
@@ -19008,9 +19010,17 @@ symbol_base = "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@P
 dir32_targets = ["__ehhandler$?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveEndpointList44@1@@Z=__ehhandler$?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveEndpointList44@1@@Z"]
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?push_back@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAEXABUNetworkReceiveAddress16@th105@@@Z=0x00416160"]
 
-[[units.cross-v106a-network-winsock-receive-thread.functions]]
+[units.exact-first-network-receive-lock]
+kind = "probe"
+source = "src/network/NetworkReceiveLock.cpp"
+object = "build/match-units/ExactFirst_NetworkReceiveLock.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Native receive-loop guard constructor. The linked receive unit uses this COFF provider to preserve its thiscall boundary."
+
+[[units.exact-first-network-receive-lock.functions]]
 address = "0x00401850"
-symbol_base = "??0NetworkReceiveLock@th105@@QAE@PAUCriticalSectionWrapper@1@@Z"
+symbol_base = "??0NetworkReceiveLock@th105@@QAE@AAUCriticalSectionWrapper@1@@Z"
 
 [units.cross-v106a-network-winsock-peer-removal]
 kind = "probe"

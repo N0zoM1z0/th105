@@ -25,7 +25,36 @@ bytes plus 56 switch bytes. Its real switch is used as a caller witness in
 helpers including their cleanup EH. The socket+28/running+74/worker+64
 fields agree with the separately reviewed Winsock constructor and shutdown.
 
-## Recover the dispatch register roles and first case
+## Keep the case 4 guard constructor outlined
+
+Case 4 calls `0x00401850` on the peer-miss path. Compiling that guard
+constructor as an ordinary COFF provider retains the native ECX receiver,
+stack wrapper address and `RET 4`; whole-program specialization instead
+passes both arguments in registers. The receive loop uses the reference
+overload at this one site, leaving the existing inline acquisitions elsewhere.
+The constructor matches **25/25 bytes** both standalone and in the linked
+receive image, including the `EnterCriticalSection` import field.
+
+The call lands at `0x0041D8FA`, one byte late. The complete receive payload
+has **1,157 differences in 1,520 bytes**, down from 1,240. The section still
+has a short frame and nonexact cleanup displacements. The acceptance,
+rejection, lock destructor and thread entry remain exact. See
+`build/receive-next/ref-selected-proof.json`, `ref-linked-guard.json` and
+`ref-exact-first-network-receive-lock.json` in the same directory.
+
+### The packet objects account for the larger frame
+
+At settled ESP the native receive and reply pointers are `+0x70` and
+`+0x490`. Two independent `NetworkUdpPacketBuffer41C` locals reproduce their
+`0x420` spacing; both pointers and the frame are eight bytes too high. A
+compact pair of the same packet type gives the native `0x890` frame and
+46-byte EH handler but places the reply four bytes before its required
+position relative to the receive pointer. Neither storage form is selected.
+Recover the earlier stack homes, especially the sender and the case 4
+iterator, rather than increasing the reply's assumed byte capacity. See
+`build/receive-next/packet-storage.txt` and `coff-guard.txt`.
+
+## Earlier: recover the dispatch register roles and first case
 
 Capture the opcode before reducing the receive count to a payload length.
 For the two callbacks, measure from the payload start to the end of the

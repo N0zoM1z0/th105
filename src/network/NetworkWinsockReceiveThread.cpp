@@ -537,7 +537,7 @@ void NetworkWinsockReceiveView::receive_loop()
                     LeaveCriticalSection(&peer_lock_120.critical_section_04);
                 } else {
                     LeaveCriticalSection(&peer_lock_120.critical_section_04);
-                    NetworkReceiveLock endpoint_lock(&endpoint_lock_0e0);
+                    NetworkReceiveLock endpoint_lock(endpoint_lock_0e0);
                     if (primary_endpoint_0c0.address_04 == sender.address_04
                         && primary_endpoint_0c0.port_02 == sender.port_02) {
                         reported_value_0dc = probe->reported_value_00;
