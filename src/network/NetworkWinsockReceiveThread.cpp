@@ -94,14 +94,16 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     memcpy(request.key_01, owner->key_004, 16);
     request.word_11 = owner->word_024;
     request.peer_limit_13 = static_cast<unsigned char>(owner->peer_limit_11c);
-    const unsigned short payload_size = handoff->size_04;
+    unsigned short payload_size = handoff->size_04;
     request.size_15 = payload_size;
-    if (payload_size)
+    if (payload_size) {
         memcpy(request_storage.payload_1c + sizeof(request), handoff->data_08, payload_size);
-    unsigned int request_size = request.size_15 + 25;
+        payload_size = request.size_15;
+    }
+    unsigned int request_size = payload_size + 25;
     int probe_count = 0;
-    attempt.request_count = 0;
     handoff->copied_0c = 1;
+    attempt.request_count = 0;
 
     attempt.local = NetworkReceiveAddress16();
     attempt.local.family_00 = 2;
@@ -133,7 +135,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                     sendto(auxiliary, reinterpret_cast<const char *>(&probe),
                         37, 0, &published, 16);
                 probe.first_01 = owner->previous_endpoint_04c;
-                probe.port_21 = 0;
+                probe.port_21 = static_cast<unsigned short>(probe_count);
                 sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
                     37, 0, &owner->previous_endpoint_04c, 16);
                 probe.port_21 = owner->word_024 + probe_count;

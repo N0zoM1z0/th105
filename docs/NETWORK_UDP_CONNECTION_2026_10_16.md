@@ -8,27 +8,36 @@ now passes all four stack arguments without exporting the start routine.
 The standalone start probe still emits 524 of 542 native bytes and is
 nonexact. See `build/receive-next/start-exact-first-network-connection-start.json`.
 
-## Use the real packet buffers in the connection worker
+## Use the probe count for the first send to the previous endpoint
 
-`0x00415D60` now emits all **1,009 bytes**, with **433 differences** instead
-of 933 in the 945-byte build. The probe and request are views into two
-`NetworkUdpPacketBuffer41C` payloads rather than minimum-size wire objects.
-Keeping the local socket address with the request retry counter spills that
-counter and leaves the probe counter in EBX. Binding the published endpoint
-before the candidate loop restores the EBP save and puts the request copy
-and final socket close back at their native call sites.
+The word at `0x00415FB4` is written from BX, the low 16 bits of the live probe
+counter. Only the sends to the published endpoint use literal zero. Using the
+counter removes two bytes from the earlier immediate store. Reloading the
+request's WORD size only on the copy path adds those two bytes back before the
+handshake loop. Moving the retry-count initialization after acknowledgement
+then recovers the store order in the prelude.
 
-The complete COFF comparison replays 17 REL32 and five DIR32 fields. The
-21 ordered call targets match, with 11 calls at their native sites. The
-candidate's frame is `0x864` rather than `0x870`; its request starts at
-`ESP+0x470` rather than `+0x474` and the retry counter is at `+0x24` instead
-of `+0x14`. An 8-byte-aligned pair recovers the request's address but not the
-frame or the other homes; keep the separate packet owners. Still to recover:
-the size reload on the copy path, the frame homes and the pre-loop schedule.
+The worker at `0x00415D60` remains 1,009 bytes and drops from **433 to 144
+differences**. All 21 ordered call targets match; 18 are at native sites. Only
+the socket call and two checked vector failure calls are displaced. The
+17 REL32 and five DIR32 fields replay. The receive loop retains all 14 switch
+words and 158 EH bytes, its three linked helpers and the ordinary thread
+entry stay exact, and the request payload and cleanup are unchanged. See
+`build/receive-next/worker-probe-reload-selected-{coff,coverage,root}.json`.
 
-The exact receive loop retains all 14 switch destinations and 158 EH bytes;
-its three linked helpers and the ordinary thread entry also stay exact.
-The request's payload and cleanup replay are unchanged. See
+The post-copy reload still uses `MOVZX` instead of `MOV AX`. The frame is
+`0x864` rather than `0x870`; the request and retry count remain at settled
+`ESP+0x470` and `+0x24` instead of `+0x474` and `+0x14`. An 8-byte-aligned
+packet pair recovers the request address but not the frame or the other
+homes. Keep the separate packet owners and follow the live state slots.
+
+## Earlier: use real packet buffers in the worker
+
+Replacing the minimum-size wire objects with views into two
+`NetworkUdpPacketBuffer41C` payloads, grouping the socket address with the
+request retry counter, and binding the published endpoint before the loop
+recovered the 1,009-byte extent and dropped the earlier 945-byte build from
+933 to 433 differences. See
 `build/receive-next/connection-packet-selected-{coff,coverage,root}.json`.
 
 ## Observed target and boundaries
@@ -107,7 +116,7 @@ iteration, with no EH guard added:
 
 | State | Observed policy |
 | --- | --- |
-|2| Send 37-byte opcode 1 with both endpoints=published and port 0 through the main socket, and through the bound auxiliary socket when available. Replace the first endpoint with previous+4C; send main-socket probes to that previous address with port 0, then owner WORD24+probe counter, then ntohs(local auxiliary port)+counter when auxiliary bind succeeded. The second endpoint stays published. Signed `probe_count++ >32` advances candidate index; exhaustion sets state 6, otherwise reset count and copy the next checked native vector entry. Reset the request retry counter. |
+|2| Send 37-byte opcode 1 with both endpoints=published and port 0 through the main socket, and through the bound auxiliary socket when available. Replace the first endpoint with previous+4C; send main-socket probes to that previous address with the low WORD of the probe counter, then owner WORD24+probe counter, then ntohs(local auxiliary port)+counter when auxiliary bind succeeded. The second endpoint stays published. Signed `probe_count++ >32` advances candidate index; exhaustion sets state 6, otherwise reset count and copy the next checked native vector entry. Reset the request retry counter. |
 |3| Send the prepared opcode 5 request through the main socket to published+3C. Signed `request_count++ >100` sets state 6. Reset the probe counter. |
 |other| Clear the loop flag. |
 
