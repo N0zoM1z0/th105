@@ -18,14 +18,30 @@ This checkpoint left the upload payload unchanged. See
 `build/bitmap-texture-work/sol-next-formal-0x00409080.json` and
 `sol-next-exact-loader-peers.json` in that directory.
 
+## Read the indexed run length as a byte field
+
+Use the same typed byte-buffer copy as the DWORD arm for both indexed
+run-length reads, then promote the byte to `unsigned`. VC8 still emits
+`MOVZX`, but now keeps the active run in ESI, the source and color in EBX,
+and the byte index in EDI, as the target does. This fixes 26 bytes without
+losing any. Only the order of `SHR ECX,1` and `XOR EDI,EDI` at
+`0x0041AEAE` differs in the indexed RLE arm. Moving the index declaration
+below the stride calculation shortens that arm and moves switch entries.
+
+The full upload drops from 91 to **65 differences in 1,041 bytes**.
+Both selector maps and all eight switch destinations match. The private
+caller remains 1,106/1,106 with 112 matching EH bytes, and all 23 accepted
+entries in the link replay exact. See `build/bitmap-current/byte-run-unit.json`
+and `seed.txt` in the same directory.
+
 ## Compare both upload switches in the linked unit
 
 `exact-first-csv-file-loading --address 0x0041AE60` now compares the complete
 1,041-byte upload payload rather than stopping at the first return. It follows
 both guarded switches through six returns, replays four dispatch-operand and
 eight jump-word relocations, and compares the 50 selector bytes and all
-alignment. The result still has 91 differences, starting at `0x0041AE97`;
-the canonical payload hash agrees with the independent raw replay. Use the
+alignment. At the 91-difference baseline, the first difference was
+`0x0041AE97`; the canonical payload hash agreed with the independent raw replay. Use the
 linked comparison for future upload changes. Both raw direct-color arms
 and all eight case destinations still match.
 
