@@ -44,7 +44,7 @@ char NetworkWinsockReceiveView::start_connection(const char *endpoint,
             request_data_078 = 0;
         }
     }
-    NetworkConnectionHandoff10 handoff;
+    __declspec(align(8)) NetworkConnectionHandoff10 handoff;
     handoff.copied_0c = 0;
     handoff.owner_00 = this;
     handoff.data_08 = request_data_078;

@@ -8,6 +8,24 @@ now passes all four stack arguments without exporting the start routine.
 The standalone start probe still emits 524 of 542 native bytes and is
 nonexact. See `build/receive-next/start-exact-first-network-connection-start.json`.
 
+## Align the connection handoff on the stack
+
+The target aligns ESP to eight bytes, then passes its 16-byte handoff from
+settled `ESP+0x1C`, an eight-aligned address after the frame saves. Aligning
+that local in `0x00415340` restores the EBP frame, the `0x20` reservation,
+and the native argument and lock homes. The ordinary COFF body grows from
+524 to **542 bytes** and drops from 499 to **272 differences**. The complete
+8-byte cleanup, 27-byte GS handler, 8-byte unwind map, and 36-byte FuncInfo
+now all match with their relocations. Alignment of the lock instead grows
+the reservation and does not recover its cleanup home.
+
+The first body mismatch is the EH-state store at `0x004153B5`: the target
+stores the state just after entering the lock, while the COFF build schedules
+it after the state load. Array allocation cleanup and the private vector
+append call also still differ. The exact receive loop and MenuConnect
+finalizer retain their native calls. See
+`build/receive-next/start-handoff-align-selected-{coff,proof,root,menu}.json`.
+
 ## Give the retry count and socket address independent lifetimes
 
 Once the candidate rollover is in place, independent locals still spill the
@@ -106,8 +124,9 @@ exit code 259 rejects another start. The API result is discarded and its local
 output is not initialized by the target. Under the endpoint wrapper+E0/native
 E4 scoped lock, state 2 or 3 rejects the operation.
 
-For size below FFFF, free the old buffer+78 through CRT free, publish WORD size+7C,
-allocate a nonempty replacement through array new 665B8A and copy it, or clear the pointer for zero size. FFFF
+For size below FFFF, release the old buffer+78 through array delete 68AA26,
+publish WORD size+7C, allocate a nonempty replacement through array new 665B8A
+and copy it, or clear the pointer for zero size. FFFF
 preserves both old fields. No allocation-failure recovery is invented. A16-byte
 stack handoff stores owner+0, WORD size+4, data pointer+8 and DWORD copied+C;
 the unused two bytes following size remain untouched.
@@ -130,8 +149,8 @@ Connection prologue points to the complete 27-byte handler `6BE158`, SHA-256
 Its FuncInfo `6E488C` has magic 19930522, one unwind state, map `6E4884` and
 flags 1. State 0 unwinds to-1 through the 8-byte cleanup `6BE150`, which derives
 the guard at EBP-0x24 and tail-calls its real destructor. Main RETs are 41553D
-and 41555B. The ordinary source lacks the target's aligned EBP frame and remains
-524/542 nonexact, first differing at entry.
+and 41555B. The aligned COFF handoff now reproduces both exits and all
+four EH records; the main body is still nonexact.
 
 ## Worker behavior
 
