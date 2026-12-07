@@ -17,7 +17,7 @@
 template __forceinline const short &
     std::deque<short>::const_iterator::operator*() const;
 
-// Keep the checked end evaluations and iterator copy in each erase caller.
+// Keep the unchanged bound and the iterator copy inline in each erase caller.
 template __forceinline std::string::iterator std::string::end();
 template __forceinline std::string::iterator std::string::iterator::operator-(int) const;
 
@@ -232,6 +232,22 @@ struct ScenarioStandPath {
     __forceinline ~ScenarioStandPath() {}
 };
 
+static __forceinline std::string::iterator scenario_checked_suffix_end(std::string &text)
+{
+#if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
+    char *const cursor = const_cast<char *>(text.data() + text.size());
+    // Validate the endpoint before attaching its VC8 iterator owner.
+    _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
+        reinterpret_cast<size_t>(cursor) <= text.size() + reinterpret_cast<size_t>(text.data()));
+    std::string::iterator result;
+    result._Mycont = &text;
+    result._Checked_iterator_assign_from_base(cursor);
+    return result;
+#else
+    return text.end();
+#endif
+}
+
 signed char CScenarioData::update()
 {
     CScenarioData &s = *this;
@@ -410,12 +426,14 @@ signed char CScenarioData::update()
             if (slash)
                 continuation = slash - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
             if (wait) {
-                s.string_4b8.erase(s.string_4b8.end() - 1, s.string_4b8.end());
+                s.string_4b8.erase(scenario_checked_suffix_end(s.string_4b8) - 1,
+                    s.string_4b8.end());
                 s.rebuild_text(&s.string_4b8);
                 s.string_4b8.append("<br>", 4);
                 s.state_50c = 1;
             } else if (continuation) {
-                s.string_4b8.erase(s.string_4b8.end() - 1, s.string_4b8.end());
+                s.string_4b8.erase(scenario_checked_suffix_end(s.string_4b8) - 1,
+                    s.string_4b8.end());
                 s.rebuild_text(&s.string_4b8);
                 s.state_510 = 1;
                 s.state_50c = 1;

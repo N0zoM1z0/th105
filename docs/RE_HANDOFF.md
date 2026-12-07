@@ -30,9 +30,10 @@ explain what can be rebuilt if an old trial object is missing.
 
 [`src/battle/ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp)
 contains the largest nonexact authored function. The selected COFF probe
-emits 6,121 callable / 6,216 payload bytes: **17 differences**, all 23 switch
-destinations and all 250 EH bytes match. Keep both direct suffix erase calls,
-SDK `end()` and `operator-` inline, and the `@` test before the `\` test.
+emits 6,121 callable / 6,216 payload bytes: **15 differences**, all 23 switch
+destinations and all 250 EH bytes match. Keep the checked upper-address sum
+for the retreating suffix endpoint, the SDK `end()` for the unchanged bound,
+and the `@` test before the `\` test.
 The slot activity query and character lookup remain outlined.
 
 ```sh
@@ -49,8 +50,8 @@ in that directory additionally checks the 230 ordered calls.
   eight differences are the capacity/head register exchange and `SUB EAX,1`
   in place of `ADD EAX,-1`. Do not reopen the earlier 96-byte form.
 - The other differences are two bytes in the result-phase queued-word
-  argument and seven in the checked ends in case 1. Cases 2 and 8 are exact
-  in place; retain the inline `BLACK` comparison and the outlined `Start` call.
+  argument and five in the continuation marker's checked ends. The wait
+  marker, cases 2 and 8, and the outlined `Start` call match in place.
 
 See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the selected
 baseline and controls. Count type, queue helper spelling and fully inlined

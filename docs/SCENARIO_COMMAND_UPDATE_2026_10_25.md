@@ -1,5 +1,23 @@
 # Scenario command interpreter 00458440
 
+## Check the retreating endpoint against an unsigned upper address
+
+In case 1, form the iterator that will move back one byte using the same
+VC8 range checks, but compute the upper bound as an unsigned address plus
+length. Attach the owner only after validation and leave the unchanged
+bound as the SDK `end()`. The wait arm now adds into EDX and compares ESI
+against it, fixing `0x00458EB9` and `0x00458EBB` without losing any matching
+bytes. The complete payload drops from 17 to **15 differences in 6,216
+bytes**. The continuation arm still has five differing operands.
+
+Writing `size() + data()` alone did not change the indexed expression at
+`Color`. In the earlier build `RegSimpleAssignBody` chose EAX for the
+temporary and `LoFinalLower` turned the LEA into an ADD. The selected
+source changes only the retreating endpoint's upper check. All 216 REL32
+and 64 DIR32 fields, 23 switch destinations, 250 EH bytes and 230 ordered
+calls stay in place. See `pi-scenario-checked-address-envelope.json` and
+`pi-scenario-case1-sum-trace-run.txt` under `build/scenario-command-work/`.
+
 ## Keep the `BLACK` comparison inline and `Start` outlined
 
 The `compare(const char *)` overload expands at `BLACK` to the target's
@@ -9,8 +27,8 @@ moves four switch destinations. Bind the C-string overload as a const member
 pointer in the `Start` arm: VC8 resolves it to the original direct SDK call
 without inlining it or emitting a pointer load.
 
-Only `0x004597A5` and `0x004597B1` change; both now match. The full 6,216-byte
-payload has **17 differences**, with all 23 switch destinations, 250 EH bytes
+Only `0x004597A5` and `0x004597B1` changed; both now match. The full 6,216-byte
+payload fell to **17 differences**, with all 23 switch destinations, 250 EH bytes
 and 230 ordered call sites preserved. See `pi-scenario-black-overload-proof.json`
 and `pi-scenario-black-overload-formal.json` under `build/scenario-command-work/`.
 
@@ -37,9 +55,13 @@ register-count `SUB` into VC8 SP1 C2's `Color`. Decrementing the member directly
 emits `ADD [ESI+0x4C],-1`,
 retains zero in EDX, and moves the unlock call four bytes earlier. To recover
 the native `ADD EAX,-1`, look for value flow before coloring rather than
-another signed type or an equivalent subtraction spelling. See
-`pi-scenario-pop-field-owner.txt`, `pi-scenario-pop-capacity-owner.txt`, and
-`PiScenarioFieldPop-*.color.txt` under `build/scenario-command-work/`.
+another signed type or an equivalent subtraction spelling. The inline
+mutation with `count >= 1u` and a named remaining count does recover both
+registers and `ADD EAX,-1`. Its `CMP EAX,1; JB` instead of `TEST EAX,EAX; JE`
+moves unlock one byte late. Using `count != 0` with that same mutation
+reuses an EDX zero for both head stores and moves unlock four bytes early.
+See `pi-scenario-pop-guard-flags.txt`, `pi-scenario-pop-guard-color-run.txt`
+and `pi-scenario-pop-field-owner.txt` under `build/scenario-command-work/`.
 
 On the 17-difference baseline, reversing the advance helper's arguments or
 passing capacity by const `unsigned long &` is byte-neutral, including
