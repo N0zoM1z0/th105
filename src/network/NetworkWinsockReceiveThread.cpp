@@ -207,6 +207,14 @@ static NetworkReceivePeer20 &__stdcall request_peer(
     return peers[slot];
 }
 
+} // namespace th105
+
+// The request scans expand checked vector subscripting at the read sites.
+template __forceinline th105::NetworkReceivePeer20 &
+    std::vector<th105::NetworkReceivePeer20>::operator[](size_t);
+
+namespace th105 {
+
 #pragma pack(push, 1)
 struct NetworkRequestAcceptHeader0D {
     unsigned char opcode_00;
@@ -245,6 +253,14 @@ static int __stdcall request_key_matches(const void *expected, const void *incom
     return memcmp(expected, incoming, 16) == 0;
 }
 
+static __forceinline const NetworkReceiveAddress16 &request_redirect_endpoint(
+    std::vector<NetworkReceivePeer20> &peers, unsigned index)
+{
+    // The redirect copy checks the index before the checked subscript.
+    _SCL_SECURE_VALIDATE_RANGE(index < peers.size());
+    return peers[index].endpoint_00;
+}
+
 void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sender,
     const NetworkReceiveRequest18 *packet, NetworkWinsockReceiveView *owner)
 {
@@ -266,8 +282,8 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
             unsigned int best = 0xffffffffU;
             unsigned int selected;
             for (unsigned int index = 0; index < owner->peer_records_108.size(); ++index) {
-                if (request_peer(owner->peer_records_108, index).slot_10 != -1
-                    && request_peer(owner->peer_records_108, index).reported_value_1c < best
+                if (owner->peer_records_108[index].slot_10 != -1
+                    && owner->peer_records_108[index].reported_value_1c < best
                     && request_peer(owner->peer_records_108, index).reported_value_1c > 0) {
                     best = request_peer(owner->peer_records_108, index).reported_value_1c;
                     selected = index;
@@ -277,13 +293,16 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
                 return;
             reply.redirect.opcode_00 = 8;
             unsigned int count = 0;
+            NetworkReceiveAddress16 *next = reply.redirect.endpoints_05;
             for (unsigned int offset = 0;
                  offset < owner->peer_records_108.size() && offset < 4; ++offset) {
                 unsigned int index = (selected + offset) % owner->peer_records_108.size();
-                if (request_peer(owner->peer_records_108, index).slot_10 != -1
-                    && request_peer(owner->peer_records_108, index).reported_value_1c > 0) {
-                    reply.redirect.endpoints_05[count] = request_peer(owner->peer_records_108, index).endpoint_00;
+                if (owner->peer_records_108[index].slot_10 != -1
+                    && owner->peer_records_108[index].reported_value_1c > 0) {
+                    const NetworkReceiveAddress16 &address =
+                        request_redirect_endpoint(owner->peer_records_108, index);
                     ++count;
+                    *next++ = address;
                 }
             }
             reply.redirect.count_01 = count;
@@ -291,7 +310,7 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
             return;
         }
         for (unsigned int slot = 0; slot < owner->peer_records_108.size(); ++slot) {
-            if (request_peer(owner->peer_records_108, slot).slot_10 != -1)
+            if (owner->peer_records_108[slot].slot_10 != -1)
                 continue;
             NetworkReceiveLock callback_lock(&owner->callback_lock_084);
             if (owner->callback_080) {

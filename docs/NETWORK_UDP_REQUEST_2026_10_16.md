@@ -1,6 +1,28 @@
 # UDP request routing and peer admission
 
-## Keep report selection as an unsigned threshold
+## Inline the checked reads and retain the outlined peer accesses
+
+Use the SDK vector subscript in the minimum-report and redirect scans and
+for the inactive-slot check. The target repeats its bounds check before
+copying a redirect endpoint. Keep that check in the copy accessor, and
+advance the typed destination cursor only when an endpoint is copied.
+Removing the separate checked read caused VC8 to merge two sends.
+
+The ordinary COFF body grows from 1,265 to **1,313 of 1,355 bytes** and drops
+from 889 to **826 differences**. All 13 invalid-parameter calls, eight
+outlined peer accesses, three sends and 39 relocations replay. The redirect
+send moves from `0x004157D6` to `0x00415806`, two bytes before the native
+site. The complete cleanup comparison is unchanged. The known 14-byte
+thread entry and the exact linked receive loop, its switch and EH, and its
+three accepted helpers still match. See `build/receive-next/request-access-{coff,eh,root}.json`.
+
+The frame still starts at `0x98` versus native `0x468`. Native uses one
+reply base at settled `ESP+0x70` for all three sends and stores the GS cookie
+at `+0x474`; the `0x404` interval does not by itself separate buffer bytes
+from other storage. Keep the minimum observed 81-byte reply until that
+layout is recovered.
+
+## Earlier: keep report selection as an unsigned threshold
 
 Testing the report with `> 0` rather than `!= 0` restores the two native
 `JBE` encodings at `0x004156C1` and `0x00415782`. The 1,265-byte COFF
@@ -111,8 +133,7 @@ component is consumed. The source uses the pinned VC8 multimap's public
 allocation/insertion. Mapping the separate eight-byte public multimap wrapper
 to the target's pair-returning stage would be the wrong boundary.
 
-Selected source remains 1265/1355 nonexact, first at+0x10: its frame
-is 0x98 versus target 0x468. A separate control uses the genuine RTTI-backed
+The frame mismatch starts at `+0x10`. An earlier control used the genuine RTTI-backed
 `NetworkUdpPacketBuffer41C` and its payload member. It emits 1281 bytes with a0x460
 frame, still nonexact. That pool type is known elsewhere; its local ownership
 is not established here, so neither it nor extra buffer bytes are retained to
