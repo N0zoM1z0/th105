@@ -30,7 +30,7 @@ explain what can be rebuilt if an old trial object is missing.
 
 [`src/battle/ScenarioCommandUpdate.cpp`](../src/battle/ScenarioCommandUpdate.cpp)
 contains the largest nonexact authored function. The selected COFF probe
-emits 6,121 callable / 6,216 payload bytes: **15 differences**, all 23 switch
+emits 6,121 callable / 6,216 payload bytes: **14 differences**, all 23 switch
 destinations and all 250 EH bytes match. Keep the checked upper-address sum
 for the retreating suffix endpoint, the SDK `end()` for the unchanged bound,
 and the `@` test before the `\` test.
@@ -52,8 +52,9 @@ scripts/repo-python build/scenario-command-work/sol-scenario-coverage.py
   eight differences are the capacity/head register exchange and `SUB EAX,1`
   in place of `ADD EAX,-1`. Do not reopen the earlier 96-byte form.
 - The other differences are two bytes in the result-phase queued-word
-  argument and five in the continuation marker's checked ends. The wait
-  marker, cases 2 and 8, and the outlined `Start` call match in place.
+  argument and four in the continuation marker's upper-bound sums. Its
+  retreating endpoint now has the native LEA operands. The wait marker,
+  cases 2 and 8, and the outlined `Start` call match in place.
 
 See the [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md) for the selected
 baseline and controls. Count type, queue helper spelling and fully inlined

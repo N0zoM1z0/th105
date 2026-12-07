@@ -1,5 +1,19 @@
 # Scenario command interpreter 00458440
 
+## Capture the continuation length after taking the string data
+
+In case 1's continuation arm, take the data pointer, then save the length
+and reuse it for the retreating endpoint's upper check. That reverses the
+base and index of the endpoint `LEA` at `0x00458F6C`. Its single changed byte
+now matches, leaving **14 differences in 6,216 bytes**. The wait arm, all
+23 dispatch destinations, all 250 EH bytes and 230 ordered calls are
+unchanged. See `build/scenario-next/continuation-coverage.json`.
+
+Sharing the length capture with the wait arm loses its two upper-check
+operands. Moving both checks into a raw-pointer helper matches the continuation's
+second upper sum but still loses those two wait operands. Keep the two
+checked-end paths and share only iterator attachment.
+
 ## Check the retreating endpoint against an unsigned upper address
 
 In case 1, form the iterator that will move back one byte using the same

@@ -232,6 +232,16 @@ struct ScenarioStandPath {
     __forceinline ~ScenarioStandPath() {}
 };
 
+#if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
+static __forceinline std::string::iterator scenario_adopt_suffix_end(std::string &text, char *cursor)
+{
+    std::string::iterator result;
+    result._Mycont = &text;
+    result._Checked_iterator_assign_from_base(cursor);
+    return result;
+}
+#endif
+
 static __forceinline std::string::iterator scenario_checked_suffix_end(std::string &text)
 {
 #if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
@@ -239,10 +249,22 @@ static __forceinline std::string::iterator scenario_checked_suffix_end(std::stri
     // Validate the endpoint before attaching its VC8 iterator owner.
     _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
         reinterpret_cast<size_t>(cursor) <= text.size() + reinterpret_cast<size_t>(text.data()));
-    std::string::iterator result;
-    result._Mycont = &text;
-    result._Checked_iterator_assign_from_base(cursor);
-    return result;
+    return scenario_adopt_suffix_end(text, cursor);
+#else
+    return text.end();
+#endif
+}
+
+static __forceinline std::string::iterator scenario_checked_continuation_end(std::string &text)
+{
+#if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
+    // Reuse the captured length for the continuation endpoint's upper check.
+    const char *const bytes = text.data();
+    const size_t length = text.size();
+    char *const cursor = const_cast<char *>(bytes + length);
+    _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
+        reinterpret_cast<size_t>(cursor) <= length + reinterpret_cast<size_t>(text.data()));
+    return scenario_adopt_suffix_end(text, cursor);
 #else
     return text.end();
 #endif
@@ -432,7 +454,7 @@ signed char CScenarioData::update()
                 s.string_4b8.append("<br>", 4);
                 s.state_50c = 1;
             } else if (continuation) {
-                s.string_4b8.erase(scenario_checked_suffix_end(s.string_4b8) - 1,
+                s.string_4b8.erase(scenario_checked_continuation_end(s.string_4b8) - 1,
                     s.string_4b8.end());
                 s.rebuild_text(&s.string_4b8);
                 s.state_510 = 1;
