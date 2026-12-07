@@ -25,7 +25,23 @@ bytes plus 56 switch bytes. Its real switch is used as a caller witness in
 helpers including their cleanup EH. The socket+28/running+74/worker+64
 fields agree with the separately reviewed Winsock constructor and shutdown.
 
-## Preserve the ordinary connection-start call
+## Outline the endpoint vector's checked range erase
+
+Keep the SDK `erase(first, last)` call outlined in case 8's helper, but
+inline the element copy inside it. This restores EDI as the main receive
+loop's owner register. The complete loop keeps its 1,426-byte extent and
+all 158 matching EH bytes, while its payload drops from 884 to **869
+differences**. The first mismatch is again a branch displacement at
+`0x0041D824`. The three accepted linked helpers remain exact. See
+`build/receive-next/strict-endpoint-erase.json`.
+
+The endpoint-list helper now emits 435 bytes. The outlined erase body
+contains the native copy loop and checked call, but is 120 of 125 bytes:
+VC8 still passes the vector in ECX and emits `RET 20` instead of the native
+stack receiver and `RET 24`. The endpoint-list append and case 8 argument
+transport also remain open. See `build/receive-next/endpoint-range-erase.json`.
+
+## Earlier: preserve the ordinary connection-start call
 
 The receive link now uses the real `NetworkWinsockConnectionStart.cpp` as
 ordinary COFF, with the receiver and stack handoff shared with the worker
