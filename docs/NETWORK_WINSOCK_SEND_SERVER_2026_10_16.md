@@ -1,5 +1,22 @@
 # UDP server sender and peer-record access
 
+## Both senders are exact (2026-12-08)
+
+`send_client @ 0x00416990` (464 bytes) and `send_server @ 0x00416B60`
+(548 bytes) match in `cross-v106a-network-winsock-send-client`. The missing
+piece was the token queue's `deque<unsigned>::push_back`. The target calls
+it out of line at `0x00417240`, but this small LTCG unit inlined it, which
+added `_Growmap` code and swapped EBX and EBP. The sender TU now declares
+`extern template void std::deque<unsigned int>::push_back(const unsigned int &)`,
+and `src/library/UnsignedIntDeque.cpp` supplies the instantiation as ordinary
+COFF. The release helper `0x00405200` stays exact.
+
+The send-thread pair is still open. `0x00416DB0` saves EBX, EBP and EDI at
+entry in the target, while our LTCG shrink-wraps them below the first
+`running` check. `0x00416D90` reserves an unused stack word with
+`PUSH ECX`. The target shrink-wraps elsewhere (for example `0x00428930`),
+so the cause is in the source.
+
 ## Observed target and full boundary
 
 Only original Japanese TH10.5 v1.06a was inspected, SHA-256

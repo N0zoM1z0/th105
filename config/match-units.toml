@@ -19073,7 +19073,7 @@ source = "src/network/NetworkWinsockSendClient.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockSendClient.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
-linked_coff_sources = ["src/library/UnsignedIntList.cpp"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntDeque.cpp"]
 link_import_targets = ["_sendto@24=0x006898CC"]
 link_data_targets = [
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",

@@ -2,6 +2,8 @@
 #include "assets/ResourceHandleManager.hpp"
 #include <string.h>
 
+extern template void std::deque<unsigned int>::push_back(const unsigned int &);
+
 namespace th105 {
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *event);
