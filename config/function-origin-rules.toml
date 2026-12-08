@@ -6619,7 +6619,7 @@ origin = "authored_game"
 subsystem = "ui"
 disposition = "authored"
 confidence = "observed"
-evidence = "CSelectObject RTTI virtual slot owns complete 154-byte frame-pivot and facing-specific sprite transform. The typed ordinary source is 154 bytes but nonexact at +25 on x87/receiver scheduling. No exact credit."
+evidence = "CSelectObject RTTI virtual slot owns complete 154-byte frame-pivot and facing-specific sprite transform. Binding the pivots as const float references makes the typed ordinary source exact 154/154 in exact-first-select-object-transform."
 required_rtti_virtual_bodies = [
  { address = "0x0041FAD0", size = 154, sha256 = "10685039ec3d5eacc9462477dca640e0d83965d1d9a9c604c57b3f4b47267d5c", slot = "0x006C0988", col_slot = "0x006C0950", col = "0x006D782C", type_descriptor = "0x006E6488", type_name_contains = "CSelectObject@@", calls = [{ site = "0x0041FB02", target = "0x004073A0" }, { site = "0x0041FB3C", target = "0x004073E0" }, { site = "0x0041FB5F", target = "0x004073E0" }] },
 ]

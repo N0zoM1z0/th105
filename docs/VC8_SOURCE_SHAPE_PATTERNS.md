@@ -577,11 +577,11 @@ target lacks, so LTCG does not explain the register.
     that performs all three result stores does keep `movzx`, but it evaluates
     the load before the other two stores and colors it in EBP (166 bytes).
   - The animation, fighter and select transforms (0x435360, 0x435740,
-    0x45E6E0, 0x41FAD0) differ only in where `push edi` or `lea edi, [esi+4]`
-    sits relative to the first `fild`. Pivot declaration order, constness and a
-    sprite reference do not move it. For the 154-byte select transform, a
-    resolved CIL build with the real COFF sprite providers also preserves
-    the `lea edi` mismatch at +25 (`build/select-transform-work/base-cil.json`).
+    0x45E6E0, 0x41FAD0) place `lea edi, [esi+4]` after the first `fild`
+    when the pivots are bound as `const float &pivot = frame->pivot_short;`.
+    The reference binds a converted temporary. A `const float` value gives the
+    same loads but hoists the `lea` above them. The select transform became
+    exact this way on 2026-12-08; the other three were already exact with it.
 
 - **Udonge action entry 0x5D0E60 (2026-11-14).** The target is one plain switch
   in case order: the `jg 0x12d / jge 0x12c` and `0x230/0x231` splits are VC8's
@@ -825,10 +825,8 @@ target lacks, so LTCG does not explain the register.
   - `CSelect_render` (`0x0041FF00`, 1,497 B) and `Aya_update_control_mode`
     (`0x00616800`, 1,726/2,004 B) have since been matched canonically (`554414b8`
     and `a1b398ab`).
-  - `CSelectObject_prepare_transform` (`0x0041FAD0`, 154 B): swapping
-    `pivot_x * static_cast<float>(-sprite_004.object_facing_100)` fixes `+12`,
-    `+16`, and `+75..+93`, leaving only the 3-insn `lea edi, [esi+4]` schedule
-    at `+25`.
+  - `CSelectObject_prepare_transform` (`0x0041FAD0`, 154 B): resolved
+    2026-12-08 by binding the pivots as `const float &` (see above).
   - `CScript_next_command` (`0x00405AC0`, 104 B): standalone COFF matches
     103/104 bytes (only 1-byte `mov ecx, esi` vs LTCG private-EAX `mov eax, esi`
     on `deque::iterator::operator*`); in a small LTCG DLL, single-caller
