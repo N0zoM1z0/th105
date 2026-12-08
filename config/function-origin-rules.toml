@@ -4330,6 +4330,21 @@ required_body_hashes = [
 ]
 
 [[rules]]
+id = "boost-sp-counted-get-deleter-106a"
+addresses = ["0x006A0D70"]
+expected_count = 1
+expected_bytes = 5
+expected_names = ["sub_6A0D70"]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The five-byte body (xor eax,eax; ret 4) fills slot 3, get_deleter, of the RTTI-identified boost::detail::sp_counted_impl_p<basic_regex_implementation> vtable and is shared by the two other sp_counted_impl_p vtables at 0x006D5E24 and 0x006D5E38."
+required_rtti_virtual_bodies = [
+ { address = "0x006A0D70", size = 5, sha256 = "5fed5afb29946811bf02359627a94bc01d08d31b779528feaadde3866af9c855", slot = "0x006D5E10", col_slot = "0x006D5E00", col = "0x006DBFAC", type_descriptor = "0x006F93B0", type_name_contains = "sp_counted_impl_p@V?$basic_regex_implementation" },
+]
+
+[[rules]]
 id = "boost-release-small-library-106a"
 addresses = ["0x006A0B20", "0x006A43C0", "0x006AC780", "0x006AD4D0", "0x006ADFE0", "0x006AF860", "0x006B1CC0", "0x006B3CD0", "0x006B3D80"]
 vc8_generated_anchor_file = "config/boost-release-small-origin-anchors.toml"
