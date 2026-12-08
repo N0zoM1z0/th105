@@ -1,5 +1,17 @@
 # UDP request routing and peer admission
 
+## LTCG trial in the receive-loop unit (2026-12-08)
+
+`exact-first-network-rejection` already compiles this function with `/GL`
+through `NetworkWinsockReceiveLinked.cpp`. That build aligns the frame
+(`and esp,-8; sub esp,470`), but the native `0x00415560` has a plain
+`sub esp,468`. Some current local is therefore an eight-byte-multiple
+aggregate that the original is not; check the reply/redirect locals against
+the [aligned-frame rule](NETWORK_UDP_PREPARE_SHUTDOWN_2026_10_16.md#match-through-ltcg-with-eight-byte-aligned-packet-storage-2026-12-08)
+before moving this function into that unit. The linked comparator also
+rejects cleanup EH on a private fastcall free function: it accepts private
+EH bodies only for members, constructors and source-only stdcall functions.
+
 ## Capture the promoted payload size before the callback
 
 Capture the packed WORD payload size as the `int` required by the callback.
