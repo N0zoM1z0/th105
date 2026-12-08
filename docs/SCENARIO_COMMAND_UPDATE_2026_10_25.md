@@ -1,5 +1,36 @@
 # Scenario command interpreter 00458440
 
+## A probe with about 270 inline parameters fixes both sums (2026-12-08)
+
+A diagnostic-only probe confirms that the two sums depend on symbol numbering
+and nothing else. It replaces the first statement, `s.field_514 = 0`, with a
+`__forceinline` function that takes K `int` parameters, all passed `0`, and
+returns the first one. The emitted code is unchanged apart from the sorts.
+
+| K | Remaining differences |
+| ---: | --- |
+| 1, 50 | pop `0x00458A57`, sums `0x00458F4F` and `0x00458F8B` (as now) |
+| 100, 150 | the same, plus `0x00458EB8` |
+| 200 | pop, `0x00458EB8`, `0x00458F4F` |
+| 250 | pop, `0x00458EB8` |
+| **255–285** | **pop only** |
+| 290–300 | pop, `0x00458E99` |
+| 350–500 | pop, `0x00458E7C`, `0x00458E99` |
+
+The numbering does not move linearly with K. K=50 leaves every traced symbol
+in place, and K=100 lowers the `length` local from 0x6D7 to 0x557, probably
+because `SymAlloc` reuses freed slots. At K=275 the traced pair becomes
+`length` 0x5F7 against data temporary 0x828, which sorts `length` first as the
+target does. No K moves the pop.
+
+The probe is inert code and is not selected. It shows what to look for: a
+natural source shape that creates a similar number of inline symbols before
+the continuation, for example real SDK calls in place of the condensed
+`__forceinline` helpers. The pop is a separate scheduling difference: ours
+hoists the `_Mapsize` load (`mov edx,[esi+0x44]`) above the empty-check `je`.
+Rewriting that `pop_front` by hand, with or without a count snapshot,
+reallocates registers across the function (more than 1,000 differences).
+
 ## The continuation sums need 120–296 more named symbols (2026-12-08)
 
 `build/scenario-next/trace_suffix_sort.py` on the selected source logs 977
