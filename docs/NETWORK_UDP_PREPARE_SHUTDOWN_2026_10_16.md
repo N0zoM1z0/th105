@@ -1,5 +1,43 @@
 # UDP shutdown preparation
 
+## Match through LTCG with eight-byte-aligned packet storage (2026-12-08)
+
+`0x004130D0` is now **exact (149/149)** and its caller `0x00412FD0` stays
+exact (175/175) in the linked unit `exact-first-network-udp-shutdown-linked`.
+The one-byte notification lives in a stack `NetworkUdpPacketStorage`: the
+0x41C `NetworkUdpPacketBuffer41C` wrapped in an `align(8)` type, so
+`sizeof` is 0x420 and `payload_1c` holds the 0B opcode.
+
+Three frames give the same layout. The packet's absolute address is
+eight-byte aligned, its payload is the first send byte, and the GS cookie sits
+four bytes past the 0x420-byte object:
+
+| Function | Frame | Packet | First send byte | Cookie |
+| --- | ---: | ---: | ---: | ---: |
+| Shutdown preparation `0x004130D0` | `sub 0x42C` | +0x04 | +0x20 | +0x428 |
+| Probe thread `0x00416F40` | `sub 0x434` | +0x0C | +0x28 | +0x430 |
+| Peer removal `0x00413170` | `sub 0x448` + EH | +0x1C | +0x38 | +0x440 |
+
+VC8 realigns the stack (`and esp,-8`) only under LTCG. Ordinary COFF never
+emits it, with or without `align(8)` on the type or the variable; the old COFF
+unit therefore could not reproduce the frame. The handshake worker's 0x420
+packet spacing (see [connection worker](NETWORK_UDP_CONNECTION_2026_10_16.md))
+comes from the same type.
+
+Two link details matter. `prepare_udp_shutdown` needs external linkage so the
+linked comparator can attribute it to the unit's LTCG object; LTCG still gives
+it the private ESI owner. Link `BattleThreadHandleRuntime.cpp` as ordinary
+COFF: as a CIL input, LTCG moves `wait_for_exit` to an ESI receiver and the
+caller grows to 177 bytes. Peer removal is the real COFF
+`NetworkWinsockPeerRemovalView::remove_peer`.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-network-udp-shutdown-linked --compare --json
+```
+
+The next step is to apply the same storage to the probe thread and peer
+removal in LTCG units.
+
 ## Observed target and complete boundary
 
 The original Japanese TH10.5 v1.06a executable has SHA-256
@@ -85,18 +123,9 @@ comparison mask or backend relaxation is introduced for this control.
 
 ```bash
 python3 scripts/audit-candidate-boundaries.py 0x004130D0 --json
-python3 scripts/build.py --unit gpt-web-network-winsock-shutdown --json
-python3 scripts/compare-unit-object.py gpt-web-network-winsock-shutdown build/match-units/GptWeb_NetworkWinsockShutdown.obj --json
-python3 scripts/compare-unit-object.py gpt-web-network-winsock-shutdown build/match-units/GptWeb_NetworkWinsockShutdown.obj --address 0x00412FD0 --json
 ```
 
-The complete comparison intentionally returns 1: preparation is 115/149 nonexact,
-while the accepted-only175-byte caller comparison returns 0. All selected COFF
-relocations replay, including the ordinary peer-removal call, native IATs and
-existing caller dependencies. Fresh source/object hashes and the current unit-input
-digest are independently checked against the build record; comparing an existing
-object alone does not attest a build. The resolved-link
-diagnosis is `build/network-udp-prepare-shutdown-linked-probe.diagnosis.json`.
+The earlier COFF unit left preparation at 115/149; the sections below record those controls.
 
 The origin rule pins the complete 149-byte hash, the exact caller edge, the
 peer-removal edge and all three native IAT fields. This promotes one game

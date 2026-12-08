@@ -16520,25 +16520,6 @@ dir32_targets = [
 ]
 
 
-[units.gpt-web-network-winsock-shutdown]
-kind = "probe"
-source = "src/network/NetworkWinsockShutdown.cpp"
-object = "build/match-units/GptWeb_NetworkWinsockShutdown.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = true
-notes = "Complete shutdown/preparation source over the reviewed CNetworkUDP prefix. Actual file-local helper naturally consumes ESI: lock endpoint, send one-byte0B notification, remove every dynamically counted peer, reset state144. Main shutdown retains175/175 through this real private entry. Preparation115/149 remains nonexact because original large packet storage/aligned GS frame is unknown; no buffer inflation or ABI facade. GS is enabled as observed in the target helper; the selected minimal opcode does not trigger a cookie. A real41C pool-packet control and resolved mixed-source LTCG control both remain150/149."
-
-[[units.gpt-web-network-winsock-shutdown.functions]]
-address = "0x00412FD0"
-symbol_base = "?shutdown_412fd0@NetworkWinsockShutdownView@th105@@QAEXXZ"
-rel32_targets = ["?prepare_udp_shutdown@th105@@YGXPAUNetworkWinsockShutdownView@1@@Z=0x004130D0", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "??_V@YAXPAX@Z=0x0068AA26"]
-dir32_targets = ["__imp__SetEvent@4=__imp__SetEvent@4", "__imp__shutdown@8=__imp__shutdown@8", "__imp__closesocket@4=__imp__closesocket@4", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__WSACleanup@0=__imp__WSACleanup@0", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "_g_winsock_ref_lock=_g_winsock_ref_lock", "_g_winsock_refcount=_g_winsock_refcount"]
-
-[[units.gpt-web-network-winsock-shutdown.functions]]
-address = "0x004130D0"
-symbol_base = "?prepare_udp_shutdown@th105@@YGXPAUNetworkWinsockShutdownView@1@@Z"
-rel32_targets = ["?remove_peer@NetworkWinsockShutdownView@th105@@QAEXI@Z=0x00413170"]
-
 [units.gpt-web-ctile-copy-lifetime]
 kind = "probe"
 source = "src/ui/FileListFinalize.cpp"
@@ -32729,3 +32710,46 @@ rel32_targets = [
 address = "0x00455270"
 symbol_base = "?_Lbound@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@IBEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z"
 rel32_targets = ["?compare@?$char_traits@D@std@@SAHPBD0I@Z=0x00405560"]
+
+[units.exact-first-network-udp-shutdown-linked]
+kind = "linked_candidate"
+source = "src/network/NetworkWinsockShutdown.cpp"
+object = "build/match-units/ExactFirst_NetworkUdpShutdownLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+linked_coff_sources = [
+  "src/network/NetworkWinsockPeerRemoval.cpp",
+  "src/platform/BattleThreadHandleRuntime.cpp",
+]
+link_data_targets = [
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__SetEvent@4=__imp__SetEvent@4",
+  "__imp__sendto@24=__imp__sendto@24",
+  "__imp__shutdown@8=__imp__shutdown@8",
+  "__imp__closesocket@4=__imp__closesocket@4",
+  "__imp__WSACleanup@0=__imp__WSACleanup@0",
+  "_g_winsock_ref_lock=_g_winsock_ref_lock",
+  "_g_winsock_refcount=_g_winsock_refcount",
+]
+notes = "UDP shutdown and its private preparation under LTCG. The preparation's eight-byte-aligned packet storage reproduces the native aligned GS frame; ordinary COFF never realigns the stack."
+
+[[units.exact-first-network-udp-shutdown-linked.functions]]
+address = "0x00412FD0"
+symbol_base = "?shutdown_412fd0@NetworkWinsockShutdownView@th105@@QAEXXZ"
+rel32_targets = [
+  "?prepare_udp_shutdown@th105@@YGXPAUNetworkWinsockShutdownView@1@@Z=0x004130D0",
+  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
+  "??_V@YAXPAX@Z=0x0068AA26",
+]
+
+[[units.exact-first-network-udp-shutdown-linked.functions]]
+address = "0x004130D0"
+symbol_base = "?prepare_udp_shutdown@th105@@YGXPAUNetworkWinsockShutdownView@1@@Z"
+private_from = { caller = "0x00412FD0", site = "0x00412FDE" }
+rel32_targets = [
+  "?remove_peer@NetworkWinsockPeerRemovalView@th105@@QAEXI@Z=0x00413170",
+  "@__security_check_cookie@4=0x00689D25",
+]

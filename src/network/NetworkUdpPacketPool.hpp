@@ -20,6 +20,13 @@ struct NetworkUdpPacketBuffer41C {
     unsigned char payload_1c[1024];
 };
 
+// UDP code keeps its stack packets on eight-byte boundaries: the shutdown,
+// probe and peer-removal frames place this 0x420-byte object below the GS
+// cookie, and the handshake worker spaces its two packets 0x420 apart.
+struct __declspec(align(8)) NetworkUdpPacketStorage {
+    NetworkUdpPacketBuffer41C packet;
+};
+
 class NetworkUdpPacketCriticalSectionView {
 public:
     NetworkUdpPacketCriticalSectionView()

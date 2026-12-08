@@ -1,4 +1,6 @@
 #include "platform/BattleThreadHandle.hpp"
+#include "network/NetworkUdpPacketPool.hpp"
+#include "network/NetworkWinsockPeerRemoval.hpp"
 #include <new>
 #include <winsock2.h>
 #include <windows.h>
@@ -36,22 +38,22 @@ struct NetworkWinsockShutdownView {
     unsigned char reserved_148[0x98];
     HANDLE event_1e0;
 
-    void remove_peer(unsigned int slot);
     void shutdown_412fd0();
 };
 
 extern "C" CRITICAL_SECTION g_winsock_ref_lock;
 extern "C" unsigned int g_winsock_refcount;
 
-static void __stdcall prepare_udp_shutdown(NetworkWinsockShutdownView *owner)
+void __stdcall prepare_udp_shutdown(NetworkWinsockShutdownView *owner)
 {
-    const unsigned char opcode = 0x0b;
+    NetworkUdpPacketStorage storage;
+    storage.packet.payload_1c[0] = 0x0b;
     EnterCriticalSection(&owner->endpoint_lock_0e4);
-    sendto(owner->socket_028, reinterpret_cast<const char *>(&opcode), 1, 0,
+    sendto(owner->socket_028, reinterpret_cast<const char *>(storage.packet.payload_1c), 1, 0,
            reinterpret_cast<const sockaddr *>(owner->endpoint_0c0), 16);
     LeaveCriticalSection(&owner->endpoint_lock_0e4);
     for (unsigned int slot = 0; slot < owner->peers_108.size(); ++slot)
-        owner->remove_peer(slot);
+        reinterpret_cast<NetworkWinsockPeerRemovalView *>(owner)->remove_peer(slot);
     owner->state_144 = 1;
 }
 
