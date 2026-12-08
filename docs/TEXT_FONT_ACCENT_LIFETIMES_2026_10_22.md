@@ -1,5 +1,24 @@
 # Accent clipping bearing and coverage lifetime
 
+## The pitch multiply needs an expression operand (2026-12-08)
+
+At `0x00411EB5` the target multiplies in place, `imul ebx,[esi+150]`, and then
+subtracts the half width and adds `center_x`. The selected source loads the
+pitch into EAX first. A COFF `OptLeftWeightTree` trace shows why: the pitch
+load sorts above `*vertical` (weights 0x1020331 against 0x10008, complexity 2
+against 1). The target's in-place form needs the left factor to be an
+expression rather than the referenced local.
+
+- Writing the whole offset as one expression fixes the multiply, but `top_y`
+  is no longer modified, so its early EBX home at `0x00411DF6` is lost (349
+  differences).
+- `vertical = (vertical + ascent) * pitch` keeps the modified parameter but
+  swaps EBX and EBP between `top_y` and the glyph byte count (79).
+- Splitting `-= half; += center` gives the native add order but leaves the
+  multiply as it is (71).
+
+The selected 68-difference source is unchanged.
+
 Scope: `TextFont_draw_text_accent_dot @ 0x00411DF0`, Japanese 1.06a target
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 ## Keep the relative bearing until the upper clip has passed
