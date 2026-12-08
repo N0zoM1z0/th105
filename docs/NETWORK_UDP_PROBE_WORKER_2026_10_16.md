@@ -19,6 +19,35 @@ loop's first `slot_10 != -1` check uses `[EBX+EAX+10]` where the target uses
 - Neutral for the remaining check: a named slot value, an unsigned
   comparison, a peer reference, a reversed comparison and swapped branches.
 
+### Why the SIB byte differs: operand weights
+
+A gdb trace of `c2.dll` during the LTCG link stops at the `MscMergeSort`
+call in `OptLeftWeightTree` (`0x10BB6625`). It shows each strength-reduced
+peer address as a three-way `OPADD`: the induction variable (IV), the
+`_Myfirst` load and the field constant. The sort is by `OptHashNode`:
+
+- IV local: low word = `(symbol << 6) & 0xFFFF`. The send-loop IV is
+  symbol 0x28C, giving 0xA300.
+- `_Myfirst` load (`OPBASED` over the inlined vector's `this` copy): low
+  word = `((symbol << 6) << 8) + 8`, so only the symbol modulo 4 matters
+  (0x0008, 0x4008, 0x8008, 0xC008).
+
+The begin-copy symbols are 0x15E and 0x16E in the sum loop, and 0x189
+(`slot_10`), 0x198 (endpoint) and 0x1A6 (`probe_count`) in the send loop.
+The target order requires the `slot_10` load to outrank the IV while the
+`probe_count` load does not. That needs the `slot_10` copy to be ≡ 3 (mod 4).
+Shifting every send-loop copy by ±2 before that site satisfies all five
+sites.
+
+These numbers are stable. None of these moved them: named temporaries, a peer
+reference or inline accessors, a hoisted lock pointer, loop and condition
+forms, `sockaddr`-typed `sendto`, or a combined sender+probe TU. Only the IV
+numbers moved. Per-loop indices add one copy after `slot_10`. The numbers
+are not drawn from `_CurTmpvarSymNum`, which is written once in this
+function. The local tracer is `build/udp-probe-linked/ltcg_sort_trace.py`. It replays
+the recorded `.link.json` command under gdb and reuses the helper seed in
+`build/scenario-command-work/scenario-suffix-global.gdb`.
+
 The comparator now accepts this padding outside compact switches: a
 seven-byte `LEA ESP,[ESP+0]` followed by a declared site that ends at an
 aligned loop head (`tests/test_linked_pe.py`).
