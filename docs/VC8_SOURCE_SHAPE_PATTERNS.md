@@ -725,6 +725,13 @@ target lacks, so LTCG does not explain the register.
   for the callee or argument that needs alignment rather than for a dead
   local. Turning GS on for the send-client link does not add the slot and
   breaks the exact senders `0x00416990`/`0x00416B60`.
+  A scratch LTCG chain (thread entry → private loop → private leaf with a
+  `double` local) shows the rule: the private leaf relies on its caller, and
+  the first function whose entry alignment LTCG does not know (here the loop
+  below the thread entry) realigns with `and esp,-8` plus a `push ecx` pad.
+  Making the entry `extern "C"` does not change that. The target instead pads
+  in the thread entry itself and never realigns `send_loop`, so LTCG trusted
+  the entry's alignment there; what supplies that knowledge is still open.
 - **Dead 4-byte stack slot (`push ecx` / `pop ecx`).** Seen in
   `TitleResourceManager::bind_texture` 0x404DF0 and the UDP send-thread entry
   0x416D90. A local texture pointer is neutral. The same function loads the device
