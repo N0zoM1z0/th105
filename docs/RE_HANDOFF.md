@@ -23,6 +23,32 @@ Replay the edited unit and affected accepted consumers, including their
 relocations, dispatch data and EH. Run `python3 scripts/ci.py` before committing
 source or ledger changes. Use `gpt-6.2-sol: <summary>` for commits.
 
+## Two LTCG patterns from 2026-12-08
+
+Four UDP functions became exact (`0x004130D0`, `0x00413170`, `0x00416990`,
+`0x00416B60`) by moving them into LTCG units and fixing two source details.
+Check these first for any network function that is still a COFF probe:
+
+- **Aligned frames:** `and esp,-8` in a UDP stack frame comes from an
+  eight-byte-aligned packet object. Use the shared `NetworkUdpPacketStorage`
+  (0x420 bytes, payload at +0x1C). The COFF compile of these helpers keeps a
+  4-byte-aligned frame. See the
+  [shutdown note](NETWORK_UDP_PREPARE_SHUTDOWN_2026_10_16.md#match-through-ltcg-with-eight-byte-aligned-packet-storage-2026-12-08).
+- **Out-of-line STL members:** a small LTCG unit inlines template members
+  that the whole-program target calls. Declare them `extern template` in the
+  authored TU and instantiate them in a COFF file under `src/library/`; see
+  the [sender note](NETWORK_WINSOCK_SEND_SERVER_2026_10_16.md#both-senders-are-exact-2026-12-08).
+  Shared lock destructors folded at `0x00401870` must be exported
+  (`preserve_public_members`) so LTCG keeps their ECX entry.
+
+Open in the same family:
+- Probe worker `0x00416F40`: one SIB byte.
+- Packet acquire `0x00417660`: 418/410; the STL helpers' private ABIs differ.
+- Peer lookup `0x00412A60`: LTCG inlines `_Inc`.
+- Send loop `0x00416DB0` and scene commit `0x00408080`: the target does not
+  shrink-wrap the callee saves.
+- UDP initialize `0x00412E10`: the vector `_Assign_n` ABI differs.
+
 ## Start with Scenario `0x00458440`
 
 [`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
