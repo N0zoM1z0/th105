@@ -94,11 +94,13 @@ A mismatch is expected. The local full EH and ordered-call witness is
   `ADD EAX,-1`. The earlier SDK pop at `0x0045870E` is the native reference.
   Substituting the same helper at the result site changed one switch
   destination and the exit codegen; keep the selected snapshot and staged word.
-- **Continuation upper sums `0x00458F4F` and `0x00458F8B`:** Preserve the
-  matching wait arm while revisiting endpoint capture. VC8 sorts the additions
-  by expression weight before address formation. The shared raw-pointer
-  control fixes the latter sum at the cost of the wait check. See the
-  [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md#snapshot-the-result-deques-count-and-capacity).
+- **Continuation upper sums `0x00458F4F` and `0x00458F8B`:** Both follow
+  symbol numbering only. A diagnostic probe with 255–285 inline parameters at
+  the top of `update()` fixes both and changes nothing else, leaving only the
+  pop. Look for a natural source shape that adds a similar number of inline
+  symbols before the continuation; the probe itself is inert and not
+  selectable. See the
+  [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md#a-probe-with-about-270-inline-parameters-fixes-both-sums-2026-12-08).
 
 ## Other high-priority roots
 
