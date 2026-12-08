@@ -1,20 +1,6 @@
 schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 
-[[rules]]
-id = "spell-filtered-csv-authored-106a"
-addresses = ["0x00433B30"]
-expected_count = 1
-expected_bytes = 1987
-expected_names = ["sub_433B30"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete478-instruction spell CSV parser from exact wrapper434300 at434373. Selected spell IDs gate game card paths, texture ownership, sixteen-row text composites and spell-record map policy; surrounding STL operations do not establish library ownership of this root. Public target audit reaches all1987 bytes including the remote else tail after RET20. Whole ordinary C++ comparison now has2 unequal operand bytes in one unsigned deque upper-bound sum after independent exact-peer recovery; genuine joint-parser visibility preserves that residual and the exact peer; source registered nonexact, no exact credit. docs/SPELL_FILTERED_CSV_2026_10_25.md."
-required_body_hashes = [{ address = "0x00433B30", size = 1987, sha256 = "7d09cf25edce166f13585697b544749512d2c6d8b968c555a97d75d1cdb19cb8" }]
-required_direct_edges = [{ caller = "0x00434300", site = "0x00434373", target = "0x00433B30", caller_status = "matching" }]
-
 # Current-target rules only. Historical 1.06 ranges/names may guide discovery,
 # but no old-version address is accepted as evidence here.
 
@@ -105,26 +91,6 @@ required_dword_values = [
   { address = "0x00417139", value = "0x006C009C" },
   { address = "0x004171D7", value = "0x006C00A0" },
   { address = "0x006898CE", value = "0x006C0274" },
-]
-
-[[rules]]
-id = "network-udp-prepare-shutdown-authored-106a"
-addresses = ["0x004130D0"]
-expected_count = 1
-expected_bytes = 149
-expected_names = ["sub_4130D0"]
-origin = "authored_game"
-subsystem = "network"
-disposition = "authored"
-confidence = "observed"
-evidence = "Canonical-exact shutdown412FD0 calls this complete46-instruction/149-byte private ESI helper at412FDE before clearing running74. Manual native endpoint lockE4 protects the game opcode0B send to endpointC0; dynamic native32-byte peer-vector count controls calls to authored removal413170; final state144 resets to1. Actual full file-local C++ helper and real caller retain175/175 shutdown; preparation115/149 remains source-present/nonexact on original aligned GS packet-storage ownership. Real41C packet-type and resolved mixed-source LTCG controls both emit150 bytes and do not establish the target frame. No dummy buffer, ABI facade, fake return or new helper exclusion. docs/NETWORK_UDP_PREPARE_SHUTDOWN_2026_10_16.md."
-required_body_hashes = [{ address = "0x004130D0", size = 149, sha256 = "8e38fc406dd1c2c6fd75ff587e6dccb836851c55ae0bcf84b122395cea22e5a3" }]
-required_direct_edges = [{ caller = "0x00412FD0", site = "0x00412FDE", target = "0x004130D0", caller_status = "matching" }]
-required_selected_body_calls = [{ owner = "0x004130D0", site = "0x0041313E", target = "0x00413170", target_status = "implemented" }]
-required_dword_values = [
-  { address = "0x004130F9", value = "0x006C0108" },
-  { address = "0x00413115", value = "0x006C0274" },
-  { address = "0x0041311C", value = "0x006C0104" },
 ]
 
 [[rules]]
@@ -222,62 +188,6 @@ confidence = "observed"
 evidence = "Fresh native C++ virtual CNetworkUDP lifetime source emits its ??_G scalar deleting destructor at canonical30/30 in the configured owner unit. Source contains no authored definition for that compiler-generated symbol. Exact primary RTTI/vtable, complete30-byte hash, normal-destructor call, delete-flag branch and free target establish compiler ownership. Remove the former authored source/match credit; preserve the canonical compiler witness. docs/NETWORK_UDP_PACKET_POOL_2026_10_16.md."
 required_rtti_deleting_dtors = [
   { address = "0x00412C80", size = 30, sha256 = "b74b71b94d9b6d840d4a964ffc91b40859cc7d890d6a0b227c84beddf59be257", slot = "0x006D6C5C", col = "0x006DCE50", type_descriptor = "0x006FA60C", type_name_contains = "CNetworkUDP", destructor_site = "0x00412C83", destructor = "0x00412CC0", free_site = "0x00412C90" },
-]
-
-[[rules]]
-id = "network-winsock-peer-removal-authored-106a"
-addresses = ["0x00412A60", "0x00413170"]
-expected_count = 2
-expected_bytes = 656
-expected_names = ["sub_412A60", "sub_413170"]
-origin = "authored_game"
-subsystem = "network"
-disposition = "authored"
-confidence = "observed"
-evidence = "Canonical-exact CNetworkServer_flush_send_state44F520 directly calls peer removal413170 at44F538 with Winsock member+3B4/slot0. Full native removal source calls endpoint lookup412A60 at413277. Full489/167 body hashes close141/59 instructions; game-owned opcode0B send, filtered IP/port policy, record state, lock/callback and active-count updates independently establish authored origin. Both are source-present/nonexact440/489 and162/167; original large packet-storage/frame and private compiler context remain open. No new library-helper exclusion. docs/NETWORK_WINSOCK_PEER_REMOVAL_2026_10_16.md."
-required_body_hashes = [
-  { address = "0x00412A60", size = 167, sha256 = "8b476268fd3f9bb1f3ca227ab33b1b2aee18f5219bd7984d29b1fd6df6e6eb49" },
-  { address = "0x00413170", size = 489, sha256 = "a9e56aea301bd66a443e563205bef0f2e463a67b88e4c8be7631653cbe1822b4" },
-]
-required_direct_edges = [
-  { caller = "0x0044F520", site = "0x0044F538", target = "0x00413170", caller_status = "matching" },
-  { caller = "0x00413170", site = "0x00413277", target = "0x00412A60", caller_status = "implemented" },
-]
-required_dword_values = [
-  { address = "0x00413245", value = "0x006C0274" },
-  { address = "0x00413179", value = "0x006BDE26" },
-]
-
-[[rules]]
-id = "network-winsock-receive-loop-authored-106a"
-addresses = ["0x0041D7C0"]
-expected_count = 1
-expected_bytes = 1424
-expected_names = ["sub_41D7C0"]
-origin = "authored_game"
-subsystem = "network"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact native receive-thread callback41D7B0 calls this ECX-owner/no-argument UDP loop at41D7B4; initializer412E10 supplies that entry to CreateThread at412F7F and owns worker+64. Full1424-byte body hash plus independently attested14-entry opcode table close364 instructions. Game-owned peer discovery, packet-specific length/port policy, callback slots and lock/EH scopes establish authored origin. Full same-TU receive/private-helper source now covers all packet policies, with native map/vector and four independent EH states matching the observed scope count; minimum21-byte reply leaves the target-observed four forwarding bytes untouched. Main source1456 plus56 table bytes remains nonexact; the real14-byte entry stays exact. Actual caller naturally recovers EAX lookup and ESI rejection, while original reply capacity, endpoint-helper/STL boundaries and genuine request/connection link inputs remain open. docs/NETWORK_WINSOCK_RECEIVE_2026_10_16.md."
-required_body_hashes = [{ address = "0x0041D7C0", size = 1424, sha256 = "11a2105c52c0611564483f615280639f7c050bd22086e473474c83ba64410912" }]
-required_direct_edges = [{ caller = "0x0041D7B0", site = "0x0041D7B4", target = "0x0041D7C0", caller_status = "matching" }]
-required_dword_values = [
-  { address = "0x00412F80", value = "0x0041D7B0" },
-  { address = "0x0041D870", value = "0x0041DD50" },
-  { address = "0x0041DD50", value = "0x0041D93B" },
-  { address = "0x0041DD54", value = "0x0041DA0E" },
-  { address = "0x0041DD58", value = "0x0041DA40" },
-  { address = "0x0041DD5C", value = "0x0041D874" },
-  { address = "0x0041DD60", value = "0x0041DA82" },
-  { address = "0x0041DD64", value = "0x0041DAA8" },
-  { address = "0x0041DD68", value = "0x0041DACD" },
-  { address = "0x0041DD6C", value = "0x0041DAF4" },
-  { address = "0x0041DD70", value = "0x0041DD22" },
-  { address = "0x0041DD74", value = "0x0041DD22" },
-  { address = "0x0041DD78", value = "0x0041DB0C" },
-  { address = "0x0041DD7C", value = "0x0041DD22" },
-  { address = "0x0041DD80", value = "0x0041DBE0" },
-  { address = "0x0041DD84", value = "0x0041DC6C" },
 ]
 
 [[rules]]
@@ -412,48 +322,6 @@ required_dword_values = [
 ]
 
 [[rules]]
-id = "winmain-application-entry-authored-106a"
-addresses = ["0x00665810"]
-expected_count = 1
-expected_bytes = 695
-expected_names = ["_WinMain@16"]
-origin = "authored_game"
-subsystem = "platform"
-disposition = "authored"
-confidence = "observed"
-evidence = "Pinned VC8 CRT startup68B7F2 calls this complete201-instruction/695-byte RET16 WinMain at68B964. Version/class/archive literals, four-byte CSceneManager and twelve-byte CFade RTTI-vtable publications, application singleton702820, exact startup-option constructor and exact application shutdown establish game-authored policy. Full body hash, CRT incoming edge, two exact outgoing edges and vptr/class/singleton operands are replayed. Complete695/695 source remains nonexact only in eight frame-home bytes; no buffer inflation or exact claim. See docs/WINMAIN_2026_10_16.md."
-required_body_hashes = [
-  { address = "0x00665810", size = 695, sha256 = "e61c4b50333680b8056bcdba1dad417dad4833e5c7ecd9effda99f3068433304" },
-]
-required_direct_edges = [
-  { caller = "0x0068B7F2", site = "0x0068B964", target = "0x00665810" },
-]
-required_selected_body_calls = [
-  { owner = "0x00665810", site = "0x006659B6", target = "0x00407BB0", target_status = "matching" },
-  { owner = "0x00665810", site = "0x00665A9A", target = "0x00407F80", target_status = "matching" },
-]
-required_dword_values = [
-  { address = "0x0066582E", value = "0x006C7538" },
-  { address = "0x006658DA", value = "0x006C7520" },
-  { address = "0x006658E2", value = "0x006657E0" },
-  { address = "0x006659D3", value = "0x006C74AC" },
-  { address = "0x006659F1", value = "0x006C74C4" },
-  { address = "0x00665A66", value = "0x00702820" },
-]
-
-[[rules]]
-id = "orientation-quantized-gameplay-helpers-authored-106a"
-addresses = ["0x00406360", "0x004063D0"]
-expected_count = 2
-expected_bytes = 194
-expected_names = ["sub_406360", "sub_4063D0"]
-origin = "authored_game"
-subsystem = "engine"
-disposition = "authored"
-confidence = "observed"
-evidence = "Current SHA-pinned raw gameplay call graph proves 0x00406360/0x004063D0 are consumed across all fifteen RTTI-owned roster Object +0x28 giant roots (295/205 direct calls). Both index the game-owned 3600-entry orientation table at 0x006FE8B0, as do canonical-exact authored 0x00406480/0x004064B0. Focused VC8 strict-noexcept C++ reconstruction now reproduces both complete bodies (100/100 and 94/94) with float return, SDK float abs, a 64-aligned index and runtime-initialized divisor. The existing call-graph evidence continues to establish authored-game origin independently of exactness; original alignment motivation and unique source spelling remain unproved. See docs/ANGLE_QUANTIZED_LOOKUP_2026_11_23.md."
-
-[[rules]]
 id = "ui-source-present-exact-caller-helpers-authored-106a"
 addresses = ["0x004098E0", "0x00414E40", "0x00431AC0"]
 skip_matching = true
@@ -479,81 +347,16 @@ confidence = "observed"
 evidence = "Canonical-exact CNetworkBase dtor 0x0043C950 directly destroys its +0x314 Winsock member through 0x00412CC0, the counterpart of the exact member constructor 0x00412B10. The source-present 0x314 member layout and raw PE edge prove authored network lifetime ownership independently of the remaining dtor codegen residual."
 
 [[rules]]
-id = "resource-handle-lookup-authored-106a"
-addresses = ["0x00417800"]
-expected_count = 1
-expected_bytes = 196
-expected_names = ["sub_417800"]
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "The locked, generation-checked handle lookup matches 196 bytes and all cleanup EH in exact-first-wave-handle-gain. Exact audio and title-resource callers reach the same entry."
-required_body_hashes = [{ address = "0x00417800", size = 196, sha256 = "bf79c4a122d7d23dd225e7eae7b1dec89a6120fd7d8eca483ebf84a9f5426db9" }]
-required_direct_edges = [
-  { caller = "0x00401CE0", site = "0x00401D2B", target = "0x00417800", caller_status = "matching" },
-  { caller = "0x00404D70", site = "0x00404DB7", target = "0x00417800", caller_status = "matching" },
-]
-
-[[rules]]
-id = "fighter-command-matcher-authored-106a"
-addresses = ["0x00463500"]
-expected_count = 1
-expected_bytes = 960
-expected_names = ["sub_463500"]
-origin = "authored_game"
-subsystem = "characters"
-disposition = "authored"
-confidence = "observed"
-evidence = "Canonical-exact Fighter_build_command_flags 0x00476B10 makes fourteen raw current PE calls to this command-pattern matcher. The matcher consumes game-owned command strings/maps and checked Fighter input history; its private deque dereference target 0x00428570 is independently classified compiler-generated, separating authored matcher policy from generated STL machinery."
-
-[[rules]]
 id = "effect-object-manager-shared-helpers-authored-106a"
-addresses = ["0x00422D30", "0x0046EEB0"]
-expected_count = 2
-expected_bytes = 329
-expected_names = ["sub_422D30", "sub_46EEB0"]
+addresses = ["0x00422D30"]
+expected_count = 1
+expected_bytes = 207
+expected_names = ["sub_422D30"]
 origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
 evidence = "Current exact CEffectManager<CSelectObject> update wrapper 0x00422E80 owns update_and_prune 0x00422D30 with a real two-dword EffectObjectBase member pointer, while exact release/preallocate wrappers across four effect/UI specializations converge on release_all_tracked_objects 0x0046EEB0. The release body matches 122/122 with the checked list and actual token reference; update_and_prune remains nonexact in the final unlink. The release is instruction-isomorphic to the roster helper except for its +0x15C token field."
-
-[[rules]]
-id = "roster-object-manager-release-authored-106a"
-addresses = ["0x0056DA90"]
-expected_count = 1
-expected_bytes = 122
-expected_names = ["sub_56DA90"]
-origin = "authored_game"
-subsystem = "characters"
-disposition = "authored"
-confidence = "observed"
-evidence = "All fifteen exact roster manager destructors call this exact 122-byte helper before destroying the list and pool. It releases the actual CharacterObject token at +0x334 and clears the checked list."
-
-[[rules]]
-id = "komachi-object-pair-emitter-authored-106a"
-addresses = ["0x005F9350"]
-expected_count = 1
-expected_bytes = 205
-expected_names = ["sub_5F9350"]
-origin = "authored_game"
-subsystem = "characters"
-disposition = "authored"
-confidence = "observed"
-evidence = "Current canonical PE has ten direct E8 callers inside the RTTI-owned KomachiObject +0x28 giant root. The 205-byte helper gates on owner +0x7A8 and owns the paired object826 spawn policy; complete natural source is formally compared but remains 203/205 on call-evaluation scheduling."
-
-[[rules]]
-id = "gpt-web-shared-fighter-action-root-106a"
-addresses = ["0x004740C0"]
-expected_count = 1
-expected_bytes = 10219
-expected_names = ["sub_4740C0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "current 1.06a IDA caller closure proves all fifteen roster primary-vtable +0x28 action-state roots call this shared Fighter action dispatcher; its complete 10,219-byte body mutates Fighter state and dispatches gameplay actions while the only external runtime callee is __ftol2_sse"
 
 [[rules]]
 id = "roster-fighter-primary-vtable-authored-106a"
@@ -817,7 +620,6 @@ disposition = "exclude"
 confidence = "observed"
 evidence = "SHA-pinned VC8 SP1 fresh std::list<void*>::_Buynode COMDAT is 51 bytes with only operator-new REL32 masked; complete current-inventory fingerprint hit set is exactly 0x004129E0 and 0x00421F30, both broadly shared container helpers"
 
-
 [[rules]]
 id = "vc8-generated-spell-tree-106a"
 vc8_generated_anchor_file = "config/vc8-generated-spell-tree-origin-anchors.toml"
@@ -883,7 +685,6 @@ subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
 evidence = "SHA-pinned VC8 SP1 /GS rebuild of the already-exact EffectManager lifetime TU regenerates 12 checked std::_Tree/map COMDAT fingerprints whose complete current-inventory hit sets contain exactly 36 review candidates / 5217 bytes; target/compiler hashes, relocations, coverage, boundary tails and equivalence groups are replayed fail-closed"
-
 
 [[rules]]
 id = "vc8-generated-battle-input-slot-config-std-comdats-106a"
@@ -1549,23 +1350,6 @@ confidence = "observed"
 evidence = "Canonical-exact CFileList_find_row 0x00439750 and CFileList_contains 0x00439810 both carry current VC8 COFF REL32 identity for std::basic_string<char>::c_str to 0x00401E30. The SHA-pinned target body is the canonical VC8 SSO accessor: capacity +0x18 below 16 returns inline buffer +4, otherwise heap pointer +4. This is generated STL machinery, not a game-authored helper."
 
 [[rules]]
-id = "bgm-handle-allocation-authored-106a"
-addresses = ["0x004036C0"]
-expected_count = 1
-expected_bytes = 28
-expected_names = ["sub_4036C0"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "BGM allocation returns its initialized token by value and passes it by reference to the manager. The complete 28 bytes match, including the private EDI acquisition call. Two exact playback functions call the wrapper."
-required_body_hashes = [{ address = "0x004036C0", size = 28, sha256 = "2e8b5e3b55264f58703540f7e7585291614aa04e31444cf4118e0dafcec9ac69" }]
-required_direct_edges = [
-  { caller = "0x0043CF00", site = "0x0043CF4E", target = "0x004036C0", caller_status = "matching" },
-  { caller = "0x0043CF80", site = "0x0043CFD0", target = "0x004036C0", caller_status = "matching" },
-]
-
-[[rules]]
 id = "event-background-deque-push-generated-106a"
 addresses = ["0x004306D0"]
 expected_count = 1
@@ -1588,18 +1372,6 @@ subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
 evidence = "Canonical-exact CScenarioData::clear_runtime 0x00457DF0 and load_story_page 0x004583E0 both carry the complete current VC8 decorated std::map<string,ScenarioTextEntryDC>::_Tree::_Erase REL32 identity to 0x00436D30. The target recursively erases child nodes, destroys the pair payload and frees the node. Fresh standalone VC8 emits a larger private variant, so classification relies on exact-caller decorated template identity plus the target STL lowering rather than a false byte fingerprint."
-
-[[rules]]
-id = "menu-cursor-update-authored-106a"
-addresses = ["0x0041FA20"]
-expected_count = 1
-expected_bytes = 117
-expected_names = ["sub_41FA20"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Seven canonical-exact Profile/Replay/MenuConfig owners carry the current decorated MenuCursorState::update identity to 0x0041FA20; exact page-forward/backward siblings in the same tracked MenuCursor.cpp fix the five-dword layout. Natural source remains 131/117 because standalone VC8 strength-reduces signed %6 while target retains idiv 6; no arithmetic/register forcing is allowed."
 
 [[rules]]
 id = "vc8-vector-uint-at-caller-identity-106a"
@@ -1702,10 +1474,10 @@ evidence = "The exact pinned-SDK vector<unsigned>::insert body calls its concret
 
 [[rules]]
 id = "existing-object-battle-source-stops-authored-106a"
-addresses = ["0x0042BAF0", "0x0045D040", "0x0045D230", "0x0046C930"]
-expected_count = 4
-expected_bytes = 1040
-expected_names = ["sub_42BAF0", "sub_45D040", "sub_45D230", "sub_46C930"]
+addresses = ["0x0045D040", "0x0045D230", "0x0046C930"]
+expected_count = 3
+expected_bytes = 708
+expected_names = ["sub_45D040", "sub_45D230", "sub_46C930"]
 origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
@@ -1763,19 +1535,6 @@ confidence = "observed"
 evidence = "Current CBitmapData RTTI/COL 0x006DCFB0 and primary vtable 0x006D6E10 own authored loader slots1/2/3 at 0x00419FF0/0x0041A910/0x0041ACA0. Slot1 is the 2230-byte BMP loader with PNG fallback and target-proved palette/pixel topology; slot2 passes canonical-exact game callback 0x0041A8E0 into embedded libpng; slot3 is the native FileReaderOwner bitmap loader. Source covers all three loader protocols. Raw file loader41ACA0 and PNG loader41A910 are canonical exact with full EH and skipped by this rule; BMP remains nonexact. The old claim that only stack coloring remained was unproved; the BMP section-size report also included adjacent switch metadata. EH, allocator-interface and reader-provider evidence is separated in docs/CBITMAP_BMP_EH_2026_10_19.md and docs/FILEREADER_OWNER_OPEN_2026_10_19.md."
 
 [[rules]]
-id = "palette-data-runtime-authored-106a"
-addresses = ["0x00419A60"]
-expected_count = 1
-expected_bytes = 1047
-expected_names = ["sub_419A60"]
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "The game palette dispatcher at 0x00408F70 calls the BMP reader at 0x00408FF6. The reader loads the 14- and 40-byte headers and the 0x400-byte palette through FileReaderOwner, then converts the entries into the requested game-side 16/24/32-bit storage. The full reader and EH replay exact through the dispatcher. docs/BITMAP_TEXTURE_LOADING_2026_10_30.md."
-required_direct_edges = [{ caller = "0x00408F70", site = "0x00408FF6", target = "0x00419A60", caller_status = "matching" }]
-
-[[rules]]
 id = "wave-data-resource-loaders-authored-106a"
 addresses = ["0x00419590", "0x00419690"]
 expected_count = 2
@@ -1810,30 +1569,6 @@ subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
 evidence = "Fresh pinned-VC8 NetworkAckInfoPacket40 construction names the two EH-vector callbacks as std::deque<unsigned short> constructor/destructor identities. Target 0x0044DAC0 passes exactly 0x00428A90/0x00448DE0 with element size 0x14 and count2 to eh vector ctor iterator; these are generated container lifetimes, not authored packet functions."
-
-[[rules]]
-id = "cscript-clear-commands-authored-106a"
-addresses = ["0x004056C0"]
-expected_count = 1
-expected_bytes = 170
-expected_names = ["sub_4056C0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact scene and scenario cleanup use this method on embedded CScript objects. The complete VC8/LTCG body now matches with the checked const iterator and the independently instantiated SDK increment."
-
-[[rules]]
-id = "battle-info-record-effect-authored-106a"
-addresses = ["0x0046F9F0"]
-expected_count = 1
-expected_bytes = 85
-expected_names = ["sub_46F9F0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Canonical-exact CInfoManager and CInfoManagerStory emit wrappers call this BattleInfoRecordF8 method. Raw target accesses side byte +0, emitter +0x14, group pointer table +0x60 and group x/y +0x0C/+0x10, then invokes the established effect-emitter vslot with effect/x/y/direction/1/0. Ordinary source is 66/85 and source-closed."
 
 [[rules]]
 id = "cscript-private-container-helpers-generated-106a"
@@ -1925,18 +1660,6 @@ evidence = "BattleInfoRecordF8::bind_fighter is game UI/Fighter policy, called b
 required_body_hashes = [{ address = "0x0046FA90", size = 648, sha256 = "e44f2c92e653701f1356ce5eb1cdb9a524d60e42e4cd381965b50bda800f985d" }]
 
 [[rules]]
-id = "csv-reader-public-methods-authored-106a"
-addresses = ["0x0040F580", "0x0040F680"]
-expected_count = 2
-expected_bytes = 412
-expected_names = ["sub_40F580", "sub_40F680"]
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "Current Story/deck/event CSV callers and the canonical-exact next_int lane prove the native 0x30 CsvReader layout. next_string uses an explicit output std::string pointer and checked field iterator; advance_row advances the checked outer iterator then installs the new row begin; normal and EH destruction converge on clear_rows. All three are source-level CsvReader methods even where shipped LTCG keeps private iterator/_Tidy phases."
-
-[[rules]]
 id = "csv-reader-private-load-helpers-generated-106a"
 addresses = ["0x0040F7D0", "0x0040F840", "0x0040F8E0"]
 expected_count = 3
@@ -1947,24 +1670,6 @@ subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
 evidence = "40F7D0 is checked string erase(begin,end);40F840 is nested-row deque push_back;40F8E0 is the EH-only inner-deque tidy thunk. The former40F730 classification is superseded: it resets two different iterator members owned by the game CSV reader, and ordinary member CIL reproduces all151 bytes. Private receiver allocation alone does not imply compiler ownership. docs/CSV_FILE_LOADING_2026_10_29.md."
-
-[[rules]]
-id = "shared-ui-design-binding-and-tile-render-authored-106a"
-addresses = ["0x004099F0"]
-expected_count = 1
-expected_bytes = 756
-expected_names = ["sub_4099F0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Fresh raw PE CFG review covers all756 tile-renderer candidate bytes through complete RETs with INT3 padding on both sides. The tile renderer consumes game orientation helpers0x00406360/0x004063D0, game handle lookup0x00417800 and a draw virtual; exact UI renderers call it. See docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md. The former sibling binder420B90 now uses canonical-exact-authored evidence; this rule only retains the nonexact tile."
-required_body_hashes = [
-  { address = "0x004099F0", size = 756, sha256 = "c521a6318217f285e593bff562969f8b7b7ef4687b7e26884df446cb476416eb" },
-]
-required_direct_edges = [
-  { caller = "0x00454890", site = "0x00454939", target = "0x004099F0", caller_status = "matching" },
-]
 
 [[rules]]
 id = "generated-container-tail-aliases-106a"
@@ -2150,62 +1855,6 @@ evidence = "The two complete six-byte FF25 indirect jumps reference PE IAT slots
 required_iat_imports = [
   { address = "0x006B55C0", iat_slot = "0x006C008C", dll = "KERNEL32.dll", name = "GetUserDefaultLCID" },
   { address = "0x006B5ECA", iat_slot = "0x006C0144", dll = "KERNEL32.dll", name = "RtlUnwind" },
-]
-
-[[rules]]
-id = "title-match-mode-setup-authored-106a"
-addresses = ["0x0043B8F0"]
-expected_count = 1
-expected_bytes = 286
-expected_names = ["sub_43B8F0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Hash-attested raw PE CFG reaches all 286 candidate bytes and both RET paths between INT3 pads. The body writes game-mode, session setup, selected-input and scenario state globals, then conditionally publishes the player-two input pointer into the session object at +0x6B4 and invokes setup helpers. Canonical-exact CTitle::update calls this body at nine sites in one function; two independent branches are replayed as E8 witnesses. This establishes game-authored origin, not an exact standalone source match. See docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md."
-required_body_hashes = [
-  { address = "0x0043B8F0", size = 286, sha256 = "beaf3460ffa40456b209c220f737c4b74565b3ec45cb5b2a916540123ce18b59" },
-]
-required_direct_edges = [
-  { caller = "0x00425990", site = "0x004259D6", target = "0x0043B8F0", caller_status = "matching" },
-  { caller = "0x00425990", site = "0x00425B29", target = "0x0043B8F0", caller_status = "matching" },
-]
-
-[[rules]]
-id = "text-texture-resource-wrapper-authored-106a"
-addresses = ["0x00404D00"]
-expected_count = 1
-expected_bytes = 111
-expected_names = ["sub_404D00"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Both paths of the 111-byte text-texture wrapper match with the actual checked handle allocator, D3D backend and token recycler. Exact UI and network result functions independently call it. See docs/TEXT_TEXTURE_RUNTIME_2026_10_21.md."
-required_body_hashes = [
-  { address = "0x00404D00", size = 111, sha256 = "fc2a1d60bc6b46699dfaace27231d5e7135b47105b7493cd04ce864ea9f8ee0c" },
-]
-required_direct_edges = [
-  { caller = "0x0043F810", site = "0x0043F83F", target = "0x00404D00", caller_status = "matching" },
-  { caller = "0x0044DCB0", site = "0x0044DE75", target = "0x00404D00", caller_status = "matching" },
-]
-
-[[rules]]
-id = "text-texture-population-backend-authored-106a"
-addresses = ["0x004097A0"]
-expected_count = 1
-expected_bytes = 270
-expected_names = ["sub_4097A0"]
-origin = "authored_game"
-subsystem = "render"
-disposition = "authored"
-confidence = "observed"
-evidence = "The 270-byte game text-texture backend matches through its actual private caller. It owns the square-cap, locking, clear and font state policy and calls the pinned D3DX import thunk. See docs/TEXT_TEXTURE_RUNTIME_2026_10_21.md."
-required_body_hashes = [
-  { address = "0x004097A0", size = 270, sha256 = "e630b34ff2c155e3cd7fc231b76fa1ff34e28afe2f0ddf6fb232e29035ab7e93" },
-]
-required_direct_edges = [
-  { caller = "0x00404D00", site = "0x00404D3A", target = "0x004097A0", caller_status = "matching" },
 ]
 
 [[rules]]
@@ -2439,25 +2088,6 @@ required_array_zero_constructors = [
 ]
 
 [[rules]]
-id = "network-client-send-packet-authored-106a"
-addresses = ["0x00416990"]
-expected_count = 1
-expected_bytes = 464
-expected_names = ["sub_416990"]
-origin = "authored_game"
-subsystem = "network"
-disposition = "authored"
-confidence = "observed"
-evidence = "Hash-attested raw CFG reaches the complete 464-byte RET 0x10 body with no gap or indirect exit. The receiver's packet queue at +0x17C receives a type-0x0E record, timeGetTime timestamp and copied payload under Win32 critical sections; an optional queue search updates a result handle before SetEvent. Nine independently exact CNetworkClient methods call this body; two distinct direct E8 sites are replayed here. A generic generated std::deque pointer push_back at 0x00417240 is a callee, not the origin of this game/network sender. Retained send_client signatures conflict and remain working ABI hypotheses. See docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md."
-required_body_hashes = [
-  { address = "0x00416990", size = 464, sha256 = "5b83746b7004fc7e95b134b175b5b03d11feb738ac0e177d7d1b735506f48031" },
-]
-required_direct_edges = [
-  { caller = "0x0044D770", site = "0x0044D794", target = "0x00416990", caller_status = "matching" },
-  { caller = "0x0044E6A0", site = "0x0044E6C6", target = "0x00416990", caller_status = "matching" },
-]
-
-[[rules]]
 id = "game-primary-vtable-scalar-deleting-destructors-106a"
 addresses = ["0x00402090", "0x004020B0", "0x00404090", "0x00405040", "0x004138B0", "0x0041E750", "0x004226F0", "0x0042CBC0", "0x00444470"]
 expected_count = 9
@@ -2540,29 +2170,6 @@ required_selected_body_calls = [
 ]
 
 [[rules]]
-id = "network-server-send-packet-authored-106a"
-addresses = ["0x00416B60"]
-expected_count = 1
-expected_bytes = 548
-expected_names = ["sub_416B60"]
-origin = "authored_game"
-subsystem = "network"
-disposition = "authored"
-confidence = "observed"
-evidence = "Hash-attested target PE reaches the complete548-byte RET20 body immediately after the separate client RET16; independent exact Server E8 callers establish this entry. It checks a0x20-byte peer/slot record, constructs a type0D send item from manager+17C, records timeGetTime, copies endpoint/payload under native locks, optionally replaces a result token, and calls SetEvent. Six direct E8 sites in five canonical-exact Server methods are replayed. Complete native source in src/network/NetworkWinsockSendClient.cpp is ordinary548/548 and mixed644/548 nonexact; source void avoids inventing an inactive-path return, while original return type/TU remain unknown. Shared release405200 is replayed167/167; no new helper exclusion. See docs/NETWORK_WINSOCK_SEND_SERVER_2026_10_16.md; older review is docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md."
-required_body_hashes = [
-  { address = "0x00416B60", size = 548, sha256 = "f9c4811900e4c22873f2176f36dd601d1e2fc4782308c183d1c9c863a7e8d3f9" },
-]
-required_direct_edges = [
-  { caller = "0x0044F4E0", site = "0x0044F50B", target = "0x00416B60", caller_status = "matching" },
-  { caller = "0x0044F730", site = "0x0044F76C", target = "0x00416B60", caller_status = "matching" },
-  { caller = "0x0044F7E0", site = "0x0044F816", target = "0x00416B60", caller_status = "matching" },
-  { caller = "0x0044F830", site = "0x0044F877", target = "0x00416B60", caller_status = "matching" },
-  { caller = "0x0044F830", site = "0x0044F8B9", target = "0x00416B60", caller_status = "matching" },
-  { caller = "0x0044FE30", site = "0x0044FF3F", target = "0x00416B60", caller_status = "matching" },
-]
-
-[[rules]]
 id = "select-base-constructor-authored-106a"
 addresses = ["0x004231A0"]
 expected_count = 1
@@ -2631,99 +2238,26 @@ required_vc8_eh_unwind = { owner = "0x004231A0", handler_push_site = "0x004231A8
 ] }
 
 [[rules]]
-id = "battle-intermediate-collision-phase-authored-106a"
-addresses = ["0x0046DFF0"]
-expected_count = 1
-expected_bytes = 1452
-expected_names = ["sub_46DFF0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Full target1452-byte battle collision phase:1434 reachable bytes plus3/8/7 branch-skipped padding and one RET0. Five exact BattleManager/Story pipelines call it. Native checked std::list source now covers reset, object/fighter classification, both collision dispatches, candidate-vs-fighter traversal and deferred counters. Full1449-byte source remains nonexact first+559; guard-scoped fighter lifetime restores the1369-byte prefix, with final narrow counter schedule unresolved. All three newly exact geometry calls and the prior four exact outgoing helper calls are pinned. Finite whole-root/no-self-hit and separate tail-entry native checks supplement raw semantics; allocator callbacks are environment fixtures. No new authored/exclusion or exact-byte credit. docs/BATTLE_COLLISION_PHASE_2026_10_20.md."
-required_body_hashes = [
-  { address = "0x0046DFF0", size = 1452, sha256 = "ca24d275c213508fd8a634e8712736c20297637739051f98147bebbd8f8bca53" },
-]
-required_branch_skipped_padding = [
-  { owner = "0x0046DFF0", jump_site = "0x0046E07B", padding_site = "0x0046E07D", padding_hex = "8d4900" },
-  { owner = "0x0046DFF0", jump_site = "0x0046E3E6", padding_site = "0x0046E3E8", padding_hex = "8da4240000000090" },
-  { owner = "0x0046DFF0", jump_site = "0x0046E4A7", padding_site = "0x0046E4A9", padding_hex = "8da42400000000" },
-]
-required_direct_edges = [
-  { caller = "0x00471630", site = "0x00471643", target = "0x0046DFF0", caller_status = "matching" },
-  { caller = "0x00471670", site = "0x004716FC", target = "0x0046DFF0", caller_status = "matching" },
-  { caller = "0x00471740", site = "0x00471771", target = "0x0046DFF0", caller_status = "matching" },
-  { caller = "0x00472E10", site = "0x00472E54", target = "0x0046DFF0", caller_status = "matching" },
-  { caller = "0x00472EA0", site = "0x00472ED1", target = "0x0046DFF0", caller_status = "matching" },
-]
-required_selected_body_calls = [
-  { owner = "0x0046DFF0", site = "0x0046E0C2", target = "0x0045C500" },
-  { owner = "0x0046DFF0", site = "0x0046E218", target = "0x0045C500" },
-  { owner = "0x0046DFF0", site = "0x0046E310", target = "0x0045C500" },
-  { owner = "0x0046DFF0", site = "0x0046E492", target = "0x0046DB30" },
-  { owner = "0x0046DFF0", site = "0x0046E4E4", target = "0x0046DA10" },
-  { owner = "0x0046DFF0", site = "0x0046E518", target = "0x0046DA10" },
-  { owner = "0x0046DFF0", site = "0x0046E587", target = "0x0045D510" },
-]
-
-[[rules]]
-id = "family1-object-clash-and-pair-resolution-authored-106a"
-addresses = ["0x0046CA80"]
-expected_count = 1
-expected_bytes = 542
-expected_names = ["sub_46CA80"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Remaining542-byte pair resolver has complete raw RET8 closure, frame-priority comparisons and status writes at180/184; all eight exact reset-helper calls remain pinned. The separately accepted686-byte native checked-list traversal46DD40 now calls it at two canonical-exact E8 sites. Its canonical baseline is independent of this nonexact origin rule; the selected rule now owns only46CA80. Pair predicate46BCA0 has its own origin review. Pair source is now selected after2638 real-helper native cases covering every target instruction/RET, including the asymmetric46CB74 branch. Current557-byte source remains nonexact to542; original TU and exact codegen remain unknown. docs/FAMILY1_PAIR_RESPONSE_2026_10_20.md; docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md."
-required_body_hashes = [
-  { address = "0x0046CA80", size = 542, sha256 = "ea54fb25e5ab2ac5e4b7c2dc17792e6073ef654b22b20a06fce6a9887c1257d6" },
-]
-required_direct_edges = [
-  { caller = "0x0046DD40", site = "0x0046DE75", target = "0x0046CA80", caller_status = "matching" },
-  { caller = "0x0046DD40", site = "0x0046DFB7", target = "0x0046CA80", caller_status = "matching" },
-]
-required_selected_body_calls = [
-  { owner = "0x0046CA80", site = "0x0046CAFD", target = "0x0046B6C0" },
-  { owner = "0x0046CA80", site = "0x0046CB40", target = "0x0046B6C0" },
-  { owner = "0x0046CA80", site = "0x0046CB6C", target = "0x0046B6C0" },
-  { owner = "0x0046CA80", site = "0x0046CBAA", target = "0x0046B6C0" },
-  { owner = "0x0046CA80", site = "0x0046CBFC", target = "0x0046B6C0" },
-  { owner = "0x0046CA80", site = "0x0046CC2F", target = "0x0046B6C0" },
-  { owner = "0x0046CA80", site = "0x0046CC57", target = "0x0046B6C0" },
-  { owner = "0x0046CA80", site = "0x0046CC93", target = "0x0046B6C0" },
-]
-
-[[rules]]
 id = "collision-descriptor-pair-tests-authored-106a"
-addresses = ["0x0046BA10", "0x0046BCA0"]
-expected_count = 2
-expected_bytes = 650
-expected_names = ["sub_46BA10", "sub_46BCA0"]
+addresses = ["0x0046BCA0"]
+expected_count = 1
+expected_bytes = 398
+expected_names = ["sub_46BCA0"]
 origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "inferred"
 evidence = "Both target PE spans are fully reachable with plain RET 0x10/RET 8 paths and INT3-separated boundaries. The 398-byte pair test iterates game collision-object shape counts at +0x1B0, 0x10-byte descriptors at +0x1B4 and descriptor pointers at +0x318; it calls exact target descriptor/AABB and extent helpers. Its 252-byte nested four-argument shape test first checks coarse overlap, then uses the exact point-inside helper on five corners and exact descriptor-pair extent accumulation on success. The reviewed object-pair resolver 0x0046CA80 calls the pair test, which calls the shape test. Two connecting E8s, nine exact helper E8s and both complete body hashes are replayed. This supports game collision ownership, with original class/TU and source codegen unproved. See docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md."
 required_body_hashes = [
-  { address = "0x0046BA10", size = 252, sha256 = "3be2cc0099c532a34618e3294822af7e05ae13518319cfa40a2a0570b49e247f" },
   { address = "0x0046BCA0", size = 398, sha256 = "16e4c866f3f10ab7056cc41a4e7d29389a94e62799d33384c1d00b406e146e4b" },
 ]
 required_direct_edges = [
   { caller = "0x0046CA80", site = "0x0046CA8F", target = "0x0046BCA0", caller_status = "implemented" },
-  { caller = "0x0046BCA0", site = "0x0046BD27", target = "0x0046BA10", caller_status = "implemented" },
 ]
 required_selected_body_calls = [
   { owner = "0x0046BCA0", site = "0x0046BD41", target = "0x0046B7B0" },
   { owner = "0x0046BCA0", site = "0x0046BD9F", target = "0x0046B7B0" },
   { owner = "0x0046BCA0", site = "0x0046BDDD", target = "0x0046B3B0" },
-  { owner = "0x0046BA10", site = "0x0046BA6F", target = "0x0046B8B0" },
-  { owner = "0x0046BA10", site = "0x0046BA84", target = "0x0046B8B0" },
-  { owner = "0x0046BA10", site = "0x0046BAA5", target = "0x0046B8B0" },
-  { owner = "0x0046BA10", site = "0x0046BAC7", target = "0x0046B8B0" },
-  { owner = "0x0046BA10", site = "0x0046BADF", target = "0x0046B8B0" },
-  { owner = "0x0046BA10", site = "0x0046BAF2", target = "0x0046B5E0" },
 ]
 
 # Accepted provenance witnesses do not assign origin dispositions.
@@ -2897,20 +2431,6 @@ required_body_hashes = [{ address = "0x0041C450", size = 117, sha256 = "4ca7b126
 required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BD49", target = "0x0041C450" }, { caller = "0x0041BFA0", site = "0x0041BFDB", target = "0x0041C450" }]
 
 [[rules]]
-id = "package-archive-loader-authored-106a"
-addresses = ["0x0041BA70"]
-expected_count = 1
-expected_bytes = 629
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "Closed204-reachable-instruction/629-byte archive game policy, called by the nine-byte40CF30 stack-to-ECX wrapper. Publishes archive name/count, reads two-byte count/four-byte index length without checking status, closes handle before MT19937 plus rolling-byte decode, parses packed offset/size/name records and registers entries. Array new/delete lifetime is preserved.100 target/source instruction-model cases agree including four exception call boundaries, without OS unwind or malformed/short-read proof. Ordinary598 and genuine GL627 remain nonexact; no original-TU or path-buffer spelling claim. docs/PACKAGE_ARCHIVE_LOADER_2026_10_19.md."
-required_body_hashes = [{ address = "0x0041BA70", size = 629, sha256 = "9e97c3ceea6298777705f8f031fa7d4a6d4daf81a954b3ec19a60ea66b2bb63a" }]
-required_selected_body_calls = [{ owner = "0x0041BA70", site = "0x0041BBFD", target = "0x00406670" }]
-required_direct_edges = [{ caller = "0x0040CF30", site = "0x0040CF34", target = "0x0041BA70", kind = "jump" }]
-
-[[rules]]
 id = "archive-string-vector-dtor-vc8-106a"
 addresses = ["0x0041C200"]
 expected_count = 1
@@ -2954,30 +2474,6 @@ required_dword_values = [
 ]
 
 [[rules]]
-id = "gage-render-vslot-authored-106a"
-addresses = ["0x0041B3F0"]
-expected_count = 1
-expected_bytes = 1010
-expected_names = ["sub_41B3F0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Canonical-exact CGage scalar deleting destructor40AD60 publishes RTTI-owned vtable6D6A38, whose +1C slot owns this complete1010-byte/323-instruction RET8 renderer. All instructions are reachable with closed local control flow;14 following INT3 bytes are excluded. Three game-specific fill modes crop vertex geometry/UV from the owned value provider before orientation-table rotation, texture binding and D3D submission. The vptr store, slot, full body hash and selected helper calls are replayed. Source-present and origin ownership are separate from comparison: the live-height strict source remains nonexact at41B580/+190, with one multiplication load-order pair unresolved. docs/GAGE_RENDER_CONTEXT_2026_10_21.md."
-required_dword_values = [
-  { address = "0x0040AD6D", value = "0x006D6A38" },
-  { address = "0x006D6A54", value = "0x0041B3F0" },
-]
-required_body_hashes = [
-  { address = "0x0041B3F0", size = 1010, sha256 = "67b9378f09e92621dad4bba0410f9aa4905bf24a8a73dd3e4440489bf860eedb" },
-]
-required_selected_body_calls = [
-  { owner = "0x0041B3F0", site = "0x0041B661", target = "0x004063D0", target_status = "implemented" },
-  { owner = "0x0041B3F0", site = "0x0041B673", target = "0x00406360", target_status = "implemented" },
-  { owner = "0x0041B3F0", site = "0x0041B79C", target = "0x00404DF0", target_status = "implemented" },
-]
-
-[[rules]]
 id = "design-base-binary-loader-authored-106a"
 addresses = ["0x0040B000"]
 expected_count = 1
@@ -3004,42 +2500,6 @@ required_dword_values = [
   { address = "0x0040BA7C", value = "0x0040B66D" },
   { address = "0x0040BA80", value = "0x0040B66D" },
   { address = "0x0040BA84", value = "0x0040B7ED" },
-]
-
-[[rules]]
-id = "text-font-render-authored-106a"
-addresses = ["0x00412670"]
-expected_count = 1
-expected_bytes = 326
-expected_names = ["sub_412670"]
-origin = "authored_game"
-subsystem = "render"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete326-byte/120-instruction ECX/RET12 game font entry is called at409883 by the reviewed text-texture population backend. It allocates an optional outline surface, zeros optional dimension outputs, decodes exact SJIS lead ranges and signed single bytes, advances markup/glyph calls, and ends/blends/frees in the observed order. Its font fields and private begin/end/glyph/markup providers own game rendering policy rather than CRT strlen/allocation. Genuine native caller322/115 remains nonexact+0; exact file-local blend289 changes only caller byte+299 to its natural EAX parameter move and80 affected outlined actual-blend cases pass; bounded callee-observer agreement is separate from exact and GDI runtime coverage. docs/TEXT_FONT_RENDER_2026_10_21.md."
-required_body_hashes = [
-  { address = "0x00412670", size = 326, sha256 = "5609c1c997c0d979f17f0c9e529e3df3d6d36c52456280dfc6dd04da877c3e36" },
-]
-required_direct_edges = [
-  { caller = "0x004097A0", site = "0x00409883", target = "0x00412670", caller_status = "matching" },
-]
-
-[[rules]]
-id = "text-font-begin-authored-106a"
-addresses = ["0x004119A0"]
-expected_count = 1
-expected_bytes = 291
-expected_names = ["sub_4119A0"]
-origin = "authored_game"
-subsystem = "render"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact 291-byte font begin and renderer call at 0x00412706 establish the authored GDI initialization, cursor, color and list cleanup policy. The owner/render CIL graph recovers the private ESI entry. docs/TEXT_FONT_BEGIN_CONTEXT_2026_10_22.md."
-required_body_hashes = [
-  { address = "0x004119A0", size = 291, sha256 = "1c9a673b94a0d9a20e34859f3dc3ef0841720700f1a13cb1e318b3314358cf00" },
-]
-required_direct_edges = [
-  { caller = "0x00412670", site = "0x00412706", target = "0x004119A0", caller_status = "matching" },
 ]
 
 [[rules]]
@@ -3136,104 +2596,6 @@ required_body_hashes = [
   { address = "0x004321B0", size = 71, sha256 = "0f5106f69182629b19ef308697523efdc90bed3a805f9199138b918c3a5c8b89" },
 ]
 
-
-[[rules]]
-id = "scene-resource-bootstrap-authored-106a"
-addresses = ["0x0043E2E0"]
-expected_count = 1
-expected_bytes = 3722
-expected_names = ["sub_43E2E0"]
-origin = "authored_game"
-subsystem = "engine"
-disposition = "authored"
-confidence = "observed"
-evidence = "The exact scene-manager initializer at 0x0041E070 calls this 3722-byte function at 0x0041E104. Character names, stage/BGM/effect policies, input bindings, profile/score initialization and game volume settings establish authored ownership independently of the STL/CRT providers. The full body matches; two internal alignment instructions are excluded from authored ownership. docs/SCENE_RESOURCE_BOOTSTRAP_2026_10_26.md."
-required_body_hashes = [
-  { address = "0x0043E2E0", size = 3722, sha256 = "6ed872ce668bf9f01a571e00f18e0879828a40ef79c854fc2f5a5f22efeccb4c" },
-]
-required_direct_edges = [
-  { caller = "0x0041E070", site = "0x0041E104", target = "0x0043E2E0", caller_status = "matching" },
-]
-
-
-[[rules]]
-id = "fighter-pat-resource-loader-authored-106a"
-addresses = ["0x00461B70"]
-expected_count = 1
-expected_bytes = 3885
-expected_names = ["sub_461B70"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "The complete 3885-byte callable matches, including the vector range-error edge and one internal alignment instruction. The exact fighter resource initializer at 0x00463070 calls it at 0x0046308A. PAT and palette selection, texture registration, group and alias handling, and the frame record format establish authored ownership independently of STL/CRT providers. docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
-required_body_hashes = [
-  { address = "0x00461B70", size = 3885, sha256 = "8705c5b085b7e7c1977252b79929296687a251f1e22216c9521d02143f934d42" },
-]
-required_direct_edges = [
-  { caller = "0x00463070", site = "0x0046308A", target = "0x00461B70", caller_status = "matching" },
-]
-
-[[rules]]
-id = "score-load-authored-106a"
-addresses = ["0x0042F6F0"]
-expected_count = 1
-expected_bytes = 1672
-expected_names = ["sub_42F6F0"]
-origin = "authored_game"
-subsystem = "config"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete1672-byte/521-instruction body closes all521 instructions through three RET0 sites. score.dat path, reverse XOR index*7 policy, two512KiB owners, default-reset fallback, unsigned sets/maps,20-slot layout and full24-byte deduplicated record restore establish authored score policy independently of OS/codec/STL providers. Complete source is registered nonexact at 1672 bytes with seven unequal SIB bytes; four native observer cases agree. No helper-origin credit. docs/SCORE_LOAD_2026_10_26.md."
-required_body_hashes = [
-  { address = "0x0042F6F0", size = 1672, sha256 = "603c5bbb9b498dd93944cab66f78b15ad41887b5fa3ec77b890ba47dd1e54ccf" },
-]
-
-[[rules]]
-id = "effect-object-update-authored-106a"
-addresses = ["0x00659AA0"]
-expected_count = 1
-expected_bytes = 8895
-expected_names = ["sub_659AA0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "EffectObject RTTI primary slot28 owns the complete8895-byte update with79 handled action IDs. Native burst counts, child effect IDs, action-owned alpha/motion policy and signed event-global updates establish game authorship independently of MT/CRT helpers. Full CFG reaches2122 instructions with48 compared alignment instructions; all114 direct calls and one animation tail are pinned. Complete8899/full9350 source remains nonexact versus8895/full9448. No exact credit. docs/EFFECT_OBJECT_UPDATE_2026_10_27.md."
-required_rtti_virtual_bodies = [
-  { address = "0x00659AA0", size = 8895, sha256 = "2958ec9355ae1eaa8fae2562395c02b6dc7b3c1cbb233382e60b76b3f1122bd5", slot = "0x006C14E4", col_slot = "0x006C14B8", col = "0x006D7E98", type_descriptor = "0x006E6840", type_name_contains = "EffectObject@@", calls = [{ site = "0x00659ADB", target = "0x004066B0" }, { site = "0x00659B34", target = "0x00435240" }, { site = "0x0065B960", target = "0x00435160" }, { site = "0x0065BD2A", target = "0x004351C0" }] },
-]
-
-[[rules]]
-id = "weather-effect-update-authored-106a"
-addresses = ["0x00663B70"]
-expected_count = 1
-expected_bytes = 4381
-expected_names = ["sub_663B70"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "WeatherEffectObject primary RTTI slot28; complete1070-instruction state update covers32 action IDs and mode-category dependent fading/velocity/animation behavior. All37 physical calls and12 RET0 exits reviewed. Complete4353/full4730 source remains nonexact versus4381/full4758; no exact credit. docs/WEATHER_EFFECT_UPDATE_2026_10_27.md."
-required_rtti_virtual_bodies = [
-  { address = "0x00663B70", size = 4381, sha256 = "c8c8469690b7bc72a481c4d36d5ec48def02e7b2380e987091ab3aca6ae1f107", slot = "0x006C146C", col_slot = "0x006C1440", col = "0x006D7DBC", type_descriptor = "0x006E67EC", type_name_contains = "WeatherEffectObject@@", calls = [{ site = "0x00663BF9", target = "0x00406480" }, { site = "0x006641C3", target = "0x00435520" }, { site = "0x006647FB", target = "0x00435160" }, { site = "0x00664C76", target = "0x004351C0" }] },
-]
-
-[[rules]]
-id = "info-effect-update-authored-106a"
-addresses = ["0x0065CB40"]
-expected_count = 1
-expected_bytes = 14783
-expected_names = ["sub_65CB40"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "InfoEffectObject primary RTTI slot28; complete3565-instruction body covers144 action IDs with state-owned UI effect emissions, alpha/scale policy and global-event predicates. All72 physical calls and10 RET0 exits reviewed. Complete14779/full15326 source remains nonexact versus14783/full15330. No exact credit. docs/INFO_EFFECT_UPDATE_2026_10_27.md."
-required_rtti_virtual_bodies = [
-  { address = "0x0065CB40", size = 14783, sha256 = "e204892021b5c8ab702961a46f650c532e05f5ef4f095ba363e37fcc91638367", slot = "0x006C3814", col_slot = "0x006C37E8", col = "0x006D98B4", type_descriptor = "0x006E7C38", type_name_contains = "InfoEffectObject@@", calls = [{ site = "0x0065CBAD", target = "0x004359F0" }, { site = "0x0065CBDC", target = "0x006609C0" }, { site = "0x0065CCBA", target = "0x006609F0" }, { site = "0x0065D0E8", target = "0x004351C0" }] },
-]
-
 [[rules]]
 id = "wave-silent-buffer-initialization-authored-106a"
 addresses = ["0x00401990", "0x004183B0"]
@@ -3274,38 +2636,6 @@ required_selected_body_calls = [
 ]
 
 [[rules]]
-id = "direct-sound-volume-authored-106a"
-addresses = ["0x00418990"]
-expected_count = 1
-expected_bytes = 103
-expected_names = ["sub_418990"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Native game-side logarithmic DirectSound conversion scales log10 by33.22f/100.0f and clamps to[-10000,0]. Raw transition402B70 calls at402BB1 and passes its result to buffer SetVolume slot3C. The transition is reached by canonical-exact BGM level/fade members. Whole103-byte body/hash and actual caller edge are independent of reconstruction acceptance. Prior aligned volatile scratch byte shaping was removed; natural73/native103 remains nonexact. docs/DIRECT_SOUND_VOLUME_SOURCE_INTEGRITY_2026_10_29.md."
-required_body_hashes = [{ address = "0x00418990", size = 103, sha256 = "a27d362dcc7f3516132c59d2ead2e4d70816b9c02f88cfb7c2750bfbc35082b4" }]
-required_direct_edges = [{ caller = "0x00402B70", site = "0x00402BB1", target = "0x00418990", caller_status = "implemented" }]
-
-[[rules]]
-id = "title-resource-ownership-authored-106a"
-addresses = ["0x00404C90"]
-expected_count = 1
-expected_bytes = 99
-expected_names = ["sub_404C90"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Canonical-exact CSelectScenario_apply_scenario4245D0 calls release404D70 at4245F3 and load404C90 at424641. Raw complete99/115 bodies implement texture-token loading/failure recycle, eight cache-slot unbinds and COM release/recycle; current global/device/manager identities support game ownership independently of source exactness. Previous naked inline-assembly transcription is withdrawn. Load remains nonexact93/99. Release now has independent genuine CIL115/115 acceptance and is excluded from this remaining load-only rule; no old assembly claim is restored. docs/TITLE_RESOURCE_SOURCE_INTEGRITY_2026_10_29.md."
-required_body_hashes = [
- { address = "0x00404C90", size = 99, sha256 = "e1e7a44481f2af11e1217f3b250c9170f0855b87c9063a8b643f510ed5fe7917" },
-]
-required_direct_edges = [
- { caller = "0x004245D0", site = "0x00424641", target = "0x00404C90", caller_status = "matching" },
-]
-
-[[rules]]
 id = "d3d-reset-listener-removal-authored-106a"
 addresses = ["0x00414D50"]
 expected_count = 1
@@ -3318,54 +2648,6 @@ confidence = "observed"
 evidence = "Exact BattleBaseEffect shutdown418040 calls global D3D listener removal at418044 before releasing its COM effect. Complete49-instruction140-byte CFG locks7036A4, searches list70384C/head703850 for this effect, conditionally erases and unlocks. Natural find/erase source140/140 remains nonexact first+10; private erase ABI/argument lifetime unknown. docs/D3D_LISTENER_REMOVAL_2026_10_29.md."
 required_body_hashes = [{ address = "0x00414D50", size = 140, sha256 = "70b69513f402cfbe3ff69959a6b972429b7e2abcb257ff63a3c1aab85fe30d18" }]
 required_direct_edges = [{ caller = "0x00418040", site = "0x00418044", target = "0x00414D50", caller_status = "matching" }]
-
-[[rules]]
-id = "profile-deck-constructor-authored-106a"
-addresses = ["0x0044AAC0"]
-expected_count = 1
-expected_bytes = 2136
-expected_names = ["sub_44AAC0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact character-select update4485B0 allocates the6B0-byte deck editor and calls its constructor44863D. Root publishes RTTI-owned CProfileDeckEdit vtable6C222C; complete2136-byte body includes2133 reachable bytes and3 strict alignment bytes. Resource paths, font/digit atlas, design controls, signed-char number bindings, filtered spell/deck setup and four guides are application policy. Whole2151 source remains nonexact. docs/PROFILE_DECK_CONSTRUCTOR_2026_10_29.md."
-required_body_hashes = [{ address = "0x0044AAC0", size = 2136, sha256 = "676347f8efb9b309b9813cad58a5acad51732fc7573a85f3dfe8a3ffb2a14012" }]
-required_direct_edges = [{ caller = "0x004485B0", site = "0x0044863D", target = "0x0044AAC0", caller_status = "matching" }]
-required_dword_values = [
- { address = "0x0044AB19", value = "0x006C222C" },
- { address = "0x006C2228", value = "0x006D8610" },
- { address = "0x006D861C", value = "0x006E6DDC" },
-]
-
-[[rules]]
-id = "battle-menu-constructor-authored-106a"
-addresses = ["0x00440B50"]
-expected_count = 1
-expected_bytes = 800
-expected_names = ["sub_440B50"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Four exact BattleManager callers allocate78-byte CMenuBattle; exact pre-reset472230 calls constructor at472310. RTTI CMenuBattle owns vtable6C1A5C. Game modes select story/practice/normal pause layouts, action lists and vertical cursor. Complete800-byte source has six stack-home differences only. docs/BATTLE_MENU_CONSTRUCTOR_2026_10_29.md."
-required_body_hashes = [{ address = "0x00440B50", size = 800, sha256 = "bfad683902476e8223dda0facf17873bb1a3817ac23971f6ffbb2b0de1004e3c" }]
-required_direct_edges = [{ caller = "0x00472230", site = "0x00472310", target = "0x00440B50", caller_status = "matching" }]
-required_dword_values = [{ address = "0x00440B94", value = "0x006C1A5C" }, { address = "0x006C1A58", value = "0x006D8168" }, { address = "0x006D8174", value = "0x006E6BDC" }]
-
-[[rules]]
-id = "result-menu-constructor-authored-106a"
-addresses = ["0x00447690"]
-expected_count = 1
-expected_bytes = 502
-expected_names = ["sub_447690"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact Title update425990 calls447690 at425C75. CMenuResult vtable6C2070,15 ResultList members, score-unlocked character scan, cursor/guide and selected-character refresh establish authored constructor ownership. Native initial texture004 zero was missing from retained source and is restored; full495/502 remains nonexact. docs/RESULT_MENU_INITIALIZATION_2026_10_29.md."
-required_body_hashes = [{ address = "0x00447690", size = 502, sha256 = "1b56434f8d09960a7d90dfccfe7daeadfa0ef4b7e9035e5cd1df39baaa90a65a" }]
-required_direct_edges = [{ caller = "0x00425990", site = "0x00425C75", target = "0x00447690", caller_status = "matching" }]
 
 [[rules]]
 id = "network-input-endpoint-generated-destruction-106a"
@@ -3383,64 +2665,6 @@ required_body_hashes = [
 ]
 required_caller_context_hashes = [
  { owner = "0x0044DB10", owner_status = "matching", address = "0x0044DBB5", size = 31, sha256 = "0a20774db95ad4695182334e7b1d1d57eb1a3e0a8d1860d2d664dbb253514025", push_target = "0x0043BEA0" },
-]
-
-[[rules]]
-id = "bgm-stream-lifetime-authored-106a"
-addresses = ["0x004040D0"]
-expected_count = 1
-expected_bytes = 401
-expected_names = ["sub_4040D0"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Reviewed authored BGM service4036C0 calls the custom token pool4040D0; both fresh/reused pool paths call402820. Allocation size1378, std::string at0, CDSBuffer at24 and independent decoder-open402A1E this=stream+30 establish game stream ownership. Constructor publishes state3/gain1 and timing/link fields; generic STL callees are separate. docs/BGM_STREAM_CONSTRUCTOR_2026_10_29.md."
-required_body_hashes = [
- { address = "0x004040D0", size = 401, sha256 = "35b7522da80909e94d1f24c74e0cc4a8ecd87b323eaaae4b1a0eb924eae2a7c4" },
- ]
-required_direct_edges = [
- { caller = "0x004036C0", site = "0x004036D0", target = "0x004040D0", caller_status = "matching" },
-]
-
-required_selected_body_calls = [
- { owner = "0x004040D0", site = "0x00404160", target = "0x00402820", target_status = "matching" },
- { owner = "0x004040D0", site = "0x00404231", target = "0x00402820", target_status = "matching" },
-]
-
-[[rules]]
-id = "scenario-data-constructor-authored-106a"
-addresses = ["0x00459C90"]
-expected_count = 1
-expected_bytes = 1527
-expected_names = ["sub_459C90"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete1527-byte normal constructor owns the RTTI CScenarioData/Environment layout, SystemEffectManager member, font/config, map/lists/script/result/strings,24 game-command registrations and font configuration. Two canonical-exact manager/phase constructors call it directly. Full selected source is1528/native1527 nonexact; no matching-prefix credit. docs/SCENARIO_DATA_CONSTRUCTOR_2026_10_29.md."
-required_target_strings = ["CrossFadeBgm", "StaffRoll"]
-required_body_hashes = [{ address = "0x00459C90", size = 1527, sha256 = "959d1263fab6f0a63a75cd27bb45748ab8f43dae63d0fef659686f2a0417192f" }]
-required_direct_edges = [
- { caller = "0x00438CC0", site = "0x00438D01", target = "0x00459C90", caller_status = "matching" },
- { caller = "0x00439200", site = "0x0043926D", target = "0x00459C90", caller_status = "matching" },
-]
-
-[[rules]]
-id = "scenario-render-authored-106a"
-addresses = ["0x00457F90"]
-expected_count = 1
-expected_bytes = 930
-expected_names = ["sub_457F90"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "CScenarioData RTTI vtable6C2990 slot0C owns this complete930-byte rendering policy. Two ordered text passes, system-effect member-pointer invocation, window geometry/scaling and result rendering establish authored ownership. Selected930-byte source remains33 bytes nonexact; no prefix credit. docs/SCENARIO_RENDER_2026_10_29.md."
-required_body_hashes = [{ address = "0x00457F90", size = 930, sha256 = "4a83363d0de8a6689f8e0e5200af816aec5118290412f001c64a9186aca3a848" }]
-required_selected_body_calls = [
- { owner = "0x00457F90", site = "0x004580D3", target = "0x00454DA0", target_status = "matching" },
- { owner = "0x00457F90", site = "0x00458325", target = "0x00454890", target_status = "matching" },
 ]
 
 [[rules]]
@@ -3472,93 +2696,6 @@ confidence = "observed"
 evidence = "Pinned VC8 SP1 rebuild of BackgroundInitializeCommon.cpp emits vector<CEffectSprite>::_Assign_n. Its complete186-byte native body independently proves the0xE8 element and assign-not-resize semantics. The relocation-masked fingerprint must remain unique across the complete candidate inventory."
 
 [[rules]]
-id = "bg02-constructor-authored-106a"
-addresses = ["0x00467F90"]
-expected_count = 1
-expected_bytes = 924
-expected_names = ["sub_467F90"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact BattleObjectManager dispatch467380 creates the RTTI-backed0x68 BG02 owner. Constructor initializes BG2 common tiles and48 left/center/right animated textures, then state64. Actual vector<CEffectSprite> assign and path-scoped lifetime recover the complete924-byte source with77 remaining schedule bytes."
-required_body_hashes = [{ address = "0x00467F90", size = 924, sha256 = "b2d2eb2748fc07c5f07ad07d36d95e7924eb8270cbc8a4f4d65268297e275ce8" }]
-required_direct_edges = [{ caller = "0x00467380", site = "0x00467423", target = "0x00467F90", caller_status = "matching" }]
-
-[[rules]]
-id = "event-effect-initialize-authored-106a"
-addresses = ["0x0046A260"]
-expected_count = 1
-expected_bytes = 941
-expected_names = ["sub_46A260"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact shared battle bootstrap438F50 calls this941-byte weather-resource policy at439091. It loads weather PAT,17 textures and sky CSV stage rows, then resets/publishes event state. Native4663E0 call proves actual0xE8 CEffectSprite vector assign. Complete946-byte source remains nonexact. docs/EVENT_EFFECT_INITIALIZE_2026_10_29.md."
-required_body_hashes = [{ address = "0x0046A260", size = 941, sha256 = "52388b4f6d985f8d10764657c0bf16d88b6ecf70855acdd53cfb10997de5fbd1" }]
-required_direct_edges = [{ caller = "0x00438F50", site = "0x00439091", target = "0x0046A260", caller_status = "matching" }]
-
-[[rules]]
-id = "csv-file-load-authored-106a"
-addresses = ["0x0040F150"]
-expected_count = 1
-expected_bytes = 170
-expected_names = ["sub_40F150"]
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact default-character-deck loader431E80 calls this at431FCC. It owns an8-byte file buffer, loads the cv1/plain path, parses content and resets reader iterators only on success. Full raw170-byte body and actual complete CIL source establish authored policy; caller/frame/parser remain nonexact. docs/CSV_FILE_LOADING_2026_10_29.md."
-required_body_hashes = [{ address = "0x0040F150", size = 170, sha256 = "373562ea4bc5fb6c90fc56e0bdb9d5c27256d8559b576dfff8363902508ddf31" }]
-required_direct_edges = [{ caller = "0x00431E80", site = "0x00431FCC", target = "0x0040F150", caller_status = "matching" }]
-
-[[rules]]
-id = "bgm-stream-runtime-authored-106a"
-addresses = ["0x00402A00", "0x00402C10", "0x00402FC0"]
-expected_count = 3
-expected_bytes = 2107
-expected_names = ["sub_402A00", "sub_402C10", "sub_402FC0"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Three complete game stream paths use the independently proved1378-byte stream, decoder+30 and CDSBuffer+24 ownership. Start calls exact Ogg open, then the ring-update and linked-stream handoff bodies; they manage the100000h ring,8000h decode chunks,scheduling,gain fades and stream links. Raw canonical bodies and incoming start edges are pinned. Source candidates remain nonexact."
-required_body_hashes = [{ address = "0x00402A00", size = 358, sha256 = "73f7ccb4f53ae4cfd1a71d3dcd4ca8f76bd5f215370a0ff11904425c21919ac2" }, { address = "0x00402C10", size = 943, sha256 = "6cb0f82e49c6b4b2b1222b1f4c5f4a7270b4d43e2914fbd16f376fc8a4b2f854" }, { address = "0x00402FC0", size = 806, sha256 = "61c4852c20e1cd9fa035c956a7f17e949faeac24117323389cca962e3da404e9" }]
-required_direct_edges = [{ caller = "0x00402A00", site = "0x00402B33", target = "0x00402C10", caller_status = "implemented" }, { caller = "0x00402A00", site = "0x00402B25", target = "0x00402FC0", caller_status = "implemented" }]
-required_selected_body_calls = [{ owner = "0x00402A00", site = "0x00402A1E", target = "0x00418A10", target_status = "matching" }]
-
-[[rules]]
-id = "bgm-stream-member-lifetime-authored-106a"
-addresses = ["0x00404270"]
-expected_count = 1
-expected_bytes = 184
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Packed-token release invalidates the slot generation, destroys the stream and recycles the handle under the BGM manager lock. The complete body matches through the actual shutdown."
-required_body_hashes = [{ address = "0x00404270", size = 184, sha256 = "5c747544cae687fc75b6bd7cafbfbdd87929914702e1246cdb343ff17385792d" }]
-required_direct_edges = [
-  { caller = "0x004034F0", site = "0x00403571", target = "0x00404270", caller_status = "matching" },
-  { caller = "0x004034F0", site = "0x004035B9", target = "0x00404270", caller_status = "matching" },
-  { caller = "0x004034F0", site = "0x0040360D", target = "0x00404270", caller_status = "matching" },
-]
-
-[[rules]]
-id = "bgm-loading-worker-authored-106a"
-addresses = ["0x00403CE0"]
-expected_count = 1
-expected_bytes = 461
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "The second BGM thread wrapper reaches the complete 461-byte loading worker. Its event waits and pending/active/retired token transfer and release paths match in exact-first-bgm-loading-worker."
-required_body_hashes = [{ address = "0x00403CE0", size = 461, sha256 = "c959a4187ce45a4557da1e3f6c3a5ea2c519651b0ee137ba3e01e577e0bd613d" }]
-required_direct_edges = [{ caller = "0x00403B70", site = "0x00403B7C", target = "0x00403CE0", caller_status = "matching" }]
-
-[[rules]]
 id = "udp-pointer-vector-cleanup-106a"
 addresses = ["0x00405060"]
 expected_count = 1
@@ -3585,62 +2722,6 @@ required_body_hashes = [{ address = "0x00415C10", size = 315, sha256 = "232bf915
 required_direct_edges = [{ caller = "0x0041D7C0", site = "0x0041DB02", target = "0x00415C10" }]
 
 [[rules]]
-id = "d3d-backend-global-destructor-authored-106a"
-addresses = ["0x00414770"]
-expected_count = 1
-expected_bytes = 103
-expected_names = ["sub_414770"]
-origin = "authored_game"
-subsystem = "engine"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact global D3D backend destructor owns COM shutdown, listener-list and critical-section lifetimes. The real atexit tail at 0x006BEEB0 and the source global constructor identify ownership."
-required_body_hashes = [{ address = "0x00414770", size = 103, sha256 = "7815d8456cb33537eed3b18d6ad43f304e8991141b111abb6325847ab845573f" }]
-required_dword_values = [{ address = "0x006BE876", value = "0x006BEEB0" }, { address = "0x006C0388", value = "0x006BE870" }]
-
-[[rules]]
-id = "profile-ime-commit-profile-ime-composition-authored-106a"
-addresses = ["0x0040E8B0"]
-expected_count = 1
-expected_bytes = 383
-expected_names = ["sub_40E8B0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact 383-byte composition commit, reached from the real refresh handler, owns the game's text, cursor and pending-state changes and Shift-JIS truncation policy."
-required_body_hashes = [{ address = "0x0040E8B0", size = 383, sha256 = "4009bf105c2af4d1107196606c3a4ea45549f5629c14bfe918997f780a9199d5" }]
-required_direct_edges = [{ caller = "0x0040E840", site = "0x0040E858", target = "0x0040E8B0" }]
-
-[[rules]]
-id = "profile-ime-process-profile-ime-window-message-authored-106a"
-addresses = ["0x0040EDE0"]
-expected_count = 1
-expected_bytes = 616
-expected_names = ["sub_40EDE0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact 616-byte IME message handler owns the game's keyboard and composition policy, reached from the application window dispatcher at 0x004086B3."
-required_body_hashes = [{ address = "0x0040EDE0", size = 616, sha256 = "d591d71582ca4622b165b25f870e93e3381dde6f47b67b212a23a816effe3f34" }]
-required_direct_edges = [{ caller = "0x00408690", site = "0x004086B3", target = "0x0040EDE0" }]
-
-[[rules]]
-id = "bitmap-texture-load-authored-106a"
-addresses = ["0x00409080"]
-expected_count = 1
-expected_bytes = 1106
-expected_names = ["sub_409080"]
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "Actual game resource texture caller, file/mipmap policy and bitmap pixel ownership identify complete authored code. Current full source remains nonexact. docs/BITMAP_TEXTURE_LOADING_2026_10_30.md"
-required_body_hashes = [{ address = "0x00409080", size = 1106, sha256 = "aacd183d301e3c72ec0e0f093208671eb998e88ba00d92c5118ac67e70220be4" }]
-required_direct_edges = [{ caller = "0x00404C90", site = "0x00404CBC", target = "0x00409080" }]
-
-[[rules]]
 id = "bitmap-texture-upload-authored-106a"
 addresses = ["0x0041AE60"]
 expected_count = 1
@@ -3653,34 +2734,6 @@ confidence = "observed"
 evidence = "Actual game resource texture caller, file/mipmap policy and bitmap pixel ownership identify complete authored code. Current full source remains nonexact. docs/BITMAP_TEXTURE_LOADING_2026_10_30.md"
 required_body_hashes = [{ address = "0x0041AE60", size = 954, sha256 = "57b42ebf2c5b5b7aafdf1dcd82c94bd65dc5c5829b3b98fc9bcc7772f8499a24" }]
 required_direct_edges = [{ caller = "0x00409080", site = "0x0040946D", target = "0x0041AE60" }]
-
-[[rules]]
-id = "connect-address-list-load-authored-106a"
-addresses = ["0x00443130"]
-expected_count = 1
-expected_bytes = 881
-expected_names = ["sub_443130"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Connect menu state444830 directly invokes game-specific address/history list construction, texture ownership and cursor policy. Complete source remains nonexact; docs/CONNECT_LIST_LOADING_2026_10_30.md."
-required_body_hashes = [{ address = "0x00443130", size = 881, sha256 = "74397f677a99e5eb3fe7b3ae1ac2a86918b4ece7903a126481bf4070b68d9040" }]
-required_direct_edges = [{ caller = "0x00444830", site = "0x00444959", target = "0x00443130" }]
-
-[[rules]]
-id = "connect-history-list-load-authored-106a"
-addresses = ["0x004434B0"]
-expected_count = 1
-expected_bytes = 714
-expected_names = ["sub_4434B0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Connect menu state444830 directly invokes game-specific address/history list construction, texture ownership and cursor policy. Complete source remains nonexact; docs/CONNECT_LIST_LOADING_2026_10_30.md."
-required_body_hashes = [{ address = "0x004434B0", size = 714, sha256 = "cc98bc64af2d5848e83b4b2ab459aebb0e668b44f1be445fda4d28a2b89d7c98" }]
-required_direct_edges = [{ caller = "0x00444830", site = "0x0044497D", target = "0x004434B0" }]
 
 [[rules]]
 id = "direct-input-initialize-gamepad-devices-authored-106a"
@@ -4166,38 +3219,6 @@ required_direct_edges = [
 ]
 
 [[rules]]
-id = "bgm-playback-worker-authored-106a"
-addresses = ["0x00403B90"]
-expected_count = 1
-expected_bytes = 326
-expected_names = ["sub_403B90"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact COM thread wrapper403B50 calls complete playback worker403B90 at403B5C. Native16ms event wait, service lock, checked active-list iteration, actual stream update, retirement/erase and loader-event signal are all covered by normal source. Private EDI callee boundary remains nonexact; no arbitrary source ABI or exact credit. docs/BGM_PLAYBACK_WORKER_2026_10_31.md."
-required_body_hashes = [{ address = "0x00403B90", size = 326, sha256 = "8b33f92a9dbc11c1a586018f99162f8a49cd950c46fa90e45b4299f386340ae1" }]
-required_direct_edges = [{ caller = "0x00403B50", site = "0x00403B5C", target = "0x00403B90", caller_status = "matching" }]
-required_selected_body_calls = [
- { owner = "0x00403B90", site = "0x00403C11", target = "0x00404330", target_status = "matching" },
- { owner = "0x00403B90", site = "0x00403C20", target = "0x00402C10", target_status = "implemented" },
-]
-
-[[rules]]
-id = "script-line-parser-authored-106a"
-addresses = ["0x00405930"]
-expected_count = 1
-expected_bytes = 399
-expected_names = ["sub_405930"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact CScript::load calls this private 399-byte line parser. Its shared append block, checked factory lookup and original array ownership replay all normal bytes and complete string cleanup EH. See docs/SCRIPT_ARRAY_LIFETIMES_2026_10_31.md."
-required_direct_edges = [{ caller = "0x00405810", site = "0x004058C7", target = "0x00405930", caller_status = "matching" }]
-required_body_hashes = [{ address = "0x00405930", size = 399, sha256 = "dd534e8474d97ae97348bdcc0189d47ed643b55c98635446df715eec4ad4ecc9" }]
-
-[[rules]]
 id = "vc8-generated-pat-record-assignment-106a"
 addresses = ["0x00460DD0"]
 expected_count = 1
@@ -4253,24 +3274,6 @@ required_body_hashes = [
  { address = "0x00422260", size = 73, sha256 = "e77c42b107f1428d0d59c503c72eba2485cdbd6445961cf0bfba2762c9ef32f5" },
  { address = "0x00422710", size = 81, sha256 = "a7b77449e0c7907b40e5065279a11f6e0d0bd739e99e0914b0db8db49a9964a4" },
  { address = "0x004228D0", size = 202, sha256 = "d253763daa7abf363e63a988a18377318cec720fe3d9e39af66331936c12289f" },
-]
-
-[[rules]]
-id = "wave-resource-dispatch-authored-106a"
-addresses = ["0x00408ED0"]
-expected_count = 1
-expected_bytes = 151
-expected_names = ["sub_408ED0"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact 151-byte wave dispatcher with two RET0 exits, exact DirectSound resource-load caller and resource-mode global7028D8. Encoded path preserves strlen/260-byte secure copy/four-byte .cv3 suffix policy; plain branch passes size in ECX and three stack arguments to the RIFF reader. The two reader bodies remain nonexact. docs/WAVE_RESOURCE_DISPATCH_2026_10_31.md."
-required_body_hashes = [
- { address = "0x00408ED0", size = 151, sha256 = "f9f8f0ad2194ff0883e1f670e505df2337605b2ecd80a6440067d16a6e646e2c" },
-]
-required_direct_edges = [
- { caller = "0x004184B0", site = "0x004184FF", target = "0x00408ED0", caller_status = "matching" },
 ]
 
 [[rules]]
@@ -4471,20 +3474,6 @@ confidence = "observed"
 evidence = "Six unchanged original Boost release methods reproduce all4829 code bytes and409 compact-switch metadata bytes. Every complete canonical COMDAT, guarded map/table, local relocation and all reachable code is checked before unchanged full-inventory provenance checks. No table truncation or authored credit. docs/BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md."
 vc8_generated_anchor_file = "config/boost-release-switch-origin-anchors.toml"
 required_body_hashes = [{ address = "0x006B04E0", size = 2478, sha256 = "60401780dceb783eb76e438006d0b3be9936e1036feb08450b5d2b819373233c" }, { address = "0x006AF880", size = 1407, sha256 = "94dda5a8ec5951f6f8f7bb2eec6a1b422c2318a63e6fc58083ac3d9bdc3f3f7e" }, { address = "0x006A0DC0", size = 118, sha256 = "e269b00ccc41bf61e04cadf905358ee3803746a424fe3b1528803c231ea02f7a" }, { address = "0x006A0EE0", size = 84, sha256 = "5e65c64250caa58306b6f11baa2eb861452e7d6e5d146adb1afb28f82f491784" }, { address = "0x006A2C40", size = 196, sha256 = "5afb596740a7c770e407f387d1f12d5224269a7c934b2b59f7ab88cadd5f0e3a" }, { address = "0x006A7C90", size = 546, sha256 = "a28b6cab392ce743aaf53950c85676df654242c0a8a9d79513afe0253d363daa" }]
-
-[[rules]]
-id = "wave-service-load-authored-106a"
-addresses = ["0x00401AF0"]
-expected_count = 1
-expected_bytes = 224
-expected_names = ["sub_401AF0"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "The exact fighter wave loader calls the complete 224-byte service policy. Both RET8 exits and the allocation/load/failure recycle and DirectSound volume paths match in exact-first-wave-service-load. See docs/WAVE_SERVICE_LOAD_SOURCE_2026_10_31.md."
-required_body_hashes = [{ address = "0x00401AF0", size = 224, sha256 = "4656d7b85447306152dcaac9d06591a317ba024485e32c0d6b1443540ec4ffa2" }]
-required_direct_edges = [{ caller = "0x0045F680", site = "0x0045F6D3", target = "0x00401AF0", caller_status = "matching" }]
 
 [[rules]]
 id = "vc8-generated-scene-timeline-loader-extra-106a"
@@ -4920,37 +3909,6 @@ confidence = "observed"
 evidence = "Fresh genuine pinned VC8 LTCG unit and existing exact roots establish source provenance for original pure STL template bodies. Full unmasked bytes, no calls/absolute references/relocations, closed CFG and whole-inventory uniqueness are mandatory. No authored credit or private ABI declarations. docs/LINKED_PURE_CONTAINER_ORIGINS_2026_11_01.md."
 
 [[rules]]
-id = "battle-background-runtime-authored-106a"
-addresses = ["0x00466F40"]
-expected_count = 1
-expected_bytes = 1074
-expected_names = ["sub_466F40"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete308-instruction/1074-byte background runtime policy, all reachable through twoRET0 exits. Fresh exact presentation105 owns its direct call. Existing complete typed source covers light clamp/weather, drift/interpolation, ordered list callbacks/retirement and its own runtime tick. Source1064 remains nonexact; no prefix credit or closed control retry. docs/BATTLE_BACKGROUND_RUNTIME_SOURCE_2026_11_01.md."
-required_body_hashes = [{ address = "0x00466F40", size = 1074, sha256 = "f9067cb5f6b20c5732e0bd18222d9c0211ec8a1fc41b61f484ba80f7e2c9fa6a" }]
-required_direct_edges = [{ caller = "0x0046B160", site = "0x0046B1BC", target = "0x00466F40", caller_status = "matching" }]
-
-[[rules]]
-id = "game-config-save-authored-106a"
-addresses = ["0x00427390"]
-expected_count = 1
-expected_bytes = 877
-expected_names = ["sub_427390"]
-origin = "authored_game"
-subsystem = "config"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete877-byte/334-instruction config.dat serializer with real CFileWriter lifetime and checked string/deque reads. Independently exact menu-close and scene-shutdown tails own the target. Whole source remains877 with two checked-deque sum operand-order bytes different; no prefix credit. docs/GAME_CONFIG_SAVE_SOURCE_2026_11_01.md."
-required_body_hashes = [{ address = "0x00427390", size = 877, sha256 = "ad633c071c15bf198ec6c453d794d3f513e30d8aa7ceae7d3d95d522e6ee0880" }]
-required_direct_edges = [
- { caller = "0x0043CDD0", site = "0x0043CDFB", target = "0x00427390", kind = "jump", caller_status = "matching" },
- { caller = "0x0043D670", site = "0x0043D773", target = "0x00427390", kind = "jump", caller_status = "matching" },
-]
-
-[[rules]]
 id = "arcade-round-finalize-authored-106a"
 addresses = ["0x00473110"]
 expected_count = 1
@@ -5146,19 +4104,6 @@ subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
 evidence = "Reviewed source has no declaration/body for these15 manager normal destructors, ResultList normal destructor and CTile copy constructor. Pinned source/header declarations, original owner units and complete fresh canonical emitted symbols preserve all1434 bytes but exclude authored accounting. No masked threshold relaxation. docs/IMPLICIT_LIFETIME_ACCOUNTING_2026_11_01.md."
-
-[[rules]]
-id = "file-list-finalize-authored-106a"
-addresses = ["0x0043A590"]
-expected_count = 1
-expected_bytes = 1106
-expected_names = ["sub_43A590"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Native CFileList vslot8 and full1106-byte/283-instruction page policy; exact class consumers and font/string/texture lifetimes. Whole source1155 remains nonexact+16, implicit CTilecopy164 fully canonical in real owner context. No exact or prefix credit. docs/FILE_LIST_FINALIZE_SOURCE_2026_11_01.md."
-required_rtti_virtual_bodies = [{ address = "0x0043A590", size = 1106, sha256 = "42c261d42ffb94ac18d1674da6993f8078f3555c4a12bec872c015b8ab9c8342", slot = "0x006C15E8", col_slot = "0x006C15DC", col = "0x006D7F98", type_descriptor = "0x006E656C", type_name_contains = ".?AVCFileList@@", calls = [{ site = "0x0043A5D4", target = "0x00411430" }, { site = "0x0043A75B", target = "0x00404D70" }, { site = "0x0043A914", target = "0x004396A0" }, { site = "0x0043A9B5", target = "0x004114C0" }] }]
 
 [[rules]]
 id = "vc8-generated-file-list-growmap-106a"
@@ -5807,39 +4752,6 @@ confidence = "observed"
 evidence = "Real InputPacket24 member atNetworkBase+90 has no declared destructor and owns deque<short> at+10. Full emitted8-byte cleanup matches43BE90. Actual source/native unwind funclet1 at6BA40B receives this+90 and tail-enters it; complete parent411/EH197/metadata116 replay independently. No manual cleanup body, mask, new group-helper inventory or authored credit."
 
 [[rules]]
-id = "select-render-authored-106a"
-addresses = ["0x0041FF00"]
-expected_count = 1
-expected_bytes = 1497
-expected_names = ["sub_41FF00"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "CSelect RTTI primary render slot owns complete1497-byte rendering policy: character portraits/cursors, selected effects, seven-row stage/name/music preview, byte-valued opacity and guides. CFG reaches419 of421 instructions; skipped LEA/NOP8 bytes are pinned and remain compared. Complete typed source is1497/163 unequal, no exact credit. Four isolated observer cases agree with native arguments/control flow and reject a corrupted random-character table entry; no game/helper rendering execution claim. docs/SELECT_RENDER_SOURCE_2026_11_02.md."
-required_rtti_virtual_bodies = [
- { address = "0x0041FF00", size = 1497, sha256 = "d1bb636ab500206ab3ddf487b45ebd2a9dec4a1b8f3e16f479df1966ee8279ae", slot = "0x006C0BCC", col_slot = "0x006C0BC0", col = "0x006D78D0", type_descriptor = "0x006E6050", type_name_contains = "CSelect@@", calls = [{ site = "0x0041FF0B", target = "0x00401000" }, { site = "0x004201B6", target = "0x0043F900" }, { site = "0x004204B5", target = "0x0043F4C0" }, { site = "0x004204CA", target = "0x00401040" }] },
-]
-required_branch_skipped_padding = [
- { owner = "0x0041FF00", jump_site = "0x00420066", padding_site = "0x00420068", padding_hex = "8da4240000000090" },
-]
-
-[[rules]]
-id = "select-character-update-authored-106a"
-addresses = ["0x0041FC90"]
-expected_count = 1
-expected_bytes = 619
-expected_names = ["sub_41FC90"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact CSelect update-flow4208E0/341 tail-jumps to this complete character-selection policy at420A30. Whole619-byte body has192 instructions,191 reachable and one six-byte compared alignment LEA; four RET0 paths. Actual refresh41FB80 ABI is independently exact258. Public ordinary source covers cursor movement, locked slots, confirm/cancel, shared-input cancellation, independent mode queries and random-character preparation. Twelve isolated native/source state/call cases agree and wrong cursor-base control rejects through guarded callbacks; whole25-byte residual remains, no exact credit. docs/SELECT_CHARACTER_UPDATE_SOURCE_2026_11_02.md."
-required_body_hashes = [{ address = "0x0041FC90", size = 619, sha256 = "a4bb43c20a44efc5f92ec5b027f9c52aa72fb633c1854f39090c8d62202d4e0c" }]
-required_direct_edges = [{ caller = "0x004208E0", site = "0x00420A30", target = "0x0041FC90", kind = "jump", caller_status = "matching" }]
-required_branch_skipped_padding = [{ owner = "0x0041FC90", jump_site = "0x0041FCB8", padding_site = "0x0041FCBA", padding_hex = "8d9b00000000" }]
-
-[[rules]]
 id = "implicit-design-base-lifetimes-106a"
 implicit_lifetime_anchor_file = "config/implicit-design-base-lifetime-origin-anchors.toml"
 expected_count = 2
@@ -5877,20 +4789,6 @@ confidence = "observed"
 evidence = "Complete implicit profile-data destructor emitted by the unchanged exact ScoreDefaults owner after removing the empty explicit destructor. Whole205 bytes and actual ctor/dtor caller pair are canonical; native normal call42F6C3 targets42D320. Source declarations and real owner are pinned. No artificial lifetime probe, no original spelling or parent/helper credit. docs/PROFILE_IMPLICIT_CLEANUP_2026_11_02.md."
 required_body_hashes = [{ address = "0x0042D320", size = 205, sha256 = "8880bb1d3c7e6a2d2a2765acb29fcfef74f36bec02636d1362acc7557b3c19a4" }]
 required_direct_edges = [{ caller = "0x0042ED70", site = "0x0042F6C3", target = "0x0042D320", kind = "call" }]
-
-[[rules]]
-id = "sprite-texture-options-authored-106a"
-addresses = ["0x00406A90"]
-expected_count = 1
-expected_bytes = 334
-expected_names = ["sub_406A90"]
-origin = "authored_game"
-subsystem = "rendering"
-disposition = "authored"
-confidence = "observed"
-evidence = "Actual CSprite primary RTTI slot owns complete334-byte texture/UV initialization policy, querying game texture manager404E60. Full body, COL/type, virtual slot and direct query edge are checked. Source334 remains nonexact at149; six finite modeled-query cases agree, not universal equivalence. docs/SPRITE_TEXTURE_OPTIONS_SOURCE_2026_11_02.md."
-required_rtti_virtual_bodies = [{ address = "0x00406A90", size = 334, slot = "0x006C0678", col_slot = "0x006C0664", col = "0x006DCCDC", type_descriptor = "0x006FA52C", type_name_contains = ".?AVCSprite@@", sha256 = "cef4fe718e7b4a273a2644a8a1a781a6412fdb70a7e0f8bdd31c27471990e3af", calls = [{ site = "0x00406ACD", target = "0x00404E60" }] }]
-required_dword_values = [{ address = "0x006C067C", value = "0x00406A60" }]
 
 [[rules]]
 id = "linked-resource-deque-tidy-106a"
@@ -5957,166 +4855,6 @@ subsystem = "vc8_stl"
 disposition = "exclude"
 confidence = "observed"
 evidence = "The exact wave loader reaches the genuine acquisition body, which calls the SDK pointer deque back helper. Its full 91 bytes and three static CRT calls match, with one candidate inventory hit. See docs/WAVE_POINTER_DEQUE_BACK_ORIGIN_2026_11_03.md."
-
-[[rules]]
-id = "wave-handle-gain-authored-106a"
-addresses = ["0x00401CE0"]
-expected_count = 1
-expected_bytes = 109
-expected_names = ["sub_401CE0"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete 109-byte wave service gain policy called by the exact SE configuration function. The aligned input in ordinary C++ reproduces the native frame and threshold, handle lookup and DirectSound dispatch. See docs/WAVE_HANDLE_GAIN_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x00401CE0", size = 109, sha256 = "d756c176e1c50d926a0e91acce6dfa39bca022d1e6932111e4271fcf608fc2d5" }]
-required_direct_edges = [{ caller = "0x0043B1F0", site = "0x0043B22E", target = "0x00401CE0", caller_status = "matching" }]
-
-[[rules]]
-id = "wave-master-gain-authored-106a"
-addresses = ["0x00401C20"]
-expected_count = 1
-expected_bytes = 192
-expected_names = ["sub_401C20"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete 192-byte wave master gain policy called by the exact SE configuration function. The clamp and two 32-slot volume updates match in exact-first-wave-master-gain. See docs/WAVE_MASTER_GAIN_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x00401C20", size = 192, sha256 = "5ba3f43fd3c6be880def8c0b5134077fed22b6a72ab1831403bf3d6fa600108b" }]
-required_direct_edges = [{ caller = "0x0043B1F0", site = "0x0043B212", target = "0x00401C20", caller_status = "matching" }]
-
-[[rules]]
-id = "bgm-transition-authored-106a"
-addresses = ["0x00402B70"]
-expected_count = 1
-expected_bytes = 153
-expected_names = ["sub_402B70"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "The complete 153-byte immediate or scheduled stream gain policy matches through the exact BGM fade caller. The independently exact set-level call binds the same entry. See docs/BGM_TRANSITION_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x00402B70", size = 153, sha256 = "03472874fd8ef64fe1983667784150b3d4f33f18d192cfcfc63983a1dca6b148" }]
-required_direct_edges = [
- { caller = "0x00403940", site = "0x00403974", target = "0x00402B70", caller_status = "matching" },
- { caller = "0x00403990", site = "0x004039C3", target = "0x00402B70", caller_status = "matching" },
-]
-
-[[rules]]
-id = "bgm-master-gain-authored-106a"
-addresses = ["0x00403A30"]
-expected_count = 1
-expected_bytes = 284
-expected_names = ["sub_403A30"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "The complete 284-byte master gain policy matches, including the clamp, locked checked-list iteration and volume updates. The exact BGM configuration helper calls it directly. See docs/BGM_MASTER_GAIN_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x00403A30", size = 284, sha256 = "9a96e51df5582338e56e081b3895ca413a8679357b0e3827a967f30b755bff2b" }]
-required_direct_edges = [{ caller = "0x0043B1C0", site = "0x0043B1E1", target = "0x00403A30", caller_status = "matching" }]
-
-[[rules]]
-id = "story-info-update-authored-106a"
-addresses = ["0x00471930"]
-expected_count = 1
-expected_bytes = 323
-expected_names = ["sub_471930"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete323-byte story health, timer and alpha policy called by the freshly exact InfoManager update. Natural source321 remains nonexact; no partial byte credit. docs/STORY_INFO_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x00471930", size = 323, sha256 = "7422f38ee095768cde15559079fe5d8fef4b61440a84782d4eb334753ec2285a" }]
-required_direct_edges = [{ caller = "0x00471C90", site = "0x00471CA7", target = "0x00471930", caller_status = "matching" }]
-
-[[rules]]
-id = "practice-battle-policy-authored-106a"
-addresses = ["0x00428260"]
-expected_count = 1
-expected_bytes = 553
-expected_names = ["sub_428260"]
-origin = "authored_game"
-subsystem = "input"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete553-byte practice guard, restoration and input policy with five-entry switch table, called by exact battle presentation. Existing full source is nonexact; no partial or table-byte credit. docs/PRACTICE_POLICY_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x00428260", size = 553, sha256 = "e111df68d1aa22d605f48a182591f33c9f62cf5b92f867c363d450b6d8d933b2" }]
-required_direct_edges = [{ caller = "0x0046B160", site = "0x0046B1A4", target = "0x00428260", caller_status = "matching" }]
-required_dword_values = [
- { address = "0x0042848C", value = "0x004282AF" },
- { address = "0x00428490", value = "0x004282CE" },
- { address = "0x00428494", value = "0x004282AF" },
- { address = "0x00428498", value = "0x004282AF" },
- { address = "0x0042849C", value = "0x00428299" },
-]
-
-[[rules]]
-id = "info-combo-load-authored-106a"
-addresses = ["0x0046A8C0"]
-expected_count = 1
-expected_bytes = 413
-expected_names = ["sub_46A8C0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete413-byte game combo resource loading and adapter binding policy called by freshly exact InfoManager initialization. Existing source427 remains nonexact; no partial or exact-byte credit. docs/INFO_COMBO_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x0046A8C0", size = 413, sha256 = "396333d39a6ed32d902c670f80a884eacb5eb714a347451d93576e0201c61f48" }]
-required_direct_edges = [{ caller = "0x0046EB90", site = "0x0046EBB0", target = "0x0046A8C0", caller_status = "matching" }]
-
-[[rules]]
-id = "forwarded-hit-quantity-authored-106a"
-addresses = ["0x0046C5B0"]
-expected_count = 1
-expected_bytes = 301
-expected_names = ["sub_46C5B0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete301-byte hit quantity and depletion policy called by freshly exact AttackObject forwarding. Two actual BattleManager vtables identify the virtual callback. Typed source299 remains nonexact; no manual vptr or exact-byte credit. docs/FORWARDED_HIT_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x0046C5B0", size = 301, sha256 = "6744639bcb6d16e6df7e569fc02d712bf942c90a6f3a8590d427b72339bbc35a" }]
-required_direct_edges = [{ caller = "0x0045C060", site = "0x0045C082", target = "0x0046C5B0", caller_status = "matching" }]
-required_dword_values = [
- { address = "0x006C1530", value = "0x00472490" },
- { address = "0x006C1578", value = "0x00472490" },
-]
-
-[[rules]]
-id = "outcome-path-b-authored-106a"
-addresses = ["0x0046D610"]
-expected_count = 1
-expected_bytes = 542
-expected_names = ["sub_46D610"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete542-byte battle outcome path, with two edges from freshly exact dispatcher and exact sibling. Existing ordinary source530 remains nonexact; no partial or exact-byte credit. docs/OUTCOME_B_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x0046D610", size = 542, sha256 = "450e7afc48c3a42457f273e7d649db337ddc8595af95fc1a44e2bd6071b5d898" }]
-required_direct_edges = [
- { caller = "0x0046D830", site = "0x0046D94E", target = "0x0046D610", caller_status = "matching" },
- { caller = "0x0046D830", site = "0x0046D976", target = "0x0046D610", caller_status = "matching" },
-]
-
-[[rules]]
-id = "outcome-selector-authored-106a"
-addresses = ["0x0045E120"]
-expected_count = 1
-expected_bytes = 620
-expected_names = ["sub_45E120"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete620-byte fighter reaction selector, with edges from freshly exact outcome path and dispatcher. Existing ordinary source610 remains nonexact; no register forcing or exact-byte credit. docs/OUTCOME_SELECTOR_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x0045E120", size = 620, sha256 = "5a84fe2d72fc87b44efa204195345867c9c95be0a8a46c38b20709d907dc6feb" }]
-required_direct_edges = [
- { caller = "0x0046D3F0", site = "0x0046D4CB", target = "0x0045E120", caller_status = "matching" },
- { caller = "0x0046D830", site = "0x0046D849", target = "0x0045E120", caller_status = "matching" },
-]
 
 [[rules]]
 id = "linked-vector-xlen-106a"
@@ -6200,20 +4938,6 @@ required_direct_edges = [
 ]
 
 [[rules]]
-id = "system-effect-tracked-release-authored-106a"
-addresses = ["0x00436E60"]
-expected_count = 1
-expected_bytes = 119
-expected_names = ["sub_436E60"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact 119-byte system-effect handle release and list cleanup, called by the exact specialized manager destructor and Scenario runtime."
-required_body_hashes = [{ address = "0x00436E60", size = 119, sha256 = "a88e31755974913ecefd93f6777aca63d70add23ac2274bf75aea5db627cd4a9" }]
-required_direct_edges = [{ caller = "0x00437280", site = "0x004372B6", target = "0x00436E60", caller_status = "matching" }]
-
-[[rules]]
 id = "system-effect-pool-acquire-authored-106a"
 addresses = ["0x00456B70"]
 expected_count = 1
@@ -6227,34 +4951,6 @@ evidence = "Complete499-byte specialized system-effect allocation/reuse and gene
 required_body_hashes = [{ address = "0x00456B70", size = 499, sha256 = "cefb3b0d53f5882470d1b170a6d2af2e44b77588a509a46b45cbedb6b7c1c012" }]
 required_direct_edges = [{ caller = "0x00457110", site = "0x00457127", target = "0x00456B70", caller_status = "matching" }]
 required_dword_values = [{ address = "0x006C2860", value = "0x00454FC0" }]
-
-[[rules]]
-id = "battle-info-record-runtime-authored-106a"
-addresses = ["0x0046FF30"]
-expected_count = 1
-expected_bytes = 2005
-expected_names = ["sub_46FF30"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact 2005-byte battle information-record gauge and effect update. Independently exact normal and story InfoManager updates call it. docs/BATTLE_INFO_RECORD_UPDATE_SOURCE_2026_11_04.md."
-required_body_hashes = [{ address = "0x0046FF30", size = 2005, sha256 = "99d79a657a003cfd2dd32b1e3110eb0952676908631e6567a2087518bab97943" }]
-required_direct_edges = [{ caller = "0x0046E5A0", site = "0x0046E5C3", target = "0x0046FF30", caller_status = "matching" }, { caller = "0x00471C90", site = "0x00471C9C", target = "0x0046FF30", caller_status = "matching" }]
-
-[[rules]]
-id = "script-next-command-authored-106a"
-addresses = ["0x00405AC0"]
-expected_count = 1
-expected_bytes = 104
-expected_names = ["sub_405AC0"]
-origin = "authored_game"
-subsystem = "script"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete 104-byte game-owned script cursor advance, called by the canonical-exact timeline loader. The real checked iterator and separately emitted SDK dereference replay both native bodies. docs/SCRIPT_NEXT_COMMAND_SOURCE_2026_11_04.md."
-required_body_hashes = [{ address = "0x00405AC0", size = 104, sha256 = "f055a70e7657ac54bc37a49178b9e70497c30886170bd2eea163e46b1f69f4c8" }]
-required_direct_edges = [{ caller = "0x004540F0", site = "0x0045415F", target = "0x00405AC0", caller_status = "matching" }, { caller = "0x004540F0", site = "0x004546EC", target = "0x00405AC0", caller_status = "matching" }]
 
 [[rules]]
 id = "vc8-script-command-map-find-106a"
@@ -6341,66 +5037,6 @@ confidence = "observed"
 evidence = "Pinned VC8 emits the complete checked const deque dereference from the SDK template. The original private EAX convention and both invalid-parameter calls replay in exact-first-script-next-command, including the real cursor caller."
 required_body_hashes = [{ address = "0x00405BB0", size = 73, sha256 = "633dfc35ddb6f2fdd5a59f8593b27e31ed41c31feb93cade0530c67db616f1cd" }]
 required_direct_edges = [{ caller = "0x00405AC0", site = "0x00405AF9", target = "0x00405BB0", caller_status = "matching" }]
-
-[[rules]]
-id = "battle-network-update-authored-106a"
-addresses = ["0x00426180", "0x00426380"]
-expected_count = 2
-expected_bytes = 514
-expected_names = ["sub_426180", "sub_426380"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete server/client battle-update policy and RTTI-owned primary virtual slots. Both source bodies are registered but nonexact. docs/BATTLE_NETWORK_UPDATE_2026_10_28.md."
-required_rtti_virtual_bodies = [
-  { address = "0x00426180", size = 247, sha256 = "fec1f88bca6eaf66dd50aea811ac0b12d04692a0a0933310d0015f9d78032912", slot = "0x006C04EC", col_slot = "0x006C04E4", col = "0x006D7128", type_descriptor = "0x006E60B8", type_name_contains = ".?AVCBattleSV@@" },
-  { address = "0x00426380", size = 267, sha256 = "5d63cca281df0185cdb5f260172a4408b8ee6c0e69597c0d36e899243aceda0b", slot = "0x006C0544", col_slot = "0x006C053C", col = "0x006D721C", type_descriptor = "0x006E6104", type_name_contains = ".?AVCBattleCL@@" },
-]
-
-[[rules]]
-id = "profile-menu-switch-authored-106a"
-addresses = ["0x0044CA80"]
-expected_count = 1
-expected_bytes = 446
-expected_names = ["sub_44CA80"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete profile-menu state-one policy body, original switch table and exact dispatcher tail edge; the primary 0x44BCF0 is canonical exact. docs/ORIGIN_RECOVERY_2026_11_03.md."
-required_body_hashes = [{ address = "0x0044CA80", size = 446, sha256 = "d14bb403a2a084f28285aa0cf1deb8aa6c554da1a4b026fab5874460b0adee5e" }]
-required_direct_edges = [{ caller = "0x0044D240", site = "0x0044D2E6", target = "0x0044CA80", kind = "jump", caller_status = "matching" }]
-required_dword_values = [{ address = "0x0044CC40", value = "0x0044CAC0" }, { address = "0x0044CC44", value = "0x0044CBDB" }, { address = "0x0044CC48", value = "0x0044CBDB" }, { address = "0x0044CC4C", value = "0x0044CC0B" }]
-
-[[rules]]
-id = "fighter-base-reset-authored-106a"
-addresses = ["0x00460200"]
-expected_count = 1
-expected_bytes = 1247
-expected_names = ["sub_460200"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete Fighter base reset, game-specific state and spell operations, called by the exact extended reset. docs/FIGHTER_BATTLE_RESET_2026_10_27.md."
-required_body_hashes = [{ address = "0x00460200", size = 1247, sha256 = "128d06d3b0200ca588b3edcb8a208df463546771ef8fdf8d82ae11b51821dd64" }]
-required_direct_edges = [{ caller = "0x004776D0", site = "0x004776D3", target = "0x00460200", caller_status = "matching" }]
-
-[[rules]]
-id = "background-set-transition-authored-106a"
-addresses = ["0x004654F0"]
-expected_count = 1
-expected_bytes = 407
-expected_names = ["sub_4654F0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete background transition policy and four native jump-table entries, called from exact battle object dispatch. Complete source is selected and nonexact. docs/BACKGROUND_SET_TRANSITION_SOURCE_2026_11_03.md."
-required_body_hashes = [{ address = "0x004654F0", size = 407, sha256 = "196a1aa24b152c18cb30ea6e1d56088375b203b70ea0e83a021241df3dae6443" }]
-required_direct_edges = [{ caller = "0x00467380", site = "0x004676C7", target = "0x004654F0", caller_status = "matching" }, { caller = "0x00467380", site = "0x004676FD", target = "0x004654F0", caller_status = "matching" }, { caller = "0x00467380", site = "0x00467715", target = "0x004654F0", caller_status = "matching" }]
-required_dword_values = [{ address = "0x00465688", value = "0x0046550C" }, { address = "0x0046568C", value = "0x00465515" }, { address = "0x00465690", value = "0x0046550C" }, { address = "0x00465694", value = "0x00465519" }]
 
 [[rules]]
 id = "linked-script-map-tidy-106a"
@@ -6516,31 +5152,6 @@ required_direct_edges = [
 ]
 
 [[rules]]
-id = "scenario-install-character-authored-106a"
-addresses = ["0x00456EB0"]
-expected_count = 1
-expected_bytes = 598
-expected_names = ["sub_456EB0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete native game policy constructs a Scenario text entry, assigns its name and signed side, computes side-dependent position, inserts it in the Scenario map and publishes color settings to its font owner. Exact battle transition and the Scenario interpreter call it; the 599-byte source is nonexact; formal grouping and EH/TU context remain hypotheses."
-required_body_hashes = [
- { address = "0x00456EB0", size = 598, sha256 = "dd05f8f6cc7172b95e7d9c00a183bd662b1c7ecfd0f1969d4762823bd92237cf" },
-]
-required_direct_edges = [
- { caller = "0x004724E0", site = "0x0047264D", target = "0x00456EB0", caller_status = "matching" },
- { caller = "0x004724E0", site = "0x004726EC", target = "0x00456EB0", caller_status = "matching" },
- { caller = "0x00458440", site = "0x0045906D", target = "0x00456EB0", caller_status = "identified" },
-]
-required_selected_body_calls = [
- { owner = "0x00456EB0", site = "0x00456EFC", target = "0x00455360", target_status = "matching" },
- { owner = "0x00456EB0", site = "0x00457071", target = "0x004115A0", target_status = "matching" },
- { owner = "0x00456EB0", site = "0x00457085", target = "0x00435F00", target_status = "matching" },
-]
-
-[[rules]]
 id = "vc8-system-effect-member-pointer-thunks-106a"
 addresses = ["0x00454F30", "0x00454F40"]
 expected_count = 2
@@ -6601,128 +5212,6 @@ required_dword_values = [
 ]
 
 [[rules]]
-id = "bgm-buffer-set-volume-authored-106a"
-addresses = ["0x00401830"]
-expected_count = 1
-expected_bytes = 19
-expected_names = ["sub_401830"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Native BGM buffer policy checks the DirectSound resource and, when present, calls its volume vslot with the computed gain. Three BGM update call sites pass the actual buffer at stream+0x24 and volume in EDX. Ordinary C++ method source emits25/native19 due to the original private EAX/EDX boundary; no register ABI is imposed and no exact credit is claimed."
-required_body_hashes = [
- { address = "0x00401830", size = 19, sha256 = "3a36996783e794ec7971e821df5362286f4d769105569e1e7ccfaeb64f177669" },
-]
-required_direct_edges = [
- { caller = "0x00402C10", site = "0x00402EDD", target = "0x00401830", caller_status = "implemented" },
- { caller = "0x00402C10", site = "0x00402F66", target = "0x00401830", caller_status = "implemented" },
- { caller = "0x00402C10", site = "0x00402F8E", target = "0x00401830", caller_status = "implemented" },
-]
-
-[[rules]]
-id = "scenario-result-update-authored-106a"
-addresses = ["0x00454A50"]
-expected_count = 1
-expected_bytes = 403
-expected_names = ["sub_454A50"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete Scenario result phase policy updates fade alpha, timed panel positions, entry levels and phase/counter transitions. Scenario command update calls it on the real result member; native direct calls to exact sine/cosine, result reset and entry-level providers are pinned. Real-owner source emits403/native403 but remains nonexact, with no exact credit."
-required_body_hashes = [
- { address = "0x00454A50", size = 403, sha256 = "f4e0aad65c899f67572a833c036a139fafafedd36dd8e360a6ea0809e0d6a871" },
-]
-required_direct_edges = [
- { caller = "0x00458440", site = "0x00458972", target = "0x00454A50", caller_status = "identified" },
-]
-required_selected_body_calls = [
- { owner = "0x00454A50", site = "0x00454AD7", target = "0x004064B0", target_status = "matching" },
- { owner = "0x00454A50", site = "0x00454B08", target = "0x004549E0", target_status = "matching" },
- { owner = "0x00454A50", site = "0x00454B3C", target = "0x00406480", target_status = "matching" },
- { owner = "0x00454A50", site = "0x00454B66", target = "0x00454950", target_status = "matching" },
-]
-
-[[rules]]
-id = "system-effect-tracked-update-authored-106a"
-addresses = ["0x00456D70"]
-expected_count = 1
-expected_bytes = 201
-expected_names = ["sub_456D70"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "Exact 201-byte update-and-prune policy invokes the supplied member pointer, retains live objects and releases and erases dead ones. Scenario update supplies the actual callback thunk."
-required_body_hashes = [
- { address = "0x00456D70", size = 201, sha256 = "3d388c3213b3e439b25969e50cbc0a28982fa4e44133e2d618c5db2e7846cba5" },
-]
-required_direct_edges = [
- { caller = "0x00458440", site = "0x00458498", target = "0x00456D70", caller_status = "identified" },
-]
-required_selected_body_calls = [
- { owner = "0x00456D70", site = "0x00456DF4", target = "0x0056D8F0", target_status = "matching" },
-]
-
-[[rules]]
-id = "input-raw-counters-authored-106a"
-addresses = ["0x00409DA0"]
-expected_count = 1
-expected_bytes = 407
-expected_names = ["sub_409DA0"]
-origin = "authored_game"
-subsystem = "input"
-disposition = "authored"
-confidence = "observed"
-evidence = "RTTI-owned CInputManager virtual input policy turns configured keyboard and gamepad state into directional and button hold counters, with source-specific reset and missing-device handling. Its exact logical-input caller, vtable slot and exact gamepad-state accessor are pinned. Natural typed source406/native407 is nonexact; no exact credit."
-required_body_hashes = [
- { address = "0x00409DA0", size = 407, sha256 = "c24daf653f2aa593bc00ab6b851f9df8fc38d38cd9744ebd2056012ad5a86914" },
-]
-required_direct_edges = [
- { caller = "0x00409F70", site = "0x0040A05D", target = "0x00409DA0", caller_status = "matching" },
-]
-required_selected_body_calls = [
- { owner = "0x00409DA0", site = "0x00409DB8", target = "0x0040D990", target_status = "matching" },
-]
-required_dword_values = [
- { address = "0x006C1678", value = "0x00409DA0" },
-]
-
-[[rules]]
-id = "profile-editor-render-authored-106a"
-addresses = ["0x00427DB0"]
-expected_count = 1
-expected_bytes = 568
-expected_names = ["sub_427DB0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "Complete profile text-editor rendering policy selects primary/composition glyphs, highlights IME attributes and draws a blinking caret. The canonical-exact ProfileMenu render owns the call; target switch destinations, SetRect IAT and exact rectangle helper are pinned. Real-type ordinary source remains nonexact and receives no exact credit."
-required_body_hashes = [
- { address = "0x00427DB0", size = 568, sha256 = "44953d23a8806cd2c7695c1f377cbfe8e09c6a7434ccdef8c89c945a306a0740" },
-]
-required_direct_edges = [
- { caller = "0x0044BE10", site = "0x0044BEBA", target = "0x00427DB0", caller_status = "matching" },
-]
-required_selected_body_calls = [
- { owner = "0x00427DB0", site = "0x00427EFE", target = "0x00401260", target_status = "matching" },
- { owner = "0x00427DB0", site = "0x00427FCF", target = "0x00401260", target_status = "matching" },
- { owner = "0x00427DB0", site = "0x00427F2C", target = "0x004099F0", target_status = "implemented" },
- { owner = "0x00427DB0", site = "0x00427F50", target = "0x004099F0", target_status = "implemented" },
-]
-required_dword_values = [
- { address = "0x00427E9D", value = "0x006C020C" },
- { address = "0x00427EED", value = "0x006C020C" },
- { address = "0x00427FBD", value = "0x006C020C" },
- { address = "0x00427FE8", value = "0x00427EB8" },
- { address = "0x00427FEC", value = "0x00427EBD" },
- { address = "0x00427FF0", value = "0x00427EC4" },
- { address = "0x00427FF4", value = "0x00427ECB" },
-]
-
-[[rules]]
 id = "vc8-tracked-key-vector-insert-106a"
 addresses = ["0x0040A7F0"]
 expected_count = 1
@@ -6735,25 +5224,6 @@ confidence = "observed"
 evidence = "The actual VC8 byte-vector insert instantiation reproduces all 126 bytes after five call relocations. Exact tracked-key registration calls the private EAX entry, which returns a checked iterator and delegates growth to _Insert_n."
 required_body_hashes = [{ address = "0x0040A7F0", size = 126, sha256 = "1ea2f5cd068bbdbd960ee4d3a4d20bec5561d00fe07a82463e68be92b150dae8" }]
 required_direct_edges = [{ caller = "0x0040A6C0", site = "0x0040A77C", target = "0x0040A7F0", caller_status = "matching" }]
-
-[[rules]]
-id = "package-index-node-constructor-authored-106a"
-addresses = ["0x0041B7F0"]
-expected_count = 1
-expected_bytes = 84
-expected_names = ["sub_41B7F0"]
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "The exact package-index node constructor owns the copied path, archive index, length, offset and next pointer. The authored registration root calls this private ESI entry twice."
-required_body_hashes = [
- { address = "0x0041B7F0", size = 84, sha256 = "94fe2301dec70d8fd04576336b868a5c1c6a6ca39a7720dc36c272e353dfb701" },
-]
-required_direct_edges = [
- { caller = "0x0041BCF0", site = "0x0041BD8D", target = "0x0041B7F0", caller_status = "implemented" },
- { caller = "0x0041BCF0", site = "0x0041BF42", target = "0x0041B7F0", caller_status = "implemented" },
-]
 
 [[rules]]
 id = "profile-ime-window-init-authored-106a"
@@ -6771,122 +5241,6 @@ required_body_hashes = [
 ]
 required_direct_edges = [
  { caller = "0x00407DA0", site = "0x00407ED1", target = "0x0040E780", caller_status = "implemented" },
-]
-
-[[rules]]
-id = "handle-manager-acquire-authored-106a"
-addresses = ["0x00405090"]
-expected_count = 1
-expected_bytes = 364
-expected_names = ["sub_405090"]
-origin = "authored_game"
-subsystem = "engine"
-disposition = "authored"
-confidence = "observed"
-evidence = "The complete stable token allocator matches 364 bytes and its 79-byte cleanup surface through the exact wave caller. Texture resource callers reach the same native entry. See docs/HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md."
-required_body_hashes = [
- { address = "0x00405090", size = 364, sha256 = "aac3d820dee1b301e98df7278e7b63e6582a58c73da12ac9da91008f8907d5a8" },
-]
-required_direct_edges = [
- { caller = "0x00401AF0", site = "0x00401B0E", target = "0x00405090", caller_status = "matching" },
- { caller = "0x00404C90", site = "0x00404CA3", target = "0x00405090", caller_status = "matching" },
- { caller = "0x00404D00", site = "0x00404D12", target = "0x00405090", caller_status = "matching" },
-]
-
-[[rules]]
-id = "directinput-error-report-authored-106a"
-addresses = ["0x0040D540"]
-expected_count = 1
-expected_bytes = 22
-expected_names = ["sub_40D540"]
-origin = "authored_game"
-subsystem = "input"
-disposition = "authored"
-confidence = "observed"
-evidence = "The exact 22-byte game reporter forwards the mouse property-failure message, game window and DirectInput title to MessageBoxA. The actual mouse initializer witnesses the private EAX entry."
-required_body_hashes = [
- { address = "0x0040D540", size = 22, sha256 = "25778b72befce238d77f475d00ff88b237cd2e8c3f1f17b592512599636d11bd" },
-]
-required_direct_edges = [
- { caller = "0x0040D810", site = "0x0040D90C", target = "0x0040D540", caller_status = "implemented" },
-]
-
-[[rules]]
-id = "csv-reader-parser-authored-106a"
-addresses = ["0x0040F200"]
-expected_count = 1
-expected_bytes = 575
-expected_names = ["sub_40F200"]
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "The native CSV loader calls this 575-byte parser before resetting its reader-owned iterators. Its switch implements game-specific comment, quote, delimiter and row-commit policy over owned CSV rows; it is not a generic container helper. Complete ordinary C++ exists in the real linked loader context but remains nonexact, including a private target receiver and different code layout. No exact credit is claimed. docs/CSV_FILE_LOADING_2026_10_29.md."
-required_body_hashes = [
- { address = "0x0040F200", size = 575, sha256 = "f4e9faee8679c5af8c0ccb5f5e2061eea6ea553bd9d19f9cddb4e3919a8dc3be" },
-]
-required_direct_edges = [
- { caller = "0x0040F150", site = "0x0040F1CC", target = "0x0040F200", caller_status = "implemented" },
-]
-
-[[rules]]
-id = "select-object-transform-authored-106a"
-addresses = ["0x0041FAD0"]
-expected_count = 1
-expected_bytes = 154
-expected_names = ["sub_41FAD0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "CSelectObject RTTI virtual slot owns complete 154-byte frame-pivot and facing-specific sprite transform. Binding the pivots as const float references makes the typed ordinary source exact 154/154 in exact-first-select-object-transform."
-required_rtti_virtual_bodies = [
- { address = "0x0041FAD0", size = 154, sha256 = "10685039ec3d5eacc9462477dca640e0d83965d1d9a9c604c57b3f4b47267d5c", slot = "0x006C0988", col_slot = "0x006C0950", col = "0x006D782C", type_descriptor = "0x006E6488", type_name_contains = "CSelectObject@@", calls = [{ site = "0x0041FB02", target = "0x004073A0" }, { site = "0x0041FB3C", target = "0x004073E0" }, { site = "0x0041FB5F", target = "0x004073E0" }] },
-]
-
-[[rules]]
-id = "select-scenario-render-authored-106a"
-addresses = ["0x00424A40"]
-expected_count = 1
-expected_bytes = 756
-expected_names = ["sub_424A40"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "CSelectScenario RTTI virtual slot owns the complete 756-byte scenario-selection render policy. The current natural source emits 757 bytes and remains nonexact at +125. No exact credit. docs/SELECT_SCENARIO_REAL_SPRITES_2026_11_02.md."
-required_rtti_virtual_bodies = [
- { address = "0x00424A40", size = 756, sha256 = "be937fa045687cb538a3cb225c90c5de1e8564d59e67981e3274aa79dba81b0b", slot = "0x006C0C20", col_slot = "0x006C0C14", col = "0x006D78E4", type_descriptor = "0x006E64C4", type_name_contains = "CSelectScenario@@", calls = [{ site = "0x00424A4B", target = "0x00401000" }, { site = "0x00424BB4", target = "0x004099F0" }, { site = "0x00424D1B", target = "0x0043F4C0" }] },
-]
-
-[[rules]]
-id = "select-scenario-selection-authored-106a"
-addresses = ["0x004248A0"]
-expected_count = 1
-expected_bytes = 414
-expected_names = ["sub_4248A0"]
-origin = "authored_game"
-subsystem = "ui"
-disposition = "authored"
-confidence = "observed"
-evidence = "CSelectScenario RTTI slot owns the complete input, cursor and transition policy. Complete source emits 414 bytes but remains nonexact at +292. No exact credit. docs/SELECT_SCENARIO_REAL_SPRITES_2026_11_02.md."
-required_rtti_virtual_bodies = [
- { address = "0x004248A0", size = 414, sha256 = "558a77536a6631fa57675cbb6ea153d753cd98908ecaf9469fd12824cda8fcef", slot = "0x006C0C30", col_slot = "0x006C0C14", col = "0x006D78E4", type_descriptor = "0x006E64C4", type_name_contains = "CSelectScenario@@", calls = [{ site = "0x004248AB", target = "0x0043F450" }, { site = "0x004249A7", target = "0x004245D0" }, { site = "0x00424A09", target = "0x0043AE90" }] },
-]
-
-[[rules]]
-id = "network-client-frame-pacing-authored-106a"
-addresses = ["0x0044EAD0"]
-expected_count = 1
-expected_bytes = 573
-expected_names = ["sub_44EAD0"]
-origin = "authored_game"
-subsystem = "network"
-disposition = "authored"
-confidence = "observed"
-evidence = "CNetworkClient RTTI slot owns the complete frame pacing, queue advancement and counter publication policy. Fresh source emits 573 bytes and remains nonexact at +459. No exact credit. docs/NETWORK_CLIENT_PACING_2026_11_04.md."
-required_rtti_virtual_bodies = [
- { address = "0x0044EAD0", size = 573, sha256 = "2ed949cac1de89ef40e7801d90ac8f0da4fc8caad3bd96c3dae23cbdbe747431", slot = "0x006C1778", col_slot = "0x006C1750", col = "0x006D80BC", type_descriptor = "0x006E6924", type_name_contains = "CNetworkClient@@", calls = [{ site = "0x0044EB05", target = "0x0040AC30" }, { site = "0x0044EB12", target = "0x0040AC40" }, { site = "0x0044EC6A", target = "0x0044EA80" }, { site = "0x0044EC75", target = "0x0044EA80" }] },
 ]
 
 [[rules]]
@@ -6967,19 +5321,6 @@ subsystem = "assets"
 disposition = "exclude"
 confidence = "observed"
 evidence = "VC8 SP1 deque<deque<string>>::_Tidy from the existing CSV reader source reproduces the complete 125-byte body: pop every row through the row _Tidy at 0x40FF90, free each block, free the map and clear it. The reader destructor at 0x42E980 tail-enters it. Formerly misclassified as authored CsvReader_clear_rows."
-
-[[rules]]
-id = "battle-object-manager-ctor-authored-106a"
-addresses = ["0x004678F0"]
-expected_count = 1
-expected_bytes = 279
-expected_names = ["sub_4678F0"]
-origin = "authored_game"
-subsystem = "battle"
-disposition = "authored"
-confidence = "observed"
-evidence = "BattleObjectManager constructor; the same source unit compiles its exact members, and the canonical-exact render tail 0x4666A0 and texture binder callers type its +0xD8/+0xDC handles as DesignTextureHandle. Exact credit was withdrawn on 2026-11-14 when those members took the class type; the remaining difference is EH-state scheduling (docs/VC8_SOURCE_SHAPE_PATTERNS.md)."
-
 
 [[rules]]
 id = "vc8-deque-string-range-insert-106a"
