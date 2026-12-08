@@ -55,3 +55,9 @@ address = "0x006B3D80"
 size = 26
 symbol = "?dispose@?$sp_counted_impl_p@V?$w32_regex_traits_implementation@D@re_detail@boost@@@detail@boost@@UAEXXZ"
 rel32_targets = ["??1?$w32_regex_traits_implementation@D@re_detail@boost@@QAE@XZ=0x006B3330", "??3@YAXPAX@Z=0x006898EA"]
+
+[[anchors]]
+address = "0x006AC780"
+size = 93
+symbol = "?extend_stack@?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEXXZ"
+rel32_targets = ["?get_mem_block@re_detail@boost@@YIPAXXZ=0x006B4BC0", "??$raise_error@U?$regex_traits_wrapper@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@boost@@@re_detail@boost@@YAXABU?$regex_traits_wrapper@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@1@W4error_type@regex_constants@1@@Z=0x006A94F0"]

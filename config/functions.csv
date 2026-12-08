@@ -3812,7 +3812,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006AB3F0,3427,0x006AC152,sub_6AB3F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AC160,393,0x006AC2E8,sub_6AC160,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AC2F0,1166,0x006AC77D,sub_6AC2F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006AC780,88,0x006AC7D7,sub_6AC780,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006AC780,93,0x006AC7DC,sub_6AC780,,,unclassified,0.00,,,false,,Hash-attested 1.06a raw PE: the raise_error call at 0x006AC7D3 returns to the add esp/pop esi/ret epilogue at 0x006AC7D8; complete 93-byte boundary,,
 0x006AC7E0,140,0x006AC86B,sub_6AC7E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AC870,94,0x006AC8CD,sub_6AC870,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AC8D0,82,0x006AC921,sub_6AC8D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
