@@ -4,7 +4,7 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/ui/FileListFinalize.cpp"
-sha256 = "1f5825495f33898c19dc85c2697edd84e7ceb087d45b1ca0e10075150696b966"
+sha256 = "5a7d1f41a1359ec13bf8b94557625c8347406c0827fd53c3e3c760691cad3366"
 
 [[sources]]
 path = "src/ui/Tile.hpp"
@@ -41,7 +41,7 @@ sha256 = "c8ab0afa18da3d0b27d099345ad34e57849aa5a39d6ef757549304fb26f0be84"
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-sha256 = "21d7ce312ef4b4f2581d0aec9532bb27a383bbfbb2bfdfc6c633c19dd1ee130c"
+sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[anchors]]
 address = "0x004939C0"

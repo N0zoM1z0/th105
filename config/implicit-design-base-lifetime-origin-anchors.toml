@@ -4,7 +4,7 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/ui/DesignBaseLifetime.hpp"
-sha256 = "8a57eb4b442de77381aa5631cc4171437b447f2219bdffee15cd84a4febc2a43"
+sha256 = "637fd6b1614d9b89e7fc3d4e5e2a65f29835f12aa98a05f047d161466fb97c1b"
 
 [[sources]]
 path = "src/engine/ColorInterface.hpp"
@@ -12,7 +12,7 @@ sha256 = "71db76e78b423b322a52fe5d0b64559238fdb1fc33170b1f2954d7efd051b093"
 
 [[sources]]
 path = "src/ui/SelectConstructor.cpp"
-sha256 = "3ec88b2a6b1b7f60eb2615d1b02728f71f0f289da82694dd5bcea9c6d725e8e9"
+sha256 = "9b512fd94b3c80417fec92eb1712342b40cf82bc0046ee9a0d3de7425aeecd56"
 
 [[sources]]
 path = "src/ui/SelectConstructor.hpp"
@@ -32,7 +32,7 @@ sha256 = "c8ab0afa18da3d0b27d099345ad34e57849aa5a39d6ef757549304fb26f0be84"
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-sha256 = "21d7ce312ef4b4f2581d0aec9532bb27a383bbfbb2bfdfc6c633c19dd1ee130c"
+sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[sources]]
 path = "src/ui/GuideOverlay.hpp"

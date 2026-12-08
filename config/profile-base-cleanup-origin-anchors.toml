@@ -28,7 +28,7 @@ sha256 = "2f2910c48445d0db7171fddd3cb6838235ef34a5d9ab2fc2917d85fd829620b3"
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-sha256 = "21d7ce312ef4b4f2581d0aec9532bb27a383bbfbb2bfdfc6c633c19dd1ee130c"
+sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[sources]]
 path = "src/engine/ColorInterface.hpp"
