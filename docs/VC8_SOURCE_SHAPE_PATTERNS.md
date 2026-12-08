@@ -745,7 +745,16 @@ target lacks, so LTCG does not explain the register.
   42 records) and no POGO product IDs. Remaining unmerged epilogues and block
   order differences are not profile-guided layout.
 - **`update_and_prune` erase rotation, more trials.** For 0x422D30, both
-  `erase(it++)` and swapping the `state_158` test arms make it worse.
+  `erase(it++)` and swapping the `state_158` test arms make it worse. The exact
+  system-effect spelling (a `std::list &` alias, a `while` loop and a const
+  reference token) changes nothing here. Neither does compiling the function
+  alone in its TU or as an explicit `template<>` specialization, so the
+  rotation is not caused by the other code in the TU or by how the template
+  is instantiated.
+- **A conversion operator in a call argument can delay a vtable load.** In
+  `bind_texture` 0x404DF0, `device->SetTexture(stage, *lookup_token(handle))`
+  with a class-typed `handle` loads the device vtable after the lookup call.
+  With `handle.value` it loads it before the call, as the target does.
 - **Callee-save placement in `draw_rect` 0x4012A0.** The target pushes EDI
   before the `filled` test, though only the outline branch uses it; VC8 saves
   EDI inside that branch (394/395). Filled-first order, an `else` arm and

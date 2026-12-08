@@ -1,5 +1,15 @@
 # Texture-stage binding: complete source and call-order recovery
 
+## Pass the raw token to the lookup (2026-12-08)
+
+After the parameter became `DesignTextureHandle` (`34029af9`), the call
+`*lookup_token(handle)` went through the class's conversion operator. VC8 then
+loaded the device vtable after the lookup and the body shrank to 95 bytes.
+Passing `handle.value` restores the native order (vtable into EBP before the
+call, device pointer reloaded after it) and the 102-byte body described below.
+A named `unsigned` copy of the token does the same. The entry frame with the
+dead four-byte slot is still the only difference in kind.
+
 `TitleResourceManager_bind_texture @404DF0` is now source-present in
 `src/assets/TextureStageBinding.cpp`, unit `gpt-web-texture-slot-binding`.
 It remains **nonexact**: ordinary VC8 O2 emits 102 bytes against the complete

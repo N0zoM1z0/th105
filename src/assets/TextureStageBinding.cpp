@@ -12,7 +12,7 @@ void TitleResourceManager::bind_texture(DesignTextureHandle handle, int stage)
         cached_handles_64[stage] = 0;
     } else if (handle != cached_handles_64[stage]) {
         g_d3d_backend.device_020->SetTexture(
-            stage, *lookup_token(handle));
+            stage, *lookup_token(handle.value));
         cached_handles_64[stage] = handle;
     }
 }
