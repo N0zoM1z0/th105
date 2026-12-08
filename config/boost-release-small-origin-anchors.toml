@@ -55,9 +55,3 @@ address = "0x006B3D80"
 size = 26
 symbol = "?dispose@?$sp_counted_impl_p@V?$w32_regex_traits_implementation@D@re_detail@boost@@@detail@boost@@UAEXXZ"
 rel32_targets = ["??1?$w32_regex_traits_implementation@D@re_detail@boost@@QAE@XZ=0x006B3330", "??3@YAXPAX@Z=0x006898EA"]
-
-[[anchors]]
-address = "0x006A4D10"
-size = 32
-symbol = "??1?$clone_impl@U?$error_info_injector@Vruntime_error@std@@@exception_detail@boost@@@exception_detail@boost@@UAE@XZ"
-rel32_targets = ["??1?$error_info_injector@Vruntime_error@std@@@exception_detail@boost@@UAE@XZ=0x006A4CA0"]

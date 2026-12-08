@@ -4307,16 +4307,16 @@ required_direct_edges = [{ caller = "0x00407F80", site = "0x0040805B", target = 
 
 [[rules]]
 id = "boost-release-small-library-106a"
-addresses = ["0x006A0B20", "0x006A43C0", "0x006A4D10", "0x006AD4D0", "0x006ADFE0", "0x006AF860", "0x006B1CC0", "0x006B3CD0", "0x006B3D80"]
+addresses = ["0x006A0B20", "0x006A43C0", "0x006AD4D0", "0x006ADFE0", "0x006AF860", "0x006B1CC0", "0x006B3CD0", "0x006B3D80"]
 vc8_generated_anchor_file = "config/boost-release-small-origin-anchors.toml"
-expected_count = 9
-expected_bytes = 387
-expected_names = ["sub_6A0B20", "sub_6A43C0", "sub_6A4D10", "sub_6AD4D0", "sub_6ADFE0", "sub_6AF860", "sub_6B1CC0", "sub_6B3CD0", "sub_6B3D80"]
+expected_count = 8
+expected_bytes = 355
+expected_names = ["sub_6A0B20", "sub_6A43C0", "sub_6AD4D0", "sub_6ADFE0", "sub_6AF860", "sub_6B1CC0", "sub_6B3CD0", "sub_6B3D80"]
 origin = "third_party"
 subsystem = "boost_regex"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The SHA-pinned Boost 1.40 release-instance probe used by boost-release-library-106a regenerates nine complete COMDATs (the clone_impl<error_info_injector<runtime_error>> destructor, w32_regex_traits::toi, the basic_regex_creator::append_set dispatcher and constructor, perl_matcher::unwind_end, and the checked_delete and sp_counted_impl_p::dispose instances for basic_regex_implementation and w32_regex_traits_implementation, told apart by their native destructor targets) with every non-relocation byte equal, inventory-unique fingerprints and the native call targets. toi and append_set were already named as call targets inside the classified Boost parser bodies."
+evidence = "The SHA-pinned Boost 1.40 release-instance probe used by boost-release-library-106a regenerates eight complete COMDATs (w32_regex_traits::toi, the basic_regex_creator::append_set dispatcher and constructor, perl_matcher::unwind_end, and the checked_delete and sp_counted_impl_p::dispose instances for basic_regex_implementation and w32_regex_traits_implementation, told apart by their native destructor targets) with every non-relocation byte equal, inventory-unique fingerprints and the native call targets. toi and append_set were already named as call targets inside the classified Boost parser bodies."
 
 [[rules]]
 id = "boost-release-library-106a"
