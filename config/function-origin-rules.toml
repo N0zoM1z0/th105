@@ -4307,16 +4307,16 @@ required_direct_edges = [{ caller = "0x00407F80", site = "0x0040805B", target = 
 
 [[rules]]
 id = "boost-release-small-library-106a"
-addresses = ["0x006A43C0", "0x006ADFE0"]
+addresses = ["0x006A0B20", "0x006A43C0", "0x006AD4D0", "0x006ADFE0"]
 vc8_generated_anchor_file = "config/boost-release-small-origin-anchors.toml"
-expected_count = 2
-expected_bytes = 56
-expected_names = ["sub_6A43C0", "sub_6ADFE0"]
+expected_count = 4
+expected_bytes = 249
+expected_names = ["sub_6A0B20", "sub_6A43C0", "sub_6AD4D0", "sub_6ADFE0"]
 origin = "third_party"
 subsystem = "boost_regex"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The SHA-pinned Boost 1.40 release-instance probe used by boost-release-library-106a regenerates both complete small COMDATs (w32_regex_traits::toi and the basic_regex_creator::append_set dispatcher) with every non-relocation byte equal, inventory-unique fingerprints and the native call targets. Both were already named as call targets inside the classified Boost parser bodies."
+evidence = "The SHA-pinned Boost 1.40 release-instance probe used by boost-release-library-106a regenerates four complete COMDATs (w32_regex_traits::toi, the basic_regex_creator::append_set dispatcher, the basic_regex_creator constructor and perl_matcher::unwind_end) with every non-relocation byte equal, inventory-unique fingerprints and the native call targets. toi and append_set were already named as call targets inside the classified Boost parser bodies."
 
 [[rules]]
 id = "boost-release-library-106a"

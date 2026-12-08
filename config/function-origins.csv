@@ -3573,7 +3573,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A0AB0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006A0AF0,third_party,runtime,exclude,observed,boost-original-checked-matcher-leaves-106a
 0x006A0B10,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x006A0B20,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A0B20,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006A0B30,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006A0BC0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A0C00,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
@@ -3826,7 +3826,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006ACC20,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006ACCD0,third_party,boost_regex,exclude,observed,boost-narrow-boost-equivalence-106a
 0x006ACD40,third_party,boost_regex,exclude,observed,boost-release-library-106a
-0x006AD4D0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006AD4D0,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006AD590,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006AD690,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006ADA90,third_party,boost_regex,exclude,observed,boost-narrow-library-106a

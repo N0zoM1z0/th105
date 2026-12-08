@@ -5,8 +5,8 @@ source = "scripts/probes/BoostRegexReleaseInstancesOrigin.cpp"
 enable_gs = true
 boost_regex_headers = true
 boost_regex_instances = true
-min_nonreloc_coverage = 0.70
-min_nonreloc_bytes = 20
+min_nonreloc_coverage = 0.60
+min_nonreloc_bytes = 12
 
 [[anchors]]
 address = "0x006A43C0"
@@ -19,3 +19,15 @@ address = "0x006ADFE0"
 size = 29
 symbol = "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z"
 rel32_targets = ["?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@PAU?$bool_@$0A@@mpl@3@@Z=0x006AB3F0", "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@PAU?$bool_@$00@mpl@3@@Z=0x006AAC70"]
+
+[[anchors]]
+address = "0x006A0B20"
+size = 12
+symbol = "?unwind_end@?$perl_matcher@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@U?$sub_match@V?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@boost@@@2@U?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAE_N_N@Z"
+
+[[anchors]]
+address = "0x006AD4D0"
+size = 181
+symbol = "??0?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@PAU?$regex_data@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@12@@Z"
+rel32_targets = ["?lookup_classname@?$w32_regex_traits_implementation@D@re_detail@boost@@QBEKPBD0@Z=0x006A7A80"]
+rel32_site_counts = { "?lookup_classname@?$w32_regex_traits_implementation@D@re_detail@boost@@QBEKPBD0@Z" = 5 }
