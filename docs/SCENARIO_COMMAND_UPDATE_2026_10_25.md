@@ -1,5 +1,40 @@
 # Scenario command interpreter 00458440
 
+## The continuation sums need 120–296 more named symbols (2026-12-08)
+
+`build/scenario-next/trace_suffix_sort.py` on the selected source logs 977
+`OptLeftWeightTree` sorts. Both remaining sums are two-leaf sorts over the
+same pair:
+
+- `0x00458F4F` is the SDK `end()` that `erase` evaluates first.
+- `0x00458F8B` is the upper check in `scenario_checked_continuation_end`.
+
+The leaves are a named length local (symbol 0x6D7) and a compiler data
+temporary (type 3, symbol 0x7A7). `OptHashNode` weighs a type-3 temporary as
+`(symbol << 6) & 0xFFFF` (0xE9C0) and a named local as
+`((symbol ^ symbol >> 16) & 0x7FF) << 5` (0xDAE0). Data therefore sorts
+first. The target needs length first.
+
+Modeling every logged sort shows which renumberings flip exactly these two
+sorts and no other:
+
+- Moving only the data temporary works when its number modulo 0x400 falls
+  below 0x36B.
+- Any uniform shift of temporaries fails. So does any uniform shift of all
+  symbols.
+- Shifting every **named** symbol at or after any point from 0x3 to 0x6D7
+  by 120–296 works. That is the simplest consistent explanation: the
+  original function declares 120–296 more named symbols before the
+  continuation, such as more locals or more inline-expanded helper
+  parameters. Other named and temporary leaves never straddle a weight
+  boundary in that window.
+
+Code-neutral probes do not measure this cleanly. Discarded `size()` calls add
+nothing. Dead named locals add their own sorts and move other leaves:
+10 locals give 11 differences and 150 give 388. The pop at `0x00458A57` is a
+coloring tie that may follow the same renumbering. Look for a less condensed
+source shape with that many extra named symbols, not a local tweak.
+
 ## Snapshot the result deque's count and capacity
 
 Pass the count and block capacity together after the checked read, and stage
