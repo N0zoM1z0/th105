@@ -13,7 +13,7 @@ normalized_sha256 = "39092c6d5adabcde5c1e73e65d712d12a136a0669112ea2a400bd4508af
 
 [[sources]]
 path = "src/ui/SelectConstructor.cpp"
-normalized_sha256 = "55c158224feb862f8ffbf6e353e5376faa836422aef7f4cfec9b92964b8ffa2d"
+normalized_sha256 = "fe1fc01af5bd40cb041a0a47dcbaa1810ea5eaa479ee519590585ff6c0603645"
 
 [[sources]]
 path = "src/engine/ColorInterface.hpp"
@@ -33,7 +33,7 @@ normalized_sha256 = "77d42bef24d5658f458828a0c9d740484b6d3627ae66f13319711719822
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
-normalized_sha256 = "a1712b3c2767a6d973086b69e5a171979e9555cd14b104dfe85b2cb3749dbdd9"
+normalized_sha256 = "1bae7dfb18782a6712edfdd72670eb5854133635e5af7644a315f7cba78ea5b1"
 
 [[sources]]
 path = "src/ui/GuideOverlay.hpp"
