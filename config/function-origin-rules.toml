@@ -62,7 +62,7 @@ confidence = "observed"
 evidence = "Complete410-instruction/1355-byte request handler from receive opcode5 at41DA9E. Running/dual16-byte key/peer-limit gates, native map lookup, lowest positive report selection, four-position redirect window, six-argument route callback, real peer allocation/insertion/count and packed accept/reject replies establish authored policy. Both RTTI-backed secondary route providers return68-byte data, supporting minimum81-byte reply storage without recovering original capacity. Full source1265/1355 remains nonexact; key148 and private checked-access33 compare exactly as origin-review controls only. Their SDK/generic provenance is unresolved, so neither adds authored/exclusion credit. Connection415340 and worker415D60 are subsequently implemented; the genuine receive-chain mixed COFF/LTCG link now resolves all actual inputs. docs/NETWORK_UDP_REQUEST_2026_10_16.md."
 required_body_hashes = [{ address = "0x00415560", size = 1355, sha256 = "88cfb779934e14a2dae7c87e48c014676e9fb8b000e0817774411a89dfa45ed1" }]
 required_direct_edges = [{ caller = "0x0041D7C0", site = "0x0041DA9E", target = "0x00415560" }]
-required_selected_body_calls = [{ owner = "0x00415560", site = "0x00415619", target = "0x00412A60", target_status = "implemented" }]
+required_selected_body_calls = [{ owner = "0x00415560", site = "0x00415619", target = "0x00412A60", target_status = "matching" }]
 required_dword_values = [
   { address = "0x00415563", value = "0x006BDDD6" },
   { address = "0x006BDDFB", value = "0x006E441C" },
@@ -83,7 +83,7 @@ disposition = "authored"
 confidence = "observed"
 evidence = "Initializer412E10 supplies this entry and UDP owner to native CreateThread at412FA6/412FAF, storing worker6C. Complete201-instruction/682-reachable-byte CFG plus ten skipped internal alignment bytes owns opcode4 probe construction, clamped and peer-accumulated report, five checked native vector accesses, manual peer/endpoint locks, postincrement threshold10 removal and primary state6 transition, and native local-event waits. Ordinary stdcall source returns zero with RET4 and compiles664/692 nonexact; real41C packet control670 and fully resolved genuine mixed COFF/LTCG controls664/670 do not recover the aligned GS frame. No buffer inflation, fabricated callee, ABI facade or new helper exclusion. docs/NETWORK_UDP_PROBE_WORKER_2026_10_16.md."
 required_body_hashes = [{ address = "0x00416F40", size = 692, sha256 = "32a4bac3ae247113a2a9e87691983eb8af62126ceaa2a007e38a24ea1e5cabc4" }]
-required_selected_body_calls = [{ owner = "0x00416F40", site = "0x0041711B", target = "0x00413170", target_status = "implemented" }]
+required_selected_body_calls = [{ owner = "0x00416F40", site = "0x0041711B", target = "0x00413170", target_status = "matching" }]
 required_dword_values = [
   { address = "0x00412FA7", value = "0x00416F40" },
   { address = "0x00412F5B", value = "0x006C0138" },
@@ -168,8 +168,8 @@ confidence = "observed"
 evidence = "Two independently authored UDP send paths call this complete410-byte/125-instruction allocator with their CNetworkUDP packet manager+17C and output token. RTTI-backed native manager lifetime and0x41C packet payload establish the game specialization;16-bit generation/slot policy and lock ownership are implemented with real deque, vectors and free-index list. Source427/410 remains nonexact on aligned GS frame/private stack self and STL helper contexts; all canonical relocations resolve. No new library/helper exclusion. docs/NETWORK_UDP_PACKET_ACQUIRE_2026_10_16.md."
 required_body_hashes = [{ address = "0x00417660", size = 410, sha256 = "ffc37d12373208d75b91a5ce48359fc4247ae7a6775a05e824718ea56cbdd621" }]
 required_direct_edges = [
-  { caller = "0x00416990", site = "0x004169AD", target = "0x00417660", caller_status = "implemented" },
-  { caller = "0x00416B60", site = "0x00416BB5", target = "0x00417660", caller_status = "implemented" },
+  { caller = "0x00416990", site = "0x004169AD", target = "0x00417660", caller_status = "matching" },
+  { caller = "0x00416B60", site = "0x00416BB5", target = "0x00417660", caller_status = "matching" },
 ]
 required_dword_values = [
   { address = "0x004137AB", value = "0x006D6C64" },
@@ -297,7 +297,7 @@ required_body_hashes = [
   { address = "0x00418670", size = 583, sha256 = "32326c72192f86557516f3f1e32b2ca738cf97e8ff35c0f27d0121e1ece7504e" },
 ]
 required_direct_edges = [
-  { caller = "0x00665810", site = "0x00665A6A", target = "0x00407DA0", caller_status = "implemented" },
+  { caller = "0x00665810", site = "0x00665A6A", target = "0x00407DA0", caller_status = "matching" },
   { caller = "0x00407DA0", site = "0x00407E43", target = "0x004147E0", caller_status = "implemented" },
   { caller = "0x00407DA0", site = "0x00407EBE", target = "0x00418670", caller_status = "implemented" },
 ]
@@ -325,9 +325,9 @@ required_dword_values = [
 id = "ui-source-present-exact-caller-helpers-authored-106a"
 addresses = ["0x004098E0", "0x00414E40", "0x00431AC0"]
 skip_matching = true
-expected_count = 2
-expected_bytes = 832
-expected_names = ["sub_414E40", "sub_431AC0"]
+expected_count = 1
+expected_bytes = 104
+expected_names = ["sub_414E40"]
 origin = "authored_game"
 subsystem = "ui"
 disposition = "authored"
@@ -785,7 +785,7 @@ disposition = "exclude"
 confidence = "observed"
 evidence = "SHA-pinned VC8 SP1 rebuild of already-exact src/characters/RosterObjectSpawns.cpp regenerates two std::deque pointer-template COMDAT fingerprints whose complete current-inventory hit sets contain four candidates / 922 bytes. The 0x00417240 clone is also called by the network sender at 0x00416990, so the rebuild proves generated std::deque code shape and relocation identity, not a unique ReimuObject* instantiation or characters-only ownership. Target/compiler hashes, relocation forms, non-relocation coverage, bounded CC tails and clone equivalence groups are replayed fail-closed."
 required_direct_edges = [
-  { caller = "0x00416990", site = "0x00416B37", target = "0x00417240", caller_status = "implemented" },
+  { caller = "0x00416990", site = "0x00416B37", target = "0x00417240", caller_status = "matching" },
 ]
 
 [[rules]]
@@ -1509,32 +1509,6 @@ confidence = "observed"
 evidence = "Canonical-exact CFileList owners carry the complete current VC8 std::deque<std::string>::_Growmap decorated identity to 0x0040FE30. Three independent tracked VC8 objects emit the same 341-byte _Growmap symbol, each calling the corresponding decorated deque<string>::_Xlen helper; fresh _Xlen is 118 bytes versus target 123 because of private SEH/string-error shaping. Target 0x004101F0 builds the deque length-error exception path. Template identity and target STL semantics prove compiler ownership; no authored or byte-exact credit is assigned."
 
 [[rules]]
-id = "ogg-game-audio-runtime-authored-106a"
-addresses = ["0x00418A10", "0x00418B70", "0x00418D10", "0x00419100"]
-skip_matching = true
-expected_count = 1
-expected_bytes = 591
-expected_names = ["sub_419100"]
-origin = "authored_game"
-subsystem = "audio"
-disposition = "authored"
-confidence = "observed"
-evidence = "Current raw audio ownership closes this game-side Ogg/scheduler island independently of exactness. OggDataSource open 0x00418A10 copies the writable callback table 0x006FA194 into separately pinned Xiph ov_open_callbacks and is called with a private ESI receiver by 0x00402A1E. PCM wrapper0x00418B70 is now canonical252 through its actual service graph and is skipped along with open/SFL. Only scheduler419100 remains in this authored-origin rule. Open success calls SFL metadata loader 0x00418D10, whose FileReader/cue/adtl semantics are source-recovered. Startup audio initialization passes 0x00419100 directly to CreateThread; its body implements game cadence and listener signaling."
-
-[[rules]]
-id = "cbitmap-data-loaders-authored-106a"
-addresses = ["0x00419FF0", "0x0041A910", "0x0041ACA0"]
-skip_matching = true
-expected_count = 1
-expected_bytes = 2230
-expected_names = ["sub_419FF0"]
-origin = "authored_game"
-subsystem = "assets"
-disposition = "authored"
-confidence = "observed"
-evidence = "Current CBitmapData RTTI/COL 0x006DCFB0 and primary vtable 0x006D6E10 own authored loader slots1/2/3 at 0x00419FF0/0x0041A910/0x0041ACA0. Slot1 is the 2230-byte BMP loader with PNG fallback and target-proved palette/pixel topology; slot2 passes canonical-exact game callback 0x0041A8E0 into embedded libpng; slot3 is the native FileReaderOwner bitmap loader. Source covers all three loader protocols. Raw file loader41ACA0 and PNG loader41A910 are canonical exact with full EH and skipped by this rule; BMP remains nonexact. The old claim that only stack coloring remained was unproved; the BMP section-size report also included adjacent switch metadata. EH, allocator-interface and reader-provider evidence is separated in docs/CBITMAP_BMP_EH_2026_10_19.md and docs/FILEREADER_OWNER_OPEN_2026_10_19.md."
-
-[[rules]]
 id = "wave-data-resource-loaders-authored-106a"
 addresses = ["0x00419590", "0x00419690"]
 expected_count = 2
@@ -2252,7 +2226,7 @@ required_body_hashes = [
   { address = "0x0046BCA0", size = 398, sha256 = "16e4c866f3f10ab7056cc41a4e7d29389a94e62799d33384c1d00b406e146e4b" },
 ]
 required_direct_edges = [
-  { caller = "0x0046CA80", site = "0x0046CA8F", target = "0x0046BCA0", caller_status = "implemented" },
+  { caller = "0x0046CA80", site = "0x0046CA8F", target = "0x0046BCA0", caller_status = "matching" },
 ]
 required_selected_body_calls = [
   { owner = "0x0046BCA0", site = "0x0046BD41", target = "0x0046B7B0" },
@@ -4116,7 +4090,7 @@ disposition = "exclude"
 confidence = "observed"
 evidence = "Actual FileListFinalize source emits complete CTile deque Growmap341; full canonical bytes, original named length-error/allocation and allfour memmove_s sites resolved.313 nonrelocation bytes unique across inventory with unchanged .70/24/no-tail gate. Parent remains1155/1106 nonexact. docs/FILE_LIST_GROWMAP_ORIGIN_2026_11_01.md."
 required_body_hashes = [{ address = "0x00439D70", size = 341, sha256 = "34552e1f32b437f333d899571905e8ebea659521d75f47c848d81c817823d455" }]
-required_direct_edges = [{ caller = "0x0043A590", site = "0x0043A8D6", target = "0x00439D70", kind = "call", caller_status = "implemented" }]
+required_direct_edges = [{ caller = "0x0043A590", site = "0x0043A8D6", target = "0x00439D70", kind = "call", caller_status = "matching" }]
 
 [[rules]]
 id = "boost-regex-source-core-106a"
@@ -5107,8 +5081,8 @@ required_body_hashes = [
  { address = "0x00455DD0", size = 114, sha256 = "f6b88dffe91a8c0edd0259a2b6de8736c1205801df05e9d5961136c5517f301d" },
 ]
 required_direct_edges = [
- { caller = "0x00456EB0", site = "0x00456FD0", target = "0x00455DD0", caller_status = "implemented" },
- { caller = "0x00456EB0", site = "0x00456FE2", target = "0x00455C50", caller_status = "implemented" },
+ { caller = "0x00456EB0", site = "0x00456FD0", target = "0x00455DD0", caller_status = "matching" },
+ { caller = "0x00456EB0", site = "0x00456FE2", target = "0x00455C50", caller_status = "matching" },
 ]
 
 [[rules]]
@@ -5129,7 +5103,7 @@ required_body_hashes = [
 ]
 required_direct_edges = [
  { caller = "0x00456A30", site = "0x00456AF4", target = "0x00456550", caller_status = "unclassified" },
- { caller = "0x00456EB0", site = "0x00456FFF", target = "0x00456A30", caller_status = "implemented" },
+ { caller = "0x00456EB0", site = "0x00456FFF", target = "0x00456A30", caller_status = "matching" },
 ]
 
 [[rules]]
