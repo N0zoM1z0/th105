@@ -2247,6 +2247,26 @@ def validate_rule_evidence(
             continue
         if actual_hash != body["sha256"]:
             errors.append(f"{rule_id}: body 0x{address:08X} SHA-256 differs")
+    for throw in rule.get("required_throw_info_unwind", []):
+        address = int(str(throw["address"]), 0)
+        info = int(str(throw["throw_info"]), 0)
+        type_name = str(throw["type_name"]).encode("ascii") + b"\0"
+        if f"0x{address:08X}".upper() not in selected_addresses:
+            errors.append(f"{rule_id}: throw-info destructor 0x{address:08X} is not selected")
+            continue
+        try:
+            attributes, unwind, forward, array = struct.unpack("<IIII", read_pe(info, 16))
+            count, first = struct.unpack("<II", read_pe(array, 8))
+            descriptor = struct.unpack("<I", read_pe(first + 4, 4))[0]
+            name = read_pe(descriptor + 8, len(type_name))
+        except (ValueError, struct.error) as exc:
+            errors.append(f"{rule_id}: throw info 0x{info:08X}: {exc}")
+            continue
+        if attributes != 0 or forward != 0 or unwind != address or count < 1 or name != type_name:
+            errors.append(
+                f"{rule_id}: throw info 0x{info:08X} does not unwind {throw['type_name']} "
+                f"through 0x{address:08X}"
+            )
     for context in rule.get("required_caller_context_hashes", []):
         owner = int(str(context["owner"]), 0)
         address = int(str(context["address"]), 0)

@@ -281,6 +281,31 @@ class WorkflowToolingTests(unittest.TestCase):
         self.assertTrue(verify(rule, [source], [source], b"", lambda *_: body))
         self.assertTrue(verify(rule, [source], [{**source, "size": "6"}, target], b"", lambda *_: body))
 
+    def test_throw_info_unwind_names_the_thrown_type(self) -> None:
+        row = {"address": "0x00401000", "size": "32", "status": "unclassified"}
+        name = b".?AVthrown@@\0"
+        memory = {
+            0x402000: struct.pack("<IIII", 0, 0x401000, 0, 0x402100),
+            0x402100: struct.pack("<II", 1, 0x402200),
+            0x402204: struct.pack("<I", 0x402300),
+            0x402308: name,
+        }
+
+        def read(address: int, size: int) -> bytes:
+            return memory[address][:size]
+
+        witness = {"address": row["address"], "throw_info": "0x00402000",
+                   "type_name": ".?AVthrown@@"}
+        rule = {"id": "throw-info-control", "required_throw_info_unwind": [witness]}
+        verify = self.origins.validate_rule_evidence
+        self.assertEqual(verify(rule, [row], [row], b"", read), [])
+        self.assertTrue(verify(rule, [], [row], b"", read))
+        other = {**witness, "type_name": ".?AVother@@"}
+        self.assertTrue(verify({**rule, "required_throw_info_unwind": [other]}, [row], [row], b"", read))
+        moved = {**witness, "address": "0x00401010"}
+        moved_row = {**row, "address": "0x00401010"}
+        self.assertTrue(verify({**rule, "required_throw_info_unwind": [moved]}, [moved_row], [moved_row], b"", read))
+
     def test_import_thunk_witness_resolves_pe_iat_name(self) -> None:
         data = bytearray(0x1500)
         struct.pack_into("<I", data, 0x3C, 0x80)
