@@ -1614,6 +1614,21 @@ confidence = "observed"
 evidence = "Canonical-exact SecondaryAnimationRenderRuntimeView::initialize carries the full VC8 decorated std::vector<unsigned>::at identity to 0x0040C100. Target code is the checked-vector bounds/iterator validation lowering with _Xran and invalid-parameter calls. Exact-caller template identity proves compiler ownership; no authored credit is assigned."
 
 [[rules]]
+id = "vc8-string-insert-caller-identity-106a"
+addresses = ["0x0040F9E0"]
+expected_count = 1
+expected_bytes = 244
+expected_names = ["sub_40F9E0"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The canonical-exact CSV parser 0x0040F200 binds its direct call at 0x0040F3E3 to the full VC8 decorated std::basic_string<char>::insert(iterator, char). Under the static runtime that member is instantiated from the SDK headers in game code, as with the c_str and rfind string rules."
+required_direct_edges = [
+ { caller = "0x0040F200", site = "0x0040F3E3", target = "0x0040F9E0", caller_status = "matching" },
+]
+
+[[rules]]
 id = "vc8-stl-members-caller-identity-106a"
 addresses = ["0x00404400", "0x00413420", "0x004136E0", "0x00413E80", "0x004172C0", "0x00417A90", "0x0041C320", "0x0041D160", "0x00435FF0", "0x00460C10", "0x00461A30"]
 expected_count = 11
