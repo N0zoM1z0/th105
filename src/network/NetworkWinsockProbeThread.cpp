@@ -1,4 +1,6 @@
 #include "engine/CriticalSectionWrapper.hpp"
+#include "network/NetworkUdpPacketPool.hpp"
+#include "network/NetworkWinsockPeerRemoval.hpp"
 #include <vector>
 #include <string.h>
 
@@ -19,6 +21,13 @@ struct NetworkProbePeer20 {
     unsigned int reported_value_1c;
 };
 
+#pragma pack(push, 1)
+struct NetworkProbeReport5 {
+    unsigned char opcode_00;
+    unsigned int capacity_01;
+};
+#pragma pack(pop)
+
 struct NetworkUdpProbeWorkerView {
     unsigned char unreviewed_000[0x28];
     unsigned int socket_028;
@@ -37,36 +46,37 @@ struct NetworkUdpProbeWorkerView {
     CriticalSectionWrapper peer_lock_120;
     unsigned char unreviewed_13c[8];
     unsigned int state_144;
-
-    void remove_peer(unsigned int slot);
 };
 
 extern "C" unsigned long __stdcall network_udp_service_thread_416f40(void *parameter)
 {
     NetworkUdpProbeWorkerView *owner = static_cast<NetworkUdpProbeWorkerView *>(parameter);
+    unsigned int slot;
     void *timer_event = CreateEventA(0, 0, 0, 0);
-    // Only the five transmitted bytes are established; the original larger
-    // local storage type and aligned frame remain unresolved.
-    unsigned char packet[5];
-    packet[0] = 4;
+    NetworkUdpPacketStorage storage;
+    NetworkProbeReport5 &report =
+        *reinterpret_cast<NetworkProbeReport5 *>(storage.packet.payload_1c);
+    report.opcode_00 = 4;
     while (owner->running_074) {
         const unsigned int active = owner->active_count_118;
         const unsigned long wait_ms = 500 / (active + 1) + 1;
-        unsigned int reported = owner->limit_11c < active ? 0 : owner->limit_11c - active;
+        if (owner->limit_11c < active)
+            report.capacity_01 = 0;
+        else
+            report.capacity_01 = owner->limit_11c - active;
         EnterCriticalSection(&owner->peer_lock_120.critical_section_04);
-        for (unsigned int slot = 0; slot < owner->peers_108.size(); ++slot) {
+        for (slot = 0; slot < owner->peers_108.size(); ++slot) {
             if (owner->peers_108[slot].slot_10 != -1)
-                reported += owner->peers_108[slot].reported_value_1c;
+                report.capacity_01 += owner->peers_108[slot].reported_value_1c;
         }
         LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
-        memcpy(packet + 1, &reported, sizeof(reported));
-        for (unsigned int slot = 0; slot < owner->peers_108.size(); ++slot) {
+        for (slot = 0; slot < owner->peers_108.size(); ++slot) {
             EnterCriticalSection(&owner->peer_lock_120.critical_section_04);
             if (owner->peers_108[slot].slot_10 != -1) {
-                sendto(owner->socket_028, reinterpret_cast<const char *>(packet), 5, 0,
+                sendto(owner->socket_028, reinterpret_cast<const char *>(&report), 5, 0,
                        owner->peers_108[slot].endpoint_00, 16);
                 if (owner->peers_108[slot].probe_count_14++ >= 10)
-                    owner->remove_peer(slot);
+                    reinterpret_cast<NetworkWinsockPeerRemovalView *>(owner)->remove_peer(slot);
                 LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
                 WaitForSingleObject(timer_event, wait_ms);
             } else {
@@ -75,7 +85,7 @@ extern "C" unsigned long __stdcall network_udp_service_thread_416f40(void *param
         }
         EnterCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
         if (owner->state_144 == 0) {
-            sendto(owner->socket_028, reinterpret_cast<const char *>(packet), 5, 0,
+            sendto(owner->socket_028, reinterpret_cast<const char *>(&report), 5, 0,
                    owner->endpoint_0c0, 16);
             if (owner->probe_count_0d4++ >= 10)
                 owner->state_144 = 6;

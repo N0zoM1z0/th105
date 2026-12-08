@@ -1630,6 +1630,23 @@ class LinkedPeTests(unittest.TestCase):
             with self.assertRaises(ValueError): replay(bad)
         with self.assertRaises(ValueError): replay(ref, b"\xb8" + struct.pack("<I", src) + b"\xc3")
 
+    def test_ten_byte_loop_padding_chain_requires_both_sites_and_an_aligned_head(self):
+        # Probe worker 416F40: JMP over LEA ESP,[ESP+0]; LEA ECX,[ECX+0] to a loop head.
+        code = bytes.fromhex("33c033c9eb0a" "8da42400000000" "8d4900" "c3")
+        sites = {self.start + 6, self.start + 13}
+        self.assertEqual(len(linked.decode_closed_body(code, self.start, alignment_sites=sites)), 6)
+        for bad_sites in ({self.start + 6}, {self.start + 13}):
+            with self.subTest(sites=sorted(bad_sites)), self.assertRaises(ValueError):
+                linked.decode_closed_body(code, self.start, alignment_sites=bad_sites)
+        # The ESP form must still end in padding or an aligned reachable head.
+        unaligned = bytes.fromhex("33c0eb07" "8da42400000000" "c3")
+        with self.assertRaises(ValueError):
+            linked.decode_closed_body(unaligned, self.start, alignment_sites={self.start + 4})
+        # A two-byte MOV EDI,EDI is still compact-switch padding only.
+        mov_pad = bytes.fromhex("33c033c933d233c033c933d233c0eb02" "8bff" "c3")
+        with self.assertRaises(ValueError):
+            linked.decode_closed_body(mov_pad, self.start, alignment_sites={self.start + 16})
+
     def test_internal_terminal_jump_requires_complete_owned_return_graph(self):
         # DDS4094E0 has a remote failure block after RET, jumping to its epilogue.
         code = b"\x74\x01\xc3\xeb\xfd"

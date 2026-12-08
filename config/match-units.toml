@@ -19178,24 +19178,6 @@ address = "0x00413080"
 symbol_base = "?bind_udp_socket@th105@@YG_NPAVNetworkUdpInitializeView@1@H@Z"
 rel32_targets = ["?show_winsock_error@th105@@YGXPBD@Z=0x0041DEF0"]
 
-[units.cross-v106a-network-winsock-probe-thread]
-kind = "probe"
-source = "src/network/NetworkWinsockProbeThread.cpp"
-object = "build/match-units/CrossV106a_NetworkWinsockProbeThread.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = true
-notes = "Complete692-byte native UDP service callback: local auto-reset event; five-byte opcode4 report; dynamic peer-vector sums/checks; manual peer/endpoint locks; postincrement removal/state6 thresholds; two local-event wait sites; zero RET4. Selected minimum storage source664/692 nonexact. Known41C packet control670 and real resolved peer-source mixed COFF/LTCG controls664/670 do not establish original aligned GS storage. Definition retains the initializer's existing native callback symbol. No shared headers, forced ABI, inflated packet or exact credit."
-
-[[units.cross-v106a-network-winsock-probe-thread.functions]]
-address = "0x00416F40"
-symbol_base = "_network_udp_service_thread_416f40@4"
-rel32_targets = [
-  "_sendto@24=0x006898CC",
-  "?remove_peer@NetworkUdpProbeWorkerView@th105@@QAEXI@Z=0x00413170",
-  "_invalid_parameter_noinfo=0x0068A143",
-  "@__security_check_cookie@4=0x00689D25",
-]
-
 [units.gpt-web-iku-action-state]
 kind = "probe"
 source = "src/characters/IkuActionState.cpp"
@@ -32772,4 +32754,35 @@ rel32_targets = [
   "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAEXXZ=0x004143E0",
   "?equal_range@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@V123@@2@ABI@Z=0x004136E0",
   "__invalid_parameter_noinfo=0x0068A143",
+]
+
+[units.exact-first-network-probe-thread-linked]
+kind = "linked_candidate"
+source = "src/network/NetworkWinsockProbeThread.cpp"
+object = "build/match-units/ExactFirst_NetworkProbeThreadLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+linked_coff_sources = ["src/network/NetworkWinsockPeerRemoval.cpp"]
+link_import_targets = ["_sendto@24=0x006898CC"]
+link_data_targets = [
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__CreateEventA@16=__imp__CreateEventA@16",
+  "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
+  "__imp__CloseHandle@4=__imp__CloseHandle@4",
+]
+notes = "UDP probe/report thread under LTCG. The five-byte report is a packed view over the shared eight-byte-aligned UDP packet storage; peer removal is the real COFF member."
+
+[[units.exact-first-network-probe-thread-linked.functions]]
+address = "0x00416F40"
+symbol_base = "_network_udp_service_thread_416f40@4"
+export_name = "_network_udp_service_thread_416f40@4"
+alignment_sites = ["0x00417046", "0x0041704D"]
+rel32_targets = [
+  "_sendto@24=0x006898CC",
+  "?remove_peer@NetworkWinsockPeerRemovalView@th105@@QAEXI@Z=0x00413170",
+  "__invalid_parameter_noinfo=0x0068A143",
+  "@__security_check_cookie@4=0x00689D25",
 ]

@@ -811,11 +811,15 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
                     and operands[1].type == capstone.x86.X86_OP_MEM
                     and operands[0].reg == operands[1].mem.base
                     and not (operands[1].mem.index or operands[1].mem.disp or operands[1].mem.segment))
-        compound_nop = compact and instruction.bytes.hex() in {"90", "8bff", "8da42400000000"}
+        # VC8 pads ten bytes before a loop head as LEA ESP,[ESP+0] followed
+        # by LEA ECX,[ECX+0]; the seven-byte ESP form may lead into another site.
+        esp_lea = instruction.bytes.hex() == "8da42400000000"
+        compound_nop = esp_lea or compact and instruction.bytes.hex() in {"90", "8bff"}
         if not (loop_lea or compound_nop):
             raise ValueError("declared alignment is not unreachable neutral VC8 loop padding")
         resume = site + instruction.size
-        if not (compact and resume in alignment_sites) and (resume % 16 or resume not in reached):
+        chained = resume in alignment_sites and (compact or esp_lea)
+        if not chained and (resume % 16 or resume not in reached):
             raise ValueError("declared loop padding does not end at a reachable aligned instruction")
     if inferred_alignment is not None:
         inferred_alignment.update(alignment_sites)

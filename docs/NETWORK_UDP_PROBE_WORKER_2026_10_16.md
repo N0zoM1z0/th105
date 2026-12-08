@@ -1,5 +1,28 @@
 # UDP probe and timeout worker
 
+## One SIB byte left under LTCG (2026-12-08)
+
+`exact-first-network-probe-thread-linked` emits the complete 692-byte worker
+with the native aligned GS frame, the ten-byte loop padding at `0x00417046`,
+and every call and relocation in place. Only `0x004170A4` differs: the send
+loop's first `slot_10 != -1` check uses `[EBX+EAX+10]` where the target uses
+`[EAX+EBX+10]`.
+
+- The report is a packed `{opcode, capacity}` view over the shared
+  `NetworkUdpPacketStorage`. The capacity is summed directly in the packet,
+  as the target's `ADD [ESP+35],EDX` does. An `if/else` store of zero keeps
+  the target's immediate store; a conditional expression merges the stores.
+- Declaring one `slot` index before `CreateEventA`, shared by both loops,
+  fixes the probe-count address `[EBX+ECX+14]`. With per-loop indices, or
+  with the declaration after the event, the packet or the loop, both
+  addresses are reversed.
+- Neutral for the remaining check: a named slot value, an unsigned
+  comparison, a peer reference, a reversed comparison and swapped branches.
+
+The comparator now accepts this padding outside compact switches: a
+seven-byte `LEA ESP,[ESP+0]` followed by a declared site that ends at an
+aligned loop head (`tests/test_linked_pe.py`).
+
 ## Observed target, registration and boundary
 
 The original Japanese TH10.5 v1.06a executable has SHA-256
