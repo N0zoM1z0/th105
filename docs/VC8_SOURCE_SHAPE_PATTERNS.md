@@ -751,6 +751,16 @@ target lacks, so LTCG does not explain the register.
   alone in its TU or as an explicit `template<>` specialization, so the
   rotation is not caused by the other code in the TU or by how the template
   is instantiated.
+- **Check whether a tie depends on symbol numbering before chasing it.** A
+  diagnostic-only `static __forceinline void probe(int p0, ...) {}` called
+  with K zeros at the top of a function adds K inline parameter symbols and
+  emits no code. In Scenario `0x00458440`, K=255–285 fixes both remaining sums
+  (see [the Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md)). K from 1
+  to 256 or 512 changes nothing in `0x00422D30`, `0x0045D040`, `0x0046C930`,
+  `0x0041FAD0`, `0x00411FA0` or `0x0040B000` (linked). Those residuals are
+  not caused by symbol numbering, so renumbering source changes will not fix
+  them. Scenario's symbols are near 0x7FF, where the named-local weight wraps,
+  which may be why only it responds. Never select the probe itself.
 - **A conversion operator in a call argument can delay a vtable load.** In
   `bind_texture` 0x404DF0, `device->SetTexture(stage, *lookup_token(handle))`
   with a class-typed `handle` loads the device vtable after the lookup call.
