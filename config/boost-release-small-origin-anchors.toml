@@ -1,0 +1,21 @@
+schema_version = 1
+target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
+compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
+source = "scripts/probes/BoostRegexReleaseInstancesOrigin.cpp"
+enable_gs = true
+boost_regex_headers = true
+boost_regex_instances = true
+min_nonreloc_coverage = 0.70
+min_nonreloc_bytes = 20
+
+[[anchors]]
+address = "0x006A43C0"
+size = 27
+symbol = "?toi@?$w32_regex_traits@D@boost@@QBEHAAPBDPBDH@Z"
+rel32_targets = ["??$global_toi@DV?$w32_regex_traits@D@boost@@@re_detail@boost@@YAHAAPBDPBDHABV?$w32_regex_traits@D@1@@Z=0x006A3CC0"]
+
+[[anchors]]
+address = "0x006ADFE0"
+size = 29
+symbol = "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z"
+rel32_targets = ["?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@PAU?$bool_@$0A@@mpl@3@@Z=0x006AB3F0", "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@PAU?$bool_@$00@mpl@3@@Z=0x006AAC70"]

@@ -4306,6 +4306,19 @@ required_body_hashes = [{ address = "0x0040D3F0", size = 331, sha256 = "ef5bbfad
 required_direct_edges = [{ caller = "0x00407F80", site = "0x0040805B", target = "0x0040D3F0", caller_status = "matching" }]
 
 [[rules]]
+id = "boost-release-small-library-106a"
+addresses = ["0x006A43C0", "0x006ADFE0"]
+vc8_generated_anchor_file = "config/boost-release-small-origin-anchors.toml"
+expected_count = 2
+expected_bytes = 56
+expected_names = ["sub_6A43C0", "sub_6ADFE0"]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The SHA-pinned Boost 1.40 release-instance probe used by boost-release-library-106a regenerates both complete small COMDATs (w32_regex_traits::toi and the basic_regex_creator::append_set dispatcher) with every non-relocation byte equal, inventory-unique fingerprints and the native call targets. Both were already named as call targets inside the classified Boost parser bodies."
+
+[[rules]]
 id = "boost-release-library-106a"
 addresses = ["0x00443B30", "0x006A0B30", "0x006A1560", "0x006A16B0", "0x006A1990", "0x006A1AE0", "0x006A1DF0", "0x006A1F70", "0x006A20E0", "0x006A22D0", "0x006A24E0", "0x006A2580", "0x006A2640", "0x006A2730", "0x006A2F10", "0x006A3050", "0x006A3200", "0x006A33D0", "0x006A3630", "0x006A3B00", "0x006A4310", "0x006A73B0", "0x006A7430", "0x006A7500", "0x006A7EE0", "0x006A80E0", "0x006A8680", "0x006A8790", "0x006A9600", "0x006A9BC0", "0x006AC2F0", "0x006ACD40", "0x006ADAF0", "0x006ADBA0", "0x006AE420", "0x006AE820", "0x006AEBC0", "0x006AEE10", "0x006AF070", "0x006AF400", "0x006AF4B0", "0x006B17F0", "0x006B1CE0", "0x006B2B90", "0x006B2C20", "0x006B2D60", "0x006B2FC0", "0x006B3420", "0x006B3DA0", "0x006B4430"]
 expected_count = 50
