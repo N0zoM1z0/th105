@@ -44,7 +44,11 @@ reference or inline accessors, a hoisted lock pointer, loop and condition
 forms, `sockaddr`-typed `sendto`, or a combined sender+probe TU. Only the IV
 numbers moved. Per-loop indices add one copy after `slot_10`. The numbers
 are not drawn from `_CurTmpvarSymNum`, which is written once in this
-function. The local tracer is `build/udp-probe-linked/ltcg_sort_trace.py`. It replays
+function. `SymAlloc` (`0x10BEF1D0`) recycles freed symbol records and keeps their
+old numbers. Even so, linking the UDP initializer as a CIL input alongside
+the probe (so other LTCG functions compile in the same link) leaves every
+begin-copy number unchanged. These numbers depend neither on the caller's
+named locals nor on compile order in the link. The local tracer is `build/udp-probe-linked/ltcg_sort_trace.py`. It replays
 the recorded `.link.json` command under gdb and reuses the helper seed in
 `build/scenario-command-work/scenario-suffix-global.gdb`.
 
