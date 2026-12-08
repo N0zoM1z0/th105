@@ -1,5 +1,20 @@
 # Shared scene update and interpolation receiver
 
+## Byte easing: one load placement left (2026-12-08)
+
+Reading `start` and `end` once into locals turns the byte interpolator from
+214/211 bytes and 145 differences into 211/211. Only the `start` load
+differs: VC8 hoists it above the first `jae`, while the target loads it after
+that branch. The float twin `0x00450290` stays exact.
+
+The inline-field source reloads `start` in the easing branch, because the
+current-byte pointer takes EDI. The target keeps `start` in EDI and reads the
+byte through EBX. Four ways of deferring the read keep the load after the
+branch but swap ESI and EDI between `entry` and `start`: an in-condition
+`(start = entry->start_04) == end`, a nested `elapsed < end` block, a
+`start` local in the final `else`, and a nested `else`. Declaration order,
+`const` and the form of the `value` store have no effect.
+
 This change replaces the separate method-only interpolation view with the same
 0x94-byte `SceneRenderClusterUpdateView` already used by the actual scene update.
 The shared declaration lives in `src/ui/SceneRenderClusterRuntime.hpp`; the old
