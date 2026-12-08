@@ -69,7 +69,10 @@ call at `0x004080DF` matches in place. An explicit `end()` followed by
 
 The parent still saves ESI on the taken path instead of before the pending
 scene branch, and restores it before the enter hook rather than at return.
-Linking through the real control worker does not change those save points.
+Linking through the real control worker does not change those save points. Wrapping the body in a single `if (pending)` block instead of the early
+`return` emits identical code (2026-12-08). The early exit already shares the
+final epilogue in the target, so the difference is where VC8 places the ESI
+save, not the block layout.
 The 281-byte retirement callback stays exact; the control worker's 771-byte
 payload, catch and EH are unchanged. See `build/scene-current/selected-formal.json`,
 `selected-helper-replay.json` and `build/worker-current/scene-helper-consumer.txt`.
