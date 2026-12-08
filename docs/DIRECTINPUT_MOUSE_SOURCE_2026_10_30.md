@@ -1,5 +1,24 @@
 # Complete DirectInput mouse bootstrap source
 
+## The optimize pragma is the remaining cost (2026-12-08)
+
+The selected source turns off global optimization around
+`initialize_mouse_device` to keep the property-error reporter out of line.
+That gives the extra `push ebp` frame and repeated global loads (311 against
+282 bytes).
+
+- Without the pragma, and with the reporter used at all four error sites,
+  the body matches the target except that the fourth site is also inlined.
+  The target inlines the first three and keeps the fourth as an EAX-argument
+  call to `0x0040D540`. That fits LTCG stopping inlining partway through.
+  `0x0040D540` then has no out-of-line body to compare.
+- `__declspec(noinline)` on the reporter keeps the call but loses the private
+  EAX ABI: the reporter grows from 22 to 25 bytes and the call pushes its
+  argument.
+
+The original reporter has a single E8 caller. The open question is which
+LTCG inlining limit or caller property leaves only that site out of line.
+
 The current linked unit preserves the call to the [exact 22-byte
 reporter](DIRECTINPUT_ERROR_REPORT_2026_11_04.md). Its mouse initializer
 is 311 bytes and remains nonexact. The earlier 296-byte inline control is
