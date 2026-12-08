@@ -1942,6 +1942,40 @@ required_tail_jumps = [
 ]
 
 [[rules]]
+id = "generated-container-tail-aliases-2-106a"
+addresses = ["0x00404080", "0x0041B970", "0x004222E0", "0x0045FD60", "0x00462AA0"]
+expected_count = 5
+expected_bytes = 25
+expected_names = ["sub_404080", "sub_41B970", "sub_4222E0", "sub_45FD60", "sub_462AA0"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Each candidate is one complete five-byte E9 tail alias to an independently excluded VC8-generated container COMDAT, the same shape as generated-container-tail-aliases-106a. Canonical-exact linked units already bind 0x00404080 as the decorated std::list<T*> destructor and 0x0041B970 as the decorated std::map<unsigned,PackageFileIndexNode> destructor; the other three are reached only from EH unwind funclets."
+required_tail_jumps = [
+ { address = "0x00404080", target = "0x00408A00", target_origin = "compiler_generated" },
+ { address = "0x0041B970", target = "0x0041C8D0", target_origin = "compiler_generated" },
+ { address = "0x004222E0", target = "0x00422260", target_origin = "compiler_generated" },
+ { address = "0x0045FD60", target = "0x0045FC80", target_origin = "compiler_generated" },
+ { address = "0x00462AA0", target = "0x00461AF0", target_origin = "compiler_generated" },
+]
+
+[[rules]]
+id = "boost-regex-tail-alias-106a"
+addresses = ["0x006B3CC0"]
+expected_count = 1
+expected_bytes = 5
+expected_names = ["sub_6B3CC0"]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "One complete five-byte E9 tail alias to the excluded Boost.Regex perl_matcher body at 0x006B3420. Canonical-exact Boost units bind it as the decorated perl_matcher::find, and its only direct caller 0x00444157 lies in excluded Boost code."
+required_tail_jumps = [
+ { address = "0x006B3CC0", target = "0x006B3420", target_origin = "third_party" },
+]
+
+[[rules]]
 id = "vc8-runtime-tail-aliases-106a"
 addresses = ["0x00665B8A", "0x006898EA", "0x0068AA26", "0x0068B1B7"]
 expected_count = 4

@@ -84,7 +84,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00403EB0,compiler_generated,std,exclude,observed,vc8-string-default-constructor-106a
 0x00403ED0,authored_game,audio,authored,observed,canonical-exact-authored
 0x00403F60,authored_game,audio,authored,observed,canonical-exact-authored
-0x00404080,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00404080,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-2-106a
 0x00404090,compiler_generated,runtime,exclude,inferred,game-primary-vtable-scalar-deleting-destructors-106a
 0x004040B0,compiler_generated,runtime,exclude,observed,handle-manager-list-uint-sentinel-generated-106a
 0x004040D0,authored_game,audio,authored,observed,bgm-stream-lifetime-authored-106a
@@ -596,7 +596,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041B880,authored_game,assets,authored,observed,canonical-exact-authored
 0x0041B890,compiler_generated,runtime,exclude,observed,vc8-scalar-deleting-wrappers-106a
 0x0041B8C0,authored_game,assets,authored,observed,canonical-exact-authored
-0x0041B970,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0041B970,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-2-106a
 0x0041B980,authored_game,assets,authored,observed,canonical-exact-authored
 0x0041BA70,authored_game,assets,authored,observed,package-archive-loader-authored-106a
 0x0041BCF0,authored_game,assets,authored,observed,package-file-index-register-authored-106a
@@ -773,7 +773,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004221E0,compiler_generated,std,exclude,observed,vc8-generated-frame-vector-106a
 0x00422260,compiler_generated,std,exclude,observed,vc8-generated-frame-vector-106a
 0x004222B0,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a
-0x004222E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x004222E0,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-2-106a
 0x004222F0,compiler_generated,runtime,exclude,observed,vc8-generated-effect-resources-emitted-106a
 0x00422660,authored_game,battle,authored,observed,canonical-exact-authored
 0x004226F0,compiler_generated,runtime,exclude,inferred,game-primary-vtable-scalar-deleting-destructors-106a
@@ -1852,7 +1852,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0045FC80,compiler_generated,runtime,exclude,observed,vc8-generated-character-destructor-emitted-106a
 0x0045FD10,compiler_generated,battle,exclude,observed,vc8-generated-pat-group-lifetime-std-comdats-106a
 0x0045FD50,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-106a
-0x0045FD60,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0045FD60,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-2-106a
 0x0045FD70,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0045FFD0,authored_game,battle,authored,observed,canonical-exact-authored
 0x004601E0,compiler_generated,runtime,exclude,observed,vc8-scalar-deleting-wrappers-106a
@@ -1887,7 +1887,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461A30,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00461AF0,compiler_generated,battle,exclude,observed,vc8-generated-pat-deque-tidy-106a
 0x00461B70,authored_game,battle,authored,observed,fighter-pat-resource-loader-authored-106a
-0x00462AA0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00462AA0,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-2-106a
 0x00462AB0,authored_game,characters,authored,observed,canonical-exact-authored
 0x00462CE0,authored_game,characters,authored,observed,canonical-exact-authored
 0x00463070,authored_game,battle,authored,observed,canonical-exact-authored
@@ -3892,7 +3892,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006B3420,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006B36E0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006B3790,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x006B3CC0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B3CC0,third_party,boost_regex,exclude,observed,boost-regex-tail-alias-106a
 0x006B3CD0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006B3CF0,third_party,boost_regex,exclude,observed,boost-narrow-boost-equivalence-106a
 0x006B3D80,unknown,,review,unknown,ida-1.06a-initial-inventory
