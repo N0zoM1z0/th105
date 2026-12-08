@@ -4345,6 +4345,54 @@ required_rtti_virtual_bodies = [
 ]
 
 [[rules]]
+id = "directinput-keyboard-format-table-bytes-106a"
+addresses = ["0x0067A4B4", "0x0067A4C4", "0x0067A534", "0x0067A544"]
+expected_count = 4
+expected_bytes = 8
+expected_names = ["nullsub_10", "nullsub_11", "nullsub_12", "nullsub_13"]
+origin = "third_party"
+subsystem = "input"
+disposition = "exclude"
+confidence = "observed"
+evidence = "These four IDA nullsub candidates are not code. They are the dwOfs bytes of entries 0xC2, 0xC3, 0xCA and 0xCB in the 256-entry DirectX SDK c_dfDIKeyboard DIOBJECTDATAFORMAT array at 0x00679890..0x0067A88F, which dinput8.lib places in the code section. Every entry is {&GUID_Key, n, 0x8000000C | n << 8, 0}, and 0x006CD094 holds GUID_Key {55728220-D33C-11CF-BFC7-444553540000}. Nothing references the four addresses."
+required_body_hashes = [
+ { address = "0x0067A4B4", size = 3, sha256 = "b6cbececf1b07e74f37d57710c68c31f0b92cb08d51093252b321b07542e177b" },
+ { address = "0x0067A4C4", size = 1, sha256 = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e" },
+ { address = "0x0067A534", size = 3, sha256 = "3fff558ea4408e78b205c904e20172ad960377991383d4320f83152704831198" },
+ { address = "0x0067A544", size = 1, sha256 = "383e5d7d58caa41ce723cf16af471b38f6ee9065c032d07fa6bef1678cb72f1d" },
+]
+required_dword_values = [
+ { address = "0x0067A4B0", value = "0x006CD094" },
+ { address = "0x0067A4B4", value = "0x000000C2" },
+ { address = "0x0067A4B8", value = "0x8000C20C" },
+ { address = "0x0067A4BC", value = "0x00000000" },
+ { address = "0x0067A4C0", value = "0x006CD094" },
+ { address = "0x0067A4C4", value = "0x000000C3" },
+ { address = "0x0067A4C8", value = "0x8000C30C" },
+ { address = "0x0067A4CC", value = "0x00000000" },
+ { address = "0x0067A530", value = "0x006CD094" },
+ { address = "0x0067A534", value = "0x000000CA" },
+ { address = "0x0067A538", value = "0x8000CA0C" },
+ { address = "0x0067A53C", value = "0x00000000" },
+ { address = "0x0067A540", value = "0x006CD094" },
+ { address = "0x0067A544", value = "0x000000CB" },
+ { address = "0x0067A548", value = "0x8000CB0C" },
+ { address = "0x0067A54C", value = "0x00000000" },
+ { address = "0x00679890", value = "0x006CD094" },
+ { address = "0x00679894", value = "0x00000000" },
+ { address = "0x00679898", value = "0x8000000C" },
+ { address = "0x0067989C", value = "0x00000000" },
+ { address = "0x0067A880", value = "0x006CD094" },
+ { address = "0x0067A884", value = "0x000000FF" },
+ { address = "0x0067A888", value = "0x8000FF0C" },
+ { address = "0x0067A88C", value = "0x00000000" },
+ { address = "0x006CD094", value = "0x55728220" },
+ { address = "0x006CD098", value = "0x11CFD33C" },
+ { address = "0x006CD09C", value = "0x4544C7BF" },
+ { address = "0x006CD0A0", value = "0x00005453" },
+]
+
+[[rules]]
 id = "boost-release-small-library-106a"
 addresses = ["0x006A0B20", "0x006A43C0", "0x006AC780", "0x006AD4D0", "0x006ADFE0", "0x006AF860", "0x006B1CC0", "0x006B3CD0", "0x006B3D80"]
 vc8_generated_anchor_file = "config/boost-release-small-origin-anchors.toml"
