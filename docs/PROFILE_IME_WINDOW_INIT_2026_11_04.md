@@ -1,5 +1,30 @@
 # Profile IME candidate-window initialization
 
+## The extra four bytes come from the aligned caller (2026-12-08)
+
+The `sub esp,0x34` frame is LTCG keeping a caller's eight-byte alignment, not
+a different local layout. The only caller, `ApplicationState::initialize`
+(`0x00407DA0`), realigns with `and esp,-8`. In a scratch LTCG DLL, the
+selected body compiled under a caller with an aligned frame (an
+eight-byte local) reserves `0x34`, with every other instruction unchanged.
+This holds whether the callee is static or exported. Under a caller without
+an aligned frame it reserves `0x30`, as the current COFF unit does.
+
+So this function becomes exact only in a linked unit whose CIL inputs include
+`src/platform/ApplicationBootstrap.cpp`. That caller currently leaves 42
+symbols unresolved. Its data globals, strings, GUIDs and `__imp__` slots all
+have relocation keys. These do not:
+
+- the direct callees (render state, the input controllers, keyboard, mouse,
+  DirectInput, `mt19937_seed_u32`, `BattleThreadHandle::wait_for_exit`);
+- the IMM32 and `Direct3DCreate9` jump thunks, which need import contracts
+  like the D3DX ones in `scripts/linked_named_imports.py`;
+- the three thread procedures whose addresses are taken, which the data
+  binder refuses because they live in code.
+
+The same rule probably affects the other non-exact callees of the bootstrap
+root (`initialize_graphics`, `initialize_audio`) if they have aligned locals.
+
 `initialize_ime_window_state` at `0x0040E780` is reached from application
 bootstrap at `0x00407ED1` when the IME option is enabled. It obtains the window's
 IME context, stores it in the profile controller and sets the candidate form's
