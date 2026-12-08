@@ -90,7 +90,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004040D0,authored_game,audio,authored,observed,bgm-stream-lifetime-authored-106a
 0x00404270,authored_game,audio,authored,observed,bgm-stream-member-lifetime-authored-106a
 0x00404330,authored_game,audio,authored,observed,canonical-exact-authored
-0x00404400,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00404400,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00404470,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00404500,compiler_generated,network,exclude,observed,vc8-linked-pure-pointer-fill-106a
 0x00404530,unknown,,review,unknown,ida-1.06a-initial-inventory
@@ -442,8 +442,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00413170,authored_game,network,authored,observed,network-winsock-peer-removal-authored-106a
 0x00413360,authored_game,network,authored,observed,canonical-exact-authored
 0x00413390,authored_game,network,authored,observed,canonical-exact-authored
-0x00413420,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x004136E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00413420,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
+0x004136E0,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00413740,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00413770,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-106a
 0x00413780,authored_game,network,authored,observed,canonical-exact-authored
@@ -465,7 +465,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00413D20,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00413DF0,compiler_generated,stl,exclude,observed,original-unsigned-deque-pop-back-106a
 0x00413E10,compiler_generated,vc8_stl,exclude,observed,linked-resource-deque-tidy-106a
-0x00413E80,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00413E80,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00413EC0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00414110,compiler_generated,network,exclude,observed,vc8-linked-network-tree-erase-106a
 0x004143E0,compiler_generated,network,exclude,observed,vc8-linked-checked-network-iterator-106a
@@ -522,7 +522,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00416F40,authored_game,network,authored,observed,network-udp-probe-worker-authored-106a
 0x00417200,compiler_generated,characters,exclude,observed,vc8-generated-character-object-ex-deque-comdats-106a
 0x00417240,compiler_generated,runtime,exclude,observed,vc8-generated-roster-object-spawns-std-comdats-106a
-0x004172C0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x004172C0,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00417330,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00417500,compiler_generated,runtime,exclude,observed,vc8-generated-roster-object-spawns-std-comdats-106a
 0x00417660,authored_game,network,authored,observed,network-udp-packet-acquire-authored-106a
@@ -531,7 +531,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00417950,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x004179D0,compiler_generated,vc8_stl,exclude,observed,linked-packet-deque-back-106a
 0x00417A30,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x00417A90,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00417A90,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00417AF0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00417C50,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x00417D10,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
@@ -606,7 +606,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041C200,compiler_generated,runtime,exclude,observed,archive-string-vector-dtor-vc8-106a
 0x0041C240,compiler_generated,battle,exclude,observed,vc8-generated-effect-animation-sequence-std-comdats-106a
 0x0041C270,compiler_generated,runtime,exclude,observed,package-loader-string-template-context-vc8-106a
-0x0041C320,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0041C320,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x0041C360,compiler_generated,vc8_stl,exclude,inferred,vc8-package-map-insert-106a
 0x0041C450,compiler_generated,vc8_stl,exclude,observed,vc8-package-map-find-106a
 0x0041C4D0,unknown,,review,unknown,ida-1.06a-initial-inventory
@@ -621,7 +621,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041CD60,compiler_generated,assets,exclude,observed,vc8-linked-pure-package-tree-106a
 0x0041CDB0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041CE40,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x0041D160,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0041D160,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x0041D1A0,compiler_generated,vc8_stl,exclude,observed,vc8-package-map-iterator-decrement-106a
 0x0041D220,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D290,unknown,,review,unknown,ida-1.06a-initial-inventory
@@ -1110,7 +1110,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00435F00,authored_game,battle,authored,observed,canonical-exact-authored
 0x00435F90,compiler_generated,battle,exclude,observed,vc8-generated-pat-nested-value-erase-106a
 0x00435FC0,compiler_generated,render,exclude,observed,vc8-generated-spriteex-vector-comdats-106a
-0x00435FF0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00435FF0,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00436090,authored_game,battle,authored,observed,canonical-exact-authored
 0x004361A0,authored_game,battle,authored,observed,canonical-exact-authored
 0x004362B0,authored_game,battle,authored,observed,canonical-exact-authored
@@ -1863,7 +1863,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004608E0,compiler_generated,battle,exclude,observed,vc8-generated-pat-copy-anchors-106a
 0x00460980,compiler_generated,battle,exclude,observed,vc8-generated-pat-group-lifetime-std-comdats-106a
 0x00460AD0,compiler_generated,battle,exclude,observed,vc8-generated-pat-nested-value-erase-106a
-0x00460C10,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00460C10,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00460C90,compiler_generated,battle,exclude,observed,vc8-generated-pat-record-copy-106a
 0x00460DD0,compiler_generated,battle,exclude,observed,vc8-generated-pat-record-assignment-106a
 0x00460F10,compiler_generated,battle,exclude,observed,vc8-generated-pat-group-lifetime-std-comdats-106a
@@ -1884,7 +1884,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00461640,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00461940,compiler_generated,battle,exclude,observed,vc8-generated-pat-copy-anchors-106a
 0x004619C0,authored_game,battle,authored,observed,canonical-exact-authored
-0x00461A30,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00461A30,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00461AF0,compiler_generated,battle,exclude,observed,vc8-generated-pat-deque-tidy-106a
 0x00461B70,authored_game,battle,authored,observed,fighter-pat-resource-loader-authored-106a
 0x00462AA0,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-2-106a

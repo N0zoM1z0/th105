@@ -1614,6 +1614,38 @@ confidence = "observed"
 evidence = "Canonical-exact SecondaryAnimationRenderRuntimeView::initialize carries the full VC8 decorated std::vector<unsigned>::at identity to 0x0040C100. Target code is the checked-vector bounds/iterator validation lowering with _Xran and invalid-parameter calls. Exact-caller template identity proves compiler ownership; no authored credit is assigned."
 
 [[rules]]
+id = "vc8-stl-members-caller-identity-106a"
+addresses = ["0x00404400", "0x00413420", "0x004136E0", "0x00413E80", "0x004172C0", "0x00417A90", "0x0041C320", "0x0041D160", "0x00435FF0", "0x00460C10", "0x00461A30"]
+expected_count = 11
+expected_bytes = 1716
+expected_names = ["sub_404400", "sub_413420", "sub_4136E0", "sub_413E80", "sub_4172C0", "sub_417A90", "sub_41C320", "sub_41D160", "sub_435FF0", "sub_460C10", "sub_461A30"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Each candidate is the direct call target of at least one canonical-exact authored caller whose configured unit binds that edge to a full VC8 decorated std::vector, std::deque, std::list or std::_Tree member (push_back, at, clear, erase, equal_range, _Buynode or _Assign_n). The replayed call edges below pin those callers. As with the vector<unsigned> push_back and at caller-identity rules, repeated exact-caller template identity establishes compiler ownership independently of IDA naming."
+required_direct_edges = [
+ { caller = "0x004040D0", site = "0x00404172", target = "0x00404400", caller_status = "matching" },
+ { caller = "0x00405090", site = "0x00405122", target = "0x00404400", caller_status = "matching" },
+ { caller = "0x00413170", site = "0x0041328F", target = "0x00413420", caller_status = "matching" },
+ { caller = "0x00412A60", site = "0x00412A7F", target = "0x004136E0", caller_status = "matching" },
+ { caller = "0x00412B10", site = "0x00412B7E", target = "0x00413E80", caller_status = "matching" },
+ { caller = "0x00416990", site = "0x00416B1D", target = "0x004172C0", caller_status = "matching" },
+ { caller = "0x00416B60", site = "0x00416D41", target = "0x004172C0", caller_status = "matching" },
+ { caller = "0x004040D0", site = "0x00404226", target = "0x00417A90", caller_status = "matching" },
+ { caller = "0x00404270", site = "0x004042D9", target = "0x00417A90", caller_status = "matching" },
+ { caller = "0x00404330", site = "0x004043B1", target = "0x00417A90", caller_status = "matching" },
+ { caller = "0x00405090", site = "0x004051D4", target = "0x00417A90", caller_status = "matching" },
+ { caller = "0x00417800", site = "0x00417881", target = "0x00417A90", caller_status = "matching" },
+ { caller = "0x0041B980", site = "0x0041B9B8", target = "0x0041C320", caller_status = "matching" },
+ { caller = "0x0041B8C0", site = "0x0041B91C", target = "0x0041D160", caller_status = "matching" },
+ { caller = "0x00438A70", site = "0x00438B51", target = "0x00435FF0", caller_status = "matching" },
+ { caller = "0x00457E40", site = "0x00457F64", target = "0x00435FF0", caller_status = "matching" },
+ { caller = "0x00461B70", site = "0x00462655", target = "0x00460C10", caller_status = "matching" },
+ { caller = "0x00461B70", site = "0x004621A2", target = "0x00461A30", caller_status = "matching" },
+]
+
+[[rules]]
 id = "vc8-vector-uint-push-back-caller-identity-106a"
 addresses = ["0x0040DCF0"]
 expected_count = 1
