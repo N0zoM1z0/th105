@@ -5,6 +5,27 @@ The latest genuine linked clear provider 418610 is exact 85/85; the other two
 remain nonexact. The Japanese TH1051.06a executable is SHA256
 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e.
 
+## The only gap under LTCG is the constant size (2026-12-08)
+
+With `initialize` exported and `load_raw` private in one CIL, LTCG gives
+`load_raw` the native EAX receiver, EDI source and stack format. The one
+remaining structural difference is that it removes the constant `bytes`
+argument: there is no `push 0x40000` at either call, and `load_raw` uses an
+immediate instead of EBX and returns with `ret 4` instead of `ret 8`.
+The target keeps `bytes` on the stack.
+
+These do not stop the specialization:
+
+- a named non-const `unsigned bytes = sizeof(silence)` local at the call;
+- putting the initializer and `load_raw` in separate `/GL` modules.
+
+The target has no third reference to `0x004183B0`, and its lock-error string
+is used only here and in `load_wave` (`0x004184B0`), which has its own body.
+So no inlined copy with a different size is hiding elsewhere. The mouse
+error reporter `0x0040D540` has the same unexplained missing propagation; see
+[the shape patterns](VC8_SOURCE_SHAPE_PATTERNS.md). Fixing either probably
+fixes both.
+
 ## Native ownership and behavior
 
 Exact CSceneManager initialize 41E070 calls 401990 at 41E0FF. The initializer
