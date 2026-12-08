@@ -49,6 +49,31 @@ Open in the same family:
   shrink-wrap the callee saves.
 - UDP initialize `0x00412E10`: the vector `_Assign_n` ABI differs.
 
+## Operand-order diagnostics (2026-12-08)
+
+When the only differences are base/index order or `add a,b` operand order,
+read the `OptLeftWeightTree` weights before trying spellings. In `c2.dll`
+the sort key is `OptNodeComplexity << 16 | OptHashNode`:
+
+| Leaf | Low word |
+| --- | --- |
+| Type-3 temporary | `(symbol << 6) & 0xFFFF` |
+| Named local | `(symbol & 0x7FF) << 5` |
+| `*local` load | `(((symbol << 6) << 8) + 8) & 0xFFFF` (only the symbol mod 4 matters) |
+
+Tracers:
+- COFF: `build/scenario-next/trace_suffix_sort.py`.
+- LTCG link: `build/udp-probe-linked/ltcg_sort_trace.py`. It replays a
+  unit's `.link.json` under gdb.
+
+Use the logged sorts to compute which renumbering would flip only the
+differing sites, then look for a source shape that produces it:
+- Scenario sums: 120–296 more named symbols are needed before the
+  continuation. See the
+  [Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md#the-continuation-sums-need-120296-more-named-symbols-2026-12-08).
+- Probe worker: the `slot_10` `_Myfirst` copy must be ≡ 3 (mod 4). See the
+  [probe note](NETWORK_UDP_PROBE_WORKER_2026_10_16.md).
+
 ## Start with Scenario `0x00458440`
 
 [`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
