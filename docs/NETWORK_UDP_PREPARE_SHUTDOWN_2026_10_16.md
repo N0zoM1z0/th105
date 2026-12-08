@@ -18,9 +18,10 @@ four bytes past the 0x420-byte object:
 | Probe thread `0x00416F40` | `sub 0x434` | +0x0C | +0x28 | +0x430 |
 | Peer removal `0x00413170` | `sub 0x448` + EH | +0x1C | +0x38 | +0x440 |
 
-VC8 realigns the stack (`and esp,-8`) only under LTCG. Ordinary COFF never
-emits it, with or without `align(8)` on the type or the variable; the old COFF
-unit therefore could not reproduce the frame. The handshake worker's 0x420
+For these packet locals, VC8 realigns the stack (`and esp,-8`) only under
+LTCG. An ordinary COFF compile of the same helper keeps a 4-byte-aligned
+frame, with or without `align(8)` on the type or the variable. COFF can still
+realign other functions; the Scenario interpreter is one example. The handshake worker's 0x420
 packet spacing (see [connection worker](NETWORK_UDP_CONNECTION_2026_10_16.md))
 comes from the same type.
 

@@ -32692,7 +32692,7 @@ link_data_targets = [
   "_g_winsock_ref_lock=_g_winsock_ref_lock",
   "_g_winsock_refcount=_g_winsock_refcount",
 ]
-notes = "UDP shutdown and its private preparation under LTCG. The preparation's eight-byte-aligned packet storage reproduces the native aligned GS frame; ordinary COFF never realigns the stack."
+notes = "UDP shutdown and its private preparation under LTCG. The preparation's eight-byte-aligned packet storage reproduces the native aligned GS frame, which the COFF compile of this helper does not."
 
 [[units.exact-first-network-udp-shutdown-linked.functions]]
 address = "0x00412FD0"

@@ -4,7 +4,7 @@
 
 The native aligned GS frame (`and esp,-8; sub esp,24`) is LTCG codegen for
 the 32-byte `NetworkInitializePeer20` local passed to `assign(16, peer)`.
-Ordinary COFF never realigns; see the
+The COFF compile keeps a 4-byte-aligned frame here; see the
 [shutdown note](NETWORK_UDP_PREPARE_SHUTDOWN_2026_10_16.md#match-through-ltcg-with-eight-byte-aligned-packet-storage-2026-12-08).
 
 A trial linked unit compiled `NetworkWinsockRuntime.cpp` with `/GL`. The
