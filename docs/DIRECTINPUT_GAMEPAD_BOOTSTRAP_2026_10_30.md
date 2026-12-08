@@ -9,6 +9,28 @@ ordinary unit is exact-first-directinput-gamepad-bootstrap:
 This extends the actual caller graph around the separately exact 166-byte axis
 callback. It adds no exact bytes and does not change its source or receipt.
 
+## The helpers' private ABIs come from the whole program (2026-12-08)
+
+The target's helpers are LTCG code with private receivers: pointer-vector
+`push_back` (`0x00404400`) takes ESI, the four out-of-line `back()` calls
+(`0x0040DBF0`) take EAX, and the first `back()` in the callback is inlined.
+That inlined checked iterator is the eight-byte local behind the callback's
+`and esp,-8`.
+
+A trial link with the callback TU as CIL and the three vector members
+declared `extern template` and instantiated in a separate input shows:
+
+- As COFF, the members keep ECX and the callback loses its aligned frame.
+- As `/Ob0` CIL, the callback gets `and esp,-8`, but `push_back` takes EAX
+  and `back()` calls out-of-line `end()` and `operator-`.
+- As `/Ob1` CIL, `back()` is inlined everywhere again.
+
+Because `0x00404400` is shared with the BGM, resource and UDP pools, its
+register choice probably depends on those callers too. Initialization
+(`0x0040D620`) has the IME pattern instead: its native frame is `sub esp,0x60`
+with no realignment, so it needs the aligned bootstrap caller in the link;
+see [the IME note](PROFILE_IME_WINDOW_INIT_2026_11_04.md).
+
 ## Observed behavior
 
 Application startup 407DA0 calls initialization at 407EA0. Initialization calls
