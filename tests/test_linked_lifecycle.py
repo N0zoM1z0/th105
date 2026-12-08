@@ -77,6 +77,32 @@ class LifecycleTests(unittest.TestCase):
             else: bad['link_runtime'] = 'import'
             with self.assertRaises(ValueError): linked_pe.validate_contract(bad, set())
 
+    def test_free_function_cleanup_through_exact_caller_needs_static_cookie(self):
+        import linked_pe
+        sym = "?load_wave_data@th105@@YA_NURiffFileName@1@AAPAEAAUWaveFormatExStorage20@1@AAI@Z"
+        f = {"address": "0x00419690", "symbol_base": sym,
+             "private_from": {"caller": "0x00408ED0", "site": "0x00408F49", "through_exact_caller": True},
+             "eh_cleanup": {"handler": "0x006BDCF8", "info": "0x006E4364"}}
+        unit = {"kind": "linked_candidate", "profile": linked_pe.PROFILE, "object": "build/test.dll",
+                "link_data_targets": [], "link_runtime": "static", "link_runtime_data": ["___security_cookie"],
+                "functions": [{"address": "0x00408ED0", "symbol_base": "@dispatch@8",
+                               "rel32_targets": [sym+"=0x00419690"]}, f]}
+        linked_pe.validate_contract(unit, set())
+        for change in ('proof', 'runtime', 'member-shape'):
+            bad = copy.deepcopy(unit)
+            if change == 'proof': bad['functions'][1]['private_from']['through_exact_caller'] = False
+            elif change == 'runtime': bad['link_runtime'] = 'import'
+            else: bad['functions'][1]['symbol_base'] = "load_wave_data"
+            with self.assertRaises(ValueError): linked_pe.validate_contract(bad, set())
+        # The exported stdcall CV3 reader keeps its public entry instead.
+        public = copy.deepcopy(unit)
+        public['functions'][1].update(address="0x00419590",
+            symbol_base="?load_cv3_wave_data@th105@@YG_NPAUWaveData@1@PBD@Z")
+        del public['functions'][1]['private_from']
+        linked_pe.validate_contract(public, set())
+        public['link_runtime'] = 'import'
+        with self.assertRaises(ValueError): linked_pe.validate_contract(public, set())
+
     def test_int_catch_contract_requires_exact_fields_and_static_gs(self):
         unit = dict(profile=core.PROFILE, object="build/test.dll", link_runtime="static",
             link_runtime_data=["___security_cookie"], link_data_targets=[], enable_gs=True,

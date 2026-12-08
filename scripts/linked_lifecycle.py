@@ -108,13 +108,17 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
             ctor = re.fullmatch(r"\?\?0[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
             dtor = re.fullmatch(r"\?\?1[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
             source_only = isinstance(private, dict) and private.get("source_only_caller") is True
-            private_ok = (private is None and source_method
+            through_exact = isinstance(private, dict) and private.get("through_exact_caller") is True
+            # A namespace-scope free function (cdecl, stdcall or fastcall).
+            source_free = re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@Y[AGI].+@Z", symbol)
+            private_ok = (private is None and (source_method or source_free)
                           or isinstance(private, dict) and
-                          (private.get("through_exact_caller") is True or dtor
+                          (through_exact or dtor
                            or source_only and (ctor or source_stdcall)))
             public_lifetime = (
                 runtime == "static" and runtime_data == ["___security_cookie"]
-                and (source_method or source_stdcall and source_only) and private_ok
+                and (source_method or source_stdcall and source_only
+                     or source_free and (through_exact or private is None)) and private_ok
                 and not any(k in f for k in
                             ("export_name", "private_global", "private_static_leaf", "vtable_entry")))
             if (not isinstance(eh, dict) or set(eh) != {"handler", "info"}

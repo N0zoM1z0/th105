@@ -1,37 +1,25 @@
 # UDP packet slot acquisition
 
-## Acquire in the LTCG sender unit (2026-12-08)
+## LTCG trial in the sender unit (2026-12-08, reverted)
 
-`acquire @ 0x00417660` now builds in `cross-v106a-network-winsock-send-client`
-as a private callee of the exact `send_client`. The unit uses `/GS` and the
-static CRT cookie, and the senders stay exact. The candidate is 418 bytes
-against 410, down from the COFF unit's 427:
+As a private callee of the exact `send_client`, with `/GS` and the static
+CRT cookie, `acquire` built at 418 bytes against 410. The COFF build is 427.
+Three source details produced that:
 
-- `packets_04.push_back(NetworkUdpPacketBuffer41C())` gives the target's
-  `memset` clear. As a compiler temporary it has no GS buffer cookie, so only
-  the EH-frame cookie remains, as in the target. A named local or
-  `NetworkUdpPacketStorage` adds a second cookie and changes the frame.
-- `extern template` keeps `list<unsigned>::erase` (`0x004026A0`) and
-  `vector<packet *>::at` (`0x00417A90`) out of line. Their COFF
-  instantiations come from `UnsignedIntList.cpp` and
-  `NetworkUdpPacketSlotAt.cpp`.
-- The scoped lock's unwind funclet reaches the shared lock destructor at
-  `0x00401870`. The unit exports `~NetworkUdpPacketPoolLock` so LTCG keeps
-  its ECX entry.
+- `packets_04.push_back(NetworkUdpPacketBuffer41C())` gives the native
+  `memset` clear with only the EH-frame cookie.
+- `extern template` keeps `list<unsigned>::erase` and `vector<packet *>::at`
+  out of line.
+- An exported `~NetworkUdpPacketPoolLock` lets the unwind funclet reach the
+  shared destructor at `0x00401870`.
 
-What remains is the private calling convention of the LTCG-compiled STL
-helpers. Native `deque<packet>::push_back` (`0x00417A30`) takes its arguments
-on the stack, and `vector<ptr>::push_back` (`0x00404400`, folded across
-pointer types) takes ESI plus a stack value. This unit passes EAX, and ESI
-plus EBX. The owner then lands in ESI instead of EBX.
+What still differs is the private ABI of the LTCG STL helpers: the target's
+`deque::push_back` takes stack arguments, and `0x00404400` takes ESI plus a
+stack value.
 
-The later client-sender checkpoint
-moves this definition into `src/network/NetworkWinsockSendClient.cpp` with its
-real caller and release member. Its ordinary configured unit remains 427/410;
-that closed context now naturally recovers the observed private stack receiver
-under LTCG, without matching the helper's full body. The isolated controls
-below remain historical measurements, not a current claim that caller context
-is still missing altogether.
+The trial was reverted. The send-client unit is the pinned witness for
+`linked-packet-deque-back-106a`, which requires `/GS-`, the import runtime
+and its exact five-function set. Retry this in a separate linked unit.
 
 ## Observed identity, boundary and ABI
 

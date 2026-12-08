@@ -4,9 +4,10 @@ unit = "cross-v106a-network-winsock-send-client"
 [source_pins]
 "src/assets/ResourceHandleManager.hpp" = "211e69b06bd3e529243444e4d1628730ed8d434e02d7f907d87a3019217e3f42"
 "src/engine/CriticalSectionWrapper.hpp" = "4d5b4b8731d7fe40d8827900b877c012d12f12b6bf349153c2c9995673fbb3c5"
+"src/library/UnsignedIntDeque.cpp" = "b786a31bf60b08b5302b9f03110eea452c6001af416286653d2d6c2d36a2a838"
 "src/library/UnsignedIntList.cpp" = "02b4b940764c8f15fedb915d1a44ec7a4f5912ff7366b00033c2438e0e20e1c8"
-"src/network/NetworkUdpPacketPool.hpp" = "a717ba21c199b4793d9582b2e3dc1da3846e6fdf1df807b696205e4b077eae72"
-"src/network/NetworkWinsockSendClient.cpp" = "c52f58ef5e71e688fe7071255462025be50ac0191695984ff226f8b1ce892c76"
+"src/network/NetworkUdpPacketPool.hpp" = "7b9eb2b54ef1000254fd47dd74213a857ac456d499be2ca376b225c02b3ebece"
+"src/network/NetworkWinsockSendClient.cpp" = "7c83bd02499ab34c3ced3b4538feb0726465cd6b1d92a55886df21b0e0d76cb8"
 "src/network/NetworkWinsockSendClient.hpp" = "21a7641d8ff11d1aa36d5ef4262e2f625e95e75d459989a09cc076324231c064"
 [[anchors]]
 address = "0x004179D0"

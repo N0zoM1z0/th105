@@ -39,7 +39,7 @@ def validate_spec(spec,selected,unit,target_sha):
     require(unit.get('kind')=='linked_candidate' and unit.get('profile')==core.PROFILE
         and unit.get('source')=='src/network/NetworkWinsockSendClient.cpp'
         and unit.get('enable_gs') is False and unit.get('link_runtime','import')=='import'
-        and unit.get('linked_coff_sources')==['src/library/UnsignedIntList.cpp']
+        and unit.get('linked_coff_sources')==['src/library/UnsignedIntList.cpp','src/library/UnsignedIntDeque.cpp']
         and {f['address'] for f in unit['functions']}=={'0x00416990','0x00405200','0x00416B60','0x00416D90','0x00416DB0'},
         'packet deque actual sender source graph differs')
     expected={str(p.relative_to(ROOT)) for p in inputs(unit)};pins=spec['source_pins']
