@@ -3,6 +3,10 @@
 #include <string.h>
 
 extern template void std::deque<unsigned int>::push_back(const unsigned int &);
+extern template std::list<unsigned int>::iterator
+    std::list<unsigned int>::erase(std::list<unsigned int>::iterator);
+extern template th105::NetworkUdpPacketBuffer41C *&
+    std::vector<th105::NetworkUdpPacketBuffer41C *>::at(size_type);
 
 namespace th105 {
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
@@ -173,9 +177,7 @@ NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::acquire(ResourceHand
             generation_44 = 1;
         token.slot_00 = static_cast<unsigned short>(slot);
         token.generation_02 = static_cast<unsigned short>(generation_44);
-        NetworkUdpPacketBuffer41C packet;
-        memset(&packet, 0, sizeof(packet));
-        packets_04.push_back(packet);
+        packets_04.push_back(NetworkUdpPacketBuffer41C());
         slots_18.push_back(&packets_04.back());
         generations_28.push_back(token.generation_02);
     } else {

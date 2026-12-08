@@ -1,5 +1,30 @@
 # UDP packet slot acquisition
 
+## Acquire in the LTCG sender unit (2026-12-08)
+
+`acquire @ 0x00417660` now builds in `cross-v106a-network-winsock-send-client`
+as a private callee of the exact `send_client`. The unit uses `/GS` and the
+static CRT cookie, and the senders stay exact. The candidate is 418 bytes
+against 410, down from the COFF unit's 427:
+
+- `packets_04.push_back(NetworkUdpPacketBuffer41C())` gives the target's
+  `memset` clear. As a compiler temporary it has no GS buffer cookie, so only
+  the EH-frame cookie remains, as in the target. A named local or
+  `NetworkUdpPacketStorage` adds a second cookie and changes the frame.
+- `extern template` keeps `list<unsigned>::erase` (`0x004026A0`) and
+  `vector<packet *>::at` (`0x00417A90`) out of line. Their COFF
+  instantiations come from `UnsignedIntList.cpp` and
+  `NetworkUdpPacketSlotAt.cpp`.
+- The scoped lock's unwind funclet reaches the shared lock destructor at
+  `0x00401870`. The unit exports `~NetworkUdpPacketPoolLock` so LTCG keeps
+  its ECX entry.
+
+What remains is the private calling convention of the LTCG-compiled STL
+helpers. Native `deque<packet>::push_back` (`0x00417A30`) takes its arguments
+on the stack, and `vector<ptr>::push_back` (`0x00404400`, folded across
+pointer types) takes ESI plus a stack value. This unit passes EAX, and ESI
+plus EBX. The owner then lands in ESI instead of EBX.
+
 The later client-sender checkpoint
 moves this definition into `src/network/NetworkWinsockSendClient.cpp` with its
 real caller and release member. Its ordinary configured unit remains 427/410;
