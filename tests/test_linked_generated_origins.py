@@ -46,6 +46,17 @@ class LinkedGeneratedOriginTests(unittest.TestCase):
             args,_,spec,units=self.fixture();change(spec)
             with self.assertRaises(ValueError):gen.validate_spec(spec,[args['rows'][1]],units,args['rows'],'a'*64)
 
+    def test_owner_may_be_a_declared_cil_input_but_not_another_object(self):
+        args,_,_,_=self.fixture()
+        args['functions'][0x10001100]=[(args['anchor']['symbol'],'i root.cil0.obj')]
+        args['cil_owner']=['root.ltcg.obj','root.cil0.obj']
+        self.assertEqual(gen.qualify(**args)['inventory_matches'],['0x00402000'])
+        args['cil_owner']=['root.ltcg.obj']
+        with self.assertRaises(ValueError):gen.qualify(**args)
+        args['functions'][0x10001100]=[(args['anchor']['symbol'],'i root.coff0.obj')]
+        args['cil_owner']=['root.ltcg.obj','root.cil0.obj']
+        with self.assertRaises(ValueError):gen.qualify(**args)
+
     def test_tree_max_walk_is_a_pure_container_prefix(self):
         args,_,spec,units=self.fixture()
         spec['anchors'][0]['symbol']='?_Max@?$_Tree@V?$_Tmap_traits@II@std@@@std@@SAPAU_Node@12@PAU312@@Z'
