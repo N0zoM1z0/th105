@@ -714,6 +714,17 @@ target lacks, so LTCG does not explain the register.
   analogous `0x58BE10` and `0x422D30` bodies still have a register
   rotation. `erase(it++)` removes the iterator temporary and does not
   reproduce the target frame.
+- **A dead `push ecx` slot can be LTCG alignment padding.** The exact
+  private `OggStreamSource::open` (`0x00418A10`, in
+  `exact-first-bgm-loading-worker`) has an unused entry slot that our LTCG
+  link reproduces. It keeps the 16-byte by-value `ogg_callbacks` argument on
+  an eight-byte boundary for a callee whose entry alignment LTCG controls.
+  In the target, the unexplained slots below come with saves that are not
+  shrink-wrapped (`send_loop` `0x00416DB0`, `bind_texture` `0x00404DF0`),
+  which fits LTCG tracking the stack parity through the whole function. Look
+  for the callee or argument that needs alignment rather than for a dead
+  local. Turning GS on for the send-client link does not add the slot and
+  breaks the exact senders `0x00416990`/`0x00416B60`.
 - **Dead 4-byte stack slot (`push ecx` / `pop ecx`).** Seen in
   `TitleResourceManager::bind_texture` 0x404DF0 and the UDP send-thread entry
   0x416D90. A local texture pointer is neutral. The same function loads the device
