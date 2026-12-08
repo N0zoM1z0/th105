@@ -3852,7 +3852,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006AF4B0,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006AF730,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006AF7C0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
-0x006AF860,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006AF860,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006AF880,third_party,boost_regex,exclude,observed,boost-release-switch-library-106a
 0x006AFE80,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006B0090,unknown,,review,unknown,ida-1.06a-initial-inventory
@@ -3870,7 +3870,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006B1AC0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006B1B00,third_party,boost_regex,exclude,observed,boost-narrow-boost-equivalence-106a
 0x006B1B90,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
-0x006B1CC0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B1CC0,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006B1CE0,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006B1EF0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006B2380,unknown,,review,unknown,ida-1.06a-initial-inventory
@@ -3893,9 +3893,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006B36E0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006B3790,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006B3CC0,third_party,boost_regex,exclude,observed,boost-regex-tail-alias-106a
-0x006B3CD0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B3CD0,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006B3CF0,third_party,boost_regex,exclude,observed,boost-narrow-boost-equivalence-106a
-0x006B3D80,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B3D80,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006B3DA0,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006B4250,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006B4330,third_party,boost_regex,exclude,observed,boost-narrow-library-106a

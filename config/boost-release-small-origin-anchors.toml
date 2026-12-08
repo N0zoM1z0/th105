@@ -31,3 +31,27 @@ size = 181
 symbol = "??0?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@PAU?$regex_data@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@12@@Z"
 rel32_targets = ["?lookup_classname@?$w32_regex_traits_implementation@D@re_detail@boost@@QBEKPBD0@Z=0x006A7A80"]
 rel32_site_counts = { "?lookup_classname@?$w32_regex_traits_implementation@D@re_detail@boost@@QBEKPBD0@Z" = 5 }
+
+[[anchors]]
+address = "0x006AF860"
+size = 27
+symbol = "??$checked_delete@V?$basic_regex_implementation@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@@boost@@YAXPAV?$basic_regex_implementation@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@0@@Z"
+rel32_targets = ["??1?$regex_data@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ=0x006A9420", "??3@YAXPAX@Z=0x006898EA"]
+
+[[anchors]]
+address = "0x006B1CC0"
+size = 26
+symbol = "?dispose@?$sp_counted_impl_p@V?$basic_regex_implementation@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@@detail@boost@@UAEXXZ"
+rel32_targets = ["??1?$regex_data@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ=0x006A9420", "??3@YAXPAX@Z=0x006898EA"]
+
+[[anchors]]
+address = "0x006B3CD0"
+size = 27
+symbol = "??$checked_delete@V?$w32_regex_traits_implementation@D@re_detail@boost@@@boost@@YAXPAV?$w32_regex_traits_implementation@D@re_detail@0@@Z"
+rel32_targets = ["??1?$w32_regex_traits_implementation@D@re_detail@boost@@QAE@XZ=0x006B3330", "??3@YAXPAX@Z=0x006898EA"]
+
+[[anchors]]
+address = "0x006B3D80"
+size = 26
+symbol = "?dispose@?$sp_counted_impl_p@V?$w32_regex_traits_implementation@D@re_detail@boost@@@detail@boost@@UAEXXZ"
+rel32_targets = ["??1?$w32_regex_traits_implementation@D@re_detail@boost@@QAE@XZ=0x006B3330", "??3@YAXPAX@Z=0x006898EA"]
