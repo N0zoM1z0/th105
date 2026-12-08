@@ -16,10 +16,14 @@ frame and calls:
 - Leaving `find_peer` unexported lets LTCG pass the owner in EAX, as at
   `0x00413277`.
 
-`find_peer @ 0x00412A60` is still nonexact. The target keeps the iterator in
-memory and calls `const_iterator::_Inc @ 0x004143E0` with ESI, but our LTCG
-build inlines `_Inc`. Its COFF control (162/167) stays in
-`cross-v106a-network-winsock-peer-removal`.
+`find_peer @ 0x00412A60` is now exact too (167/167). The unit compiles
+`NetworkWinsockPeerRemovalLinked.cpp`, which declares the multimap
+`const_iterator::_Inc` `extern` and includes the unchanged removal source.
+`src/library/NetworkPeerTreeIncrement.cpp` instantiates `_Inc` as a
+`/Ob0` CIL input, so LTCG keeps it out of line and gives it the native ESI
+receiver (`0x004143E0`). The lookup is private through the exact removal
+(`through_exact_caller`), and the old COFF control unit is gone. The other
+units that link the removal source as COFF are unaffected.
 
 ## Observed target and authored ownership
 
