@@ -22,6 +22,16 @@ have relocation keys. These do not:
 - the three thread procedures whose addresses are taken, which the data
   binder refuses because they live in code.
 
+A trial linked unit (IME exported, bootstrap as CIL, all 33 data bindings)
+leaves 13 symbols: the seven callees, three thunks and three thread
+procedures. The callees are cheap to add, but `bootstrap_control_thread` and
+`bootstrap_graphics_thread` call the application control and graphics
+workers, so their closure is most of the game. The bootstrap declarations are
+also misnamed: `0x0040D620` is `initialize_gamepad_devices`, `0x0040D810` is
+`initialize_mouse_device` and `0x00401430` is `initialize_render_mode_manager`.
+This unit needs a target-attested way to bind a taken code address before it
+is practical.
+
 The same rule probably affects the other non-exact callees of the bootstrap
 root (`initialize_graphics`, `initialize_audio`) if they have aligned locals.
 
