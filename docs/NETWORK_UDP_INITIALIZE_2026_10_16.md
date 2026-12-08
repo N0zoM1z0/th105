@@ -1,5 +1,25 @@
 # UDP initialization and native worker ownership
 
+## LTCG reproduces the aligned frame; `_Assign_n` ABI still differs (2026-12-08)
+
+The native aligned GS frame (`and esp,-8; sub esp,24`) is LTCG codegen for
+the 32-byte `NetworkInitializePeer20` local passed to `assign(16, peer)`.
+Ordinary COFF never realigns; see the
+[shutdown note](NETWORK_UDP_PREPARE_SHUTDOWN_2026_10_16.md#match-through-ltcg-with-eight-byte-aligned-packet-storage-2026-12-08).
+
+A trial linked unit compiled `NetworkWinsockRuntime.cpp` with `/GL`. The
+real send, receive and probe entries, peer removal, connection sources and
+`BattleThreadHandleRuntime.cpp` were linked as COFF. For the link,
+`NetworkInitializeThread8::start` called `BattleThreadHandle::wait_for_exit`,
+and `_g_winsock_data`, `__imp__wsprintfA` and `__imp__MessageBoxA@16` were
+bound. The link succeeded and the frame aligned. LTCG still passed the
+vector to its own `_Assign_n` in EBX; the native `0x004139D0` takes the value
+in EDX and the vector on the stack, and the owner then moves from ESI to EDI.
+The comparator also rejected one unattested absolute reference
+(`0x1000D100` in the trial image). The trial was not kept. Next, compile
+`_Assign_n`'s callers and callees (`0x00413BE0`, `0x00413EC0`) as they are
+in the target before retrying.
+
 ## Observed target boundary and callers
 
 The original Japanese TH10.5 v1.06a target has SHA-256
