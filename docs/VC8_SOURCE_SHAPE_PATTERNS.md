@@ -778,7 +778,12 @@ target lacks, so LTCG does not explain the register.
 - **`consume_spell_sequence_entry` 0x45D230.** The target loads `value_1e`
   into AX and stores it to +0x176 after setting up the next call; VC8 uses CX and
   stores at once. Inlining the record pointer and swapping the final flag
-  stores are neutral.
+  stores are neutral. Binding the field to a converted `const int &`, `const unsigned &`
+  or `const unsigned short &` delays the store past the next call's argument
+  setup as in the target, but loads with `movsx`/`movzx` instead of
+  `mov ax` (44 differences instead of 59). A `const short &`, a
+  `static_cast<short>` temporary or a `SpellRecordCopyShort` copy is worse
+  (126).
 - **`release_all_tracked` EAX/EDX, fourth member.** The system-effect release
   0x436E60 has the same single difference (EDX for the handle token). A range
   `erase(begin(), end())` becomes an out-of-line call, and a `std::list &`
