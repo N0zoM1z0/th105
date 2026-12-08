@@ -576,6 +576,12 @@ target lacks, so LTCG does not explain the register.
     extension when the load sits next to the store. A late-defined helper
     that performs all three result stores does keep `movzx`, but it evaluates
     the load before the other two stores and colors it in EBP (166 bytes).
+    Binding the field to a converted `const int &` or `const unsigned &`
+    also gives `movzx`, but VC8 then moves `sub cl,1` ahead of the `+0x180`
+    store and colors the load in ECX instead of EDX (29 differences).
+    Declaring the reference earlier, binding the slot byte the same way, or
+    naming the frame pointer is worse (32 to 88); `const unsigned short &`
+    leaves the plain `mov` (2).
   - The animation, fighter and select transforms (0x435360, 0x435740,
     0x45E6E0, 0x41FAD0) place `lea edi, [esi+4]` after the first `fild`
     when the pivots are bound as `const float &pivot = frame->pivot_short;`.
