@@ -1,22 +1,8 @@
 #include "network/NetworkWinsockPeerRemoval.hpp"
+#include "network/NetworkUdpPacketPool.hpp"
+#include "network/NetworkReceiveLock.hpp"
 
 namespace th105 {
-
-class NetworkPeerRemovalLock {
-public:
-    explicit NetworkPeerRemovalLock(CriticalSectionWrapper *lock) : lock_(lock)
-    {
-        EnterCriticalSection(&lock_->critical_section_04);
-    }
-
-    ~NetworkPeerRemovalLock()
-    {
-        LeaveCriticalSection(&lock_->critical_section_04);
-    }
-
-private:
-    CriticalSectionWrapper *lock_;
-};
 
 extern "C" __declspec(dllimport) int __stdcall sendto(
     unsigned int socket,
@@ -40,18 +26,17 @@ NetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer(
 
 void NetworkWinsockPeerRemovalView::remove_peer(unsigned int slot)
 {
-    NetworkPeerRemovalLock peer_lock(&peer_lock_120);
+    NetworkReceiveLock peer_lock(&peer_lock_120);
     if (records_108[slot].slot_10 != -1) {
-        // Only the transmitted opcode byte is established here. The target's
-        // larger packet-storage/frame ownership remains an open source question.
-        char packet = 11;
-        sendto(socket_028, &packet, 1, 0,
+        NetworkUdpPacketStorage storage;
+        storage.packet.payload_1c[0] = 11;
+        sendto(socket_028, reinterpret_cast<const char *>(storage.packet.payload_1c), 1, 0,
                &records_108[slot].endpoint_00, sizeof(NetworkPeerAddress16));
         peers_0fc.erase(find_peer(records_108[slot].endpoint_00));
         records_108[slot].counter_14 = 10;
         records_108[slot].slot_10 = -1;
 
-        NetworkPeerRemovalLock callback_lock(&callback_lock_084);
+        NetworkReceiveLock callback_lock(&callback_lock_084);
         if (callback_080)
             callback_080->on_peer_removed(slot);
         --active_count_118;

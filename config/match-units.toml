@@ -19044,32 +19044,6 @@ notes = "Native receive-loop guard constructor. The linked receive unit uses thi
 address = "0x00401850"
 symbol_base = "??0NetworkReceiveLock@th105@@QAE@AAUCriticalSectionWrapper@1@@Z"
 
-[units.cross-v106a-network-winsock-peer-removal]
-kind = "probe"
-source = "src/network/NetworkWinsockPeerRemoval.cpp"
-object = "build/match-units/CrossV106a_NetworkWinsockPeerRemoval.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = true
-notes = "Closed authored removal/lookup source with real checked vector and multimap, filtered IP/port lookup, two scoped locks and callback. Target489/167 main bytes; ordinary candidates440/162 remain nonexact on frame/private ABI and iterator ownership. Packet source models only the observed transmitted opcode byte; the target large packet-storage capacity is unresolved, without buffer inflation. Neither function is exact; native generated erase/equal-range/increment callees receive no new exclusion credit."
-
-[[units.cross-v106a-network-winsock-peer-removal.functions]]
-address = "0x00413170"
-symbol_base = "?remove_peer@NetworkWinsockPeerRemovalView@th105@@QAEXI@Z"
-rel32_targets = [
-  "?erase@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAE?AViterator@12@V312@@Z=0x00413420",
-  "?find_peer@NetworkWinsockPeerRemovalView@th105@@QAE?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@ABUNetworkPeerAddress16@2@@Z=0x00412A60",
-  "__invalid_parameter_noinfo=0x0068A143",
-]
-
-[[units.cross-v106a-network-winsock-peer-removal.functions]]
-address = "0x00412A60"
-symbol_base = "?find_peer@NetworkWinsockPeerRemovalView@th105@@QAE?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@ABUNetworkPeerAddress16@2@@Z"
-rel32_targets = [
-  "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAEXXZ=0x004143E0",
-  "?equal_range@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@V123@@2@ABI@Z=0x004136E0",
-  "__invalid_parameter_noinfo=0x0068A143",
-]
-
 [units.cross-v106a-network-udp-packet-acquire]
 kind = "probe"
 source = "src/network/NetworkWinsockSendClient.cpp"
@@ -32753,3 +32727,50 @@ rel32_targets = [
   "?remove_peer@NetworkWinsockPeerRemovalView@th105@@QAEXI@Z=0x00413170",
   "@__security_check_cookie@4=0x00689D25",
 ]
+
+[units.exact-first-network-peer-removal-linked]
+kind = "linked_candidate"
+source = "src/network/NetworkWinsockPeerRemoval.cpp"
+object = "build/match-units/ExactFirst_NetworkPeerRemovalLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+link_data_targets = [
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__sendto@24=__imp__sendto@24",
+]
+preserve_public_members = ["??1NetworkReceiveLock@th105@@QAE@XZ"]
+notes = "Peer removal and filtered multimap lookup under LTCG. The removal notification uses the shared eight-byte-aligned UDP packet storage."
+
+[[units.exact-first-network-peer-removal-linked.functions]]
+address = "0x00413170"
+symbol_base = "?remove_peer@NetworkWinsockPeerRemovalView@th105@@QAEXI@Z"
+eh_cleanup = { handler = "0x006BDE26", info = "0x006E4450" }
+rel32_targets = [
+  "?erase@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAE?AViterator@12@V312@@Z=0x00413420",
+  "?find_peer@NetworkWinsockPeerRemovalView@th105@@QAE?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@ABUNetworkPeerAddress16@2@@Z=0x00412A60",
+  "__invalid_parameter_noinfo=0x0068A143",
+  "@__security_check_cookie@4=0x00689D25",
+  "___CxxFrameHandler3=0x006899E7",
+  "??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870",
+]
+
+[units.cross-v106a-network-winsock-peer-removal]
+kind = "probe"
+source = "src/network/NetworkWinsockPeerRemoval.cpp"
+object = "build/match-units/CrossV106a_NetworkWinsockPeerRemoval.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "COFF control for the filtered multimap lookup. The native lookup is LTCG code with an EAX owner and an outlined const_iterator::_Inc; LTCG inlines _Inc here, so the lookup stays nonexact. Removal itself is exact in exact-first-network-peer-removal-linked."
+
+[[units.cross-v106a-network-winsock-peer-removal.functions]]
+address = "0x00412A60"
+symbol_base = "?find_peer@NetworkWinsockPeerRemovalView@th105@@QAE?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@ABUNetworkPeerAddress16@2@@Z"
+rel32_targets = [
+  "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAEXXZ=0x004143E0",
+  "?equal_range@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@V123@@2@ABI@Z=0x004136E0",
+  "__invalid_parameter_noinfo=0x0068A143",
+]
+

@@ -1,5 +1,26 @@
 # Winsock peer removal and endpoint lookup
 
+## Removal is exact under LTCG (2026-12-08)
+
+`remove_peer @ 0x00413170` matches 489/489 with its cleanup EH in
+`exact-first-network-peer-removal-linked`. Three source facts give the native
+frame and calls:
+
+- The 0B notice is the first payload byte of the shared eight-byte-aligned
+  `NetworkUdpPacketStorage`. Under LTCG this produces the `and esp,-8` frame
+  with the packet at +0x1C and the cookie at +0x440; see the
+  [shutdown note](NETWORK_UDP_PREPARE_SHUTDOWN_2026_10_16.md#match-through-ltcg-with-eight-byte-aligned-packet-storage-2026-12-08).
+- Both scopes use the shared `NetworkReceiveLock`. The unit exports its
+  destructor so LTCG keeps the ordinary ECX entry that both unwind funclets
+  reach at `0x00401870`. A file-local lock class gets an EAX receiver instead.
+- Leaving `find_peer` unexported lets LTCG pass the owner in EAX, as at
+  `0x00413277`.
+
+`find_peer @ 0x00412A60` is still nonexact. The target keeps the iterator in
+memory and calls `const_iterator::_Inc @ 0x004143E0` with ESI, but our LTCG
+build inlines `_Inc`. Its COFF control (162/167) stays in
+`cross-v106a-network-winsock-peer-removal`.
+
 ## Observed target and authored ownership
 
 Only original Japanese TH10.5 v1.06a was inspected, SHA-256
