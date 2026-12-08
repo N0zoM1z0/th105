@@ -59,6 +59,14 @@ class CheckedIteratorOriginTests(unittest.TestCase):
             a['functions'][start]=[(a['anchor']['symbol'],owner)]
             with self.assertRaises(ValueError):self.run_proof(a)
 
+    def test_declared_cil_input_owner_is_accepted(self):
+        a,_,_,_=self.fixture();start=core.IMAGE_BASE+0x1100
+        a['functions'][start]=[(a['anchor']['symbol'],'i root.cil0.obj')]
+        a['cil_owner']=['root.ltcg.obj','root.cil0.obj']
+        self.run_proof(a)
+        a['cil_owner']=['root.ltcg.obj']
+        with self.assertRaises(ValueError):self.run_proof(a)
+
     def test_original_crt_identity_required(self):
         a,_,_,_=self.fixture();h=core.IMAGE_BASE+0x1200
         a['functions'][h]=[('__invalid_parameter_noinfo','root.ltcg.obj')]

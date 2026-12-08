@@ -53,9 +53,10 @@ def validate_spec(spec, selected, units, rows, target_sha):
 
 def qualify(pe, functions, cil_owner, anchor, rows, read_pe):
     symbol, size = anchor['symbol'], anchor['size']
+    owners = {cil_owner} if isinstance(cil_owner, str) else set(cil_owner)
     found = [(a,aliases) for a,aliases in functions.items() if any(n==symbol for n,o in aliases)]
     if (len(found)!=1 or len(found[0][1])!=1
-            or found[0][1][0][1].split()[-1:] != [cil_owner]):
+            or found[0][1][0][1].split()[-1] not in owners):
         raise ValueError('iterator has no unique source-CIL ownership')
     start = found[0][0]
     exports = getattr(getattr(pe,'DIRECTORY_ENTRY_EXPORT',None),'symbols',[])
@@ -136,7 +137,10 @@ def validate(rule, selected, rows, read_pe, target_sha):
             raise ValueError('generated provenance root failed fresh whole canonical replay')
         image=repository_path(unit['object'],output=True)
         pe=pefile.PE(str(image));functions=core.parse_map(image.with_suffix('.map').read_text())
-        facts=[qualify(pe,functions,image.with_suffix('.ltcg.obj').name,a,rows,read_pe) for a in spec['anchors']]
+        # The unit's source and its declared CIL inputs are all genuine source CIL.
+        owners=[image.with_suffix('.ltcg.obj').name]+[image.with_suffix(f'.cil{i}.obj').name
+            for i in range(len(unit.get('linked_cil_sources',[])))]
+        facts=[qualify(pe,functions,owners,a,rows,read_pe) for a in spec['anchors']]
         result=dict(rule=rule['id'],target_sha256=target_sha,unit=spec['unit'],
             source=unit['source'],validator_sha256=core.sha(Path(__file__)),anchor_sha256=core.sha(anchor_path),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),
             build_receipt_sha256=core.sha(image.with_suffix('.link.json')),roots=roots,anchors=facts,

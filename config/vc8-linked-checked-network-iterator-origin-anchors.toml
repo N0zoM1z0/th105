@@ -1,7 +1,7 @@
 schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
-unit = "exact-first-network-udp-lifetime"
-proof_roots = ["0x00413820", "0x00413780"]
+unit = "exact-first-network-peer-removal-linked"
+proof_roots = ["0x00413170", "0x00412A60"]
 
 [[anchors]]
 address = "0x004143E0"
