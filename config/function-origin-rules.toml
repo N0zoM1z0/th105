@@ -4393,6 +4393,45 @@ required_dword_values = [
 ]
 
 [[rules]]
+id = "boost-regex-source-mutex-unlock-106a"
+addresses = ["0x006B5EB0"]
+vc8_generated_anchor_file = "config/boost-source-mutex-unlock-origin-anchors.toml"
+expected_count = 1
+expected_bytes = 26
+expected_names = ["sub_6B5EB0"]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The unchanged original Boost static_mutex.cpp TU regenerates the complete 26-byte scoped_static_mutex_lock destructor, identical-code-folded with unlock; every non-relocation byte matches and the fingerprint is inventory-unique. Its sibling lock and constructor are already excluded by boost-regex-source-static-mutex-106a."
+
+[[rules]]
+id = "boost-regex-source-throw-106a"
+addresses = ["0x006B5540"]
+vc8_generated_anchor_file = "config/boost-source-regex-throw-origin-anchors.toml"
+expected_count = 1
+expected_bytes = 99
+expected_names = ["sub_6B5540"]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The unchanged original Boost regex.cpp TU regenerates the complete 99-byte boost::throw_exception<regex_error> body plus one INT3 alignment byte, with every non-relocation byte and native call target matching and an inventory-unique fingerprint."
+
+[[rules]]
+id = "boost-regex-source-w32-shared-count-106a"
+addresses = ["0x006B5620"]
+vc8_generated_anchor_file = "config/boost-source-w32-shared-count-origin-anchors.toml"
+expected_count = 1
+expected_bytes = 146
+expected_names = ["sub_6B5620"]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The unchanged original Boost w32_regex_traits.cpp TU regenerates the complete 146-byte shared_count<HINSTANCE, free_module> constructor plus one INT3 alignment byte, with every non-relocation byte and native call target matching and an inventory-unique fingerprint."
+
+[[rules]]
 id = "boost-release-small-library-106a"
 addresses = ["0x006A0B20", "0x006A43C0", "0x006AC780", "0x006AD4D0", "0x006ADFE0", "0x006AF860", "0x006B1CC0", "0x006B3CD0", "0x006B3D80"]
 vc8_generated_anchor_file = "config/boost-release-small-origin-anchors.toml"

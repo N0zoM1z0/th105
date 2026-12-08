@@ -1,0 +1,17 @@
+schema_version = 1
+target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
+compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
+enable_gs = true
+boost_regex_headers = true
+min_nonreloc_coverage = 0.70
+min_nonreloc_bytes = 24
+max_alignment_tail = 1
+alignment_tail_hex = "cc"
+source = "scripts/probes/BoostRegexSourceRegex.cpp"
+boost_regex_source_tu = "regex.cpp"
+
+[[anchors]]
+address = "0x006B5540"
+size = 99
+symbol = "??$throw_exception@Vregex_error@boost@@@boost@@YAXABVregex_error@0@@Z"
+rel32_targets = ["??$enable_error_info@Vregex_error@boost@@@boost@@YA?AU?$error_info_injector@Vregex_error@boost@@@exception_detail@0@ABVregex_error@0@@Z=0x006B5150", "??$enable_current_exception@U?$error_info_injector@Vregex_error@boost@@@exception_detail@boost@@@boost@@YA?AV?$clone_impl@U?$error_info_injector@Vregex_error@boost@@@exception_detail@boost@@@exception_detail@0@ABU?$error_info_injector@Vregex_error@boost@@@20@@Z=0x006B5440", "__CxxThrowException@8=0x0068A153"]
