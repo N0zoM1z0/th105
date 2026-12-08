@@ -4900,8 +4900,8 @@ evidence = "Fresh genuine pinned VC8 LTCG unit and existing exact roots establis
 [[rules]]
 id = "vc8-linked-pure-package-tree-106a"
 vc8_linked_generated_anchor_file = "config/vc8-linked-pure-package-tree-106a-anchors.toml"
-expected_count = 2
-expected_bytes = 156
+expected_count = 3
+expected_bytes = 184
 origin = "compiler_generated"
 subsystem = "assets"
 disposition = "exclude"

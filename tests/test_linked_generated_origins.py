@@ -46,6 +46,13 @@ class LinkedGeneratedOriginTests(unittest.TestCase):
             args,_,spec,units=self.fixture();change(spec)
             with self.assertRaises(ValueError):gen.validate_spec(spec,[args['rows'][1]],units,args['rows'],'a'*64)
 
+    def test_tree_max_walk_is_a_pure_container_prefix(self):
+        args,_,spec,units=self.fixture()
+        spec['anchors'][0]['symbol']='?_Max@?$_Tree@V?$_Tmap_traits@II@std@@@std@@SAPAU_Node@12@PAU312@@Z'
+        gen.validate_spec(spec,[args['rows'][1]],units,args['rows'],'a'*64)
+        spec['anchors'][0]['symbol']='?_Max@?$vector@I@std@@QAEXXZ'
+        with self.assertRaises(ValueError):gen.validate_spec(spec,[args['rows'][1]],units,args['rows'],'a'*64)
+
     def test_requires_existing_matching_roots_in_same_real_unit(self):
         for roots in ([],['0x00402000'],['0x00401000','0x00401000']):
             args,_,spec,units=self.fixture();spec['proof_roots']=roots

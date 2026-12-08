@@ -14,7 +14,7 @@ import pefile
 import linked_pe as core
 
 ROOT = Path(__file__).resolve().parents[1]
-PREFIXES = ('?_Ufill@?$vector@', '?_Lrotate@?$_Tree@', '?_Rrotate@?$_Tree@')
+PREFIXES = ('?_Ufill@?$vector@', '?_Lrotate@?$_Tree@', '?_Rrotate@?$_Tree@', '?_Max@?$_Tree@')
 
 
 def validate_spec(spec, selected, units, rows, target_sha):

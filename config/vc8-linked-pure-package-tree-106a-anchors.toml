@@ -14,3 +14,9 @@ address = "0x0041CD60"
 size = 80
 symbol = "?_Rrotate@?$_Tree@V?$_Tmap_traits@IUPackageFileIndexNode@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IUPackageFileIndexNode@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@@4@$0A@@std@@@2@@Z"
 sha256 = "de6d8e3f4c39ec1e2891efba703c5af85501ca12ee061e83e3e4e2750900a8b2"
+
+[[anchors]]
+address = "0x0041D290"
+size = 28
+symbol = "?_Max@?$_Tree@V?$_Tmap_traits@IUPackageFileIndexNode@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@@4@$0A@@std@@@std@@KAPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IUPackageFileIndexNode@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@@4@$0A@@std@@@2@PAU342@@Z"
+sha256 = "52226ab7afdd7926d416d0ec0ad4542ddd954e9969182bd168aa7001577caa50"
