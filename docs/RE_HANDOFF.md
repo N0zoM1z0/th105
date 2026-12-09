@@ -133,13 +133,20 @@ itself. Examples:
 
 The condition is `_FHasMustAlign` (`0x10D08FE0`): `MdmFlexParams` adds EBX
 to its excluded set when it is set (or when `MdmWillUseEbxConservative`
-says so), and the call-graph builder sets it as soon as any function in the
-program realigns its stack. The full game has many such functions; most of our
-small links have none. Include a genuine realigning function in the link
-(or a CIL input that has one). That made `0x00401990`, `0x004183B0` and
-`0x00418610` exact (see the
-[wave note](WAVE_BUFFER_INITIALIZE_2026_10_28.md)). `0x00414D50` and the
-endpoint `erase` should respond the same way.
+says so). The call-graph builder sets it when any function in the link
+carries `[sym+0x50] & 0x40000`, which `OtlScanFuncLeaves` (`0x10BB8E98`)
+gives a function that uses a symbol whose required alignment exceeds four
+bytes. A realigning frame alone does not count: `remove_battle_base_effect`
+realigns and the flag stays 0. The trigger is an explicit
+`__declspec(align(8))` or larger, as in `linear_gain_to_ds_volume`'s
+`align(64)` input. The full game has such functions; most of our small links
+do not. With `BgmStreamRuntime.cpp` in the link, `0x00401990`, `0x004183B0`
+and `0x00418610` became exact (see the
+[wave note](WAVE_BUFFER_INITIALIZE_2026_10_28.md)). In the listener-removal
+link a scratch CIL input with an `align(8)` local turns the `erase` call into
+the target's `push 0x70384C`. `0x00414D50` then differs only in loading
+`effect` into EBX at entry. That input was diagnostic and not committed: a
+genuine source with such a local is needed.
 
 ### Two recurring LTCG differences (2026-12-09)
 
