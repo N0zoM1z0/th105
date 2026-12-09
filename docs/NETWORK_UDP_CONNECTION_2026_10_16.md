@@ -14,6 +14,12 @@ that also pads instead of realigning (see the
 of this source realigns instead, so the missing piece is the same: what tells
 LTCG that these thread procedures start aligned.
 
+Compiling the worker as CIL together with its real address-taking caller
+(`NetworkWinsockConnectionStart.cpp`) and `BattleThreadHandle::start`
+(`BattleThreadHandleRuntime.cpp`), all in `exact-first-network-rejection`,
+still realigns: `and esp,-8; sub esp,874`. Seeing the whole `CreateThread`
+path does not make LTCG trust the entry alignment (2026-12-09).
+
 The receive link now takes the connection-start implementation from
 [`NetworkWinsockConnectionStart.cpp`](../src/network/NetworkWinsockConnectionStart.cpp)
 as ordinary COFF. It registers the checked owner and handoff with the
