@@ -1,5 +1,19 @@
 # UDP connection and handshake-worker link closure
 
+## The worker's extra frame word is alignment padding (2026-12-09)
+
+All stack slots of `0x00415D60` match up to the request packet buffer, which
+ends at frame offset `0x868` in both builds. The target then leaves four
+unused bytes before the GS cookie (`0x86C`, frame `0x870`); the COFF build
+puts the cookie at `0x868` (frame `0x86C`). `0x870` keeps the eight-byte
+aligned packet owners aligned without an `and esp,-8`, which is what LTCG does
+when it trusts the entry's alignment. The worker is only reached through the
+`CreateThread` argument pushed at `0x004154EC`, like the send-thread entry
+that also pads instead of realigning (see the
+[send worker note](NETWORK_UDP_SEND_WORKER_2026_10_16.md)). A plain LTCG link
+of this source realigns instead, so the missing piece is the same: what tells
+LTCG that these thread procedures start aligned.
+
 The receive link now takes the connection-start implementation from
 [`NetworkWinsockConnectionStart.cpp`](../src/network/NetworkWinsockConnectionStart.cpp)
 as ordinary COFF. It registers the checked owner and handoff with the
