@@ -13,7 +13,12 @@ row pointer declared after `y` fixes case 16's homes but moves case 24/32's
 function-scope `rle_row` changes nothing. The cases share slots, so test
 any declaration change against both, and against Design `0x0040B000`, which
 links in the same image (unchanged at 130 in these trials). Replacing the
-`RlePosition` struct with two scalars is far worse (479).
+`RlePosition` struct with two scalars is far worse (479). Also tried on 2026-12-09
+(instruction-level diff, 39 changed instructions at baseline): case-local row
+pointers in case 16 (after `y`) combined with case-local pointers before or
+after `y` in case 24/32, 49 or 50; case 24/32 local pointers alone, 49 or 50;
+moving case 8's `index = 0` or the `word_stride` computation, 39 to 116. The
+first difference in case 8 (`xor edi,edi` after `shr ecx,1`) does not move.
 
 ## Bitmap loader exact at `0x00409080`
 
