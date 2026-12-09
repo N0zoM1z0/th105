@@ -51,9 +51,36 @@ order, and higher colours sit higher in the frame. So `outgoing` gets colour
 colour 5 with elements 0xA and 0xB. The list is not in declaration order:
 `callback_lock`, declared inside the slot loop, comes before `it` and
 `outgoing`, which explains why reordering declarations moved nothing.
-Elements 0 to 0xB are temporaries and the callee-save spill homes (element 0
-is the owner spill at `[esp+14]`); they come from another list that is not
-mapped yet. The target puts `peer_lock` at `[esp+40]` where we use `[esp+28]`.
+`StackPacking`'s collector (`0x10BE8F10`) walks the IL and registers every
+kind-3/4/5 operand through `0x10BE9190`, which keeps one list sorted by size
+(`[0x10D0FAB0]`, linked through `+0x30`, name pointer in the first field).
+Walking that list at colouring time gives all 19 elements of the current
+COFF build:
+
+| Colour | Body offset | Elements |
+| ---: | ---: | --- |
+| 0 | param | `owner` |
+| 1 | `+14` | `owner$GSCopy` |
+| 2 | `+18` | `offset`, `packet$GSCopy` |
+| 3 | `+1C` | critical-section pointer temporary |
+| 4 | `+20` (8) | `count`, a temporary, `value` |
+| 5 | `+28` | `selected`, `packet_size`, `peer_lock` |
+| 6 | `+2C` | `sender$GSCopy` |
+| 7 | `+30` | `reply_size` |
+| 8 | `+34` (8) | `it` |
+| 9 | `+3C` | `response_code` |
+| 10 | `+40` | `reply_data` |
+| 11 | `+44` | `callback_lock` |
+| 12 | `+48` (0xC) | insertion temporary |
+| 13 | `+54` | `outgoing` |
+
+The `+14`, `+18` and `+2C` homes are `/GS` shadow copies of the three
+pointer parameters (`$GSCopy`), not register spills. The target keeps those
+three, `reply_size` at `+30` and the temporary at `+24`, but puts
+`peer_lock` alone at `+40` and `reply_data` at `+3C`. Here c2 lets the lock
+share a colour with `selected` and `packet_size`, so it treats their live
+ranges as disjoint; in the target they interfere. The registration probe and
+the sorted-list dump are in `build/tools/stack_colors.py`.
 
 ## LTCG trial in the receive-loop unit (2026-12-08)
 
