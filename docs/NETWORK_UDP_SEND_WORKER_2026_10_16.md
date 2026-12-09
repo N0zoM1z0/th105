@@ -137,3 +137,27 @@ unchanged source hashes and still emits send entry 10004800/16 versus native
 emits worker 10004650/423 versus 395, now with an aligned frame. This is not a fresh
 exactness claim or reason to add inert storage. No source, ABI, export or compiler
 flag was changed.
+
+## December 9: exact through the initializer's alignment (2026-12-09)
+
+Both functions are now canonical exact in `cross-v106a-network-winsock-send-client`
+after adding `src/network/NetworkWinsockRuntime.cpp` as CIL context, exporting the
+initializer (`preserve_public_members`) and binding its out-of-link callees, data
+and imports. Nothing in the send sources changed.
+
+The initializer `0x00412E10` aligns its own frame (`and esp,-8`) and takes the
+thread entry's address for `CreateThread`. In VC8's LTCG call graph that address
+reference is a caller edge, so `CgNewDoubleAlignDecision` gives the entry inherited
+alignment (node flag `0x200000`, plus `0x100000` because it passes alignment on)
+and the loop inherits it from the entry; the loop's accumulated weight comes from
+the packet lookup's `std::vector::at`. Inherited alignment sets the function's stack
+alignment to 8, which makes `MdmCanShrinkWrap` refuse the loop, so it saves every
+callee-saved register at entry as the target does. `MdmAlignCallTree` pads the
+entry's call to the aligned loop, which is the target's `push ecx`/`pop ecx`.
+Without the initializer the entry has no aligned caller, nothing is aligned, the
+loop is shrink-wrapped and the entry has no padding. Forcing those two flags under
+GDB first reproduced both bodies, which is how the context was found.
+
+The November 1 seven-TU graph was negative for a different reason: there the loop
+got its own aligned frame instead of inheriting. Compare the whole unit with
+`scripts/repo-python scripts/build.py --unit cross-v106a-network-winsock-send-client --compare --json`.

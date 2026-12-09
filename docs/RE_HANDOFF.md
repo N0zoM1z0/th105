@@ -200,6 +200,15 @@ LTCG link) have no EH and pass the gate, so their difference is in `MscShrinkWra
 `MscSWReachIn`/`ReachOut`). `build/tools/shrinkwrap_gate.py FUNC SOURCE
 [flags]` logs the gate's inputs and result while compiling.
 
+The UDP send thread entry `0x00416D90` and send loop `0x00416DB0` are exact through
+this mechanism: their unit now has the real UDP initializer (own `and esp`, takes
+the entry's address) as CIL context, so the entry inherits alignment through the
+address edge and the loop inherits from the entry; see
+[the send worker note](NETWORK_UDP_SEND_WORKER_2026_10_16.md#december-9-exact-through-the-initializers-alignment-2026-12-09).
+Look for the same pattern in the other unshrink-wrapped functions: find the
+aligned function in the target that reaches them (directly or by taking an
+address), and add it as CIL context.
+
 `draw_rect` `0x004012A0` is not shrink-wrapped in the target at all. With
 `MdmCanShrinkWrap` forced to return 0 under GDB (diagnostic only), the COFF
 build matches the target except one z-store order, which ordinary separate

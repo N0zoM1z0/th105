@@ -19010,11 +19010,20 @@ source = "src/network/NetworkWinsockSendClient.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockSendClient.dll"
 profile = "vc8-sp1-ltcg-o2"
 link_runtime = "static"
-linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }]
+linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }, { source = "src/network/NetworkWinsockRuntime.cpp", inline_mode = "default" }]
+preserve_public_members = ["?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z"]
+link_code_targets = ["?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ=0x00414640", "_network_udp_service_thread_416f40@4=0x00416F40", "_network_winsock_receive_thread@4=0x0041D7B0"]
 enable_gs = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntDeque.cpp"]
 link_import_targets = ["_sendto@24=0x006898CC"]
 link_data_targets = [
+  "_g_winsock_ref_lock=_g_winsock_ref_lock",
+  "_g_winsock_refcount=_g_winsock_refcount",
+  "_g_winsock_data=_g_winsock_data",
+  "_network_udp_socket_error=_network_udp_socket_error",
+  "_network_udp_bind_error=_network_udp_bind_error",
+  "__imp__wsprintfA=__imp__wsprintfA",
+  "__imp__MessageBoxA@16=__imp__MessageBoxA@16",
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
   "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
   "__imp__timeGetTime@0=__imp__timeGetTime@0",
