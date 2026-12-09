@@ -24,6 +24,11 @@ Do not trim an installed toolchain or prefix as part of build cleanup.
   RVAs if it goes missing.
 - `build/tools/canonical_diff.py`: counts and lists the canonical byte
   differences of one function in a COFF match unit, switch tables included.
+- `build/tools/opsort.py FUNC SOURCE [include dirs]`: compiles one source
+  with the pinned VC8 under gdb and prints every `OptLeftWeightTree` sort in
+  the function whose decorated name contains FUNC (leaves, weights, symbol
+  numbers). About three seconds even for Scenario; reuses the seed script
+  under `build/scenario-command-work/`.
 - Scenario's retained results under `build/scenario-command-work/` and
   `build/scenario-next/`. The EH and ordered-call coverage witness lost its
   helper (`sol427-verify-checkpoint.py`) in the 2026-12-09 cleanup and was

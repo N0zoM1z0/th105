@@ -1,5 +1,18 @@
 # Scenario command interpreter 00458440
 
+## Screening renumberings with the sort tracer (2026-12-09)
+
+`build/tools/opsort.py "?update@CScenarioData" src/battle/ScenarioCommandUpdate.cpp src/battle`
+prints the continuation pair in three seconds: data temporary 0x7A7 (weight
+0x1E9C0) against `length` 0x6D8 (0x1DB00). The target order needs `length`
+at or above 0x74F modulo 0x800, or the temporary below 0x36C modulo 0x400.
+Numbering is not linear: one extra named local at the top moves `length` to
+0x6B9, five to 0xEEB and twenty to 0xF0B. Rejected natural shapes on
+2026-12-09: unwrapping `scenario_text_entry` (frame changes, 3,804
+differences), declaring `length` before `bytes` (57), dropping `length` (10)
+and nesting the continuation erase in another inline helper (3,236). Screen
+candidates with the tracer first, then build only those that reach the range.
+
 ## A probe with about 270 inline parameters fixes both sums (2026-12-08)
 
 A diagnostic-only probe confirms that the two sums depend on symbol numbering
