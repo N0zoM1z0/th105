@@ -1,9 +1,35 @@
 # Wave buffer initialization and providers, 2026-10-28
 
-Complete source now covers 401990 (234 bytes),4183B0 (247) and 418610 (85).
-The latest genuine linked clear provider 418610 is exact 85/85; the other two
-remain nonexact. The Japanese TH1051.06a executable is SHA256
+Complete source covers 401990 (234 bytes), 4183B0 (247) and 418610 (85); all
+three are exact (see below). The Japanese TH1051.06a executable is SHA256
 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e.
+
+## All three exact in one LTCG link (2026-12-09)
+
+`0x00401990` (234), `0x004183B0` (247) and `0x00418610` (85) are canonical
+exact in `exact-first-wave-buffer-initialize-linked`. Two facts closed the gap:
+
+- **The buffers are the real `BgmBufferRuntime`.** `WaveBufferView` was a
+  view of the same class. With the real class, `load_raw` and `clear` come
+  from `BgmStreamRuntime.cpp`, and `BgmStreamRuntime::start` becomes
+  `load_raw`'s third caller: it inlines it with `source == 0`, so LTCG no
+  longer specializes the size and the null test.
+- **A must-align function in the link removes EBX from LTCG's register
+  arguments.** `MdmFlexParams` excludes EBX when `_FHasMustAlign`
+  (`0x10D08FE0`) is set, which the call-graph builder does as soon as any
+  function realigns its stack. The BGM start does. Without it LTCG passed
+  `bytes` in EBX; see the [handoff note](RE_HANDOFF.md#the-targets-ltcg-never-passes-arguments-in-ebx-2026-12-09).
+
+The initializer also needed `spatial` declared before `buffer` and the two
+`next_*` resets as separate statements, in declaration order. The unit is
+`src/audio/WaveBufferInitializeLinked.cpp` (the BGM runtime and the
+initializer in one CIL object) with the BGM runtime's bindings; `clear` is
+witnessed through the exact `load_raw`. It replaces the old probe and
+`exact-first-wave-buffer-clear-linked` units.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-wave-buffer-initialize-linked --compare --json
+```
 
 ## The only gap under LTCG is the constant size (2026-12-08)
 

@@ -2580,7 +2580,7 @@ origin = "authored_game"
 subsystem = "audio"
 disposition = "authored"
 confidence = "observed"
-evidence = "Exact CSceneManager41E070 owns the two32-buffer PCM preparation policy, actual resource release/virtual initialize/COM split lock-copy-unlock and clear provider. Complete raw CFGs and current direct edges are independently pinned; normal C++/genuine LTCG remain nonexact, no private ABI invented. docs/WAVE_BUFFER_INITIALIZE_2026_10_28.md."
+evidence = "Exact CSceneManager41E070 owns the two 32-buffer PCM preparation policy, actual resource release/virtual initialize/COM split lock-copy-unlock and clear provider. Complete raw CFGs and current direct edges are independently pinned; both bodies are canonical exact in exact-first-wave-buffer-initialize-linked on the real BgmBufferRuntime class. docs/WAVE_BUFFER_INITIALIZE_2026_10_28.md."
 required_body_hashes = [
   { address = "0x00401990", size = 234, sha256 = "759c192fc91f8e0e828886d214f79f04f90613b5e5c7dcbdc89ba284e2591902" },
   { address = "0x004183B0", size = 247, sha256 = "b44b71d10856f0166d1d30304337946ad7f416d912822b6482647504797ad7e0" },

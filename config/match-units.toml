@@ -27443,52 +27443,6 @@ symbol_base = "?state@NetworkClientByteView@th105@@QBEHXZ"
 address = "0x0043CD30"
 symbol_base = "?read_byte_81@NetworkClientByteView@th105@@QBECXZ"
 
-[units.exact-first-wave-buffer-initialize]
-kind = "probe"
-source = "src/audio/WaveBufferInitialize.cpp"
-object = "build/match-units/ExactFirst_WaveBufferInitialize.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = true
-notes = "Complete silent-buffer initializer401990. Normal C++ contracts; private native load live-ins remain nonexact. Providers are selected in the genuine linked clear unit."
-
-[[units.exact-first-wave-buffer-initialize.functions]]
-address = "0x00401990"
-symbol_base = "?initialize@WaveServiceInitializeView@th105@@QAE_NXZ"
-rel32_targets = ["_chkstk=0x0068D880", "memset=0x0068A440", "__security_check_cookie=0x00689D25", "?load_raw@WaveBufferView@th105@@QAE_NPBXIPBUWaveFormat18@2@@Z=0x004183B0"]
-
-[units.exact-first-wave-buffer-clear-linked]
-kind = "linked_candidate"
-source = "src/audio/WaveBufferInitialize.cpp"
-object = "build/match-units/ExactFirst_WaveBufferClearLinked.dll"
-profile = "vc8-sp1-ltcg-o2"
-enable_gs = true
-notes = "Genuine normal public load_raw caller retains its private ESI clear provider. Both full bodies compared; caller remains nonexact. No synthetic caller or private calling convention."
-link_data_targets = [
- "?wave_lock_error@th105@@3QBDB=_direct_sound_lock_error",
- "?wave_error_title@th105@@3QBDB=?sound_error_title@th105@@3QBDB",
- "__imp__MessageBoxA@16=__imp__MessageBoxA@16",
- "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
- "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
- "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
- "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
- "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
-
-]
-
-[[units.exact-first-wave-buffer-clear-linked.functions]]
-address = "0x004183B0"
-symbol_base = "?load_raw@WaveBufferView@th105@@QAE_NPBXIPBUWaveFormat18@2@@Z"
-rel32_targets = [
- "_memcpy=0x0068AA30",
- "?clear@WaveBufferView@th105@@QAEXXZ=0x00418610",
-]
-
-[[units.exact-first-wave-buffer-clear-linked.functions]]
-address = "0x00418610"
-symbol_base = "?clear@WaveBufferView@th105@@QAEXXZ"
-private_from = { caller = "0x004183B0", site = "0x00418495" }
-rel32_targets = ["_memset=0x0068A440"]
-
 [units.exact-first-group-a-primary-collision]
 kind = "probe"
 source = "src/battle/GeometryGroups.cpp"
@@ -28761,6 +28715,38 @@ switch_payload = { size = 2696, sha256 = "31ac3171b3a55e616c06c0aa50b6334a276b03
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0040CE10"
 symbol_base = "??$_Uninit_fill_n@PAUDesignTextureRectangle@th105@@IU12@V?$allocator@UDesignTextureRectangle@th105@@@std@@@std@@YAXPAUDesignTextureRectangle@th105@@IABU12@AAV?$allocator@UDesignTextureRectangle@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+
+[units.exact-first-wave-buffer-initialize-linked]
+kind = "linked_candidate"
+source = "src/audio/WaveBufferInitializeLinked.cpp"
+object = "build/match-units/ExactFirst_WaveBufferInitializeLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+link_xiph_sdk = true
+link_ogg_callbacks = true
+link_numeric_literals = [{ symbol = "__real@41f0000000000000", target = "__real@41f0000000000000" }, { symbol = "__real@40e0000000000000", target = "__real@40e0000000000000" }, { symbol = "__real@4f800000", target = "__real@4f800000" }]
+preserve_public_members = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z", "??1FileReaderOwner@th105@@QAE@XZ", "?update@BgmStreamRuntime@th105@@QAE_NXZ", "?start@BgmStreamRuntime@th105@@QAE_NXZ"]
+link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
+notes = "Silent-buffer initializer with the real sound buffer class. The BGM start is load_raw's third caller (inlined, source zero) and realigns its own frame, so LTCG neither specializes the size nor passes it in EBX."
+
+[[units.exact-first-wave-buffer-initialize-linked.functions]]
+address = "0x00401990"
+symbol_base = "?initialize@WaveServiceInitializeView@th105@@QAE_NXZ"
+rel32_targets = ["__chkstk=0x0068D880", "_memset=0x0068A440", "@__security_check_cookie@4=0x00689D25", "?load_raw@BgmBufferRuntime@th105@@QAE_NPBXI0@Z=0x004183B0"]
+
+[[units.exact-first-wave-buffer-initialize-linked.functions]]
+address = "0x004183B0"
+symbol_base = "?load_raw@BgmBufferRuntime@th105@@QAE_NPBXI0@Z"
+private_from = { caller = "0x00401990", sites = ["0x00401A20", "0x00401A31"] }
+rel32_targets = ["_memcpy=0x0068AA30", "?clear@BgmBufferRuntime@th105@@QAEXXZ=0x00418610"]
+
+[[units.exact-first-wave-buffer-initialize-linked.functions]]
+address = "0x00418610"
+symbol_base = "?clear@BgmBufferRuntime@th105@@QAEXXZ"
+private_from = { caller = "0x004183B0", site = "0x00418495", through_exact_caller = true }
+rel32_targets = ["_memset=0x0068A440"]
 
 [units.exact-first-bgm-stream-runtime]
 kind = "linked_candidate"

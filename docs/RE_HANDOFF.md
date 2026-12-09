@@ -131,12 +131,15 @@ itself. Examples:
   `remove_battle_base_effect` `0x00414D50` with `push 0x70384C`;
 - the endpoint list's range `erase` `0x00416320`, called with `this` pushed.
 
-The register flag table (`0x10CEC9C0`, read-only) treats EBX like ESI, EDI
-and EBP, and LTCG compiles callees before callers, so the callers' EBX use
-cannot be the reason. Finding the condition that excludes EBX would probably
-fix `0x004183B0`, `0x00401990`, `0x00414D50` and similar cases. The next step
-is the candidate filter around `0x10C59AAB`, which tests a register set at
-`[esp+14]`.
+The condition is `_FHasMustAlign` (`0x10D08FE0`): `MdmFlexParams` adds EBX
+to its excluded set when it is set (or when `MdmWillUseEbxConservative`
+says so), and the call-graph builder sets it as soon as any function in the
+program realigns its stack. The full game has many such functions; most of our
+small links have none. Include a genuine realigning function in the link
+(or a CIL input that has one). That made `0x00401990`, `0x004183B0` and
+`0x00418610` exact (see the
+[wave note](WAVE_BUFFER_INITIALIZE_2026_10_28.md)). `0x00414D50` and the
+endpoint `erase` should respond the same way.
 
 ### Two recurring LTCG differences (2026-12-09)
 
