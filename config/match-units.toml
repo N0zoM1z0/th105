@@ -30036,26 +30036,6 @@ address = "0x00401610"
 symbol_base = "?on_device_lost@RenderModeManager@th105@@UAEXXZ"
 rel32_targets = ["?bind_texture@TitleResourceManager@th105@@QAEXUDesignTextureHandle@2@H@Z=0x00404DF0"]
 
-[units.exact-first-directinput-shutdown]
-kind = "probe"
-source = "src/input/DirectInputShutdown.cpp"
-object = "build/match-units/ExactFirst_DirectInputShutdown.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "Complete331-byte DirectInput shutdown policy through actual COM virtual dispatch and existing backend vectors. Whole COFF581/native331 remains nonexact on vector-clear context. No extra device cache, manual container teardown, private ABI or global state reset."
-
-[[units.exact-first-directinput-shutdown.functions]]
-address = "0x0040D3F0"
-symbol_base = "?shutdown_direct_input@th105@@YAXXZ"
-rel32_targets = [
- "__invalid_parameter_noinfo=0x0068A143",
- "_memmove_s=0x00689EB0",
- "?clear@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEXXZ=0x0040DC40",
- "?clear@?$vector@URawGamepadState@th105@@V?$allocator@URawGamepadState@th105@@@std@@@std@@QAEXXZ=0x0040DC80",
- "?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ=0x0040DD60",
-]
-dir32_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=direct_input_shutdown_fields"]
-
 [units.boost-regex-release-library-origin]
 kind = "probe"
 source = "scripts/probes/BoostRegexReleaseInstancesOrigin.cpp"
@@ -32783,4 +32763,27 @@ rel32_targets = [
   "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAEXXZ=0x004143E0",
   "?equal_range@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkPeerRecord20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkPeerRecord20@th105@@@std@@@4@$00@std@@@std@@V123@@2@ABI@Z=0x004136E0",
   "__invalid_parameter_noinfo=0x0068A143",
+]
+
+[units.exact-first-directinput-shutdown-linked]
+kind = "linked_candidate"
+source = "src/input/DirectInputShutdownLinked.cpp"
+object = "build/match-units/ExactFirst_DirectInputShutdownLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = false
+linked_coff_sources = ["src/library/IntVectorClear.cpp"]
+linked_cil_sources = [
+  { source = "src/library/DirectInputVectorClear.cpp", inline_mode = "disabled" },
+]
+link_data_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=direct_input_shutdown_fields"]
+notes = "Exact 331-byte DirectInput shutdown under LTCG. The two private vector clears (ESI receiver) come from a /Ob0 CIL input and the vector<int> clear from a COFF input, matching the native out-of-line calls at 0x0040D505, 0x0040D50F and 0x0040D519."
+
+[[units.exact-first-directinput-shutdown-linked.functions]]
+address = "0x0040D3F0"
+symbol_base = "?shutdown_direct_input@th105@@YAXXZ"
+rel32_targets = [
+  "__invalid_parameter_noinfo=0x0068A143",
+  "?clear@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEXXZ=0x0040DC40",
+  "?clear@?$vector@URawGamepadState@th105@@V?$allocator@URawGamepadState@th105@@@std@@@std@@QAEXXZ=0x0040DC80",
+  "?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ=0x0040DD60",
 ]

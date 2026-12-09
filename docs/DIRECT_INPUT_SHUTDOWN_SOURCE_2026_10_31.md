@@ -1,5 +1,24 @@
 # Complete DirectInput shutdown policy, nonexact
 
+## Exact under LTCG with out-of-line vector clears (2026-12-09)
+
+`shutdown_direct_input` (`0x0040D3F0`) matches 331/331 in
+`exact-first-directinput-shutdown-linked`. The source is unchanged. What
+fixes it is how the three vector clears are linked:
+
+- `src/input/DirectInputShutdownLinked.cpp` declares the three `clear()`
+  members `extern template` and includes the unchanged shutdown source.
+- `src/library/DirectInputVectorClear.cpp` instantiates the `void *` and
+  `RawGamepadState` clears as a `/Ob0` CIL input. LTCG keeps them out of line
+  with the private ESI receiver used at `0x0040D505` and `0x0040D50F`.
+- `src/library/IntVectorClear.cpp` instantiates `vector<int>::clear` as COFF,
+  which keeps the ordinary ECX call at `0x0040D519`.
+
+The same pattern (STL members `extern template` in the LTCG TU, with their
+instances in a separate `/Ob0` input) also gives the UDP initializer's
+`_Assign_n` its native interface; see
+[the initializer note](NETWORK_UDP_INITIALIZE_2026_10_16.md).
+
 DirectInput shutdown 40D3F0 now has complete source and independently checked
 authored ownership. Canonical original Japanese v1.06a executable SHA-256:
 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e.
@@ -50,7 +69,7 @@ clear helpers; it does not broaden the old raw-key-state alias.
 
 ## Validation and accounting
 
-Public unit: exact-first-directinput-shutdown. Private linked controls are in the
+Public unit (superseded by the linked unit above): exact-first-directinput-shutdown. Private linked controls are in the
 same directory. Only the new ownership rule is materialized after focused
 body/caller validation; existing census evidence is retained. Default CI 210 and
 whitespace checks pass. No cold whole-corpus replay.
