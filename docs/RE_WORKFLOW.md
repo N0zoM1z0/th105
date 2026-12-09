@@ -329,3 +329,20 @@ exact HIGHLOW coverage. Unsupported metadata or edges block acceptance even
 when parent instructions agree. Compiler witnesses confer no authored credit.
 Quoted implementation includes are transitive provenance inputs. See
 [archive lifecycle acceptance](PACKAGE_ARCHIVE_STORE_2026_10_19.md).
+
+### Out-of-link callees in linked comparisons
+
+LTCG frame and register decisions can depend on the caller: a callee of a
+root that realigns its stack (`and esp,-8`) gets frames padded to keep eight
+bytes of alignment. To compare such a callee, link it with its real caller
+and bind everything the caller reaches outside the link through
+`link_code_targets = ["symbol=0xADDRESS"]`. Each address must start a
+candidate in `config/functions.csv`. LINK cannot use absolute symbols as
+REL32 targets, so the builder emits one INT3 placeholder per binding in a
+separate object; the comparator maps each placeholder to its target for E8
+calls and for `push`/`mov reg` address operands (taken thread procedures) and
+rejects any memory access through it. LTCG sees these callees as ordinary
+external functions, so use the binding only when the target calls them with
+the standard ABI. `exact-first-application-bootstrap-linked` is the first
+user: it made the audio (`0x00418670`) and IME (`0x0040E780`) initializers
+exact.

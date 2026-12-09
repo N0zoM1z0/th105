@@ -18689,28 +18689,6 @@ enable_gs = true
 notes = "ApplicationState::initialize uses the real scene, fade and thread owners. The private path helper at 40D020 remains exact at 137 bytes. The root, graphics and audio remain nonexact."
 
 [[units.cross-v106a-application-bootstrap.functions]]
-address = "0x00407DA0"
-symbol_base = "?initialize@ApplicationState@th105@@QAE_NPBUApplicationStartupOptions@2@@Z"
-rel32_targets = [
-  "?initialize_window_paths@th105@@YGXPAX0@Z=0x0040D020",
-  "?initialize_graphics@th105@@YG_NPAXHH_N@Z=0x004147E0",
-  "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z=0x00418670",
-  "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
-  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
-  "?initialize_default_render_state@th105@@YAXXZ=0x00401430",
-  "?initialize_direct_input@th105@@YGEPAX0@Z=0x0040D360",
-  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_mouse_device@th105@@YAEXZ=0x0040D620",
-  "?initialize_input_controllers@th105@@YAXXZ=0x0040D810",
-  "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
-  "_Direct3DCreate9@4=0x006898A8",
-  "_strrchr=0x0068B760",
-  "_strcpy_s=0x0068AD95",
-  "_memset=0x0068A440",
-  "__security_check_cookie=0x00689D25",
-]
-
-[[units.cross-v106a-application-bootstrap.functions]]
 address = "0x0040D020"
 symbol_base = "?initialize_window_paths@th105@@YGXPAX0@Z"
 rel32_targets = [
@@ -18718,11 +18696,11 @@ rel32_targets = [
   "?initialize_graphics@th105@@YG_NPAXHH_N@Z=0x004147E0",
   "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z=0x00418670",
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
-  "?initialize_default_render_state@th105@@YAXXZ=0x00401430",
+  "?initialize_render_mode_manager@th105@@YA_NXZ=0x00401430",
   "?initialize_direct_input@th105@@YGEPAX0@Z=0x0040D360",
   "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_mouse_device@th105@@YAEXZ=0x0040D620",
-  "?initialize_input_controllers@th105@@YAXXZ=0x0040D810",
+  "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
+  "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
   "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
   "_Direct3DCreate9@4=0x006898A8",
   "_strrchr=0x0068B760",
@@ -18739,11 +18717,11 @@ rel32_targets = [
   "?initialize_graphics@th105@@YG_NPAXHH_N@Z=0x004147E0",
   "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z=0x00418670",
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
-  "?initialize_default_render_state@th105@@YAXXZ=0x00401430",
+  "?initialize_render_mode_manager@th105@@YA_NXZ=0x00401430",
   "?initialize_direct_input@th105@@YGEPAX0@Z=0x0040D360",
   "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_mouse_device@th105@@YAEXZ=0x0040D620",
-  "?initialize_input_controllers@th105@@YAXXZ=0x0040D810",
+  "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
+  "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
   "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
   "_Direct3DCreate9@4=0x006898A8",
   "_strrchr=0x0068B760",
@@ -18752,27 +18730,6 @@ rel32_targets = [
   "__security_check_cookie=0x00689D25",
 ]
 dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=application_bootstrap_d3d_base"]
-
-[[units.cross-v106a-application-bootstrap.functions]]
-address = "0x00418670"
-symbol_base = "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z"
-rel32_targets = [
-  "?initialize_window_paths@th105@@YGXPAX0@Z=0x0040D020",
-  "?initialize_graphics@th105@@YG_NPAXHH_N@Z=0x004147E0",
-  "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z=0x00418670",
-  "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
-  "?initialize_default_render_state@th105@@YAXXZ=0x00401430",
-  "?initialize_direct_input@th105@@YGEPAX0@Z=0x0040D360",
-  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_mouse_device@th105@@YAEXZ=0x0040D620",
-  "?initialize_input_controllers@th105@@YAXXZ=0x0040D810",
-  "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
-  "_Direct3DCreate9@4=0x006898A8",
-  "_strrchr=0x0068B760",
-  "_strcpy_s=0x0068AD95",
-  "_memset=0x0068A440",
-  "__security_check_cookie=0x00689D25",
-]
 
 [units.cross-v106a-application-thread-entries]
 kind = "probe"
@@ -32082,26 +32039,6 @@ symbol_base = "??$?0IUPackageFileIndexNode@th105@@@?$pair@$$CBIUPackageFileIndex
 private_from = { caller = "0x0041BCF0", sites = ["0x0041BDF7"] }
 rel32_targets = ["??_U@YAPAXI@Z=0x00665B8A", "_strcpy_s=0x0068AD95"]
 
-[units.gpt-web-profile-ime-window-init]
-kind = "probe"
-source = "src/ui/ProfileImeWindow.cpp"
-object = "build/match-units/GptWeb_ProfileImeWindowInit.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "Actual profile IME candidate-window setup; standalone frame differs from native, no exact credit."
-[[units.gpt-web-profile-ime-window-init.functions]]
-address = "0x0040E780"
-symbol_base = "?initialize_ime_window_state@th105@@YAXXZ"
-rel32_targets = [
- "_ImmGetContext@4=0x0066B824",
- "_ImmSetCandidateWindow@8=0x0066B81E",
-]
-dir32_targets = [
- "?g_bootstrap_window@th105@@3PAXA=?g_bootstrap_window@th105@@3PAXA",
- "_g_profile_menu_controller=_g_profile_menu_controller",
- "__imp__GetWindowRect@8=__imp__GetWindowRect@8",
-]
-
 [units.exact-first-arcade-post-pipeline]
 kind = "probe"
 source = "src/battle/BattleManagerArcadePost.cpp"
@@ -32787,3 +32724,92 @@ rel32_targets = [
   "?clear@?$vector@URawGamepadState@th105@@V?$allocator@URawGamepadState@th105@@@std@@@std@@QAEXXZ=0x0040DC80",
   "?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ=0x0040DD60",
 ]
+
+[units.exact-first-application-bootstrap-linked]
+kind = "linked_candidate"
+source = "src/platform/ApplicationBootstrapLinked.cpp"
+object = "build/match-units/ExactFirst_ApplicationBootstrapLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+notes = "Bootstrap root with the IME initializer in one LTCG link. The root realigns its stack, so LTCG pads the audio (0x8C) and IME (0x34) frames to keep eight-byte alignment; neither pad appears in a COFF compile. Out-of-link callees, thread procedures and import thunks are absolute code bindings."
+link_data_targets = [
+  "?g_bootstrap_instance@th105@@3PAXA=?g_bootstrap_instance@th105@@3PAXA",
+  "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA",
+  "?g_bootstrap_window@th105@@3PAXA=?g_bootstrap_window@th105@@3PAXA",
+  "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A",
+  "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A",
+  "?g_module_path_text@th105@@3UModulePathTextView@1@A=?g_module_path_text@th105@@3UModulePathTextView@1@A",
+  "?graphics_create_error@th105@@3QBDB=?graphics_create_error@th105@@3QBDB",
+  "?graphics_device_error@th105@@3QBDB=?graphics_device_error@th105@@3QBDB",
+  "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
+  "?graphics_error_title@th105@@3QBDB=?graphics_error_title@th105@@3QBDB",
+  "?sound_buffer_error@th105@@3QBDB=?sound_buffer_error@th105@@3QBDB",
+  "?sound_class_id@th105@@3UGuid@1@B=?sound_class_id@th105@@3UGuid@1@B",
+  "?sound_cooperative_error@th105@@3QBDB=?sound_cooperative_error@th105@@3QBDB",
+  "?sound_create_error@th105@@3QBDB=?sound_create_error@th105@@3QBDB",
+  "?sound_error_title@th105@@3QBDB=?sound_error_title@th105@@3QBDB",
+  "?sound_initialize_error@th105@@3QBDB=?sound_initialize_error@th105@@3QBDB",
+  "?sound_interface_id@th105@@3UGuid@1@B=?sound_interface_id@th105@@3UGuid@1@B",
+  "?sound_listener_error@th105@@3QBDB=?sound_listener_error@th105@@3QBDB",
+  "?sound_listener_id@th105@@3UGuid@1@B=?sound_listener_id@th105@@3UGuid@1@B",
+  "_g_profile_menu_controller=_g_profile_menu_controller",
+  "__imp__CoCreateInstance@20=__imp__CoCreateInstance@20",
+  "__imp__CoInitialize@4=__imp__CoInitialize@4",
+  "__imp__CreateThread@24=__imp__CreateThread@24",
+  "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8",
+  "__imp__GetModuleFileNameA@12=__imp__GetModuleFileNameA@12",
+  "__imp__GetWindowInfo@8=__imp__GetWindowInfo@8",
+  "__imp__GetWindowLongA@8=__imp__GetWindowLongA@8",
+  "__imp__GetWindowRect@8=__imp__GetWindowRect@8",
+  "__imp__MessageBoxA@16=__imp__MessageBoxA@16",
+  "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8",
+  "__imp__ShowCursor@4=__imp__ShowCursor@4",
+  "__imp__timeBeginPeriod@4=__imp__timeBeginPeriod@4",
+  "__imp__timeGetTime@0=__imp__timeGetTime@0",
+  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
+  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
+  "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
+  "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
+  "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
+]
+link_code_targets = [
+  "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
+  "?initialize_render_mode_manager@th105@@YA_NXZ=0x00401430",
+  "?initialize_direct_input@th105@@YGEPAX0@Z=0x0040D360",
+  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
+  "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
+  "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
+  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
+  "_bootstrap_control_thread@4=0x00408800",
+  "_bootstrap_graphics_thread@4=0x00408820",
+  "_bootstrap_scene_thread@4=0x00408870",
+  "_ImmGetContext@4=0x0066B824",
+  "_ImmSetCandidateWindow@8=0x0066B81E",
+  "_Direct3DCreate9@4=0x006898A8",
+]
+
+[[units.exact-first-application-bootstrap-linked.functions]]
+address = "0x00407DA0"
+symbol_base = "?initialize@ApplicationState@th105@@QAE_NPBUApplicationStartupOptions@2@@Z"
+rel32_targets = [
+  "?initialize_window_paths@th105@@YGXPAX0@Z=0x0040D020",
+  "?initialize_graphics@th105@@YG_NPAXHH_N@Z=0x004147E0",
+  "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z=0x00418670",
+  "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
+]
+
+[[units.exact-first-application-bootstrap-linked.functions]]
+address = "0x00418670"
+symbol_base = "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z"
+private_static_leaf = true
+private_from = { caller = "0x00407DA0", site = "0x00407EBE", source_file = "src/platform/ApplicationBootstrap.cpp", via = [] }
+rel32_targets = [
+  "@__security_check_cookie@4=0x00689D25",
+  "_memset=0x0068A440",
+]
+
+[[units.exact-first-application-bootstrap-linked.functions]]
+address = "0x0040E780"
+symbol_base = "?initialize_ime_window_state@th105@@YAXXZ"

@@ -1839,6 +1839,48 @@ class LinkedPeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             linked.parse_map("no functions")
 
+    def test_code_bindings_need_ledger_starts_and_unique_names(self):
+        unit = {"link_code_targets": ["_worker@4=0x00401430", "_thread@4=0x00408800"]}
+        bindings = linked.code_bindings(unit)
+        self.assertEqual([(b["symbol"], b["address"], b["data_hex"]) for b in bindings],
+                         [("_worker@4", 0x401430, ""), ("_thread@4", 0x408800, "")])
+        for mappings in [["_worker@4=0x00401431"], ["_worker@4=0x401430"], ["_worker@4"],
+                         ["_worker@4=0x00401430", "_worker@4=0x00408800"],
+                         ["_worker@4=0x00401430", "_other@4=0x00401430"], "_worker@4=0x00401430"]:
+            with self.subTest(mappings=mappings), self.assertRaises(ValueError):
+                linked.code_bindings({"link_code_targets": mappings})
+
+    def test_code_stub_object_has_one_int3_per_binding(self):
+        bindings = linked.code_bindings({"link_code_targets": ["_a@4=0x00401430", "_b@4=0x00408800"]})
+        data = linked.code_stub_object(bindings)
+        machine, sections, _, table, count, _, _ = struct.unpack_from("<HHIIIHH", data)
+        self.assertEqual((machine, sections, table, count), (0x14c, 1, 62, 3))
+        self.assertEqual(data[60:62], b"\xcc\xcc")
+        self.assertEqual(struct.unpack_from("<IhHBB", data, table + 18 + 8), (0, 1, 0x20, 2, 0))
+        self.assertEqual(struct.unpack_from("<IhHBB", data, table + 36 + 8), (1, 1, 0x20, 2, 0))
+
+    def test_code_binding_placeholder_is_only_a_call_or_address_operand(self):
+        stub = self.start + 0x800
+        bindings = linked.code_bindings({"link_code_targets": ["_thread@4=0x00408800"]})
+        calls, refs = linked.code_binding_refs(bindings, {stub: [("_thread@4", "stubs.obj")]})
+        self.assertEqual(calls, {stub: ("_thread@4", 0x408800)})
+        push = b"\x68" + struct.pack("<I", stub) + b"\xc3"
+        canonical, _, data = linked.canonicalize(push, self.start, self.target, [], None,
+                                                 self.image, self.game, internal_refs=refs)
+        self.assertEqual(canonical, b"\x68" + struct.pack("<I", 0x408800) + b"\xc3")
+        self.assertEqual(data[0]["kind"], "code_address")
+        call = b"\xe8" + struct.pack("<i", stub - (self.start + 5)) + b"\xc3"
+        canonical, replayed, _ = linked.canonicalize(call, self.start, self.target, [],
+                                                     lambda address: calls[address], self.image, self.game)
+        self.assertEqual(replayed[0]["target"], 0x408800)
+        for bad in [b"\xa1" + struct.pack("<I", stub) + b"\xc3",      # mov eax,[stub]
+                    b"\x81\x38" + struct.pack("<I", stub) + b"\xc3"]:  # cmp [eax],stub
+            with self.subTest(bad=bad.hex()), self.assertRaises(ValueError):
+                linked.canonicalize(bad, self.start, self.target, [], None, self.image, self.game,
+                                    internal_refs=refs)
+        with self.assertRaises(ValueError):
+            linked.code_binding_refs(bindings, {})
+
     def test_absolute_object_contains_symbols_only(self):
         data = linked.absolute_data_object([self.binding()])
         machine, sections, timestamp, table, count, optional, flags = struct.unpack_from("<HHIIIHH", data)

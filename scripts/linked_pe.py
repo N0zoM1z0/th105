@@ -139,6 +139,9 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
         import_names.add(symbol)
     from linked_named_imports import validate_contract as validate_named_imports
     validate_named_imports(unit, names | import_names)
+    code_names = {binding["symbol"] for binding in code_bindings(unit)}
+    if code_names & (names | import_names):
+        raise ValueError("a linked code binding repeats a data or import symbol")
     coff_sources = unit.get("linked_coff_sources", [])
     if (not isinstance(coff_sources, list)
             or any(not isinstance(p, str) or not p.startswith("src/")
@@ -250,8 +253,8 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                 if "leaf_source" in witness:
                     if witness["leaf_source"] not in cil_paths or unit.get("link_objects"):
                         raise ValueError("cross-CIL path leaf must name a declared CIL source")
-                elif unit.get("link_runtime", "import") != "import" or unit.get("link_objects"):
-                    raise ValueError("private static paths require one import-runtime CIL input")
+                elif unit.get("link_objects"):
+                    raise ValueError("private static paths cannot use source-owned link objects")
             if "export_name" in function or not isinstance(witness, dict):
                 raise ValueError("private linked function needs only an explicit caller/site witness")
             if not path:
@@ -357,6 +360,67 @@ def target_bindings(unit: dict) -> list[dict]:
         bindings.append({"symbol": symbol, "key": key, "address": base,
                          "data_hex": raw.hex(), "addends": sorted(addends), "validation": validation})
     return bindings
+
+
+def code_bindings(unit: dict) -> list[dict]:
+    """Out-of-link callees and taken code addresses (`link_code_targets`).
+
+    Each address must start a candidate in config/functions.csv. LINK cannot
+    use absolute symbols as REL32 targets, so each binding is a one-byte INT3
+    placeholder in its own object; the comparator maps that placeholder to the
+    target address for E8 calls and push/mov address operands, and rejects any
+    other use. The placeholder bytes are never compared.
+    """
+    mappings = unit.get("link_code_targets", [])
+    if not isinstance(mappings, list):
+        raise ValueError("linked code targets must be an explicit list")
+    with (ROOT / "config/functions.csv").open(newline="", encoding="utf-8") as stream:
+        starts = {int(row["address"], 16) for row in csv.DictReader(stream)}
+    bindings, seen = [], set()
+    for mapping in mappings:
+        symbol, separator, address = str(mapping).partition("=")
+        if (not separator or not SYMBOL.fullmatch(symbol) or symbol in seen
+                or not re.fullmatch(r"0x[0-9A-F]{8}", address) or int(address, 16) not in starts):
+            raise ValueError("invalid/duplicate linked code binding: " + str(mapping))
+        seen.add(symbol)
+        bindings.append({"symbol": symbol, "key": "code:" + address, "address": int(address, 16),
+                         "data_hex": "", "addends": [0], "validation": "code"})
+    if len({binding["address"] for binding in bindings}) != len(bindings):
+        raise ValueError("two linked code bindings share one target address")
+    return bindings
+
+
+def code_stub_object(bindings: list[dict]) -> bytes:
+    """COFF object with one INT3 per code binding in a single .text section."""
+    strings = bytearray(struct.pack("<I", 4))
+    count = len(bindings)
+    header = struct.pack("<HHIIIHH", 0x14C, 1, 0, 20 + 40 + count, count + 1, 0, 0)
+    section = struct.pack("<8sIIIIIIHHI", b".text", 0, 0, count, 20 + 40, 0, 0, 0, 0, 0x60500020)
+    symbols = bytearray(struct.pack("<8sIhHBB", b".text", 0, 1, 0, 3, 0))
+    for index, binding in enumerate(bindings):
+        symbol = binding["symbol"]
+        if not SYMBOL.fullmatch(symbol):
+            raise ValueError("invalid code binding symbol")
+        offset = len(strings)
+        strings.extend(symbol.encode("ascii") + b"\0")
+        symbols.extend(struct.pack("<IIIhHBB", 0, offset, index, 1, 0x20, 2, 0))
+    struct.pack_into("<I", strings, 0, len(strings))
+    return header + section + b"\xcc" * count + symbols + strings
+
+
+def code_binding_refs(bindings: list[dict], functions: dict) -> tuple[dict, list[dict]]:
+    """Map each linked placeholder to its target: call resolutions and typed address refs."""
+    calls, refs = {}, []
+    for binding in bindings:
+        if binding["validation"] != "code":
+            continue
+        hits = [va for va, aliases in functions.items() if any(name == binding["symbol"] for name, _ in aliases)]
+        if len(hits) != 1:
+            raise ValueError("linked code binding has no unique placeholder: " + binding["symbol"])
+        calls[hits[0]] = (binding["symbol"], binding["address"])
+        refs.append({"kind": "code_address", "source_address": hits[0], "address": binding["address"],
+                     "symbol": binding["symbol"], "size": 4})
+    return calls, refs
 
 
 def import_identity(entry):
@@ -610,7 +674,7 @@ def build_linked(name: str, unit: dict) -> dict:
     static = unit.get("link_runtime", "import") == "static"
     tools, hashes = pinned_tools(static)
     parsers = parser_versions()
-    bindings = target_bindings(unit)
+    bindings = target_bindings(unit) + code_bindings(unit)
     sdk_imports = target_imports(unit, tools, generate=True)
     vtables = target_vtables(unit)
     source = repository_path(unit["source"])
@@ -623,7 +687,13 @@ def build_linked(name: str, unit: dict) -> dict:
     obj = output.with_suffix(".ltcg.obj")
     data_obj = output.with_suffix(".bindings.obj")
     map_path = output.with_suffix(".map")
-    data_obj.write_bytes(absolute_data_object(bindings))
+    data_obj.write_bytes(absolute_data_object([b for b in bindings if b["validation"] != "code"]))
+    stub_bindings = [b for b in bindings if b["validation"] == "code"]
+    stub_obj = output.with_suffix(".codestubs.obj")
+    if stub_bindings:
+        stub_obj.write_bytes(code_stub_object(stub_bindings))
+    elif stub_obj.exists():
+        stub_obj.unlink()
     environment = os.environ.copy()
     environment.update(WINEPREFIX=environment.get("TH105_WINEPREFIX", str(ROOT / ".tools/wine-msvc8")), WINEARCH="win32", WINEDEBUG="-all")
     # A unit's explicit command/header/library inputs define this profile.
@@ -665,7 +735,7 @@ def build_linked(name: str, unit: dict) -> dict:
     link_command.extend("/EXPORT:" + symbol for symbol in unit.get("preserve_public_members", []))
     libraries = sorted({contract["library"] for contract in sdk_imports})
     libraries.extend(STATIC_LIBS if static else ("lib/msvcrt.lib", "lib/msvcprt.lib"))
-    link_command.extend(win(p) for p in [*coff_objects, obj, data_obj,
+    link_command.extend(win(p) for p in [*coff_objects, obj, data_obj, *([stub_obj] if stub_bindings else []),
                                         *(ROOT / a["path"] for a in xiph_archives + png_archives),
                                         *(tools / p for p in libraries),
                                         *cil_objects,
@@ -1023,6 +1093,9 @@ def canonicalize(code: bytes, start: int, target: int, bindings: list[dict], res
                                    and instruction.mnemonic == "push"
                                    and bitmap_callback_push_allowed(ref))
                                or (ref["kind"] == "eh_handler" and instruction.mnemonic == "push")
+                               or (ref["kind"] == "code_address" and (instruction.mnemonic == "push" or (
+                                   instruction.mnemonic == "mov"
+                                   and instruction.operands[0].type == capstone.x86.X86_OP_REG)))
                                or (ref["kind"] in {"eh_info", "eh_resume"} and instruction.mnemonic == "mov"
                                    and instruction.operands[0].type == capstone.x86.X86_OP_REG
                                    and instruction.operands[0].reg == capstone.x86.X86_REG_EAX))
@@ -1568,7 +1641,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
     metadata = json.loads(image.with_suffix(".link.json").read_text())
     static = unit.get("link_runtime", "import") == "static"
     tool_root, tools = pinned_tools(static)
-    bindings = target_bindings(unit)
+    bindings = target_bindings(unit) + code_bindings(unit)
     sdk_imports = target_imports(unit, tool_root)
     vtable_contracts = target_vtables(unit)
     from linked_xiph_sdk import inputs as xiph_inputs
@@ -1598,6 +1671,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         raise ValueError("linked artifact is not the pinned x86 PE32 image")
     map_text = image.with_suffix(".map").read_text(errors="strict")
     functions = parse_map(map_text)
+    code_calls, code_refs = code_binding_refs(bindings, functions)
+    bindings = [binding for binding in bindings if binding["validation"] != "code"]
     runtime_initializers = []
     if static:
         validate_static_entry(pe, functions)
@@ -1636,6 +1711,7 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
         parse_map_symbols(map_text), exports, image.with_suffix(".ltcg.obj").name,
         imports, bindings, vtables, internal_refs, sdk_imports, c.known_data_targets(),
         c.target_bytes, expected["layout_inputs"])
+    internal_refs += code_refs
     internal_refs += texture_refs
     from linked_literals import witnesses as literal_witnesses
     internal_refs += literal_witnesses(unit, pe, game, parse_map_symbols(map_text),
@@ -1704,6 +1780,8 @@ def compare_linked(name: str, unit: dict, addresses: set[str], image: Path | Non
             raise ValueError("linked callee mapping is outside the target candidate ledger")
 
         def resolve(destination: int) -> tuple[str, int]:
+            if destination in code_calls:
+                return code_calls[destination]
             return resolve_linked_call(destination, pe, functions, imports, targets, sdk_imports)
 
         address = int(function["address"], 0)

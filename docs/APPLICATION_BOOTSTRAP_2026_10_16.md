@@ -1,18 +1,27 @@
 # Application bootstrap and its private helper island
 
-## Audio initialization: only the listener status store differs (2026-12-09)
+## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 
-All 105 differences in `initialize_audio` (`0x00418670`) come from one store:
-the source keeps the listener `QueryInterface` result in
-`AudioDeviceProbe::listener_status`, so VC8 writes it to `[esp+4]`. The
-target tests EAX directly. Testing the call result in the `if` while keeping
-the probe struct gives 583/583, but then `listener_status` is never used: the
-target frame reserves four bytes at its bottom, below the caps, that nothing
-reads or writes; `window` stays in ESI and is never spilled there.
-That unused member would be padding, so it is not selected. Dropping it
-shrinks the frame (255 differences). The open question is which genuine
-local owns that slot; it is not the listener interface pointer, because the
-target passes the global listener address straight to `QueryInterface`.
+`exact-first-application-bootstrap-linked` compiles the bootstrap root with
+the IME initializer under LTCG. The root realigns its stack, so LTCG pads
+the frames of its private callees to keep eight-byte alignment: `0x8C` for
+audio (`0x00418670`) and `0x34` for IME (`0x0040E780`). A COFF compile
+reserves four bytes less in both. With that context, and with the listener
+`QueryInterface` result tested directly instead of stored, both match
+(583/583 and 111/111). Everything the root calls outside the link is bound
+with `link_code_targets` (see [the workflow note](RE_WORKFLOW.md#out-of-link-callees-in-linked-comparisons)).
+
+The bootstrap declarations now name the real callees: `0x00401430` is
+`initialize_render_mode_manager`, `0x0040D620` is
+`initialize_gamepad_devices` and `0x0040D810` is `initialize_mouse_device`
+(its result is ignored). The root itself still differs from `+0x1B`
+(store scheduling around the option copy) and in its call to
+`initialize_graphics`, which the target makes with a private register ABI;
+graphics (`0x004147E0`) also realigns its own frame. Both remain open.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-application-bootstrap-linked --compare --json
+```
 
 ## Target observations
 

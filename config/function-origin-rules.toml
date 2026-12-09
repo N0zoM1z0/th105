@@ -290,7 +290,7 @@ origin = "authored_game"
 subsystem = "platform"
 disposition = "authored"
 confidence = "observed"
-evidence = "Source-present WinMain665A6A owns application singleton702820 bootstrap407DA0. Complete raw CFGs establish option gates and game-owned graphics/audio/thread lifetime policy; bootstrap calls exact path helper40D020 and the private graphics4147E0/audio418670 entries. Whole-body hashes, actual incoming/outgoing E8 edges, mode/thread operands and D3D/DirectSound global/GUID operands are replayed. Three complete ordinary C++ definitions remain nonexact; private ABI and original frame/TU codegen are not fabricated. Exact137-byte path helper is owned by the separate canonical baseline. See docs/APPLICATION_BOOTSTRAP_2026_10_16.md."
+evidence = "Source-present WinMain665A6A owns application singleton702820 bootstrap407DA0. Complete raw CFGs establish option gates and game-owned graphics/audio/thread lifetime policy; bootstrap calls exact path helper40D020 and the private graphics4147E0/audio418670 entries. Whole-body hashes, actual incoming/outgoing E8 edges, mode/thread operands and D3D/DirectSound global/GUID operands are replayed. The audio entry is exact in the LTCG bootstrap link; bootstrap and graphics remain nonexact. Exact137-byte path helper is owned by the separate canonical baseline. See docs/APPLICATION_BOOTSTRAP_2026_10_16.md."
 required_body_hashes = [
   { address = "0x00407DA0", size = 472, sha256 = "0bd28b47c79d27772dbb6171f55da61f1d00b14543177d6735b7813ac7e65119" },
   { address = "0x004147E0", size = 547, sha256 = "655ebd37d76ed149f0f37f6c82ca0b1428763e2ee3aa71e6db8533455564f5ae" },
@@ -304,7 +304,7 @@ required_direct_edges = [
 required_selected_body_calls = [
   { owner = "0x00407DA0", site = "0x00407E12", target = "0x0040D020", target_status = "matching" },
   { owner = "0x00407DA0", site = "0x00407E43", target = "0x004147E0", target_status = "implemented" },
-  { owner = "0x00407DA0", site = "0x00407EBE", target = "0x00418670", target_status = "implemented" },
+  { owner = "0x00407DA0", site = "0x00407EBE", target = "0x00418670", target_status = "matching" },
   { owner = "0x00407DA0", site = "0x00407DED", target = "0x00406670", target_status = "matching" },
   { owner = "0x00407DA0", site = "0x00407E51", target = "0x00414640", target_status = "matching" },
 ]
@@ -5209,7 +5209,7 @@ origin = "authored_game"
 subsystem = "ui"
 disposition = "authored"
 confidence = "observed"
-evidence = "Application bootstrap invokes the game-specific IME candidate-window initialization under its startup flag. The complete body stores the IME context and sets the candidate exclusion rectangle from the game window. The full body and incoming authored caller are pinned; source remains nonexact."
+evidence = "Application bootstrap invokes the game-specific IME candidate-window initialization under its startup flag. The complete body stores the IME context and sets the candidate exclusion rectangle from the game window. The full body and incoming authored caller are pinned; exact in the LTCG bootstrap link."
 required_body_hashes = [
  { address = "0x0040E780", size = 111, sha256 = "14e87791d01c7bba0ea9206214dbb68afed1bc60f1e00c5faf6cb7692775722a" },
 ]

@@ -1,5 +1,13 @@
 # Profile IME candidate-window initialization
 
+## Exact in the bootstrap LTCG link (2026-12-09)
+
+The function matches 111/111 in `exact-first-application-bootstrap-linked`,
+which links it with its bootstrap caller and binds the remaining callees and
+thread procedures through `link_code_targets`. See
+[the bootstrap note](APPLICATION_BOOTSTRAP_2026_10_16.md). The analysis below
+explains why that caller is required.
+
 ## The extra four bytes come from the aligned caller (2026-12-08)
 
 The `sub esp,0x34` frame is LTCG keeping a caller's eight-byte alignment, not

@@ -33,8 +33,8 @@ extern const char sound_error_title[], sound_create_error[], sound_initialize_er
 extern const char sound_cooperative_error[], sound_buffer_error[], sound_listener_error[];
 extern const Guid sound_class_id, sound_interface_id, sound_listener_id;
 void __cdecl mt19937_seed_u32(unsigned);
-void __cdecl initialize_default_render_state();
-void __cdecl initialize_input_controllers();
+bool initialize_render_mode_manager();
+unsigned char initialize_gamepad_devices();
 void __cdecl initialize_ime_window_state();
 extern "C" unsigned long __stdcall bootstrap_control_thread(void *);
 extern "C" unsigned long __stdcall bootstrap_graphics_thread(void *);
@@ -111,16 +111,16 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
             return false;
         graphics_058.start(bootstrap_graphics_thread, 0);
         graphics_058.set_priority(-15);
-        initialize_default_render_state();
+        initialize_render_mode_manager();
     }
     if (options_08.input_enabled_21) {
         if (!initialize_direct_input(window_00, instance_04))
             return false;
         if (!initialize_keyboard_device())
             return false;
-        if (!initialize_mouse_device())
+        if (!initialize_gamepad_devices())
             return false;
-        initialize_input_controllers();
+        initialize_mouse_device();
     }
     if (options_08.audio_enabled_22) {
         const BootstrapAudioOptions audio_options = {options_08.audio_option_10};
@@ -205,10 +205,7 @@ static bool __stdcall initialize_graphics(void *window, int width, int height, b
 
 static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags)
 {
-    struct AudioDeviceProbe {
-        HResult listener_status;
-        BootstrapSoundCaps96 caps;
-    } probe;
+    BootstrapSoundCaps96 caps;
     if (CoCreateInstance(sound_class_id, 0, 3, sound_interface_id,
             reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound)) < 0) {
         MessageBoxA(0, sound_create_error, sound_error_title, 0);
@@ -222,9 +219,9 @@ static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags
         MessageBoxA(0, sound_cooperative_error, sound_error_title, 0);
         return false;
     }
-    memset(&probe.caps, 0, sizeof(probe.caps));
-    probe.caps.size = sizeof(probe.caps);
-    static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->get_caps(&probe.caps);
+    memset(&caps, 0, sizeof(caps));
+    caps.size = sizeof(caps);
+    static_cast<BootstrapDirectSound8 *>(g_direct_sound_globals.direct_sound)->get_caps(&caps);
     unsigned listener = flags.value & 1;
     DirectSoundBufferDescription description = {};
     description.size = sizeof(description);
@@ -235,9 +232,8 @@ static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags
         return false;
     }
     if (listener) {
-        probe.listener_status = g_direct_sound_globals.primary_sound_buffer->query_interface(
-            &sound_listener_id, reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound_listener));
-        if (probe.listener_status < 0) {
+        if (g_direct_sound_globals.primary_sound_buffer->query_interface(
+                &sound_listener_id, reinterpret_cast<void **>(&g_direct_sound_globals.direct_sound_listener)) < 0) {
             MessageBoxA(0, sound_listener_error, sound_error_title, 0);
             return false;
         }
