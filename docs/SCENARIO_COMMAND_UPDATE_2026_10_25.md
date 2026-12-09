@@ -41,6 +41,12 @@ byte-neutral: it (and an inline `@`/`\` marker helper in case 1) pushes the
 function past its inlining budget, so `ScenarioEventHandle`'s constructor
 becomes an out-of-line call. Wrapping the text-entry update loop or the
 three `update_list` calls leaves both weights unchanged.
+Marking `ScenarioEventHandle`'s members `__forceinline` makes the fade wrap
+byte-neutral again (9), but then the data temporary stays at 0x7A7. Every
+wrap tried moves `length` down; only unwrapping raises it. Unwrapping just the
+five `scenario_text_available` uses before the continuation (any one of the
+last two, or all five) changes the iterator stack homes (2,700–2,900
+differences), so those wrappers are load-bearing for the frame too.
 
 ## A probe with about 270 inline parameters fixes both sums (2026-12-08)
 
