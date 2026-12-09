@@ -343,6 +343,11 @@ separate object; the comparator maps each placeholder to its target for E8
 calls and for `push`/`mov reg` address operands (taken thread procedures) and
 rejects any memory access through it. LTCG sees these callees as ordinary
 external functions, so use the binding only when the target calls them with
-the standard ABI. `exact-first-application-bootstrap-linked` is the first
-user: it made the audio (`0x00418670`) and IME (`0x0040E780`) initializers
-exact.
+the standard ABI. Functions compiled inside the link whose
+address is taken go in `link_code_addresses` instead (same role, no
+placeholder). A callee that must stay unexported but is a namespace-scope
+function rather than file-static can still be compared through its caller's
+call site with `private_static_leaf` plus `private_unexported_global`.
+`exact-first-application-bootstrap-linked` is the first user: it made the
+audio (`0x00418670`), IME (`0x0040E780`) and gamepad (`0x0040D620`)
+initializers exact.

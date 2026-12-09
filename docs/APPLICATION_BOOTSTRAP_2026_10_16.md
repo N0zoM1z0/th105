@@ -11,6 +11,15 @@ reserves four bytes less in both. With that context, and with the listener
 (583/583 and 111/111). Everything the root calls outside the link is bound
 with `link_code_targets` (see [the workflow note](RE_WORKFLOW.md#out-of-link-callees-in-linked-comparisons)).
 
+Gamepad initialization (`0x0040D620`) joined the link the same way and
+matches 176/176 with its `0x60` frame. It must not be exported (an exported
+copy realigns its own stack), so it is compared through the root's call at
+`0x00407EA0` with `private_unexported_global`; its enumerate callback,
+whose address it passes to `EnumDevices`, is named in `link_code_addresses`.
+The source keeps the device count as `unsigned` before narrowing it, which
+gives the target's full-width `size()` and `movzx`. Mouse initialization
+(`0x0040D810`) is still nonexact in the same context.
+
 The bootstrap declarations now name the real callees: `0x00401430` is
 `initialize_render_mode_manager`, `0x0040D620` is
 `initialize_gamepad_devices` and `0x0040D810` is `initialize_mouse_device`

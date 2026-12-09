@@ -1850,6 +1850,18 @@ class LinkedPeTests(unittest.TestCase):
             with self.subTest(mappings=mappings), self.assertRaises(ValueError):
                 linked.code_bindings({"link_code_targets": mappings})
 
+    def test_in_link_code_addresses_get_no_placeholder(self):
+        unit = {"link_code_targets": ["_worker@4=0x00401430"],
+                "link_code_addresses": ["_callback@8=0x00408800"]}
+        bindings = linked.code_bindings(unit)
+        self.assertEqual([(b["symbol"], b["in_link"]) for b in bindings],
+                         [("_worker@4", False), ("_callback@8", True)])
+        with self.assertRaises(ValueError):
+            linked.code_bindings({"link_code_addresses": ["_callback@8=0x00408801"]})
+        with self.assertRaises(ValueError):
+            linked.code_bindings({"link_code_targets": ["_a@4=0x00408800"],
+                                  "link_code_addresses": ["_a@4=0x00401430"]})
+
     def test_code_stub_object_has_one_int3_per_binding(self):
         bindings = linked.code_bindings({"link_code_targets": ["_a@4=0x00401430", "_b@4=0x00408800"]})
         data = linked.code_stub_object(bindings)

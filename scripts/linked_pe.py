@@ -369,22 +369,26 @@ def code_bindings(unit: dict) -> list[dict]:
     use absolute symbols as REL32 targets, so each binding is a one-byte INT3
     placeholder in its own object; the comparator maps that placeholder to the
     target address for E8 calls and push/mov address operands, and rejects any
-    other use. The placeholder bytes are never compared.
+    other use. The placeholder bytes are never compared. `link_code_addresses`
+    names functions compiled inside the link whose address is taken; they get
+    the same typed role without a placeholder.
     """
     mappings = unit.get("link_code_targets", [])
-    if not isinstance(mappings, list):
+    internal = unit.get("link_code_addresses", [])
+    if not isinstance(mappings, list) or not isinstance(internal, list):
         raise ValueError("linked code targets must be an explicit list")
     with (ROOT / "config/functions.csv").open(newline="", encoding="utf-8") as stream:
         starts = {int(row["address"], 16) for row in csv.DictReader(stream)}
     bindings, seen = [], set()
-    for mapping in mappings:
+    for mapping in [*mappings, *internal]:
         symbol, separator, address = str(mapping).partition("=")
         if (not separator or not SYMBOL.fullmatch(symbol) or symbol in seen
                 or not re.fullmatch(r"0x[0-9A-F]{8}", address) or int(address, 16) not in starts):
             raise ValueError("invalid/duplicate linked code binding: " + str(mapping))
         seen.add(symbol)
         bindings.append({"symbol": symbol, "key": "code:" + address, "address": int(address, 16),
-                         "data_hex": "", "addends": [0], "validation": "code"})
+                         "data_hex": "", "addends": [0], "validation": "code",
+                         "in_link": mapping in internal})
     if len({binding["address"] for binding in bindings}) != len(bindings):
         raise ValueError("two linked code bindings share one target address")
     return bindings
@@ -688,7 +692,7 @@ def build_linked(name: str, unit: dict) -> dict:
     data_obj = output.with_suffix(".bindings.obj")
     map_path = output.with_suffix(".map")
     data_obj.write_bytes(absolute_data_object([b for b in bindings if b["validation"] != "code"]))
-    stub_bindings = [b for b in bindings if b["validation"] == "code"]
+    stub_bindings = [b for b in bindings if b["validation"] == "code" and not b["in_link"]]
     stub_obj = output.with_suffix(".codestubs.obj")
     if stub_bindings:
         stub_obj.write_bytes(code_stub_object(stub_bindings))
@@ -1318,8 +1322,15 @@ def private_path_witness(function: dict, unit: dict, pe, functions: dict, export
         hits = [(a, aliases) for a, aliases in functions.items()
                 if any(name == node["symbol_base"] for name, _ in aliases)]
         expected = [(node["symbol_base"], "CIL library: CIL module")]
-        if (len(hits) != 1 or hits[0][1] != expected
-                or statics.get(hits[0][0]) != expected or hits[0][0] in exports.values()):
+        # An unexported namespace-scope function is as free of a forced ABI as a
+        # file-static one; the map lists it with the publics of the LTCG object.
+        public = [(node["symbol_base"], cil_owner)]
+        if node.get("private_unexported_global") is True:
+            if len(hits) != 1 or hits[0][1] != public or hits[0][0] in exports.values() or hits[0][0] in statics:
+                raise ValueError("private path node is not a unique unexported CIL global symbol")
+            return hits[0][0]
+        if (len(hits) != 1 or hits[0][1] != expected or hits[0][0] in exports.values()
+                or statics.get(hits[0][0]) != expected):
             raise ValueError("private path node is not a unique unexported CIL static symbol")
         return hits[0][0]
     leaf = None
@@ -1343,7 +1354,11 @@ def private_path_witness(function: dict, unit: dict, pe, functions: dict, export
         starts.extend(static_start(node) for node in contract["via"])
     if function.get("private_static_leaf") is True:
         row = ledger.get(function["address"], {})
-        if row.get("status") not in {"implemented", "matching"} or row.get("source_file") != contract["source_file"]:
+        own_file = (function.get("private_unexported_global") is True and isinstance(row.get("source_file"), str)
+                    and row["source_file"].startswith("src/")
+                    and repository_path(row["source_file"]) in primary)
+        if (row.get("status") not in {"implemented", "matching"}
+                or (row.get("source_file") != contract["source_file"] and not own_file)):
             raise ValueError("private static leaf has no reviewed source in its included TU")
         starts.append(static_start(function))
         leaf = {"symbol": function["symbol_base"], "source_va": f"0x{starts[-1]:08X}",

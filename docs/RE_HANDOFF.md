@@ -92,8 +92,9 @@ Unexplained four-byte frame growth (`sub esp,0x34` for `0x30`, a dead
 `push ecx`) can be LTCG keeping eight-byte alignment for callees of a root
 that realigns its stack. Link the callee with that caller and bind the rest
 of the caller's reach through `link_code_targets`. This made the audio
-(`0x00418670`) and IME (`0x0040E780`) initializers exact in
-`exact-first-application-bootstrap-linked`. Still open in that link: the
+(`0x00418670`), IME (`0x0040E780`) and gamepad (`0x0040D620`) initializers
+exact in `exact-first-application-bootstrap-linked`; mouse init `0x0040D810`
+is the next candidate in that link. Still open in that link: the
 root `0x00407DA0` (store scheduling from `+0x1B`, and the private register
 ABI of its `initialize_graphics` call) and graphics `0x004147E0`, which
 realigns its own frame. The dead slots in `0x00404DF0`, `0x00414E40` and

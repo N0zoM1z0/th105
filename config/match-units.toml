@@ -29259,20 +29259,6 @@ dir32_targets = [
  "?gamepad_data_format@th105@@3QBEB=direct_input_gamepad_format",
 ]
 
-[[units.exact-first-directinput-gamepad-bootstrap.functions]]
-address = "0x0040D620"
-symbol_base = "?initialize_gamepad_devices@th105@@YAEXZ"
-rel32_targets = [
- "_memset=0x0068A440",
- "?_Assign_n@?$vector@URawGamepadState@th105@@V?$allocator@URawGamepadState@th105@@@std@@@std@@IAEXIABURawGamepadState@th105@@@Z=0x0040DE50",
- "@__security_check_cookie@4=0x00689D25",
-]
-dir32_targets = [
- "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=direct_input_gamepad_bootstrap_runtime",
- "?direct_input_enum_gamepads_error@th105@@3QBDB=direct_input_enum_gamepads_error",
- "?direct_input_error_title@th105@@3QBDB=_direct_input_error_title",
-]
-
 [units.exact-first-input-state-update]
 kind = "linked_candidate"
 source = "src/input/InputStateTableUpdateLinked.cpp"
@@ -32735,6 +32721,10 @@ link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 notes = "Bootstrap root with the IME initializer in one LTCG link. The root realigns its stack, so LTCG pads the audio (0x8C) and IME (0x34) frames to keep eight-byte alignment; neither pad appears in a COFF compile. Out-of-link callees, thread procedures and import thunks are absolute code bindings."
 link_data_targets = [
+  "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=direct_input_gamepad_bootstrap_runtime",
+  "?direct_input_enum_gamepads_error@th105@@3QBDB=direct_input_enum_gamepads_error",
+  "?direct_input_error_title@th105@@3QBDB=_direct_input_error_title",
+  "?gamepad_data_format@th105@@3QBEB=_gamepad_data_format",
   "?g_bootstrap_instance@th105@@3PAXA=?g_bootstrap_instance@th105@@3PAXA",
   "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA",
   "?g_bootstrap_window@th105@@3PAXA=?g_bootstrap_window@th105@@3PAXA",
@@ -32774,12 +32764,12 @@ link_data_targets = [
   "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
   "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
 ]
+link_code_addresses = ["?enumerate_gamepad_device@th105@@YGHPBUEnumDeviceInstance@1@PAX@Z=0x0040D9F0"]
 link_code_targets = [
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
   "?initialize_render_mode_manager@th105@@YA_NXZ=0x00401430",
   "?initialize_direct_input@th105@@YGEPAX0@Z=0x0040D360",
   "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
-  "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
   "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
   "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
   "_bootstrap_control_thread@4=0x00408800",
@@ -32798,6 +32788,7 @@ rel32_targets = [
   "?initialize_graphics@th105@@YG_NPAXHH_N@Z=0x004147E0",
   "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z=0x00418670",
   "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
+  "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
 ]
 
 [[units.exact-first-application-bootstrap-linked.functions]]
@@ -32813,3 +32804,15 @@ rel32_targets = [
 [[units.exact-first-application-bootstrap-linked.functions]]
 address = "0x0040E780"
 symbol_base = "?initialize_ime_window_state@th105@@YAXXZ"
+
+[[units.exact-first-application-bootstrap-linked.functions]]
+address = "0x0040D620"
+symbol_base = "?initialize_gamepad_devices@th105@@YAEXZ"
+private_static_leaf = true
+private_unexported_global = true
+private_from = { caller = "0x00407DA0", site = "0x00407EA0", source_file = "src/platform/ApplicationBootstrap.cpp", via = [] }
+rel32_targets = [
+  "_memset=0x0068A440",
+  "?_Assign_n@?$vector@URawGamepadState@th105@@V?$allocator@URawGamepadState@th105@@@std@@@std@@IAEXIABURawGamepadState@th105@@@Z=0x0040DE50",
+  "@__security_check_cookie@4=0x00689D25",
+]
