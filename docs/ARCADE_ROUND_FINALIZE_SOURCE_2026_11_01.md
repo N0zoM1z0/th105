@@ -1,5 +1,25 @@
 # Complete Arcade round finalization source
 
+## The separate stack pops come from LTCG (2026-12-09)
+
+The two `add esp,4` after each cdecl call are an LTCG result. A scratch
+`/GL` link of `BattleManagerArcadeSetup.cpp` with
+`CharacterStageBgmLookup.cpp` as a second CIL input emits all five pops
+separately, as the target does. Then only the register assignment and the
+prologue still differ. COFF, and LTCG with every callee undefined, merge them
+into `add esp,8`. A COFF match is therefore impossible; the function needs a
+linked unit with the stage/BGM lookups visible and `selector_random_roll`
+out of line. (`OutcomeRandom.cpp` as CIL inlines it.)
+
+The remaining difference is the register assignment: the target keeps `this` in EDI and
+the opponent character in EBP, while VC8 picks EBP and EDI. Six COFF
+spellings leave it unchanged: a non-const or `*begin()` character, `size() == 0`,
+an `int` switch index and a named slot pointer. A const-reference character
+regresses to 255. This matters under LTCG too. With the exact caller
+`transition_slot_34` `0x00473250` exported, LTCG passes `this` in the callee-saved
+register the body uses (EBX in the scratch build), and it falls back to ECX
+plus `mov edi,ecx` only when the body keeps `this` in EDI, as the target does.
+
 The existing CBattleManagerArcade::finalize_arcade_round_473110 is now formally
 authored/source-present. No C++ statement, header, compiler flag or helper
 implementation changed. It remains nonexact.
