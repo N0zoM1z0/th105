@@ -723,24 +723,18 @@ target lacks, so LTCG does not explain the register.
   `exact-first-bgm-loading-worker`) has an unused entry slot that our LTCG
   link reproduces. It keeps the 16-byte by-value `ogg_callbacks` argument on
   an eight-byte boundary for a callee whose entry alignment LTCG controls.
-  In the target, the unexplained slots below come with saves that are not
-  shrink-wrapped (`send_loop` `0x00416DB0`, `bind_texture` `0x00404DF0`),
-  which fits LTCG tracking the stack parity through the whole function. Look
-  for the callee or argument that needs alignment rather than for a dead
-  local. Turning GS on for the send-client link does not add the slot and
-  breaks the exact senders `0x00416990`/`0x00416B60`.
-  A scratch LTCG chain (thread entry → private loop → private leaf with a
-  `double` local) shows the rule: the private leaf relies on its caller, and
-  the first function whose entry alignment LTCG does not know (here the loop
-  below the thread entry) realigns with `and esp,-8` plus a `push ecx` pad.
-  Making the entry `extern "C"` does not change that. The target instead pads
-  in the thread entry itself and never realigns `send_loop`, so LTCG trusted
-  the entry's alignment there; what supplies that knowledge is still open.
-- **Dead 4-byte stack slot (`push ecx` / `pop ecx`).** Seen in
-  `TitleResourceManager::bind_texture` 0x404DF0 and the UDP send-thread entry
-  0x416D90. A local texture pointer is neutral. The same function loads the device
-  vtable into EBP before the lookup call. No source shape reproduced either.
-  `CNumber::initialize` 0x414E40 shows the same slot. Rewriting `int glyph_width =
+  The unshrink-wrapped saves and dead slots of `send_loop` `0x00416DB0`,
+  its thread entry `0x00416D90` and `bind_texture` `0x00404DF0` turned out
+  to be inherited alignment from an own-aligned caller that was missing from
+  our links (the UDP initializer, which passes the thread entry to
+  `CreateThread`; `CScenarioData::render` for the binder). All three are
+  exact; the mechanism is in the handoff's
+  [inherited alignment section](RE_HANDOFF.md#inherited-ltcg-stack-alignment-2026-12-09).
+- **Dead 4-byte stack slot (`push ecx` / `pop ecx`).** In
+  `bind_texture` 0x404DF0 and the UDP send-thread entry 0x416D90 it was
+  inherited LTCG alignment (both exact now, see above), not a source shape.
+  `CNumber::initialize` 0x414E40 shows the same slot; its aligned caller is
+  reachable only through virtual calls. Rewriting `int glyph_width =
   right - left` as `right -= left` moves its int-to-float conversion into the
   `right` parameter slot as in the target, so the dead `push ecx` is now its only
   difference (102 against 104 bytes).
@@ -789,8 +783,9 @@ target lacks, so LTCG does not explain the register.
   With `handle.value` it loads it before the call, as the target does.
 - **Callee-save placement in `draw_rect` 0x4012A0.** The target pushes EDI
   before the `filled` test, though only the outline branch uses it; VC8 saves
-  EDI inside that branch (394/395). Filled-first order, an `else` arm and
-  `filled == 0` are neutral; `#pragma optimize("y", off)` is far worse.
+  EDI inside that branch (394/395). This is the shrink-wrap gate, not a source
+  shape: see the handoff's
+  [inherited alignment section](RE_HANDOFF.md#inherited-ltcg-stack-alignment-2026-12-09).
 - **`consume_spell_sequence_entry` 0x45D230 (exact, 2026-12-09).**
   The target writes `statistic_enable_655` before `statistic_candidate_64c`
   in both exits; VC8 reverses adjacent stores here, so the source assigns
@@ -914,9 +909,8 @@ target lacks, so LTCG does not explain the register.
   0x40A7F0 out of line with a private EAX receiver, while the small LTCG context
   inlines it. 0x40A7F0 has no other caller in the executable, so the inlining
   difference has another cause. These four functions need a linked unit, not
-  `/O2` source changes. For the dead `push ecx` slot, a linked LTCG build of
-  `bind_texture` with the real `TextureHandleRuntime.cpp` lookup still emits 102
-  bytes without the slot, so LTCG alone does not explain that pattern.
+  `/O2` source changes. (The binder's dead `push ecx` slot does come from
+  LTCG once its aligned caller chain is in the link; see above.)
 - **`CsvReader_advance_row` uses a private EDI deque access.** Ordinary COFF
   swaps ESI/EDI and passes the iterator in ECX; default LTCG inlines the access.
   An explicit SDK const dereference in a separate `/Ob0` CIL input gives the

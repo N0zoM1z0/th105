@@ -1,5 +1,8 @@
 # Application scene handoff and retirement
 
+Both functions are canonical exact; the commit since 2026-12-09, see
+[the last section](#scene-commit-exact-through-inherited-alignment-2026-12-09).
+
 ## Observed target
 
 Only original Japanese TH10.5 v1.06a was used, SHA-256

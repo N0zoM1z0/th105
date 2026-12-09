@@ -1,5 +1,9 @@
 # Texture-stage binding: complete source and call-order recovery
 
+The binder is canonical exact since 2026-12-09 through inherited LTCG
+alignment; see [the last section](#exact-through-inherited-alignment-2026-12-09).
+The sections below describe how the source was recovered.
+
 ## Pass the raw token to the lookup (2026-12-08)
 
 After the parameter became `DesignTextureHandle` (`34029af9`), the call
@@ -12,8 +16,8 @@ dead four-byte slot is still the only difference in kind.
 
 `TitleResourceManager_bind_texture @404DF0` is now source-present in
 `src/assets/TextureStageBinding.cpp`, unit `exact-first-texture-stage-binding-linked` (formerly the probe `gpt-web-texture-slot-binding`).
-It remains **nonexact**: ordinary VC8 O2 emits 102 bytes against the complete
-107-byte target, first differing at entry. No matching row or partial exact
+At that time it was **nonexact**: ordinary VC8 O2 emits 102 bytes against the
+complete 107-byte target, first differing at entry. No matching row or partial exact
 credit is added. This recovers a real direct dependency of CGage41B3F0;
 neither caller nor binder receives exact credit from the other's progress.
 

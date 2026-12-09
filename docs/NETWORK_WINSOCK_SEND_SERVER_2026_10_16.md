@@ -11,11 +11,10 @@ added `_Growmap` code and swapped EBX and EBP. The sender TU now declares
 and `src/library/UnsignedIntDeque.cpp` supplies the instantiation as ordinary
 COFF. The release helper `0x00405200` stays exact.
 
-The send-thread pair is still open. `0x00416DB0` saves EBX, EBP and EDI at
-entry in the target, while our LTCG shrink-wraps them below the first
-`running` check. `0x00416D90` reserves an unused stack word with
-`PUSH ECX`. The target shrink-wraps elsewhere (for example `0x00428930`),
-so the cause is in the source.
+The send-thread pair `0x00416D90`/`0x00416DB0` is exact as of 2026-12-09:
+with the real UDP initializer as CIL context, both inherit LTCG double
+alignment, which explains the entry saves and the `PUSH ECX` slot. See
+[the send worker note](NETWORK_UDP_SEND_WORKER_2026_10_16.md#december-9-exact-through-the-initializers-alignment-2026-12-09).
 
 ## Observed target and full boundary
 

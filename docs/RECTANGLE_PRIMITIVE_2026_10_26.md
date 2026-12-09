@@ -111,21 +111,16 @@ The source now writes them as four statements, and with the gate forced off
 the function differs only in relocations. The probe still saves EDI late
 because its COFF build has no call-graph alignment. In LTCG, inherited double
 alignment sets the function's stack alignment to 8, which disables the gate;
-see the shrink-wrap section of `RE_HANDOFF.md` for the weight chain and the
-remaining frame-padding question.
+see the inherited-alignment section of `RE_HANDOFF.md` for the mechanism.
 
-## Reproduction and retained receipts
+## Reproduction
 
 ```bash
 scripts/repo-python scripts/build.py --unit exact-first-rectangle-primitive --compare --json
 ```
 
-The build and object audit currently exit 1/nonexact; target-only audit exits 0. All
-heavy jobs use CPU 0/nice10 and run serially. Available memory remained over 10GB;
-swap stayed 134MB during the focused work. Fresh `cold-all.log` passes all 526
-accepted units/1414 functions under the new manifest. Exact totals remain 1414
-functions/385903 bytes; this rectangle adds no exact bytes. `origins-check.log` and
-`literals-check.log` also pass.
+The COFF probe is expected to report a mismatch; the linked context is
+`exact-first-texture-stage-binding-linked` (below).
 
 ## Frame fix in the binder link (2026-12-09)
 

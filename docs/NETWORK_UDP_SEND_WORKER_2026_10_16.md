@@ -86,8 +86,8 @@ member helpers under LTCG, produces the following complete canonical results:
 
 | Address | Source / target bytes | Result |
 | --- | ---: | --- |
-| `416D90` thread entry | 16 / 18 | Nonexact at+0; target also reserves/restores a scratch DWORD |
-| `416DB0` worker | 395 / 395 | Nonexact at+0; callee-save shrink wrapping differs |
+| `416D90` thread entry | 16 / 18 | Nonexact then; exact since 2026-12-09 (see the last section) |
+| `416DB0` worker | 395 / 395 | Nonexact then; exact since 2026-12-09 (see the last section) |
 | `405200` shared release | 167 / 167 | Exact, preserving its real client caller witness |
 
 All five worker REL32 calls resolve. Its middle `[+0x21,+0x170)` agrees for 335

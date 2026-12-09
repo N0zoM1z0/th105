@@ -5,6 +5,19 @@ SHA-256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 See [generated progress](PROGRESS.md) for accepted authored bytes and
 [local artifacts](ARTIFACTS.md) for evidence that is not tracked in Git.
 
+## Where to pick up (2026-12-09)
+
+1. [Inherited LTCG stack alignment](#inherited-ltcg-stack-alignment-2026-12-09)
+   closed four functions by adding the missing aligned caller as CIL context.
+   Apply it to the remaining candidates listed there; `draw_rect` and the mouse
+   initializer each need one more source fact.
+2. The parameter-load cluster (`0x0046B940`, the pair predicates, the CV3
+   reader): see [two recurring LTCG differences](#two-recurring-ltcg-differences-2026-12-09).
+3. Scenario's three sites and the large roots in the tables below.
+
+`build/match-units/` was emptied in the 2026-12-09 cleanup; build a unit before
+comparing or tracing it.
+
 ## Resume
 
 Read [AGENTS.md](../AGENTS.md) and the [matching contract](BUILD_MATCHING.md).
@@ -90,8 +103,6 @@ Open in the same family:
   callers as CIL, and use `preserve_public_members` for a function whose real
   other caller is outside the link; see the
   [receive helpers note](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md).
-- Send loop `0x00416DB0` and scene commit `0x00408080`: the target does not
-  shrink-wrap the callee saves.
 - Owner destructor `0x00412CC0`: the comparator rejects its multi-state
   cleanup FuncInfo, so `build.py --unit exact-first-network-udp-lifetime
   --compare` reports `blocked`; compare the other members with
@@ -104,14 +115,13 @@ Unexplained four-byte frame growth (`sub esp,0x34` for `0x30`, a dead
 that realigns its stack. Link the callee with that caller and bind the rest
 of the caller's reach through `link_code_targets`. This made the audio
 (`0x00418670`), IME (`0x0040E780`) and gamepad (`0x0040D620`) initializers
-exact in `exact-first-application-bootstrap-linked`; mouse init `0x0040D810`
-is the next candidate in that link. Still open in that link: the
-root `0x00407DA0`. With `AngleLookup.cpp` as CIL context (FHasMustAlign) its
+exact in `exact-first-application-bootstrap-linked`. Still open in that link:
+the root `0x00407DA0`. With `AngleLookup.cpp` as CIL context (FHasMustAlign) its
 `initialize_graphics` transport matches; what remains is the store schedule
 from `+0x1B` (the target tests `flag_27` before copying the window and
 instance) and EAX/EDX swaps in two vtable calls and graphics `0x004147E0`, which
-realigns its own frame. The dead slots in `0x00404DF0`, `0x00414E40` and
-`0x00416D90` have callers that do not realign, so their chain is longer.
+realigns its own frame. The same effect without a realigning caller in the
+link is covered under [inherited alignment](#inherited-ltcg-stack-alignment-2026-12-09).
 
 Also matched on 2026-12-09: both `update_and_prune` copies (`0x00422D30`,
 `0x0058BE10`) through the real `CObjectBase` token, the byte
@@ -176,80 +186,15 @@ transport. Check other linked units for EBX register arguments in our map
   reproduce it. With `initialize` exported, the wave initializer
   `0x00401990` gets the native `0x4001C` frame under LTCG; only the
   propagated size (and two LEA/store orders) remain.
-- **Callee saves and parameter copies at entry.** `0x0046B940`,
-  `0x0046BB10`/`0x0046BCA0`, `0x004012A0` and `0x00408080` load parameters
-  into callee-saved registers (or push them) before the first early exit,
-  where VC8 here sinks them. A COFF build, a scratch LTCG link with the real
-  callees, loop forms and parameter copies all keep the sunk form.
-
-Finding the build property behind either item probably closes several
-functions at once.
-
-The callee-save placement is decided in `c2.dll`. `MdmCanShrinkWrap`
-(`0x10C54FE0`) is a whole-function gate; `/GS` sets bit 17 of the option word
-at `0x10D12804`, and with it the gate refuses functions whose flag word
-(`func+0xAC`) has `0x40000`. Under LTCG the `/GS` test reads the function's
-own compiland record instead (`[0x10D195CC]+0x44C`, bit `0x20000`).
-`0x40000` marks a function with C++ EH: `StkStackAlloc` calls
-`EhFuncletStackAlloc` for it, and `PropagateFlags` copies it from inlinees.
-So a `/GS` function with EH is never shrink-wrapped and saves everything at
-entry, as the RIFF reader `0x00419690` does. `draw_rect`, the pair predicates,
-the other cluster members and the UDP send loop `0x00416DB0` (traced in its
-LTCG link) have no EH and pass the gate, so their difference is in `MscShrinkWrap`
-(`0x10B9FDC0`, about 2.7 KB, built on `MscSWGatherLiveness` and
-`MscSWReachIn`/`ReachOut`). `build/tools/shrinkwrap_gate.py FUNC SOURCE
-[flags]` logs the gate's inputs and result while compiling.
-
-The UDP send thread entry `0x00416D90` and send loop `0x00416DB0` are exact through
-this mechanism: their unit now has the real UDP initializer (own `and esp`, takes
-the entry's address) as CIL context, so the entry inherits alignment through the
-address edge and the loop inherits from the entry; see
-[the send worker note](NETWORK_UDP_SEND_WORKER_2026_10_16.md#december-9-exact-through-the-initializers-alignment-2026-12-09).
-The scene commit `0x00408080` is exact the same way through the bootstrap root and the control thread. The texture binder `0x00404DF0` is exact the same way, with `CScenarioData::render` (exported as a public virtual) reaching it through `draw_rect`. Look for the same pattern in the other unshrink-wrapped functions: find the
-aligned function in the target that reaches them (directly or by taking an
-address), and add it as CIL context.
-
-Checked and not (yet) solved this way: the connection worker `0x00415D60`
-gets its own `and esp` frame in a link with its starter, because an
-address-taken symbol with its own eight-byte weight cannot inherit in the
-first pass of `CgNewDoubleAlignDecision`; the arcade finalize `0x00473110`
-(two separate `add esp,4` cleanups mean outgoing alignment) and the CNumber
-initializer chain reach their aligned callers only through virtual calls; the
-package-entry registration `0x0041BCF0` is inlined into its single aligned
-caller once it is not exported; the mouse initializer is recorded in its own
-note. In the rejection link the UDP request now inherits alignment and has the
-native frame; it differs only in stack homes, the `/GS` copy store order and
-one SIB base/index order (`[eax+ecx+10]`), which the probe thread `0x00416F40`
-also shows.
-
-`draw_rect` `0x004012A0` is not shrink-wrapped in the target at all. With
-`MdmCanShrinkWrap` forced to return 0 under GDB (diagnostic only), the COFF
-build matches the target except one z-store order, which ordinary separate
-`vertices[i].z = 0.5f` statements then fix. So the open property is why the
-gate fails. The gate refuses any function whose `func+0x48` (stack alignment)
-is positive. Under LTCG, `CgNewDoubleAlignDecision` gives a node "inherited
-alignment" (call-graph flag `0x200000`) when one of its callers is aligned and
-its accumulated weight is at least 1; `StkSetStackAlignment` then keeps
-`+0x48 = 8`. Weight is 8-byte stack traffic: `CgDoubleAlignCollectInfo`
-counts 8-byte operands and 8-aligned objects, scaled by loop depth, and
-`CgComputeAccumWeight` adds callee weights times call counts, minus one per
-level without own weight. In the render chain the weight comes from the
-handle lookup's `std::vector::at`/`_Xran` (`CHandleManager4::lookup_token`,
-`src/ui/TextureHandleRuntime.cpp`) through `bind_texture` and `draw_line`.
-A scratch LTCG link of the rectangle, line, binder and handle runtime with
-the aligned `CScenarioData::render` caller (draw_rect, draw_line and
-bind_texture exported to keep thiscall) reproduces the entry saves, but pads
-the frame to `sub esp,54`. `MdmFixFrameAlignment` (`0x10C54070`) walks the
-prologue and rounds return address, saves and locals to the stack alignment,
-so an inherited function always has an 8-aligned body. The target's
-`sub esp,50` with two saves leaves the body 4 mod 8, so the target state is
-not plain inherited alignment either; clearing the provider flag
-(`0x100000`) in the scratch link still pads. The cause of the target's
-disabled shrink-wrap is therefore still open, and the scratch link's
-`CScenarioData::render` does not match its exact COFF build (frame `sub esp,8`
-instead of `10`), so it is not a faithful context. `build/tools/shrinkwrap_locations.py FUNC SOURCE` prints the per-block
-register sets and save/restore lists. The same mechanism probably explains
-the other unshrink-wrapped render helpers (`bind_texture` `0x00404DF0`).
+- **Parameter loads at entry.** `0x0046B940`, `0x0046BB10`/`0x0046BCA0` and
+  the CV3 reader `0x00419590` load a parameter into a callee-saved register at
+  entry (and reuse its dead stack home), where our build loads it after the
+  first early exit or call. A COFF build, a scratch LTCG link with the real
+  callees, loop forms and parameter copies all keep the late load. In the CV3
+  reader, binding `&output->data_size_18` at the top gives the early load but
+  also an early `lea` (25 of 88 instructions still differ; see the
+  [wave dispatch note](WAVE_RESOURCE_DISPATCH_2026_10_31.md)). The scene commit
+  and `draw_rect`, once listed here, are the alignment case in the next section.
 
 `0x0046B940` shows that the target does shrink-wrap: it pushes EBX after the
 `primary_box(second)` exit. Only ESI, EDI and EBP are saved first, because
@@ -269,6 +214,84 @@ VC8 places the loop preheader; outer `for`/`while` forms, view-pointer
 copies, reference parameters and an unconditional per-iteration use of
 `second` all keep it there. The RIFF reader `0x00419690` loads its `payload`
 reference at entry although its only use is at the end.
+
+## Inherited LTCG stack alignment (2026-12-09)
+
+Four functions became exact through this mechanism without source changes:
+the UDP send thread `0x00416D90` and send loop `0x00416DB0`, the texture
+binder `0x00404DF0` and the scene commit `0x00408080`. Suspect it whenever the
+target saves every callee-saved register at entry where our build
+shrink-wraps them, or has an unexplained `push ecx`/`pop ecx` pair or extra
+frame word.
+
+How VC8 SP1 LTCG decides it:
+
+- `CgDoubleAlignCollectInfo` gives each function a weight from its eight-byte
+  stack traffic (8-byte operands, aggregates whose size is a multiple of 8),
+  scaled by loop depth. `CgComputeAccumWeight` adds callee weights times call
+  counts, minus one per level without own weight. In our sources the render
+  and network chains get their weight from the handle lookups'
+  `std::vector::at`/`_Xran`.
+- `CgNewDoubleAlignDecision` (`0x10B06F90`, then `CgFinalDoubleAlignDecision`)
+  marks a node "inherited" (`0x200000`) when one of its callers is aligned
+  and its accumulated weight is at least 1. The caller becomes a provider
+  (`0x100000`). A function that realigns its own frame (`and esp,-8`) is the
+  usual source. Taking a function's address (for example passing a thread
+  entry to `CreateThread`) also creates a caller edge. Virtual calls do not:
+  `CgAddVirtualCallee` is only used with PGO data.
+- Inheritance sets the function's stack alignment (`func+0x48`) to 8. That alone
+  makes `MdmCanShrinkWrap` (`0x10C54FE0`) refuse it, so all saves move to entry.
+  The gate also refuses a `/GS` function with C++ EH (`func+0xAC` bit
+  `0x40000`; under LTCG the `/GS` test reads the function's own compiland,
+  `[0x10D195CC]+0x44C` bit `0x20000`), as in the RIFF reader `0x00419690`.
+  `build/tools/shrinkwrap_gate.py FUNC SOURCE` logs the gate inputs for a COFF
+  compile, `build/tools/shrinkwrap_locations.py` the per-register save blocks
+  of `MscShrinkWrap` when the gate passes.
+  `MdmAlignCallTree` pads calls to inherited callees (the send thread's
+  `push ecx`).
+- `MdmFixFrameAlignment` (`0x10C54070`) pads the frame only when the global
+  flag `[0x10D0F870]` is set, or when the function is a provider with
+  `func+0xAC` bit `0x800`. `MdmDetermineDoubleAlignAndFpo` sets the flag from
+  the function's own eight-byte traffic; taking the address of an aggregate
+  whose size is a multiple of 8 is enough.
+- A function with its own weight above 6 and an external or address-taken
+  symbol gets its own aligned frame instead of inheriting.
+
+To apply it, find the aligned function in the target that reaches the
+nonexact one (`build/tools/aligned_ancestors.py` lists them for every
+nonexact function), compile its TU as `linked_cil_sources`, export it
+(`preserve_public_members`; public virtual members are allowed), and bind its
+other callees and data (`link_code_targets`, `link_data_targets`). To see the
+decision, rerun the unit's link under gdb with
+`build/tools/link_trace.py STEM OBJDIR build/tools/probes/cg_edges.probe`
+(`NAMES` selects nodes), or force flags with `probes/force_cg_flags.probe`
+(`SETFL`) before building the real context. See ARTIFACTS.md for the tools.
+
+Checked and not solved this way:
+
+- `draw_rect` `0x004012A0`: in the binder unit it inherits and saves at
+  entry like the target, but its frame is padded to `sub esp,54`. Skipping
+  the frame fix under gdb gives the target bytes; the fix is triggered by
+  taking the address of the 80-byte `vertices` array. `&vertices[0]` and a
+  user constructor on the vertex type do not avoid it. The separate z stores
+  in the current source are already the target's order. See
+  [the rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md).
+- Mouse init `0x0040D810` in the bootstrap link: without
+  `#pragma optimize("g", off)` it has the target frame, but LTCG inlines the
+  22-byte reporter or (with `inline_mode = "explicit"`) propagates its
+  constant argument; the target keeps it in EAX. See
+  [the mouse note](DIRECTINPUT_MOUSE_SOURCE_2026_10_30.md).
+- Connection worker `0x00415D60`: with its starter `0x00415340` in the link it
+  takes its own `and esp` frame, which the target does not have.
+- Arcade finalize `0x00473110` and the CNumber chain `0x00414E40`: their
+  aligned callers are reached only through virtual calls.
+- Package registration `0x0041BCF0`: inlined into its single aligned caller
+  once it is not exported.
+- UDP request `0x00415560`: inherited in the rejection link, with the native
+  frame. Only stack homes, the `/GS` copy store order and one SIB base/index
+  order remain. The probe worker `0x00416F40` has the same SIB difference.
+- Owner destructor `0x00412CC0`: a different problem, an EH state; see
+  [the packet pool note](NETWORK_UDP_PACKET_POOL_2026_10_16.md#owner-destructor-eh-states-2026-12-09).
 
 ## Operand-order diagnostics (2026-12-08)
 
@@ -337,8 +360,8 @@ matching, is `build/scenario-next/result-remaining-coverage.json`.
 | --- | --- |
 | [Design loader `0x0040B000`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#let-ltcg-see-the-rectangle-fill-without-changing-its-abi) | 88 differences / 2,696 bytes; seven switch destinations and 120 EH bytes match. Keep the genuine cdecl rectangle fill visible to LTCG and the 39-byte gauge setup. Start with the number arm's stack groups: converted spacing shares a word with the list entry, and columns with the list receiver in the target. |
 | [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#a-typed-parser-call-preserves-the-abi-but-loses-inherited-alignment) | 208 differences / 1,744 bytes in the native-ABI COFF parser linked into `exact-first-text-font-renderer`. The configured linked comparison checks the exact 326-byte renderer; the parser itself is a separate body/EH diagnostic. Preserve the surface row and Ruby range split. Same-input CIL can recover early `new[]` cleanup, but the typed call restores the ABI at the cost of inherited stack alignment. The [accent rasterizer](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#recover-the-gdi-prefix-and-pixel-stores) has 68 differences / 417 bytes. |
-| [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#direct-ltcg-call-native-frame-and-argument-transport-2026-12-09) | 53 differences / 1,355 COFF bytes; all 38 calls and 39 relocations replay. A direct call with `(*it).second` gives the linked request the native frame and argument transport, and the receive loop stays exact. What remains is the stack-home permutation; the linked comparator still needs private fastcall cleanup-EH support. |
-| [UDP worker `0x00415D60` and start `0x00415340`](NETWORK_UDP_CONNECTION_2026_10_16.md#give-each-handshake-packet-its-own-aligned-storage) | Worker: 75 differences / 1,009 bytes; preserve the separate aligned packet owners and COFF TU. Focus on the final frame word, WORD reload and first vector check schedule. Start: 272 differences / 542 bytes, all 79 EH bytes match. Start-call changes must preserve receive and MenuConnect. |
+| [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#direct-ltcg-call-native-frame-and-argument-transport-2026-12-09) | 53 differences / 1,355 COFF bytes; all 38 calls and 39 relocations replay. A direct call with `(*it).second` gives the linked request the native frame and argument transport, and the receive loop stays exact. In the rejection link the request also inherits alignment; what remains there is the stack-home permutation, the `/GS` copy store order and one SIB order. The linked comparator still needs private fastcall cleanup-EH support. |
+| [UDP worker `0x00415D60` and start `0x00415340`](NETWORK_UDP_CONNECTION_2026_10_16.md#give-each-handshake-packet-its-own-aligned-storage) | Worker: 75 differences / 1,009 bytes; preserve the separate aligned packet owners and COFF TU (in an LTCG link with the starter it realigns its own frame). Focus on the final frame word, WORD reload and first vector check schedule. Start: 272 differences / 542 bytes, all 79 EH bytes match. Start-call changes must preserve receive and MenuConnect. |
 | [Bitmap uploader `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md#read-the-indexed-run-length-as-a-byte-field) | 65 differences / 1,041 bytes; both switch tables and direct-color raw paths match. Recover indexed-raw cursor and row stack homes without changing the loader's private call ABI. |
 
 Design and bitmap share the CSV link; build it once, then compare the
@@ -356,7 +379,6 @@ The CSV deque [range-insert parent `0x00410600`](CSV_DEQUE_COPY_ORIGINS_2026_11_
 is compiler-generated, not another authored root.
 
 Other leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md#the-two-startup-cleanups-merge-in-late-stack-optimization),
-[scene commit ESI saves](APPLICATION_SCENE_LIFECYCLE_2026_10_16.md#keep-the-native-outlined-list-insertion),
 [bootstrap helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),
 [system-effect pool](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md), and
 [archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md).
