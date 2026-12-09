@@ -82,6 +82,17 @@ share a colour with `selected` and `packet_size`, so it treats their live
 ranges as disjoint; in the target they interfere. The registration probe and
 the sorted-list dump are in `build/tools/stack_colors.py`.
 
+Pairing the differing instructions gives the target's homes (body offsets,
+same push depth): the shadow copies and `reply_size` as ours; `count`,
+`value` (8 bytes) and `packet_size` share `+1C`; the critical-section
+pointer temporary is at `+24` (ours `+1C`); `reply_data` is at `+3C`; and
+`peer_lock` is alone at `+40`. So in the target `packet_size` joins the
+`count` colour, and `peer_lock` gets a colour of its own above `reply_data`.
+In both builds the lock's own slot is only written on the normal path: every
+`LeaveCriticalSection` reads the pointer temporary. The difference is
+therefore in the element order or the interference sets, not in how the lock
+is used.
+
 ## LTCG trial in the receive-loop unit (2026-12-08)
 
 `exact-first-network-rejection` already compiles this function with `/GL`
