@@ -30,6 +30,18 @@ order changes at most one byte (53 or 54 in ten orders). The linked
 comparator still cannot select this function: it rejects cleanup EH on a
 private fastcall free function.
 
+VC8 does not lay these homes out in declaration order. `StackPacking`
+(`0x10BE8B80`) builds interference sets and `ColorStackElements`
+(`0x10BEAEF0`) assigns each colour one offset, walking colour numbers from
+high to low. In the current COFF compile there are 14 colours: the 0x41C
+packet buffer is colour 13, then a 0xC element, and colours 4, 2 and 5 each
+share one slot between two or three elements. The packet buffer keeps the
+native offset, so the colour order is not reversed; the elements are grouped
+or numbered differently. Each colour's members are a bit set over the
+element table `[0x10D0FAA0]` (count `[0x10D0FAAC]`). Mapping those element
+indices to source symbols is the next step. The tracer is
+`build/tools/stack_colors.py`.
+
 ## LTCG trial in the receive-loop unit (2026-12-08)
 
 `exact-first-network-rejection` already compiles this function with `/GL`

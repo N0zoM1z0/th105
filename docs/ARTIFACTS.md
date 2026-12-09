@@ -31,6 +31,9 @@ Do not trim an installed toolchain or prefix as part of build cleanup.
   under `build/scenario-command-work/`.
 - `build/tools/shrinkwrap_gate.py FUNC SOURCE [cl flags]`: logs the
   `MdmCanShrinkWrap` inputs and result for one function while compiling.
+- `build/tools/stack_colors.py FUNC SOURCE [GS]`: prints each stack colour
+  `ColorStackElements` assigns in one function (index, frame offset, size,
+  member bit set). Reuses the same seed script.
 - Scenario's retained results under `build/scenario-command-work/` and
   `build/scenario-next/`. The EH and ordered-call coverage witness lost its
   helper (`sol427-verify-checkpoint.py`) in the 2026-12-09 cleanup and was
