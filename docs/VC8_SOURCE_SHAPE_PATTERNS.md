@@ -791,17 +791,18 @@ target lacks, so LTCG does not explain the register.
   before the `filled` test, though only the outline branch uses it; VC8 saves
   EDI inside that branch (394/395). Filled-first order, an `else` arm and
   `filled == 0` are neutral; `#pragma optimize("y", off)` is far worse.
-- **`consume_spell_sequence_entry` 0x45D230 (6 differences, 2026-12-09).**
+- **`consume_spell_sequence_entry` 0x45D230 (4 differences, 2026-12-09).**
   The target writes `statistic_enable_655` before `statistic_candidate_64c`
   in both exits; VC8 reverses adjacent stores here, so the source assigns
-  `64c` first. Together with `const short &health = record->value_1e;`
-  (the temporary from `operator short()` delays the store past the next
-  call's setup) the function drops from 59 to 6 differences. What remains:
-  the value loads with `movzx eax` instead of `mov ax`, and the later record
-  id and `value_3c` loads use ECX/EDX instead of EAX/ECX. Reference types
-  (`short`, `unsigned short`, `int`, `unsigned`), a tighter block scope,
-  value copies and converted `value_3c` bindings do not change those six
-  bytes; plain `short` copies and the field itself (`.value`) are worse.
+  `64c` first. The cost store is delayed past the next call's setup and keeps
+  the 16-bit `mov ax` when the value goes through a temporary built from the
+  short and bound to a reference:
+  `const SpellRecordCopyShort &health = SpellRecordCopyShort(record->value_1e.value);`
+  (binding `const short &` to `operator short()` gives `movzx`, 6
+  differences; the copy constructor or a plain copy is worse). What remains
+  is the record id and `value_3c` loads in ECX/EDX instead of EAX/ECX. A
+  tighter scope, the same construct for `value_3c`, other id spellings and
+  symbol renumbering do not change them.
 - **`release_all_tracked` EAX/EDX, fourth member.** The system-effect release
   0x436E60 has the same single difference (EDX for the handle token). A range
   `erase(begin(), end())` becomes an out-of-line call, and a `std::list &`

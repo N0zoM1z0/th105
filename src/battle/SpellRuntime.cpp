@@ -87,8 +87,9 @@ unsigned char Fighter::consume_spell_sequence_entry()
             reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0)
                 ->find_local_then_common_spell_record(static_cast<short>(
                     sequence_controller_55c.entry_at_checked(0)->record_id_00));
-        // Binding the converted cost delays its store past the next call's setup.
-        const short &health = record->value_1e;
+        // A bound cost temporary delays the store past the next call's setup
+        // and keeps the 16-bit load.
+        const SpellRecordCopyShort &health = SpellRecordCopyShort(record->value_1e.value);
         max_health_176 = health;
         if (sequence_controller_55c.entry_at_checked(0)->record_id_00 < 200) {
             post_advance_value_650 = static_cast<int>(
