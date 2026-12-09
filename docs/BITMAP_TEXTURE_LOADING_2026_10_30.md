@@ -12,7 +12,8 @@ row pointer declared after `y` fixes case 16's homes but moves case 24/32's
 (92 changed instructions instead of 76); naming `y` first while keeping the
 function-scope `rle_row` changes nothing. The cases share slots, so test
 any declaration change against both, and against Design `0x0040B000`, which
-links in the same image (unchanged at 130 in these trials).
+links in the same image (unchanged at 130 in these trials). Replacing the
+`RlePosition` struct with two scalars is far worse (479).
 
 ## Bitmap loader exact at `0x00409080`
 
