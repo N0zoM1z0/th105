@@ -91,3 +91,17 @@ identical canonical SHA-256
 first mismatch. All five exact system-utility roots replayed. The local control was
 not selected; the source was restored. This does not prove the original nominal
 interface or explain the out-of-line error-helper boundary.
+
+## In the bootstrap link without the optimize pragma (2026-12-09)
+
+The mouse initializer's only caller is the bootstrap root `0x00407DA0`, which
+aligns its own frame. Compiling `DirectInputMouseBootstrap.cpp` as CIL in
+`exact-first-application-bootstrap-linked` (mouse as a private function of the
+root) gives the target's frame once `#pragma optimize("g", off)` is removed:
+the pragma is what produces the `push ebp; mov ebp,esp` frame, and it also marks
+the node "cannot force double alignment" (`0x800000`). Without it the body
+differs in 15 of 86 instructions, all at the property-error exit: LTCG either
+inlines the 22-byte reporter (default inlining) or, with `inline_mode =
+"explicit"`, keeps it out of line but propagates its constant message argument
+into the callee, so the call loses the target's `mov eax,6D6BC8`. What keeps the
+target's argument in EAX is still open; the experiment was reverted.
