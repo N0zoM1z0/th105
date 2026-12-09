@@ -84,3 +84,20 @@ site and table. The store set must match the target's exactly.
 The destructor's source FuncInfo still has a different state count from the
 target's 11 states, so its comparison is blocked by the cleanup-only
 FuncInfo check.
+
+## Owner destructor EH states (2026-12-09)
+
+The target owner destructor `0x00412CC0` has 11 unwind states, which stop at the
+endpoint vector (`+0x14C`): its FuncInfo has no state for the pending map
+(`+0x15C`), the token deque (`+0x168`), the send pool or the last critical
+section, so LTCG knows their destruction cannot throw. Ours has a twelfth state
+because the deque `_Tidy` comes from the COFF input `UnsignedDequeCleanup.cpp`,
+which LTCG cannot see. Compiling `_Tidy` as CIL with default inlining makes its
+body match `0x00413A90` exactly and gives the destructor the target's 11 states.
+But a CIL `_Tidy` with no outside reference becomes an LTCG flex function (`this`
+in ESI), while the target keeps `this` in ECX. Referencing it from the COFF
+destructor keeps ECX but brings the twelfth state back, apparently because an
+externally referenced function loses its nothrow summary. `MdmAllowFlexParams`
+(`0x10C59420`) also vetoes flex for symbol flags `0x2400`, `sym+0x50` bit 4 and
+inline assembly; which of those, if any, applies to the target's `_Tidy` is open.
+The experiment was reverted.
