@@ -141,6 +141,16 @@ cluster members pass the gate with and without `/GS` (building them with
 `MscSWReachIn`/`ReachOut`). `build/tools/shrinkwrap_gate.py FUNC SOURCE
 [flags]` logs the gate's inputs and result while compiling.
 
+This is source-shape specific, not a global build difference: 13 exact
+functions push a callee-saved register and load a parameter into it right
+after the first early exit (for example `try_group_b_pair_response`
+`0x0046C9E0` in the same collision family, and `resolve_attack_candidate_against_fighter`
+`0x0046DA10`). In the pair predicates the late ESI is `second`, loaded where
+VC8 places the loop preheader; outer `for`/`while` forms, view-pointer
+copies, reference parameters and an unconditional per-iteration use of
+`second` all keep it there. The RIFF reader `0x00419690` loads its `payload`
+reference at entry although its only use is at the end.
+
 ## Operand-order diagnostics (2026-12-08)
 
 When the only differences are base/index order or `add a,b` operand order,
