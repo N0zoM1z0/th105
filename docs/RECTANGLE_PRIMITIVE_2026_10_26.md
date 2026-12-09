@@ -126,3 +126,15 @@ swap stayed 134MB during the focused work. Fresh `cold-all.log` passes all 526
 accepted units/1414 functions under the new manifest. Exact totals remain 1414
 functions/385903 bytes; this rectangle adds no exact bytes. `origins-check.log` and
 `literals-check.log` also pass.
+
+## Frame fix in the binder link (2026-12-09)
+
+In `exact-first-texture-stage-binding-linked` `draw_rect` inherits alignment and
+pads its frame to `sub esp,54`. Skipping `MdmFixFrameAlignment` for it under GDB
+(clearing the per-function fix flag `[0x10D0F870]` and `func+0xAC` bit `0x800`)
+gives the target body exactly, apart from relocations. `MdmDetermineDoubleAlignAndFpo`
+sets that flag because the function takes the address of `vertices`, an
+80-byte aggregate (a multiple of eight). `&vertices[0]` and a user constructor on
+the vertex type both leave the flag set. So either the target's vertex storage is
+typed differently, or the target function is not inherited and its shrink-wrap
+gate fails for another reason; both give the same bytes. The source is unchanged.
