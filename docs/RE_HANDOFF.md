@@ -67,9 +67,10 @@ COFF probe:
 Open in the same family:
 - Probe worker `0x00416F40`: one SIB byte (operand order, below).
 - UDP initialize `0x00412E10`: the `/Ob0` CIL pattern fixes `_Assign_n`;
-  what remains is ESI/EDI colouring. A linked unit cannot be compared yet
-  because the callback addresses it passes to `CreateThread` are attested only
-  for exact callbacks. See the
+  what remains is ESI/EDI colouring. Its `CreateThread` callbacks can now be
+  bound with `link_code_targets` (see the
+  [workflow note](RE_WORKFLOW.md#out-of-link-callees-in-linked-comparisons)),
+  so a linked unit can be compared. See the
   [initializer note](NETWORK_UDP_INITIALIZE_2026_10_16.md).
 - Packet acquire `0x00417660`: its COFF probe (GS on) emits 427 bytes for
   the native 410. The LTCG send-client unit links the same source with GS
@@ -84,6 +85,28 @@ Open in the same family:
   cleanup FuncInfo, so `build.py --unit exact-first-network-udp-lifetime
   --compare` reports `blocked`; compare the other members with
   `compare-linked-unit.py --address`.
+
+## Caller context under LTCG (2026-12-09)
+
+Unexplained four-byte frame growth (`sub esp,0x34` for `0x30`, a dead
+`push ecx`) can be LTCG keeping eight-byte alignment for callees of a root
+that realigns its stack. Link the callee with that caller and bind the rest
+of the caller's reach through `link_code_targets`. This made the audio
+(`0x00418670`) and IME (`0x0040E780`) initializers exact in
+`exact-first-application-bootstrap-linked`. Still open in that link: the
+root `0x00407DA0` (store scheduling from `+0x1B`, and the private register
+ABI of its `initialize_graphics` call) and graphics `0x004147E0`, which
+realigns its own frame. The dead slots in `0x00404DF0`, `0x00414E40` and
+`0x00416D90` have callers that do not realign, so their chain is longer.
+
+Also matched on 2026-12-09: both `update_and_prune` copies (`0x00422D30`,
+`0x0058BE10`) through the real `CObjectBase` token, and the byte
+interpolator `0x004501B0`. Brought closer: the pair predicates
+`0x0046BB10`/`0x0046BCA0` (22 bytes each, only the ESI save left) and
+`consume_spell_sequence_entry` `0x0045D230` (6 bytes); see
+[the shape notes](VC8_SOURCE_SHAPE_PATTERNS.md). A scratch tracer for
+`OptLeftWeightTree` sorts in a COFF compile is easy to rebuild from
+`build/scenario-next/trace_suffix_sort.py` by matching any function name.
 
 ## Operand-order diagnostics (2026-12-08)
 
