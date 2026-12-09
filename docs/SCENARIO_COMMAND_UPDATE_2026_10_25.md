@@ -18,6 +18,15 @@ differences): helper wrappers also steer stack packing, so a tracer hit still
 needs the full comparison. The other helper unwraps leave the pair at
 0x7A7/0x6D8 or lower.
 
+Result-pop trials on 2026-12-09 (baseline 9): holding the capacity by
+reference in `ScenarioDequePop` (either member order, by value or by
+reference) defers the `[esi+0x44]` load past the guard as in the target, but
+colors count EDX and capacity EAX and costs 579–585 differences. Reading
+`deque.block_capacity_08` inside the guarded block keeps EAX for count but
+loses the `ADD EAX,-1` form (85). Computing `remaining` before advancing the
+head gives `LEA EDX,[EAX-1]` and shifts the block by two bytes (604). Passing
+the snapshot by const reference changes nothing (9).
+
 ## A probe with about 270 inline parameters fixes both sums (2026-12-08)
 
 A diagnostic-only probe confirms that the two sums depend on symbol numbering
