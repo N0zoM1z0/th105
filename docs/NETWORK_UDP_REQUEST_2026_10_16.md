@@ -52,8 +52,13 @@ colour 5 with elements 0xA and 0xB. The list is not in declaration order:
 `callback_lock`, declared inside the slot loop, comes before `it` and
 `outgoing`, which explains why reordering declarations moved nothing.
 `StackPacking`'s collector (`0x10BE8F10`) walks the IL and registers every
-kind-3/4/5 operand through `0x10BE9190`, which keeps one list sorted by size
+kind-3/4/5 operand through `0x10BE9190`, which keeps one list
 (`[0x10D0FAB0]`, linked through `+0x30`, name pointer in the first field).
+The list is sorted by size, ascending. Within one size it is sorted by the
+number of IL references (`+0x38`, bumped on every repeat registration),
+descending, and new elements go after their equals. So to move a home,
+change a variable's IL reference count or its interference, not its
+declaration.
 Walking that list at colouring time gives all 19 elements of the current
 COFF build:
 
