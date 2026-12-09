@@ -134,9 +134,14 @@ functions at once.
 The callee-save placement is decided in `c2.dll`. `MdmCanShrinkWrap`
 (`0x10C54FE0`) is a whole-function gate; `/GS` sets bit 17 of the option word
 at `0x10D12804`, and with it the gate refuses functions whose flag word
-(`func+0xAC`) has `0x40000`. `draw_rect`, the pair predicates and the other
-cluster members pass the gate with and without `/GS` (building them with
-`/GS` changes nothing), so the difference is in `MscShrinkWrap`
+(`func+0xAC`) has `0x40000`. Under LTCG the `/GS` test reads the function's
+own compiland record instead (`[0x10D195CC]+0x44C`, bit `0x20000`).
+`0x40000` marks a function with C++ EH: `StkStackAlloc` calls
+`EhFuncletStackAlloc` for it, and `PropagateFlags` copies it from inlinees.
+So a `/GS` function with EH is never shrink-wrapped and saves everything at
+entry, as the RIFF reader `0x00419690` does. `draw_rect`, the pair predicates,
+the other cluster members and the UDP send loop `0x00416DB0` (traced in its
+LTCG link) have no EH and pass the gate, so their difference is in `MscShrinkWrap`
 (`0x10B9FDC0`, about 2.7 KB, built on `MscSWGatherLiveness` and
 `MscSWReachIn`/`ReachOut`). `build/tools/shrinkwrap_gate.py FUNC SOURCE
 [flags]` logs the gate's inputs and result while compiling.
