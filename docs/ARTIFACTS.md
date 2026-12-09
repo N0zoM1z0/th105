@@ -87,7 +87,9 @@ A second cleanup on the same day removed `build/origin-anchors/` (outputs of
 the origin proof scripts, which regenerate them), every built unit under
 `build/match-units/` (rebuild a unit before comparing or tracing it), two
 uncited stale receipts and the session scratch tools, after moving the
-useful tracers into `build/tools/`.
+useful tracers into `build/tools/`. Notes that cite `build/origin-anchors/*/proof.json`
+refer to those regenerated outputs: rerun the origin script the note names,
+or `scripts/function-origins.py --check`, to recreate them.
 
 These paths are local, not distributed with the repository. The configured
 builds use the tracked source and `config/match-units.toml`; the private paths
