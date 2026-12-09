@@ -18859,12 +18859,13 @@ link_runtime_data = ["___security_cookie"]
 linked_coff_sources = [
   "src/network/NetworkReceiveLock.cpp",
   "src/network/NetworkWinsockPeerRemoval.cpp",
-  "src/network/NetworkWinsockConnectionStart.cpp",
   "src/network/NetworkWinsockConnectionWorker.cpp",
 ]
 linked_cil_sources = [
   { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
+  { source = "src/network/NetworkWinsockConnectionStart.cpp", inline_mode = "default" },
 ]
+preserve_public_members = ["?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"]
 link_import_targets = [
   "_recvfrom@24=0x006898BA",
   "_sendto@24=0x006898CC",
@@ -18892,7 +18893,7 @@ rel32_targets = [
   "?network_udp_accept@th105@@YGXPAUNetworkUdpAcceptView@1@PBUNetworkAcceptAddress16@1@PBUNetworkAcceptPacketHeader0C@1@@Z=0x00415AB0",
   "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveReject4@1@@Z=0x00415B90",
   "?network_udp_receive_request@th105@@YIXPBUNetworkReceiveAddress16@1@PBUNetworkReceiveRequest18@1@PAVNetworkWinsockReceiveView@1@@Z=0x00415560",
-  "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@UReceiveEndpointListView@1@@Z=0x00415C10",
+  "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveEndpointList44@1@@Z=0x00415C10",
   "?remove_peer@NetworkWinsockPeerRemovalView@th105@@QAEXI@Z=0x00413170",
   "?find_receive_peer@th105@@YG?AViterator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@PAVNetworkWinsockReceiveView@1@ABUNetworkReceiveAddress16@1@@Z=0x00412A60",
   "??Citerator@?$_Tree@V?$_Tmap_traits@IPAUNetworkReceivePeer20@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@std@@@4@$00@std@@@std@@QBEPAU?$pair@$$CBIPAUNetworkReceivePeer20@th105@@@2@XZ=0x00413890",
@@ -18922,6 +18923,14 @@ symbol_base = "?receive_rejection@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNe
 private_from = { caller = "0x0041D7C0", site = "0x0041DAEA", source_only_caller = true }
 eh_cleanup = { handler = "0x006BD688", info = "0x006E3C5C" }
 rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
+
+[[units.exact-first-network-rejection.functions]]
+address = "0x00415C10"
+symbol_base = "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@PBUNetworkReceiveEndpointList44@1@@Z"
+private_from = { caller = "0x0041D7C0", site = "0x0041DB02", source_only_caller = true }
+eh_cleanup = { handler = "0x006BE128", info = "0x006E4860" }
+alignment_sites = ["0x00415C6D"]
+rel32_targets = ["??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "?push_back@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAEXABUNetworkReceiveAddress16@th105@@@Z=0x00416160", "?erase@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@2@V32@0@Z=0x00416320"]
 
 [[units.exact-first-network-rejection.functions]]
 address = "0x00401870"
@@ -18955,12 +18964,6 @@ rel32_targets = []
 address = "0x00413740"
 symbol_base = "?request_peer@th105@@YGAAUNetworkReceivePeer20@1@AAV?$vector@UNetworkReceivePeer20@th105@@V?$allocator@UNetworkReceivePeer20@th105@@@std@@@std@@I@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
-
-[[units.cross-v106a-network-winsock-receive-thread.functions]]
-address = "0x00415C10"
-symbol_base = "?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@UReceiveEndpointListView@1@@Z"
-dir32_targets = ["__ehhandler$?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@UReceiveEndpointListView@1@@Z=__ehhandler$?receive_endpoint_list@th105@@YGXPAVNetworkWinsockReceiveView@1@UReceiveEndpointListView@1@@Z"]
-rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?push_back@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAEXABUNetworkReceiveAddress16@th105@@@Z=0x00416160"]
 
 [units.cross-v106a-network-winsock-connection-worker]
 kind = "probe"

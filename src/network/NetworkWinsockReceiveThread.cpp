@@ -266,17 +266,13 @@ void __stdcall receive_rejection(NetworkWinsockReceiveView *owner,
     owner->state_144 = 9;
 }
 
-struct ReceiveEndpointListView {
-    const NetworkReceiveEndpointList44 *packet;
-};
-
-static void __stdcall receive_endpoint_list(NetworkWinsockReceiveView *owner, ReceiveEndpointListView view)
+// LTCG keeps the owner in EDI and pushes the packet, which the callee loads
+// into EBX at entry because it is an ordinary pointer parameter.
+void __stdcall receive_endpoint_list(NetworkWinsockReceiveView *owner,
+    const NetworkReceiveEndpointList44 *packet)
 {
-    const NetworkReceiveEndpointList44 *const packet = view.packet;
     NetworkReceiveLock lock(&owner->endpoint_lock_0e0);
-    int count = packet->count_00;
-    if (count > 4)
-        count = 4;
+    int count = packet->count_00 > 4 ? 4 : packet->count_00;
     for (int index = 0; index < count; ++index) {
         if (owner->published_endpoint_03c.address_04 == packet->endpoints_04[index].address_04
             && owner->published_endpoint_03c.port_02 == packet->endpoints_04[index].port_02)
@@ -388,8 +384,7 @@ void NetworkWinsockReceiveView::receive_loop()
             break;
         case 8:
             if (size == 68) {
-                const ReceiveEndpointListView view = {reinterpret_cast<const NetworkReceiveEndpointList44 *>(payload)};
-                receive_endpoint_list(this, view);
+                receive_endpoint_list(this, reinterpret_cast<const NetworkReceiveEndpointList44 *>(payload));
             }
             break;
         case 11: {

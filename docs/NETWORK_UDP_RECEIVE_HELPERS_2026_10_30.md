@@ -1,35 +1,42 @@
 # UDP rejection and endpoint-list source recovery
 
 The receive TU defines two authored helpers: rejection at `0x00415B90`
-(122 bytes) and endpoint-list handling at `0x00415C10` (315 bytes). Rejection
-now matches with its complete cleanup EH; the endpoint-list helper remains
-nonexact.
+(122 bytes) and endpoint-list handling at `0x00415C10` (315 bytes). Both now
+match with their complete cleanup EH.
 
-## Endpoint list: out-of-line `push_back` under LTCG (2026-12-09)
+## Endpoint list: exact in the receive-loop LTCG link (2026-12-09)
 
-In `exact-first-network-rejection` the linked endpoint list inlines
-`vector<NetworkReceiveAddress16>::push_back`, realigns its frame and is far
-from the target. The target calls `push_back` at `0x00416160` and the range
-`erase` at `0x00416320`, as the COFF compile does. Adding
-`template __declspec(noinline) void ReceiveEndpointVector::push_back(...)`
-to `NetworkWinsockReceiveLinked.cpp` removes the realignment. The body is
-then the target's with three systematic differences: the owner and vector
-registers are swapped (ESI/EDI against EDI/ESI), and the two calls use the
-standard ECX receiver. The target passes `push_back`'s vector in ESI and
-pushes `erase`'s vector on the stack. The receive loop then stops matching,
-because the endpoint list's own register transport changes with the swap.
+`0x00415C10` is **exact (315/315)** in `exact-first-network-rejection`. The
+receive loop, acceptance, rejection and lock destructor stay exact. Four
+changes were needed:
 
-The reason is that the explicit instantiation blocks LTCG's custom argument
-transport. A link-time trace of `MdmAllowFlexParams` (`0x10C59420`) shows
-`[sym+0x20]` with bit `0x2000` on both explicitly instantiated members, and
-on `basic_string::erase`, which the SDK header instantiates explicitly. That
-bit vetoes custom transport. Ordinary functions in the same link
-(`0x800024`/`0x800030`/`0x800830`) do not have it. The target's two vector
-members do use custom transport, so the original instantiated them
-implicitly, and LTCG chose not to inline them. Moving
-`NetworkWinsockConnectionStart.cpp` (the other `push_back` caller) from the
-COFF inputs into this CIL object does not keep `push_back` out of line, and
-it makes the endpoint list worse.
+- **Keep `push_back` out of line.** The target calls `vector::push_back` at
+  `0x00416160`, as the COFF compile does, but LTCG inlined it and then
+  realigned the frame. `NetworkWinsockReceiveLinked.cpp` now instantiates it
+  `noinline`, next to the existing range `erase`.
+- **Compile the other callers as CIL.** `NetworkWinsockConnectionStart.cpp`
+  calls the same `push_back` and `erase`. As a COFF input it made both symbols
+  externally referenced, and LTCG then kept the standard ECX receiver. The
+  target passes `push_back`'s vector in ESI and pushes `erase`'s vector. With
+  that source in `linked_cil_sources`, LTCG uses the target's transport.
+  `start_connection` is listed in `preserve_public_members`, because its real
+  second caller (`CMenuConnect_finalize_message` `0x004425D0`) is outside the
+  link. Without it LTCG folds the receive loop's constant arguments
+  (0, 0, 0, 0xFFFF) into `start_connection`.
+- **Clamp the count with a conditional expression.** `count > 4 ? 4 : count`
+  gives the target's register choice (packet in EBX, count in EBP).
+  `if (count > 4) count = 4;` and three other spellings swap the two.
+- **Pass the packet as a plain pointer.** The old `ReceiveEndpointListView`
+  wrapper is a memory object, so VC8 loaded it only after
+  `EnterCriticalSection`. A pointer parameter is loaded at entry, as in the
+  target. The function now has external linkage (the linked comparator
+  requires its map owner to be the unit's CIL object), and its loop-head
+  filler `0x00415C6D` is declared in `alignment_sites`.
+
+The flag that decides the transport is bit `0x2000` of `[sym+0x20]`, which
+`MdmAllowFlexParams` (`0x10C59420`) checks. A scratch link shows that it marks
+an externally referenced symbol (an exported root has it), not an explicit
+instantiation: a `noinline` explicit instantiation has no such bit.
 
 ## Observed behavior and boundaries
 

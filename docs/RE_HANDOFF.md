@@ -76,9 +76,13 @@ Open in the same family:
   the native 410. The LTCG send-client unit links the same source with GS
   off, so its copy lacks the target's cookie and 0x448-byte frame. Try an
   LTCG unit with GS on and the STL pattern above for the deque/vector calls.
-- Endpoint list `0x00415C10`: in the receive-loop link its `push_back` and
-  `erase` are already out of line; the copy still realigns its frame
-  (`and esp,-8`) and the target does not. Do not change its caller's ABI.
+- Endpoint list `0x00415C10` is now exact in the receive-loop link. A COFF
+  input that calls an LTCG function (here `push_back`/`erase` from the old
+  COFF `NetworkWinsockConnectionStart.cpp`) marks it externally referenced
+  (bit `0x2000`), and LTCG then keeps the standard receiver. Compile such
+  callers as CIL, and use `preserve_public_members` for a function whose real
+  other caller is outside the link; see the
+  [receive helpers note](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md).
 - Send loop `0x00416DB0` and scene commit `0x00408080`: the target does not
   shrink-wrap the callee saves.
 - Owner destructor `0x00412CC0`: the comparator rejects its multi-state

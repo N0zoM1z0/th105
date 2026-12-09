@@ -2691,7 +2691,7 @@ origin = "authored_game"
 subsystem = "network"
 disposition = "authored"
 confidence = "observed"
-evidence = "Actual receive-loop opcode and payload-length gate, game connection state transitions, endpoint policy and callback ownership establish authored provenance. Complete source/helper boundaries reviewed; no accepted exact bytes. docs/NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md."
+evidence = "Actual receive-loop opcode and payload-length gate, game connection state transitions, endpoint policy and callback ownership establish authored provenance. Complete source/helper boundaries reviewed; canonical exact in exact-first-network-rejection. docs/NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md."
 required_body_hashes = [{ address = "0x00415C10", size = 315, sha256 = "232bf915cc0c440bbc53b8d9f606e3fc93456875053a427e324062edec2e2e6d" }]
 required_direct_edges = [{ caller = "0x0041D7C0", site = "0x0041DB02", target = "0x00415C10" }]
 
