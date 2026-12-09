@@ -1,5 +1,20 @@
 # Accent clipping bearing and coverage lifetime
 
+## Destination offset order (2026-12-09)
+
+The target builds the destination offset in place in EBX:
+`sub ebx,origin; add ebx,ascent; imul ebx,[pitch]; sub ebx,half; add ebx,center_x`.
+Writing `vertical -= width >> 1; vertical += center_x;` instead of
+`vertical += center_x - (width >> 1)` reproduces everything in that block
+except the multiply (71 byte positions against 68, because of a two-byte
+shift). The multiply sorts the pitch load (weight `0x1020331`) ahead of the
+dereferenced `vertical` reference (`0x10008`), so VC8 emits
+`mov eax,[pitch]; imul eax,ebx`. Only a compound expression at the multiply
+outranks the load, but folding the steps into one expression (or using a
+plain local or the parameter itself) changes the frame and the early
+registers (373 differences). Not applied: `TextFontRender.cpp` also feeds
+three linked units with exact functions.
+
 ## The pitch multiply needs an expression operand (2026-12-08)
 
 At `0x00411EB5` the target multiplies in place, `imul ebx,[esi+150]`, and then
