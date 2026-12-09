@@ -1,5 +1,19 @@
 # Bitmap texture fallback and pixel upload source
 
+## Upload stack homes in the RLE cases (2026-12-09)
+
+The remaining `0x0041AE60` differences are register and stack-home choices in
+the two RLE cases. The target keeps the row pointer at `[esp+0x10]` in both;
+case 16 has `y` at `+0x28`, the doubled stride at `+0x24`, the run index in
+EBX and the pixel pointer in EDI, while case 24/32 has `y` at `+0x24`, the
+stride at `+0x28`, index in EDI and pixel in EBX. Our build swaps the row
+pointer and `y` homes in case 16 and both pairs in case 24/32. A case-local
+row pointer declared after `y` fixes case 16's homes but moves case 24/32's
+(92 changed instructions instead of 76); naming `y` first while keeping the
+function-scope `rle_row` changes nothing. The cases share slots, so test
+any declaration change against both, and against Design `0x0040B000`, which
+links in the same image (unchanged at 130 in these trials).
+
 ## Bitmap loader exact at `0x00409080`
 
 Naming the `LockRect` result puts the mip index in EDI and the texture
