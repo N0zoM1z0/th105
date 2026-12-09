@@ -27,6 +27,13 @@ loses the `ADD EAX,-1` form (85). Computing `remaining` before advancing the
 head gives `LEA EDX,[EAX-1]` and shifts the block by two bytes (604). Passing
 the snapshot by const reference changes nothing (9).
 
+Moving all of case 1 into a `__forceinline` helper is byte-neutral (still
+the same 9 differences) but lowers the pair's `length` weight from 0x1DB00 to
+0x1BAC0 (data stays 0x1EA40), the wrong direction. Its parameter order and a
+nested helper for the `state_510` restart do not move it. A
+`const std::string &` alias for the command text lowers it too (0x6B5). The
+sums need a shape that raises it instead.
+
 ## A probe with about 270 inline parameters fixes both sums (2026-12-08)
 
 A diagnostic-only probe confirms that the two sums depend on symbol numbering
