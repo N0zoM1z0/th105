@@ -166,3 +166,24 @@ Windows identity and every mapped .text byte before saving and freshly reading b
 both names, complete extents, return/parameter widths, cdecl 0 versus stdcall 4 and
 body hashes. Processes use 768MiB and two active processors; no failed IDA session or
 factory adapter supplies analysis.
+
+## Scene commit exact through inherited alignment (2026-12-09)
+
+`application_commit_pending_scene` `0x00408080` is canonical exact in
+`cross-v106a-application-scene-lifecycle`, and the retirement callback
+`0x00408870` stays exact. The commit's source is unchanged. The target saves
+ESI before the pending-scene test, which a shrink-wrapped build moves into the
+taken branch. That entry save comes from LTCG double alignment: the bootstrap
+root `0x00407DA0` aligns its own frame (`and esp,-8`) and passes the control
+thread `0x00408800` to `CreateThread`, the thread entry and the control loop
+`0x004081E0` inherit alignment, and so does the commit they call. Stack
+alignment 8 makes `MdmCanShrinkWrap` refuse the commit.
+
+The unit now compiles `src/platform/ApplicationBootstrapLinked.cpp` (with its
+`AngleLookup.cpp` context) and `src/platform/ApplicationControlContextLinked.cpp`
+(thread entries plus control loop) as CIL, with the bootstrap root exported and
+the bootstrap's own out-of-link callees, data and imports bound. The context
+file defines `TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE` so the control loop does
+not compile a second copy of the thread-handle methods, which the bootstrap TU
+already owns; the control loop's standalone probe is unchanged. The control loop
+itself is still nonexact in this link.

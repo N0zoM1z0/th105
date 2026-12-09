@@ -205,7 +205,7 @@ this mechanism: their unit now has the real UDP initializer (own `and esp`, take
 the entry's address) as CIL context, so the entry inherits alignment through the
 address edge and the loop inherits from the entry; see
 [the send worker note](NETWORK_UDP_SEND_WORKER_2026_10_16.md#december-9-exact-through-the-initializers-alignment-2026-12-09).
-The texture binder `0x00404DF0` is exact the same way, with `CScenarioData::render` (exported as a public virtual) reaching it through `draw_rect`. Look for the same pattern in the other unshrink-wrapped functions: find the
+The scene commit `0x00408080` is exact the same way through the bootstrap root and the control thread. The texture binder `0x00404DF0` is exact the same way, with `CScenarioData::render` (exported as a public virtual) reaching it through `draw_rect`. Look for the same pattern in the other unshrink-wrapped functions: find the
 aligned function in the target that reaches them (directly or by taking an
 address), and add it as CIL context.
 

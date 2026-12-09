@@ -11,9 +11,15 @@
 #include <string.h>
 
 // The worker inlines start(), but calls the separate wait_for_exit entry.
+// A combined LTCG context that already compiles the thread-handle methods
+// in another translation unit defines TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE.
+#ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 #define TH105_SEPARATE_BATTLE_THREAD_WAIT
 #include "platform/BattleThreadHandleRuntime.cpp"
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
+#else
+#include "platform/BattleThreadHandle.hpp"
+#endif
 
 namespace th105 {
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime();
