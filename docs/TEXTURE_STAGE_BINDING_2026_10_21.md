@@ -11,7 +11,7 @@ A named `unsigned` copy of the token does the same. The entry frame with the
 dead four-byte slot is still the only difference in kind.
 
 `TitleResourceManager_bind_texture @404DF0` is now source-present in
-`src/assets/TextureStageBinding.cpp`, unit `gpt-web-texture-slot-binding`.
+`src/assets/TextureStageBinding.cpp`, unit `exact-first-texture-stage-binding-linked` (formerly the probe `gpt-web-texture-slot-binding`).
 It remains **nonexact**: ordinary VC8 O2 emits 102 bytes against the complete
 107-byte target, first differing at entry. No matching row or partial exact
 credit is added. This recovers a real direct dependency of CGage41B3F0;
@@ -166,7 +166,7 @@ changes. Only the new unit is rebuilt. Existing callers retain their actual
 ```bash
 # Expected exit1:102/107, first mismatch at entry.
 taskset -c 0 nice -n 10 python3 scripts/build.py \
-  --unit gpt-web-texture-slot-binding --compare --json
+  --unit exact-first-texture-stage-binding-linked --compare --json
 # Expected exit0:160 equal scoped prefixes.
 python3 scripts/validate-tracking.py --require-target
 taskset -c 0 nice -n 10 python3 scripts/ci.py
@@ -176,3 +176,18 @@ git diff --check
 Generated compiler/linker artifacts are not committed. Current ledgers and this
 source epoch supersede the older 97-byte probe diagnosis; original frame and
 save-placement recovery remains open.
+
+## Exact through inherited alignment (2026-12-09)
+
+The binder is canonical exact in the linked unit
+`exact-first-texture-stage-binding-linked`. The source is unchanged; the unit
+gives LTCG the call graph that makes the target's frame. Its CIL context is the
+handle lookup (`src/ui/TextureHandleRuntime.cpp`), the line and rectangle
+primitives and `CScenarioData::render`, exported as a public virtual member
+because its vtable lives outside the link. `render` aligns its own frame and
+calls `draw_rect`, which inherits double alignment and passes it to the binder.
+The lookup's `std::vector::at` (and its `_Xran` throw path) supplies the
+eight-byte stack weight that makes the whole chain eligible. With stack alignment
+8 the binder cannot be shrink-wrapped, so EBX/EBP/ESI/EDI are saved at entry, and
+`MdmFixFrameAlignment` adds the `push ecx`/`pop ecx` slot that aligns its body.
+The mechanism is described in the shrink-wrap section of `RE_HANDOFF.md`.

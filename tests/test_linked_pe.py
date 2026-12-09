@@ -215,6 +215,8 @@ class LinkedPeTests(unittest.TestCase):
                 "preserve_public_members": [symbol]}
         linked.validate_contract(unit, set())
         linked.validate_contract({**unit, "preserve_public_members": ["??1Owner@game@@QAE@XZ"]}, set())
+        # A public virtual member is reachable through a vtable outside the link.
+        linked.validate_contract({**unit, "preserve_public_members": ["?render@Scene@game@@UAEXXZ"]}, set())
         linked.validate_contract({**unit, "preserve_public_members": ["?seed@game@@YAXI@Z", "?insert@game@@YGXPBD@Z"]}, set())
         for preserved in [["?fake@game@@YIXI@Z"], ["??0Owner@game@@QAE@XZ"], ["??1Owner@game@@UAE@XZ"], [symbol, symbol], ["_cdecl"], ["??_GPool@@UAEPAXI@Z"],
                           ["?private@Pool@@AAEXXZ"], [{}], {}, [unit["functions"][0]["symbol_base"]]]:

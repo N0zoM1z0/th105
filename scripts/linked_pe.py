@@ -306,7 +306,7 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
     preserved = unit.get("preserve_public_members", [])
     if (not isinstance(preserved, list)
             or any(not isinstance(symbol, str) or not SYMBOL.fullmatch(symbol)
-                   or not (re.fullmatch(r"\?[A-Za-z_]\w*@[^?]+@@Q[AB]E.+", symbol)
+                   or not (re.fullmatch(r"\?[A-Za-z_]\w*@[^?]+@@[QU][AB]E.+", symbol)
                     or re.fullmatch(r"\?\?1[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
                     or re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)+@@Y[AG].+@Z", symbol))
                    for symbol in preserved)):

@@ -2140,7 +2140,7 @@ required_selected_body_calls = [
   { owner = "0x004012A0", site = "0x004012FB", target = "0x00401180", target_status = "matching" },
   { owner = "0x004012A0", site = "0x00401321", target = "0x00401180", target_status = "matching" },
   { owner = "0x004012A0", site = "0x00401347", target = "0x00401180", target_status = "matching" },
-  { owner = "0x004012A0", site = "0x004013F5", target = "0x00404DF0", target_status = "implemented" },
+  { owner = "0x004012A0", site = "0x004013F5", target = "0x00404DF0", target_status = "matching" },
 ]
 
 [[rules]]

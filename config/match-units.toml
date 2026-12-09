@@ -19863,19 +19863,28 @@ symbol_base = "?render_offset@CDesignGage@@UAEXMM@Z"
 address = "0x0040AEE0"
 symbol_base = "?set_render_parameters@CDesignSprite@@UAEXIIM@Z"
 
-[units.gpt-web-texture-slot-binding]
-kind = "probe"
+[units.exact-first-texture-stage-binding-linked]
+kind = "linked_candidate"
 source = "src/assets/TextureStageBinding.cpp"
-object = "build/match-units/GptWeb_TextureSlotBinding.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "Complete107-byte texture binder404DF0 source using ordinary typed D3D9 dispatch and the actual lookup API. Nested lookup argument preserves device-vtable capture before lookup and device-pointer reload afterward. Source102 remains nonexact at entry: EBX/EBP saves are conditional instead of the target common prologue. Genuine source-owned LTCG context also yields102; no impossibility or exact claim. docs/TEXTURE_STAGE_BINDING_2026_10_21.md."
+object = "build/match-units/ExactFirst_TextureStageBindingLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
+link_runtime = "static"
+enable_gs = true
+linked_cil_sources = [{ source = "src/ui/TextureHandleRuntime.cpp", inline_mode = "default" }, { source = "src/engine/LinePrimitive.cpp", inline_mode = "default" }, { source = "src/engine/RectanglePrimitive.cpp", inline_mode = "default" }, { source = "src/battle/ScenarioRender.cpp", inline_mode = "default" }]
+preserve_public_members = ["?render@CScenarioData@th105@@UAEXXZ", "?draw_rect@RenderModeManager@th105@@QAEHMMMMIE@Z", "?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z"]
+link_code_targets = ["?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0", "?render@ScenarioResultResource@th105@@QAEXXZ=0x00454890", "?render_dynamic@ScenarioTextEntryDC@th105@@QAEXXZ=0x00454DA0", "?render_each@?$SystemEffectManager@VSystemEffectObject@@@th105@@QAEXP8SystemEffectObjectBase@@AEXXZ@Z=0x0058BEE0"]
+link_data_targets = [
+  "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A",
+  "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
+  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
+  "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA",
+]
+notes = "Texture binder 0x404DF0 in an LTCG call graph that gives it inherited double alignment: the aligned CScenarioData::render reaches it through draw_rect, and the handle lookup's checked vector access supplies the weight. Inherited alignment disables shrink-wrapping and pads the lookup call (push ecx)."
 
-[[units.gpt-web-texture-slot-binding.functions]]
+[[units.exact-first-texture-stage-binding-linked.functions]]
 address = "0x00404DF0"
 symbol_base = "?bind_texture@TitleResourceManager@th105@@QAEXUDesignTextureHandle@2@H@Z"
 rel32_targets = ["?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z=0x00417800"]
-dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A"]
 
 [units.gpt-web-design-number-render]
 kind = "linked_candidate"
