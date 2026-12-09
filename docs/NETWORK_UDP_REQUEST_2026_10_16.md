@@ -113,6 +113,18 @@ colour to share, which matches its separate home in the target. Moving or
 inlining `packet_size` (262 differences) and initializing or reordering
 `selected` (1,087 or 53) do not fix it.
 
+The interference sets themselves can be read at colouring time: each element
+in `[0x10D0FAA0]` points to a bit set (nodes of base, two 32-bit masks and a
+next pointer at `+0xC`). For `packet_size` the set is {critical-section
+temporary, `reply_size`, `response_code`, `reply_data`, `value`, `outgoing`}.
+It does not include `count` or the induction variable. The blocker is
+`value`: c2 treats the insertion pair as live where `packet_size` is defined
+after the slot loop. The target also passes `&value` to `0x00416220`
+(`lea eax,[esp+1C]; push eax`), yet shares the slot, so its `value` dies
+before `packet_size`. Passing `&value` or `value` by reference instead of
+the `ReceivePeerInsertBinding` wrapper breaks the private insertion call
+(1,131 differences).
+
 ## LTCG trial in the receive-loop unit (2026-12-08)
 
 `exact-first-network-rejection` already compiles this function with `/GL`
