@@ -1,5 +1,16 @@
 # DirectInput error reporting
 
+## Mouse initialization in the bootstrap link (2026-12-09)
+
+Compiled with the bootstrap root under LTCG (the context that made gamepad
+initialization exact), `initialize_mouse_device` (`0x0040D810`) without the
+`#pragma optimize("g", off)` matches everything except its last error path:
+LTCG inlines `report_direct_input_error`, while the target calls `0x0040D540`
+with the message in EAX. `__declspec(noinline)` keeps the call but passes the
+message on the stack. The target's single call site therefore does not explain
+why LTCG kept the helper out of line with a private ABI; that is the open
+question for both functions.
+
 `report_direct_input_error @ 0x0040D540` matches all 22 bytes. The real
 mouse property-failure call at `0x0040D90C` supplies the message in EAX.
 The linked comparison verifies the DirectInput window, title and
