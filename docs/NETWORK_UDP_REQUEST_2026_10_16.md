@@ -38,9 +38,22 @@ packet buffer is colour 13, then a 0xC element, and colours 4, 2 and 5 each
 share one slot between two or three elements. The packet buffer keeps the
 native offset, so the colour order is not reversed; the elements are grouped
 or numbered differently. Each colour's members are a bit set over the
-element table `[0x10D0FAA0]` (count `[0x10D0FAAC]`). Mapping those element
-indices to source symbols is the next step. The tracer is
+element table `[0x10D0FAA0]` (count `[0x10D0FAAC]`). The tracer is
 `build/tools/stack_colors.py`.
+
+Named stack symbols form a list from `[0x10D0FA8C]`, linked through `+0x30`,
+with the element index at `+0x3C` and the name pointer in the first field.
+In the request they are elements 0xC to 0x12, in this order: `owner` (its
+parameter home), `peer_lock`, `callback_lock`, `it`, `value`, an unnamed
+0xC-byte temporary and `outgoing`. Elements are coloured greedily in index
+order, and higher colours sit higher in the frame. So `outgoing` gets colour
+13, `value` shares colour 4 with elements 4 and 5, and `peer_lock` shares
+colour 5 with elements 0xA and 0xB. The list is not in declaration order:
+`callback_lock`, declared inside the slot loop, comes before `it` and
+`outgoing`, which explains why reordering declarations moved nothing.
+Elements 0 to 0xB are temporaries and the callee-save spill homes (element 0
+is the owner spill at `[esp+14]`); they come from another list that is not
+mapped yet. The target puts `peer_lock` at `[esp+40]` where we use `[esp+28]`.
 
 ## LTCG trial in the receive-loop unit (2026-12-08)
 
