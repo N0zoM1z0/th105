@@ -15,9 +15,17 @@ without touching the source:
   LTCG otherwise pushes `open`'s `this`; the target calls it through ECX, as
   its many other callers do.
 
-The CV3 reader `0x00419590` still differs in 43 instructions, and the
-unit-wide comparison stays blocked on its cleanup handler. Compare single
-functions with `compare-linked-unit.py --address`.
+The CV3 reader `0x00419590` loads `output` into EBX at entry and puts the
+`FileReaderOwner` in `output`'s dead parameter home (`mov [esp+20],0`).
+Ours loaded `output` only after `open`, so `file` needed its own slot. Binding
+`unsigned int *const data_size = &output->data_size_18` at the top gives the
+same entry load and home reuse (43 differing instructions down to 25). What
+remains is that this binding computes `lea ebx,[edi+18]` at entry and swaps
+EBX/EDI; the target forms that address only before the second read. A
+`WaveData &` local, a reference parameter, a `&output->format_00` binding and
+`__cdecl` keep the late load. The unit-wide comparison stays blocked on
+the reader's cleanup handler. Compare single functions with
+`compare-linked-unit.py --address`.
 
 
 Scope: original Japanese TH105 v1.06a, executable SHA-256
