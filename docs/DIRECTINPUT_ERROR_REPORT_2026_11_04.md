@@ -9,7 +9,10 @@ LTCG inlines `report_direct_input_error`, while the target calls `0x0040D540`
 with the message in EAX. `__declspec(noinline)` keeps the call but passes the
 message on the stack. The target's single call site therefore does not explain
 why LTCG kept the helper out of line with a private ABI; that is the open
-question for both functions.
+question for both functions. Also tried in the scratch bootstrap link:
+compiling mouse initialization with `/Ob1`, and putting the reporter in its
+own module compiled with `/GS-`, without `/EHsc` or with `/GR-`; LTCG still
+inlines it (or, with `/Ob1`, passes the message on the stack).
 
 `report_direct_input_error @ 0x0040D540` matches all 22 bytes. The real
 mouse property-failure call at `0x0040D90C` supplies the message in EAX.
