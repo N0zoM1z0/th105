@@ -111,6 +111,26 @@ typed, self-zeroing packet result word (two inlined zero stores share one
 `OptLeftWeightTree` sorts in a COFF compile is easy to rebuild from
 `build/scenario-next/trace_suffix_sort.py` by matching any function name.
 
+### Two recurring LTCG differences (2026-12-09)
+
+- **The target's LTCG is less aggressive interprocedurally than ours.** It
+  keeps `report_direct_input_error` (`0x0040D540`) out of line, keeps the
+  constant size and the null test in `load_raw` (`0x004183B0`), and passes a
+  local's address on the stack from the gamepad enumerate callback
+  (`0x0040D9F0`) where our link uses EBX. Per-module `/O1`, `/Os`, `/Og-`,
+  `/Oy-`, `/Ob1`, `noinline`, split modules and different GS/EH flags do not
+  reproduce it. With `initialize` exported, the wave initializer
+  `0x00401990` gets the native `0x4001C` frame under LTCG; only the
+  propagated size (and two LEA/store orders) remain.
+- **Callee saves and parameter copies at entry.** `0x0046B940`,
+  `0x0046BB10`/`0x0046BCA0`, `0x004012A0` and `0x00408080` load parameters
+  into callee-saved registers (or push them) before the first early exit,
+  where VC8 here sinks them. A COFF build, a scratch LTCG link with the real
+  callees, loop forms and parameter copies all keep the sunk form.
+
+Finding the build property behind either item probably closes several
+functions at once.
+
 ## Operand-order diagnostics (2026-12-08)
 
 When the only differences are base/index order or `add a,b` operand order,
