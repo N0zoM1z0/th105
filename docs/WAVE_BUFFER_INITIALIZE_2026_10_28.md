@@ -36,6 +36,9 @@ and `initialize` exported):
 - An unreferenced extra caller with a variable size stops the propagation
   only when it survives (`/OPT:NOREF`), and then LTCG passes the size in EBX
   instead of on the stack. With `/OPT:REF` it is dropped before analysis.
+- `/Ox`, `/Gy-` and `/Ox /Gy` give the same bodies.
+- Program size is not the cause: linking the pair with 69 other `/GL`
+  battle modules (1,110 functions, `/OPT:NOREF`) leaves both bodies unchanged.
 
 ## Native ownership and behavior
 
