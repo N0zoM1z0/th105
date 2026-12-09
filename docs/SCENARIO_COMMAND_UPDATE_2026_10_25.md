@@ -34,6 +34,14 @@ nested helper for the `state_510` restart do not move it. A
 `const std::string &` alias for the command text lowers it too (0x6B5). The
 sums need a shape that raises it instead.
 
+The other route, lowering only the data temporary below 0x36C modulo 0x400,
+needs about 55 fewer temporaries before the continuation. Wrapping the fade
+block in an inline helper lowers it by five, but no preamble wrap is
+byte-neutral: it (and an inline `@`/`\` marker helper in case 1) pushes the
+function past its inlining budget, so `ScenarioEventHandle`'s constructor
+becomes an out-of-line call. Wrapping the text-entry update loop or the
+three `update_list` calls leaves both weights unchanged.
+
 ## A probe with about 270 inline parameters fixes both sums (2026-12-08)
 
 A diagnostic-only probe confirms that the two sums depend on symbol numbering
