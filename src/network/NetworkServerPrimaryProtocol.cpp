@@ -67,7 +67,7 @@ unsigned char CNetworkServerPrimaryProtocolView::send_state_or_terminate()
             buffer,
             packet->serialize(buffer),
             0x50,
-            &packet->result_004);
+            &packet->result_004.value);
         critical->leave();
         return 0;
     }
@@ -79,7 +79,7 @@ unsigned char CNetworkServerPrimaryProtocolView::send_state_or_terminate()
         buffer,
         request->serialize(buffer),
         0x50,
-        &request->result_004);
+        &request->result_004.value);
     const unsigned char pending =
         reinterpret_cast<unsigned char *>(this)[0x3a7];
     critical->leave();

@@ -122,7 +122,7 @@ void CNetworkClientPrimaryStateView::publish_input_value()
         buffer,
         packet->serialize(buffer),
         0x50,
-        &packet->result_004);
+        &packet->result_004.value);
     lock->leave();
 }
 

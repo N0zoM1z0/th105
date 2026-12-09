@@ -54,7 +54,7 @@ bool CNetworkClientPrimaryProtocolView::send_if_needed()
     NetworkPacketBase8 *packet = &input_packet_090;
     unsigned char *buffer = buffer_5b4;
     send_3b4.send_client(
-        buffer, packet->serialize(buffer), 0x50, &packet->result_004);
+        buffer, packet->serialize(buffer), 0x50, &packet->result_004.value);
     critical->leave();
     return false;
 }

@@ -174,7 +174,7 @@ void CNetworkServerInputPublishView::publish_input_frame_44f9a0()
             buffer,
             packet->serialize(buffer),
             0x50,
-            &packet->result_004);
+            &packet->result_004.value);
         lock->leave();
         return;
     }
@@ -200,7 +200,7 @@ void CNetworkServerInputPublishView::publish_input_frame_44f9a0()
         buffer,
         packet->serialize(buffer),
         0x50,
-        &packet->result_004);
+        &packet->result_004.value);
     update_adaptive_delay(0);
 
     critical_0dc.enter();

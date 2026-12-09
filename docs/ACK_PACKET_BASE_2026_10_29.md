@@ -1,5 +1,16 @@
 # ACK_INFO packet base ownership, JP1.06a
 
+## Constructor exact through a typed result word (2026-12-09)
+
+`0x0044DAC0` matches 41/41 when the `IPacket` result word is its own type
+with a zeroing default constructor and the base constructor assigns 0 again.
+VC8 then shares one `XOR EAX,EAX` between the two inlined stores, keeps only
+the second, and schedules it exactly as the target does. A plain `unsigned`
+cleared twice (init list plus body, an inline setter, or `r()` plus `r = 0`)
+is folded to an immediate store. Callers that pass the word's address now use
+`&packet->result_004.value`; all 45 exact functions in the 15 units that see
+`NetworkPacketBase.hpp` stay exact.
+
 Native ACK_INFO vtable 6C2504 references COL 6D8858, type descriptor 6E6ED0
 (.?AVCDPP_ACK_INFO@@), hierarchy 6D886C and base array 6D887C. Derived BCD6D8888
 contains one base; BCD6D870C names IPacket through descriptor 6E6E44 and gives
