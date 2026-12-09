@@ -150,6 +150,15 @@ LTCG link) have no EH and pass the gate, so their difference is in `MscShrinkWra
 `MscSWReachIn`/`ReachOut`). `build/tools/shrinkwrap_gate.py FUNC SOURCE
 [flags]` logs the gate's inputs and result while compiling.
 
+`0x0046B940` shows that the target does shrink-wrap: it pushes EBX after the
+`primary_box(second)` exit. Only ESI, EDI and EBP are saved first, because
+`this` and both parameters are moved into them at entry. The target then
+spills the loop index into `first`'s dead parameter home (`[esp+18]`, one
+`push ecx` local for `result`), while our build loads the parameters after
+the exit and gives `index` its own slot (`sub esp,8`). So the open question is
+the parameter-load placement, not the save placement. The gate passes under
+`/O1`, `/Os`, `/Ot`, `/Og`, `/Oy-` and `/Ox` as well.
+
 This is source-shape specific, not a global build difference: 13 exact
 functions push a callee-saved register and load a parameter into it right
 after the first early exit (for example `try_group_b_pair_response`
