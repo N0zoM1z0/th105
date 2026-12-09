@@ -101,8 +101,10 @@ realigns its own frame. The dead slots in `0x00404DF0`, `0x00414E40` and
 `0x00416D90` have callers that do not realign, so their chain is longer.
 
 Also matched on 2026-12-09: both `update_and_prune` copies (`0x00422D30`,
-`0x0058BE10`) through the real `CObjectBase` token, and the byte
-interpolator `0x004501B0`. Brought closer: the pair predicates
+`0x0058BE10`) through the real `CObjectBase` token, the byte
+interpolator `0x004501B0`, and the ACK constructor `0x0044DAC0` through a
+typed, self-zeroing packet result word (two inlined zero stores share one
+`XOR`; see [the ACK note](ACK_PACKET_BASE_2026_10_29.md)). Brought closer: the pair predicates
 `0x0046BB10`/`0x0046BCA0` (22 bytes each, only the ESI save left) and
 `consume_spell_sequence_entry` `0x0045D230` (6 bytes); see
 [the shape notes](VC8_SOURCE_SHAPE_PATTERNS.md). A scratch tracer for
