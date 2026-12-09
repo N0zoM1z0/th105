@@ -1,5 +1,7 @@
 #pragma once
 
+#include "CharacterObject.hpp"
+
 #include <list>
 #include <stddef.h>
 
@@ -47,14 +49,9 @@ public:
     unsigned char unknown_188[0x1a8];
 };
 
-struct CharacterManagerHandleState8 {
-    unsigned state_000;
-    unsigned handle_004;
-};
-
 class CharacterManagerObjectRuntimeView
     : public CharacterManagerAnimationRuntime330,
-      public CharacterManagerHandleState8 {
+      public CObjectBase {
 public:
     // Re-declaring the inherited virtuals on the concrete view gives a
     // CharacterObject member-pointer type.  Taking their addresses below then
@@ -93,7 +90,7 @@ typedef char CheckCharacterManagerDelayOffset[
 typedef char CheckCharacterManagerStateOffset[
     offsetof(CharacterManagerObjectRuntimeView, state_000) == 0x330 ? 1 : -1];
 typedef char CheckCharacterManagerHandleOffset[
-    offsetof(CharacterManagerObjectRuntimeView, handle_004) == 0x334 ? 1 : -1];
+    offsetof(CharacterManagerObjectRuntimeView, handle_token_004) == 0x334 ? 1 : -1];
 typedef char CheckCharacterManagerLinkedRuntimeOffset[
     offsetof(CharacterManagerObjectRuntimeView, linked_runtime_338) == 0x338
         ? 1 : -1];

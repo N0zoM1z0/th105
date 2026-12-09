@@ -36,7 +36,8 @@ void CharacterObjectManagerBaseRuntime::update_and_prune(
         if ((*it)->state_000 != 0) {
             ++it;
         } else {
-            pool_04.release_handle((*it)->handle_004);
+            const unsigned &token = (*it)->handle_token_004;
+            pool_04.release_handle(token);
             it = linked_objects_54.erase(it);
         }
     }

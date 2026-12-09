@@ -1,4 +1,5 @@
 #include "EffectManager.hpp"
+#include "characters/CharacterObject.hpp"
 #include "EffectManagerTrackedState.hpp"
 
 #include <list>
@@ -7,7 +8,9 @@
 // Current RTTI places the polymorphic animation base first and the
 // non-polymorphic CObjectBase handle state at +0x158.  That real secondary
 // base is also why VC8 uses the two-dword {code,this-adjustor} member-pointer
-// representation in the effect-manager iterators.
+// representation in the effect-manager iterators.  Its class-typed handle
+// token matters: binding it to a const unsigned reference in update_and_prune
+// gives the target's register order in the inlined list erase.
 class EffectAnimationBase158 {
 public:
     virtual void slot_00();
@@ -26,14 +29,8 @@ public:
 };
 
 
-struct EffectHandleState8 {
-    unsigned state_158;
-    unsigned handle_token_15c;
-};
-
-
 class EffectObjectBase : public EffectAnimationBase158,
-                         public EffectHandleState8 {
+                         public CObjectBase {
 public:
     virtual void update_slot_28();
 
@@ -52,9 +49,9 @@ public:
 typedef char EffectAnimationBase_size_must_be_0x158[
     sizeof(EffectAnimationBase158) == 0x158 ? 1 : -1];
 typedef char EffectObjectBase_state_offset_must_be_0x158[
-    offsetof(EffectObjectBase, state_158) == 0x158 ? 1 : -1];
+    offsetof(EffectObjectBase, state_000) == 0x158 ? 1 : -1];
 typedef char EffectObjectBase_handle_offset_must_be_0x15c[
-    offsetof(EffectObjectBase, handle_token_15c) == 0x15c ? 1 : -1];
+    offsetof(EffectObjectBase, handle_token_004) == 0x15c ? 1 : -1];
 typedef char EffectObjectBase_context_offset_must_be_0x164[
     offsetof(EffectObjectBase, context_164) == 0x164 ? 1 : -1];
 typedef char EffectObjectBase_layer_offset_must_be_0x16c[
@@ -110,10 +107,11 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::update_and_prune(
     for (ObjectList::iterator it = manager->linked_objects_54.begin();
          it != manager->linked_objects_54.end();) {
         ((*it)->*method)();
-        if ((*it)->state_158 != 0) {
+        if ((*it)->state_000 != 0) {
             ++it;
         } else {
-            handle_pool_04.release_handle((*it)->handle_token_15c);
+            const unsigned &token = (*it)->handle_token_004;
+            handle_pool_04.release_handle(token);
             it = manager->linked_objects_54.erase(it);
         }
     }

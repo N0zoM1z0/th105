@@ -707,13 +707,18 @@ target lacks, so LTCG does not explain the register.
   exact in `06cf0887`).** Matched 542/542 B.
 - **Netplay updates `CBattleSV_update` 0x426180 and `CBattleCL_update` 0x426380
   (resolved 2026-12-01, exact in `34553115`).** Both matched (514/514 B total).
-- **A real token reference can change the later list unlink.**
-  `SystemEffectObjectManager_update_and_prune @ 0x00456D70` matches
-  201/201 when the release takes the value from a local const reference
-  to the object's token. The iterator and erase remain unchanged. The
-  analogous `0x58BE10` and `0x422D30` bodies still have a register
-  rotation. `erase(it++)` removes the iterator temporary and does not
-  reproduce the target frame.
+- **A converted token reference fixes the list-unlink register order
+  (resolved 2026-12-09).** All three `update_and_prune` bodies (`0x00456D70`,
+  `0x00422D30`, `0x0058BE10`) match when the release takes
+  `const unsigned &token = (*it)->handle_token_004;` and the token is the
+  class-typed `ObjectHandleValue` of the real `CObjectBase`. Binding the
+  reference to a class with `operator unsigned()` creates a temporary; that
+  is what rotates the erase temporaries to EAX/ECX/EDX. With a plain
+  `unsigned` token the same spelling changes nothing, which is why the effect
+  and character copies stayed nonexact while they used private
+  `{unsigned, unsigned}` stand-ins for `CObjectBase`.
+  `erase(it++)` removes the iterator temporary and does not reproduce the
+  target frame.
 - **A dead `push ecx` slot can be LTCG alignment padding.** The exact
   private `OggStreamSource::open` (`0x00418A10`, in
   `exact-first-bgm-loading-worker`) has an unused entry slot that our LTCG
@@ -768,19 +773,13 @@ target lacks, so LTCG does not explain the register.
 - **No PGO in the target.** Its Rich header lists `Utc1400_LTCG_CPP` (0x72,
   42 records) and no POGO product IDs. Remaining unmerged epilogues and block
   order differences are not profile-guided layout.
-- **`update_and_prune` erase rotation, more trials.** For 0x422D30, both
-  `erase(it++)` and swapping the `state_158` test arms make it worse. The exact
-  system-effect spelling (a `std::list &` alias, a `while` loop and a const
-  reference token) changes nothing here. Neither does compiling the function
-  alone in its TU or as an explicit `template<>` specialization, so the
-  rotation is not caused by the other code in the TU or by how the template
-  is instantiated.
 - **Check whether a tie depends on symbol numbering before chasing it.** A
   diagnostic-only `static __forceinline void probe(int p0, ...) {}` called
   with K zeros at the top of a function adds K inline parameter symbols and
   emits no code. In Scenario `0x00458440`, K=255–285 fixes both remaining sums
   (see [the Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md)). K from 1
-  to 256 or 512 changes nothing in `0x00422D30`, `0x0045D040`, `0x0046C930`,
+  to 256 or 512 changes nothing in `0x00422D30` (since matched by a type
+  change), `0x0045D040`, `0x0046C930`,
   `0x0041FAD0`, `0x00411FA0` or `0x0040B000` (linked). Those residuals are
   not caused by symbol numbering, so renumbering source changes will not fix
   them. Scenario's symbols are near 0x7FF, where the named-local weight wraps,
