@@ -21,7 +21,14 @@ These do not stop the specialization:
 
 The target has no third reference to `0x004183B0`, and its lock-error string
 is used only here and in `load_wave` (`0x004184B0`), which has its own body.
-So no inlined copy with a different size is hiding elsewhere. The mouse
+That argument misses one case: `BgmStreamRuntime::start` (`0x00402A00`)
+pushes `0x100000` and has the same `load_raw` shape with `source == 0`, so
+its lock branch, and with it the string, folds away. Its source
+(`BgmBufferRuntime::load_raw`) has an identical body, so the original
+probably had one buffer class whose `load_raw` LTCG inlined into the BGM
+start and called twice from here. A scratch link with that third call
+(inlined, in the same or a separate module) does stop the propagation, but
+LTCG again passes `bytes` in EBX instead of on the stack (2026-12-09). The mouse
 error reporter `0x0040D540` has the same unexplained missing propagation; see
 [the shape patterns](VC8_SOURCE_SHAPE_PATTERNS.md). Fixing either probably
 fixes both.
