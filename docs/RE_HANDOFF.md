@@ -115,6 +115,29 @@ typed, self-zeroing packet result word (two inlined zero stores share one
 `OptLeftWeightTree` sorts in a COFF compile is easy to rebuild from
 `build/scenario-next/trace_suffix_sort.py` by matching any function name.
 
+### The target's LTCG never passes arguments in EBX (2026-12-09)
+
+A scan of every function start in the target finds callee-saved registers
+read before they are saved or written (LTCG register arguments) 41 times for
+ESI, 19 for EDI and 2 for EBP, but for EBX only once, at `0x006679E0` in the
+library region. Our VC8 SP1 and RTM links both pass a parameter in EBX when
+the callee loads it into EBX at entry (`MdmFlexParams`, `0x10C59460`;
+`MdmAllocateFlexParam`'s register map at `0x10D08F88` includes EBX). The
+target instead leaves such parameters on the stack and loads them into EBX
+itself. Examples:
+
+- `load_raw` `0x004183B0`: `bytes` (`push ebx; mov ebx,[esp+10]`);
+- `list<DeviceResetListener*>::erase` `0x00414DE0`, called from
+  `remove_battle_base_effect` `0x00414D50` with `push 0x70384C`;
+- the endpoint list's range `erase` `0x00416320`, called with `this` pushed.
+
+The register flag table (`0x10CEC9C0`, read-only) treats EBX like ESI, EDI
+and EBP, and LTCG compiles callees before callers, so the callers' EBX use
+cannot be the reason. Finding the condition that excludes EBX would probably
+fix `0x004183B0`, `0x00401990`, `0x00414D50` and similar cases. The next step
+is the candidate filter around `0x10C59AAB`, which tests a register set at
+`[esp+14]`.
+
 ### Two recurring LTCG differences (2026-12-09)
 
 - **The target's LTCG is less aggressive interprocedurally than ours.** It
