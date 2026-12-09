@@ -98,6 +98,21 @@ In both builds the lock's own slot is only written on the normal path: every
 therefore in the element order or the interference sets, not in how the lock
 is used.
 
+The second temporary in colour 4 is the slot loop's scaled induction
+variable (`slot * 0x20`, the target's `add [esp+1C],20`). Reference counts
+from the registration trace are `owner$GSCopy` 8, `sender$GSCopy` 5,
+`count`/`offset`/`reply_size` 4, `packet$GSCopy`/`reply_data`/`response_code`
+3, `selected`/`packet_size` 2 and `owner`/`peer_lock`/`callback_lock` 1
+(4-byte elements); `it` 7 and `value` 3 (8 bytes). The target's `+1C` colour
+holds `count`, the induction variable, `value` and `packet_size`. Ours has
+the first three, and `packet_size` (processed after `count` and the induction
+variable, before `value`) cannot join them. So in our IL `packet_size`
+interferes with `count` or the induction variable, and in the target it does
+not. Once `packet_size` leaves colour 5, `peer_lock` no longer has a cheap
+colour to share, which matches its separate home in the target. Moving or
+inlining `packet_size` (262 differences) and initializing or reordering
+`selected` (1,087 or 53) do not fix it.
+
 ## LTCG trial in the receive-loop unit (2026-12-08)
 
 `exact-first-network-rejection` already compiles this function with `/GL`
