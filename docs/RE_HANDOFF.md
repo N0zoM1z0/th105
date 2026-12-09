@@ -131,6 +131,16 @@ typed, self-zeroing packet result word (two inlined zero stores share one
 Finding the build property behind either item probably closes several
 functions at once.
 
+The callee-save placement is decided in `c2.dll`. `MdmCanShrinkWrap`
+(`0x10C54FE0`) is a whole-function gate; `/GS` sets bit 17 of the option word
+at `0x10D12804`, and with it the gate refuses functions whose flag word
+(`func+0xAC`) has `0x40000`. `draw_rect`, the pair predicates and the other
+cluster members pass the gate with and without `/GS` (building them with
+`/GS` changes nothing), so the difference is in `MscShrinkWrap`
+(`0x10B9FDC0`, about 2.7 KB, built on `MscSWGatherLiveness` and
+`MscSWReachIn`/`ReachOut`). `build/tools/shrinkwrap_gate.py FUNC SOURCE
+[flags]` logs the gate's inputs and result while compiling.
+
 ## Operand-order diagnostics (2026-12-08)
 
 When the only differences are base/index order or `add a,b` operand order,
