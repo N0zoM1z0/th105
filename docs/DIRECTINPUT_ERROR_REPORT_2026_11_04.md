@@ -13,6 +13,10 @@ question for both functions. Also tried in the scratch bootstrap link:
 compiling mouse initialization with `/Ob1`, and putting the reporter in its
 own module compiled with `/GS-`, without `/EHsc` or with `/GR-`; LTCG still
 inlines it (or, with `/Ob1`, passes the message on the stack).
+Routing more mouse error paths through the reporter: with two or three
+call sites LTCG still inlines every one; with four it inlines none and the
+reporter becomes a different stub. The target's single out-of-line call with
+the message in EAX is not reproduced by extra visible callers either.
 
 `report_direct_input_error @ 0x0040D540` matches all 22 bytes. The real
 mouse property-failure call at `0x0040D90C` supplies the message in EAX.
