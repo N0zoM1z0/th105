@@ -27,7 +27,10 @@ int RenderModeManager::draw_rect(
     vertices[2].y = bottom - 0.5f;
     vertices[3].x = right - 0.5f;
     vertices[3].y = bottom - 0.5f;
-    vertices[0].z = vertices[1].z = vertices[2].z = vertices[3].z = 0.5f;
+    vertices[0].z = 0.5f;
+    vertices[1].z = 0.5f;
+    vertices[2].z = 0.5f;
+    vertices[3].z = 0.5f;
     vertices[0].rhw = vertices[1].rhw = vertices[2].rhw = vertices[3].rhw = 1.0f;
     vertices[0].color = vertices[1].color = vertices[2].color = vertices[3].color = color;
     g_title_resource_manager.bind_texture(DesignTextureHandle(), 0);

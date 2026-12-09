@@ -200,17 +200,29 @@ LTCG link) have no EH and pass the gate, so their difference is in `MscShrinkWra
 `MscSWReachIn`/`ReachOut`). `build/tools/shrinkwrap_gate.py FUNC SOURCE
 [flags]` logs the gate's inputs and result while compiling.
 
-Inside `MscShrinkWrap`, `MscSWSaveRestoreLoc` (`0x10BA19E0`) fills two
-per-register arrays (save and restore block lists, indexed by register
-number; ESI is 7, EDI is 8). The loop after it applies them register by
-register. A register whose lists are both non-empty is still forced back to
-an entry save when `0x10BA0C20` returns 1. That happens when none of its save
-blocks is in the reachability set (`+0x168`, from `LgFindReachableGraph`) of
-the block at flow graph `+4`. For `draw_rect` this set is every block
-(`0x3F`), so EDI's save and restore both go to the outline block (2). The
-forcing must come from a later branch of that loop (`0x10BA0B40`
-onward), which is not read yet. `build/tools/shrinkwrap_locations.py FUNC
-SOURCE` prints both lists and the check.
+`draw_rect` `0x004012A0` is not shrink-wrapped in the target at all. With
+`MdmCanShrinkWrap` forced to return 0 under GDB (diagnostic only), the COFF
+build matches the target except one z-store order, which ordinary separate
+`vertices[i].z = 0.5f` statements then fix. So the open property is why the
+gate fails. The gate refuses any function whose `func+0x48` (stack alignment)
+is positive. Under LTCG, `CgNewDoubleAlignDecision` gives a node "inherited
+alignment" (call-graph flag `0x200000`) when one of its callers is aligned and
+its accumulated weight is at least 1; `StkSetStackAlignment` then keeps
+`+0x48 = 8`. Weight is 8-byte stack traffic: `CgDoubleAlignCollectInfo`
+counts 8-byte operands and 8-aligned objects, scaled by loop depth, and
+`CgComputeAccumWeight` adds callee weights times call counts, minus one per
+level without own weight. In the render chain the weight comes from the
+handle lookup's `std::vector::at`/`_Xran` (`CHandleManager4::lookup_token`,
+`src/ui/TextureHandleRuntime.cpp`) through `bind_texture` and `draw_line`.
+A scratch LTCG link of the rectangle, line, binder and handle runtime with
+the aligned `CScenarioData::render` caller (draw_rect, draw_line and
+bind_texture exported to keep thiscall) reproduces the entry saves, but pads
+the frame to `sub esp,54`: it aligns the `bind_texture` call, while the
+target's unpadded `sub esp,50` aligns the four `draw_line` calls. That
+choice is made in `MdmFixFrameAlignment` (`0x10C54070`), which is not read
+yet. `build/tools/shrinkwrap_locations.py FUNC SOURCE` prints the per-block
+register sets and save/restore lists. The same mechanism probably explains
+the other unshrink-wrapped render helpers (`bind_texture` `0x00404DF0`).
 
 `0x0046B940` shows that the target does shrink-wrap: it pushes EBX after the
 `primary_box(second)` exit. Only ESI, EDI and EBP are saved first, because

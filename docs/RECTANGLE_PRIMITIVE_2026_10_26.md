@@ -102,6 +102,18 @@ and original TU/backend context remain unknown. Do not infer LTCG necessity
 from this standalone mismatch. Resume the closed lane only with new independent
 evidence; return to a complete medium/large frontier candidate next.
 
+## Alignment context (2026-12-09)
+
+The target `draw_rect` is not shrink-wrapped: ESI and EDI are both saved at
+entry. Forcing `MdmCanShrinkWrap` off under GDB makes the COFF build equal to
+the target except the z stores, which the target writes in vertex order.
+The source now writes them as four statements, and with the gate forced off
+the function differs only in relocations. The probe still saves EDI late
+because its COFF build has no call-graph alignment. In LTCG, inherited double
+alignment sets the function's stack alignment to 8, which disables the gate;
+see the shrink-wrap section of `RE_HANDOFF.md` for the weight chain and the
+remaining frame-padding question.
+
 ## Reproduction and retained receipts
 
 ```bash
