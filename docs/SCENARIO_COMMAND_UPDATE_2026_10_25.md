@@ -12,6 +12,11 @@ Numbering is not linear: one extra named local at the top moves `length` to
 differences), declaring `length` before `bytes` (57), dropping `length` (10)
 and nesting the continuation erase in another inline helper (3,236). Screen
 candidates with the tracer first, then build only those that reach the range.
+Unwrapping `scenario_text_available` at its 11 uses does move `length` to
+0x7AA, but the build then reshuffles stack homes across the function (3,819
+differences): helper wrappers also steer stack packing, so a tracer hit still
+needs the full comparison. The other helper unwraps leave the pair at
+0x7A7/0x6D8 or lower.
 
 ## A probe with about 270 inline parameters fixes both sums (2026-12-08)
 
