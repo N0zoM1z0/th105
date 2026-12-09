@@ -1,5 +1,19 @@
 # Scenario command interpreter 00458440
 
+
+## TU context and LTCG do not renumber the continuation (2026-12-09)
+
+Compiling other Scenario sources before the interpreter in one TU leaves the
+9 differences unchanged. Tried: `ScenarioRender`, `ScenarioCharacterInstall`,
+`ScenarioRenderEntryFade`, `ScenarioListFadeUpdate`, `ScenarioLabelSelection`,
+`ScenarioEventParser`, `ScenarioAdvance`, `ScenarioEventNameResolver`,
+`ScenarioStringDispatch`, `ScenarioTextEntryLifetime` and
+`ScenarioDataLifetime`. So recycled symbol records from earlier functions do
+not reach `update`'s temporaries. (`ScenarioRuntime.cpp` first changes 5,916
+bytes, which is a definition change, not renumbering.) A scratch LTCG build
+of the interpreter differs in 1,903 instructions, so the original was
+probably an ordinary COFF compile.
+
 ## Screening renumberings with the sort tracer (2026-12-09)
 
 `build/tools/opsort.py "?update@CScenarioData" src/battle/ScenarioCommandUpdate.cpp src/battle`
