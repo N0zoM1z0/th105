@@ -17,6 +17,13 @@ Routing more mouse error paths through the reporter: with two or three
 call sites LTCG still inlines every one; with four it inlines none and the
 reporter becomes a different stub. The target's single out-of-line call with
 the message in EAX is not reproduced by extra visible callers either.
+The target's other DirectInput initializers (`initialize_direct_input`,
+keyboard `0x0040D560`, gamepad `0x0040D620`) show seven more `MessageBoxA`
+sequences shaped like an inlined reporter. Routing all nine through the
+reporter in one scratch link, without the pragma, inlines every one. A
+per-callee inline count limit therefore does not explain the single
+out-of-line call. With only the mouse file, `/Ob0` reproduces the whole body
+except that the message is folded into the helper (2026-12-09).
 
 `report_direct_input_error @ 0x0040D540` matches all 22 bytes. The real
 mouse property-failure call at `0x0040D90C` supplies the message in EAX.
