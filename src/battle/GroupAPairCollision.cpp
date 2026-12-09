@@ -1,5 +1,5 @@
 // Complete group-A/group-B traversal; native per-call descriptor reloads.
-// Whole398/398 remains nonexact; see GROUP_A_PAIR_COLLISION_2026_11_01.md.
+// Whole 398/398 differs only in where ESI is saved; see GROUP_A_PAIR_COLLISION_2026_11_01.md.
 #include "battle/Collision.hpp"
 #include <stddef.h>
 namespace th105 {
@@ -33,58 +33,45 @@ int CollisionContext::test_group_a_against_group_b(
     CollisionObject *second)
 {
     int result = 0;
-    signed char first_index = 0;
-    if (prepared(first)->count_a > 0) {
-        do {
-            signed char second_index = 0;
-
-            if (prepared(first)->descriptors_a[first_index] != 0) {
-                if (prepared(second)->count_b > 0) {
-                    CollisionAabb *first_box = (&prepared(first)->boxes_a[first_index]);
-                    do {
-                        ShapeWords *second_descriptor =
-                            prepared(second)->descriptors_b[second_index];
-                        if (second_descriptor != 0)
-                            result |= test_descriptor_shapes_overlap(
-                                first_box, prepared(first)->descriptors_a[first_index],
-                                (&prepared(second)->boxes_b[second_index]), second_descriptor);
-                        else
-                            result |= test_aabb_against_descriptor_shape(
-                                first_box, prepared(first)->descriptors_a[first_index], (&prepared(second)->boxes_b[second_index]));
-                        ++second_index;
-                    } while (second_index < prepared(second)->count_b);
-                }
-            } else if (prepared(second)->count_b > 0) {
-                CollisionAabb *first_box = (&prepared(first)->boxes_a[first_index]);
-                do {
-                    ShapeWords *second_descriptor =
-                        prepared(second)->descriptors_b[second_index];
-                    int hit;
-                    if (second_descriptor != 0) {
-                        hit = test_aabb_against_descriptor_shape(
-                            (&prepared(second)->boxes_b[second_index]), second_descriptor, first_box);
-                    } else {
-                        CollisionAabb *second_box = (&prepared(second)->boxes_b[second_index]);
-                        unsigned overlap = static_cast<unsigned>(second_box->top) - first_box->bottom;
-                        overlap &= static_cast<unsigned>(first_box->top) - second_box->bottom;
-                        overlap &= static_cast<unsigned>(first_box->left) - second_box->right;
-                        overlap &= static_cast<unsigned>(second_box->left) - first_box->right;
-                        if ((overlap & 0x80000000u) != 0) {
-                            accumulate_collision_extents(
-                                first_box, second_box);
-                            hit = 1;
-                        } else {
-                            hit = 0;
-                        }
-                    }
-                    result |= hit;
-                    ++second_index;
-                } while (second_index < prepared(second)->count_b);
+    for (signed char first_index = 0; first_index < prepared(first)->count_a; ++first_index) {
+        if (prepared(first)->descriptors_a[first_index] != 0) {
+            for (signed char second_index = 0; second_index < prepared(second)->count_b; ++second_index) {
+                ShapeWords *second_descriptor =
+                    prepared(second)->descriptors_b[second_index];
+                if (second_descriptor != 0)
+                    result |= test_descriptor_shapes_overlap(
+                        (&prepared(first)->boxes_a[first_index]), prepared(first)->descriptors_a[first_index],
+                        (&prepared(second)->boxes_b[second_index]), second_descriptor);
+                else
+                    result |= test_aabb_against_descriptor_shape(
+                        (&prepared(first)->boxes_a[first_index]), prepared(first)->descriptors_a[first_index], (&prepared(second)->boxes_b[second_index]));
             }
-            ++first_index;
-        } while (first_index < prepared(first)->count_a);
+        } else {
+            for (signed char second_index = 0; second_index < prepared(second)->count_b; ++second_index) {
+                ShapeWords *second_descriptor =
+                    prepared(second)->descriptors_b[second_index];
+                int hit;
+                if (second_descriptor != 0) {
+                    hit = test_aabb_against_descriptor_shape(
+                        (&prepared(second)->boxes_b[second_index]), second_descriptor, (&prepared(first)->boxes_a[first_index]));
+                } else {
+                    CollisionAabb *second_box = (&prepared(second)->boxes_b[second_index]);
+                    CollisionAabb *first_box = (&prepared(first)->boxes_a[first_index]);
+                    unsigned overlap = static_cast<unsigned>(second_box->top) - first_box->bottom;
+                    overlap &= static_cast<unsigned>(first_box->top) - second_box->bottom;
+                    overlap &= static_cast<unsigned>(first_box->left) - second_box->right;
+                    overlap &= static_cast<unsigned>(second_box->left) - first_box->right;
+                    if ((overlap & 0x80000000u) != 0) {
+                        accumulate_collision_extents(first_box, second_box);
+                        hit = 1;
+                    } else {
+                        hit = 0;
+                    }
+                }
+                result |= hit;
+            }
+        }
     }
     return result;
 }
-
 }

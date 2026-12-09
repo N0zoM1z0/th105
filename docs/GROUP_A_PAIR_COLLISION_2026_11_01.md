@@ -4,6 +4,24 @@
 read-lifetime correction to the older unselected GeometryGroups.cpp hypothesis,
 not another register-allocation spelling experiment.
 
+## Separation order fixed; only the ESI save remains (2026-12-09)
+
+Both predicates (`0x0046BB10` and `0x0046BCA0`) now differ in 22 bytes
+instead of 44. The four separation differences are sorted by
+`OptLeftWeightTree`; the two leading subtractions weigh about
+`0x40*s2 + 0x20*s1` against `0x40*s1 + 0x20*s2`, where `s1`/`s2` are the
+symbol numbers of the first and second box pointers. The target order needs
+the second box numbered first. Symbols are numbered by first use, so declaring
+`second_box` before `first_box` inside the plain-box branch fixes it; giving
+`first_box` a name before the inner loop does not. Both sources now use plain
+`for` loops with that order.
+
+What remains is where the second receiver is saved: the target pushes ESI and
+loads `second` before the outer count guard, VC8 does so after it. Loop form
+(`for`, `while`, guarded `do`), top-level view pointers, the scope of
+`second_index` (which reuses the `second` argument slot), an inline box-pair
+helper and a scratch LTCG link all leave it unchanged.
+
 ## DWORD arithmetic in both group predicates
 
 Both 398-byte predicates now subtract the coarse box gaps as `unsigned`
