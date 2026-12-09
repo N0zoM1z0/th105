@@ -17,17 +17,25 @@ scripts/repo-python scripts/validate-tracking.py --require-target
 scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
 ```
 
+`build.py --compare` reports only the first mismatch. To count every
+differing byte of a COFF unit function (relocations resolved, switch tables
+included), use the local `build/tools/canonical_diff.py UNIT ADDRESS --list`.
+On 2026-12-09 it reproduced the counts below for Scenario, the font accent,
+UDP request, worker and start. Design, bitmap and the font markup parser were
+not re-run; none of their inputs changed after 2026-12-07.
+
 Use the pinned raw PE unless the chosen analyzer session passes the target
 and mapped-byte checks. Run VC8 serially with `timeout` and `nice -n 19`.
 Replay the edited unit and affected accepted consumers, including their
 relocations, dispatch data and EH. Run `python3 scripts/ci.py` before committing
 source or ledger changes. Use `gpt-6.2-sol: <summary>` for commits.
 
-## Two LTCG patterns from 2026-12-08
+## LTCG patterns that closed network and input functions
 
-Four UDP functions became exact (`0x004130D0`, `0x00413170`, `0x00416990`,
-`0x00416B60`) by moving them into LTCG units and fixing two source details.
-Check these first for any network function that is still a COFF probe:
+Six functions became exact on 2026-12-08/09 by moving them into LTCG
+units: `0x004130D0`, `0x00413170`, `0x00412A60`, `0x00416990`, `0x00416B60`
+and `0x0040D3F0`. Check these patterns first for any function that is still a
+COFF probe:
 
 - **Aligned frames:** `and esp,-8` in a UDP stack frame comes from an
   eight-byte-aligned packet object. Use the shared `NetworkUdpPacketStorage`
@@ -35,19 +43,47 @@ Check these first for any network function that is still a COFF probe:
   4-byte-aligned frame. See the
   [shutdown note](NETWORK_UDP_PREPARE_SHUTDOWN_2026_10_16.md#match-through-ltcg-with-eight-byte-aligned-packet-storage-2026-12-08).
 - **Out-of-line STL members:** a small LTCG unit inlines template members
-  that the whole-program target calls. Declare them `extern template` in the
-  authored TU and instantiate them in a COFF file under `src/library/`; see
-  the [sender note](NETWORK_WINSOCK_SEND_SERVER_2026_10_16.md#both-senders-are-exact-2026-12-08).
-  Shared lock destructors folded at `0x00401870` must be exported
+  that the whole-program target calls. Declare them `extern template` in a
+  `*Linked.cpp` wrapper that includes the unchanged authored TU, then
+  instantiate them under `src/library/`. Where the instance goes picks its
+  interface:
+  - a COFF input (`linked_coff_sources`) keeps the ordinary `thiscall`/ECX
+    entry (`vector<int>::clear` at `0x0040DD60`);
+  - a `/Ob0` CIL input (`linked_cil_sources`, `inline_mode = "disabled"`)
+    lets LTCG give it a private interface: an ESI receiver
+    (`0x0040DC40`, `0x0040DC80`, the tree `_Inc` at `0x004143E0`), or
+    `_Assign_n` with the value in EDX and the vector on the stack.
+  See the [DirectInput shutdown note](DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md),
+  the [peer removal note](NETWORK_WINSOCK_PEER_REMOVAL_2026_10_16.md) and the
+  [sender note](NETWORK_WINSOCK_SEND_SERVER_2026_10_16.md#both-senders-are-exact-2026-12-08).
+- **Shared lock destructors** folded at `0x00401870` must be exported
   (`preserve_public_members`) so LTCG keeps their ECX entry.
+- **Conversions through a const reference** (COFF too): binding
+  `const float &` to a member of another type creates a temporary. That
+  changed the scheduling enough to match `0x0041FAD0` in its COFF unit; see
+  `src/ui/SelectObjectTransform.cpp`. It had no effect on the font accent
+  `0x00411DF0`.
 
 Open in the same family:
-- Probe worker `0x00416F40`: one SIB byte.
-- Packet acquire `0x00417660`: 418/410; the STL helpers' private ABIs differ.
-- Peer lookup `0x00412A60`: LTCG inlines `_Inc`.
+- Probe worker `0x00416F40`: one SIB byte (operand order, below).
+- UDP initialize `0x00412E10`: the `/Ob0` CIL pattern fixes `_Assign_n`;
+  what remains is ESI/EDI colouring. A linked unit cannot be compared yet
+  because the callback addresses it passes to `CreateThread` are attested only
+  for exact callbacks. See the
+  [initializer note](NETWORK_UDP_INITIALIZE_2026_10_16.md).
+- Packet acquire `0x00417660`: its COFF probe (GS on) emits 427 bytes for
+  the native 410. The LTCG send-client unit links the same source with GS
+  off, so its copy lacks the target's cookie and 0x448-byte frame. Try an
+  LTCG unit with GS on and the STL pattern above for the deque/vector calls.
+- Endpoint list `0x00415C10`: in the receive-loop link its `push_back` and
+  `erase` are already out of line; the copy still realigns its frame
+  (`and esp,-8`) and the target does not. Do not change its caller's ABI.
 - Send loop `0x00416DB0` and scene commit `0x00408080`: the target does not
   shrink-wrap the callee saves.
-- UDP initialize `0x00412E10`: the vector `_Assign_n` ABI differs.
+- Owner destructor `0x00412CC0`: the comparator rejects its multi-state
+  cleanup FuncInfo, so `build.py --unit exact-first-network-udp-lifetime
+  --compare` reports `blocked`; compare the other members with
+  `compare-linked-unit.py --address`.
 
 ## Operand-order diagnostics (2026-12-08)
 
@@ -61,10 +97,11 @@ the sort key is `OptNodeComplexity << 16 | OptHashNode`:
 | Named local | `(symbol & 0x7FF) << 5` |
 | `*local` load | `(((symbol << 6) << 8) + 8) & 0xFFFF` (only the symbol mod 4 matters) |
 
-Tracers:
+Tracers (local, see [ARTIFACTS.md](ARTIFACTS.md)):
 - COFF: `build/scenario-next/trace_suffix_sort.py`.
-- LTCG link: `build/udp-probe-linked/ltcg_sort_trace.py`. It replays a
-  unit's `.link.json` under gdb.
+- LTCG link: `build/udp-probe-linked/ltcg_sort_trace.py BASE FUNCTION LOG`.
+  It replays a unit's `BASE.link.json` under gdb and reads the C2 public
+  symbols from `build/bgm-frame-work/c2-symbols.json`.
 
 Use the logged sorts to compute which renumbering would flip only the
 differing sites, then look for a source shape that produces it:
@@ -85,9 +122,16 @@ All 23 destinations, 250 EH bytes and 230 ordered calls match.
 timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 ```
 
-A mismatch is expected. The local full EH and ordered-call witness is
-`build/scenario-command-work/sol-scenario-coverage.py`; the retained result is
-`build/scenario-next/result-remaining-coverage.json`.
+A mismatch is expected. Count and list the differing bytes with the local
+helper (re-checked on 2026-12-09: 9 bytes, at the three sites below):
+
+```sh
+scripts/repo-python build/tools/canonical_diff.py exact-first-scenario-command-update 0x00458440 --list
+```
+
+The older witness that also checked every EH region and ordered call was
+deleted with its helper on 2026-12-09. Its last result, with all of them
+matching, is `build/scenario-next/result-remaining-coverage.json`.
 
 - **Result pop `0x00458A57`:** Move the capacity load after the zero-count
   branch while keeping EAX for count, EDX for capacity, ECX for head and
@@ -122,8 +166,7 @@ scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading 
 
 `exact-first-network-rejection` verifies the already exact receive loop
 `0x0041D7C0` (1,424 callable bytes, 14 destinations and 158 EH bytes) and
-its accepted linked helpers. Endpoint-list `0x00415C10` is still nonexact;
-443 linked bytes vs. 315 native. Do not alter its caller ABI to shape the body.
+its accepted linked helpers.
 The CSV deque [range-insert parent `0x00410600`](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#complete-range-insert-parent-2026-12-02)
 is compiler-generated, not another authored root.
 
@@ -132,3 +175,22 @@ Other leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_
 [bootstrap helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),
 [system-effect pool](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md), and
 [archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md).
+
+## Origin census
+
+`scripts/function-origins.py --check` takes 15–20 minutes and several GB of
+memory; run it alone. It currently reports four known errors:
+
+- `select-base-constructor-authored-106a` selects a row that is now exact.
+  It is kept because an audit script still reads it.
+- `vc8-linked-endpoint-allocator-106a` and `vc8-linked-peer-allocator-106a`
+  pin receive-link source lists that are out of date. Re-pinning them exposed
+  deeper failures, so they were left as they are.
+- `vc8-linked-network-tree-erase-106a`: the unit it checks was restructured;
+  its validator needs rewriting.
+
+Pending: add `0x0040DC40`, `0x0040DC80` and `0x0040DD60` to
+`vc8-stl-members-caller-identity-106a` with their three edges from the exact
+caller `0x0040D3F0` (sites `0x0040D505`, `0x0040D50F`, `0x0040D519`; all three
+verified as direct calls). Commit only if the census shows no new errors.
+That moves 3 functions out of review.

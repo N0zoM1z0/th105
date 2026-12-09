@@ -11,22 +11,38 @@ Do not trim an installed toolchain or prefix as part of build cleanup.
 - The primary Ghidra project is `.analysis/iku-vslot28-20261002/project/`.
   Keep the pre-analysis archive-loader project and detached worktrees under
   `.analysis/`; they are not generated build outputs.
-- Reimu's qualified 48-object closure in
-  `build/reimu-object-owner-closure-20261022/` and its recipes under `.analysis/`
-  preserve a compiler context worth retaining.
-- Scenario's COFF envelope script and target EH action packet are in
-  `build/scenario-command-work/`. That directory also holds the historical
-  `RootCompleteRelocations` link and its provider inputs for investigating
-  why the linked graph differs. The [handoff](RE_HANDOFF.md) points to the
-  current COFF baseline; the historical DLL is not that baseline.
-- Design's C2 stack/list-growth traces and the shared C2 symbols and trace
-  helpers in `build/bgm-frame-work/` and `build/reimu-tail-work/opnames.json`
-  are diagnostic inputs. Keep the Score address-formation trace inputs
-  (`sol69-*` and `sol98-*` in `build/score-load-work/`) and the UDP owner-cleanup
-  trial (`address-deque-tidy-ob0*` in `build/udp-ctor-work/`).
-- Font native witnesses are in `build/font-markup-stack-20261021/` and
-  `build/font-blend-20261021/`. The latter's `local.bin` is an execution input,
-  not a disposable compiler product.
+- Compiler tracers for the operand-order work in the
+  [handoff](RE_HANDOFF.md#operand-order-diagnostics-2026-12-08):
+  `build/scenario-next/trace_suffix_sort.py` (COFF) and
+  `build/udp-probe-linked/ltcg_sort_trace.py` (LTCG link). Both read the seed
+  GDB script `build/scenario-command-work/scenario-suffix-global.gdb`; the
+  LTCG tracer also reads `build/bgm-frame-work/c2-symbols.json`.
+- `build/bgm-frame-work/c2.pdb` is the Microsoft public PDB for the pinned
+  `c2.dll` (see [the C2 notes](VC8_SOURCE_SHAPE_PATTERNS.md#pinned-c2-x87-liveness-investigation-2026-11-26)).
+  `c2-symbols.json` is its public-symbol list as `[VA, name]` pairs; rebuild it
+  from `llvm-pdbutil-18 dump --publics` using the DLL's image base and section
+  RVAs if it goes missing.
+- `build/tools/canonical_diff.py`: counts and lists the canonical byte
+  differences of one function in a COFF match unit, switch tables included.
+- Scenario's retained results under `build/scenario-command-work/` and
+  `build/scenario-next/`. The EH and ordered-call coverage witness lost its
+  helper (`sol427-verify-checkpoint.py`) in the 2026-12-09 cleanup and was
+  removed.
+- Recipes for compiler contexts that were rebuilt more than once:
+  `.analysis/reimu-object-owner-closure-20261022/` (Reimu's 48-object
+  closure, `link.py`) and `.analysis/font-markup-stack-20261021/`.
+
+The receipts cited by `config/matches.csv`, `config/functions.csv` and
+`config/function-byte-ownership.toml` are kept as files under `build/`.
+
+On 2026-12-09 every uncited trial output outside `build/match-units/` and
+`build/origin-anchors/` was deleted (about 790 MB). That also removed some
+contexts this page used to list: the built Reimu closure objects, the Score
+`sol69-*`/`sol98-*` traces, the UDP owner-cleanup `address-deque-tidy-ob0*`
+trial, the font-blend `local.bin` witness, Design's C2 stack traces and the
+historical Scenario `RootCompleteRelocations` link. Reimu, Score and font
+blend are exact. To revisit Design or the UDP owner destructor `0x00412CC0`,
+rerun the trace from the current unit instead of looking for the old output.
 
 These paths are local, not distributed with the repository. The configured
 builds use the tracked source and `config/match-units.toml`; the private paths

@@ -121,52 +121,24 @@ feedback and probe-counter roles. The precise meaning of the report value,
 limit+11C and state values remains provisional; source names do not establish
 a protocol specification.
 
-## Source controls and remaining frame question
+## Earlier COFF controls
 
-The selected ordinary VC8 `/O2 /GS` source uses only the five transmitted
-bytes. It emits 664 bytes against the 692-byte target, with every selected
-COFF relocation resolved. The first difference is the frame prologue:
-source reserves 14 bytes without aligned EBP; target aligns ESP to eight,
-reserves 434 bytes and stores its GS cookie at frame+430. Source additionally
-keeps the report in a scalar through accumulation, then serializes it into
-the five-byte message. Target writes and accumulates directly in its local
-packet payload. Original local type/capacity, lifetime and TU context remain
-unknown. No buffer enlargement or inert local is used to fit the frame.
+The ordinary `/O2 /GS` COFF unit emitted 664 of 692 bytes, without the
+aligned EBP frame, and kept the report in a scalar until the end. A control
+using `NetworkUdpPacketBuffer41C` reached 670 bytes, still unaligned, and so
+did genuine `/GL` + `/LTCG` links of both controls. The aligned frame came
+only after the report moved into the shared eight-byte-aligned
+`NetworkUdpPacketStorage`, as described at the top of this note.
 
-A separate control reuses the genuine RTTI-backed `NetworkUdpPacketBuffer41C`
-type and its payload+1C. It emits 670 bytes with a428-byte frame and still
-has no aligned EBP frame. Pool storage establishes that type elsewhere; it
-does not establish that this callback used the same local type.
-
-Both controls also compile with `/GL` and complete genuine `/LTCG
-/NODEFAULTLIB` links against the actual ordinary-COFF
-`NetworkWinsockPeerRemoval.cpp`, pinned VC8 runtime/WS2_32 libraries and
-attested data/IAT bindings. The source calls the actual peer-removal view;
-there is no synthetic callee, executable ABS binding, stub or forced
-unresolved link. These resolved controls retain 664/670-byte RET4 bodies and
-the same unaligned frame shapes. Function extents alone establish their
-nonexactness. They are diagnostic controls, not accepted linked match units
-or a full canonical replay of their native CRT GS global. No backend or
-comparison permission changes are needed. These results explain neither
-the target frame nor its original storage ownership, and do not prove that
-LTCG is required.
-
-## Reproduction and saved analysis
+## Reproduction
 
 ```bash
 python3 scripts/audit-candidate-boundaries.py 0x00416F40 --json
-python3 scripts/build.py --unit cross-v106a-network-winsock-probe-thread --json
-python3 scripts/compare-unit-object.py cross-v106a-network-winsock-probe-thread build/match-units/CrossV106a_NetworkWinsockProbeThread.obj --json
+scripts/repo-python scripts/build.py --unit exact-first-network-probe-thread-linked --compare --json
 ```
 
-Its packet is `build/network-udp-service-facts.json`. The strict whole-function
-comparison intentionally returns 1 for 664/692 nonexact. Fresh build provenance is
-independently checked against the current source/object hashes and unit input
-digest. The known-type
-COFF control is `build/network-udp-service-known-packet-compare.json`; resolved-link
-extent results are `build/network-udp-service-linked-comparisons.json`, with
-commands, tool pins, source hashes and data bindings in the two
-`build/network-udp-service-linked-*.diagnosis.json` files.
+The comparison reports one differing byte at `0x004170A4` until the operand
+order is fixed.
 
 The origin rule pins the full 692-byte hash, callback operand, CreateThread
 IAT load, event IATs, real removal call and native sendto thunk IAT operand.

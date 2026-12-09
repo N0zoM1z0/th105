@@ -12,11 +12,13 @@ bytes; LTCG naturally emits the target's eight-byte-aligned dual-EBP frame.
 The same source's scene-handoff producer remains 189/148 nonexact.
 
 The second accepted example is packet-handle manager destruction `413820`,
-98/98, in `cross-v106a-network-udp-packet-pool`. Its ordinary COFF form is 97
+98/98, now in `exact-first-network-udp-lifetime`. Its ordinary COFF form is 97
 bytes. A genuine ordinary COFF `std::list<unsigned int>` instantiation linked
 before the CIL input preserves the shared list helper ABI while LTCG retains
-the packet deque's private ESI helper. The source constructor remains nonexact;
-its linked EH surface is unsupported. See [the complete evidence](NETWORK_UDP_PACKET_POOL_2026_10_16.md).
+the packet deque's private ESI helper. The pool constructor `413780` and the
+owner constructor `412B10` are exact in the same unit. The owner destructor
+`412CC0` is not: the comparator rejects its multi-state cleanup FuncInfo, so
+compare that unit by address. See [the complete evidence](NETWORK_UDP_PACKET_POOL_2026_10_16.md).
 
 The third accepted example is shared handle-token release `405200`,167/167,
 in `cross-v106a-network-winsock-send-client`. Its genuine private EAX entry is
@@ -226,8 +228,8 @@ pinned to 2024.8.26.
 ```bash
 python3 scripts/build.py --unit cross-v106a-application-scene-lifecycle --json
 python3 scripts/compare-linked-unit.py cross-v106a-application-scene-lifecycle --address 0x00408870 --json
-python3 scripts/build.py --unit cross-v106a-network-udp-packet-pool --json
-python3 scripts/compare-linked-unit.py cross-v106a-network-udp-packet-pool --address 0x00413820 --json
+python3 scripts/build.py --unit exact-first-network-udp-lifetime --json
+python3 scripts/compare-linked-unit.py exact-first-network-udp-lifetime --address 0x00413820 --json
 python3 scripts/build.py --unit cross-v106a-network-winsock-send-client --json
 python3 scripts/compare-linked-unit.py cross-v106a-network-winsock-send-client --address 0x00405200 --json
 ```

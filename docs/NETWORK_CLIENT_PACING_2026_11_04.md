@@ -24,4 +24,4 @@ and `sol-turn6-pacing-counter-layout.txt` in the same directory.
 The primary RTTI vtable owns this function at slot `+0x24`. It preserves the
 two separately locked peer reads, signed delay/pacing comparisons, unsigned
 peer count, and tick publication order. Server maintenance uses the same
-endpoint receivers; see [input-delay ownership](NETWORK_INPUT_DELAY_OWNER_2026_11_09.md).
+endpoint receivers.

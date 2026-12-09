@@ -50,15 +50,13 @@ constructed. Virtual dispatch evaluates each checked gamepad-vector receiver
 once, avoiding duplicated operator[] evaluation from an explicit function-
 pointer/argument facade.
 
-## Comparison boundary
+## Earlier controls
 
-The public ordinary COFF unit emits 581/native331, mismatch at 5. A genuine
-LTCG source control emits 585 and inlines vector clearing that the target keeps
-in separate complete helpers 40DC40/58,40DC80/62 and 40DD60/87. Including the real
-existing gamepad enumeration/bootstrap users does not close this boundary and
-also remains 585. No private ESI/ECX declaration, noinline attribute, artificial
-caller or manual clear-loop substitute is introduced. Original container/TU
-context remains unresolved. Equal source semantics is not byte equality.
+The public ordinary COFF unit emitted 581 bytes against the native 331. A
+plain LTCG control emitted 585 because it inlined the three vector clears that
+the target keeps out of line at `0x0040DC40` (58 bytes), `0x0040DC80` (62) and
+`0x0040DD60` (87). The linked unit at the top keeps them out of line without
+any private register declaration, `noinline` attribute or artificial caller.
 
 The temporary bootstrap aggregate is restored out of selected source. Its
 Windows declaration conflict was resolved locally in the narrow COM prefix,
@@ -67,13 +65,13 @@ data contracts remain unchanged. A new scoped zero-data alias covers only
 shutdown fields and vector begin/end accesses established by the actual native
 clear helpers; it does not broaden the old raw-key-state alias.
 
-## Validation and accounting
+## Validation
 
-Public unit (superseded by the linked unit above): exact-first-directinput-shutdown. Private linked controls are in the
-same directory. Only the new ownership rule is materialized after focused
-body/caller validation; existing census evidence is retained. Default CI 210 and
-whitespace checks pass. No cold whole-corpus replay.
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-directinput-shutdown-linked --compare --json
+```
 
-Source 1773, authored 1793, mapped 1800, excluded 1658, review 576, units 758.
-Exact authored stays 1576 /448613 bytes. No library helpers or partial native
-prefix bytes receive credit.
+The three clears are still review candidates. Their identity edges from the
+exact caller (`0x0040D505`, `0x0040D50F`, `0x0040D519`) are verified, but adding
+them to the STL caller-identity rule needs a full origin census run, which
+was stopped for lack of memory on 2026-12-09.

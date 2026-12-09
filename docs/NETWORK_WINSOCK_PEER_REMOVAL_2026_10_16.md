@@ -114,26 +114,17 @@ import member has name-type0 (ordinal) and SHA-256
 `677c886dace564fc7dd6ca26b7eec488a4b65d67c46847ba0da1b9396d261168`.
 This is import-identity evidence, without library-code exclusion credit.
 
-The focused ordinary VC8 unit reports **440/489 removal** (first difference+0)
-and **162/167 lookup** (first difference+2), both **nonexact**. Every relocation
-resolves without masks. The source and target also differ in private lookup,
-equal-range/iterator and erase call contracts. These differences are recorded
-rather than hidden behind external ABI facades.
-
-A resolved `/O2 /GL /GS` diagnostic naturally moves the lookup receiver into
-EAX, confirming that a normal member source can acquire the observed private
-entry. It also inlines iterator increment, producing 227/167 lookup and 446/489
-removal. A bounded `/Os` control produces 207/167 and 288/489 respectively;
-neither is exact. Neither profile nor comparator was changed. Further tuning
-requires original inline/TU context and independent packet-storage evidence.
+The old ordinary COFF unit reached 440/489 for the removal and 162/167 for
+the lookup. Its private lookup, equal-range/iterator and erase contracts
+differed from the target, and a plain `/O2 /GL /GS` compile inlined the
+iterator increment. The LTCG unit described at the top resolves both.
 
 ```bash
 python3 scripts/audit-candidate-boundaries.py 0x00412A60 0x00413170 --json
-python3 scripts/build.py --unit cross-v106a-network-winsock-peer-removal --compare --json
+scripts/repo-python scripts/build.py --unit exact-first-network-peer-removal-linked --compare --json
 ```
 
-The expected full-unit comparison
-exit is 1; neither function enters matches.csv. The existing server caller unit is
+The existing server caller unit is
 replayed separately as `gpt-web-network-server-primary-protocol`.
 
 Direct Ghidra inspection independently attests executable/program SHA, base,
