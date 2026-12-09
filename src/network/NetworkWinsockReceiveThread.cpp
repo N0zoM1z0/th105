@@ -234,15 +234,17 @@ void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sende
             }
         }
     } else {
-        peer = it->second;
+        // The request inlines the checked iterator dereference; the receive
+        // loop's operator-> calls stay out of line.
+        peer = (*it).second;
     }
     if (peer == 0)
         return;
     reply.accepted.header_00.opcode_00 = 6;
     const int packet_size = reply_size + sizeof(NetworkRequestAcceptHeader0D);
-    reply.accepted.header_00.slot_01 = static_cast<unsigned char>(it->second->slot_10);
+    reply.accepted.header_00.slot_01 = static_cast<unsigned char>((*it).second->slot_10);
     reply.accepted.header_00.word_03 = state.word_024;
-    reply.accepted.header_00.code_05 = it->second->response_code_18;
+    reply.accepted.header_00.code_05 = (*it).second->response_code_18;
     reply.accepted.header_00.size_09 = reply_size;
     if (reply_data != 0)
         memcpy(reply.accepted.payload_0d, reply_data, reply_size);
@@ -368,12 +370,8 @@ void NetworkWinsockReceiveView::receive_loop()
             break;
         case 5: {
             const NetworkReceiveRequest18 *request = reinterpret_cast<const NetworkReceiveRequest18 *>(payload);
-            // Preserve the handler's argument convention through LTCG.
-            typedef void (__fastcall *RequestHandler)(const NetworkReceiveAddress16 *,
-                const NetworkReceiveRequest18 *, NetworkWinsockReceiveView *);
-            const RequestHandler route_request = &network_udp_receive_request;
             if (size == request->size_14 + 24)
-                route_request(&sender, request, this);
+                network_udp_receive_request(&sender, request, this);
             break;
         }
         case 6: {

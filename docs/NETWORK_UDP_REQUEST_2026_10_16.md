@@ -1,5 +1,35 @@
 # UDP request routing and peer admission
 
+## Direct LTCG call: native frame and argument transport (2026-12-09)
+
+Call the request directly from receive case 5 and read the peer through
+`(*it).second` inside the request. In `exact-first-network-rejection` the
+linked request then has the native prologue: `sub esp,468`, the cookie at
+`+0x460`, sender in ECX, the request in EDX and the owner pushed. The receive
+loop, acceptance, rejection and lock destructor all stay exact, and the COFF
+request is unchanged at 53 differences.
+
+Two things were in the way. First, VC8 SP1 turns a parameter that the callee
+loads into ESI, EDI or EBX at entry into a register argument
+(`MdmFlexParams`, `0x10C59460`; EBP is excluded), so the transport follows the
+callee's own register allocation. Second, the unit's forced out-of-line
+`iterator::operator->`, which the receive loop needs, also reached the
+request. The request then took 36 calls instead of 38, its allocation changed,
+the owner landed in EBX and the sender in EBP, and LTCG passed the owner in
+EDX. `operator*` keeps the request's dereferences inline and leaves the
+loop's calls alone. With those 38 calls, the linked body differs from the
+target only in the same stack slots as the COFF compile.
+
+Taking the request's address keeps the standard convention but makes LTCG
+realign the frame (`and esp,-8; sub esp,470`). `__declspec(nothrow)` and
+`throw()` keep the loop exact, but they drop the request's EH frame.
+
+The remaining 53 bytes are a permutation of the stack homes of the lock, the
+reply data, the redirect counters and the insertion temporaries. Declaration
+order changes at most one byte (53 or 54 in ten orders). The linked
+comparator still cannot select this function: it rejects cleanup EH on a
+private fastcall free function.
+
 ## LTCG trial in the receive-loop unit (2026-12-08)
 
 `exact-first-network-rejection` already compiles this function with `/GL`
