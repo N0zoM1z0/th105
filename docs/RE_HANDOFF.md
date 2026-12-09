@@ -148,6 +148,14 @@ the target's `push 0x70384C`. `0x00414D50` then differs only in loading
 `effect` into EBX at entry. That input was diagnostic and not committed: a
 genuine source with such a local is needed.
 
+`src/engine/AngleLookup.cpp` is the smallest genuine source with such locals
+(two `align(64)` indices; it links with the static runtime only). As a CIL
+input of `exact-first-wave-resource-dispatch` it made the RIFF reader
+`0x00419690` exact, together with preserving `FileReaderOwner::open`.
+Without that preservation the flag turns `open` into a pushed-`this`
+transport. Check other linked units for EBX register arguments in our map
+(a function reading EBX before saving it); several still show them.
+
 ### Two recurring LTCG differences (2026-12-09)
 
 - **The target's LTCG is less aggressive interprocedurally than ours.** It

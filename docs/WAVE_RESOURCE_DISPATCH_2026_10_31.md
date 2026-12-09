@@ -1,5 +1,25 @@
 # Wave resource dispatch and array ownership
 
+## RIFF reader exact (2026-12-09)
+
+`load_wave_data` `0x00419690` is canonical exact (459/459) in
+`exact-first-wave-resource-dispatch`. Two link-context changes did it,
+without touching the source:
+
+- `src/engine/AngleLookup.cpp` as a CIL input. Its `align(64)` locals set
+  c2's `_FHasMustAlign`, which keeps EBX out of LTCG's register arguments, as
+  in the full game (see the
+  [handoff note](RE_HANDOFF.md#the-targets-ltcg-never-passes-arguments-in-ebx-2026-12-09)).
+  This dropped the reader from 62 to 14 differing instructions.
+- `FileReaderOwner::open` in `preserve_public_members`. With EBX excluded,
+  LTCG otherwise pushes `open`'s `this`; the target calls it through ECX, as
+  its many other callers do.
+
+The CV3 reader `0x00419590` still differs in 43 instructions, and the
+unit-wide comparison stays blocked on its cleanup handler. Compare single
+functions with `compare-linked-unit.py --address`.
+
+
 Scope: original Japanese TH105 v1.06a, executable SHA-256
 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e.
 
