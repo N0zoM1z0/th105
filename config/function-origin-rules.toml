@@ -1482,7 +1482,7 @@ origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
-evidence = "Canonical-exact target callers carry the current decorated game-method identities for all four entries, and the existing tracked VC8 probe objects independently emit same-name same-size bodies from BattleSetupSlots.cpp, SpellRuntime.cpp and ObjectResponses.cpp. Canonical comparisons remain nonexact only on previously documented checked-container visibility/register allocation or 16-bit load-width scheduling; same-size emission is discovery evidence, not exact credit."
+evidence = "Canonical-exact target callers carry the current decorated game-method identities for all four entries, and the existing tracked VC8 probe objects independently emit same-name same-size bodies from BattleSetupSlots.cpp, SpellRuntime.cpp and ObjectResponses.cpp. 0x0045D230 is canonical exact; the other two remain nonexact only on previously documented checked-container visibility/register allocation or 16-bit load-width scheduling."
 
 [[rules]]
 id = "character-object-manager-update-prune-authored-106a"

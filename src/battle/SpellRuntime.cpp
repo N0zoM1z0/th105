@@ -92,11 +92,10 @@ unsigned char Fighter::consume_spell_sequence_entry()
         const SpellRecordCopyShort &health = SpellRecordCopyShort(record->value_1e.value);
         max_health_176 = health;
         if (sequence_controller_55c.entry_at_checked(0)->record_id_00 < 200) {
-            post_advance_value_650 = static_cast<int>(
-                reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0)
-                    ->find_local_then_common_spell_record(static_cast<short>(
-                        sequence_controller_55c.entry_at_checked(0)->record_id_00))
-                    ->value_3c.value);
+            const int id = sequence_controller_55c.entry_at_checked(0)->record_id_00;
+            post_advance_value_650 = reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0)
+                ->find_local_then_common_spell_record(id)
+                ->value_3c.value;
         } else {
             post_advance_value_650 = -1;
         }

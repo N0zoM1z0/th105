@@ -791,7 +791,7 @@ target lacks, so LTCG does not explain the register.
   before the `filled` test, though only the outline branch uses it; VC8 saves
   EDI inside that branch (394/395). Filled-first order, an `else` arm and
   `filled == 0` are neutral; `#pragma optimize("y", off)` is far worse.
-- **`consume_spell_sequence_entry` 0x45D230 (4 differences, 2026-12-09).**
+- **`consume_spell_sequence_entry` 0x45D230 (exact, 2026-12-09).**
   The target writes `statistic_enable_655` before `statistic_candidate_64c`
   in both exits; VC8 reverses adjacent stores here, so the source assigns
   `64c` first. The cost store is delayed past the next call's setup and keeps
@@ -799,10 +799,15 @@ target lacks, so LTCG does not explain the register.
   short and bound to a reference:
   `const SpellRecordCopyShort &health = SpellRecordCopyShort(record->value_1e.value);`
   (binding `const short &` to `operator short()` gives `movzx`, 6
-  differences; the copy constructor or a plain copy is worse). What remains
-  is the record id and `value_3c` loads in ECX/EDX instead of EAX/ECX. A
-  tighter scope, the same construct for `value_3c`, other id spellings and
-  symbol renumbering do not change them.
+  differences; the copy constructor or a plain copy is worse). The last four
+  bytes were the record id and `value_3c` loads in ECX/EDX instead of EAX/ECX.
+  Binding the second lookup's id to a local fixes both:
+  `const int id = sequence_controller_55c.entry_at_checked(0)->record_id_00;`
+  followed by `find_local_then_common_spell_record(id)->value_3c.value`. A
+  `const short id` regresses to 106, and inline helpers returning `short` or
+  `const short &`, a `?:`, a shared `-1` default and an early `return 1` are
+  all worse or unchanged. An `int` local holding a widened short argument is
+  worth trying when a widened load lands one register too high.
 - **`release_all_tracked` EAX/EDX, fourth member.** The system-effect release
   0x436E60 has the same single difference (EDX for the handle token). A range
   `erase(begin(), end())` becomes an out-of-line call, and a `std::list &`
