@@ -28449,7 +28449,7 @@ source = "src/ui/SceneInterpolationRuntime.cpp"
 object = "build/match-units/ExactFirst_SceneInterpolation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Actual member easing call preserves the incoming scene receiver in ECX. Direct use of its x87 result avoids extra float narrowing. Float160-byte root closes; byte214/native211 remains nonexact on a current-pointer/start reload."
+notes = "Actual member easing call preserves the incoming scene receiver in ECX. Direct use of its x87 result avoids extra float narrowing. Both roots are exact: the byte root computes the eased value in one expression that reads *current first."
 
 [[units.exact-first-scene-interpolation.functions]]
 address = "0x004501B0"

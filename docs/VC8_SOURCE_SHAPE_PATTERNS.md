@@ -633,14 +633,13 @@ target lacks, so LTCG does not explain the register.
 - **Background runtime 0x466F40 (resolved 2026-12-01, exact in `66fd20c0`).**
   Matched 1,074/1,074 B under standalone `/O2`.
 
-- **`interpolate_scene_byte` 0x4501B0 register roles (2026-11-14).** The target
-  keeps `entry->start_04` in EDI for both subtractions and reuses EBX for the
-  `current` pointer and `base`. The current source reloads `start_04`
-  (214 bytes). A named `unsigned const start` in the interpolation branch gives
-  211 bytes with identical instructions, but `entry` and `start` swap ESI/EDI.
-  Declaring `start` at function scope gets the roles right but hoists its load
-  above the `elapsed >= end` test. Neither a reference nor an assignment inside
-  the condition keeps both.
+- **`interpolate_scene_byte` 0x4501B0 register roles (resolved 2026-12-09).**
+  The target keeps `entry->start_04` in EDI and reuses EBX for the `current`
+  pointer and the base value. Every named `start` local swaps ESI/EDI or hoists
+  the load, and a named `base` local makes VC8 reload `start_04`. It matches
+  211/211 when the eased value is one expression that reads `*current` first
+  and computes the progress inline:
+  `*current + (target - *current) * apply_easing(type, (float)(elapsed - start_04) / (float)(end_08 - start_04))`.
 
 - **Marisa CPU policy 0x4B4070 (resolved 2026-11-28, exact in `9130deb0`).**
   Previously parked when `goto policy_dispatch` hid tail-merge boundaries;

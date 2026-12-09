@@ -45,10 +45,8 @@ The quoted-include closure contains exactly three units. Fresh whole comparisons
   `ae97f4dedacde0a2c994e4b7205286ca980de07376c29222a0ccb03032a8b80d`.
 - Easing 0x450120: exact 131, SHA256
   `5cefd98908e503a2128a0ed3abb9feb09bea3a17c92ee558eefaeb35cf6751dd`.
-- Byte interpolation 0x4501B0: still 214/native211, first mismatch +17. Its
-  complete source body SHA256 remains
-  `70809ebfdd29807d174d6fc300b0ea534ba9cd6e29d8f8f54669b12ec4c3be0d`.
-  No byte interpolation exact credit and no attempt to force pointer registers.
+- Byte interpolation 0x4501B0: exact 211 since 2026-12-09; see
+  [the shape note](VC8_SOURCE_SHAPE_PATTERNS.md).
 
 The original unit selectors and function signatures now name the shared receiver; no
 matching/source/origin count changes. A private combined-source context also
