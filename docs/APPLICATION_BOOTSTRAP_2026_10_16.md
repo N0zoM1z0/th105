@@ -1,5 +1,19 @@
 # Application bootstrap and its private helper island
 
+## Audio initialization: only the listener status store differs (2026-12-09)
+
+All 105 differences in `initialize_audio` (`0x00418670`) come from one store:
+the source keeps the listener `QueryInterface` result in
+`AudioDeviceProbe::listener_status`, so VC8 writes it to `[esp+4]`. The
+target tests EAX directly. Testing the call result in the `if` while keeping
+the probe struct gives 583/583, but then `listener_status` is never used: the
+target frame reserves four bytes at its bottom, below the caps, that nothing
+reads or writes; `window` stays in ESI and is never spilled there.
+That unused member would be padding, so it is not selected. Dropping it
+shrinks the frame (255 differences). The open question is which genuine
+local owns that slot; it is not the listener interface pointer, because the
+target passes the global listener address straight to `QueryInterface`.
+
 ## Target observations
 
 All observations use original Japanese TH10.5 v1.06a, SHA-256
