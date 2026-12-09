@@ -99,8 +99,10 @@ of the caller's reach through `link_code_targets`. This made the audio
 (`0x00418670`), IME (`0x0040E780`) and gamepad (`0x0040D620`) initializers
 exact in `exact-first-application-bootstrap-linked`; mouse init `0x0040D810`
 is the next candidate in that link. Still open in that link: the
-root `0x00407DA0` (store scheduling from `+0x1B`, and the private register
-ABI of its `initialize_graphics` call) and graphics `0x004147E0`, which
+root `0x00407DA0`. With `AngleLookup.cpp` as CIL context (FHasMustAlign) its
+`initialize_graphics` transport matches; what remains is the store schedule
+from `+0x1B` (the target tests `flag_27` before copying the window and
+instance) and EAX/EDX swaps in two vtable calls and graphics `0x004147E0`, which
 realigns its own frame. The dead slots in `0x00404DF0`, `0x00414E40` and
 `0x00416D90` have callers that do not realign, so their chain is longer.
 

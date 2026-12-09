@@ -32706,6 +32706,7 @@ kind = "linked_candidate"
 source = "src/platform/ApplicationBootstrapLinked.cpp"
 object = "build/match-units/ExactFirst_ApplicationBootstrapLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
+linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }]
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
