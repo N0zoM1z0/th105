@@ -217,10 +217,15 @@ handle lookup's `std::vector::at`/`_Xran` (`CHandleManager4::lookup_token`,
 A scratch LTCG link of the rectangle, line, binder and handle runtime with
 the aligned `CScenarioData::render` caller (draw_rect, draw_line and
 bind_texture exported to keep thiscall) reproduces the entry saves, but pads
-the frame to `sub esp,54`: it aligns the `bind_texture` call, while the
-target's unpadded `sub esp,50` aligns the four `draw_line` calls. That
-choice is made in `MdmFixFrameAlignment` (`0x10C54070`), which is not read
-yet. `build/tools/shrinkwrap_locations.py FUNC SOURCE` prints the per-block
+the frame to `sub esp,54`. `MdmFixFrameAlignment` (`0x10C54070`) walks the
+prologue and rounds return address, saves and locals to the stack alignment,
+so an inherited function always has an 8-aligned body. The target's
+`sub esp,50` with two saves leaves the body 4 mod 8, so the target state is
+not plain inherited alignment either; clearing the provider flag
+(`0x100000`) in the scratch link still pads. The cause of the target's
+disabled shrink-wrap is therefore still open, and the scratch link's
+`CScenarioData::render` does not match its exact COFF build (frame `sub esp,8`
+instead of `10`), so it is not a faithful context. `build/tools/shrinkwrap_locations.py FUNC SOURCE` prints the per-block
 register sets and save/restore lists. The same mechanism probably explains
 the other unshrink-wrapped render helpers (`bind_texture` `0x00404DF0`).
 
