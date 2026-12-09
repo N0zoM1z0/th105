@@ -200,6 +200,18 @@ LTCG link) have no EH and pass the gate, so their difference is in `MscShrinkWra
 `MscSWReachIn`/`ReachOut`). `build/tools/shrinkwrap_gate.py FUNC SOURCE
 [flags]` logs the gate's inputs and result while compiling.
 
+Inside `MscShrinkWrap`, `MscSWSaveRestoreLoc` (`0x10BA19E0`) fills two
+per-register arrays (save and restore block lists, indexed by register
+number; ESI is 7, EDI is 8). The loop after it applies them register by
+register. A register whose lists are both non-empty is still forced back to
+an entry save when `0x10BA0C20` returns 1. That happens when none of its save
+blocks is in the reachability set (`+0x168`, from `LgFindReachableGraph`) of
+the block at flow graph `+4`. For `draw_rect` this set is every block
+(`0x3F`), so EDI's save and restore both go to the outline block (2). The
+forcing must come from a later branch of that loop (`0x10BA0B40`
+onward), which is not read yet. `build/tools/shrinkwrap_locations.py FUNC
+SOURCE` prints both lists and the check.
+
 `0x0046B940` shows that the target does shrink-wrap: it pushes EBX after the
 `primary_box(second)` exit. Only ESI, EDI and EBP are saved first, because
 `this` and both parameters are moved into them at entry. The target then

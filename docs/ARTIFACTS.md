@@ -31,6 +31,8 @@ Do not trim an installed toolchain or prefix as part of build cleanup.
   under `build/scenario-command-work/`.
 - `build/tools/shrinkwrap_gate.py FUNC SOURCE [cl flags]`: logs the
   `MdmCanShrinkWrap` inputs and result for one function while compiling.
+- `build/tools/shrinkwrap_locations.py FUNC SOURCE [flags]`: prints the
+  per-register save/restore blocks `MscSWSaveRestoreLoc` chooses.
 - `build/tools/stack_colors.py FUNC SOURCE [GS]`: prints each stack colour
   `ColorStackElements` assigns in one function (index, frame offset, size,
   member bit set). Reuses the same seed script.
