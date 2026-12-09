@@ -209,6 +209,19 @@ The scene commit `0x00408080` is exact the same way through the bootstrap root a
 aligned function in the target that reaches them (directly or by taking an
 address), and add it as CIL context.
 
+Checked and not (yet) solved this way: the connection worker `0x00415D60`
+gets its own `and esp` frame in a link with its starter, because an
+address-taken symbol with its own eight-byte weight cannot inherit in the
+first pass of `CgNewDoubleAlignDecision`; the arcade finalize `0x00473110`
+(two separate `add esp,4` cleanups mean outgoing alignment) and the CNumber
+initializer chain reach their aligned callers only through virtual calls; the
+package-entry registration `0x0041BCF0` is inlined into its single aligned
+caller once it is not exported; the mouse initializer is recorded in its own
+note. In the rejection link the UDP request now inherits alignment and has the
+native frame; it differs only in stack homes, the `/GS` copy store order and
+one SIB base/index order (`[eax+ecx+10]`), which the probe thread `0x00416F40`
+also shows.
+
 `draw_rect` `0x004012A0` is not shrink-wrapped in the target at all. With
 `MdmCanShrinkWrap` forced to return 0 under GDB (diagnostic only), the COFF
 build matches the target except one z-store order, which ordinary separate
