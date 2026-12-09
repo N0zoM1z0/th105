@@ -17,8 +17,10 @@ spellings leave it unchanged: a non-const or `*begin()` character, `size() == 0`
 an `int` switch index and a named slot pointer. A const-reference character
 regresses to 255. This matters under LTCG too. With the exact caller
 `transition_slot_34` `0x00473250` exported, LTCG passes `this` in the callee-saved
-register the body uses (EBX in the scratch build), and it falls back to ECX
-plus `mov edi,ecx` only when the body keeps `this` in EDI, as the target does.
+register the body uses (EBX in the scratch build). From the
+`MdmFlexParams` rule seen on the UDP request, a body that keeps `this` in EDI
+should fall back to ECX plus `mov edi,ecx`, as the target does; that is
+untested.
 
 The existing CBattleManagerArcade::finalize_arcade_round_473110 is now formally
 authored/source-present. No C++ statement, header, compiler flag or helper
