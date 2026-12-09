@@ -791,15 +791,17 @@ target lacks, so LTCG does not explain the register.
   before the `filled` test, though only the outline branch uses it; VC8 saves
   EDI inside that branch (394/395). Filled-first order, an `else` arm and
   `filled == 0` are neutral; `#pragma optimize("y", off)` is far worse.
-- **`consume_spell_sequence_entry` 0x45D230.** The target loads `value_1e`
-  into AX and stores it to +0x176 after setting up the next call; VC8 uses CX and
-  stores at once. Inlining the record pointer and swapping the final flag
-  stores are neutral. Binding the field to a converted `const int &`, `const unsigned &`
-  or `const unsigned short &` delays the store past the next call's argument
-  setup as in the target, but loads with `movsx`/`movzx` instead of
-  `mov ax` (44 differences instead of 59). A `const short &`, a
-  `static_cast<short>` temporary or a `SpellRecordCopyShort` copy is worse
-  (126).
+- **`consume_spell_sequence_entry` 0x45D230 (6 differences, 2026-12-09).**
+  The target writes `statistic_enable_655` before `statistic_candidate_64c`
+  in both exits; VC8 reverses adjacent stores here, so the source assigns
+  `64c` first. Together with `const short &health = record->value_1e;`
+  (the temporary from `operator short()` delays the store past the next
+  call's setup) the function drops from 59 to 6 differences. What remains:
+  the value loads with `movzx eax` instead of `mov ax`, and the later record
+  id and `value_3c` loads use ECX/EDX instead of EAX/ECX. Reference types
+  (`short`, `unsigned short`, `int`, `unsigned`), a tighter block scope,
+  value copies and converted `value_3c` bindings do not change those six
+  bytes; plain `short` copies and the field itself (`.value`) are worse.
 - **`release_all_tracked` EAX/EDX, fourth member.** The system-effect release
   0x436E60 has the same single difference (EDX for the handle token). A range
   `erase(begin(), end())` becomes an out-of-line call, and a `std::list &`
