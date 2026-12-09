@@ -5,6 +5,32 @@ The receive TU defines two authored helpers: rejection at `0x00415B90`
 now matches with its complete cleanup EH; the endpoint-list helper remains
 nonexact.
 
+## Endpoint list: out-of-line `push_back` under LTCG (2026-12-09)
+
+In `exact-first-network-rejection` the linked endpoint list inlines
+`vector<NetworkReceiveAddress16>::push_back`, realigns its frame and is far
+from the target. The target calls `push_back` at `0x00416160` and the range
+`erase` at `0x00416320`, as the COFF compile does. Adding
+`template __declspec(noinline) void ReceiveEndpointVector::push_back(...)`
+to `NetworkWinsockReceiveLinked.cpp` removes the realignment. The body is
+then the target's with three systematic differences: the owner and vector
+registers are swapped (ESI/EDI against EDI/ESI), and the two calls use the
+standard ECX receiver. The target passes `push_back`'s vector in ESI and
+pushes `erase`'s vector on the stack. The receive loop then stops matching,
+because the endpoint list's own register transport changes with the swap.
+
+The reason is that the explicit instantiation blocks LTCG's custom argument
+transport. A link-time trace of `MdmAllowFlexParams` (`0x10C59420`) shows
+`[sym+0x20]` with bit `0x2000` on both explicitly instantiated members, and
+on `basic_string::erase`, which the SDK header instantiates explicitly. That
+bit vetoes custom transport. Ordinary functions in the same link
+(`0x800024`/`0x800030`/`0x800830`) do not have it. The target's two vector
+members do use custom transport, so the original instantiated them
+implicitly, and LTCG chose not to inline them. Moving
+`NetworkWinsockConnectionStart.cpp` (the other `push_back` caller) from the
+COFF inputs into this CIL object does not keep `push_back` out of line, and
+it makes the endpoint list worse.
+
 ## Observed behavior and boundaries
 
 The canonical Japanese 1.06a receive loop calls rejection at 41DAEA after its
