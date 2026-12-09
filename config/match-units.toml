@@ -19009,7 +19009,9 @@ kind = "linked_candidate"
 source = "src/network/NetworkWinsockSendClient.cpp"
 object = "build/match-units/CrossV106a_NetworkWinsockSendClient.dll"
 profile = "vc8-sp1-ltcg-o2"
-enable_gs = false
+link_runtime = "static"
+linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }]
+enable_gs = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntDeque.cpp"]
 link_import_targets = ["_sendto@24=0x006898CC"]
 link_data_targets = [

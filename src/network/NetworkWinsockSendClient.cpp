@@ -173,9 +173,7 @@ NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::acquire(ResourceHand
             generation_44 = 1;
         token.slot_00 = static_cast<unsigned short>(slot);
         token.generation_02 = static_cast<unsigned short>(generation_44);
-        NetworkUdpPacketBuffer41C packet;
-        memset(&packet, 0, sizeof(packet));
-        packets_04.push_back(packet);
+        packets_04.push_back(NetworkUdpPacketBuffer41C());
         slots_18.push_back(&packets_04.back());
         generations_28.push_back(token.generation_02);
     } else {
@@ -203,3 +201,7 @@ NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::lookup(unsigned int 
     return slots_18.at(token.slot_00);
 }
 } // namespace th105
+
+// The free-slot pop calls the shared list<unsigned> erase out of line.
+template __declspec(noinline) std::list<unsigned int>::iterator
+    std::list<unsigned int>::erase(std::list<unsigned int>::iterator);

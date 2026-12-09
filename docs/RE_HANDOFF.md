@@ -72,10 +72,17 @@ Open in the same family:
   [workflow note](RE_WORKFLOW.md#out-of-link-callees-in-linked-comparisons)),
   so a linked unit can be compared. See the
   [initializer note](NETWORK_UDP_INITIALIZE_2026_10_16.md).
-- Packet acquire `0x00417660`: its COFF probe (GS on) emits 427 bytes for
-  the native 410. The LTCG send-client unit links the same source with GS
-  off, so its copy lacks the target's cookie and 0x448-byte frame. Try an
-  LTCG unit with GS on and the STL pattern above for the deque/vector calls.
+- Packet acquire `0x00417660`: in the send-client LTCG link (now GS on, with
+  `AngleLookup.cpp` as CIL context) it has the target's frame, cookie,
+  pushed `this` loaded into EBX, and the out-of-line `list<unsigned>::erase`
+  (`0x004026A0`). Three changes made that possible. The zeroed packet is a
+  value-initialized temporary: a named local makes `/GS` treat it as a
+  buffer and shadow-copy `token` at entry, which LTCG then passes in ECX.
+  `erase` is instantiated `noinline`, and FHasMustAlign keeps `this` off
+  EBX. 52 of 125 instructions still differ, all in register choice: the
+  target spills `slot` to `[esp+14]` and keeps the list node in EDI; we do
+  the reverse. `int`/`= 0`/`*--end()`/explicit `erase` spellings change
+  nothing. The send functions in the unit stay exact.
 - Endpoint list `0x00415C10` is now exact in the receive-loop link. A COFF
   input that calls an LTCG function (here `push_back`/`erase` from the old
   COFF `NetworkWinsockConnectionStart.cpp`) marks it externally referenced
