@@ -26,6 +26,17 @@ error reporter `0x0040D540` has the same unexplained missing propagation; see
 [the shape patterns](VC8_SOURCE_SHAPE_PATTERNS.md). Fixing either probably
 fixes both.
 
+Further trials (2026-12-09, scratch LTCG links with `CSceneManager::initialize`
+and `initialize` exported):
+
+- VC8 RTM's compiler and linker give the same bodies as SP1.
+- `/OPT:REF` / `/OPT:ICF` change nothing; `/DEBUG` cannot run here
+  (`MSPDB80.DLL` version mismatch under Wine).
+- Per-module `/O1`, `/Os`, `/Og-` and `/Oy-` are all further away.
+- An unreferenced extra caller with a variable size stops the propagation
+  only when it survives (`/OPT:NOREF`), and then LTCG passes the size in EBX
+  instead of on the stack. With `/OPT:REF` it is dropped before analysis.
+
 ## Native ownership and behavior
 
 Exact CSceneManager initialize 41E070 calls 401990 at 41E0FF. The initializer
