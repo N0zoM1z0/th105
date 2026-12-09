@@ -28,7 +28,12 @@ its lock branch, and with it the string, folds away. Its source
 probably had one buffer class whose `load_raw` LTCG inlined into the BGM
 start and called twice from here. A scratch link with that third call
 (inlined, in the same or a separate module) does stop the propagation, but
-LTCG again passes `bytes` in EBX instead of on the stack (2026-12-09). The mouse
+LTCG again passes `bytes` in EBX instead of on the stack (2026-12-09). A link-time
+trace of `MdmFlexParams` shows three candidates in `load_raw`. `bytes`
+(loaded into EBX at entry) and `source` (EDI) go straight to
+`MdmAllocateFlexParam`, and `this` (ESI) is reassigned to EAX. The target
+keeps the last two and leaves `bytes` on the stack. Its `initialize` holds
+its own `this` in EBX across both calls; ours uses EBP. The mouse
 error reporter `0x0040D540` has the same unexplained missing propagation; see
 [the shape patterns](VC8_SOURCE_SHAPE_PATTERNS.md). Fixing either probably
 fixes both.
