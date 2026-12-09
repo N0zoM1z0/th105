@@ -1,5 +1,43 @@
 # UDP initialization and native worker ownership
 
+## Out-of-line `erase` and `_Insert_n` give the native `_Assign_n` ABI (2026-12-09)
+
+Keeping `vector<NetworkInitializePeer20>::erase(first,last)` and `_Insert_n`
+out of line fixes the `_Assign_n` interface. Declare both `extern template`
+in the initializer's LTCG TU and instantiate them in a separate `/Ob0` CIL
+input. LTCG then passes the value in EDX and the vector on the stack, with
+the count of 16 folded away (`push eax; lea edx,[esp+10]; call; ret 4`), as at
+`0x00412E51`. A scratch LTCG pair shows the same switch: with both members
+inlined, the vector goes in EBX instead.
+
+A trial link with that change built and linked; its prerequisites are listed
+below. The initializer then matched the target's frame, calls and inlining,
+including the inlined `network_winsock_release` on the socket-failure path.
+The remaining difference is register colouring: the target keeps `this` in
+ESI and the constant 1 in EDI (shared by `state_144 = 1` and the inlined
+`sub [refcount],1`), while the link keeps `this` in EDI and uses immediates.
+An inline-parameter renumbering probe (K = 1 to 128) does not move it.
+
+The link needed:
+
+- the two types in a shared header (`winsock2.h` before `windows.h`);
+- an out-of-line `NetworkInitializeThread8::wait_for_exit` as COFF, like the
+  constructor TU's own copy;
+- the send, receive, probe, receive-lock, connection start/worker, accept,
+  peer-removal and thread-runtime sources as COFF;
+- SDK contracts for `socket`, `bind` and `closesocket`. Their thunks are at
+  `0x006898B4`, `0x006898C0` and `0x006898C6`, and their WS2_32.Lib members
+  have ordinals 23, 2 and 3.
+
+The comparator could not check the result. It accepts IAT slots only as
+data bindings, and here the initializer calls `socket` straight through its
+IAT. Allowing a pinned SDK import's own slot as a dword read worked in the
+trial. After that, the pushes of the three thread entry addresses were
+rejected, because callback addresses are only attested for canonical-exact
+callbacks, and `0x00416D90` and `0x00416F40` are not exact. The trial and
+the tool change were reverted. Continue once those entries are exact, or
+find the source shape that puts `this` in ESI.
+
 ## LTCG reproduces the aligned frame; `_Assign_n` ABI still differs (2026-12-08)
 
 The native aligned GS frame (`and esp,-8; sub esp,24`) is LTCG codegen for
