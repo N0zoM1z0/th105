@@ -14,10 +14,9 @@ See [generated progress](PROGRESS.md) for accepted authored bytes and
 2. [Design `0x0040B000`](#other-high-priority-roots) still differs in 88
    bytes. The number arm now uses SDK `push_back` with unchanged code.
    Preserve the input record; look at the later spills and the gauge's
-   delayed indexed fetch. The [font markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#keep-the-token-buffer-and-length-independent)
-   now differs in 109 bytes in the selected CIL link. The token, height-output
-   and deque homes match. Next address the remaining deque cleanup operand and
-   tag-exit scheduling.
+   delayed indexed fetch. The [font markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#keep-the-color-calls-visible-to-ltcg)
+   now differs in 78 bytes, with all 63 call sites restored. Next recover
+   the deque cleanup receiver and the `br` and `ruby` store order.
 3. The [UDP connection starter and worker](NETWORK_UDP_CONNECTION_2026_10_16.md)
    are exact. The larger [request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#declare-the-owner-first-and-let-ltcg-recover-the-private-entry)
    is down to 24 differences: the owner-first declaration restores the entry
@@ -367,7 +366,7 @@ The complete switch, call-site and EH replay is
 | Root | Selected baseline and next action |
 | --- | --- |
 | [Design loader `0x0040B000`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#let-ltcg-see-the-rectangle-fill-without-changing-its-abi) | 88 differences / 2,696 bytes; seven switch destinations and 120 EH bytes match. Keep the genuine cdecl rectangle fill visible to LTCG and the 39-byte gauge setup. Start with the number arm's stack groups: converted spacing shares a word with the list entry, and columns with the list receiver in the target. |
-| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#keep-the-token-buffer-and-length-independent) | 109 differences / 1,744 bytes in `exact-first-text-font-renderer`. The configured comparison checks the exact 326-byte renderer. The parser's full body/EH replay is in `build/markup-next/parser-token-buffer-10.json`. The [accent rasterizer](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#recover-the-gdi-prefix-and-pixel-stores) remains at 68 differences / 417 bytes. |
+| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#keep-the-color-calls-visible-to-ltcg) | 78 differences / 1,744 bytes in `exact-first-text-font-renderer`. The configured comparison checks the exact 326-byte renderer. The parser's full body/EH replay is in `build/markup-next/parser-color-abi-10.json`. The [accent rasterizer](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#recover-the-gdi-prefix-and-pixel-stores) remains at 68 differences / 417 bytes. |
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#direct-ltcg-call-native-frame-and-argument-transport-2026-12-09) | 53 differences / 1,355 COFF bytes; all 38 calls and 39 relocations replay. A direct call with `(*it).second` gives the linked request the native frame and argument transport, and the receive loop stays exact. In the rejection link the request also inherits alignment; what remains there is the stack-home permutation, the `/GS` copy store order and one SIB order. The linked comparator still needs private fastcall cleanup-EH support. |
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#declare-the-owner-first-and-let-ltcg-recover-the-private-entry) | 24 differences / 1,355 bytes in the receive-loop link. The insertion pair and packet-size spill do not share native `ESP+0x1C`; the peer-lock unwind differs by one byte. |
 | [Bitmap uploader `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md#read-the-indexed-run-length-as-a-byte-field) | 65 differences / 1,041 bytes; both switch tables and direct-color raw paths match. Recover indexed-raw cursor and row stack homes without changing the loader's private call ABI. |

@@ -3,9 +3,21 @@
 Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-The selected parser in `exact-first-text-font-renderer` has **109 differing
+The selected parser in `exact-first-text-font-renderer` has **78 differing
 bytes over 1,744**, down from 199 in the previous COFF context. The 326-byte
 renderer is exact.
+
+## Keep the color calls visible to LTCG
+
+With the token locals in their native homes, keep the owner in COFF and put
+the real color helpers back in the renderer's CIL input, without inlining
+them. LTCG recovers the reset's ESI receiver. Removing the extra `push esi`
+restores the two `/color` exit calls and their branch destinations. All 63
+call sites and destinations now match and the canonical body drops from 109
+to 78 differences. The 12 absolute fields and complete EH replay are
+unchanged; only the deque unwind differs by one byte. Preserve the exact
+caller and work next on the deque's private cleanup receiver and the `br`
+and `ruby` store order. See `build/markup-next/parser-color-abi-10.json`.
 
 ## Keep the token buffer and length independent
 
