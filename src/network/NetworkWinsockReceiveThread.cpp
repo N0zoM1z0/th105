@@ -57,11 +57,6 @@ struct NetworkUdpAcceptView;
 struct NetworkAcceptPacketHeader0C;
 void __stdcall network_udp_accept(NetworkUdpAcceptView *owner,
     const NetworkAcceptAddress16 *sender, const NetworkAcceptPacketHeader0C *packet);
-// The complete target preserves all other incoming registers and pops only
-// its owner pointer: ECX sender, EDX request payload, stack owner.
-void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sender,
-    const NetworkReceiveRequest18 *packet, NetworkWinsockReceiveView *owner);
-
 static NetworkReceivePeerMap::iterator __stdcall find_receive_peer(
     NetworkWinsockReceiveView *owner, const NetworkReceiveAddress16 &sender)
 {
@@ -149,8 +144,11 @@ static __forceinline const NetworkReceiveAddress16 &request_redirect_endpoint(
     return peers[index].endpoint_00;
 }
 
-void __fastcall network_udp_receive_request(const NetworkReceiveAddress16 *sender,
-    const NetworkReceiveRequest18 *packet, NetworkWinsockReceiveView *owner)
+// The private LTCG entry passes sender in ECX and packet in EDX, and
+// pops the owner argument. The owner-first declaration keeps the native GS
+// parameter-copy order without prescribing the private register convention.
+void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
+    const NetworkReceiveAddress16 *sender, const NetworkReceiveRequest18 *packet)
 {
     NetworkWinsockReceiveView &state = *owner;
     if (!state.running_074 || state.peer_limit_11c == 0)
@@ -367,7 +365,7 @@ void NetworkWinsockReceiveView::receive_loop()
         case 5: {
             const NetworkReceiveRequest18 *request = reinterpret_cast<const NetworkReceiveRequest18 *>(payload);
             if (size == request->size_14 + 24)
-                network_udp_receive_request(&sender, request, this);
+                network_udp_receive_request(this, &sender, request);
             break;
         }
         case 6: {

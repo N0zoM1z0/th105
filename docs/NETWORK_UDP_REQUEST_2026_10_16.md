@@ -1,6 +1,22 @@
 # UDP request routing and peer admission
 
-## Measure the request in the receive-loop link (2026-12-10)
+## Declare the owner first and let LTCG recover the private entry
+
+Declare the ordinary `__stdcall` parameters in owner, sender, packet order.
+The real receive-loop link still passes sender in ECX, packet in EDX and owner
+on the stack. It now stores the three `/GS` parameter copies in native order
+at `0x004155AA`, `0x004155AE` and `0x004155B2`. The first 147 bytes match;
+the complete 1,355-byte body is down from 30 to **24 differing bytes**, with
+all 38 call sites and 39 relocation fields replayed. The handler and callback
+unwind action match; the peer-lock unwind still differs by one byte.
+
+The receive loop and its four linked peers stayed exact, including the call
+at `0x0041DA9E`. The standalone thread entry stayed exact too. Standalone
+COFF no longer reproduces the request's private frame and emits 1,371 bytes;
+use the caller's LTCG context to tune the request. See
+`build/receive-next/request-owner-first-{proof,link,entry}-8.json`.
+
+## Earlier: measure the request in the receive-loop link (2026-12-10)
 
 A scratch comparison of `0x00415560` in `exact-first-network-rejection`
 finds 30 unequal bytes in the 1,355-byte body, versus 53 in standalone
@@ -9,15 +25,14 @@ second unwind action match; the first unwind action differs by one byte.
 The five accepted bodies in the receive-loop unit replayed exact. The
 request itself is not yet a comparison in that unit.
 
-LTCG also makes a const reference or pointer to the insertion pair emit
-exactly the same request body as `ReceivePeerInsertBinding`. That differs
-from the standalone failure below. Neither form moves the pair from
-`ESP+0x44` to the target's `ESP+0x40`. Changing it to a temporary or using
-`make_pair` is also byte-neutral; moving the packet-size calculation past
-reply construction changes the extent. The remaining slot reuse is not
-explained by any of these source changes. Keep the selected source; see
-`build/receive-next/request_probe.py` and `request-*-shapes-dec10.log` in
-that directory.
+LTCG makes a const reference or pointer to the insertion pair emit the
+same body as `ReceivePeerInsertBinding`. The insertion pair stays at
+`ESP+0x20` instead of native `+0x1C`, measured before the insertion-call
+pushes. The `+0x44` and `+0x40` displacements in the earlier callback setup
+refer to the reply-data out parameter, not the pair. A temporary or
+`make_pair` is byte-neutral; moving the packet-size calculation past reply
+construction changes the extent. See `build/receive-next/request_probe.py`
+and `request-*-shapes-dec10.log` in that directory.
 
 The linked stack trace confirms that the insertion pair and final packet
 size still interfere, even though LTCG fixes the frame reservation. Neither
