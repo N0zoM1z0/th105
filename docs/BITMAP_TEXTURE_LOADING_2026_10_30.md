@@ -1,5 +1,29 @@
 # Bitmap texture fallback and pixel upload source
 
+## Which spill groups change when the RLE rows are split (2026-12-10)
+
+The selected link still has 65 differences across the complete 1,041-byte
+payload. The strict byte counts by arm are 4 in indexed RLE, 31 in WORD
+RLE, 6 in DWORD RLE and 24 in indexed raw. Neither raw direct-color arm
+nor either switch table differs.
+
+C2 puts the shared RLE row pointer in the incoming `bits` slot together
+with the indexed RLE pixel pointer and the raw DWORD stride. The local
+at settled `ESP+0x10` holds indexed and WORD RLE `y`. A WORD-only typed
+row moves the WORD row to `+0x10` and its `y` to the `bits` slot (`+0x28`),
+as in native, but also moves the DWORD row and color. The stores in the
+WORD prologue and row latch still run in the wrong order. The best split
+control has 78 differences. Splitting either WORD or DWORD produces the
+same pre-sort groups, so moving the other declaration does not fix that
+trade-off. See `build/bitmap-current/row-trials.log` and `*.stack` there.
+
+Making indexed RLE's row advance explicit preserves both dispatches but
+swaps two stores just before the row loop (69 differences); it does not
+fix the early zero/shift order. A typed indexed-raw row fixes the loop's
+source/destination register roles but changes the common entry. Keep the
+selected source and preserve the common entry when testing that cursor
+split. See `build/bitmap-current/{indexed-rows,raw-trials}.log`.
+
 ## Upload stack homes in the RLE cases (2026-12-09)
 
 The remaining `0x0041AE60` differences are register and stack-home choices in
