@@ -1,5 +1,24 @@
 # Application control worker `0x004081E0`
 
+## A 256-byte caption reproduces the aligned startup
+
+In the bootstrap link, changing only the caption array from 260 to 256
+bytes matches the first 118 bytes of the worker, up to its running flag
+check at `0x00408256`. It recovers the `0x11C` frame, the native owner, FP
+word and listener homes, and both immediate `_controlfp_s` cleanups without
+losing the initial EBX clear. The prefix replay verifies three relative
+calls and two absolute fields in `build/worker-current/short-startup-continue6.json`.
+The caption's actual declared size is not known from the target; the
+256-byte control uses a real caption buffer, not a dummy frame slot.
+
+Reusing the FP output word for readiness reaches the same reservation but
+puts the state four bytes too low. The shorter-caption control leaves the
+state at its native homes. Its remaining body is still 790 bytes: it tests
+running against BL instead of an immediate zero, does not clear EBX on
+the back edges, and writes extra EH states. Keep the selected 771-byte
+source for now and use the 118-byte prefix as the startup witness. See
+`build/worker-current/{owner-layout,leading-snapshot,short-caption}-continue6.log`.
+
 ## The real bootstrap link keeps the startup cleanups separate (2026-12-10)
 
 The existing `cross-v106a-application-scene-lifecycle` link gives the worker
