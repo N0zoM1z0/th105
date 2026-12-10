@@ -1,5 +1,24 @@
 # UDP request routing and peer admission
 
+## Measure the request in the receive-loop link (2026-12-10)
+
+A scratch comparison of `0x00415560` in `exact-first-network-rejection`
+finds 30 unequal bytes in the 1,355-byte body, versus 53 in standalone
+COFF. It replays 30 relative and 9 absolute fields. The EH handler and
+second unwind action match; the first unwind action differs by one byte.
+The five accepted bodies in the receive-loop unit replayed exact. The
+request itself is not yet a comparison in that unit.
+
+LTCG also makes a const reference or pointer to the insertion pair emit
+exactly the same request body as `ReceivePeerInsertBinding`. That differs
+from the standalone failure below. Neither form moves the pair from
+`ESP+0x44` to the target's `ESP+0x40`. Changing it to a temporary or using
+`make_pair` is also byte-neutral; moving the packet-size calculation past
+reply construction changes the extent. The remaining slot reuse is not
+explained by any of these source changes. Keep the selected source; see
+`build/receive-next/request_probe.py` and `request-*-shapes-dec10.log` in
+that directory.
+
 ## Direct LTCG call: native frame and argument transport (2026-12-09)
 
 Call the request directly from receive case 5 and read the peer through
