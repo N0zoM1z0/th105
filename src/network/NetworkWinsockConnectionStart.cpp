@@ -57,7 +57,7 @@ char NetworkWinsockReceiveView::start_connection(const char *endpoint,
             NetworkReceiveHostEntry *host = gethostbyname(endpoint);
             if (!host)
                 return 0;
-            const char *address = host->addresses_0c[0];
+            const char *const &address = host->addresses_0c[0];
             if (!address)
                 return 0;
             connection_endpoint_0a0.address_04 =

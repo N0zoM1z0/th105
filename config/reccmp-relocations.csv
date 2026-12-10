@@ -1048,6 +1048,8 @@ __imp__CreateThread@24,0x006C0138,b8562e00,0,TH105 1.06a PE import table maps IA
 __ehhandler$?initialize_runtime_4404f0@CMenuEnd@th105@@QAEXXZ,0x006B9098,8b5424088d42908b4a8c33c8e87c0cfd,0,Current 1.06a CMenuEnd::initialize_runtime 0x004404F0 pushes EH handler 0x006B9098; canonical 16-byte prefix attested 2026-08-30.,address
 __imp__closesocket@4,0x006C0270,03000080,0,TH105 1.06a WS2_32 import table FirstThunk 0x006C0264 lists ordinal 3 closesocket at slot +0x0C; canonical ordinal IAT bytes attested 2026-08-30,literal
 __imp__htonl@4,0x006C0284,08000080,0,TH105 1.06a WS2_32 ordinal 8; thunk 0x006898DE used by the connection worker and bound by the VC8 SDK import member,literal
+__imp__inet_addr@4,0x006C0264,0b000080,0,TH105 1.06a WS2_32 ordinal 11; thunk 0x006898AE used by the connection starter,literal
+__imp__gethostbyname@4,0x006C0288,34000080,0,TH105 1.06a WS2_32 ordinal 52; thunk 0x006898E4 used by the connection starter,literal
 __imp__shutdown@8,0x006C0280,16000080,0,TH105 1.06a WS2_32 import table FirstThunk 0x006C0264 lists ordinal 22 shutdown at slot +0x1C; canonical ordinal IAT bytes attested 2026-08-30,literal
 __imp__WSACleanup@0,0x006C0294,74000080,0,TH105 1.06a WS2_32 import table FirstThunk 0x006C0264 lists ordinal 116 WSACleanup at slot +0x30; canonical ordinal IAT bytes attested 2026-08-30,literal
 _g_winsock_ref_lock,0x006FA264,00000000,0,Current NetworkWinsock shutdown 0x00412FD0 enters and leaves the loader-zero process-wide Winsock critical section at 0x006FA264 around the reference count; target address attested 2026-08-30,address

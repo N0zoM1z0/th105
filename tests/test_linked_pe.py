@@ -1679,7 +1679,8 @@ class LinkedPeTests(unittest.TestCase):
                 "link_data_targets": ["_app=app"], "functions": [{"symbol_base": "_worker@4"}],
                 "link_import_targets": ["_sendto@24=0x006898CC", "_recvfrom@24=0x006898BA",
                     "_ntohs@4=0x006898D2", "_htons@4=0x006898D8", "_socket@12=0x006898B4",
-                    "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_htonl@4=0x006898DE"]}
+                    "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_htonl@4=0x006898DE",
+                    "_inet_addr@4=0x006898AE", "_gethostbyname@4=0x006898E4"]}
         linked.validate_contract(unit, {"app"})
         for imports in [None, "_sendto@24=0x006898CC", ["_sendto@24=6898CC"],
                         ["_connect@12=0x006898B4"], ["_sendto@24=0x006898CC"] * 2]:

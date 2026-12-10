@@ -60,6 +60,12 @@ SDK_IMPORTS = {
     "_htonl@4": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 8,
                  "iat": "__imp__htonl@4",
                  "member_sha256": "6de876fd4bc401b2d08266480f0b0b5fd7cc775ee65988e336c9cbee89c846d4"},
+    "_inet_addr@4": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 11,
+                     "iat": "__imp__inet_addr@4",
+                     "member_sha256": "ae39668f66a9ca9fed3e3648270eb3aa878a25eb3554d4c520b040f81cdb91ed"},
+    "_gethostbyname@4": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 52,
+                         "iat": "__imp__gethostbyname@4",
+                         "member_sha256": "e9d4198b3d164edfe77157e5d8e7a8d302575e6bbd53d926bb83325a058d1e41"},
 }
 
 

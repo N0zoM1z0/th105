@@ -109,18 +109,15 @@ addend must have its exact ledger bytes in the hash-attested original PE;
 IAT names must independently match its import directory. Executable addresses
 are forbidden as absolute data bindings. No existing allowlist is widened.
 
-Optional `link_import_targets = ["_sendto@24=0x006898CC"]` links the actual
-pinned SDK archive. This narrow registry supports only the independently
-hashed i386 code/ordinal20 short import member, with exact `_sendto@24` symbol
-and WS2_32 DLL identity. The target must be an excluded, executable six-byte
-candidate containing `FF25` to the independently attested ordinal 20 IAT slot;
-its literal bytes and zero addend are checked. Comparison requires the source
-PE's actual ordinal import, matching linker symbol/library ownership and the
-function's explicit callee mapping to agree with that contract. pefile's
-convenience name for an ordinal import never replaces the ordinal identity.
-Named or different-ordinal SDK calls, arbitrary libraries and executable
-absolute bindings remain rejected. The source calls the ordinary stdcall API;
-the real library/linker supplies its thunk. See [the send-worker evidence](NETWORK_UDP_SEND_WORKER_2026_10_16.md).
+Optional `link_import_targets = ["_sendto@24=0x006898CC"]` links the pinned
+SDK archive. Each registered Winsock function names one independently hashed
+i386 short import member with its symbol, ordinal and DLL identity. The target
+must be an excluded executable six-byte `FF25` thunk to that ordinal's
+attested IAT cell. Comparison checks the source ordinal import, linker symbol
+and library owner, and explicit callee mapping. pefile's convenience name
+never replaces the ordinal. The source calls the ordinary stdcall API; the
+real SDK link supplies the thunk. See the [send worker](NETWORK_UDP_SEND_WORKER_2026_10_16.md)
+and [connection starter and worker](NETWORK_UDP_CONNECTION_2026_10_16.md).
 
 The link must resolve every symbol without `/FORCE`, linker errors or linker
 warnings. Compiler/linker environment overrides are cleared. Output is a

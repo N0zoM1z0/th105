@@ -19058,18 +19058,32 @@ symbol_base = "_network_winsock_connection_thread@4"
 rel32_targets = ["_memcpy=0x0068AA30", "_htonl@4=0x006898DE", "_htons@4=0x006898D8", "_socket@12=0x006898B4", "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_ntohs@4=0x006898D2", "_sendto@24=0x006898CC", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25"]
 
 [units.exact-first-network-connection-start]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/network/NetworkWinsockConnectionStart.cpp"
-object = "build/match-units/ExactFirst_NetworkConnectionStart.obj"
-profile = "vc8-sp1-probe-o2"
+object = "build/match-units/ExactFirst_NetworkConnectionStart.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
-notes = "Ordinary COFF connection-start owner; preserves the native thiscall from the receive loop. The body remains nonexact."
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+linked_coff_sources = ["src/platform/BattleThreadHandleRuntime.cpp"]
+linked_cil_sources = [{ source = "src/network/NetworkWinsockConnectionWorker.cpp", inline_mode = "default" }]
+preserve_public_members = ["??1NetworkReceiveLock@th105@@QAE@XZ"]
+link_code_addresses = ["_network_winsock_connection_thread@4=0x00415D60"]
+link_import_targets = ["_inet_addr@4=0x006898AE", "_htons@4=0x006898D8", "_gethostbyname@4=0x006898E4"]
+link_data_targets = [
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8",
+  "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
+  "__imp__timeGetTime@0=__imp__timeGetTime@0",
+]
+notes = "Native connection starter with its real handshake worker. The COFF start provider preserves thiscall; the scoped lock cleanup preserves its ECX destructor entry."
 
 [[units.exact-first-network-connection-start.functions]]
 address = "0x00415340"
 symbol_base = "?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"
-rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30", "_htons@4=0x006898D8", "_inet_addr@4=0x006898AE", "_gethostbyname@4=0x006898E4", "?clear_connection_endpoints@th105@@YGXAAV?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@@Z=0x004161E0", "?push_back@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAEXABUNetworkReceiveAddress16@th105@@@Z=0x00416160", "?start@BattleThreadHandle@th105@@QAE_NP6GKPAX@Z0@Z=0x00414600"]
-dir32_targets = ["__ehhandler$?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z=__ehhandler$?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"]
+eh_cleanup = { handler = "0x006BE158", info = "0x006E488C" }
+rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30", "_htons@4=0x006898D8", "_inet_addr@4=0x006898AE", "_gethostbyname@4=0x006898E4", "?clear_connection_endpoints@th105@@YGXAAV?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@@Z=0x004161E0", "?push_back@?$vector@UNetworkReceiveAddress16@th105@@V?$allocator@UNetworkReceiveAddress16@th105@@@std@@@std@@QAEXABUNetworkReceiveAddress16@th105@@@Z=0x00416160", "?start@BattleThreadHandle@th105@@QAE_NP6GKPAX@Z0@Z=0x00414600", "??1NetworkReceiveLock@th105@@QAE@XZ=0x00401870", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
 [units.exact-first-network-receive-lock]
 kind = "probe"

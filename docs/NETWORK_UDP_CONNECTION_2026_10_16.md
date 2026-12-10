@@ -1,5 +1,20 @@
 # UDP connection and handshake-worker link closure
 
+## The starter matches with a COFF thread-start provider (2026-12-10)
+
+`0x00415340` now matches **542/542**, plus the 79 bytes of lock cleanup EH.
+Compile `BattleThreadHandleRuntime.cpp` as COFF in the starter's LTCG unit:
+this keeps the real `start` call in thiscall form instead of inlining
+`CreateThread`. Preserve the lock destructor's ECX entry for the cleanup
+funclet. The starter pushes the real linked worker's address at `0x004154EB`.
+
+With those boundaries, the remaining 24 differing bytes were register
+choices. Binding the DNS result to `const char *const &` restores the load
+into EAX and the schedule of the two endpoint copies, the handoff address
+and the unlock. Changing only the pointed-to type or naming the DWORD value
+left all 24 differences. The targeted worker and receive units stay exact;
+see `build/receive-next/handshake/{start-formal,worker-start-ref,rejection-start-ref}-dec10.json`.
+
 ## The connection worker is exact with its starter in the link (2026-12-10)
 
 `0x00415D60` now matches all **1,009 bytes** in
@@ -21,8 +36,7 @@ The native comparison covers 17 relative calls and five absolute fields.
 The four new SDK bindings attest the pinned `socket`, `bind`, `closesocket`
 and `htonl` short import members and their canonical ordinal thunks. All five
 accepted receive-loop comparisons also replayed exact. See
-`build/receive-next/handshake/{formal,rejection}-dec10.json`. The starter is
-link context, not an exact match yet.
+`build/receive-next/handshake/{formal,rejection}-dec10.json`.
 
 ## Earlier: the worker's extra frame word is alignment padding (2026-12-09)
 
