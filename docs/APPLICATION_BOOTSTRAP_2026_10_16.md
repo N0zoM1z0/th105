@@ -1,5 +1,20 @@
 # Application bootstrap and its private helper island
 
+## Snapshot the startup bindings before publishing them
+
+Collect HWND, instance and the normalized mode flag from the copied options
+before writing them to the application and global state. This moves the flag
+comparison at `0x00407DBB` ahead of the window and instance loads, as in the
+target. The aligned bootstrap `0x00407DA0` drops from 35 to **23 differences
+in 472 bytes**, with all 13 relative and 12 absolute fields replayed. The first
+remaining difference is the instance load at `0x00407DC2`: ESI instead of ECX.
+The two virtual `initialize` calls still exchange EAX and EDX.
+
+Audio, IME and gamepad remain exact in the same link, and the standalone
+window-path helper remains 137/137. The graphics callee emits the same 541
+bytes and the caller's private argument transport is unchanged. See
+`build/application-bootstrap-work/snapshot-{proof,linked,window}-13.json`.
+
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 
 `exact-first-application-bootstrap-linked` compiles the bootstrap root with
@@ -23,10 +38,9 @@ gives the target's full-width `size()` and `movzx`. Mouse initialization
 The bootstrap declarations now name the real callees: `0x00401430` is
 `initialize_render_mode_manager`, `0x0040D620` is
 `initialize_gamepad_devices` and `0x0040D810` is `initialize_mouse_device`
-(its result is ignored). The root itself still differs from `+0x1B`
-(store scheduling around the option copy) and in its call to
-`initialize_graphics`, which the target makes with a private register ABI;
-graphics (`0x004147E0`) also realigns its own frame. Both remain open.
+(its result is ignored). The linked `AngleLookup.cpp` input gives the graphics
+call at `0x00407E43` its native private argument transport. Graphics itself
+(`0x004147E0`) still needs to recover the realigned frame and body.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-application-bootstrap-linked --compare --json

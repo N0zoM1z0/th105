@@ -92,9 +92,15 @@ static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags
 bool ApplicationState::initialize(const ApplicationStartupOptions *options)
 {
     options_08 = *options;
-    window_00 = options_08.window_00;
-    instance_04 = options_08.instance_04;
-    g_bootstrap_mode = options_08.flag_27 != 0;
+    struct StartupBindings {
+        void *window, *instance;
+        bool mode;
+    };
+    const StartupBindings bindings = {options_08.window_00, options_08.instance_04,
+        options_08.flag_27 != 0};
+    window_00 = bindings.window;
+    instance_04 = bindings.instance;
+    g_bootstrap_mode = bindings.mode;
     manager_074 = static_cast<CSceneManager *>(options_08.application_callbacks_14);
     fade_078 = static_cast<CFade *>(options_08.secondary_callbacks_1c);
     timeBeginPeriod(1);
