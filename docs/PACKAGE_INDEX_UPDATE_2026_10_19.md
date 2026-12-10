@@ -1,5 +1,31 @@
 # Package-index registration, 2026-10-19
 
+## Inherit alignment from the real archive loader
+
+The archive loader at `0x0041BA70` aligns its stack before its sole call to
+registration. In its real LTCG link, build registration for speed without
+exporting it or over-aligning the hash, and keep the node constructor out of
+line. Registration then uses the native `0x54` frame and one `RET 16`,
+without `AND ESP,-8`. The first 72 bytes and the 22-byte common epilogue
+match at `0x0041BCF0`; the first divergence is the key setup for `find`.
+The prefix replay checks the hash call, security cookie and handler address.
+
+Both the 689-byte speed control and the 577-byte `/Ob1` cleanup control
+match the 27-byte handler, 36-byte FuncInfo, 32-byte unwind map and 11-byte
+allocation rollback. The latter also puts all three other cleanup receivers
+at their native frame offsets, but passes them in ESI rather than ECX/EAX.
+The constructor still uses a 73-byte private `RET 12` entry, so neither
+control can replace the selected source. Retaining hash over-alignment keeps
+the 84-byte constructor but brings back an EBP frame and four returns. Adding
+the real opener does not reconcile those choices in this link.
+
+The unchanged archive-store unit still matches the 629-byte loader and its
+EH, and the separately scoped constructor and converting-pair comparisons
+still match. See `build/package-node-work/registration-prefix-7.json`, the
+`registration-{context,cleanup}-7.log` controls and
+`build/package-loader-work/replay-7.json`. Keep the real aligned caller while
+recovering the native constructor, `find` and pair cleanup interfaces.
+
 ## Observed target and ownership
 
 Original Japanese 1.06a SHA256 is
