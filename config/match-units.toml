@@ -20464,8 +20464,8 @@ source = "src/assets/TextFontRendererLinked.cpp"
 object = "build/match-units/ExactFirst_TextFontRenderer.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
-linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringOperations.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontOwner.cpp"]
-notes = "Exact 326-byte renderer through the private CIL parser with inherited alignment. The font lifecycle and configuration stay in COFF; LTCG sees the real color helpers. Preserve the SDK checked subscript, grower and cleanup interfaces. The parser body remains nonexact."
+linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringOperations.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontOwner.cpp", "src/library/StringDequeMapAllocation.cpp"]
+notes = "Exact 326-byte renderer through the private aligned CIL parser. Native COFF supplies the font owner and the SDK cdecl map allocator; LTCG sees the color helpers. The SDK deque interfaces stay at their native thiscall boundary. The parser body remains nonexact."
 preserve_public_members = [
   "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z",
   "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z",

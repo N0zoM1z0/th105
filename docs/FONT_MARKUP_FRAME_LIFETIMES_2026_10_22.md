@@ -19,6 +19,12 @@ loop's address sum, `br` arithmetic/store schedule, saving the Ruby origin,
 and the register used to scale the Ruby height. The comparison and cleanup
 proof are `build/markup-next/{parser-tidy,deque-tidy}-11.json`.
 
+The grower also matches all 341 bytes in this link once the VC8 map allocator
+is instantiated in native COFF. This restores the cdecl call with two stack
+arguments and all seven grower relocations, just as in the CSV link. The
+parser stays at 32 differences and the renderer stays exact. See
+`build/markup-next/deque-growmap-11.json`.
+
 ## Keep the color calls visible to LTCG
 
 With the token locals in their native homes, keep the owner in COFF and put

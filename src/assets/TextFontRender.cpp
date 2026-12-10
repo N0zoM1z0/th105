@@ -15,6 +15,9 @@ extern template int std::string::compare(size_t, size_t, const char *, size_t) c
 extern template bool std::operator==(const std::string &, const char *);
 extern template std::string &std::string::assign(const char *, size_t);
 #endif
+#ifdef TH105_FONT_MARKUP_CIL
+extern template std::string **std::_Allocate(unsigned int, std::string **);
+#endif
 
 struct HWND__;
 
