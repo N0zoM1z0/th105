@@ -16,6 +16,17 @@ constructor and recover those two boundaries next. See
 `build/package-node-work/path-ctor-14.json` and
 `build/package-node-work/path-selected-{ctors,store,csv}-14.json`.
 
+A narrower `/Ob1` control outlines only the const-key pair conversion,
+inlines the first value copy and saves the chain successor across explicit
+release. It emits the native 628-byte extent with both constructors exact
+(84 and 82 bytes), the same 72-byte prefix and 22-byte epilogue, and the same
+106 matching EH bytes. The epilogue still sits before the append block.
+`find` is only 106 bytes and pops no arguments; three normal cleanup sites
+call the deleting destructor instead of the ordinary destructor. Qualifying
+the recursive destructor eliminates that substitution but also prevents the
+normal cleanup from inlining. Keep this as a control, not the selected body.
+See `build/package-node-work/paired-context{-eh,}-14.json`.
+
 ## Inherit alignment from the real archive loader
 
 The archive loader at `0x0041BA70` aligns its stack before its sole call to
