@@ -1,6 +1,24 @@
 # UDP probe and timeout worker
 
-## One SIB byte left under LTCG (2026-12-08)
+## Inlining the per-peer send closes the match (2026-12-10)
+
+`probe_peer` owns one iteration's lock, report send, counter update and wait.
+VC8 inlines it into `0x00416F40` and now uses the native `[EAX+EBX+10]` at
+`0x004170A4`. The complete `exact-first-network-probe-thread-linked` replay
+is **692/692**, including both loop-alignment instructions, nine relative
+and twelve absolute relocation fields. See `build/udp-probe-linked/exact-dec10.json`.
+
+The helper takes the state by reference and binds its address locally.
+Using the reference directly or passing a pointer instead restores the
+one-byte mismatch. The read-only C2 traces in `build/udp-probe-linked/`
+show why: the inlined `vector::operator[]` copy for the slot check moves
+from symbol `0x189` to `0x18B`, whose weight `0x1C008` outranks the new
+induction variable's `0x1A600`. The counter access still sorts the other
+way. This is a source scope for a real operation, not a new call in the
+native body. Try wrapping complete operations, not just address
+expressions, for the remaining Scenario operand sorts.
+
+## Earlier: one SIB byte left under LTCG (2026-12-08)
 
 `exact-first-network-probe-thread-linked` emits the complete 692-byte worker
 with the native aligned GS frame, the ten-byte loop padding at `0x00417046`,
@@ -137,14 +155,11 @@ python3 scripts/audit-candidate-boundaries.py 0x00416F40 --json
 scripts/repo-python scripts/build.py --unit exact-first-network-probe-thread-linked --compare --json
 ```
 
-The comparison reports one differing byte at `0x004170A4` until the operand
-order is fixed.
-
 The origin rule pins the full 692-byte hash, callback operand, CreateThread
-IAT load, event IATs, real removal call and native sendto thunk IAT operand.
-One game function moves from review to authored/source-present, with no
-new exact credit or compiler/library exclusion. No accepted unit shares a
-changed source/header/flag, so verification is limited to this new unit.
+IAT load, event IATs, removal call and native sendto thunk IAT operand.
+The 2026-12-10 linked comparison adds exact credit for the full body. The
+initializer binds the callback by target address; it does not compile the
+worker source in its comparison unit.
 
 IDA preflight identifies a different executable and is not used for analysis.
 Direct Ghidra independently attests executable/program SHA, base, entry

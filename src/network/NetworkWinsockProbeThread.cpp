@@ -48,6 +48,23 @@ struct NetworkUdpProbeWorkerView {
     unsigned int state_144;
 };
 
+static __forceinline void probe_peer(NetworkUdpProbeWorkerView &state, unsigned int slot,
+    const NetworkProbeReport5 &report, void *timer_event, unsigned long wait_ms)
+{
+    NetworkUdpProbeWorkerView *const owner = &state;
+    EnterCriticalSection(&owner->peer_lock_120.critical_section_04);
+    if (owner->peers_108[slot].slot_10 != -1) {
+        sendto(owner->socket_028, reinterpret_cast<const char *>(&report), 5, 0,
+               owner->peers_108[slot].endpoint_00, 16);
+        if (owner->peers_108[slot].probe_count_14++ >= 10)
+            reinterpret_cast<NetworkWinsockPeerRemovalView *>(owner)->remove_peer(slot);
+        LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
+        WaitForSingleObject(timer_event, wait_ms);
+    } else {
+        LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
+    }
+}
+
 extern "C" unsigned long __stdcall network_udp_service_thread_416f40(void *parameter)
 {
     NetworkUdpProbeWorkerView *owner = static_cast<NetworkUdpProbeWorkerView *>(parameter);
@@ -71,17 +88,7 @@ extern "C" unsigned long __stdcall network_udp_service_thread_416f40(void *param
         }
         LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
         for (slot = 0; slot < owner->peers_108.size(); ++slot) {
-            EnterCriticalSection(&owner->peer_lock_120.critical_section_04);
-            if (owner->peers_108[slot].slot_10 != -1) {
-                sendto(owner->socket_028, reinterpret_cast<const char *>(&report), 5, 0,
-                       owner->peers_108[slot].endpoint_00, 16);
-                if (owner->peers_108[slot].probe_count_14++ >= 10)
-                    reinterpret_cast<NetworkWinsockPeerRemovalView *>(owner)->remove_peer(slot);
-                LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
-                WaitForSingleObject(timer_event, wait_ms);
-            } else {
-                LeaveCriticalSection(&owner->peer_lock_120.critical_section_04);
-            }
+            probe_peer(*owner, slot, report, timer_event, wait_ms);
         }
         EnterCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
         if (owner->state_144 == 0) {

@@ -81,7 +81,6 @@ COFF probe:
   `0x00411DF0`.
 
 Open in the same family:
-- Probe worker `0x00416F40`: one SIB byte (operand order, below).
 - UDP initialize `0x00412E10`: the `/Ob0` CIL pattern fixes `_Assign_n`;
   what remains is ESI/EDI colouring. Its `CreateThread` callbacks can now be
   bound with `link_code_targets` (see the
@@ -295,7 +294,8 @@ Checked and not solved this way:
   once it is not exported.
 - UDP request `0x00415560`: inherited in the rejection link, with the native
   frame. Only stack homes, the `/GS` copy store order and one SIB base/index
-  order remain. The probe worker `0x00416F40` has the same SIB difference.
+  order remain. The same kind of SIB difference is now closed in the
+  [UDP probe worker](NETWORK_UDP_PROBE_WORKER_2026_10_16.md).
 - Owner destructor `0x00412CC0`: a different problem, an EH state; see
   [the packet pool note](NETWORK_UDP_PACKET_POOL_2026_10_16.md#owner-destructor-eh-states-2026-12-09).
 
@@ -322,8 +322,10 @@ differing sites, then look for a source shape that produces it:
 - Scenario sums: 120–296 more named symbols are needed before the
   continuation. See the
   [Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md#the-continuation-sums-need-120296-more-named-symbols-2026-12-08).
-- Probe worker: the `slot_10` `_Myfirst` copy must be ≡ 3 (mod 4). See the
-  [probe note](NETWORK_UDP_PROBE_WORKER_2026_10_16.md).
+- The probe worker `0x00416F40` is now exact. Moving the whole per-peer
+  send into an inline helper with a reference parameter and a local
+  pointer changed the `_Myfirst` copy from `0x189` to `0x18B` without
+  affecting other bytes. See the [probe note](NETWORK_UDP_PROBE_WORKER_2026_10_16.md).
 
 ## Start with Scenario `0x00458440`
 
