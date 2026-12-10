@@ -19,6 +19,13 @@ explained by any of these source changes. Keep the selected source; see
 `build/receive-next/request_probe.py` and `request-*-shapes-dec10.log` in
 that directory.
 
+The linked stack trace confirms that the insertion pair and final packet
+size still interfere, even though LTCG fixes the frame reservation. Neither
+interferes with the redirect count or scaled slot index. Naming just the
+returned iterator does not change the body, but naming the entire returned
+pair changes the extent. See `build/receive-next/request-selected.stack.txt`
+and `request-offer-shapes-dec10.log`.
+
 ## Direct LTCG call: native frame and argument transport (2026-12-09)
 
 Call the request directly from receive case 5 and read the peer through

@@ -15,6 +15,12 @@ capacity load at `0x00458A57` remain. The converted snapshot did not fix
 the pop's register allocation. See `build/scenario-next/converted-end-coverage-dec10.json`
 and the `converted-{endpoints,pop}-dec10.log` trials.
 
+Using converted lengths for both wait-arm endpoints instead fixes
+`0x00458F4F`, but loses the other continuation sum and three wait bytes.
+Giving those wait endpoints separate helpers loses both continuation sums.
+Keep the wait arm unchanged. These controls are in
+`build/scenario-next/{wait-seeds,split-wait-shapes}-dec10.log`.
+
 ## Earlier: the guarded load also changes register allocation (2026-12-10)
 
 The selected unit still has 9 differences across its 6,216-byte payload.
