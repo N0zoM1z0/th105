@@ -269,9 +269,9 @@ static __forceinline std::string::iterator scenario_checked_suffix_end(std::stri
 static __forceinline std::string::iterator scenario_checked_continuation_end(std::string &text)
 {
 #if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
-    // Reuse the captured length for the continuation endpoint's upper check.
+    // Keep the converted 32-bit length alive through the upper check.
     const char *const bytes = text.data();
-    const size_t length = text.size();
+    const unsigned long &length = text.size();
     char *const cursor = const_cast<char *>(bytes + length);
     _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
         reinterpret_cast<size_t>(cursor) <= length + reinterpret_cast<size_t>(text.data()));
@@ -467,7 +467,7 @@ signed char CScenarioData::update()
                 s.state_50c = 1;
             } else if (continuation) {
                 s.string_4b8.erase(scenario_checked_continuation_end(s.string_4b8) - 1,
-                    s.string_4b8.end());
+                    scenario_checked_continuation_end(s.string_4b8));
                 s.rebuild_text(&s.string_4b8);
                 s.state_510 = 1;
                 s.state_50c = 1;

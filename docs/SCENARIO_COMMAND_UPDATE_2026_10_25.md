@@ -1,6 +1,21 @@
 # Scenario command interpreter 00458440
 
-## The guarded load also changes register allocation (2026-12-10)
+## Use the converted length for both continuation endpoints (2026-12-10)
+
+Use the same checked-end helper for both iterators in the continuation
+`erase`, and bind its length as `const unsigned long &`. On VC8 x86 that
+binds a converted 32-bit temporary. The upper check for the iterator that
+retreats one byte now adds into EDX at `0x00458F8B`. Calling the helper at
+only one endpoint or taking the length by value leaves both sums wrong.
+
+The complete replay drops from nine to **seven differences in 6,216 bytes**.
+All 23 switch words, 280 relocation fields, 230 call sites and 250 EH bytes
+agree. The unchanged endpoint's sum at `0x00458F4F` and the result pop's
+capacity load at `0x00458A57` remain. The converted snapshot did not fix
+the pop's register allocation. See `build/scenario-next/converted-end-coverage-dec10.json`
+and the `converted-{endpoints,pop}-dec10.log` trials.
+
+## Earlier: the guarded load also changes register allocation (2026-12-10)
 
 The selected unit still has 9 differences across its 6,216-byte payload.
 The target's two inline deque pops have identical mutation bytes, but the

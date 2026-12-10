@@ -8,9 +8,9 @@ See [generated progress](PROGRESS.md) for accepted authored bytes and
 ## Where to pick up (2026-12-10)
 
 1. [Scenario `0x00458440`](#start-with-scenario-0x00458440), the largest
-   remaining authored body, still differs at three sites. A guarded scalar
-   capacity fixes the load order but changes register allocation; the two
-   string sums still require different symbol numbering.
+   remaining authored body, now differs at two sites. Both continuation
+   endpoints use the converted length and the retreating endpoint matches.
+   The other upper sum and result pop's guarded capacity load remain.
 2. [Design `0x0040B000`](#other-high-priority-roots) still differs in 88
    bytes. The number arm now uses SDK `push_back` with unchanged code.
    Preserve the input record; look at the later spills and the gauge's
@@ -331,7 +331,7 @@ differing sites, then look for a source shape that produces it:
 ## Start with Scenario `0x00458440`
 
 [`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
-largest nonexact authored function. Its selected COFF object has **9 differences
+largest nonexact authored function. Its selected COFF object has **seven differences
 in 6,216 bytes**: 6,121 callable bytes plus dispatch alignment and table.
 All 23 destinations, 250 EH bytes and 230 ordered calls match.
 
@@ -340,28 +340,25 @@ timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-s
 ```
 
 A mismatch is expected. Count and list the differing bytes with the local
-helper (re-checked on 2026-12-10: 9 bytes, at the three sites below):
+helper:
 
 ```sh
 scripts/repo-python build/tools/canonical_diff.py exact-first-scenario-command-update 0x00458440 --list
 ```
 
-The older witness that also checked every EH region and ordered call was
-deleted with its helper on 2026-12-09. Its last result, with all of them
-matching, is `build/scenario-next/result-remaining-coverage.json`.
+The complete switch, call-site and EH replay is
+`build/scenario-next/converted-end-coverage-dec10.json`.
 
 - **Result pop `0x00458A57`:** Move the capacity load after the zero-count
   branch while keeping EAX for count, EDX for capacity, ECX for head and
   `ADD EAX,-1`. The earlier SDK pop at `0x0045870E` is the native reference.
   Substituting the same helper at the result site changed one switch
   destination and the exit codegen; keep the selected snapshot and staged word.
-- **Continuation upper sums `0x00458F4F` and `0x00458F8B`:** Both follow
-  symbol numbering only. A diagnostic probe with 255–285 inline parameters at
-  the top of `update()` fixes both and changes nothing else, leaving only the
-  pop. Look for a natural source shape that adds a similar number of inline
-  symbols before the continuation; the probe itself is inert and not
-  selectable. See the
-  [Scenario notes](SCENARIO_COMMAND_UPDATE_2026_10_25.md#a-probe-with-about-270-inline-parameters-fixes-both-sums-2026-12-08).
+- **Continuation upper sum `0x00458F4F`:** The converted length matches the
+  later sum at `0x00458F8B`, but this earlier expansion still sorts the data
+  pointer first. Keep both checked endpoints and use the
+  [Scenario sort trace](SCENARIO_COMMAND_UPDATE_2026_10_25.md#screening-renumberings-with-the-sort-tracer-2026-12-09)
+  to separate operand ordering from stack packing.
 
 ## Other high-priority roots
 
