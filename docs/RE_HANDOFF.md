@@ -15,8 +15,9 @@ See [generated progress](PROGRESS.md) for accepted authored bytes and
    bytes. The number arm now uses SDK `push_back` with unchanged code.
    Preserve the input record; look at the later spills and the gauge's
    delayed indexed fetch. The [font markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#a-width-result-record-keeps-the-aligned-private-call)
-   still differs in 199 bytes in COFF. A CIL control now keeps the exact
-   caller, native frame and GS handler together; the parser is 16 bytes short.
+   still differs in 199 bytes in COFF. A CIL control has the native extent,
+   frame and GS handler with the exact caller. Its token and tag exits still
+   shift; keep the COFF parser selected while comparing those sites.
 3. The [UDP connection starter and worker](NETWORK_UDP_CONNECTION_2026_10_16.md)
    are exact. The larger [request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#declare-the-owner-first-and-let-ltcg-recover-the-private-entry)
    is down to 24 differences: the owner-first declaration restores the entry

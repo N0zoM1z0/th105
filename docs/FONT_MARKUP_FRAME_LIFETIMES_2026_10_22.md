@@ -20,13 +20,18 @@ all eight call relocations match. The parser inherits alignment, reserves
 `0x31C` without realigning ESP, reclaims `new[]`'s argument before the copy,
 and reproduces the complete 46-byte GS handler.
 
-The owner-only control still emits 1,728 of the required 1,744 parser bytes.
+The owner-only control emits 1,728 of the required 1,744 parser bytes.
 Moving the color helpers to COFF as well and deriving capacity as `length + 1`
-keeps the exact renderer and handler and puts the allocation at native
-`0x00412029`, but does not restore the body extent. Keep the current COFF
-parser selected. The useful next step is tuning token and Ruby lifetimes in
-this CIL context, now that the call and alignment agree. Proofs:
-`build/markup-next/cil/width9-providers-{o-endpoint,oc-length}-proof.json`.
+puts the allocation at native `0x00412029`. Preserving the real deque's
+checked subscript as a public member then restores the **1,744-byte extent**
+and reproduces that member at `0x00412980` (94 bytes, three calls). The
+renderer and GS handler stay exact. A full parser replay resolves all 63 calls
+and 12 absolute fields; FuncInfo, the unwind map and two cleanup actions
+match. The body still has 1,232 differences, starting at the height-output
+stack home. Keep the current COFF source selected. Inspect the first shifted
+call in the token loop, then the `_Tidy` receiver setup in the tag exits.
+Exporting `_Tidy` too changes the parser back to `RET 4` and breaks the
+renderer. Proof: `build/markup-next/cil/width9-deque-export-s-length-full.json`.
 
 ## Capture the Ruby face before the source height (2026-12-10)
 
