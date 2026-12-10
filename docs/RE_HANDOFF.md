@@ -5,15 +5,18 @@ SHA-256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 See [generated progress](PROGRESS.md) for accepted authored bytes and
 [local artifacts](ARTIFACTS.md) for evidence that is not tracked in Git.
 
-## Where to pick up (2026-12-09)
+## Where to pick up (2026-12-10)
 
-1. [Inherited LTCG stack alignment](#inherited-ltcg-stack-alignment-2026-12-09)
-   closed four functions by adding the missing aligned caller as CIL context.
-   Apply it to the remaining candidates listed there; `draw_rect` and the mouse
-   initializer each need one more source fact.
-2. The parameter-load cluster (`0x0046B940`, the pair predicates, the CV3
-   reader): see [two recurring LTCG differences](#two-recurring-ltcg-differences-2026-12-09).
-3. Scenario's three sites and the large roots in the tables below.
+1. [Scenario `0x00458440`](#start-with-scenario-0x00458440), the largest
+   remaining authored body, still differs at three sites. A guarded scalar
+   capacity fixes the load order but changes register allocation; the two
+   string sums still require different symbol numbering.
+2. [Design `0x0040B000`](#other-high-priority-roots) still differs in 88
+   bytes. The number arm now uses SDK `push_back` with unchanged code.
+   Preserve the input record; look at the later spills and the gauge's
+   delayed indexed fetch. Font markup is the next largest authored body.
+3. For smaller related work, see [inherited LTCG stack alignment](#inherited-ltcg-stack-alignment-2026-12-09)
+   and the [parameter-load cluster](#two-recurring-ltcg-differences-2026-12-09).
 
 `build/match-units/` was emptied in the 2026-12-09 cleanup; build a unit before
 comparing or tracing it.
@@ -33,9 +36,8 @@ scripts/repo-python scripts/report-reconstruction-status.py --category authored 
 `build.py --compare` reports only the first mismatch. To count every
 differing byte of a COFF unit function (relocations resolved, switch tables
 included), use the local `build/tools/canonical_diff.py UNIT ADDRESS --list`.
-On 2026-12-09 it reproduced the counts below for Scenario, the font accent,
-UDP request, worker and start. Design, bitmap and the font markup parser were
-not re-run; none of their inputs changed after 2026-12-07.
+Scenario and Design were checked on 2026-12-10; the font accent, UDP
+request, worker and start were checked on 2026-12-09.
 
 Use the pinned raw PE unless the chosen analyzer session passes the target
 and mapped-byte checks. Run VC8 serially with `timeout` and `nice -n 19`.
@@ -331,7 +333,7 @@ timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-s
 ```
 
 A mismatch is expected. Count and list the differing bytes with the local
-helper (re-checked on 2026-12-09: 9 bytes, at the three sites below):
+helper (re-checked on 2026-12-10: 9 bytes, at the three sites below):
 
 ```sh
 scripts/repo-python build/tools/canonical_diff.py exact-first-scenario-command-update 0x00458440 --list

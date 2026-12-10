@@ -201,9 +201,7 @@ void CDesignBase::load(const char *path)
                 input.integer_digits, input.fractional_digits, 0);
             CDesignObjectBase *const entry = object;
             publish_design_entry(object_tree_20, object_id, entry);
-            const std::list<CDesignObjectBase *>::iterator end = objects_14.end();
-            // This is the SDK insertion used by push_back, without a returned iterator.
-            objects_14._Insert(end, entry);
+            objects_14.push_back(entry);
             break;
         }
         default:

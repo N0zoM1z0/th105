@@ -4,6 +4,24 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Keep the SDK list insertion in the number arm (2026-12-10)
+
+The number arm can use `objects_14.push_back(entry)` like the other arms.
+It emits the same canonical 2,696-byte payload as the explicit SDK `_Insert`,
+including all seven switch words and the same 120 EH bytes. The 88 mismatches
+remain; in particular, changing the list spelling did not move the number
+receiver from `ESP+0x50` to `+0x54`. The full CSV link reproduced its 23
+exact bodies, and the standalone gauge initializer and three base virtuals
+also stayed exact. Reports: `build/design-current/push-back-{linked,coff}-dec10.json`.
+
+Moving the number's width/height, column or spacing file reads out of the
+input record changes the loader's extent. The struct keeps the target's
+address-taken inputs together; the open problem is the later spills of
+converted spacing, column and list receiver, not the file-read destinations.
+Binding column by reference or changing the number-arm list receiver's
+spelling leaves those spills unchanged. See
+`build/design-current/number-trials-dec10.log`.
+
 ## Let LTCG see the rectangle fill without changing its ABI
 
 Give filename, directory, combined path and signature independent locals.
