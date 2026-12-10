@@ -1,5 +1,28 @@
 # Scenario command interpreter 00458440
 
+## The guarded load also changes register allocation (2026-12-10)
+
+The selected unit still has 9 differences across its 6,216-byte payload.
+The target's two inline deque pops have identical mutation bytes, but the
+second SDK expansion in our build uses EDX for zero and EBX for capacity.
+That removes four bytes from the result pop and moves one switch destination.
+It is not enough to reuse `pop_front` from the first site.
+
+Keeping the count by value and reading capacity inside the guard moves the
+load as intended, but colors count EDX and capacity EAX and leaves 585
+differences. Predeclaring capacity, passing it by pointer, or making the
+empty case a separate return all emit the same code. An in-place `--count`
+gives the target's extent and EAX count again (57 differences), but swaps
+ECX/EDX in the head update, uses `SUB EAX,1`, and changes the exit scan.
+Keep the selected snapshot until a shape explains the coloring without
+moving the load above the guard. See `build/scenario-next/{pop-guard,sdk-pop}-dec10.log`.
+
+Capturing the continuation length by reference, in a pair assigned in data/
+length order, or as a pointer-sized signed integer leaves both sums
+unchanged. Binding the unchanged `end()` before the call is byte-neutral
+too. Direct SDK increment and list traversal in the preamble left the same
+nine differences. Look for a real expansion that changes symbol numbering
+without changing stack packing.
 
 ## TU context and LTCG do not renumber the continuation (2026-12-09)
 
