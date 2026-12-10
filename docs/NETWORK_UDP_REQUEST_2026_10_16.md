@@ -16,6 +16,20 @@ COFF no longer reproduces the request's private frame and emits 1,371 bytes;
 use the caller's LTCG context to tune the request. See
 `build/receive-next/request-owner-first-{proof,link,entry}-8.json`.
 
+## Recovering the pair slot alone does not recover size reuse
+
+An eight-byte diagnostic record holding total length and payload length
+moves the insertion pair, peer-lock object and callback data pointer to
+their native homes. Both unwind actions now match. In this control only the
+total length is read from the record: C2 colours the record with the saved
+iterator at `ESP+0x2C`, not with the insertion pair at `+0x1C`. C2 still
+marks the record as interfering with the pair. The other slot moves raise
+the comparison to 38 differences. Reading both fields changes the extent;
+a one-field record or a converted length reference retains 24 differences.
+Keep the scalar. The useful distinction is between reordering colours and
+ending the pair's lifetime before the size spill. See
+`build/receive-next/request-{owner-first,length-send-only}-8.stack.txt`.
+
 ## Earlier: measure the request in the receive-loop link (2026-12-10)
 
 A scratch comparison of `0x00415560` in `exact-first-network-rejection`
