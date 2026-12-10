@@ -1,5 +1,19 @@
 # Package-entry opener, 2026-10-19
 
+## Snapshot the size and archive index together
+
+The size/index record makes VC8 calculate the archive-name index in EAX.
+The `LEA`/`SUB` and both indexed operands at `0x0041C0A2..0x0041C0B2`
+now match. In the complete comparison, 52 of the common 353 bytes differ,
+down from 56; the native extent is 356. The opener still retains the offset
+pointer in EBX instead of reloading it at `0x0041C0DD`. Capturing the offset
+with the other two fields loses the improvement.
+
+All eight relative and eight absolute fields replay, and the 117-byte
+lookup and all 23 accepted CSV entries remain exact. The other nonexact
+payloads in that link are unchanged. See
+`build/package-node-work/opener-15/selected-csv.json`.
+
 ## Scope and target evidence
 
 Observed against original Japanese 1.06a SHA256

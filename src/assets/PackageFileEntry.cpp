@@ -38,11 +38,15 @@ FileHandle __stdcall open_package_file_entry(
         }
     }
 
-    unsigned int archive_index = node->archive_index_04;
-    *entry_size = node->size_08;
+    struct ArchiveSelection {
+        FileSize size;
+        unsigned int index;
+    };
+    const ArchiveSelection selection = {node->size_08, node->archive_index_04};
+    *entry_size = selection.size;
     *entry_offset = node->offset_0c;
     FileHandle file = CreateFileA(
-        g_package_archive_store.names_1c[archive_index].c_str(),
+        g_package_archive_store.names_1c[selection.index].c_str(),
         0x80000000u, 1, 0, 3, 0x80, 0);
     if (file != reinterpret_cast<FileHandle>(-1)) {
         SetFilePointer(file, *entry_offset, 0, 0);
