@@ -384,7 +384,7 @@ its accepted linked helpers.
 The CSV deque [range-insert parent `0x00410600`](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#complete-range-insert-parent-2026-12-02)
 is compiler-generated, not another authored root.
 
-Other leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md#the-two-startup-cleanups-merge-in-late-stack-optimization),
+Other leads: [application worker FP cleanup](APPLICATION_CONTROL_WORKER_2026_10_16.md#the-real-bootstrap-link-keeps-the-startup-cleanups-separate-2026-12-10),
 [bootstrap helpers](APPLICATION_BOOTSTRAP_2026_10_16.md),
 [system-effect pool](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md), and
 [archive registration](PACKAGE_INDEX_UPDATE_2026_10_19.md).

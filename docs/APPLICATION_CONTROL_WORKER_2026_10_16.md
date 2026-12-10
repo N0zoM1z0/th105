@@ -1,5 +1,27 @@
 # Application control worker `0x004081E0`
 
+## The real bootstrap link keeps the startup cleanups separate (2026-12-10)
+
+The existing `cross-v106a-application-scene-lifecycle` link gives the worker
+both inherited and outgoing stack alignment through the actual control
+callback and scene commit. Both `_controlfp_s` calls occur at the native
+worker offsets (`+0x52`, `+0x6B`), each followed by `ADD ESP,0xC`. The
+771-byte comparison described below lacks this context but has the better
+frame and catch. Neither body should replace it yet: the bootstrap link
+emits 790 bytes, reserves `0x124` instead of `0x11C`, and emits extra
+EH-state resets in the catch and on normal exit from the try.
+
+A scalar readiness flag recovers the `0x11C` reservation in that link, but
+moves the owner, FP word, listener and caption four bytes below their
+native homes and loses the startup EBX clear. Moving the real listener
+creation, removal and wait implementations into the bootstrap link does
+not remove the EH-state stores. The read-only frame trace shows 8-byte
+alignment in both readiness variants with no late rounding at `0x10C5477D`.
+Look at stack allocation and the zero's lifetime rather than the late
+frame pad. Evidence: `build/worker-current/scene-{frames,groups,frame-trace}-dec10.log`
+and `scene-listeners-build.json` in that directory. Scene commit and creation
+still match in `scene-baseline-dec10.json`.
+
 ## Use the actual application and thread owners
 
 The worker uses `ApplicationState`, `CSceneManager` and `CFade` directly.
