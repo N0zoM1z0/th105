@@ -3,9 +3,21 @@
 Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-The selected parser in `exact-first-text-font-renderer` has **78 differing
+The selected parser in `exact-first-text-font-renderer` has **32 differing
 bytes over 1,744**, down from 199 in the previous COFF context. The 326-byte
 renderer is exact.
+
+## Preserve the deque cleanup interface
+
+With the colors in the same CIL input and the token buffer separate, preserve
+the real deque `_Tidy` entry too. Its `thiscall` receiver restores the ECX
+setup in the tag exits and the last byte of unwind code. Earlier controls
+broke the parser's entry; the current link keeps the exact renderer, native
+frame and all 63 call sites. The cleanup itself is 152/152 in this link, with
+three scalar-delete calls replayed. The parser still differs in the token
+loop's address sum, `br` arithmetic/store schedule, saving the Ruby origin,
+and the register used to scale the Ruby height. The comparison and cleanup
+proof are `build/markup-next/{parser-tidy,deque-tidy}-11.json`.
 
 ## Keep the color calls visible to LTCG
 
