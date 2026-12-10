@@ -27,6 +27,16 @@ wrapping the gauge's texture read, checks and setup changes the loader's
 extent from 2,696 to 2,704 bytes. Keep setup at its current sites; see
 `build/design-current/arm-scopes-dec10.log`.
 
+## Keep the gauge initializer's argument order
+
+The selected `0x0041B280` also matches all 360 bytes in the CSV link, not just
+in standalone COFF. The size query and all seven constant references replay.
+Two parameter orders reduce the loader's positional count from 88 to 87,
+but cost 18 or 26 bytes in the initializer. Keep its current private call
+shape. Explicit SDK map `value_type` objects in place of `make_pair` also
+leave the loader's seed and list slots unchanged. See
+`build/design-current/{gauge-compare,map-values}-12.log`.
+
 ## Let LTCG see the rectangle fill without changing its ABI
 
 Give filename, directory, combined path and signature independent locals.

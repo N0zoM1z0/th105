@@ -21,6 +21,14 @@ Giving those wait endpoints separate helpers loses both continuation sums.
 Keep the wait arm unchanged. These controls are in
 `build/scenario-next/{wait-seeds,split-wait-shapes}-dec10.log`.
 
+Replaying with a fresh object confirms the same seven differences. Computing
+only the unchanged endpoint's upper check as a pointer distance moves its two
+mismatching bytes from `0x00458F50/52` to `0x00458F4F/50`; it does not fix the
+operand order. Re-reading the length in that check is byte-neutral. In the
+result pop, using the SDK `empty()` for the guard before the checked read
+changes the read itself and does not fix the later capacity load. See
+`build/scenario-next/{selected-coverage-12.json,continuation-limits-12.log,pop-checked-access-12.log}`.
+
 ## Earlier: the guarded load also changes register allocation (2026-12-10)
 
 The selected unit still has 9 differences across its 6,216-byte payload.

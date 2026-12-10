@@ -25,6 +25,14 @@ arguments and all seven grower relocations, just as in the CSV link. The
 parser stays at 32 differences and the renderer stays exact. See
 `build/markup-next/deque-growmap-11.json`.
 
+Giving the live and saved cursors the same two-int point type is neutral
+when the field accesses stay separate. Copying the whole point in the `ruby`
+arm, directly or through a snapshot, instead raises the count to 40. A
+scoped `do`/`while` leaves the token address sum unchanged; removing the
+scope raises the count to 54. Keep the independent values rather than
+changing the layout or loop form to fix the register order. See
+`build/markup-next/aligned/{cursor-pair,token-loop}-12.log`.
+
 ## Keep the color calls visible to LTCG
 
 With the token locals in their native homes, keep the owner in COFF and put
