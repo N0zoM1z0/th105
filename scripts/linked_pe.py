@@ -48,6 +48,18 @@ SDK_IMPORTS = {
     "_sendto@24": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 20,
                    "iat": "__imp__sendto@24",
                    "member_sha256": "677c886dace564fc7dd6ca26b7eec488a4b65d67c46847ba0da1b9396d261168"},
+    "_socket@12": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 23,
+                   "iat": "__imp__socket@12",
+                   "member_sha256": "d3c6e6387665f36169a5b5649dbe67aa19249e6a7cddcd1147abd020bd894b4e"},
+    "_bind@12": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 2,
+                 "iat": "__imp__bind@12",
+                 "member_sha256": "8d6182b4151c429585d3685c73ab00b5c230906b2ca9fd97612db703b958dc46"},
+    "_closesocket@4": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 3,
+                       "iat": "__imp__closesocket@4",
+                       "member_sha256": "2ab9ac949224406b47fbeeb9ee921e5c72fc7e3bf51206ae2ca8f4160bc89f41"},
+    "_htonl@4": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 8,
+                 "iat": "__imp__htonl@4",
+                 "member_sha256": "6de876fd4bc401b2d08266480f0b0b5fd7cc775ee65988e336c9cbee89c846d4"},
 }
 
 

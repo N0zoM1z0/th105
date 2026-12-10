@@ -1,6 +1,30 @@
 # UDP connection and handshake-worker link closure
 
-## The worker's extra frame word is alignment padding (2026-12-09)
+## The connection worker is exact with its starter in the link (2026-12-10)
+
+`0x00415D60` now matches all **1,009 bytes** in
+`cross-v106a-network-winsock-connection-worker`. The link includes the real
+aligned starter `0x00415340` and `BattleThreadHandle::start`. Use ordinary
+`NetworkUdpPacketBuffer41C` locals: they inherit alignment and acquire the
+native `0x420` spacing and `0x870` frame without a new ESP mask. An explicitly
+over-aligned packet type makes LTCG realign the worker; omitting the starter
+leaves a `0x864` frame and delays a register save.
+
+Bind the first checked endpoint before the published address. This keeps
+EDI as the socket until the native endpoint setup. For the request copy, test
+the supplied handoff WORD but take the length from the packet header, then
+reload it after copying. This restores the initial `MOVZX EAX` and the later
+`MOV AX` at `0x00415E01`. Using either length for both roles leaves one of
+those loads wrong.
+
+The native comparison covers 17 relative calls and five absolute fields.
+The four new SDK bindings attest the pinned `socket`, `bind`, `closesocket`
+and `htonl` short import members and their canonical ordinal thunks. All five
+accepted receive-loop comparisons also replayed exact. See
+`build/receive-next/handshake/{formal,rejection}-dec10.json`. The starter is
+link context, not an exact match yet.
+
+## Earlier: the worker's extra frame word is alignment padding (2026-12-09)
 
 All stack slots of `0x00415D60` match up to the request packet buffer, which
 ends at frame offset `0x868` in both builds. The target then leaves four

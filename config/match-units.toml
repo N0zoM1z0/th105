@@ -19031,12 +19031,26 @@ symbol_base = "?request_peer@th105@@YGAAUNetworkReceivePeer20@1@AAV?$vector@UNet
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.cross-v106a-network-winsock-connection-worker]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/network/NetworkWinsockConnectionWorker.cpp"
-object = "build/match-units/CrossV106a_NetworkWinsockConnectionWorker.obj"
-profile = "vc8-sp1-probe-o2"
+object = "build/match-units/CrossV106a_NetworkWinsockConnectionWorker.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
-notes = "Bounded COFF probe for the native CreateThread handshake worker. The separate TU preserves the UDP request probe's frame and code generation."
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+linked_cil_sources = [
+  { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
+  { source = "src/network/NetworkWinsockConnectionStart.cpp", inline_mode = "default" },
+]
+preserve_public_members = ["?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"]
+link_import_targets = ["_socket@12=0x006898B4", "_bind@12=0x006898C0", "_closesocket@4=0x006898C6", "_sendto@24=0x006898CC", "_ntohs@4=0x006898D2", "_htons@4=0x006898D8", "_htonl@4=0x006898DE"]
+link_data_targets = [
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
+  "__imp__timeGetTime@0=__imp__timeGetTime@0",
+]
+notes = "The native handshake worker inherits eight-byte stack alignment from the real connection starter. Both Winsock send branches and every SDK thunk are compared in the complete body."
 
 [[units.cross-v106a-network-winsock-connection-worker.functions]]
 address = "0x00415D60"

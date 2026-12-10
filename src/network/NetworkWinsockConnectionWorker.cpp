@@ -40,25 +40,23 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
         static_cast<NetworkConnectionHandoff10 *>(parameter);
     NetworkWinsockReceiveView *owner = handoff->owner_00;
     void *pacing_handle = owner->connection_worker_13c.handle_00;
-    // Keep the two packet owners separate, with the native 0x420 spacing.
-    struct __declspec(align(8)) ConnectionPacketStorage {
-        NetworkUdpPacketBuffer41C packet;
-    };
-    ConnectionPacketStorage probe_storage;
+    // Keep the packet owners separate; the linked starter provides stack alignment.
+    NetworkUdpPacketBuffer41C probe_storage;
     NetworkConnectionProbe25 &probe =
-        *reinterpret_cast<NetworkConnectionProbe25 *>(probe_storage.packet.payload_1c);
+        *reinterpret_cast<NetworkConnectionProbe25 *>(probe_storage.payload_1c);
     probe.opcode_00 = 1;
-    ConnectionPacketStorage request_storage;
-    unsigned char *const request_bytes = request_storage.packet.payload_1c;
+    NetworkUdpPacketBuffer41C request_storage;
+    unsigned char *const request_bytes = request_storage.payload_1c;
     NetworkConnectionRequestHeader19 &request =
         *reinterpret_cast<NetworkConnectionRequestHeader19 *>(request_bytes);
     request.opcode_00 = 5;
     memcpy(request.key_01, owner->key_004, 16);
     request.word_11 = owner->word_024;
     request.peer_limit_13 = static_cast<unsigned char>(owner->peer_limit_11c);
-    unsigned short payload_size = handoff->size_04;
-    request.size_15 = payload_size;
-    if (payload_size) {
+    const unsigned short &supplied_size = handoff->size_04;
+    request.size_15 = supplied_size;
+    unsigned short payload_size = request.size_15;
+    if (supplied_size) {
         memcpy(request_bytes + sizeof(request), handoff->data_08, payload_size);
         payload_size = request.size_15;
     }
@@ -81,10 +79,11 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     }
 
     owner->marker_148 = 0;
-    NetworkReceiveAddress16 &published = owner->published_endpoint_03c;
     bool running = true;
     if (owner->endpoints_14c.size() != 0) {
-        published = owner->endpoints_14c[0];
+        const NetworkReceiveAddress16 &first = owner->endpoints_14c[0];
+        NetworkReceiveAddress16 &published = owner->published_endpoint_03c;
+        published = first;
         do {
             EnterCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
             if (owner->state_144 == 2) {

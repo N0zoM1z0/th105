@@ -16,8 +16,10 @@ See [generated progress](PROGRESS.md) for accepted authored bytes and
    Preserve the input record; look at the later spills and the gauge's
    delayed indexed fetch. The [font markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#group-the-allocated-token-buffer-with-its-length-2026-12-10)
    is down to 199 differences with its deque cleanup now exact.
-3. For smaller related work, see [inherited LTCG stack alignment](#inherited-ltcg-stack-alignment-2026-12-09)
-   and the [parameter-load cluster](#two-recurring-ltcg-differences-2026-12-09).
+3. The [UDP connection worker `0x00415D60`](NETWORK_UDP_CONNECTION_2026_10_16.md)
+   is now exact through its real aligned starter. The starter `0x00415340`
+   remains nonexact; use the worker link to compare its allocation cleanup
+   and private vector append before changing the shared receive inputs.
 
 `build/match-units/` was emptied in the 2026-12-09 cleanup; build a unit before
 comparing or tracing it.
@@ -219,9 +221,10 @@ reference at entry although its only use is at the end.
 
 ## Inherited LTCG stack alignment (2026-12-09)
 
-Four functions became exact through this mechanism without source changes:
-the UDP send thread `0x00416D90` and send loop `0x00416DB0`, the texture
-binder `0x00404DF0` and the scene commit `0x00408080`. Suspect it whenever the
+The UDP send thread `0x00416D90` and send loop `0x00416DB0`, the texture binder
+`0x00404DF0` and the scene commit `0x00408080` became exact through this
+mechanism without source changes. The connection worker `0x00415D60` also
+matches once its packet owners use ordinary, not forced, alignment. Suspect it whenever the
 target saves every callee-saved register at entry where our build
 shrink-wraps them, or has an unexplained `push ecx`/`pop ecx` pair or extra
 frame word.
@@ -286,8 +289,6 @@ Checked and not solved this way:
   22-byte reporter or (with `inline_mode = "explicit"`) propagates its
   constant argument; the target keeps it in EAX. See
   [the mouse note](DIRECTINPUT_MOUSE_SOURCE_2026_10_30.md).
-- Connection worker `0x00415D60`: with its starter `0x00415340` in the link it
-  takes its own `and esp` frame, which the target does not have.
 - Arcade finalize `0x00473110` and the CNumber chain `0x00414E40`: their
   aligned callers are reached only through virtual calls.
 - Package registration `0x0041BCF0`: inlined into its single aligned caller
