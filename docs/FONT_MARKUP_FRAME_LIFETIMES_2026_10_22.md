@@ -4,10 +4,20 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **202 differing bytes**. The neighboring
+1,744-byte extent but still has **199 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Capture the Ruby face before the source height (2026-12-10)
+
+Put the face pointer first in `RubyFace`. VC8 then uses ECX for the face
+address and pushes it between the multiply and the final height adjustment,
+as in the target. The multiply still consumes EDX where native uses ECX.
+Five bytes match and two regress, all around `0x004122BD`; the whole parser
+now differs in 199 of 1,744 bytes. The EH comparison and all relocations are
+unchanged. The renderer and affected exact font and text-texture entries
+replay in `build/markup-next/*-face-dec10.json`.
 
 ## Group the allocated token buffer with its length (2026-12-10)
 

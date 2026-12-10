@@ -361,8 +361,8 @@ static int __stdcall parse_text_markup(
             if (font->unknown_flag_16d) {
                 TextFontOwner194 ruby;
                 TextFontConfig128 config;
-                const struct RubyFace { int height; const char *face; } sample = {
-                    font->config_00c.height_108, font->config_00c.face_000
+                const struct RubyFace { const char *face; int height; } sample = {
+                    font->config_00c.face_000, font->config_00c.height_108
                 };
                 const int ruby_height = sample.height / 3;
                 const char *const face = sample.face;
