@@ -36,6 +36,28 @@ The complete parser comparison is `build/markup-next/ranges-parser-dec10.json`.
 The renderer and the affected font and text-texture entries stayed exact
 in the four scoped `*-range-dec10.json` reports in that directory.
 
+## Why the exported parser still aligns its own frame (2026-12-10)
+
+A direct private CIL call inherits alignment, but VC8 passes width and
+cursor in ECX and EDX instead of height and font. Exporting the fastcall
+body keeps the right arguments. It also makes VC8 treat the parser as callable
+from outside the aligned renderer. The alignment threshold in
+`CgNewDoubleAlignDecision` compares **accumulated**, not local, weight:
+grouping the Ruby config with its saved baseline lowers local weight from
+115 to 4, but still leaves 164 through the callees.
+
+Moving the actual font owner, color helpers and deque grower to COFF
+reduces the accumulated weight to 4. The first pass now marks the parser
+as inherited (`0x600914`), but leaves the aligned-caller guarantee clear.
+`CgFinalDoubleAlignDecision` at `0x10B06D0E` sees the by-value row argument's
+`0x400000` bit and adds self-alignment (`0x680914`). Passing scalar rows
+clears the bit and removes the EBP alignment prologue, but drops the weight
+to zero, leaves the `new[]` cleanup deferred and changes the setter's call.
+Keep the two-field row record in the selected COFF parser. The read-only
+traces and corresponding untraced link summaries are in
+`build/markup-next/cil/{context,weight,split,scalar-surface}.log` and the
+`*.trace` files there.
+
 ## A typed parser call preserves the ABI but loses inherited alignment
 
 A local typed `__fastcall` parser pointer in the shared CIL input restores

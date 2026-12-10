@@ -257,8 +257,11 @@ How VC8 SP1 LTCG decides it:
   `func+0xAC` bit `0x800`. `MdmDetermineDoubleAlignAndFpo` sets the flag from
   the function's own eight-byte traffic; taking the address of an aggregate
   whose size is a multiple of 8 is enough.
-- A function with its own weight above 6 and an external or address-taken
-  symbol gets its own aligned frame instead of inheriting.
+- The initial threshold is accumulated weight above 6, not local weight.
+  An external or address-taken function can still end up self-aligned below
+  that threshold if it passes an eight-byte argument and the final pass
+  cannot assume that all callers align it. See the
+  [font parser trace](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#why-the-exported-parser-still-aligns-its-own-frame-2026-12-10).
 
 To apply it, find the aligned function in the target that reaches the
 nonexact one (`build/tools/aligned_ancestors.py` lists them for every
