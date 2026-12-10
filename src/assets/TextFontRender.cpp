@@ -328,19 +328,20 @@ static int __stdcall parse_text_markup(
 #else
         const int capacity = length + 1;
 #endif
-        char *buffer = new char[capacity];
-        strncpy_s(buffer, capacity, cursor, length);
-        buffer[length] = 0;
+        struct TokenRange { char *buffer; int length; };
+        const TokenRange range = {new char[capacity], length};
+        strncpy_s(range.buffer, capacity, cursor, range.length);
+        range.buffer[range.length] = 0;
         char delimiters[] = " =\t\n";
         {
             char *context;
-            char *token = strtok_s(buffer, delimiters, &context);
+            char *token = strtok_s(range.buffer, delimiters, &context);
             while (token) {
                 words.push_back(std::string(token));
                 token = strtok_s(0, delimiters, &context);
             }
         }
-        delete[] buffer;
+        delete[] range.buffer;
         if (markup_is(words[0], "br", 2)) {
             const TextFontConfig128 &config = font->config_00c;
             const int next_x = config.origin_x_118 + config.outline_111;
@@ -383,17 +384,12 @@ static int __stdcall parse_text_markup(
                         font->surface_width_14c, rows);
                     const int span = font->cursor_x_134 - font->config_00c.spacing_x_120 - font->saved_x_18c;
                     if (span > 0) {
-                        struct RubyText {
-                            int bytes;
-                            const char *text;
-                        };
-                        RubyText source;
-                        source.bytes = static_cast<int>(font->text_170.size());
-                        source.text = font->text_170.c_str();
+                        const int length = static_cast<int>(font->text_170.size());
+                        const char *const text = font->text_170.c_str();
                         int offset = 0;
                         int characters = 0;
-                        while (offset < source.bytes) {
-                            const unsigned char lead = static_cast<unsigned char>(source.text[offset]);
+                        while (offset < length) {
+                            const unsigned char lead = static_cast<unsigned char>(text[offset]);
                             if (lead < 0x81 || (lead >= 0xa0 && lead < 0xe0)) {
                             single_byte:
                                 ++offset;
@@ -404,7 +400,7 @@ static int __stdcall parse_text_markup(
                             }
                             ++characters;
                         }
-                        const int gap = (span - source.bytes * ruby_height / 2) / (characters + 1);
+                        const int gap = (span - length * ruby_height / 2) / (characters + 1);
                         config.origin_x_118 = gap;
                         config.origin_y_11c = 0;
                         config.spacing_x_120 = gap;

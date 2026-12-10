@@ -4,10 +4,27 @@ Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **208 differing bytes**. The neighboring
+1,744-byte extent but still has **202 differing bytes**. The neighboring
 326-byte renderer is exact. Keep the named `close + 1` endpoint and the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
+
+## Group the allocated token buffer with its length (2026-12-10)
+
+Keep the allocation pointer and payload count in a small range record,
+with separate scalar locals for the later Ruby scan. VC8 places the token
+string's SSO fields back at their native frame offsets and restores the
+complete deque unwind action at `0x006BE270`. The body drops from 208 to
+202 differences with all 63 REL32 and 12 absolute fields replayed. The
+three other cleanup actions and the GS handler still differ; FuncInfo and
+the unwind map are exact. The frame is still `0x318`, not `0x31C`.
+
+The range record alone gets to 205 differences but moves the color spills
+away from their native homes. The scalar Ruby scan restores those homes
+only with the range record in place; by itself it costs 232 differences.
+The complete parser comparison is `build/markup-next/ranges-parser-dec10.json`.
+The renderer and the affected font and text-texture entries stayed exact
+in the four scoped `*-range-dec10.json` reports in that directory.
 
 ## A typed parser call preserves the ABI but loses inherited alignment
 
