@@ -9,6 +9,25 @@ The selected COFF parser in `exact-first-text-font-renderer` matches the
 native checked-character call boundary when working on the early allocation
 cleanup and frame.
 
+## A width result record keeps the aligned private call
+
+In the shared CIL input, declare the parser arguments as font, cursor,
+width result, height output. Pass the nullable width pointer in a one-field
+record by value, and put the real font owner lifecycle/configuration in
+COFF. VC8 now emits the native call: ECX height output, EDX font, then cursor
+and width in their native stack homes. The complete 326-byte renderer and
+all eight call relocations match. The parser inherits alignment, reserves
+`0x31C` without realigning ESP, reclaims `new[]`'s argument before the copy,
+and reproduces the complete 46-byte GS handler.
+
+The owner-only control still emits 1,728 of the required 1,744 parser bytes.
+Moving the color helpers to COFF as well and deriving capacity as `length + 1`
+keeps the exact renderer and handler and puts the allocation at native
+`0x00412029`, but does not restore the body extent. Keep the current COFF
+parser selected. The useful next step is tuning token and Ruby lifetimes in
+this CIL context, now that the call and alignment agree. Proofs:
+`build/markup-next/cil/width9-providers-{o-endpoint,oc-length}-proof.json`.
+
 ## Capture the Ruby face before the source height (2026-12-10)
 
 Put the face pointer first in `RubyFace`. VC8 then uses ECX for the face
