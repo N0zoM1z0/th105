@@ -3,9 +3,21 @@
 Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-The selected parser in `exact-first-text-font-renderer` has **162 differing
+The selected parser in `exact-first-text-font-renderer` has **109 differing
 bytes over 1,744**, down from 199 in the previous COFF context. The 326-byte
 renderer is exact.
+
+## Keep the token buffer and length independent
+
+The aligned parser needs separate locals, not the COFF control's contiguous
+`TokenRange`. The buffer now occupies `ESP+0x18`, which it reuses for the Ruby
+reading pointer; the length lands at `+0x3C`. This also restores the native
+height-output and deque homes and all three color spills. The placement-delete
+unwind action now matches, leaving only one different byte in the deque
+unwind action. The entire 1,744-byte body drops from 162 to 109 differences
+with all 63 calls and 12 absolute fields replayed. The renderer and affected
+font/text-texture units still match their accepted entries. See
+`build/markup-next/parser-token-buffer-10.json`.
 
 ## Preserve the deque grower in the aligned link
 

@@ -303,20 +303,19 @@ static int __stdcall parse_text_markup(
 #else
         const int capacity = length + 1;
 #endif
-        struct TokenRange { char *buffer; int length; };
-        const TokenRange range = {new char[capacity], length};
-        strncpy_s(range.buffer, capacity, cursor, range.length);
-        range.buffer[range.length] = 0;
+        char *buffer = new char[capacity];
+        strncpy_s(buffer, capacity, cursor, length);
+        buffer[length] = 0;
         char delimiters[] = " =\t\n";
         {
             char *context;
-            char *token = strtok_s(range.buffer, delimiters, &context);
+            char *token = strtok_s(buffer, delimiters, &context);
             while (token) {
                 words.push_back(std::string(token));
                 token = strtok_s(0, delimiters, &context);
             }
         }
-        delete[] range.buffer;
+        delete[] buffer;
         if (markup_is(words[0], "br", 2)) {
             const TextFontConfig128 &config = font->config_00c;
             const int next_x = config.origin_x_118 + config.outline_111;
