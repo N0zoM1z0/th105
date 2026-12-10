@@ -24,6 +24,15 @@ too. Direct SDK increment and list traversal in the preamble left the same
 nine differences. Look for a real expansion that changes symbol numbering
 without changing stack packing.
 
+The [UDP probe worker's inline scope](NETWORK_UDP_PROBE_WORKER_2026_10_16.md)
+closed a similar operand sort, but wrapping Scenario's complete continuation
+or result tail leaves all nine bytes unchanged, whether the helper takes a
+reference, a pointer or a reference converted to a local pointer. Giving
+both continuation endpoints the same explicit-check helper is byte-neutral
+if it retains the captured length. The native iterator constructor reloads
+it and loses the matching LEA at `0x00458F6C`. See
+`build/scenario-next/{operation-scopes,endpoint-shapes}-dec10.log`.
+
 ## TU context and LTCG do not renumber the continuation (2026-12-09)
 
 Compiling other Scenario sources before the interpreter in one TU leaves the

@@ -20,7 +20,12 @@ address-taken inputs together; the open problem is the later spills of
 converted spacing, column and list receiver, not the file-read destinations.
 Binding column by reference or changing the number-arm list receiver's
 spelling leaves those spills unchanged. See
-`build/design-current/number-trials-dec10.log`.
+`build/design-current/number-trials-dec10.log`. Passing the intact input
+record into an inline glyph setup helper leaves all three late stack homes
+unchanged, even when the helper owns the six glyph reads. In contrast,
+wrapping the gauge's texture read, checks and setup changes the loader's
+extent from 2,696 to 2,704 bytes. Keep setup at its current sites; see
+`build/design-current/arm-scopes-dec10.log`.
 
 ## Let LTCG see the rectangle fill without changing its ABI
 
