@@ -1,5 +1,9 @@
-// The renderer uses the genuine font owner and the separate native parser.
-#include "TextFontOwner.cpp"
+// Keep the renderer and parser together so VC8 can inherit stack alignment.
+#include <stddef.h>
+#define __PLACEMENT_NEW_INLINE
+inline void *__cdecl operator new(size_t, void *where) throw() { return where; }
+void __cdecl operator delete(void *, void *) throw();
+
 #define TH105_TEXT_FONT_LINKED
-#define TH105_SEPARATE_FONT_MARKUP
+#define TH105_FONT_MARKUP_CIL
 #include "TextFontRender.cpp"

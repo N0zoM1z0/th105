@@ -83,8 +83,8 @@ struct TextFontOwner194 {
     int saved_y_190;
 
     TextFontOwner194();
-#ifdef TH105_FONT_MARKUP_PROVIDER
-    // The native parser does not see the release-only CIL destructor body.
+#if defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
+    // The parser sees the release-only destructor through its COFF boundary.
     __declspec(nothrow)
 #endif
     ~TextFontOwner194();

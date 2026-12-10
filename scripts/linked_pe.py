@@ -35,6 +35,15 @@ PIN_FILES = ("bin/cl.exe", "bin/c1xx.dll", "bin/c2.dll", "bin/link.exe", "lib/ms
              "PlatformSDK/Lib/WS2_32.Lib")
 PIN_DIRS = ("include", "PlatformSDK/Include")
 STATIC_LIBS = ("lib/libcmt.lib", "lib/libcpmt.lib", "lib/oldnames.lib", "PlatformSDK/Lib/Kernel32.Lib")
+# The markup parser calls these VC8 deque instantiations with the SDK's
+# thiscall ABI. Keeping their link exports prevents private specialization.
+MARKUP_DEQUE_EXPORTS = frozenset({
+    "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
+    "V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@"
+    "QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z",
+    "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
+    "V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z",
+})
 SDK_IMPORTS = {
     "_recvfrom@24": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 17,
                      "iat": "__imp__recvfrom@24",
@@ -324,11 +333,12 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
     preserved = unit.get("preserve_public_members", [])
     if (not isinstance(preserved, list)
             or any(not isinstance(symbol, str) or not SYMBOL.fullmatch(symbol)
-                   or not (re.fullmatch(r"\?[A-Za-z_]\w*@[^?]+@@[QU][AB]E.+", symbol)
+                   or not (symbol in MARKUP_DEQUE_EXPORTS
+                    or re.fullmatch(r"\?[A-Za-z_]\w*@[^?]+@@[QU][AB]E.+", symbol)
                     or re.fullmatch(r"\?\?1[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
                     or re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)+@@Y[AG].+@Z", symbol))
                    for symbol in preserved)):
-        raise ValueError("preserved exports must use a normal public thiscall, cdecl or stdcall ABI")
+        raise ValueError("preserved exports must use a normal public ABI or a pinned SDK member ABI")
     if len(preserved) != len(set(preserved)) or set(preserved) & (symbols | exports):
         raise ValueError("preserved public exports duplicate a configured entry")
     if not exports and not unit.get("link_objects"):

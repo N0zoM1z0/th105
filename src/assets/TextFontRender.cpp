@@ -236,47 +236,12 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
     }
 }
 
-#ifdef TH105_FONT_MARKUP_PROVIDER
+#ifdef TH105_FONT_MARKUP_CIL
 void __stdcall set_markup_color(TextFontOwner194 *, unsigned char, unsigned char, unsigned char);
+void __stdcall reset_markup_color(TextFontOwner194 *);
 #else
-void __stdcall set_markup_color(TextFontOwner194 *font,
-    unsigned char red, unsigned char green, unsigned char blue)
-{
-    if (font->base_color_158) {
-        font->temporary_colors_15c.push_front(new unsigned[font->config_00c.height_108]);
-        const int last = font->config_00c.height_108 - 1;
-        for (int y = 0; y <= last; ++y) {
-            unsigned *color = font->temporary_colors_15c.front();
-            color[y] =
-                (((red - font->config_00c.colors_100[0]) * y / last +
-                  font->config_00c.colors_100[0]) << 16) |
-                (((green - font->config_00c.colors_100[2]) * y / last +
-                  font->config_00c.colors_100[2]) << 8) |
-                ((blue - font->config_00c.colors_100[4]) * y / last +
-                  font->config_00c.colors_100[4]);
-        }
-        font->active_color_154 = font->temporary_colors_15c.front();
-    } else {
-        font->fallback_color_168 = (red << 16) | (green << 8) | blue;
-    }
-}
+#include "TextFontMarkupColors.inl"
 #endif
-
-static void __stdcall reset_markup_color(TextFontOwner194 *font)
-{
-    while (!font->temporary_colors_15c.empty()) {
-        delete[] font->temporary_colors_15c.front();
-        font->temporary_colors_15c.pop_front();
-    }
-    if (font->base_color_158) {
-        font->active_color_154 = font->base_color_158;
-    } else {
-        font->fallback_color_168 =
-            (font->config_00c.colors_100[0] << 16) |
-            (font->config_00c.colors_100[2] << 8) |
-            font->config_00c.colors_100[4];
-    }
-}
 
 struct TextSurfaceRows {
     unsigned height;
@@ -284,7 +249,7 @@ struct TextSurfaceRows {
 };
 static void __stdcall set_font_surface(TextFontOwner194 *, void *, unsigned, TextSurfaceRows);
 static unsigned char __cdecl decode_markup_hex(unsigned char);
-#if !defined(TH105_TEXT_FONT_LINKED) || defined(TH105_FONT_MARKUP_PROVIDER)
+#if !defined(TH105_TEXT_FONT_LINKED) || defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
 // In a native object the SDK member itself keeps the public thiscall ABI.
 // The file-local checked operation preserves the private string/index entry.
 static char &__cdecl checked_markup_character(std::string *text, unsigned index)
@@ -308,7 +273,14 @@ static __forceinline bool markup_is(const std::string &tag, const char *name, si
 int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner194 *font,
     const char *cursor, unsigned *width_out);
 #else
-#ifdef TH105_FONT_MARKUP_PROVIDER
+#if defined(TH105_FONT_MARKUP_CIL)
+// The by-value width result keeps the nullable pointer on the stack at the
+// private LTCG boundary. The renderer supplies the inherited alignment.
+struct MarkupWidth { unsigned *out; };
+
+int __stdcall parse_text_markup(TextFontOwner194 *font, const char *cursor,
+    MarkupWidth width, unsigned *height_out)
+#elif defined(TH105_FONT_MARKUP_PROVIDER)
 int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner194 *font,
     const char *cursor, unsigned *width_out)
 #else
@@ -316,6 +288,9 @@ static int __stdcall parse_text_markup(
     TextFontOwner194 *font, const char *cursor, unsigned *width_out, unsigned *height_out)
 #endif
 {
+#ifdef TH105_FONT_MARKUP_CIL
+    unsigned *const width_out = width.out;
+#endif
     std::deque<std::string> words;
     const char *close = strchr(cursor, '>');
     if (close) {
@@ -417,7 +392,7 @@ static int __stdcall parse_text_markup(
             font->accent_16c = 0;
         } else if (words[0] == "color") {
             if (words.size() > 1) {
-#if defined(TH105_TEXT_FONT_LINKED) && !defined(TH105_FONT_MARKUP_PROVIDER)
+#if defined(TH105_TEXT_FONT_LINKED) && !defined(TH105_FONT_MARKUP_PROVIDER) && !defined(TH105_FONT_MARKUP_CIL)
                 const unsigned char r = (decode_markup_hex(words[1].at(0)) << 4) | decode_markup_hex(words[1].at(1));
                 const unsigned char g = (decode_markup_hex(words[1].at(2)) << 4) | decode_markup_hex(words[1].at(3));
                 const unsigned char b = (decode_markup_hex(words[1].at(4)) << 4) | decode_markup_hex(words[1].at(5));
@@ -480,7 +455,12 @@ void TextTextureFontView::render_text(const char *text, unsigned *width_out, uns
         offset += consumed;
         switch (character) {
         case '<':
-#ifdef TH105_SEPARATE_FONT_MARKUP
+#if defined(TH105_FONT_MARKUP_CIL)
+            {
+                const MarkupWidth width = {width_out};
+                offset += th105::parse_text_markup(this, text + offset, width, height_out);
+            }
+#elif defined(TH105_SEPARATE_FONT_MARKUP)
             offset += th105::parse_text_markup(height_out, this, text + offset, width_out);
 #else
             offset += th105::parse_text_markup(this, text + offset, width_out, height_out);
@@ -515,7 +495,7 @@ static unsigned char __cdecl decode_markup_hex(unsigned char value)
     return 0;
 }
 
-#ifdef TH105_FONT_MARKUP_PROVIDER
+#if defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
 // The native ruby arm calls the separate surface setter at 0x00412359.
 #pragma auto_inline(off)
 #endif
@@ -527,7 +507,7 @@ static void __stdcall set_font_surface(TextFontOwner194 *font,
     font->surface_height_148 = rows.height;
     font->surface_pitch_dwords_150 = rows.pitch;
 }
-#ifdef TH105_FONT_MARKUP_PROVIDER
+#if defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
 #pragma auto_inline(on)
 #endif
 

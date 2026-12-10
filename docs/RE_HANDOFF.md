@@ -14,10 +14,10 @@ See [generated progress](PROGRESS.md) for accepted authored bytes and
 2. [Design `0x0040B000`](#other-high-priority-roots) still differs in 88
    bytes. The number arm now uses SDK `push_back` with unchanged code.
    Preserve the input record; look at the later spills and the gauge's
-   delayed indexed fetch. The [font markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#a-width-result-record-keeps-the-aligned-private-call)
-   still differs in 199 bytes in COFF. A CIL control has the native extent,
-   frame and GS handler with the exact caller. Its token and tag exits still
-   shift; keep the COFF parser selected while comparing those sites.
+   delayed indexed fetch. The [font markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#preserve-the-deque-grower-in-the-aligned-link)
+   now differs in 162 bytes in the selected CIL link. The deque grower
+   restores the token-loop boundaries; the frame, GS handler and caller match.
+   Next recover the height-output and deque homes and tag-exit scheduling.
 3. The [UDP connection starter and worker](NETWORK_UDP_CONNECTION_2026_10_16.md)
    are exact. The larger [request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#declare-the-owner-first-and-let-ltcg-recover-the-private-entry)
    is down to 24 differences: the owner-first declaration restores the entry
@@ -367,7 +367,7 @@ The complete switch, call-site and EH replay is
 | Root | Selected baseline and next action |
 | --- | --- |
 | [Design loader `0x0040B000`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#let-ltcg-see-the-rectangle-fill-without-changing-its-abi) | 88 differences / 2,696 bytes; seven switch destinations and 120 EH bytes match. Keep the genuine cdecl rectangle fill visible to LTCG and the 39-byte gauge setup. Start with the number arm's stack groups: converted spacing shares a word with the list entry, and columns with the list receiver in the target. |
-| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#a-typed-parser-call-preserves-the-abi-but-loses-inherited-alignment) | 199 differences / 1,744 bytes in the native-ABI COFF parser linked into `exact-first-text-font-renderer`. The configured linked comparison checks the exact 326-byte renderer; the parser itself is a separate body/EH diagnostic. Preserve the surface row and Ruby range split. Same-input CIL can recover early `new[]` cleanup, but the typed call restores the ABI at the cost of inherited stack alignment. The [accent rasterizer](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#recover-the-gdi-prefix-and-pixel-stores) has 68 differences / 417 bytes. |
+| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#preserve-the-deque-grower-in-the-aligned-link) | 162 differences / 1,744 bytes in `exact-first-text-font-renderer`. The configured comparison checks the exact 326-byte renderer. The parser's full body/EH replay is in `build/markup-next/parser-aligned-formal-10.json`. The [accent rasterizer](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#recover-the-gdi-prefix-and-pixel-stores) remains at 68 differences / 417 bytes. |
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#direct-ltcg-call-native-frame-and-argument-transport-2026-12-09) | 53 differences / 1,355 COFF bytes; all 38 calls and 39 relocations replay. A direct call with `(*it).second` gives the linked request the native frame and argument transport, and the receive loop stays exact. In the rejection link the request also inherits alignment; what remains there is the stack-home permutation, the `/GS` copy store order and one SIB order. The linked comparator still needs private fastcall cleanup-EH support. |
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#declare-the-owner-first-and-let-ltcg-recover-the-private-entry) | 24 differences / 1,355 bytes in the receive-loop link. The insertion pair and packet-size spill do not share native `ESP+0x1C`; the peer-lock unwind differs by one byte. |
 | [Bitmap uploader `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md#read-the-indexed-run-length-as-a-byte-field) | 65 differences / 1,041 bytes; both switch tables and direct-color raw paths match. Recover indexed-raw cursor and row stack homes without changing the loader's private call ABI. |

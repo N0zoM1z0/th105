@@ -3,13 +3,31 @@
 Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-The selected COFF parser in `exact-first-text-font-renderer` matches the
-1,744-byte extent but still has **199 differing bytes**. The neighboring
-326-byte renderer is exact. Keep the named `close + 1` endpoint and the
-native checked-character call boundary when working on the early allocation
-cleanup and frame.
+The selected parser in `exact-first-text-font-renderer` has **162 differing
+bytes over 1,744**, down from 199 in the previous COFF context. The 326-byte
+renderer is exact.
 
-## A width result record keeps the aligned private call
+## Preserve the deque grower in the aligned link
+
+Rely on the real SDK grower only with its ordinary `thiscall` entry. Without
+that constraint, LTCG treats the only growth request as a constant one and
+pushes the deque receiver instead. The one-byte shift at `0x004120CE`
+propagates through the token and tag calls. Preserving `_Growmap` and the
+checked subscript together keeps their source interfaces and reduces the
+linked parser from 1,232 to 162 differences. The frame, immediate `new[]`
+cleanup and handler stay native. The token-string and Ruby unwind actions
+match; the deque and placement-delete actions still differ by two bytes each.
+The two preserved symbols are specific to the pinned VC8 deque instantiation;
+this does not make the grower body exact in the font context.
+
+`build/markup-next/parser-aligned-formal-10.json` replays all 63 relative and
+12 absolute fields from the configured link. Only the two `/color` exit
+calls move, both by one byte. The exact renderer, checked subscript and
+affected font, owner and text-texture entries replayed unchanged.
+Work on the height-output home (`ESP+0x2C` instead of `+0x38`) and deque start
+(`+0x1C` instead of `+0x20`) before rescheduling individual tag exits.
+
+## Earlier: a width result record keeps the aligned private call
 
 In the shared CIL input, declare the parser arguments as font, cursor,
 width result, height output. Pass the nullable width pointer in a one-field
@@ -27,10 +45,9 @@ checked subscript as a public member then restores the **1,744-byte extent**
 and reproduces that member at `0x00412980` (94 bytes, three calls). The
 renderer and GS handler stay exact. A full parser replay resolves all 63 calls
 and 12 absolute fields; FuncInfo, the unwind map and two cleanup actions
-match. The body still has 1,232 differences, starting at the height-output
-stack home. Keep the current COFF source selected. Inspect the first shifted
-call in the token loop, then the `_Tidy` receiver setup in the tag exits.
-Exporting `_Tidy` too changes the parser back to `RET 4` and breaks the
+match. The body still had 1,232 differences, starting at the height-output
+stack home. The one-byte shift in the token loop explained most of that
+count. Exporting `_Tidy` too changed the parser back to `RET 4` and broke the
 renderer. Proof: `build/markup-next/cil/width9-deque-export-s-length-full.json`.
 
 ## Capture the Ruby face before the source height (2026-12-10)

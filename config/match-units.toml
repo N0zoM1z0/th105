@@ -20464,8 +20464,12 @@ source = "src/assets/TextFontRendererLinked.cpp"
 object = "build/match-units/ExactFirst_TextFontRenderer.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
-linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringOperations.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontMarkupNative.cpp"]
-notes = "Exact 326-byte renderer through the genuine COFF markup parser, unexported, with ECX height output, EDX font, and two stack arguments. The existing combined font units retain their private leaf witnesses."
+linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringOperations.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontMarkupProviders.cpp"]
+notes = "Exact 326-byte renderer through the private CIL parser with inherited alignment. The real font lifecycle and color providers are in COFF. Preserve the native checked deque subscript and grower interfaces. The parser body remains nonexact."
+preserve_public_members = [
+  "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z",
+  "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z",
+]
 link_data_targets = [
   "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
   "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
@@ -20495,7 +20499,7 @@ rel32_targets = [
   "?start_text_render@th105@@YGXPAUTextFontOwner194@1@@Z=0x004119A0",
   "?finish_text_render@th105@@YGXPAUTextFontOwner194@1@@Z=0x00411AD0",
   "?draw_font_glyph@th105@@YGXPAUTextFontOwner194@1@IPAI1@Z=0x00411B80",
-  "?parse_text_markup@th105@@YIHPAIPAUTextFontOwner194@1@PBD0@Z=0x00411FA0",
+  "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDUMarkupWidth@1@PAI@Z=0x00411FA0",
   "?blend_font_surface@th105@@YGPAEPAUTextFontOwner194@1@PBIPAI@Z=0x004127C0",
 ]
 
