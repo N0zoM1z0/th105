@@ -11,13 +11,14 @@ void __stdcall register_package_file_entry(
     const char *path, unsigned int archive_index,
     unsigned int size, unsigned int offset)
 {
-    __declspec(align(8)) unsigned int hash = case_insensitive_crc32(
+    unsigned int hash = case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(path),
         static_cast<int>(strlen(path)));
+    const PackagePath source = {path};
     PackageEntryMap::iterator entry = g_package_archive_store.entries_2c.find(hash);
     if (entry == g_package_archive_store.entries_2c.end()) {
         g_package_archive_store.entries_2c.insert(std::pair<unsigned int, PackageFileIndexNode>(
-            hash, PackageFileIndexNode(path, archive_index, size, offset)));
+            hash, PackageFileIndexNode(source, archive_index, size, offset)));
         return;
     }
 
@@ -25,7 +26,7 @@ void __stdcall register_package_file_entry(
     while (_stricmp(node->path_00, path) != 0) {
         if (node->next_10 == 0) {
             node->next_10 = new PackageFileIndexNode(
-                path, archive_index, size, offset);
+                source, archive_index, size, offset);
             return;
         }
         node = node->next_10;

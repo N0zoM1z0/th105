@@ -7,14 +7,13 @@ calls at `0x0041BD8D` and `0x0041BF42` witness the private ESI receiver and
 four stack arguments (`RET 16`). The strict comparison replays array new
 and `strcpy_s` and includes the three-byte alignment LEA at `0x0041B7FD`.
 
-The constructor's source did not change. The linked registration input
-uses the real CRC provider and an aligned hash local that participates in
-the map lookup and insertion. Without that alignment the private constructor
-still receives `this` in ESI, but takes the path in EBX and returns with
-`RET 12`. With the aligned hash and a size-oriented registration build,
-VC8 retains both real calls and passes the path on the stack. Separating the
-constructor input alone did not change the EBX convention. The ordinary
-COFF comparison had used the public ECX receiver and emitted 85 bytes.
+Pass the borrowed filename as a four-byte value containing the path pointer.
+VC8 no longer promotes the path to EBX; it leaves all four arguments on the
+stack and still selects ESI for the receiver. The hash local no longer needs
+explicit alignment to reproduce this constructor. Both the isolated
+constructor unit and the real archive-store link match all 84 bytes, with
+both registration calls present. The node's layout and owning copy are
+unchanged.
 
 The registration policy and three temporary owners are described in
 [the registration note](PACKAGE_INDEX_UPDATE_2026_10_19.md). Its linked
@@ -27,5 +26,4 @@ scripts/repo-python scripts/compare-linked-unit.py gpt-web-package-index-node-co
 scripts/repo-python scripts/build.py --unit gpt-web-package-file-index-runtime --compare --json
 ```
 
-Reports: `build/package-node-work/formal.json` and
-`build/package-node-work/formal-destructor.json`.
+Reports: `build/package-node-work/path-selected-{ctors,archive-ctor,node-dtor}-14.json`.

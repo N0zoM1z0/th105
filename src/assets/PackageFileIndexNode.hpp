@@ -2,6 +2,12 @@
 
 namespace th105 {
 
+// This is a borrowed filename. The node constructor makes its own copy.
+struct PackagePath {
+    const char *text;
+};
+typedef char PackagePathSize[sizeof(PackagePath) == 4 ? 1 : -1];
+
 // Current 1.06a package lookup @41BFA0 fixes the three scalar roles.
 struct PackageFileIndexNode {
     char *path_00;
@@ -10,7 +16,7 @@ struct PackageFileIndexNode {
     unsigned int offset_0c;
     PackageFileIndexNode *next_10;
 
-    PackageFileIndexNode(const char *path, unsigned int archive_index,
+    PackageFileIndexNode(PackagePath source, unsigned int archive_index,
                          unsigned int size, unsigned int offset);
     PackageFileIndexNode(const PackageFileIndexNode &other);
     ~PackageFileIndexNode();

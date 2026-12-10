@@ -32109,7 +32109,7 @@ notes = "Exact private node constructor and SDK const-key pair conversion from t
 address = "0x0041BCF0"
 symbol_base = "?register_package_file_entry@th105@@YGXPBDIII@Z"
 rel32_targets = [
- "??0PackageFileIndexNode@th105@@QAE@PBDIII@Z=0x0041B7F0",
+ "??0PackageFileIndexNode@th105@@QAE@UPackagePath@1@III@Z=0x0041B7F0",
  "??$?0IUPackageFileIndexNode@th105@@@?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@QAE@ABU?$pair@IUPackageFileIndexNode@th105@@@1@@Z=0x0041D320",
  "?case_insensitive_crc32@th105@@YAIPBEH@Z=0x00406930",
  "__invalid_parameter_noinfo=0x0068A143",
@@ -32122,7 +32122,7 @@ rel32_targets = [
 
 [[units.gpt-web-package-index-node-constructor.functions]]
 address = "0x0041B7F0"
-symbol_base = "??0PackageFileIndexNode@th105@@QAE@PBDIII@Z"
+symbol_base = "??0PackageFileIndexNode@th105@@QAE@UPackagePath@1@III@Z"
 private_from = { caller = "0x0041BCF0", sites = ["0x0041BD8D", "0x0041BF42"] }
 alignment_sites = ["0x0041B7FD"]
 rel32_targets = ["??_U@YAPAXI@Z=0x00665B8A", "_strcpy_s=0x0068AD95"]

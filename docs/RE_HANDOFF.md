@@ -388,9 +388,10 @@ is compiler-generated, not another authored root.
 Other leads: [application worker startup](APPLICATION_CONTROL_WORKER_2026_10_16.md#a-256-byte-caption-reproduces-the-aligned-startup)
 now has a 118-byte matching prefix in the bootstrap link. Preserve that
 prefix while fixing the readiness mask and catch. In the
-[archive registration link](PACKAGE_INDEX_UPDATE_2026_10_19.md#inherit-alignment-from-the-real-archive-loader),
-the real loader gives registration its native frame and common exit. The
-constructor and cleanup calls still need their native ABIs. See also
+[archive registration link](PACKAGE_INDEX_UPDATE_2026_10_19.md#keep-the-filename-on-the-constructors-stack),
+the native frame and common exit can now coexist with the exact node
+constructor. Recover the lookup and pair-conversion boundaries in that link.
+See also
 [bootstrap helpers](APPLICATION_BOOTSTRAP_2026_10_16.md) and the
 [system-effect pool](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md).
 

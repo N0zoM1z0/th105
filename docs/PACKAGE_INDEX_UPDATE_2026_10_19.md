@@ -1,5 +1,21 @@
 # Package-index registration, 2026-10-19
 
+## Keep the filename on the constructor's stack
+
+A by-value `PackagePath` leaves the borrowed filename in the first stack
+word instead of promoting it to EBX. The constructor at `0x0041B7F0`
+replays all 84 bytes, including its alignment instruction and two calls,
+without an explicitly aligned hash local. The configured loader stays exact
+with its cleanup, as do the node destructor and const-key pair conversion.
+
+The unexported speed control now combines that exact constructor with the
+native `0x54` registration frame and one `RET 16`; its registration body is
+still 676 bytes. It passes the lookup key in EBX, whereas native pushes the
+key pointer, and still inlines the const-key pair conversion. Preserve the
+constructor and recover those two boundaries next. See
+`build/package-node-work/path-ctor-14.json` and
+`build/package-node-work/path-selected-{ctors,store,csv}-14.json`.
+
 ## Inherit alignment from the real archive loader
 
 The archive loader at `0x0041BA70` aligns its stack before its sole call to

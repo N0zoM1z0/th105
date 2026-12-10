@@ -8,9 +8,10 @@
 namespace th105 {
 
 PackageFileIndexNode::PackageFileIndexNode(
-    const char *path, unsigned int archive_index,
+    PackagePath source, unsigned int archive_index,
     unsigned int size, unsigned int offset)
 {
+    const char *const path = source.text;
     size_t length = strlen(path) + 1;
     path_00 = new char[length];
     strcpy_s(path_00, length, path);
