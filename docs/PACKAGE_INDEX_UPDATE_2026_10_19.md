@@ -1,5 +1,22 @@
 # Package-index registration, 2026-10-19
 
+## Share the lookup with the real opener
+
+Adding the real archive loader and registration to the existing CSV/reader
+link preserves the opener and its **117-byte exact `find`**. Registration
+now uses that same entry at `0x0041BD49`, with the map in ESI, the result in
+EAX and the key pointer on the stack. The unexported speed control with the
+node constructor outlined emits 624 of 628 bytes. Its first **127 bytes**
+match after relocation, all 23 calls replay by role, and the node and
+const-key pair constructors match all 84 and 82 bytes. The handler, FuncInfo,
+unwind map and allocation rollback still match.
+
+The next boundary is `insert`: the control passes its result buffer in EDI,
+whereas native pushes it between the map and pair arguments. This moves the
+normal cleanup by one byte. The update block still owns the common epilogue
+instead of the append block. Keep the shared lookup when testing those
+changes. See `build/package-node-work/opener-15/registration-csv-{proof,eh}.json`.
+
 ## Keep the filename on the constructor's stack
 
 A by-value `PackagePath` leaves the borrowed filename in the first stack
