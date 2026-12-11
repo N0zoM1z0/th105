@@ -104,8 +104,11 @@ both catches. The game's alignment context restores the stack receiver;
 the real COFF `_Allocate` restores the slow-path call. The [PAT collision
 vector](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#four-words-recover-the-raw-collision-vector-insertion)
 and [fixed-slot vector](FIXED_SLOT_COPY_LIFETIME_2026_11_01.md#byte-pairs-recover-both-vector-helpers)
-also match their insertion bodies and EH. Keep Scenario and Design as the
-largest nonexact authored priorities.
+also match their insertion bodies and EH. The [CScript map erase chain](SCRIPT_MAP_TIDY_ORIGIN_2026_11_04.md#both-checked-erase-overloads-match-through-the-destructor)
+matches both the 199-byte range erase and the 756-byte single erase. COFF
+rotations retain their member ABI; the visible cdecl `_Max` keeps the
+header pointer live. Keep Scenario and Design as the largest nonexact
+authored priorities.
 
 The last full audit reported stale anchors for the select-base constructor,
 two receive-link allocator lists and network tree erase. This did not block

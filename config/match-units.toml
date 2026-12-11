@@ -28437,14 +28437,18 @@ rel32_targets = [
 
 [units.exact-first-script-lifecycle-linked]
 kind = "linked_candidate"
-source = "src/battle/ScriptLifecycle.cpp"
+source = "src/battle/ScriptLifecycleLinked.cpp"
 object = "build/match-units/ExactFirst_ScriptLifecycle.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_cil_sources = [{ source = "src/library/ScriptCommandTree.cpp", inline_mode = "disabled" }]
-notes = "Genuine CScript lifecycle CIL. All three bodies and destructor cleanup EH match. The SDK checked const iterator increment is a separate CIL instantiation and LTCG selects its native private ESI ABI."
+linked_coff_sources = ["src/library/ScriptFactoryTreeRotations.cpp"]
+linked_cil_sources = [
+ { source = "src/library/ScriptCommandTree.cpp", inline_mode = "disabled" },
+ { source = "src/library/ScriptFactoryTreeMax.cpp", inline_mode = "default" },
+]
+notes = "Genuine CScript lifecycle CIL, with the checked const iterator increment in its own CIL input. The tree erase uses native COFF rotations and sees the outlined cdecl _Max in CIL so it can retain the header pointer across that read-only call."
 link_data_targets = [
  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",

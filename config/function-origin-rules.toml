@@ -5205,6 +5205,26 @@ required_body_hashes = [{ address = "0x0041CE40", size = 786, sha256 = "26f0b250
 required_direct_edges = [{ caller = "0x0041CC40", site = "0x0041CCE6", target = "0x0041CE40" }]
 
 [[rules]]
+id = "vc8-script-command-map-erase-106a"
+addresses = ["0x00405D50", "0x00405EB0"]
+expected_count = 2
+expected_bytes = 955
+expected_names = ["sub_405D50", "sub_405EB0"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The exact CScript destructor and matching SDK _Tidy reach both private std::map erase overloads in the genuine lifecycle build. The checker reproduces the complete 199- and 756-byte bodies, all relocation fields, alignment, the shared GS/EH records and exception metadata, and the SDK increment, subtree erase, rotations and _Max. scripts/linked_script_map_tidy_origins.py and docs/SCRIPT_MAP_TIDY_ORIGIN_2026_11_04.md."
+required_body_hashes = [
+  { address = "0x00405D50", size = 199, sha256 = "f8917ef2d0056ba4a11be297c130cfe53fc4435e9d4dfea8b604e703501ffedd" },
+  { address = "0x00405EB0", size = 756, sha256 = "88f6ac091860f452b41d182d5b46d1a639c2a678241b3a1dfe791fb35cb64dd6" },
+]
+required_direct_edges = [
+  { caller = "0x00405CD0", site = "0x00405CEA", target = "0x00405D50" },
+  { caller = "0x00405D50", site = "0x00405DF6", target = "0x00405EB0" },
+]
+
+[[rules]]
 id = "vc8-package-vector-insert-106a"
 addresses = ["0x0041C4D0", "0x0041C910"]
 expected_count = 2

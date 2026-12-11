@@ -10,6 +10,7 @@ import capstone
 import pefile
 import linked_pe as core
 from linked_logic_error_origins import require
+from linked_network_tree_erase_origins import ASSIGN, LITERAL, OUT_VTABLE, STRING_DTOR, TEXT, THROW_INFO, throw_metadata
 from workflow_manifest import load_manifest, source_dependencies
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -95,6 +96,139 @@ def qualify(pe, functions, image_stem, rows, origins, read, symbol):
         unequal_bytes=0, scope='generated map cleanup; erase role bound, erase implementation not matched')
 
 
+def qualify_range_erase(image, read):
+    pe = pefile.PE(str(image))
+    functions = core.parse_map(image.with_suffix('.map').read_text())
+    owner = 'i ' + image.with_suffix('.ltcg.obj').name
+
+    def member(prefix, suffix=''):
+        return one(functions, lambda n: n.startswith(prefix) and n.endswith(suffix)
+                   and 'CCommandFactoryBase@CScript' in n, owner, prefix)
+
+    tidy = member('?_Tidy@?$_Tree@')
+    erase = member('?erase@?$_Tree@', 'V312@0@Z')
+    single = member('?erase@?$_Tree@', 'V312@@Z')
+    subtree = member('?_Erase@?$_Tree@')
+    inc = one(functions, lambda n: n.startswith('?_Inc@const_iterator')
+              and 'CCommandFactoryBase@CScript' in n, 'i ' + image.with_suffix('.cil0.obj').name,
+              'const iterator increment')
+    invalid = one(functions, lambda n: n == '__invalid_parameter_noinfo',
+                  'libcmt:invarg.obj', 'invalid parameter')
+    free = one(functions, lambda n: n == '??3@YAXPAX@Z', 'libcmt:delete.obj', 'delete')
+    bindings = {source: (symbol, target) for (source, symbol), target in
+                [(erase, ERASE), (single, 0x405EB0), (subtree, 0x405C70),
+                 (inc, 0x4061F0), (invalid, 0x68A143), (free, FREE)]}
+    base = pe.OPTIONAL_HEADER.ImageBase
+
+    def replay(entry, target, size, expected, *, exits=None, padding=()):
+        source, name = entry
+        raw = core.linked_body(pe, functions, source)
+        require(len(raw) == size, f'{name}: callable extent differs')
+        entries = ()
+        if entry == erase:
+            # VC8 leaves a short jump just after the first return, then loop alignment.
+            require(raw[0x7B:0x80] == bytes.fromhex('eb038d4900'), 'range loop entry differs')
+            entries = (source + 0x7B,)
+        body, rel, refs = core.canonicalize(raw, source, target, [], bindings.__getitem__,
+            (base, base + pe.OPTIONAL_HEADER.SizeOfImage), (0x400000, 0x706000),
+            external_exits=exits, alignment_sites={source + p for p in padding}, extra_entries=entries)
+        require(not refs and [x['offset'] for x in rel] == expected and body == read(target, size),
+                f'{target:#010x}: body or call fields differ')
+        core.validate_body_relocations(pe, source, len(raw), refs)
+        return dict(address=hex(target), size=size, symbol=name,
+                    sha256=hashlib.sha256(body).hexdigest(), rel32=rel)
+
+    return {
+        'tidy': replay(tidy, TARGET, 56, [0x1B, 0x24]),
+        'range_erase': replay(erase, ERASE, 199, [0x18, 0x34, 0x48, 0x8B, 0x9A, 0xA7], padding=(0x7D,)),
+        'subtree_erase': replay(subtree, 0x405C70, 86, [0x1A, 0x2B, 0x41]),
+        'increment': replay(inc, 0x4061F0, 97, [6, 0x14], exits={inc[0] + 0x13: invalid[0]}),
+        'single_erase_call': dict(target='0x00405EB0', symbol=single[1],
+                                  linked_size=len(core.linked_body(pe, functions, single[0]))),
+    }
+
+
+def qualify_single_erase(image, target_path, read):
+    pe, game = pefile.PE(str(image)), pefile.PE(str(target_path))
+    map_text = image.with_suffix('.map').read_text()
+    functions, symbols = core.parse_map(map_text), core.parse_map_symbols(map_text)
+    owner = image.with_suffix('.ltcg.obj').name
+    base = pe.OPTIONAL_HEADER.ImageBase
+    image_range = (base, base + pe.OPTIONAL_HEADER.SizeOfImage)
+    game_base = game.OPTIONAL_HEADER.ImageBase
+    game_range = (game_base, game_base + game.OPTIONAL_HEADER.SizeOfImage)
+
+    def loc(name):
+        addresses = {va for va, _ in symbols[name]}
+        require(len(addresses) == 1, f'ambiguous symbol: {name}')
+        return addresses.pop()
+
+    def member(prefix, file, suffix=''):
+        return one(functions, lambda n: n.startswith(prefix) and n.endswith(suffix)
+                   and 'CCommandFactoryBase@CScript' in n, 'i ' + file, prefix)[1]
+
+    erase = member('?erase@?$_Tree@', owner, 'V312@@Z')
+    support = [(member(prefix, image.with_suffix('.' + file + '.obj').name), target, size)
+               for prefix, file, target, size in [('?_Max@?$_Tree@', 'cil1', 0x4062B0, 28),
+                   ('?_Lrotate@?$_Tree@', 'coff0', 0x406260, 78),
+                   ('?_Rrotate@?$_Tree@', 'coff0', 0x4062D0, 82)]]
+    increment = member('?_Inc@const_iterator', image.with_suffix('.cil0.obj').name)
+    exports = {base + x.address for x in pe.DIRECTORY_ENTRY_EXPORT.symbols}
+    require(loc(erase) not in exports and loc(support[0][0]) in exports, 'tree erase ABI witness differs')
+    addresses = {ASSIGN: 0x4021C0, '??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z': 0x401670,
+                 STRING_DTOR: 0x401E00, '__CxxThrowException@8': 0x68A153,
+                 '??3@YAXPAX@Z': FREE, increment: 0x4061F0,
+                 '@__security_check_cookie@4': 0x689D25, '___CxxFrameHandler3': 0x6899E7,
+                 **{name: target for name, target, _ in support}}
+    bindings = {loc(name): (name, target) for name, target in addresses.items()}
+    tables = []
+
+    def replay(name, target, size, refs=(), tail=False):
+        va = loc(name)
+        raw = core.linked_body(pe, functions, va)
+        body, rel, absolute = core.canonicalize(raw, va, target, [], bindings.__getitem__,
+            image_range, game_range, tables, internal_refs=refs, tail=tail)
+        require(body == read(target, size), f'{target:#010x}: tree erase body differs')
+        core.validate_body_relocations(pe, va, len(raw), absolute)
+        return dict(address=hex(target), size=size, sha256=hashlib.sha256(body).hexdigest(),
+                    rel32=rel, absolute=absolute)
+
+    def source(va, size):
+        raw = pe.get_data(va - base, size)
+        require(len(raw) == size, f'{va:#010x}: short tree erase region')
+        return raw
+
+    handler, action = '__ehhandler$' + erase, '__unwindfunclet$' + erase + '$0'
+    info, = struct.unpack('<I', source(loc(handler) + 18, 4))
+    unwind, = struct.unpack('<I', source(info + 8, 4))
+    require(source(unwind + 4, 4) == struct.pack('<I', loc(action)), 'tree erase unwind action differs')
+    for va, size, offset, target, ref in [(info, 36, 8, 0x6E129C, 0x6E1294),
+                                           (unwind, 8, 4, 0x6E1294, 0x6BB670)]:
+        raw = bytearray(source(va, size))
+        struct.pack_into('<I', raw, offset, ref)
+        require(raw == read(target, size), 'tree erase FuncInfo or unwind map differs')
+        core.validate_body_relocations(pe, va, size, [dict(field_offset=offset)])
+    eh = [replay(handler, 0x6BB678, 27, [dict(symbol='FuncInfo', kind='eh_info', source_address=info,
+                 address=0x6E129C, size=36)], tail=True), replay(action, 0x6BB670, 8, tail=True)]
+    throw, metadata = throw_metadata(pe, game, symbols, owner, read)
+    type_name, vtable = '.?AVout_of_range@std@@', loc(OUT_VTABLE)
+    require(core.primary_type_name(pe, vtable) == core.primary_type_name(game, 0x6C05DC) == type_name,
+            'tree erase exception vtable type differs')
+    tables.append(dict(source_address=vtable, target_address=0x6C05DC, symbol=OUT_VTABLE, target_key=type_name))
+    literal, cookie = loc(LITERAL), loc('___security_cookie')
+    require(core.readonly_data(pe, literal, len(TEXT)) == core.readonly_data(game, 0x6D69B4, len(TEXT)) == TEXT
+            and source(cookie, 4) == read(0x6F7A88, 4), 'tree erase literal or cookie differs')
+    refs = [dict(symbol=handler, kind='eh_handler', source_address=loc(handler), address=0x6BB678, size=27),
+            dict(symbol='___security_cookie', kind='runtime', source_address=cookie, address=0x6F7A88, size=4),
+            dict(symbol=THROW_INFO, kind='object', source_address=throw, address=0x6E3BA4, size=16),
+            dict(symbol=LITERAL, kind='literal', source_address=literal, address=0x6D69B4, size=len(TEXT),
+                 literal_size=len(TEXT), read_offset=0, allow_pointer_push=True)]
+    body = replay(erase, 0x405EB0, 756, refs)
+    require(len(body['rel32']) == 13 and len(body['absolute']) == 5, 'tree erase field coverage differs')
+    return dict(body=body, eh=eh, funcinfo_size=36, unwind_size=8, throw_metadata=metadata,
+                support=[replay(name, va, size) for name, va, size in support])
+
+
 def validate_spec(spec, selected, unit, target_sha):
     require(set(spec) == {'schema_version', 'target_sha256', 'unit', 'source_pins', 'anchors'}
         and spec['schema_version'] == 1 and spec['target_sha256'] == target_sha and spec['unit'] == UNIT,
@@ -106,7 +240,7 @@ def validate_spec(spec, selected, unit, target_sha):
         'anchor body or symbol differs')
     require(unit.get('kind') == 'linked_candidate' and unit.get('profile') == core.PROFILE
         and unit.get('enable_gs') is True and unit.get('link_runtime') == 'static'
-        and unit.get('source') == 'src/battle/ScriptLifecycle.cpp'
+        and unit.get('source') == 'src/battle/ScriptLifecycleLinked.cpp'
         and {f['address'] for f in unit['functions']} == {'0x00405660', '0x004056C0', '0x00405770'},
         'owner build context differs')
     pins = spec['source_pins']; expected = {str(p.relative_to(ROOT)) for p in inputs(unit)}
@@ -139,3 +273,15 @@ def validate(rule, selected, rows, read, target_sha):
         return []
     except (OSError, ValueError, KeyError, TypeError, RuntimeError, struct.error, pefile.PEFormatError) as exc:
         return [str(rule['id']) + ': ' + str(exc)]
+
+
+if __name__ == '__main__':
+    unit = load_manifest()['units'][UNIT]
+    owner = core.compare_linked(UNIT, unit, {'0x00405660'})
+    require(len(owner) == 1 and owner[0]['result'] == 'exact', 'script destructor is not exact')
+    c = core.comparator()
+    target_sha = c.verify_target()
+    image = ROOT / unit['object']
+    print(json.dumps(dict(target_sha256=target_sha, image_sha256=core.sha(image),
+                         **qualify_range_erase(image, c.target_bytes),
+                         single_erase=qualify_single_erase(image, c.TARGET, c.target_bytes)), indent=2))
