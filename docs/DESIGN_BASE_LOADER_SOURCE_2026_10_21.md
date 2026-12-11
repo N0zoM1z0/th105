@@ -159,10 +159,14 @@ other two at `+0x2C`. The selected converted spacing (`0x0040B924`) shares
 `+0x50` with the number list receiver (`0x0040B9C7`); native puts spacing
 at `+0x2C` and the receiver at `+0x54`. The width and list entry already
 share a word in both builds. Use these pairs to check C2's grouping before
-working on the final sort. Staging columns and spacing before the checked
-handle lookup, or immediately after their file reads, does not fix any of
-these operands. See `build/design-current/number-stage.txt` and the
-selected stack-color trace `build/design-current/stack-sort-selected.txt`.
+working on the final sort. A converted `const long &` for columns keeps
+that spill at `+0x28` and the list receiver at `+0x50`, but moves spacing
+into `+0x18` after the last read of the checked vector base there. Binding
+the original `int` field by reference is neutral. A `const float &` for
+spacing leaves it at `+0x50` and moves the conversion ahead of the check.
+Naming the checked handle reference separately instead shrinks the payload
+to 2,676 bytes. Keep the selected placement. Evidence in `build/design-current/`:
+`cont7-number-windows.log`, `cont7-checked-number.log` and `stack-sort-selected.txt`.
 
 Giving the number arm a separate list argument adds 84 byte differences
 without changing the presort scores or the sorted order. Reusing the

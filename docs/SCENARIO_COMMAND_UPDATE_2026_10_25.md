@@ -39,6 +39,22 @@ recover the register assignment. Keep the selected snapshot and trace how
 the two real checked-read contexts affect coloring. Trials:
 `build/scenario-next/goal-pop-{context,zero}.log`.
 
+Passing the real input gate as the pop helper's argument is byte-neutral
+with the selected snapshot. Combining peek and pop in one confirmation helper
+instead grows the payload by 16 bytes. Capturing capacity only when the count
+is nonzero preserves the 6,216-byte extent in the direct controls, but moves
+register assignments as early as the locked peek (`0x0045897B`); changing the
+snapshot's field order doesn't fix that. See `cont7-sync-owner.log`,
+`cont7-guard-record.log` and `cont7-optional-capacity.log` in `build/scenario-next/`.
+
+Using a byte pointer for the unchanged endpoint's upper bound is neutral.
+Feeding that bound to an inline helper by address reference leaves its sum
+wrong and also reverses the already-correct sum at `0x00458F8B`. The latter
+isn't independent of the earlier expression's source shape. Moving the
+multibyte marker search into a typed helper is neutral, but moving the
+final-marker predicate with it reshuffles case 1. See
+`build/scenario-next/cont7-{upper-base,suffix-markers}.log`.
+
 The mutable SDK `front()` path used by `SynchronizedInputState` is another
 control: inlining it preserves the result pop's discarded-read checks up
 to `0x00458A52`, but the eager snapshot still hoists capacity and the
