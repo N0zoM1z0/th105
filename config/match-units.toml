@@ -24109,7 +24109,7 @@ source = "src/battle/FighterPatResourceLoading.cpp"
 object = "build/match-units/ExactFirst_FighterPatResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete 3885-byte Fighter PAT and palette loader matches with the native checked-deque decrement. One three-byte alignment instruction is compared but excluded from authored ownership. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md for the complete EH replay."
+notes = "Complete Fighter PAT and palette loader and its generated 768-byte PatRecord88 vector insertion. One three-byte loader alignment instruction is compared but excluded from authored ownership. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md for both EH replays."
 
 [[units.exact-first-fighter-pat-resources.functions]]
 address = "0x00461B70"
@@ -24145,6 +24145,28 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
   "__invalid_parameter_noinfo=0x0068A143",
   "_memmove_s=0x00689EB0",
+]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x00461640"
+symbol_base = "?_Insert_n@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXV?$_Vector_iterator@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@2@IABVPatRecord88@th105@@@Z"
+rel32_targets = [
+  "??0PatRecord88@th105@@QAE@ABV01@@Z=0x00460C90",
+  "?_Xlen@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@KAXXZ=0x004298F0",
+  "?size@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@QBEIXZ=0x0045C090",
+  "??$_Allocate@VPatRecord88@th105@@@std@@YAPAVPatRecord88@th105@@IPAV12@@Z=0x0045F7A0",
+  "??$_Uninit_copy@PAVPatRecord88@th105@@PAV12@V?$allocator@VPatRecord88@th105@@@std@@@std@@YAPAVPatRecord88@th105@@PAV12@00AAV?$allocator@VPatRecord88@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x00461180",
+  "?_Ufill@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEPAVPatRecord88@th105@@PAV34@IABV34@@Z=0x004613E0",
+  "?_Destroy@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXPAVPatRecord88@th105@@0@Z=0x0045FB70",
+  "??3@YAXPAX@Z=0x006898EA",
+  "__CxxThrowException@8=0x0068A153",
+  "??$_Umove@PAVPatRecord88@th105@@@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEPAVPatRecord88@th105@@PAV23@00@Z=0x00461610",
+  "??$fill@PAVPatRecord88@th105@@V12@@std@@YAXPAVPatRecord88@th105@@0ABV12@@Z=0x00461240",
+  "??$_Unchecked_move_backward@PAVPatRecord88@th105@@PAV12@@stdext@@YAPAVPatRecord88@th105@@PAV12@00@Z=0x004613B0",
+  "??1PatRecord88@th105@@UAE@XZ=0x0045FFD0",
+]
+dir32_targets = [
+  "__ehhandler$?_Insert_n@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXV?$_Vector_iterator@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@2@IABVPatRecord88@th105@@@Z=_pat_record_vector_insert_eh",
 ]
 
 [units.exact-first-collision-debug-geometry]

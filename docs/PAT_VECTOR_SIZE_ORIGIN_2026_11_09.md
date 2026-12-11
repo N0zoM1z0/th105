@@ -17,9 +17,9 @@ The native loader calls the record-vector assignment at `0x4621A2 -> 0x461A30`.
 Assignment calls insertion at `0x461AC2 -> 0x461640`, which calls size at
 `0x461740 -> 0x45C090`. The actual generated insertion member has the same size
 call at +0x100, and its first 261 bytes match the native non-relocation bytes.
-The insertion section is 775 bytes versus the 768-byte native candidate, so
-this caller evidence is not an exact insertion claim. The unchanged loader
-also remains nonexact: 3885 bytes, first mismatch +866.
+That first probe emitted 775 bytes for the 768-byte insertion. The
+[current PAT unit](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#keep-the-record-destructor-visible-to-vector-insertion)
+now matches both the loader and the insertion, including their EH records.
 
 ## Complete local verification
 

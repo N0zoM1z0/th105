@@ -1,5 +1,25 @@
 # Fighter PAT and palette resource loading 0x00461B70
 
+## Keep the record destructor visible to vector insertion
+
+In the real PAT loader TU, make `PatRecord88`'s existing lifetime definitions
+visible without inlining them. VC8 SP1 then generates all **768 bytes** of
+`std::vector<PatRecord88>::_Insert_n` at `0x00461640`. With only the declaration,
+VC8 emits a 775-byte member: a seven-byte EH state reset before destroying the
+temporary, and different register scheduling in the reallocation catch. The
+actual destructor body recovers both; no new `throw()` contract is needed.
+
+The native chain is `0x004621A2 -> 0x00461A30`, then
+`0x00461AC2 -> 0x00461640`. Both catch bodies are inside the 768-byte extent,
+which ends at `RET 16`. The ordinary build below replays all 23 body
+relocations. Separate replay covers the 41-byte unwind action and GS handler
+at `0x006BAF30`, and 148 bytes at `0x006E0B50` containing FuncInfo, the unwind
+map, two try records and both catch descriptors. The loader stays exact at
+3,885 bytes plus 215 EH bytes. The insertion is compiler generated.
+
+Reports: `build/fighter-pat-work/next-formal-pat-vector.json` and
+`build/fighter-pat-work/next-pat-eh.json`.
+
 ## Exact match
 
 The two post-append deque reads reuse one freshly loaded head offset for

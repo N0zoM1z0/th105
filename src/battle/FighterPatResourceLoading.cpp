@@ -248,3 +248,7 @@ void Fighter::load_pat_data_and_palette_resources()
 }
 
 } // namespace th105
+
+// The generated record-vector insertion needs the temporary destructor's
+// definition in this TU for its normal and exceptional cleanup paths.
+#include "battle/PatRecordLifetime.cpp"
