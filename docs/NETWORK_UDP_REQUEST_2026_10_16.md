@@ -1,5 +1,27 @@
 # UDP request routing and peer admission
 
+## The request's peer insertion is a VC8 multimap chain
+
+The request's call at `0x00415946` enters checked multimap `insert`
+(`0x00416220`, 106 bytes), which returns the iterator/bool pair through
+ESI and calls `_Insert` (`0x004163A0`, 580 bytes). `_Insert` builds the node,
+updates the extrema, and does the red-black fixup. It outlines the inner
+right rotation at `0x00416556`, calling the same 80-byte provider used by
+peer erasure. Its node builder `0x00416830` (56 bytes) copies the key and
+peer pointer into the 24-byte node and clears the red/nil bytes. That builder
+and the head-node constructor share `0x00414530` (81 bytes), the allocator
+with a dynamic ECX count and `bad_alloc` overflow path.
+
+The typed VC8 map and the pinned native call graph establish compiler
+ownership of all four bodies. In the current link they do not match: the
+outer insert emits 104 bytes, lacks the EDI parent move and uses the wrong
+bool home; the 640-byte `_Insert` inlines the inner rotation; allocation
+folds to the one-node case. Giving the binding a const reference instead
+of a pointer, or naming the SDK return value, does not move the request's
+pair or packet-size homes. The fresh receive link retains all five exact
+entries and the request remains **23 / 1,355**. See
+`build/receive-next/cont34-{request-insert-lifetimes.log,network-rejection-compare.json}`.
+
 ## Response-code scope changes the send-size slot and the unwind independently
 
 Declaring `response_code` inside the callback branch moves the final send

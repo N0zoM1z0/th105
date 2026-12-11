@@ -473,7 +473,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00414490,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x004144C0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x004144F0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x00414530,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00414530,compiler_generated,network,exclude,observed,vc8-network-request-multimap-insert-106a
 0x00414590,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x004145C0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x004145F0,authored_game,platform,authored,observed,canonical-exact-authored
@@ -504,12 +504,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00415D60,authored_game,network,authored,observed,network-udp-connection-worker-authored-106a
 0x00416160,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x004161E0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x00416220,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00416220,compiler_generated,network,exclude,observed,vc8-network-request-multimap-insert-106a
 0x00416290,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00416320,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x004163A0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x004163A0,compiler_generated,network,exclude,observed,vc8-network-request-multimap-insert-106a
 0x004165F0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x00416830,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00416830,compiler_generated,network,exclude,observed,vc8-network-request-multimap-insert-106a
 0x00416870,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x004168A0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x004168D0,unknown,,review,unknown,ida-1.06a-initial-inventory
