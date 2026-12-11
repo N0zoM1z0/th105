@@ -45,6 +45,24 @@ reproduces the untraced 32 differences and exact EH. See
 `build/markup-next/goal-trace-color/{early,addrmodes}.log` and `replay.json`
 in the same directory.
 
+## The remaining tag registers diverge before final scheduling
+
+In the selected link, `Color` has already assigned EAX to `<br>`'s X
+result and ECX to Ruby's saved X. The `<br>` Y increment still has an
+uncolored temporary at that point and becomes ECX by final lowering.
+The Ruby face pointer occupies ECX before the multiply at `Color` exit,
+so the source height is assigned EDX. The final scheduler moves the face
+address after the multiply but does not undo the allocation. These are
+three different lifetime problems, not one late scratch-register rotation.
+
+Passing the line deltas by value through an inlined helper is byte-neutral.
+Binding the checked Ruby reading before saving X changes more of the caller
+schedule, not just the spill. Making VC8 RTM compile and link the parser's
+CIL input against the same SP1 COFF providers and libraries reproduces the
+entire 1,744-byte candidate, not only the mismatch count. Keep the SP1 unit.
+Trace and replay: `build/markup-next/active-reg-trace/{windows.log,replay.json}`;
+controls: `build/markup-next/active-{tag-lifetimes,token-inputs,rtm}.log`.
+
 ## Preserve the deque cleanup interface
 
 With the colors in the same CIL input and the token buffer separate, preserve
