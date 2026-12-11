@@ -190,3 +190,16 @@ and the `regex_error`. The six-byte `regex_error::raise` at `0x006B55B0`
 replays separately from upstream `regex.cpp`, including its call to
 `boost::throw_exception<regex_error>` and one trailing `INT3`. Local evidence:
 `build/boost-w32-current/cont27-startmaps-{formal,eh}.json`.
+
+## Extended parser and capture-start matcher dispatch
+
+The same Boost release unit also matches `parse_extended` at `0x006B28F0`
+(443 callable bytes, 534 with its switch) and checked string-iterator
+`match_startmark` at `0x006AE600` (507 callable bytes, 532 with its switch).
+The parser uses 16 jump words, 26 selector bytes, and seven tail jumps to
+other parser methods. The matcher uses six direct-index jump words and
+matches its 11 call sites, including capture-state preservation and the
+checked iterator failure path. Both tables have one byte of alignment;
+neither body installs an EH frame. All 18 comparisons in the release unit
+pass, and the start-map builder's 124 EH bytes still match in the rebuilt
+object. Local evidence: `build/boost-w32-current/cont28-dispatch-{formal,eh}.json`.

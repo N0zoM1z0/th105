@@ -3632,17 +3632,17 @@ required_body_hashes = [{ address = "0x00443B30", size = 243, sha256 = "83499778
 
 [[rules]]
 id = "boost-release-switch-library-106a"
-addresses = ["0x006A0DC0", "0x006A0EE0", "0x006A1180", "0x006A2C40", "0x006A7C90", "0x006AF880", "0x006B0090", "0x006B04E0"]
-expected_count = 8
-expected_bytes = 5519
-expected_names = ["sub_6A0DC0", "sub_6A0EE0", "sub_6A1180", "sub_6A2C40", "sub_6A7C90", "sub_6AF880", "sub_6B0090", "sub_6B04E0"]
+addresses = ["0x006A0DC0", "0x006A0EE0", "0x006A1180", "0x006A2C40", "0x006A7C90", "0x006AE600", "0x006AF880", "0x006B0090", "0x006B04E0", "0x006B28F0"]
+expected_count = 10
+expected_bytes = 6469
+expected_names = ["sub_6A0DC0", "sub_6A0EE0", "sub_6A1180", "sub_6A2C40", "sub_6A7C90", "sub_6AE600", "sub_6AF880", "sub_6B0090", "sub_6B04E0", "sub_6B28F0"]
 origin = "third_party"
 subsystem = "boost_regex"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Unchanged Boost 1.40 narrow release instances match eight complete guarded compact-switch payloads, including the start-map builder and its repeat classifier. Each comparison includes alignment, the jump words and selector bytes. See docs/BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md."
+evidence = "Unchanged Boost 1.40 narrow release instances match ten complete guarded switch payloads, including the start-map builder and its repeat classifier. Each comparison includes alignment, the jump words and any selector bytes. See docs/BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md."
 vc8_generated_anchor_file = "config/boost-release-switch-origin-anchors.toml"
-required_body_hashes = [{ address = "0x006B04E0", size = 2478, sha256 = "60401780dceb783eb76e438006d0b3be9936e1036feb08450b5d2b819373233c" }, { address = "0x006AF880", size = 1407, sha256 = "94dda5a8ec5951f6f8f7bb2eec6a1b422c2318a63e6fc58083ac3d9bdc3f3f7e" }, { address = "0x006A0DC0", size = 118, sha256 = "e269b00ccc41bf61e04cadf905358ee3803746a424fe3b1528803c231ea02f7a" }, { address = "0x006A0EE0", size = 84, sha256 = "5e65c64250caa58306b6f11baa2eb861452e7d6e5d146adb1afb28f82f491784" }, { address = "0x006A2C40", size = 196, sha256 = "5afb596740a7c770e407f387d1f12d5224269a7c934b2b59f7ab88cadd5f0e3a" }, { address = "0x006A7C90", size = 546, sha256 = "a28b6cab392ce743aaf53950c85676df654242c0a8a9d79513afe0253d363daa" }, { address = "0x006A1180", size = 89, sha256 = "545a40609a967abe584a9b268f12e771cd59b8b364d770357242148f9bfd4ac9" }, { address = "0x006B0090", size = 601, sha256 = "85810eeb54831608c09405d76e9c27e057e5143bc0dee05d75c8ee7b7f96c17b" }]
+required_body_hashes = [{ address = "0x006B04E0", size = 2478, sha256 = "60401780dceb783eb76e438006d0b3be9936e1036feb08450b5d2b819373233c" }, { address = "0x006AF880", size = 1407, sha256 = "94dda5a8ec5951f6f8f7bb2eec6a1b422c2318a63e6fc58083ac3d9bdc3f3f7e" }, { address = "0x006A0DC0", size = 118, sha256 = "e269b00ccc41bf61e04cadf905358ee3803746a424fe3b1528803c231ea02f7a" }, { address = "0x006A0EE0", size = 84, sha256 = "5e65c64250caa58306b6f11baa2eb861452e7d6e5d146adb1afb28f82f491784" }, { address = "0x006A2C40", size = 196, sha256 = "5afb596740a7c770e407f387d1f12d5224269a7c934b2b59f7ab88cadd5f0e3a" }, { address = "0x006A7C90", size = 546, sha256 = "a28b6cab392ce743aaf53950c85676df654242c0a8a9d79513afe0253d363daa" }, { address = "0x006A1180", size = 89, sha256 = "545a40609a967abe584a9b268f12e771cd59b8b364d770357242148f9bfd4ac9" }, { address = "0x006B0090", size = 601, sha256 = "85810eeb54831608c09405d76e9c27e057e5143bc0dee05d75c8ee7b7f96c17b" }, { address = "0x006AE600", size = 507, sha256 = "d64ab3cfcc305c2b245633a1c07c63f8cbb1b8fde6f96029caa873dbe14c8d36" }, { address = "0x006B28F0", size = 443, sha256 = "32d1fcdea266c9d22981bf156819d3c07ea8137f0bca77ac59039e694822224f" }]
 
 [[rules]]
 id = "vc8-generated-scene-timeline-loader-extra-106a"
