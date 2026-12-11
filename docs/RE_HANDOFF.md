@@ -96,7 +96,9 @@ now also replays with all EH. `create_startmap`, `unescape_character`, and
 The same unit now matches [basic escapes, Emacs classes and primary collation](BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md#basic-escapes-emacs-classes-and-primary-collation),
 including complete switch data and EH. In the archive link, the exact loader
 now gives a formal 162-byte `push_back`
-comparison at `0x0041C270`. The downstream [checked insertion](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader)
+comparison at `0x0041C270`. The same link [matches the 786-byte single-iterator map erase](PACKAGE_MAP_ERASE_ORIGIN_2026_11_01.md#the-single-iterator-erase-matches-in-the-existing-archive-link)
+at `0x0041CE40`, including its unwind and throw records; range erase still
+emits 270 versus 199 bytes. The downstream [checked vector insertion](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader)
 still passes its receiver in ECX instead of on the stack. The separate PAT
 collision-vector chain now [matches through its 600-byte insertion](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#four-words-recover-the-raw-collision-vector-insertion).
 Keep Scenario and Design as the largest nonexact authored priorities.

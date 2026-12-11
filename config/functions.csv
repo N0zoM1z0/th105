@@ -620,7 +620,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0041CD10,76,0x0041CD5B,sub_41CD10,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0041CD60,80,0x0041CDAF,sub_41CD60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0041CDB0,140,0x0041CE3B,sub_41CDB0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x0041CE40,786,0x0041D151,sub_41CE40,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x0041CE40,786,0x0041D151,sub_41CE40,PackageFileIndexMap_erase_iterator,vc8_stl,identified,0.00,compiler-private map and result pointers plus two-word iterator on stack; RET16,,false,src/assets/PackageArchiveLoaderLinked.cpp,scripts/repo-python scripts/check-package-map-erase.py replays 786/786 from the real archive link with 15 REL32 and five absolute references.,helper,SDK single-position erase with complete EH and out_of_range metadata. Native range erase calls this entry at 0x0041CCE6; the range wrapper itself does not match.
 0x0041D160,55,0x0041D196,sub_41D160,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0041D1A0,119,0x0041D216,sub_41D1A0,PackageFileIndexMap_iterator_decrement,vc8_stl,identified,0.00,compiler-private ESI iterator / RET0,,false,,Genuine VC8 checked tree iterator _Dec matches all 119 bytes through the registration and insert caller chain.,helper,Two return paths and two invalid-parameter tails. docs/PACKAGE_INDEX_UPDATE_2026_10_19.md.
 0x0041D220,99,0x0041D282,sub_41D220,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

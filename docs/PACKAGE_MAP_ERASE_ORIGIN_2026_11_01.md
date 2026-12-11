@@ -1,6 +1,35 @@
-# Original package-map subtree cleanup
+# Package-map erase in the archive store
 
-The complete 94-byte41C630 subtree cleanup is canonical exact from original VC8
+## The single-iterator erase matches in the existing archive link
+
+`std::map<unsigned int, PackageFileIndexNode>::erase(iterator)` at
+`0x0041CE40` matches all **786 bytes** in `gpt-web-package-archive-store`.
+The exact archive destructor calls `_Tidy`, which calls range erase; the
+range erase's per-node path calls the single-iterator overload at
+`0x0041CCE6`. The linked image preserves that call chain without exporting
+or explicitly instantiating the helper. The single-iterator entry takes the
+map, result buffer and two-word iterator on the stack and returns with
+`RET 16`.
+
+The replay covers 15 relative and five absolute fields; the 27-byte GS
+handler, eight-byte unwind action, 36-byte `FuncInfo` and eight-byte unwind
+map also match. The throw uses the full `out_of_range` literal, RTTI and
+three catchable type records. Both rotations, `_Max`, checked iterator
+increment and the package-node destructor replay exact in the same image.
+The range erase remains 270 versus 199 bytes; matching the single-iterator
+callee does not fix that wrapper or the insertion path.
+
+```sh
+scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --compare --json
+scripts/repo-python scripts/check-package-map-erase.py
+```
+
+`vc8-package-map-erase-iterator-106a` records this SDK body as excluded; it
+does not change authored exact progress.
+
+## Recursive subtree cleanup
+
+The complete 94-byte `0x0041C630` subtree cleanup is canonical exact from original VC8
 std::map<unsigned, PackageFileIndexNode>, instantiated by the existing actual
 package-store/node/critical lifetime source. The public compiler-only unit is
 vc8-package-store-library-origin; source stays PackageArchiveStoreLinked.cpp.

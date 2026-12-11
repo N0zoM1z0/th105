@@ -5177,6 +5177,20 @@ confidence = "observed"
 evidence = "Real package archive map cleanup emitted in its genuine CIL; exact destructor calls it. Whole native body and source bytes agree after qualified erase/delete role bindings. The erase implementation is not claimed exact. docs/PACKAGE_MAP_TIDY_ORIGIN_2026_11_04.md."
 
 [[rules]]
+id = "vc8-package-map-erase-iterator-106a"
+addresses = ["0x0041CE40"]
+expected_count = 1
+expected_bytes = 786
+expected_names = ["sub_41CE40"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The real gpt-web-package-archive-store link emits the complete private SDK map<unsigned int, PackageFileIndexNode> single-iterator erase. scripts/check-package-map-erase.py verifies the actual caller chain, 786 canonical bytes, 15 relative and five absolute fields, and complete unwind and throw records. docs/PACKAGE_MAP_ERASE_ORIGIN_2026_11_01.md."
+required_body_hashes = [{ address = "0x0041CE40", size = 786, sha256 = "26f0b250370d5b6c50537a8445929fd3ef98a3d5faaee0d0d79c9f596f52ed2c" }]
+required_direct_edges = [{ caller = "0x0041CC40", site = "0x0041CCE6", target = "0x0041CE40" }]
+
+[[rules]]
 id = "boost-original-recursion-info-cleanup-106a"
 boost_recursion_cleanup_anchor_file = "config/boost-recursion-cleanup-origin-anchors.toml"
 expected_count = 1
