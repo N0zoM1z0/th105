@@ -61,11 +61,13 @@ def check_insert(image, read, target_path):
         require(functions[va] == [(name, owner)] and
                 all(base + x.address != va for x in pe.DIRECTORY_ENTRY_EXPORT.symbols),
                 'insert was not emitted privately by the archive input')
-    require(edge(source, push + 0x94) == locate(checked) and edge(source, locate(checked) + 0x6F) == start
+    loader = locate('?load_package_archive_impl@th105@@YA_NPBD@Z')
+    require(edge(source, loader + 0xD7) == push and edge(read, 0x41BB47) == 0x41C270
+            and edge(source, push + 0x94) == locate(checked) and edge(source, locate(checked) + 0x6F) == start
             and edge(read, 0x41C304) == INSERT and edge(read, 0x41C53F) == INSERT_N,
             'archive insert caller chain differs')
 
-    names = {private: INSERT_N, '__invalid_parameter_noinfo': 0x68A143,
+    names = {checked: INSERT, private: INSERT_N, '__invalid_parameter_noinfo': 0x68A143,
              '??3@YAXPAX@Z': 0x6898EA, '___CxxFrameHandler3': 0x6899E7,
              '@__security_check_cookie@4': 0x689D25, '__CxxThrowException@8': 0x68A153,
              '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z': 0x4020D0,
@@ -132,19 +134,21 @@ def check_insert(image, read, target_path):
     require(source(cookie, 4) == read(0x6F7A88, 4), 'archive insertion cookie differs')
     refs = [dict(source_address=handler, address=0x6BE018, size=37, kind='eh_handler', symbol=h),
             dict(source_address=cookie, address=0x6F7A88, size=4, kind='runtime', symbol='___security_cookie')]
+    require(len(core.linked_body(pe, functions, push)) == 162, 'archive push_back extent differs')
+    push_body = replay(push, 0x41C270, 162)
     checked_body = replay(locate(checked), INSERT, 177)
     inserted = replay(start, INSERT_N, 812, refs, catches=catches)
     core.decode_closed_body(read(INSERT_N, 812), INSERT_N, extra_entries=(0x41CB15, 0x41CBBD))
     require(len(checked_body['rel32']) == 5 and not checked_body['absolute'] and
             len(inserted['rel32']) == 22 and len(inserted['absolute']) == 2,
             'archive insertion relocation inventory differs')
-    return dict(checked_insert=checked_body, insert_n=inserted, eh=eh)
+    return dict(push_back=push_body, checked_insert=checked_body, insert_n=inserted, eh=eh)
 
 
 def main():
     unit = load_manifest()['units'][UNIT]
-    parent = core.compare_linked(UNIT, unit, {'0x0041C270'})
-    require(len(parent) == 1 and parent[0]['result'] == 'exact', 'archive push_back is not exact')
+    owner = core.compare_linked(UNIT, unit, {'0x0041B980'})
+    require(len(owner) == 1 and owner[0]['result'] == 'exact', 'archive destructor is not exact')
     c = core.comparator()
     target_sha = c.verify_target()
     image = Path(unit['object'])

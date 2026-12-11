@@ -1,23 +1,31 @@
 # Package-index registration, 2026-10-19
 
-## Share the lookup with the real opener
+## Match the private registration through the exact archive loader
 
-Adding the real archive loader and registration to the existing CSV/reader
-link preserves the opener and its **117-byte exact `find`**. Registration
-now uses that same entry at `0x0041BD49`, with the map in ESI, the result in
-EAX and the key pointer on the stack. The unexported speed control with the
-node constructor outlined emits 624 of 628 bytes. Its first **127 bytes**
-match after relocation, all 23 calls replay by role, and the node and
-const-key pair constructors match all 84 and 82 bytes. The handler, FuncInfo,
-unwind map and allocation rollback still match.
+`register_package_file_entry` at `0x0041BCF0` matches **628/628** in the
+CSV/reader link. An inline helper traverses the collision chain, updates
+an existing entry and reports success. On a miss it leaves the current
+node at the tail. This lets the append block own the common `RET 16`, as
+in the target. Merely spelling the same loop with labels still placed the
+return in the update arm.
 
-Outlining the SDK right rotation in CIL also fixes the registration call at
-`0x0041BE0E` in that control. It now pushes the result between the map and
-pair arguments, as native does. The rebuilt 624-byte registration has 200
-unequal bytes across its common span, down from 335; all 23 calls still
-replay and the opener keeps its exact `find`. The update block still owns
-the common epilogue instead of the append block. Keep these caller and tail
-issues separate. Evidence: `build/package-node-work/cont14-registration-canonical.json`.
+The link retains the ordinary MT seed ABI, giving the library-facing archive
+loader **629/629** and its forwarding wrapper **9/9**. The exact loader
+calls registration at `0x0041BC9D`. Registration shares the exact 117-byte
+`find` with the opener, retains the outlined node constructor and passes
+the `insert` result between the map and pair on the stack. All 23 relative
+and six absolute references replay. The handler, four cleanup actions,
+FuncInfo and unwind map match all 130 bytes. The two distinct pair
+destructors replay all 44 bytes to the folded target cleanup at `0x0041BF70`.
+
+```bash
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0041BCF0 --json
+```
+
+Local proof: `build/package-node-work/cont15-registration-final.json`. The
+previous 624-byte control fixed the insert call but differed in 200 common
+bytes because the update still owned the return.
 
 ## Keep the filename on the constructor's stack
 

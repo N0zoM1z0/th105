@@ -7,27 +7,18 @@ both size branches join. The direct assignment emits a separate store on each
 branch and shifts the following reads. The named count also restores the
 three-byte loop-alignment instruction at `0x0041BC0D`.
 
-The [real archive input](../src/assets/PackageArchiveLoaderLinked.cpp) now
-matches all **629 bytes at `0x0041BA70`**, with 10 REL32 and 12 absolute fields
-replayed. The 46-byte handler, 11-byte cleanup, 36-byte FuncInfo and 8-byte
-unwind map match too. The complete nine-byte wrapper at `0x0040CF30` witnesses
-the private ECX entry through its tail jump. It stays in origin review. Both
-archive-store lifecycle bodies remain exact in this context. The registration
-body at `0x0041BCF0` remains nonexact.
+The original archive link matched all **629 bytes at `0x0041BA70`**, with
+10 REL32 and 12 absolute fields and 101 bytes of cleanup EH. The formal
+loader comparison now lives in `exact-first-csv-file-loading`, where the
+same nine-byte wrapper at `0x0040CF30` witnesses the private ECX entry and
+the loader in turn witnesses the [exact registration](PACKAGE_INDEX_UPDATE_2026_10_19.md#match-the-private-registration-through-the-exact-archive-loader).
+The two archive-store lifecycle entries keep their original unit.
 
-```bash
-scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --compare --json
-```
-
-See `build/package-loader-work/sol-turn15-store-and-loader-formal.json`.
-
-The same archive-store unit now compares the actual `vector<string>::push_back`
-from the exact loader's call at `0x0041BB47`. All 162 bytes at `0x0041C270`
-match, including the calls to uninitialized fill, the invalid-parameter
-handler and single-element insert. The caller witness follows the original
-nine-byte tail wrapper, reuses the loader's verified padding at `0x0041BC0D`,
-and still requires a fresh complete loader replay. See
-`build/package-loader-work/active-push-unit-formal.json`.
+The formal 162-byte `vector<string>::push_back` also follows the exact loader
+at `0x0041BB47` in the CSV link. The separate archive-store context below
+continues to replay all 162 bytes, then the two private insert entries.
+See `build/package-node-work/cont15-full-csv-comparison.json` and
+`build/package-node-work/cont15-archive-vector.json`.
 
 ## Keep the stack receiver and the cdecl allocation call
 
@@ -53,8 +44,9 @@ scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --comp
 scripts/repo-python scripts/check-package-vector-insert.py
 ```
 
-The archive loader, wrapper, lifecycle and `push_back` stay exact. The
-single-iterator map erase and COFF string destructor also replay unchanged.
+The 162-byte `push_back`, archive lifecycle and single-iterator map erase
+replay in this archive link. The formal wrapper and loader comparisons stay
+exact in the CSV link.
 The `_Uninit_fill_n` and `_Uninit_move` calls now have verified caller sites,
 but those callee bodies still have different frame locals. The two newly
 matched entries are compiler-owned.

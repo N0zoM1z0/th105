@@ -9,6 +9,10 @@ extern template std::string::iterator std::string::insert(std::string::iterator,
 // Keep the string deque's map allocator at the native cdecl boundary.
 extern template std::string **std::_Allocate(unsigned int, std::string **);
 
+#include "library/PackageIndexTree.hpp"
+extern template void PackageIndexTree::_Rrotate(PackageIndexTree::_Nodeptr);
+
+#define TH105_PACKAGE_INDEX_CSV_LINK
 #define TH105_USE_SOURCE_PNG_LIBRARIES
 #include "assets/CsvFileLoading.cpp"
 #include "battle/ScriptLifecycle.cpp"
@@ -68,3 +72,9 @@ bool CScript::load(const char *path, int option)
 
 // Loader and texture roots share these real reader/bitmap providers.
 #include "ui/DesignBaseLoadLinked.cpp"
+
+// The real loader and opener share the private package-index lookup.
+#include "assets/PackageFileIndexRuntime.cpp"
+#undef TH105_PACKAGE_INDEX_CSV_LINK
+#include "engine/Mt19937.cpp"
+#include "assets/PackageArchiveLoader.cpp"

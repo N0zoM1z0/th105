@@ -2403,6 +2403,19 @@ required_body_hashes = [{ address = "0x0041D320", size = 82, sha256 = "afd728b99
 required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BDF7", target = "0x0041D320" }]
 
 [[rules]]
+id = "vc8-package-index-pair-cleanup-106a"
+addresses = ["0x0041BF70"]
+expected_count = 1
+expected_bytes = 44
+expected_names = ["sub_41BF70"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The registration unwind funclets at 0x006BDB68 and 0x006BDB70 tail-call the same aggregate cleanup. The two distinct SDK pair destructor entries in the real CSV/archive link each replay all 44 bytes and three REL32 fields to that native destination. See docs/PACKAGE_INDEX_UPDATE_2026_10_19.md."
+required_body_hashes = [{ address = "0x0041BF70", size = 44, sha256 = "039017ede8b6e9cdca076f0cbfab0dfc9e73698c7bf81cf071b0b1b73e4f3ca6" }]
+
+[[rules]]
 id = "vc8-package-map-insert-106a"
 addresses = ["0x0041C360"]
 expected_count = 1

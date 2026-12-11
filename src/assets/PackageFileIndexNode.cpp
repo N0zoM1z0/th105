@@ -7,6 +7,9 @@
 
 namespace th105 {
 
+#ifdef TH105_PACKAGE_INDEX_CSV_LINK
+__declspec(noinline)
+#endif
 PackageFileIndexNode::PackageFileIndexNode(
     PackagePath source, unsigned int archive_index,
     unsigned int size, unsigned int offset)

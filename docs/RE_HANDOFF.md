@@ -65,7 +65,7 @@ residual sites and increases the Scenario payload from 6,216 to 6,248 bytes.
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#load-the-admission-slot-from-the-checked-vector-storage) | **23 / 1,355** in the local replay of the real `exact-first-network-rejection` link, not a formal linked descriptor for the request. The checked slot SIB and entry `/GS` copy order match. Narrowing the callback's response-code scope recovers the peer-lock unwind and groups the send size with the loop counters, but still leaves the insertion pair separate and worsens the body. Trace the pair's interference with the final send size. The COFF unit separately verifies the thread entry. |
 | [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switch tables and the raw direct-color arms match. Work on indexed/RLE row and cursor placement without changing the private loader edge. |
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md) | Separate links reproduce the 118-byte startup or the native-sized catch/continuation. A link with exact EH tables still emits two unwanted state stores. Preserve these separate observations; neither alternate build is the full match. |
-| [Package registration `0x0041BCF0`](PACKAGE_INDEX_UPDATE_2026_10_19.md) | The unselected 624-byte CSV control keeps the exact lookup and constructors and now passes the `insert` result on the stack. Recover the collision-chain tail and shared return. The unique-key insert itself matches **230/230** in the archive link. |
+| [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md) | The same CSV link keeps the exact 117-byte `find` and the registration match. Recover the opener's output-pointer lifetime around `SetFilePointer`. |
 
 Design, opener and bitmap share `exact-first-csv-file-loading`; build the
 link once, then compare changed addresses with
@@ -94,9 +94,11 @@ from `0x006ADCD0` through `0x006AAA00` to the collation lookup at `0x006A6D20`
 now also replays with all EH. `create_startmap`, `unescape_character`, and
 `parse_set` match as [complete switch payloads](BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md#three-more-complete-payloads-under-ehs).
 The same unit now matches [basic escapes, Emacs classes and primary collation](BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md#basic-escapes-emacs-classes-and-primary-collation),
-including complete switch data and EH. In the archive link, the exact loader
-now gives a formal 162-byte `push_back`
-comparison at `0x0041C270`. The same link [matches the 786-byte single-iterator map erase](PACKAGE_MAP_ERASE_ORIGIN_2026_11_01.md#the-single-iterator-erase-matches-in-the-existing-archive-link)
+including complete switch data and EH. The CSV link now matches [package
+registration](PACKAGE_INDEX_UPDATE_2026_10_19.md#match-the-private-registration-through-the-exact-archive-loader)
+**628/628** through the exact 629-byte archive loader. An inline collision-chain
+update gives the append arm the common return. `push_back` at `0x0041C270`
+also matches in that link. The separate archive context [matches the 786-byte single-iterator map erase](PACKAGE_MAP_ERASE_ORIGIN_2026_11_01.md#the-single-iterator-erase-matches-in-the-existing-archive-link)
 at `0x0041CE40`, including its unwind and throw records; range erase still
 emits 270 versus 199 bytes. The downstream [checked vector insertion](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#keep-the-stack-receiver-and-the-cdecl-allocation-call)
 now matches through the 177-byte `insert` and 812-byte `_Insert_n`, including

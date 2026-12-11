@@ -108,8 +108,11 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
             ctor = re.fullmatch(r"\?\?0[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
             dtor = re.fullmatch(r"\?\?1[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
             source_only = isinstance(private, dict) and private.get("source_only_caller") is True
-            through_exact = isinstance(private, dict) and private.get("through_exact_caller") is True
-            # A namespace-scope free function (cdecl, stdcall or fastcall).
+            through_exact = isinstance(private, dict) and (
+                private.get("through_exact_caller") is True
+                or set(private) == {"caller", "site", "tail"} and private["tail"] is True)
+            # A namespace-scope free function behind an exact forwarding tail
+            # has the same entry proof as one with a fully replayed direct caller.
             source_free = re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@Y[AGI].+@Z", symbol)
             private_ok = (private is None and (source_method or source_free)
                           or isinstance(private, dict) and

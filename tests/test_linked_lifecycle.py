@@ -94,6 +94,12 @@ class LifecycleTests(unittest.TestCase):
             elif change == 'runtime': bad['link_runtime'] = 'import'
             else: bad['functions'][1]['symbol_base'] = "load_wave_data"
             with self.assertRaises(ValueError): linked_pe.validate_contract(bad, set())
+        tail = copy.deepcopy(unit)
+        tail['functions'][1]['private_from'] = {"caller": "0x00408ED0", "site": "0x00408F49", "tail": True}
+        linked_pe.validate_contract(tail, set())
+        tail['functions'][1]['private_from']['tail'] = False
+        with self.assertRaises(ValueError):
+            linked_pe.validate_contract(tail, set())
         # The exported stdcall CV3 reader keeps its public entry instead.
         public = copy.deepcopy(unit)
         public['functions'][1].update(address="0x00419590",
