@@ -3685,7 +3685,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006A43E0,94,0x006A443D,sub_6A43E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A4440,140,0x006A44CB,sub_6A4440,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A44D0,73,0x006A4518,sub_6A44D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006A4550,749,0x006A483C,sub_6A4550,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006A4550,749,0x006A483C,sub_6A4550,,boost_regex,identified,0.00,__cdecl,Boost narrow find_sort_syntax,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete collation syntax finder and three cleanup states.
 0x006A4840,250,0x006A4939,sub_6A4840,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A4940,52,0x006A4973,sub_6A4940,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A4980,62,0x006A49BD,sub_6A4980,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3891,7 +3891,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006B3330,229,0x006B3414,sub_6B3330,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B3420,694,0x006B36D5,sub_6B3420,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B36E0,173,0x006B378C,sub_6B36E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B3790,1323,0x006B3CBA,sub_6B3790,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006B3790,1323,0x006B3CBA,sub_6B3790,,boost_regex,identified,0.00,__thiscall; RET4,w32_regex_traits_implementation<char> constructor,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete constructor including the catalog-error path and fifteen unwind states.
 0x006B3CC0,5,0x006B3CC4,sub_6B3CC0,,,identified,0.00,,,true,,Hash-attested 1.06a raw PE: complete five-byte E9 tail jump to 0x006B3420; see origin rule,,No independent function body; destination origin is separately evidenced.
 0x006B3CD0,27,0x006B3CEA,sub_6B3CD0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B3CF0,142,0x006B3D7D,sub_6B3CF0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

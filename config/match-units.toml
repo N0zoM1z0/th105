@@ -30702,7 +30702,7 @@ enable_gs = true
 boost_regex_headers = true
 boost_regex_instances = true
 include_dirs = [".tools/upstream/boost-1.40.0-vc8"]
-notes = "Both original narrow append_set overloads under synchronous EH with C calls allowed to throw. Library-only. See docs/BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md."
+notes = "Original narrow append_set overloads, Windows traits constructor and collation syntax finder, under synchronous EH with C calls allowed to throw. Library-only."
 
 [[units.boost-regex-checked-set-builders.functions]]
 address = "0x006AAC70"
@@ -30734,6 +30734,48 @@ rel32_targets = [
   "?compare@?$char_traits@D@std@@SAHPBD0I@Z=0x00405560",
   "?transform_primary@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A9600",
   "??0?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@PBDPBU_Container_base@1@@Z=0x00410300",
+  "@__security_check_cookie@4=0x00689D25",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006B3790"
+symbol_base = "??0?$w32_regex_traits_implementation@D@re_detail@boost@@QAE@K@Z"
+rel32_targets = [
+  "?init@?$w32_regex_traits_char_layer@D@re_detail@boost@@AAEXXZ=0x006B59D0",
+  "?_Buynode@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@2@XZ=0x0043BC00",
+  "?_Buynode@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@KU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@K@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@KU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@K@std@@@2@$0A@@std@@@2@XZ=0x0043BC00",
+  "?_Buynode@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@2@XZ=0x006A3D80",
+  "?get_catalog_name@?$w32_regex_traits@D@boost@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=0x006A57E0",
+  "?w32_cat_open@re_detail@boost@@YI?AV?$shared_ptr@X@2@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x006B56C0",
+  "??4?$shared_ptr@X@boost@@QAEAAV01@ABV01@@Z=0x006A2EB0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@0@Z=0x00408D00",
+  "??0runtime_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z=0x006A5930",
+  "??3@YAXPAX@Z=0x006898EA",
+  "?raise_runtime_error@re_detail@boost@@YIXABVruntime_error@std@@@Z=0x006B5460",
+  "??1exception@std@@UAE@XZ=0x00689FDA",
+  "?get_default_error_string@re_detail@boost@@YIPBDW4error_type@regex_constants@2@@Z=0x006B4800",
+  "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ID@Z=0x00442A00",
+  "?w32_cat_get@re_detail@boost@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV?$shared_ptr@X@2@KHABV34@@Z=0x006B5710",
+  "__invalid_parameter_noinfo=0x0068A143",
+  "??A?$map@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@ABH@Z=0x006B2380",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "_atexit=0x0068AF1E",
+  "??A?$map@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@KU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@K@std@@@2@@std@@QAEAAKABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z=0x006B24B0",
+  "??$find_sort_syntax@V?$w32_regex_traits_implementation@D@re_detail@boost@@D@re_detail@boost@@YAIPBV?$w32_regex_traits_implementation@D@01@PAD@Z=0x006A4550",
+  "@__security_check_cookie@4=0x00689D25",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A4550"
+symbol_base = "??$find_sort_syntax@V?$w32_regex_traits_implementation@D@re_detail@boost@@D@re_detail@boost@@YAIPBV?$w32_regex_traits_implementation@D@01@PAD@Z"
+rel32_targets = [
+  "?transform@?$w32_regex_traits_implementation@D@re_detail@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A4390",
+  "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00",
+  "??3@YAXPAX@Z=0x006898EA",
+  "__invalid_parameter_noinfo=0x0068A143",
+  "??$count_chars@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@D@re_detail@boost@@YAIABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@D@Z=0x006A1470",
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "@__security_check_cookie@4=0x00689D25",
 ]
 

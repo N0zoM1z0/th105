@@ -4161,6 +4161,22 @@ evidence = "Original immutable Boost non-instance source TU, unchanged release w
 required_body_hashes = [{ address = "0x006B5E50", size = 61, sha256 = "763cd0f0e0f90fba88933ebc5e514c6735d0276b9fa6b0650345965c82951410" }, { address = "0x006B5E90", size = 31, sha256 = "e24eefcc0b0d99268a004f80831fcc51790d965a4d935bc48477527e16a92c0a" }]
 
 [[rules]]
+id = "boost-regex-narrow-traits-construction-106a"
+addresses = ["0x006A4550", "0x006B3790"]
+expected_count = 2
+expected_bytes = 2072
+expected_names = ["sub_6A4550", "sub_6B3790"]
+required_body_hashes = [
+  { address = "0x006A4550", size = 749, sha256 = "422a9ccc2d5ca141ff082826f9b4716fa765f13c3fbdacb31e8dfbf5e61070b2" },
+  { address = "0x006B3790", size = 1323, sha256 = "ae7127841cdbc90f8424c296577b76f7f9b3143d597afa09b3069e295c05b8bf" },
+]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The original narrow Boost instance TU under /EHs reproduces both the traits constructor and find_sort_syntax in boost-regex-checked-set-builders. Their complete unwind maps, static fallback string and character-class masks replay."
+
+[[rules]]
 id = "boost-regex-catalog-name-106a"
 addresses = ["0x006A50E0", "0x006A57E0"]
 expected_count = 2

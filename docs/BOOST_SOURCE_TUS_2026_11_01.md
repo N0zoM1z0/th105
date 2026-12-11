@@ -81,6 +81,21 @@ initialization guard agree with the native zero storage. The registered
 and records are compared separately, including the guard reset on unwind.
 See `build/boost-w32-current/continuation3-catalog-{formal,selected-eh}.json`.
 
+## Traits construction and collation syntax
+
+The original narrow instance TU also matches the **1,323-byte** traits
+constructor at `0x006B3790` and its **749-byte** `find_sort_syntax` helper at
+`0x006A4550` under `/EHs`. The constructor calls the recovered character-layer
+initializer at `0x006B37DB` and uses the same catalog lookup. Its three tree
+types share two native node-allocation addresses. The full 14-word class-mask
+table, zero-initialized fallback string and its 46-byte registered cleanup
+at `0x006BF2A0` agree with the compiler object.
+
+Both bodies compare in `boost-regex-checked-set-builders`, with 45 and 25
+relocation fields. The independent replay checks all 15 and 3 unwind states
+and 362 and 124 native EH bytes. See
+`build/boost-w32-current/continuation3-ctor-{formal,eh}.json`.
+
 ## Metadata and auxiliary identities
 
 Actual emitted COFF RTTI and native RTTI agree on every new vtable's type name

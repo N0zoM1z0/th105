@@ -52,6 +52,8 @@ The first command returns nonzero for the known mismatch. Two sites remain:
 
 See the [Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) and
 [VC8 operand-order tracing](VC8_SOURCE_SHAPE_PATTERNS.md#operand-order-tracing).
+The `/EHs` option that matches Boost does not help here: it leaves both
+residual sites and increases the Scenario payload from 6,216 to 6,248 bytes.
 
 ## Other high-priority roots
 
@@ -83,11 +85,13 @@ Rebuild missing generated units; do not use `--reuse` on removed outputs.
 
 ## Origin census (separate from matching)
 
-The pinned Boost release instances reproduce both large `append_set` overloads
-(`0x006AB3F0`, `0x006AAC70`) under `/EHs`. The same option recovers the narrow
-W32 initializer and transform (`0x006B59D0`, `0x006B57B0`) in the original W32 TU.
-These bodies and their EH are exact library code; the existing `/EHsc` units
-keep their own profiles. See the [W32 notes](BOOST_SOURCE_TUS_2026_11_01.md).
+The original Boost release sources match both large `append_set` overloads
+(`0x006AB3F0`, `0x006AAC70`) and the narrow Windows traits construction chain
+under `/EHs`, including full cleanup and both local-static string lifetimes.
+The existing `/EHsc` units keep their own profiles. Next Boost candidates:
+`parse_inner_set` (`0x006ADCD0`) and `lookup_collatename` (`0x006A6D20`)
+agree outside relocation fields under `/EHs`; replay their complete data,
+calls and EH before accepting them. See the [W32 notes](BOOST_SOURCE_TUS_2026_11_01.md).
 
 The last full audit reported stale anchors for the select-base constructor,
 two receive-link allocator lists and network tree erase. This did not block
