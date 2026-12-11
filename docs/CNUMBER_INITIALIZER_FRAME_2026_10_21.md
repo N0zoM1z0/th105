@@ -1,10 +1,24 @@
-# CNumber initializer: width lifetime and the remaining entry word
+# CNumber initializer: the Design loader supplies the entry stack word
 
-CNumber_initialize at `414E40` remains **102/104, nonexact at +0**. Computing
-`width = right - left` before the field writes recovers the target's register
-roles and instruction order. The target still has an extra PUSH/POP ECX and
-four-byte displacement in ESP-relative operands. The selected source uses
-this real width lifetime and a four-byte `DesignTextureHandle` parameter.
+`CNumber::initialize` at `0x00414E40` matches **104/104** in
+`exact-first-cnumber-initialize-linked`, without changing the C++ body.
+Compile the real `CDesignBase::load` with `CTile::set_texture_options` in a
+separate `/Ob0` CIL input, not as the CSV link's native COFF provider. VC8's
+alignment pass sees the loader → initializer → tile chain before it inlines
+the initializer into the loader. It marks the out-of-line initializer both
+inherited and a provider (`0x300000`), and the tile inherited (`0x200000`).
+The initializer now has the native `PUSH ECX`/`POP ECX`, all adjusted stack
+operands, the one REL32 call to `0x004098E0`, and `RET 40`.
+
+The earlier link of the initializer and tile alone emitted 102 bytes. The
+new graph explains the difference without adding a local or forcing a
+register save. The tile keeps its normal ECX receiver and `RET 28` here,
+but its alternate body is nonexact; its own unit still matches **266/266**.
+The number renderer and real menu constructor remain **312/312** and
+**728/728** in their own units. The existing CSV/Design comparison is
+unchanged. Evidence: `build/cnumber-frame-work/`,
+`exact-first-cnumber-initialize-linked-24.json` and
+`real-design-alignment-24/trace.log`.
 
 ## Target observations
 
@@ -108,8 +122,8 @@ replay exact. See `pi-number-height-gpt-web-cnumber-runtime.json` and
 [the loader comparison](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#capture-the-numbers-height-with-its-width).
 
 ```bash
+scripts/repo-python scripts/build.py --unit exact-first-cnumber-initialize-linked --compare --json
 scripts/repo-python scripts/build.py --unit gpt-web-cnumber-runtime --compare --json
-# Expected failure: initialize102/104; render312/312 exact.
 scripts/repo-python scripts/build.py --unit gpt-web-menu-connect-constructor-runtime --compare --json
-# Expected: constructor728/728 and both getters6/6 exact.
+scripts/repo-python scripts/build.py --unit exact-first-tile-texture-options --compare --json
 ```

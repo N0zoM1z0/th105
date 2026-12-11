@@ -14589,14 +14589,7 @@ source = "src/ui/CNumberRuntime.cpp"
 object = "build/match-units/GptWeb_CNumberRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "CNumber render414F10 remains canonical312/312; initialize414E40 remains102/104. The shared initializer accepts the actual four-byte handle. Computing width before the field writes recovers the native instruction order; the entry PUSH/POP ECX and its four-byte stack displacement remain open. Passing the existing handle directly preserves the complete728-byte CMenuConnect constructor. docs/CNUMBER_INITIALIZER_FRAME_2026_10_21.md."
-
-[[units.gpt-web-cnumber-runtime.functions]]
-address = "0x00414E40"
-symbol_base = "?initialize@CNumber@th105@@QAEXUDesignTextureHandle@2@HHHHHMHHH@Z"
-rel32_targets = [
-  "?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0",
-]
+notes = "Standalone CNumber renderer. The initializer is compared in its linked Design loader and tile context."
 
 [[units.gpt-web-cnumber-runtime.functions]]
 address = "0x00414F10"
@@ -14604,6 +14597,57 @@ symbol_base = "?render@CNumber@th105@@QAEXHMMHD@Z"
 rel32_targets = [
   "?render@CTile@@QAEXMMHH@Z=0x004099F0",
 ]
+
+[units.exact-first-cnumber-initialize-linked]
+kind = "linked_candidate"
+source = "src/battle/ScriptFileLoading.cpp"
+object = "build/match-units/ExactFirst_CNumberInitializeLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+include_dirs = ["src/ui"]
+linked_cil_sources = [
+  { source = "src/library/ScriptCommandTree.cpp", inline_mode = "disabled" },
+  { source = "src/ui/CNumberTileTextureOptions.cpp", inline_mode = "disabled" },
+]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/BackgroundInitializeCommon.cpp", "src/ui/CNumberIntegerRender.cpp", "src/battle/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp"]
+link_png_sdk = true
+link_png_read_callback = true
+link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
+link_runtime_data = ["___security_cookie"]
+preserve_public_members = ["?load@CDesignBase@th105@@UAEXPBD@Z", "?set_texture_options@CTile@@QAEXIHHHHHH@Z"]
+link_data_targets = [
+  "?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object",
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__wsprintfA=__imp__wsprintfA",
+  "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA",
+  "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA",
+  "?g_bitmap_texture_palette@th105@@3IA=?g_bitmap_texture_palette@th105@@3IA",
+  "?g_bitmap_texture_encoded@th105@@3_NA=?g_bitmap_texture_encoded@th105@@3_NA",
+  "__imp__CreateFileA@28=__imp__CreateFileA@28",
+  "__imp__SetFilePointer@16=__imp__SetFilePointer@16",
+  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
+  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
+  "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
+  "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
+  "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
+  "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA",
+  "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A",
+  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
+  "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA",
+  "?g_ui_tile_texture_manager@th105@@3UCHandleManager4@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
+  "?g_ui_tile_texture_device@th105@@3PAUD3DDevice9@1@A=?g_title_texture_cache_host@th105@@3PAXA",
+  "?g_sprite_texture_manager@th105@@3UCHandleManager4@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
+  "?g_sprite_texture_device@th105@@3PAUD3DDevice9@1@A=?g_title_texture_cache_host@th105@@3PAXA",
+  "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base",
+]
+notes = "The real aligned Design loader gives the separately compiled CIL tile initializer its call context. CNumber::initialize matches the complete 104-byte body including its entry and exit stack word. Only the number initializer is selected in this link."
+
+[[units.exact-first-cnumber-initialize-linked.functions]]
+address = "0x00414E40"
+symbol_base = "?initialize@CNumber@th105@@QAEXUDesignTextureHandle@2@HHHHHMHHH@Z"
+rel32_targets = ["?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0"]
 
 [units.gpt-web-menu-connect-constructor-runtime]
 kind = "probe"

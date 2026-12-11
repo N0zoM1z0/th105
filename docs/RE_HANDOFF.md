@@ -12,9 +12,11 @@ See [generated progress](PROGRESS.md) for accepted authored bytes and
    endpoints use the converted length and the retreating endpoint matches.
    The other upper sum and result pop's guarded capacity load remain.
 2. [Design `0x0040B000`](#other-high-priority-roots) still differs in 88
-   bytes. The number arm now uses SDK `push_back` with unchanged code.
-   Preserve the input record; look at the later spills and the gauge's
-   delayed indexed fetch. The [font markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#preserve-the-deque-cleanup-interface)
+   bytes. Its [number initializer](CNUMBER_INITIALIZER_FRAME_2026_10_21.md)
+   now matches all 104 bytes in a separate link with the real aligned loader
+   and CIL tile provider. Preserve the loader's input record; look at the
+   later spills and the gauge's delayed indexed fetch. The
+   [font markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#compare-the-private-parser-through-its-renderer)
    now differs in 32 bytes, with all calls and EH matching. Next recover the
    `br` and Ruby register/store order and the token-loop address sum.
 3. The [UDP connection starter and worker](NETWORK_UDP_CONNECTION_2026_10_16.md)
@@ -288,8 +290,11 @@ Checked and not solved this way:
   22-byte reporter or (with `inline_mode = "explicit"`) propagates its
   constant argument; the target keeps it in EAX. See
   [the mouse note](DIRECTINPUT_MOUSE_SOURCE_2026_10_30.md).
-- Arcade finalize `0x00473110` and the CNumber chain `0x00414E40`: their
-  aligned callers are reached only through virtual calls.
+- Arcade finalize `0x00473110`: its aligned callers are reached only through
+  virtual calls. In contrast, `CNumber::initialize` `0x00414E40` inherits
+  alignment through the real Design loader's inlined number setup and passes
+  it to the CIL tile provider. This recovers the entry/exit stack word; see
+  [the number note](CNUMBER_INITIALIZER_FRAME_2026_10_21.md).
 - Package registration `0x0041BCF0`: inlined into its single aligned caller
   once it is not exported.
 - UDP request `0x00415560`: inherited in the rejection link, with the native
