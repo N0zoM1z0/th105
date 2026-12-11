@@ -249,6 +249,32 @@ class CompactSwitchTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'branch escapes code or bypasses'):
             payload.inspect(bad, bad, address, size, updated, relocs)
 
+    def test_scheduled_boost_byte_flag_cannot_touch_the_selector(self):
+        compare = bytes.fromhex('9090 83f801 b301')
+        body, address, size, contract, relocs = fixture(compare=compare)
+        payload.inspect(body, body, address, size, contract, relocs)
+        with self.assertRaisesRegex(ValueError, 'unsupported instruction'):
+            bad, updated = changed(body, contract, 5, bytes.fromhex('b001'))
+            payload.inspect(bad, bad, address, size, updated, relocs)
+        bad, updated = changed(body, contract, 3, b'\xfb')
+        bad, updated = changed(bad, updated, contract['load_offset'] + 2, b'\x93')
+        with self.assertRaisesRegex(ValueError, 'unsupported instruction'):
+            payload.inspect(bad, bad, address, size, updated, relocs)
+
+    def test_scheduled_boost_output_and_eh_state_stores(self):
+        address = 0x401000
+        prefix = bytes.fromhex('83fa01 89bc2480000000 c744241801000000 7708')
+        code = prefix + bytes.fromhex('ff2495') + struct.pack('<I', address + 32) + bytes.fromhex('c333c0c3')
+        body = code + b'\x90' + struct.pack('<II', address + 27, address + 28)
+        contract = dict(size=len(body), sha256=hashlib.sha256(body).hexdigest(),
+                        alignment_hex='90', table_offset=32, table_entries=2, jump_offset=20)
+        relocs = [(at, 6, '$TABLE') for at in (23, 32, 36)]
+        payload.inspect(body, body, address, len(code), contract, relocs)
+        for offset, value in ((4, b'\xb4'), (6, b'\x84'), (13, b'\x1c'), (14, b'\x02')):
+            bad, updated = changed(body, contract, offset, value)
+            with self.subTest(offset=offset), self.assertRaisesRegex(ValueError, 'unsupported instruction'):
+                payload.inspect(bad, bad, address, len(code), updated, relocs)
+
     def test_scheduled_edi_five_and_lea_ebp_preserve_flags(self):
         # cmp eax, 1; mov edi, 5; lea ebp, [edi + 0x73]
         compare = bytes.fromhex('83f801 bf05000000 8d6f73')

@@ -3420,6 +3420,24 @@ confidence = "observed"
 evidence = "The pinned narrow Boost release templates under /EHs match the inner-set parser, collating-literal reader and collation lookup implementation with all calls and exception cleanup. The intervening parser and traits forwarding bodies replay in the same object."
 
 [[rules]]
+id = "boost-regex-basic-escape-collation-106a"
+addresses = ["0x006A5D20", "0x006A7660", "0x006B0F00", "0x006B1EF0"]
+expected_count = 4
+expected_bytes = 2875
+expected_names = ["sub_6A5D20", "sub_6A7660", "sub_6B0F00", "sub_6B1EF0"]
+required_body_hashes = [
+  { address = "0x006A5D20", size = 277, sha256 = "d908e13e40f093d8b97322497519bf4b1c22bc6c043b7099ff80abb83b997839" },
+  { address = "0x006A7660", size = 840, sha256 = "8c83e3281963f4d322cde6529f037bf342b6b95bc958bcc890b42fdae15d1fb0" },
+  { address = "0x006B0F00", size = 761, sha256 = "bcbfa26028e010cbf96ce4acfd61d9b2efae4dcb1ec37cd03ec165e03fb221ed" },
+  { address = "0x006B1EF0", size = 997, sha256 = "ef2521142c47b51a0e30a780a95fb3fcf7669a13157eb5f1bc7db64adb452b5b" },
+]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The original narrow Boost instances reproduce these bodies in boost-regex-checked-set-builders under /EHs, including all switch data, readonly class tables, and exception cleanup. See docs/BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md."
+
+[[rules]]
 id = "boost-regex-checked-set-builders-106a"
 addresses = ["0x006AAC70", "0x006AB3F0"]
 expected_count = 2

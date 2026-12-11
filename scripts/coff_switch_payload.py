@@ -278,9 +278,10 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
             bound_index -= 1
             continue
         # Tenshi story720 (7), Reimu object869 (1), and Yukari object854 (2) initialize EBX without changing CMP flags.
-        if (store.mnemonic == 'mov' and dest.type == x.X86_OP_REG
-                and dest.reg == x.X86_REG_EBX and selector != x.X86_REG_EBX
-                and store.operands[1].type == x.X86_OP_IMM and store.operands[1].imm in (1, 2, 7)):
+        if (store.mnemonic == 'mov' and dest.type == x.X86_OP_REG and selector != x.X86_REG_EBX
+                and store.operands[1].type == x.X86_OP_IMM
+                and ((dest.reg == x.X86_REG_EBX and store.operands[1].imm in (1, 2, 7))
+                     or (dest.reg == x.X86_REG_BL and store.operands[1].imm == 1))):
             scheduled.append(store)
             bound_index -= 1
             continue
@@ -347,7 +348,14 @@ def inspect_table(target, address, start, contract, relocations, ins, by):
         stack_spill = dest.mem.base == x.X86_REG_ESP and (
             (dest.size == 1 and store.mnemonic == 'mov' and store.operands[1].type == x.X86_OP_REG)
             or (dest.size == 4 and store.mnemonic in ('fst', 'fstp')))
-        if not receiver_store and not stack_spill:
+        # The Boost primary collation switch saves the output and EH state before JA.
+        collation_spill = (dest.mem.base == x.X86_REG_ESP and dest.size == 4
+                           and store.mnemonic == 'mov' and selector == x.X86_REG_EDX
+                           and ((dest.mem.disp == 0x80 and store.operands[1].type == x.X86_OP_REG
+                                 and store.operands[1].reg == x.X86_REG_EDI)
+                                or (dest.mem.disp == 0x18 and store.operands[1].type == x.X86_OP_IMM
+                                    and store.operands[1].imm == 1)))
+        if not receiver_store and not stack_spill and not collation_spill:
             raise ValueError('unsupported instruction between compact-switch bound and guard')
         scheduled.append(store)
         bound_index -= 1

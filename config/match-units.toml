@@ -30712,7 +30712,7 @@ enable_gs = true
 boost_regex_headers = true
 boost_regex_instances = true
 include_dirs = [".tools/upstream/boost-1.40.0-vc8"]
-notes = "Original narrow append_set overloads, Windows traits constructor and collation syntax finder, under synchronous EH with C calls allowed to throw. Library-only."
+notes = "Original narrow Boost set builders, escape parsers and Windows traits under synchronous EH with C calls allowed to throw. Library-only."
 
 [[units.boost-regex-checked-set-builders.functions]]
 address = "0x006AAC70"
@@ -30904,6 +30904,84 @@ rel32_targets = [
   "?transform_primary@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A9600",
   "@__security_check_cookie@4=0x00689D25",
 ]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006B1EF0"
+symbol_base = "?parse_basic_escape@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NXZ"
+switch_payload = { size = 1165, sha256 = "7ecf33c489126e77b16b1dae3a379b9de6919dc8e842f5935d1db01a656b77fe", table_offset = 1000, jump_offset = 83, table_entries = 15, map_offset = 1060, map_size = 25, load_offset = 76, alignment_hex = "8d4900", additional_tables = [{ table_offset = 1088, jump_offset = 756, table_entries = 6, map_offset = 1112, map_size = 53, load_offset = 749, alignment_hex = "8d4900" }] }
+rel32_targets = [
+  "??0?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ=0x006ADA90",
+  "??1?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ=0x006A8310",
+  "?add_emacs_code@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_N_N@Z=0x006B0F00",
+  "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z=0x006ADFE0",
+  "?append_state@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@W4syntax_element_type@23@I@Z=0x006A3A10",
+  "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430",
+  "?parse_alt@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NXZ=0x006AD590",
+  "?parse_backref@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NXZ=0x006ADAF0",
+  "?parse_literal@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NXZ=0x006A4340",
+  "?parse_open_paren@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NXZ=0x006B1CE0",
+  "?parse_repeat@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NII@Z=0x006A7C90",
+  "?parse_repeat_range@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_N_N@Z=0x006A7EE0",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006B0F00"
+symbol_base = "?add_emacs_code@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_N_N@Z"
+switch_payload = { size = 896, sha256 = "9f929f4ef03756e77ade4cc2f9a4373139337496166117dc016afed6c609c7c2", table_offset = 764, jump_offset = 118, table_entries = 11, map_offset = 808, map_size = 88, load_offset = 111, alignment_hex = "8d4900" }
+rel32_targets = [
+  "??0?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ=0x006ADA90",
+  "??1?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ=0x006A8310",
+  "?add_single@?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXABU?$digraph@D@23@@Z=0x006AA0E0",
+  "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@PAU?$bool_@$00@mpl@3@@Z=0x006AAC70",
+  "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@PAU?$bool_@$0A@@mpl@3@@Z=0x006AB3F0",
+  "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430",
+  "?lookup_classname@?$w32_regex_traits_implementation@D@re_detail@boost@@QBEKPBD0@Z=0x006A7A80",
+]
+dir32_targets = ["?s_punct@?6??add_emacs_code@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_N_N@Z@4QBDB+0x5=boost_emacs_punct_end"]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A7660"
+symbol_base = "?transform_primary@?$w32_regex_traits_implementation@D@re_detail@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z"
+switch_payload = { size = 856, sha256 = "010c4b58583386785b9613ac9645ef77d4a85087158f0932c49d111d5349a926", table_offset = 840, jump_offset = 123, table_entries = 4, alignment_hex = "" }
+rel32_targets = [
+  "??3@YAXPAX@Z=0x006898EA",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z=0x006A5C80",
+  "?erase@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@II@Z=0x00402290",
+  "?transform@?$w32_regex_traits_implementation@D@re_detail@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A4390",
+  "__invalid_parameter_noinfo=0x0068A143",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A5D20"
+symbol_base = "?lookup_classname_imp@?$w32_regex_traits_implementation@D@re_detail@boost@@ABEKPBD0@Z"
+rel32_targets = [
+  "??$get_default_class_id@D@re_detail@boost@@YAHPBD0@Z=0x006A5750",
+  "??3@YAXPAX@Z=0x006898EA",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
+  "?find@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@KU?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@K@std@@@2@$0A@@std@@@std@@QBE?AVconst_iterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z=0x006A5630",
+  "__invalid_parameter_noinfo=0x0068A143",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A7A80"
+symbol_base = "?lookup_classname@?$w32_regex_traits_implementation@D@re_detail@boost@@QBEKPBD0@Z"
+rel32_targets = ["??3@YAXPAX@Z=0x006898EA", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "?lookup_classname_imp@?$w32_regex_traits_implementation@D@re_detail@boost@@ABEKPBD0@Z=0x006A5D20", "@__security_check_cookie@4=0x00689D25", "__invalid_parameter_noinfo=0x0068A143"]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A4390"
+symbol_base = "?transform@?$w32_regex_traits_implementation@D@re_detail@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z"
+rel32_targets = ["?w32_transform@re_detail@boost@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@KPBD0@Z=0x006B57B0"]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A9600"
+symbol_base = "?transform_primary@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z"
+rel32_targets = ["?transform_primary@?$w32_regex_traits_implementation@D@re_detail@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A7660"]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A5C80"
+symbol_base = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z"
+rel32_targets = ["?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@0PBD1@Z=0x006A5460", "__invalid_parameter_noinfo=0x0068A143"]
 
 [units.boost-regex-source-core]
 kind = "probe"

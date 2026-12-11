@@ -141,3 +141,33 @@ The escape decoder, bracket parser and membership predicate replay another
 295 native EH bytes. The map builder has no EH. See
 `build/boost-w32-current/continuation4-switch-{formal,eh}.json`; the public
 command is `scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json`.
+
+## Basic escapes, Emacs classes and primary collation
+
+The larger COFF sections for the basic escape parser and Emacs class builder
+contain switch data, not extra instructions. The same `/EHs` unit now replays
+these full payloads and the primary transform used by `append_set`:
+
+| Entry | Callable / payload bytes | Jump words | Index bytes | EH bytes |
+| --- | ---: | ---: | ---: | ---: |
+| `parse_basic_escape` `0x006B1EF0` | 997 / 1,165 | 15 + 6 | 25 + 53 | 79 |
+| `add_emacs_code` `0x006B0F00` | 761 / 896 | 11 | 88 | 79 |
+| `transform_primary` implementation `0x006A7660` | 840 / 856 | 4 | 0 | 160 |
+
+The basic parser sets `BL=1` between the bound and its branch; the collation
+switch saves the output pointer and sets the EH state there. The switch
+verifier recognizes those flag-preserving forms and still rejects selector
+writes and branches into the middle of the guard. The Emacs builder uses a
+five-byte `punct` array and a separate one-past pointer; the literal replay
+checks the entire array, not the following padding.
+
+Both class lookup functions (`0x006A7A80`, `0x006A5D20`) replay, including
+171 EH bytes and the 22-word class mask table. The primary forwarding body
+at `0x006A9600`, the Windows transform bridge at `0x006A4390` and the checked
+string `assign` at `0x006A5C80` replay in the same object. These are library
+and STL bodies, not authored matches.
+
+All 21 entries in the focused unit pass. The independent EH replay binds
+handlers, `FuncInfo`, unwind tables and funclets against the fresh formal
+object; the five new EH owners account for 489 distinct bytes. Local evidence:
+`build/boost-w32-current/goal-escape-{formal,eh}.json`.
