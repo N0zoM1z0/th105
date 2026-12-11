@@ -1,5 +1,31 @@
 # UDP initialization and native worker ownership
 
+## Compare the full initializer with the native vector call and thread addresses
+
+`cross-v106a-network-udp-initialize-linked` now compares the whole
+`0x00412E10` body. The separate CIL `erase` and `_Insert_n` implementations
+restore the `0x24` aligned GS frame and the native `_Assign_n` interface:
+the vector is pushed, the peer value is in EDX, and the callee pops four
+bytes. The linked body is **441 bytes with 174 differences**; the earlier
+COFF body emitted 439 bytes and differed at 427 common positions.
+
+All 13 relative and 16 absolute fields replay, including the actual IAT
+slots and the three exact worker entry addresses. The first difference at
+`0x00412E26` is the owner move: the target keeps `this` in ESI and uses EDI
+for the constant shared by the state store and reference release. The
+candidate holds `this` in EDI and uses immediate ones. Naming a scalar for
+that constant, or using it in the inlined decrement, does not change the
+allocation. The four exact standalone Winsock bodies and all five exact
+sender-link entries still match.
+
+```sh
+scripts/repo-python scripts/build.py --unit cross-v106a-network-udp-initialize-linked --compare --json
+```
+
+See `build/udp-init-current/cross-v106a-network-udp-initialize-linked-19.json`
+and `initial-state-19.log` for the complete comparison and the constant
+lifetime controls.
+
 ## Out-of-line `erase` and `_Insert_n` give the native `_Assign_n` ABI (2026-12-09)
 
 Keeping `vector<NetworkInitializePeer20>::erase(first,last)` and `_Insert_n`
@@ -29,14 +55,10 @@ The link needed:
   `0x006898B4`, `0x006898C0` and `0x006898C6`, and their WS2_32.Lib members
   have ordinals 23, 2 and 3.
 
-The comparator could not check the result. It accepts IAT slots only as
-data bindings, and here the initializer calls `socket` straight through its
-IAT. Allowing a pinned SDK import's own slot as a dword read worked in the
-trial. After that, the pushes of the three thread entry addresses were
-rejected, because callback addresses are only attested for canonical-exact
-callbacks, and `0x00416D90` and `0x00416F40` are not exact. The trial and
-the tool change were reverted. Continue once those entries are exact, or
-find the source shape that puts `this` in ESI.
+At the time the trial lacked attested callback addresses for `0x00416D90`
+and `0x00416F40`. The configured link above uses their now-exact entries
+and the original IAT slots directly; it needs no change to the comparison
+tools.
 
 ## LTCG reproduces the aligned frame; `_Assign_n` ABI still differs (2026-12-08)
 

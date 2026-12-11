@@ -84,12 +84,10 @@ COFF probe:
   `0x00411DF0`.
 
 Open in the same family:
-- UDP initialize `0x00412E10`: the `/Ob0` CIL pattern fixes `_Assign_n`;
-  what remains is ESI/EDI colouring. Its `CreateThread` callbacks can now be
-  bound with `link_code_targets` (see the
-  [workflow note](RE_WORKFLOW.md#out-of-link-callees-in-linked-comparisons)),
-  so a linked unit can be compared. See the
-  [initializer note](NETWORK_UDP_INITIALIZE_2026_10_16.md).
+- UDP initialize `0x00412E10`: [the configured LTCG link](NETWORK_UDP_INITIALIZE_2026_10_16.md#compare-the-full-initializer-with-the-native-vector-call-and-thread-addresses)
+  restores native `_Assign_n` transport and checks all three exact worker
+  addresses. The full 441-byte comparison has 174 differences; the target
+  uses ESI for the owner and EDI for the initial state and release decrement.
 - Packet acquire `0x00417660`: in the send-client LTCG link (now GS on, with
   `AngleLookup.cpp` as CIL context) it has the target's frame, cookie,
   pushed `this` loaded into EBX, and the out-of-line `list<unsigned>::erase`

@@ -52,6 +52,7 @@ typedef char NetworkWinsockDataSize[sizeof(WSADATA) == 0x190 ? 1 : -1];
 
 } // namespace th105
 
+#include "NetworkInitializePeer.hpp"
 #include <vector>
 #include <deque>
 #include <stdlib.h>
@@ -66,13 +67,6 @@ extern "C" unsigned long __stdcall network_udp_service_thread_416f40(void *owner
 
 struct NetworkInitializeKey16 {
     int words_00[4];
-};
-
-// POD: the target initializes only slot_10 before copying the whole record.
-struct NetworkInitializePeer20 {
-    unsigned char endpoint_00[16];
-    int slot_10;
-    unsigned char unreviewed_14[12];
 };
 
 struct NetworkInitializeThread8 {
@@ -163,7 +157,6 @@ static bool __stdcall bind_udp_socket(NetworkUdpInitializeView *owner, int port)
     return true;
 }
 
-typedef char InitializePeerSize[sizeof(NetworkInitializePeer20)==0x20?1:-1];
 typedef char InitializeThreadSize[sizeof(NetworkInitializeThread8)==8?1:-1];
 typedef char InitializeKeySize[sizeof(NetworkInitializeKey16)==16?1:-1];
 typedef char InitializeSocketOffset[offsetof(NetworkUdpInitializeView,socket_028)==0x28?1:-1];
