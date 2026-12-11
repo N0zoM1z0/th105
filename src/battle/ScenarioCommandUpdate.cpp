@@ -420,8 +420,8 @@ signed char CScenarioData::update()
             if (slash)
                 continuation = slash - scenario_string_data(text->arg0_08) + 1 == text->arg0_08.size();
             if (wait) {
-                s.string_4b8.erase(scenario_checked_suffix_end(s.string_4b8) - 1,
-                    s.string_4b8.end());
+                const std::string::iterator end = s.string_4b8.end();
+                s.string_4b8.erase(scenario_checked_suffix_end(s.string_4b8) - 1, end);
                 s.rebuild_text(&s.string_4b8);
                 s.string_4b8.append("<br>", 4);
                 s.state_50c = 1;

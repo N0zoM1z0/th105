@@ -1,5 +1,20 @@
 # Scenario command interpreter 00458440
 
+## Save the wait arm's end iterator before retreating
+
+Name the wait arm's SDK `end()` before subtracting one from its other
+iterator. This restores the upper-bound sum at `0x00458EB8` without changing
+either exact pop. Capturing the wait length instead fixes the sum but changes
+the base/index order of the preceding LEA at `0x00458E9B`.
+
+The complete payload has **four differences in 6,216 bytes**, all in the
+continuation's upper-bound `ADD` and `CMP` operands at `0x00458F4F` and
+`0x00458F8B`. Naming both continuation iterators, using the SDK for the
+unchanged end, or taking the converted length by value leaves the four
+bytes unchanged. See `build/scenario-next/cont18-wait-end-coverage.json`,
+`cont18-match-wait-seeds.log`, and `cont18-remaining-sums.log`. All switch
+destinations, relocations, calls, and 250 EH bytes still agree.
+
 ## Match both deque pops by returning from the result arm
 
 Commit the synchronized result only on a matching control word, then return
