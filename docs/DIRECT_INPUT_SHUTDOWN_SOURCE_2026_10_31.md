@@ -103,3 +103,34 @@ Evidence is in `build/application-bootstrap-work/cont25-gamepad/`:
 `proof.json`, `shutdown-helper-proof.json`, `trials.json` and both configured
 comparisons. The origin rule pins the nine complete native bodies and their
 edges. The pointer and button-count clears remain separate review candidates.
+
+### Isolate the capacity fallback and the two moves into existing storage
+
+The call to `size()` at `0x0040E33A` implements `_Capacity = size() + _Count`
+when the 1.5× growth estimate is too small. It is not the later `_Count +=
+size()` after the allocation and copies. In a scratch specialization of the
+pinned VC8 `_Insert_n`, putting only that capacity fallback through the real
+COFF `size()` reduces the body from 746 to 725 bytes. The call to `size()` and
+the following allocation are then at their native offsets.
+
+Using const source iterators for the two reallocating copies lets LTCG inline
+those moves while keeping the mutable-pointer `_Umove` out of line for both
+paths that fit within existing capacity. The ordinary SDK `_Umove` instantiated
+in a separate `/Ob0` CIL input and an unchanged-body `noinline` specialization
+both produce the native **34-byte wrapper** with `RET 8` and a call to
+`0x0040E6F0`. In the latter control, spelling the last backward move through the
+SDK's copy dispatcher restores the native tag argument setup. The complete
+candidate is **708 bytes versus 715 native**. `_Assign_n` still matches all
+132 bytes. The two in-body catches match all 21 bytes at their native offsets,
+and the GS handler, `FuncInfo`, unwind map, try records and catch descriptors
+match all **177 bytes** after relocation.
+
+The remaining tail difference is also a stack-cleanup difference: the
+candidate pops the backward-copy arguments before `fill`, then merges the two
+fill calls. Native keeps the arguments pending through the final `fill` and
+emits a separate call for the spill arm. Moving the copy dispatcher to a
+separate `/Ob0` input restores two fill calls, but changes live registers and
+stack homes throughout the body. A separate `/Ob1` input retains the 708-byte
+shape. Keep the stock production path while isolating the cleanup decision.
+Local controls are in `build/application-bootstrap-work/cont29_gamepad_growth.py`
+and `cont29-gamepad-growth-proof.json` (same directory).
