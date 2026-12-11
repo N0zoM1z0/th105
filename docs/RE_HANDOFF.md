@@ -64,6 +64,7 @@ selecting a source change. A private trace is not exact evidence for a new unit.
 
 ## Recent exact checkpoints
 
+- [UDP endpoint-vector growth `0x004165F0`](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md#endpoint-vector-growth-and-range-erase): **567 callable bytes and 177 EH bytes** match. The checked append, insert, range erase and small move/copy/fill bodies bring the chain to **1,204 callable bytes** plus alignment. All five authored receive peers stay exact.
 - [UDP peer-vector growth `0x00413EC0`](NETWORK_UDP_INITIALIZE_2026_10_16.md#exact-peer-vector-growth-through-the-mixed-worker-link): **590 callable bytes**, two alignment bytes and **177 EH bytes** match. Reallocation uses const sources; the two mutable in-place moves remain outlined.
 - [Boost parser's alternate-jump vector `0x006A6160`](BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md#alternate-jump-vector-growth): **560 callable bytes plus 131 EH bytes** match in the checked `/EHs` build, through the exact `parse_alt` → `push_back` → `insert` chain. The parser uses `vector<long>`; the earlier pointer-vector signatures match the shared code shape.
 - [Scalar vector growth `0x0040E060`](VECTOR_INSERT_SHARED_BODY_2026_11_08.md#complete-scalar-growth-at-0x0040e060): **475 bytes** and all 12 calls match in the BGM stream link. Keep the allocator forwarding member inline and use the ordinary COFF `_Allocate` entry.

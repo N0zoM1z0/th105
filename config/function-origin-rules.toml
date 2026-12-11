@@ -4644,6 +4644,48 @@ required_dword_values = [
 ]
 
 [[rules]]
+id = "vc8-network-receive-endpoint-vector-106a"
+addresses = ["0x00416160", "0x00416290", "0x00416320", "0x004165F0", "0x00416870", "0x004168A0", "0x004168D0", "0x00416910", "0x00416950"]
+expected_count = 9
+expected_bytes = 1204
+origin = "compiler_generated"
+subsystem = "network"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The linked endpoint-list caller reaches the checked std::vector<NetworkReceiveAddress16> append, insert, range erase and growth. The complete chain matches 1,204 callable bytes and 177 growth EH bytes. Replay scripts/compare-network-endpoint-growth.py; see docs/NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md."
+required_body_hashes = [
+  { address = "0x00416160", size = 127, sha256 = "6c9fcfb126fd46bcab111d50fcb6da642d6b8813d74784e45d952e3190522f62" },
+  { address = "0x00416290", size = 137, sha256 = "3c4862e88c0e69d029c53330a343fd84399309d09a4a998b4092caeec1606468" },
+  { address = "0x00416320", size = 125, sha256 = "23427f6a926d6fefce0548993f4bd5491bc8f29386b0fbff9bc4105339d02683" },
+  { address = "0x004165F0", size = 567, sha256 = "b9e59f9d9f620d35873c1221242b8d23dc8f64fb6571e1f3883ceb9ab2cb33e8" },
+  { address = "0x00416870", size = 34, sha256 = "102a0da788666d6b2a829569a0cc336723c2495897c752c75570c03b15fde936" },
+  { address = "0x004168A0", size = 47, sha256 = "401b8284a609bb8515519a6acd653f2c312927b82256b15e15ab7b1dd18c1b31" },
+  { address = "0x004168D0", size = 59, sha256 = "7c8959dad9f31d42fafefcea466d97b8a5f92664ecc5aa770bebda5fb6a6a877" },
+  { address = "0x00416910", size = 54, sha256 = "e9e26c1e823466970551d40b8789933ba30590e0999478f4f3b6e815fc7e5426" },
+  { address = "0x00416950", size = 54, sha256 = "73dcc5d525149488b9e644255370612c7c7fd34f03612581c067b52cc84a3efb" },
+]
+required_direct_edges = [
+  { caller = "0x00415C10", site = "0x00415D06", target = "0x00416320" },
+  { caller = "0x00415C10", site = "0x00415D11", target = "0x00416160" },
+  { caller = "0x00416160", site = "0x004161D2", target = "0x00416290" },
+  { caller = "0x00416290", site = "0x004162DE", target = "0x004165F0" },
+  { caller = "0x004165F0", site = "0x004166EC", target = "0x00416950" },
+  { caller = "0x004165F0", site = "0x0041670B", target = "0x00416910" },
+  { caller = "0x004165F0", site = "0x0041672B", target = "0x00416950" },
+  { caller = "0x004165F0", site = "0x0041679F", target = "0x00416870" },
+  { caller = "0x004165F0", site = "0x004167E8", target = "0x00416870" },
+  { caller = "0x004165F0", site = "0x004167F5", target = "0x004168D0" },
+  { caller = "0x004165F0", site = "0x00416801", target = "0x004168A0" },
+  { caller = "0x00416870", site = "0x00416887", target = "0x00416950" },
+]
+required_dword_values = [
+  { address = "0x004165F6", value = "0x006BE0F0" },
+  { address = "0x006BE10C", value = "0x006E4834" },
+  { address = "0x006E47F8", value = "0x00416771" },
+  { address = "0x006E4808", value = "0x0041677D" },
+]
+
+[[rules]]
 id = "vc8-linked-network-tree-erase-106a"
 linked_network_tree_erase_anchor_file = "config/linked-network-tree-erase-origin-anchors.toml"
 expected_count = 1

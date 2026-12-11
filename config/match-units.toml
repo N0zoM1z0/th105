@@ -19006,7 +19006,7 @@ linked_coff_sources = [
 ]
 linked_cil_sources = [
   { source = "src/platform/BattleThreadHandleRuntime.cpp", inline_mode = "default" },
-  { source = "src/network/NetworkWinsockConnectionStart.cpp", inline_mode = "default" },
+  { source = "src/network/NetworkWinsockConnectionStartLinked.cpp", inline_mode = "default" },
 ]
 preserve_public_members = ["?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z"]
 link_import_targets = [

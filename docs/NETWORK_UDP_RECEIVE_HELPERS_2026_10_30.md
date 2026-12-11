@@ -4,6 +4,35 @@ The receive TU defines two authored helpers: rejection at `0x00415B90`
 (122 bytes) and endpoint-list handling at `0x00415C10` (315 bytes). Both now
 match with their complete cleanup EH.
 
+## Endpoint vector growth and range erase
+
+The exact endpoint-list handler now also reaches a fully matched checked
+`std::vector<NetworkReceiveAddress16>` chain. `push_back` at `0x00416160`
+(127 bytes) calls `insert` at `0x00416290` (137), which calls `_Insert_n`
+at `0x004165F0` (**567**). Range erase at `0x00416320` (125) and five
+move/fill/copy helpers also match: **1,204 callable bytes** and **60 alignment
+bytes** across nine native bodies. Both const and mutable copy instantiations
+match the same native body at `0x00416950`.
+
+Stock growth emits 585 bytes in the receive link: both in-place moves inline
+into copy calls. As with the 32-byte peer vector, using const sources for
+reallocation leaves the SDK's mutable `_Umove` out of line for the two
+in-place edits. Making all sources mutable while outlining `_Umove` instead
+outlines both reallocation copies and emits 537 bytes. The selected inline
+specialization is shared by the receive and connection-start CIL inputs.
+
+Replay the growth's 14 calls, nine padding bytes, catches at `0x00416771`
+and `0x0041677D`, and 177 EH bytes through the real receive-loop link:
+
+```sh
+timeout 95s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-network-rejection --json
+timeout 30s nice -n 19 scripts/repo-python scripts/compare-network-endpoint-growth.py
+```
+
+All five existing authored entries remain exact. The linked receive request
+is byte-identical to its previous candidate after replay, still 23 differences
+out of 1,355. The endpoint allocator has a [separate proof](LINKED_ENDPOINT_ALLOCATOR_2026_11_01.md).
+
 ## Endpoint list: exact in the receive-loop LTCG link (2026-12-09)
 
 `0x00415C10` is **exact (315/315)** in `exact-first-network-rejection`. The
