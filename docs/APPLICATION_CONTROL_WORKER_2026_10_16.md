@@ -19,6 +19,26 @@ the back edges, and writes extra EH states. Keep the selected 771-byte
 source for now and use the 118-byte prefix as the startup witness. See
 `build/worker-current/{owner-layout,leading-snapshot,short-caption}-continue6.log`.
 
+## The catch table can match while the continuation moves
+
+In a separate VC8 link with the real control callback and scene, scheduler,
+input and presentation providers, the callback still compares exact and the
+catch begins at its native offset `+0x2B5`. The linker names the catch `$4`
+rather than `$0`; the catch descriptor points to that actual entry. The
+99 bytes of EH records, including the `int` type descriptor, and the 40-byte
+GS handler all match after relocation. Nevertheless, the catch and normal
+exit each store `-1` to the EH state. The continuation starts seven bytes
+late and the complete body is 787 rather than 771 bytes. These are code
+differences, not different EH table states.
+
+The existing strict comparison rejects the body even when the diagnostic
+finds the catch by its table role. Keep the selected source; accepting the
+alternate symbol name alone would not recover this link. Opening the
+bootstrap link's `try` only after the first running check makes the
+256-byte-caption body longer, and putting the catch inside each iteration
+also moves the startup away from the native running test. See
+`build/worker-current/{formal-worker-caller-27.json,worker-eh-roles-27.json,try-scope-27.log}`.
+
 ## The real bootstrap link keeps the startup cleanups separate (2026-12-10)
 
 The existing `cross-v106a-application-scene-lifecycle` link gives the worker
