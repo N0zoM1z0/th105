@@ -51,9 +51,13 @@ In the selected link, `Color` has already assigned EAX to `<br>`'s X
 result and ECX to Ruby's saved X. The `<br>` Y increment still has an
 uncolored temporary at that point and becomes ECX by final lowering.
 The Ruby face pointer occupies ECX before the multiply at `Color` exit,
-so the source height is assigned EDX. The final scheduler moves the face
-address after the multiply but does not undo the allocation. These are
-three different lifetime problems, not one late scratch-register rotation.
+so the source height is assigned EDX. The face address remains there through
+`LateGlobalOptimize` and `FgCodeMotion`. The `Schedule` call at
+`c2.dll:0x10C0792F` moves the address below `IMUL` without reassigning its
+input. The traced link reproduces the full parser bytes and cleanup;
+see `build/markup-next/cont8-face-schedule/{trace.log,replay.json}`. To reuse
+ECX as the target does, the two lifetimes must already be disjoint at
+register allocation.
 
 Passing the line deltas by value through an inlined helper is byte-neutral.
 Binding the checked Ruby reading before saving X changes more of the caller
@@ -62,6 +66,15 @@ CIL input against the same SP1 COFF providers and libraries reproduces the
 entire 1,744-byte candidate, not only the mismatch count. Keep the SP1 unit.
 Trace and replay: `build/markup-next/active-reg-trace/{windows.log,replay.json}`;
 controls: `build/markup-next/active-{tag-lifetimes,token-inputs,rtm}.log`.
+
+Capturing the face as an array reference or binding the source config in the
+Ruby sample leaves the 32 differences unchanged. Capturing the whole font
+instead gives 41. Deducing the `br` and `ruby` literal lengths in the counted
+comparison leaves the count and first mismatch unchanged. A derived token
+deque with a named post-growth count still emits count first in the LEA
+and adds a five-byte destructor thunk in front of `_Tidy`. Keep the SDK
+container. See `cont8-{ruby-owner,face-height-ref,counted-tag,word-ring}.log`
+in `build/markup-next/`.
 
 ## Preserve the deque cleanup interface
 
