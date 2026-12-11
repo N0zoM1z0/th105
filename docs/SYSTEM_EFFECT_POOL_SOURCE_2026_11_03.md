@@ -5,6 +5,25 @@ The native system-effect pool acquisition at `0x456B70` is 499 bytes, SHA-256 `c
 The source specializes the actual typed pool. Under an ordinary scoped lock it either creates a SystemEffectObject and appends its slot and generation, or reuses a free slot, updates the generation and reconstructs the object. It publishes the observed two-word handle and returns the checked slot. The guard uses normal C++ inlining rather than a forced inline directive. The current shared AnimationSpriteState constructor is bound to its independently exact native `0x421FF0`; no earlier obsolete class-name alias is used. The caller is
 reproducible in `exact-first-system-effect-tracked-acquire`.
 
+## Replay both checked container paths in the acquisition object
+
+The actual pool object now compares the 94-byte `list<unsigned>::erase`
+at `0x004026A0` and the 117-byte `vector<SystemEffectObject *>::_Xran` at
+`0x0056D3D0`, alongside the previously exact 90-byte `at()`. Native
+acquisition calls erase at `0x00456CC6`, and `at()` calls `_Xran` at
+`0x0056D471` on the range-error path. The two new bodies match with all
+relocations. `_Xran` ends at `__CxxThrowException`; the following CC agrees
+in source and target but is not callable code.
+
+The same object reproduces `_Xran`'s 79 bytes of cleanup code and records,
+and the `out_of_range` vtable, ThrowInfo and three catchable types. The
+123-byte acquisition unwind replay still agrees under the existing guard
+role binding, and the 91-byte tracked caller remains exact. Acquisition
+itself is unchanged at 498 emitted bytes versus 499 native. The SDK
+bodies do not add authored credit. See
+`build/system-pool-work/continuation3-formal-with-helpers.json` and
+`continuation3-xran-with-eh.json` in that directory.
+
 ## Reusing the checked iterator isolates the register permutation
 
 Using one checked `--end()` iterator for both the recycled slot read and

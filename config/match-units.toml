@@ -31736,7 +31736,7 @@ source = "src/battle/SystemEffectPoolAcquire.cpp"
 object = "build/match-units/ExactFirst_SystemEffectPoolAcquire.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "The pool's native 499-byte acquisition remains nonexact. The same COFF object supplies the complete 90-byte checked vector::at COMDAT, including all four call relocations. The COMDAT is compiler-generated and excluded from authored progress. docs/SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md."
+notes = "The pool's native 499-byte acquisition remains nonexact. The same COFF object supplies the exact checked vector at/_Xran and free-list erase COMDATs. They are compiler-generated and excluded from authored progress. docs/SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md."
 
 [[units.exact-first-system-effect-pool-acquire.functions]]
 address = "0x00456B70"
@@ -31765,6 +31765,20 @@ rel32_targets = [
  "?_Xran@?$vector@PAVSystemEffectObject@@V?$allocator@PAVSystemEffectObject@@@std@@@std@@KAXXZ=0x0056D3D0",
  "__invalid_parameter_noinfo=0x0068A143",
 ]
+
+[[units.exact-first-system-effect-pool-acquire.functions]]
+address = "0x0056D3D0"
+symbol_base = "?_Xran@?$vector@PAVSystemEffectObject@@V?$allocator@PAVSystemEffectObject@@@std@@@std@@KAXXZ"
+rel32_targets = [
+ "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
+ "??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z=0x00401670",
+ "__CxxThrowException@8=0x0068A153",
+]
+
+[[units.exact-first-system-effect-pool-acquire.functions]]
+address = "0x004026A0"
+symbol_base = "?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA"]
 
 [units.exact-first-scenario-event-parser]
 kind = "probe"
