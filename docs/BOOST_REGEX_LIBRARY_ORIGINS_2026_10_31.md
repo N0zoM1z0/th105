@@ -78,6 +78,43 @@ pass; the three instance witnesses pass 120 bytes. Default target-independent
 CI passes all 166 tests, including original-source flag and tamper checks.
 Generated progress and git diff --check pass.
 
+## Collation map erasure and its string-pair destructor
+
+`0x006AA6F0` is the **707-byte** single-iterator erase for the narrow
+string/string collation map. Range erase at `0x006B1640` calls it at
+`0x006B16E7`; the full-range path instead calls the **61-byte** recursive
+subtree release at `0x006AA9C0`. This occurrence of range erase has the same
+fingerprint as the unsigned Effect map wrapper, but calls the collation
+iterator increment. The erased nodes have a nil byte at `+0x45` and a
+string/string value at `+0x0C`. Both erasure paths call the value destructor
+at `0x006A49C0` before freeing the node.
+
+The actual Boost release link emits 810 bytes for single-iterator erase
+and passes part of its private entry on the stack. Preserving the SDK's
+ordinary `thiscall` entry restores `RET 12`. Separate VC8 instantiations of
+the extrema, rotations and iterator increment match their five complete
+bodies, including `_Inc`'s call and tail jump to the invalid-parameter
+handler. Outlining typed node destruction in a scratch provider gives
+14 calls in the target's role order and brings the closest size to 731
+bytes. It still calls a wrapper rather than the pair destructor directly.
+The standalone subtree release also differs.
+
+The ordinary **119-byte** `pair<const string, string>` destructor matches
+when the real CIL provider uses `/EHs` and retains the public destructor's
+ECX receiver. With the private stack receiver it emits 122 bytes; with
+`/EHsc` it loses the cleanup. The complete comparison resolves both
+`operator delete` calls and replays **79 EH bytes**: the GS handler, the
+unwind action, FuncInfo and the map. The unwind action tail-calls the
+independently reproduced **38-byte** string destructor at `0x00401E00`.
+No installed Boost or SDK source was changed. The remaining erasure work
+is to recover the direct destructor call and the node cursor lifetimes
+with the observed entry convention.
+
+Build the original library with `scripts/repo-python scripts/original_boost_link.py`.
+The bounded provider controls and comparison are in `build/boost-w32-current/`:
+`cont26-tree-providers.log`, `cont26-tree-EH.log` and
+`cont26-string-tree/proof.json`.
+
 ## Follow-up: complete equivalence groups
 
 The initial 17 ambiguous source fingerprints are not 17 independent native

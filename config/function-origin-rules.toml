@@ -3035,6 +3035,37 @@ required_body_hashes = [
 ]
 
 [[rules]]
+id = "vc8-boost-collation-tree-erasure-106a"
+addresses = ["0x006A49C0", "0x006AA6F0", "0x006AA9C0"]
+expected_count = 3
+expected_bytes = 887
+expected_names = ["sub_6A49C0", "sub_6AA6F0", "sub_6AA9C0"]
+origin = "compiler_generated"
+subsystem = "std"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The checked range erase calls the native string/string tree erase and recursive subtree release. Nil byte +0x45, both owned strings at node +0x0C, and the actual iterator/extrema/rotation callees agree with the original Boost collation tree. A stock VC8 /EHs CIL instantiation reproduces the 119-byte pair destructor and all 79 EH bytes when preserving its ordinary thiscall entry. The two erasure bodies are still nonexact. See docs/BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md."
+required_body_hashes = [
+  { address = "0x006A49C0", size = 119, sha256 = "42beb316caf6db43980c94bc319a5e40fd13d72c9e9bf3a5b916ccd7a9c77ef8" },
+  { address = "0x006AA6F0", size = 707, sha256 = "94276f5313b6e0f5e3398cb2aef7dfb9df24bf57e9dd48dd9ff6a0dcf3c398f8" },
+  { address = "0x006AA9C0", size = 61, sha256 = "6e166de986fdf82cfdf7c93329935f389eca59206b678d49a21e0ac5aad0e9a2" },
+]
+required_direct_edges = [
+  { caller = "0x006B1640", site = "0x006B16E7", target = "0x006AA6F0" },
+  { caller = "0x006B1640", site = "0x006B168A", target = "0x006AA9C0" },
+  { caller = "0x006AA6F0", site = "0x006AA96D", target = "0x006A49C0" },
+  { caller = "0x006AA9C0", site = "0x006AA9D7", target = "0x006AA9C0" },
+  { caller = "0x006AA9C0", site = "0x006AA9E1", target = "0x006A49C0" },
+]
+required_dword_values = [
+  { address = "0x006A49C3", value = "0x006BC748" },
+  { address = "0x006BC744", value = "0xFFD456B8" },
+  { address = "0x006BC75A", value = "0x006E282C" },
+  { address = "0x006E2828", value = "0x006BC740" },
+  { address = "0x006AA6F3", value = "0x006B8C38" },
+]
+
+[[rules]]
 id = "vc8-boost-narrow-library-106a"
 addresses = ["0x00410030", "0x00410360", "0x00428F90", "0x004294A0", "0x006A07D0", "0x006A0BC0", "0x006A0D10", "0x006A0D80", "0x006A12A0", "0x006A12F0", "0x006A1310", "0x006A1330", "0x006A1400", "0x006A14C0", "0x006A29F0", "0x006A2A70", "0x006A2AB0", "0x006A2DF0", "0x006A2E20", "0x006A3890", "0x006A3930", "0x006A3C80", "0x006A3D80", "0x006A3E00", "0x006A3E30", "0x006A3E50", "0x006A3E80", "0x006A4280", "0x006A4440", "0x006A4940", "0x006A4980", "0x006A4A40", "0x006A4AD0", "0x006A4C30", "0x006A4F90", "0x006A4FD0", "0x006A5040", "0x006A50A0", "0x006A5150", "0x006A52B0", "0x006A5460", "0x006A56B0", "0x006A5C80", "0x006A5EE0", "0x006A5F60", "0x006A6390", "0x006A6430", "0x006A67B0", "0x006A6A00", "0x006A6C60", "0x006A7020", "0x006A87C0", "0x006A8850", "0x006A8C70", "0x006A9000", "0x006A91D0", "0x006A92D0", "0x006AA260", "0x006ACAF0", "0x006B1280", "0x006B1440"]
 expected_count = 61
