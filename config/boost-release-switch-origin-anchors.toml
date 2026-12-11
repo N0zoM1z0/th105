@@ -51,3 +51,28 @@ size = 546
 symbol = "?parse_repeat@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NII@Z"
 switch_payload = { size = 583, sha256 = "c3602e59ffd86be47c4c5e6592f9bd7eca91ffc07e3ae6fedf5fdf57849355ff", alignment_hex = "8bff", table_offset = 548, table_entries = 2, map_offset = 556, map_size = 27, load_offset = 507, jump_offset = 514 }
 payload_rel32_targets = ["?append_state@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@W4syntax_element_type@23@I@Z=0x006A3A10", "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430", "?insert_state@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@HW4syntax_element_type@23@I@Z=0x006A2BC0"]
+
+[[anchors]]
+address = "0x006A1180"
+size = 89
+symbol = "?get_repeat_type@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAE?AW4syntax_element_type@23@PAUre_syntax_base@23@@Z"
+switch_payload = { size = 126, sha256 = "7509eeebc21f3e32d950d8fa845be258eb899e8f4e3575fe2c7bd05467a77113", alignment_hex = "8d4900", table_offset = 92, table_entries = 5, map_offset = 112, map_size = 14, load_offset = 37, jump_offset = 44 }
+
+[[anchors]]
+address = "0x006B0090"
+size = 601
+symbol = "?create_startmaps@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEXPAUre_syntax_base@23@@Z"
+payload_rel32_targets = [
+  "?push_back@?$vector@U?$pair@_NPAUre_syntax_base@re_detail@boost@@@std@@V?$allocator@U?$pair@_NPAUre_syntax_base@re_detail@boost@@@std@@@2@@std@@QAEXABU?$pair@_NPAUre_syntax_base@re_detail@boost@@@2@@Z=0x006AA260",
+  "?calculate_backstep@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEHPAUre_syntax_base@23@@Z=0x006A2C40",
+  "?error_string@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4error_type@regex_constants@2@@Z=0x006A73B0",
+  "??0regex_error@boost@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@W4error_type@regex_constants@1@H@Z=0x006B4E00",
+  "?raise@regex_error@boost@@QBEXXZ=0x006B55B0",
+  "??1regex_error@boost@@UAE@XZ=0x006A4B30",
+  "??3@YAXPAX@Z=0x006898EA",
+  "__invalid_parameter_noinfo=0x0068A143",
+  "?create_startmap@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEXPAUre_syntax_base@23@PAEPAIE@Z=0x006AD690",
+  "?get_repeat_type@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAE?AW4syntax_element_type@23@PAUre_syntax_base@23@@Z=0x006A1180",
+  "@__security_check_cookie@4=0x00689D25",
+]
+switch_payload = { size = 632, sha256 = "6228ea8e453501387ab2974d13e36cd7771ffdaa1eb599c1a511f47fac7f6f10", alignment_hex = "8d4900", table_offset = 604, table_entries = 4, map_offset = 620, map_size = 12, load_offset = 126, jump_offset = 133 }

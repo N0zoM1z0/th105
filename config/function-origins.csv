@@ -3595,7 +3595,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A10A0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006A10F0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006A1140,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
-0x006A1180,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A1180,third_party,boost_regex,exclude,observed,boost-release-switch-library-106a
 0x006A1200,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x006A1260,compiler_generated,battle,exclude,observed,vc8-generated-scenario-event-name-resolver-std-comdats-106a
 0x006A1280,compiler_generated,battle,exclude,observed,vc8-generated-script-command-registry-std-comdats-106a
@@ -3856,7 +3856,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006AF860,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006AF880,third_party,boost_regex,exclude,observed,boost-release-switch-library-106a
 0x006AFE80,third_party,boost_regex,exclude,observed,boost-regex-ehs-set-switches-106a
-0x006B0090,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B0090,third_party,boost_regex,exclude,observed,boost-release-switch-library-106a
 0x006B0310,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006B0390,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006B0420,compiler_generated,runtime,exclude,observed,vc8-generated-list-u32-comdats-106a

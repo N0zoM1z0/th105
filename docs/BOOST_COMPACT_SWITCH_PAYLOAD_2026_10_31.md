@@ -171,3 +171,22 @@ All 21 entries in the focused unit pass. The independent EH replay binds
 handlers, `FuncInfo`, unwind tables and funclets against the fresh formal
 object; the five new EH owners account for 489 distinct bytes. Local evidence:
 `build/boost-w32-current/goal-escape-{formal,eh}.json`.
+
+## Start-map builder and repeat classifier
+
+The stock narrow Boost 1.40 release build matches the entire `create_startmaps`
+COMDAT at `0x006B0090`: 601 callable bytes, three alignment bytes, four switch
+words, and a 12-byte selector map. Its `get_repeat_type` helper at `0x006A1180`
+also matches: 89 callable bytes, three alignment bytes, five switch words, and
+14 selector bytes. Replay both with `scripts/repo-python scripts/build.py
+--unit boost-regex-release-library-origin --compare`. The other entries in that
+unit, including the shared `calculate_backstep` caller, remained exact.
+
+The builder also reproduces 124 EH bytes: the 40-byte GS handler at
+`0x006BCF68`, 36-byte FuncInfo at `0x006E3338`, 24-byte unwind map at
+`0x006E3320`, and three eight-byte cleanup actions at `0x006BCF50` through
+`0x006BCF67`. Those actions release the work vector, the error-message string,
+and the `regex_error`. The six-byte `regex_error::raise` at `0x006B55B0`
+replays separately from upstream `regex.cpp`, including its call to
+`boost::throw_exception<regex_error>` and one trailing `INT3`. Local evidence:
+`build/boost-w32-current/cont27-startmaps-{formal,eh}.json`.
