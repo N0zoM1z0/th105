@@ -47,6 +47,18 @@ See `build/design-current/cont22-stack-interference/` for the matrix and
 in the parent directory. Moving the map/list publication boundaries does
 not change these three groups and can disrupt their instruction schedule.
 
+The spacing-first trace also reproduces the complete 28-color sort and
+physical homes. In the model, exchanging the pre-sort positions of the
+section-count color and the handle/index color fixes the tag, object ID and
+list-entry homes without moving any already-correct color. It does not fix
+the number spill or map-return ties. This points to color creation order,
+not declaration order (`build/design-current/cont31_stack_model.py`).
+
+Using the checked iterator's arrow operator, or moving its actual throwing
+range exit to COFF, does not improve the 53-byte control. With COFF, the
+explicit nonreturning range exit preserves the instruction layout but does
+not move the stack homes. See `build/design-current/cont31-checked-coff.log`.
+
 ## Earlier: fetch the gauge handle after pushing both dimensions
 
 Keep the SDK's index check before reading the dimensions, but delay the
