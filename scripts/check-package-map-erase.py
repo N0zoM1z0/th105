@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the package map's single-iterator erase from the built archive unit."""
+"""Replay the package map's checked erase and insert from the built archive unit."""
 import json
 from pathlib import Path
 import struct
@@ -121,8 +121,29 @@ def check_erase(image, read, target_path):
     require(len(root['rel32']) == 15 and len(root['absolute']) == 5, 'erase relocation coverage differs')
     support = [replay(symbol, target, size, exits={loc(inc) + 0x13: loc('__invalid_parameter_noinfo')}
                       if symbol == inc else None) for symbol, target, size in children]
+    register = '?register_package_file_entry@th105@@YGXPBDIII@Z'
+    unique_insert = member('?insert@?$_Tree@')
+    node_insert = member('?_Insert@?$_Tree@')
+    dec = member('?_Dec@const_iterator')
+    insert_va = loc(unique_insert)
+    require(functions[insert_va] == [(unique_insert, 'i ' + owner)]
+            and all(base + x.address != insert_va for x in pe.DIRECTORY_ENTRY_EXPORT.symbols),
+            'unique-key insert is not a private source member')
+    caller_va = loc(register)
+    caller = core.decode_closed_body(core.linked_body(pe, functions, caller_va), caller_va)
+    callers = [i.address for i in caller if i.mnemonic == 'call' and i.op_str == hex(insert_va)]
+    require(len(callers) == 1 and call_dest(read, 0x41BE0E) == 0x41C360,
+            'unique-key insert caller edge differs')
+    calls[loc(node_insert)] = (node_insert, 0x41C690)
+    calls[loc(dec)] = (dec, 0x41D1A0)
+    unique_proof = replay(unique_insert, 0x41C360, 230)
+    require([r['offset'] for r in unique_proof['rel32']] == [0x66, 0x8A, 0xAD]
+            and not unique_proof['absolute'], 'unique-key insert field coverage differs')
+    support.append(replay(dec, 0x41D1A0, 119, exits={loc(dec) + off: loc('__invalid_parameter_noinfo')
+                                                   for off in (0x1F, 0x6E)}))
     return dict(body=root, eh=eh, funcinfo_sha256=digest(native_info), unwind_sha256=digest(native_unwind),
-                throw_metadata=metadata, support=support)
+                throw_metadata=metadata, support=support, unique_insert=unique_proof,
+                source_insert_caller=hex(callers[0]))
 
 
 def main():

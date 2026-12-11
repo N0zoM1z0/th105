@@ -11,11 +11,13 @@ match after relocation, all 23 calls replay by role, and the node and
 const-key pair constructors match all 84 and 82 bytes. The handler, FuncInfo,
 unwind map and allocation rollback still match.
 
-The next boundary is `insert`: the control passes its result buffer in EDI,
-whereas native pushes it between the map and pair arguments. This moves the
-normal cleanup by one byte. The update block still owns the common epilogue
-instead of the append block. Keep the shared lookup when testing those
-changes. See `build/package-node-work/opener-15/registration-csv-{proof,eh}.json`.
+Outlining the SDK right rotation in CIL also fixes the registration call at
+`0x0041BE0E` in that control. It now pushes the result between the map and
+pair arguments, as native does. The rebuilt 624-byte registration has 200
+unequal bytes across its common span, down from 335; all 23 calls still
+replay and the opener keeps its exact `find`. The update block still owns
+the common epilogue instead of the append block. Keep these caller and tail
+issues separate. Evidence: `build/package-node-work/cont14-registration-canonical.json`.
 
 ## Keep the filename on the constructor's stack
 
@@ -169,14 +171,21 @@ for the two `_Insert` calls differ. The two bodies have 87 ordered
 operations and identical internal branch edges after accounting for those
 differences. This identifies the package instantiation as VC8 STL.
 
-The 230-byte target receives the map, hidden result and input pair on the
-stack (`RET 12`). The selected link discards the result, emits only two
-stack arguments (`RET 8`), and produces a 217-byte body. Naming the result
-or instantiating `insert` in a separate CIL input leaves that boundary
-unchanged. Preserving the public member emits a different, 192-byte body
-with the ordinary member ABI. Keep the existing provider; the outer
-`insert` is not exact. See `sol-turn34-native-insert-relationship.txt` and
-`sol-turn34-map-insert-controls.txt` under `build/package-node-work/`.
+The real archive link now matches this entry **230/230**, with the map,
+hidden result and pair on the stack (`RET 12`). A separate `noinline` CIL
+instantiation of `_Rrotate` makes the inner `_Insert` take the map in EDI;
+the outer insert no longer uses EDI for the result. The previous 217-byte
+body passed the result in EDI and popped only eight bytes. Unlike outlining
+rotation in COFF, the CIL provider preserves the exact 80-byte rotation and
+786-byte map erase. All five archive loader and lifetime entries and the
+vector insertion chain also remain exact.
+
+The two calls from `0x0041C360` to `_Insert` at `0x0041C690` now match by
+role. The inner body is still 507 bytes versus 576 native: outlining both
+right rotations restores the prefix and private ABI, but native outlines
+only one. Keep the outlined provider for the unique-key insert witness.
+See `build/package-loader-work/cont14-archive-map.json` and
+`build/package-node-work/cont14-inner-{insert,profiles}.log`.
 
 A separate VC8 SP1 CIL control returned the SDK insertion result through an
 outlined `__stdcall` member. It restored `RET 12`, the three native exits,

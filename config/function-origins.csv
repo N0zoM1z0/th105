@@ -607,7 +607,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041C240,compiler_generated,battle,exclude,observed,vc8-generated-effect-animation-sequence-std-comdats-106a
 0x0041C270,compiler_generated,runtime,exclude,observed,package-loader-string-template-context-vc8-106a
 0x0041C320,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
-0x0041C360,compiler_generated,vc8_stl,exclude,inferred,vc8-package-map-insert-106a
+0x0041C360,compiler_generated,vc8_stl,exclude,observed,vc8-package-map-insert-106a
 0x0041C450,compiler_generated,vc8_stl,exclude,observed,vc8-package-map-find-106a
 0x0041C4D0,compiler_generated,vc8_stl,exclude,observed,vc8-package-vector-insert-106a
 0x0041C590,unknown,,review,unknown,ida-1.06a-initial-inventory

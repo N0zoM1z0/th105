@@ -19577,7 +19577,10 @@ enable_gs = true
 link_runtime = "static"
 link_png_sdk = true
 linked_coff_sources = ["src/library/StdStringAllocator.cpp", "src/assets/CaseInsensitivePathHash.cpp"]
-linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }]
+linked_cil_sources = [
+  { source = "src/engine/AngleLookup.cpp", inline_mode = "default" },
+  { source = "src/library/PackageIndexTreeRotation.cpp", inline_mode = "default" },
+]
 preserve_public_members = ["?register_package_file_entry@th105@@YGXPBDIII@Z", "?mt19937_seed_u32@th105@@YAXI@Z"]
 link_runtime_data = ["___security_cookie"]
 notes = "Real archive store and loader context: global startup and cleanup, complete private loader and its exact nine-byte forwarding wrapper. docs/PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md."

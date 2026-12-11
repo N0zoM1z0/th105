@@ -2411,8 +2411,8 @@ expected_names = ["sub_41C360"]
 origin = "compiler_generated"
 subsystem = "vc8_stl"
 disposition = "exclude"
-confidence = "inferred"
-evidence = "The full unique-key insertion control flow agrees with the independently exact VC8 Design map insert at 0x0040C160. The package variant changes the node's nil-byte offset and the argument setup for both private _Insert calls. Its checked iterator decrement matches in the actual registration link. See docs/PACKAGE_INDEX_UPDATE_2026_10_19.md."
+confidence = "observed"
+evidence = "The real package registration link matches the SDK unique-key insert 230/230 after outlining the right rotation in CIL. All three REL32 fields and the checked iterator decrement match. The exact insert has the native three stack arguments and passes the map to its inner _Insert in EDI. The inner _Insert body remains nonexact. scripts/check-package-map-erase.py and docs/PACKAGE_INDEX_UPDATE_2026_10_19.md."
 required_body_hashes = [{ address = "0x0041C360", size = 230, sha256 = "3fb679ae80dbc5367cfa1cd8c34c48a37721caf0de418d3cf29ad7f669e96bbb" }]
 required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BE0E", target = "0x0041C360" }]
 
