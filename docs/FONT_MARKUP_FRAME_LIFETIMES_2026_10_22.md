@@ -9,6 +9,14 @@ renderer is exact.
 
 ## Compare the private parser through its renderer
 
+The same `exact-first-text-font-renderer` run now checks the deque's two
+public entries used by the parser. `operator[]` at `0x00412980` matches
+94/94 bytes with three checked failure calls; `_Tidy` at `0x0040FF90`
+matches 152/152 with three delete calls. This replaces their standalone
+COFF checks with checks in the actual parser link. The renderer still
+matches 326/326, and the parser still differs in 32 bytes with exact EH.
+Report: `build/markup-next/goal-linked-deque-unit.json`.
+
 `exact-first-text-font-renderer` now compares the parser itself through the
 real call at `0x0041276A`. It uses the static CRT link, which reproduces the
 same canonical parser and renderer as the earlier link. The complete parser
@@ -26,6 +34,16 @@ candidate emits `LEA EDI,[EBX+ECX]`; the count and head loads already match.
 Implicit string construction and `back_inserter` reproduce the same mismatch.
 Checked `insert(end(), ...)` adds validation or changes the body, so it is not
 a substitute for `push_back`. See `build/markup-next/aligned/token-appender-22.log`.
+
+A read-only C2 trace identifies the swap: `OptFuncExpr` receives the
+post-grow sum as head plus count and sorts count first (`0x15820` versus
+`0x147E0`). `GlobalOptimize` keeps that order, and `AddrModes` converts it
+to an indexed LEA with count as the base before register coloring. Use the
+sum's operands at `OptFuncExpr` to screen source changes; merely reversing
+the C++ addition would still pass through this sort. The traced link
+reproduces the untraced 32 differences and exact EH. See
+`build/markup-next/goal-trace-color/{early,addrmodes}.log` and `replay.json`
+in the same directory.
 
 ## Preserve the deque cleanup interface
 
@@ -530,8 +548,8 @@ difference, not a choice of CRT linkage. See `sol-font-crt-boundary.txt`.
 ## Keep the checked word lookup and teardown boundaries
 
 The parser's `std::deque<std::string>::operator[]` (`0x00412980`) and
-`_Tidy` (`0x0040FF90`) now have formal native-object comparisons in
-`gpt-web-text-font-render`. Both also match in the exact renderer's image:
+`_Tidy` (`0x0040FF90`) first matched in the `gpt-web-text-font-render` COFF
+probe. Both also match in the exact renderer's image:
 **94/94** with three invalid-parameter calls and **152/152** with three
 delete calls. The complete parser replay retains all 14 ordinary lookup
 calls and eight ordinary cleanup calls. The remaining receiver offsets and

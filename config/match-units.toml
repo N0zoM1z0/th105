@@ -20296,16 +20296,6 @@ symbol_base = "?checked_markup_character@th105@@YAAADPAV?$basic_string@DU?$char_
 rel32_targets = ["?_Xran@_String_base@std@@SAXXZ=0x00665B33"]
 
 [[units.gpt-web-text-font-render.functions]]
-address = "0x0040FF90"
-symbol_base = "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ"
-rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
-
-[[units.gpt-web-text-font-render.functions]]
-address = "0x00412980"
-symbol_base = "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z"
-rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
-
-[[units.gpt-web-text-font-render.functions]]
 address = "0x004128F0"
 symbol_base = "?decode_markup_hex@th105@@YAEE@Z"
 
@@ -20508,9 +20498,7 @@ link_literals = [
   { symbol = "??_C@_06OBBGCLEO@?1color?$AA@", target = "??_C@_06OBBGCLEO@?1color?$AA@", read_offsets = [0], allow_pointer_push = true },
 ]
 preserve_public_members = [
-  "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z",
   "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z",
-  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ",
 ]
 link_data_targets = [
   "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
@@ -20582,6 +20570,16 @@ rel32_targets = [
   "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
   "??3@YAXPAX0@Z=0x00402810",
 ]
+
+[[units.exact-first-text-font-renderer.functions]]
+address = "0x00412980"
+symbol_base = "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
+
+[[units.exact-first-text-font-renderer.functions]]
+address = "0x0040FF90"
+symbol_base = "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ"
+rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 
 [units.cross-v106a-animation-sprite-frame]
 kind = "probe"

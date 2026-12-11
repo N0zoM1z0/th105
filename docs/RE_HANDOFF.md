@@ -31,7 +31,7 @@ changes. Use `gpt-6.2-sol: <summary>` for new commits.
 largest nonexact authored body. The selected COFF comparison has **seven
 unequal bytes in 6,216**: 6,121 callable bytes plus dispatch alignment and
 table. All 23 destinations, 280 relocation fields, 230 ordered calls and 250
-EH bytes agree. Local proof: `build/scenario-next/selected-coverage-27.json`.
+EH bytes agree. Local proof: `build/scenario-next/goal-selected-coverage.json`.
 
 ```sh
 timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
@@ -58,7 +58,7 @@ See the [Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) and
 | Root | Baseline and next action |
 | --- | --- |
 | [Design `0x0040B000`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md) | **88 / 2,696**. Keep the address-taken input record and cdecl rectangle fill; recover seed/map stack groups, number spacing/column spills and the gauge's delayed indexed load. Gauge is separately exact at 360 bytes; [CNumber](CNUMBER_INITIALIZER_FRAME_2026_10_21.md) is exact at 104 bytes in its own aligned loader/tile link. |
-| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#compare-the-private-parser-through-its-renderer) | **32 / 1,744** in `exact-first-text-font-renderer`, with all EH and the 326-byte renderer exact. Target the deque address sum after `_Growmap`, then `br` and Ruby scheduling. |
+| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#compare-the-private-parser-through-its-renderer) | **32 / 1,744** in `exact-first-text-font-renderer`, with all EH, the renderer, and both compared deque entries exact. C2 sorts count before head in the post-`_Growmap` sum; use the early sort to test source changes before tackling `br` and Ruby scheduling. |
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#load-the-admission-slot-from-the-checked-vector-storage) | **23 / 1,355** in the local replay of the real `exact-first-network-rejection` link, not a formal linked descriptor for the request. The checked slot SIB and entry `/GS` copy order match. Recover the pair/send-size home at `ESP+0x1C` and the one-byte peer-lock unwind difference. The COFF unit separately verifies the thread entry. |
 | [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switch tables and the raw direct-color arms match. Work on indexed/RLE row and cursor placement without changing the private loader edge. |
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md) | Separate links reproduce the 118-byte startup or the native-sized catch/continuation. A link with exact EH tables still emits two unwanted state stores. Preserve these separate observations; neither alternate build is the full match. |
