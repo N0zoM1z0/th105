@@ -4161,6 +4161,22 @@ evidence = "Original immutable Boost non-instance source TU, unchanged release w
 required_body_hashes = [{ address = "0x006B5E50", size = 61, sha256 = "763cd0f0e0f90fba88933ebc5e514c6735d0276b9fa6b0650345965c82951410" }, { address = "0x006B5E90", size = 31, sha256 = "e24eefcc0b0d99268a004f80831fcc51790d965a4d935bc48477527e16a92c0a" }]
 
 [[rules]]
+id = "boost-regex-w32-narrow-ehs-106a"
+addresses = ["0x006B57B0", "0x006B59D0"]
+expected_count = 2
+expected_bytes = 1687
+expected_names = ["sub_6B57B0", "sub_6B59D0"]
+required_body_hashes = [
+  { address = "0x006B57B0", size = 539, sha256 = "42a29bec38e15b4f7cf5f5344848a1d787b6964649943e74fbceae7ef1589ef3" },
+  { address = "0x006B59D0", size = 1148, sha256 = "93f1c2537ce07f26823930de6a7fd13f163f63d679907beabb2337b078d724e9" },
+]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The original Boost w32_regex_traits.cpp release TU in boost-regex-w32-narrow-ehs matches both complete ANSI entries and their cleanup tables. Both use the checked native ANSI Windows import slots."
+
+[[rules]]
 id = "boost-regex-source-w32-traits-106a"
 vc8_generated_anchor_file = "config/boost-source-w32-regex-traits-origin-anchors.toml"
 expected_count = 3

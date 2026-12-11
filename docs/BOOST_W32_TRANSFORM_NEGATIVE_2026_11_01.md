@@ -1,4 +1,7 @@
-# Bounded original W32 transform checks remain nonexact
+# Earlier `/EHsc` controls for the original W32 transform
+
+The [synchronous `/EHs` replay](BOOST_SOURCE_TUS_2026_11_01.md#ehs-matches-the-narrow-windows-initializer-and-transform)
+now matches this transform and the narrow character-layer initializer.
 
 The unchanged original w32_regex_traits.cpp was freshly compiled through its
 existing wrapper, O2/GS and pinned original packages. The narrow character

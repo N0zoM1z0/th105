@@ -83,6 +83,12 @@ Rebuild missing generated units; do not use `--reuse` on removed outputs.
 
 ## Origin census (separate from matching)
 
+The pinned Boost release instances reproduce both large `append_set` overloads
+(`0x006AB3F0`, `0x006AAC70`) under `/EHs`. The same option recovers the narrow
+W32 initializer and transform (`0x006B59D0`, `0x006B57B0`) in the original W32 TU.
+These bodies and their EH are exact library code; the existing `/EHsc` units
+keep their own profiles. See the [W32 notes](BOOST_SOURCE_TUS_2026_11_01.md).
+
 The last full audit reported stale anchors for the select-base constructor,
 two receive-link allocator lists and network tree erase. This did not block
 focused comparisons. Do not run `scripts/function-origins.py --check` for

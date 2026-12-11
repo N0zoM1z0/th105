@@ -3952,8 +3952,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006B5620,146,0x006B56B1,sub_6B5620,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B56C0,69,0x006B5704,sub_6B56C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B5710,154,0x006B57A9,sub_6B5710,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B57B0,539,0x006B59CA,sub_6B57B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B59D0,1148,0x006B5E4B,sub_6B59D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006B57B0,539,0x006B59CA,sub_6B57B0,,boost_regex,identified,0.00,__fastcall,narrow Boost w32_transform,false,scripts/probes/BoostRegexSourceW32Traits.cpp,scripts/repo-python scripts/build.py --unit boost-regex-w32-narrow-ehs --compare --json,helper,Complete ANSI collation transform with two unwind states.
+0x006B59D0,1148,0x006B5E4B,sub_6B59D0,,boost_regex,identified,0.00,__thiscall,void w32_regex_traits_char_layer<char>::init(),false,scripts/probes/BoostRegexSourceW32Traits.cpp,scripts/repo-python scripts/build.py --unit boost-regex-w32-narrow-ehs --compare --json,helper,Complete ANSI character-layer initializer with ten unwind states and eight distinct native actions.
 0x006B5E50,61,0x006B5E8C,sub_6B5E50,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B5E90,31,0x006B5EAE,sub_6B5E90,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B5EB0,26,0x006B5EC9,sub_6B5EB0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

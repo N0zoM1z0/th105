@@ -50,6 +50,22 @@ single-value DIR32 mapping intentionally rejects this nonuniform array case.
 It remains review pending a separate complete pointer-table contract; no
 shortened data pin or address-validation waiver is used.
 
+## `/EHs` matches the narrow Windows initializer and transform
+
+The unchanged W32 release TU under `/EHs` matches **1,148/1,148** bytes of
+`w32_regex_traits_char_layer<char>::init` (`0x006B59D0`) and **539/539** of
+`w32_transform<char>` (`0x006B57B0`). This keeps C++ cleanup active across
+C-linkage calls. It accounts for the earlier 1,151-byte initializer and the
+same-length transform that differed in 88 nonrelocation positions under
+`/EHsc`. No upstream source or existing `/EHsc` witness changed.
+
+The new unit `boost-regex-w32-narrow-ehs` resolves all 28 and 15 relocation
+fields, including the native `GetStringTypeExA` and `LCMapStringA` import
+slots. Independent replay also matches 250 and 125 native EH bytes. The
+initializer has ten states but eight physical cleanup actions: two pairs
+share native destinations, and each emitted action is compared. See
+`build/boost-w32-current/continuation3-w32-ehs-{formal,proof}.json`.
+
 ## Metadata and auxiliary identities
 
 Actual emitted COFF RTTI and native RTTI agree on every new vtable's type name

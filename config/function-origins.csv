@@ -3952,8 +3952,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006B5620,third_party,boost_regex,exclude,observed,boost-regex-source-w32-shared-count-106a
 0x006B56C0,third_party,boost_regex,exclude,observed,boost-regex-source-w32-traits-106a
 0x006B5710,third_party,boost_regex,exclude,observed,boost-regex-source-w32-traits-106a
-0x006B57B0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x006B59D0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B57B0,third_party,boost_regex,exclude,observed,boost-regex-w32-narrow-ehs-106a
+0x006B59D0,third_party,boost_regex,exclude,observed,boost-regex-w32-narrow-ehs-106a
 0x006B5E50,third_party,boost_regex,exclude,observed,boost-regex-source-static-mutex-106a
 0x006B5E90,third_party,boost_regex,exclude,observed,boost-regex-source-static-mutex-106a
 0x006B5EB0,third_party,boost_regex,exclude,observed,boost-regex-source-mutex-unlock-106a
