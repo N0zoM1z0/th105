@@ -33,7 +33,10 @@ publication restores both memory dependencies and the complete 65-byte
 position/flip read without moving the gauge call. The remaining differences
 are stack displacements. Work on the number spill groups and the ordering of
 the equal-weight map and scalar colors. Preserve the 360-byte gauge callee,
-the 104-byte CNumber initializer and the shared CSV peers.
+the 104-byte CNumber initializer and the shared CSV peers. The separate
+[Design map erasure proof](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#map-providers-and-list-tail)
+closes the destructor's 695-byte node erase and both rotations; adding
+those rotation providers to the loader link does not fix `_Insert`.
 
 ```sh
 timeout 100s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json

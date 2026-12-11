@@ -68,7 +68,10 @@ and the `cont32-count-for-each-loop` trace under `cont20-trace/`.
 Using the checked iterator's arrow operator, or moving its actual throwing
 range exit to COFF, does not improve the 53-byte control. With COFF, the
 explicit nonreturning range exit preserves the instruction layout but does
-not move the stack homes. See `build/design-current/cont31-checked-coff.log`.
+not move the stack homes. Switching to the const `at()` overload on the
+same mutable vectors, or forwarding the stock `at()` through an inlined
+helper, also keeps all the homes. See `build/design-current/cont31-checked-coff.log`
+and `cont33-checked-overload.log`.
 
 ## Earlier: fetch the gauge handle after pushing both dimensions
 
@@ -1124,6 +1127,30 @@ relocation replay gives `insert` **224/224** at `0x0040C160`, `_Buynode`
 `0x0040CB70`. `_Dec` receives its iterator in ESI and has one call and two
 jumps to the invalid-parameter handler. These are compiler exclusions.
 See `build/design-load-work/ExactFirst_CsvFileLoading-sol45-providers.json`.
+
+The loader and destructor share both checked tree rotations. The target's
+exact `CDesignBase` destructor calls range erase `0x00421050` (201 bytes),
+which calls node erase `0x00420D90` (695). All eight compiler bodies from
+this erasure chain match in ordinary COFF: the two erases, both rotations
+(`0x0040C770` / 78 and `0x0040C7C0` / 82), checked increment, extrema, and
+recursive subtree erase. The node erase's complete EH sections add **79
+exact bytes**. Use the destructor's typed map to identify these helpers;
+matching the shape of an unsigned value map alone does not establish that
+receiver. To reproduce:
+
+```sh
+timeout 45s nice -n 19 scripts/repo-python scripts/build.py \
+  --unit cross-v106a-design-base-lifetime --compare --json
+scripts/repo-python scripts/audit-design-map-erase-eh.py
+```
+
+Retaining the actual checked erase template instantiations in the loader's
+CIL link materializes the exact same two rotation bodies there, too. It
+still inlines the inner left rotation inside `_Insert`, so visibility of the
+rotations is not sufficient to reproduce the insertion decisions. The
+retained erase entries themselves differ in CIL (727/695 and 271/201).
+Keep the existing loader link; the exact erase context is native COFF.
+See `build/design-current/cont33-tree-erasure-context.log`.
 
 The exact outer map insert calls the VC8 tree's internal `_Insert` twice,
 from `0x0040C1C2` and `0x0040C206`, in both the target and the linked
