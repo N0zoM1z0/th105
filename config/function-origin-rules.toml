@@ -4601,7 +4601,35 @@ origin = "compiler_generated"
 subsystem = "network"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Original allocator<NetworkInitializePeer20> from actual seven-TU all-CIL UDP initialization/worker graph. Whole81 canonical/inventory-unique with real32-byte peer, natural ECX count, complete CFG/imports/bad_alloc metadata/RTTI/copy/destructor and noncontinuable throw. Sole actual initialization export; no fabricated stride, function implementation, helper export, COFF barrier or mask. Existing receiveentry14 and ordinary runtime148/47/84/68 replay. Linked initialization470/native441 remains nonexact. docs/LINKED_PEER_ALLOCATOR_2026_11_01.md."
+evidence = "The original allocator<NetworkInitializePeer20> matches all 81 bytes, with its native ECX count, bad_alloc metadata/RTTI and noncontinuable throw, in the real UDP initialization and worker graph. The ordinary COFF receive entry keeps its exact 14 bytes. See docs/LINKED_PEER_ALLOCATOR_2026_11_01.md."
+
+[[rules]]
+id = "vc8-network-initialize-peer-vector-106a"
+addresses = ["0x004139D0", "0x00413BE0", "0x00413EC0"]
+expected_count = 3
+expected_bytes = 824
+expected_names = ["sub_4139D0", "sub_413BE0", "sub_413EC0"]
+origin = "compiler_generated"
+subsystem = "network"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The initializer's vector<NetworkInitializePeer20>::assign(16, peer) reaches native checked assignment, erase and growth. The first two reproduce 234 callable bytes, 22 alignment bytes and every relocation in the real mixed worker link. The 590-byte growth retains both native catch entries; its candidate still differs. See docs/NETWORK_UDP_INITIALIZE_2026_10_16.md."
+required_body_hashes = [
+  { address = "0x004139D0", size = 120, sha256 = "81a65a00fad33d7e83fefc5a16f500b138b1e7b5793cc9c4562954a4cfe1170e" },
+  { address = "0x00413BE0", size = 114, sha256 = "974ad7d0b849b090852df0a442ef3a742c10e4d94ee938c2c2d885a52fe8bdd4" },
+  { address = "0x00413EC0", size = 590, sha256 = "1a541a3818e41f86a9df018e9d1ca4b9ab541bbb54354f9c9eb97ed516d4b8ad" },
+]
+required_direct_edges = [
+  { caller = "0x00412E10", site = "0x00412E51", target = "0x004139D0" },
+  { caller = "0x004139D0", site = "0x00413A16", target = "0x00413BE0" },
+  { caller = "0x004139D0", site = "0x00413A2F", target = "0x00413EC0" },
+]
+required_dword_values = [
+  { address = "0x00413EC6", value = "0x006BE180" },
+  { address = "0x006BE19C", value = "0x006E4918" },
+  { address = "0x006E48DC", value = "0x00414039" },
+  { address = "0x006E48EC", value = "0x00414045" },
+]
 
 [[rules]]
 id = "vc8-linked-network-tree-erase-106a"

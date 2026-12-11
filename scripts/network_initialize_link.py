@@ -1,12 +1,7 @@
-"""Origin-only all-CIL UDP initialization and its real worker graph.
-
-Existing opaque views are connected to actual peer-removal/thread implementations.
-No synthesized function body, private helper export or COFF barrier is used.
-"""
+"""Origin-only UDP initialization through its real CIL and COFF workers."""
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import linked_pe as core
 from workflow_manifest import source_dependencies
@@ -22,6 +17,10 @@ SOURCES={
  'initialize':'src/network/NetworkWinsockRuntime.cpp',
  'send':'src/network/NetworkWinsockSendClient.cpp',
  'service':'src/network/NetworkWinsockProbeThread.cpp',
+ 'start':'src/network/NetworkWinsockConnectionStart.cpp',
+ 'worker':'src/network/NetworkWinsockConnectionWorker.cpp',
+ 'lock':'src/network/NetworkReceiveLock.cpp',
+ 'queue':'src/library/UnsignedIntDeque.cpp',
 }
 EXPORTS=['?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z']
 SDK='PlatformSDK/Lib/WS2_32.Lib'
@@ -36,12 +35,9 @@ def extra_contexts(texts):
     initialize='#include "platform/BattleThreadHandle.hpp"\n'+texts['initialize']
     old='        wait_for_exit();';require(initialize.count(old)==1,'initializer actual wait call differs')
     initialize=initialize.replace(old,'        reinterpret_cast<BattleThreadHandle *>(this)->wait_for_exit();')
-    peer=texts['peer'];require(peer.count('NetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer')==1,'service peer declaration differs')
-    pd=peer[:peer.index('NetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer')]
-    pd,count=re.subn(r'extern "C" __declspec\(dllimport\) int __stdcall sendto\(.*?\);','',pd,flags=re.S);require(count==1,'service peer sendto declaration differs')
-    service=pd+'\n}\n'+texts['service'];old='owner->remove_peer(slot);';require(service.count(old)==1,'service actual remove call differs')
-    service=service.replace(old,'reinterpret_cast<NetworkWinsockPeerRemovalView *>(owner)->remove_peer(slot);')
-    return dict(initialize=initialize,service=service)
+    # The generated TU lives outside src/network. Keep the real header.
+    initialize=initialize.replace('#include "NetworkInitializePeer.hpp"', '#include "network/NetworkInitializePeer.hpp"')
+    return dict(initialize=initialize)
 
 def build():
     c=core.comparator();target=c.verify_target();tools,pins=core.pinned_tools(False)
@@ -70,7 +66,9 @@ def build():
         core.check_build_phase(label,r.returncode,log)
     for tag,source in SOURCES.items():
         obj=OUTPUT/(tag+'.obj');objects.append(obj);path=generated.get(tag,ROOT/source)
-        cmd=['wine',str(tools/'bin/cl.exe'),'/nologo','/c','/O2','/GL','/GS','/GR','/EHsc','/MT']
+        cmd=['wine',str(tools/'bin/cl.exe'),'/nologo','/c','/O2','/GS','/GR','/EHsc','/MT']
+        # Its native COFF entry preserves the public ECX receive-loop call.
+        if tag!='main':cmd.append('/GL')
         cmd+=['/I'+win(p)for p in [ROOT/'src',tools/'include',tools/'PlatformSDK/Include']]
         cmd+=['/Fo'+win(obj),win(path)];run(tag+'-compile',cmd)
     image=OUTPUT/'Receive.dll';maps=image.with_suffix('.map')

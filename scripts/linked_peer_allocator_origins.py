@@ -20,6 +20,7 @@ ANCHORS=ROOT/'config/linked-peer-allocator-origin-anchors.toml'
 UNIT='cross-v106a-network-winsock-runtime'
 SYMBOL='?allocate@?$allocator@UNetworkInitializePeer20@th105@@@std@@QAEPAUNetworkInitializePeer20@th105@@I@Z'
 PARENT=network.EXPORTS[0]
+PEER_VECTOR='@?$vector@UNetworkInitializePeer20@th105@@'
 HEADERS={
  'include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b',
  'include/new':'f780d7ea19c2a9666ae5ad3ad7cc9e42d2fc91b0a182d48dbc4d40489c5f4a61',
@@ -85,10 +86,51 @@ def canonical_allocator(raw,start,target,callmap,source_info,source_vtable):
     bad.allocator_cfg(bytes(b),target,nr.THROW,[14,54,77],body_size=81)
     return bytes(b),calls
 
+def qualify_assignment(pe,functions,symbols,owner,parent,read):
+    def member(prefix):
+        names=[n for n in symbols if n.startswith(prefix+PEER_VECTOR)]
+        require(len(names)==1,'expected a unique native peer vector member: '+prefix)
+        return names[0],named(symbols,names[0],'i '+owner)
+
+    assign,assign_va=member('?_Assign_n')
+    erase,erase_va=member('?erase')
+    growth,growth_va=member('?_Insert_n')
+    parent_ins=core.decode_closed_body(core.linked_body(pe,functions,parent),parent)
+    require(sum(i.mnemonic=='call' and i.operands[0].type==X86_OP_IMM
+                and i.operands[0].imm==assign_va for i in parent_ins)==1,
+            'initializer does not call the selected peer assignment')
+    invalid='__invalid_parameter_noinfo'
+    invalid_va=byte.import_callable(pe,functions,symbols,invalid,'_invalid_parameter_noinfo')
+    check='@__security_check_cookie@4'
+    cookie=named(symbols,'___security_cookie','msvcrt:gs_cookie.obj')
+    require(core.pe_data(pe,cookie,4)==read(0x6f7a88,4),'peer assignment cookie differs')
+    calls={erase_va:(erase,0x413be0),growth_va:(growth,0x413ec0),
+           invalid_va:(invalid,0x68a143),named(symbols,check,'msvcrt:secchk.obj'):(check,0x689d25)}
+    refs=[dict(kind='runtime',symbol='___security_cookie',source_address=cookie,address=0x6f7a88,size=4)]
+    results=[]
+    for name,va,at,size,pads,absolute,offsets in (
+        (assign,assign_va,0x4139d0,120,8,refs,[0x2b,0x38,0x47,0x54,0x60,0x6e]),
+        (erase,erase_va,0x413be0,114,14,[],[0x11]),
+    ):
+        raw=core.linked_body(pe,functions,va)
+        require(len(raw)==size,'peer assignment/erase callable extent differs')
+        canonical,edges,fields=core.canonicalize(raw,va,at,[],calls.__getitem__,
+            (core.IMAGE_BASE,core.IMAGE_BASE+pe.OPTIONAL_HEADER.SizeOfImage),
+            (0x400000,0x706000),internal_refs=absolute)
+        require(canonical==read(at,size) and [x['offset'] for x in edges]==offsets,
+                f'peer assignment/erase differs at {at:#x}')
+        pad=pe.get_data(va+size-core.IMAGE_BASE,pads)
+        require(pad==read(at+size,pads)==b'\xcc'*pads,'peer assignment/erase alignment differs')
+        core.validate_body_relocations(pe,va,size+pads,fields)
+        results.append(dict(symbol=name,address=hex(at),size=size,sha256=digest(canonical),
+                            alignment_bytes=pads,calls=edges,absolute=fields))
+    return results
+
+
 def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
     callmap={byte.import_callable(pe,functions,symbols,n,exp):(n,target)for n,(exp,target)in IMPORTS.items()}
     throw=byte.native_throw(game,read)
-    sv=named(symbols,bad.VTABLE,'peer.obj')
+    sv=named(symbols,bad.VTABLE,'main.obj')
     require(core.primary_type_name(pe,sv)==core.primary_type_name(game,0x6c05a0)=='.?AVbad_alloc@std@@',
             'peer allocator actual bad_alloc RTTI differs')
     source_info,metadata=bad.throw_metadata(pe,game,symbols,read,source_owner='peer.obj',
@@ -135,7 +177,9 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
         (core.IMAGE_BASE,core.IMAGE_BASE+pe.OPTIONAL_HEADER.SizeOfImage),(0x400000,0x706000))
     require(entry_bytes==read(0x41d7b0,14),'network existing receive entry is not whole canonical')
     core.validate_body_relocations(pe,entry,14,entry_refs)
+    assignment=qualify_assignment(pe,functions,symbols,owner,parent,read)
     return dict(address='0x00413C60',size=81,symbol=SYMBOL,sha256=digest(canonical),source_va=hex(start),
+                assignment=assignment,
                 unaccepted_parent=dict(symbol=PARENT,source_size=len(parent_raw),native_size=441),
                 existing_entry=dict(address='0x0041D7B0',size=14,sha256=digest(entry_bytes)),
                 calls=calls,inventory_hits=hits,throw=throw,metadata=metadata,support=support,masked_bytes=0,unequal_bytes=0)
@@ -153,7 +197,7 @@ def validate(rule,selected,rows,read,target_sha):
                      validator_sha256=core.sha(Path(__file__)),metadata_validator_sha256=core.sha(Path(bad.__file__)),
                      import_validator_sha256=core.sha(Path(byte.__file__)),
                      anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),
-                     scope='actual unexported source peer allocation family; only81 new library bytes, no parent or support credit')
+                     scope='native peer allocation, assignment and erase; no initializer or growth-body credit')
         output=ROOT/'build/origin-anchors/linked-peer-allocator.json';output.parent.mkdir(parents=True,exist_ok=True)
         output.write_text(json.dumps(proof,indent=2)+'\n');return []
     except (OSError,ValueError,KeyError,TypeError,RuntimeError,struct.error,pefile.PEFormatError)as exc:

@@ -454,19 +454,19 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00413920,28,0x0041393B,sub_413920,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00413940,80,0x0041398F,sub_413940,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00413990,56,0x004139C7,sub_413990,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x004139D0,120,0x00413A47,sub_4139D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x004139D0,120,0x00413A47,sub_4139D0,NetworkInitializePeerVector_assign,network,identified,0.00,compiler-private EDX seed and RET4,,false,,scripts/repo-python scripts/linked_peer_allocator_origins.py,helper,Exact checked vector assignment of 16 peer records. The receiver is on the stack. Eight following alignment bytes replay.
 0x00413A50,56,0x00413A87,sub_413A50,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00413A90,104,0x00413AF7,sub_413A90,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00413B00,5,0x00413B04,sub_413B00,,,identified,0.00,,,true,,Exact CScript destructor unwind action 006BE418 enters a single E9 to the checked-deque tidy body 00413E10.,,VC8-emitted deque destructor alias; generated-container-tail-aliases-106a.
 0x00413B10,199,0x00413BD6,sub_413B10,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x00413BE0,114,0x00413C51,sub_413BE0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x00413BE0,114,0x00413C51,sub_413BE0,NetworkInitializePeerVector_erase,network,identified,0.00,compiler-private six stack DWORDs and RET24,,false,,scripts/repo-python scripts/linked_peer_allocator_origins.py,helper,Exact range erase reached by peer assignment. Fourteen following alignment bytes replay.
 0x00413C60,81,0x00413CB0,sub_413C60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00413CC0,81,0x00413D10,sub_413CC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00413D20,199,0x00413DE6,sub_413D20,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00413DF0,23,0x00413E06,sub_413DF0,,,identified,0.00,,,false,,Whole original VC8 deque<unsigned>::pop_back23 in actual Timeline TU; independently owned insertion call452402; original-unsigned-deque-pop-back-106a,,Physical byte-identical short-deque428680 has a separate actual-caller proof. No exclusive specialization/ICF or authored credit. docs/UNSIGNED_DEQUE_POP_BACK_2026_11_02.md.
 0x00413E10,102,0x00413E75,sub_413E10,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00413E80,55,0x00413EB6,sub_413E80,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x00413EC0,590,0x0041410D,sub_413EC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x00413EC0,590,0x0041410D,sub_413EC0,NetworkInitializePeerVector_insert_n,network,identified,0.00,compiler-private EDX seed and RET12,,false,,docs/NETWORK_UDP_INITIALIZE_2026_10_16.md,helper,Checked growth for 16 records of 32 bytes. Both in-body catches belong to this function. The full linked witness emits 613 bytes and does not match.
 0x00414110,714,0x004143D9,sub_414110,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x004143E0,97,0x00414440,sub_4143E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00414450,53,0x00414484,sub_414450,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

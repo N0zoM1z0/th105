@@ -7,7 +7,13 @@ initialization source. Complete SHA256:
 This is compiler/library ownership evidence for the 32-byte allocation family,
 not recovery of the original nominal type spelling or authored exact credit.
 
-## Real graph, not a stride fixture
+The [current worker link](NETWORK_UDP_INITIALIZE_2026_10_16.md#exact-peer-assignment-and-range-erase)
+uses the real connection, lock and deque providers and ordinary COFF for
+the receive thread. It still replays all 81 allocator bytes and the
+14-byte receive entry. The previous seven-input all-CIL measurements below
+are historical.
+
+## Original all-CIL proof
 
 Existing NetworkWinsockRuntime.cpp creates a real 32-byte peer local, initializes
 only slot 10 to-1, then assigns sixteen records to the actual vector 108. It does

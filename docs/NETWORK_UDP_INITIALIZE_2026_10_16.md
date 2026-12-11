@@ -1,5 +1,32 @@
 # UDP initialization and native worker ownership
 
+## Exact peer assignment and range erase
+
+The real mixed worker link reproduces `_Assign_n @ 0x004139D0` (120)
+through the initializer's call and checked range `erase @ 0x00413BE0`
+(114) through `_Assign_n`. All seven call sites, the cookie reference and
+22 bytes of inter-function alignment match. The compiler folds the actual
+count of 16; the assignment takes its seed in EDX and its vector on the
+stack, and calls the out-of-line erase and growth before returning with
+`RET 4`.
+
+`scripts/repo-python scripts/linked_peer_allocator_origins.py` builds and
+replays these two bodies with the existing 81-byte allocator proof. Keep
+the receive thread in ordinary COFF: compiling it as CIL in this context
+moves its receiver to EDI and expands the exact 14-byte entry to 16. This
+is a separate compiler-origin link, not a replacement for the 441-byte
+initializer candidate below.
+
+Growth `_Insert_n @ 0x00413EC0` is **590 bytes** with catch entries at
+`0x00414039` and `0x00414045`. The mixed link emits **613 bytes**, including
+both catches and the continuation after them. The target calls unchecked
+copy directly in the reallocation path and calls `_Umove` in the two
+in-place paths. The mixed link reduces the in-place moves to copy calls
+too. The `/Ob0` and `/O2` split-provider controls produce
+476 and 641 bytes respectively, including their continuations; measuring
+only to the first catch symbol undercounts both. See
+`build/udp-init-current/cont36-growth-complete-extents.log`.
+
 ## Compare the full initializer with the native vector call and thread addresses
 
 `cross-v106a-network-udp-initialize-linked` now compares the whole

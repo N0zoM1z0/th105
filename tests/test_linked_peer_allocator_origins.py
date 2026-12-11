@@ -15,7 +15,6 @@ class LinkedPeerAllocatorTests(unittest.TestCase):
         s,r,u=self.spec();unit,a=linked.validate_spec(s,r,u,s['target_sha256'])
         self.assertEqual(unit['kind'],'probe')
         self.assertNotIn(linked.SYMBOL,linked.network.EXPORTS)
-        self.assertEqual(len(linked.network.SOURCES),7)
     def test_wrong_source_or_profile_rejected(self):
         for k,v in [('source','scripts/probes/Other.cpp'),('enable_gs',False),('profile','vc8-sp1-ltcg-o2')]:
             s,r,u=self.spec();u=copy.deepcopy(u);u[linked.UNIT][k]=v
@@ -57,16 +56,12 @@ class LinkedPeerAllocatorTests(unittest.TestCase):
 
 class InitializeContextTests(unittest.TestCase):
     def extra_fixture(self):
-        t={'peer': 'namespace th105 { extern "C" __declspec(dllimport) int __stdcall sendto(int);\nNetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer() {}\n}'}
-        t['initialize']='namespace th105 { void start() {\n        wait_for_exit();\n} }'
-        t['service']='namespace th105 { void service() { owner->remove_peer(slot); } }'
-        return t
-    def test_initializer_and_service_use_actual_implementations(self):
+        return {'initialize': '#include "NetworkInitializePeer.hpp"\nnamespace th105 { void start() {\n        wait_for_exit();\n} }'}
+    def test_initializer_uses_actual_thread_and_peer_declarations(self):
         out=linked.network.extra_contexts(self.extra_fixture())
-        self.assertEqual(set(out),{'initialize','service'})
         self.assertTrue(out['initialize'].startswith('#include "platform/BattleThreadHandle.hpp"\n'))
+        self.assertIn('#include "network/NetworkInitializePeer.hpp"',out['initialize'])
         self.assertIn('reinterpret_cast<BattleThreadHandle *>(this)->wait_for_exit();',out['initialize'])
-        self.assertIn('reinterpret_cast<NetworkWinsockPeerRemovalView *>(owner)->remove_peer(slot);',out['service'])
         self.assertNotIn('BattleThreadHandle::BattleThreadHandle() {}',out['initialize'])
     def test_missing_or_duplicate_initialize_wait_rejected(self):
         for suffix in ('', '        wait_for_exit();'):
@@ -74,8 +69,5 @@ class InitializeContextTests(unittest.TestCase):
             if suffix:t['initialize']+=suffix
             else:t['initialize']=t['initialize'].replace('wait_for_exit();','other();')
             with self.assertRaises(ValueError):linked.network.extra_contexts(t)
-    def test_changed_service_call_rejected(self):
-        t=self.extra_fixture();t['service']=t['service'].replace('owner->remove_peer(slot);','other();')
-        with self.assertRaises(ValueError):linked.network.extra_contexts(t)
 
 if __name__=='__main__':unittest.main()
