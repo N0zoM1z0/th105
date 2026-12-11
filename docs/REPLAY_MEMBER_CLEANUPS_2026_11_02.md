@@ -30,7 +30,7 @@ underlying 52/5 providers already had positive compiler ownership.
 Whole-inventory canonical scans find one physical occurrence for each new
 root. The input destructor also has the stronger real paired-array witness;
 this is not an exclusive original source spelling or linker ICF claim.
-Unreviewed caller 42C0D0 is not classified merely because it calls 42B8E0.
+The caller `0x0042C0D0` was later matched as the [fixed-slot vector insertion](FIXED_SLOT_COPY_LIFETIME_2026_11_01.md#byte-pairs-recover-both-vector-helpers), with separate EH replay.
 
 The three actual source files and four original VC8 headers are pinned.
 The existing strict implicit-parent provenance gate and independent input-base

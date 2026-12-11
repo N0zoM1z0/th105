@@ -33178,6 +33178,49 @@ address = "0x00410360"
 symbol_base = "??Y?$_String_const_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV01@H@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
+[units.vc8-fixed-slot-vector-assign-origin]
+kind = "probe"
+source = "scripts/probes/replay_slot_assign.cpp"
+object = "build/match-units/Vc8FixedSlotVectorAssignOrigin.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Pinned VC8 vector<FixedSlotEnvelope> assignment and insertion. The flat byte-pair record and implicit copy retain the native /GS and EH paths; see docs/FIXED_SLOT_COPY_LIFETIME_2026_11_01.md. Compiler-owned."
+
+[[units.vc8-fixed-slot-vector-assign-origin.functions]]
+address = "0x0042C0D0"
+symbol_base = "?_Insert_n@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@2@IABUFixedSlotEnvelope@th105@@@Z"
+rel32_targets = [
+ "??0FixedSlotEnvelope@th105@@QAE@ABU01@@Z=0x0042BCD0",
+ "?_Xlen@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@KAXXZ=0x004298F0",
+ "?size@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@QBEIXZ=0x004284A0",
+ "??$_Allocate@UFixedSlotEnvelope@th105@@@std@@YAPAUFixedSlotEnvelope@th105@@IPAU12@@Z=0x00428500",
+ "??$_Uninit_copy@PAUFixedSlotEnvelope@th105@@PAU12@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@YAPAUFixedSlotEnvelope@th105@@PAU12@00AAV?$allocator@UFixedSlotEnvelope@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042BE20",
+ "?_Ufill@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU34@IABU34@@Z=0x0042C060",
+ "??$_Destroy_range@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@YAXPAUFixedSlotEnvelope@th105@@0AAV?$allocator@UFixedSlotEnvelope@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z=0x0042B230",
+ "??3@YAXPAX@Z=0x006898EA",
+ "?_Destroy@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEXPAUFixedSlotEnvelope@th105@@0@Z=0x0042B8E0",
+ "__CxxThrowException@8=0x0068A153",
+ "??$_Umove@PAUFixedSlotEnvelope@th105@@@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEPAUFixedSlotEnvelope@th105@@PAU23@00@Z=0x0042C0A0",
+ "??$fill@PAUFixedSlotEnvelope@th105@@U12@@std@@YAXPAUFixedSlotEnvelope@th105@@0ABU12@@Z=0x0042BDF0",
+ "??$_Unchecked_move_backward@PAUFixedSlotEnvelope@th105@@PAU12@@stdext@@YAPAUFixedSlotEnvelope@th105@@PAU12@00@Z=0x0042BF40",
+ "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+ "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
+ "@__security_check_cookie@4=0x00689D25",
+]
+
+[[units.vc8-fixed-slot-vector-assign-origin.functions]]
+address = "0x0042C3F0"
+symbol_base = "?_Assign_n@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEXIABUFixedSlotEnvelope@th105@@@Z"
+rel32_targets = [
+ "??0FixedSlotEnvelope@th105@@QAE@ABU01@@Z=0x0042BCD0",
+ "__invalid_parameter_noinfo=0x0068A143",
+ "?erase@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@2@V32@0@Z=0x0042BED0",
+ "?_Insert_n@?$vector@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UFixedSlotEnvelope@th105@@V?$allocator@UFixedSlotEnvelope@th105@@@std@@@2@IABUFixedSlotEnvelope@th105@@@Z=0x0042C0D0",
+ "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+ "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
+ "@__security_check_cookie@4=0x00689D25",
+]
+
 [units.vc8-unsigned-vector-append-origin]
 kind = "linked_candidate"
 source = "scripts/probes/UnsignedVectorAppendOrigin.cpp"

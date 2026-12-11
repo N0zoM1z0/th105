@@ -951,7 +951,21 @@ origin = "compiler_generated"
 subsystem = "battle"
 disposition = "exclude"
 confidence = "observed"
-evidence = "SHA-pinned VC8 SP1 /GS rebuild of scripts/probes/replay_slot_assign.cpp regenerates the checked vector<FixedSlotEnvelope>::_Assign_n COMDAT; its 166 non-relocation bytes select exactly 0x0042C3F0 across the complete current candidate inventory"
+evidence = "Pinned VC8 SP1 /GS rebuild of scripts/probes/replay_slot_assign.cpp regenerates the checked vector<FixedSlotEnvelope>::_Assign_n COMDAT. Its 218 bytes and 92 bytes of cleanup metadata now replay in vc8-fixed-slot-vector-assign-origin; the original whole-inventory fingerprint remains a separate origin check. docs/FIXED_SLOT_COPY_LIFETIME_2026_11_01.md."
+
+[[rules]]
+id = "vc8-fixed-slot-vector-insert-origin-106a"
+addresses = ["0x0042C0D0"]
+expected_count = 1
+expected_bytes = 786
+expected_names = ["sub_42C0D0"]
+origin = "compiler_generated"
+subsystem = "battle"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The pinned VC8 flat byte-pair FixedSlotEnvelope probe reproduces the complete vector::_Insert_n, including 26 relocated fields, two catch funclets and 193 separately replayed EH bytes. The verified _Assign_n calls it at 0x0042C481. docs/FIXED_SLOT_COPY_LIFETIME_2026_11_01.md."
+required_body_hashes = [{ address = "0x0042C0D0", size = 786, sha256 = "4af808f427a96a29ec77d11178ab54bb1463d5c23298cd856e2dee66256fe85f" }]
+required_direct_edges = [{ caller = "0x0042C3F0", site = "0x0042C481", target = "0x0042C0D0" }]
 
 [[rules]]
 id = "vc8-generated-script-command-lifetime-std-comdats-106a"

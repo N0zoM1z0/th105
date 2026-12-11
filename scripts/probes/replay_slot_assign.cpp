@@ -1,12 +1,12 @@
-// Library-origin evidence only: preserve the independently exact VC8 vector
-// assignment fingerprint. The byte-wise serialized view is not the loader
-// local aggregate, whose paired scalar fields are recovered separately.
+// VC8 vector<FixedSlotEnvelope> assignment and insertion origin witness.
+// Preserve the byte-pair fields and the directly copied deque array. The
+// separate authored caller units keep their own accepted construction views.
 #include <deque>
 #include <vector>
 namespace th105 {
 struct FileReader;
 typedef std::deque<short> SidePayload;
-struct FixedBattleSetupSlot {
+struct FixedSlotEnvelope {
     unsigned char side_value_lo_00[2];
     unsigned char side_byte_05_02[2];
     unsigned char side_byte_06_04[2];
@@ -16,16 +16,15 @@ struct FixedBattleSetupSlot {
     unsigned char tail_32;
     unsigned char tail_33;
     unsigned char tail_34;
-    unsigned char padding_35[3];
     unsigned tail_dword_38;
-};
-
-struct FixedSlotEnvelope {
-    FixedBattleSetupSlot setup_00;
     SidePayload private_payload_3c;
 
     bool deserialize_fixed_slot_envelope(FileReader *reader);
 };
+
+typedef char FixedSlotCopySize[sizeof(FixedSlotEnvelope) == 0x50 ? 1 : -1];
+typedef char FixedSlotTailOffset[offsetof(FixedSlotEnvelope, tail_34) == 0x34 ? 1 : -1];
+typedef char FixedSlotPayloadOffset[offsetof(FixedSlotEnvelope, private_payload_3c) == 0x3c ? 1 : -1];
 
 void instantiate_replay_slot_assign(std::vector<FixedSlotEnvelope> &slots, unsigned count)
 {

@@ -1,5 +1,35 @@
 # Fixed slot: flat lifetime and semantic tail width
 
+## Byte pairs recover both vector helpers
+
+Use four separate two-byte arrays for the side fields in the flat compiler
+probe. With VC8 SP1 `/GS`, this matches `_Insert_n` at `0x0042C0D0`
+(**786/786**, 26 relocations) and `_Assign_n` at `0x0042C3F0`
+(**218/218**, 13 relocations). The same object reproduces the 116-byte
+implicit slot copy. The unwind check covers both insertion catches, the
+copy cleanup, both GS handlers and all 192 bytes of exception metadata
+(285 bytes including handlers and cleanup code).
+
+The earlier nested byte view has the right insertion size but still differs
+outside relocations and uses a 93-byte copy. The flat word view preserves the
+copy but emits 773 bytes for insertion: the fill temporary no longer gets
+the target's GS frame and normal-return cookie check. Using one contiguous
+byte array restores those checks but shortens the copy to 96 bytes. Keep
+the flat byte pairs in the isolated helper probe. The existing 238-byte slot
+configuration and 848-byte recording loader keep their selected contexts;
+no authored byte count changes.
+
+```sh
+scripts/repo-python scripts/build.py --unit vc8-fixed-slot-vector-assign-origin --compare --json > build/fixed-slot-vector.json
+scripts/repo-python scripts/check-fixed-slot-vector-eh.py build/fixed-slot-vector.json
+```
+
+On the target, the two authored callers reach `_Assign_n` at `0x0042C57F`
+and `0x0042C7E1`; its call at `0x0042C481` reaches the insertion. The 786-byte
+insertion now has its own SDK origin rule; the assignment was already excluded.
+
+## The slot copy skips the alignment bytes
+
 The native copy 42BCD0 treats a complete 0x50-byte record as direct members:
 four paired scalar words, two 0x14-byte short deques in an array at 08, a tag
 word 30, bytes 32/33/34, a dword 38 and a final short deque 3C. Its byte 34 store
