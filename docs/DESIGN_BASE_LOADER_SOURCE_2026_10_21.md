@@ -23,8 +23,29 @@ separate `bool &` to the flag gives the old schedule, as does the helper
 call. The read-only trace with direct publication reproduces the actual
 linked payload (`cont22-gauge-publication-pas.log`).
 
-The remaining differences are stack displacements. Recover the number
-spill groups and the ordering of the equal-weight map and scalar colors.
+The remaining differences are stack displacements.
+
+### The native number spill membership is reproducible
+
+In `CNumber::initialize`, storing spacing before columns admits the
+converted spacing into the shared gauge-index/list-entry color. The
+column spill then shares the number list receiver's color, as in the
+native loader. C2's `AddStackElement` orders equal-size locals by reference
+count, breaking a tie by which reaches that count first. The revised store
+order lets spacing reach its second reference before columns. The later
+scheduler still emits the same instructions apart from the spill homes.
+
+This control preserves the standalone initializer's exact 104 bytes and
+keeps the loader at 53 differences; it is not selected yet. The three tied
+groups at settled `ESP+0x4C..0x5B` need the order **map pair, column/list
+receiver, width/list entry**, instead of **width/list entry, column/list
+receiver, map pair**. The map pair shares its eight-byte color with all
+five checked texture-loop iterator temporaries, whose pointer stores are at
+color offset four. Sorting this pair first also fixes those five stores.
+See `build/design-current/cont22-stack-interference/` for the matrix and
+`cont22-{cnumber-store-order,number-provider,design-tail-sort}.log`
+in the parent directory. Moving the map/list publication boundaries does
+not change these three groups and can disrupt their instruction schedule.
 
 ## Earlier: fetch the gauge handle after pushing both dimensions
 
