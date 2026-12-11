@@ -17,8 +17,14 @@ at `0x006BAF30`, and 148 bytes at `0x006E0B50` containing FuncInfo, the unwind
 map, two try records and both catch descriptors. The loader stays exact at
 3,885 bytes plus 215 EH bytes. The insertion is compiler generated.
 
-Reports: `build/fighter-pat-work/next-formal-pat-vector.json` and
-`build/fighter-pat-work/next-pat-eh.json`.
+The intermediate `_Assign_n` at `0x00461A30` also matches all 187 bytes
+(`RET 8`), including its call into the recovered insertion. Its 44-byte GS
+handler and unwind action at `0x006BAFD0` and 44-byte EH table span at
+`0x006E0C4C` match separately. Assignment preserves the value in a local
+across the erase before filling the vector again.
+
+Reports: `build/fighter-pat-work/next-formal-pat-assignment.json` and
+`build/fighter-pat-work/next-pat-assignment-eh.json`.
 
 ## Exact match
 

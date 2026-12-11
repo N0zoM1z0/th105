@@ -24109,7 +24109,7 @@ source = "src/battle/FighterPatResourceLoading.cpp"
 object = "build/match-units/ExactFirst_FighterPatResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete Fighter PAT and palette loader and its generated 768-byte PatRecord88 vector insertion. One three-byte loader alignment instruction is compared but excluded from authored ownership. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md for both EH replays."
+notes = "Complete Fighter PAT and palette loader, its generated 187-byte record-vector assignment and 768-byte insertion. One three-byte loader alignment instruction is compared but excluded from authored ownership. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md for EH replay."
 
 [[units.exact-first-fighter-pat-resources.functions]]
 address = "0x00461B70"
@@ -24167,6 +24167,20 @@ rel32_targets = [
 ]
 dir32_targets = [
   "__ehhandler$?_Insert_n@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXV?$_Vector_iterator@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@2@IABVPatRecord88@th105@@@Z=_pat_record_vector_insert_eh",
+]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x00461A30"
+symbol_base = "?_Assign_n@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXIABVPatRecord88@th105@@@Z"
+rel32_targets = [
+  "??0PatRecord88@th105@@QAE@ABV01@@Z=0x00460C90",
+  "__invalid_parameter_noinfo=0x0068A143",
+  "?erase@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@2@V32@0@Z=0x00461320",
+  "?_Insert_n@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXV?$_Vector_iterator@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@2@IABVPatRecord88@th105@@@Z=0x00461640",
+  "??1PatRecord88@th105@@UAE@XZ=0x0045FFD0",
+]
+dir32_targets = [
+  "__ehhandler$?_Assign_n@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXIABVPatRecord88@th105@@@Z=_pat_record_vector_assign_eh",
 ]
 
 [units.exact-first-collision-debug-geometry]
