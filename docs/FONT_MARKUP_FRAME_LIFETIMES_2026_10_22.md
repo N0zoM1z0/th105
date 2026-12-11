@@ -40,10 +40,13 @@ post-grow sum as head plus count and sorts count first (`0x15820` versus
 `0x147E0`). `GlobalOptimize` keeps that order, and `AddrModes` converts it
 to an indexed LEA with count as the base before register coloring. Use the
 sum's operands at `OptFuncExpr` to screen source changes; merely reversing
-the C++ addition would still pass through this sort. The traced link
-reproduces the untraced 32 differences and exact EH. See
-`build/markup-next/goal-trace-color/{early,addrmodes}.log` and `replay.json`
-in the same directory.
+the C++ addition would still pass through this sort. Explicitly instantiating
+the real `push_back` in separate CIL, with or without `__forceinline`, also
+preserves the same 32 differences and EH. A same-type specialization in a
+scratch build avoids the derived deque's cleanup thunk but still sorts count
+first, even with converted head/count locals. Keep the SDK instantiation.
+See `build/markup-next/goal-trace-color/{early,addrmodes}.log` and
+`build/markup-next/cont13-deque-{tail,cil}.log`.
 
 ## The remaining tag registers diverge before final scheduling
 
