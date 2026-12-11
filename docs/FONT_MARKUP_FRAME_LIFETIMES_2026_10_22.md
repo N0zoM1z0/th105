@@ -7,6 +7,26 @@ The selected parser in `exact-first-text-font-renderer` has **32 differing
 bytes over 1,744**, down from 199 in the previous COFF context. The 326-byte
 renderer is exact.
 
+## Compare the private parser through its renderer
+
+`exact-first-text-font-renderer` now compares the parser itself through the
+real call at `0x0041276A`. It uses the static CRT link, which reproduces the
+same canonical parser and renderer as the earlier link. The complete parser
+comparison checks 63 relative and 12 absolute fields, including all eight
+readonly literals and the delimiter's byte at offset four. It also replays the
+46-byte GS handler, four unwind actions, FuncInfo and unwind map. VC8 numbers
+the actions `0, 1, 3, 2` in table and address order here; the checker now uses
+the actual state table to pair the complete set of private compiler actions
+with the target. The renderer remains **326/326** and the parser still differs
+in 32 bytes. See `build/markup-next/formal-parser-build-22.json`.
+
+The first mismatch, `0x004120E2`, is the SDK deque's `_Myoff + _Mysize`
+after the possible `_Growmap` call. Native emits `LEA EDI,[ECX+EBX]` and the
+candidate emits `LEA EDI,[EBX+ECX]`; the count and head loads already match.
+Implicit string construction and `back_inserter` reproduce the same mismatch.
+Checked `insert(end(), ...)` adds validation or changes the body, so it is not
+a substitute for `push_back`. See `build/markup-next/aligned/token-appender-22.log`.
+
 ## Preserve the deque cleanup interface
 
 With the colors in the same CIL input and the token buffer separate, preserve

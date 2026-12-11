@@ -438,6 +438,33 @@ class LifecycleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "actual native funclet"):
             life.cleanup_eh(**f)
 
+    def test_private_stdcall_multistate_cleanup_uses_a_complete_permuted_action_set(self):
+        f = self.eh_fixture()
+        name = "?parse@test@@YGXPAD@Z"
+        f["function"].update(symbol_base=name, private_from={"source_only_caller": True})
+        prefix = "__unwindfunclet$" + name + "$"
+        owner = "CIL library: CIL module"
+        first, second = self.start + 0x100, self.start + 0x108
+        for image in (f["pe"], f["target"]):
+            base = image.OPTIONAL_HEADER.ImageBase
+            image.put(0x2004, struct.pack("<I", 2))
+            image.put(0x2030, struct.pack("<iIiI", -1, base + 0x1100, 0, base + 0x1108))
+            image.put(0x1108, b"\x8b\x4d\xec\xe9" + struct.pack("<i", 0x1800 - 0x1110))
+        f["pe"].relocations(0x1001, 0x1111, 0x2008, 0x2034, 0x203c)
+        f["functions"].update({self.start: [(name, self.owner)],
+            self.start + 0x110: [("__ehhandler$" + name, owner)],
+            first: [(prefix + "1", owner)], second: [(prefix + "0", owner)]})
+        self.assertEqual(len(life.cleanup_eh(**f)[1]), 5)
+        for symbols in ({second: [(prefix + "2", owner)]},
+                        {second: [(prefix + "0", "other.obj")]},
+                        {self.start + 0x120: [(prefix + "2", owner)]}):
+            with self.subTest(symbols=symbols), patch.dict(f["functions"], symbols):
+                with self.assertRaises(ValueError): life.cleanup_eh(**f)
+        f["pe"].put(0x2034, struct.pack("<I", second))
+        f["pe"].put(0x203c, struct.pack("<I", first))
+        with self.assertRaisesRegex(ValueError, "distinct bounded regions"):
+            life.cleanup_eh(**f)
+
     def test_switch_cleanup_allows_one_optimized_out_leading_action(self):
         f = self.eh_fixture()
         f["source_switches"] = {}

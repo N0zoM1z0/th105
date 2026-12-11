@@ -576,7 +576,19 @@ def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_o
     s_map = core.readonly_data(pe, sv[2], states * 8)
     t_map = core.readonly_data(target, tv[2], states * 8)
     prefix = "__unwindfunclet$" + symbol + "$"
+    private_stdcall = (function.get("private_from", {}).get("source_only_caller") is True
+                       and re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@YG[A-Z].+@Z", symbol))
     first_action = 0
+    private_actions = set()
+    if private_stdcall and source_switches is None and states > 1:
+        # VC8 can swap funclet ordinals without changing state or address order.
+        # Require the entire compiler-owned set; use the native table to pair bodies.
+        names = [prefix + str(i) for i in range(states)]
+        private_actions = {private_entry(functions, exports, name, cil_owner, compiler=True)
+                           for name in names}
+        listed = [name for aliases in functions.values() for name, _ in aliases if name.startswith(prefix)]
+        if len(private_actions) != states or set(listed) != set(names):
+            raise ValueError("private stdcall cleanup needs its complete distinct compiler actions")
     if source_switches is not None and states > 1:
         # A removed nonthrowing case can leave the first action ordinal
         # unused. The unwind map still indexes the surviving states from zero.
@@ -595,8 +607,7 @@ def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_o
         if state != target_state or not -1 <= state < i:
             raise ValueError("cleanup unwind state transition differs or is cyclic")
         action = prefix + str(i + first_action)
-        if (states == 1 and function.get("private_from", {}).get("source_only_caller") is True
-                and re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@YG[A-Z].+@Z", symbol)):
+        if states == 1 and private_stdcall:
             # Inlining the string constructor can number the surviving cleanup
             # $1 even though the optimized unwind map has just state zero.
             names = [name for aliases in functions.values() for name, _ in aliases
@@ -604,7 +615,8 @@ def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_o
             if len(names) != 1 or names[0] not in {action, prefix + "1"}:
                 raise ValueError("one-state stdcall cleanup needs its unique compiler action")
             action = names[0]
-        if fn != private_entry(functions, exports, action, cil_owner, compiler=True):
+        allowed = private_actions or {private_entry(functions, exports, action, cil_owner, compiler=True)}
+        if fn not in allowed:
             raise ValueError("cleanup table does not reference its actual native funclet")
         source_funcs.append(fn)
         target_funcs.append(target_fn)

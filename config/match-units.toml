@@ -20225,7 +20225,7 @@ source = "src/assets/TextFontRender.cpp"
 object = "build/match-units/GptWeb_TextFontRender.obj"
 profile = "vc8-sp1-probe-o2-ob1"
 enable_gs = true
-notes = "Seven native font comparisons use the current source/O2/Ob1/GS: accepted surface45, hex45 and blend289; glyph624/a1f0b4e5/+89 and markup1728/a3c2e09c/+16/frame788 remain pending. Target-backed relative accent clipping and early coverage lifetime now recover417/129/frame32, canonical5a5cbf13, still nonexact+6;948 complete cases plus112 actual-allocation-entry prefixes agree with target live values. docs/TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md. Renderer/color/end/reset/begin select genuine owner/render CIL with one descriptor per address. Native begin291/728a7bf3/+7, end168/e1daa198 and reset161/261fc985 remain diagnostic alternatives in the same COFF. Input auditing retains the real packed DWORD read and source-epoch/provider scopes. docs/TEXT_FONT_PACKED_INPUT_2026_10_22.md; docs/TEXT_FONT_BEGIN_CONTEXT_2026_10_22.md."
+notes = "Native COFF glyph, accent and font helpers. The parser and renderer are compared together in exact-first-text-font-renderer; see docs/FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md."
 
 [[units.gpt-web-text-font-render.functions]]
 address = "0x00411B80"
@@ -20245,50 +20245,6 @@ rel32_targets = [
   "??_V@YAXPAX@Z=0x0068AA26",
 ]
 dir32_targets = ["?g_text_accent_transform@th105@@3UGlyphTransform@1@A=?g_text_accent_transform@th105@@3UGlyphTransform@1@A"]
-
-[[units.gpt-web-text-font-render.functions]]
-address = "0x00411FA0"
-symbol_base = "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDPAI2@Z"
-rel32_targets = [
-  "_strchr=0x0068B9F0",
-  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
-  "??_U@YAPAXI@Z=0x00665B8A",
-  "_strncpy_s=0x0068B2A8",
-  "_strtok_s=0x0068B1BC",
-  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
-  "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z=0x0040FE30",
-  "??2@YAPAXI@Z=0x00689DCB",
-  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
-  "??3@YAXPAX@Z=0x006898EA",
-  "??_V@YAXPAX@Z=0x0068AA26",
-  "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z=0x00412980",
-  "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00",
-  "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z=0x00412A20",
-  "??0TextFontOwner194@th105@@QAE@XZ=0x00411430",
-  "??0TextFontConfig128@th105@@QAE@XZ=0x004113E0",
-  "_strcpy_s=0x0068AD95",
-  "?set_font_surface@th105@@YGXPAUTextFontOwner194@1@PAXIUTextSurfaceRows@1@@Z=0x00411760",
-  "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
-  "?render_text@TextFontOwner194@th105@@QAEXPBDPAI1@Z=0x00412670",
-  "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0",
-  "?checked_markup_character@th105@@YAAADPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x00412920",
-  "?decode_markup_hex@th105@@YAEE@Z=0x004128F0",
-  "?set_markup_color@th105@@YGXPAUTextFontOwner194@1@EEE@Z=0x00411790",
-  "?reset_markup_color@th105@@YGXPAUTextFontOwner194@1@@Z=0x004118F0",
-  "@__security_check_cookie@4=0x00689D25",
-]
-dir32_targets = [
-  "__ehhandler$?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDPAI2@Z=font_markup_handler",
-  "??_C@_04PGDNEJP@?5?$DN?7?6?$AA@=font_markup_literal_6D6BE8",
-  "??_C@_02FGOECCNH@br?$AA@=font_markup_literal_6D6BF0",
-  "??_C@_04FDIADGBC@ruby?$AA@=font_markup_literal_6D6BF4",
-  "??_C@_05NCJKNHEP@?1ruby?$AA@=font_markup_literal_6D6BFC",
-  "??_C@_06BKECEKFA@accent?$AA@=font_markup_literal_6D6C04",
-  "??_C@_07MCFKDKLN@?1accent?$AA@=font_markup_literal_6D6C0C",
-  "??_C@_05PEENBMOG@color?$AA@=font_markup_literal_6D6C14",
-  "??_C@_06OBBGCLEO@?1color?$AA@=font_markup_literal_6D6C1C",
-  "??_C@_04PGDNEJP@?5?$DN?7?6?$AA@+0x4=font_markup_delimiters_terminator",
-]
 
 [[units.gpt-web-text-font-render.functions]]
 address = "0x00412920"
@@ -20493,8 +20449,20 @@ source = "src/assets/TextFontRendererLinked.cpp"
 object = "build/match-units/ExactFirst_TextFontRenderer.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
 linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringOperations.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontOwner.cpp", "src/library/StringDequeMapAllocation.cpp"]
-notes = "Exact 326-byte renderer through the private aligned CIL parser. Native COFF supplies the font owner and the SDK cdecl map allocator; LTCG sees the color helpers. The SDK deque interfaces stay at their native thiscall boundary. The parser body remains nonexact."
+notes = "Exact 326-byte renderer through the private aligned CIL parser. Native COFF supplies the font owner and the SDK cdecl map allocator; LTCG sees the color helpers. The parser comparison follows the renderer call and includes complete cleanup EH and readonly tag literals."
+link_literals = [
+  { symbol = "??_C@_04PGDNEJP@?5?$DN?7?6?$AA@", target = "??_C@_04PGDNEJP@?5?$DN?7?6?$AA@", read_offsets = [0, 4] },
+  { symbol = "??_C@_02FGOECCNH@br?$AA@", target = "??_C@_02FGOECCNH@br?$AA@", read_offsets = [0], allow_pointer_push = true },
+  { symbol = "??_C@_04FDIADGBC@ruby?$AA@", target = "??_C@_04FDIADGBC@ruby?$AA@", read_offsets = [0], allow_pointer_push = true },
+  { symbol = "??_C@_05NCJKNHEP@?1ruby?$AA@", target = "??_C@_05NCJKNHEP@?1ruby?$AA@", read_offsets = [0], allow_pointer_push = true },
+  { symbol = "??_C@_06BKECEKFA@accent?$AA@", target = "??_C@_06BKECEKFA@accent?$AA@", read_offsets = [0], allow_pointer_push = true },
+  { symbol = "??_C@_07MCFKDKLN@?1accent?$AA@", target = "??_C@_07MCFKDKLN@?1accent?$AA@", read_offsets = [0], allow_pointer_push = true },
+  { symbol = "??_C@_05PEENBMOG@color?$AA@", target = "??_C@_05PEENBMOG@color?$AA@", read_offsets = [0], allow_pointer_push = true },
+  { symbol = "??_C@_06OBBGCLEO@?1color?$AA@", target = "??_C@_06OBBGCLEO@?1color?$AA@", read_offsets = [0], allow_pointer_push = true },
+]
 preserve_public_members = [
   "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z",
   "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z",
@@ -20531,6 +20499,44 @@ rel32_targets = [
   "?draw_font_glyph@th105@@YGXPAUTextFontOwner194@1@IPAI1@Z=0x00411B80",
   "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDUMarkupWidth@1@PAI@Z=0x00411FA0",
   "?blend_font_surface@th105@@YGPAEPAUTextFontOwner194@1@PBIPAI@Z=0x004127C0",
+]
+
+[[units.exact-first-text-font-renderer.functions]]
+address = "0x00411FA0"
+symbol_base = "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDUMarkupWidth@1@PAI@Z"
+private_from = { caller = "0x00412670", site = "0x0041276A", source_only_caller = true }
+eh_cleanup = { handler = "0x006BE2A8", info = "0x006E49EC" }
+rel32_targets = [
+  "_strchr=0x0068B9F0",
+  "??_U@YAPAXI@Z=0x00665B8A",
+  "_strncpy_s=0x0068B2A8",
+  "_strtok_s=0x0068B1BC",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
+  "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z=0x0040FE30",
+  "??2@YAPAXI@Z=0x00689DCB",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "??3@YAXPAX@Z=0x006898EA",
+  "??_V@YAXPAX@Z=0x0068AA26",
+  "??A?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@I@Z=0x00412980",
+  "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00",
+  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
+  "??$?8DU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA_NABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBD@Z=0x00412A20",
+  "??0TextFontOwner194@th105@@QAE@XZ=0x00411430",
+  "??0TextFontConfig128@th105@@QAE@XZ=0x004113E0",
+  "_strcpy_s=0x0068AD95",
+  "?set_font_surface@th105@@YGXPAUTextFontOwner194@1@PAXIUTextSurfaceRows@1@@Z=0x00411760",
+  "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
+  "?render_text@TextFontOwner194@th105@@QAEXPBDPAI1@Z=0x00412670",
+  "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0",
+  "?checked_markup_character@th105@@YAAADPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x00412920",
+  "?decode_markup_hex@th105@@YAEE@Z=0x004128F0",
+  "?set_markup_color@th105@@YGXPAUTextFontOwner194@1@EEE@Z=0x00411790",
+  "?reset_markup_color@th105@@YGXPAUTextFontOwner194@1@@Z=0x004118F0",
+  "@__security_check_cookie@4=0x00689D25",
+  "___CxxFrameHandler3=0x006899E7",
+  "??1?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@QAE@XZ=0x0040F8E0",
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
+  "??3@YAXPAX0@Z=0x00402810",
 ]
 
 [units.cross-v106a-animation-sprite-frame]
