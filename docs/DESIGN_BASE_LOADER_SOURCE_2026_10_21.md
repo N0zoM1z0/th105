@@ -34,6 +34,18 @@ argument span. Wrapping coordinate reads or naming their destinations did
 not restore the dependencies. Compare `build/design-current/cont20-schedule-dag/{old,selected}.log`
 and `cont20-gauge-alias-frontier.log` before trying more read wrappers.
 
+The dependency difference is not explained by the initializer's private
+parameter order. Moving the receiver and mode around the three stack
+arguments in six source orders leaves the named-receiver baseline at 85
+bytes in every case. Passing the upstream member by reference also leaves
+85. Passing the receiver directly and computing `kind - 2` in the call
+can recover the complete 65-byte read sequence with the delayed handle
+load still in place, but the gauge call and switch tail move earlier. The
+selected setup and the native read order are therefore both attainable
+with the late fetch, but not yet in one link. Keep the existing source;
+`build/design-current/cont21-gauge-{arguments,call-boundary}.log` records
+the rejected controls.
+
 The selected link still produces the same 28 stack colors as before the
 gauge change. Column and converted spacing occupy different colors from
 the target, so reordering equal-ranked groups alone cannot fix the number
