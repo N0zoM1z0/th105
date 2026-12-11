@@ -30839,6 +30839,62 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A9860"
+symbol_base = "?unescape_character@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEDXZ"
+rel32_targets = [
+  "??$global_toi@DV?$w32_regex_traits@D@boost@@@re_detail@boost@@YAHAAPBDPBDHABV?$w32_regex_traits@D@1@@Z=0x006A3CC0",
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
+  "??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAADI@Z=0x00431410",
+  "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430",
+  "?lookup_collatename@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A8790",
+  "?toi@?$w32_regex_traits@D@boost@@QBEHAAPBDPBDH@Z=0x006A43C0",
+  "@__security_check_cookie@4=0x00689D25",
+]
+switch_payload = { size = 860, sha256 = "98fd5ae28419d948fa9390073e4b9d535793c89a17585927c85035a51502c6cf", alignment_hex = "90", table_offset = 768, table_entries = 13, jump_offset = 124, map_offset = 820, map_size = 40, load_offset = 117 }
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006AFE80"
+symbol_base = "?parse_set@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NXZ"
+rel32_targets = [
+  "??0?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ=0x006ADA90",
+  "??1?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE@XZ=0x006A8310",
+  "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@PAU?$bool_@$00@mpl@3@@Z=0x006AAC70",
+  "?append_set@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@ABV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@PAU?$bool_@$0A@@mpl@3@@Z=0x006AB3F0",
+  "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430",
+  "?lookup_classname@?$w32_regex_traits_implementation@D@re_detail@boost@@QBEKPBD0@Z=0x006A7A80",
+  "?parse_inner_set@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NAAV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z=0x006ADCD0",
+  "?parse_set_literal@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXAAV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z=0x006ADBA0",
+]
+switch_payload = { size = 516, sha256 = "6315391ce682dcd3610858c43070e0b3e5c73e6b19382944aa2268ef027609a8", alignment_hex = "90", table_offset = 480, table_entries = 9, jump_offset = 139 }
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006AD690"
+symbol_base = "?create_startmap@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEXPAUre_syntax_base@23@PAEPAIE@Z"
+rel32_targets = [
+  "??$re_is_set_member@PADDU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@K@re_detail@boost@@YIPADPAD0PBU?$re_set_long@K@01@ABU?$regex_data@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@01@_N@Z=0x006A9BC0",
+  "?create_startmap@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEXPAUre_syntax_base@23@PAEPAIE@Z=0x006AD690",
+  "?is_bad_repeat@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAE_NPAUre_syntax_base@23@@Z=0x006A10F0",
+  "?isctype@?$w32_regex_traits@D@boost@@QBE_NDK@Z=0x006A0B30",
+  "?set_all_masks@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEXPAEE@Z=0x006A10A0",
+  "?set_bad_repeat@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@AAEXPAUre_syntax_base@23@@Z=0x006A1140",
+]
+switch_payload = { size = 1014, sha256 = "419a19916689a9eeb9ae239a020fa4d9a6b316e96e6a8e3b46afe9b72ce8e4a8", alignment_hex = "90", table_offset = 916, table_entries = 17, jump_offset = 66, map_offset = 984, map_size = 30, load_offset = 59 }
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A9BC0"
+symbol_base = "??$re_is_set_member@PADDU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@K@re_detail@boost@@YIPADPAD0PBU?$re_set_long@K@01@ABU?$regex_data@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@01@_N@Z"
+rel32_targets = [
+  "??3@YAXPAX@Z=0x006898EA",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00",
+  "?compare@?$char_traits@D@std@@SAHPBD0I@Z=0x00405560",
+  "?isctype@?$w32_regex_traits@D@boost@@QBE_NDK@Z=0x006A0B30",
+  "?transform@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A4310",
+  "?transform_primary@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A9600",
+  "@__security_check_cookie@4=0x00689D25",
+]
+
 [units.boost-regex-source-core]
 kind = "probe"
 source = "scripts/probes/BoostRegexSourceRegex.cpp"

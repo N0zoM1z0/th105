@@ -3797,7 +3797,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006A9710,96,0x006A976F,sub_6A9710,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A9780,105,0x006A97E8,sub_6A9780,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A97F0,106,0x006A9859,sub_6A97F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006A9860,767,0x006A9B5E,sub_6A9860,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006A9860,767,0x006A9B5E,sub_6A9860,,boost_regex,identified,0.00,__thiscall; RET0,Boost narrow unescape_character,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete escape decoder with 13 jump words and 40 byte-map indices.
 0x006A9BC0,1299,0x006AA0D2,sub_6A9BC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AA0E0,63,0x006AA11E,sub_6AA0E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AA120,196,0x006AA1E3,sub_6AA120,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3828,7 +3828,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006ACD40,1926,0x006AD4C5,sub_6ACD40,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AD4D0,181,0x006AD584,sub_6AD4D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AD590,253,0x006AD68C,sub_6AD590,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006AD690,915,0x006ADA22,sub_6AD690,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006AD690,915,0x006ADA22,sub_6AD690,,boost_regex,identified,0.00,__thiscall; RET16,Boost narrow create_startmap,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete recursive start-map builder with 17 jump destinations and 30 byte-map indices.
 0x006ADA90,96,0x006ADAEF,sub_6ADA90,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006ADAF0,171,0x006ADB9A,sub_6ADAF0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006ADBA0,300,0x006ADCCB,sub_6ADBA0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3854,7 +3854,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006AF7C0,145,0x006AF850,sub_6AF7C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AF860,27,0x006AF87A,sub_6AF860,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AF880,1407,0x006AFDFE,sub_6AF880,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006AFE80,479,0x006B005E,sub_6AFE80,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006AFE80,479,0x006B005E,sub_6AFE80,,boost_regex,identified,0.00,__thiscall; RET0,Boost narrow parse_set,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete bracket-set parser with a dense nine-entry dispatch.
 0x006B0090,601,0x006B02E8,sub_6B0090,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B0310,125,0x006B038C,sub_6B0310,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B0390,141,0x006B041C,sub_6B0390,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

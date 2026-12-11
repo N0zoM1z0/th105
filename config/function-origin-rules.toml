@@ -3386,6 +3386,23 @@ required_dword_values = [
 ]
 
 [[rules]]
+id = "boost-regex-ehs-set-switches-106a"
+addresses = ["0x006A9860", "0x006AD690", "0x006AFE80"]
+expected_count = 3
+expected_bytes = 2161
+expected_names = ["sub_6A9860", "sub_6AD690", "sub_6AFE80"]
+required_body_hashes = [
+  { address = "0x006A9860", size = 767, sha256 = "e71afaf96230411932fad99e92eae1b3395cc27f110fcc6e56574d4671c94c97" },
+  { address = "0x006AD690", size = 915, sha256 = "c714b58f28c00f03598765f494632a252ca18ad97dda170d3011f545ffaf154e" },
+  { address = "0x006AFE80", size = 479, sha256 = "11d68572b4e43cdf5cd4cfb5177ba0d257abf533ba84cbe91034a95a47e4be75" },
+]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The identical original narrow Boost instances under /EHs match all three complete switch payloads in boost-regex-checked-set-builders, including alignment, destinations, byte maps, and any owned exception cleanup. See docs/BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md."
+
+[[rules]]
 id = "boost-regex-checked-set-syntax-106a"
 addresses = ["0x006A6D20", "0x006AAA00", "0x006ADCD0"]
 expected_count = 3

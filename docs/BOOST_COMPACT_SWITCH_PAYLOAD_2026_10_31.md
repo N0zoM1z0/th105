@@ -119,3 +119,25 @@ CI 223 and whitespace checks pass.
 
 Excluded 1714/review520; exact 1576 /448613, source 1773/authored1793/mapped1800
 and units 759 remain unchanged. No authored credit or table truncation.
+
+## Three more complete payloads under `/EHs`
+
+The pinned narrow Boost instances match the following switches under the
+[`/EHs` profile](BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md#the-two-large-append_set-overloads):
+
+| Entry | Callable / payload bytes | Jump words | Index bytes |
+| --- | ---: | ---: | ---: |
+| `create_startmap` `0x006AD690` | 915 / 1,014 | 17 | 30 |
+| `unescape_character` `0x006A9860` | 767 / 860 | 13 | 40 |
+| `parse_set` `0x006AFE80` | 479 / 516 | 9 | 0 |
+
+All three have one alignment byte after the callable. The ordinary unit
+comparison validates the full domains, the owned destinations and the local
+table relocations. This also closes the caller of both `append_set`
+overloads. The start-map builder's long-set predicate `re_is_set_member` at
+`0x006A9BC0` matches all 1,299 bytes including its loop padding.
+
+The escape decoder, bracket parser and membership predicate replay another
+295 native EH bytes. The map builder has no EH. See
+`build/boost-w32-current/continuation4-switch-{formal,eh}.json`; the public
+command is `scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json`.
