@@ -1,5 +1,28 @@
 # Scenario command interpreter 00458440
 
+## Separate the remaining compiler decisions
+
+A fresh SP1 COFF replay still differs in seven of 6,216 bytes. The 23
+switch destinations, all 280 relocation fields, all 230 call sites and
+250 EH bytes agree (`build/scenario-next/goal-selected-coverage.json`).
+
+For the unchanged continuation end, reading `_Mysize` through a real SDK
+member pointer instead of `size()` is byte-neutral when the converted length
+is retained. Reading the upper bound from that member in *both* expansions
+loses the already-correct sum at `0x00458F8B`. Replacing the upper pointer
+with explicit inline/heap selection also leaves the wrong sum at
+`0x00458F4F`. The useful next comparison is the operand sort before final
+lowering, not another way to read string storage. Trials:
+`build/scenario-next/goal-{length-storage,sso}.log`.
+
+For the result pop, putting the advance and reset directly in the guarded
+body brings back the SDK control's shared zero register, even when one or
+both head clears use `memset`. Separating the lock and state methods, or
+returning the popped word to the caller that discards it, also fails to
+recover the register assignment. Keep the selected snapshot and trace how
+the two real checked-read contexts affect coloring. Trials:
+`build/scenario-next/goal-pop-{context,zero}.log`.
+
 ## Use the converted length for both continuation endpoints (2026-12-10)
 
 Use the same checked-end helper for both iterators in the continuation
