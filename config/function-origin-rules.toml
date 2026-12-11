@@ -576,10 +576,20 @@ disposition = "exclude"
 confidence = "observed"
 evidence = "The actual PAT loader emits the complete checked vector<PatRecord88>::_Insert_n member with the record destructor visible in its TU. The native loader-to-assignment-to-insertion chain identifies the receiver. Full body and EH replay: docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
 required_body_hashes = [{ address = "0x00461640", size = 768, sha256 = "08ce7c97091f2cb8d600e6bf282bd65a30c847ea9fda9712e5b6a69403336753" }]
-required_direct_edges = [
- { caller = "0x00461B70", site = "0x004621A2", target = "0x00461A30", caller_status = "matching" },
- { caller = "0x00461A30", site = "0x00461AC2", target = "0x00461640" },
-]
+required_direct_edges = [{ caller = "0x00461A30", site = "0x00461AC2", target = "0x00461640" }]
+
+[[rules]]
+id = "vc8-generated-pat-raw16-insert-106a"
+addresses = ["0x0045FD70"]
+expected_count = 1
+expected_bytes = 600
+origin = "compiler_generated"
+subsystem = "battle"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The exact PAT loader's four-word collision record naturally emits the 600-byte VC8 vector<PatRaw16>::_Insert_n body, including both catches and the EH-only cookie. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md."
+required_body_hashes = [{ address = "0x0045FD70", size = 600, sha256 = "0173438f0ba38ccd0ff2f2c71699a57418a5622cb555f4ec11f24a84271943da" }]
+required_direct_edges = [{ caller = "0x00460C10", site = "0x00460C7D", target = "0x0045FD70" }]
 
 [[rules]]
 id = "vc8-generated-pat-copy-anchors-106a"

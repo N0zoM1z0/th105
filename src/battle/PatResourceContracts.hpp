@@ -29,9 +29,19 @@ struct PatOptionalModePayload20 {
     float scale_1c;
 };
 
+// The collision views interpret these four words according to the record's use.
 struct PatRaw16 {
-    unsigned char bytes_00[0x10];
+    unsigned int word_00;
+    unsigned int word_04;
+    unsigned int word_08;
+    unsigned int word_0c;
 };
+
+typedef char PatRaw16_word_layout[
+    sizeof(PatRaw16) == 0x10 &&
+    offsetof(PatRaw16, word_04) == 0x04 &&
+    offsetof(PatRaw16, word_08) == 0x08 &&
+    offsetof(PatRaw16, word_0c) == 0x0c ? 1 : -1];
 
 class FrameData {
 public:

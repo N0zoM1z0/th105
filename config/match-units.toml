@@ -24119,7 +24119,7 @@ source = "src/battle/FighterPatResourceLoading.cpp"
 object = "build/match-units/ExactFirst_FighterPatResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete Fighter PAT and palette loader, its generated 187-byte record-vector assignment and 768-byte insertion. One three-byte loader alignment instruction is compared but excluded from authored ownership. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md for EH replay."
+notes = "Complete Fighter PAT and palette loader, with checked record and rectangle vector assignment, insertion and helper bodies. One three-byte loader alignment instruction is compared but excluded from authored ownership. See docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md for EH replay."
 
 [[units.exact-first-fighter-pat-resources.functions]]
 address = "0x00461B70"
@@ -24191,6 +24191,66 @@ rel32_targets = [
 ]
 dir32_targets = [
   "__ehhandler$?_Assign_n@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@IAEXIABVPatRecord88@th105@@@Z=_pat_record_vector_assign_eh",
+]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x00460C10"
+symbol_base = "?_Assign_n@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAEXIABUPatRaw16@th105@@@Z"
+rel32_targets = [
+  "__invalid_parameter_noinfo=0x0068A143",
+  "?erase@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@2@V32@0@Z=0x0045FBD0",
+  "?_Insert_n@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@2@IABUPatRaw16@th105@@@Z=0x0045FD70",
+]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045FBD0"
+symbol_base = "?erase@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@2@V32@0@Z"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??$_Copy_opt@PAUPatRaw16@th105@@PAU12@@std@@YAPAUPatRaw16@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0045F800"]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045F800"
+symbol_base = "??$_Copy_opt@PAUPatRaw16@th105@@PAU12@@std@@YAPAUPatRaw16@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045F850"
+symbol_base = "??$_Uninit_copy@PAUPatRaw16@th105@@PAU12@V?$allocator@UPatRaw16@th105@@@std@@@std@@YAPAUPatRaw16@th105@@PAU12@00AAV?$allocator@UPatRaw16@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045F890"
+symbol_base = "??$_Copy_backward_opt@PAUPatRaw16@th105@@PAU12@@std@@YAPAUPatRaw16@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045FA00"
+symbol_base = "??$fill@PAUPatRaw16@th105@@U12@@std@@YAXPAUPatRaw16@th105@@0ABU12@@Z"
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045FB00"
+symbol_base = "??$_Unchecked_move_backward@PAUPatRaw16@th105@@PAU12@@stdext@@YAPAUPatRaw16@th105@@PAU12@00@Z"
+rel32_targets = ["??$_Copy_backward_opt@PAUPatRaw16@th105@@PAU12@@std@@YAPAUPatRaw16@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0045F890"]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045FBA0"
+symbol_base = "??$_Umove@PAUPatRaw16@th105@@@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAEPAUPatRaw16@th105@@PAU23@00@Z"
+rel32_targets = ["??$_Uninit_copy@PAUPatRaw16@th105@@PAU12@V?$allocator@UPatRaw16@th105@@@std@@@std@@YAPAUPatRaw16@th105@@PAU12@00AAV?$allocator@UPatRaw16@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0045F850"]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0040C8B0"
+symbol_base = "?_Ufill@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAEPAUPatRaw16@th105@@PAU34@IABU34@@Z"
+rel32_targets = ["??$_Uninit_fill_n@PAUPatRaw16@th105@@IU12@V?$allocator@UPatRaw16@th105@@@std@@@std@@YAXPAUPatRaw16@th105@@IABU12@AAV?$allocator@UPatRaw16@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0040CE10"]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045FD70"
+symbol_base = "?_Insert_n@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@2@IABUPatRaw16@th105@@@Z"
+rel32_targets = [
+  "?_Xlen@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@KAXXZ=0x0040AAF0",
+  "??$_Allocate@UPatRaw16@th105@@@std@@YAPAUPatRaw16@th105@@IPAU12@@Z=0x0040CD40",
+  "??$_Uninit_copy@PAUPatRaw16@th105@@PAU12@V?$allocator@UPatRaw16@th105@@@std@@@std@@YAPAUPatRaw16@th105@@PAU12@00AAV?$allocator@UPatRaw16@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0045F850",
+  "?_Ufill@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAEPAUPatRaw16@th105@@PAU34@IABU34@@Z=0x0040C8B0",
+  "??3@YAXPAX@Z=0x006898EA",
+  "__CxxThrowException@8=0x0068A153",
+  "??$_Umove@PAUPatRaw16@th105@@@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAEPAUPatRaw16@th105@@PAU23@00@Z=0x0045FBA0",
+  "??$fill@PAUPatRaw16@th105@@U12@@std@@YAXPAUPatRaw16@th105@@0ABU12@@Z=0x0045FA00",
+  "??$_Unchecked_move_backward@PAUPatRaw16@th105@@PAU12@@stdext@@YAPAUPatRaw16@th105@@PAU12@00@Z=0x0045FB00",
 ]
 
 [units.exact-first-collision-debug-geometry]

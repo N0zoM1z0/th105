@@ -1,5 +1,29 @@
 # Fighter PAT and palette resource loading 0x00461B70
 
+## Four words recover the raw collision-vector insertion
+
+`PatRaw16` holds four 32-bit words, not a character array. In VC8 SP1,
+`vector<PatRaw16>::_Insert_n` makes a local copy of the fill value in case
+it aliases an element. The byte-array view made that copy a `/GS` buffer,
+so VC8 relocated arguments and checked the cookie on normal return. The
+four-word type retains the target's EH cookie but restores its original
+argument homes and all three `RET 16` exits. Disabling `/GS` also avoided
+argument copies, but lost the EH cookie and made the body 13 bytes shorter.
+
+The real PAT loader calls the checked 122-byte assignment at `0x00462655`
+and `0x00462702`. That member calls the **600-byte** insertion at
+`0x00460C7D`. Both members and eight related copy, erase and fill bodies
+now match in `exact-first-fighter-pat-resources`. The insertion's full
+16-relocation body includes both catches; the 27-byte handler and 140-byte
+`FuncInfo`/unwind/try/catch data match separately. The previous 3,885-byte
+loader and both `vector<PatRecord88>` members still match, including their
+EH regions. These new SDK matches do not add authored progress.
+
+Evidence: `build/fighter-pat-work/cont6-typed-formal.json`,
+`cont6-raw16-eh.json`, and `cont6-previous-pat-eh.json`. The PAT lifetime,
+placement, effect loader, character lifetime and collision consumers
+also replayed, along with the existing PAT origin anchors.
+
 ## Keep the record destructor visible to vector insertion
 
 In the real PAT loader TU, make `PatRecord88`'s existing lifetime definitions

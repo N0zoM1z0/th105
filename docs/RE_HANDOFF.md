@@ -31,7 +31,7 @@ changes. Use `gpt-6.2-sol: <summary>` for new commits.
 largest nonexact authored body. The selected COFF comparison has **seven
 unequal bytes in 6,216**: 6,121 callable bytes plus dispatch alignment and
 table. All 23 destinations, 280 relocation fields, 230 ordered calls and 250
-EH bytes agree. Local proof: `build/scenario-next/goal-selected-coverage.json`.
+EH bytes agree. Local proof: `build/scenario-next/cont6-coverage.json`.
 
 ```sh
 timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
@@ -97,8 +97,9 @@ The same unit now matches [basic escapes, Emacs classes and primary collation](B
 including complete switch data and EH. In the archive link, the exact loader
 now gives a formal 162-byte `push_back`
 comparison at `0x0041C270`. The downstream [checked insertion](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader)
-still passes its receiver in ECX instead of on the stack. Keep Scenario and
-Design as the largest nonexact authored priorities.
+still passes its receiver in ECX instead of on the stack. The separate PAT
+collision-vector chain now [matches through its 600-byte insertion](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#four-words-recover-the-raw-collision-vector-insertion).
+Keep Scenario and Design as the largest nonexact authored priorities.
 
 The last full audit reported stale anchors for the select-base constructor,
 two receive-link allocator lists and network tree erase. This did not block
