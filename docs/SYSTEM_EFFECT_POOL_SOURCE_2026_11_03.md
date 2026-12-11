@@ -42,6 +42,20 @@ The useful distinction is whether the first iterator remains live across
 publication, not the spelling of its decrement. See
 `build/system-pool-work/{slot-owner,slot-reset,node-refresh}-19.log`.
 
+## The first node and slot coalesce during `Color`
+
+The one-iterator control reuses EDI for the first tail node and its slot
+value before final lowering. The selected two-lookup build already has
+EBX for the first node, EBP for the slot and EDI for the list receiver at
+`Color` exit. Changing how `back()` returns a reference, or expressing its
+two checks over the SDK's real head and predecessor members, reproduces the
+selected object. A combined read-and-publish helper changes the frame
+instead. Keep both SDK lookups and look for a real lifetime that lets the
+first node die into the slot register without saving it for the later erase.
+The traced objects reproduce their untraced payloads. See
+`build/system-pool-work/goal-pool-color-{selected,one-iterator}.log` and
+`goal-{checked-tail,slot-publication}.log`.
+
 ## The acquisition differs by a register permutation
 
 The complete 498-byte probe has the same 147 instructions, 14 call roles,

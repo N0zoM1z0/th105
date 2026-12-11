@@ -17,6 +17,23 @@ the seed/map slots unchanged. Keep the existing calls; check group
 membership before another stack-sort trial. See
 `build/design-current/continuation2-{rectangle-reads,publication}.log`.
 
+## The aligned tile provider does not recover the loader's stack layout
+
+The real aligned number link still matches `CNumber::initialize` at 104/104.
+Changing only the CSV link's tile provider from COFF to that CIL input grows
+`CDesignBase::load`'s payload from 2,696 to 2,748 bytes. Preserving the tile
+entry grows it to 2,756, even with an exact outlined number initializer.
+Keep the separate links: recovering the number entry does not recover its
+inlined loader context. See `build/design-current/goal-{aligned-number.json,tile-visibility.log}`.
+
+Moving only `default` leaves the loader unchanged. Reordering real case
+bodies moves their emitted blocks, and moving an entire arm into an inline
+builder changes layout or makes the body worse. Neither gets the native
+seed/map ordering. In the gauge arm, copying the handle's scalar token
+instead of binding its checked reference does fold the indexed load, but
+it still reads before either dimension and puts the initializer call two
+bytes early. See `build/design-current/goal-{arm-order,arm-builders,gauge-call,gauge-dim-transport}.log`.
+
 ## Keep the SDK list insertion in the number arm (2026-12-10)
 
 The number arm can use `objects_14.push_back(entry)` like the other arms.
