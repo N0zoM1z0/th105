@@ -69,6 +69,18 @@ list-entry homes without moving any already-correct color. It does not fix
 the number spill or map-return ties. This points to color creation order,
 not declaration order (`build/design-current/cont31_stack_model.py`).
 
+With the spacing-first membership and reference counts fixed, permuting
+all equal-size/equal-count seed ties matches at most 23 of the 28 native
+homes. Allowing one seed to cross a reference-count rank at the same
+initial size raises the bound to 26; one best arrangement still swaps the
+sprite pair and rectangle seed homes. The trace confirms the rectangle
+seed joins a color born from the 12-byte number map result. Model its
+order using that initial size, not its final 16-byte size. Named append
+labels and an early return for an anonymous ID leave the 53-byte control
+unchanged. Next test what changes reference counts or
+which element seeds a color, rather than shuffling declarations within
+a tie. Evidence: `build/design-current/cont35-{seed-size,seed-ties,seed-move-search,publication-blocks}.log`.
+
 The count and handle declarations are not a useful lever on their own.
 Reusing the zero assignment value as the texture loader's result word, or
 using the loader's returned pointer, leaves the spacing-first payload
