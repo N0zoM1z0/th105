@@ -30,11 +30,13 @@ FileHandle __stdcall open_package_file_entry(
 
     PackageFileIndexNode *node = &entry->second;
     if (node->next_10 != 0) {
-        while (_stricmp(node->path_00, path) != 0) {
-            PackageFileIndexNode *const next = node->next_10;
-            if (next == 0)
-                return 0;
-            node = next;
+        const char *const first_name = node->path_00;
+        if (_stricmp(first_name, path) != 0) {
+            do {
+                node = node->next_10;
+                if (node == 0)
+                    return 0;
+            } while (_stricmp(node->path_00, path) != 0);
         }
     }
 

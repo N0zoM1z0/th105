@@ -1,5 +1,20 @@
 # Package-entry opener, 2026-10-19
 
+## Read the chain head before the remaining names
+
+Name the head entry's filename separately before the first `_stricmp`.
+Only a mismatch advances to the remaining nodes, which still reload their
+names after each next-pointer check. The first comparison at `0x0041C029`
+now matches. The complete opener differs in **50 of 353 common bytes**
+against 356 native, two fewer than before. The later comparison, output
+publication and offset reload still differ.
+
+All eight relative and eight absolute fields replay. The shared `find`
+remains exact at 117 bytes, the CSV unit keeps all 23 exact comparisons,
+and its Design and bitmap candidates are unchanged. The dependent bitmap,
+audio and CNumber units also keep their accepted matches. See
+`build/package-node-work/opener-15/{exact-first-csv-file-loading-26.json,initial-match-26.log}`.
+
 ## Snapshot the size and archive index together
 
 The size/index record makes VC8 calculate the archive-name index in EAX.
