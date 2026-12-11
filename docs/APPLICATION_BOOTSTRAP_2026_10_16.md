@@ -1,5 +1,21 @@
 # Application bootstrap and its private helper island
 
+## Publish the back-buffer width in each branch
+
+The graphics initializer at `0x004147E0` matches all **547 bytes** in
+`exact-first-application-bootstrap-linked`. Publish width in either branch,
+then publish the display format and the common height in that order. Keep the
+fallback's computed width with its `WINDOWINFO` in a 16-byte-aligned query
+record. VC8 keeps width in a register and puts the 60-byte API buffer at
+`ESP+0x14` after the saved registers. Aligning the buffer alone put it four
+bytes too early.
+
+The comparison replays all four relative and 45 absolute fields. The call
+at `0x00407E43` matches its setup: EAX holds width, ESI holds HWND, and height
+and sync are on the stack. The bootstrap root remains 23 bytes off; audio,
+IME, gamepad, the COFF window paths and both linked scene lifecycle routines
+remain exact. See `build/application-bootstrap-work/graphics-{selected,caller,window,scene}-17.json`.
+
 ## Snapshot the startup bindings before publishing them
 
 Collect HWND, instance and the normalized mode flag from the copied options
@@ -39,8 +55,7 @@ The bootstrap declarations now name the real callees: `0x00401430` is
 `initialize_render_mode_manager`, `0x0040D620` is
 `initialize_gamepad_devices` and `0x0040D810` is `initialize_mouse_device`
 (its result is ignored). The linked `AngleLookup.cpp` input gives the graphics
-call at `0x00407E43` its native private argument transport. Graphics itself
-(`0x004147E0`) still needs to recover the realigned frame and body.
+call at `0x00407E43` its native private argument transport.
 
 ```sh
 scripts/repo-python scripts/build.py --unit exact-first-application-bootstrap-linked --compare --json
@@ -53,7 +68,7 @@ All observations use original Japanese TH10.5 v1.06a, SHA-256
 Fresh raw CFG reconciliation reaches every byte of all four callables, with
 no overlapping decode, gaps, indirect jumps or outgoing direct branches:
 
-| Entry | Instructions | Target bytes | Returns | Canonical VC8 result |
+| Entry | Instructions | Target bytes | Returns | Initial COFF result |
 | --- | ---: | ---: | ---: | --- |
 | `ApplicationState::initialize @ 407DA0` | 164 | 472 | 2 | 458/472, first difference +2 |
 | `Application_initialize_window_paths @ 40D020` | 36 | 137 | 1 | **137/137 exact** |
@@ -61,7 +76,7 @@ no overlapping decode, gaps, indirect jumps or outgoing direct branches:
 | `Application_initialize_audio @ 418670` | 174 | 583 | 6 | 587/583, first difference +452 |
 
 The last column gives complete candidate/target extents, not a percentage of
-matching bytes. Only the path helper receives an exact row. Body SHA-256s:
+matching bytes. At this stage only the path helper matched. Body SHA-256s:
 
 ```text
 407DA0 0bd28b47c79d27772dbb6171f55da61f1d00b14543177d6735b7813ac7e65119
@@ -143,8 +158,8 @@ formal manifest; complete target and complete COFF section tail have the same
 SHA-256 shown above. A new bootstrap-only backend alias allows precisely its
 observed field addends; earlier accepted backend mappings are unchanged.
 
-The root still uses EBP as receiver in the candidate, whereas the target has an
-eight-byte-aligned frame and EBX receiver. Graphics retains HWND in ESI but the
+In the earlier COFF probe the root used EBP as receiver, whereas the target has an
+eight-byte-aligned frame and EBX receiver. Graphics retained HWND in ESI but the
 candidate passes width in ECX, sync in AL and only height on the stack/RET4;
 the target additionally has a 16-byte-aligned 72-byte frame. A by-value
 height/sync record restores EAX width, ESI window and both stack words
@@ -153,8 +168,8 @@ height/sync record restores EAX width, ESI window and both stack words
 frame and the native `GetWindowInfo` buffer displacement. The emitted body
 is 530 bytes and leaves the sync byte on the stack until late; native
 loads BL at entry. Grouping sync with the buffer introduces a spill, and
-storing width in each branch can push width as a third stack word. Keep
-the selected graphics source (`sol-turn20-graphics-frame.txt`).
+storing width in each branch can push width as a third stack word in that
+COFF context.
 
 The four-byte `BootstrapAudioOptions` value restores the native audio call:
 window in ECX, the options word on the stack, and `RET 4` on all six exits.

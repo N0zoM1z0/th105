@@ -175,17 +175,25 @@ static bool __stdcall initialize_graphics(void *window, int width, int height, b
         return false;
     }
     memset(&g_d3d_backend.presentation_158, 0, sizeof(g_d3d_backend.presentation_158));
-    if (width <= 0 || height <= 0) {
-        BootstrapWindowInfo60 info;
+    D3DPresentParameters38 &parameters = g_d3d_backend.presentation_158;
+    int buffer_height;
+    if (width > 0 && height > 0) {
+        parameters.back_buffer_width_00 = width;
+        buffer_height = height;
+    } else {
+        struct __declspec(align(16)) ClientAreaQuery {
+            long width;
+            BootstrapWindowInfo60 info;
+        } client;
+        BootstrapWindowInfo60 &info = client.info;
         memset(&info, 0, sizeof(info));
         GetWindowInfo(window, &info);
-        width = info.client.right - info.client.left;
-        height = info.client.bottom - info.client.top;
+        client.width = info.client.right - info.client.left;
+        parameters.back_buffer_width_00 = client.width;
+        buffer_height = info.client.bottom - info.client.top;
     }
-    D3DPresentParameters38 &parameters = g_d3d_backend.presentation_158;
-    parameters.back_buffer_width_00 = width;
-    parameters.back_buffer_height_04 = height;
     parameters.back_buffer_format_08 = g_d3d_backend.display_mode_190.format_0c;
+    parameters.back_buffer_height_04 = buffer_height;
     parameters.back_buffer_count_0c = 1;
     parameters.multisample_type_10 = 0;
     parameters.swap_effect_18 = 1;

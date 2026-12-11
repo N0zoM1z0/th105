@@ -123,10 +123,10 @@ of the caller's reach through `link_code_targets`. This made the audio
 exact in `exact-first-application-bootstrap-linked`. Still open in that link:
 the root `0x00407DA0`, [now at 23 differences](APPLICATION_BOOTSTRAP_2026_10_16.md#snapshot-the-startup-bindings-before-publishing-them).
 It compares `flag_27` before publishing the window and instance; the stores
-and two virtual call registers remain. With `AngleLookup.cpp` as CIL context,
-its `initialize_graphics` argument transport matches, but the graphics callee
-`0x004147E0` still needs its own realigned frame. See
-[inherited alignment](#inherited-ltcg-stack-alignment-2026-12-09).
+and two virtual call registers remain. The same LTCG unit now matches
+[graphics `0x004147E0`](APPLICATION_BOOTSTRAP_2026_10_16.md#publish-the-back-buffer-width-in-each-branch)
+**547/547** with the aligned client-area query and separate width stores.
+The call setup and both linked scene lifecycle routines remain exact.
 
 Also matched on 2026-12-09: both `update_and_prune` copies (`0x00422D30`,
 `0x0058BE10`) through the real `CObjectBase` token, the byte
