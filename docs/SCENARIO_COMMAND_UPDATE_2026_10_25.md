@@ -4,7 +4,15 @@
 
 A fresh SP1 COFF replay still differs in seven of 6,216 bytes. The 23
 switch destinations, all 280 relocation fields, all 230 call sites and
-250 EH bytes agree (`build/scenario-next/goal-current-coverage.json`).
+250 EH bytes agree (`build/scenario-next/cont17-coverage.json`).
+
+Forcing the SDK's `pop_front`, `empty` and `size` inline, individually or
+as a group, emits the same 600-difference SDK control. Giving either head
+clear its own inline helper still shares zero across the result pop. At the
+continuation erase, naming the two iterators in call order is byte-neutral;
+keeping them in one aggregate adds two differences at `0x00458EB9` and
+`0x00458EBB` without fixing either remaining site. See
+`build/scenario-next/cont17-sdk-pop.log` and `cont16-suffix-range.log`.
 
 A guarded mutator that decrements the same count local preserves EAX across
 `Color`, defers the capacity load and keeps both immediate zero stores.

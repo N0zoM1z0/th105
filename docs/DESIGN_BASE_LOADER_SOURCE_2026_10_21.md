@@ -102,8 +102,12 @@ four bytes early. Keeping the converted mode alive instead emits the native
 `SUB`, but spills the width and moves the call two bytes late. These controls
 are in `build/design-current/cont12-gauge-{lateslot,after-check}.log`.
 Switching the mode or dimension parameters from `int` to `long` is neutral
-with the selected handle reference. Use the actual lifetime before instruction
-selection, not another same-width parameter type.
+with the selected handle reference. Changing the callee's handle parameter
+from the four-byte class to `unsigned int` is not: LTCG passes the token in
+EAX and mode in ECX, emits `RET 8` and shrinks the callee to 359 bytes. The
+native 360-byte callee takes the handle on the stack and mode in EAX, with
+`RET 12`. Keep the class parameter and change the lifetime at the caller
+(`build/design-current/cont17-gauge-scalar.log`).
 
 Building the existing `AngleLookup.cpp` provider as its own CIL input, first
 or last, also leaves the loader's body unchanged apart from link addresses.
