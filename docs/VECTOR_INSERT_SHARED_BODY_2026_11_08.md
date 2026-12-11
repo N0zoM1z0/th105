@@ -6,9 +6,27 @@ exact score routine also calls that native entry through `std::vector<int>::inse
 This is evidence for a shared 32-bit-element implementation, not a reason to
 change either caller's element type.
 
-## Evidence
+## Complete scalar growth at `0x0040E060`
 
-The comparison uses the pinned Japanese 1.06a target and unchanged
+Keep `allocator<unsigned>::allocate` inlined in the BGM stream CIL and
+resolve `std::_Allocate<unsigned>` from the existing ordinary COFF vector
+provider. The allocator now receives the native two stack arguments, and
+VC8 accumulates the fallback capacity in EBX. No vector source definition
+is changed. The complete **475-byte** `_Insert_n` matches all three exits,
+all 12 calls, and the five following alignment bytes. Its 110-byte append,
+143-byte insert, scalar fills and
+moves, and the 123-byte length failure with its EH and RTTI all compare in
+that link. The five BGM functions in the match unit still match.
+
+An unrestricted inline request folds `_Allocate` itself and expands growth
+to 573 bytes. The isolated append probe with the same allocator boundary
+produces 552 bytes; the real BGM link still matters for the other helper
+boundaries. Reproduce with `scripts/repo-python scripts/linked_vector_xlen_origins.py`.
+The receipt is `build/origin-anchors/linked-vector-xlen/proof.json`.
+
+## Earlier evidence for the shared caller
+
+The earlier comparison uses the pinned Japanese 1.06a target and unchanged
 `exact-first-bgm-stream-lifetime` unit. Its genuine source is
 `src/audio/BgmStreamAllocation.cpp`; the emitted symbol has unique ownership in
 `ExactFirst_BgmStreamLifetime.ltcg.obj`. The current linked-build provenance check
@@ -34,12 +52,10 @@ The target edges independently connect the two source types:
 
 The growth child's identity is supported by the actual VC8 header expansion,
 these parent edges, and its complete sequence of twelve calls to independently
-classified vector/allocator, fill/move, length-error and CRT helpers. That child
-is not itself exact: current CIL emits 473 bytes against native 475. Both CFGs
-close completely. Their first branch displacement difference is at +43, and the
-first instruction-choice difference is the growth calculation's EAX/EBX use at
-+152. This is a compiler-context boundary; do not alter the pinned vector header
-or run a source-spelling grid to remove it.
+classified vector/allocator, fill/move, length-error and CRT helpers. The
+original control emitted 473 bytes. Its first instruction-choice difference
+was the fallback capacity calculation's EAX/EBX use at +152; that window is
+now exact with the separate allocator boundary above.
 
 ## Retained work and next use
 

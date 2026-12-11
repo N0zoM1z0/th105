@@ -29137,7 +29137,7 @@ rel32_targets = ["_log10=0x0068C0A0", "__ftol2_sse=0x0068A1A0"]
 
 [units.exact-first-bgm-stream-lifetime]
 kind = "linked_candidate"
-source = "src/audio/BgmStreamAllocation.cpp"
+source = "src/audio/BgmStreamAllocationGrowthLinked.cpp"
 object = "build/match-units/ExactFirst_BgmStreamLifetime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true

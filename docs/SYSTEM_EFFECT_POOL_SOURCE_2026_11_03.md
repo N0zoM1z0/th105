@@ -121,7 +121,8 @@ member. Reproduce both with
 `scripts/repo-python scripts/build.py --unit vc8-unsigned-vector-append-origin --compare --json`.
 The exact `insert` calls `_Insert_n` at `0x0040E060`. Its 475-byte body has
 three `RET 16` exits and the SDK's reallocation and two in-place insertion
-paths. It is compiler-generated, but not exact. Native inlines the two
+paths. The separate [BGM stream link](VECTOR_INSERT_SHARED_BODY_2026_11_08.md)
+now reproduces the complete growth body. Native inlines the two
 moves around reallocation and keeps the moves in the in-place paths out of
 line. The ordinary COFF control outlines all four moves (437 bytes), while
 the default LTCG control inlines all four. Moving `_Ufill` to COFF also

@@ -1553,7 +1553,7 @@ disposition = "exclude"
 confidence = "observed"
 required_body_hashes = [{ address = "0x0040E060", size = 475, sha256 = "991619dccf37d049faa442431a0098d2705788dfcfc19bbb9b733c3d3ae27742" }]
 required_direct_edges = [{ caller = "0x0040DEE0", site = "0x0040DF36", target = "0x0040E060" }]
-evidence = "The exact pinned-SDK vector<unsigned>::insert body calls its concrete _Insert_n specialization here. Native count, 50 percent capacity growth, unsigned fill, and both in-place suffix paths agree with the SDK, including three RET 16 exits. The source-emitted growth body itself remains nonexact."
+evidence = "The BGM stream link reproduces the complete 475-byte checked vector<unsigned>::_Insert_n, its exact insert caller, and the scalar fill and move helpers. The allocator forwarding member inlines into the ordinary two-argument COFF _Allocate call. See docs/VECTOR_INSERT_SHARED_BODY_2026_11_08.md."
 
 [[rules]]
 id = "existing-object-battle-source-stops-authored-106a"
