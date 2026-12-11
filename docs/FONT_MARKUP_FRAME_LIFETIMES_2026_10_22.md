@@ -48,6 +48,17 @@ first, even with converted head/count locals. Keep the SDK instantiation.
 See `build/markup-next/goal-trace-color/{early,addrmodes}.log` and
 `build/markup-next/cont13-deque-{tail,cil}.log`.
 
+For these two `OPLOCAL` operands, the sort key comes from the compiler's
+symbol number at `symbol+0x1C`, not the deque member displacement or the
+number of uses. SP1 folds the high and low halves of that number and, for
+these small values, uses `0x10000 + (number << 5)`: count is `0x2C1`, head
+is `0x23F`. Read-only traces show the same keys after explicitly caching
+count across the growth check and reloading it only on growth. Moving the
+`push_back` instantiation within the real TU also leaves 32 differences.
+The next useful probe is where the member operands acquire those symbol
+numbers. The configured baseline and scratch traces are
+`build/markup-next/cont21-{baseline.json,deque-weights.log,deque-instantiation.log}`.
+
 ## The remaining tag registers diverge before final scheduling
 
 In the selected link, `Color` has already assigned EAX to `<br>`'s X
