@@ -1,8 +1,31 @@
 # Scenario command interpreter 00458440
 
-## Separate the remaining compiler decisions
+## Match both deque pops by returning from the result arm
 
-A fresh SP1 COFF replay still differs in seven of 6,216 bytes. The 23
+Commit the synchronized result only on a matching control word, then return
+`1` once from the whole result arm. The nested equality and the local return
+are both needed. Keeping the jump to the shared exit leaves the SDK's second
+pop with a register-held zero; changing only the exit leaves the same problem.
+With both changes, the two sites can share the ordinary checked-read and
+`deque::pop_front` helper. Both defer the capacity load until after the count
+check and use immediate zero stores. At `Color` exit both capacity shifts are
+still uncolored, as the earlier matching pop was. The traced object repeats
+the untraced payload (`build/scenario-next/cont18-pop-selected-trace.log`).
+
+The complete comparison now differs in **six of 6,216 bytes**. The five pop
+bytes are fixed; the remaining differences are the destinations of three
+upper-bound additions and their comparisons, at `0x00458EB8`, `0x00458F4F`,
+and `0x00458F8B`. All 23 switch destinations, 280 relocations, and 230 ordered
+calls agree. The local return renumbers COFF unwind symbols; following the
+handler through FuncInfo and the nine unwind entries verifies all 250 EH
+bytes and the same cleanup receivers. See `build/scenario-next/cont18-coverage.json`
+and `cont18-pop-predecessors.log`. Named endpoint pairs, an extent record,
+and advancing the storage pointer with `std::advance` do not improve these
+three sums in the corrected pop context (`cont18-matched-pop.log`).
+
+## Earlier: separate the compiler decisions
+
+Before the shared SDK pop, SP1 COFF replay differed in seven of 6,216 bytes. The 23
 switch destinations, all 280 relocation fields, all 230 call sites and
 250 EH bytes agree (`build/scenario-next/cont17-coverage.json`).
 

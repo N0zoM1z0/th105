@@ -28,33 +28,25 @@ changes. Use `gpt-6.2-sol: <summary>` for new commits.
 ## Start with Scenario `0x00458440`
 
 [`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
-largest nonexact authored body. The selected COFF comparison has **seven
+largest nonexact authored body. The selected COFF comparison has **six
 unequal bytes in 6,216**: 6,121 callable bytes plus dispatch alignment and
 table. All 23 destinations, 280 relocation fields, 230 ordered calls and 250
-EH bytes agree. Local proof: `build/scenario-next/cont6-coverage.json`.
+EH bytes agree. Local proof: `build/scenario-next/cont18-coverage.json`.
 
 ```sh
 timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
 scripts/repo-python build/tools/canonical_diff.py exact-first-scenario-command-update 0x00458440 --list
 ```
 
-The first command returns nonzero for the known mismatch. Two sites remain:
-
-- **Result pop `0x00458A57`:** Move the capacity load below the zero-count
-  branch while preserving EAX count, EDX capacity, ECX head and `ADD EAX,-1`.
-  In the earlier SDK pop at `0x0045870E`, the capacity shift is still
-  uncolored after `Color`. The second SDK pop reserves EDX for a shared
-  zero. Trace that difference; the selected eager load is already above
-  the branch before `Color`, so it is not a final scheduling issue alone.
-- **Continuation upper sum `0x00458F4F`:** The converted length reference fixes
-  the later `0x00458F8B` sum. The unchanged endpoint still adds into EAX instead
-  of ESI. Preserve the checked wait and retreating endpoints while investigating
-  that operand order.
-
-See the [Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md) and
-[VC8 operand-order tracing](VC8_SOURCE_SHAPE_PATTERNS.md#operand-order-tracing).
-The `/EHs` option that matches Boost does not help here: it leaves both
-residual sites and increases the Scenario payload from 6,216 to 6,248 bytes.
+The first command returns nonzero for the known mismatch. Both deque pops
+now match through the same checked SDK helper. Preserve the nested equality
+and local return in the result arm: either change alone leaves the second
+pop's wrong zero allocation. Only the upper-bound sums in the wait and
+continuation suffix checks remain (`0x00458EB8`, `0x00458F4F`, `0x00458F8B`).
+The candidate adds into EAX at all three; native uses EDX, ESI, then EDX.
+Compare operand weights in the corrected pop context, not the older
+count/capacity snapshot. See the [Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md)
+and [VC8 operand-order tracing](VC8_SOURCE_SHAPE_PATTERNS.md#operand-order-tracing).
 
 ## Other high-priority roots
 

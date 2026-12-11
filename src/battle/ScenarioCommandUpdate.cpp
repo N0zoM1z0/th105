@@ -101,12 +101,6 @@ static __forceinline unsigned short scenario_peek_inline()
     return word;
 }
 
-static __forceinline void scenario_advance_deque_head(unsigned &head, unsigned capacity)
-{
-    if (capacity * 8u <= ++head)
-        head = 0;
-}
-
 static __forceinline void scenario_pop_inline()
 {
     BattleInputGate *input = get_player2_input();
@@ -120,40 +114,6 @@ static __forceinline void scenario_pop_inline()
         // Keep the checked read before mutation; this caller discards the word.
         static_cast<void>(*first);
         queue.pop_front();
-    }
-    input->lock_124.leave();
-}
-
-struct ScenarioDequePop {
-    unsigned count;
-    unsigned capacity;
-};
-
-static __forceinline void scenario_pop_after_read(ShortDeque8 &deque, ScenarioDequePop pop)
-{
-    if (pop.count != 0) {
-        scenario_advance_deque_head(deque.head_0c, pop.capacity);
-        const unsigned remaining = pop.count - 1u;
-        deque.live_count_10 = remaining;
-        if (remaining == 0)
-            deque.head_0c = 0;
-    }
-}
-
-static __forceinline void scenario_result_pop()
-{
-    BattleInputGate *input = get_player2_input();
-    input->lock_124.enter();
-    SynchronizedInputState &state = *input->input_104;
-    const ScenarioControlDeque &queue =
-        reinterpret_cast<const ScenarioControlDeque &>(state.controls_3c);
-    if (state.controls_3c.live_count_10 != 0) {
-        const ScenarioControlDeque::const_iterator first = queue.begin();
-        static_cast<void>(*first);
-        // The checked read precedes the pop's own count test.
-        ShortDeque8 &controls = state.controls_3c;
-        const ScenarioDequePop pop = {controls.live_count_10, controls.block_capacity_08};
-        scenario_pop_after_read(controls, pop);
     }
     input->lock_124.leave();
 }
@@ -360,11 +320,11 @@ signed char CScenarioData::update()
 
     if (s.result_resources_390.update()) {
         if (get_session_setup_option() == 2) {
-            if (static_cast<unsigned short>(g_pair_state) !=
-                scenario_peek_inline())
-                goto keep_running;
-            scenario_result_pop();
-            s.result_resources_390.enter_phase_three();
+            if (static_cast<unsigned short>(g_pair_state) ==
+                scenario_peek_inline()) {
+                scenario_pop_inline();
+                s.result_resources_390.enter_phase_three();
+            }
         } else {
             CInputManager *input = s.input_064;
             if (input->hold.buttons[0] == 1 || input->hold.buttons[2] != 0) {
@@ -375,7 +335,7 @@ signed char CScenarioData::update()
                 s.result_resources_390.enter_phase_three();
             }
         }
-        goto keep_running;
+        return 1;
     }
     if (s.field_518 != 0) {
         --s.field_518;
