@@ -30779,6 +30779,66 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006ADCD0"
+symbol_base = "?parse_inner_set@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NAAV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z"
+rel32_targets = [
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
+  "??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAADI@Z=0x00431410",
+  "?add_equivalent@?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXABU?$digraph@D@23@@Z=0x006AA1F0",
+  "?append_state@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@W4syntax_element_type@23@I@Z=0x006A3A10",
+  "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430",
+  "?lookup_classname@?$w32_regex_traits_implementation@D@re_detail@boost@@QBEKPBD0@Z=0x006A7A80",
+  "?lookup_collatename@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A8790",
+  "?parse_set_literal@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXAAV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z=0x006ADBA0",
+  "@__security_check_cookie@4=0x00689D25",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006AAA00"
+symbol_base = "?get_next_set_literal@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE?AU?$digraph@D@23@AAV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z"
+rel32_targets = [
+  "??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ=0x00401E00",
+  "??A?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAADI@Z=0x00431410",
+  "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430",
+  "?lookup_collatename@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A8790",
+  "?unescape_character@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEDXZ=0x006A9860",
+  "@__security_check_cookie@4=0x00689D25",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A6D20"
+symbol_base = "?lookup_collatename@?$w32_regex_traits_implementation@D@re_detail@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z"
+rel32_targets = [
+  "??$_Construct@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEXV?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@1@0Uforward_iterator_tag@1@@Z=0x006A5150",
+  "??3@YAXPAX@Z=0x006898EA",
+  "?_Copy@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@IAEXII@Z=0x00402430",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
+  "?find@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@@2@$0A@@std@@@std@@QBE?AVconst_iterator@12@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@2@@Z=0x006A58B0",
+  "?lookup_default_collate_name@re_detail@boost@@YI?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@ABV34@@Z=0x006B4820",
+  "@__security_check_cookie@4=0x00689D25",
+  "__invalid_parameter_noinfo=0x0068A143",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A8790"
+symbol_base = "?lookup_collatename@?$w32_regex_traits@D@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z"
+rel32_targets = [
+  "?lookup_collatename@?$w32_regex_traits_implementation@D@re_detail@boost@@QBE?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBD0@Z=0x006A6D20",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006ADBA0"
+symbol_base = "?parse_set_literal@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXAAV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z"
+rel32_targets = [
+  "?add_range@?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXABU?$digraph@D@23@0@Z=0x006AA120",
+  "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430",
+  "?get_next_set_literal@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE?AU?$digraph@D@23@AAV?$basic_char_set@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@23@@Z=0x006AAA00",
+  "?insert@?$vector@U?$digraph@D@re_detail@boost@@V?$allocator@U?$digraph@D@re_detail@boost@@@std@@@std@@QAE?AV?$_Vector_iterator@U?$digraph@D@re_detail@boost@@V?$allocator@U?$digraph@D@re_detail@boost@@@std@@@2@V32@ABU?$digraph@D@re_detail@boost@@@Z=0x006A87C0",
+  "__invalid_parameter_noinfo=0x0068A143",
+]
+
 [units.boost-regex-source-core]
 kind = "probe"
 source = "scripts/probes/BoostRegexSourceRegex.cpp"

@@ -109,3 +109,18 @@ use that context. `/Ob1` and RTM did not fix either set builder.
 
 Run `scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json`.
 The separate EH replay is `build/boost-w32-current/continuation3-sets-eh.json`.
+
+## The bracket-set parser and collation call chain
+
+The same original instance object matches `parse_inner_set` at `0x006ADCD0`
+(775 bytes), `get_next_set_literal` at `0x006AAA00` (615), and the Windows
+`lookup_collatename` implementation at `0x006A6D20` (758). It also matches
+the intervening `parse_set_literal` body at `0x006ADBA0` (300) and the
+traits forwarder at `0x006A8790` (39). Both parsing branches reach that
+forwarder; it calls the lookup implementation at `0x006A87AB`.
+
+All 2,487 callable bytes and 61 relocation fields agree. The three EH
+routines include six unwind actions and 341 native bytes; the other two
+have no EH envelope. These are library witnesses, including the two already
+identified helpers. See
+`build/boost-w32-current/continuation4-set-parser-{formal,eh}.json`.

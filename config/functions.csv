@@ -3752,7 +3752,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006A6A00,598,0x006A6C55,sub_6A6A00,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A6C60,83,0x006A6CB2,sub_6A6C60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A6CC0,87,0x006A6D16,sub_6A6CC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006A6D20,758,0x006A7015,sub_6A6D20,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006A6D20,758,0x006A7015,sub_6A6D20,,boost_regex,identified,0.00,__thiscall; RET12,Boost narrow lookup_collatename implementation,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete custom-map and default collation lookup with four unwind states.
 0x006A7020,703,0x006A72DE,sub_6A7020,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A7310,153,0x006A73A8,sub_6A7310,,,identified,0.00,__thiscall,,false,,Complete target CFG and Boost injector RTTI primary/secondary vptr plus clone callers and VC8 EH unwind; see boost-error-injector-copy-invalid-argument-106a,,Third-party Boost std::invalid_argument injector copy helper; source TU and standalone exact result unresolved.
 0x006A73B0,34,0x006A73D1,sub_6A73B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3807,7 +3807,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006AA4F0,509,0x006AA6EC,sub_6AA4F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AA6F0,707,0x006AA9B2,sub_6AA6F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AA9C0,61,0x006AA9FC,sub_6AA9C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006AAA00,615,0x006AAC66,sub_6AAA00,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006AAA00,615,0x006AAC66,sub_6AAA00,,boost_regex,identified,0.00,__thiscall; RET8,Boost narrow get_next_set_literal,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete collating-literal parser including the digraph result and one unwind state.
 0x006AAC70,1918,0x006AB3ED,sub_6AAC70,,boost_regex,identified,0.00,__thiscall; RET8,Basic regex creator compact append_set,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete Boost narrow compact set builder with six cleanup actions; docs/BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md.
 0x006AB3F0,3427,0x006AC152,sub_6AB3F0,,boost_regex,identified,0.00,__thiscall; RET8,Basic regex creator long append_set,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete Boost narrow long set builder with ten cleanup actions; docs/BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md.
 0x006AC160,393,0x006AC2E8,sub_6AC160,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3832,7 +3832,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006ADA90,96,0x006ADAEF,sub_6ADA90,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006ADAF0,171,0x006ADB9A,sub_6ADAF0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006ADBA0,300,0x006ADCCB,sub_6ADBA0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006ADCD0,775,0x006ADFD6,sub_6ADCD0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006ADCD0,775,0x006ADFD6,sub_6ADCD0,,boost_regex,identified,0.00,__thiscall; RET4,Boost narrow parse_inner_set,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete inner-set parser including all branches and one unwind state.
 0x006ADFE0,29,0x006ADFFC,sub_6ADFE0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AE000,134,0x006AE085,sub_6AE000,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AE090,185,0x006AE148,sub_6AE090,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

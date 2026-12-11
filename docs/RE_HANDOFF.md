@@ -88,10 +88,12 @@ Rebuild missing generated units; do not use `--reuse` on removed outputs.
 The original Boost release sources match both large `append_set` overloads
 (`0x006AB3F0`, `0x006AAC70`) and the narrow Windows traits construction chain
 under `/EHs`, including full cleanup and both local-static string lifetimes.
-The existing `/EHsc` units keep their own profiles. Next Boost candidates:
-`parse_inner_set` (`0x006ADCD0`) and `lookup_collatename` (`0x006A6D20`)
-agree outside relocation fields under `/EHs`; replay their complete data,
-calls and EH before accepting them. See the [W32 notes](BOOST_SOURCE_TUS_2026_11_01.md).
+The existing `/EHsc` units keep their own profiles. The bracket-set chain
+from `0x006ADCD0` through `0x006AAA00` to the collation lookup at `0x006A6D20`
+now also replays with all EH. Next inspect `unescape_character` (`0x006A9860`):
+the object has an 860-byte section and the native callable ends after 767
+bytes. Compare its compact switch data, not just the callable. See the
+[Boost set notes](BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md).
 
 The last full audit reported stale anchors for the select-base constructor,
 two receive-link allocator lists and network tree erase. This did not block

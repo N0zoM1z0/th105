@@ -3752,7 +3752,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A6A00,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A6C60,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A6CC0,compiler_generated,battle,exclude,observed,vc8-generated-script-command-registry-std-comdats-106a
-0x006A6D20,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A6D20,third_party,boost_regex,exclude,observed,boost-regex-checked-set-syntax-106a
 0x006A7020,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A7310,third_party,runtime,exclude,inferred,boost-error-injector-copy-invalid-argument-106a
 0x006A73B0,third_party,boost_regex,exclude,observed,boost-release-library-106a
@@ -3807,7 +3807,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006AA4F0,compiler_generated,battle,exclude,observed,vc8-generated-script-command-registry-std-comdats-106a
 0x006AA6F0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006AA9C0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x006AAA00,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006AAA00,third_party,boost_regex,exclude,observed,boost-regex-checked-set-syntax-106a
 0x006AAC70,third_party,boost_regex,exclude,observed,boost-regex-checked-set-builders-106a
 0x006AB3F0,third_party,boost_regex,exclude,observed,boost-regex-checked-set-builders-106a
 0x006AC160,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
@@ -3832,7 +3832,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006ADA90,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006ADAF0,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006ADBA0,third_party,boost_regex,exclude,observed,boost-release-library-106a
-0x006ADCD0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006ADCD0,third_party,boost_regex,exclude,observed,boost-regex-checked-set-syntax-106a
 0x006ADFE0,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006AE000,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006AE090,compiler_generated,std,exclude,observed,boost-narrow-std-equivalence-106a

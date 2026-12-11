@@ -3386,6 +3386,23 @@ required_dword_values = [
 ]
 
 [[rules]]
+id = "boost-regex-checked-set-syntax-106a"
+addresses = ["0x006A6D20", "0x006AAA00", "0x006ADCD0"]
+expected_count = 3
+expected_bytes = 2148
+expected_names = ["sub_6A6D20", "sub_6AAA00", "sub_6ADCD0"]
+required_body_hashes = [
+  { address = "0x006A6D20", size = 758, sha256 = "0a544735eebba55745e67cdd73971d4842963ea9273c6f67eae2c2121d49be21" },
+  { address = "0x006AAA00", size = 615, sha256 = "6e150570c8a518b55aa621903b53c4068388db54a79618449fd41da24ad9abdd" },
+  { address = "0x006ADCD0", size = 775, sha256 = "182a1fbe6a5459e27f6a7abf88e1f7fd28f62371917f2530a3c8e95df147b0b2" },
+]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The pinned narrow Boost release templates under /EHs match the inner-set parser, collating-literal reader and collation lookup implementation with all calls and exception cleanup. The intervening parser and traits forwarding bodies replay in the same object."
+
+[[rules]]
 id = "boost-regex-checked-set-builders-106a"
 addresses = ["0x006AAC70", "0x006AB3F0"]
 expected_count = 2
