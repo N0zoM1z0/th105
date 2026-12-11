@@ -71,7 +71,10 @@ explicit nonreturning range exit preserves the instruction layout but does
 not move the stack homes. Switching to the const `at()` overload on the
 same mutable vectors, or forwarding the stock `at()` through an inlined
 helper, also keeps all the homes. See `build/design-current/cont31-checked-coff.log`
-and `cont33-checked-overload.log`.
+and `cont33-checked-overload.log`. The gauge's split check/backing-load
+idiom is byte-neutral when used for the sprite or number handle too.
+Making a separate typed copy of the sprite handle moves the switch
+instead of recovering a spill home (`cont34-checked-copy.log`).
 
 ## Earlier: fetch the gauge handle after pushing both dimensions
 
