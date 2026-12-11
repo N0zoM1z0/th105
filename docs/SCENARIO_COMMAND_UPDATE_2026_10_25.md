@@ -29,6 +29,26 @@ result pop, using the SDK `empty()` for the guard before the checked read
 changes the read itself and does not fix the later capacity load. See
 `build/scenario-next/{selected-coverage-12.json,continuation-limits-12.log,pop-checked-access-12.log}`.
 
+## Keep the two pop expansions separate
+
+The native mutation bytes are identical at the two inline pop sites, but
+using one eager-snapshot implementation for both does not recover them.
+It hoists the capacity load at the **first** site too (`0x00458713`), and
+changes two bytes in the wait-arm endpoint sum. That control has 14
+mismatches in the full 6,216-byte payload. Putting both snapshots after
+the guard instead changes register allocation across the function. Keep
+the SDK pop at the first site and the selected snapshot in the result path.
+`build/scenario-next/shared-pop-23.log` records both comparisons.
+
+Reading the continuation upper bound through an explicit VC8 string-storage
+view reproduces the same wrong ADD/CMP operands. Computing separate sums
+inside the inline/heap pointer branches changes the full body instead. The
+layout view is not selected; keep the SDK accessors and pursue the operand
+order without changing the small-string branch. In a fresh selected replay,
+all 23 switch destinations, 280 relocations, 230 calls and 250 EH bytes still
+agree; the same seven body bytes differ. See
+`build/scenario-next/{string-storage-view-23.log,selected-coverage-23.json}`.
+
 ## Earlier: the guarded load also changes register allocation (2026-12-10)
 
 The selected unit still has 9 differences across its 6,216-byte payload.
