@@ -28,16 +28,12 @@ See [ARTIFACTS.md](ARTIFACTS.md) for local inputs and rebuild instructions.
 ## Active frontier: Design loader `0x0040B000`
 
 [`CDesignBase::load`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md) is the largest
-nonexact authored body: **85 differences in 2,696 bytes**. Its 39-byte gauge
-argument span now differs only in the tag and index displacements. The
-following position/flip reads account for 32 other differences: at C2
-`Schedule`, the selected graph lacks two memory dependencies that the
-older source at `7095bf6c` retains. Start with the [read scheduling and stack
-trace](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#separate-the-read-scheduling-from-stack-placement),
-not another spelling of the checked handle load. Number column/spacing
-also need different stack-color membership, not just sorting. Preserve the
-360-byte gauge callee, the 104-byte CNumber initializer and the shared CSV
-peers.
+nonexact authored body: **53 differences in 2,696 bytes**. Direct gauge
+publication restores both memory dependencies and the complete 65-byte
+position/flip read without moving the gauge call. The remaining differences
+are stack displacements. Work on the number spill groups and the ordering of
+the equal-weight map and scalar colors. Preserve the 360-byte gauge callee,
+the 104-byte CNumber initializer and the shared CSV peers.
 
 ```sh
 timeout 100s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
@@ -45,7 +41,7 @@ scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading 
 ```
 
 The comparison returns nonzero for the known mismatch. The latest full link
-receipt is `build/design-current/cont19-linked-csv.json`; 27 entries are exact,
+receipt is `build/design-current/cont22-linked-csv.json`; 27 entries are exact,
 and Design, bitmap upload and the package opener are nonexact in this link.
 Replay its accepted peers and the separate gauge and CNumber units after
 selecting a source change. A private trace is not exact evidence for a new unit.

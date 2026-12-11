@@ -203,7 +203,10 @@ void CDesignBase::load(const char *path)
             read_design_position(*reader, *object, coordinate);
             read_design_gage_flip(*reader, *object, input.gauge_flags);
             CDesignObjectBase *const entry = object;
-            publish_design_entry(object_tree_20, object_id, entry);
+            if (object_id != 0) {
+                object_tree_20.insert(std::make_pair(object_id, entry));
+                object->enabled_14 = false;
+            }
             objects_14.push_back(entry);
             break;
         }

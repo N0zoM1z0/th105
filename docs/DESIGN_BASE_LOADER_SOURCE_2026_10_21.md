@@ -4,7 +4,29 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
-## Fetch the gauge handle after pushing both dimensions
+## Publish the gauge object directly after reading its position
+
+Keep the gauge's map insert and `enabled_14` write in the gauge case.
+This restores the entire 65-byte position/flip read at
+`[0x0040B730,0x0040B771)` without moving the gauge call or changing any
+other canonical byte. The full loader is now **53 differences in 2,696
+bytes**. All seven switch destinations, 48 relative calls, and 120 cleanup
+EH bytes replay. The 27 exact CSV peers, standalone gauge unit, and linked
+104-byte `CNumber::initialize` still match. See
+`build/design-current/cont22-{design-coverage,linked-csv}.json`.
+
+In the old selected form, C2's `ItfPasInterf` sees the coordinate stores
+as FP-only and the reader vtable loads as pointer-only, so it skips two
+memory edges even though the points-to sets overlap. Writing the flag via
+the same gauge object removes the FP-only classification. Binding a
+separate `bool &` to the flag gives the old schedule, as does the helper
+call. The read-only trace with direct publication reproduces the actual
+linked payload (`cont22-gauge-publication-pas.log`).
+
+The remaining differences are stack displacements. Recover the number
+spill groups and the ordering of the equal-weight map and scalar colors.
+
+## Earlier: fetch the gauge handle after pushing both dimensions
 
 Keep the SDK's index check before reading the dimensions, but delay the
 actual indexed load until the call. Snapshot height before converting the
