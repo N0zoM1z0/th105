@@ -470,12 +470,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00414110,compiler_generated,network,exclude,observed,vc8-linked-network-tree-erase-106a
 0x004143E0,compiler_generated,network,exclude,observed,vc8-linked-checked-network-iterator-106a
 0x00414450,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a
-0x00414490,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x004144C0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x004144F0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00414490,compiler_generated,network,exclude,observed,vc8-network-initialize-peer-vector-106a
+0x004144C0,compiler_generated,network,exclude,observed,vc8-network-initialize-peer-vector-106a
+0x004144F0,compiler_generated,network,exclude,observed,vc8-network-initialize-peer-vector-106a
 0x00414530,compiler_generated,network,exclude,observed,vc8-network-request-multimap-insert-106a
-0x00414590,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x004145C0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00414590,compiler_generated,network,exclude,observed,vc8-network-initialize-peer-vector-106a
+0x004145C0,compiler_generated,network,exclude,observed,vc8-network-initialize-peer-vector-106a
 0x004145F0,authored_game,platform,authored,observed,canonical-exact-authored
 0x00414600,authored_game,platform,authored,observed,canonical-exact-authored
 0x00414640,authored_game,platform,authored,observed,canonical-exact-authored

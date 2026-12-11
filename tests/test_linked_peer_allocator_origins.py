@@ -59,7 +59,8 @@ class InitializeContextTests(unittest.TestCase):
         return {'initialize': '#include "NetworkInitializePeer.hpp"\nnamespace th105 { void start() {\n        wait_for_exit();\n} }'}
     def test_initializer_uses_actual_thread_and_peer_declarations(self):
         out=linked.network.extra_contexts(self.extra_fixture())
-        self.assertTrue(out['initialize'].startswith('#include "platform/BattleThreadHandle.hpp"\n'))
+        self.assertIn('#include "library/NetworkInitializePeerGrowth.hpp"',out['initialize'])
+        self.assertIn('#include "platform/BattleThreadHandle.hpp"',out['initialize'])
         self.assertIn('#include "network/NetworkInitializePeer.hpp"',out['initialize'])
         self.assertIn('reinterpret_cast<BattleThreadHandle *>(this)->wait_for_exit();',out['initialize'])
         self.assertNotIn('BattleThreadHandle::BattleThreadHandle() {}',out['initialize'])

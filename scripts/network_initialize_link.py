@@ -22,17 +22,18 @@ SOURCES={
  'lock':'src/network/NetworkReceiveLock.cpp',
  'queue':'src/library/UnsignedIntDeque.cpp',
 }
+GROWTH='src/library/NetworkInitializePeerGrowth.hpp'
 EXPORTS=['?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z']
 SDK='PlatformSDK/Lib/WS2_32.Lib'
 SDK_SHA='fc1fbe94773a2bafd735b7123d31e5f9377d8381d704494a7757c8a2eccfec90'
 
 def source_inputs():
     out=set()
-    for name in SOURCES.values():out.update(source_dependencies(dict(source=name)))
+    for name in (*SOURCES.values(),GROWTH):out.update(source_dependencies(dict(source=name)))
     return sorted(out)
 
 def extra_contexts(texts):
-    initialize='#include "platform/BattleThreadHandle.hpp"\n'+texts['initialize']
+    initialize='#include "'+GROWTH.removeprefix('src/')+'"\n#include "platform/BattleThreadHandle.hpp"\n'+texts['initialize']
     old='        wait_for_exit();';require(initialize.count(old)==1,'initializer actual wait call differs')
     initialize=initialize.replace(old,'        reinterpret_cast<BattleThreadHandle *>(this)->wait_for_exit();')
     # The generated TU lives outside src/network. Keep the real header.

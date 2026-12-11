@@ -4605,24 +4605,36 @@ evidence = "The original allocator<NetworkInitializePeer20> matches all 81 bytes
 
 [[rules]]
 id = "vc8-network-initialize-peer-vector-106a"
-addresses = ["0x004139D0", "0x00413BE0", "0x00413EC0"]
-expected_count = 3
-expected_bytes = 824
-expected_names = ["sub_4139D0", "sub_413BE0", "sub_413EC0"]
+addresses = ["0x004139D0", "0x00413BE0", "0x00413EC0", "0x00414490", "0x004144C0", "0x004144F0", "0x00414590", "0x004145C0"]
+expected_count = 8
+expected_bytes = 1044
+expected_names = ["sub_4139D0", "sub_413BE0", "sub_413EC0", "sub_414490", "sub_4144C0", "sub_4144F0", "sub_414590", "sub_4145C0"]
 origin = "compiler_generated"
 subsystem = "network"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The initializer's vector<NetworkInitializePeer20>::assign(16, peer) reaches native checked assignment, erase and growth. The first two reproduce 234 callable bytes, 22 alignment bytes and every relocation in the real mixed worker link. The 590-byte growth retains both native catch entries; its candidate still differs. See docs/NETWORK_UDP_INITIALIZE_2026_10_16.md."
+evidence = "The real UDP worker link matches 1,044 callable bytes of checked assignment, range erase, growth and five support bodies, including the growth's 177 EH bytes and both copy instantiations. Const source pointers for reallocation retain the two native outlined in-place moves. See docs/NETWORK_UDP_INITIALIZE_2026_10_16.md."
 required_body_hashes = [
   { address = "0x004139D0", size = 120, sha256 = "81a65a00fad33d7e83fefc5a16f500b138b1e7b5793cc9c4562954a4cfe1170e" },
   { address = "0x00413BE0", size = 114, sha256 = "974ad7d0b849b090852df0a442ef3a742c10e4d94ee938c2c2d885a52fe8bdd4" },
   { address = "0x00413EC0", size = 590, sha256 = "1a541a3818e41f86a9df018e9d1ca4b9ab541bbb54354f9c9eb97ed516d4b8ad" },
+  { address = "0x00414490", size = 34, sha256 = "d3cdeb4776185a58077a9dad091670dfd8caa4079879500573b3e1d1867f2f53" },
+  { address = "0x004144C0", size = 38, sha256 = "60d0b359bfb4db0921a54322006d9be77ddc6841353d4dce10d411ed4ca53bb6" },
+  { address = "0x004144F0", size = 58, sha256 = "2e4bb465cfc9f7274b489dcf5ad87e95b28787a004c79be96ef4aa29eb545edb" },
+  { address = "0x00414590", size = 45, sha256 = "43c1dfc2618291dd897c64ff989383b97c361931522ae5f1d34a99131c9f053a" },
+  { address = "0x004145C0", size = 45, sha256 = "15c46a7a8285a45abbb1b2fe6666b6fec0b2e7c110f97716b19451b48fe0ffba" },
 ]
 required_direct_edges = [
   { caller = "0x00412E10", site = "0x00412E51", target = "0x004139D0" },
   { caller = "0x004139D0", site = "0x00413A16", target = "0x00413BE0" },
   { caller = "0x004139D0", site = "0x00413A2F", target = "0x00413EC0" },
+  { caller = "0x00413EC0", site = "0x00413FAF", target = "0x004145C0" },
+  { caller = "0x00413EC0", site = "0x00413FD0", target = "0x00414590" },
+  { caller = "0x00413EC0", site = "0x0041406A", target = "0x00414490" },
+  { caller = "0x00413EC0", site = "0x004140B5", target = "0x004144C0" },
+  { caller = "0x00413EC0", site = "0x004140CA", target = "0x00414490" },
+  { caller = "0x00413EC0", site = "0x004140D7", target = "0x004144F0" },
+  { caller = "0x00414490", site = "0x004144A7", target = "0x004145C0" },
 ]
 required_dword_values = [
   { address = "0x00413EC6", value = "0x006BE180" },

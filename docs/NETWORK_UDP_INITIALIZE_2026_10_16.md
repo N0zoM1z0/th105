@@ -1,5 +1,22 @@
 # UDP initialization and native worker ownership
 
+## Exact peer-vector growth through the mixed worker link
+
+`vector<NetworkInitializePeer20>::_Insert_n @ 0x00413EC0` now matches all
+**590 callable bytes**, two alignment bytes and **177 EH bytes**, including
+both catches at `0x00414039` and `0x00414045`. In `NetworkInitializePeerGrowth.hpp`
+the reallocation copies from const pointers into the new buffer. The two
+in-place moves still call the SDK's outlined mutable `_Umove`. With mutable
+sources on all paths, VC8 either inlines the in-place moves into their copy
+calls (613 bytes) or outlines the reallocation copies too (560 bytes).
+
+The five linked support bodies also match: `_Umove`, `fill`, backward move,
+uninitialized fill and uninitialized copy. The mutable and const copy
+instantiations both match the native entry at `0x004145C0`. The eight bodies
+in this assignment/erase/growth chain total **1,044 exact callable bytes**;
+the independently proven allocator remains exact. Reproduce the complete
+chain and EH with `scripts/repo-python scripts/linked_peer_allocator_origins.py`.
+
 ## Exact peer assignment and range erase
 
 The real mixed worker link reproduces `_Assign_n @ 0x004139D0` (120)
@@ -17,14 +34,9 @@ moves its receiver to EDI and expands the exact 14-byte entry to 16. This
 is a separate compiler-origin link, not a replacement for the 441-byte
 initializer candidate below.
 
-Growth `_Insert_n @ 0x00413EC0` is **590 bytes** with catch entries at
-`0x00414039` and `0x00414045`. The mixed link emits **613 bytes**, including
-both catches and the continuation after them. The target calls unchecked
-copy directly in the reallocation path and calls `_Umove` in the two
-in-place paths. The mixed link reduces the in-place moves to copy calls
-too. The `/Ob0` and `/O2` split-provider controls produce
-476 and 641 bytes respectively, including their continuations; measuring
-only to the first catch symbol undercounts both. See
+The earlier `/Ob0` and `/O2` split-provider growth controls produce 476
+and 641 bytes respectively, including both catches and their continuations.
+Measuring only to the first catch symbol undercounts both. See
 `build/udp-init-current/cont36-growth-complete-extents.log`.
 
 ## Compare the full initializer with the native vector call and thread addresses

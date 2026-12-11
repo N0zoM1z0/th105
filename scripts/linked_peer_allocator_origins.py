@@ -127,6 +127,99 @@ def qualify_assignment(pe,functions,symbols,owner,parent,read):
     return results
 
 
+def qualify_growth(pe,functions,symbols,owner,read):
+    address=0x413ec0
+    peer='NetworkInitializePeer20@th105@@'
+    def member(prefix,member_owner):
+        names=[n for n in symbols if n.startswith(prefix)]
+        require(len(names)==1,'expected one growth member: '+prefix)
+        return names[0],named(symbols,names[0],member_owner)
+
+    name,start=member('?_Insert_n'+PEER_VECTOR,'i '+owner)
+    handler_name='__ehhandler$'+name
+    handler=named(symbols,handler_name,'CIL library: CIL module')
+    src=lambda a,n:pe.get_data(a-core.IMAGE_BASE,n)
+    word=lambda a:struct.unpack('<I',src(a,4))[0]
+    native_word=lambda a:struct.unpack('<I',read(a,4))[0]
+    info=word(handler+28)
+    unwind,tries=word(info+8),word(info+16)
+    binding=lambda symbol,a,t,n,kind:dict(symbol=symbol,source_address=a,address=t,size=n,kind=kind)
+    roles={}
+    for symbol,export,to in [('??3@YAXPAX@Z','??3@YAXPAX@Z',0x6898ea),
+                             (bad.THROW,'_CxxThrowException',0x68a153),
+                             ('___CxxFrameHandler3','__CxxFrameHandler3',0x6899e7)]:
+        roles[byte.import_callable(pe,functions,symbols,symbol,export)]=(symbol,to)
+    check='@__security_check_cookie@4'
+    roles[named(symbols,check,'msvcrt:secchk.obj')]=(check,0x689d25)
+    cookie=named(symbols,'___security_cookie','msvcrt:gs_cookie.obj')
+    require(core.pe_data(pe,cookie,4)==read(0x6f7a88,4),'peer growth cookie differs')
+    leaves=[]
+    for prefix,t,n,pad,member_owner in (
+        ('?_Xlen'+PEER_VECTOR,0x40aaf0,0,(), 'i '+owner),
+        (SYMBOL,0x413c60,0,(), 'i '+owner),
+        ('??$_Umove@PAU'+peer,0x414490,34,(),owner),
+        ('??$fill@PAU'+peer,0x4144c0,38,(0x4144cd,), 'i '+owner),
+        ('??$_Unchecked_move_backward@PAU'+peer,0x4144f0,58,(), 'i '+owner),
+        ('??$_Uninit_fill_n@PAU'+peer,0x414590,45,(0x41459d,), 'i '+owner),
+        ('??$_Uninit_copy@PAU'+peer,0x4145c0,45,(0x4145cd,), 'i '+owner),
+        ('??$_Uninit_copy@PBU'+peer,0x4145c0,45,(0x4145cd,), 'i '+owner),
+    ):
+        sym,a=member(prefix,member_owner)
+        roles[a]=(sym,t)
+        if n:leaves.append((a,t,n,pad))
+
+    def compare(a,t,n,pad=(),refs=(),entries=(),tail=False):
+        raw=src(a,n)
+        data,rel,absolute=core.canonicalize(raw,a,t,[],roles.__getitem__,
+            (core.IMAGE_BASE,core.IMAGE_BASE+pe.OPTIONAL_HEADER.SizeOfImage),(0x400000,0x706000),
+            internal_refs=list(refs),alignment_sites={a+q-t for q in pad},extra_entries=tuple(entries),tail=tail)
+        require(data==read(t,n),f'peer growth bytes differ at {t:#x}')
+        core.validate_body_relocations(pe,a,n,absolute)
+        return dict(address=hex(t),size=n,sha256=digest(data),calls=rel,absolute=absolute)
+
+    def metadata(a,t,n,fields=()):
+        raw=bytearray(src(a,n))
+        for offset,value in fields:
+            struct.pack_into('<I',raw,offset,value)
+        core.validate_body_relocations(pe,a,n,[dict(field_offset=i) for i,_ in fields])
+        require(raw==read(t,n),f'peer growth EH table differs at {t:#x}')
+        return dict(address=hex(t),size=n,sha256=digest(raw))
+
+    target_info=0x6e4918
+    eh=[compare(handler,0x6be180,37,refs=[binding('FuncInfo',info,target_info,36,'eh_info')],tail=True),
+        metadata(info,target_info,36,[(8,0x6e48b0),(16,0x6e48f0)]),metadata(unwind,0x6e48b0,32)]
+    entries=[]
+    for i,entry in enumerate((0x414039,0x414045)):
+        row,native_row=tries+20*i,0x6e48f0+20*i
+        catch,native_catch=word(row+16),native_word(native_row+16)
+        ca=word(catch+12)
+        require(ca-start==entry-address and native_word(native_catch+12)==entry
+                and any(s.startswith('__catch$'+name+'$') for s,_ in functions.get(ca,[])),
+                'peer growth catch ownership differs')
+        entries.append(ca)
+        eh.extend([metadata(row,native_row,20,[(16,native_catch)]),metadata(catch,native_catch,16,[(12,entry)])])
+    body=compare(start,address,590,refs=[binding(handler_name,handler,0x6be180,37,'eh_handler'),
+        binding('___security_cookie',cookie,0x6f7a88,4,'runtime')],entries=entries)
+    require(len(body['calls'])==15 and min(a for a in functions if a>start and a not in entries)==start+592,
+            'unexpected call inventory or end of peer growth')
+    trailing=src(start+590,2)
+    require(trailing==read(address+590,2)==b'\xcc\xcc','peer growth alignment differs')
+    core.validate_body_relocations(pe,start+590,2,[])
+    padding=dict(address=hex(address+590),size=2,sha256=digest(trailing))
+    support=[]
+    for a,t,n,pad in leaves:
+        require(core.linked_body(pe,functions,a)==src(a,n),f'peer growth support extent differs at {t:#x}')
+        leaf=compare(a,t,n,pad)
+        pad_size=-(t+n)%16
+        if pad_size:
+            require(src(a+n,pad_size)==read(t+n,pad_size)==b'\xcc'*pad_size,
+                    f'peer growth support alignment differs at {t:#x}')
+            core.validate_body_relocations(pe,a+n,pad_size,[])
+        leaf['alignment_bytes']=pad_size
+        support.append(leaf)
+    return dict(body=body,alignment=padding,eh=eh,support=support)
+
+
 def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
     callmap={byte.import_callable(pe,functions,symbols,n,exp):(n,target)for n,(exp,target)in IMPORTS.items()}
     throw=byte.native_throw(game,read)
@@ -178,8 +271,9 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
     require(entry_bytes==read(0x41d7b0,14),'network existing receive entry is not whole canonical')
     core.validate_body_relocations(pe,entry,14,entry_refs)
     assignment=qualify_assignment(pe,functions,symbols,owner,parent,read)
+    growth=qualify_growth(pe,functions,symbols,owner,read)
     return dict(address='0x00413C60',size=81,symbol=SYMBOL,sha256=digest(canonical),source_va=hex(start),
-                assignment=assignment,
+                assignment=assignment,growth=growth,
                 unaccepted_parent=dict(symbol=PARENT,source_size=len(parent_raw),native_size=441),
                 existing_entry=dict(address='0x0041D7B0',size=14,sha256=digest(entry_bytes)),
                 calls=calls,inventory_hits=hits,throw=throw,metadata=metadata,support=support,masked_bytes=0,unequal_bytes=0)
@@ -197,7 +291,7 @@ def validate(rule,selected,rows,read,target_sha):
                      validator_sha256=core.sha(Path(__file__)),metadata_validator_sha256=core.sha(Path(bad.__file__)),
                      import_validator_sha256=core.sha(Path(byte.__file__)),
                      anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),
-                     scope='native peer allocation, assignment and erase; no initializer or growth-body credit')
+                     scope='native peer allocation, assignment, erase and growth; initializer not matched')
         output=ROOT/'build/origin-anchors/linked-peer-allocator.json';output.parent.mkdir(parents=True,exist_ok=True)
         output.write_text(json.dumps(proof,indent=2)+'\n');return []
     except (OSError,ValueError,KeyError,TypeError,RuntimeError,struct.error,pefile.PEFormatError)as exc:
