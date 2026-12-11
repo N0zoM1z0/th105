@@ -13,13 +13,34 @@ and width before loading the handle into ECX and moves the gauge pointer
 through EDX into ESI. The call stays at `0x0040B72B` and the mode adjustment
 is the native `SUB EAX,2`.
 
-Only the tag and index stack displacements (`0x0040B70B`, `0x0040B713`)
-still differ in the 39-byte argument span. The full loader improves from
-88 to **85 differences in 2,696 bytes**. All seven switch words, 48 relative
-calls and 120 EH bytes replay. The other 29 CSV payloads are unchanged;
-the standalone gauge, three base virtuals and linked `CNumber::initialize`
-still match. See `build/design-current/cont19-{design-coverage,linked-csv}.json`.
-The next problem in this arm is stack placement, not call scheduling.
+Only the tag and index displacements (`0x0040B70B`, `0x0040B713`) differ in
+the 39-byte argument span. This fixes 35 argument bytes but introduces 32
+scheduling differences in the following position and flip reads. The selected
+loader is **85 differences in 2,696 bytes**. All seven switch words, 48 relative
+calls and 120 EH bytes replay; the other 29 CSV payloads, the standalone gauge,
+three base virtuals and linked `CNumber::initialize` are unchanged. See
+`build/design-current/cont19-{design-coverage,linked-csv}.json`.
+
+### Separate the read scheduling from stack placement
+
+The earlier source at `7095bf6c` reproduces the 65-byte read sequence
+`[0x0040B730,0x0040B771)`. Both forms reach `Schedule` with the same
+registers and tuple order in that sequence. The older scheduling graph
+places a memory dependency from each coordinate `FSTP` to the next reader
+vtable load; the selected graph omits both edges and hoists the loads ahead
+of the arguments. Naming the gauge receiver before the tag in the older
+source reproduces the 32 new differences even without altering its
+argument span. Wrapping coordinate reads or naming their destinations did
+not restore the dependencies. Compare `build/design-current/cont20-schedule-dag/{old,selected}.log`
+and `cont20-gauge-alias-frontier.log` before trying more read wrappers.
+
+The selected link still produces the same 28 stack colors as before the
+gauge change. Column and converted spacing occupy different colors from
+the target, so reordering equal-ranked groups alone cannot fix the number
+arm. The current read-only trace is
+`build/design-current/cont20-trace/selected.log`. Splitting handle validation
+from the fetch in the number arm is neutral by itself; staging both values
+by value shrinks the body and moves other cases.
 
 ## The aligned range-error helper matches with a real COFF caller
 

@@ -78,8 +78,8 @@ Elements stride 28 bytes: string storage at +4, length at +14 and capacity at
 +18; capacities below 16 select inline storage. Checked vector indexing is
 inlined in the target. The native VC8 map/vector/string source is a supported
 container hypothesis; its physical sizes, checks and search semantics agree.
-The compiler helper remains separately in origin review, without exclusion
-or authored-byte credit from this checkpoint.
+The compiler helper is now excluded from authored totals under
+`vc8-package-map-find-106a`.
 
 The target hashes `strlen(path)` bytes with the existing case-insensitive CRC
 at `406930`. If no key matches, it returns zero without writing outputs. A
@@ -159,9 +159,9 @@ vector indexing. It specializes the search differently: its container becomes
 a fixed global, key travels in EBX and no stack argument is popped. The target
 retains a generic ESI container argument and stack key. This is a concrete
 visibility/partition difference, not proof of a unique original TU or source
-spelling. The second real caller, index insertion/update at `41BCF0`, remains
-unreconstructed at this checkpoint; see the later
-[registration/lifetime review](PACKAGE_INDEX_UPDATE_2026_10_19.md).
+spelling. This trial predates the later
+[exact registration caller](PACKAGE_INDEX_UPDATE_2026_10_19.md#match-the-private-registration-through-the-exact-archive-loader)
+at `0x0041BCF0`, which shares the exact 117-byte lookup with the opener.
 An installed RTM link attempt failed to load `msobj80.dll`;
 it provides no RTM code-generation comparison.
 

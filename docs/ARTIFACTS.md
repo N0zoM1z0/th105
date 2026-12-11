@@ -18,8 +18,16 @@ Scripts in `build/` are private diagnostics, not prerequisites for configured
 builds. Trial objects, DLLs, maps and import libraries may have been removed;
 rerun the corresponding build recipe before running a replay-only script.
 Keep the source, recipe and a small result for an open question, not every
-compiled variant. Preserve unusual provider inputs only when they cannot be
-recreated cheaply. Preserve the Reimu closure recipe in
+compiled variant. For the current Design work, keep the `cont20-trace` and
+`cont20-schedule-dag` logs in `build/design-current/`. After rebuilding the
+CSV link, `cont20_trace_design.py selected` and `cont20_io_schedule_dag.py`
+there regenerate the read-only traces and disposable link outputs. The DAG
+recipe uses `cont20-gauge-old-7095bf6c.cpp` as its older source control.
+For the matched Scenario interpreter, use its configured unit and checked-in
+EH audit instead of replaying old trial objects.
+
+Preserve unusual provider inputs only when they cannot be recreated
+cheaply. Preserve the Reimu closure recipe in
 `.analysis/reimu-object-owner-closure-20261022/` and the font stack context
 in `.analysis/font-markup-stack-20261021/`.
 

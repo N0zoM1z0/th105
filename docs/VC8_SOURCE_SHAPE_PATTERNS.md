@@ -215,7 +215,7 @@ The evidence:
   fields. Its 99-byte word-copy erase at `0x40C270` independently matches the
   handle-class vector; scalar COFF erase uses a 90-byte `memmove_s` body.
   The earlier all-CIL background control did not recover this boundary. See
-  [the loader investigation](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#selected-context).
+  [the handle-vector investigation](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#exact-handle-vector-insertion-boundary).
 - With class-typed handle fields and the class overload, the parked
   in-memory handle tests become exact: `Character_dtor` 0x462CE0 (905),
   `GuideOverlay::~GuideOverlay` 0x43F330, `ProfileEditor168::update_selection`
@@ -599,12 +599,13 @@ simple leaves is `(symbol << 6) & 0xFFFF` for type-3 temporaries and
 `((symbol ^ (symbol >> 16)) & 0x7FF) << 5` for named locals. A dereferenced
 local in the traced path uses `(((symbol << 6) << 8) + 8) & 0xFFFF`.
 
-Compare both the differing site and nearby matching sorts. The
-[Scenario continuation](SCENARIO_COMMAND_UPDATE_2026_10_25.md#use-the-converted-length-for-both-continuation-endpoints-2026-12-10)
-closes one sum through a converted length reference. The
-[UDP probe worker](NETWORK_UDP_PROBE_WORKER_2026_10_16.md) closes the address
-sum by giving the real per-peer operation an inline scope. Do not move the
-symbol numbers with inert parameters or locals.
+Compare both the differing site and nearby matching sorts. The exact
+[Scenario continuation](SCENARIO_COMMAND_UPDATE_2026_10_25.md#reuse-the-storage-pointer-local-in-both-continuation-checks)
+reloads the data pointer into its original local. Both reloads keep that
+symbol instead of acquiring heavier temporary symbols, restoring the two
+native addition destinations. The [UDP probe worker](NETWORK_UDP_PROBE_WORKER_2026_10_16.md)
+closes its address sum by giving the real per-peer operation an inline
+scope. Do not move symbol numbers with inert parameters or locals.
 
 ## Parked residuals (tried, still nonexact)
 
