@@ -3,9 +3,24 @@
 Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-The selected parser in `exact-first-text-font-renderer` has **32 differing
-bytes over 1,744**, down from 199 in the previous COFF context. The 326-byte
-renderer is exact.
+The selected parser in `exact-first-text-font-renderer` has **31 differing
+bytes over 1,744**. The 326-byte renderer is exact.
+
+## Borrow the stock deque count for the two argument-taking tags
+
+Both argument-taking tags now read a borrowed reference to the stock
+deque's count. Unlike a value snapshot, the reference does not move or
+combine either count test. It corrects the `LEA` at `0x004120E2`
+(`0x0B` → `0x19`) with no other payload changes. The constructor, renderer,
+both deque helpers, all 63 calls and 12 absolute fields, and all 170 EH
+bytes replay. The other text-font units retain their existing matches.
+
+The C2 trace puts the head (`+0x0C`, symbol `0x2C3`) ahead of the count
+(`+0x10`, symbol `0x2C0`) in the post-grow sum. Its `.text` agrees with the
+configured build. A finished-count snapshot shortens the body; borrowing
+only for Ruby does not change the LEA. See
+`build/markup-next/cont31-borrow-proof.json` and `cont31-count-trace/trace.log`.
+The next mismatch is `<br>`'s horizontal result register at `0x004121AE`.
 
 ## Compare the private parser through its renderer
 
@@ -14,7 +29,7 @@ public entries used by the parser. `operator[]` at `0x00412980` matches
 94/94 bytes with three checked failure calls; `_Tidy` at `0x0040FF90`
 matches 152/152 with three delete calls. This replaces their standalone
 COFF checks with checks in the actual parser link. The renderer still
-matches 326/326, and the parser still differs in 32 bytes with exact EH.
+matches 326/326. This baseline parser differed in 32 bytes with exact EH.
 Report: `build/markup-next/goal-linked-deque-unit.json`.
 
 `exact-first-text-font-renderer` now compares the parser itself through the
@@ -72,9 +87,9 @@ parser changes only at `0x004120E2` (`0x0B` to `0x19`), from **32 to 31
 of 1,744 differing bytes**. The renderer, 63 relative call sites, 12
 absolute fields, FuncInfo, unwind map and all four cleanup actions replay.
 Writing count before head also fixes the LEA, but reverses two zero stores
-at entry. Keep the stock VC8 constructor in the selected source; look for
-an earlier real use of the count subobject that preserves both the
-initialization stores and the SDK implementation.
+at entry. The selected borrow preserves both the initialization stores and
+the stock SDK constructor. Caching the predicate also changes the LEA but
+adds work before tag dispatch and moves later code (`cont31-word-counts.log`).
 
 The configured comparison is `build/markup-next/cont24-configured.json`.
 Read-only traces are under `build/markup-next/cont24-deque-symbols/`; the

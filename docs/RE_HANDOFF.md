@@ -50,7 +50,7 @@ selecting a source change. A private trace is not exact evidence for a new unit.
 
 | Root | Current baseline and next question |
 | --- | --- |
-| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#creating-the-count-subobject-first-fixes-the-deque-lea-in-a-control) | **32 / 1,744** selected. A scratch constructor control fixes the deque `LEA` by creating the count subobject first. Keep the stock constructor and look for the same order through a real count use. The renderer, deque helpers and EH already match. |
+| [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#borrow-the-stock-deque-count-for-the-two-argument-taking-tags) | **31 / 1,744**. Borrowing the count for both argument-taking tags fixes the deque `LEA` with the stock constructor. The remaining differences begin at `<br>` register allocation, `0x004121AE`. The renderer, deque helpers and EH match. |
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#load-the-admission-slot-from-the-checked-vector-storage) | **23 / 1,355** in the diagnostic linked rejection context, not the configured COFF request match. Resolve interference between the admission pair and final send size. |
 | [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switches and raw direct-color arms match. The shared direct-format row takes the incoming `bits` slot before the WORD index or DWORD stride can use it. Splitting declaration scopes did not change that choice. |
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md) | Separate linked controls recover the 118-byte startup or the catch/continuation. The exact EH-table control adds two unwanted state stores. |

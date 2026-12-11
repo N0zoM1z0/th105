@@ -313,6 +313,15 @@ static __forceinline bool markup_is(const std::string &tag, const char *name, si
 #endif
 }
 
+typedef std::deque<std::string> MarkupWords;
+struct MarkupWordCount : MarkupWords {
+    static __forceinline const size_type &storage(const MarkupWords &words)
+    {
+        size_type MarkupWords::*const member = &MarkupWordCount::_Mysize;
+        return words.*member;
+    }
+};
+
 // The separate COFF parser keeps this register interface at the CIL call.
 #ifdef TH105_SEPARATE_FONT_MARKUP
 int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner194 *font,
@@ -361,6 +370,9 @@ static int __stdcall parse_text_markup(
             }
         }
         delete[] buffer;
+        // Borrow the count used by the two argument-taking tags without
+        // reading it before either tag has been recognized.
+        const size_t &word_count = MarkupWordCount::storage(words);
         if (markup_is(words[0], "br", 2)) {
             const TextFontConfig128 &config = font->config_00c;
             const int next_x = config.origin_x_118 + config.outline_111;
@@ -368,7 +380,7 @@ static int __stdcall parse_text_markup(
             font->cursor_y_138 += delta_y;
             font->cursor_x_134 = next_x;
         } else if (markup_is(words[0], "ruby", 4)) {
-            if (words.size() > 1) {
+            if (word_count > 1) {
                 struct RubyOrigin { int y, x; };
                 const RubyOrigin origin = {font->cursor_y_138, font->cursor_x_134};
                 font->saved_y_190 = origin.y;
@@ -435,7 +447,7 @@ static int __stdcall parse_text_markup(
         } else if (words[0] == "/accent") {
             font->accent_16c = 0;
         } else if (words[0] == "color") {
-            if (words.size() > 1) {
+            if (word_count > 1) {
 #if defined(TH105_TEXT_FONT_LINKED) && !defined(TH105_FONT_MARKUP_PROVIDER) && !defined(TH105_FONT_MARKUP_CIL)
                 const unsigned char r = (decode_markup_hex(words[1].at(0)) << 4) | decode_markup_hex(words[1].at(1));
                 const unsigned char g = (decode_markup_hex(words[1].at(2)) << 4) | decode_markup_hex(words[1].at(3));
