@@ -1,5 +1,24 @@
 # Sequence advance: genuine deque control
 
+## The selected pop shares an integer zero
+
+The current `/GS-` replay of `0x0045D040` emits 190 bytes, not the 198 bytes
+reported for an earlier source. Its checked front and non-virtual sprite
+teardown are already in place. It shares ECX for the inner empty test, two
+head clears and the first checked-index argument. The target uses separate
+immediates for those operations. The tail also chooses different registers
+for the second record ID and the health load.
+
+Testing the count against one removes the shared zero, but C2 instead keeps
+one in ECX for the guard and head increment; that control emits 201 bytes.
+Binding a separate remaining count restores the native inner test and zero
+stores, but replaces `ADD [count],-1` with a load, `SUB` and store. This is a
+203-byte control, not a better source. Naming the second lookup's ID or a
+short health value did not recover the target tail. Keep the SDK pop.
+The 118-byte readiness check and 346-byte consume caller remain exact.
+See `build/sequence-advance-cont6-formal.json` and
+`build/sequence-advance-cont6/{count,tail,profile}.log`.
+
 The new fully matching rotation and implicit sprite copy motivated a bounded
 check of the existing source-present advance at 45D040. The canonical native
 body remains 198 bytes, SHA-256
