@@ -680,6 +680,49 @@ confidence = "observed"
 evidence = "SHA-pinned VC8 SP1 compilation of the tracked scenario-event name map accessor emits an inventory-unique raw-exact 105-byte std::map<int, String28>::find COMDAT matching current 0x006A4D60; current authored accessor 0x0043BF80 calls this exact specialization on g_scenario_event_name_map."
 
 [[rules]]
+id = "vc8-gamepad-state-vector-growth-106a"
+addresses = ["0x0040DC80", "0x0040DE50", "0x0040E240", "0x0040E510", "0x0040E610", "0x0040E640", "0x0040E670", "0x0040E6A0", "0x0040E6F0"]
+expected_count = 9
+expected_bytes = 1225
+expected_names = ["sub_40DC80", "sub_40DE50", "sub_40E240", "sub_40E510", "sub_40E610", "sub_40E640", "sub_40E670", "sub_40E6A0", "sub_40E6F0"]
+origin = "compiler_generated"
+subsystem = "input"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Exact initializer and shutdown call the SDK vector<RawGamepadState> assignment and clear. Both share the 75-byte checked erase copy. The real VC8 LTCG graph reproduces seven complete bodies (476 bytes). The complete 715-byte _Insert_n with two catches and its 34-byte uninitialized-move wrapper are compiler-owned but not reproduced. See docs/DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md."
+required_body_hashes = [
+  { address = "0x0040DC80", size = 62, sha256 = "1255f0297a959436670f7a30e1e57383ce5e561bdd48b543e222c86391b8e7bc" },
+  { address = "0x0040DE50", size = 132, sha256 = "e651d6b3a02db91b26f7889212dd3cdec444c2e4b97b522008b2422cd839a90b" },
+  { address = "0x0040E240", size = 715, sha256 = "13c38a0345898c17cbebdd8dd3f892da50722cfac356a97ff4a8b54df823b224" },
+  { address = "0x0040E510", size = 75, sha256 = "b935173f955bb132bec2d6eb6b04848ca34ba264ba2e27f3509f73a812dfc19c" },
+  { address = "0x0040E610", size = 34, sha256 = "102a0da788666d6b2a829569a0cc336723c2495897c752c75570c03b15fde936" },
+  { address = "0x0040E640", size = 38, sha256 = "e9e086a23c74e6be0ab69a3deb2dcd68d5e86e32f0e793491a603a73b31a3be7" },
+  { address = "0x0040E670", size = 45, sha256 = "90b9e47fcd0c5a86d4646502199075a76286d1db701fcb21e8b330d85c64e465" },
+  { address = "0x0040E6A0", size = 79, sha256 = "317d49c2497e07b862c53bdb3093cf968c5a53d99c7efb30a352f8697c5fd0df" },
+  { address = "0x0040E6F0", size = 45, sha256 = "961eacd670886645f22060af5b4682cba1dac567655cc167e28d18ece054e883" },
+]
+required_direct_edges = [
+  { caller = "0x0040D3F0", site = "0x0040D50F", target = "0x0040DC80", caller_status = "matching" },
+  { caller = "0x0040D620", site = "0x0040D6B9", target = "0x0040DE50", caller_status = "matching" },
+  { caller = "0x0040DC80", site = "0x0040DCAD", target = "0x0040E510" },
+  { caller = "0x0040DE50", site = "0x0040DE97", target = "0x0040E510" },
+  { caller = "0x0040DE50", site = "0x0040DEBB", target = "0x0040E240" },
+  { caller = "0x0040E240", site = "0x0040E367", target = "0x0040E6F0" },
+  { caller = "0x0040E240", site = "0x0040E384", target = "0x0040E670" },
+  { caller = "0x0040E240", site = "0x0040E449", target = "0x0040E610" },
+  { caller = "0x0040E240", site = "0x0040E49E", target = "0x0040E640" },
+  { caller = "0x0040E240", site = "0x0040E4B7", target = "0x0040E610" },
+  { caller = "0x0040E240", site = "0x0040E4D7", target = "0x0040E6A0" },
+  { caller = "0x0040E610", site = "0x0040E627", target = "0x0040E6F0" },
+]
+required_dword_values = [
+  { address = "0x0040E246", value = "0x006BE3B0" },
+  { address = "0x006BE3CC", value = "0x006E4BCC" },
+  { address = "0x006E4B90", value = "0x0040E403" },
+  { address = "0x006E4BA0", value = "0x0040E40F" },
+]
+
+[[rules]]
 id = "vc8-generated-direct-input-vectors-106a"
 vc8_generated_anchor_file = "config/vc8-generated-direct-input-vector-origin-anchors.toml"
 expected_count = 15

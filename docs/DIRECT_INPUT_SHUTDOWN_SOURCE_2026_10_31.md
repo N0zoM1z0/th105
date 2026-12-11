@@ -1,4 +1,4 @@
-# Complete DirectInput shutdown policy, nonexact
+# DirectInput shutdown and gamepad state vector
 
 ## Exact under LTCG with out-of-line vector clears (2026-12-09)
 
@@ -71,7 +71,35 @@ clear helpers; it does not broaden the old raw-key-state alias.
 scripts/repo-python scripts/build.py --unit exact-first-directinput-shutdown-linked --compare --json
 ```
 
-The three clears are still review candidates. Their identity edges from the
-exact caller (`0x0040D505`, `0x0040D50F`, `0x0040D519`) are verified, but adding
-them to the STL caller-identity rule needs a full origin census run, which
-was stopped for lack of memory on 2026-12-09.
+## The gamepad state vector shares its copy across initialization and shutdown
+
+The checked `std::vector<RawGamepadState>` stores 80-byte elements. The exact
+initializer `0x0040D620` calls `_Assign_n` at `0x0040DE50`; the exact shutdown
+`0x0040D3F0` calls `clear` at `0x0040DC80`. Both call the same 75-byte
+`stdext::unchecked_copy` at `0x0040E510`.
+
+The configured `exact-first-application-bootstrap-linked` image reproduces
+all **132 bytes** of `_Assign_n` after replaying six calls and the security
+cookie reference. The copy, fill, uninitialized fill, backward move and
+uninitialized copy at `0x0040E510`, `0x0040E640`, `0x0040E670`, `0x0040E6A0`
+and `0x0040E6F0` match without relocations. In a scratch link with the real
+bootstrap and shutdown together, the `/Ob0` CIL `clear()` calls the same exact
+copy and matches all **62 bytes** after three call relocations. The separate
+shutdown link still matches the 331-byte caller but emits a 65-byte clear
+with a different copy. The seven reproduced helpers account for **476
+compiler-owned bytes**.
+
+`_Insert_n` at `0x0040E240` is **715 bytes**, including catch entries
+`0x0040E403` and `0x0040E40F` from FuncInfo `0x006E4BCC`. The linked candidate
+is **746 bytes**. It inlines a final `size()` after the growth calculation
+where the target calls `0x0040DE30`. In the two paths that fit existing
+capacity, the candidate calls `0x0040E6F0` directly instead of keeping the
+34-byte wrapper at `0x0040E610`. A separate ordinary CIL instantiation or
+adding the real shutdown caller leaves the growth body unchanged; forcing
+`size()` out of line through COFF also changes `_Assign_n`. Keep the stock
+SDK and the selected links while investigating the per-call inline decisions.
+
+Evidence is in `build/application-bootstrap-work/cont25-gamepad/`:
+`proof.json`, `shutdown-helper-proof.json`, `trials.json` and both configured
+comparisons. The origin rule pins the nine complete native bodies and their
+edges. The pointer and button-count clears remain separate review candidates.
