@@ -93,8 +93,11 @@ The existing `/EHsc` units keep their own profiles. The bracket-set chain
 from `0x006ADCD0` through `0x006AAA00` to the collation lookup at `0x006A6D20`
 now also replays with all EH. `create_startmap`, `unescape_character`, and
 `parse_set` match as [complete switch payloads](BOOST_COMPACT_SWITCH_PAYLOAD_2026_10_31.md#three-more-complete-payloads-under-ehs).
-Their remaining library neighbors still need individual comparison. Keep the
-Scenario and Design roots as the largest nonexact authored priorities.
+Their remaining library neighbors still need individual comparison. In the
+archive link, the exact loader now gives a formal 162-byte `push_back`
+comparison at `0x0041C270`. The downstream [checked insertion](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader)
+still passes its receiver in ECX instead of on the stack. Keep Scenario and
+Design as the largest nonexact authored priorities.
 
 The last full audit reported stale anchors for the select-base constructor,
 two receive-link allocator lists and network tree erase. This did not block

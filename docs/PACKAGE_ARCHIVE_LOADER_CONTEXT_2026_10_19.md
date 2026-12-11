@@ -21,6 +21,25 @@ scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --comp
 
 See `build/package-loader-work/sol-turn15-store-and-loader-formal.json`.
 
+The same archive-store unit now compares the actual `vector<string>::push_back`
+from the exact loader's call at `0x0041BB47`. All 162 bytes at `0x0041C270`
+match, including the calls to uninitialized fill, the invalid-parameter
+handler and single-element insert. The caller witness follows the original
+nine-byte tail wrapper, reuses the loader's verified padding at `0x0041BC0D`,
+and still requires a fresh complete loader replay. See
+`build/package-loader-work/active-push-unit-formal.json`.
+
+The harder insertion path is still open. In `0x0041C4D0`, the native call
+at `0x0041C53F` passes the vector receiver as the last push. The real CIL
+candidate otherwise has the same instruction sequence, but loads ECX at
+that site instead. The native `_Insert_n` candidate at `0x0041C910` ends
+with `RET 0x10`; the archive link's private instance uses `RET 0x0C`. Keeping
+it public produces the right cleanup width but the wrong argument layout:
+it restores a count push and still uses ECX for the receiver. The public
+control is 853 bytes, versus 812 native. Keep the private link and check
+which input makes LTCG choose the target's stack receiver; simply matching
+`RET 0x10` is not enough. See `build/package-loader-work/active-insert-cil.log`.
+
 ## Recover the archive path frame
 
 Using VC8 `_MAX_PATH` for the buffer passed to filename registration restores

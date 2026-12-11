@@ -1537,7 +1537,13 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
                 raise ValueError("private tail destination must be the actual linker static symbol")
     else:
         start = source_function_start(function, functions, exports, cil_owner)
-    parent = source_function_start(caller, functions, exports, cil_owner)
+    if through_exact and caller.get("private_from", {}).get("tail") is True:
+        # A tail-forwarded parent may only exist in the linker's static map.
+        anchor = private_caller_witness(caller, unit, pe, functions, exports, cil_owner,
+                                        ledger, read_target, map_text=map_text)
+        parent = int(anchor["source_callee_va"], 0)
+    else:
+        parent = source_function_start(caller, functions, exports, cil_owner)
     source = linked_body(pe, functions, parent)
     target_parent, target_start = int(caller["address"], 0), int(function["address"], 0)
     target_size = int(caller_row["size"], 0)
@@ -1572,7 +1578,11 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
             source, parent, target_parent, target_size, read_target, caller_only=True)
         source_switches, target_switches = source_table["switches"], target_table["switches"]
         source = source[:source_table["code_size"]]
-    source_instructions = decode_closed_body(source, parent, switches=source_switches)
+    parent_padding = caller.get("alignment_sites", []) if through_exact else []
+    target_padding = {int(site, 0) for site in parent_padding}
+    source_padding = {parent + site - target_parent for site in target_padding}
+    source_instructions = decode_closed_body(source, parent, switches=source_switches,
+                                             alignment_sites=source_padding)
     eh_caller = "caller_eh" in contract
     if eh_caller:
         from linked_caller_eh import validate as validate_caller_eh
@@ -1595,6 +1605,7 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
                 or report.get("source_body_sha256") != hashlib.sha256(source).hexdigest()
                 or report.get("target_sha256") != hashlib.sha256(target).hexdigest()
                 or report.get("object_compared_sha256") != report.get("target_sha256")
+                or report.get("compared_alignment_sites", []) != parent_padding
                 or ("private_from" in caller and not report.get("private_caller_witness"))):
             raise ValueError("private child requires a fresh complete exact replay of its private caller")
         validate_body_relocations(pe, parent, len(source), report["validated_data_references"])
@@ -1611,7 +1622,8 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
                 "source_caller_symbol": caller["symbol_base"], "source_caller_va": f"0x{parent:08X}",
                 "source_caller_sha256": hashlib.sha256(source).hexdigest(),
                 "target_caller_sha256": hashlib.sha256(target).hexdigest()}
-    target_calls = [i.address for i in decode_closed_body(target, target_parent, switches=target_switches)
+    target_calls = [i.address for i in decode_closed_body(target, target_parent, switches=target_switches,
+                                                            alignment_sites=target_padding)
                     if i.size == 5 and i.bytes[0] == 0xe8 and i.operands[0].imm == target_start]
     if (len(source_calls) != len(sites) or target_calls != [int(site, 0) for site in sites]
             or through_exact and [site - parent for site in source_calls]

@@ -551,6 +551,54 @@ class LinkedPeTests(unittest.TestCase):
         f.pop('exact_caller_replay')
         with self.assertRaises(ValueError):linked.private_caller_witness(**f)
 
+    def test_exact_private_parent_from_static_tail_with_verified_padding(self):
+        f = self.private_fixture()
+        root, parent, child = self.start, self.start + 0x20, self.start + 0x60
+        source_root = b'\xe9' + struct.pack('<i', parent - root - 5)
+        target_root = b'\xe9' + struct.pack('<i', 0x402000 - 0x401000 - 5)
+        prefix = b'\x90' * 11 + bytes.fromhex('eb038d4900')
+        source = prefix + b'\xe8' + struct.pack('<i', child - parent - 21) + b'\xc3'
+        target = prefix + b'\xe8' + struct.pack('<i', 0x403000 - 0x402000 - 21) + b'\xc3'
+        f['pe'].data[0x1000:0x1061] = b'\xcc' * 0x61
+        f['pe'].data[0x1000:0x1000+len(source_root)] = source_root
+        f['pe'].data[0x1020:0x1020+len(source)] = source
+        f['pe'].data[0x1060] = 0xc3
+        f['functions'] = {root: [('_root@4', 'root.ltcg.obj')],
+            parent: [('_middle@4', 'CIL library: CIL module')],
+            child: [('_child@4', 'root.ltcg.obj')]}
+        f['map_text'] = f'\n Static symbols\n 0001:00001020 _middle@4 {parent:08x} f CIL library: CIL module\n'
+        f['ledger']['0x00401000'].update(size='5', status='matching')
+        f['ledger']['0x00402000'] = {'size': str(len(target)), 'status': 'matching',
+                                   'source_file': 'src/owner.cpp'}
+        f['read_target'] = lambda a, n: {0x401000: target_root, 0x402000: target}[a][:n]
+        f['unit']['functions'][0]['rel32_targets'] = ['_middle@4=0x00402000']
+        pad = ['0x0040200D']
+        f['unit']['functions'].insert(1, {'address': '0x00402000', 'symbol_base': '_middle@4',
+            'alignment_sites': pad, 'rel32_targets': ['_child@4=0x00403000'],
+            'private_from': {'caller': '0x00401000', 'site': '0x00401000', 'tail': True}})
+        f['function'].update(address='0x00403000', private_from={'caller': '0x00402000',
+            'site': '0x00402010', 'through_exact_caller': True})
+        h = hashlib.sha256(target).hexdigest()
+        f['exact_caller_replay'] = {'result': 'exact', 'address': '0x00402000',
+            'linked_function_va': f'0x{parent:08X}', 'source_body_sha256': hashlib.sha256(source).hexdigest(),
+            'target_sha256': h, 'object_compared_sha256': h, 'validated_data_references': [],
+            'compared_alignment_sites': pad, 'private_caller_witness': {'tail': True}}
+        proof = linked.private_caller_witness(**f)
+        self.assertEqual(proof['source_site'], f'0x{parent+16:08X}')
+        self.assertEqual(proof['target_site'], '0x00402010')
+        for change in ('stale_padding', 'unverified_padding', 'not_in_static_map', 'wrong_tail'):
+            bad = copy.deepcopy(f)
+            if change == 'stale_padding':
+                bad['exact_caller_replay']['compared_alignment_sites'] = []
+            elif change == 'unverified_padding':
+                bad['unit']['functions'][1]['alignment_sites'] = []
+            elif change == 'not_in_static_map':
+                bad['map_text'] = ''
+            else:
+                bad['pe'].data[0x1001] ^= 1
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                linked.private_caller_witness(**bad)
+
     def eh_private_fixture(self):
         f = self.private_fixture()
         root, child, handler = self.start, self.start + 0x100, self.start + 0x120
