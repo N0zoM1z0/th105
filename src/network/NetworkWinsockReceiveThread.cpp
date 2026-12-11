@@ -136,6 +136,32 @@ static __declspec(noinline) ReceivePeerInsertResult __stdcall request_insert_pee
     return tree.insert(*binding.entry);
 }
 
+typedef std::vector<NetworkReceivePeer20> RequestPeerVector;
+
+#if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
+struct RequestPeerVectorAccess : RequestPeerVector {
+    static __forceinline NetworkReceivePeer20 *first(const RequestPeerVector &peers)
+    {
+        typedef char Layout[sizeof(RequestPeerVector) == 0x10 &&
+            offsetof(RequestPeerVectorAccess, _Myfirst) == 4 ? 1 : -1];
+        NetworkReceivePeer20 *RequestPeerVector::*const member = &RequestPeerVectorAccess::_Myfirst;
+        return peers.*member;
+    }
+};
+#endif
+
+static __forceinline bool request_slot_is_occupied(const RequestPeerVector &peers, unsigned index)
+{
+#if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
+    // The admission loop checks the index before loading the backing pointer.
+    _SCL_SECURE_VALIDATE_RANGE(index < peers.size());
+    NetworkReceivePeer20 *const first = RequestPeerVectorAccess::first(peers);
+    return first[index].slot_10 != -1;
+#else
+    return peers[index].slot_10 != -1;
+#endif
+}
+
 static __forceinline const NetworkReceiveAddress16 &request_redirect_endpoint(
     std::vector<NetworkReceivePeer20> &peers, unsigned index)
 {
@@ -199,7 +225,7 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
             return;
         }
         for (unsigned int slot = 0; slot < state.peer_records_108.size(); ++slot) {
-            if (state.peer_records_108[slot].slot_10 != -1)
+            if (request_slot_is_occupied(state.peer_records_108, slot))
                 continue;
             NetworkReceiveLock callback_lock(&state.callback_lock_084);
             if (state.callback_080) {

@@ -1,5 +1,21 @@
 # UDP request routing and peer admission
 
+## Load the admission slot from the checked vector storage
+
+In the admission loop, validate the slot before loading the SDK vector's
+backing pointer by value. Reading the actual `_Myfirst` member through a
+pointer-to-member leaves the vector type unchanged and preserves the SDK
+range check. The indexed comparison at `0x00415858` now uses the native SIB
+encoding; binding the backing pointer by reference or using `operator[]`
+keeps the operands reversed.
+
+The complete 1,355-byte body now differs in **23 bytes**, down from 24. The
+only changed byte is `0x0041585A`. All 38 call sites, 39 relocations, the
+147-byte exact prefix and the existing EH result stay unchanged. Five linked
+peers and the standalone thread entry stay exact. The remaining differences
+are stack homes, including the one-byte peer-lock unwind displacement. See
+`build/receive-next/request-slot-backing-proof-25.json`.
+
 ## Declare the owner first and let LTCG recover the private entry
 
 Declare the ordinary `__stdcall` parameters in owner, sender, packet order.

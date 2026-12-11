@@ -20,9 +20,9 @@ See [generated progress](PROGRESS.md) for accepted authored bytes and
    now differs in 32 bytes, with all calls and EH matching. Next recover the
    `br` and Ruby register/store order and the token-loop address sum.
 3. The [UDP connection starter and worker](NETWORK_UDP_CONNECTION_2026_10_16.md)
-   are exact. The larger [request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#declare-the-owner-first-and-let-ltcg-recover-the-private-entry)
-   is down to 24 differences: the owner-first declaration restores the entry
-   stores. Next recover the pair and send-size spill reuse in the same link.
+   are exact. The larger [request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#load-the-admission-slot-from-the-checked-vector-storage)
+   is down to 23 differences: the checked slot's address encoding now matches.
+   Next recover the pair and send-size spill reuse in the same link.
 
 `build/match-units/` was emptied in the 2026-12-09 cleanup; build a unit before
 comparing or tracing it.
@@ -371,7 +371,7 @@ The complete switch, call-site and EH replay is
 | [Design loader `0x0040B000`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#let-ltcg-see-the-rectangle-fill-without-changing-its-abi) | 88 differences / 2,696 bytes; seven switch destinations and 120 EH bytes match. Keep the genuine cdecl rectangle fill visible to LTCG and the 39-byte gauge setup. Start with the number arm's stack groups: converted spacing shares a word with the list entry, and columns with the list receiver in the target. |
 | [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#compare-the-private-parser-through-its-renderer) | The configured link now compares the full private parser: 32 differences / 1,744 bytes with exact cleanup EH and a 326-byte exact renderer. Start at the SDK deque's count/head sum after `_Growmap`, not the choice of tokenizer or string constructor. The [accent rasterizer](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#recover-the-gdi-prefix-and-pixel-stores) remains at 68 differences / 417 bytes. |
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#direct-ltcg-call-native-frame-and-argument-transport-2026-12-09) | 53 differences / 1,355 COFF bytes; all 38 calls and 39 relocations replay. A direct call with `(*it).second` gives the linked request the native frame and argument transport, and the receive loop stays exact. In the rejection link the request also inherits alignment; what remains there is the stack-home permutation, the `/GS` copy store order and one SIB order. The linked comparator still needs private fastcall cleanup-EH support. |
-| [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#declare-the-owner-first-and-let-ltcg-recover-the-private-entry) | 24 differences / 1,355 bytes in the receive-loop link. The insertion pair and packet-size spill do not share native `ESP+0x1C`; the peer-lock unwind differs by one byte. |
+| [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#load-the-admission-slot-from-the-checked-vector-storage) | 23 differences / 1,355 bytes in the receive-loop link. The insertion pair and packet-size spill do not share native `ESP+0x1C`; the peer-lock unwind differs by one byte. |
 | [Bitmap uploader `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md#read-the-indexed-run-length-as-a-byte-field) | 65 differences / 1,041 bytes; both switch tables and direct-color raw paths match. Recover indexed-raw cursor and row stack homes without changing the loader's private call ABI. |
 
 Design and bitmap share the CSV link; build it once, then compare the
