@@ -33529,10 +33529,11 @@ rel32_targets = [
 
 [units.exact-first-application-bootstrap-linked]
 kind = "linked_candidate"
-source = "src/platform/ApplicationBootstrapLinked.cpp"
+source = "src/platform/ApplicationBootstrapGrowthLinked.cpp"
 object = "build/match-units/ExactFirst_ApplicationBootstrapLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }]
+linked_coff_sources = ["src/library/GamepadVectorGrowthProviders.cpp"]
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]

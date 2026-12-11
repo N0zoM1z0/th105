@@ -689,7 +689,7 @@ origin = "compiler_generated"
 subsystem = "input"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Exact initializer and shutdown call the SDK vector<RawGamepadState> assignment and clear. Both share the 75-byte checked erase copy. The real VC8 LTCG graph reproduces seven complete bodies (476 bytes). The complete 715-byte _Insert_n with two catches and its 34-byte uninitialized-move wrapper are compiler-owned but not reproduced. See docs/DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md."
+evidence = "Exact initializer and shutdown call the SDK vector<RawGamepadState> assignment and clear. Both share the 75-byte checked erase copy. The configured bootstrap link now matches the complete 715-byte _Insert_n, its two catches, its 177-byte EH region, and its 34-byte uninitialized-move wrapper. See docs/DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md."
 required_body_hashes = [
   { address = "0x0040DC80", size = 62, sha256 = "1255f0297a959436670f7a30e1e57383ce5e561bdd48b543e222c86391b8e7bc" },
   { address = "0x0040DE50", size = 132, sha256 = "e651d6b3a02db91b26f7889212dd3cdec444c2e4b97b522008b2422cd839a90b" },

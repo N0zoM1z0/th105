@@ -71,6 +71,36 @@ clear helpers; it does not broaden the old raw-key-state alias.
 scripts/repo-python scripts/build.py --unit exact-first-directinput-shutdown-linked --compare --json
 ```
 
+## Exact gamepad growth through the bootstrap link
+
+`_Insert_n` at `0x0040E240` now matches **715/715 bytes** in the configured
+bootstrap link. The replay checks 16 relative calls, two absolute fields,
+both catch bodies, five following alignment bytes and all 177 bytes of
+handler and exception tables. The same image matches `_Assign_n`, the
+34-byte `_Umove` wrapper, the 31-byte `size()` and the copy/fill helpers. The
+four accepted bootstrap callees still match. Bootstrap itself is unchanged
+and remains nonexact.
+
+The 708-byte control failed because C2's alignment graph made `_Insert_n`
+an outgoing alignment provider for `_Xlen`. `LoFinalStackOpt` then refused
+to keep 20 pending argument bytes across the final fill: 20 is not a
+multiple of eight. It permitted the same transformation for eight bytes in
+the earlier unchecked-move control. Both fill sites were still present at
+the end of this pass. A separate COFF `_Xlen` removes the alignment edge
+and gives the native two-fill layout. The stock length check always throws;
+restating that at the CIL call boundary removes an otherwise emitted
+five-byte jump past the call. The COFF length helper's own frame differs
+from the native separately reproduced `0x0040AAF0`.
+
+`src/platform/ApplicationBootstrapGrowthLinked.cpp` selects the specialization
+only in the bootstrap match unit. The existing application scene and shutdown
+links do not import it.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-application-bootstrap-linked --json
+scripts/repo-python scripts/compare-gamepad-vector-growth.py
+```
+
 ## The gamepad state vector shares its copy across initialization and shutdown
 
 The checked `std::vector<RawGamepadState>` stores 80-byte elements. The exact
@@ -89,15 +119,11 @@ shutdown link still matches the 331-byte caller but emits a 65-byte clear
 with a different copy. The seven reproduced helpers account for **476
 compiler-owned bytes**.
 
-`_Insert_n` at `0x0040E240` is **715 bytes**, including catch entries
-`0x0040E403` and `0x0040E40F` from FuncInfo `0x006E4BCC`. The linked candidate
-is **746 bytes**. It inlines a final `size()` after the growth calculation
-where the target calls `0x0040DE30`. In the two paths that fit existing
-capacity, the candidate calls `0x0040E6F0` directly instead of keeping the
-34-byte wrapper at `0x0040E610`. A separate ordinary CIL instantiation or
-adding the real shutdown caller leaves the growth body unchanged; forcing
-`size()` out of line through COFF also changes `_Assign_n`. Keep the stock
-SDK and the selected links while investigating the per-call inline decisions.
+The earlier stock SDK link emitted **746 bytes** against the native 715.
+It inlined the capacity fallback `size()` and called `0x0040E6F0` directly
+in both capacity-sufficient paths. An ordinary separate CIL instantiation or
+the real shutdown caller left the growth body unchanged; outlining every
+`size()` through COFF also changed `_Assign_n`.
 
 Evidence is in `build/application-bootstrap-work/cont25-gamepad/`:
 `proof.json`, `shutdown-helper-proof.json`, `trials.json` and both configured
@@ -131,6 +157,5 @@ fill calls. Native keeps the arguments pending through the final `fill` and
 emits a separate call for the spill arm. Moving the copy dispatcher to a
 separate `/Ob0` input restores two fill calls, but changes live registers and
 stack homes throughout the body. A separate `/Ob1` input retains the 708-byte
-shape. Keep the stock production path while isolating the cleanup decision.
-Local controls are in `build/application-bootstrap-work/cont29_gamepad_growth.py`
+shape. Local controls are in `build/application-bootstrap-work/cont29_gamepad_growth.py`
 and `cont29-gamepad-growth-proof.json` (same directory).

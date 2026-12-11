@@ -54,12 +54,12 @@ selecting a source change. A private trace is not exact evidence for a new unit.
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#load-the-admission-slot-from-the-checked-vector-storage) | **23 / 1,355** in the diagnostic linked rejection context, not the configured COFF request match. Resolve interference between the admission pair and final send size. |
 | [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switches and raw direct-color arms match. The shared direct-format row takes the incoming `bits` slot before the WORD index or DWORD stride can use it. Splitting declaration scopes did not change that choice. |
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md) | Separate linked controls recover the 118-byte startup or the catch/continuation. The exact EH-table control adds two unwanted state stores. |
-| [Gamepad vector growth `0x0040E240`](DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md#isolate-the-capacity-fallback-and-the-two-moves-into-existing-storage) | Native **715 bytes**; a **708-byte** scratch specialization matches the 34-byte move wrapper, both catches, and all 177 EH bytes. It outlines `size()` only in the capacity fallback. Recover the final merged stack cleanup and separate spill-arm `fill` without changing the SDK path selected for startup/shutdown. |
 | [Boost collation map erase `0x006AA6F0`](BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md#collation-map-erasure-and-its-string-pair-destructor) | Native **707 bytes**; scratch provider layout reaches 731. The rotations, extrema, checked increment and 119-byte pair destructor match. Keep `/EHs` for the destructor cleanup and investigate the direct node-release call. |
 | [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md) | Keep the CRC, the exact 117-byte `find` and the registration chain; recover the output offset reload around `SetFilePointer`. |
 
 ## Recent exact checkpoints
 
+- [Gamepad vector growth `0x0040E240`](DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md#exact-gamepad-growth-through-the-bootstrap-link): **715 callable bytes**, five alignment bytes and **177 EH bytes** match in the configured bootstrap link. Keeping the length failure out of CIL restores the two separate fill calls.
 - `90695ece`: [Scenario `0x00458440`](SCENARIO_COMMAND_UPDATE_2026_10_25.md),
   **6,121 callable bytes**, **6,216 with switch data**, and **250 EH bytes**.
   Reusing the storage-pointer local fixes both continuation additions.
