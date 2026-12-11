@@ -55,9 +55,32 @@ these small values, uses `0x10000 + (number << 5)`: count is `0x2C1`, head
 is `0x23F`. Read-only traces show the same keys after explicitly caching
 count across the growth check and reloading it only on growth. Moving the
 `push_back` instantiation within the real TU also leaves 32 differences.
-The next useful probe is where the member operands acquire those symbol
-numbers. The configured baseline and scratch traces are
-`build/markup-next/cont21-{baseline.json,deque-weights.log,deque-instantiation.log}`.
+
+### Creating the count subobject first fixes the deque LEA in a control
+
+A read-only watchpoint on each of the two symbols finds the initial number
+writes in C2's batch symbol allocator (`0x10BEEF84`). In the selected build,
+the head subobject at deque offset `+0x0C` gets its symbol while C2 imports
+the IL; the count at `+0x10` gets the sum's symbol through the subobject
+lookup at `0x10BD17DA`. Neither number is assigned by the final scheduler.
+
+In a scratch SDK-constructor specialization, bind a reference to `_Mysize`
+first, then clear `_Myoff` and the referenced count in their original store
+order. The head and count numbers swap order (`0x2C0` and `0x23D`), so the
+sort keeps head first and emits the native `LEA EDI,[ECX+EBX]`. The complete
+parser changes only at `0x004120E2` (`0x0B` to `0x19`), from **32 to 31
+of 1,744 differing bytes**. The renderer, 63 relative call sites, 12
+absolute fields, FuncInfo, unwind map and all four cleanup actions replay.
+Writing count before head also fixes the LEA, but reverses two zero stores
+at entry. Keep the stock VC8 constructor in the selected source; look for
+an earlier real use of the count subobject that preserves both the
+initialization stores and the SDK implementation.
+
+The configured comparison is `build/markup-next/cont24-configured.json`.
+Read-only traces are under `build/markup-next/cont24-deque-symbols/`; the
+scratch control and before/after relocation replay are
+`build/markup-next/aligned/cont24-ctor-count-ref-head-first.cpp` and
+`build/markup-next/cont24-deque-init-proof.json`.
 
 ## The remaining tag registers diverge before final scheduling
 
