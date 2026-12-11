@@ -84,6 +84,38 @@ wrapping the gauge's texture read, checks and setup changes the loader's
 extent from 2,696 to 2,704 bytes. Keep setup at its current sites; see
 `build/design-current/arm-scopes-dec10.log`.
 
+## The gauge receiver move can match without fixing the handle fetch
+
+In the selected 39-byte span after the handle bounds check, VC8 materializes
+an indexed slot address before loading either dimension. Copying the handle
+by value folds that into one load. Naming the `CGage` receiver between the
+kind and width captures then recovers the native `LEA EDX,[EDI+0x18]` and
+`MOV ESI,EDX` and keeps the call at `0x0040B72B`. The resulting span is still
+wrong: it fetches the handle before the dimensions, reads the tag after all
+three pushes, and lowers `mode - 2` to `ADD EAX,-2` rather than `SUB EAX,2`.
+This separates the receiver move from the late indexed fetch. Moving the
+receiver earlier or giving it to the flip helper does not solve that order.
+
+Separating the SDK check from the fetch brings the backing-vector load past
+the height push and keeps the receiver move, but moves the initializer call
+four bytes early. Keeping the converted mode alive instead emits the native
+`SUB`, but spills the width and moves the call two bytes late. These controls
+are in `build/design-current/cont12-gauge-{lateslot,after-check}.log`.
+Switching the mode or dimension parameters from `int` to `long` is neutral
+with the selected handle reference. Use the actual lifetime before instruction
+selection, not another same-width parameter type.
+
+Building the existing `AngleLookup.cpp` provider as its own CIL input, first
+or last, also leaves the loader's body unchanged apart from link addresses.
+The separate CIL alignment context that recovered the archive vector call
+is not a lever here. Using the SDK's public `list::insert(end(), entry)` in
+place of `push_back` grows the loader even when changed only in the number
+arm (2,772 vs 2,696 bytes). Keep the selected source. The fresh formal
+comparison still has seven matching switch words, 48 replayed calls and
+120 matching EH bytes, with 88 mismatches starting at `0x0040B0BA`.
+See `build/design-current/cont12-{alignment,publication}.log` and
+`cont12-selected-formal.json`.
+
 ## Keep the gauge initializer's argument order
 
 The selected `0x0041B280` also matches all 360 bytes in the CSV link, not just
