@@ -56,7 +56,7 @@ selecting a source change. A private trace is not exact evidence for a new unit.
 | --- | --- |
 | [Font markup `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#compare-the-private-parser-through-its-renderer) | **32 / 1,744**. Trace the count/head operand sort and the tag registers before allocation; the renderer, deque helpers and EH already match. |
 | [UDP request `0x00415560`](NETWORK_UDP_REQUEST_2026_10_16.md#load-the-admission-slot-from-the-checked-vector-storage) | **23 / 1,355** in the diagnostic linked rejection context, not the configured COFF request match. Resolve interference between the admission pair and final send size. |
-| [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switch tables and raw direct-color arms match. Work on indexed/RLE row and cursor lifetimes in the CSV link. |
+| [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switches and raw direct-color arms match. The shared direct-format row takes the incoming `bits` slot before the WORD index or DWORD stride can use it. Splitting declaration scopes did not change that choice. |
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md) | Separate linked controls recover the 118-byte startup or the catch/continuation. The exact EH-table control adds two unwanted state stores. |
 | [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md) | Keep the CRC, the exact 117-byte `find` and the registration chain; recover the output offset reload around `SetFilePointer`. |
 

@@ -17,6 +17,17 @@ both RLE arms. Track the cursor split and its common-entry lifetime together
 (`build/bitmap-current/goal-raw-entry-order.log`). Both switches still match;
 the fresh CSV link also matches the 0x00409080 loader.
 
+The target's WORD row index and DWORD byte stride both reuse the incoming
+`bits` slot. They are compatible with each other in the selected C2
+interference graph, but the shared direct-format row pointer takes that
+slot first and conflicts with both. Moving that pointer into the switch or
+sharing a scalar or union between the index and stride is byte-neutral;
+those source forms don't change which value takes the incoming slot.
+For indexed raw, splitting the destination lifetimes by dispatch does not
+undo the common-entry register change caused by a distinct typed cursor.
+Keep the 65-difference baseline. See `build/bitmap-current/cont21-rle-{stack-order,scratch}.log`
+and `cont21-raw-cursor-entry.log` in the same directory.
+
 ## Which spill groups change when the RLE rows are split (2026-12-10)
 
 The selected link still has 65 differences across the complete 1,041-byte
