@@ -1,5 +1,22 @@
 # Bitmap texture fallback and pixel upload source
 
+## Indexed upload: color assignment and cursor setup
+
+A trace of the linked uploader reproduces all 1,041 selected bytes. C2
+already places both indexed RLE zero initializations before the pitch shift
+on exit from `Color`; the target inserts `SHR ECX,1` between them at
+`0x0041AEAE`. Typed palette loads and pitch/initial-index spellings did not
+fix that order (`build/bitmap-current/goal-upload-trace/order.log`).
+
+For raw indexed input, moving the source initialization before the height
+check makes C2 load it first, not after the compare alongside the output
+copy as in the target. That increases the differences from 65 to 72 without
+changing other arms. Giving raw indexed input its own output cursor can
+recover the loop's register roles, but also changes the common entry and
+both RLE arms. Track the cursor split and its common-entry lifetime together
+(`build/bitmap-current/goal-raw-entry-order.log`). Both switches still match;
+the fresh CSV link also matches the 0x00409080 loader.
+
 ## Which spill groups change when the RLE rows are split (2026-12-10)
 
 The selected link still has 65 differences across the complete 1,041-byte

@@ -4,7 +4,23 @@
 
 A fresh SP1 COFF replay still differs in seven of 6,216 bytes. The 23
 switch destinations, all 280 relocation fields, all 230 call sites and
-250 EH bytes agree (`build/scenario-next/goal-selected-coverage.json`).
+250 EH bytes agree (`build/scenario-next/goal-current-coverage.json`).
+
+A guarded mutator that decrements the same count local preserves EAX across
+`Color`, defers the capacity load and keeps both immediate zero stores.
+It is a better control for the guard than the variant that puts count in
+EDX: its remaining pop differences are ECX/EDX exchanged for capacity/head
+and `SUB EAX,1` instead of `ADD EAX,-1`. Both choices are already present on
+exit from `Color`. The control also changes the following exit scan, so its
+57 differences are worse than the selected seven. Splitting the guard from
+publication or converting the count type reproduces the same control.
+See `build/scenario-next/goal-pop-live-{control,trace}.log`.
+
+At the unchanged continuation end, signed 32-bit lengths bound by reference
+are byte-neutral. Value lengths and a separate in-place sum helper lose the
+retreating end's correct operand order; widening the captured length changes
+the payload size. These controls (`goal-continuation-types.log`) do not
+justify changing either checked endpoint.
 
 For the unchanged continuation end, reading `_Mysize` through a real SDK
 member pointer instead of `size()` is byte-neutral when the converted length
