@@ -1,5 +1,23 @@
 # Complete server input-frame publication source
 
+## Snapshot the sequence and send limit under the outer lock
+
+The `InputWindow` record keeps the current sequence in ECX and the
+backpressure limit in EAX, matching the early send path. Use the same
+sequence snapshot for the increment and stage the previous history word
+before the current one. The first **124 bytes** now match, and the candidate
+has **109 differing positions in 407 common bytes**, down from 145. The
+native body is 409 bytes.
+
+The entire CFG still has nine direct calls, three virtual calls and two tail
+jumps to `CriticalSectionWrapper::leave`. Both input stores keep their native
+widths. The other three functions in the COFF unit remain exact. A scratch
+LTCG link with the deque insertion calls outlined emits 408 bytes and 134
+differences, so keep the COFF context for now. Next recover the release of
+EBX after the early branch: the target uses EBP for the masked input and EBX
+for the history-trim zero. See `build/server-publish-current/typed-window-{18,audit-18}.json`
+and `linked-18.log` in the same directory.
+
 ## November 8: use real short values at deque boundaries
 
 The publisher now passes actual `short` temporaries to `deque<short>` instead

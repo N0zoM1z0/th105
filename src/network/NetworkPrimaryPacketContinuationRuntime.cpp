@@ -165,8 +165,10 @@ void CNetworkServerInputPublishView::publish_input_frame_44f9a0()
 {
     CriticalSectionWrapper *lock = &critical_048;
     lock->enter();
-    if (input_packet_090.sequence_008 - high_water_6e8 >
-        static_cast<unsigned int>(adaptive_delay_080 + 3)) {
+    struct InputWindow { unsigned sequence, limit; };
+    const InputWindow window = {input_packet_090.sequence_008,
+        static_cast<unsigned int>(adaptive_delay_080 + 3)};
+    if (window.sequence - high_water_6e8 > window.limit) {
         unsigned char *buffer = packet_buffer_5b4;
         NetworkPacketBase8 *packet = &input_packet_090;
         sender_3b4.send_server(
@@ -182,9 +184,9 @@ void CNetworkServerInputPublishView::publish_input_frame_44f9a0()
     const unsigned short current =
         input_208->resolved_mask & 0x3ff;
     current_07c = current;
-    ++input_packet_090.sequence_008;
-    short current_value = static_cast<short>(current);
+    input_packet_090.sequence_008 = window.sequence + 1u;
     short previous_value = static_cast<short>(previous_07e);
+    short current_value = static_cast<short>(current);
     input_packet_090.values_010.push_front(previous_value);
     input_packet_090.values_010.push_front(current_value);
     while (input_packet_090.values_010.size() >
