@@ -4161,6 +4161,22 @@ evidence = "Original immutable Boost non-instance source TU, unchanged release w
 required_body_hashes = [{ address = "0x006B5E50", size = 61, sha256 = "763cd0f0e0f90fba88933ebc5e514c6735d0276b9fa6b0650345965c82951410" }, { address = "0x006B5E90", size = 31, sha256 = "e24eefcc0b0d99268a004f80831fcc51790d965a4d935bc48477527e16a92c0a" }]
 
 [[rules]]
+id = "boost-regex-catalog-name-106a"
+addresses = ["0x006A50E0", "0x006A57E0"]
+expected_count = 2
+expected_bytes = 260
+expected_names = ["sub_6A50E0", "sub_6A57E0"]
+required_body_hashes = [
+  { address = "0x006A50E0", size = 111, sha256 = "f3bd09a1a076e7f8e2149263826e6da352bca5f83fa970d225879af1870daccb" },
+  { address = "0x006A57E0", size = 149, sha256 = "9d2a487964f6a8b8784bfd8d9e7714afc14dc56c50dc0b36d3e2491a3fbbba7a" },
+]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The original Boost catalog-name templates under /EHs reproduce both entries in boost-regex-catalog-name. Static initialization, registered cleanup, lock ownership and the native initializer call at 0x006B5A32 agree."
+
+[[rules]]
 id = "boost-regex-w32-narrow-ehs-106a"
 addresses = ["0x006B57B0", "0x006B59D0"]
 expected_count = 2

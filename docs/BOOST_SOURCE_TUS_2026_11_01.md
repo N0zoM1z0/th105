@@ -66,6 +66,21 @@ initializer has ten states but eight physical cleanup actions: two pairs
 share native destinations, and each emitted action is compared. See
 `build/boost-w32-current/continuation3-w32-ehs-{formal,proof}.json`.
 
+## The catalog lookup, guarded storage and registered cleanup
+
+The traits initializer calls `w32_regex_traits<char>::get_catalog_name()` at
+`0x006B5A32`. Outlining its real `get_catalog_name_inst()` template as in the
+native call graph gives the 149-byte lookup. Under `/EHs`, the same unit
+`boost-regex-catalog-name` also matches the 111-byte storage accessor.
+`/EHsc` compiles the latter without its initialization unwind; `/EHa`
+adds an extra normal-path state store. Neither matches the accessor.
+
+Both bodies replay every relocation. The `.bss` mutex, 28-byte string and
+initialization guard agree with the native zero storage. The registered
+46-byte string destructor callback at `0x006BF2D0` and 196 bytes of EH code
+and records are compared separately, including the guard reset on unwind.
+See `build/boost-w32-current/continuation3-catalog-{formal,selected-eh}.json`.
+
 ## Metadata and auxiliary identities
 
 Actual emitted COFF RTTI and native RTTI agree on every new vtable's type name

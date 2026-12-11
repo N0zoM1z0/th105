@@ -3717,7 +3717,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A4FD0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A5040,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A50A0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
-0x006A50E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A50E0,third_party,boost_regex,exclude,observed,boost-regex-catalog-name-106a
 0x006A5150,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A52B0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A5320,compiler_generated,runtime,exclude,inferred,boost-exception-rtti-deleting-destructors-106a
@@ -3731,7 +3731,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A56B0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A5750,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006A57B0,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a
-0x006A57E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A57E0,third_party,boost_regex,exclude,observed,boost-regex-catalog-name-106a
 0x006A5880,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a
 0x006A58B0,compiler_generated,std,exclude,observed,boost-narrow-std-equivalence-106a
 0x006A5930,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a

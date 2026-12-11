@@ -30830,6 +30830,31 @@ address = "0x006B5E90"
 symbol_base = "??0scoped_static_mutex_lock@boost@@QAE@AAVstatic_mutex@1@_N@Z"
 rel32_targets = ["?lock@scoped_static_mutex_lock@boost@@QAEXXZ=0x006B5E50"]
 
+[units.boost-regex-catalog-name]
+kind = "probe"
+source = "scripts/probes/BoostRegexCatalogName.cpp"
+object = "build/match-units/BoostRegexCatalogName.obj"
+profile = "vc8-sp1-probe-o2-ehs"
+enable_gs = true
+boost_regex_headers = true
+include_dirs = [".tools/upstream/boost-1.40.0-vc8"]
+notes = "Catalog-name copy and its local-static storage accessor. The registered string cleanup is replayed separately from .text$yd. Library-only."
+
+[[units.boost-regex-catalog-name.functions]]
+address = "0x006A57E0"
+symbol_base = "?get_catalog_name@?$w32_regex_traits@D@boost@@SA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+rel32_targets = [
+  "??0scoped_static_mutex_lock@boost@@QAE@AAVstatic_mutex@1@_N@Z=0x006B5E90",
+  "?get_catalog_name_inst@?$w32_regex_traits@D@boost@@CAAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=0x006A50E0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "??1scoped_static_mutex_lock@boost@@QAE@XZ=0x006B5EB0",
+]
+
+[[units.boost-regex-catalog-name.functions]]
+address = "0x006A50E0"
+symbol_base = "?get_catalog_name_inst@?$w32_regex_traits@D@boost@@CAAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ"
+rel32_targets = ["_atexit=0x0068AF1E"]
+
 [units.boost-regex-w32-narrow-ehs]
 kind = "probe"
 source = "scripts/probes/BoostRegexSourceW32Traits.cpp"
