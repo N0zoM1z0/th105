@@ -54,6 +54,17 @@ list-entry homes without moving any already-correct color. It does not fix
 the number spill or map-return ties. This points to color creation order,
 not declaration order (`build/design-current/cont31_stack_model.py`).
 
+The count and handle declarations are not a useful lever on their own.
+Reusing the zero assignment value as the texture loader's result word, or
+using the loader's returned pointer, leaves the spacing-first payload
+unchanged. A one-word count record or array is also neutral. Giving the
+object count its own address adds a 29th color: it puts the checked-loop
+iterator stores and column/list receiver at their native homes, but moves
+the cleanup and other live homes (149 differences). Keep the shared count
+and look for a change that reorders the existing colors rather than adding
+one. See `build/design-current/cont32-{count-and-handle-colors,count-type}.log`
+and the `cont32-count-for-each-loop` trace under `cont20-trace/`.
+
 Using the checked iterator's arrow operator, or moving its actual throwing
 range exit to COFF, does not improve the 53-byte control. With COFF, the
 explicit nonreturning range exit preserves the instruction layout but does
