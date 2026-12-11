@@ -42,9 +42,10 @@ The first command returns nonzero for the known mismatch. Two sites remain:
 
 - **Result pop `0x00458A57`:** Move the capacity load below the zero-count
   branch while preserving EAX count, EDX capacity, ECX head and `ADD EAX,-1`.
-  The earlier SDK pop at `0x0045870E` shows the desired order. Sharing the
-  eager snapshot changed that earlier expansion; guarded snapshots disturbed
-  register allocation. Keep the two selected expansions separate.
+  In the earlier SDK pop at `0x0045870E`, the capacity shift is still
+  uncolored after `Color`. The second SDK pop reserves EDX for a shared
+  zero. Trace that difference; the selected eager load is already above
+  the branch before `Color`, so it is not a final scheduling issue alone.
 - **Continuation upper sum `0x00458F4F`:** The converted length reference fixes
   the later `0x00458F8B` sum. The unchanged endpoint still adds into EAX instead
   of ESI. Preserve the checked wait and retreating endpoints while investigating

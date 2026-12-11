@@ -31,6 +31,33 @@ capacity and head through typed member pointers, still exchanges EAX and
 EDX. The checked read's mutable/const spelling is not sufficient to recover
 the mutation schedule (`build/scenario-next/continuation2-pop-frontier.log`).
 
+## The two pop sites reach register allocation in different forms
+
+Tracing the selected `/GS /O2 /EHsc` COFF build confirms that the result
+pop's capacity load is already before the branch at `Color` entry
+(`c2.dll:0x10B0CF40`). In the guarded variant the load enters `Color` on
+the nonempty edge, but capacity takes EAX and the old count takes EDX.
+The decremented count still takes EAX, so the native in-place `ADD EAX,-1`
+cannot survive. Passing the count by writable reference or separating its
+store receiver did not change that allocation.
+
+In the earlier, exact pop, VC8 represents the capacity multiply as `shl`
+on an unnamed temporary. That temporary is still uncolored on return
+from `Color` (`0x10C073F3`), while the count and its decrement already
+share EAX. The second SDK expansion has the same kind of shift, but its
+shared zero already occupies EDX. The explicit guarded-limit controls
+(`* 8u` or `<< 3`, before or after increment) return to that shared-zero
+form instead of reproducing the first pop. The useful remaining question
+is why `Color` assigns a register to zero only at the second SDK site.
+Changing the final capacity-load schedule alone cannot fix either allocation.
+
+The traced selected object reproduces the canonical seven-difference
+payload. Replayed all 23 destinations and 250 EH bytes on the fresh formal
+build. Local evidence: `build/scenario-next/active-pop-{selected,guarded,sdk}.log`,
+`active-pop-scale.log`, and `active-coverage.json`. Switching only the
+unchanged endpoint's reads from `data()` to `c_str()`, naming its const
+owner, and spelling out the failure branch all leave the same seven bytes.
+
 ## Use the converted length for both continuation endpoints (2026-12-10)
 
 Use the same checked-end helper for both iterators in the continuation
