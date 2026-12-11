@@ -1,5 +1,22 @@
 # UDP request routing and peer admission
 
+## Response-code scope changes the send-size slot and the unwind independently
+
+Declaring `response_code` inside the callback branch moves the final send
+size into the same stack word as the redirect count and scaled admission
+index. The peer-lock unwind action also becomes exact. But the entry pair
+still has its own home, and the shared word moves to `ESP+0x14` rather than
+the native `+0x1C`. The full 1,355-byte body goes from 23 to 35 differences,
+all at stack displacements; all 30 relative and nine absolute fields still
+replay. Keep the selected source.
+
+Giving the insertion value a narrower lexical block or returning the
+inserted iterator through an inline registration helper leaves the selected
+payload unchanged. Inspect the stack interference of the address-taken
+entry pair across admission and the send, rather than moving its declaration
+again. See `build/receive-next/continuation2-{admission-lifetime,request-order}.log`
+and the fresh linked baseline `continuation2-request.json` in that directory.
+
 ## Load the admission slot from the checked vector storage
 
 In the admission loop, validate the slot before loading the SDK vector's

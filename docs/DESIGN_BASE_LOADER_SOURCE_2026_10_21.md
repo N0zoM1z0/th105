@@ -4,6 +4,19 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Checked rectangle reads and map publication keep the same stack homes
+
+Giving each texture-loop rectangle read its own checked reference, moving
+all four reads into an inline helper, or passing the field as a typed
+member pointer keeps the 2,696-byte layout and the same 88 positional
+differences. The rectangle cursor at `0x0040B11D` stays at `ESP+0x24`
+instead of `+0x28`. Grouping the filename length and loaded handle into a
+real input record changes the extent to 2,720 bytes. Passing the map ID by
+reference or moving its guard outside the publication helper also leaves
+the seed/map slots unchanged. Keep the existing calls; check group
+membership before another stack-sort trial. See
+`build/design-current/continuation2-{rectangle-reads,publication}.log`.
+
 ## Keep the SDK list insertion in the number arm (2026-12-10)
 
 The number arm can use `objects_14.push_back(entry)` like the other arms.

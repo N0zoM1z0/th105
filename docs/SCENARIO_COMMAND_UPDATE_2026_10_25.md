@@ -23,6 +23,14 @@ recover the register assignment. Keep the selected snapshot and trace how
 the two real checked-read contexts affect coloring. Trials:
 `build/scenario-next/goal-pop-{context,zero}.log`.
 
+The mutable SDK `front()` path used by `SynchronizedInputState` is another
+control: inlining it preserves the result pop's discarded-read checks up
+to `0x00458A52`, but the eager snapshot still hoists capacity and the
+retreating continuation sum regresses. Guarding the load, or selecting
+capacity and head through typed member pointers, still exchanges EAX and
+EDX. The checked read's mutable/const spelling is not sufficient to recover
+the mutation schedule (`build/scenario-next/continuation2-pop-frontier.log`).
+
 ## Use the converted length for both continuation endpoints (2026-12-10)
 
 Use the same checked-end helper for both iterators in the continuation
