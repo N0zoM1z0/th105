@@ -4,6 +4,33 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## The aligned range-error helper matches with a real COFF caller
+
+The pinned SDK's `_Xran` for `vector<DesignTextureHandle>` reproduces all
+123 bytes at `0x0040C350` when the real `CDesignBase::virtual_cleanup` is
+compiled as a separate COFF caller. It has a normal REL32 reference to the
+unexported CIL helper; `CDesignBase::load` still references the handle
+specialization at `0x0040B3D5`. In the selected CSV link the helper inherits
+alignment (`0x200000`) and is only 117 bytes. The mixed link sets own
+alignment (`0x80000`); exporting just `_Xran` is a separate control that
+sets the same flag and produces the same body. Moving the explicit
+instantiation to a second CIL input without the COFF caller leaves it at
+117.
+
+Replayed all three calls, five absolute fields and the complete 79-byte EH
+region in both aligned builds. The literal, vtable slots, `ThrowInfo` and
+three catchable type records agree, as does the terminal CRT throw. Local
+reproduction: `build/design-current/cont5_xran_real_caller.py` and
+`cont5_verify_xran.py`; evidence: `cont5-xran-proof.json` and
+`cont5-{align,xran-public,xran-real-trace}/trace.log` in that directory.
+
+Keep this as a separate witness. The mixed link's COFF cleanup is only 279
+bytes and calls the helper; the native 310-byte cleanup tail-jumps to it
+and remains exact in its own unit. The loader's 88 non-relocation differences
+are unchanged. In the gauge arm, a record for the dimensions and signed tag
+does not recover the late handle fetch. Retain the SDK subscript and
+separate argument lifetimes (`cont5-gauge-inputs.log`).
+
 ## Checked rectangle reads and map publication keep the same stack homes
 
 Giving each texture-loop rectangle read its own checked reference, moving
@@ -202,8 +229,9 @@ with an EBP setup and `AND ESP,-8` and ends at the `__CxxThrowException`
 call at `0x0040C3C6`. After the six-byte prologue, only frame and local
 displacements differ. The throw message, exception types, FuncInfo fields
 and unwind state agree. This identifies a generated VC8 vector `_Xran`
-variant, now excluded in the origin ledger. Its aligned frame is not yet
-reproduced. The exact Design cleanup at `0x0040BB40` independently uses this
+variant, now excluded in the origin ledger. The [mixed caller control](#the-aligned-range-error-helper-matches-with-a-real-coff-caller)
+reproduces the aligned frame without changing the selected link. The exact
+Design cleanup at `0x0040BB40` independently uses this
 helper at `0x0040BC25`; its linked unit still matches both selected functions.
 See `pi-design-range-error-frame.txt` and `pi-design-xran-cleanup-formal.json`
 under `build/design-load-work/`.
