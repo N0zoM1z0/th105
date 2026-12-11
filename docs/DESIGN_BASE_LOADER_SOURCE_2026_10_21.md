@@ -1162,10 +1162,15 @@ the complete body is still 582/562 bytes, first differing at `0x0040C402`.
 The target calls left and right rotations only in the inner child tests
 and inlines each outer rotation. The linked body inlines the inner left
 rotation as well; its outlined right rotation still matches all 82 bytes.
-An explicit CIL instantiation of the rotations is neutral. Forcing a
-separate rotation call loses the target's inlining pattern; native COFF
-emits 509 bytes with three rotation calls. See `sol196-tree-insert-proof.json`
-and `sol195-map-inline.txt` in `build/design-load-work/`.
+An explicit CIL instantiation of the rotations is neutral. Moving the
+stock `_Insert` to its own CIL input under `/O2`, `/Ob1` or inline depth 2
+also retains the 582-byte form. `/O1` outlines all four rotations and the
+iterator constructor; native COFF emits 509 bytes with three rotation
+calls. None recovers the target's two outlined inner rotations and two
+inlined outer ones. The target also carries EBX = 1 from size increment
+through the fixup, while the 582-byte form keeps EBX = 0 for color tests.
+See `build/design-current/cont33-tree-inline-profile.log` and
+`build/design-load-work/sol196-tree-insert-proof.json`.
 
 The loader's actual linked list providers match: pointer `_Buynode` is
 **51/51** at `0x004129E0`, and constant-one `_Incsize` is **154/154** at
