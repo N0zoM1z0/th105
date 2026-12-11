@@ -3808,8 +3808,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006AA6F0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006AA9C0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006AAA00,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x006AAC70,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x006AB3F0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006AAC70,third_party,boost_regex,exclude,observed,boost-regex-checked-set-builders-106a
+0x006AB3F0,third_party,boost_regex,exclude,observed,boost-regex-checked-set-builders-106a
 0x006AC160,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006AC2F0,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006AC780,third_party,boost_regex,exclude,observed,boost-release-small-library-106a

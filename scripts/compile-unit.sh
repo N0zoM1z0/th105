@@ -2,9 +2,14 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-if [[ $# -ne 2 ]]; then
-  echo "usage: scripts/compile-unit.sh src/file.cpp build/file.obj" >&2
+if [[ $# -ne 2 && ( $# -ne 3 || ${3:-} != --ehs ) ]]; then
+  echo "usage: scripts/compile-unit.sh src/file.cpp build/file.obj [--ehs]" >&2
   exit 2
+fi
+# /EHs retains synchronous C++ cleanup even for calls with C linkage.
+eh_flag=/EHsc
+if [[ ${3:-} == --ehs ]]; then
+  eh_flag=/EHs
 fi
 
 source_path="$(realpath "$1")"
@@ -104,7 +109,7 @@ esac
   "$gs_flag" \
   "${fp_args[@]}" \
   /GR \
-  /EHsc \
+  "$eh_flag" \
   /MT \
   "/I$src_include_win" \
   "/I$crt_include_win" \

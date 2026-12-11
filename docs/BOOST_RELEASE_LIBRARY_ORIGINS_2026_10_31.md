@@ -98,9 +98,14 @@ resizes and four checked string inserts; the compact-set path has two
 `isctype` calls and no such inserts. The collating transforms in both also
 resolve to the already identified Boost traits family.
 
-SP1 with `/Ob1` and the RTM control reproduce the same nonexact 3,401- and
-1,870-byte shapes. The real original-Boost LTCG build instead emits 3,647 and
-1,854 bytes. Keep both addresses in review pending complete code and EH
-replay; the call-graph result identifies the overloads but does not select
-the compiler context. See `sol-turn23-set-{candidates,call-graph}.txt` in
-`build/boost-origin-work/`.
+**Compile the unchanged release instances with `/EHs`, not `/EHsc`.**
+The `c` option lets VC8 assume that C-linkage calls cannot throw. Removing
+only that assumption reproduces both complete bodies: **3,427/3,427** and
+**1,918/1,918**, with 81 and 49 relocation fields. The same object also
+matches the handlers, FuncInfo, unwind tables and all sixteen cleanup
+actions (242 and 178 EH bytes). Both entries are excluded as Boost code.
+The existing release-instance unit stays on `/EHsc`; its older comparisons
+use that context. `/Ob1` and RTM did not fix either set builder.
+
+Run `scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json`.
+The separate EH replay is `build/boost-w32-current/continuation3-sets-eh.json`.

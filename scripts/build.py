@@ -87,6 +87,8 @@ def build_unit(
             str(source),
             str(output),
         ]
+        if unit["profile"] == "vc8-sp1-probe-o2-ehs":
+            command.append("--ehs")
     completed = subprocess.run(
         command,
         cwd=ROOT,

@@ -3386,6 +3386,22 @@ required_dword_values = [
 ]
 
 [[rules]]
+id = "boost-regex-checked-set-builders-106a"
+addresses = ["0x006AAC70", "0x006AB3F0"]
+expected_count = 2
+expected_bytes = 5345
+expected_names = ["sub_6AAC70", "sub_6AB3F0"]
+required_body_hashes = [
+  { address = "0x006AAC70", size = 1918, sha256 = "c7e16e55ce72871c492345df27723efb502d5b5e7183a96d9fde1dcc18cbd596" },
+  { address = "0x006AB3F0", size = 3427, sha256 = "b36421bf95fc770ce11016e5ca5b25c5c5a155f9e4fda639c2194a64d71b9274" },
+]
+origin = "third_party"
+subsystem = "boost_regex"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The pinned Boost narrow instance TU under /EHs reproduces both complete append_set overloads in boost-regex-checked-set-builders, with all relocations and their six and ten unwind actions. See docs/BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md."
+
+[[rules]]
 id = "boost-regex-source-mutex-unlock-106a"
 addresses = ["0x006B5EB0"]
 vc8_generated_anchor_file = "config/boost-source-mutex-unlock-origin-anchors.toml"

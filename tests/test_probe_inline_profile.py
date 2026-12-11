@@ -23,7 +23,7 @@ def load_builder():
 
 
 class ProbeInlineProfileTests(unittest.TestCase):
-    def run_shell_profile(self, mode: str):
+    def run_shell_profile(self, mode: str, *compile_options: str):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             binary = root / "bin"
@@ -57,7 +57,7 @@ class ProbeInlineProfileTests(unittest.TestCase):
                 TH105_EXTRA_INCLUDE_DIRS="",
             )
             completed = subprocess.run(
-                ["bash", str(ROOT / "scripts/compile-unit.sh"), str(source), str(root / "test.obj")],
+                ["bash", str(ROOT / "scripts/compile-unit.sh"), str(source), str(root / "test.obj"), *compile_options],
                 env=environment, capture_output=True, text=True,
             )
             arguments = json.loads(capture.read_text()) if capture.exists() else None
@@ -81,14 +81,28 @@ class ProbeInlineProfileTests(unittest.TestCase):
         self.assertIn("unsupported TH105_INLINE_MODE", completed.stderr)
         self.assertIsNone(arguments)
 
+    def test_synchronous_exception_policy_replaces_ehsc(self):
+        for options, flag in (((), "/EHsc"), (("--ehs",), "/EHs")):
+            with self.subTest(options=options):
+                completed, arguments = self.run_shell_profile("default", *options)
+                self.assertEqual(completed.returncode, 0, completed.stderr)
+                self.assertEqual([arg for arg in arguments if arg.startswith("/EH")], [flag])
+
+    def test_unknown_exception_policy_never_invokes_compiler(self):
+        completed, arguments = self.run_shell_profile("default", "unsupported")
+        self.assertEqual(completed.returncode, 2)
+        self.assertIn("usage:", completed.stderr)
+        self.assertIsNone(arguments)
+
     def test_builder_resets_ambient_modes_and_records_selected_policy(self):
         builder = load_builder()
         profiles = (
-            ("vc8-sp1-probe-o2", "default", "default"),
-            ("vc8-sp1-probe-o2-fp-strict", "default", "strict"),
-            ("vc8-sp1-probe-o2-ob1", "explicit", "default"),
+            ("vc8-sp1-probe-o2", "default", "default", False),
+            ("vc8-sp1-probe-o2-fp-strict", "default", "strict", False),
+            ("vc8-sp1-probe-o2-ob1", "explicit", "default", False),
+            ("vc8-sp1-probe-o2-ehs", "default", "default", True),
         )
-        for profile, inline_mode, fp_mode in profiles:
+        for profile, inline_mode, fp_mode, use_ehs in profiles:
             with self.subTest(profile=profile), tempfile.TemporaryDirectory() as directory:
                 root = Path(directory)
                 (root / "src").mkdir()
@@ -113,6 +127,7 @@ class ProbeInlineProfileTests(unittest.TestCase):
                     result = builder.build_unit("test", unit, True, "c" * 64)
                 self.assertEqual(observed["TH105_INLINE_MODE"], inline_mode)
                 self.assertEqual(observed["TH105_FP_MODE"], fp_mode)
+                self.assertEqual("--ehs" in result["command"], use_ehs)
                 self.assertEqual(result["inline_mode"], inline_mode)
                 self.assertEqual(result["fp_mode"], fp_mode)
                 self.assertEqual(result["profile"], profile)

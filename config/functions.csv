@@ -3808,8 +3808,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006AA6F0,707,0x006AA9B2,sub_6AA6F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AA9C0,61,0x006AA9FC,sub_6AA9C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AAA00,615,0x006AAC66,sub_6AAA00,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006AAC70,1918,0x006AB3ED,sub_6AAC70,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006AB3F0,3427,0x006AC152,sub_6AB3F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006AAC70,1918,0x006AB3ED,sub_6AAC70,,boost_regex,identified,0.00,__thiscall; RET8,Basic regex creator compact append_set,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete Boost narrow compact set builder with six cleanup actions; docs/BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md.
+0x006AB3F0,3427,0x006AC152,sub_6AB3F0,,boost_regex,identified,0.00,__thiscall; RET8,Basic regex creator long append_set,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete Boost narrow long set builder with ten cleanup actions; docs/BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md.
 0x006AC160,393,0x006AC2E8,sub_6AC160,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AC2F0,1166,0x006AC77D,sub_6AC2F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AC780,93,0x006AC7DC,sub_6AC780,,,unclassified,0.00,,,false,,Hash-attested 1.06a raw PE: the raise_error call at 0x006AC7D3 returns to the add esp/pop esi/ret epilogue at 0x006AC7D8; complete 93-byte boundary,,

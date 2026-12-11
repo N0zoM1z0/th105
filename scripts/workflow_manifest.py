@@ -30,6 +30,7 @@ ALLOWED_KINDS = {
 ALLOWED_PROFILES = {
     "vc8-sp1-probe-o2",
     "vc8-sp1-probe-o2-ob1",
+    "vc8-sp1-probe-o2-ehs",
     "vc8-sp1-probe-o2-fp-strict",
     "vc8-sp1-probe-o2-fp-strict-noexcept",
     "xiph-win32sdk-1.0.1",
