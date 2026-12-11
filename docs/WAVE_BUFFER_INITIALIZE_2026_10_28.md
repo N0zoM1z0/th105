@@ -18,7 +18,7 @@ exact in `exact-first-wave-buffer-initialize-linked`. Two facts closed the gap:
   arguments.** `MdmFlexParams` excludes EBX when `_FHasMustAlign`
   (`0x10D08FE0`) is set, which the call-graph builder does as soon as any
   function realigns its stack. The BGM start does. Without it LTCG passed
-  `bytes` in EBX; see the [handoff note](RE_HANDOFF.md#the-targets-ltcg-never-passes-arguments-in-ebx-2026-12-09).
+  `bytes` in EBX; see the [VC8 EBX transport note](VC8_SOURCE_SHAPE_PATTERNS.md#rare-incoming-ebx-transport).
 
 The initializer also needed `spatial` declared before `buffer` and the two
 `next_*` resets as separate statements, in declaration order. The unit is

@@ -9,7 +9,7 @@ without touching the source:
 - `src/engine/AngleLookup.cpp` as a CIL input. Its `align(64)` locals set
   c2's `_FHasMustAlign`, which keeps EBX out of LTCG's register arguments, as
   in the full game (see the
-  [handoff note](RE_HANDOFF.md#the-targets-ltcg-never-passes-arguments-in-ebx-2026-12-09)).
+  [VC8 EBX transport note](VC8_SOURCE_SHAPE_PATTERNS.md#rare-incoming-ebx-transport)).
   This dropped the reader from 62 to 14 differing instructions.
 - `FileReaderOwner::open` in `preserve_public_members`. With EBX excluded,
   LTCG otherwise pushes `open`'s `this`; the target calls it through ECX, as

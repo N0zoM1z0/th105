@@ -533,6 +533,79 @@ target lacks, so LTCG does not explain the register.
   local `int next;` before a single `selection = next;` store matches the exact
   `lea` and window-clamp sequence.
 
+## LTCG call-graph diagnostics
+
+### Inherited stack alignment
+
+An unexplained four-byte frame difference or entry save that LTCG moves
+past a branch can come from an aligned *caller*, not from the callee's
+locals. This explains the exact UDP send thread and loop, texture binder,
+scene commit and CNumber initializer. Use the real target call chain. Link
+the caller as CIL, preserve its public entry when required, and bind its
+other dependencies through the configured link targets.
+
+In pinned VC8 SP1, `CgDoubleAlignCollectInfo` weights eight-byte traffic by
+loop depth. `CgComputeAccumWeight` adds callee weight times call count and
+subtracts one at levels without own weight. The initial alignment threshold
+is accumulated weight above six. `CgNewDoubleAlignDecision` (`0x10B06F90`)
+marks a callee inherited (`0x200000`) if an aligned caller reaches it and
+its accumulated weight is at least one; the caller becomes a provider
+(`0x100000`). Passing a function's address can create an edge, as with a
+thread entry passed to `CreateThread`. Virtual calls do not supply such an
+edge in the non-PGO links studied here. An external or address-taken
+function may align itself below the initial threshold when it passes an
+eight-byte argument and the final pass cannot assume an aligned caller.
+
+Inherited alignment raises `func+0x48` to eight and disables register
+shrink-wrapping in `MdmCanShrinkWrap` (`0x10C54FE0`). That gate also rejects a
+`/GS` function with EH (`func+0xAC` bit `0x40000`; the compiland's GS flag
+is `[0x10D195CC]+0x44C` bit `0x20000`). `MdmAlignCallTree` can pad calls to
+inherited callees. `MdmFixFrameAlignment` (`0x10C54070`) adds a frame pad
+when `[0x10D0F870]` is set or the function is a provider with `func+0xAC`
+bit `0x800`. Taking the address of an aggregate whose size is a multiple
+of eight can set the first flag through `MdmDetermineDoubleAlignAndFpo`;
+this accounts for the remaining [rectangle frame pad](RECTANGLE_PRIMITIVE_2026_10_26.md).
+
+The local `build/tools/aligned_ancestors.py` searches the target call graph.
+For a built link, `build/tools/link_trace.py STEM OBJDIR build/tools/probes/cg_edges.probe`
+prints alignment flags and weights for nodes selected by `NAMES`. See
+[local artifacts](ARTIFACTS.md#compiler-diagnostics) for the frame and
+shrink-wrap probes.
+
+### Rare incoming EBX transport
+
+A scan for callee-saved registers read before their first save or write found
+41 ESI cases, 19 EDI, two EBP and one EBX in the target (library function
+`0x006679E0`). This is a heuristic, not a guarantee about private conventions.
+Native `load_raw` instead uses `push ebx; mov ebx,[esp+0x10]`, and the two
+checked list erases at `0x00414DE0` and `0x00416320` take `this` on the stack.
+
+In the pinned compiler, `MdmFlexParams` (`0x10C59460`) excludes EBX when
+`_FHasMustAlign` (`0x10D08FE0`) is set or `MdmWillUseEbxConservative` says so.
+`OtlScanFuncLeaves` (`0x10BB8E98`) sets `[sym+0x50] & 0x40000` when a symbol
+requires alignment above four bytes. One such symbol in the link can set the
+global flag. Merely realigning a stack frame is not enough. The genuine
+`align(64)` locals in `src/engine/AngleLookup.cpp` supply this context in
+small links. Preserve normal externally called entries where the stronger
+alignment would otherwise change their ABI. For an example see the
+[RIFF reader](WAVE_RESOURCE_DISPATCH_2026_10_31.md).
+
+### Operand-order tracing
+
+When a SIB or commutative operand pair is reversed, trace `OptLeftWeightTree`
+before trying more source spellings. Its key is
+`(OptNodeComplexity << 16) | OptHashNode`. The low word for the observed
+simple leaves is `(symbol << 6) & 0xFFFF` for type-3 temporaries and
+`((symbol ^ (symbol >> 16)) & 0x7FF) << 5` for named locals. A dereferenced
+local in the traced path uses `(((symbol << 6) << 8) + 8) & 0xFFFF`.
+
+Compare both the differing site and nearby matching sorts. The
+[Scenario continuation](SCENARIO_COMMAND_UPDATE_2026_10_25.md#use-the-converted-length-for-both-continuation-endpoints-2026-12-10)
+closes one sum through a converted length reference. The
+[UDP probe worker](NETWORK_UDP_PROBE_WORKER_2026_10_16.md) closes the address
+sum by giving the real per-peer operation an inline scope. Do not move the
+symbol numbers with inert parameters or locals.
+
 ## Parked residuals (tried, still nonexact)
 
 - **Angle-lookup `idiv` by 3600 (0x406360 / 0x4063D0).** (`MenuCursorState_update`
@@ -728,16 +801,12 @@ target lacks, so LTCG does not explain the register.
   to be inherited alignment from an own-aligned caller that was missing from
   our links (the UDP initializer, which passes the thread entry to
   `CreateThread`; `CScenarioData::render` for the binder). All three are
-  exact; the mechanism is in the handoff's
-  [inherited alignment section](RE_HANDOFF.md#inherited-ltcg-stack-alignment-2026-12-09).
-- **Dead 4-byte stack slot (`push ecx` / `pop ecx`).** In
-  `bind_texture` 0x404DF0 and the UDP send-thread entry 0x416D90 it was
-  inherited LTCG alignment (both exact now, see above), not a source shape.
-  `CNumber::initialize` 0x414E40 shows the same slot; its aligned caller is
-  reachable only through virtual calls. Rewriting `int glyph_width =
-  right - left` as `right -= left` moves its int-to-float conversion into the
-  `right` parameter slot as in the target, so the dead `push ecx` is now its only
-  difference (102 against 104 bytes).
+  exact; see [inherited stack alignment](#inherited-stack-alignment).
+- **Dead 4-byte stack slot (`push ecx` / `pop ecx`).** The standalone
+  `CNumber::initialize` `0x00414E40` was 102/104 after changing the width
+  arithmetic to reuse the `right` parameter. The real Design loader and
+  separate CIL tile provider reproduce the alignment slot and all 104 bytes.
+  See [the number note](CNUMBER_INITIALIZER_FRAME_2026_10_21.md).
 - **Separate an argument conversion from the call.** In the exact Fighter
   reset `0x460200` (1,247 bytes), naming the two `int` lookup keys instead of
   passing the signed deque IDs directly changes how VC8 assigns the
@@ -763,9 +832,9 @@ target lacks, so LTCG does not explain the register.
   the fields without the member did not help. See [the pacing note](NETWORK_CLIENT_PACING_2026_11_04.md).
 - **Stack slot order in `EventEffectState_initialize_resources` 0x46A260
   (resolved 2026-12-01, exact in `9fb1b424`).** Matched 941/941 B.
-- **No PGO in the target.** Its Rich header lists `Utc1400_LTCG_CPP` (0x72,
-  42 records) and no POGO product IDs. Remaining unmerged epilogues and block
-  order differences are not profile-guided layout.
+- **No PGO markers in the target Rich header.** It lists 42
+  `Utc1400_LTCG_CPP` records and no POGO product IDs. Do not assume a PGO
+  explanation for unmerged epilogues or block order without other evidence.
 - **Check whether a tie depends on symbol numbering before chasing it.** A
   diagnostic-only `static __forceinline void probe(int p0, ...) {}` called
   with K zeros at the top of a function adds K inline parameter symbols and
@@ -773,19 +842,19 @@ target lacks, so LTCG does not explain the register.
   (see [the Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md)). K from 1
   to 256 or 512 changes nothing in `0x00422D30` (since matched by a type
   change), `0x0045D040`, `0x0046C930`,
-  `0x0041FAD0`, `0x00411FA0` or `0x0040B000` (linked). Those residuals are
-  not caused by symbol numbering, so renumbering source changes will not fix
-  them. Scenario's symbols are near 0x7FF, where the named-local weight wraps,
-  which may be why only it responds. Never select the probe itself.
+  `0x0041FAD0`, `0x00411FA0` or `0x0040B000` (linked). That perturbation
+  did not explain those residuals. Scenario's symbols are near `0x7FF`,
+  where the named-local weight wraps, which may be why it responds.
+  Never select the probe itself.
 - **A conversion operator in a call argument can delay a vtable load.** In
   `bind_texture` 0x404DF0, `device->SetTexture(stage, *lookup_token(handle))`
   with a class-typed `handle` loads the device vtable after the lookup call.
   With `handle.value` it loads it before the call, as the target does.
-- **Callee-save placement in `draw_rect` 0x4012A0.** The target pushes EDI
-  before the `filled` test, though only the outline branch uses it; VC8 saves
-  EDI inside that branch (394/395). This is the shrink-wrap gate, not a source
-  shape: see the handoff's
-  [inherited alignment section](RE_HANDOFF.md#inherited-ltcg-stack-alignment-2026-12-09).
+- **Callee-save placement in `draw_rect` `0x004012A0`.** The standalone
+  build shrink-wraps EDI into the outline branch. The selected render/binder
+  link restores both entry saves but pads the frame to `0x54` instead of
+  `0x50`, leaving 22 differences over 395 bytes. See the
+  [rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md#selected-linked-comparison).
 - **`consume_spell_sequence_entry` 0x45D230 (exact, 2026-12-09).**
   The target writes `statistic_enable_655` before `statistic_candidate_64c`
   in both exits; VC8 reverses adjacent stores here, so the source assigns
