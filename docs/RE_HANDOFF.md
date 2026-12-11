@@ -98,14 +98,14 @@ including complete switch data and EH. In the archive link, the exact loader
 now gives a formal 162-byte `push_back`
 comparison at `0x0041C270`. The same link [matches the 786-byte single-iterator map erase](PACKAGE_MAP_ERASE_ORIGIN_2026_11_01.md#the-single-iterator-erase-matches-in-the-existing-archive-link)
 at `0x0041CE40`, including its unwind and throw records; range erase still
-emits 270 versus 199 bytes. The downstream [checked vector insertion](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#match-the-complete-archive-loader)
-still passes its receiver in ECX instead of on the stack. The separate PAT
-collision-vector chain now [matches through its 600-byte insertion](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#four-words-recover-the-raw-collision-vector-insertion).
-The [fixed-slot vector](FIXED_SLOT_COPY_LIFETIME_2026_11_01.md#byte-pairs-recover-both-vector-helpers)
-now matches its 218-byte assignment and 786-byte insertion, including both
-catches and EH. Its ordinary member ABI does not resolve the archive's
-private receiver. Keep Scenario and Design as the largest nonexact authored
-priorities.
+emits 270 versus 199 bytes. The downstream [checked vector insertion](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#keep-the-stack-receiver-and-the-cdecl-allocation-call)
+now matches through the 177-byte `insert` and 812-byte `_Insert_n`, including
+both catches. The game's alignment context restores the stack receiver;
+the real COFF `_Allocate` restores the slow-path call. The [PAT collision
+vector](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#four-words-recover-the-raw-collision-vector-insertion)
+and [fixed-slot vector](FIXED_SLOT_COPY_LIFETIME_2026_11_01.md#byte-pairs-recover-both-vector-helpers)
+also match their insertion bodies and EH. Keep Scenario and Design as the
+largest nonexact authored priorities.
 
 The last full audit reported stale anchors for the select-base constructor,
 two receive-link allocator lists and network tree erase. This did not block

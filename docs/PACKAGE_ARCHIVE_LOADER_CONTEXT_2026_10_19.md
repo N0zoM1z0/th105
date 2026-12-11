@@ -29,16 +29,35 @@ nine-byte tail wrapper, reuses the loader's verified padding at `0x0041BC0D`,
 and still requires a fresh complete loader replay. See
 `build/package-loader-work/active-push-unit-formal.json`.
 
-The harder insertion path is still open. In `0x0041C4D0`, the native call
-at `0x0041C53F` passes the vector receiver as the last push. The real CIL
-candidate otherwise has the same instruction sequence, but loads ECX at
-that site instead. The native `_Insert_n` candidate at `0x0041C910` ends
-with `RET 0x10`; the archive link's private instance uses `RET 0x0C`. Keeping
-it public produces the right cleanup width but the wrong argument layout:
-it restores a count push and still uses ECX for the receiver. The public
-control is 853 bytes, versus 812 native. Keep the private link and check
-which input makes LTCG choose the target's stack receiver; simply matching
-`RET 0x10` is not enough. See `build/package-loader-work/active-insert-cil.log`.
+## Keep the stack receiver and the cdecl allocation call
+
+The checked insert at `0x0041C4D0` now matches all **177 bytes**. Adding the
+real `AngleLookup.cpp` CIL input lets the compiler pass the vector receiver
+on the stack at `0x0041C53F`, rather than in ECX. This keeps the constant
+count of one while restoring the native `RET 16` in `_Insert_n`. Exporting
+that entry instead restored the cleanup width by passing a count and kept
+the wrong receiver.
+
+With only the alignment context, `_Insert_n` emitted 811 bytes. The native
+slow path pushes the count and null pointer for `std::_Allocate<std::string>`;
+the 811-byte candidate called an outlined `allocator::allocate` with the
+count in ECX. Declaring the real `_Allocate` template external in the
+archive CIL and instantiating it in the existing allocator COFF input lets
+LTCG inline the allocator wrapper. The native call and its deferred stack
+cleanup return, and the complete `_Insert_n` at `0x0041C910` matches
+**812/812**. Its 22 relative and two absolute fields replay, along with both
+catch bodies and 193 separately owned EH bytes.
+
+```sh
+scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --compare --json
+scripts/repo-python scripts/check-package-vector-insert.py
+```
+
+The archive loader, wrapper, lifecycle and `push_back` stay exact. The
+single-iterator map erase and COFF string destructor also replay unchanged.
+The `_Uninit_fill_n` and `_Uninit_move` calls now have verified caller sites,
+but those callee bodies still have different frame locals. The two newly
+matched entries are compiler-owned.
 
 ## Recover the archive path frame
 
