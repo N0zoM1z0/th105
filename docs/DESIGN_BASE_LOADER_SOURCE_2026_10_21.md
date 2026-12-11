@@ -25,6 +25,21 @@ linked payload (`cont22-gauge-publication-pas.log`).
 
 The remaining differences are stack displacements.
 
+### Keep an actual token object in the texture loader
+
+`TitleResourceManager::load_texture` now passes a real `ResourceHandleToken`
+to `acquire` and copies its four-byte representation only at the packed
+handle boundary. Zeroing that object with `memset` preserves the target's
+single DWORD initialization. Aggregate `{0, 0}` instead changes the
+inlined loader frame and grows its payload to 2,700 bytes. Keep the typed
+zero-and-copy form rather than aliasing an `unsigned` as a token.
+
+The 99-byte texture loader and all 27 exact CSV entries still match. The
+old and new links have identical `.text`, including the actual gauge and
+number callees. `CDesignBase::load` remains at 53 differences; all 48
+relative calls, seven switch words and 120 EH bytes replay. See
+`build/design-current/cont35-{linked-csv.json,token-text.log,title-token-zero.log}`.
+
 ### The native number spill membership is reproducible
 
 In `CNumber::initialize`, storing spacing before columns admits the

@@ -44,8 +44,9 @@ scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading 
 ```
 
 The comparison returns nonzero for the known mismatch. The latest full link
-receipt is `build/design-current/cont22-linked-csv.json`; 27 entries are exact,
+receipt is `build/design-current/cont35-linked-csv.json`; 27 entries are exact,
 and Design, bitmap upload and the package opener are nonexact in this link.
+The texture loader now uses a typed token; the linked `.text` is unchanged.
 Replay its accepted peers and the separate gauge and CNumber units after
 selecting a source change. A private trace is not exact evidence for a new unit.
 
