@@ -5,6 +5,24 @@ The native system-effect pool acquisition at `0x456B70` is 499 bytes, SHA-256 `c
 The source specializes the actual typed pool. Under an ordinary scoped lock it either creates a SystemEffectObject and appends its slot and generation, or reuses a free slot, updates the generation and reconstructs the object. It publishes the observed two-word handle and returns the checked slot. The guard uses normal C++ inlining rather than a forced inline directive. The current shared AnimationSpriteState constructor is bound to its independently exact native `0x421FF0`; no earlier obsolete class-name alias is used. The caller is
 reproducible in `exact-first-system-effect-tracked-acquire`.
 
+## Reusing the checked iterator isolates the register permutation
+
+Using one checked `--end()` iterator for both the recycled slot read and
+its erase gives VC8 the native register assignment: EDI for the slot, EBP
+for the fresh object or the reuse arm's list receiver. The first **239
+bytes** match, through the fresh-object path up to the displacement of
+its jump to the shared return. The full candidate is only 483 bytes: it
+omits the target's fresh end-node load and validation after publishing the
+handle, and has three invalid-parameter calls instead of four. Keep the
+two checked lookups in the selected source.
+
+Refreshing the same iterator before erase restores the selected 498-byte
+body and loses the native register assignment. `std::advance`, reverse
+iterators and the SDK checked-base refresh also fail to combine the two.
+The useful distinction is whether the first iterator remains live across
+publication, not the spelling of its decrement. See
+`build/system-pool-work/{slot-owner,slot-reset,node-refresh}-19.log`.
+
 ## The acquisition differs by a register permutation
 
 The complete 498-byte probe has the same 147 instructions, 14 call roles,
