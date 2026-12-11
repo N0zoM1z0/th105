@@ -24116,12 +24116,36 @@ rel32_targets = [
 ]
 
 [units.exact-first-rectangle-primitive]
-kind = "probe"
+kind = "linked_candidate"
 source = "src/engine/RectanglePrimitive.cpp"
-object = "build/match-units/ExactFirst_RectanglePrimitive.obj"
-profile = "vc8-sp1-probe-o2"
-enable_gs = false
-notes = "Independent full395-byte rectangle4012A0 review after exact debug caller45E950. Complete394-byte source is nonexact: target Z is0.5f; local fenv control preserves the repeated single-precision subtraction/store graph. Real common-result lifetime and same-receiver declaration controls are whole-payload byte-neutral. Source is registered nonexact; no exact credit. docs/RECTANGLE_PRIMITIVE_2026_10_26.md."
+object = "build/match-units/ExactFirst_RectanglePrimitive.dll"
+profile = "vc8-sp1-ltcg-o2"
+link_runtime = "static"
+enable_gs = true
+linked_cil_sources = [
+  { source = "src/assets/TextureStageBinding.cpp", inline_mode = "default" },
+  { source = "src/ui/TextureHandleRuntime.cpp", inline_mode = "default" },
+  { source = "src/battle/ScenarioRender.cpp", inline_mode = "default" },
+]
+preserve_public_members = [
+  "?render@CScenarioData@th105@@UAEXXZ",
+  "?bind_texture@TitleResourceManager@th105@@QAEXUDesignTextureHandle@2@H@Z",
+]
+link_code_targets = [
+  "?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z=0x00401180",
+  "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
+  "?render@ScenarioResultResource@th105@@QAEXXZ=0x00454890",
+  "?render_dynamic@ScenarioTextEntryDC@th105@@QAEXXZ=0x00454DA0",
+  "?render_each@?$SystemEffectManager@VSystemEffectObject@@@th105@@QAEXP8SystemEffectObjectBase@@AEXXZ@Z=0x0058BEE0",
+]
+link_data_targets = [
+  "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A",
+  "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
+  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
+  "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA",
+]
+link_numeric_literals = [{ symbol = "__real@3f000000", target = "__real@3f000000" }]
+notes = "Complete 395-byte rectangle in its real Scenario-render and texture-binder call graph. Only the four-byte frame pad and resulting argument displacements differ. docs/RECTANGLE_PRIMITIVE_2026_10_26.md."
 
 [[units.exact-first-rectangle-primitive.functions]]
 address = "0x004012A0"

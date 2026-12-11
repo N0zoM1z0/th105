@@ -1,6 +1,26 @@
 # Rectangle primitive 4012A0: independent complete review
 
-## Source registration, 2026-11-04
+## Selected linked comparison
+
+The real `CScenarioData::render` → `draw_rect` → texture binder chain reproduces
+both register saves at entry and all 128 instruction positions. The only
+remaining difference is a four-byte frame pad: `SUB/ADD ESP,0x54` instead of
+`0x50`, shifting the incoming argument displacements. Local vertex offsets,
+control flow, all five relative fields and both absolute fields agree. This is
+**22 unequal positions in 395 bytes**, not exact. The binder at `0x00404DF0`
+still matches all 107 bytes in its own unit.
+
+Row-pair storage, a packed vertex, and passing the first scalar's address do
+not remove the pad. Four named vertex fields instead produce a self-aligned
+frame with `AND ESP,-8`, which the target does not have. Binding the exact
+binder's address without compiling its call chain restores the wrong late
+EDI save. Keep the chain while looking for why the target does not pad its
+local frame.
+
+Local proof: `build/rectangle-current/selected-formal-20.json` and
+`build/rectangle-current/binder-replay-20.json`.
+
+## Historical COFF source registration, 2026-11-04
 
 The complete rectangle source is registered as source-present, still nonexact. Fresh
 target and candidate replay confirms 394/395 bytes and 85 unequal common positions;
@@ -119,8 +139,9 @@ see the inherited-alignment section of `RE_HANDOFF.md` for the mechanism.
 scripts/repo-python scripts/build.py --unit exact-first-rectangle-primitive --compare --json
 ```
 
-The COFF probe is expected to report a mismatch; the linked context is
-`exact-first-texture-stage-binding-linked` (below).
+The selected unit is now linked and is expected to report the frame mismatch
+above. `exact-first-texture-stage-binding-linked` separately verifies the
+binder.
 
 ## Frame fix in the binder link (2026-12-09)
 

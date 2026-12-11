@@ -276,13 +276,13 @@ decision, rerun the unit's link under gdb with
 
 Checked and not solved this way:
 
-- `draw_rect` `0x004012A0`: in the binder unit it inherits and saves at
-  entry like the target, but its frame is padded to `sub esp,54`. Skipping
-  the frame fix under gdb gives the target bytes; the fix is triggered by
-  taking the address of the 80-byte `vertices` array. `&vertices[0]` and a
-  user constructor on the vertex type do not avoid it. The separate z stores
-  in the current source are already the target's order. See
-  [the rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md).
+- `draw_rect` `0x004012A0`: `exact-first-rectangle-primitive` now uses the
+  real Scenario-render and binder chain. The complete 395-byte callable has
+  22 differences, all from `sub esp,54` instead of `sub esp,50`. Skipping the
+  frame fix under GDB confirms the cause; taking the address of the 80-byte
+  vertex array triggers it. Row-pair and scalar-address controls do not
+  avoid it. The binder remains exact. See the
+  [rectangle note](RECTANGLE_PRIMITIVE_2026_10_26.md).
 - Mouse init `0x0040D810` in the bootstrap link: without
   `#pragma optimize("g", off)` it has the target frame, but LTCG inlines the
   22-byte reporter or (with `inline_mode = "explicit"`) propagates its
