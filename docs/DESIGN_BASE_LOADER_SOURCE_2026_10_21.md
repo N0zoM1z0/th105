@@ -4,6 +4,23 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Fetch the gauge handle after pushing both dimensions
+
+Keep the SDK's index check before reading the dimensions, but delay the
+actual indexed load until the call. Snapshot height before converting the
+tag, and subtract two from the mode local in place. VC8 then pushes height
+and width before loading the handle into ECX and moves the gauge pointer
+through EDX into ESI. The call stays at `0x0040B72B` and the mode adjustment
+is the native `SUB EAX,2`.
+
+Only the tag and index stack displacements (`0x0040B70B`, `0x0040B713`)
+still differ in the 39-byte argument span. The full loader improves from
+88 to **85 differences in 2,696 bytes**. All seven switch words, 48 relative
+calls and 120 EH bytes replay. The other 29 CSV payloads are unchanged;
+the standalone gauge, three base virtuals and linked `CNumber::initialize`
+still match. See `build/design-current/cont19-{design-coverage,linked-csv}.json`.
+The next problem in this arm is stack placement, not call scheduling.
+
 ## The aligned range-error helper matches with a real COFF caller
 
 The pinned SDK's `_Xran` for `vector<DesignTextureHandle>` reproduces all

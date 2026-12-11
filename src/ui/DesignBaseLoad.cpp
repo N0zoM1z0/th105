@@ -72,6 +72,17 @@ static inline void read_design_position(CFileReader &reader,
     object.y_10 = static_cast<float>(coordinate);
 }
 
+#if !_HAS_ITERATOR_DEBUGGING
+typedef std::vector<DesignTextureHandle> DesignGaugeHandles;
+struct DesignGaugeHandleAccess : DesignGaugeHandles {
+    static __forceinline DesignTextureHandle *const &begin_storage(const DesignGaugeHandles &handles)
+    {
+        DesignTextureHandle *DesignGaugeHandles::*const field = &DesignGaugeHandleAccess::_Myfirst;
+        return handles.*field;
+    }
+};
+#endif
+
 static __forceinline void read_design_gage_flip(CFileReader &reader,
     CDesignGage &object, unsigned int &flags)
 {
@@ -171,11 +182,24 @@ void CDesignBase::load(const char *path)
             unsigned int texture;
             reader->read(&texture, 4);
             const DesignTextureRectangle &rectangle = rectangles[texture];
+#if !_HAS_ITERATOR_DEBUGGING
+            const DesignGaugeHandles &handles = texture_handles_04;
+            const unsigned int slot = texture;
+            // Check the index before reading the dimensions; fetch the handle at the call.
+            _SCL_SECURE_VALIDATE_RANGE(slot < handles.size());
+#else
             const DesignTextureHandle &handle = texture_handles_04[texture];
+#endif
             const int height = rectangle.height;
-            const int gauge_kind = kind;
-            const int width = rectangle.width;
-            initialize_design_gage(&object->gage_18, gauge_kind - 2, handle, width, height);
+            int mode = kind;
+            CGage *const gauge = &object->gage_18;
+            mode -= 2;
+#if !_HAS_ITERATOR_DEBUGGING
+            initialize_design_gage(gauge, mode,
+                DesignGaugeHandleAccess::begin_storage(handles)[slot], rectangle.width, height);
+#else
+            initialize_design_gage(gauge, mode, handle, rectangle.width, height);
+#endif
             read_design_position(*reader, *object, coordinate);
             read_design_gage_flip(*reader, *object, input.gauge_flags);
             CDesignObjectBase *const entry = object;
