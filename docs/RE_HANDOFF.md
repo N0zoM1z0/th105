@@ -25,31 +25,19 @@ only the changed function and affected consumers, including owned tables,
 relocations and EH. Run `python3 scripts/ci.py` before committing reconstruction
 changes. Use `gpt-6.2-sol: <summary>` for new commits.
 
-## Start with Scenario `0x00458440`
+## Scenario matches; start next with Design `0x0040B000`
 
-[`CScenarioData::update`](../src/battle/ScenarioCommandUpdate.cpp) is the
-largest nonexact authored body. The selected COFF comparison has **four
-unequal bytes in 6,216**: 6,121 callable bytes plus dispatch alignment and
-table. All 23 destinations, 280 relocation fields, 230 ordered calls and 250
-EH bytes agree. Local proof: `build/scenario-next/cont18-wait-end-coverage.json`.
+[`CScenarioData::update` at `0x00458440`](SCENARIO_COMMAND_UPDATE_2026_10_25.md)
+matches **6,121 callable bytes**, its complete **6,216-byte switch payload**,
+and **250 remote EH bytes**. Reusing the storage-pointer local in the two
+continuation upper checks restores the native operands. The evidence and
+replay commands are in the Scenario note.
 
-```sh
-timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
-scripts/repo-python build/tools/canonical_diff.py exact-first-scenario-command-update 0x00458440 --list
-```
+`CDesignBase::load` is now the largest nonexact authored body. Recover the
+loader's argument and spill lifetimes without disturbing the exact gauge
+callee or the other comparisons in its shared CSV link.
 
-The first command returns nonzero for the known mismatch. Both deque pops
-now match through the same checked SDK helper. Preserve the nested equality
-and local return in the result arm: either change alone leaves the second
-pop's wrong zero allocation. Saving the wait arm's SDK `end()` before
-retreating the other iterator fixes the wait upper sum as well. Only the
-two continuation upper-bound sums remain (`0x00458F4F`, `0x00458F8B`):
-the candidate adds into EAX; native uses ESI, then EDX. Compare operand
-weights in this context, not the older count/capacity snapshot. See the
-[Scenario note](SCENARIO_COMMAND_UPDATE_2026_10_25.md)
-and [VC8 operand-order tracing](VC8_SOURCE_SHAPE_PATTERNS.md#operand-order-tracing).
-
-## Other high-priority roots
+## High-priority roots
 
 | Root | Baseline and next action |
 | --- | --- |
@@ -102,8 +90,7 @@ and [fixed-slot vector](FIXED_SLOT_COPY_LIFETIME_2026_11_01.md#byte-pairs-recove
 also match their insertion bodies and EH. The [CScript map erase chain](SCRIPT_MAP_TIDY_ORIGIN_2026_11_04.md#both-checked-erase-overloads-match-through-the-destructor)
 matches both the 199-byte range erase and the 756-byte single erase. COFF
 rotations retain their member ABI; the visible cdecl `_Max` keeps the
-header pointer live. Keep Scenario and Design as the largest nonexact
-authored priorities.
+header pointer live.
 
 The last full audit reported stale anchors for the select-base constructor,
 two receive-link allocator lists and network tree erase. This did not block

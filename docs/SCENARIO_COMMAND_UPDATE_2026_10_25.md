@@ -1,13 +1,39 @@
 # Scenario command interpreter 00458440
 
-## Save the wait arm's end iterator before retreating
+## Reuse the storage-pointer local in both continuation checks
+
+Assign `text.data()` back to `bytes` in the upper check, after the lower
+check has passed. VC8 still reads the storage pointer at both checks; it
+now gives the reloaded upper pointer the same symbol as the initial data
+pointer instead of a fresh temporary. In the two continuation expansions,
+`OptLeftWeightTree` now puts length first: length/data weights are
+`0x1DE60/0x1DCE0` and `0x1DFA0/0x1DEE0`. Previously the fresh data
+operands weighed `0x1E740` and `0x1F880`. The checks at `0x00458F4F` and
+`0x00458F8B` therefore add into ESI and EDX, respectively. Changing only
+one expansion fixes only its addition. The traced object repeats the
+complete ordinary payload; see `build/scenario-command-work/cont19-{selected,exact}.suffix-sort.txt`.
+
+The clean SP1 COFF build matches all **6,121 callable bytes** and the full
+**6,216-byte** payload, including the alignment and 23 switch words. All
+280 relocations and 230 ordered calls agree. The nine unwind actions and
+handler occupy 142 bytes; FuncInfo and the unwind map occupy another 108.
+These match separately and do not increase the authored-byte count.
+The eight INT3 bytes after the table are outside this unit; their placement
+is still part of eventual executable integration.
+
+```sh
+timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-scenario-command-update --compare --json
+scripts/repo-python scripts/audit-scenario-command-eh.py
+```
+
+## Earlier: save the wait arm's end iterator before retreating
 
 Name the wait arm's SDK `end()` before subtracting one from its other
 iterator. This restores the upper-bound sum at `0x00458EB8` without changing
 either exact pop. Capturing the wait length instead fixes the sum but changes
 the base/index order of the preceding LEA at `0x00458E9B`.
 
-The complete payload has **four differences in 6,216 bytes**, all in the
+At that checkpoint the payload had **four differences in 6,216 bytes**, all in the
 continuation's upper-bound `ADD` and `CMP` operands at `0x00458F4F` and
 `0x00458F8B`. Naming both continuation iterators, using the SDK for the
 unchanged end, or taking the converted length by value leaves the four
@@ -27,8 +53,8 @@ check and use immediate zero stores. At `Color` exit both capacity shifts are
 still uncolored, as the earlier matching pop was. The traced object repeats
 the untraced payload (`build/scenario-next/cont18-pop-selected-trace.log`).
 
-The complete comparison now differs in **six of 6,216 bytes**. The five pop
-bytes are fixed; the remaining differences are the destinations of three
+That comparison differed in **six of 6,216 bytes**. The five pop bytes
+were fixed; the remaining differences were the destinations of three
 upper-bound additions and their comparisons, at `0x00458EB8`, `0x00458F4F`,
 and `0x00458F8B`. All 23 switch destinations, 280 relocations, and 230 ordered
 calls agree. The local return renumbers COFF unwind symbols; following the

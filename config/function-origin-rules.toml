@@ -2600,7 +2600,7 @@ origin = "authored_game"
 subsystem = "battle"
 disposition = "authored"
 confidence = "observed"
-evidence = "Scenario vtable006C2998 owns the complete6121-byte command interpreter. Full CFG/23-command table, input/result waits, character setup and game text/effect/audio policies establish authored ownership independently of surrounding STL/CRT. Public audit-scenario-command-update-target.py pins1690 reachable instructions and6216-byte payload; trailing8 INT3 object/linker ownership remains unknown. Complete source remains identified/unselected. Current ordinary COFF and LTCG source-graph comparisons resolve every root relocation and first differ at byte81; no exact credit. docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
+evidence = "Scenario vtable 0x006C2998 owns the 6121-byte authored interpreter. audit-scenario-command-update-target.py verifies the 23-way dispatch and target CFG. exact-first-scenario-command-update matches the complete 6216-byte payload; audit-scenario-command-eh.py verifies 250 remote EH bytes. docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md."
 required_body_hashes = [
   { address = "0x00458440", size = 6121, sha256 = "7062af4006e7ea7f92d8401280bfe123715b729eb1c1bf991e15b6f892de915f" },
 ]

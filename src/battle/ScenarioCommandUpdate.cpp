@@ -229,12 +229,12 @@ static __forceinline std::string::iterator scenario_checked_suffix_end(std::stri
 static __forceinline std::string::iterator scenario_checked_continuation_end(std::string &text)
 {
 #if _SECURE_SCL && !_HAS_ITERATOR_DEBUGGING
-    // Keep the converted 32-bit length alive through the upper check.
-    const char *const bytes = text.data();
+    const char *bytes = text.data();
     const unsigned long &length = text.size();
     char *const cursor = const_cast<char *>(bytes + length);
+    // Reload the storage pointer for the upper check after the lower check.
     _SCL_SECURE_VALIDATE(cursor != 0 && text.data() <= cursor &&
-        reinterpret_cast<size_t>(cursor) <= length + reinterpret_cast<size_t>(text.data()));
+        reinterpret_cast<size_t>(cursor) <= length + reinterpret_cast<size_t>(bytes = text.data()));
     return scenario_adopt_suffix_end(text, cursor);
 #else
     return text.end();

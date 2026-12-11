@@ -23826,7 +23826,7 @@ source = "src/battle/ScenarioCommandUpdateContext.cpp"
 object = "build/match-units/ExactFirst_ScenarioCommandUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Source-selected JP 1.06a Scenario interpreter with an outlined slot activity query and external character lookup. This COFF probe is nonexact; see docs/SCENARIO_COMMAND_UPDATE_2026_10_25.md for the current comparison, switch destinations and EH replay."
+notes = "Exact JP 1.06a Scenario interpreter: 6121 callable bytes and complete 6216-byte switch payload. scripts/audit-scenario-command-eh.py checks the nine unwind actions, handler and metadata (250 bytes)."
 
 [[units.exact-first-scenario-command-update.functions]]
 address = "0x00458440"
