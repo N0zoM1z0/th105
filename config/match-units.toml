@@ -31137,6 +31137,58 @@ address = "0x006A5C80"
 symbol_base = "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBD0@Z"
 rel32_targets = ["?replace@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@V?$_String_iterator@DU?$char_traits@D@std@@V?$allocator@D@2@@2@0PBD1@Z=0x006A5460", "__invalid_parameter_noinfo=0x0068A143"]
 
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006AD590"
+symbol_base = "?parse_alt@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAE_NXZ"
+rel32_targets = [
+  "?append_state@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@W4syntax_element_type@23@I@Z=0x006A3A10",
+  "?insert_state@?$basic_regex_creator@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEPAUre_syntax_base@23@HW4syntax_element_type@23@I@Z=0x006A2BC0",
+  "?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z=0x006A9780",
+  "?fail@?$basic_regex_parser@DU?$regex_traits@DV?$w32_regex_traits@D@boost@@@boost@@@re_detail@boost@@QAEXW4error_type@regex_constants@3@H@Z=0x006A7430",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A9780"
+symbol_base = "?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z"
+rel32_targets = ["?insert@?$vector@JV?$allocator@J@std@@@std@@QAE?AV?$_Vector_iterator@JV?$allocator@J@std@@@2@V32@ABJ@Z=0x006A8520", "__invalid_parameter_noinfo=0x0068A143"]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A8520"
+symbol_base = "?insert@?$vector@JV?$allocator@J@std@@@std@@QAE?AV?$_Vector_iterator@JV?$allocator@J@std@@@2@V32@ABJ@Z"
+rel32_targets = ["?_Insert_n@?$vector@JV?$allocator@J@std@@@std@@IAEXV?$_Vector_iterator@JV?$allocator@J@std@@@2@IABJ@Z=0x006A6160", "__invalid_parameter_noinfo=0x0068A143"]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x006A6160"
+symbol_base = "?_Insert_n@?$vector@JV?$allocator@J@std@@@std@@IAEXV?$_Vector_iterator@JV?$allocator@J@std@@@2@IABJ@Z"
+rel32_targets = [
+  "?_Xlen@?$vector@JV?$allocator@J@std@@@std@@KAXXZ=0x006A5AA0",
+  "??$_Allocate@J@std@@YAPAJIPAJ@Z=0x00439580",
+  "??$_Umove@PAJ@?$vector@JV?$allocator@J@std@@@std@@IAEPAJPAJ00@Z=0x004374F0",
+  "?_Ufill@?$vector@JV?$allocator@J@std@@@std@@IAEPAJPAJIABJ@Z=0x0064ADA0",
+  "??3@YAXPAX@Z=0x006898EA",
+  "__CxxThrowException@8=0x0068A153",
+  "??$fill@PAJJ@std@@YAXPAJ0ABJ@Z=0x004379B0",
+  "??$_Unchecked_move_backward@PAJPAJ@stdext@@YAPAJPAJ00@Z=0x005D2230",
+]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x004374F0"
+symbol_base = "??$_Umove@PAJ@?$vector@JV?$allocator@J@std@@@std@@IAEPAJPAJ00@Z"
+rel32_targets = ["_memmove_s=0x00689EB0"]
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x0064ADA0"
+symbol_base = "?_Ufill@?$vector@JV?$allocator@J@std@@@std@@IAEPAJPAJIABJ@Z"
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x004379B0"
+symbol_base = "??$fill@PAJJ@std@@YAXPAJ0ABJ@Z"
+
+[[units.boost-regex-checked-set-builders.functions]]
+address = "0x005D2230"
+symbol_base = "??$_Unchecked_move_backward@PAJPAJ@stdext@@YAPAJPAJ00@Z"
+rel32_targets = ["_memmove_s=0x00689EB0"]
+
 [units.boost-regex-source-core]
 kind = "probe"
 source = "scripts/probes/BoostRegexSourceRegex.cpp"

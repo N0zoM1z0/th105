@@ -3745,7 +3745,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A5E40,third_party,runtime,exclude,inferred,boost-error-injector-copy-runtime-regex-106a
 0x006A5EE0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A5F60,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
-0x006A6160,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A6160,compiler_generated,vc8_stl,exclude,observed,vc8-boost-alternate-jump-vector-growth-106a
 0x006A6390,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A6430,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A66F0,third_party,boost_regex,exclude,observed,boost-narrow-boost-equivalence-106a

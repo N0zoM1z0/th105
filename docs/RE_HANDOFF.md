@@ -59,6 +59,7 @@ selecting a source change. A private trace is not exact evidence for a new unit.
 
 ## Recent exact checkpoints
 
+- [Boost parser's alternate-jump vector `0x006A6160`](BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md#alternate-jump-vector-growth): **560 callable bytes plus 131 EH bytes** match in the checked `/EHs` build, through the exact `parse_alt` → `push_back` → `insert` chain. The parser uses `vector<long>`; the earlier pointer-vector signatures match the shared code shape.
 - [Scalar vector growth `0x0040E060`](VECTOR_INSERT_SHARED_BODY_2026_11_08.md#complete-scalar-growth-at-0x0040e060): **475 bytes** and all 12 calls match in the BGM stream link. Keep the allocator forwarding member inline and use the ordinary COFF `_Allocate` entry.
 - [Gamepad vector growth `0x0040E240`](DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md#exact-gamepad-growth-through-the-bootstrap-link): **715 callable bytes**, five alignment bytes and **177 EH bytes** match in the configured bootstrap link. Keeping the length failure out of CIL restores the two separate fill calls.
 - `90695ece`: [Scenario `0x00458440`](SCENARIO_COMMAND_UPDATE_2026_10_25.md),

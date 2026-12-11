@@ -55,6 +55,30 @@ Three separate complete canonical replays pass: flags(unsigned) setter
 already independently classified as VC8 runtime. These 120 bytes are library
 witnesses, not authored progress.
 
+## Alternate-jump vector growth
+
+`basic_regex_parser<char, ...>::parse_alt @ 0x006AD590` appends the jump
+position to `m_alt_jumps`, a `std::vector<long>` in the upstream MSVC x86
+branch. The original checked `/EHs` build reproduces the 253-byte parser,
+then `push_back @ 0x006A9780` (105 bytes), `insert @ 0x006A8520` (137), and
+`_Insert_n @ 0x006A6160` (560). The last body's size ends at a 16-byte
+boundary. Its catch-all starts at `0x006A62BB` inside the body. The 27-byte
+handler at `0x006BC890`, `FuncInfo`, unwind map, try map and catch record add
+131 exact bytes. Release `/EHsc` emits only 437 bytes for growth and cannot
+substitute for the checked build.
+
+The earlier pointer-vector anchors for append and insert describe identical
+VC8 scalar code, not the type in this caller. Four shared fill/move bodies
+also match the `long` instantiation; their other native users retain their
+existing origin classifications. The callable sizes of these witnesses do
+not include padding between unrelated linker placements.
+
+```sh
+timeout 115s nice -n 19 scripts/repo-python scripts/build.py \
+  --unit boost-regex-checked-set-builders --compare --json > build/boost-checked.json
+scripts/repo-python scripts/compare-boost-alt-vector-eh.py build/boost-checked.json
+```
+
 ## Boundaries and validation
 
 The assertion-enabled basic_regex::do_assign at 6B4430 is 466 source bytes versus

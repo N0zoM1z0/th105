@@ -3745,7 +3745,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006A5E40,147,0x006A5ED2,sub_6A5E40,,,identified,0.00,__thiscall,,false,,Complete target CFG and Boost injector RTTI primary/secondary vptr plus clone callers and VC8 EH unwind; see boost-error-injector-copy-runtime-regex-106a,,Third-party Boost std::runtime_error injector copy helper; source TU and standalone exact result unresolved.
 0x006A5EE0,90,0x006A5F39,sub_6A5EE0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A5F60,509,0x006A615C,sub_6A5F60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006A6160,560,0x006A638F,sub_6A6160,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006A6160,560,0x006A638F,sub_6A6160,BoostAlternateJumpVector_insert_n,vc8_stl,identified,0.00,__thiscall,,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Exact long-vector growth from the Boost parse_alt chain. Complete /EHs body and catch at 0x006A62BB plus 131 bytes of handler and exception tables.
 0x006A6390,160,0x006A642F,sub_6A6390,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A6430,695,0x006A66E6,sub_6A6430,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A66F0,177,0x006A67A0,sub_6A66F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

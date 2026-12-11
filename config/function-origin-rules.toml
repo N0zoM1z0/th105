@@ -3035,6 +3035,29 @@ required_body_hashes = [
 ]
 
 [[rules]]
+id = "vc8-boost-alternate-jump-vector-growth-106a"
+addresses = ["0x006A6160"]
+expected_count = 1
+expected_bytes = 560
+expected_names = ["sub_6A6160"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Boost 1.40 parse_alt appends to vector<long> on MSVC x86; the checked /EHs instance reproduces its complete append, insert and growth bodies at the exact native call destinations. The growth catch and 131 bytes of EH also replay. See docs/BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md."
+required_body_hashes = [
+  { address = "0x006A6160", size = 560, sha256 = "aae37747ad5b7db4a4605b7c702a696c90b157a5098a41a705485f922453829b" },
+]
+required_direct_edges = [
+  { caller = "0x006A8520", site = "0x006A8570", target = "0x006A6160" },
+]
+required_dword_values = [
+  { address = "0x006A6166", value = "0x006BC890" },
+  { address = "0x006BC8A2", value = "0x006E29FC" },
+  { address = "0x006E29C4", value = "0x006A62BB" },
+]
+
+[[rules]]
 id = "vc8-boost-collation-tree-erasure-106a"
 addresses = ["0x006A49C0", "0x006AA6F0", "0x006AA9C0"]
 expected_count = 3
