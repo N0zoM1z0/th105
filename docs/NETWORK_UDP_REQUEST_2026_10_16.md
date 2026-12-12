@@ -53,7 +53,13 @@ exact. At this checkpoint, the request still differed in **23 / 1,355**
 bytes; the multimap change did not alter its canonical candidate. The 56-byte node builder `0x00416830` and 81-byte
 allocator `0x00414530` are still nonexact. The current link folds the allocator
 to the one-node case instead of keeping the runtime ECX count and overflow
-throw. Proof: `build/receive-next/cont50-map-final-proof.json`.
+throw. Outlining the stock `_Allocate` or `allocator::allocate` in a separate
+CIL input now reproduces the whole node-builder suffix after the call.
+The node builder is still five bytes short: the allocator specializes
+to 9 or 11 bytes and the caller no longer loads `ECX=1`. The next
+change needs to preserve that parameter, not just the call boundary.
+See `build/receive-next/goal-peer-node-allocator-visibility.log` and
+`cont50-map-final-proof.json` in the same directory.
 
 ## Earlier: response-code scope alone changes the send-size slot and unwind
 

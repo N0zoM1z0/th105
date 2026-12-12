@@ -96,9 +96,13 @@ place to look. Naming it, passing it through an inline by-value helper,
 or reading its pointer back for the enable flag does not move the
 homes. Reusing the pair's pointer for the list append instead changes the
 layout. Making the pair's key own the condition keeps all four map-input
-color memberships and reference counts but worsens the plain case. Returning
-its positioned object by reference or pointer leaves the 53-byte residual
-unchanged. See `build/design-current/goal-{plain-pair-trace,plain-position-and-publication,plain-position-pointer}.log`.
+color memberships and reference counts but worsens the plain case. Reversing
+the writes to a mutable pair before its conversion is neutral. At the other
+end of the texture loop, borrowing or copying the checked iterator before
+subscripting also leaves all 53 differences unchanged. Explicitly placing
+the rectangle seed and the number insert result in the same storage grows
+the payload by 20 bytes. See
+`build/design-current/goal-{plain-pair-trace,design-pair-construction-order,design-subscript-iterator,design-seed-result-lifetime}.log`.
 
 The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves

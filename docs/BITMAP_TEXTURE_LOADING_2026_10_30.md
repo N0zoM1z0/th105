@@ -28,7 +28,12 @@ sharing a scalar or union between the index and stride is byte-neutral;
 those source forms don't change which value takes the incoming slot.
 For indexed raw, splitting the destination lifetimes by dispatch does not
 undo the common-entry register change caused by a distinct typed cursor.
-Keep the 65-difference baseline. See `build/bitmap-current/cont21-rle-{stack-order,scratch}.log`
+A four-byte union passed by value also keeps the selected body when used
+only for the pointer. Actually reusing its incoming slot for both the
+WORD row index and DWORD stride moves the destination load from ESI to
+EDI and regresses the RLE arms. Scoping the row pointers separately does
+not restore it. Keep the 65-difference baseline; see
+`build/bitmap-current/goal-upload-{input-slot-reuse,argument-branch-scope}.log`. See `build/bitmap-current/cont21-rle-{stack-order,scratch}.log`
 and `cont21-raw-cursor-entry.log` in the same directory.
 
 ## Which spill groups change when the RLE rows are split (2026-12-10)
