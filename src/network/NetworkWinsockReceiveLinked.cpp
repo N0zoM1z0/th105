@@ -1,3 +1,4 @@
+#include "library/NetworkReceivePeerTreeInsert.hpp"
 #include "library/NetworkReceiveEndpointGrowth.hpp"
 
 // Keep acceptance and its receive-loop caller in the same VC8 CIL object.

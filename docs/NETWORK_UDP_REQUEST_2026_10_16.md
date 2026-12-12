@@ -1,26 +1,30 @@
 # UDP request routing and peer admission
 
-## The request's peer insertion is a VC8 multimap chain
+## Match the checked multimap insertion and its red-black fixup
 
-The request's call at `0x00415946` enters checked multimap `insert`
-(`0x00416220`, 106 bytes), which returns the iterator/bool pair through
-ESI and calls `_Insert` (`0x004163A0`, 580 bytes). `_Insert` builds the node,
-updates the extrema, and does the red-black fixup. It outlines the inner
-right rotation at `0x00416556`, calling the same 80-byte provider used by
-peer erasure. Its node builder `0x00416830` (56 bytes) copies the key and
-peer pointer into the 24-byte node and clears the red/nil bytes. That builder
-and the head-node constructor share `0x00414530` (81 bytes), the allocator
-with a dynamic ECX count and `bad_alloc` overflow path.
+The request at `0x00415946` now calls the SDK multimap `insert` directly.
+It matches **106 bytes at `0x00416220`**, including the private ESI result,
+`RET 8`, and the insertion-side boolean in the dead stack argument. The old
+wrapper used the other argument's slot even when its extent was correct.
+The nested `_Insert` at `0x004163A0` matches **580 bytes**. Outline the right
+rotation only for an inside child; keep both left rotations and the outside
+right rotation in the fixup. The stock all-inline form emitted 640 bytes.
+The inside call at `0x00416556` reaches the complete 80-byte rotation shared
+with peer erasure at `0x00413940`.
 
-The typed VC8 map and the pinned native call graph establish compiler
-ownership of all four bodies. In the current link they do not match: the
-outer insert emits 104 bytes, lacks the EDI parent move and uses the wrong
-bool home; the 640-byte `_Insert` inlines the inner rotation; allocation
-folds to the one-node case. Giving the binding a const reference instead
-of a pointer, or naming the SDK return value, does not move the request's
-pair or packet-size homes. The fresh receive link retains all five exact
-entries and the request remains **23 / 1,355**. See
-`build/receive-next/cont34-{request-insert-lifetimes.log,network-rejection-compare.json}`.
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-network-rejection --compare --json
+scripts/repo-python scripts/compare-network-peer-insert.py
+```
+
+The comparison follows both private caller edges and checks all ten address
+fields in the fixup, 79 EH bytes, alignment, and the `length_error` throw
+metadata. All five receive peers and the standalone thread entry remain
+exact. The request still differs in **23 / 1,355** bytes; its entire canonical
+candidate is unchanged. The 56-byte node builder `0x00416830` and 81-byte
+allocator `0x00414530` are still nonexact. The current link folds the allocator
+to the one-node case instead of keeping the runtime ECX count and overflow
+throw. Proof: `build/receive-next/cont50-map-final-proof.json`.
 
 ## Response-code scope changes the send-size slot and the unwind independently
 

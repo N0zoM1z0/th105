@@ -76,8 +76,9 @@ static NetworkReceivePeer20 &__stdcall request_peer(
 
 } // namespace th105
 
+// Leave the checked insertion's iterator/bool return inside the SDK entry.
 typedef th105::NetworkReceivePeerMap::_Mybase ReceivePeerTree;
-template __forceinline std::pair<ReceivePeerTree::iterator, bool>
+template __declspec(noinline) std::pair<ReceivePeerTree::iterator, bool>
     ReceivePeerTree::insert(const ReceivePeerTree::value_type &);
 
 // The request scans expand checked vector subscripting at the read sites.
@@ -122,18 +123,6 @@ union NetworkRequestReply51 {
 static int __stdcall request_key_matches(const void *expected, const void *incoming)
 {
     return memcmp(expected, incoming, 16) == 0;
-}
-
-typedef std::pair<NetworkReceivePeerMap::iterator, bool> ReceivePeerInsertResult;
-
-struct ReceivePeerInsertBinding {
-    const NetworkReceivePeerMap::value_type *entry;
-};
-
-static __declspec(noinline) ReceivePeerInsertResult __stdcall request_insert_peer(
-    NetworkReceivePeerMap::_Mybase &tree, ReceivePeerInsertBinding binding)
-{
-    return tree.insert(*binding.entry);
 }
 
 typedef std::vector<NetworkReceivePeer20> RequestPeerVector;
@@ -242,9 +231,7 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
                     // insertion result (iterator plus success byte).
                     NetworkReceivePeerMap::value_type value(sender->address_04,
                         &request_peer(state.peer_records_108, slot));
-                    const ReceivePeerInsertBinding binding = {&value};
-                    it = request_insert_peer(
-                        static_cast<NetworkReceivePeerMap::_Mybase &>(state.peers_0fc), binding).first;
+                    it = state.peers_0fc.insert(value);
                     peer = &request_peer(state.peer_records_108, slot);
                     ++state.active_count_118;
                     break;
