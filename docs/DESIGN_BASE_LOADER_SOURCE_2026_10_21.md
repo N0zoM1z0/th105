@@ -94,9 +94,16 @@ either one fewer use of the texture token, or one more use in the
 number-map/checked-iterator color. This makes the plain pair the first
 place to look. Naming it, passing it through an inline by-value helper,
 or reading its pointer back for the enable flag does not move the
-homes. Reusing the pair's pointer for the list append instead changes the
-layout. Making the pair's key own the condition keeps all four map-input
-color memberships and reference counts but worsens the plain case. Reversing
+homes. A C2 presort trace also shows why copying the pointer back with
+`memcpy` does not help: the plain pair still has three references, and the
+53 displacements are unchanged. Staging its key and pointer with
+representation copies also leaves three references and regresses the plain
+case's coordinate-read schedule. Keep the independent list argument; these
+copies do not change the pair's lifetime. See
+`build/design-live/pair-byte-trace.log` and `pair-byte-lifetimes.log` in the
+same directory. Reusing the pair's pointer directly for the list append
+changes the layout. Making the pair's key own the condition keeps all four
+map-input color memberships and reference counts but worsens the plain case. Reversing
 the writes to a mutable pair before its conversion is neutral. At the other
 end of the texture loop, borrowing or copying the checked iterator before
 subscripting also leaves all 53 differences unchanged. Explicitly placing

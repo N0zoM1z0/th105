@@ -43,12 +43,11 @@ lifetimes that create stack-color ties; varying the rectangle seed spelling
 and the timing of the texture token pack did not move the homes. The inverse
 model can reproduce the target homes with a fourth plain-map pair reference
 plus another count and seed-order change, but it assumes the existing color
-membership. A separate
-ordinary list argument is present in native code; passing the pair's member
-straight to `push_back` loses that storage. Borrowing the list argument,
-rewriting the pair and moving SDK `insert` to a separate CIL input did not
-improve the baseline. The global-class RTTI control is a separate result,
-not a loader fix.
+membership. Native code uses a separate list argument. Passing the pair's
+member straight to `push_back` loses that storage, while copying the pointer
+back with `memcpy` still leaves three pair references in the presort trace.
+Moving SDK `insert` to a separate CIL input is also neutral. The global-class
+RTTI control is a separate result, not a loader fix.
 
 ## Next useful scopes
 
