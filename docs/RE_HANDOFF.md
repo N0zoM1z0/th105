@@ -64,6 +64,7 @@ units if their own source inputs change.
 
 ## Recent exact checkpoints
 
+- [Markup string growth `0x00402430`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#string-growth-retains-its-allocation-retry-and-rethrow): **315 callable bytes and 167 EH bytes** match, including both catches and the retry continuation. The checked allocator must keep its ordinary call boundary while inlining the SDK `_Allocate<char>` behind it.
 - [Boost collation erase `0x006AA6F0` and range erase `0x006B1640`](BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md#match-the-complete-collation-erase-chain-in-ordinary-coff): **707 and 201 callable bytes** match. Keep the stock helpers visible in the range instantiation; outline only the pair destructor. The ten bodies total 1,440 callable bytes, plus both 79-byte EH graphs.
 - [Archive map insertion `0x0041C690`](PACKAGE_INDEX_UPDATE_2026_10_19.md#match-the-complete-node-insertion-and-constructor): **576 callable bytes and 79 EH bytes** match, along with the 99-byte node constructor. The native right rotation is outlined only for an inside child. The allocating wrapper at `0x0041CDB0` is still 130/140 bytes including its catch.
 - [UDP endpoint-vector growth `0x004165F0`](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md#endpoint-vector-growth-and-range-erase): **567 callable bytes and 177 EH bytes** match. The checked append, insert, range erase and small move/copy/fill bodies bring the chain to **1,204 callable bytes** plus alignment. All five authored receive peers stay exact.

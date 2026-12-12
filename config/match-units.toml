@@ -20519,7 +20519,7 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
-linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringOperations.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontOwner.cpp", "src/library/StringDequeMapAllocation.cpp"]
+linked_coff_sources = ["src/library/ScriptStringCompare.cpp", "src/library/FontMarkupStringGrowthProviders.cpp", "src/library/FontMarkupPlacementDelete.cpp", "src/assets/TextFontOwner.cpp", "src/library/StringDequeMapAllocation.cpp"]
 notes = "Exact 326-byte renderer through the private aligned CIL parser. Native COFF supplies the font owner and the SDK cdecl map allocator; LTCG sees the color helpers. The parser comparison follows the renderer call and includes complete cleanup EH and readonly tag literals."
 link_literals = [
   { symbol = "??_C@_04PGDNEJP@?5?$DN?7?6?$AA@", target = "??_C@_04PGDNEJP@?5?$DN?7?6?$AA@", read_offsets = [0, 4] },

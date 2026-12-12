@@ -47,7 +47,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402290,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x00402320,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x004023E0,compiler_generated,runtime,exclude,observed,vc8-generated-list-voidptr-tidy-106a
-0x00402430,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00402430,compiler_generated,vc8_stl,exclude,observed,vc8-string-copy-retry-106a
 0x00402570,compiler_generated,runtime,exclude,observed,linked-original-exception-members-106a
 0x00402590,compiler_generated,runtime,exclude,observed,linked-original-bad-alloc-106a
 0x004025F0,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a

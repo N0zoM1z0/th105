@@ -47,7 +47,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x00402290,131,0x00402312,sub_402290,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00402320,188,0x004023DB,sub_402320,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x004023E0,72,0x00402427,sub_4023E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x00402430,315,0x0040256A,sub_402430,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x00402430,315,0x0040256A,sub_402430,,vc8_stl,identified,0.00,__thiscall and RET8 on successful return,,false,,Exact SDK string growth with both allocation attempts and the retry continuation and rethrow intact; scripts/compare-font-string-growth.py.,,Five alignment bytes and 167 EH bytes also match in the real renderer link.
 0x00402570,25,0x00402588,sub_402570,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00402590,85,0x004025E4,sub_402590,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x004025F0,33,0x00402610,sub_4025F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

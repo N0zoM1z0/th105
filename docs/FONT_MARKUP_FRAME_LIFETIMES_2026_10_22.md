@@ -22,6 +22,35 @@ only for Ruby does not change the LEA. See
 `build/markup-next/cont31-borrow-proof.json` and `cont31-count-trace/trace.log`.
 The next mismatch is `<br>`'s horizontal result register at `0x004121AE`.
 
+## String growth retains its allocation retry and rethrow
+
+Both string assignments in the actual tokenizer reach `std::string::_Copy`
+at `0x00402430`. Keeping `allocator<char>::allocate` out of the renderer's
+CIL lets `_Copy` retain the first allocation, retry at the unrounded size,
+and cleanup before rethrowing if the retry fails. With the allocator visible
+inside CIL the build emits just 175 bytes, missing that retry structure.
+The normal COFF allocator wrapper gives the correct caller boundary but
+emits 18 bytes. Inlining only the SDK `_Allocate<char>` in the real COFF
+provider restores the complete 85-byte allocator at `0x00402590`.
+
+`_Copy` now matches **315 callable bytes and 167 EH bytes**, including the
+continuation at `0x004024CC`, both catch entries, and all six calls. The two
+assignment overloads (218 and 193 bytes) and erase (131) also match, giving
+**942 callable bytes** with the allocator. The replay checks the code and
+EH alignment, `bad_alloc` metadata and lifetime bodies, and the CRT rethrow.
+The renderer, parser, deque subscript and deque tidy retain their prior
+canonical hashes; the parser still differs in 31 bytes.
+
+```sh
+timeout 95s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-text-font-renderer --json
+scripts/repo-python scripts/compare-font-string-growth.py
+```
+
+Report: `build/markup-next/cont47-string-growth-proof.json`. In the ordinary
+COFF control, outlining the allocator also restores the 315-byte `_Copy`;
+without that boundary the COFF body is 320 bytes. The chosen link leaves
+`_Copy` in CIL and does not alter the SDK headers.
+
 ## Compare the private parser through its renderer
 
 The same `exact-first-text-font-renderer` run now checks the deque's two

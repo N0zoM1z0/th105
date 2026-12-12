@@ -1634,6 +1634,30 @@ required_dword_values = [
 ]
 
 [[rules]]
+id = "vc8-string-copy-retry-106a"
+addresses = ["0x00402430"]
+expected_count = 1
+expected_bytes = 315
+expected_names = ["sub_402430"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Both exact markup string assignment overloads reach the checked SDK _Copy. The real renderer link verifies all 315 bytes including both catches and the rethrow, 167 EH bytes, and the ordinary 85-byte allocator. See docs/FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md."
+required_body_hashes = [
+  { address = "0x00402430", size = 315, sha256 = "c5931770834ff02243357d3c1d2f769d799ea4dd7543f47b241e817c811d2177" },
+]
+required_direct_edges = [
+  { caller = "0x004020D0", site = "0x00402132", target = "0x00402430" },
+  { caller = "0x004021C0", site = "0x0040222C", target = "0x00402430" },
+]
+required_dword_values = [
+  { address = "0x00402436", value = "0x006BD900" },
+  { address = "0x004024C7", value = "0x004024CC" },
+  { address = "0x006BD912", value = "0x006E3F60" },
+]
+
+[[rules]]
 id = "wave-data-resource-loaders-authored-106a"
 addresses = ["0x00419590", "0x00419690"]
 expected_count = 2
