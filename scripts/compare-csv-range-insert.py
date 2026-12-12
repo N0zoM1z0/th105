@@ -35,7 +35,10 @@ CALLS = {
     0x410F40: "??$copy@V?$_Deque_iterator@V?$basic_string",
     0x410FC0: "??$copy_backward@V?$_Deque_iterator@V?$basic_string",
     0x411040: "??$_Copy_opt@V?$_Deque_const_iterator@V?$basic_string",
+    0x411100: "??$_Copy_opt@V?$_Deque_iterator@V?$basic_string",
+    0x4111C0: "??$_Copy_backward_opt@V?$_Deque_iterator@V?$basic_string",
     0x411280: "??$_Copy_opt@V?$_Deque_const_iterator@V?$basic_string",
+    0x411330: "??$_Copy_backward_opt@V?$_Deque_iterator@V?$basic_string",
     0x6898EA: "??3@YAXPAX@Z",
     0x6899E7: "___CxxFrameHandler3",
     0x689D25: "@__security_check_cookie@4",
@@ -43,15 +46,17 @@ CALLS = {
     0x68A143: "__invalid_parameter_noinfo",
     0x68A153: "__CxxThrowException@8",
 }
-PUBLIC = (0x40F8F0, 0x410190, 0x410E20, 0x410E80, 0x410F40, 0x410FC0)
+PUBLIC = (0x40F8F0, 0x410190, 0x410E20, 0x410E80, 0x410F40, 0x410FC0, 0x411100, 0x4111C0)
 
 
-def member_symbol(symbols, address):
-    prefix = CALLS[address]
+def member_symbol(symbols, address, *, nonconst_copy=False):
+    # Both native callers use the same forward loop; this link emits the
+    # const and nonconst input instantiations separately.
+    prefix = CALLS[0x411100 if address == 0x411280 and nonconst_copy else address]
     hits = [prefix] if prefix in symbols else [n for n in symbols if n.startswith(prefix)]
-    if address in (0x411040, 0x411280):
-        tag = "@Urandom_access_iterator_tag@" if address == 0x411040 else "@Uforward_iterator_tag@"
-        hits = [n for n in hits if tag in n]
+    if address in (0x411040, 0x411100, 0x4111C0, 0x411280, 0x411330):
+        tag = "random_access" if address in (0x411040, 0x411100, 0x4111C0) else "forward"
+        hits = [n for n in hits if f"@U{tag}_iterator_tag@" in n]
     require(len(hits) == 1 and len(symbols[hits[0]]) == 1, f"ambiguous or missing MAP symbol: {prefix}")
     return hits[0]
 
@@ -206,12 +211,14 @@ def qualify(stem):
             if a.bytes[0] == 0xe8 or (tail and a.address == src[-1].address and a.bytes[0] == 0xe9):
                 require(a.bytes[0] == b.bytes[0] and a.size == 5, "direct transfer encoding differs")
                 dest = b.operands[0].imm
-                sym = member_symbol(symbols, dest)
+                sym = member_symbol(symbols, dest, nonconst_copy=target == 0x411100)
                 src_dest, _ = named(sym)
-                require(a.operands[0].imm == src_dest and src_dest in functions, "wrong call destination")
+                require(a.operands[0].imm == src_dest and src_dest in functions,
+                        f"wrong call destination at {target + off:#x} (expected {dest:#x})")
                 refs.append(dict(offset=off + 1, symbol=sym, target=hex(dest)))
                 struct.pack_into("<i", canon, off + 1, dest - (target + off + 5))
         record(target, canon, fields, refs)
+        regions[-1]["emitted_address"] = hex(at)
 
     def data(at, target, size, fields):
         raw = core.readonly_data(pe, at, size)
@@ -265,10 +272,13 @@ def qualify(stem):
     data(tries, 0x6e4a60, 40, [(16, descriptors[0], 0x6e4a40), (36, descriptors[1], 0x6e4a50)])
     for src, dst, entry, target in zip(descriptors, (0x6e4a40, 0x6e4a50), catches, CATCHES, strict=True):
         data(src, dst, 16, [(12, entry, target)])
-    # The rollback methods and checked forward-copy chain are also intact
-    # in the exact parent's link, rather than only in the original CSV link.
-    for target, size in ((0x410190, 85), (0x410e80, 80), (0x410ed0, 112), (0x411040, 188), (0x411280, 170)):
-        at, _ = named(member_symbol(symbols, target))
+    # Preserve the checked copy and copy_backward calls and their hidden
+    # result pointers, including both layers beneath the nonconst wrappers.
+    helpers = ((0x410190, 85), (0x410e80, 80), (0x410ed0, 112), (0x410f40, 115),
+               (0x410fc0, 115), (0x411040, 188), (0x411100, 183), (0x4111c0, 187),
+               (0x411280, 170), (0x411330, 172))
+    for target, size, nonconst in [(*item, False) for item in helpers] + [(0x411280, 170, True)]:
+        at, _ = named(member_symbol(symbols, target, nonconst_copy=nonconst))
         raw = core.linked_body(pe, functions, at)
         require(len(raw) == size, f"incomplete range helper at {target:#x}")
         core.decode_closed_body(raw, at)

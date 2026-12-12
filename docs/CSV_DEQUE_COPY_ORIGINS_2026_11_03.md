@@ -59,17 +59,26 @@ sixth state. The trace is in
 `build/csv-load-work/goal-range-size-inline-proof.log`.
 
 The comparison link preserves the ordinary ABI of the four push/pop
-entries and both nonconst copy entries with comparison exports. In
-particular, the two short-case copy calls pass the hidden result pointer
-on the stack. The parent and its forwarder remain private. The complete
+entries and both nonconst copy entries with comparison exports. The
+parent and its forwarder remain private. The complete
 **2,071-byte parent**, including both catches, matches with 61 REL32
 fields and two HIGHLOW fields. Its nine-byte alignment and all **217 EH
 bytes** match as well: both cleanup funclets, the GS handler, FuncInfo,
 unwind/try maps, and two catch descriptors. The **95-byte forwarder**
 replays its native call at `0x004105F6` in the same link. Both rollback
-pop methods (`0x00410E80`, `0x00410190`) and the checked forward-copy
-chain (`0x00410ED0`, `0x00411040`, `0x00411280`) also match, including
-their owned alignment.
+pop methods (`0x00410E80`, `0x00410190`) also match, including alignment.
+
+Preserve the two checked `_Copy_opt` / `_Copy_backward_opt` random-access
+entries (`0x00411100`, `0x004111C0`) as well. Without those exports, C2
+prunes the hidden result-pointer argument, so the 115-byte callers at
+`0x00410F40` and `0x00410FC0` each lose a push. Keeping the ABI restores
+both wrappers, the 183- and 187-byte checks and the 172-byte backward
+loop `0x00411330`. Both forward chains reach `0x00411280` in the target;
+the proof link emits the const and nonconst input instantiations at
+separate addresses and compares each 170-byte body, its named calls,
+and its alignment. The original checked forward chain and all parent
+and EH regions retain equality. See
+`build/csv-load-work/goal-range-complete-copy.json`.
 
 The exported push bodies themselves still differ in the size-biased
 link. Adding normal COFF push definitions changes the inlining decisions
