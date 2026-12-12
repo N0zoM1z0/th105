@@ -208,7 +208,11 @@ def build_control(unit, work, contexts=()):
                 for a in settings["link_command"]]
         args += [push_object, win(placement_obj)] + ["/EXPORT:" + n for n in exports]
         if merge:
+            from linked_design_map_erase import SCENARIO
+
             args = merged_link_inputs(unit, work, args, win, contexts)
+            # Keep the real COFF destructor and its checked Design tree erasure.
+            args.append("/INCLUDE:" + SCENARIO)
         run(args, stem.name)
 
     internal = work / "private-abi"

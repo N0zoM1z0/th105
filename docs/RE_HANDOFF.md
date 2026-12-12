@@ -53,8 +53,11 @@ The embedded [global CNumber](DESIGN_NUMBER_LIFETIME_2026_10_21.md#keep-cnumber-
 now matches its 168-byte vtable/RTTI graph in the configured CSV link.
 The main loader's 53 stack displacements are unchanged. The same compiler
 inputs can now also retain the [complete map erase chain beside insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#retain-the-exact-erase-chain-beside-insertion)
-through the real Scenario destructor. `compare-design-map-insert.py --with-erase`
-checks both paths in a separate link; all CSV peers keep their canonical bytes.
+through the real Scenario destructor. The CSV merge retains that chain and
+keeps the stock Design node allocator inlined, so the 56-byte node builder
+matches beside the 562-byte insert and 695-byte node erase.
+`compare-design-map-insert.py --merged-image build/csv-range-merged/merged.dll`
+replays both paths in the same image as the CSV range proof.
 The [native render providers](GAGE_RENDER_CONTEXT_2026_10_21.md#preserve-the-real-renderers-in-the-design-loader)
 also close the five substantial sprite and gauge vslot bodies in the
 configured link. The merged CSV proof now includes the real Scenario

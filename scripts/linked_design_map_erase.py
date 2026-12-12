@@ -2,6 +2,7 @@
 import csv
 import json
 import os
+from pathlib import Path
 import struct
 import subprocess
 
@@ -92,7 +93,8 @@ def qualify(pe, game, maps, owner, read, binding_unit):
     roots += providers['cross-v106a-scenario-result-lifetime']['functions']
     with (core.ROOT / 'config/functions.csv').open(newline='') as stream:
         sizes = {int(r['address'], 0): int(r['size']) for r in csv.DictReader(stream)}
-    coff = owner.replace('.ltcg.obj', '.coff3.obj')
+    linked_image = Path(binding_unit['object'])
+    coff = linked_image.with_suffix('.coff3.obj').name
     require(binding_unit['linked_coff_sources'][3] == 'src/battle/ScenarioResultLifetime.cpp',
             'wrong ScenarioResultResource destructor provider')
     cils = {0x40C770, 0x40C7C0, 0x40CC30}
@@ -144,8 +146,8 @@ def qualify(pe, game, maps, owner, read, binding_unit):
     throw_info, metadata = throw_metadata(pe, game, symbols, owner, read)
     tables = []
     for name, module, target, type_name in (
-        ('??_7IColor@@6B@', owner.replace('.ltcg.obj', '.coff1.obj'), 0x6C0624, '.?AUIColor@@'),
-        (OUT_VTABLE, owner.replace('.ltcg.obj', '.coff0.obj'), 0x6C05DC, '.?AVout_of_range@std@@'),
+        ('??_7IColor@@6B@', linked_image.with_suffix('.coff1.obj').name, 0x6C0624, '.?AUIColor@@'),
+        (OUT_VTABLE, linked_image.with_suffix('.coff0.obj').name, 0x6C05DC, '.?AVout_of_range@std@@'),
     ):
         va = unique_symbol(symbols, name, module)
         require(core.primary_type_name(pe, va) == core.primary_type_name(game, target) == type_name,

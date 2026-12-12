@@ -1364,6 +1364,26 @@ from the verified CSV inputs without changing the configured image. Reports:
 `joined.proof.json` and `joined.peers.json` under
 `build/design-current/goal-design-erase-link/`.
 
+The larger CSV merge originally outlined the Design tree's SDK allocator.
+That left the 56-byte `_Buynode` at `0x0040C820` with a call to
+`_Allocate(1)` instead of the native 24-byte scalar allocation. Explicitly
+inlining the stock allocator for this node type restores the 56-byte body
+and its eight INT3 bytes. The map insertion and erasure proofs now pass on
+the same merged image as the 45-region CSV proof and all four vector range
+frames. All 28 exact CSV entries, 26 donor entries, and the separately
+linked 104-byte number initializer still match. The loader's 53 stack
+displacements are unchanged.
+
+```sh
+scripts/repo-python scripts/compare-csv-range-insert.py --build-merged
+scripts/repo-python scripts/compare-design-map-insert.py --merged-image build/csv-range-merged/merged.dll
+```
+
+Reports: `build/design-current/goal-merged-allocate/strict-{range,tree}.json`.
+The tree replay checks all four loader calls into insertion and the
+three exact destructor/erase edges. It rejects a redirected loader call
+and the older outlined node allocator.
+
 ### Checked node insertion is exact in the loader link
 
 `_Insert @ 0x0040C3D0` matches **562 callable bytes**, 14 alignment bytes

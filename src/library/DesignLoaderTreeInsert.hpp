@@ -7,6 +7,14 @@ typedef std::_Tree<std::_Tmap_traits<unsigned int, CDesignObjectBase *,
     std::less<unsigned int>, std::allocator<std::pair<const unsigned int, CDesignObjectBase *> >,
     false> > DesignLoaderTree;
 
+// This tree always allocates one node in _Buynode. Inline the SDK allocator
+// so LTCG can fold the count to the size of that node.
+struct DesignLoaderNodeType : DesignLoaderTree {
+    typedef _Nodeptr Pointer;
+};
+template __forceinline DesignLoaderNodeType::Pointer std::_Allocate(
+    size_t, DesignLoaderNodeType::Pointer);
+
 // Keep the SDK rotations for the inside-child cases. The outer rotations
 // belong to the insertion fixup and also finish the parent/color updates.
 template __declspec(noinline) void DesignLoaderTree::_Lrotate(DesignLoaderTree::_Nodeptr);

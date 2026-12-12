@@ -220,3 +220,8 @@ keeping the 117-byte group separate. The 53 stack displacements in the
 loader do not change. See
 `build/design-current/goal-design-native-render/ranges/aligned-merged.json`
 and `ranges/icf/aligned/folded.proof.json` under the same work directory.
+
+The merged link also keeps the real Scenario destructor through `/INCLUDE`.
+Use [the Design tree replay](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#retain-the-exact-erase-chain-beside-insertion)
+on the same DLL to check insertion and erasure, including the stock
+56-byte node builder. The smaller split link still checks 33 CSV regions.
