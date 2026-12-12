@@ -66,7 +66,16 @@ on the stack. The parent and its forwarder remain private. The complete
 fields and two HIGHLOW fields. Its nine-byte alignment and all **217 EH
 bytes** match as well: both cleanup funclets, the GS handler, FuncInfo,
 unwind/try maps, and two catch descriptors. The **95-byte forwarder**
-replays its native call at `0x004105F6` in the same link.
+replays its native call at `0x004105F6` in the same link. Both rollback
+pop methods (`0x00410E80`, `0x00410190`) and the checked forward-copy
+chain (`0x00410ED0`, `0x00411040`, `0x00411280`) also match, including
+their owned alignment.
+
+The exported push bodies themselves still differ in the size-biased
+link. Adding normal COFF push definitions changes the inlining decisions
+again and loses the native catch offsets, regardless of their input order.
+Keep the separate proofs while recovering a link that also matches those
+out-of-line providers. See `build/csv-load-work/goal-range-provider-precedence.log`.
 
 After a configured CSV build, reproduce only this proof:
 

@@ -35,6 +35,8 @@ CALLS = {
     0x410F40: "??$copy@V?$_Deque_iterator@V?$basic_string",
     0x410FC0: "??$copy_backward@V?$_Deque_iterator@V?$basic_string",
     0x411040: "??$_Copy_opt@V?$_Deque_const_iterator@V?$basic_string",
+    0x411280: "??$_Copy_opt@V?$_Deque_const_iterator@V?$basic_string",
+    0x6898EA: "??3@YAXPAX@Z",
     0x6899E7: "___CxxFrameHandler3",
     0x689D25: "@__security_check_cookie@4",
     0x689DCB: "??2@YAPAXI@Z",
@@ -47,9 +49,9 @@ PUBLIC = (0x40F8F0, 0x410190, 0x410E20, 0x410E80, 0x410F40, 0x410FC0)
 def member_symbol(symbols, address):
     prefix = CALLS[address]
     hits = [prefix] if prefix in symbols else [n for n in symbols if n.startswith(prefix)]
-    if address == 0x411040:
-        # The next forwarding layer has _Forward_iterator_tag instead.
-        hits = [n for n in hits if "@Urandom_access_iterator_tag@" in n]
+    if address in (0x411040, 0x411280):
+        tag = "@Urandom_access_iterator_tag@" if address == 0x411040 else "@Uforward_iterator_tag@"
+        hits = [n for n in hits if tag in n]
     require(len(hits) == 1 and len(symbols[hits[0]]) == 1, f"ambiguous or missing MAP symbol: {prefix}")
     return hits[0]
 
@@ -215,6 +217,13 @@ def qualify(stem):
         raw = core.readonly_data(pe, at, size)
         record(target, rebase_data(pe, at, raw, {off: (src, dst) for off, src, dst in fields}), fields)
 
+    def padding(at, target, size):
+        if size:
+            core.validate_body_relocations(pe, at, size, [])
+            raw = read(at, size)
+            require(raw == b"\xcc" * size, "expected the native INT3 alignment tail")
+            record(target, raw, [])
+
     def word(at):
         return struct.unpack("<I", read(at, 4))[0]
 
@@ -230,13 +239,11 @@ def qualify(stem):
     inspect_cfg(raw, start, catches, named(CALLS[0x68a153])[0])
     inspect_cfg(c.target_bytes(START, 2071), START, CATCHES, 0x68a153)
     code(start, START, raw, [(6, handler, 0x6be302), (0x18, cookie, 0x6f7a88)])
-    require(read(end, 9) == b"\xcc" * 9, "range contribution's INT3 tail differs")
     code(caller, 0x4105a0, core.linked_body(pe, functions, caller))
     require(regions[-1]["size"] == 95 and [r["offset"] for r in regions[-1]["rel32"]] == [0x57],
             "not the complete 95-byte forwarding caller")
-    for src, dst, size in ((end, 0x410e17, 9), (caller + 95, 0x4105ff, 1)):
-        core.validate_body_relocations(pe, src, size, [])
-        record(dst, read(src, size), [])
+    padding(end, 0x410e17, 9)
+    padding(caller + 95, 0x4105ff, 1)
 
     body = core.linked_body(pe, functions, handler)
     require(len(body) == len(target_handler(c.target_bytes, 0x6be302)) == 27, "GS handler extent differs")
@@ -258,6 +265,16 @@ def qualify(stem):
     data(tries, 0x6e4a60, 40, [(16, descriptors[0], 0x6e4a40), (36, descriptors[1], 0x6e4a50)])
     for src, dst, entry, target in zip(descriptors, (0x6e4a40, 0x6e4a50), catches, CATCHES, strict=True):
         data(src, dst, 16, [(12, entry, target)])
+    # The rollback methods and checked forward-copy chain are also intact
+    # in the exact parent's link, rather than only in the original CSV link.
+    for target, size in ((0x410190, 85), (0x410e80, 80), (0x410ed0, 112), (0x411040, 188), (0x411280, 170)):
+        at, _ = named(member_symbol(symbols, target))
+        raw = core.linked_body(pe, functions, at)
+        require(len(raw) == size, f"incomplete range helper at {target:#x}")
+        core.decode_closed_body(raw, at)
+        core.decode_closed_body(c.target_bytes(target, size), target)
+        code(at, target, raw)
+        padding(at + size, target + size, -(target + size) % 16)
     return dict(target_sha256=target_hash, image_sha256=core.sha(image), map_sha256=core.sha(maps),
                 symbol=symbol, regions=regions)
 
