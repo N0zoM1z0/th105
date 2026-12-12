@@ -85,3 +85,24 @@ timeout 90s nice -n 19 scripts/repo-python scripts/compare-csv-range-insert.py
 
 This uses a separate build directory and leaves the existing CSV
 comparison and its accepted caller chain unchanged.
+
+### The outlined pushes and string constructor match in native COFF
+
+The unchanged `FileList.cpp` and `MenuConnectHistoryRuntime.cpp` emit the
+91-byte `push_back` at `0x0040F8F0` and 92-byte `push_front` at `0x00410E20`
+respectively. Both use the same three callees: string deque `_Growmap`
+`0x0040FE30`, `operator new`, and `_Construct<std::string>` `0x00410430`.
+The growth contribution here is for a deque of strings, not the deque of
+CSV rows whose growth matches at `0x0040FC50`.
+
+The 97-byte `_Construct` body matches from either source. Its placement
+rollback action at `0x006BA770`, adjacent GS handler, one-state unwind map,
+and FuncInfo match all 88 bytes. This replays the placement-delete call to
+`0x00402810`, rather than masking it along with the other relocations.
+
+```sh
+timeout 50s nice -n 19 scripts/repo-python scripts/compare-csv-string-push.py
+```
+
+This is a COFF body and EH proof. Final linker padding and the combined
+link with the 2,071-byte parent are still separate work.
