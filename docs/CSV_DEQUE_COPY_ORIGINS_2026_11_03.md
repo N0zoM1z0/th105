@@ -142,7 +142,17 @@ constructor match their full bodies, relocations and padding. The 341-byte
 string `_Growmap` also matches there with seven named calls and 11 INT3
 bytes. Replay and proofs are in `build/csv-load-work/goal_csv_range_merged_context.py`,
 `goal-csv-range-merged-threshold.log`, `goal-csv-threshold-push-proof.json` and
-`goal-csv-merged-context/{combined,growmap}.proof.json`. This is a diagnostic
-merge of existing game objects, not a replacement for the configured CSV
-link. Before adopting it, replay the exact CSV callers and other affected
-consumers in the merged context.
+`goal-csv-merged-context/{combined,growmap}.proof.json`.
+
+The merged image also matches the upstream chain: the 170-byte load
+`0x0040F150` reaches the 635-byte switch-inclusive parser `0x0040F200` at
+`0x0040F1CC`; the parser reaches the 152-byte row append `0x0040F840`
+at `0x0040F371`. They retain their 79, 108 and 88 EH bytes respectively.
+The append's calls to row growth `0x0040FC50` and row copy `0x004104A0` are
+unchanged. Row growth matches 347 bytes and five INT3s; row copy matches
+232 normal bytes, the adjacent 17-byte catch, the 27-byte GS handler and
+88 metadata bytes. The copy takes the exact forwarder to `_Insert`.
+Evidence: `build/csv-load-work/goal-csv-merged-context/` contains
+`combined.callers.json`, `row-growmap.proof.json` and `goal-row-deque-copy.json`,
+all bound to the same image hash. The configured CSV link is unchanged;
+before replacing it, compare the affected roots outside this caller chain.
