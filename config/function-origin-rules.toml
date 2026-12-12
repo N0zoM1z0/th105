@@ -1801,22 +1801,29 @@ required_body_hashes = [{ address = "0x0046FA90", size = 648, sha256 = "e44f2c92
 
 [[rules]]
 id = "csv-reader-private-load-helpers-generated-106a"
-addresses = ["0x0040F7D0", "0x0040F840", "0x0040F8E0", "0x0040FC50"]
-expected_count = 4
-expected_bytes = 603
-expected_names = ["sub_40F7D0", "sub_40F840", "sub_40F8E0", "sub_40FC50"]
+addresses = ["0x0040F7D0", "0x0040F840", "0x0040F8E0", "0x0040FC50", "0x004104A0", "0x004105A0"]
+expected_count = 6
+expected_bytes = 947
+expected_names = ["sub_40F7D0", "sub_40F840", "sub_40F8E0", "sub_40FC50", "sub_4104A0", "sub_4105A0"]
 origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "40F7D0 is checked string erase(begin,end); 40F8E0 is the EH-only inner-deque tidy thunk. The stock nested-row deque push_back at 40F840 matches through the exact CSV parser. Its exact growth edge identifies the 347-byte _Growmap at 40FC50, whose complete CIL body and seven named calls match. See docs/CSV_FILE_LOADING_2026_10_29.md."
+evidence = "40F7D0 is checked string erase(begin,end); 40F8E0 is the EH-only inner-deque tidy thunk. The stock nested-row deque push_back at 40F840 matches through the exact CSV parser. Its exact growth edge identifies the 347-byte _Growmap at 40FC50, whose complete CIL body and seven named calls match. The append's other edge reaches the stock row copy constructor and its range insert wrapper; the linked comparison covers the 249-byte constructor including its catch, the EH handler and metadata, and the 95-byte wrapper. See docs/CSV_FILE_LOADING_2026_10_29.md."
 required_body_hashes = [
   { address = "0x0040F840", size = 152, sha256 = "9a23b94b762397299826984246b64a069584413ad04927168c8a035dabc8adb6" },
   { address = "0x0040FC50", size = 347, sha256 = "1ec4c0ee40b534d97dd382ab8e9adbcf49e8acd85aea7fce152536df46e75100" },
+  { address = "0x004104A0", size = 249, sha256 = "d9b4932dfbe22c729d8b6ba51ea3f2ae0acef1bd29b11a49b28a758dfa6fbc6e" },
+  { address = "0x004105A0", size = 95, sha256 = "bca822d4121559b6e91dce152a41d1850c7b57c7b90d3ef7cdf3acdaae002473" },
 ]
 required_direct_edges = [
   { caller = "0x0040F200", site = "0x0040F371", target = "0x0040F840", caller_status = "matching" },
   { caller = "0x0040F840", site = "0x0040F870", target = "0x0040FC50" },
+  { caller = "0x0040F840", site = "0x0040F8BC", target = "0x004104A0" },
+  { caller = "0x004104A0", site = "0x0041056D", target = "0x004105A0" },
+]
+required_selected_body_calls = [
+  { owner = "0x004105A0", site = "0x004105F6", target = "0x00410600", target_status = "identified" },
 ]
 
 [[rules]]

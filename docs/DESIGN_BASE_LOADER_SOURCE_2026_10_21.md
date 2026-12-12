@@ -146,6 +146,15 @@ cursor home. Keep the SDK `at(index)` induction. See
 `build/design-current/cont50-{map-results,number-transport}.log` and
 `goal-{map-owner-trials,rectangle-offset}.log` in that directory.
 
+Delay neither dimension calculation in the number initializer: moving
+height to the tile call or recomputing width there changes the number
+arm's post-read schedule without moving the tied colors to their native
+homes. Binding the returned handle before publishing it, using a named
+map `value_type`, and introducing a local checked rectangle-vector view
+all retain the 53-byte residual. Moving the shared coordinate into the
+object input record expands the payload. See
+`build/design-current/goal-{number-width-lifetime,design-live-groups}.log`.
+
 ## Earlier: fetch the gauge handle after pushing both dimensions
 
 Keep the SDK's index check before reading the dimensions, but delay the

@@ -45,14 +45,24 @@ The append's exact call at `0x0040F870` identifies the private SDK
 four `_memmove_s` calls (`0x00689EB0`) and scalar delete
 (`0x006898EA`) matches the complete 347-byte body. There are no HIGHLOW
 fields in this body. The five trailing INT3 bytes also match, and the
-347-byte canonical body matches no other candidate of that size. The
-other append edge identifies the row copy constructor at `0x004104A0`;
-its own body and catch still do not match.
+347-byte canonical body matches no other candidate of that size.
+
+The append's other edge reaches the row copy constructor at
+`0x004104A0`. The linker's next symbol is the catch-all at
+`0x00410588`, not the end of the function. Its 232-byte normal path and
+the adjacent 17-byte catch both match, including `_Tidy` and the CRT
+rethrow. The 27-byte GS handler and all 88 bytes of FuncInfo, unwind, try
+and catch records also match. The constructor at `0x0041056D` calls the
+exact 95-byte forwarding `insert` at `0x004105A0`, whose sole outgoing
+call reaches [the nonexact 2,071-byte insert](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#complete-range-insert-parent-2026-12-02).
+The constructor's seven trailing INT3 bytes and the wrapper's one trailing
+INT3 also match.
 
 The full-unit replay in `build/csv-load-work/goal-row-deque-csv.json`
-preserves every previous canonical result. The separate growth comparison
-is in `goal-row-deque-growmap.json` in the same directory. Both helpers
-are compiler-owned.
+preserves every previous canonical result. The separate growth and
+copy-constructor comparisons are in `goal-row-deque-growmap.json` and
+`goal-row-deque-copy.json` in the same directory. These are compiler-owned
+entries.
 
 ## The native parser call makes `CsvReader::load` exact
 
