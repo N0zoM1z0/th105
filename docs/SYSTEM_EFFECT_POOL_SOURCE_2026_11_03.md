@@ -73,11 +73,17 @@ Keeping the incremented generation live through publication changes the
 496-byte candidate's scheduling but does not recover the register roles.
 See `build/system-pool-work/goal-pool-generation-value.log`.
 
-The published WORD writes and generation extraction are not driving the
-allocation: the `memcpy`/shift form used by the exact weather pools compiles
-byte-identically here. So do RTM, visibility of the actual animation-state
-constructor, and putting this specialization alongside the exact CSelect
-and InfoEffect pools. Bundling the slot with the object or generation in
+The selected source now uses the same two WORD copies and unsigned
+high-word read as the exact weather pools. It no longer accesses the
+caller's `unsigned` as an unrelated struct. The native ordering, including
+the generation reload after erasure, and all 498 candidate bytes stay the
+same. The tracked caller and three checked SDK entries remain exact;
+the `_Xran` exception graph and 123-byte pool unwind envelope also replay
+(`build/system-pool-live/typed-token-*.json`).
+
+RTM, visibility of the actual animation-state constructor, and putting
+this specialization alongside the exact CSelect and InfoEffect pools all
+produce the same pool body. Bundling the slot with the object or generation in
 an acquisition record adds four or eight frame bytes without restoring the
 register roles. Explicitly instantiating the primary member template
 instead of specializing it also produces the same body. Inverting the
@@ -146,4 +152,8 @@ guard destructor tail-calls the wrapper's `leave`, while native `0x00401870`
 contains the direct Win32 call. The placement-delete action reaches the
 one-byte no-op at `0x00402810` with two DWORD arguments. The raw metadata and
 both role bindings are recorded in `build/system-pool-work/sol303-pool-eh.json`.
-Neither the main body nor the local guard provider is an exact match.
+Making the real wrapper visible in the pool TU, or having the guard call
+`LeaveCriticalSection` directly, makes the guard itself **13/13** after the
+IAT relocation. Both also change the normal exit, which calls the separate
+wrapper in the target. Preserve that call and look for the real separate
+cleanup-provider context (`build/system-pool-live/pool-guard.log`).

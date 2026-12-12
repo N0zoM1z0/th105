@@ -40,9 +40,10 @@ scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading 
 
 See `build/design-live/baseline-loader.json`. Start with the actual
 lifetimes that create stack-color ties; varying the rectangle seed spelling
-and the timing of the texture token pack did not move the homes. The inverse model can reproduce
-the target homes with a fourth plain-map pair reference plus another count and
-seed-order change, but it assumes the existing color membership. A separate
+and the timing of the texture token pack did not move the homes. The inverse
+model can reproduce the target homes with a fourth plain-map pair reference
+plus another count and seed-order change, but it assumes the existing color
+membership. A separate
 ordinary list argument is present in native code; passing the pair's member
 straight to `push_back` loses that storage. Borrowing the list argument,
 rewriting the pair and moving SDK `insert` to a separate CIL input did not
@@ -54,8 +55,9 @@ not a loader fix.
 | Scope | Open question |
 | --- | --- |
 | [Font parser `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#the-remaining-tag-registers-diverge-before-final-scheduling) | **31 / 1,744**. Explicit jumps to the shared exit leave the same residual. Split the `<br>` register assignment from Ruby's cursor save and height divide. The renderer and both checked deque entries still match. |
-| [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switches and the raw direct-color arms match. Target the indexed raw entry and the WORD/DWORD RLE spills. |
+| [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switches and the raw direct-color arms match. Splitting the typed rows fixes the WORD latch but regresses the DWORD stack homes. |
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md) | The merged link uses the real singleton and scheduler. The configured candidate is 790/771 there; the best 256-byte-caption control with two waits is 783/771. Preserve both wait sites while recovering the shared notification and EH continuation. |
+| [System-effect pool `0x00456B70`](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md) | **498 / 499 bytes emitted**. Keep both checked tail lookups. The direct-import guard destructor matches in a control, but the normal exit must still call the wrapper. |
 | [UDP lifetime and tree erase](NETWORK_UDP_REQUEST_2026_10_16.md#keep-the-erase-boundaries-when-joining-receive-and-lifetime) | The configured owner constructor and destructor are exact. Outlining the actual SDK erase children restores the merged constructor's pending-tree EAX operand in a trial. Verify the complete joined graph before choosing it; the peer range erase still differs. |
 | [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md#reload-the-offset-output-after-createfilea) | **7 / 356**, all register encodings. Separate the second filename's late lowering from the size/offset registers. The exact private `find` stays in place. |
 
