@@ -69,6 +69,14 @@ control has 78 differences. Splitting either WORD or DWORD produces the
 same pre-sort groups, so moving the other declaration does not fix that
 trade-off. See `build/bitmap-current/row-trials.log` and `*.stack` there.
 
+Putting the typed WORD row after the height guard gives the row and `y`
+their native stack homes, but puts the source in EBX instead of EBP and
+moves later switch destinations. Changing only the DWORD step to a rounded
+byte pitch leaves both switches intact but moves `SHR ECX,2` below the
+height guard and still uses the old stride and row homes. Keep the shared
+row and element strides until a change preserves both arms. The source
+controls are `build/bitmap-live/{guarded-word-row,dword-byte-stride}.log`.
+
 Making indexed RLE's row advance explicit preserves both dispatches but
 swaps two stores just before the row loop (69 differences); it does not
 fix the early zero/shift order. A typed indexed-raw row fixes the loop's

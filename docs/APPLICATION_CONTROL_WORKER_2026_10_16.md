@@ -29,6 +29,13 @@ See `build/control-live/short-selected-{coverage,application,range}.json`.
 The target does not pass a caption capacity, so 256 is a reproducing choice,
 not a recovered declaration.
 
+In the same merged link, carrying a zero byte from FP setup through the
+counter resets and both wait continuations still produces the 767-byte
+scalar form. It does not restore the early EBX clear. Keeping that byte in
+the captured state instead grows the code to 818 bytes and adds a wait
+site. The original 774-byte body still replays all 139 EH bytes. See
+`build/control-live/{steady-mask.log,round3-record-control-coverage.json}`.
+
 Reusing the FP output word for readiness reaches the same reservation but
 puts the state four bytes too low. The shorter caption leaves the state at its native homes. The worker still
 tests running against BL instead of an immediate zero, and does not clear
