@@ -64,6 +64,7 @@ units if their own source inputs change.
 
 ## Recent exact checkpoints
 
+- [Archive vector construction rollback](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#keep-placement-delete-visible-to-the-vectors-rollback): the fill and swap-move helpers, checked forwarder and SDK placement delete add **523 callable bytes plus 314 EH bytes**. Keep placement delete outside CIL to retain the rollback's saved pointers. The complete vector insertion and archive lifecycle proofs stay exact.
 - [Markup string growth `0x00402430`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#string-growth-retains-its-allocation-retry-and-rethrow): **315 callable bytes and 167 EH bytes** match, including both catches and the retry continuation. The checked allocator must keep its ordinary call boundary while inlining the SDK `_Allocate<char>` behind it.
 - [Boost collation erase `0x006AA6F0` and range erase `0x006B1640`](BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md#match-the-complete-collation-erase-chain-in-ordinary-coff): **707 and 201 callable bytes** match. Keep the stock helpers visible in the range instantiation; outline only the pair destructor. The ten bodies total 1,440 callable bytes, plus both 79-byte EH graphs.
 - [Archive map insertion `0x0041C690`](PACKAGE_INDEX_UPDATE_2026_10_19.md#match-the-complete-node-insertion-and-constructor): **576 callable bytes and 79 EH bytes** match, along with the 99-byte node constructor. The native right rotation is outlined only for an inside child. The allocating wrapper at `0x0041CDB0` is still 130/140 bytes including its catch.

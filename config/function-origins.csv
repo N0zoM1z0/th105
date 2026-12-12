@@ -57,7 +57,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00402700,compiler_generated,vc8_stl,exclude,observed,linked-unsigned-list-growth-106a
 0x004027B0,compiler_generated,characters,exclude,observed,vc8-generated-roster-object-pools-std-comdats-106a
 0x004027E0,compiler_generated,vc8_stl,exclude,observed,vc8-shared-pointer-vector-growth-106a
-0x00402810,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00402810,compiler_generated,vc8_stl,exclude,observed,vc8-package-vector-insert-106a
 0x00402820,authored_game,audio,authored,observed,canonical-exact-authored
 0x00402880,authored_game,audio,authored,observed,canonical-exact-authored
 0x00402960,authored_game,audio,authored,observed,canonical-exact-authored
@@ -628,14 +628,14 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0041D290,compiler_generated,assets,exclude,observed,vc8-linked-pure-package-tree-106a
 0x0041D2B0,compiler_generated,assets,exclude,observed,vc8-linked-checked-package-iterator-106a
 0x0041D320,compiler_generated,vc8_stl,exclude,observed,vc8-package-const-key-pair-conversion-106a
-0x0041D380,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0041D380,compiler_generated,vc8_stl,exclude,observed,vc8-package-vector-insert-106a
 0x0041D3B0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D3E0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D440,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D4A0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x0041D4F0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0041D4F0,compiler_generated,vc8_stl,exclude,observed,vc8-package-vector-insert-106a
 0x0041D5A0,compiler_generated,assets,exclude,observed,vc8-linked-string-range-cleanup-106a
-0x0041D5E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0041D5E0,compiler_generated,vc8_stl,exclude,observed,vc8-package-vector-insert-106a
 0x0041D720,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x0041D7B0,authored_game,network,authored,observed,canonical-exact-authored
 0x0041D7C0,authored_game,network,authored,observed,network-winsock-receive-loop-authored-106a

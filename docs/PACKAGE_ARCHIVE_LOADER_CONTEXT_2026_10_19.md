@@ -47,9 +47,30 @@ scripts/repo-python scripts/check-package-vector-insert.py
 The 162-byte `push_back`, archive lifecycle and single-iterator map erase
 replay in this archive link. The formal wrapper and loader comparisons stay
 exact in the CSV link.
-The `_Uninit_fill_n` and `_Uninit_move` calls now have verified caller sites,
-but those callee bodies still have different frame locals. The two newly
-matched entries are compiler-owned.
+
+## Keep placement delete visible to the vector's rollback
+
+The mixed archive link now matches `_Uninit_fill_n` at `0x0041D4F0` (170
+bytes), the string swap overload of `_Uninit_move` at `0x0041D5E0` (313), and
+the checked `_Umove` forwarder at `0x0041D380` (39). The exact `_Insert_n`
+calls fill once, move directly twice, and the forwarder twice. Both catches
+destroy the constructed prefix through `allocator<string>::destroy` before
+rethrowing.
+
+With the inline SDK placement-delete definition visible, VC8 drops the two
+saved pointer arguments in each helper's unwind action. That shrinks each local
+frame by eight bytes and changes the catch-loop alignment. Keep placement new
+inline, but link the SDK placement delete from the existing
+`src/library/FontMarkupPlacementDelete.cpp` COFF input. The arguments and
+frames return, and both unwind actions call the one-byte `0x00402810` entry.
+Making the allocator destroy declaration external as well is not equivalent:
+it keeps fill exact but grows the swap-move body to 317 bytes.
+
+The same `check-package-vector-insert.py` command checks the four additional
+bodies (523 callable bytes), 314 EH bytes, and 43 alignment bytes, with the
+real caller edges and all address fields. The archive lifecycle, map cleanup
+and insertion remain exact. Local proof:
+`build/archive-vector-copy/cont49-construction-proof.json`.
 
 ## Recover the archive path frame
 
@@ -117,8 +138,9 @@ reaches all 66 instructions. Source/header corroboration is the pinned VC8
 `memory` implementation of `_Uninit_fill_n`: partial-copy failure destroys
 constructed elements through its allocator and rethrows. The two tag words
 are opaque physical stack slots, not recovered original application types.
-This helper remains in origin review; its full 170-byte code/EH layout has no
-accepted match. A normal-RET-only extent would miss required exception code.
+A normal-RET-only extent misses required exception code. The later
+[placement-delete comparison](#keep-placement-delete-visible-to-the-vectors-rollback)
+closes the full helper and its EH.
 
 Target scope SHA256 values:
 

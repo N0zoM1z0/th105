@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Replay the archive vector's checked insert and private _Insert_n with both catches."""
+"""Replay the archive vector's insertion, fill and move paths with their catches."""
 import json
 from pathlib import Path
 import struct
@@ -83,6 +83,8 @@ def check_insert(image, read, target_path):
                            ('??$fill@PAV?$basic_string', 0x41D3B0),
                            ('??$_Unchecked_move_backward@PAV?$basic_string', 0x41D3E0)]:
         names[symbol(prefix)] = target
+    names[symbol('?destroy@?$allocator@V?$basic_string')] = 0x4102D0
+    names['??3@YAXPAX0@Z'] = 0x402810
     calls = {locate(name): (name, target) for name, target in names.items()}
 
     def replay(va, target, size, refs=(), *, catches=(), tail=False):
@@ -142,7 +144,101 @@ def check_insert(image, read, target_path):
     require(len(checked_body['rel32']) == 5 and not checked_body['absolute'] and
             len(inserted['rel32']) == 22 and len(inserted['absolute']) == 2,
             'archive insertion relocation inventory differs')
-    return dict(push_back=push_body, checked_insert=checked_body, insert_n=inserted, eh=eh)
+
+    def padding(va, target, size):
+        actual = source(va, size)
+        require(actual == read(target, size) == b'\xcc' * size,
+                f'{target:#010x}: archive alignment differs')
+        core.validate_body_relocations(pe, va, size, [])
+        return dict(address=hex(target), size=size, sha256=digest(actual))
+
+    def private_entry(target):
+        name, = [s for s, a in names.items() if a == target]
+        va = locate(name)
+        require(functions[va] == [(name, owner)] and
+                all(base + x.address != va for x in pe.DIRECTORY_ENTRY_EXPORT.symbols),
+                f'{target:#010x}: not a private archive helper')
+        return va, name
+
+    def check_construct(target, size, target_catch, target_handler, handler_size,
+                        target_info, target_unwind, target_try, target_record,
+                        state_count, action_specs, call_count):
+        va, name = private_entry(target)
+        handler_name = '__ehhandler$' + name
+        h = locate(handler_name)
+        cil_owner = 'CIL library: CIL module'
+        require(functions[h] == [(handler_name, cil_owner)], 'archive helper handler owner differs')
+        info_offset = handler_size - 9
+        fi = dword(source, h + info_offset)
+        um, tm = dword(source, fi + 8), dword(source, fi + 16)
+        record = dword(source, tm + 16)
+        catch = dword(source, record + 12)
+        require(catch - va == target_catch - target and catch in functions and
+                set(k for k in functions if va < k < va + size) == {catch} and
+                len(functions[catch]) == 1 and functions[catch][0][0].startswith('__catch$' + name + '$') and
+                functions[catch][0][1] == 'i  ' + cil_owner, 'archive construction catch owner or extent differs')
+        pad = (-size) % 16
+        require(min(k for k in functions if k > catch) == va + size + pad,
+                'archive construction next owner differs')
+
+        actions, fields = [], {}
+        for index, native_action, action_size, tail in action_specs:
+            offset = index * 8 + 4
+            action = dword(source, um + offset)
+            require(action in functions and len(functions[action]) == 1 and
+                    functions[action][0][0].startswith('__unwindfunclet$' + name + '$') and
+                    functions[action][0][1] == cil_owner, 'archive construction unwind owner differs')
+            actions.append(replay(action, native_action, action_size, tail=tail))
+            fields[offset] = action, native_action
+
+        handler_info = dict(source_address=fi, address=target_info, size=36,
+                            kind='eh_info', symbol='FuncInfo')
+        refs = [dict(source_address=h, address=target_handler, size=handler_size,
+                     kind='eh_handler', symbol=handler_name),
+                dict(source_address=cookie, address=0x6F7A88, size=4, kind='runtime',
+                     symbol='___security_cookie')]
+        result = replay(va, target, size, refs, catches=(catch,))
+        core.decode_closed_body(read(target, size), target, extra_entries=(target_catch,))
+        require(len(result['rel32']) == call_count and len(result['absolute']) == 2,
+                'archive construction relocation inventory differs')
+        return dict(body=result, alignment=padding(va + size, target + size, pad),
+                    eh=[*actions,
+                        replay(h, target_handler, handler_size, [handler_info], tail=True),
+                        metadata(fi, target_info, 36, {8: (um, target_unwind), 16: (tm, target_try)}),
+                        metadata(um, target_unwind, state_count * 8, fields),
+                        metadata(tm, target_try, 20, {16: (record, target_record)}),
+                        metadata(record, target_record, 16, {12: (catch, target_catch)})],
+                    eh_alignment=padding(h + handler_size, target_handler + handler_size,
+                                         (-(target_handler + handler_size)) % 16))
+
+    # The compared _Insert_n supplies both direct moves and the fill. It
+    # also reaches the checked forwarding entry on both in-buffer paths.
+    fill, _ = private_entry(0x41D4F0)
+    move, _ = private_entry(0x41D5E0)
+    umove, _ = private_entry(0x41D380)
+    for offset, source_callee, native_callee in [(0x141, move, 0x41D5E0), (0x165, fill, 0x41D4F0),
+                                               (0x189, move, 0x41D5E0), (0x256, umove, 0x41D380),
+                                               (0x2DA, umove, 0x41D380)]:
+        require(edge(source, start + offset) == source_callee and
+                edge(read, INSERT_N + offset) == native_callee, 'archive construction caller differs')
+    require(len(core.linked_body(pe, functions, umove)) == 39 and
+            edge(source, umove + 0x1C) == move and edge(read, 0x41D39C) == 0x41D5E0,
+            'archive checked move caller differs')
+    delete = locate('??3@YAXPAX0@Z')
+    require(functions[delete] == [('??3@YAXPAX0@Z', 'i ' + image.stem + '.coff2.obj')] and
+            len(core.linked_body(pe, functions, delete)) == 1, 'placement delete must be the SDK COFF entry')
+    construct = dict(
+        fill=check_construct(0x41D4F0, 170, 0x41D563, 0x6BDB11, 27,
+                             0x6E418C, 0x6E4150, 0x6E4178, 0x6E4168, 3, [(1, 0x6BDB00, 17, False)], 3),
+        move=check_construct(0x41D5E0, 313, 0x41D6C4, 0x6BDAD9, 37,
+                             0x6E412C, 0x6E40E0, 0x6E4118, 0x6E4108, 5,
+                             [(0, 0x6BDAC0, 8, True), (2, 0x6BDAC8, 17, False)], 5),
+        checked_move=replay(umove, 0x41D380, 39),
+        checked_move_alignment=padding(umove + 39, 0x41D380 + 39, 9),
+        placement_delete=replay(delete, 0x402810, 1),
+        placement_delete_alignment=padding(delete + 1, 0x402811, 15))
+    return dict(push_back=push_body, checked_insert=checked_body, insert_n=inserted, eh=eh,
+                construction=construct)
 
 
 def main():

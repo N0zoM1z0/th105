@@ -19645,7 +19645,7 @@ profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
 link_runtime = "static"
 link_png_sdk = true
-linked_coff_sources = ["src/library/StdStringAllocator.cpp", "src/assets/CaseInsensitivePathHash.cpp"]
+linked_coff_sources = ["src/library/StdStringAllocator.cpp", "src/assets/CaseInsensitivePathHash.cpp", "src/library/FontMarkupPlacementDelete.cpp"]
 linked_cil_sources = [
   { source = "src/engine/AngleLookup.cpp", inline_mode = "default" },
   { source = "src/library/PackageIndexTreeRotation.cpp", inline_mode = "default" },

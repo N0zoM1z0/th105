@@ -5525,22 +5525,32 @@ required_direct_edges = [
 
 [[rules]]
 id = "vc8-package-vector-insert-106a"
-addresses = ["0x0041C4D0", "0x0041C910"]
-expected_count = 2
-expected_bytes = 989
-expected_names = ["sub_41C4D0", "sub_41C910"]
+addresses = ["0x00402810", "0x0041C4D0", "0x0041C910", "0x0041D380", "0x0041D4F0", "0x0041D5E0"]
+expected_count = 6
+expected_bytes = 1512
+expected_names = ["nullsub_2", "sub_41C4D0", "sub_41C910", "sub_41D380", "sub_41D4F0", "sub_41D5E0"]
 origin = "compiler_generated"
 subsystem = "vc8_stl"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The real archive loader link uses the game's AngleLookup CIL alignment context and the pinned SDK cdecl string allocator in COFF. The named insert and _Insert_n match 177 and 812 bytes through the exact push_back; both catches and all 193 separately owned EH bytes replay. scripts/check-package-vector-insert.py and docs/PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md."
+evidence = "The real archive loader link retains the native checked insert and _Insert_n, all 193 bytes of insertion EH, and the complete construction fill and swap-move bodies. Keeping SDK placement delete in COFF preserves the rollback actions, their two stack homes per helper and the native one-byte delete target. The checked move forwarder, both construction catches, 314 bytes of construction EH and their alignment replay. See scripts/check-package-vector-insert.py and docs/PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md."
 required_body_hashes = [
+  { address = "0x00402810", size = 1, sha256 = "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e" },
   { address = "0x0041C4D0", size = 177, sha256 = "f837ddfeb3632f491334856361ead69745ef6878410c1cc735ff50c26b8eeb73" },
   { address = "0x0041C910", size = 812, sha256 = "1be914524a33fa7579f0eb50063a2bc28f7fd3d3db463cf66212f7c62c8348b1" },
+  { address = "0x0041D380", size = 39, sha256 = "82af6e19c82ba8267e64952192ca41176a799123b71128566e14a458341e2864" },
+  { address = "0x0041D4F0", size = 170, sha256 = "47d5f67465c2bfa2816ab8eddb18236fea15a5feb57307d573b7e88acd2bb787" },
+  { address = "0x0041D5E0", size = 313, sha256 = "42dc5231f6b243cef76d4247532706ca06681ecb8948af2e96f9905682cf1dae" },
 ]
 required_direct_edges = [
   { caller = "0x0041C270", site = "0x0041C304", target = "0x0041C4D0" },
   { caller = "0x0041C4D0", site = "0x0041C53F", target = "0x0041C910" },
+  { caller = "0x0041C910", site = "0x0041CA51", target = "0x0041D5E0" },
+  { caller = "0x0041C910", site = "0x0041CA75", target = "0x0041D4F0" },
+  { caller = "0x0041C910", site = "0x0041CA99", target = "0x0041D5E0" },
+  { caller = "0x0041C910", site = "0x0041CB66", target = "0x0041D380" },
+  { caller = "0x0041C910", site = "0x0041CBEA", target = "0x0041D380" },
+  { caller = "0x0041D380", site = "0x0041D39C", target = "0x0041D5E0" },
 ]
 
 [[rules]]
