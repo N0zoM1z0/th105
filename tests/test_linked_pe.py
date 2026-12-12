@@ -1266,7 +1266,8 @@ class LinkedPeTests(unittest.TestCase):
     def test_design_vtables_require_the_real_loader_contract(self):
         from linked_design_vtables import LOADER, validate
 
-        unit = dict(source="src/battle/ScriptFileLoading.cpp", link_runtime="static")
+        unit = dict(source="src/battle/ScriptFileLoading.cpp", link_runtime="static",
+                    linked_coff_sources=["other.cpp"] * 7 + ["src/ui/DesignRenderNativeProviders.cpp"])
         function = dict(symbol_base=LOADER, address="0x0040B000", design_object_vtables=True,
                         eh_cleanup=dict(handler="0x006BE6A6", info="0x006E4E68"), switch_payload={})
         validate(unit, function)
@@ -1274,8 +1275,9 @@ class LinkedPeTests(unittest.TestCase):
                        dict(eh_cleanup={}), dict(vptr_seed={})):
             with self.subTest(change=change), self.assertRaisesRegex(ValueError, "design vtables"):
                 validate(unit, dict(function, **change))
-        with self.assertRaisesRegex(ValueError, "design vtables"):
-            validate(dict(unit, source="src/other.cpp"), function)
+        for change in (dict(source="src/other.cpp"), dict(linked_coff_sources=[])):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "design vtables"):
+                validate(dict(unit, **change), function)
 
     def test_nine_slot_vtable_rejects_last_slot_and_relocation_changes(self):
         from linked_reader_vtables import inspect_table

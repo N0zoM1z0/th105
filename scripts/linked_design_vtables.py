@@ -7,6 +7,13 @@ from linked_reader_vtables import inspect_table
 
 
 LOADER = "?load@CDesignBase@th105@@UAEXPBD@Z"
+# Both the configured CSV link and the merged range proof use this same COFF input.
+RENDER_OWNER = "ExactFirst_CsvFileLoading.coff7.obj"
+RENDER_METHODS = {
+    "?render_rectangle@CSprite@@UAEXMMMM@Z", "?render@CSprite@@UAEXMM@Z",
+    "?render_fvf4142@CSprite@@UAEXMM@Z", "?render@CGage@@UAEXMM@Z",
+    "?render_fvf4142@CGage@@UAEXMM@Z",
+}
 
 
 def color(cls):
@@ -54,6 +61,7 @@ def validate(unit, function):
             or function.get("address") != "0x0040B000" or function.get("symbol_base") != LOADER
             or function.get("eh_cleanup") != {"handler": "0x006BE6A6", "info": "0x006E4E68"}
             or "switch_payload" not in function
+            or unit.get("linked_coff_sources", [])[7:8] != ["src/ui/DesignRenderNativeProviders.cpp"]
             or any(k in function for k in ("private_from", "vtable_entry", "vptr_seed"))):
         raise ValueError("design vtables need their real loader, switch and cleanup")
 
@@ -118,8 +126,48 @@ def number_rtti(source, target, symbols, owner, vtable):
     return result
 
 
+def render_replay(source, target, symbols, functions, owner, ledger):
+    """Replay the substantial native render bodies installed by this loader."""
+    import linked_pe as core
+    from linked_numeric_literals import witnesses as numbers
+    from workflow_manifest import load_manifest
+
+    unit = load_manifest()["units"]["exact-first-csv-file-loading"]
+    bindings = core.target_bindings(unit)
+    refs = numbers(unit, source, target, symbols, core.comparator().known_data_targets())
+    calls = {unique_symbol(symbols, name, owner): (name, va) for name, va in (
+        ("?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z", 0x4063D0),
+        ("?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z", 0x406360),
+        ("?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z", 0x417800),
+        ("?bind_texture@TitleResourceManager@th105@@QAEXUDesignTextureHandle@2@H@Z", 0x404DF0),
+    )}
+    def span(pe):
+        base = pe.OPTIONAL_HEADER.ImageBase
+        return base, base + pe.OPTIONAL_HEADER.SizeOfImage
+
+    sr, tr = span(source), span(target)
+
+    def replay(name, start, address):
+        size = int(ledger[f"0x{address:08X}"]["size"])
+        body = core.linked_body(source, functions, start)
+        canonical, relative, absolute = core.canonicalize(body, start, address, bindings,
+            calls.__getitem__, sr, tr, [], internal_refs=refs)
+        pad = -(address + size) % 16
+        if (canonical != target.get_data(address - tr[0], size)
+                or source.get_data(start + size - sr[0], pad) != b"\xcc" * pad
+                or target.get_data(address + size - tr[0], pad) != b"\xcc" * pad):
+            raise ValueError("Design render body or alignment differs: " + name)
+        core.validate_body_relocations(source, start, size + pad, absolute)
+        return {"symbol": name, "address": address, "source_address": start, "size": size,
+                "int3": pad, "canonical_sha256": hashlib.sha256(canonical).hexdigest(),
+                "replayed_rel32": relative, "absolute": absolute}
+
+    return replay
+
+
 def witnesses(source, target, symbols, functions, owner, ledger):
     candidates = {int(a, 0) for a in ledger}
+    render = render_replay(source, target, symbols, functions, owner, ledger)
     result = []
     for cls, (destination, target_slots, methods) in TABLES.items():
         key = f"??_7{cls}@@6B@"
@@ -127,7 +175,8 @@ def witnesses(source, target, symbols, functions, owner, ledger):
         normal = f"??_G{cls}@@UAEPAXI@Z"
         deleting_alias = f"??_E{cls}@@UAEPAXI@Z"
         names = [normal, *methods]
-        slots = [unique_symbol(symbols, name, owner) for name in names]
+        slots = [unique_symbol(symbols, name, RENDER_OWNER if name in RENDER_METHODS else owner)
+                 for name in names]
         for name, entry in zip(names, slots):
             allowed = {name, deleting_alias} if name == normal else {name}
             aliases = {label for label, _ in functions.get(entry, [])}
@@ -143,6 +192,9 @@ def witnesses(source, target, symbols, functions, owner, ledger):
                        "target_bytes": native.hex()})
         if cls == "CNumber":
             result[-1]["validated_rtti"] = number_rtti(source, target, symbols, owner, result[-1])
+        if cls in ("CSprite", "CGage"):
+            result[-1]["validated_renderers"] = [render(name, va, at)
+                for name, va, at in zip(names, slots, target_slots) if name in RENDER_METHODS]
     if len({v["source_address"] for v in result}) != len(TABLES):
         raise ValueError("design vtables alias")
     return result

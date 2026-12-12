@@ -55,6 +55,11 @@ The main loader's 53 stack displacements are unchanged. The same compiler
 inputs can now also retain the [complete map erase chain beside insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#retain-the-exact-erase-chain-beside-insertion)
 through the real Scenario destructor. `compare-design-map-insert.py --with-erase`
 checks both paths in a separate link; all CSV peers keep their canonical bytes.
+The [native render providers](GAGE_RENDER_CONTEXT_2026_10_21.md#preserve-the-real-renderers-in-the-design-loader)
+also close the five substantial sprite and gauge vslot bodies in the
+configured link. The merged CSV proof now includes the real Scenario
+caller graph to recover the 107-byte texture binder and keep both range
+catches in place.
 
 ## Other open comparisons
 

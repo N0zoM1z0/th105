@@ -59,6 +59,7 @@ MERGED_INPUTS = (
     "gpt-web-text-texture-runtime", "exact-first-bgm-stream-lifetime", "exact-first-network-rejection",
     "gpt-web-bgm-service-runtime", "gpt-web-audio-scheduler-listeners",
     "exact-first-application-bootstrap-linked", "exact-first-input-state-update",
+    "exact-first-texture-stage-binding-linked",
 )
 
 
@@ -106,6 +107,9 @@ def merged_link_inputs(unit, work, args, win, contexts):
     # The receive link already contributes AngleLookup. Bootstrap's wait
     # address is the configured external reference, not a second provider.
     seen.update(("src/engine/AngleLookup.cpp", "src/platform/BattleThreadHandleRuntime.cpp"))
+    # CSV already owns the binder and lookup. Take only the real aligned
+    # Scenario/rectangle/line caller graph from the binder's standalone unit.
+    seen.add("src/ui/TextureHandleRuntime.cpp")
     additions = []
     for donor, metadata in contexts:
         image = core.ROOT / donor["object"]
@@ -120,7 +124,8 @@ def merged_link_inputs(unit, work, args, win, contexts):
             path = work / image.with_suffix(".codestubs.obj").name
             path.write_bytes(core.code_stub_object(stubs))
             additions.append(win(path))
-        additions.append(win(image.with_suffix(".ltcg.obj")))
+        if donor["source"] != "src/assets/TextureStageBinding.cpp":
+            additions.append(win(image.with_suffix(".ltcg.obj")))
         for kind in ("coff", "cil"):
             for i, item in enumerate(donor.get(f"linked_{kind}_sources", [])):
                 source = item["source"] if kind == "cil" else item

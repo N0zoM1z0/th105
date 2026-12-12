@@ -177,6 +177,14 @@ root remains nonexact. The reports are under `build/csv-range-merged/merged.*.js
 these are comparisons of the merged image, not replacements for the
 configured unit receipts.
 
+Moving the Design vtable renderers from CIL to COFF moved the range catch
+roots again. The tracked merge now also retains the real Scenario render,
+rectangle and line CIL inputs from the [texture binder unit](TEXTURE_STAGE_BINDING_2026_10_21.md#exact-through-inherited-alignment-2026-12-09).
+It keeps the binder and lookup already present in CSV rather than adding
+competing definitions. This restores all 45 range regions and the complete
+107-byte binder at `0x00404DF0` in the same image as the Design renderers.
+The 28 exact CSV comparisons and 26 prior exact donor entries remain unchanged.
+
 Rebuild that context from the tracked sources and unit settings with:
 
 ```sh

@@ -21,50 +21,49 @@ using th105::lookup_orientation_sine_quantized_abs;
 
 // The two target vslots differ only in the submitted FVF. Their geometry
 // shares rounded float edges; preserve the observed sum association.
-// Both roots are pending exactness; use the documented strict-FP profile.
 #pragma float_control(except, off, push)
-void CSprite::render(float x, float y)
+static __forceinline void submit_sprite(CSprite &sprite, float x, float y, unsigned fvf)
 {
-    float left = x - pivot_x_80 * scale_x_88 - 0.5f;
-    vertices_08[0].x = left;
-    float top = y - pivot_y_84 * scale_y_8c - 0.5f;
-    vertices_08[0].y = top;
-    float right = texture_width_78 * scale_x_88 + left;
-    vertices_08[1].x = right;
-    vertices_08[1].y = top;
-    vertices_08[2].x = left;
-    float bottom = texture_height_7c * scale_y_8c + top;
-    vertices_08[2].y = bottom;
-    vertices_08[3].y = bottom;
-    vertices_08[3].x = right;
+    float left = x - sprite.pivot_x_80 * sprite.scale_x_88 - 0.5f;
+    sprite.vertices_08[0].x = left;
+    float top = y - sprite.pivot_y_84 * sprite.scale_y_8c - 0.5f;
+    sprite.vertices_08[0].y = top;
+    float right = sprite.texture_width_78 * sprite.scale_x_88 + left;
+    sprite.vertices_08[1].x = right;
+    sprite.vertices_08[1].y = top;
+    sprite.vertices_08[2].x = left;
+    float bottom = sprite.texture_height_7c * sprite.scale_y_8c + top;
+    sprite.vertices_08[2].y = bottom;
+    sprite.vertices_08[3].y = bottom;
+    sprite.vertices_08[3].x = right;
 
-    if (angle_90 != 0.0f) {
+    if (sprite.angle_90 != 0.0f) {
         float cosine = static_cast<float>(
-            lookup_orientation_cosine_quantized_abs(angle_90));
+            lookup_orientation_cosine_quantized_abs(sprite.angle_90));
         float sine = static_cast<float>(
-            lookup_orientation_sine_quantized_abs(angle_90));
-        float old_x = vertices_08[0].x;
-        float old_y = vertices_08[0].y;
-        vertices_08[0].x = x + (old_x - x) * cosine - (old_y - y) * sine;
-        vertices_08[0].y = y + (old_x - x) * sine + (old_y - y) * cosine;
+            lookup_orientation_sine_quantized_abs(sprite.angle_90));
+        float old_x = sprite.vertices_08[0].x;
+        float old_y = sprite.vertices_08[0].y;
+        sprite.vertices_08[0].x = x + (old_x - x) * cosine - (old_y - y) * sine;
+        sprite.vertices_08[0].y = y + (old_x - x) * sine + (old_y - y) * cosine;
 
-        old_x = vertices_08[1].x;
-        old_y = vertices_08[1].y;
-        vertices_08[1].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[1].y = (old_x - x) * sine + y + (old_y - y) * cosine;
+        old_x = sprite.vertices_08[1].x;
+        old_y = sprite.vertices_08[1].y;
+        sprite.vertices_08[1].x = (old_x - x) * cosine + x - (old_y - y) * sine;
+        sprite.vertices_08[1].y = (old_x - x) * sine + y + (old_y - y) * cosine;
 
-        old_x = vertices_08[2].x;
-        old_y = vertices_08[2].y;
-        vertices_08[2].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[2].y = (old_x - x) * sine + y + (old_y - y) * cosine;
+        old_x = sprite.vertices_08[2].x;
+        old_y = sprite.vertices_08[2].y;
+        sprite.vertices_08[2].x = (old_x - x) * cosine + x - (old_y - y) * sine;
+        sprite.vertices_08[2].y = (old_x - x) * sine + y + (old_y - y) * cosine;
 
-        old_x = vertices_08[3].x;
-        old_y = vertices_08[3].y;
-        vertices_08[3].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[3].y = y + (old_x - x) * sine + cosine * (old_y - y);
+        old_x = sprite.vertices_08[3].x;
+        old_y = sprite.vertices_08[3].y;
+        sprite.vertices_08[3].x = (old_x - x) * cosine + x - (old_y - y) * sine;
+        sprite.vertices_08[3].y = y + (old_x - x) * sine + cosine * (old_y - y);
     }
 
-    unsigned handle = value_04;
+    unsigned handle = sprite.value_04;
     if (handle == 0) {
         g_sprite_texture_device->SetTexture(0, 0);
         g_sprite_texture_manager.cached_handles_64[0] = handle;
@@ -73,65 +72,21 @@ void CSprite::render(float x, float y)
         g_sprite_texture_device->SetTexture(0, *texture);
         g_sprite_texture_manager.cached_handles_64[0] = handle;
     }
-    g_render_mode_manager.device_04->SetFVF(0x144);
+    g_render_mode_manager.device_04->SetFVF(fvf);
     g_render_mode_manager.device_04->DrawPrimitiveUP(
-        5, 2, vertices_08, sizeof(SpriteVertex28));
+        5, 2, sprite.vertices_08, sizeof(SpriteVertex28));
+}
+
+void CSprite::render(float x, float y)
+{
+    submit_sprite(*this, x, y, 0x144);
 }
 
 void CSprite::render_fvf4142(float x, float y)
 {
-    float left = x - pivot_x_80 * scale_x_88 - 0.5f;
-    vertices_08[0].x = left;
-    float top = y - pivot_y_84 * scale_y_8c - 0.5f;
-    vertices_08[0].y = top;
-    float right = texture_width_78 * scale_x_88 + left;
-    vertices_08[1].x = right;
-    vertices_08[1].y = top;
-    vertices_08[2].x = left;
-    float bottom = texture_height_7c * scale_y_8c + top;
-    vertices_08[2].y = bottom;
-    vertices_08[3].y = bottom;
-    vertices_08[3].x = right;
-
-    if (angle_90 != 0.0f) {
-        float cosine = static_cast<float>(
-            lookup_orientation_cosine_quantized_abs(angle_90));
-        float sine = static_cast<float>(
-            lookup_orientation_sine_quantized_abs(angle_90));
-        float old_x = vertices_08[0].x;
-        float old_y = vertices_08[0].y;
-        vertices_08[0].x = x + (old_x - x) * cosine - (old_y - y) * sine;
-        vertices_08[0].y = y + (old_x - x) * sine + (old_y - y) * cosine;
-
-        old_x = vertices_08[1].x;
-        old_y = vertices_08[1].y;
-        vertices_08[1].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[1].y = (old_x - x) * sine + y + (old_y - y) * cosine;
-
-        old_x = vertices_08[2].x;
-        old_y = vertices_08[2].y;
-        vertices_08[2].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[2].y = (old_x - x) * sine + y + (old_y - y) * cosine;
-
-        old_x = vertices_08[3].x;
-        old_y = vertices_08[3].y;
-        vertices_08[3].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[3].y = y + (old_x - x) * sine + cosine * (old_y - y);
-    }
-
-    unsigned handle = value_04;
-    if (handle == 0) {
-        g_sprite_texture_device->SetTexture(0, 0);
-        g_sprite_texture_manager.cached_handles_64[0] = handle;
-    } else if (handle != g_sprite_texture_manager.cached_handles_64[0]) {
-        void **texture = g_sprite_texture_manager.lookup_token(handle);
-        g_sprite_texture_device->SetTexture(0, *texture);
-        g_sprite_texture_manager.cached_handles_64[0] = handle;
-    }
-    g_render_mode_manager.device_04->SetFVF(0x4142);
-    g_render_mode_manager.device_04->DrawPrimitiveUP(
-        5, 2, vertices_08, sizeof(SpriteVertex28));
+    submit_sprite(*this, x, y, 0x4142);
 }
+
 #pragma float_control(pop)
 
 typedef char SpriteVertex28Size[sizeof(SpriteVertex28) == 0x1c ? 1 : -1];

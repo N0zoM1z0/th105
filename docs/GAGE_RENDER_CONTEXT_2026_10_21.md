@@ -23,6 +23,28 @@ See `build/gage-render-work/sol273-{selected-formal,selected-ranks,traced-formal
 All 17 accepted CSV-link peers and the three standalone design renderer
 entries remain exact. The linked Design loader's nonexact payload is unchanged.
 
+## Preserve the real renderers in the Design loader
+
+The CSV link now takes the renderers from `src/ui/DesignRenderNativeProviders.cpp`.
+A local `fenv_access(on)` in this native COFF input preserves the x87
+order and keeps LTCG from specializing the renderer calls. The Design
+vtable comparison checks the full 1,010-byte gauge renderer, the 153-byte
+sprite rectangle renderer, both 610-byte sprite methods, and the 610-byte
+gauge override. Together they match 2,993 callable bytes and 63 following
+INT3 bytes, including the angle, token lookup and texture binder calls
+and the actual 0.5f constant.
+
+The gauge override uses the same primary submission as `CSprite::render`,
+not the alternate FVF. A separate `/OPT:ICF` link folds the two 610-byte
+bodies and both vtable slots point to that single exact entry, as in the
+native image. The configured comparison retains `/OPT:NOICF` to keep other
+private owners distinct.
+
+See `build/design-current/goal-design-native-render/final/csv.json` and
+`folded.json`. The independent sprite probe and CNumber initializer remain
+exact. All 31 CSV comparisons retain their prior results; the 2,696-byte
+Design loader still has 53 stack differences.
+
 ## Earlier recovery: the last multiplication pair
 
 The previous live-height control restored the complete `0x0041B549` /
