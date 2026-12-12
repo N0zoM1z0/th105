@@ -75,9 +75,23 @@ timeout 145s nice -n 19 scripts/repo-python scripts/compare-network-peer-insert.
 
 This builds only the diagnostic receive unit under
 `build/network-peer-node-allocation/`. The configured receive link and its
-receipts are unchanged. The head-node builder still needs a link with its
-exact Winsock constructor; that constructor uses two distinct SDK node
-instantiations at the shared native address `0x00413E80`.
+receipts are unchanged.
+
+The exact Winsock constructor also witnesses both head-node calls at
+`0x00412B7E` and `0x00412BEB`. In the constructor-only control, the peer
+multimap and pending map each emit the 55-byte head builder at native
+`0x00413E80`, nine INT3 bytes, and the same 81-byte allocator for their
+24-byte nodes. The 357-byte constructor, its 13-state unwind, and the
+packet-manager lifetime peers stay exact. The script and result are
+`build/receive-next/goal_peer_head_node_context.py` and
+`build/network-peer-head-allocation/head.proof.json`.
+
+A single link of those real constructor and receive sources keeps the
+receive chain exact, but changes the pending tree cleanup at constructor
+unwind state 11 from EAX to EDI. Splitting the two `_Tidy` providers or
+removing the constructor dtor export does not restore EAX. Keep the
+separate exact links while resolving that private convention. See
+`build/receive-next/goal-peer-pending-tidy-convention.log`.
 
 ## Earlier: response-code scope alone changes the send-size slot and unwind
 

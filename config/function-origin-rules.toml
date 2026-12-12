@@ -81,7 +81,7 @@ origin = "compiler_generated"
 subsystem = "network"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The real request passes a const-key peer pair to the checked VC8 multimap. The direct SDK insert and its inner red-black fixup match 106 and 580 callable bytes, with 79 EH bytes and the shared 80-byte inside right rotation. The 24-byte node layout and the shared allocator identify the two remaining nonexact bodies. See scripts/compare-network-peer-insert.py and docs/NETWORK_UDP_REQUEST_2026_10_16.md."
+evidence = "The real request passes a const-key peer pair to the checked VC8 multimap. The direct SDK insert and its inner red-black fixup match 106 and 580 callable bytes, with 79 EH bytes and the shared 80-byte inside right rotation. The same compiler-owned chain matches the 56-byte value-node builder and 81-byte positive-count allocator in a separate link. See scripts/compare-network-peer-insert.py and docs/NETWORK_UDP_REQUEST_2026_10_16.md."
 required_body_hashes = [
   { address = "0x00414530", size = 81, sha256 = "4f4571f06f6de652234c22f9884e7c0daa458c349dc96fabee37a4d5f504e5de" },
   { address = "0x00416220", size = 106, sha256 = "44744bf11f4e09153e5d11e437fee1c0648f39b5b67374d3c97986eee8bd4f4a" },
@@ -1530,6 +1530,7 @@ required_direct_edges = [
  { caller = "0x00413170", site = "0x0041328F", target = "0x00413420", caller_status = "matching" },
  { caller = "0x00412A60", site = "0x00412A7F", target = "0x004136E0", caller_status = "matching" },
  { caller = "0x00412B10", site = "0x00412B7E", target = "0x00413E80", caller_status = "matching" },
+ { caller = "0x00412B10", site = "0x00412BEB", target = "0x00413E80", caller_status = "matching" },
  { caller = "0x00416990", site = "0x00416B1D", target = "0x004172C0", caller_status = "matching" },
  { caller = "0x00416B60", site = "0x00416D41", target = "0x004172C0", caller_status = "matching" },
  { caller = "0x004040D0", site = "0x00404226", target = "0x00417A90", caller_status = "matching" },
