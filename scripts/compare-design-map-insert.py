@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Replay the Design loader's checked tree insertion, rotations and length-error path."""
+"""Replay the Design loader's checked tree insertion, optionally joined with erasure."""
+import argparse
 import json
 import struct
 
@@ -109,16 +110,36 @@ def qualify(pe, game, maps, owner, read):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--with-erase', action='store_true',
+                        help='relink with the real Scenario destructor and check its Design erase chain')
+    args = parser.parse_args()
     unit = load_manifest()['units'][UNIT]
-    loader, = core.compare_linked(UNIT, unit, {'0x0040B000'})
+    address = {'0x0040B000'}
+    loader, = core.compare_linked(UNIT, unit, address)
     require([r['offset'] for r in loader['replayed_rel32'] if r['target'] == 0x40C160] ==
             [0x58A, 0x63F, 0x7BF, 0x9B1], 'Design loader map insert call sites differ')
     c = core.comparator()
     target = c.verify_target()
     image = core.ROOT / unit['object']
+    if args.with_erase:
+        from linked_design_map_erase import qualify as qualify_erase, retain
+        image = retain(image, unit)
+        joined, = core.compare_linked(UNIT, unit, address, image=image)
+        def contract(r):
+            sw = r['validated_switch_payload']
+            return (sw['canonical_payload_sha256'], [x['address'] for x in sw['replayed_jump_words']],
+                    r['replayed_rel32'], [(x.get('field_offset', x.get('offset')), x['address'])
+                                         for x in r['validated_data_references']],
+                    [(x['target_address'], x['canonical_sha256']) for x in r['validated_cleanup_eh']])
+
+        require(contract(joined) == contract(loader), 'retaining the Design erase chain changed its loader')
     maps = image.with_suffix('.map')
-    report = qualify(pefile.PE(str(image)), pefile.PE(str(c.TARGET)), maps.read_text(),
-                     image.with_suffix('.ltcg.obj').name, c.target_bytes)
+    pe, game = pefile.PE(str(image)), pefile.PE(str(c.TARGET))
+    owner, text = image.with_suffix('.ltcg.obj').name, maps.read_text()
+    report = qualify(pe, game, text, owner, c.target_bytes)
+    if args.with_erase:
+        report['erase'] = qualify_erase(pe, game, text, owner, c.target_bytes, unit)
     print(json.dumps(dict(target_sha256=target, image_sha256=core.sha(image),
                          map_sha256=core.sha(maps), **report), indent=2))
 

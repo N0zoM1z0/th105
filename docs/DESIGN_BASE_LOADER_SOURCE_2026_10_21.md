@@ -216,8 +216,11 @@ its type descriptor and the rest of its vtable/RTTI graph without changing
 the loader's 53 stack displacements. Passing the plain object by reference
 or moving the ID guard outside the insertion helper also leaves 53; moving
 the position reads into that helper raises the overall residual to 117.
-Keep the current helper boundaries. See
-`build/design-current/goal-registration-boundaries.log`.
+Returning the guarded pair's pointer for list insertion leaves 121
+differences, and putting the append inside the same helper moves the switches.
+Keep the insertion and append separate. See
+`build/design-current/goal-registration-boundaries.log` and
+`goal-design-insert-entry-return.log`.
 
 ### The real class vtable does not change the loader's stack order
 
@@ -1321,8 +1324,36 @@ CIL link materializes the exact same two rotation bodies there, too. It
 still inlines the inner left rotation inside `_Insert`, so visibility of the
 rotations is not sufficient to reproduce the insertion decisions. The
 retained erase entries themselves differ in CIL (727/695 and 271/201).
-Keep the existing loader link; the exact erase context is native COFF.
-See `build/design-current/cont33-tree-erasure-context.log`.
+The exact erase context is native COFF. See
+`build/design-current/cont33-tree-erasure-context.log`.
+
+### Retain the exact erase chain beside insertion
+
+The CSV link already compiles `src/battle/ScenarioResultLifetime.cpp` to
+native COFF, but discards its destructor and erase routines as unreferenced.
+Retaining just the real `ScenarioResultResource` destructor with `/INCLUDE`
+keeps both erases without exporting them or compiling them as CIL. The exact
+116-byte destructor calls `CDesignBase::~CDesignBase` at `0x00454C4D`. Its
+callee calls range erase (`0x00421050`, 201 bytes) at `0x004218D7`; the range
+loop calls node erase (`0x00420D90`, 695 bytes) at `0x004210F7`.
+
+With both rotations and the other checked tree helpers, the joined proof
+covers 1,533 callable bytes, 83 following INT3 bytes and 297 bytes of cleanup
+and EH metadata. The range's internal NOP at `0x004210CF` is compared in
+place. The node erase's `out_of_range` metadata and static CRT throw replay
+too. The 562-byte insertion and its EH stay exact in this image; both paths call
+the same two rotations. All 31 CSV comparisons retain their previous bytes,
+including the loader's 53 stack displacements.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-design-map-insert.py --with-erase
+```
+
+The second command builds `build/design-map-erase/ExactFirst_CsvFileLoading.dll`
+from the verified CSV inputs without changing the configured image. Reports:
+`joined.proof.json` and `joined.peers.json` under
+`build/design-current/goal-design-erase-link/`.
 
 ### Checked node insertion is exact in the loader link
 
