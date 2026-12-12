@@ -17,21 +17,23 @@ See `build/control-live/{listeners-selected,merged-selected-application,merged-s
 
 ## A 256-byte caption reproduces the aligned startup
 
-In the bootstrap link, changing only the caption array from 260 to 256
-bytes matches the first 118 bytes of the worker, up to its running flag
-check at `0x00408256`. It recovers the `0x11C` frame, the native owner, FP
-word and listener homes, and both immediate `_controlfp_s` cleanups without
-losing the initial EBX clear. The prefix replay verifies three relative
-calls and two absolute fields in `build/worker-current/short-startup-continue6.json`.
-The caption's actual declared size is not known from the target; the
-256-byte control uses a real caption buffer, not a dummy frame slot.
+The selected 256-byte caption array matches the first **118 bytes** in
+the real merged link, up to the running flag check at `0x00408256`. It
+recovers the `0x11C` frame, the native owner, FP word and listener homes,
+and both immediate `_controlfp_s` cleanups without losing the initial
+EBX clear. The complete 774-byte comparison replays 13 calls, 29 absolute
+operands and 139 EH bytes. The 78-byte catch and continuation match when
+compared at their native address; the compiled catch is still three bytes
+late. The three scene callable bodies and all merged peers still match.
+See `build/control-live/short-selected-{coverage,application,range}.json`.
+The target does not pass a caption capacity, so 256 is a reproducing choice,
+not a recovered declaration.
 
 Reusing the FP output word for readiness reaches the same reservation but
-puts the state four bytes too low. The shorter-caption control leaves the
-state at its native homes. Its remaining body is still 790 bytes: it tests
-running against BL instead of an immediate zero, does not clear EBX on
-the back edges, and writes extra EH states. Keep the selected 771-byte
-source for now and use the 118-byte prefix as the startup witness. See
+puts the state four bytes too low. The shorter caption leaves the state at its native homes. The worker still
+tests running against BL instead of an immediate zero, and does not clear
+EBX on the back edges. Before the real removal definition carried the
+no-throw contract, this control also emitted extra EH-state stores. See
 `build/worker-current/{owner-layout,leading-snapshot,short-caption}-continue6.log`.
 
 In the merged link with the real application singleton and scheduler,
@@ -389,9 +391,7 @@ While running+4C, the worker publishes three per-second counters and advances
 timestamp+38 by 1000 when unsigned elapsed time reaches 1000. Option byte+2E
 enables a title update using the exact `%s    Game:%dFPS    Draw:%d+%dFPS`
 format and empty prefix. The three live counters are cleared in the observed
-+34/+44/+48 order. A real 260-byte title buffer follows the target's addressed
-title-to-cookie span; the API passes no capacity, so original source capacity
-is not uniquely proved. No capacity variants or inflated buffer were used.
++34/+44/+48 order.
 
 The input option gates exact gamepad polling `40D6D0`, keyboard GetDeviceState
 for 256 bytes, and mouse GetDeviceState for 20 bytes. A keyboard failure reacquires

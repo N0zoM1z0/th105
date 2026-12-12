@@ -47,7 +47,7 @@ extern "C" void __cdecl application_control_worker()
         ApplicationState *owner;
         unsigned fp_state;
         void *listener;
-        char title[260];
+        char title[256];
     };
     WorkerState state;
     state.owner = &g_application_state;

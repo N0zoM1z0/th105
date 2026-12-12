@@ -18878,7 +18878,7 @@ source = "src/platform/ApplicationControlWorker.cpp"
 object = "build/match-units/CrossV106a_ApplicationControlWorker.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "COFF probe for the complete singleton control loop from callback 0x00408800. COFF emits 787 bytes with the native 0x11C frame. A prior 771-byte diagnostic link reproduces catch, continuation and EH but not the loop body; see docs/APPLICATION_CONTROL_WORKER_2026_10_16.md."
+notes = "COFF probe of the singleton control loop from callback 0x00408800. COFF emits 787 bytes with a 0x118 frame; the merged link has the native 0x11C frame and matches the 118-byte startup. See docs/APPLICATION_CONTROL_WORKER_2026_10_16.md."
 
 [[units.cross-v106a-application-control-worker.functions]]
 address = "0x004081E0"
