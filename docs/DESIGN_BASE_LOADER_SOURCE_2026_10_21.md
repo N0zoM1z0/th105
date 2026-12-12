@@ -119,8 +119,11 @@ the current helper. The C2 trace assigns its named `_registration` exactly
 the baseline pair's three references. Inlining the branch by hand gives 67
 differences with identical color membership, sort and homes: the extra 14
 come from scheduling the second virtual coordinate read at `0x0040B5F2`,
-not from a stack change. Preserve the helper while investigating what adds
-a reference before coloring. See `build/design-current/goal-design-pair-typed-helper.log`
+not from a stack change. A separate inline helper borrowing the actual list entry by reference
+also keeps the same 53 differences. Copying or converting the pair inside
+that helper is neutral; constructing the pair before the ID guard worsens
+the plain case. Preserve independent list-entry storage and look beyond the
+pair's spelling. See `build/design-current/goal-plain-publication-adapter.log`
 and `build/design-current/goal-design-pair-membership-trace/`.
 
 The three 260-byte path buffers start 264 bytes apart in the target.

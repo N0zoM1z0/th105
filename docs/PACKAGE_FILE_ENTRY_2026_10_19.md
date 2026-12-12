@@ -18,7 +18,11 @@ read-only C2 trace reproduces the full body and splits the problem:
 `Color` has already assigned EAX to size and reused ESI for the offset, but
 the second filename remains uncolored until final lowering assigns EDX.
 Borrowing the name or extracting publication into an inline helper does not
-change either choice. See `goal-opener-selected/c2.log`.
+change either choice. Compiling the opener as a separate CIL input, before
+or after its current TU, leaves the same seven differences with both VC8 RTM
+and SP1 compilers and the same CRT link inputs. Keep the existing layout and
+investigate the two register choices separately. See `goal-opener-selected/c2.log`
+and `goal-opener-cil-context.log` under `build/package-node-work/`.
 
 All 28 accepted CSV entries and 27 exact direct consumer entries remain
 exact. The merged CSV, Design, font and application replays also pass on
