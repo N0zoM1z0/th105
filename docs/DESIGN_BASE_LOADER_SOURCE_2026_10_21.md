@@ -95,7 +95,10 @@ number-map/checked-iterator color. This makes the plain pair the first
 place to look. Naming it, passing it through an inline by-value helper,
 or reading its pointer back for the enable flag does not move the
 homes. Reusing the pair's pointer for the list append instead changes the
-layout. See `build/design-current/goal-{stack-inverse-ties,plain-map-transport,publish-pair-owner}.log`.
+layout. Making the pair's key own the condition keeps all four map-input
+color memberships and reference counts but worsens the plain case. Returning
+its positioned object by reference or pointer leaves the 53-byte residual
+unchanged. See `build/design-current/goal-{plain-pair-trace,plain-position-and-publication,plain-position-pointer}.log`.
 
 The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves
@@ -172,12 +175,21 @@ does not account for the stack displacements. A coherent RTM rebuild of
 all three CIL inputs with the same headers is also unchanged at those
 sites (`build/design-current/goal-design-coherent-compiler.log`).
 
-The same link reproduces the ten native slots at `0x006C08AC`, their
-locator, the class hierarchy and both base descriptors: 136 bytes after
-replaying 18 named HIGHLOW fields. The emitted derived type descriptor
-still says `.?AVCDesignBase@th105@@`, while native has
-`.?AVCDesignBase@@`. Retain that distinction for whole-image recovery.
-Evidence: `build/design-current/goal-design-vtable-{result.log,proof.json}`.
+A follow-up link moves the class to global scope and keeps
+`th105::CDesignBase` as a source alias. The real result-screen constructor
+then emits the native `.?AVCDesignBase@@` type descriptor at `0x006E6388`.
+The 28-byte descriptor and the 24-byte `IColor` descriptor match along
+with the ten-slot vtable, locator, hierarchy and base descriptors:
+**188 bytes with 20 named HIGHLOW fields**. This also verifies the
+initially null cached-name pointer in each descriptor.
+
+In that same link, the complete loader has the same 53 stack
+displacements after replaying 48 relative fields, 17 absolute fields,
+seven switch words, and 120 EH bytes. The true class name closes the
+RTTI difference, not the frame difference. The shared header still uses
+the namespaced class; changing its identity in the selected tree requires
+replaying the consumers. See
+`build/design-current/goal-design-global-{rtti,body}-proof.json`.
 
 ## Earlier: fetch the gauge handle after pushing both dimensions
 

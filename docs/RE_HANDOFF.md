@@ -35,9 +35,9 @@ sites or changing the 104-byte standalone initializer. The tied map-pair,
 column/list-receiver and width/list-entry colors still need to change order.
 The stack-sort model now reproduces all native homes with two reference
 count changes plus seed-tie reordering. Every solution adds one reference
-to the plain insertion pair; the source controls still do not produce
-that change. Retaining the loader through its real vtable leaves the
-same residual. Keep the [exact map insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#checked-node-insertion-is-exact-in-the-loader-link),
+to the plain insertion pair; testing the pair's key leaves its reference
+count unchanged. A global-class link matches the native type descriptors
+as well as the vtable, but leaves the same loader residual. Keep the [exact map insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#checked-node-insertion-is-exact-in-the-loader-link),
 the 360-byte gauge callee, and the accepted CSV peers intact.
 
 ```sh
