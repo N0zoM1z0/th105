@@ -325,9 +325,11 @@ reproduction: `build/design-current/cont5_xran_real_caller.py` and
 `cont5_verify_xran.py`; evidence: `cont5-xran-proof.json` and
 `cont5-{align,xran-public,xran-real-trace}/trace.log` in that directory.
 
-Keep this as a separate witness. The mixed link's COFF cleanup is only 279
-bytes and calls the helper; the native 310-byte cleanup tail-jumps to it
-and remains exact in its own unit. The loader's 88 non-relocation differences
+The mixed link's COFF cleanup is only 279 bytes and calls the helper; the
+native 310-byte cleanup tail-jumps to it and remains exact in its own unit.
+The [merged CSV proof](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#retain-the-two-native-vector-range-frames)
+now matches both typed instantiations at the loader's original call sites
+without changing its cleanup provider. The loader's 88 non-relocation differences
 are unchanged. In the gauge arm, a record for the dimensions and signed tag
 does not recover the late handle fetch. Retain the SDK subscript and
 separate argument lifetimes (`cont5-gauge-inputs.log`).

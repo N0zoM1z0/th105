@@ -12,7 +12,8 @@ import capstone
 import pefile
 
 import linked_pe as core
-from linked_lifecycle import rebase_data, target_handler
+from linked_design_vtables import DESIGN_RANGE_EDGES, LOADER, POINTER_XRAN, range_failure
+from linked_lifecycle import rebase_data, target_handler, unique_symbol
 from linked_logic_error_origins import require
 from workflow_manifest import load_manifest, unit_input_digest
 
@@ -218,7 +219,9 @@ def build_control(unit, work, contexts=()):
         speed = compile_source(work / "O2-construct-export.cpp", includes + "template " + front + "template " + back,
                                defaults)
         merged = work / "merged"
-        link(merged, [*exports, CONSTRUCT], push_object=speed, merge=True)
+        # Preserve native own alignment on the two Design SDK frames. The
+        # byte-vector and pointer-vector error paths keep their 117-byte frame.
+        link(merged, [*exports, CONSTRUCT, *DESIGN_RANGE_EDGES], push_object=speed, merge=True)
         return merged
     exact_abi = work / "range-insert"
     link(exact_abi, sorted(exports))
@@ -405,8 +408,30 @@ def qualify(stem, *, outlined_pushes=False):
         code(ctor_handler, 0x6ba781, handler_body, [(18, info, 0x6e02c4)], tail=True)
         data(info, 0x6e02c4, 36, [(8, unwind, 0x6e02bc)])
         data(unwind, 0x6e02bc, 8, [(4, action, 0x6ba770)])
-    return dict(target_sha256=target_hash, image_sha256=core.sha(image), map_sha256=core.sha(maps),
-                symbol=symbol, regions=regions)
+    result = dict(target_sha256=target_hash, image_sha256=core.sha(image), map_sha256=core.sha(maps),
+                  symbol=symbol, regions=regions)
+    if outlined_pushes:
+        from linked_noreturn import BYTE_SYMBOL, HELPER
+
+        game = pefile.PE(str(c.TARGET), fast_load=True)
+        owner = "main.ltcg.obj"
+        loader = unique_symbol(symbols, LOADER, owner)
+        ranges = []
+        for name, file in [*((n, owner) for n in DESIGN_RANGE_EDGES), (POINTER_XRAN, owner),
+                           (BYTE_SYMBOL, "ExactFirst_InputStateUpdate.ltcg.obj")]:
+            proof = range_failure(pe, game, symbols, functions, name, file, owner, c.target_bytes)
+            if name in DESIGN_RANGE_EDGES:
+                site = DESIGN_RANGE_EDGES[name]
+                src = loader + site - 0x40B000
+                for at, raw, dest in ((site, c.target_bytes(site, 5), HELPER),
+                                      (src, read(src, 5), proof["source_address"])):
+                    require(raw[:1] == b"\xe8" and at + 5 + struct.unpack_from("<i", raw, 1)[0] == dest,
+                            f"wrong Design loader range destination at {site:#x}")
+                core.validate_body_relocations(pe, src, 5, [])
+                proof["loader_call"] = site
+            ranges.append(proof)
+        result["vector_range_failures"] = ranges
+    return result
 
 
 def main():

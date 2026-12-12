@@ -168,26 +168,44 @@ def render_replay(source, target, symbols, functions, owner, ledger):
 
 POINTER_AT = "?at@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEAAPAPAXI@Z"
 POINTER_XRAN = "?_Xran@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@KAXXZ"
+DESIGN_RANGE_EDGES = {
+    f"?_Xran@?$vector@UDesignTexture{element}@th105@@V?$allocator@UDesignTexture{element}@th105@@@std@@@std@@KAXXZ": site
+    for element, site in (("Handle", 0x40B3D5), ("Rectangle", 0x40B3DA))
+}
 
 
-def range_failure_117(source, target, symbols, functions, symbol, owner, exception_owner, read):
-    """The shared /GS vector range failure at 0x40A8A0, ending at the CRT throw."""
+def range_failure(source, target, symbols, functions, symbol, owner, exception_owner, read):
+    """The two native /GS vector range frames, both ending at the CRT throw."""
     import linked_pe as core
     from linked_bad_alloc_origins import throw_witness
     from linked_lifecycle import private_entry, rebase_data
     from linked_logic_error_origins import require
     from linked_network_tree_erase_origins import ASSIGN, OUT_VTABLE, STRING_DTOR, throw_metadata
-    from linked_noreturn import BYTE_HELPER, BYTE_HELPER_SIZE, BYTE_HELPER_SHA, BYTE_SYMBOL, MESSAGE, THROW, straight_throw
+    from linked_noreturn import (BYTE_HELPER, BYTE_HELPER_SIZE, BYTE_HELPER_SHA, BYTE_SYMBOL,
+                                 HELPER, HELPER_SIZE, HELPER_SHA, MESSAGE, THROW, straight_throw)
 
-    require(symbol in (POINTER_XRAN, BYTE_SYMBOL), "unexpected typed vector range-failure owner")
-    address, size = BYTE_HELPER, BYTE_HELPER_SIZE
+    aligned = symbol in DESIGN_RANGE_EDGES
+    require(aligned or symbol in (POINTER_XRAN, BYTE_SYMBOL), "unexpected typed vector range-failure owner")
+    if aligned:
+        address, size, digest = HELPER, HELPER_SIZE, HELPER_SHA
+        target_handler, target_action, target_info, target_unwind = 0x6BDFA8, 0x6BDFA0, 0x6E4644, 0x6E463C
+    else:
+        address, size, digest = BYTE_HELPER, BYTE_HELPER_SIZE, BYTE_HELPER_SHA
+        target_handler, target_action, target_info, target_unwind = 0x6BDEC8, 0x6BDEC0, 0x6E453C, 0x6E4534
     native = read(address, size)
-    require(hashlib.sha256(native).hexdigest() == BYTE_HELPER_SHA, "native vector range-failure bytes changed")
+    require(hashlib.sha256(native).hexdigest() == digest, "native vector range-failure bytes changed")
     sb, tb = source.OPTIONAL_HEADER.ImageBase, target.OPTIONAL_HEADER.ImageBase
     sr = (sb, sb + source.OPTIONAL_HEADER.SizeOfImage)
     tr = (tb, tb + target.OPTIONAL_HEADER.SizeOfImage)
     exports = {e.name.decode(): sb + e.address for e in source.DIRECTORY_ENTRY_EXPORT.symbols}
-    start = private_entry(functions, exports, symbol, owner)
+    if aligned:
+        # In the merged proof only, exporting the SDK entries gives each its
+        # own frame alignment. Check its real source owner and loader edge.
+        start = unique_symbol(symbols, symbol, owner)
+        require(exports.get(symbol) == start and len(functions[start]) == 1,
+                "missing unique aligned Design range entry")
+    else:
+        start = private_entry(functions, exports, symbol, owner)
     handler = private_entry(functions, exports, "__ehhandler$" + symbol, owner, compiler=True)
     action = private_entry(functions, exports, "__unwindfunclet$" + symbol + "$0", owner, compiler=True)
     raw = core.linked_body(source, functions, start)
@@ -215,8 +233,11 @@ def range_failure_117(source, target, symbols, functions, symbol, owner, excepti
             and core.readonly_data(source, literal, len(MESSAGE)) == read(0x6D694C, len(MESSAGE)) == MESSAGE,
             "vector range-failure cookie or message differs")
 
-    fields = {3: (handler, 0x6BDEC8), 18: (cookie, 0x6F7A88), 0x26: (literal, 0x6D694C),
-              0x5F: (throw_info, 0x6E3BA4), 0x6C: (vt, 0x6C05DC)}
+    delta = size - BYTE_HELPER_SIZE
+    fields = {o + delta: pair for o, pair in {
+        3: (handler, target_handler), 18: (cookie, 0x6F7A88), 0x26: (literal, 0x6D694C),
+        0x5F: (throw_info, 0x6E3BA4), 0x6C: (vt, 0x6C05DC),
+    }.items()}
     rows = straight_throw(raw, start, throw_site)
     straight_throw(native, address, THROW)
     require(set(fields) <= {i.address - start + offset for i in rows
@@ -238,7 +259,7 @@ def range_failure_117(source, target, symbols, functions, symbol, owner, excepti
             offset = i.address - start + 1
             struct.pack_into("<i", canonical, offset, dst - (address + offset + 4))
             relative.append({"offset": offset, "symbol": name, "target": dst})
-    require(canonical == native and [r["offset"] for r in relative] == [0x44, 0x5A, 0x71],
+    require(canonical == native and [r["offset"] - delta for r in relative] == [0x44, 0x5A, 0x71],
             "complete vector range-failure body differs")
     pad = -(address + size) % 16
     require(source.get_data(start + size - sb, pad) == read(address + size, pad) == b"\xcc" * pad,
@@ -250,20 +271,20 @@ def range_failure_117(source, target, symbols, functions, symbol, owner, excepti
                             ("___CxxFrameHandler3", "libcmt:trnsctrl.obj", 0x6899E7),
                             (STRING_DTOR, exception_owner, 0x401E00)):
         calls[unique_symbol(symbols, name, file)] = (name, dst)
-    info_refs = [{"kind": "eh_info", "symbol": "FuncInfo", "source_address": info, "address": 0x6E453C}]
-    for va, at, body, refs in ((handler, 0x6BDEC8, hb, info_refs), (action, 0x6BDEC0, ab, [])):
+    info_refs = [{"kind": "eh_info", "symbol": "FuncInfo", "source_address": info, "address": target_info}]
+    for va, at, body, refs in ((handler, target_handler, hb, info_refs), (action, target_action, ab, [])):
         can, rel, absolute = core.canonicalize(body, va, at, [], calls.__getitem__, sr, tr, [],
                                                tail=True, internal_refs=refs)
         require(can == read(at, len(body)), "vector range-failure cleanup code differs")
         core.validate_body_relocations(source, va, len(body), absolute)
         eh.append({"address": at, "size": len(body), "sha256": hashlib.sha256(can).hexdigest(), "rel32": rel})
-    for va, at, body, fixes in ((info, 0x6E453C, fi, {8: (unwind, 0x6E4534)}),
-                                (unwind, 0x6E4534, uw, {4: (action, 0x6BDEC0)})):
+    for va, at, body, fixes in ((info, target_info, fi, {8: (unwind, target_unwind)}),
+                                (unwind, target_unwind, uw, {4: (action, target_action)})):
         can = rebase_data(source, va, body, fixes)
         require(can == read(at, len(body)), "vector range-failure EH record differs")
         eh.append({"address": at, "size": len(body), "sha256": hashlib.sha256(can).hexdigest()})
     return {"symbol": symbol, "address": address, "source_address": start, "size": size,
-            "int3": pad, "canonical_sha256": BYTE_HELPER_SHA, "replayed_rel32": relative,
+            "int3": pad, "canonical_sha256": digest, "replayed_rel32": relative,
             "absolute": [{"field_offset": o, "source_address": src, "address": dst}
                          for o, (src, dst) in fields.items()],
             "cleanup_eh": eh, "exception": exception, "throw": throw}
@@ -317,7 +338,7 @@ def token_lookup(source, target, symbols, functions, owner, read):
         result.append({"symbol": name, "address": address, "source_address": start, "size": size,
                        "canonical_sha256": hashlib.sha256(canonical).hexdigest(), "int3": pad,
                        "replayed_rel32": relative, "absolute": absolute, "cleanup_eh": eh})
-    result.append(range_failure_117(source, target, symbols, functions, POINTER_XRAN, owner, owner, read))
+    result.append(range_failure(source, target, symbols, functions, POINTER_XRAN, owner, owner, read))
     return result
 
 

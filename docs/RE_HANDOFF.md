@@ -63,9 +63,11 @@ catches in place. The sprite's [196-byte checked lookup](RESOURCE_HANDLE_TOKEN_2
 and its 79-byte cleanup also match in both links after preserving the
 ordinary ECX lock destructor. Its 95-byte pointer accessor and 117-byte
 range failure now match too. The byte-vector input unit uses `/GS` and
-matches the same range failure in the merged image. Keep `/OPT:NOICF`:
-the fold control merges the still-nonexact 123-byte Design range variants
-into the 117-byte body.
+matches the same range failure in the merged image. The merged proof now
+also checks both 123-byte aligned Design range instantiations called at
+`0x0040B3D5` and `0x0040B3DA`. They match the native `0x0040C350`, not
+the 117-byte body. The configured link keeps `/OPT:NOICF`; the merge uses
+exports only to recover the aligned frames for comparison.
 
 ## Other open comparisons
 

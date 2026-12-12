@@ -31,11 +31,13 @@ three calls, five HIGHLOW fields, 11 INT3 bytes, 79 EH bytes, and the typed
 exact merged peers stay exact. See
 `build/design-current/goal-design-native-render/ranges/shared-xran.json`.
 
-A separate `/OPT:ICF` control folds both bodies, handlers and funclets, but
-also folds the Design handle and rectangle specializations into that body.
-The latter should use the 123-byte aligned helper at `0x0040C350`.
-Keep the configured link's `/OPT:NOICF` until those frame variants are
-recovered. See `ranges/icf/folded.proof.json` under the same work directory.
+Without own alignment, `/OPT:ICF` folds the Design handle and rectangle
+specializations into the 117-byte body as well. With the two aligned entries
+retained in the [merged proof](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#retain-the-two-native-vector-range-frames),
+the same linker instead makes two distinct groups, just as the target
+requires for these calls. The configured link still uses `/OPT:NOICF`; the
+folded control only checks these helpers. See
+`ranges/design-aligned-partition.log` under the same work directory.
 
 ## Reproduction
 

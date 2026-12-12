@@ -171,8 +171,8 @@ fresh tracked merge. This includes the receive loop's full 1,480-byte
 switch envelope and the input update's external `_Xran` edge. For the
 latter, the merged image calls the complete, 74-byte static CRT throw
 instead of the DLL thunk. Its noncontinuable record, import, and all call
-and data fields replay. The role proof does not match `_Xran` itself:
-its linked body is 106 bytes against the native 117. Bootstrap's 472-byte
+and data fields replay. The original `/GS-` merge emitted a 106-byte
+`_Xran`; the `/GS` input now matches the native 117 bytes. Bootstrap's 472-byte
 root remains nonexact. The reports are under `build/csv-range-merged/merged.*.json`;
 these are comparisons of the merged image, not replacements for the
 configured unit receipts.
@@ -199,5 +199,24 @@ seven contributed CIL units. To replay the resulting 45 regions, pass
 must identify all the outlined providers. The smaller default link still
 matches its 33 regions, but is rejected if supplied as the merged image.
 
-The fresh tracked build reproduced the same 45 regions and all 31 CSV peer
-results. See `build/csv-range-merged/merged.{proof,peers}.json`.
+The fresh tracked build reproduced all 45 regions and all 31 CSV peer
+results, including 28 exact entries. All 26 exact donor entries also replayed.
+See `build/csv-range-merged/merged.peers.json`.
+
+### Retain the two native vector range frames
+
+The Design loader's calls at `0x0040B3D5` and `0x0040B3DA` both reach the
+123-byte aligned `_Xran` at `0x0040C350`. In the merged proof, exporting the
+stock handle and rectangle specializations gives them their own alignment
+instead of the inherited 117-byte frame. Both now match all three calls,
+five HIGHLOW fields, five INT3 bytes, 79 EH bytes and the typed exception
+path. The pointer and byte specializations still match their distinct
+117-byte target at `0x0040A8A0`. The same command reports all four proofs
+with the CSV range; it rejects a swapped loader edge or an unaligned entry.
+
+The exports are a comparison control, not part of the configured link.
+A separate ICF control groups the two 123-byte bodies at one address while
+keeping the 117-byte group separate. The 53 stack displacements in the
+loader do not change. See
+`build/design-current/goal-design-native-render/ranges/aligned-merged.json`
+and `ranges/icf/aligned/folded.proof.json` under the same work directory.
