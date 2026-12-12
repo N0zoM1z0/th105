@@ -7,6 +7,7 @@ from pathlib import Path
 
 import pefile
 
+import linked_bad_alloc_origins as bad
 import linked_pe as core
 from linked_logic_error_origins import named, require
 from workflow_manifest import load_manifest
@@ -29,6 +30,9 @@ SPECS = {
     0x417af0: (347, '?_Growmap@' + PACKET, ''),
 }
 ABI = (0x4178d0, 0x417950, 0x417c50, 0x417d10)
+PUSH = 0x417a30
+ALLOCATE = 0x417dd0
+PACKET_TYPE = 'typedef th105::NetworkUdpPacketBuffer41C Packet;\n'
 
 
 def symbol(symbols, prefix, tag=''):
@@ -87,9 +91,104 @@ def qualify(pe, maps, owner, read, peers):
     return results
 
 
+def packet_control(unit):
+    work = core.ROOT / 'build/udp-packet-joined-allocation'
+    work.mkdir(exist_ok=True)
+    sender = work / 'SendClientPacketProvider.cpp'
+    sender.write_text('#include "network/NetworkWinsockSendClient.hpp"\n' + PACKET_TYPE +
+        'extern template Packet *std::_Allocate(unsigned int, Packet *);\n'
+        '#include "network/NetworkWinsockSendClient.cpp"\n')
+    provider = work / 'PacketAllocationProvider.cpp'
+    provider.write_text('#include "network/NetworkUdpPacketPool.hpp"\n' + PACKET_TYPE + '''
+// The native private caller passes one. The public hint overload still
+// accepts zero, so the compiler must keep a real runtime count here.
+template<>
+__declspec(noinline) Packet *std::_Allocate(unsigned int count, Packet *)
+{
+    if (((unsigned int)-1 / count) < sizeof(Packet))
+        _THROW_NCEE(std::bad_alloc, NULL);
+    return static_cast<Packet *>(::operator new(count * sizeof(Packet)));
+}
+
+template<>
+__declspec(dllexport) Packet *std::allocator<Packet>::allocate(unsigned int count, const void *)
+{
+    if (count == 0)
+        return static_cast<Packet *>(::operator new(0));
+    return std::_Allocate(count, static_cast<Packet *>(0));
+}
+''')
+    relative = lambda p: str(p.relative_to(core.ROOT))
+    return dict(unit, source=relative(sender), object=relative(work / 'PacketAllocation.dll'),
+                include_dirs=[*unit.get('include_dirs', []), 'src/network'],
+                linked_cil_sources=[*unit['linked_cil_sources'],
+                                    dict(source=relative(provider), inline_mode='default')])
+
+
+def qualify_packet_allocation(pe, game, maps, owner, read, peers, deque_proof, provider):
+    functions, symbols = core.parse_map(maps), core.parse_map_symbols(maps)
+    exports = {core.IMAGE_BASE + e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols}
+    roles = {}
+
+    def role(prefix, file, target):
+        name = prefix if prefix in symbols else symbol(symbols, prefix)
+        at = named(symbols, name, file)
+        require(functions[at] == [(name, file)], f'wrong packet call ownership: {name}')
+        roles[at] = name, target
+        return at
+
+    push = role('?push_back@' + PACKET, 'i ' + owner, PUSH)
+    alloc = role('??$_Allocate@UNetworkUdpPacketBuffer41C', provider, ALLOCATE)
+    role('?_Growmap@' + PACKET, 'i ' + owner, 0x417af0)
+    require(not {push, alloc} & exports and any(r['address'] == '0x417af0' for r in deque_proof),
+            'packet push needs its private entry and complete growth body')
+    parent, = (p for p in peers if p['address'] == '0x00417660' and p['result'] == 'exact')
+    require(dict(symbol=roles[push][0], target=PUSH, offset=0xa2) in parent['replayed_rel32'],
+            'exact acquire does not witness the packet push')
+    require(read(0x417a60, 5) == b'\xb9\x01\0\0\0', 'native packet allocator count differs')
+    for sym, at in ((bad.THROW, 0x68a153), ('??2@YAPAXI@Z', 0x689dcb),
+                    ('??0exception@std@@QAE@ABQBD@Z', 0x689f1c),
+                    ('??1exception@std@@UAE@XZ', 0x689fda),
+                    ('??0exception@std@@QAE@ABV01@@Z', 0x689f82)):
+        role(sym, bad.CALLEES[sym][1], at)
+    dtor = role(bad.DTOR, 'i ' + owner, 0x401630)
+    copy = role(bad.COPY, 'i ' + owner, 0x402680)
+    info, types = bad.throw_metadata(pe, game, symbols, read, source_owner=owner)
+    throw = bad.throw_witness(pe, game, functions, symbols, read)
+    vptr = named(symbols, bad.VTABLE, owner.replace('.ltcg.obj', '.coff0.obj'))
+    key = '.?AVbad_alloc@std@@'
+    require(core.primary_type_name(pe, vptr) == core.primary_type_name(game, 0x6c05a0) == key,
+            'packet allocator bad_alloc vtable differs')
+    vt = [dict(source_address=vptr, target_address=0x6c05a0, symbol=bad.VTABLE, target_key=key)]
+    refs = [dict(symbol=bad.INFO, kind='object', source_address=info, address=0x6e3c18, size=16)]
+
+    def replay(at, target, size, *, refs=(), tail=False, pad=0):
+        raw = core.linked_body(pe, functions, at)
+        require(len(raw) == size, f'wrong packet helper extent at {target:#x}')
+        canonical, calls, fields = core.canonicalize(raw, at, target, [], roles.__getitem__,
+            (core.IMAGE_BASE, core.IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), (0x400000, 0x706000),
+            vt, internal_refs=list(refs), tail=tail)
+        require(canonical == read(target, size), f'packet helper canonical bytes differ at {target:#x}')
+        if pad:
+            require(pe.get_data(at - core.IMAGE_BASE + size, pad) == read(target + size, pad) == b'\xcc' * pad,
+                    f'packet helper alignment differs at {target + size:#x}')
+        core.validate_body_relocations(pe, at, size + pad, fields)
+        return dict(address=hex(target), symbol=roles[at][0], size=size, alignment=pad, calls=calls,
+                    absolute=fields, sha256=hashlib.sha256(canonical).hexdigest())
+
+    push_result = replay(push, PUSH, 95, pad=1)
+    require([(r['offset'], r['target']) for r in push_result['calls']] == [(0x14, 0x417af0), (0x36, ALLOCATE)],
+            'packet push does not call growth and the positive-count allocator')
+    return dict(push=push_result, allocator=replay(alloc, ALLOCATE, 80, refs=refs),
+                throw=throw, types=types,
+                bad_alloc_lifetime=[replay(dtor, 0x401630, 11, tail=True), replay(copy, 0x402680, 25)])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--replay', action='store_true', help='check the current diagnostic build without compiling')
+    parser.add_argument('--packet-allocation', action='store_true',
+                        help='also prove the private packet deque push and positive-count allocator')
     args = parser.parse_args()
     unit = load_manifest()['units'][UNIT]
     base = Path(unit['object']).with_suffix('.map')
@@ -97,6 +196,8 @@ def main():
     members = [symbol(names, *SPECS[address][1:]) for address in ABI]
     unit = dict(unit, object='build/network-token-erase/TokenErase.dll',
                 preserve_public_members=[*unit['preserve_public_members'], *members])
+    if args.packet_allocation:
+        unit = packet_control(unit)
     if not args.replay:
         core.build_linked(UNIT, unit)
     peers = core.compare_linked(UNIT, unit, set())
@@ -105,11 +206,15 @@ def main():
     sha = c.verify_target()
     image = core.ROOT / unit['object']
     maps = image.with_suffix('.map')
-    results = qualify(pefile.PE(str(image)), maps.read_text(), image.with_suffix('.ltcg.obj').name,
-                      c.target_bytes, peers)
-    print(json.dumps(dict(target_sha256=sha, image_sha256=core.sha(image), map_sha256=core.sha(maps),
-                          exact_peers={p['address']: p['object_compared_sha256'] for p in peers},
-                          functions=results), indent=2))
+    pe, text, owner = pefile.PE(str(image)), maps.read_text(), image.with_suffix('.ltcg.obj').name
+    results = qualify(pe, text, owner, c.target_bytes, peers)
+    proof = dict(target_sha256=sha, image_sha256=core.sha(image), map_sha256=core.sha(maps),
+                 exact_peers={p['address']: p['object_compared_sha256'] for p in peers}, functions=results)
+    if args.packet_allocation:
+        provider = image.with_suffix(f'.cil{len(unit["linked_cil_sources"]) - 1}.obj').name
+        proof['packet_allocation'] = qualify_packet_allocation(pe, pefile.PE(str(c.TARGET)), text, owner,
+                                                              c.target_bytes, peers, results, provider)
+    print(json.dumps(proof, indent=2))
 
 
 if __name__ == '__main__':

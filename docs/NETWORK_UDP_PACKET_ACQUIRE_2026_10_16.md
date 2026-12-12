@@ -43,8 +43,8 @@ sender peers and the 410-byte acquire remain exact in this link.
 The same image matches the packet deque's 347-byte `_Growmap` at
 `0x00417AF0`. Its typed maximum is `UINT_MAX / 0x41C`, the size of a packet;
 it has seven relative calls, no HIGHLOW fields, and five INT3 bytes.
-The push at `0x00417A30` still omits the native `ECX=1` call to the packet
-allocator. The push is not selected as exact in the configured unit.
+The smaller erase link folds packet allocation to `operator new(0x41C)`.
+The separate positive-count link preserves the native call instead.
 
 ```sh
 timeout 100s nice -n 19 scripts/repo-python scripts/compare-network-token-erase.py
@@ -54,6 +54,29 @@ Use the configured sender MAP to identify the four real copy instantiations.
 The tool builds a separate verified image under `build/network-token-erase/`.
 Pass `--replay` to check that image again without compiling. See
 `build/udp-token-erase/goal-packet-capture-token-erase.json`.
+
+## Match the packet append and its allocator in the same link
+
+The exact acquisition calls the 95-byte packet deque append at
+`0x00417701`. The append calls the already-matching `_Growmap` at
+`0x00417A43`, then passes one in ECX to the allocator at `0x00417A65`.
+That is the only direct native call into `0x00417DD0`.
+
+Keeping the SDK allocator's hint overload visible in a separate CIL input
+preserves the private runtime count. The public entry handles zero before
+calling it, so no zero-count path is introduced inside the native private
+allocator. The same image matches the 80-byte body, three named calls,
+two HIGHLOW fields, `bad_alloc` vtable and throw records, and the 74-byte
+CRT throw. The append has one INT3 byte; the allocator ends on an aligned
+boundary. All six sender entries and nine erase/growth bodies remain
+exact. No configured sender inputs change.
+
+```sh
+timeout 120s nice -n 19 scripts/repo-python scripts/compare-network-token-erase.py --packet-allocation
+```
+
+Add `--replay` to verify the existing image without recompiling. Report:
+`build/udp-packet-joined-allocation/final.proof.json`.
 
 ## LTCG trial in the sender unit (2026-12-08, reverted)
 

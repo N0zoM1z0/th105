@@ -1567,6 +1567,26 @@ required_direct_edges = [
 ]
 
 [[rules]]
+id = "vc8-udp-packet-append-allocation-106a"
+addresses = ["0x00417A30", "0x00417DD0"]
+expected_count = 2
+expected_bytes = 175
+expected_names = ["sub_417A30", "sub_417DD0"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+evidence = "scripts/compare-network-token-erase.py --packet-allocation proves both complete SDK packet contributions in the same link as the exact acquire, packet map growth, and token range erase. The only native direct call to the positive-count allocator passes one in ECX. The throw graph uses the real VC8 bad_alloc type and CRT."
+required_body_hashes = [
+ { address = "0x00417A30", size = 95, sha256 = "eee3cf0d736142f3699a917c67889a29b74c0a0d8a84815c9ad817dc80e0cfe8" },
+ { address = "0x00417DD0", size = 80, sha256 = "6bf3b2818ef0835a5ec4626417cd83e511734c3ab48998f75b6138214fd8d7b6" },
+]
+required_direct_edges = [
+ { caller = "0x00417660", site = "0x00417701", target = "0x00417A30", caller_status = "matching" },
+ { caller = "0x00417A30", site = "0x00417A65", target = "0x00417DD0" },
+]
+
+[[rules]]
 id = "vc8-vector-uint-push-back-caller-identity-106a"
 addresses = ["0x0040DCF0"]
 expected_count = 1
