@@ -123,6 +123,18 @@ idiom is byte-neutral when used for the sprite or number handle too.
 Making a separate typed copy of the sprite handle moves the switch
 instead of recovering a spill home (`cont34-checked-copy.log`).
 
+The map's input pair is not the disk record. Reading the ID into a mutable
+pair and filling in the object pointer after construction changes the
+prologue and grows the payload to 2,704–2,720 bytes. Keeping the disk ID
+separate and borrowing it or the object pointer in the publication helper
+leaves the homes unchanged. Deducing the sprite and gauge pairs from the
+derived pointer is also neutral; passing those pointers directly to the
+list instead of capturing a base pointer changes the append code. On the
+number side, coupling width and height in a record grows the payload, while
+naming the tile receiver leaves the column and spacing homes unchanged and
+worsens the code after their spills. Keep the existing boundaries. See
+`build/design-current/cont46-{publication-records,derived-publication,number-channels}.log`.
+
 ## Earlier: fetch the gauge handle after pushing both dimensions
 
 Keep the SDK's index check before reading the dimensions, but delay the
