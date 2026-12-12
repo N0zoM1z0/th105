@@ -13,9 +13,12 @@ The remaining **seven differences** are register encodings: the collision
 loop passes the second filename in EDX instead of ECX at `0x0041C04C`,
 and the size/offset publication at `0x0041C05B..0x0041C06D` uses different
 temporaries. All eight relative and eight absolute fields, both RET12 exits,
-and the 117-byte checked lookup replay. Borrowing the name and output values,
-or moving publication into an inline helper, leaves these seven bytes
-unchanged.
+the 12 trailing INT3 bytes, and the 117-byte checked lookup replay. A
+read-only C2 trace reproduces the full body and splits the problem:
+`Color` has already assigned EAX to size and reused ESI for the offset, but
+the second filename remains uncolored until final lowering assigns EDX.
+Borrowing the name or extracting publication into an inline helper does not
+change either choice. See `goal-opener-selected/c2.log`.
 
 All 28 accepted CSV entries and 27 exact direct consumer entries remain
 exact. The merged CSV, Design, font and application replays also pass on

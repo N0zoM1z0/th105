@@ -19,6 +19,16 @@ the back edges, and writes extra EH states. Keep the selected 771-byte
 source for now and use the 118-byte prefix as the startup witness. See
 `build/worker-current/{owner-layout,leading-snapshot,short-caption}-continue6.log`.
 
+In the merged link with the real application singleton and scheduler,
+the 256-byte caption and scalar readiness produce a 783-byte body with
+the native `0x11C` frame and one `SetEvent`. Converging both paths before
+the listener wait shortens it to 776 bytes, but loses the target's second
+wait site and moves the catch farther from its native position. A
+nonthrowing declaration alone does not remove the two EH-state stores
+when the link contains the real scheduler callee. Keep both waits and
+work on the catch exit and notification argument paths separately. See
+`build/worker-current/goal-owned-worker-{shapes,suffix}.log`.
+
 ## A local notifier reference restores the running test in a control
 
 In the scalar-readiness, 256-byte-caption control, split notification into

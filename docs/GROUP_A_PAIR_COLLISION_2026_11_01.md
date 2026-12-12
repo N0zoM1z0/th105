@@ -22,6 +22,16 @@ loads `second` before the outer count guard, VC8 does so after it. Loop form
 `second_index` (which reuses the `second` argument slot), an inline box-pair
 helper and a scratch LTCG link all leave it unchanged.
 
+Reading the incoming pointer through a volatile parameter before the loop
+moves ESI into the entry block and recovers the native restore path. The
+398-byte A predicate then differs in only 15 bytes: the save and pointer
+load come before the count comparison, not after it. C2's shrink-wrap trace
+places the ESI save in block 1 instead of block 2. Capturing the count
+first makes VC8 materialize the condition instead of carrying the compare
+flags through the load. The control is not selected. See
+`build/pair-current/goal-entry-cmp-before-load.log` and
+`goal-receiver-{baseline,early}-shrink.log`.
+
 ## DWORD arithmetic in both group predicates
 
 Both 398-byte predicates now subtract the coarse box gaps as `unsigned`
