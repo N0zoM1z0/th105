@@ -43,6 +43,18 @@ and erase proofs, and all previously exact CSV and donor comparisons
 retain their bytes. See
 `build/design-current/goal-design-native-render/final/lock/`.
 
+## The checked pointer-vector range path
+
+The exact lookup calls the stock checked `vector<void *>::at` at
+`0x00417881`. Its 95-byte target at `0x00417A90` keeps the private EAX
+receiver and all four call sites. The range failure at `0x0040A8A0` matches
+the complete 117-byte body, its 79-byte cleanup graph, the typed
+`out_of_range` metadata and the static CRT throw. Together with lookup and
+release, the Design link checks 421 callable bytes and 158 EH bytes.
+The [byte-vector specialization](INPUT_TRACKED_KEY_2026_11_04.md#ranges-in-the-merged-csv-context)
+also matches the shared range-failure contribution in the merged static
+link. Neither specialization requires a source ABI declaration.
+
 ## BGM handle lookup
 
 `BgmLoadManagerView::lookup @ 0x00404330` has the same check and cleanup

@@ -21,19 +21,21 @@ through the jump at `0x0040A5DE`. The merged link uses the real static CRT
 throw instead of the standalone DLL thunk. It preserves the 266-byte
 update and the 202-byte registration entry without changing either source.
 
-Recompiling just the input unit's main CIL with `/GS`, while keeping its
-separate insert and length providers, restores the missing cookie setup
-in `_Xran` at `0x0040A8A0`. That link matches the complete 117-byte helper,
-three relative calls, five HIGHLOW fields, 11 INT3 bytes, the 79-byte cleanup
-graph and the typed `out_of_range` throw metadata. Both input callers and
-all 45 regions of the CSV range proof still match. The other accepted
-entries in the merged link also stay exact.
+The configured input unit now uses `/GS`. Its two exact callers, 126-byte
+insert, 37-byte fill, 462-byte growth and 78-byte allocator retain their
+full comparisons. In the static merged image the byte-vector and
+[Design pointer-vector](RESOURCE_HANDLE_TOKEN_2026_11_10.md#the-checked-pointer-vector-range-path)
+specializations both match the native `_Xran` at `0x0040A8A0`: 117 bytes,
+three calls, five HIGHLOW fields, 11 INT3 bytes, 79 EH bytes, and the typed
+`out_of_range` throw metadata. All 45 CSV range regions and the previously
+exact merged peers stay exact. See
+`build/design-current/goal-design-native-render/ranges/shared-xran.json`.
 
-The configured input unit remains unchanged: its `/GS-` insert/allocator
-origin checks have not been migrated to this context. Evidence:
-`build/csv-load-work/goal-csv-fresh-context/input-gs/input-gs.xran.proof.json`;
-the build and verification drivers are `build/csv-load-work/goal_csv_input_gs.py`
-and `build/csv-load-work/goal_csv_input_gs_helper.py`.
+A separate `/OPT:ICF` control folds both bodies, handlers and funclets, but
+also folds the Design handle and rectangle specializations into that body.
+The latter should use the 123-byte aligned helper at `0x0040C350`.
+Keep the configured link's `/OPT:NOICF` until those frame variants are
+recovered. See `ranges/icf/folded.proof.json` under the same work directory.
 
 ## Reproduction
 

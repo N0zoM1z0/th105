@@ -47,7 +47,7 @@ def validate_spec(spec,selected,units,target_sha):
             'byte allocator typed selection differs')
     u=units[UNIT]
     require(u.get('kind')=='linked_candidate'and u.get('profile')==core.PROFILE
-            and u.get('link_runtime')=='import'and u.get('enable_gs')is False
+            and u.get('link_runtime')=='import'and u.get('enable_gs')is True
             and u.get('source')=='src/input/InputStateTableUpdateLinked.cpp'
             and u.get('linked_cil_sources')==[dict(source=INSERT_SOURCE,inline_mode='default')]
             and len(u['functions'])==2 and {f['address'] for f in u['functions']}==ROOTS

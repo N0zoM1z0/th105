@@ -18,7 +18,7 @@ class LinkedByteAllocatorTests(unittest.TestCase):
         self.assertEqual(a['address'],'0x0040AB70')
         self.assertEqual({f['address'] for f in u['functions']},linked.ROOTS)
     def test_different_root_profile_or_missing_provider_rejected(self):
-        for k,v in [('link_runtime','static'),('linked_cil_sources',[]),('linked_coff_sources',[]),('enable_gs',True)]:
+        for k,v in [('link_runtime','static'),('linked_cil_sources',[]),('linked_coff_sources',[]),('enable_gs',False)]:
             s,rows,units=self.spec();units=copy.deepcopy(units);units[linked.UNIT][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,rows,units,s['target_sha256'])
     def test_wrong_source_family_or_partial_extent_rejected(self):

@@ -61,7 +61,11 @@ configured link. The merged CSV proof now includes the real Scenario
 caller graph to recover the 107-byte texture binder and keep both range
 catches in place. The sprite's [196-byte checked lookup](RESOURCE_HANDLE_TOKEN_2026_11_10.md#use-the-same-unwind-abi-in-the-design-link)
 and its 79-byte cleanup also match in both links after preserving the
-ordinary ECX lock destructor.
+ordinary ECX lock destructor. Its 95-byte pointer accessor and 117-byte
+range failure now match too. The byte-vector input unit uses `/GS` and
+matches the same range failure in the merged image. Keep `/OPT:NOICF`:
+the fold control merges the still-nonexact 123-byte Design range variants
+into the 117-byte body.
 
 ## Other open comparisons
 

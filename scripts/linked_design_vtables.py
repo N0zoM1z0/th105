@@ -9,6 +9,7 @@ from linked_reader_vtables import inspect_table
 LOADER = "?load@CDesignBase@th105@@UAEXPBD@Z"
 # Both the configured CSV link and the merged range proof use this same COFF input.
 RENDER_OWNER = "ExactFirst_CsvFileLoading.coff7.obj"
+EXCEPTION_OWNER = "ExactFirst_CsvFileLoading.coff0.obj"
 RENDER_METHODS = {
     "?render_rectangle@CSprite@@UAEXMMMM@Z", "?render@CSprite@@UAEXMM@Z",
     "?render_fvf4142@CSprite@@UAEXMM@Z", "?render@CGage@@UAEXMM@Z",
@@ -165,6 +166,109 @@ def render_replay(source, target, symbols, functions, owner, ledger):
     return replay
 
 
+POINTER_AT = "?at@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEAAPAPAXI@Z"
+POINTER_XRAN = "?_Xran@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@KAXXZ"
+
+
+def range_failure_117(source, target, symbols, functions, symbol, owner, exception_owner, read):
+    """The shared /GS vector range failure at 0x40A8A0, ending at the CRT throw."""
+    import linked_pe as core
+    from linked_bad_alloc_origins import throw_witness
+    from linked_lifecycle import private_entry, rebase_data
+    from linked_logic_error_origins import require
+    from linked_network_tree_erase_origins import ASSIGN, OUT_VTABLE, STRING_DTOR, throw_metadata
+    from linked_noreturn import BYTE_HELPER, BYTE_HELPER_SIZE, BYTE_HELPER_SHA, BYTE_SYMBOL, MESSAGE, THROW, straight_throw
+
+    require(symbol in (POINTER_XRAN, BYTE_SYMBOL), "unexpected typed vector range-failure owner")
+    address, size = BYTE_HELPER, BYTE_HELPER_SIZE
+    native = read(address, size)
+    require(hashlib.sha256(native).hexdigest() == BYTE_HELPER_SHA, "native vector range-failure bytes changed")
+    sb, tb = source.OPTIONAL_HEADER.ImageBase, target.OPTIONAL_HEADER.ImageBase
+    sr = (sb, sb + source.OPTIONAL_HEADER.SizeOfImage)
+    tr = (tb, tb + target.OPTIONAL_HEADER.SizeOfImage)
+    exports = {e.name.decode(): sb + e.address for e in source.DIRECTORY_ENTRY_EXPORT.symbols}
+    start = private_entry(functions, exports, symbol, owner)
+    handler = private_entry(functions, exports, "__ehhandler$" + symbol, owner, compiler=True)
+    action = private_entry(functions, exports, "__unwindfunclet$" + symbol + "$0", owner, compiler=True)
+    raw = core.linked_body(source, functions, start)
+    hb = core.linked_body(source, functions, handler)
+    ab = core.linked_body(source, functions, action)
+    require((len(raw), len(hb), len(ab)) == (size, 27, 8), "vector range-failure extent differs")
+    word = lambda b, i: struct.unpack_from("<I", b, i)[0]
+    info = word(hb, 18)
+    fi = core.readonly_data(source, info, 36)
+    unwind = word(fi, 8)
+    uw = core.readonly_data(source, unwind, 8)
+    require(word(uw, 4) == action, "vector range-failure cleanup owner differs")
+    if not hasattr(target, "DIRECTORY_ENTRY_IMPORT"):
+        target.parse_data_directories(directories=[core.pefile.DIRECTORY_ENTRY["IMAGE_DIRECTORY_ENTRY_IMPORT"]])
+    throw = throw_witness(source, target, functions, symbols, read)
+    throw_site = int(throw["source_va"], 0)
+    throw_info, exception = throw_metadata(source, target, symbols, exception_owner, read)
+    vt = unique_symbol(symbols, OUT_VTABLE, EXCEPTION_OWNER)
+    require(core.primary_type_name(source, vt) == core.primary_type_name(target, 0x6C05DC)
+            == ".?AVout_of_range@std@@", "vector range-failure exception vtable mismatch")
+    cookie = unique_symbol(symbols, "___security_cookie", "libcmt:gs_cookie.obj")
+    literal = unique_symbol(symbols, "??_C@_0BM@NMJKDPPO@invalid?5vector?$DMT?$DO?5subscript?$AA@",
+                            exception_owner)
+    require(core.pe_data(source, cookie, 4) == read(0x6F7A88, 4)
+            and core.readonly_data(source, literal, len(MESSAGE)) == read(0x6D694C, len(MESSAGE)) == MESSAGE,
+            "vector range-failure cookie or message differs")
+
+    fields = {3: (handler, 0x6BDEC8), 18: (cookie, 0x6F7A88), 0x26: (literal, 0x6D694C),
+              0x5F: (throw_info, 0x6E3BA4), 0x6C: (vt, 0x6C05DC)}
+    rows = straight_throw(raw, start, throw_site)
+    straight_throw(native, address, THROW)
+    require(set(fields) <= {i.address - start + offset for i in rows
+               for offset, width in ((i.imm_offset, i.imm_size), (i.disp_offset, i.disp_size)) if width == 4},
+            "vector range-failure relocation is not an instruction operand")
+    canonical = bytearray(raw)
+    for offset, (src, dst) in fields.items():
+        require(word(raw, offset) == src, "vector range-failure source address role differs")
+        struct.pack_into("<I", canonical, offset, dst)
+    calls = {unique_symbol(symbols, name, exception_owner): (name, at) for name, at in (
+        (ASSIGN, 0x4021C0),
+        ("??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z", 0x401670),
+    )}
+    calls[throw_site] = ("__CxxThrowException@8", THROW)
+    relative = []
+    for i in rows:
+        if i.bytes[0] == 0xE8:
+            name, dst = calls[i.operands[0].imm]
+            offset = i.address - start + 1
+            struct.pack_into("<i", canonical, offset, dst - (address + offset + 4))
+            relative.append({"offset": offset, "symbol": name, "target": dst})
+    require(canonical == native and [r["offset"] for r in relative] == [0x44, 0x5A, 0x71],
+            "complete vector range-failure body differs")
+    pad = -(address + size) % 16
+    require(source.get_data(start + size - sb, pad) == read(address + size, pad) == b"\xcc" * pad,
+            "vector range-failure alignment differs")
+    core.validate_body_relocations(source, start, size + pad, [{"field_offset": o} for o in fields])
+
+    eh = []
+    for name, file, dst in (("@__security_check_cookie@4", "libcmt:secchk.obj", 0x689D25),
+                            ("___CxxFrameHandler3", "libcmt:trnsctrl.obj", 0x6899E7),
+                            (STRING_DTOR, exception_owner, 0x401E00)):
+        calls[unique_symbol(symbols, name, file)] = (name, dst)
+    info_refs = [{"kind": "eh_info", "symbol": "FuncInfo", "source_address": info, "address": 0x6E453C}]
+    for va, at, body, refs in ((handler, 0x6BDEC8, hb, info_refs), (action, 0x6BDEC0, ab, [])):
+        can, rel, absolute = core.canonicalize(body, va, at, [], calls.__getitem__, sr, tr, [],
+                                               tail=True, internal_refs=refs)
+        require(can == read(at, len(body)), "vector range-failure cleanup code differs")
+        core.validate_body_relocations(source, va, len(body), absolute)
+        eh.append({"address": at, "size": len(body), "sha256": hashlib.sha256(can).hexdigest(), "rel32": rel})
+    for va, at, body, fixes in ((info, 0x6E453C, fi, {8: (unwind, 0x6E4534)}),
+                                (unwind, 0x6E4534, uw, {4: (action, 0x6BDEC0)})):
+        can = rebase_data(source, va, body, fixes)
+        require(can == read(at, len(body)), "vector range-failure EH record differs")
+        eh.append({"address": at, "size": len(body), "sha256": hashlib.sha256(can).hexdigest()})
+    return {"symbol": symbol, "address": address, "source_address": start, "size": size,
+            "int3": pad, "canonical_sha256": BYTE_HELPER_SHA, "replayed_rel32": relative,
+            "absolute": [{"field_offset": o, "source_address": src, "address": dst}
+                         for o, (src, dst) in fields.items()],
+            "cleanup_eh": eh, "exception": exception, "throw": throw}
+
+
 def token_lookup(source, target, symbols, functions, owner, read):
     """The native renderer's checked lookup retains the ordinary unwind receiver."""
     import linked_pe as core
@@ -175,7 +279,8 @@ def token_lookup(source, target, symbols, functions, owner, read):
     release = "??1ScopedTextureTokenLock@th105@@QAE@XZ"
     calls = {unique_symbol(symbols, name, file): (name, address) for name, file, address in (
         (release, owner, 0x401870),
-        ("?at@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEAAPAPAXI@Z", owner, 0x417A90),
+        (POINTER_AT, owner, 0x417A90),
+        (POINTER_XRAN, owner, 0x40A8A0),
         ("__invalid_parameter_noinfo", "libcmt:invarg.obj", 0x68A143),
         ("@__security_check_cookie@4", "libcmt:secchk.obj", 0x689D25),
         ("___CxxFrameHandler3", "libcmt:trnsctrl.obj", 0x6899E7),
@@ -192,7 +297,8 @@ def token_lookup(source, target, symbols, functions, owner, read):
     refs = [{"kind": "runtime", "symbol": "___security_cookie", "source_address": cookie,
              "address": 0x6F7A88, "size": 4}]
     result = []
-    for name, address, size in ((lookup, 0x417800, 196), (release, 0x401870, 13)):
+    for name, address, size in ((lookup, 0x417800, 196), (release, 0x401870, 13),
+                                (POINTER_AT, 0x417A90, 95)):
         start = unique_symbol(symbols, name, owner)
         body = core.linked_body(source, functions, start)
         eh = []
@@ -211,6 +317,7 @@ def token_lookup(source, target, symbols, functions, owner, read):
         result.append({"symbol": name, "address": address, "source_address": start, "size": size,
                        "canonical_sha256": hashlib.sha256(canonical).hexdigest(), "int3": pad,
                        "replayed_rel32": relative, "absolute": absolute, "cleanup_eh": eh})
+    result.append(range_failure_117(source, target, symbols, functions, POINTER_XRAN, owner, owner, read))
     return result
 
 

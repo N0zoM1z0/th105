@@ -29764,12 +29764,12 @@ kind = "linked_candidate"
 source = "src/input/InputStateTableUpdateLinked.cpp"
 object = "build/match-units/ExactFirst_InputStateUpdate.dll"
 profile = "vc8-sp1-ltcg-o2"
-enable_gs = false
+enable_gs = true
 link_runtime = "import"
 linked_cil_sources = [{ source = "src/library/TrackedKeyVectorInsert.cpp", inline_mode = "default" }]
 linked_coff_sources = ["src/library/TrackedKeyVectorLength.cpp"]
 link_data_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=input_state_keyboard_runtime", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0"]
-notes = "Exact input update (266 bytes) and tracked-key registration (202 bytes). Compile the VC8 byte-vector insert instance separately without disabling private argument allocation. The update's error tail qualifies the Xran helper shared by both functions."
+notes = "Exact input update (266 bytes) and tracked-key registration (202 bytes). Keep the separate byte-vector insert instance and the private argument allocation. /GS reproduces the Xran frame; its full body and typed exception match in the merged static CRT link."
 
 [[units.exact-first-input-state-update.functions]]
 address = "0x0040A550"
