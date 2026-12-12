@@ -154,19 +154,36 @@ unchanged. Row growth matches 347 bytes and five INT3s; row copy matches
 88 metadata bytes. The copy takes the exact forwarder to `_Insert`.
 Evidence: `build/csv-load-work/goal-csv-merged-context/` contains
 `combined.callers.json`, `row-growmap.proof.json` and `goal-row-deque-copy.json`,
-all bound to the same image hash. The configured CSV link is unchanged;
-before replacing it, compare the affected roots outside this caller chain.
+all bound to the same image hash.
 
-Rebuilding the five context inputs whose provenance was stale reproduced
-the 102,574 estimate, limit 79, and exact range and caller results. To
-replay the complete range in that prepared image, including both outlined
-pushes, the 341-byte growth routine, and the string constructor's EH:
+A separate pass over the fresh merged image compares all 31 configured CSV
+entries, including the 213-byte `FileReaderOwner::open`, the package tail
+forwarder and loader, Design peers, PNG callback, and bitmap dispatcher.
+It replays named calls, HIGHLOW fields, private call edges, applicable
+switch tables and cleanup graphs. All 28 previously exact entries match in
+that image, including the newer row append. The opener, Design loader and
+bitmap upload retain their previous canonical body hashes and the same
+first differences. See `build/csv-load-work/goal-csv-fresh-context/combined.peers.json`
+and `build/csv-load-work/goal_csv_merged_peer_compare.py`.
+
+The contributed units still need full replay in the merged image. A
+non-relocation instruction scan found no body regressions in their 26
+accepted entries; it does not compare call destinations, EH, or the receive
+loop's owned tails. Keep the configured links until those checks close.
+
+Rebuild that context from the tracked sources and unit settings with:
 
 ```sh
-scripts/repo-python scripts/compare-csv-range-insert.py --merged-image \
-  build/csv-load-work/goal-csv-fresh-context/combined.dll
+timeout 220s nice -n 19 scripts/repo-python scripts/compare-csv-range-insert.py --build-merged
 ```
 
-The replayer uses the adjacent MAP and checks 45 linked regions. It rejects
-the insufficient push extent in the smaller size-biased link, even though
-that link's parent and both copy chains match.
+The command reuses current compiler inputs and only rebuilds stale or missing
+ones, serially. It does not replace any configured build. It uses the stock
+speed-biased push instantiations, the cdecl string constructor and the same
+seven contributed CIL units. To replay the resulting 45 regions, pass
+`--merged-image build/csv-range-merged/merged.dll` instead. The adjacent MAP
+must identify all the outlined providers. The smaller default link still
+matches its 33 regions, but is rejected if supplied as the merged image.
+
+The fresh tracked build reproduced the same 45 regions and all 31 CSV peer
+results. See `build/csv-range-merged/merged.{proof,peers}.json`.

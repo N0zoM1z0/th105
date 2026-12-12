@@ -14,7 +14,7 @@ import pefile
 import linked_pe as core
 from linked_lifecycle import rebase_data, target_handler
 from linked_logic_error_origins import require
-from workflow_manifest import load_manifest
+from workflow_manifest import load_manifest, unit_input_digest
 
 UNIT = "exact-first-csv-file-loading"
 START = 0x410600
@@ -52,6 +52,14 @@ CALLS = {
     0x68A153: "__CxxThrowException@8",
 }
 PUBLIC = (0x40F8F0, 0x410190, 0x410E20, 0x410E80, 0x410F40, 0x410FC0, 0x411100, 0x4111C0)
+CONSTRUCT = ("??$_Construct@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@"
+             "YAXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@@Z")
+# This order reaches the measured C2 inlining threshold with real game code.
+MERGED_INPUTS = (
+    "gpt-web-text-texture-runtime", "exact-first-bgm-stream-lifetime", "exact-first-network-rejection",
+    "gpt-web-bgm-service-runtime", "gpt-web-audio-scheduler-listeners",
+    "exact-first-application-bootstrap-linked", "exact-first-input-state-update",
+)
 
 
 def member_symbol(symbols, address, *, nonconst_copy=False):
@@ -66,7 +74,73 @@ def member_symbol(symbols, address, *, nonconst_copy=False):
     return hits[0]
 
 
-def build_control(unit, work):
+def current_context(name, unit, work):
+    """Reuse current compiler inputs, or rebuild only this contributed unit."""
+    tools = core.pinned_tools(unit.get("link_runtime", "import") == "static")[1]
+    local = dict(unit, object=str((work / "inputs" / Path(unit["object"]).name).relative_to(core.ROOT)))
+    for candidate in (unit, local):
+        image = core.ROOT / candidate["object"]
+        try:
+            metadata = json.loads(image.with_suffix(".link.json").read_text())
+            expected = {
+                "unit": name, "tools": tools,
+                "input_digest": unit_input_digest(name, candidate)[0],
+                "ltcg_object_sha256": core.sha(image.with_suffix(".ltcg.obj")),
+                "coff_inputs": core.coff_inputs(candidate, image),
+            }
+            if candidate.get("linked_cil_sources"):
+                expected["cil_inputs"] = core.cil_inputs(candidate, image)
+            if all(metadata.get(key) == value for key, value in expected.items()):
+                return candidate, metadata
+        except FileNotFoundError:
+            pass
+    return local, core.build_linked(name, local)
+
+
+def merged_link_inputs(unit, work, args, win, contexts):
+    from linked_xiph_sdk import inputs as xiph_inputs
+    csv_image = core.ROOT / unit["object"]
+    bindings = {b["symbol"]: b for b in core.target_bindings(unit)}
+    seen = {"src/library/FontMarkupPlacementDelete.cpp", *unit["linked_coff_sources"],
+            *(x["source"] for x in unit["linked_cil_sources"])}
+    # The receive link already contributes AngleLookup. Bootstrap's wait
+    # address is the configured external reference, not a second provider.
+    seen.update(("src/engine/AngleLookup.cpp", "src/platform/BattleThreadHandleRuntime.cpp"))
+    additions = []
+    for donor, metadata in contexts:
+        image = core.ROOT / donor["object"]
+        if donor.get("link_xiph_sdk"):
+            require(xiph_inputs(donor, image) == metadata["xiph_archives"], "stale merged Vorbis inputs")
+        for bind in core.target_bindings(donor):
+            require(bindings.setdefault(bind["symbol"], bind)["address"] == bind["address"],
+                    "inconsistent merged data binding: " + bind["symbol"])
+        stubs = [b for b in core.code_bindings(donor) if not b["in_link"]
+                 and b["symbol"] != "?mt19937_seed_u32@th105@@YAXI@Z"]
+        if stubs:
+            path = work / image.with_suffix(".codestubs.obj").name
+            path.write_bytes(core.code_stub_object(stubs))
+            additions.append(win(path))
+        additions.append(win(image.with_suffix(".ltcg.obj")))
+        for kind in ("coff", "cil"):
+            for i, item in enumerate(donor.get(f"linked_{kind}_sources", [])):
+                source = item["source"] if kind == "cil" else item
+                if source not in seen:
+                    additions.append(win(image.with_suffix(f".{kind}{i}.obj")))
+                    seen.add(source)
+        for arg in metadata["link_command"]:
+            library = arg.lower().rsplit("\\", 1)[-1]
+            if ((arg.startswith("/EXPORT:") or library.endswith(".lib"))
+                    and library not in ("msvcrt.lib", "msvcprt.lib")
+                    and arg not in args and arg not in additions):
+                additions.append(arg)
+    obj = work / "merged.bindings.obj"
+    obj.write_bytes(core.absolute_data_object(list(bindings.values())))
+    old = win(csv_image.with_suffix(".bindings.obj"))
+    require(args.count(old) == 1, "missing configured CSV binding object")
+    return [win(obj) if a == old else a for a in args] + additions
+
+
+def build_control(unit, work, contexts=()):
     """Keep the canonical CSV link intact; change only the range's visibility."""
     exact_reader, = core.compare_linked(UNIT, unit, {"0x0040CF40"})
     require(exact_reader["result"] == "exact", "first rebuild the configured CSV unit")
@@ -122,16 +196,25 @@ def build_control(unit, work):
     run(coff[:-2] + ["/Fo" + win(placement_obj), win(core.ROOT / "src/library/FontMarkupPlacementDelete.cpp")],
         "placement-delete")
 
-    def link(stem, exports=()):
+    def link(stem, exports=(), *, push_object=providers, merge=False):
         args = ["/MAP:" + win(stem.with_suffix(".map")) if a.startswith("/MAP:") else
                 "/OUT:" + win(stem.with_suffix(".dll")) if a.startswith("/OUT:") else inputs.get(a, a)
                 for a in settings["link_command"]]
-        run(args + [providers, win(placement_obj)] + ["/EXPORT:" + n for n in exports], stem.name)
+        args += [push_object, win(placement_obj)] + ["/EXPORT:" + n for n in exports]
+        if merge:
+            args = merged_link_inputs(unit, work, args, win, contexts)
+        run(args, stem.name)
 
     internal = work / "private-abi"
     link(internal)
     symbols = core.parse_map_symbols(internal.with_suffix(".map").read_text())
     exports = [member_symbol(symbols, at) for at in PUBLIC]
+    if contexts:
+        speed = compile_source(work / "O2-construct-export.cpp", includes + "template " + front + "template " + back,
+                               defaults)
+        merged = work / "merged"
+        link(merged, [*exports, CONSTRUCT], push_object=speed, merge=True)
+        return merged
     exact_abi = work / "range-insert"
     link(exact_abi, sorted(exports))
     return exact_abi
@@ -323,17 +406,25 @@ def qualify(stem, *, outlined_pushes=False):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--merged-image", type=Path,
-                        help="replay a prepared range link, requiring both outlined pushes and their callees")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--merged-image", type=Path,
+                      help="replay a prepared range link, requiring both outlined pushes and their callees")
+    mode.add_argument("--build-merged", action="store_true",
+                      help="build the larger genuine CIL context and replay all outlined range helpers")
     args = parser.parse_args()
     if args.merged_image:
         require(args.merged_image.suffix.lower() == ".dll", "merged image must be a linked DLL with an adjacent MAP")
         print(json.dumps(qualify(args.merged_image.with_suffix(""), outlined_pushes=True), indent=2))
         return
-    work = core.ROOT / "build/csv-range-insert"
+    work = core.ROOT / ("build/csv-range-merged" if args.build_merged else "build/csv-range-insert")
     work.mkdir(exist_ok=True)
-    unit = load_manifest()["units"][UNIT]
-    print(json.dumps(qualify(build_control(unit, work)), indent=2))
+    units = load_manifest()["units"]
+    unit, contexts = units[UNIT], []
+    if args.build_merged:
+        unit, _ = current_context(UNIT, unit, work)
+        contexts = [current_context(name, units[name], work) for name in MERGED_INPUTS]
+    result = qualify(build_control(unit, work, contexts), outlined_pushes=args.build_merged)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == "__main__":
