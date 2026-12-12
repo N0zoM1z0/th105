@@ -188,12 +188,30 @@ rotation in COFF, the CIL provider preserves the exact 80-byte rotation and
 786-byte map erase. All five archive loader and lifetime entries and the
 vector insertion chain also remain exact.
 
-The two calls from `0x0041C360` to `_Insert` at `0x0041C690` now match by
-role. The inner body is still 507 bytes versus 576 native: outlining both
-right rotations restores the prefix and private ABI, but native outlines
-only one. Keep the outlined provider for the unique-key insert witness.
-See `build/package-loader-work/cont14-archive-map.json` and
-`build/package-node-work/cont14-inner-{insert,profiles}.log`.
+### Match the complete node insertion and constructor
+
+`_Insert @ 0x0041C690` now matches **576 bytes** and **79 EH bytes** in the
+archive-store link. The stock 507-byte body calls the shared right rotation
+twice. `PackageIndexTreeInsert.hpp` keeps that call only for an inside
+child; its outer right rotation updates links directly, and VC8 inlines
+both left rotations. This preserves the 230-byte outer insert and its
+two native calls into `_Insert`.
+
+The replay checks five relative and five absolute fields, the complete
+`length_error` metadata and the handler, string cleanup, FuncInfo and
+unwind map. The 99-byte constructor at `0x0041D220` matches, including its
+13 alignment bytes. The value-node `_Buynode @ 0x0041CDB0` still emits
+130 bytes including its catch, versus 140 native. Its candidate calls
+`operator new` directly where the target calls the allocator at `0x0041D440`.
+
+```sh
+timeout 85s nice -n 19 scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --compare --json
+scripts/repo-python scripts/check-package-map-erase.py
+```
+
+The archive constructor, destructor, map cleanup and string-vector growth
+remain exact. The separate CSV/registration link is unchanged. See
+`build/package-node-work/cont39-{inner-controls.log,package-map.json,package-vector.json}`.
 
 A separate VC8 SP1 CIL control returned the SDK insertion result through an
 outlined `__stdcall` member. It restored `RET 12`, the three native exits,

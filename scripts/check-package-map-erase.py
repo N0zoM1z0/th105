@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Replay the package map's checked erase and insert from the built archive unit."""
 import json
-from pathlib import Path
 import struct
 
 import pefile
 
 import linked_pe as core
-from linked_logic_error_origins import digest, require
+import linked_unsigned_list_growth_origins as length
+from linked_logic_error_origins import canonical_metadata, digest, require
 from linked_network_tree_erase_origins import LITERAL, TEXT, THROW_INFO, throw_metadata
 from linked_package_map_tidy_origins import SYMBOL as TIDY, UNIT
 from workflow_manifest import load_manifest
@@ -54,6 +54,7 @@ def check_erase(image, read, target_path):
         '??1?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAE@XZ': 0x401E00,
         '__CxxThrowException@8': 0x68A153, '__invalid_parameter_noinfo': 0x68A143,
         '??_V@YAXPAX@Z': 0x68AA26, '??3@YAXPAX@Z': 0x6898EA,
+        '??_U@YAPAXI@Z': 0x665B8A, '_strcpy_s': 0x68AD95,
         '___CxxFrameHandler3': 0x6899E7, '@__security_check_cookie@4': 0x689D25,
         **{symbol: address for symbol, address, _ in children},
     }
@@ -66,17 +67,20 @@ def check_erase(image, read, target_path):
     def dword(va):
         return struct.unpack('<I', source(va, 4))[0]
 
-    def replay(symbol, target, size, refs=(), *, tail=False, exits=None):
+    def replay(symbol, target, size, refs=(), *, tail=False, exits=None, padding=0):
         va = loc(symbol)
         raw = core.linked_body(pe, functions, va)
         code, rels, absolute = core.canonicalize(raw, va, target, [], calls.__getitem__,
             source_range, game_range, tables, internal_refs=refs, tail=tail, external_exits=exits)
-        core.validate_body_relocations(pe, va, len(raw), absolute)
         native = read(target, size)
         if code != native:
             raise ValueError(f'{target:#010x}: {core.comparator().first_mismatch(native, code, target)}')
+        if padding:
+            require(source(va+size, padding) == read(target+size, padding) == b'\xcc'*padding,
+                    f'{target:#010x}: package map alignment differs')
+        core.validate_body_relocations(pe, va, size+padding, absolute)
         return dict(address=hex(target), symbol=symbol, size=size, sha256=digest(code),
-                    rel32=rels, absolute=absolute)
+                    alignment_bytes=padding, rel32=rels, absolute=absolute)
 
     def call_dest(reader, site):
         op, displacement = struct.unpack('<Bi', reader(site, 5))
@@ -141,9 +145,53 @@ def check_erase(image, read, target_path):
             and not unique_proof['absolute'], 'unique-key insert field coverage differs')
     support.append(replay(dec, 0x41D1A0, 119, exits={loc(dec) + off: loc('__invalid_parameter_noinfo')
                                                    for off in (0x1F, 0x6E)}))
+    node_allocator = member('?_Buynode@?$_Tree@', 'D@Z')
+    constructor = member('??0_Node@')
+    allocator_va = loc(node_allocator)
+    normal_allocator = core.linked_body(pe, functions, allocator_va)
+    require(functions[allocator_va] == [(node_allocator, 'i ' + owner)] and
+            call_dest(source, loc(node_insert)+0x87) == allocator_va and
+            call_dest(read, 0x41C717) == 0x41CDB0 and
+            any(i.mnemonic == 'call' and i.op_str == hex(loc(constructor))
+                for i in core.decode_closed_body(normal_allocator, allocator_va)) and
+            call_dest(read, 0x41CE0C) == 0x41D220,
+            'package value-node allocator/constructor call chain differs')
+    calls[allocator_va] = (node_allocator, 0x41CDB0)
+    support.append(replay(constructor, 0x41D220, 99, padding=13))
+
+    insert_handler = '__ehhandler$' + node_insert
+    insert_action = '__unwindfunclet$' + node_insert + '$0'
+    insert_info = dword(loc(insert_handler) + 18)
+    insert_unwind = dword(insert_info + 8)
+    require(dword(insert_unwind + 4) == loc(insert_action), 'insert unwind misses its string cleanup')
+    insert_metadata = canonical_metadata(core.pe_data(pe, insert_info, 36), read(0x6E41B8, 36),
+                                         core.pe_data(pe, insert_unwind, 8), read(0x6E41B0, 8))
+    core.validate_body_relocations(pe, insert_info, 36, [dict(field_offset=8)])
+    core.validate_body_relocations(pe, insert_unwind, 8, [dict(field_offset=4)])
+    insert_eh = [replay(insert_handler, 0x6BDB38, 27, [dict(kind='eh_info', source_address=insert_info,
+                     address=0x6E41B8, size=36, symbol='FuncInfo')], tail=True),
+                 replay(insert_action, 0x6BDB30, 8, tail=True)]
+    length_literal = '??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@'
+    text = b'map/set<T> too long\0'
+    text_va, length_vtable = loc(length_literal), loc(length.LENGTH_VTABLE)
+    length_throw, length_metadata = length.throw_metadata(pe, game, names, owner, read)
+    key = '.?AVlength_error@std@@'
+    require(core.readonly_data(pe, text_va, len(text)) == read(0x6D6A20, len(text)) == text and
+            core.primary_type_name(pe, length_vtable) == core.primary_type_name(game, 0x6C0888) == key,
+            'insert length_error literal or RTTI differs')
+    tables.append(dict(source_address=length_vtable, target_address=0x6C0888,
+                       symbol=length.LENGTH_VTABLE, target_key=key))
+    inner_proof = replay(node_insert, 0x41C690, 576, [
+        dict(kind='eh_handler', source_address=loc(insert_handler), address=0x6BDB38, size=27, symbol=insert_handler),
+        dict(kind='runtime', source_address=cookie, address=0x6F7A88, size=4, symbol='___security_cookie'),
+        dict(kind='object', source_address=length_throw, address=0x6E3BE0, size=16, symbol=length.THROW_INFO),
+        dict(kind='literal', source_address=text_va, address=0x6D6A20, size=len(text), symbol=length_literal,
+             literal_size=len(text), read_offset=0, allow_pointer_push=True)])
+    require(len(inner_proof['rel32']) == len(inner_proof['absolute']) == 5, 'insert field coverage differs')
     return dict(body=root, eh=eh, funcinfo_sha256=digest(native_info), unwind_sha256=digest(native_unwind),
                 throw_metadata=metadata, support=support, unique_insert=unique_proof,
-                source_insert_caller=hex(callers[0]))
+                node_insert=inner_proof, insert_eh=insert_eh, insert_eh_metadata=insert_metadata,
+                insert_throw_metadata=length_metadata, source_insert_caller=hex(callers[0]))
 
 
 def main():
@@ -152,9 +200,10 @@ def main():
     require(len(owner) == 1 and owner[0]['result'] == 'exact', 'archive destructor is not exact')
     c = core.comparator()
     target_sha = c.verify_target()
-    image = Path(unit['object'])
+    image = core.ROOT / unit['object']
     report = check_erase(image, c.target_bytes, c.TARGET)
-    print(json.dumps(dict(target_sha256=target_sha, image_sha256=digest(image.read_bytes()), **report), indent=2))
+    print(json.dumps(dict(target_sha256=target_sha, image_sha256=core.sha(image),
+                         map_sha256=core.sha(image.with_suffix('.map')), **report), indent=2))
 
 
 if __name__ == '__main__':

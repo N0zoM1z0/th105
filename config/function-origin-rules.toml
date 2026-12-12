@@ -2490,17 +2490,32 @@ required_body_hashes = [{ address = "0x0041BF70", size = 44, sha256 = "039017ede
 
 [[rules]]
 id = "vc8-package-map-insert-106a"
-addresses = ["0x0041C360"]
-expected_count = 1
-expected_bytes = 230
-expected_names = ["sub_41C360"]
+addresses = ["0x0041C360", "0x0041C690", "0x0041D220"]
+expected_count = 3
+expected_bytes = 905
+expected_names = ["sub_41C360", "sub_41C690", "sub_41D220"]
 origin = "compiler_generated"
 subsystem = "vc8_stl"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The real package registration link matches the SDK unique-key insert 230/230 after outlining the right rotation in CIL. All three REL32 fields and the checked iterator decrement match. The exact insert has the native three stack arguments and passes the map to its inner _Insert in EDI. The inner _Insert body remains nonexact. scripts/check-package-map-erase.py and docs/PACKAGE_INDEX_UPDATE_2026_10_19.md."
-required_body_hashes = [{ address = "0x0041C360", size = 230, sha256 = "3fb679ae80dbc5367cfa1cd8c34c48a37721caf0de418d3cf29ad7f669e96bbb" }]
-required_direct_edges = [{ caller = "0x0041BCF0", site = "0x0041BE0E", target = "0x0041C360" }]
+evidence = "The real archive link matches unique-key insert (230), inner _Insert (576 plus 79 EH bytes), and the value-node constructor (99). The inner right rotation stays outlined while the outer rotations stay inline. The value-node allocator has the native call role but remains nonexact. Replay scripts/check-package-map-erase.py; see docs/PACKAGE_INDEX_UPDATE_2026_10_19.md."
+required_body_hashes = [
+  { address = "0x0041C360", size = 230, sha256 = "3fb679ae80dbc5367cfa1cd8c34c48a37721caf0de418d3cf29ad7f669e96bbb" },
+  { address = "0x0041C690", size = 576, sha256 = "f5284b92fc27e750e39b7a5b04fb7c7520c396368c6f3f72e85ebc284d345d87" },
+  { address = "0x0041D220", size = 99, sha256 = "1f4a3751bba718259b2ef2ff671d4fb841bc5fdb690adbea0eb452f9c10d238b" },
+]
+required_direct_edges = [
+  { caller = "0x0041BCF0", site = "0x0041BE0E", target = "0x0041C360" },
+  { caller = "0x0041C360", site = "0x0041C3C5", target = "0x0041C690" },
+  { caller = "0x0041C360", site = "0x0041C40C", target = "0x0041C690" },
+  { caller = "0x0041CDB0", site = "0x0041CE0C", target = "0x0041D220" },
+]
+required_dword_values = [
+  { address = "0x0041C693", value = "0x006BDB38" },
+  { address = "0x0041C6F6", value = "0x006E3BE0" },
+  { address = "0x006BDB4A", value = "0x006E41B8" },
+  { address = "0x006E41B4", value = "0x006BDB30" },
+]
 
 [[rules]]
 id = "vc8-package-map-iterator-decrement-106a"

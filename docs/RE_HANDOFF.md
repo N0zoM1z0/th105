@@ -64,6 +64,7 @@ units if their own source inputs change.
 
 ## Recent exact checkpoints
 
+- [Archive map insertion `0x0041C690`](PACKAGE_INDEX_UPDATE_2026_10_19.md#match-the-complete-node-insertion-and-constructor): **576 callable bytes and 79 EH bytes** match, along with the 99-byte node constructor. The native right rotation is outlined only for an inside child. The allocating wrapper at `0x0041CDB0` is still 130/140 bytes including its catch.
 - [UDP endpoint-vector growth `0x004165F0`](NETWORK_UDP_RECEIVE_HELPERS_2026_10_30.md#endpoint-vector-growth-and-range-erase): **567 callable bytes and 177 EH bytes** match. The checked append, insert, range erase and small move/copy/fill bodies bring the chain to **1,204 callable bytes** plus alignment. All five authored receive peers stay exact.
 - [UDP peer-vector growth `0x00413EC0`](NETWORK_UDP_INITIALIZE_2026_10_16.md#exact-peer-vector-growth-through-the-mixed-worker-link): **590 callable bytes**, two alignment bytes and **177 EH bytes** match. Reallocation uses const sources; the two mutable in-place moves remain outlined.
 - [Boost parser's alternate-jump vector `0x006A6160`](BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md#alternate-jump-vector-growth): **560 callable bytes plus 131 EH bytes** match in the checked `/EHs` build, through the exact `parse_alt` → `push_back` → `insert` chain. The parser uses `vector<long>`; the earlier pointer-vector signatures match the shared code shape.
