@@ -566,6 +566,11 @@ bit `0x800`. Taking the address of an aggregate whose size is a multiple
 of eight can set the first flag through `MdmDetermineDoubleAlignAndFpo`;
 this accounts for the remaining [rectangle frame pad](RECTANGLE_PRIMITIVE_2026_10_26.md).
 
+The [tracked-key growth helper](INPUT_TRACKED_KEY_2026_11_04.md#recover-the-one-word-growth-frame-without-shrinking-the-register-saves)
+needs inherited alignment but not the provider bit. A const iterator conversion
+retains enough alignment weight to keep the register saves at entry after
+`_Xlen` leaves CIL. `MdmFixFrameAlignment` then skips the extra four-byte pad.
+
 The local `build/tools/aligned_ancestors.py` searches the target call graph.
 For a built link, `build/tools/link_trace.py STEM OBJDIR build/tools/probes/cg_edges.probe`
 prints alignment flags and weights for nodes selected by `NAMES`. See

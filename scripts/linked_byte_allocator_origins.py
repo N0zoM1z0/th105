@@ -1,4 +1,4 @@
-"""Whole byte allocator reached from the exact tracked-key CIL context."""
+"""Replay byte-vector insertion and allocation from the exact tracked-key context."""
 import csv
 import json
 from pathlib import Path
@@ -18,6 +18,7 @@ ANCHORS=ROOT/'config/linked-byte-allocator-origin-anchors.toml'
 UNIT='exact-first-input-state-update'
 SYMBOL='?allocate@?$allocator@E@std@@QAEPAEI@Z'
 INSERT_SOURCE='src/library/TrackedKeyVectorInsert.cpp'
+LENGTH_SOURCE='src/library/TrackedKeyVectorLength.cpp'
 ROOTS={'0x0040A550','0x0040A6C0'}
 HEADERS={
  'include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b',
@@ -50,7 +51,7 @@ def validate_spec(spec,selected,units,target_sha):
             and u.get('source')=='src/input/InputStateTableUpdateLinked.cpp'
             and u.get('linked_cil_sources')==[dict(source=INSERT_SOURCE,inline_mode='default')]
             and len(u['functions'])==2 and {f['address'] for f in u['functions']}==ROOTS
-            and not u.get('linked_coff_sources'),'byte allocator needs its actual input owner context')
+            and u.get('linked_coff_sources')==[LENGTH_SOURCE], 'byte allocator needs its actual input owner context')
     expected={str(p.relative_to(ROOT))for p in source_dependencies(u)}
     require(isinstance(spec['source_pins'],dict)and set(spec['source_pins'])==expected
             and all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in spec['source_pins'].values()),
@@ -107,7 +108,8 @@ def canonical_allocator(raw,start,target,callmap,source_info,source_vtable):
 def qualify(pe,game,functions,symbols,owner,allocator_owner,anchor,rows,read):
     callmap={import_callable(pe,functions,symbols,n,exp):(n,target)for n,(exp,target)in IMPORTS.items()}
     throw=native_throw(game,read)
-    sv=named(symbols,bad.VTABLE,owner)
+    # The COFF length-failure input also instantiates the SDK bad_alloc vtable.
+    sv=named(symbols,bad.VTABLE,owner.replace('.ltcg.obj','.coff0.obj'))
     require(core.primary_type_name(pe,sv)==core.primary_type_name(game,0x6c05a0)=='.?AVbad_alloc@std@@',
             'byte allocator actual bad_alloc RTTI differs')
     source_info,metadata=bad.throw_metadata(pe,game,symbols,read,source_owner=owner,
@@ -140,6 +142,66 @@ def qualify(pe,game,functions,symbols,owner,allocator_owner,anchor,rows,read):
                 source_owner=allocator_owner,calls=calls,inventory_hits=hits,throw=throw,metadata=metadata,
                 support=support,masked_bytes=0,unequal_bytes=0)
 
+def qualify_growth(pe, functions, symbols, image, read):
+    owner = 'i ' + image.with_suffix('.cil0.obj').name
+    calls = {}
+
+    def private(prefix, target, file=owner):
+        name, = (s for s in symbols if s.startswith(prefix))
+        a = named(symbols, name, file)
+        require(functions[a] == [(name, file)] and
+                all(core.IMAGE_BASE + e.address != a for e in pe.DIRECTORY_ENTRY_EXPORT.symbols),
+                'byte-vector entry must be private: ' + name)
+        calls[a] = name, target
+        return a
+
+    insert = private('?insert@?$vector@EV', 0x40A7F0)
+    fill = private('?_Ufill@?$vector@EV', 0x40A870)
+    growth = private('?_Insert_n@?$vector@EV', 0x40A920)
+    private(SYMBOL, 0x40AB70)
+    private('?_Xlen@?$vector@EV', 0x40AAF0, 'i ' + image.with_suffix('.coff0.obj').name)
+    for sym, name, target in [('_memmove_s', 'memmove_s', 0x689EB0), ('_memset', 'memset', 0x68A440),
+                              ('__invalid_parameter_noinfo', '_invalid_parameter_noinfo', 0x68A143),
+                              ('??3@YAXPAX@Z', '??3@YAXPAX@Z', 0x6898EA)]:
+        calls[import_callable(pe, functions, symbols, sym, name)] = sym, target
+
+    def source(a, n):
+        raw = pe.get_data(a - core.IMAGE_BASE, n)
+        require(len(raw) == n, 'byte-vector code exceeds the linked image')
+        return raw
+
+    def edge(reader, at, target):
+        op, disp = struct.unpack('<Bi', reader(at, 5))
+        return op == 0xE8 and at + 5 + disp == target
+
+    register = named(symbols, '?add_tracked_key@InputStateTableStorage@th105@@QAEXE@Z',
+                     image.with_suffix('.ltcg.obj').name)
+    for at, to, sa, target in [(register + 0xBC, insert, 0x40A77C, 0x40A7F0),
+                              (insert + 0x46, growth, 0x40A836, 0x40A920),
+                              (growth + 0xC7, fill, 0x40A9E7, 0x40A870),
+                              (growth + 0x14E, fill, 0x40AA6E, 0x40A870)]:
+        require(edge(source, at, to) and edge(read, sa, target), 'byte-vector caller edge differs')
+
+    def replay(a, t, size, count):
+        raw = core.linked_body(pe, functions, a)
+        require(len(raw) == size, f'byte-vector extent differs at {t:#x}')
+        canon, rels, fields = core.canonicalize(raw, a, t, [], calls.__getitem__,
+            (core.IMAGE_BASE, core.IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage), (0x400000, 0x706000), [])
+        native = read(t, size)
+        if canon != native:
+            raise ValueError(f'{t:#x}: {core.comparator().first_mismatch(native, canon, t)}')
+        pad = -(t + size) % 16
+        require(source(a + size, pad) == read(t + size, pad) == b'\xcc' * pad,
+                f'byte-vector alignment differs at {t+size:#x}')
+        core.validate_body_relocations(pe, a, size + pad, fields)
+        require(len(rels) == count and not fields, f'byte-vector call inventory differs at {t:#x}')
+        return dict(address=hex(t), source_address=hex(a), size=size, alignment_bytes=pad,
+                    sha256=digest(canon), rel32=rels)
+
+    return dict(insert=replay(insert, 0x40A7F0, 126, 5), fill=replay(fill, 0x40A870, 37, 0),
+                insert_n=replay(growth, 0x40A920, 462, 12))
+
+
 def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_byte_allocator_anchor_file'])==ANCHORS,'unreviewed byte allocator anchor path')
@@ -153,11 +215,12 @@ def validate(rule,selected,rows,read,target_sha):
         maps=image.with_suffix('.map').read_text();functions=core.parse_map(maps);symbols=core.parse_map_symbols(maps)
         proof=qualify(pe,game,functions,symbols,image.with_suffix('.ltcg.obj').name,
                       image.with_suffix('.cil0.obj').name,anchor,rows,read)
-        proof.update(unit=UNIT,roots=roots,source_pins=spec['source_pins'],headers=HEADERS,tool_pins=pins,
+        growth = qualify_growth(pe, functions, symbols, image, read)
+        proof.update(unit=UNIT,roots=roots,growth=growth,source_pins=spec['source_pins'],headers=HEADERS,tool_pins=pins,
                      validator_sha256=core.sha(Path(__file__)),metadata_validator_sha256=core.sha(Path(bad.__file__)),
                      anchor_sha256=core.sha(ANCHORS),image_sha256=core.sha(image),map_sha256=core.sha(image.with_suffix('.map')),
                      link_receipt_sha256=core.sha(image.with_suffix('.link.json')),
-                     scope='complete unexported byte allocator and its exception metadata; no authored credit')
+                     scope='checked byte-vector insertion, fill and allocator, including allocation throw metadata')
         output=ROOT/'build/origin-anchors/linked-byte-allocator.json';output.parent.mkdir(parents=True,exist_ok=True)
         output.write_text(json.dumps(proof,indent=2)+'\n');return []
     except (OSError,ValueError,KeyError,TypeError,RuntimeError,struct.error,pefile.PEFormatError)as exc:

@@ -20,37 +20,34 @@ shared `_Xran` helper through the native throw, imported CRT and exception
 metadata. The input-cluster constructor, source getter, initial press and
 reset also replayed. Reports: `build/tracked-key-work/formal-*.json`.
 
-A separate bounded comparison reaches the actual VC8 `insert` body through
-the registration call. The body at `0x0040A7F0` reproduces 126/126 including
-its five call relocations and is classified as compiler-generated.
-The `_Insert_n` edge at `0x0040A836` reaches `0x0040A920`, now identified as
-compiler-owned. The existing 78-byte allocator and 37-byte fill helper also
-replay in the stock CIL context. See
-`build/tracked-key-work/formal-byte-insert-witness.json`.
+## Recover the one-word growth frame without shrinking the register saves
 
-## Growth needs both `_Ufill` calls and a one-word frame
+`_Insert_n` at `0x0040A920` now matches **462 callable bytes and two alignment
+bytes**. The exact 126-byte `insert` calls it at `0x0040A836`. The growth body
+keeps all 12 calls, both `_Ufill` sites and three `RET 12` exits.
 
-The shipped body is 462 bytes, followed by two `INT3` bytes. It receives the
-value reference in EAX, pops 12 bytes on all three exits, and calls `_Ufill`
-at `0x0040A9E7` and `0x0040AA6E`. The configured link emits 461 bytes and
-replaces the first fill with a direct byte store.
+With both fills outlined and `_Xlen` visible in CIL, the growth function
+inherits eight-byte alignment and also provides it to `_Xlen`. VC8's
+`MdmFixFrameAlignment` reserves an extra word, giving 470 bytes. Putting
+the real `_Xlen` in COFF removes that outgoing alignment edge. Alone, this
+allows VC8 to delay the EBP and EDI saves. Keeping a `const_iterator` view
+of the insertion position retains inherited alignment without making the
+growth function a provider, so the saves stay at entry and its local is
+reserved with `PUSH ECX`. The compiled length-failure body here is 105 bytes;
+the native 123-byte `0x0040AAF0` is matched in the [BGM link](VECTOR_XLEN_ORIGIN_2026_11_03.md).
 
-Declare the same out-of-line specialization to the input and insert TUs.
-Changing only the insert TU leaves the stock `_Ufill` definition from the
-input TU in use. With both TUs participating, the **470-byte** growth control
-recovers the native instruction sequence, graph and 12 named calls except
-for the extra frame word: `sub/add esp,8` instead of `push/pop ecx`, with
-14 stack operands shifted by four. The 37-byte `_Ufill` matches, but the
-tracked-key registration then incorrectly calls it in the single-byte append
-fast path. See `build/byte-growth/cont45-qualified-layout.json`.
+Keep the existing-capacity append on the SDK single-element construction
+path. Both growth sites instead call the same 37-byte `_Ufill`. A direct
+uninitialized-fill call in that helper becomes a 22-byte `memset` wrapper;
+a countdown with a reference to the source in the loop keeps the native
+byte load. Initialize the countdown before the cursor to recover the two
+entry moves in order. The 202-byte registration, 266-byte input update and
+78-byte allocator (including its `bad_alloc` graph) stay exact.
 
-Calling the SDK uninitialized fill directly in that fast path and advancing
-from the saved placement pointer preserves the exact 202-byte registration
-and the 126-byte insert. With only the two growth call sites left, VC8 instead
-reduces the outlined `_Ufill` to a 22-byte `memset` wrapper and changes its
-private argument locations. A construct-per-element countdown keeps the
-native call locations and 470-byte growth shape but emits a 42-byte fill.
-The frame does not shrink with a one-element snapshot, four-byte alignment,
-or removal of the eliminated catch paths. Keep the configured source and
-revisit the shared fill's visibility and the extra frame word separately.
-Probe results are in `build/byte-growth/cont45-{closed-fill,algorithm,fill-loops}.log`.
+```sh
+scripts/repo-python scripts/linked_byte_allocator_origins.py
+```
+
+The command builds only `exact-first-input-state-update` and writes the
+proof to `build/origin-anchors/linked-byte-allocator.json`. The frame and
+fill controls are in `build/byte-growth/cont51-{frame-fix,xlen-coff-frames,xlen-fill-entry}.log`.
