@@ -20667,6 +20667,26 @@ address = "0x0040FF90"
 symbol_base = "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 
+[units.vc8-markup-string-compare]
+kind = "probe"
+source = "src/library/ScriptStringCompare.cpp"
+object = "build/match-units/Vc8MarkupStringCompare.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "Checks the real COFF provider selected by the font parser's two counted tag comparisons and its emitted byte-compare helper."
+
+[[units.vc8-markup-string-compare.functions]]
+address = "0x00405C00"
+symbol_base = "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z"
+rel32_targets = [
+  "?_Xran@_String_base@std@@SAXXZ=0x00665B33",
+  "?compare@?$char_traits@D@std@@SAHPBD0I@Z=0x00405560",
+]
+
+[[units.vc8-markup-string-compare.functions]]
+address = "0x00405560"
+symbol_base = "?compare@?$char_traits@D@std@@SAHPBD0I@Z"
+
 [units.cross-v106a-animation-sprite-frame]
 kind = "probe"
 source = "src/battle/AnimationSpriteFrame.cpp"

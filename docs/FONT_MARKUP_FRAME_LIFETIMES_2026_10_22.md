@@ -169,6 +169,23 @@ scratch control and before/after relocation replay are
 `build/markup-next/aligned/cont24-ctor-count-ref-head-first.cpp` and
 `build/markup-next/cont24-deque-init-proof.json`.
 
+## Keep the counted string comparison out of the parser's CIL
+
+The SDK provider used by `<br>` and `ruby` matches all 110 bytes of
+`std::string::compare` at `0x00405C00`, including its calls to `_Xran` and
+`std::char_traits<char>::compare`. The latter matches all 142 bytes at
+`0x00405560`. Replay both with
+`scripts/repo-python scripts/build.py --unit vc8-markup-string-compare --compare --json`.
+The same two bodies match in the renderer DLL after replaying the two calls;
+see `build/font-live/compare-helpers-linked.json`.
+
+Moving that provider to CIL lets VC8 inline the counted comparison and
+removes both native calls. Keeping the same member out of line in CIL
+preserves both calls but leaves the same 31 parser differences, as does
+returning the full comparison result to the tag conditions. Keep the COFF
+provider and investigate the cursor lifetimes after the comparisons. See
+`build/font-live/compare-provider.log` and `counted-comparison.log`.
+
 ## The remaining tag registers diverge before final scheduling
 
 In the selected link, `Color` has already assigned EAX to `<br>`'s X
