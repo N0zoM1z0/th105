@@ -48,6 +48,7 @@ MARKUP_DEQUE_EXPORTS = frozenset({
 })
 SDK_PRESERVED_ABIS = MARKUP_DEQUE_EXPORTS | {
     "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z",
+    "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ",
 }
 SDK_IMPORTS = {
     "_recvfrom@24": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 17,
@@ -259,10 +260,11 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
                     or not isinstance(seed["site"], str)
                     or not re.fullmatch(r"0x[0-9A-Fa-f]{8}", seed["site"])
                     or seed["symbol"] not in [table["symbol"] for table in vtables]
-                    or not re.fullmatch(r"\?\?0[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
+                    or not re.fullmatch(r"\?\?(?:0[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE|"
+                                        r"1[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@UAE)@XZ", symbol)
                     or "eh_cleanup" not in function
                     or any(key in function for key in ("private_from", "private_global", "switch_payload"))):
-                raise ValueError("vptr seed needs a declared table and an ordinary cleanup-bearing constructor")
+                raise ValueError("vptr seed needs a declared table and a cleanup-bearing constructor or virtual destructor")
         if (function.get("contiguous_span") or function.get("owned_extent")
                 or function.get("dir32_targets")):
             raise ValueError("linked profile does not support remote spans or DIR32 overrides")
@@ -934,19 +936,20 @@ def decode_closed_body(code: bytes, start: int, *, tail: bool = False,
 
 
 def vptr_seed_stores(instructions, offset: int, value: int) -> list[tuple[int, int]]:
-    """Trace one saved vtable register used only to construct subobjects of this."""
+    """Trace a saved vtable register used only for subobject vptr stores."""
     x = capstone.x86
     start = instructions[0].address
     by_offset = {i.address - start: index for index, i in enumerate(instructions)}
-    if (offset not in by_offset or any(is_branch(i) for i in instructions)
-            or instructions[-1].mnemonic != "ret" or instructions[-1].operands):
-        raise ValueError("vptr seed needs a straight-line RET0 constructor")
+    if (offset not in by_offset or instructions[-1].mnemonic != "ret"
+            or instructions[-1].operands or any(i.group(capstone.CS_GRP_RET) for i in instructions[:-1])):
+        raise ValueError("vptr seed needs a single RET0 exit")
     index = by_offset[offset]
     load = instructions[index]
     saved = {
         x.X86_REG_EBX: {x.X86_REG_EBX, x.X86_REG_BX, x.X86_REG_BL, x.X86_REG_BH},
         x.X86_REG_ESI: {x.X86_REG_ESI, x.X86_REG_SI},
         x.X86_REG_EDI: {x.X86_REG_EDI, x.X86_REG_DI},
+        x.X86_REG_EBP: {x.X86_REG_EBP, x.X86_REG_BP},
     }
     if (load.mnemonic != "mov" or len(load.operands) != 2 or load.size != 5
             or load.operands[0].type != x.X86_OP_REG or load.operands[0].reg not in saved
@@ -956,15 +959,16 @@ def vptr_seed_stores(instructions, offset: int, value: int) -> list[tuple[int, i
     def stack_reg(i, mnemonic):
         return (i.mnemonic == mnemonic and i.operands[0].type == x.X86_OP_REG
                 and i.operands[0].reg == reg)
-    if sum(stack_reg(i, "push") for i in instructions[:index]) != 1:
+    saves = [i.address for i in instructions[:index] if stack_reg(i, "push")]
+    if len(saves) != 1:
         raise ValueError("vptr seed must preserve the incoming register")
-    receiver, stores, restored = None, [], False
+    receiver, stores, restore = None, [], None
     for insn in instructions[index + 1:]:
         reads, writes = map(set, insn.regs_access())
-        if stack_reg(insn, "pop") and not restored:
-            restored = True
+        if stack_reg(insn, "pop") and restore is None:
+            restore = insn.address
             continue
-        if saved[reg] & writes or restored and saved[reg] & reads:
+        if saved[reg] & writes or restore is not None and saved[reg] & reads:
             raise ValueError("vptr seed register is changed or used outside its lifetime")
         if not saved[reg] & reads:
             continue
@@ -980,7 +984,7 @@ def vptr_seed_stores(instructions, offset: int, value: int) -> list[tuple[int, i
         if ops[0].mem.base != receiver:
             raise ValueError("vptr seed stores use different receivers")
         stores.append((insn.address - start, ops[0].mem.disp))
-    if not restored or not 2 <= len(stores) <= 8 or len({d for _, d in stores}) != len(stores):
+    if restore is None or not 2 <= len(stores) <= 8 or len({d for _, d in stores}) != len(stores):
         raise ValueError("vptr seed needs distinct bounded member stores and a restore")
     last = by_offset[stores[-1][0]]
     receiver_writes = [i for i in instructions[:last] if saved[receiver] & set(i.regs_access()[1])]
@@ -988,7 +992,18 @@ def vptr_seed_stores(instructions, offset: int, value: int) -> list[tuple[int, i
             or receiver_writes[0].mnemonic != "mov" or receiver_writes[0].operands[0].reg != receiver
             or receiver_writes[0].operands[1].type != x.X86_OP_REG
             or receiver_writes[0].operands[1].reg != x.X86_REG_ECX):
-        raise ValueError("vptr seed stores do not use the preserved constructor receiver")
+        raise ValueError("vptr seed stores do not use the preserved member receiver")
+    # A destructor can skip conditional deallocations, but not a save,
+    # receiver definition, seed load, member store or register restore.
+    mandatory = [*saves, receiver_writes[0].address, load.address, restore,
+                 *(start + off for off, _ in stores)]
+    for i in instructions:
+        if not is_branch(i):
+            continue
+        op = i.operands[0]
+        if (i.mnemonic == "jmp" or op.type != x.X86_OP_IMM or op.imm <= i.address
+                or any(i.address < site < op.imm for site in mandatory)):
+            raise ValueError("vptr seed branch skips a required lifetime instruction")
     return stores
 
 

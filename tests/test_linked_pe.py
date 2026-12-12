@@ -2131,6 +2131,15 @@ class VptrSeedTests(unittest.TestCase):
             with self.subTest(body=body), self.assertRaises(ValueError):
                 self.stores(body)
 
+    def test_destructor_seed_allows_skipping_only_the_conditional_cleanup(self):
+        def stores(body):
+            code = bytes.fromhex("55 56 8bf1 bd00204000 " + body + " 5e 5d c3")
+            return linked.vptr_seed_stores(linked.decode_closed_body(code, 0x401000), 4, 0x402000)
+
+        self.assertEqual(stores("895e04 85c0 7401 40 896e10 896e14"), [(17, 0x10), (20, 0x14)])
+        with self.assertRaisesRegex(ValueError, "branch skips"):
+            stores("895e04 85c0 7404 40 896e10 896e14")
+
 
 if __name__ == "__main__":
     unittest.main()

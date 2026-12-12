@@ -8,12 +8,11 @@ normal destructor at `0x00413820` (**98 bytes**), the compiler-generated
 scalar deleting wrapper at `0x004138B0` (**30 bytes**) and the owning UDP
 constructor `0x00412B10` (**357 bytes plus a 27-byte handler, 13 cleanup
 funclets, FuncInfo and unwind map**). The wrapper is not counted as authored
-code. The owner destructor `0x00412CC0` (333 bytes) remains nonexact.
+code. The owner destructor `0x00412CC0` also matches all **333 bytes**
+with three INT3 bytes and **289 bytes of EH**.
 
 ```sh
-scripts/repo-python scripts/build.py --unit exact-first-network-udp-lifetime --json
-scripts/repo-python scripts/compare-linked-unit.py exact-first-network-udp-lifetime \
-  --address 0x00412B10 --address 0x00413780 --address 0x00413820 --json
+scripts/repo-python scripts/build.py --unit exact-first-network-udp-lifetime --compare --json
 ```
 
 This is the current linked unit, not the older standalone packet-pool or
@@ -65,8 +64,9 @@ Three source facts recover all four:
 - `+0x14C` is the real `std::vector<NetworkReceiveAddress16>` used by the
   receive source, not a `vector<unsigned int>`. The 16-byte address type now
   lives in `src/network/NetworkReceiveAddress.hpp`.
-- `std::deque<unsigned int>::~deque()` is an ordinary COFF instantiation
-  (`src/library/UnsignedDequeCleanup.cpp`).
+- `std::deque<unsigned int>::~deque()` keeps its ordinary ECX entry. This
+  originally required COFF; the current CIL input preserves it through the
+  exported `_Tidy` entry.
 - The two real `_Tree::_Tidy` members are instantiated in a separate CIL input
   with inlining disabled (`src/library/NetworkWinsockTreeCleanup.cpp`).
   Instantiating the map destructors instead leaves both tree funclets in ESI.
@@ -81,23 +81,24 @@ at `+0x84`, `+0xE0`, `+0x120` and `+0x1E4`. `linked_pe.py` accepts that
 register-held vptr only through an explicit `vptr_seed` that names the load
 site and table. The store set must match the target's exactly.
 
-The destructor's source FuncInfo still has a different state count from the
-target's 11 states, so its comparison is blocked by the cleanup-only
-FuncInfo check.
+## Keep the SDK cleanup visible to LTCG with its ECX entry
 
-## Owner destructor EH states (2026-12-09)
+Compile `UnsignedDequeCleanup.cpp` as CIL and retain a link export for
+`std::deque<unsigned int>::_Tidy`, not just for `~deque`. That keeps the
+native ECX call at `0x00412D39` without the extra unwind state introduced by
+COFF. Exporting only `~deque` leaves `_Tidy` using ESI and gives a 337-byte
+owner destructor. The export reproduces the ABI in this comparison link;
+the target's cross-TU callers also reach this shared ECX entry.
 
-The target owner destructor `0x00412CC0` has 11 unwind states, which stop at the
-endpoint vector (`+0x14C`): its FuncInfo has no state for the pending map
-(`+0x15C`), the token deque (`+0x168`), the send pool or the last critical
-section, so LTCG knows their destruction cannot throw. Ours has a twelfth state
-because the deque `_Tidy` comes from the COFF input `UnsignedDequeCleanup.cpp`,
-which LTCG cannot see. Compiling `_Tidy` as CIL with default inlining makes its
-body match `0x00413A90` exactly and gives the destructor the target's 11 states.
-But a CIL `_Tidy` with no outside reference becomes an LTCG flex function (`this`
-in ESI), while the target keeps `this` in ECX. Referencing it from the COFF
-destructor keeps ECX but brings the twelfth state back, apparently because an
-externally referenced function loses its nothrow summary. `MdmAllowFlexParams`
-(`0x10C59420`) also vetoes flex for symbol flags `0x2400`, `sym+0x50` bit 4 and
-inline assembly; which of those, if any, applies to the target's `_Tidy` is open.
-The experiment was reverted.
+The 333-byte owner destructor matches 11 REL32 fields, six absolute references
+and all 11 cleanup actions. Its saved EBP vptr feeds four critical-section
+stores. Conditional deallocation branches may skip neither those stores nor
+the register's setup and restore. The 357-byte owner constructor and all
+three packet-pool entries still match. The same image matches the deque
+cleanup's 104-byte body (including its internal loop alignment) and the
+five-byte destructor thunk. The cleanup's subsequent eight-byte native gap
+is not reproduced by this DLL's section placement.
+
+See `build/udp-tidy-cil-abi/final-cleanup-extent.json`. The existing standalone
+single-position tree-erase origin gate still expects a different CIL owner;
+its rejection is identical in the COFF control and the current link.
