@@ -104,6 +104,13 @@ the rectangle seed and the number insert result in the same storage grows
 the payload by 20 bytes. See
 `build/design-current/goal-{plain-pair-trace,design-pair-construction-order,design-subscript-iterator,design-seed-result-lifetime}.log`.
 
+Making the plain pair own the object pointer through either coordinate
+read changes the frame or the plain case's schedule. Grouping the real
+plain, sprite and gauge pairs in one workspace keeps the 2,696-byte
+extent, but leaves 69 positional differences in the quick comparison.
+Neither brings the loader closer than the selected 53 differences. See
+`build/design-current/goal-{plain-pair-owns-object,design-publication-workspace}.log`.
+
 The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves
 the spacing-first candidate at 53 differences. Packing the token once

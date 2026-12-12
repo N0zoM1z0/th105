@@ -113,5 +113,36 @@ and FuncInfo match all 88 bytes. This replays the placement-delete call to
 timeout 50s nice -n 19 scripts/repo-python scripts/compare-csv-string-push.py
 ```
 
-This is a COFF body and EH proof. Final linker padding and the combined
-link with the 2,071-byte parent are still separate work.
+A speed-biased CIL control also matches both pushes and the constructor,
+including their 5, 4 and 15 INT3 bytes respectively. It keeps the
+constructor's cdecl interface by exporting the real `_Construct`
+instantiation; without that export C2 passes the destination in ECX and
+shortens each push by one byte. In this control the insert's six weighted
+push costs are `81/62/81` and `80/61/80`, all below the limit of 84. The
+native parent inlines only the middle call in each group. Compiling the
+parent for size removes the frequency discount rather than fixing that
+selection. Changing the nested allocator provider leaves the two push
+bodies intact but still moves the parent catches. Evidence:
+`build/csv-load-work/goal-csv-{linked-string-push-proof.json,push-outline-trace.log,push-nested-provider.log}`.
+
+### A larger genuine link recovers the parent and both pushes together
+
+VC8 SP1 C2 adjusts the weighted limit from the link-wide IL size estimate
+at `0x10B68980`. The speed control estimates 62,342; adding the font renderer
+raises it to 68,027, still at a limit of 84. Reusing the real text-texture,
+BGM stream/service, listener, network rejection and bootstrap CIL units
+raises the estimate to 99,615, still at 84. Adding input-state update raises
+it to **102,574** and drops the limit to **79**, without changing any of the
+six site costs. Now only the two middle calls inline.
+
+That link reproduces every region of the 2,071-byte parent proof, including
+both catches, the full EH graph, the forwarder, rollback pops and checked
+copy chains. In the *same image*, both outlined pushes and the string
+constructor match their full bodies, relocations and padding. The 341-byte
+string `_Growmap` also matches there with seven named calls and 11 INT3
+bytes. Replay and proofs are in `build/csv-load-work/goal_csv_range_merged_context.py`,
+`goal-csv-range-merged-threshold.log`, `goal-csv-threshold-push-proof.json` and
+`goal-csv-merged-context/{combined,growmap}.proof.json`. This is a diagnostic
+merge of existing game objects, not a replacement for the configured CSV
+link. Before adopting it, replay the exact CSV callers and other affected
+consumers in the merged context.
