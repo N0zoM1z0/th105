@@ -33,10 +33,11 @@ publication restores both memory dependencies and the complete 65-byte
 position/flip read without moving the gauge call. The remaining differences
 are stack displacements. Work on the number spill groups and the ordering of
 the equal-weight map and scalar colors. Preserve the 360-byte gauge callee,
-the 104-byte CNumber initializer and the shared CSV peers. The separate
-[Design map erasure proof](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#map-providers-and-list-tail)
-closes the destructor's 695-byte node erase and both rotations; adding
-those rotation providers to the loader link does not fix `_Insert`.
+the 104-byte CNumber initializer and the shared CSV peers. The loader's
+[checked map insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#checked-node-insertion-is-exact-in-the-loader-link)
+now matches all 562 bytes and 79 EH bytes. Its inside rotations remain
+outlined; the outer rotations are part of the fixup. This leaves the
+loader's 53 differences unchanged.
 
 ```sh
 timeout 100s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
@@ -44,11 +45,10 @@ scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading 
 ```
 
 The comparison returns nonzero for the known mismatch. The latest full link
-receipt is `build/design-current/cont35-linked-csv.json`; 27 entries are exact,
-and Design, bitmap upload and the package opener are nonexact in this link.
-The texture loader now uses a typed token; the linked `.text` is unchanged.
-Replay its accepted peers and the separate gauge and CNumber units after
-selecting a source change. A private trace is not exact evidence for a new unit.
+receipt is `build/design-current/cont38-linked-csv.json`; the 27 exact
+entries and the Design, bitmap upload and package opener candidates are
+unchanged from the previous replay. Recheck the separate gauge or CNumber
+units if their own source inputs change.
 
 ## Other difficult roots
 

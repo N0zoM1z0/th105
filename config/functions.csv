@@ -281,7 +281,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040C270,99,0x0040C2D2,sub_40C270,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040C2E0,105,0x0040C348,sub_40C2E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040C350,123,0x0040C3CA,sub_40C350,std_vector_Xran_aligned,runtime,library,0.00,__cdecl,void std_vector_Xran_aligned(void),false,,docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md,helper,"Complete 30-instruction VC8 checked-vector range-error helper; the terminal call at 0x0040C3C6 throws std::out_of_range. The loader's generated SDK instances have the same exception path but a different stack frame."
-0x0040C3D0,562,0x0040C601,sub_40C3D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x0040C3D0,562,0x0040C601,sub_40C3D0,DesignLoaderTree_Insert,vc8_stl,identified,0.00,private EDI parent and RET16,,false,,docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md,helper,Checked node insertion matches in the CSV link with both inside rotations outlined and complete EH.
 0x0040C610,180,0x0040C6C3,sub_40C610,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040C6D0,154,0x0040C769,sub_40C6D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040C770,78,0x0040C7BD,sub_40C770,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

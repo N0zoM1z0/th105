@@ -1182,25 +1182,33 @@ retained erase entries themselves differ in CIL (727/695 and 271/201).
 Keep the existing loader link; the exact erase context is native COFF.
 See `build/design-current/cont33-tree-erasure-context.log`.
 
-The exact outer map insert calls the VC8 tree's internal `_Insert` twice,
-from `0x0040C1C2` and `0x0040C206`, in both the target and the linked
-image. At `0x0040C3D0`, the inner routine also matches the 27-byte GS
-handler, eight-byte string cleanup, FuncInfo and unwind map. The
-`map/set<T> too long` literal and the `length_error` throw metadata identify
-the same overflow path. These facts identify the SDK routine even though
-the complete body is still 582/562 bytes, first differing at `0x0040C402`.
-The target calls left and right rotations only in the inner child tests
-and inlines each outer rotation. The linked body inlines the inner left
-rotation as well; its outlined right rotation still matches all 82 bytes.
-An explicit CIL instantiation of the rotations is neutral. Moving the
-stock `_Insert` to its own CIL input under `/O2`, `/Ob1` or inline depth 2
-also retains the 582-byte form. `/O1` outlines all four rotations and the
-iterator constructor; native COFF emits 509 bytes with three rotation
-calls. None recovers the target's two outlined inner rotations and two
-inlined outer ones. The target also carries EBX = 1 from size increment
-through the fixup, while the 582-byte form keeps EBX = 0 for color tests.
-See `build/design-current/cont33-tree-inline-profile.log` and
-`build/design-load-work/sol196-tree-insert-proof.json`.
+### Checked node insertion is exact in the loader link
+
+`_Insert @ 0x0040C3D0` matches **562 callable bytes**, 14 alignment bytes
+and all **79 EH bytes**. `DesignLoaderTreeInsert.hpp` keeps the SDK's
+out-of-line `_Lrotate` and `_Rrotate` at the two inside-child tests and
+updates the outer links in the insertion fixup itself. That boundary also
+restores EBX = 1 for the size increment and black color stores; no special
+spelling of the constant is needed.
+
+The 224-byte outer `insert` calls `_Insert` from `0x0040C1C2` and
+`0x0040C206`. The node builder, checked iterator decrement and both
+rotations match too. The replay verifies the six calls, five absolute
+fields, literal, `length_error` RTTI and three-type throw metadata, and
+complete handler, string cleanup, FuncInfo and unwind map. Run this after
+building `exact-first-csv-file-loading`:
+
+```sh
+scripts/repo-python scripts/compare-design-map-insert.py
+```
+
+The stock 582-byte CIL form inlines the inner left rotation and keeps
+EBX = 0 for its color tests. `/O1` outlines all four rotations and the iterator
+constructor. Spelling the red check as `!= _Black` in the specialization
+emits 558 bytes instead. Keep the SDK's direct red test. See
+`build/design-current/cont38-tree-{rotations.log,strict.json}`. The 27 exact
+CSV entries and the three nonexact candidates retain their previous
+canonical bytes. In particular, the loader still has 53 stack differences.
 
 The loader's actual linked list providers match: pointer `_Buynode` is
 **51/51** at `0x004129E0`, and constant-one `_Incsize` is **154/154** at

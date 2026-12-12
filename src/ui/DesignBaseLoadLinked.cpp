@@ -15,6 +15,7 @@ extern template th105::DesignTextureHandle *std::_Allocate(
 
 #pragma float_control(precise, on, push)
 #pragma fenv_access(on)
+#include "library/DesignLoaderTreeInsert.hpp"
 #include "DesignBaseLoad.cpp"
 #pragma fenv_access(off)
 #pragma float_control(pop)

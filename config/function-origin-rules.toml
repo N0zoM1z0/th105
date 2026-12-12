@@ -5282,11 +5282,17 @@ origin = "compiler_generated"
 subsystem = "vc8_stl"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The exact VC8 design map insert calls its typed _Tree::_Insert twice. The linked SDK body preserves the length_error path, node allocator, rotation algorithm and all 79 EH bytes; the rotation inlining differs. See docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
+evidence = "The exact VC8 design map insert calls its typed _Tree::_Insert twice. Keeping both inside rotations out of line while performing the outer rotations in the fixup matches all 562 bytes, 14 alignment bytes and 79 EH bytes. Replay scripts/compare-design-map-insert.py; see docs/DESIGN_BASE_LOADER_SOURCE_2026_10_21.md."
 required_body_hashes = [{ address = "0x0040C3D0", size = 562, sha256 = "638c1c0bdf6f206fe997866fccd7668b46c2f41e9411651d07f23ee9dbb65ac0" }]
 required_direct_edges = [
  { caller = "0x0040C160", site = "0x0040C1C2", target = "0x0040C3D0" },
  { caller = "0x0040C160", site = "0x0040C206", target = "0x0040C3D0" },
+]
+required_dword_values = [
+ { address = "0x0040C3D3", value = "0x006BB678" },
+ { address = "0x0040C439", value = "0x006E3BE0" },
+ { address = "0x006BB68A", value = "0x006E129C" },
+ { address = "0x006E1298", value = "0x006BB670" },
 ]
 
 [[rules]]
