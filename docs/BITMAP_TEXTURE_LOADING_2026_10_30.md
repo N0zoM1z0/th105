@@ -120,6 +120,15 @@ alignment. At the 91-difference baseline, the first difference was
 linked comparison for future upload changes. Both raw direct-color arms
 and all eight case destinations still match.
 
+Further cursor controls did not improve the 65-byte residual. In indexed
+raw, borrowing the palette or cursors is neutral; moving only the source
+load before the height guard raises the residual to 72 and leaves both
+switches intact. In indexed RLE, using the zero index for the first header
+fetch is neutral, while moving its initialization after the pitch divide
+shrinks the arm by four bytes and moves a switch destination. Separating
+the encoded source/index from the consumed count also leaves the direct
+RLE arms unchanged. See `build/bitmap-current/cont49-{indexed-row-lifetime,indexed-zero-stride,direct-run-cursor}.log`.
+
 The indexed-raw cursor split changes register allocation without changing
 stack packing. In the selected VC8 SP1 link, the WORD/DWORD row pointer and
 indexed RLE pixel pointer share the incoming `bits` slot at settled
