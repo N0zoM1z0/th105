@@ -14,6 +14,29 @@ VC8 explicit instantiation in `src/library/TrackedKeyVectorInsert.cpp` uses
 The linked wrapper keeps this choice out of the ordinary input-cluster build,
 which still emits the five previously identified template witnesses.
 
+## Ranges in the merged CSV context
+
+The exact input update at `0x0040A550` reaches the byte vector's `_Xran`
+through the jump at `0x0040A5DE`. The merged link uses the real static CRT
+throw instead of the standalone DLL thunk. It preserves the 266-byte
+update and the 202-byte registration entry without changing either source.
+
+Recompiling just the input unit's main CIL with `/GS`, while keeping its
+separate insert and length providers, restores the missing cookie setup
+in `_Xran` at `0x0040A8A0`. That link matches the complete 117-byte helper,
+three relative calls, five HIGHLOW fields, 11 INT3 bytes, the 79-byte cleanup
+graph and the typed `out_of_range` throw metadata. Both input callers and
+all 45 regions of the CSV range proof still match. The other accepted
+entries in the merged link also stay exact.
+
+The configured input unit remains unchanged: its `/GS-` insert/allocator
+origin checks have not been migrated to this context. Evidence:
+`build/csv-load-work/goal-csv-fresh-context/input-gs/input-gs.xran.proof.json`;
+the build and verification drivers are `build/csv-load-work/goal_csv_input_gs.py`
+and `build/csv-load-work/goal_csv_input_gs_helper.py`.
+
+## Reproduction
+
 `exact-first-input-state-update` verifies the full registration body and all
 six call relocations. The input-state update remains 266/266 and qualifies the
 shared `_Xran` helper through the native throw, imported CRT and exception
