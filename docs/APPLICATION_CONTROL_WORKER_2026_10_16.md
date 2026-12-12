@@ -39,6 +39,15 @@ bootstrap link's `try` only after the first running check makes the
 also moves the startup away from the native running test. See
 `build/worker-current/{formal-worker-caller-27.json,worker-eh-roles-27.json,try-scope-27.log}`.
 
+In the short-caption link, a nonthrowing declaration for listener removal
+eliminates both state stores and yields 774 bytes. A scalar render result
+reduces that to 767 and recovers the native BL mask, but delays the EBX
+clear until after the first timer call. Keeping readiness live across both
+waits instead grows the frame to `0x124`. Separating the two graphics
+notifications increases the body to 797 bytes, while a shared event local
+is byte-neutral. Keep the configured worker unchanged. See
+`build/worker-current/cont48-{frame-pacing,ready-lifetime,scalar-ready-diff}.log`.
+
 ## The real bootstrap link keeps the startup cleanups separate (2026-12-10)
 
 The existing `cross-v106a-application-scene-lifecycle` link gives the worker
@@ -186,8 +195,22 @@ ten absolute references. The call at `0x004194A6` passes the list, hidden
 iterator result and by-value iterator on the stack. An ordinary `__stdcall`
 member on the typed listener-list subobject reproduces that edge in a COFF
 provider and leaves EBX free for the saved `CloseHandle` result. The
-object layout is unchanged. The provider still calls the real SDK erase;
-its 90-byte body does not match the shared native 96-byte `0x00414DE0` entry.
+object layout is unchanged. `0x00414DE0` now matches all **96 bytes**.
+Bind the receiver's sentinel by reference before the SDK's checked
+postincrement. This distinguishes the receiver from the iterator's own
+container and puts them in EBX and EDI respectively. Capturing the sentinel
+by value hoists the read and produces 102 bytes; leaving it as a direct
+member access gives the right extent but swaps the two receiver registers.
+The original inlined SDK wrapper emits 90 bytes.
+
+```sh
+scripts/repo-python scripts/build.py --unit vc8-listener-list-erase --compare --json
+scripts/repo-python scripts/build.py --unit gpt-web-audio-scheduler-listeners --compare --json
+```
+
+Audio listener creation, removal and wait retain their exact bodies. D3D
+reset-listener removal also calls the same native helper at `0x00414DC3`;
+its separate caller is still nonexact. Reports are in `build/worker-list/`.
 
 The separate assignments to the current and end iterators still matter:
 aggregate initialization lets VC8 eliminate checks the native loop retains.

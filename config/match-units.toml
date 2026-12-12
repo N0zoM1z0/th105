@@ -18345,7 +18345,7 @@ object = "build/match-units/GptWeb_AudioSchedulerListeners.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
 linked_coff_sources = ["src/audio/AudioSchedulerListenerErase.cpp"]
-notes = "Exact 169-byte creation, 193-byte removal, and 184-byte wait. The ordinary COFF listener-list member preserves the native erase receiver and hidden result on the stack; the separate erase body is nonexact."
+notes = "Exact 169-byte creation, 193-byte removal, and 184-byte wait. The ordinary COFF listener-list member preserves the native erase receiver and hidden result on the stack. Its exact 96-byte body is verified separately in vc8-listener-list-erase."
 link_data_targets = [
   "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A=?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A",
   "__imp__CreateEventA@16=__imp__CreateEventA@16",
@@ -18387,6 +18387,19 @@ alignment_sites = ["0x004194FD"]
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
 ]
+
+[units.vc8-listener-list-erase]
+kind = "probe"
+source = "src/audio/AudioSchedulerListenerErase.cpp"
+object = "build/match-units/Vc8_ListenerListErase.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = false
+notes = "Exact checked listener list erase through the existing ordinary COFF boundary. The audio scheduler and D3D reset-list removal call the same compiler-owned body. See docs/APPLICATION_CONTROL_WORKER_2026_10_16.md."
+
+[[units.vc8-listener-list-erase.functions]]
+address = "0x00414DE0"
+symbol_base = "?erase_handle@ListenerHandles@th105@@QAG?AV?$_Iterator@$00@?$list@PAXV?$allocator@PAX@std@@@std@@V345@@Z"
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA"]
 
 [units.gpt-web-cbitmap-data-runtime]
 kind = "probe"

@@ -1634,6 +1634,23 @@ required_dword_values = [
 ]
 
 [[rules]]
+id = "vc8-shared-listener-list-erase-106a"
+addresses = ["0x00414DE0"]
+expected_count = 1
+expected_bytes = 96
+expected_names = ["sub_414DE0"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The checked pointer list erases in audio listener removal and D3D reset-listener removal call the same 96-byte body. The receiver sentinel reference and the SDK checked postincrement reproduce the complete helper and three named calls in vc8-listener-list-erase."
+required_body_hashes = [{ address = "0x00414DE0", size = 96, sha256 = "87b188e73ccca99674e599038fecb2c0f297937a94dc8211281172255b93e9e3" }]
+required_direct_edges = [
+  { caller = "0x00419400", site = "0x004194A6", target = "0x00414DE0", caller_status = "matching" },
+  { caller = "0x00414D50", site = "0x00414DC3", target = "0x00414DE0", caller_status = "implemented" },
+]
+
+[[rules]]
 id = "vc8-string-copy-retry-106a"
 addresses = ["0x00402430"]
 expected_count = 1
