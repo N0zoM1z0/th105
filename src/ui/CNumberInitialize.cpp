@@ -16,11 +16,11 @@ void CNumber::initialize(
     int width = right - left;
     const int height = bottom - top;
     glyph_width_04 = static_cast<float>(width);
+    spacing_08 = spacing;
     columns_14 = columns;
     reserved_18 = reserved_a;
     reserved_1c = reserved_b;
     mode_20 = static_cast<unsigned char>(mode);
-    spacing_08 = spacing;
     scale_0c = secondary_scale_10 = 1.0f;
 
     tile_28.set_texture_options(

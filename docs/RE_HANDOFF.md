@@ -29,14 +29,13 @@ before committing; use the subject prefix `gpt-6.2-sol: `.
 ## Start with the Design loader at `0x0040B000`
 
 [`CDesignBase::load`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md) has **53 differing
-stack displacements across 2,696 bytes**. Its direct gauge publication already
-reproduces the position/flip read. The next useful experiment should change
-an actual live range or the reference count used to place a stack slot:
-reordering declarations, borrowing the number geometry, and naming the map
-return pair did not resolve the number spills, checked-iterator slots, or
-rectangle seed. Keep the [exact map insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#checked-node-insertion-is-exact-in-the-loader-link),
-the 360-byte gauge callee, the 104-byte CNumber initializer and the accepted
-CSV peers intact.
+stack displacements across 2,696 bytes**. Storing number spacing before
+columns recovers the native spill reuse without moving the instruction
+sites or changing the 104-byte standalone initializer. The tied map-pair,
+column/list-receiver and width/list-entry colors still need to change order.
+Naming publication values and explicitly advancing the rectangle's byte
+cursor did not recover those homes. Keep the [exact map insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#checked-node-insertion-is-exact-in-the-loader-link),
+the 360-byte gauge callee, and the accepted CSV peers intact.
 
 ```sh
 timeout 100s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
@@ -44,8 +43,8 @@ scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading 
 ```
 
 The second command is expected to report a mismatch. The retained full-link
-baseline is `build/design-current/cont38-linked-csv.json`. The focused
-comparison includes all seven switch destinations, 48 calls and 120 EH bytes.
+comparison is `build/design-current/goal-spacing-csv.json`. It includes all
+seven switch destinations, 48 calls and 120 EH bytes.
 
 ## Other open comparisons
 
@@ -61,6 +60,7 @@ comparison includes all seven switch destinations, 48 calls and 120 EH bytes.
 
 ## Recent reproducible helper proofs
 
+- [Raw PAT vector assignment `0x00460AD0`](FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md#copy-assignment-identifies-the-shared-16-byte-allocator-path): `exact-first-fighter-pat-resources` reproduces the 317-byte assignment, clear and unchecked copy. Its call identifies `_Buy` at `0x0040C860`; that body still differs in the zero-capacity return.
 - [Tracked-key `_Insert_n` `0x0040A920`](INPUT_TRACKED_KEY_2026_11_04.md#recover-the-one-word-growth-frame-without-shrinking-the-register-saves): `scripts/linked_byte_allocator_origins.py` verifies all 462 bytes, alignment, fill, checked insert and allocator in the exact input context. The COFF `_Xlen` removes outgoing alignment without losing the inherited register saves.
 - [UDP peer insertion `0x00416220` and `0x004163A0`](NETWORK_UDP_REQUEST_2026_10_16.md#match-the-checked-multimap-insertion-and-its-red-black-fixup): `scripts/compare-network-peer-insert.py` checks 686 callable bytes, 79 EH bytes and the inside right rotation after building `exact-first-network-rejection`.
 - [Archive vector construction rollback](PACKAGE_ARCHIVE_LOADER_CONTEXT_2026_10_19.md#keep-placement-delete-visible-to-the-vectors-rollback): `scripts/check-package-vector-insert.py` checks the insert chain, fill, swap-move and placement delete after building `gpt-web-package-archive-store`. Keep placement delete outside CIL to retain the unwind actions' saved pointers.

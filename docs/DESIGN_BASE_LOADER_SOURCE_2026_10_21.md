@@ -50,17 +50,17 @@ count, breaking a tie by which reaches that count first. The revised store
 order lets spacing reach its second reference before columns. The later
 scheduler still emits the same instructions apart from the spill homes.
 
-This control preserves the standalone initializer's exact 104 bytes and
-keeps the loader at 53 differences; it is not selected yet. The three tied
-groups at settled `ESP+0x4C..0x5B` need the order **map pair, column/list
-receiver, width/list entry**, instead of **width/list entry, column/list
-receiver, map pair**. The map pair shares its eight-byte color with all
-five checked texture-loop iterator temporaries, whose pointer stores are at
-color offset four. Sorting this pair first also fixes those five stores.
-See `build/design-current/cont22-stack-interference/` for the matrix and
-`cont22-{cnumber-store-order,number-provider,design-tail-sort}.log`
-in the parent directory. Moving the map/list publication boundaries does
-not change these three groups and can disrupt their instruction schedule.
+Select the spacing-first order: it reproduces the target's spill reuse in
+`load` and preserves the standalone initializer's exact 104 bytes. The
+loader still differs in 53 bytes because the colors occupy the wrong homes.
+The three tied groups at settled `ESP+0x4C..0x5B` need the order **map pair,
+column/list receiver, width/list entry**, instead of **width/list entry,
+column/list receiver, map pair**. The map pair shares its eight-byte color
+with all five checked texture-loop iterator temporaries, whose pointer
+stores are at color offset four. Sorting this pair first also fixes those
+five stores. See `build/design-current/cont22-stack-interference/` for the
+color trace and `goal-spacing-*.json` in the parent directory for the
+configured replays.
 
 The spacing-first trace also reproduces the complete 28-color sort and
 physical homes. In the model, exchanging the pre-sort positions of the
@@ -135,12 +135,16 @@ naming the tile receiver leaves the column and spacing homes unchanged and
 worsens the code after their spills. Keep the existing boundaries. See
 `build/design-current/cont46-{publication-records,derived-publication,number-channels}.log`.
 
-Naming the returned iterator/bool pair, either by value or by const reference,
-does not change any of the 53 differences. A diagnostic inline initializer
-that borrows the glyph width and height is also neutral. Borrowing columns as
-well shrinks the payload by 24 bytes and moves stack homes throughout the
-loader. See
-`build/design-current/cont50-{map-results,number-transport}.log`.
+Naming the returned iterator/bool pair or snapshotting the ID before
+insertion leaves the 53 differences unchanged. Snapshotting the ID test
+instead adds 20 bytes and changes the dispatch positions. A diagnostic
+inline initializer that borrows the glyph width and height is neutral;
+borrowing columns as well shrinks the payload by 24 bytes and moves stack
+homes throughout the loader. In the texture loop, explicitly keeping the
+rectangle byte offset widens the frame rather than recovering the native
+cursor home. Keep the SDK `at(index)` induction. See
+`build/design-current/cont50-{map-results,number-transport}.log` and
+`goal-{map-owner-trials,rectangle-offset}.log` in that directory.
 
 ## Earlier: fetch the gauge handle after pushing both dimensions
 
