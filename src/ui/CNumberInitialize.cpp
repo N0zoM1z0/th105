@@ -1,8 +1,7 @@
 #include "CNumberRuntime.hpp"
 
-namespace th105 {
 void CNumber::initialize(
-    DesignTextureHandle texture,
+    th105::DesignTextureHandle texture,
     int left,
     int top,
     int right,
@@ -32,6 +31,3 @@ void CNumber::initialize(
         0,
         0);
 }
-
-
-} // namespace th105

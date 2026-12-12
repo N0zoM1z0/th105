@@ -1,5 +1,31 @@
 # CDesignNumber complete lifetime match
 
+## Keep CNumber at global scope
+
+The Design loader installs the `CNumber` vtable at `0x006C1B60` in its
+number arm. Its complete-object locator names `.?AVCNumber@@` at
+`0x006FA4EC`, not `.?AVCNumber@th105@@`. Defining `::CNumber` and keeping
+`th105::CNumber` as an alias gives VC8 the native RTTI name without changing
+the 0xCC receiver or its tile and value-adapter lifetimes.
+
+In `exact-first-csv-file-loading`, the Design comparison now replays the
+four virtual slots, locator, hierarchy, terminated base array, both base
+and type descriptors, and the shared CRT `type_info` slot: **168 bytes,
+15 HIGHLOW fields**. The source hierarchy is tied to the actual MAP
+symbols, including `libcmt:typinfo.obj`. Changing the emitted name cache
+or redirecting the `IColor` base pointer is rejected. This compares the
+relocated records, not their final PE placement.
+
+Run `scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --compare --json`
+and look for `validated_rtti` in the `0x0040B000` report. The 23 affected
+units retained 89 exact comparisons and the three existing CSV mismatches.
+The merged CSV link also retained its 45-region range proof and all 54
+accepted CSV and donor entries. See
+`build/design-current/goal-cnumber-replay/validation.json` and
+`build/csv-range-merged/merged.peers.json`.
+
+## Scalar deleting destructor
+
 `CDesignNumber_scalar_deleting_destructor @40BB00` is **61/61 canonical
 exact** in `gpt-web-cnumber-lifetime`. The sole affected source unit also
 freshly reproduces its five existing CNumber bodies at 40/11/11/11/60 bytes.

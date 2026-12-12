@@ -1,4 +1,7 @@
 """The eight concrete vtables installed by CDesignBase's binary loader."""
+import hashlib
+import struct
+
 from linked_lifecycle import unique_symbol
 from linked_reader_vtables import inspect_table
 
@@ -38,7 +41,7 @@ TABLES = {
     "CGage": (0x006D6A38, (0x40AD60, 0x40AC50, 0x40AC70, 0x40AC90, 0x406A90,
                            0x406A60, 0x4070C0, 0x41B3F0, 0x406BE0), sprite_slots("CGage")),
     "CTile": (0x006C0718, (0x40AE80, 0x40AC50, 0x40AC70, 0x40AC90), color("CSpriteBase")),
-    "CNumber@th105": (0x006C1B60, (0x40AE10, 0x40ADE0, 0x40ADF0, 0x40AE00), color("CNumber@th105")),
+    "CNumber": (0x006C1B60, (0x40AE10, 0x40ADE0, 0x40ADF0, 0x40AE00), color("CNumber")),
 }
 
 
@@ -53,6 +56,66 @@ def validate(unit, function):
             or "switch_payload" not in function
             or any(k in function for k in ("private_from", "vtable_entry", "vptr_seed"))):
         raise ValueError("design vtables need their real loader, switch and cleanup")
+
+
+def number_rtti(source, target, symbols, owner, vtable):
+    """Replay the native CNumber graph, including its shared IColor descriptor."""
+    import linked_pe as core
+
+    col, hierarchy, bases = "??_R4CNumber@@6B@", "??_R3CNumber@@8", "??_R2CNumber@@8"
+    number_base, color_base = "??_R1A@?0A@EA@CNumber@@8", "??_R1A@?0A@EA@IColor@@8"
+    number_type, color_type = "??_R0?AVCNumber@@@8", "??_R0?AUIColor@@@8"
+    crt_table, crt_entry = "??_7type_info@@6B@", "??_Gtype_info@@UAEPAXI@Z"
+    addresses = {col: 0x6DCBEC, hierarchy: 0x6DCC00, bases: 0x6DCC10,
+                 number_base: 0x6DCC1C, color_base: 0x6DCDA4,
+                 number_type: 0x6FA4EC, color_type: 0x6FA560,
+                 crt_table: 0x6CD238, crt_entry: 0x6898FD}
+    emitted = {name: unique_symbol(symbols, name,
+                  "libcmt:typinfo.obj" if name in (crt_table, crt_entry) else owner)
+               for name in addresses}
+    for name, a, b in zip(vtable["slot_symbols"], vtable["source_slots"], vtable["target_slots"]):
+        emitted[name], addresses[name] = a, b
+
+    def region(label, a, b, size, fields, writable=False):
+        def read(pe, va):
+            if not writable:
+                return core.readonly_data(pe, va, size)
+            raw = core.pe_data(pe, va, size)
+            if not pe.get_section_by_rva(va - pe.OPTIONAL_HEADER.ImageBase).Characteristics & 0x80000000:
+                raise ValueError("CNumber type descriptor needs its writable name cache")
+            return raw
+
+        raw = read(source, a)
+        canonical = bytearray(raw)
+        refs = []
+        for offset, name in fields:
+            if struct.unpack_from("<I", raw, offset)[0] != emitted[name]:
+                raise ValueError(f"CNumber RTTI {label}: wrong reference to {name}")
+            struct.pack_into("<I", canonical, offset, addresses[name])
+            refs.append({"field_offset": offset, "symbol": name,
+                         "source_address": emitted[name], "address": addresses[name]})
+        core.validate_body_relocations(source, a, size, refs)
+        if canonical != read(target, b):
+            raise ValueError(f"CNumber RTTI {label}: canonical bytes differ at {b:#x}")
+        return {"symbol": label, "address": b, "size": size,
+                "canonical_sha256": hashlib.sha256(canonical).hexdigest(), "highlow": refs}
+
+    table_fields = [(0, col), *((4 + 4 * i, name) for i, name in enumerate(vtable["slot_symbols"]))]
+    result = [region(vtable["symbol"], vtable["source_address"] - 4,
+                     vtable["target_address"] - 4, 20, table_fields)]
+    for name, size, fields in (
+        (col, 20, [(12, number_type), (16, hierarchy)]),
+        (hierarchy, 16, [(12, bases)]),
+        (bases, 12, [(0, number_base), (4, color_base)]),
+        (number_base, 24, [(0, number_type)]),
+        (color_base, 24, [(0, color_type)]),
+        (number_type, 24, [(0, crt_table)]),
+        (color_type, 24, [(0, crt_table)]),
+        (crt_table, 4, [(0, crt_entry)]),
+    ):
+        result.append(region(name, emitted[name], addresses[name], size, fields,
+                             writable=name in (number_type, color_type)))
+    return result
 
 
 def witnesses(source, target, symbols, functions, owner, ledger):
@@ -78,6 +141,8 @@ def witnesses(source, target, symbols, functions, owner, ledger):
                        "target_type_name": target_type, "slot_symbols": names,
                        "source_slots": slots, "target_slots": list(target_slots),
                        "target_bytes": native.hex()})
+        if cls == "CNumber":
+            result[-1]["validated_rtti"] = number_rtti(source, target, symbols, owner, result[-1])
     if len({v["source_address"] for v in result}) != len(TABLES):
         raise ValueError("design vtables alias")
     return result

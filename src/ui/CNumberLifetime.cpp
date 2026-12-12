@@ -1,8 +1,6 @@
 #include "ui/CNumberLifetime.hpp"
 #include "DesignObjects.hpp"
 
-namespace th105 {
-
 void CNumber::set_color(unsigned int color)
 {
     tile_28.set_color(color);
@@ -17,7 +15,5 @@ void CNumber::multiply_color(unsigned int color)
 {
     tile_28.multiply_color(color);
 }
-
-} // namespace th105
 
 #include "DesignNumberConstructor.cpp"

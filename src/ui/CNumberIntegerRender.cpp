@@ -2,8 +2,6 @@
 
 #include "CNumberRuntime.hpp"
 
-namespace th105 {
-
 void CNumber::render(
     int value,
     float x,
@@ -50,5 +48,3 @@ void CNumber::render(
             current_x, y, glyph % columns_14, glyph / columns_14);
     }
 }
-
-} // namespace th105

@@ -5,15 +5,20 @@
 
 #include <new>
 
+class CNumber;
+
 namespace th105 {
-
-// Current RTTI identifies the 0xCC owner at CMenuConnect+0x108 as CNumber.
-// The 0x28-byte controller prefix owns a actual CTile 0xA4 object at +0x28.
-// CNumber's constructor body clears the value adapter only after the tile has
-// completed construction; this ordering is required by the shipped ctor EH.
+using ::CNumber;
+class CDesignBase;
 struct INumberValue;
+void __stdcall render_bound(CNumber *number, float x, float y);
+void __stdcall render_floating(CNumber *number, float value,
+    float x, float y, int integer_digits, int fractional_digits, char sign_mode);
+} // namespace th105
 
-class CNumber : public ::IColor {
+// Native RTTI names the 0xCC owner at CMenuConnect+0x108 as ::CNumber.
+// The tile at +0x28 finishes construction before the value adapter is cleared.
+class CNumber : public IColor {
 public:
     CNumber()
     {
@@ -31,7 +36,7 @@ public:
     virtual void multiply_color(unsigned int);
 
     void initialize(
-        DesignTextureHandle texture, int a, int b, int c, int d, int e,
+        th105::DesignTextureHandle texture, int a, int b, int c, int d, int e,
         float f, int g, int h, int i);
     void render(int value, float x, float y, int digits, char sign_mode);
 
@@ -39,9 +44,9 @@ public:
     void bind_value(T value);
 
 private:
-    friend class CDesignBase;
-    friend void __stdcall render_bound(CNumber *number, float x, float y);
-    friend void __stdcall render_floating(CNumber *number, float value,
+    friend class th105::CDesignBase;
+    friend void __stdcall th105::render_bound(CNumber *number, float x, float y);
+    friend void __stdcall th105::render_floating(CNumber *number, float value,
         float x, float y, int integer_digits, int fractional_digits,
         char sign_mode);
     float glyph_width_04;
@@ -53,9 +58,11 @@ private:
     int reserved_1c;
     unsigned char mode_20;
     unsigned char reserved_21[3];
-    INumberValue *number_value_24;
+    th105::INumberValue *number_value_24;
     CTile tile_28;
 };
+
+namespace th105 {
 
 // RTTI proves a zero-offset INumberValue base. Slots 0/4 read the binding;
 // CNumber releases the adapter directly, without a virtual destructor call.
@@ -75,17 +82,18 @@ private:
     T value_04;
 };
 
+typedef char TNumberValue_intptr_size_must_be_0x08[
+    sizeof(TNumberValue<int *>) == 0x08 ? 1 : -1];
+
+} // namespace th105
+
 template <typename T>
 void CNumber::bind_value(T value)
 {
     if (number_value_24)
         operator delete(number_value_24);
-    number_value_24 = new TNumberValue<T>(value);
+    number_value_24 = new th105::TNumberValue<T>(value);
 }
 
 typedef char CNumber_size_must_be_0xcc[
     sizeof(CNumber) == 0xCC ? 1 : -1];
-typedef char TNumberValue_intptr_size_must_be_0x08[
-    sizeof(TNumberValue<int *>) == 0x08 ? 1 : -1];
-
-} // namespace th105

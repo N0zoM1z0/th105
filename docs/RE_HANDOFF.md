@@ -49,6 +49,10 @@ The second command is expected to report a mismatch. The retained full-link
 comparison is `build/design-current/goal-spacing-csv.json`. It includes all
 seven switch destinations, 48 calls and 120 EH bytes.
 
+The embedded [global CNumber](DESIGN_NUMBER_LIFETIME_2026_10_21.md#keep-cnumber-at-global-scope)
+now matches its 168-byte vtable/RTTI graph in the configured CSV link.
+The main loader's 53 stack displacements are unchanged.
+
 ## Other open comparisons
 
 | Scope | Where to resume |

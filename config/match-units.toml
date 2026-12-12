@@ -14601,31 +14601,31 @@ notes = "Raw CNumber RTTI COL 0x006DCBEC proves a zero-offset IColor base and vt
 
 [[units.gpt-web-cnumber-lifetime.functions]]
 address = "0x0040ADB0"
-symbol_base = "??1CNumber@th105@@UAE@XZ"
+symbol_base = "??1CNumber@@UAE@XZ"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 dir32_targets = [
-  "??_7CNumber@th105@@6B@=??_7CNumber@th105@@6B@",
+  "??_7CNumber@@6B@=??_7CNumber@@6B@",
   "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@",
 ]
 
 [[units.gpt-web-cnumber-lifetime.functions]]
 address = "0x0040ADE0"
-symbol_base = "?set_color@CNumber@th105@@UAEXI@Z"
+symbol_base = "?set_color@CNumber@@UAEXI@Z"
 
 [[units.gpt-web-cnumber-lifetime.functions]]
 address = "0x0040ADF0"
-symbol_base = "?set_vertex_colors@CNumber@th105@@UAEXPBI@Z"
+symbol_base = "?set_vertex_colors@CNumber@@UAEXPBI@Z"
 
 [[units.gpt-web-cnumber-lifetime.functions]]
 address = "0x0040AE00"
-symbol_base = "?multiply_color@CNumber@th105@@UAEXI@Z"
+symbol_base = "?multiply_color@CNumber@@UAEXI@Z"
 
 [[units.gpt-web-cnumber-lifetime.functions]]
 address = "0x0040AE10"
-symbol_base = "??_GCNumber@th105@@UAEPAXI@Z"
+symbol_base = "??_GCNumber@@UAEPAXI@Z"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 dir32_targets = [
-  "??_7CNumber@th105@@6B@=??_7CNumber@th105@@6B@",
+  "??_7CNumber@@6B@=??_7CNumber@@6B@",
   "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@",
 ]
 
@@ -14634,7 +14634,7 @@ address = "0x0040BB00"
 symbol_base = "??_GCDesignNumber@@UAEPAXI@Z"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 dir32_targets = [
-  "??_7CNumber@th105@@6B@=??_7CNumber@th105@@6B@",
+  "??_7CNumber@@6B@=??_7CNumber@@6B@",
   "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@",
 ]
 
@@ -14648,7 +14648,7 @@ notes = "Standalone CNumber renderer. The initializer is compared in its linked 
 
 [[units.gpt-web-cnumber-runtime.functions]]
 address = "0x00414F10"
-symbol_base = "?render@CNumber@th105@@QAEXHMMHD@Z"
+symbol_base = "?render@CNumber@@QAEXHMMHD@Z"
 rel32_targets = [
   "?render@CTile@@QAEXMMHH@Z=0x004099F0",
 ]
@@ -14702,7 +14702,7 @@ notes = "The real aligned Design loader gives the separately compiled CIL tile i
 
 [[units.exact-first-cnumber-initialize-linked.functions]]
 address = "0x00414E40"
-symbol_base = "?initialize@CNumber@th105@@QAEXUDesignTextureHandle@2@HHHHHMHHH@Z"
+symbol_base = "?initialize@CNumber@@QAEXUDesignTextureHandle@th105@@HHHHHMHHH@Z"
 rel32_targets = ["?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0"]
 
 [units.gpt-web-menu-connect-constructor-runtime]
@@ -14722,7 +14722,7 @@ rel32_targets = [
   "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
-  "?initialize@CNumber@th105@@QAEXUDesignTextureHandle@2@HHHHHMHHH@Z=0x00414E40",
+  "?initialize@CNumber@@QAEXUDesignTextureHandle@th105@@HHHHHMHHH@Z=0x00414E40",
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",
   "?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
@@ -20156,22 +20156,22 @@ preserve_public_members = ["?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z"]
 [[units.gpt-web-design-number-render.functions]]
 address = "0x0040AF80"
 symbol_base = "?render@CDesignNumber@@UAEXXZ"
-rel32_targets = ["?render_bound@th105@@YGXPAVCNumber@1@MM@Z=0x00414EB0"]
+rel32_targets = ["?render_bound@th105@@YGXPAVCNumber@@MM@Z=0x00414EB0"]
 
 [[units.gpt-web-design-number-render.functions]]
 address = "0x0040AFC0"
 symbol_base = "?render_offset@CDesignNumber@@UAEXMM@Z"
-rel32_targets = ["?render_bound@th105@@YGXPAVCNumber@1@MM@Z=0x00414EB0"]
+rel32_targets = ["?render_bound@th105@@YGXPAVCNumber@@MM@Z=0x00414EB0"]
 
 [[units.gpt-web-design-number-render.functions]]
 address = "0x00414EB0"
-symbol_base = "?render_bound@th105@@YGXPAVCNumber@1@MM@Z"
-rel32_targets = ["?render_floating@th105@@YGXPAVCNumber@1@MMMHHD@Z=0x00415050", "?render@CNumber@th105@@QAEXHMMHD@Z=0x00414F10"]
+symbol_base = "?render_bound@th105@@YGXPAVCNumber@@MM@Z"
+rel32_targets = ["?render_floating@th105@@YGXPAVCNumber@@MMMHHD@Z=0x00415050", "?render@CNumber@@QAEXHMMHD@Z=0x00414F10"]
 private_from = { caller = "0x0040AF80", site = "0x0040AFB0" }
 
 [[units.gpt-web-design-number-render.functions]]
 address = "0x00415050"
-symbol_base = "?render_floating@th105@@YGXPAVCNumber@1@MMMHHD@Z"
+symbol_base = "?render_floating@th105@@YGXPAVCNumber@@MMMHHD@Z"
 rel32_targets = ["__ftol2_sse=0x0068A1A0", "_fmod=0x0068C060", "?render@CTile@@QAEXMMHH@Z=0x004099F0"]
 private_from = { caller = "0x00414EB0", site = "0x00414EE4", through_exact_caller = true }
 
@@ -30290,7 +30290,7 @@ notes = "Complete CMenuConnect normal destructor443C30/315 canonical exact with 
 address = "0x00443C30"
 symbol_base = "??1CMenuConnectLifetime@th105@@UAE@XZ"
 rel32_targets = ["?shutdown@ConnectProfileListView@th105@@QAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??1TitleDesignResource@th105@@QAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
-dir32_targets = ["??_7CMenuConnectLifetime@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@th105@@6B@=??_7CNumber@th105@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_connect_profile_list@th105@@3UConnectProfileListView@1@A=_g_profile_name_list"]
+dir32_targets = ["??_7CMenuConnectLifetime@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_connect_profile_list@th105@@3UConnectProfileListView@1@A=_g_profile_name_list"]
 
 [units.exact-first-wave-service-lifetime]
 kind = "linked_candidate"
@@ -33206,7 +33206,7 @@ rel32_targets = [
  "_render_menu_list@4=0x0043FA10",
  "?render_cursor@Menu@th105@@IAEXMMM@Z=0x0043F9D0",
  "?render_footer@CMenuConnectRenderView@th105@@AAEXXZ=0x0043F970",
- "?render@CNumber@th105@@QAEXHMMHD@Z=0x00414F10",
+ "?render@CNumber@@QAEXHMMHD@Z=0x00414F10",
  "?render@CTile@@QAEXMMHH@Z=0x004099F0",
  "?render@GuideOverlay@th105@@QAEXXZ=0x0043F4C0",
 ]

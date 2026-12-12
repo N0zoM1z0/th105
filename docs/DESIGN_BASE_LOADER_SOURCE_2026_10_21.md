@@ -208,6 +208,17 @@ place of the four signed `int` fields, or just the coordinate or dimension
 pair, keeps the same 2,696-byte extent and 53 positional differences.
 See `build/design-current/goal-design-rectangle-record-type.log`.
 
+### The embedded number has native RTTI in the loader link
+
+[`::CNumber`](DESIGN_NUMBER_LIFETIME_2026_10_21.md#keep-cnumber-at-global-scope)
+now emits `.?AVCNumber@@` rather than a project namespace name. This closes
+its type descriptor and the rest of its vtable/RTTI graph without changing
+the loader's 53 stack displacements. Passing the plain object by reference
+or moving the ID guard outside the insertion helper also leaves 53; moving
+the position reads into that helper raises the overall residual to 117.
+Keep the current helper boundaries. See
+`build/design-current/goal-registration-boundaries.log`.
+
 ### The real class vtable does not change the loader's stack order
 
 Linking the real result-screen constructor and the other
