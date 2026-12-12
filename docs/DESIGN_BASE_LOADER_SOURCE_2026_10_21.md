@@ -111,6 +111,13 @@ extent, but leaves 69 positional differences in the quick comparison.
 Neither brings the loader closer than the selected 53 differences. See
 `build/design-current/goal-{plain-pair-owns-object,design-publication-workspace}.log`.
 
+The three 260-byte path buffers start 264 bytes apart in the target.
+Giving them explicit eight-byte alignment independently is byte-neutral.
+An aligned record for all three, or just for the two `_splitpath_s`
+outputs, fixes the rectangle seed at `ESP+0x94` but moves other spills
+and raises the residual to 63. Path grouping alone is not the missing
+stack allocation decision (`build/design-current/goal-design-aligned-paths.log`).
+
 The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves
 the spacing-first candidate at 53 differences. Packing the token once
