@@ -15,16 +15,21 @@ before comparing or tracing it. Do not pass `--reuse` when that output is
 missing. The origin-proof commands regenerate their own `proof.json` files.
 
 Scripts in `build/` are private diagnostics, not prerequisites for configured
-builds. Trial objects, DLLs, maps and import libraries may have been removed;
-rerun the corresponding build recipe before running a replay-only script.
-Keep the source, recipe and a small result for an open question, not every
-compiled variant. For the current Design work, keep the `cont20-trace` and
-`cont20-schedule-dag` logs in `build/design-current/`. After rebuilding the
-CSV link, `cont20_trace_design.py selected` and `cont20_io_schedule_dag.py`
-there regenerate the read-only traces and disposable link outputs. The DAG
-recipe uses `cont20-gauge-old-7095bf6c.cpp` as its older source control.
-For the matched Scenario interpreter, use its configured unit and checked-in
-EH audit instead of replaying old trial objects.
+builds. Old trial objects, DLLs, maps and import libraries were pruned; their
+sources, recipes and comparison receipts remain. If a replay-only diagnostic
+cannot find an image or object, rerun that trial's build recipe rather than
+reusing an unrelated artifact. Use the configured unit and checked-in EH
+audit for the matched Scenario interpreter.
+
+The retained Design controls are in `build/design-current/cont20-trace/` and
+`build/design-current/cont20-schedule-dag/`. After rebuilding the CSV unit,
+`cont20_trace_design.py selected` and `cont20_io_schedule_dag.py` in
+`build/design-current/` regenerate the traces. The DAG recipe uses
+`cont20-gauge-old-7095bf6c.cpp` as its earlier source control. The two live
+pointer-growth controls are under `build/pointer-growth/cont51-inherited/`:
+`stock-fill` matches growth, and `inline-assignment-stock` matches append
+but not growth. `cont51_inherited_growth.py` in the parent directory rebuilds
+those controls by name.
 
 Preserve unusual provider inputs only when they cannot be recreated
 cheaply. Preserve the Reimu closure recipe in
