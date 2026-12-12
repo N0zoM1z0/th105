@@ -28678,7 +28678,7 @@ symbol_base = "??0ScenarioResultResourceOwner128@th105@@QAE@XZ"
 rel32_targets = [
  "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
  "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
- "?bind_secondary@ScenarioSecondaryDesignView@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x0040CC50",
+ "?find_object@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x0040CC50",
  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
  "?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0",
 ]

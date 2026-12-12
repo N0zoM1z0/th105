@@ -4,6 +4,18 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## Use the owned design for both result-screen lookups
+
+The result-screen constructor `0x00454C70` calls `CDesignBase::find_object`
+at `0x00454D6A` for IDs 10, 20 and 30. Call that member on the actual design
+instead of casting it to a separate lookup view. The full **298-byte**
+constructor and **101-byte** unwind graph still match; the two cleanup
+states call the design and tile destructors. The selected constructor now
+keeps the loader through the design vtable without a source substitution.
+That link still differs in the same 53 stack displacements, and the
+namespaced design type descriptor still needs to move to global scope.
+See `build/design-owner-live/{exact-first-scenario-result-constructor,result-eh,result-vtable}.json`.
+
 ## Publish the gauge object directly after reading its position
 
 Keep the gauge's map insert and `enabled_14` write in the gauge case.

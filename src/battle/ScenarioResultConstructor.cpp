@@ -7,10 +7,6 @@
 
 namespace th105 {
 
-struct ScenarioSecondaryDesignView {
-    void bind_secondary(UiDesignObject **result, int object_id);
-};
-
 struct ScenarioResultResourceOwner128 {
     unsigned char state_000;
     unsigned char unknown_001[7];
@@ -52,10 +48,8 @@ ScenarioResultResourceOwner128::ScenarioResultResourceOwner128()
     tile_05c.set_texture_options(
         texture_058, 0, 0, 64, 64, 32, 32);
 
-    ScenarioSecondaryDesignView *secondary_design =
-        reinterpret_cast<ScenarioSecondaryDesignView *>(&design_008);
     for (int i = 0; i < 3; ++i) {
-        secondary_design->bind_secondary(&secondary_04c[i], (i + 1) * 10);
+        design->find_object(&secondary_04c[i], (i + 1) * 10);
         secondary_modes_100[i] = 3;
     }
     state_000 = 0;
