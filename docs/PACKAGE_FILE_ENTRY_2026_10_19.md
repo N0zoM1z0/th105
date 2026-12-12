@@ -1,5 +1,21 @@
 # Package-entry opener, 2026-10-19
 
+## Keep the opener through its real reader call
+
+`FileReaderOwner::open` at `0x0040CF40` retains the unexported opener.
+The exact 213-byte reader witnesses the direct call at `0x0040CF87`,
+including the three arguments on the stack. The opener still emits
+353 of the native 356 bytes with 50 differences in the common extent.
+Removing the comparison export does not recover the offset reload:
+VC8 still preserves the pointer in EBX across `CreateFileA`.
+
+The SDK `find` at `0x0041C450` now replays through the exact
+`register_package_file_entry` call at `0x0041BD49`. That stronger
+witness keeps the lookup private and verifies all 117 bytes without
+relying on the nonexact opener. The opener still calls the same body
+at `0x0041BFDB`. See
+`build/package-node-work/goal-private-opener-csv.json`.
+
 ## Read the chain head before the remaining names
 
 Name the head entry's filename separately before the first `_stricmp`.
@@ -98,8 +114,8 @@ word and FILE_BEGIN0. The seek result is ignored; it returns the file handle.
 ## The private map lookup matches
 
 The current file/CSV/script link emits **117/117 bytes** of the package map
-`find` at `0x0041C450`, with no relocations. The real opener witnesses the
-call at `0x0041BFDB`: ESI holds the map, EAX points to the result iterator,
+`find` at `0x0041C450`, with no relocations. At the opener's call
+`0x0041BFDB`, ESI holds the map, EAX points to the result iterator,
 and the stack holds the key reference (`RET 4`). The speed-oriented
 registration control independently emits the same lookup. The size-oriented
 registration link instead inlines it, so keep that control separate from

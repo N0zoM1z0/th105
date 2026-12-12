@@ -59,7 +59,7 @@ seven switch destinations, 48 calls and 120 EH bytes.
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md#a-local-notifier-reference-restores-the-running-test-in-a-control) | The local notifier control matches the 122-byte prefix through the running test. Merge the notification calls and recover the EBX clears after both waits before rechecking the catch and continuation. |
 | [UDP initializer `0x00412E10`](NETWORK_UDP_INITIALIZE_2026_10_16.md#compare-the-full-initializer-with-the-native-vector-call-and-thread-addresses) | The 441-byte candidate still differs in owner and initial-state register allocation. The separate mixed link closes the vector assignment, erase and growth, not the initializer. |
 | [Pointer-vector growth `0x00404530`](VECTOR_INSERT_SHARED_BODY_2026_11_08.md#checked-pointer-vector-support-in-the-sender-link) | The 502-byte growth body matches in a control whose append is 110 bytes. The configured sender keeps the native 100-byte append. To join them, retain the in-buffer source reloads and loop alignment with the exact append. |
-| [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md) | Keep the CRC, the exact 117-byte `find`, and registration. Recover the output offset reload around `SetFilePointer`. |
+| [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md) | The exact reader keeps it unexported, and exact registration witnesses the 117-byte `find`. Recover the output pointer reload after `CreateFileA`. |
 
 ## Recent reproducible helper proofs
 

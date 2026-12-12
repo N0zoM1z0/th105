@@ -29124,12 +29124,13 @@ entries = ["0x0041B890", "0x0041C110", "0x00407C40", "0x0041C180", "0x0041B880"]
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0041BFA0"
 symbol_base = "?open_package_file_entry@th105@@YGPAXPBDPAK1@Z"
+private_from = { caller = "0x0040CF40", site = "0x0040CF87", through_exact_caller = true }
 rel32_targets = ["?case_insensitive_crc32@th105@@YAIPBEH@Z=0x00406930", "__invalid_parameter_noinfo=0x0068A143", "__stricmp=0x0068B038", "?find@?$_Tree@V?$_Tmap_traits@IUPackageFileIndexNode@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0041C450"]
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0041C450"
 symbol_base = "?find@?$_Tree@V?$_Tmap_traits@IUPackageFileIndexNode@th105@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIUPackageFileIndexNode@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z"
-private_from = { caller = "0x0041BFA0", sites = ["0x0041BFDB"] }
+private_from = { caller = "0x0041BCF0", site = "0x0041BD49", through_exact_caller = true }
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0041ACA0"
