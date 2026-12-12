@@ -86,6 +86,17 @@ ECX/EDX roles in the capacity calculation. It keeps the extra frame word and
 the two in-buffer loops' alignment differs; append also grows to 110 bytes.
 Keeping append's one-element construction inline restores its 100-byte shape
 but reduces `_Ufill` to 18 bytes and changes the private insert call. Keep the
-configured sender source while finding a context that preserves both fill
-calls and the original stack frame. Reports: `build/pointer-growth/cont46-*.json`
-and the `cont46-{fill,fast-append,outlined-diff}.log` controls.
+configured sender source until a single context preserves both paths.
+
+The [tracked-key alignment split](INPUT_TRACKED_KEY_2026_11_04.md#recover-the-one-word-growth-frame-without-shrinking-the-register-saves)
+also works here: a const checked insertion position and a COFF `_Xlen`,
+with the stock outlined `_Ufill`, give all **502 bytes and 10 alignment
+bytes** at `0x00404530` in a sender control. Its 133-byte insert, 35-byte
+fill and 40-byte move compare exactly, but its append is still 110 bytes.
+The private proof is `build/pointer-growth/cont51-stock-fill-growth-proof.json`.
+Using the byte-vector countdown and the single-element append instead
+restores the exact append, fill and checked insert together. In that case,
+forcing the SDK assignments inline leaves a 491-byte growth body: the
+in-buffer loops hoist the source reload and lose their native alignment.
+See `build/pointer-growth/cont51-inherited-growth-inline.log` and
+`cont51-pointer-loop-diff.log` in the same directory.
