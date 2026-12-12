@@ -202,6 +202,12 @@ positional differences. A local size pragma instead outlines enough code
 to shrink the payload to 1,724 bytes. Keep the existing compiler settings;
 see `build/design-current/goal-design-local-opt.log`.
 
+The 16-byte rectangle's field types do not move those homes. Rebuilding
+both the loader and its native vector providers with signed `long` in
+place of the four signed `int` fields, or just the coordinate or dimension
+pair, keeps the same 2,696-byte extent and 53 positional differences.
+See `build/design-current/goal-design-rectangle-record-type.log`.
+
 ### The real class vtable does not change the loader's stack order
 
 Linking the real result-screen constructor and the other
