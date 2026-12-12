@@ -39,28 +39,40 @@ only 973 bytes; it is not the complete parent. The separate unchanged-header
 instantiation folding and original inline visibility remain unresolved; the
 parent is **nonexact**.
 
-The separate range-insert origin rule binds the complete native body, its
-real caller edge and EH fields. Evidence for the parent is in
-`build/candidate-410600-work/`: `boundary.py` / `boundary.json`,
-`csv-build.json`, `copy-providers.json`, `accepted-roots.json`,
-`insert-probe.cpp` / `insert-probe.py`, `insert-probe.link.json`,
-`insert-probe.span.json` and the current graph disassemblies.
-### Current link: the mixed end-insertion boundaries are still missing
+The origin rule binds the native body, its exact forwarder edge and EH
+fields. The configured CSV link still emits 2,061 bytes with its COFF
+`push_back`: it inlines all three front pushes, outlines all three back
+pushes, and has five unwind states.
 
-With the CSV parser's native COFF `push_back`, the complete parent now
-emits **2,061 bytes**, including both catches. The first difference is
-the frame reservation (`0x18` instead of `0x28`), and FuncInfo has five
-states instead of six. In both long-insert cases, native calls the push
-method for the incoming range but inlines it when reinserting existing
-values from the insertion end. In the two short-insert cases it calls
-the push method. The current control inlines all three front pushes and
-outlines all three back pushes. It also calls the checked forward-copy
-layers at different depths.
+### A split CIL input recovers all 2,071 bytes and both rollbacks
 
-Restoring visibility of the stock `push_back` makes VC8 outline both
-ends (1,766 bytes). Using the real COFF placement delete with visible
-pushes instead inlines both ends (2,357 bytes), but does not get the
-native frame. Timing and decoded call sites are in
-`build/csv-load-work/goal-range-insert-{real-visibility,placement}.log`.
-Use the C2 inlining decision for each push site as the next probe; the
-current ten-byte size gap is not a measure of how close the code is.
+Compile the two stock SDK push instantiations in a separate VC8 SP1
+`/Os` CIL input, leaving the range caller at `/O2`. Keep placement delete
+outside CIL. The six push sites have static execution weights of
+`125M, 625M, 125M` at either end. With default visibility the weighted
+costs are all below or all above C2's limit of 84, depending on placement
+delete visibility. In the split size-biased link the front costs are
+`94, 72, 94`, and the back costs are `99, 77, 99`. Only the two sites
+reinserting existing elements in long cases inline. This recovers the
+0x28 frame and both placement-unwind actions, including the missing
+sixth state. The trace is in
+`build/csv-load-work/goal-range-size-inline-proof.log`.
+
+The comparison link preserves the ordinary ABI of the four push/pop
+entries and both nonconst copy entries with comparison exports. In
+particular, the two short-case copy calls pass the hidden result pointer
+on the stack. The parent and its forwarder remain private. The complete
+**2,071-byte parent**, including both catches, matches with 61 REL32
+fields and two HIGHLOW fields. Its nine-byte alignment and all **217 EH
+bytes** match as well: both cleanup funclets, the GS handler, FuncInfo,
+unwind/try maps, and two catch descriptors. The **95-byte forwarder**
+replays its native call at `0x004105F6` in the same link.
+
+After a configured CSV build, reproduce only this proof:
+
+```sh
+timeout 90s nice -n 19 scripts/repo-python scripts/compare-csv-range-insert.py
+```
+
+This uses a separate build directory and leaves the existing CSV
+comparison and its accepted caller chain unchanged.

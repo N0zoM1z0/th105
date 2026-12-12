@@ -5877,7 +5877,7 @@ origin = "compiler_generated"
 subsystem = "vc8_stl"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Complete 2071-byte checked deque<string> bidirectional range insertion, including both catch-all rollback loops. VC8 deque::_Insert partitions around the nearer end, copies prefix/suffix and restores the old size on failure. The real CSV CIL emits the typed const-iterator specialization with the same RET44 private stack receiver; six complete copy-provider witnesses independently match the existing native callees. A separate unchanged-header insertion probe also emits a 1764-byte instance; the native parent is nonexact and no authored credit is added. docs/CSV_DEQUE_COPY_ORIGINS_2026_11_03.md#complete-range-insert-parent-2026-12-02."
+evidence = "Complete 2071-byte checked deque<string> bidirectional range insertion, including both catch-all rollback loops. VC8 deque::_Insert partitions around the nearer end, copies prefix/suffix and restores the old size on failure. The real CSV CIL emits the typed const-iterator specialization with the same RET44 private stack receiver; six complete copy-provider witnesses independently match the existing native callees. A split CIL input with the stock push instantiations and separately compiled placement delete reproduces all 2071 bytes and 217 EH bytes; replay scripts/compare-csv-range-insert.py. docs/CSV_DEQUE_COPY_ORIGINS_2026_11_03.md."
 required_body_hashes = [{ address = "0x00410600", size = 2071, sha256 = "ab747b87e56abc3f3a4a417f0cc6a95f53e6bae15ab8095d9b99574243fcd9d6" }]
 required_direct_edges = [{ caller = "0x004105A0", site = "0x004105F6", target = "0x00410600" }]
 required_dword_values = [

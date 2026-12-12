@@ -1,0 +1,273 @@
+#!/usr/bin/env python3
+"""Rebuild and compare the stock VC8 CSV string deque range insertion."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+
+import capstone
+import pefile
+
+import linked_pe as core
+from linked_lifecycle import rebase_data, target_handler
+from linked_logic_error_origins import require
+from workflow_manifest import load_manifest
+
+UNIT = "exact-first-csv-file-loading"
+START = 0x410600
+CATCHES = (0x410A4B, 0x410DF7)
+INSERT = "??$_Insert@V?$_Deque_const_iterator@V?$basic_string"
+FORWARD = "??$insert@V?$_Deque_const_iterator@V?$basic_string"
+PLACEMENT_DELETE = "??3@YAXPAX0@Z"
+DEQUE = "@?$deque@V?$basic_string"
+CALLS = {
+    0x4020D0: "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z",
+    0x402810: PLACEMENT_DELETE,
+    0x40F8F0: "?push_back" + DEQUE,
+    0x40FE30: "?_Growmap" + DEQUE,
+    0x410190: "?pop_back" + DEQUE,
+    0x410600: INSERT,
+    0x410E20: "?push_front" + DEQUE,
+    0x410E80: "?pop_front" + DEQUE,
+    0x410ED0: "??$copy@V?$_Deque_const_iterator@V?$basic_string",
+    0x410F40: "??$copy@V?$_Deque_iterator@V?$basic_string",
+    0x410FC0: "??$copy_backward@V?$_Deque_iterator@V?$basic_string",
+    0x411040: "??$_Copy_opt@V?$_Deque_const_iterator@V?$basic_string",
+    0x6899E7: "___CxxFrameHandler3",
+    0x689D25: "@__security_check_cookie@4",
+    0x689DCB: "??2@YAPAXI@Z",
+    0x68A143: "__invalid_parameter_noinfo",
+    0x68A153: "__CxxThrowException@8",
+}
+PUBLIC = (0x40F8F0, 0x410190, 0x410E20, 0x410E80, 0x410F40, 0x410FC0)
+
+
+def member_symbol(symbols, address):
+    prefix = CALLS[address]
+    hits = [prefix] if prefix in symbols else [n for n in symbols if n.startswith(prefix)]
+    if address == 0x411040:
+        # The next forwarding layer has _Forward_iterator_tag instead.
+        hits = [n for n in hits if "@Urandom_access_iterator_tag@" in n]
+    require(len(hits) == 1 and len(symbols[hits[0]]) == 1, f"ambiguous or missing MAP symbol: {prefix}")
+    return hits[0]
+
+
+def build_control(unit, work):
+    """Keep the canonical CSV link intact; change only the range's visibility."""
+    exact_reader, = core.compare_linked(UNIT, unit, {"0x0040CF40"})
+    require(exact_reader["result"] == "exact", "first rebuild the configured CSV unit")
+    base = core.ROOT / unit["object"]
+    settings = json.loads(base.with_suffix(".link.json").read_text())
+    env = os.environ.copy()
+    env.update(WINEPREFIX=env.get("TH105_WINEPREFIX", str(core.ROOT / ".tools/wine-msvc8")),
+               WINEARCH="win32", WINEDEBUG="-all")
+    for var in ("CL", "_CL_", "LINK", "_LINK_", "INCLUDE", "LIB", "LIBPATH"):
+        env[var] = ""
+
+    def run(args, label):
+        log = work / (label + ".log")
+        with log.open("w") as output:
+            ret = subprocess.run(args, cwd=core.ROOT, env=env, stdout=output,
+                                 stderr=subprocess.STDOUT, timeout=40)
+        core.check_build_phase(label, ret.returncode, log)
+
+    def win(path):
+        return subprocess.run(["winepath", "-w", str(path)], env=env, cwd=core.ROOT,
+                              capture_output=True, text=True, check=True, timeout=10).stdout.strip()
+
+    def replace(text, old, new):
+        require(text.count(old) == 1, "CSV visibility declaration has moved")
+        return text.replace(old, new)
+
+    def compile_source(path, source, command, flags=()):
+        path.write_text(source)
+        obj = path.with_suffix(".obj")
+        run(command[:-2] + list(flags) + ["/Fo" + win(obj), win(path)], path.stem)
+        return win(obj)
+
+    defaults = settings["compile_command"]
+    slot = unit["linked_coff_sources"].index("src/library/CsvParserContainers.cpp")
+    coff = settings["coff_compile_commands"][slot]
+    containers = (core.ROOT / unit["linked_coff_sources"][slot]).read_text()
+    main = (core.ROOT / unit["source"]).read_text()
+    archive = (core.ROOT / "src/assets/PackageArchiveLoaderLinked.cpp").read_text()
+    placement = archive[archive.index("#include <stddef.h>"):archive.index("#include <string>")]
+    includes = "#include <deque>\n#include <string>\n"
+    front, back = (f"void std::deque<std::string>::push_{end}(const std::string &);\n"
+                   for end in ("front", "back"))
+    main = replace(main, "extern template " + back, "")
+    main = placement + replace(main, includes, includes + "extern template " + front + "extern template " + back)
+    containers = replace(containers, "template __declspec(noinline) " + back, "")
+    inputs = {
+        defaults[-2][3:]: compile_source(work / "main.ltcg.cpp", main, defaults),
+        coff[-2][3:]: compile_source(work / "containers.coff.cpp", containers, coff),
+    }
+    providers = compile_source(work / "deque-push.ltcg.cpp", includes + "template " + front + "template " + back,
+                               defaults, ("/Os",))
+    placement_obj = work / "placement-delete.obj"
+    run(coff[:-2] + ["/Fo" + win(placement_obj), win(core.ROOT / "src/library/FontMarkupPlacementDelete.cpp")],
+        "placement-delete")
+
+    def link(stem, exports=()):
+        args = ["/MAP:" + win(stem.with_suffix(".map")) if a.startswith("/MAP:") else
+                "/OUT:" + win(stem.with_suffix(".dll")) if a.startswith("/OUT:") else inputs.get(a, a)
+                for a in settings["link_command"]]
+        run(args + [providers, win(placement_obj)] + ["/EXPORT:" + n for n in exports], stem.name)
+
+    internal = work / "private-abi"
+    link(internal)
+    symbols = core.parse_map_symbols(internal.with_suffix(".map").read_text())
+    exports = [member_symbol(symbols, at) for at in PUBLIC]
+    exact_abi = work / "range-insert"
+    link(exact_abi, sorted(exports))
+    return exact_abi
+
+
+def inspect_cfg(raw, start, catches, throw):
+    decoder = capstone.Cs(3, 4)
+    decoder.detail = True
+    ins = {i.address: i for i in decoder.disasm(raw, start)}
+    require(sum(i.size for i in ins.values()) == len(raw) == 2071 and len(ins) == 714,
+            "range insert does not contain the complete native instruction extent")
+    require([i.op_str for i in ins.values() if i.mnemonic == "ret"] == ["0x2c"] * 3,
+            "range insert does not retain all three native return boundaries")
+    pending, seen, throws = [start, *catches], set(), set()
+    while pending:
+        at = pending.pop()
+        if at in seen:
+            continue
+        require(at in ins, "range insert has an unowned CFG edge")
+        i = ins[at]
+        seen.add(at)
+        if i.mnemonic == "ret":
+            continue
+        if i.bytes[0] == 0xe8 and i.operands[0].imm == throw:
+            throws.add(at)
+            continue
+        if i.group(capstone.CS_GRP_JUMP):
+            require(i.operands[0].type == capstone.x86.X86_OP_IMM, "indirect branch in range insert")
+            pending.append(i.operands[0].imm)
+            if i.mnemonic == "jmp":
+                continue
+        pending.append(at + i.size)
+    gaps = set(ins) - seen
+    require({a - start for a in throws} == {0x466, 0x812} and
+            {a - start for a in gaps} == {0x13d, 0x67d} and
+            all(bytes(ins[a].bytes) == b"\x8d\x49\x00" and (a + 3) % 16 == 0 and a + 3 in seen for a in gaps),
+            "range insert catch endings or loop alignment differ")
+
+
+def qualify(stem):
+    image, maps = stem.with_suffix(".dll"), stem.with_suffix(".map")
+    c = core.comparator()
+    target_hash = c.verify_target()
+    pe = pefile.PE(str(image))
+    text = maps.read_text()
+    functions, symbols = core.parse_map(text), core.parse_map_symbols(text)
+    decoder = capstone.Cs(3, 4)
+    decoder.detail = True
+    regions = []
+
+    def named(prefix):
+        hits = [prefix] if prefix in symbols else [n for n in symbols if n.startswith(prefix)]
+        require(len(hits) == 1 and len(symbols[hits[0]]) == 1, f"ambiguous or missing MAP symbol: {prefix}")
+        name = hits[0]
+        return symbols[name][0][0], name
+
+    def read(at, size):
+        rva = at - pe.OPTIONAL_HEADER.ImageBase
+        section = pe.get_section_by_rva(rva)
+        require(section is not None and section == pe.get_section_by_rva(rva + size - 1), "range escapes PE section")
+        result = pe.get_data(rva, size)
+        require(len(result) == size, "range is not fully file-backed")
+        return result
+
+    def record(target, result, fields, rel32=()):
+        require(result == c.target_bytes(target, len(result)), f"canonical bytes differ at {target:#x}")
+        regions.append(dict(address=hex(target), size=len(result), sha256=hashlib.sha256(result).hexdigest(),
+                            highlow=fields, rel32=rel32))
+
+    def code(at, target, raw, fields=(), tail=False):
+        core.validate_body_relocations(pe, at, len(raw), [dict(field_offset=off) for off, _, _ in fields])
+        expect = c.target_bytes(target, len(raw))
+        canon, refs = bytearray(raw), []
+        for off, source, dest in fields:
+            require(struct.unpack_from("<I", raw, off) == (source,), "unexpected code address field")
+            struct.pack_into("<I", canon, off, dest)
+        src, dst = [list(decoder.disasm(body, a)) for body, a in ((raw, at), (expect, target))]
+        require(sum(i.size for i in src) == len(raw), "open instruction extent")
+        for a, b in zip(src, dst, strict=True):
+            off = a.address - at
+            require(off == b.address - target and a.size == b.size, "instruction boundaries differ")
+            if a.bytes[0] == 0xe8 or (tail and a.address == src[-1].address and a.bytes[0] == 0xe9):
+                require(a.bytes[0] == b.bytes[0] and a.size == 5, "direct transfer encoding differs")
+                dest = b.operands[0].imm
+                sym = member_symbol(symbols, dest)
+                src_dest, _ = named(sym)
+                require(a.operands[0].imm == src_dest and src_dest in functions, "wrong call destination")
+                refs.append(dict(offset=off + 1, symbol=sym, target=hex(dest)))
+                struct.pack_into("<i", canon, off + 1, dest - (target + off + 5))
+        record(target, canon, fields, refs)
+
+    def data(at, target, size, fields):
+        raw = core.readonly_data(pe, at, size)
+        record(target, rebase_data(pe, at, raw, {off: (src, dst) for off, src, dst in fields}), fields)
+
+    def word(at):
+        return struct.unpack("<I", read(at, 4))[0]
+
+    start, symbol = named(INSERT)
+    caller, _ = named(FORWARD)
+    catches = sorted(a for a, entries in functions.items() if any(n.startswith("__catch$" + symbol + "$") for n, _ in entries))
+    require(tuple(a - start for a in catches) == (0x44b, 0x7f7), "catch roots moved")
+    end = catches[-1] + len(core.linked_body(pe, functions, catches[-1]))
+    handler, _ = named("__ehhandler$" + symbol)
+    cookie, _ = named("___security_cookie")
+    require(read(cookie, 4) == c.target_bytes(0x6f7a88, 4), "security cookie differs")
+    raw = read(start, end - start)
+    inspect_cfg(raw, start, catches, named(CALLS[0x68a153])[0])
+    inspect_cfg(c.target_bytes(START, 2071), START, CATCHES, 0x68a153)
+    code(start, START, raw, [(6, handler, 0x6be302), (0x18, cookie, 0x6f7a88)])
+    require(read(end, 9) == b"\xcc" * 9, "range contribution's INT3 tail differs")
+    code(caller, 0x4105a0, core.linked_body(pe, functions, caller))
+    require(regions[-1]["size"] == 95 and [r["offset"] for r in regions[-1]["rel32"]] == [0x57],
+            "not the complete 95-byte forwarding caller")
+    for src, dst, size in ((end, 0x410e17, 9), (caller + 95, 0x4105ff, 1)):
+        core.validate_body_relocations(pe, src, size, [])
+        record(dst, read(src, size), [])
+
+    body = core.linked_body(pe, functions, handler)
+    require(len(body) == len(target_handler(c.target_bytes, 0x6be302)) == 27, "GS handler extent differs")
+    info = word(handler + 18)
+    code(handler, 0x6be302, body, [(18, info, 0x6e4a88)], tail=True)
+    unwind, tries = word(info + 8), word(info + 16)
+    data(info, 0x6e4a88, 36, [(8, unwind, 0x6e4a10), (16, tries, 0x6e4a60)])
+    actions = sorted(a for a, entries in functions.items()
+                     if any(n.startswith("__unwindfunclet$" + symbol + "$") for n, _ in entries))
+    for action, dest in zip(actions, (0x6be2e0, 0x6be2f1), strict=True):
+        raw = core.linked_body(pe, functions, action)
+        require(len(raw) == 17, "placement cleanup extent differs")
+        code(action, dest, raw)
+    placement, _ = named(PLACEMENT_DELETE)
+    require(core.linked_body(pe, functions, placement) == b"\xc3", "not the SDK placement deallocator")
+    code(placement, 0x402810, b"\xc3")
+    data(unwind, 0x6e4a10, 48, [(12, actions[0], 0x6be2e0), (36, actions[1], 0x6be2f1)])
+    descriptors = [word(tries + off) for off in (16, 36)]
+    data(tries, 0x6e4a60, 40, [(16, descriptors[0], 0x6e4a40), (36, descriptors[1], 0x6e4a50)])
+    for src, dst, entry, target in zip(descriptors, (0x6e4a40, 0x6e4a50), catches, CATCHES, strict=True):
+        data(src, dst, 16, [(12, entry, target)])
+    return dict(target_sha256=target_hash, image_sha256=core.sha(image), map_sha256=core.sha(maps),
+                symbol=symbol, regions=regions)
+
+
+def main():
+    work = core.ROOT / "build/csv-range-insert"
+    work.mkdir(exist_ok=True)
+    unit = load_manifest()["units"][UNIT]
+    print(json.dumps(qualify(build_control(unit, work)), indent=2))
+
+
+if __name__ == "__main__":
+    main()
