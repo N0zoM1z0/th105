@@ -218,9 +218,16 @@ or moving the ID guard outside the insertion helper also leaves 53; moving
 the position reads into that helper raises the overall residual to 117.
 Returning the guarded pair's pointer for list insertion leaves 121
 differences, and putting the append inside the same helper moves the switches.
-Keep the insertion and append separate. See
-`build/design-current/goal-registration-boundaries.log` and
-`goal-design-insert-entry-return.log`.
+Keep the insertion and append separate. Feeding `value.second` directly to
+`push_back` does give the plain map pair its fourth reference in C2, but
+eliminates the separate list-entry word and changes the receiver and list
+colors. Copying the pointer through a local or a by-value append helper
+changes the extent again; checked `insert(end(), value.second)` grows the
+payload to 2,744 bytes. Returning the pointer for a later append keeps the
+original 28 color memberships and the pair at three references. The next
+control needs the extra pair reference without replacing the list argument's
+independent storage. See `build/design-current/goal-design-return-pair-trace.log`
+and the `goal-design-pair-{append-copy,list-insert}.log` controls.
 
 ### The real class vtable does not change the loader's stack order
 
