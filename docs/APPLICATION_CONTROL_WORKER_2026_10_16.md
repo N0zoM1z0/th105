@@ -1,5 +1,20 @@
 # Application control worker `0x004081E0`
 
+## Put the no-throw contract on the listener removal definition
+
+The merged worker now emits **774 bytes instead of 790**. Annotating the
+real removal definition eliminates both `mov [ebp-4], -1` stores and the
+jump between the normal and catch continuations. Annotating only the
+worker's declaration was ineffective when the listener implementation was
+visible to LTCG. Removal closes a Win32 event and erases an existing node
+of plain handles; there is no C++ throw path in the native removal chain.
+
+The listener entries still match **169/193/184 bytes**, and the merged
+image still matches all 13 application, graphics and scheduler bodies
+and the 45 CSV range regions. The worker retains both wait sites and its
+single `SetEvent`; the catch still begins at `+0x2B8` instead of `+0x2B5`.
+See `build/control-live/{listeners-selected,merged-selected-application,merged-selected-range}.json`.
+
 ## A 256-byte caption reproduces the aligned startup
 
 In the bootstrap link, changing only the caption array from 260 to 256
@@ -24,9 +39,10 @@ the 256-byte caption and scalar readiness produce a 783-byte body with
 the native `0x11C` frame and one `SetEvent`. Converging both paths before
 the listener wait shortens it to 776 bytes, but loses the target's second
 wait site and moves the catch farther from its native position. A
-nonthrowing declaration alone does not remove the two EH-state stores
-when the link contains the real scheduler callee. Keep both waits and
-work on the catch exit and notification argument paths separately. See
+nonthrowing declaration alone did not remove the two EH-state stores
+when the link contained the real scheduler callee. The definition now
+supplies the contract; keep both waits while working on the notification
+argument paths. See
 `build/worker-current/goal-owned-worker-{shapes,suffix}.log`.
 
 ## A local notifier reference restores the running test in a control

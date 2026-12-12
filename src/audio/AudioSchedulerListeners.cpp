@@ -25,7 +25,8 @@ void *__cdecl create_audio_scheduler_listener_event()
     return g_audio_scheduler_state.listeners_2c.back();
 }
 
-int __stdcall remove_audio_scheduler_listener_event(void *handle)
+// Removal closes the Win32 event and erases a node of plain handles.
+__declspec(nothrow) int __stdcall remove_audio_scheduler_listener_event(void *handle)
 {
     int result = 0;
     EnterCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
