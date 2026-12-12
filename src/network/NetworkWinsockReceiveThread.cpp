@@ -159,6 +159,16 @@ static __forceinline const NetworkReceiveAddress16 &request_redirect_endpoint(
     return peers[index].endpoint_00;
 }
 
+typedef NetworkReceivePeerMap::value_type ReceiveAdmissionValue;
+
+// The insertion value is no longer live when the reply length is computed.
+union ReceiveAdmissionStorage {
+    unsigned int value_words[sizeof(ReceiveAdmissionValue) / sizeof(unsigned int)];
+    int packet_size;
+};
+
+typedef char ReceiveAdmissionValueSize[sizeof(ReceiveAdmissionValue) == 8 ? 1 : -1];
+
 // The private LTCG entry passes sender in ECX and packet in EDX, and
 // pops the owner argument. The owner-first declaration keeps the native GS
 // parameter-copy order without prescribing the private register convention.
@@ -174,10 +184,10 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
 
     void *reply_data = 0;
     unsigned short reply_size = 0;
-    int response_code;
     NetworkReceiveLock peer_lock(&state.peer_lock_120);
     NetworkReceivePeerMap::iterator it = find_receive_peer(owner, *sender);
     NetworkReceivePeer20 *peer = 0;
+    ReceiveAdmissionStorage admission;
     NetworkUdpPacketBuffer41C outgoing;
     NetworkRequestReply51 &reply =
         *reinterpret_cast<NetworkRequestReply51 *>(outgoing.payload_1c);
@@ -218,6 +228,7 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
                 continue;
             NetworkReceiveLock callback_lock(&state.callback_lock_084);
             if (state.callback_080) {
+                int response_code;
                 const int payload_size = packet->size_14;
                 int result = state.callback_080->route_payload(slot, &response_code,
                     reinterpret_cast<const unsigned char *>(packet + 1), payload_size,
@@ -229,9 +240,10 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
                     request_peer(state.peer_records_108, slot).response_code_18 = response_code;
                     // The target consumes .first from the native tree
                     // insertion result (iterator plus success byte).
-                    NetworkReceivePeerMap::value_type value(sender->address_04,
-                        &request_peer(state.peer_records_108, slot));
-                    it = state.peers_0fc.insert(value);
+                    ReceiveAdmissionValue *const value = new (admission.value_words)
+                        ReceiveAdmissionValue(sender->address_04, &request_peer(state.peer_records_108, slot));
+                    it = state.peers_0fc.insert(*value);
+                    value->~ReceiveAdmissionValue();
                     peer = &request_peer(state.peer_records_108, slot);
                     ++state.active_count_118;
                     break;
@@ -252,7 +264,7 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
     if (peer == 0)
         return;
     reply.accepted.header_00.opcode_00 = 6;
-    const int packet_size = reply_size + sizeof(NetworkRequestAcceptHeader0D);
+    admission.packet_size = reply_size + sizeof(NetworkRequestAcceptHeader0D);
     reply.accepted.header_00.slot_01 = static_cast<unsigned char>((*it).second->slot_10);
     reply.accepted.header_00.word_03 = state.word_024;
     reply.accepted.header_00.code_05 = (*it).second->response_code_18;
@@ -260,7 +272,7 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
     if (reply_data != 0)
         memcpy(reply.accepted.payload_0d, reply_data, reply_size);
     sendto(state.socket_028, reinterpret_cast<const char *>(&reply),
-           packet_size, 0, peer, 16);
+           admission.packet_size, 0, peer, 16);
 }
 
 typedef char RequestHeaderSize[sizeof(NetworkReceiveRequest18) == 24 ? 1 : -1];

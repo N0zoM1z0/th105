@@ -1,5 +1,34 @@
 # UDP request routing and peer admission
 
+## Reuse the admission value's home for the reply length
+
+`NetworkWinsock_receive_request` at `0x00415560` now matches all **1,355
+bytes** in `exact-first-network-rejection`. The exact receive loop at
+`0x0041D7C0` witnesses the private entry at `0x0041DA9E`: sender in ECX,
+packet in EDX, owner on the stack. The body replays 30 REL32 and nine
+HIGHLOW fields. The GS handler, both unwind actions, FuncInfo and unwind
+map match all **120 EH bytes**. The five following INT3 bytes also match.
+
+The tree copies the admission value before the caller computes the reply
+length. Construct the real SDK value in aligned two-word storage, end its
+lifetime after insertion, and then reuse its first word for the length.
+That recovers the native pair/redirect-count/index/send-length home at
+settled `ESP+0x1C`, but alone leaves 21 differences elsewhere. Declare the
+callback's response code inside the callback path so it shares the
+redirect selection's word at `ESP+0x28`. This restores the other native
+homes without changing the frame reservation or any branch.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-network-rejection --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-network-rejection --json
+```
+
+The other five linked bodies, including the complete receive loop with
+its switch and EH, retain their canonical hashes. The standalone 14-byte
+thread entry and the matching multimap chain are verified separately.
+See `build/receive-next/goal-request-exact-{unit,entry,insert}.json` and
+`goal-request-response-scope.log` in that directory.
+
 ## Match the checked multimap insertion and its red-black fixup
 
 The request at `0x00415946` now calls the SDK multimap `insert` directly.
@@ -20,13 +49,13 @@ scripts/repo-python scripts/compare-network-peer-insert.py
 The comparison follows both private caller edges and checks all ten address
 fields in the fixup, 79 EH bytes, alignment, and the `length_error` throw
 metadata. All five receive peers and the standalone thread entry remain
-exact. The request still differs in **23 / 1,355** bytes; its entire canonical
-candidate is unchanged. The 56-byte node builder `0x00416830` and 81-byte
+exact. At this checkpoint, the request still differed in **23 / 1,355**
+bytes; the multimap change did not alter its canonical candidate. The 56-byte node builder `0x00416830` and 81-byte
 allocator `0x00414530` are still nonexact. The current link folds the allocator
 to the one-node case instead of keeping the runtime ECX count and overflow
 throw. Proof: `build/receive-next/cont50-map-final-proof.json`.
 
-## Response-code scope changes the send-size slot and the unwind independently
+## Earlier: response-code scope alone changes the send-size slot and unwind
 
 Declaring `response_code` inside the callback branch moves the final send
 size into the same stack word as the redirect count and scaled admission
