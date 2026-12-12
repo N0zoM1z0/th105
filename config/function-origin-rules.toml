@@ -5682,6 +5682,29 @@ required_body_hashes = [{ address = "0x0040A920", size = 462, sha256 = "852d8c80
 required_direct_edges = [{ caller = "0x0040A7F0", site = "0x0040A836", target = "0x0040A920", caller_status = "identified" }]
 
 [[rules]]
+id = "vc8-shared-pointer-vector-growth-106a"
+addresses = ["0x004027E0", "0x00404470", "0x00404530"]
+expected_count = 3
+expected_bytes = 675
+expected_names = ["sub_4027E0", "sub_404470", "sub_404530"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Real UDP packet acquisition reaches the private pointer-vector append. Its checked insert and two in-buffer move calls reproduce the typed VC8 bodies at 0x00404470 and 0x004027E0. The 502-byte _Insert_n is compiler-owned but still nonexact. See docs/VECTOR_INSERT_SHARED_BODY_2026_11_08.md."
+required_body_hashes = [
+ { address = "0x004027E0", size = 40, sha256 = "b9dbd28941f75874e950b8093d1771163eb60dea0b3ca0e98f578e24e9152faa" },
+ { address = "0x00404470", size = 133, sha256 = "f9e316d2c3a682f7b9114a55522f5f120ca4f2424cf215bf56c8eb6c667c5e19" },
+ { address = "0x00404530", size = 502, sha256 = "6d15b3317b3111cb364756d3c6b5390243792c0decd3f8548db3af596a237b26" },
+]
+required_direct_edges = [
+ { caller = "0x00404400", site = "0x00404457", target = "0x00404470" },
+ { caller = "0x00404470", site = "0x004044BC", target = "0x00404530" },
+ { caller = "0x00404530", site = "0x0040468C", target = "0x004027E0" },
+ { caller = "0x00404530", site = "0x004046DB", target = "0x004027E0" },
+]
+
+[[rules]]
 id = "profile-ime-window-init-authored-106a"
 addresses = ["0x0040E780"]
 expected_count = 1

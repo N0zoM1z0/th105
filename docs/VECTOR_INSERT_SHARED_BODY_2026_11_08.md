@@ -65,8 +65,27 @@ identity for future consumer work without inventing a new matching framework. No
 source, origin ledger or exact ledger is changed here; there is no Factory
 acceptance receipt for this new local comparison.
 
-The neighboring pointer-vector chain was also bounded: `0x404400` forwards to
-`0x404470`, then `0x404530`; the latter uses `0x4027E0` and `0x404500`. The 35-byte
-pointer `_Ufill` at `0x404500` already has a November 1 origin proof, so the new
-BGM witness is not a new exclusion or match. Its other parent bodies remain
-nonexact. Boundary observations are retained in the same private directory.
+## Checked pointer-vector support in the sender link
+
+The real UDP packet acquire calls append `0x00404400` at `0x00417717`.
+In `cross-v106a-network-winsock-send-client`, the checked append (100 bytes),
+insert `0x00404470` (133), fill `0x00404500` (35), and in-buffer move
+`0x004027E0` (40) match **308 callable bytes and 44 alignment bytes**.
+The replay checks the eight direct calls and the exact 167-byte token release.
+The 35-byte fill had already matched independently; the checked insert and
+both move edges now bind pointer growth to its native address `0x00404530`.
+
+```sh
+timeout 90s nice -n 19 scripts/repo-python scripts/build.py --unit cross-v106a-network-winsock-send-client --json
+scripts/repo-python scripts/compare-pointer-vector-entries.py
+```
+
+The stock growth emits 504 bytes against 502 and inlines the fill on the grow
+path. A genuine out-of-line `_Ufill` recovers both fill calls and the native
+ECX/EDX roles in the capacity calculation. It keeps the extra frame word and
+the two in-buffer loops' alignment differs; append also grows to 110 bytes.
+Keeping append's one-element construction inline restores its 100-byte shape
+but reduces `_Ufill` to 18 bytes and changes the private insert call. Keep the
+configured sender source while finding a context that preserves both fill
+calls and the original stack frame. Reports: `build/pointer-growth/cont46-*.json`
+and the `cont46-{fill,fast-append,outlined-diff}.log` controls.

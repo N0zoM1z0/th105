@@ -56,7 +56,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004026A0,compiler_generated,ui,exclude,observed,vc8-generated-replay-menu-delete-std-comdats-106a
 0x00402700,compiler_generated,vc8_stl,exclude,observed,linked-unsigned-list-growth-106a
 0x004027B0,compiler_generated,characters,exclude,observed,vc8-generated-roster-object-pools-std-comdats-106a
-0x004027E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x004027E0,compiler_generated,vc8_stl,exclude,observed,vc8-shared-pointer-vector-growth-106a
 0x00402810,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00402820,authored_game,audio,authored,observed,canonical-exact-authored
 0x00402880,authored_game,audio,authored,observed,canonical-exact-authored
@@ -91,9 +91,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00404270,authored_game,audio,authored,observed,bgm-stream-member-lifetime-authored-106a
 0x00404330,authored_game,audio,authored,observed,canonical-exact-authored
 0x00404400,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
-0x00404470,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00404470,compiler_generated,vc8_stl,exclude,observed,vc8-shared-pointer-vector-growth-106a
 0x00404500,compiler_generated,network,exclude,observed,vc8-linked-pure-pointer-fill-106a
-0x00404530,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00404530,compiler_generated,vc8_stl,exclude,observed,vc8-shared-pointer-vector-growth-106a
 0x00404730,authored_game,engine,authored,observed,canonical-exact-authored
 0x00404750,authored_game,engine,authored,observed,canonical-exact-authored
 0x004047E0,authored_game,engine,authored,observed,canonical-exact-authored
