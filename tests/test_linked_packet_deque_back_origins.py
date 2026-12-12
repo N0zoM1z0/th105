@@ -25,7 +25,7 @@ class PacketDequeBackTests(unittest.TestCase):
             s=copy.deepcopy(self.spec);s['anchors'][0][k]=v
             with self.assertRaises(ValueError):self.check(spec=s)
     def test_unit_settings_rejected(self):
-        for k,v in [('source','src/ui/SceneRenderClusterRuntime.cpp'),('enable_gs',True),('link_runtime','static')]:
+        for k,v in [('source','src/ui/SceneRenderClusterRuntime.cpp'),('enable_gs',False),('link_runtime','import')]:
             u=copy.deepcopy(self.unit);u[k]=v
             with self.assertRaises(ValueError):self.check(unit=u)
     def test_source_closure_rejected(self):

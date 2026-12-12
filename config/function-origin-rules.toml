@@ -195,7 +195,7 @@ origin = "authored_game"
 subsystem = "network"
 disposition = "authored"
 confidence = "observed"
-evidence = "Two independently authored UDP send paths call this complete410-byte/125-instruction allocator with their CNetworkUDP packet manager+17C and output token. RTTI-backed native manager lifetime and0x41C packet payload establish the game specialization;16-bit generation/slot policy and lock ownership are implemented with real deque, vectors and free-index list. Source427/410 remains nonexact on aligned GS frame/private stack self and STL helper contexts; all canonical relocations resolve. No new library/helper exclusion. docs/NETWORK_UDP_PACKET_ACQUIRE_2026_10_16.md."
+evidence = "Both UDP senders call the 410-byte allocator with their packet manager and output token. Manager RTTI and the 0x41C packet type establish the game specialization. The configured sender link reproduces the private stack-owner entry, generation policy and cleanup graph; docs/NETWORK_UDP_PACKET_ACQUIRE_2026_10_16.md."
 required_body_hashes = [{ address = "0x00417660", size = 410, sha256 = "ffc37d12373208d75b91a5ce48359fc4247ae7a6775a05e824718ea56cbdd621" }]
 required_direct_edges = [
   { caller = "0x00416990", site = "0x004169AD", target = "0x00417660", caller_status = "matching" },
@@ -5291,7 +5291,7 @@ origin = "compiler_generated"
 subsystem = "vc8_stl"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Complete82-byte packet deque back emitted by real UDP acquire source in sender CIL and called by the native410-byte acquire parent at417706. Three verified invalid-parameter calls, actual private EDI receiver, full body and inventory uniqueness are checked. Parent remains nonexact; no authored byte credit. docs/PACKET_DEQUE_BACK_ORIGIN_2026_11_03.md."
+evidence = "The exact 410-byte UDP acquire witnesses the complete 82-byte packet deque back at 0x00417706. The proof checks the private EDI entry, three CRT invalid-parameter calls and full inventory identity. docs/NETWORK_UDP_PACKET_ACQUIRE_2026_10_16.md."
 
 [[rules]]
 id = "linked-csv-deque-copy-106a"

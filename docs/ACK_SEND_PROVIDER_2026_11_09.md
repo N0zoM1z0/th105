@@ -49,8 +49,8 @@ changed implementation pin and new shared-header pin were updated. The header
 has LF checkout attributes to keep those executable-input identities stable.
 The separate blocked input migration was not included.
 
-Reproduction uses `build.py --compare --json` with
-`gpt-web-network-ack-info-senders-runtime`,
-`cross-v106a-network-winsock-send-client` and
-`cross-v106a-network-udp-packet-acquire`. No new authored exact count or complete
-application link is claimed.
+Reproduce the ACK and sender comparisons with `build.py --compare --json`,
+using `gpt-web-network-ack-info-senders-runtime` and
+`cross-v106a-network-winsock-send-client`. The latter now includes the
+[exact packet acquire](NETWORK_UDP_PACKET_ACQUIRE_2026_10_16.md#exact-acquisition-in-the-configured-sender-link),
+which replaces its earlier standalone COFF probe.

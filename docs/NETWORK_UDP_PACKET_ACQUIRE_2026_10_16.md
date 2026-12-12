@@ -1,5 +1,34 @@
 # UDP packet slot acquisition
 
+## Exact acquisition in the configured sender link
+
+In the recycled-slot branch, read the output generation into a local
+`unsigned` after popping the free index but before evaluating the checked
+vector subscript. VC8 now keeps the generation across that check and
+stores the slot in the native shared spill (`ESP+0x14`). Writing the token
+field directly into `generations_28[slot]` instead kept the slot live in EDI
+and delayed the token load. An explicit union for the two fresh append
+arguments did not move either spill.
+
+Preserve the ordinary ABI of `vector<unsigned>::push_back` so the fresh
+append uses ECX, not ESI, and of the pool lock destructor so the one-state
+unwind funclet passes the guard in ECX, not EAX. These are existing SDK and
+source entries, not adapters around the acquire's private stack-self ABI.
+The nonexported acquire is identified by the exact `send_client` call at
+`0x004169AD`; the exact server uses the same entry at `0x00416BB5`.
+
+The configured `cross-v106a-network-winsock-send-client` link matches all
+410 bytes, 11 relative calls, four absolute fields, six INT3 bytes, and the
+88-byte cleanup graph. The cleanup destructor matches all 13 bytes at
+`0x00401870`, and the stock packet deque `back` matches its 82-byte body
+through `0x00417706`. All five accepted sender peers remain exact. See
+`build/udp-token-erase/goal-packet-capture-{linked,back-proof}.json`.
+
+```sh
+timeout 135s nice -n 19 scripts/repo-python scripts/build.py \
+  --unit cross-v106a-network-winsock-send-client --compare --json
+```
+
 ## Match the sender's range erase and packet deque growth
 
 Both exact UDP senders call the same 106-byte `deque<unsigned>::erase`
@@ -8,15 +37,14 @@ erase. In a separate link of the unmodified sender source, retain the
 ordinary ABIs of `copy`, `copy_backward` and their two checked random-access
 layers. That keeps the hidden result pointer on the stack; default LTCG
 passes it in EAX and changes both range branches. The erase and all six
-copy bodies now match, including their named calls and alignment. All five
-configured sender peers remain exact.
+copy bodies now match, including their named calls and alignment. The five
+sender peers and the 410-byte acquire remain exact in this link.
 
 The same image matches the packet deque's 347-byte `_Growmap` at
 `0x00417AF0`. Its typed maximum is `UINT_MAX / 0x41C`, the size of a packet;
 it has seven relative calls, no HIGHLOW fields, and five INT3 bytes.
 The push at `0x00417A30` still omits the native `ECX=1` call to the packet
-allocator. Neither that push nor the 410-byte acquisition is selected as
-exact here.
+allocator. The push is not selected as exact in the configured unit.
 
 ```sh
 timeout 100s nice -n 19 scripts/repo-python scripts/compare-network-token-erase.py
@@ -25,7 +53,7 @@ timeout 100s nice -n 19 scripts/repo-python scripts/compare-network-token-erase.
 Use the configured sender MAP to identify the four real copy instantiations.
 The tool builds a separate verified image under `build/network-token-erase/`.
 Pass `--replay` to check that image again without compiling. See
-`build/receive-next/goal-network-token-erase-proof.json`.
+`build/udp-token-erase/goal-packet-capture-token-erase.json`.
 
 ## LTCG trial in the sender unit (2026-12-08, reverted)
 
@@ -44,9 +72,8 @@ What still differs is the private ABI of the LTCG STL helpers: the target's
 `deque::push_back` takes stack arguments, and `0x00404400` takes ESI plus a
 stack value.
 
-The trial was reverted. The send-client unit is the pinned witness for
-`linked-packet-deque-back-106a`, which requires `/GS-`, the import runtime
-and its exact five-function set. Retry this in a separate linked unit.
+That trial was reverted. The current static-CRT link keeps the exact sender
+peers while recovering the acquire and its cleanup.
 
 ## Observed identity, boundary and ABI
 
@@ -122,38 +149,17 @@ derives the lock guard at enclosing EBP-430 and tail-jumps to `401870`.
 These compiler chunks remain separate from the 410-byte callable and receive
 no new authored or exclusion credit.
 
-The target uses an eight-byte-aligned EBP frame, stack owner and private STL
-entries. The complete source is 427/410 with ordinary `/O2 /GS`; all DIR32
-and REL32 fields replay, with first mismatch+0 on the prologue. The target
-has one visible cookie setup, whereas this candidate has separate buffer and
-EH cookie setups. This motivates a bounded GS-minus control rather than a
-profile claim: ordinary GS-minus387/410 still differs.
+An earlier `/O2 /GS` COFF build emitted 427 bytes and separate buffer and
+EH cookie setups instead of the native single cookie. Turning off `/GS`
+removed that setup but still emitted 387 bytes with the wrong entry.
+Standalone LTCG recovered the aligned frame but kept an ECX receiver.
+Neither standalone control reproduced the behavior of the real callers.
 
-Resolved `/O2 /GL /LTCG` controls give 540/410 with GS and 486/410 without it. Both
-naturally acquire the aligned EBP frame but keep source's ECX owner and change
-native helper/inlining decisions. They are diagnostic sizes, not canonical exact
-results: internal linked EH remains unsupported by the formal linked comparator. No
-control changes the accepted profile or forces a register/stack ABI into the source.
+## Boundary analysis
 
-The next useful evidence is original caller/TU visibility for the two real
-send methods and their deque/vector operations. Do not compensate for those
-compiler decisions with dummy callers, noinline, fake stdcall members or
-manual GS/EH code. Exactness remains unproven; this is source-present only.
-
-## Reproduction and working state
-
-```bash
-python3 scripts/audit-candidate-boundaries.py 0x00417660 --json
-python3 scripts/build.py --unit cross-v106a-network-udp-packet-acquire --compare --json
+```sh
+scripts/repo-python scripts/audit-candidate-boundaries.py 0x00417660 --json
 ```
-
-The latter's expected exit is 1
-with a full 427-byte candidate, no unresolved relocation and a mismatch at+0.
-A dedicated target-attested EH mapping is appended without modifying any
-prior permission. `matches.csv` is unchanged. A fresh rebuild/comparison of the
-accepted pool destructor `413820` remains 98/98 after the shared nonvirtual
-declaration. Local `python3 scripts/ci.py` passes all 147 tests, ledger and
-generated-progress checks; `git diff --check` passes. No full replay is used.
 
 The attached IDA preflight still reports the wrong executable; no IDA analysis
 is used. The typed-re request records that blocked session, while all boundary,
@@ -165,6 +171,4 @@ types, and was not pasted as source. Accepted packet/token types, physical
 stack parameters, name and complete extent were saved and checked in a fresh
 read-only invocation. One process uses 768MiB and two CPUs.
 
-The original function spelling, source partition, compiler GS setting and
-private entry specialization remain unknown. No aggregate cold replay or new
-authored exact bytes are claimed by this source checkpoint.
+The original function spelling and translation-unit partition remain unknown.

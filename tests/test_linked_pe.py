@@ -221,6 +221,10 @@ class LinkedPeTests(unittest.TestCase):
         deque_exports = sorted(linked.MARKUP_DEQUE_EXPORTS)
         self.assertEqual(len(deque_exports), 3)
         linked.validate_contract({**unit, "preserve_public_members": deque_exports}, set())
+        append_uint = "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z"
+        linked.validate_contract({**unit, "preserve_public_members": [append_uint]}, set())
+        with self.assertRaises(ValueError):
+            linked.validate_contract({**unit, "preserve_public_members": [append_uint.replace("ABI@Z", "ABH@Z")]}, set())
         cleanup = next(s for s in deque_exports if s.startswith("?_Tidy@"))
         with self.assertRaises(ValueError):
             linked.validate_contract({**unit, "preserve_public_members": [cleanup.replace("IAEXXZ", "IAEXI@Z")]}, set())

@@ -46,6 +46,9 @@ MARKUP_DEQUE_EXPORTS = frozenset({
     "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@"
     "V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ",
 })
+SDK_PRESERVED_ABIS = MARKUP_DEQUE_EXPORTS | {
+    "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z",
+}
 SDK_IMPORTS = {
     "_recvfrom@24": {"library": "PlatformSDK/Lib/WS2_32.Lib", "dll": "ws2_32.dll", "ordinal": 17,
                      "iat": "__imp__recvfrom@24",
@@ -335,7 +338,7 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
     preserved = unit.get("preserve_public_members", [])
     if (not isinstance(preserved, list)
             or any(not isinstance(symbol, str) or not SYMBOL.fullmatch(symbol)
-                   or not (symbol in MARKUP_DEQUE_EXPORTS
+                   or not (symbol in SDK_PRESERVED_ABIS
                     or re.fullmatch(r"\?[A-Za-z_]\w*@[^?]+@@[QU][AB]E.+", symbol)
                     or re.fullmatch(r"\?\?1[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
                     or re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)+@@Y[AG].+@Z", symbol))

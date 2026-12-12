@@ -184,7 +184,8 @@ NetworkUdpPacketBuffer41C *NetworkUdpPacketHandleManager64::acquire(ResourceHand
         token.slot_00 = static_cast<unsigned short>(slot);
         token.generation_02 = static_cast<unsigned short>(generation_44);
         free_slots_38.pop_back();
-        generations_28[slot] = token.generation_02;
+        const unsigned generation = token.generation_02;
+        generations_28[slot] = generation;
     }
     return slots_18.at(slot);
 }

@@ -3,11 +3,14 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 unit = "cross-v106a-network-winsock-send-client"
 [source_pins]
 "src/assets/ResourceHandleManager.hpp" = "211e69b06bd3e529243444e4d1628730ed8d434e02d7f907d87a3019217e3f42"
+"src/engine/AngleLookup.cpp" = "d121c701beae20401dc3ab6902d7a9a620f734fd3e04c062db9d44f27dd62ee3"
 "src/engine/CriticalSectionWrapper.hpp" = "4d5b4b8731d7fe40d8827900b877c012d12f12b6bf349153c2c9995673fbb3c5"
 "src/library/UnsignedIntDeque.cpp" = "b786a31bf60b08b5302b9f03110eea452c6001af416286653d2d6c2d36a2a838"
 "src/library/UnsignedIntList.cpp" = "02b4b940764c8f15fedb915d1a44ec7a4f5912ff7366b00033c2438e0e20e1c8"
+"src/network/NetworkInitializePeer.hpp" = "9c474d3ba86d3d336a4cc0bf7098f6699ab6422a9b64dc3e2933b113f0e5844f"
 "src/network/NetworkUdpPacketPool.hpp" = "7b9eb2b54ef1000254fd47dd74213a857ac456d499be2ca376b225c02b3ebece"
-"src/network/NetworkWinsockSendClient.cpp" = "7c83bd02499ab34c3ced3b4538feb0726465cd6b1d92a55886df21b0e0d76cb8"
+"src/network/NetworkWinsockRuntime.cpp" = "ea1019cca392a660d4cb16f153f8e6fce761c844f36f7c3805496312d89ad30b"
+"src/network/NetworkWinsockSendClient.cpp" = "04327db8ec5b33e579390aecb65581147f5a7cfc764366b5430f2bd3ae13b0dd"
 "src/network/NetworkWinsockSendClient.hpp" = "21a7641d8ff11d1aa36d5ef4262e2f625e95e75d459989a09cc076324231c064"
 [[anchors]]
 address = "0x004179D0"
