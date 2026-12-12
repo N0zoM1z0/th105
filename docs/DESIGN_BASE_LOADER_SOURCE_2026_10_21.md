@@ -111,6 +111,18 @@ extent, but leaves 69 positional differences in the quick comparison.
 Neither brings the loader closer than the selected 53 differences. See
 `build/design-current/goal-{plain-pair-owns-object,design-publication-workspace}.log`.
 
+The plain insertion's key type does not change its reference count. Signed,
+unsigned and `unsigned long` keys passed through the same inlined helper all
+leave 53 differences. An ordinary registration object owning the real map
+`value_type`, constructed inside the ID guard, emits the same payload as
+the current helper. The C2 trace assigns its named `_registration` exactly
+the baseline pair's three references. Inlining the branch by hand gives 67
+differences with identical color membership, sort and homes: the extra 14
+come from scheduling the second virtual coordinate read at `0x0040B5F2`,
+not from a stack change. Preserve the helper while investigating what adds
+a reference before coloring. See `build/design-current/goal-design-pair-typed-helper.log`
+and `build/design-current/goal-design-pair-membership-trace/`.
+
 The three 260-byte path buffers start 264 bytes apart in the target.
 Giving them explicit eight-byte alignment independently is byte-neutral.
 An aligned record for all three, or just for the two `_splitpath_s`
