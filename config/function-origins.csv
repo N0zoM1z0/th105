@@ -287,7 +287,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040C770,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a
 0x0040C7C0,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a
 0x0040C820,compiler_generated,vc8_stl,exclude,observed,vc8-design-loader-map-helpers-106a
-0x0040C860,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040C860,compiler_generated,vc8_stl,exclude,observed,vc8-pat-raw16-vector-assignment-106a
 0x0040C8B0,compiler_generated,runtime,exclude,observed,vc8-generated-network-winsock-receive-thread-emitted-106a
 0x0040C8F0,compiler_generated,vc8_stl,exclude,observed,vc8-design-handle-vector-insert-106a
 0x0040CB70,compiler_generated,vc8_stl,exclude,observed,vc8-design-loader-map-helpers-106a
@@ -1863,7 +1863,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004607F0,compiler_generated,battle,exclude,observed,vc8-generated-pat-copy-anchors-106a
 0x004608E0,compiler_generated,battle,exclude,observed,vc8-generated-pat-copy-anchors-106a
 0x00460980,compiler_generated,battle,exclude,observed,vc8-generated-pat-group-lifetime-std-comdats-106a
-0x00460AD0,compiler_generated,battle,exclude,observed,vc8-generated-pat-nested-value-erase-106a
+0x00460AD0,compiler_generated,vc8_stl,exclude,observed,vc8-pat-raw16-vector-assignment-106a
 0x00460C10,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x00460C90,compiler_generated,battle,exclude,observed,vc8-generated-pat-record-copy-106a
 0x00460DD0,compiler_generated,battle,exclude,observed,vc8-generated-pat-record-assignment-106a

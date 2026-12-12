@@ -24249,6 +24249,31 @@ address = "0x0045F800"
 symbol_base = "??$_Copy_opt@PAUPatRaw16@th105@@PAU12@@std@@YAPAUPatRaw16@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 
 [[units.exact-first-fighter-pat-resources.functions]]
+address = "0x00460AD0"
+symbol_base = "??4?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@QAEAAV01@ABV01@@Z"
+rel32_targets = [
+  "?clear@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@QAEXXZ=0x0045FD10",
+  "??$_Copy_opt@PAUPatRaw16@th105@@PAU12@@std@@YAPAUPatRaw16@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0045F800",
+  "??$unchecked_copy@PAUPatRaw16@th105@@PAU12@@stdext@@YAPAUPatRaw16@th105@@PAU12@00@Z=0x0045F990",
+  "??$_Ucopy@PAUPatRaw16@th105@@@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAEPAUPatRaw16@th105@@PAU23@00@Z=0x0045FBA0",
+  "?_Buy@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@IAE_NI@Z=0x0040C860",
+  "??3@YAXPAX@Z=0x006898EA",
+]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045FD10"
+symbol_base = "?clear@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@QAEXXZ"
+rel32_targets = [
+  "__invalid_parameter_noinfo=0x0068A143",
+  "?erase@?$vector@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UPatRaw16@th105@@V?$allocator@UPatRaw16@th105@@@std@@@2@V32@0@Z=0x0045FBD0",
+]
+
+[[units.exact-first-fighter-pat-resources.functions]]
+address = "0x0045F990"
+symbol_base = "??$unchecked_copy@PAUPatRaw16@th105@@PAU12@@stdext@@YAPAUPatRaw16@th105@@PAU12@00@Z"
+rel32_targets = ["??$_Copy_opt@PAUPatRaw16@th105@@PAU12@@std@@YAPAUPatRaw16@th105@@PAU12@00Urandom_access_iterator_tag@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0045F800"]
+
+[[units.exact-first-fighter-pat-resources.functions]]
 address = "0x0045F850"
 symbol_base = "??$_Uninit_copy@PAUPatRaw16@th105@@PAU12@V?$allocator@UPatRaw16@th105@@@std@@@std@@YAPAUPatRaw16@th105@@PAU12@00AAV?$allocator@UPatRaw16@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z"
 

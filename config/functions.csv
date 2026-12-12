@@ -287,7 +287,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0040C770,78,0x0040C7BD,sub_40C770,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040C7C0,82,0x0040C811,sub_40C7C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040C820,56,0x0040C857,sub_40C820,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x0040C860,74,0x0040C8A9,sub_40C860,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x0040C860,74,0x0040C8A9,sub_40C860,std_vector_PatRaw16_buy,runtime,library,0.00,__thiscall; RET 4,std::vector<PatRaw16>::_Buy,false,,exact-first-fighter-pat-resources; docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md,helper,"The exact copy assignment calls this allocator at 0x00460BE5. The 74-byte SDK body has the same allocation and length-error calls but moves the EDI pop ahead of the false result."
 0x0040C8B0,55,0x0040C8E6,sub_40C8B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040C8F0,628,0x0040CB63,sub_40C8F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0040CB70,119,0x0040CBE6,sub_40CB70,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -1863,7 +1863,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x004607F0,230,0x004608D5,sub_4607F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x004608E0,149,0x00460974,sub_4608E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00460980,293,0x00460AA4,sub_460980,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x00460AD0,317,0x00460C0C,sub_460AD0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x00460AD0,317,0x00460C0C,sub_460AD0,std_vector_PatRaw16_copy_assign,runtime,library,0.00,__thiscall; RET 4,std::vector<PatRaw16>::operator=,false,,exact-first-fighter-pat-resources; docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md,helper,"Complete 317-byte compiler-generated body with seven REL32 relocations, including the call to _Buy at 0x00460BE5."
 0x00460C10,122,0x00460C89,sub_460C10,std_vector_PatRaw16_assign_n,runtime,library,0.00,__thiscall; RET 8,std::vector<PatRaw16>::_Assign_n,false,,exact-first-fighter-pat-resources; docs/FIGHTER_PAT_RESOURCE_LOADING_2026_10_26.md,helper,Complete 122-byte compiler-generated body with five REL32 relocations. Two exact PAT loader calls select this assignment specialization.
 0x00460C90,311,0x00460DC6,sub_460C90,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x00460DD0,305,0x00460F00,sub_460DD0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

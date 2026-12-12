@@ -24,6 +24,26 @@ Evidence: `build/fighter-pat-work/cont6-typed-formal.json`,
 placement, effect loader, character lifetime and collision consumers
 also replayed, along with the existing PAT origin anchors.
 
+## Copy assignment identifies the shared 16-byte allocator path
+
+The existing `std::vector<PatRaw16>` copy assignment matches all **317
+bytes** at `0x00460AD0`. It clears on empty input, copies in place when the
+size suffices, appends into spare capacity, or deletes and buys a new
+buffer. `clear` at `0x0045FD10` (57 bytes) and the unchecked copy at
+`0x0045F990` (43 bytes) also match. Its `_Ucopy` is byte-identical to the
+already compared `_Umove` at `0x0045FBA0` and calls the same uninitialized
+copy. Build and compare `exact-first-fighter-pat-resources` to replay the
+assignment and its seven call operands.
+
+The exact call at `0x00460BE5` identifies `0x0040C860` as the SDK's
+`_Buy`. Its length check and allocation call the same two target addresses
+as the inlined `_Buy` in the Design loader's rectangle constructor
+`0x0040C610`. The PAT COFF `_Buy` moves `POP EDI` before clearing `AL` on the
+zero-capacity return, so it remains nonexact. Reports:
+`build/design-current/goal-pat-assignment-unit.json` and
+`build/design-current/goal-pat-{buy,ucopy}-coff.json`. These are
+compiler-generated paths, not new authored matches.
+
 ## Keep the record destructor visible to vector insertion
 
 In the real PAT loader TU, make `PatRecord88`'s existing lifetime definitions
