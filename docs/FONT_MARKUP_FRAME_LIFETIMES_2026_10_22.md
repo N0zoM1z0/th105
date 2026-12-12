@@ -151,6 +151,12 @@ Changing the token subscripts to the preserved const overload also leaves
 all 31 differences in place; the const and mutable entries each emit 94
 bytes. See `build/markup-next/cont47-{ruby-config-owner,const-word-views}.log`.
 
+Giving the two cursor pairs actual aggregate types is neutral with separate
+field writes. Assigning the complete saved Ruby pair raises the residual to
+39; copying it and writing the two fields in reverse order gives 34. Neither
+fixes the `<br>` registers, so keep the scalar updates. See
+`build/markup-next/cont50-cursor-pair.log`.
+
 Passing the line deltas by value through an inlined helper is byte-neutral.
 Binding the checked Ruby reading before saving X changes more of the caller
 schedule, not just the spill. Making VC8 RTM compile and link the parser's

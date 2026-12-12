@@ -135,6 +135,13 @@ naming the tile receiver leaves the column and spacing homes unchanged and
 worsens the code after their spills. Keep the existing boundaries. See
 `build/design-current/cont46-{publication-records,derived-publication,number-channels}.log`.
 
+Naming the returned iterator/bool pair, either by value or by const reference,
+does not change any of the 53 differences. A diagnostic inline initializer
+that borrows the glyph width and height is also neutral. Borrowing columns as
+well shrinks the payload by 24 bytes and moves stack homes throughout the
+loader. See
+`build/design-current/cont50-{map-results,number-transport}.log`.
+
 ## Earlier: fetch the gauge handle after pushing both dimensions
 
 Keep the SDK's index check before reading the dimensions, but delay the
