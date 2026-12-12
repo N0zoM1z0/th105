@@ -25,6 +25,35 @@ See `build/csv-load-work/sol-turn11-parser-formal.json` and
 and 21 accepted entries in the affected bitmap and audio units still match.
 The Design loader and bitmap upload payloads are unchanged.
 
+## The parser’s nested-row append and growth match
+
+The exact switch edge at `0x0040F371` calls the stock
+`std::deque<CsvRow>::push_back` at `0x0040F840`. The real CSV link
+matches its 152-byte body and 88 bytes of cleanup EH, including the
+placement-delete call to `0x00402810`. The owned row reference travels
+on the stack, with the deque receiver in ESI. The caller witness replays
+the parser's entire switch and EH before checking this E8 edge.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040F840 --json
+```
+
+The append's exact call at `0x0040F870` identifies the private SDK
+`_Growmap` at `0x0040FC50`. Replaying the seven E8 fields against
+`_Xlen` (`0x004054E0`), pointer-map allocation (`0x00410130`),
+four `_memmove_s` calls (`0x00689EB0`) and scalar delete
+(`0x006898EA`) matches the complete 347-byte body. There are no HIGHLOW
+fields in this body. The five trailing INT3 bytes also match, and the
+347-byte canonical body matches no other candidate of that size. The
+other append edge identifies the row copy constructor at `0x004104A0`;
+its own body and catch still do not match.
+
+The full-unit replay in `build/csv-load-work/goal-row-deque-csv.json`
+preserves every previous canonical result. The separate growth comparison
+is in `goal-row-deque-growmap.json` in the same directory. Both helpers
+are compiler-owned.
+
 ## The native parser call makes `CsvReader::load` exact
 
 `CsvReader_load` (`0x0040F150`) now matches all **170 callable bytes** and

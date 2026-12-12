@@ -1571,16 +1571,25 @@ def private_caller_witness(function: dict, unit: dict, pe, functions: dict, expo
                 "source_caller_sha256": hashlib.sha256(source).hexdigest(),
                 "target_caller_sha256": hashlib.sha256(target).hexdigest()}
     source_switches = target_switches = None
-    if "switch_payload" in caller and contract.get("source_only_caller") is True:
-        from linked_switch_payload import envelope
-        game = pefile.PE(str(comparator().TARGET), fast_load=True)
-        source_table, target_table, _ = envelope(sys.modules[__name__], caller, pe, game,
-            source, parent, target_parent, target_size, read_target, caller_only=True)
-        source_switches, target_switches = source_table["switches"], target_table["switches"]
-        source = source[:source_table["code_size"]]
     parent_padding = caller.get("alignment_sites", []) if through_exact else []
     target_padding = {int(site, 0) for site in parent_padding}
     source_padding = {parent + site - target_parent for site in target_padding}
+    if "switch_payload" in caller and (through_exact or contract.get("source_only_caller") is True):
+        from linked_switch_payload import envelope
+        game = pefile.PE(str(comparator().TARGET), fast_load=True)
+        source_table, target_table, native_payload = envelope(sys.modules[__name__], caller, pe, game,
+            source, parent, target_parent, target_size, read_target, caller_only=not through_exact)
+        if through_exact:
+            switch_report = (exact_caller_replay or {}).get("validated_switch_payload", {})
+            payload_hash = hashlib.sha256(native_payload).hexdigest()
+            if (switch_report.get("result") != "exact"
+                    or switch_report.get("target_payload_sha256") != payload_hash
+                    or switch_report.get("canonical_payload_sha256") != payload_hash
+                    or switch_report.get("source_payload_size") != len(source)):
+                raise ValueError("private child requires its caller's complete exact switch payload")
+        source_switches, target_switches = source_table["switches"], target_table["switches"]
+        source_padding, target_padding = source_table["alignment_sites"], target_table["alignment_sites"]
+        source = source[:source_table["code_size"]]
     source_instructions = decode_closed_body(source, parent, switches=source_switches,
                                              alignment_sites=source_padding)
     eh_caller = "caller_eh" in contract

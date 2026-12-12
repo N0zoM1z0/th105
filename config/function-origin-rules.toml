@@ -1801,15 +1801,23 @@ required_body_hashes = [{ address = "0x0046FA90", size = 648, sha256 = "e44f2c92
 
 [[rules]]
 id = "csv-reader-private-load-helpers-generated-106a"
-addresses = ["0x0040F7D0", "0x0040F840", "0x0040F8E0"]
-expected_count = 3
-expected_bytes = 256
-expected_names = ["sub_40F7D0", "sub_40F840", "sub_40F8E0"]
+addresses = ["0x0040F7D0", "0x0040F840", "0x0040F8E0", "0x0040FC50"]
+expected_count = 4
+expected_bytes = 603
+expected_names = ["sub_40F7D0", "sub_40F840", "sub_40F8E0", "sub_40FC50"]
 origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "40F7D0 is checked string erase(begin,end);40F840 is nested-row deque push_back;40F8E0 is the EH-only inner-deque tidy thunk. The former40F730 classification is superseded: it resets two different iterator members owned by the game CSV reader, and ordinary member CIL reproduces all151 bytes. Private receiver allocation alone does not imply compiler ownership. docs/CSV_FILE_LOADING_2026_10_29.md."
+evidence = "40F7D0 is checked string erase(begin,end); 40F8E0 is the EH-only inner-deque tidy thunk. The stock nested-row deque push_back at 40F840 matches through the exact CSV parser. Its exact growth edge identifies the 347-byte _Growmap at 40FC50, whose complete CIL body and seven named calls match. See docs/CSV_FILE_LOADING_2026_10_29.md."
+required_body_hashes = [
+  { address = "0x0040F840", size = 152, sha256 = "9a23b94b762397299826984246b64a069584413ad04927168c8a035dabc8adb6" },
+  { address = "0x0040FC50", size = 347, sha256 = "1ec4c0ee40b534d97dd382ab8e9adbcf49e8acd85aea7fce152536df46e75100" },
+]
+required_direct_edges = [
+  { caller = "0x0040F200", site = "0x0040F371", target = "0x0040F840", caller_status = "matching" },
+  { caller = "0x0040F840", site = "0x0040F870", target = "0x0040FC50" },
+]
 
 [[rules]]
 id = "generated-container-tail-aliases-106a"

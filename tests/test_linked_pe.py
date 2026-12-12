@@ -551,6 +551,40 @@ class LinkedPeTests(unittest.TestCase):
         f.pop('exact_caller_replay')
         with self.assertRaises(ValueError):linked.private_caller_witness(**f)
 
+    def test_exact_switch_caller_requires_the_complete_payload_replay(self):
+        f = self.private_fixture()
+        game = VTablePe(base=0x400000)
+
+        def payload(base, callee):
+            return (bytes.fromhex('83f801770eff2485') + struct.pack('<I', base + 24)
+                    + b'\xe8' + struct.pack('<i', callee - base - 17)
+                    + bytes.fromhex('eb0233c9c38bff') + struct.pack('<II', base + 12, base + 19))
+
+        source, native = payload(self.start, self.start + 0x20), payload(self.target, 0x402000)
+        for image, body in ((f['pe'], source), (game, native)):
+            image.data[0x1000:0x1020] = body
+            image.DIRECTORY_ENTRY_BASERELOC = [SimpleNamespace(entries=[
+                SimpleNamespace(rva=0x1000 + offset, type=3) for offset in (8, 24, 28)])]
+        f['read_target'] = lambda va, size: game.get_data(va - 0x400000, size)
+        f['ledger']['0x00401000'].update(size='22', status='matching')
+        digest = lambda raw: hashlib.sha256(raw).hexdigest()
+        h = digest(native)
+        f['unit']['functions'][0]['switch_payload'] = dict(size=32, sha256=h,
+            alignment_hex='8bff', table_offset=24, table_entries=2, jump_offset=5)
+        f['function']['private_from'].update(site='0x0040100C', through_exact_caller=True)
+        f['exact_caller_replay'] = dict(result='exact', address='0x00401000',
+            linked_function_va=f'0x{self.start:08X}', source_body_sha256=digest(source[:22]),
+            target_sha256=digest(native[:22]), object_compared_sha256=digest(native[:22]),
+            validated_data_references=[dict(field_offset=8)], private_caller_witness=None,
+            validated_switch_payload=dict(result='exact', target_payload_sha256=h,
+                                          canonical_payload_sha256=h, source_payload_size=32))
+        with patch.object(linked, 'comparator', return_value=SimpleNamespace(TARGET='target.exe')), \
+                patch.object(linked.pefile, 'PE', return_value=game):
+            self.assertEqual(linked.private_caller_witness(**f)['target_site'], '0x0040100C')
+            f['exact_caller_replay']['validated_switch_payload']['canonical_payload_sha256'] = digest(native[:-1])
+            with self.assertRaisesRegex(ValueError, 'complete exact switch payload'):
+                linked.private_caller_witness(**f)
+
     def test_exact_private_parent_from_static_tail_with_verified_padding(self):
         f = self.private_fixture()
         root, parent, child = self.start, self.start + 0x20, self.start + 0x60

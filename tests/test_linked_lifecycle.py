@@ -109,6 +109,29 @@ class LifecycleTests(unittest.TestCase):
         public['link_runtime'] = 'import'
         with self.assertRaises(ValueError): linked_pe.validate_contract(public, set())
 
+    def test_checked_deque_append_cleanup_needs_replayed_caller(self):
+        # The real VC8 method has template names nested inside its owner.
+        symbol = '?push_back@?$deque@V?$deque@HV?$allocator@H@std@@@std@@@std@@QAEXABV?$deque@HV?$allocator@H@std@@@2@@Z'
+        parent = dict(address="0x00401000", symbol_base="_parent",
+                      rel32_targets=[symbol + "=0x00401100"])
+        append = dict(address="0x00401100", symbol_base=symbol,
+                      private_from=dict(caller="0x00401000", site="0x00401010", through_exact_caller=True),
+                      eh_cleanup=dict(handler="0x00402000", info="0x00403000"))
+        unit = dict(profile=core.PROFILE, object="build/test.dll", link_runtime="static",
+                    link_runtime_data=["___security_cookie"], link_data_targets=[],
+                    enable_gs=True, functions=[parent, append])
+        core.validate_contract(unit, set())
+        for change in ("unreplayed", "other_member"):
+            bad = copy.deepcopy(unit)
+            if change == "unreplayed":
+                del bad["functions"][1]["private_from"]["through_exact_caller"]
+            else:
+                replacement = symbol.replace("push_back", "push_front")
+                bad["functions"][0]["rel32_targets"] = [replacement + "=0x00401100"]
+                bad["functions"][1]["symbol_base"] = replacement
+            with self.assertRaisesRegex(ValueError, "cleanup EH requires"):
+                core.validate_contract(bad, set())
+
     def test_int_catch_contract_requires_exact_fields_and_static_gs(self):
         unit = dict(profile=core.PROFILE, object="build/test.dll", link_runtime="static",
             link_runtime_data=["___security_cookie"], link_data_targets=[], enable_gs=True,
