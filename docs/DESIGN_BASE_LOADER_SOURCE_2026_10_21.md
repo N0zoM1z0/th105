@@ -123,10 +123,15 @@ not from a stack change. Borrowing the independent list entry by reference
 or converting the pair inside the helper keeps the 53 differences. Building
 the pair before the ID guard worsens the plain case. Moving the actual SDK
 `insert` and its fixup to a separate CIL input with `/Ob1` is also neutral;
-`/Ob0` moves the loader's boundaries. Preserve the separate list argument
-and look beyond the pair's spelling. See
-`build/design-current/goal-plain-publication-adapter.log` and
-`build/design-current/goal-design-container-cil-owners.log`.
+`/Ob0` moves the loader's boundaries. Constructing the pair between
+coordinate reads or copying the list argument from it after insertion
+also disrupts the plain-case schedule without changing the rectangle-seed
+home. Naming the vector fill value, whether constructed locally or returned
+by an inline helper, keeps the seed in the same slot. Preserve the separate
+list argument and look for a change in pre-color lifetime. See
+`build/design-current/goal-plain-publication-adapter.log`,
+`build/design-current/goal-design-container-cil-owners.log`, and
+`build/design-live/loader-lifetimes.log`.
 
 The three 260-byte path buffers start 264 bytes apart in the target.
 Giving them explicit eight-byte alignment independently is byte-neutral.
@@ -139,9 +144,12 @@ The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves
 the spacing-first candidate at 53 differences. Packing the token once
 between texture loading and the error test moves no stack home; it only
-replaces `TEST EAX,EAX` with `CMP EAX,ESI` at `0x0040B1A7`. Publishing the
-packed result at a shared exit changes the loop layout. Keep the existing
-per-path publication (`build/design-current/cont40-texture-result-lifetimes.log`).
+replaces `TEST EAX,EAX` with `CMP EAX,ESI` at `0x0040B1A7`. Packing before
+the image load, or copying the token straight to the success output with
+`memcpy`, produces the same 53 positional differences. Separate field
+zeroing grows the payload to 2,700 bytes. Keep the typed token and per-path
+publication; moving the pack earlier does not reorder the stack homes
+(`build/design-live/loader-token.log`).
 
 The count and handle declarations are not a useful lever on their own.
 Reusing the zero assignment value as the texture loader's result word, or
