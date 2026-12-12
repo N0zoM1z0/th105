@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
-"""Replay the receive request's checked multimap fixup and length-error path."""
+"""Replay the receive request's checked multimap fixup and allocation paths."""
+import argparse
 import json
 import struct
 
 import pefile
 
 import linked_pe as core
+import linked_bad_alloc_origins as bad
+import linked_endpoint_allocator_origins as endpoint
 import linked_logic_error_origins as logic
 import linked_unsigned_list_growth_origins as length
 from workflow_manifest import load_manifest
@@ -14,9 +17,52 @@ UNIT = 'exact-first-network-rejection'
 INSERT = 0x4163A0
 LITERAL = '??_C@_0BE@JONHPENG@map?1set?$DMT?$DO?5too?5long?$AA@'
 CIL = 'CIL library: CIL module'
+PEER_NODE = '''struct ReceiveTreeNodes : ReceiveAdmissionTree { typedef _Node Node; };
+typedef ReceiveTreeNodes::Node PeerTreeNode;
+'''
 
 
-def qualify(pe, game, maps, owner, read):
+def build_node_control(unit):
+    """Keep a real allocator interface live without exporting the private node entry."""
+    work = core.ROOT / 'build/network-peer-node-allocation'
+    work.mkdir(exist_ok=True)
+    main, provider = work / 'ReceiveWithPeerAllocation.cpp', work / 'PeerAllocationProvider.cpp'
+    source = (core.ROOT / unit['source']).read_text()
+    marker = '#include "NetworkWinsockReceiveThread.cpp"'
+    logic.require(source.count(marker) == 1, 'peer-node provider declaration site moved')
+    main.write_text(source.replace(marker, PEER_NODE +
+        'extern template PeerTreeNode *std::_Allocate(unsigned int, PeerTreeNode *);\n' + marker))
+    provider.write_text('''#include "network/NetworkWinsockReceiveView.hpp"
+typedef th105::NetworkReceivePeerMap::_Mybase ReceiveAdmissionTree;
+''' + PEER_NODE + '''
+// Both native internal calls pass a positive count, without a zero path.
+template<>
+__declspec(noinline) PeerTreeNode *std::_Allocate(unsigned int count, PeerTreeNode *)
+{
+    if (((unsigned int)-1 / count) < sizeof(PeerTreeNode))
+        _THROW_NCEE(std::bad_alloc, NULL);
+    return static_cast<PeerTreeNode *>(::operator new(count * sizeof(PeerTreeNode)));
+}
+
+// Comparison export: retain the runtime count and preserve the ordinary
+// allocator's behavior for zero-sized public requests.
+template<>
+__declspec(dllexport) PeerTreeNode *std::allocator<PeerTreeNode>::allocate(unsigned int count, const void *)
+{
+    if (count == 0)
+        return static_cast<PeerTreeNode *>(::operator new(0));
+    return std::_Allocate(count, static_cast<PeerTreeNode *>(0));
+}
+''')
+    relative = lambda p: str(p.relative_to(core.ROOT))
+    control = dict(unit, source=relative(main), object=relative(work / 'PeerNodeAllocation.dll'),
+                   include_dirs=[*unit.get('include_dirs', []), 'src/network'],
+                   linked_cil_sources=[*unit['linked_cil_sources'], dict(source=relative(provider), inline_mode='default')])
+    core.build_linked(UNIT, control)
+    return control
+
+
+def qualify(pe, game, maps, owner, read, *, node_owner=None):
     functions, names = core.parse_map(maps), core.parse_map_symbols(maps)
     roles = {}
 
@@ -35,7 +81,7 @@ def qualify(pe, game, maps, owner, read):
     inner, start = member('?_Insert@?$_Tree@', INSERT)
     _, outer = member('?insert@?$_Tree@', 0x416220)
     _, rotate = member('?_Rrotate@?$_Tree@', 0x413940)
-    member('?_Buynode@?$_Tree@', 0x416830)
+    _, node = member('?_Buynode@?$_Tree@', 0x416830)
     for name, file, target in (
         (length.STRING_ASSIGN, 'i ' + owner, 0x4021C0),
         (logic.STRING, 'i ' + owner, 0x401670),
@@ -127,23 +173,55 @@ def qualify(pe, game, maps, owner, read):
                   'receive tree relocation inventory differs')
     insert = replay(outer, 0x416220, 106, align=True)
     rotation = replay(rotate, 0x413940, 80)
-    return dict(body=body, insert=insert, rotation=rotation, eh=eh, eh_metadata=metadata, throw_metadata=throw,
-                caller_edges=[dict(source_site=hex(src), site=hex(dst), target=hex(callee))
-                              for src, dst, _, callee in edges])
+    result = dict(body=body, insert=insert, rotation=rotation, eh=eh, eh_metadata=metadata, throw_metadata=throw,
+                  caller_edges=[dict(source_site=hex(src), site=hex(dst), target=hex(callee))
+                                for src, dst, _, callee in edges])
+    if node_owner is not None:
+        allocator_name, = (s for s in names if s.startswith('??$_Allocate@U_Node@') and
+                           'IPAUNetworkReceivePeer20@th105@@' in s)
+        allocator = loc(allocator_name, node_owner)
+        logic.require(functions[allocator] == [(allocator_name, node_owner)] and
+                      all(core.IMAGE_BASE + e.address != allocator for e in pe.DIRECTORY_ENTRY_EXPORT.symbols),
+                      'peer node allocator must retain its private ABI')
+        logic.require(read(0x413e80, 5) == b'\xb9\x01\x00\x00\x00' and
+                      call(read, 0x413e85, 0x414530), 'native head builder count contract differs')
+        roles[allocator] = allocator_name, 0x414530
+        result['node'] = replay(node, 0x416830, 56, align=True)
+        for sym, (file, at) in endpoint.CALLS.items():
+            roles[loc(sym, file)] = sym, at
+        info, result['bad_alloc_metadata'] = bad.throw_metadata(pe, game, names, read, source_owner=owner)
+        result['bad_alloc_throw'] = bad.throw_witness(pe, game, functions, names, read)
+        vptr = loc(bad.VTABLE, owner.replace('.ltcg.obj', '.coff1.obj'))
+        key = '.?AVbad_alloc@std@@'
+        logic.require(core.primary_type_name(pe, vptr) == core.primary_type_name(game, 0x6c05a0) == key,
+                      'peer node allocator bad_alloc vptr differs')
+        table = [dict(source_address=vptr, target_address=0x6c05a0, symbol=bad.VTABLE, target_key=key)]
+        result['allocator'] = replay(allocator, 0x414530, 81, align=True, vtables=table,
+                                     refs=[absolute(bad.INFO, info, 0x6e3c18, 16, 'object')])
+        result['bad_alloc_lifetime'] = [replay(loc(bad.DTOR), 0x401630, 11, tail=True, vtables=table),
+                                        replay(loc(bad.COPY), 0x402680, 25, vtables=table)]
+    return result
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--node-allocation', action='store_true',
+                        help='also build and replay the positive-count node allocation context')
+    args = parser.parse_args()
     unit = load_manifest()['units'][UNIT]
+    if args.node_allocation:
+        unit = build_node_control(unit)
     peers = core.compare_linked(UNIT, unit, set())
     logic.require(peers and all(p['result'] == 'exact' for p in peers), 'receive peer differs')
     c = core.comparator()
     sha = c.verify_target()
     image = core.ROOT / unit['object']
     maps = image.with_suffix('.map')
+    node_owner = image.with_suffix(f'.cil{len(unit["linked_cil_sources"]) - 1}.obj').name if args.node_allocation else None
     proof = qualify(pefile.PE(str(image)), pefile.PE(str(c.TARGET)), maps.read_text(),
-                    image.with_suffix('.ltcg.obj').name, c.target_bytes)
+                    image.with_suffix('.ltcg.obj').name, c.target_bytes, node_owner=node_owner)
     print(json.dumps(dict(target_sha256=sha, image_sha256=core.sha(image), map_sha256=core.sha(maps),
-                          **proof), indent=2))
+                          exact_peers={p['address']: p['object_compared_sha256'] for p in peers}, **proof), indent=2))
 
 
 if __name__ == '__main__':

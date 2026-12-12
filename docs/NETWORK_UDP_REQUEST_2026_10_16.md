@@ -48,18 +48,36 @@ scripts/repo-python scripts/compare-network-peer-insert.py
 
 The comparison follows both private caller edges and checks all ten address
 fields in the fixup, 79 EH bytes, alignment, and the `length_error` throw
-metadata. All five receive peers and the standalone thread entry remain
-exact. At this checkpoint, the request still differed in **23 / 1,355**
-bytes; the multimap change did not alter its canonical candidate. The 56-byte node builder `0x00416830` and 81-byte
-allocator `0x00414530` are still nonexact. The current link folds the allocator
-to the one-node case instead of keeping the runtime ECX count and overflow
-throw. Outlining the stock `_Allocate` or `allocator::allocate` in a separate
-CIL input now reproduces the whole node-builder suffix after the call.
-The node builder is still five bytes short: the allocator specializes
-to 9 or 11 bytes and the caller no longer loads `ECX=1`. The next
-change needs to preserve that parameter, not just the call boundary.
-See `build/receive-next/goal-peer-node-allocator-visibility.log` and
-`cont50-map-final-proof.json` in the same directory.
+metadata. All receive peers and the standalone thread entry remain exact.
+
+### Reproduce the private positive-count node allocator
+
+The 56-byte value node builder `0x00416830` and the 81-byte allocator
+`0x00414530` now match in one separate link. Outlining the stock allocator
+without another live use specializes it to 9 or 11 bytes and removes the
+caller's `MOV ECX,1`. Retaining the SDK hint overload as a comparison export
+keeps ECX live and restores the entire node builder. A stock dynamic-count
+allocator still emits 87 bytes because it also implements `allocate(0)`.
+
+Both native calls (`0x00413E85`, `0x00416835`) pass one element. Model the
+private entry for positive counts: divide the unsigned maximum by count,
+throw `bad_alloc` if a 24-byte node would overflow, and otherwise allocate
+the scaled size. The comparison export handles zero outside that entry.
+The allocator and `_Buynode` stay private. Their named calls, two allocator
+HIGHLOW fields, 15 and eight INT3s respectively, CRT throw, and complete
+`bad_alloc` throw records and lifetime bodies match. The request and all
+five receive peers keep their canonical hashes; the 580-byte fixup, outer
+insert and rotation still match.
+
+```sh
+timeout 145s nice -n 19 scripts/repo-python scripts/compare-network-peer-insert.py --node-allocation
+```
+
+This builds only the diagnostic receive unit under
+`build/network-peer-node-allocation/`. The configured receive link and its
+receipts are unchanged. The head-node builder still needs a link with its
+exact Winsock constructor; that constructor uses two distinct SDK node
+instantiations at the shared native address `0x00413E80`.
 
 ## Earlier: response-code scope alone changes the send-size slot and unwind
 
