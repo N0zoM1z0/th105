@@ -50,6 +50,15 @@ number callees. `CDesignBase::load` remains at 53 differences; all 48
 relative calls, seven switch words and 120 EH bytes replay. See
 `build/design-current/cont35-{linked-csv.json,token-text.log,title-token-zero.log}`.
 
+### Decode the packed token in its actual type
+
+The release and lookup providers copy the packed DWORD into a real
+`ResourceHandleToken` before reading its two WORDs. The selected CSV link
+still matches the full **167-byte release** at `0x00405200` and the
+**196-byte lookup** at `0x00417800`, including all 79 lookup EH bytes.
+The loader remains at 53 differences. See
+`build/design-owner-live/token-runtime/token-entries.json`.
+
 ### The native number spill membership is reproducible
 
 In `CNumber::initialize`, storing spacing before columns admits the
@@ -159,14 +168,13 @@ stack allocation decision (`build/design-current/goal-design-aligned-paths.log`)
 
 The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves
-the spacing-first candidate at 53 differences. Packing the token once
-between texture loading and the error test moves no stack home; it only
-replaces `TEST EAX,EAX` with `CMP EAX,ESI` at `0x0040B1A7`. Packing before
-the image load, or copying the token straight to the success output with
-`memcpy`, produces the same 53 positional differences. Separate field
-zeroing grows the payload to 2,700 bytes. Keep the typed token and per-path
-publication; moving the pack earlier does not reorder the stack homes
-(`build/design-live/loader-token.log`).
+53 differences. The presort trace shows why packing the token earlier does
+not help: the token still has four references, and its group with the
+returned handle and sprite texture index still has ten. Copying directly
+to the success output also leaves every presort group unchanged. Separate
+field zeroing changes the grouping and grows the payload to 2,700 bytes.
+Keep the typed token and look at the checked-iterator and map-pair lifetimes
+instead (`build/design-owner-live/token-presort.log`).
 
 The count and handle declarations are not a useful lever on their own.
 Reusing the zero assignment value as the texture loader's result word, or

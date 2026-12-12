@@ -6,6 +6,7 @@
 #include "engine/D3DBackend.hpp"
 #include <deque>
 #include <list>
+#include <string.h>
 #include <vector>
 
 namespace th105 {
@@ -25,8 +26,8 @@ struct TextureTokenManager {
 
 void TextureTokenManager::release(unsigned int packed_token)
 {
-    const ResourceHandleToken &token =
-        *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
+    ResourceHandleToken token;
+    memcpy(&token, &packed_token, sizeof token);
     EnterCriticalSection(&lock_48.critical_section_04);
     if (generations_28[token.slot_00] == token.generation_02) {
         generations_28[token.slot_00] = 0;
@@ -76,8 +77,8 @@ void **CHandleManager4::lookup_token(unsigned int packed_token)
 {
     TextureTokenManager &manager = *reinterpret_cast<TextureTokenManager *>(this);
     ScopedTextureTokenLock scope(&manager.lock_48);
-    const ResourceHandleToken &token =
-        *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
+    ResourceHandleToken token;
+    memcpy(&token, &packed_token, sizeof token);
     if (manager.generations_28.size() <= token.slot_00
         || manager.generations_28[token.slot_00] != token.generation_02)
         return 0;
