@@ -186,6 +186,18 @@ both names, complete extents, return/parameter widths, cdecl 0 versus stdcall 4 
 body hashes. Processes use 768MiB and two active processors; no failed IDA session or
 factory adapter supplies analysis.
 
+## Use the application singleton for scene creation and retirement
+
+The scene creation callback (`0x00408840`), commit (`0x00408080`), and
+retirement thread (`0x00408870`) now name the real `ApplicationState`
+singleton at `0x00702820`, just as the control worker does. The creation
+callback dispatches through `CSceneManager` and casts the returned scene
+pointer as bootstrap does. The old scene-only data symbols are no longer
+needed. All three callbacks and the commit, list append and retirement
+thread in the lifecycle link remain exact. The commit's absolute fields
+now replay through the real singleton symbol and its recorded addends.
+See `build/worker-current/goal-application-owner/`.
+
 ## Scene commit exact through inherited alignment (2026-12-09)
 
 `application_commit_pending_scene` `0x00408080` is canonical exact in
