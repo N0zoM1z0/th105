@@ -1,10 +1,14 @@
 # Whole 714-byte network tree erase, with complete exceptional path
 
-Native 414110/714 is whole canonical and inventory-unique from the original
-std::multimap<unsigned,NetworkPeerRecord20*>::erase(iterator) specialization in
-the unchanged exact-first-network-udp-lifetime unit. SHA256:
-0902b98f2f4932a2ced2da3a2b4ac17bf5503c96535e24915e7e4d7b43bd0dfe.
-Only 714 compiler/library bytes are newly classified. No authored increment.
+The historical probe matched all 714 bytes at `0x00414110` with a
+`std::multimap<unsigned, NetworkPeerRecord20*>::erase(iterator)` instantiation.
+It established the SDK implementation family, not the native caller's element
+type. The [actual range edges](NETWORK_UDP_REQUEST_2026_10_16.md#keep-the-erase-boundaries-when-joining-receive-and-lifetime)
+now identify `0x00414110` as the pending tree's erase and `0x00413420` as the
+peer tree's erase. The exact type stored by the pending tree is still unknown.
+The legacy verifier pins the previous CIL owner and does not replay the current
+unit. The sections below describe the original proof, whose canonical SHA-256
+was `0902b98f2f4932a2ced2da3a2b4ac17bf5503c96535e24915e7e4d7b43bd0dfe`.
 
 ## Why this differs from the earlier negative tree scopes
 
@@ -86,7 +90,5 @@ default and three-type metadata integrity. Twenty-three actual mutations of
 root code, call/data fields, complete literal, exception records, EH, constructors,
 destructors, rotators, iterator and CRT throw are rejected.
 
-The import-context714 diagnostic is separate and not accepted. The finished narrow
-replay, CI and diff check accompany the checkpoint. Excluded 2012/review360;
-exact 1431/443916 bytes, authored 1655, source 1635, mapped 1820 and units 777 remain
-unchanged.
+The import-context diagnostic did not match. For current classifications and
+authored totals, use the ledgers and [generated progress](PROGRESS.md).

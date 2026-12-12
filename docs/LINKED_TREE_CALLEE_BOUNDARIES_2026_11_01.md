@@ -63,9 +63,10 @@ no new IDA semantics or generated executable execution was used.
 
 ## Later actual network single-position result
 
-The unchanged real UDP lifetime/static context now supplies a complete 714-byte
-single-position erase 414110 with correct nil+15 payload, ordinary string/error
-interfaces and full exception proof. This is not one of the unclosed199-byte
-range bodies above. Import network contexts still have wrong private error-path
-ABIs despite the same 714 length. See LINKED_NETWORK_TREE_ERASE_2026_11_01.md;
-no range-byte waiver, original Boost payload remapping or parent promotion.
+An earlier UDP lifetime/static link matched the 714-byte single-position
+erase at `0x00414110` using a layout-compatible peer-tree instantiation.
+[The native range caller identifies it as pending-tree erase](LINKED_NETWORK_TREE_ERASE_2026_11_01.md).
+The current SDK outlining control recovers the 199-byte range shape in the
+lifetime-only link, but the joint receive link still changes the peer range.
+The unreachable jump, its alignment bytes and both single-position edges
+remain part of the required replay.

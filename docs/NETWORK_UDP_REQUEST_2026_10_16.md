@@ -86,12 +86,29 @@ packet-manager lifetime peers stay exact. The script and result are
 `build/receive-next/goal_peer_head_node_context.py` and
 `build/network-peer-head-allocation/head.proof.json`.
 
-A single link of those real constructor and receive sources keeps the
-receive chain exact, but changes the pending tree cleanup at constructor
-unwind state 11 from EAX to EDI. Splitting the two `_Tidy` providers or
-removing the constructor dtor export does not restore EAX. Keep the
-separate exact links while resolving that private convention. See
-`build/receive-next/goal-peer-pending-tidy-convention.log`.
+## Keep the erase boundaries when joining receive and lifetime
+
+The earlier joint link chose EDI instead of EAX for the pending tree in
+constructor unwind state 11. Splitting the constructor into its own CIL
+input does not fix it. A better control enables method inlining (`/Ob1`) in
+`NetworkWinsockTreeCleanup.cpp` but keeps the SDK range `erase`, single-position
+`erase`, `_Inc` and `_Erase` out of line alongside `_Tidy`.
+Keep the already verified ECX token-deque cleanup in that link.
+
+The control restores EAX in constructor states 6 and 11 and emits the
+native 357- and 333-byte owner body extents. The pending `_Tidy` and range
+`erase` match 56 and 199 bytes in the positional comparison. The joined
+peer range `erase` still emits 215 bytes, and the peer `_Tidy` uses a
+different saved register. In the lifetime-only control both outer range
+bodies have the native 199-byte shape. Do not select the provider until the
+full caller, range and single-position chain, including EH, has been replayed.
+
+See `build/receive-next/goal_udp_tree_range_boundary.py` and
+`build/receive-next/goal-udp-tree-range-children.log`. The native range loop
+also resolves the two distinct single-position entries: `0x00413BB6` calls
+`0x00413420` from the peer range, while `0x00413DC6` calls `0x00414110` from
+the pending range. That is a stronger owner observation than an isolated
+714-byte match from a layout-compatible specialization.
 
 ## Earlier: response-code scope alone changes the send-size slot and unwind
 

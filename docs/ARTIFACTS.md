@@ -15,11 +15,12 @@ before comparing or tracing it. Do not pass `--reuse` when that output is
 missing. The origin-proof commands regenerate their own `proof.json` files.
 
 Scripts in `build/` are private diagnostics, not prerequisites for configured
-builds. Old trial objects, DLLs, maps and import libraries were pruned; their
-sources, recipes and comparison receipts remain. If a replay-only diagnostic
-cannot find an image or object, rerun that trial's build recipe rather than
-reusing an unrelated artifact. Use the configured unit and checked-in EH
-audit for the matched Scenario interpreter.
+builds. Keep the current reproducible reports and any inputs needed for open
+compiler questions. Discard superseded trial DLLs, maps, objects and import
+libraries; keep a recipe or result only when it is useful. If a replay-only
+diagnostic cannot find its image, rebuild that context instead of substituting
+another artifact. Use the configured unit and checked-in EH audit for the
+matched Scenario interpreter.
 
 The retained Design controls are in `build/design-current/cont20-trace/` and
 `build/design-current/cont20-schedule-dag/`. After rebuilding the CSV unit,
