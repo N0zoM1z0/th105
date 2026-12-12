@@ -24,7 +24,12 @@ arms is neutral (65 differences); moving its raw initialization before
 the height test still gives 72. Pairing that shared source with a distinct
 raw row cursor leaves the 128-difference regression, including the common
 entry. All tested forms retain both switches. See
-`build/bitmap-current/goal-bitmap-shared-source-lifetime.log`.
+`build/bitmap-current/goal-bitmap-shared-source-lifetime.log`. Sharing the
+output cursor between the two indexed arms, or between raw indexed and raw
+DWORD, still pulls EDI into the common entry. Moving the indexed cursor copy
+after the height guard does not prevent that. The 121-difference controls
+retain both tables but lose bytes in both raw direct-color arms
+(`build/bitmap-live/{indexed-path-ownership,raw-pair-cursor}.log`).
 
 The target's WORD row index and DWORD byte stride both reuse the incoming
 `bits` slot. They are compatible with each other in the selected C2
@@ -40,7 +45,12 @@ WORD row index and DWORD stride moves the destination load from ESI to
 EDI and regresses the RLE arms. Scoping the row pointers separately does
 not restore it. Keep the 65-difference baseline; see
 `build/bitmap-current/goal-upload-{input-slot-reuse,argument-branch-scope}.log`. See `build/bitmap-current/cont21-rle-{stack-order,scratch}.log`
-and `cont21-raw-cursor-entry.log` in the same directory.
+and `cont21-raw-cursor-entry.log` in the same directory. Sharing only the
+indexed and DWORD `y` counters raises the residual to 74; the DWORD arm
+keeps its six original differences. Splitting the typed rows while sharing
+the WORD and DWORD `y` counters makes the WORD latch match, but again moves
+the DWORD spills. The two fixes cannot be selected independently
+(`build/bitmap-live/row-lifetime.log`).
 
 ## Which spill groups change when the RLE rows are split (2026-12-10)
 
