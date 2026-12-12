@@ -19,6 +19,12 @@ and destination as a typed pair causes the same common-entry changes:
 121 differences if initialized after the height check, 128 before it.
 The byte-pointer row increment alone is neutral. Both switches still match
 (`build/bitmap-current/cont44-indexed-stream-pair.log`).
+Sharing the actual byte source variable between raw and encoded indexed
+arms is neutral (65 differences); moving its raw initialization before
+the height test still gives 72. Pairing that shared source with a distinct
+raw row cursor leaves the 128-difference regression, including the common
+entry. All tested forms retain both switches. See
+`build/bitmap-current/goal-bitmap-shared-source-lifetime.log`.
 
 The target's WORD row index and DWORD byte stride both reuse the incoming
 `bits` slot. They are compatible with each other in the selected C2

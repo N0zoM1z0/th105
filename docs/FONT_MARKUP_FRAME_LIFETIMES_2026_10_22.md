@@ -190,6 +190,11 @@ and adds a five-byte destructor thunk in front of `_Tidy`. Keep the SDK
 container. See `cont8-{ruby-owner,face-height-ref,counted-tag,word-ring}.log`
 in `build/markup-next/`.
 
+Changing the closed parser's formal argument order or using `__cdecl`
+does not preserve the exact renderer. The unchanged declaration still
+matches the caller and leaves 31 parser differences. See
+`build/markup-next/goal-markup-private-argument-birth.log`.
+
 ## Preserve the deque cleanup interface
 
 With the colors in the same CIL input and the token buffer separate, preserve

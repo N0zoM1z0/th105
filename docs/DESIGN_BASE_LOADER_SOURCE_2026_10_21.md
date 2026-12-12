@@ -195,6 +195,13 @@ all retain the 53-byte residual. Moving the shared coordinate into the
 object input record expands the payload. See
 `build/design-current/goal-{number-width-lifetime,design-live-groups}.log`.
 
+The remaining spill order is not sensitive to frame-pointer omission or
+the full-optimization switch. Compiling the same source with `/Oy-`, `/Ox`
+or a local speed pragma keeps the 2,696-byte payload and the same 53
+positional differences. A local size pragma instead outlines enough code
+to shrink the payload to 1,724 bytes. Keep the existing compiler settings;
+see `build/design-current/goal-design-local-opt.log`.
+
 ### The real class vtable does not change the loader's stack order
 
 Linking the real result-screen constructor and the other

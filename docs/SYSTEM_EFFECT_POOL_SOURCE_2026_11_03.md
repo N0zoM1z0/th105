@@ -67,6 +67,12 @@ than EBP. The vptr store at `0x00456C25` consequently uses `[EDI]` instead
 of `[EBP+0]` and is the only instruction that changes width. See
 `build/system-pool-work/sol303-main-edges.json`.
 
+Naming the incremented generation for the range test and writing an
+explicit, otherwise empty SystemEffectObject constructor are byte-neutral.
+Keeping the incremented generation live through publication changes the
+496-byte candidate's scheduling but does not recover the register roles.
+See `build/system-pool-work/goal-pool-generation-value.log`.
+
 The published WORD writes and generation extraction are not driving the
 allocation: the `memcpy`/shift form used by the exact weather pools compiles
 byte-identically here. So do RTM, visibility of the actual animation-state
