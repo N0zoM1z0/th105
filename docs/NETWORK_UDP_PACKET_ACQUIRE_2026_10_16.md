@@ -1,5 +1,32 @@
 # UDP packet slot acquisition
 
+## Match the sender's range erase and packet deque growth
+
+Both exact UDP senders call the same 106-byte `deque<unsigned>::erase`
+wrapper at `0x004172C0`. Its call at `0x0041731C` reaches the 456-byte range
+erase. In a separate link of the unmodified sender source, retain the
+ordinary ABIs of `copy`, `copy_backward` and their two checked random-access
+layers. That keeps the hidden result pointer on the stack; default LTCG
+passes it in EAX and changes both range branches. The erase and all six
+copy bodies now match, including their named calls and alignment. All five
+configured sender peers remain exact.
+
+The same image matches the packet deque's 347-byte `_Growmap` at
+`0x00417AF0`. Its typed maximum is `UINT_MAX / 0x41C`, the size of a packet;
+it has seven relative calls, no HIGHLOW fields, and five INT3 bytes.
+The push at `0x00417A30` still omits the native `ECX=1` call to the packet
+allocator. Neither that push nor the 410-byte acquisition is selected as
+exact here.
+
+```sh
+timeout 100s nice -n 19 scripts/repo-python scripts/compare-network-token-erase.py
+```
+
+Use the configured sender MAP to identify the four real copy instantiations.
+The tool builds a separate verified image under `build/network-token-erase/`.
+Pass `--replay` to check that image again without compiling. See
+`build/receive-next/goal-network-token-erase-proof.json`.
+
 ## LTCG trial in the sender unit (2026-12-08, reverted)
 
 As a private callee of the exact `send_client`, with `/GS` and the static

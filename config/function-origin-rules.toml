@@ -1547,6 +1547,26 @@ required_direct_edges = [
 ]
 
 [[rules]]
+id = "vc8-udp-deque-erase-and-growth-106a"
+addresses = ["0x00417330", "0x00417AF0"]
+expected_count = 2
+expected_bytes = 803
+expected_names = ["sub_417330", "sub_417AF0"]
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+evidence = "scripts/compare-network-token-erase.py reproduces the complete checked unsigned-deque range erase through exact sender callers and the stock packet-deque map growth, including named call destinations and alignment. Retaining ordinary checked-copy return-pointer ABIs restores the native erase without changing its stock C++ implementation."
+required_body_hashes = [
+ { address = "0x00417330", size = 456, sha256 = "b36c7271f734ae1626644333cbfb626c92ee029aed66569e227e5f6799e1cfa4" },
+ { address = "0x00417AF0", size = 347, sha256 = "9108a38737644463beb747c06870f8c8731c463c0cbf29a269b772df98b01366" },
+]
+required_direct_edges = [
+ { caller = "0x004172C0", site = "0x0041731C", target = "0x00417330" },
+ { caller = "0x00417A30", site = "0x00417A43", target = "0x00417AF0" },
+]
+
+[[rules]]
 id = "vc8-vector-uint-push-back-caller-identity-106a"
 addresses = ["0x0040DCF0"]
 expected_count = 1

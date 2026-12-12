@@ -523,7 +523,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00417200,compiler_generated,characters,exclude,observed,vc8-generated-character-object-ex-deque-comdats-106a
 0x00417240,compiler_generated,runtime,exclude,observed,vc8-generated-roster-object-spawns-std-comdats-106a
 0x004172C0,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
-0x00417330,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00417330,compiler_generated,runtime,exclude,observed,vc8-udp-deque-erase-and-growth-106a
 0x00417500,compiler_generated,runtime,exclude,observed,vc8-generated-roster-object-spawns-std-comdats-106a
 0x00417660,authored_game,network,authored,observed,network-udp-packet-acquire-authored-106a
 0x00417800,authored_game,assets,authored,observed,resource-handle-lookup-authored-106a
@@ -532,7 +532,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004179D0,compiler_generated,vc8_stl,exclude,observed,linked-packet-deque-back-106a
 0x00417A30,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x00417A90,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
-0x00417AF0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00417AF0,compiler_generated,runtime,exclude,observed,vc8-udp-deque-erase-and-growth-106a
 0x00417C50,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x00417D10,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x00417DD0,unknown,,review,unknown,ida-1.06a-initial-inventory
