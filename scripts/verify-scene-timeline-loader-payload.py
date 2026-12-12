@@ -53,7 +53,8 @@ def verify_entry_construction(reader, read, loader):
     invalid = '__invalid_parameter_noinfo'
     code, eh = [], []
 
-    def replay(sym, address, size, fields, *, executable=True, complete=True, pad=0, catch=0, tail=False):
+    def replay(sym, address, size, fields, *, executable=True, complete=True, pad=0, catch=0, tail=False,
+               entries=(), alignment=()):
         section, symbol = reader.section(sym), reader.symbol(sym)
         require(bool(section.characteristics & 0x20000000) == executable and
                 (not complete or section.raw_size - symbol.value == size + pad),
@@ -76,14 +77,18 @@ def verify_entry_construction(reader, read, loader):
                 decode_closed_body(raw[:catch], address)
                 straight_throw(raw[catch:size], address + catch, 0x68a153)
             else:
-                decode_closed_body(raw[:size], address, tail=tail)
+                decode_closed_body(raw[:size], address, tail=tail, extra_entries=entries,
+                                   alignment_sites=set(alignment))
         return dict(symbol=sym, address=hex(address), size=size, coff_padding=pad,
                     sha256=hashlib.sha256(raw[:size]).hexdigest(), relocations=fields)
 
+    def gs_handler(sym, handler, info):
+        eh.append(replay('__ehhandler$' + sym, handler, 27, [(13, 20, '@__security_check_cookie@4', 0x689d25),
+                    (18, 6, '__ehfuncinfo$' + sym, info), (23, 20, '___CxxFrameHandler3', 0x6899e7)], tail=True))
+
     def cleanup(sym, handler, info, unwind, action=None, *, catch=None):
         h, fi, uw = (prefix + sym for prefix in ('__ehhandler$', '__ehfuncinfo$', '__unwindtable$'))
-        eh.append(replay(h, handler, 27, [(13, 20, '@__security_check_cookie@4', 0x689d25),
-                    (18, 6, fi, info), (23, 20, '___CxxFrameHandler3', 0x6899e7)], tail=True))
+        gs_handler(sym, handler, info)
         info_refs = [(8, 6, uw, unwind)]
         unwind_refs = []
         if action:
@@ -131,6 +136,56 @@ def verify_entry_construction(reader, read, loader):
     cleanup(node, 0x6ba7a0, 0x6e031c, 0x6e02f8, catch=(0x454010, 0x7f, 0x6e0308, 0x6e02e8))
     code.append(replay(push, 0x4540b0, 50, [(21, 20, node, 0x454010),
                 (32, 20, '?_Incsize@' + list_type + 'IAEXI@Z', 0x451160)]))
+    for elem, ty, value, forward, address, size, count, handler, info, unwind, table, catches, rethrows, align in (
+        ('I', deque_u, 'I', 0x452da0, 0x451e30, 1818, 53, 0x6ba6c0, 0x6e0108, 0x6e00e8, 0x6e012c,
+         ((0x278, 0x6e00d8), (0x5bf, 0x6e00c8)), (0x293, 0x5e0), ()),
+        ('VCSpriteEx', deque_s, 'VCSpriteEx@@', 0x452e00, 0x452550, 1819, 57, 0x6ba6e0, 0x6e0194, 0x6e0174, 0x6e01b8,
+         ((0x2a1, 0x6e0164), (0x5c7, 0x6e0154)), (0x2c0, 0x5e2), (0x4529aa,)),
+    ):
+        scalar = elem == 'I'
+        wrapper = definition('??$insert@V?$_Deque_const_iterator@' + elem)
+        insert = definition('??$_Insert@V?$_Deque_const_iterator@' + elem)
+        code.append(replay(wrapper, forward, 88, [(81, 20, insert, address)]))
+        roles = {
+            invalid: 0x68a143, throw: 0x68a153,
+            '?push_front@' + ty + 'QAEXAB' + value + '@Z': 0x451af0 if scalar else 0x451b70,
+            '?push_back@' + ty + 'QAEXAB' + value + '@Z': 0x417240 if scalar else 0x451bd0,
+            '?pop_front@' + ty + 'QAEXXZ': 0x417200 if scalar else 0x4505a0,
+            '?pop_back@' + ty + 'QAEXXZ': 0x413df0 if scalar else 0x41eb50,
+            definition('??A?$_Deque_iterator@' + elem): 0x4507b0 if scalar else 0x4509d0,
+            definition('??$copy@V?$_Deque_iterator@' + elem): 0x417950 if scalar else 0x451060,
+            definition('??$copy_backward@V?$_Deque_iterator@' + elem): 0x4178d0 if scalar else 0x4510e0,
+            definition('??$copy@V?$_Deque_const_iterator@' + elem): 0x5ae3c0 if scalar else 0x451060,
+        }
+        if not scalar:
+            roles.update({'?_Growmap@' + ty + 'IAEXI@Z': 0x451880,
+                          '??2@YAPAXI@Z': 0x689dcb, '??0CSpriteEx@@QAE@ABV0@@Z': 0x450640})
+        calls = [(o, k, s, roles[s]) for o, k, s in reader.refs(insert, size) if k == 20]
+        require(len(calls) == count and tuple(o - 1 for o, _, s, _ in calls if s == throw) == rethrows,
+                'timeline range insert call inventory differs')
+        require(set(roles) == {s for _, _, s, _ in calls}, 'timeline range insert call roles differ')
+        expected_refs = [(6, 6, '__ehhandler$' + insert, handler), (24,) + cookie, *calls]
+        code.append(replay(insert, address, size, expected_refs,
+                          entries=tuple(address + off for off, _ in catches), alignment=align))
+        gs_handler(insert, handler, info)
+        fi, uw, tr = (prefix + insert for prefix in ('__ehfuncinfo$', '__unwindtable$', '__tryblocktable$'))
+        section = reader.symbol(fi).section_number
+        require([(reader.symbol(sym).section_number, reader.symbol(sym).value) for sym in (uw, fi, tr)] ==
+                [(section, 32), (section, 64), (section, 100)], 'timeline range EH layout differs')
+        eh.append(replay(fi, info, 36, [(8, 6, uw, unwind), (16, 6, tr, table)], executable=False, complete=False))
+        eh.append(replay(uw, unwind, 32, [], executable=False, complete=False))
+        table_refs = []
+        for i, (off, descriptor) in enumerate(catches):
+            catch_sym = '__catch$' + insert + f'${2 * i}'
+            catch_info = '__catchsym$' + insert + f'${i + 4}'
+            require(reader.symbol(catch_sym).section_number == reader.symbol(insert).section_number and
+                    reader.symbol(catch_sym).value - reader.symbol(insert).value == off and
+                    reader.symbol(catch_info).section_number == section and reader.symbol(catch_info).value == (1 - i) * 16,
+                    'timeline range insert catch root differs')
+            table_refs.append((i * 20 + 16, 6, catch_info, descriptor))
+            eh.append(replay(catch_info, descriptor, 16, [(12, 6, catch_sym, address + off)],
+                             executable=False, complete=False))
+        eh.append(replay(tr, table, 40, table_refs, executable=False))
     return dict(code=code, eh=eh)
 
 
