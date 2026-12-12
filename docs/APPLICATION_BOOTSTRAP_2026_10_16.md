@@ -1,5 +1,23 @@
 # Application bootstrap and its private helper island
 
+## Give the scene manager its native global RTTI
+
+`WinMain` allocates the four-byte `::CSceneManager`, derived from
+`::ISceneManager`. The selected source now uses those global types; the
+`th105` names are source aliases. The actual VC8 COFF `WinMain` emits the
+five-slot table at `0x006C74AC`, the locator at `0x006DBD58`, and both native
+type names, `.?AVCSceneManager@@` and `.?AUISceneManager@@`. The table and
+RTTI graph match **200 bytes with 19 DIR32 fields**. The factory at
+`0x0041E320` also matches its full **366-byte EH graph**: the GS handler,
+FuncInfo, unwind map and all sixteen delete actions, with 36 relocations
+replayed. See `build/scene-manager-global/{rtti,factory-eh}.json`.
+
+All nineteen accepted functions in the affected units still match,
+including the 695-byte `WinMain` and the five manager methods. The merged
+application and CSV range checks also pass. The bootstrap still differs in
+only the same six virtual-dispatch bytes; the control worker is unchanged
+at 774 emitted bytes. `CFade` still uses the project namespace.
+
 ## Publish the back-buffer width in each branch
 
 The graphics initializer at `0x004147E0` matches all **547 bytes** in
@@ -41,10 +59,9 @@ member boundary. A coherent VC8 RTM build of the two bootstrap CIL inputs
 with the same SP1 headers and donors also retains the six differences.
 See `build/bootstrap-live/{winmain-control-proof.json,winmain-abstract-control.log,profile.log}`.
 
-The target tables at `0x006C74AC` and `0x006C74C4` name global-scope
-`CSceneManager` and `CFade`. Their base descriptors name global-scope
-`ISceneManager` and `IFade`. The scratch abstract interfaces are not used
-as evidence for the bases' original method declarations.
+The fade table at `0x006C74C4` names global-scope `CFade` and `IFade`.
+The scratch abstract interfaces do not establish the bases' original
+method declarations.
 
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 

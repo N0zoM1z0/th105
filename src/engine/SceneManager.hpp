@@ -1,7 +1,6 @@
 #pragma once
 
-namespace th105 {
-
+// The WinMain allocation uses the global types recorded in native RTTI.
 struct ISceneManager {
     virtual void initialize();
     virtual void shutdown();
@@ -18,6 +17,10 @@ public:
     virtual unsigned char render();
     virtual void *create_scene(int scene);
 };
+
+namespace th105 {
+using ::ISceneManager;
+using ::CSceneManager;
 
 typedef char SceneManagerInterfaceSize[sizeof(ISceneManager) == 4 ? 1 : -1];
 typedef char SceneManagerAllocationSize[sizeof(CSceneManager) == 4 ? 1 : -1];

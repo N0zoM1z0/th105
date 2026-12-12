@@ -19,8 +19,11 @@ struct CBattleCL { unsigned char bytes[0x0C]; CBattleCL(); };
 struct CLoadingWatch { unsigned char bytes[0x0A4]; CLoadingWatch(); };
 struct CBattleWatch { unsigned char bytes[0x08]; CBattleWatch(); };
 
+} // namespace th105
+
 void *CSceneManager::create_scene(int scene)
 {
+    using namespace th105;
     switch (scene) {
     case 0: return new CLogo;
     case 1: return new Opening;
@@ -40,6 +43,4 @@ void *CSceneManager::create_scene(int scene)
     case 15: return new CBattleWatch;
     default: return 0;
     }
-}
-
 }

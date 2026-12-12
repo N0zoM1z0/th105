@@ -5,10 +5,12 @@
 #include "engine/CriticalSectionWrapper.hpp"
 #include <list>
 
+class CSceneManager;
+
 namespace th105 {
 class IScene;
-class CSceneManager;
 class CFade;
+using ::CSceneManager;
 
 // Native application singleton at 702820. Its shutdown method is separate
 // from the automatic member destruction registered with the CRT.
