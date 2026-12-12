@@ -18995,7 +18995,16 @@ address = "0x00408080"
 symbol_base = "_application_commit_pending_scene"
 export_name = "application_commit_pending_scene"
 rel32_targets = [
-  "?retire_scene@th105@@YGXAAV?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@ABQAVIScene@1@@Z=0x004089C0",
+  "?push_back@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@QAEXABQAVIScene@th105@@@Z=0x004089C0",
+]
+
+[[units.cross-v106a-application-scene-lifecycle.functions]]
+address = "0x004089C0"
+symbol_base = "?push_back@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@QAEXABQAVIScene@th105@@@Z"
+private_from = { caller = "0x00408080", site = "0x004080DF", through_exact_caller = true }
+rel32_targets = [
+  "?_Buynode@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@2@PAU342@0ABQAVIScene@th105@@@Z=0x004129E0",
+  "?_Incsize@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0",
 ]
 
 [[units.cross-v106a-application-scene-lifecycle.functions]]

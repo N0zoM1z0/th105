@@ -19,6 +19,23 @@ the back edges, and writes extra EH states. Keep the selected 771-byte
 source for now and use the 118-byte prefix as the startup witness. See
 `build/worker-current/{owner-layout,leading-snapshot,short-caption}-continue6.log`.
 
+## A local notifier reference restores the running test in a control
+
+In the scalar-readiness, 256-byte-caption control, split notification into
+pending and presentation-failure paths. Borrow the actual `SetEvent` function
+locally on the failure path. VC8 then clears EBX after listener creation and
+uses the native immediate-zero test for `running_04c`. The first **122 bytes**
+match through that compare with all five relocations replayed. The immediate
+presentation path also clears EBX after its wait, but the other path clears
+it before waiting. The two `SetEvent` calls do not merge, and the complete
+body remains 783 bytes. Keep the configured worker unchanged.
+
+An explicit read of the published control FPS restores the three counter
+registers in a separate control, but it still pushes the caption arguments
+in different register roles. Taking the event handle by volatile read does
+not merge the two notification paths. See `build/worker-current/goal-notify-startup-proof.json`,
+`goal-notify.log` and `goal-{fps,event}.log` in that directory.
+
 ## The catch table can match while the continuation moves
 
 In a separate VC8 link with the real control callback and scene, scheduler,

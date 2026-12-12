@@ -1,7 +1,7 @@
 # Application scene handoff and retirement
 
-Both functions are canonical exact; the commit since 2026-12-09, see
-[the last section](#scene-commit-exact-through-inherited-alignment-2026-12-09).
+Both scene roots are canonical exact. The checked list append also matches
+as the stock SDK method in the actual bootstrap link.
 
 ## Observed target
 
@@ -57,10 +57,26 @@ push_back/_Insert/_Incsize sequence corroborates those operations. Raw 154-byte
 `40C6D0` checks `3fffffff - size < 1`, builds the list length error on failure,
 otherwise increments size by 1 and returns without a count argument. These
 private entry shapes differ from ordinary standalone template methods.
-Both helper origin rows remain in review; semantic corroboration alone is not
-new exclusion or authored credit.
 
-## Keep the native outlined list insertion
+## Call the stock checked list append directly
+
+The real bootstrap link outlines the ordinary `retired_scenes_084.push_back`
+without a wrapper or a source alignment annotation. The complete **53-byte**
+`std::list<IScene *>::push_back` uses the target's eight-byte frame and
+private EAX value-reference entry. The exact caller at `0x004080DF` selects
+it, and the comparison replays both the node allocation and size-growth calls.
+Without this link context the old wrapper was useful for finding the boundary;
+removing just its alignment makes a 13-byte forwarding body and changes the
+caller from 148 to 154 bytes.
+
+Build `cross-v106a-application-scene-lifecycle --compare --json` to replay
+all three functions. Both authored scene roots remain exact (148 and 281
+bytes). In the same link, the 790-byte control worker and its EH regions are
+unchanged after replaying the shifted scene call.
+See `build/scene-current/goal-retire-{configured,worker-consumer}.json`. The
+53-byte append is compiler-generated and excluded from authored totals.
+
+## Earlier: outline list insertion while recovering the caller
 
 `Application_commit_pending_scene` now emits the native 148 bytes instead of
 189, with **30 differences** after replaying its call and data relocations.
