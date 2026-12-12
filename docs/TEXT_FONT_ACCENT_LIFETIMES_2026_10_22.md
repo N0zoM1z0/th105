@@ -40,6 +40,15 @@ branch displacement differs because the destination setup moves its
 preheader by four bytes. Keep the selected 68-difference source. See
 `build/markup-next/cont47-accent-{diff,offset-state}.log`.
 
+Grouping the origin subtraction, ascent addition and pitch product does
+recover an in-place `IMUL`, but into EAX. The compiler no longer caches
+incoming Y in EBX; it saves EBX for the GDI byte count instead. That build
+also jumps over a seven-byte alignment LEA before the pixel loop, unlike
+the target's fall-through. Borrowing the clip Y through the same reference
+or changing the byte-count typedef does not avoid the gap. Work on the
+live Y before the second query, not on the spelling of the multiply
+(`build/font-live/accent-{pitch,row}.log`).
+
 Scope: `TextFont_draw_text_accent_dot @ 0x00411DF0`, Japanese 1.06a target
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 ## Keep the relative bearing until the upper clip has passed

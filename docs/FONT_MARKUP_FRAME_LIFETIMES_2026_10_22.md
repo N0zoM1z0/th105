@@ -222,6 +222,13 @@ does not preserve the exact renderer. The unchanged declaration still
 matches the caller and leaves 31 parser differences. See
 `build/markup-next/goal-markup-private-argument-birth.log`.
 
+Routing `<br>` and Ruby to the common consumed-text exit with explicit
+jumps, including the missing-argument path, also leaves 31 differences
+and all four unwind actions intact. Returning `length + 1` directly from
+both tags changes the allocation cleanup earlier in the function. Keep
+the common exit; changing its source spelling does not separate the cursor
+register lifetimes (`build/font-live/dispatch.log`).
+
 ## Preserve the deque cleanup interface
 
 With the colors in the same CIL input and the token buffer separate, preserve
