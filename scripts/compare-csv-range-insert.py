@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Rebuild and compare the stock VC8 CSV string deque range insertion."""
+import argparse
 import hashlib
 import json
 import os
@@ -25,9 +26,12 @@ DEQUE = "@?$deque@V?$basic_string"
 CALLS = {
     0x4020D0: "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z",
     0x402810: PLACEMENT_DELETE,
+    0x40E5B0: "??$_Allocate@PAV?$basic_string",
     0x40F8F0: "?push_back" + DEQUE,
     0x40FE30: "?_Growmap" + DEQUE,
     0x410190: "?pop_back" + DEQUE,
+    0x4101F0: "?_Xlen" + DEQUE,
+    0x410430: "??$_Construct@V?$basic_string",
     0x410600: INSERT,
     0x410E20: "?push_front" + DEQUE,
     0x410E80: "?pop_front" + DEQUE,
@@ -43,6 +47,7 @@ CALLS = {
     0x6899E7: "___CxxFrameHandler3",
     0x689D25: "@__security_check_cookie@4",
     0x689DCB: "??2@YAPAXI@Z",
+    0x689EB0: "_memmove_s",
     0x68A143: "__invalid_parameter_noinfo",
     0x68A153: "__CxxThrowException@8",
 }
@@ -166,11 +171,13 @@ def inspect_cfg(raw, start, catches, throw):
             "range insert catch endings or loop alignment differ")
 
 
-def qualify(stem):
+def qualify(stem, *, outlined_pushes=False):
     image, maps = stem.with_suffix(".dll"), stem.with_suffix(".map")
     c = core.comparator()
     target_hash = c.verify_target()
     pe = pefile.PE(str(image))
+    require(pe.FILE_HEADER.Machine == 0x14c and pe.OPTIONAL_HEADER.Magic == 0x10b and
+            pe.FILE_HEADER.Characteristics & 0x2000, "range comparison needs an x86 PE32 DLL")
     text = maps.read_text()
     functions, symbols = core.parse_map(text), core.parse_map_symbols(text)
     decoder = capstone.Cs(3, 4)
@@ -285,11 +292,44 @@ def qualify(stem):
         core.decode_closed_body(c.target_bytes(target, size), target)
         code(at, target, raw)
         padding(at + size, target + size, -(target + size) % 16)
+    if outlined_pushes:
+        for target, size in ((0x40f8f0, 91), (0x410e20, 92), (0x40fe30, 341)):
+            at, _ = named(member_symbol(symbols, target))
+            body = core.linked_body(pe, functions, at)
+            require(len(body) == size, f"incomplete outlined body at {target:#x}")
+            core.decode_closed_body(body, at)
+            code(at, target, body)
+            padding(at + size, target + size, -(target + size) % 16)
+
+        ctor, ctor_name = named(member_symbol(symbols, 0x410430))
+        ctor_handler, _ = named("__ehhandler$" + ctor_name)
+        action, _ = named("__unwindfunclet$" + ctor_name + "$0")
+        ctor_body = core.linked_body(pe, functions, ctor)
+        handler_body = core.linked_body(pe, functions, ctor_handler)
+        require(len(ctor_body) == 97 and len(handler_body) == 27 and
+                ctor_handler - action == 17, "wrong string construction body or EH extent")
+        core.decode_closed_body(ctor_body, ctor)
+        code(ctor, 0x410430, ctor_body, [(3, ctor_handler, 0x6ba781), (16, cookie, 0x6f7a88)])
+        padding(ctor + 97, 0x410491, 15)
+        code(action, 0x6ba770, read(action, 17))
+        info = word(ctor_handler + 18)
+        unwind = word(info + 8)
+        code(ctor_handler, 0x6ba781, handler_body, [(18, info, 0x6e02c4)], tail=True)
+        data(info, 0x6e02c4, 36, [(8, unwind, 0x6e02bc)])
+        data(unwind, 0x6e02bc, 8, [(4, action, 0x6ba770)])
     return dict(target_sha256=target_hash, image_sha256=core.sha(image), map_sha256=core.sha(maps),
                 symbol=symbol, regions=regions)
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--merged-image", type=Path,
+                        help="replay a prepared range link, requiring both outlined pushes and their callees")
+    args = parser.parse_args()
+    if args.merged_image:
+        require(args.merged_image.suffix.lower() == ".dll", "merged image must be a linked DLL with an adjacent MAP")
+        print(json.dumps(qualify(args.merged_image.with_suffix(""), outlined_pushes=True), indent=2))
+        return
     work = core.ROOT / "build/csv-range-insert"
     work.mkdir(exist_ok=True)
     unit = load_manifest()["units"][UNIT]

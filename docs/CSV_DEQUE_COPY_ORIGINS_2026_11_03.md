@@ -156,3 +156,17 @@ Evidence: `build/csv-load-work/goal-csv-merged-context/` contains
 `combined.callers.json`, `row-growmap.proof.json` and `goal-row-deque-copy.json`,
 all bound to the same image hash. The configured CSV link is unchanged;
 before replacing it, compare the affected roots outside this caller chain.
+
+Rebuilding the five context inputs whose provenance was stale reproduced
+the 102,574 estimate, limit 79, and exact range and caller results. To
+replay the complete range in that prepared image, including both outlined
+pushes, the 341-byte growth routine, and the string constructor's EH:
+
+```sh
+scripts/repo-python scripts/compare-csv-range-insert.py --merged-image \
+  build/csv-load-work/goal-csv-fresh-context/combined.dll
+```
+
+The replayer uses the adjacent MAP and checks 45 linked regions. It rejects
+the insufficient push extent in the smaller size-biased link, even though
+that link's parent and both copy chains match.
