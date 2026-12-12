@@ -249,7 +249,10 @@ The 16-byte rectangle's field types do not move those homes. Rebuilding
 both the loader and its native vector providers with signed `long` in
 place of the four signed `int` fields, or just the coordinate or dimension
 pair, keeps the same 2,696-byte extent and 53 positional differences.
-See `build/design-current/goal-design-rectangle-record-type.log`.
+Separating the coordinates and dimensions into nested pairs is also
+neutral when the vector allocator and destructor use the same type.
+See `build/design-current/goal-design-rectangle-record-type.log` and
+`build/design-owner-live/rectangle-subobjects.log`.
 
 ### The embedded number has native RTTI in the loader link
 

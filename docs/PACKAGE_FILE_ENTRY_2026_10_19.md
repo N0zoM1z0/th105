@@ -23,6 +23,10 @@ or after its current TU, leaves the same seven differences with both VC8 RTM
 and SP1 compilers and the same CRT link inputs. Keep the existing layout and
 investigate the two register choices separately. See `goal-opener-selected/c2.log`
 and `goal-opener-cil-context.log` under `build/package-node-work/`.
+The VC8 aliases `_strcmpi`, `stricmp` and `strcmpi` resolve to the same
+`libcmt:stricmp.obj` entry. Using them for the tail comparison or both
+comparisons leaves the same seven differences
+(`build/design-owner-live/opener-crt-names.log`).
 
 All 28 accepted CSV entries and 27 exact direct consumer entries remain
 exact. The merged CSV, Design, font and application replays also pass on
