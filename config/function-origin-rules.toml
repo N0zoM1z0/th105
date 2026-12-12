@@ -1619,7 +1619,19 @@ origin = "compiler_generated"
 subsystem = "runtime"
 disposition = "exclude"
 confidence = "observed"
-evidence = "Canonical-exact CFileList owners carry the complete current VC8 std::deque<std::string>::_Growmap decorated identity to 0x0040FE30. Three independent tracked VC8 objects emit the same 341-byte _Growmap symbol, each calling the corresponding decorated deque<string>::_Xlen helper; fresh _Xlen is 118 bytes versus target 123 because of private SEH/string-error shaping. Target 0x004101F0 builds the deque length-error exception path. Template identity and target STL semantics prove compiler ownership; no authored or byte-exact credit is assigned."
+evidence = "The real markup parser calls the 341-byte VC8 string-deque growth helper. The same linked graph reproduces the 123-byte _Xlen, its 79 EH bytes and its length_error metadata; the checked map allocator also matches all 90 bytes. See docs/FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md."
+required_body_hashes = [
+  { address = "0x0040FE30", size = 341, sha256 = "c4d7977d2fa69fb4a19ad978bdda5c363a5d3773d947bcf7d3cabd5930b7e78b" },
+  { address = "0x004101F0", size = 123, sha256 = "c46b1cfba3fd5138d3622c9a3cb4ad7abaa1b6b7b4033e0ed3c92a3838bce775" },
+]
+required_direct_edges = [
+  { caller = "0x00411FA0", site = "0x004120CF", target = "0x0040FE30" },
+  { caller = "0x0040FE30", site = "0x0040FE4B", target = "0x004101F0" },
+]
+required_dword_values = [
+  { address = "0x004101F9", value = "0x006BDFA8" },
+  { address = "0x006BDFBA", value = "0x006E4644" },
+]
 
 [[rules]]
 id = "wave-data-resource-loaders-authored-106a"

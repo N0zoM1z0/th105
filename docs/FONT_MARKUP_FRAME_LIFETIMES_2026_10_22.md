@@ -109,7 +109,10 @@ so the source height is assigned EDX. The face address remains there through
 input. The traced link reproduces the full parser bytes and cleanup;
 see `build/markup-next/cont8-face-schedule/{trace.log,replay.json}`. To reuse
 ECX as the target does, the two lifetimes must already be disjoint at
-register allocation.
+register allocation. Borrowing the two cursor fields together or sharing a
+reference to the source height between `br` and Ruby does not change the
+31-byte residual. Sharing the whole config changes the frame instead; see
+`build/markup-next/cont43-shared-cursor-borrows.log`.
 
 Passing the line deltas by value through an inlined helper is byte-neutral.
 Binding the checked Ruby reading before saving X changes more of the caller
@@ -698,6 +701,27 @@ leaves the body ten bytes short. Keep the separate COFF parser and use the
 allocation-to-copy window to distinguish future frame changes. The replay
 logs are `sol-turn30-{token-owner,cil-abi,consumed-exit,token-assign}.txt`
 under `build/font-markup-work/`.
+
+## Replay the parser's complete deque growth chain
+
+The current renderer link matches all **341 bytes of `_Growmap @ 0x0040FE30`**
+through the parser's call at `0x004120CF`. Its seven calls include the
+**123-byte `_Xlen @ 0x004101F0`** and the **90-byte cdecl map allocator
+at `0x0040E5B0`**. The replay checks 554 code bytes, 16 alignment bytes
+following `_Growmap` and `_Xlen`, all 79 `_Xlen` EH bytes and both
+`length_error` and `bad_alloc` throw records. The length helper shares the
+scalar vector's native EH graph, but pushes the distinct `deque<T> too long`
+literal. The COFF allocator has a different following function placement;
+its proof ends at the final throw call.
+
+```sh
+scripts/repo-python scripts/compare-font-deque-growth.py
+```
+
+Use the built `exact-first-text-font-renderer` artifact. The comparison
+attests the parser's linked source and actual growth edge first. No source
+changes were needed in this graph, and the authored parser remains at 31
+byte differences. See `build/markup-next/cont43-growth-proof.json`.
 
 ## The CSV graph recovers the shared deque growth routine
 
