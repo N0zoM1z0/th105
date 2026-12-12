@@ -139,14 +139,24 @@ def witness(core, function, pe, game, functions, exports, cil_owner, start, raw,
         decoded = instructions(body, helper)
         last = decoded[-1]
         destination = last.operands[0].imm if last.operands and last.operands[0].type == capstone.x86.X86_OP_IMM else 0
-        thunk = pe.get_data(destination - core.IMAGE_BASE, 6) if destination >= core.IMAGE_BASE else b""
-        if len(thunk) != 6 or thunk[:2] != b"\xff\x25" or functions.get(destination) != [("__CxxThrowException@8", "msvcrt:MSVCR80.dll")]:
-            raise ValueError("vector error must call the genuine pinned CRT throw import")
-        cell = struct.unpack_from("<I", thunk, 2)[0]
-        imports = [(dll.dll.decode().lower(), entry.name) for dll in pe.DIRECTORY_ENTRY_IMPORT
-                   for entry in dll.imports if entry.address == cell]
-        if imports != [("msvcr80.dll", b"_CxxThrowException")]:
-            raise ValueError("vector error CRT throw IAT identity disagrees")
+        throw_symbol = "__CxxThrowException@8"
+        if functions.get(destination) == [(throw_symbol, "libcmt:throw.obj")]:
+            from linked_bad_alloc_origins import throw_witness
+            symbols = {throw_symbol: [(at, owner) for at, aliases in functions.items()
+                                     for name, owner in aliases if name == throw_symbol]}
+            static_throw = throw_witness(pe, game, functions, symbols, read_target)
+            throw_source = dict(source_static_throw=static_throw)
+        else:
+            thunk = pe.get_data(destination - core.IMAGE_BASE, 6) if destination >= core.IMAGE_BASE else b""
+            if (len(thunk) != 6 or thunk[:2] != b"\xff\x25"
+                    or functions.get(destination) != [(throw_symbol, "msvcrt:MSVCR80.dll")]):
+                raise ValueError("vector error must call the genuine pinned CRT throw import or static member")
+            cell = struct.unpack_from("<I", thunk, 2)[0]
+            imports = [(dll.dll.decode().lower(), entry.name) for dll in pe.DIRECTORY_ENTRY_IMPORT
+                       for entry in dll.imports if entry.address == cell]
+            if imports != [("msvcr80.dll", b"_CxxThrowException")]:
+                raise ValueError("vector error CRT throw IAT identity disagrees")
+            throw_source = dict(source_throw_import=hex(destination))
         straight_throw(body, helper, destination)
         def read(address, count):
             if not core.IMAGE_BASE <= address <= address + count <= core.IMAGE_BASE + pe.OPTIONAL_HEADER.SizeOfImage:
@@ -195,7 +205,7 @@ def witness(core, function, pe, game, functions, exports, cil_owner, start, raw,
         reports.append(dict(kind=contract["kind"], source_site=hex(jumps[0].address), target_site=contract["site"],
             symbol=symbol, source_helper=hex(helper), target_helper=hex(helper_target),
             source_helper_sha256=hashlib.sha256(body).hexdigest(), target_helper_sha256=helper_sha,
-            source_throw_import=hex(destination), target_throw=hex(THROW),
+            **throw_source, target_throw=hex(THROW),
             target_throw_sha256=THROW_SHA, target_record_sha256=RECORD_SHA,
             catchable_types=types, source_message=hex(messages[0]), source_throw_info=hex(infos[0]),
             scope="noreturn/error-role witness only; no helper/EH exact or origin credit"))

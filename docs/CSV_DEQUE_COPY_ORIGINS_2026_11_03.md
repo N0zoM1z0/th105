@@ -166,10 +166,16 @@ bitmap upload retain their previous canonical body hashes and the same
 first differences. See `build/csv-load-work/goal-csv-fresh-context/combined.peers.json`
 and `build/csv-load-work/goal_csv_merged_peer_compare.py`.
 
-The contributed units still need full replay in the merged image. A
-non-relocation instruction scan found no body regressions in their 26
-accepted entries; it does not compare call destinations, EH, or the receive
-loop's owned tails. Keep the configured links until those checks close.
+The seven contributed units keep all 26 accepted entries exact in the
+fresh tracked merge. This includes the receive loop's full 1,480-byte
+switch envelope and the input update's external `_Xran` edge. For the
+latter, the merged image calls the complete, 74-byte static CRT throw
+instead of the DLL thunk. Its noncontinuable record, import, and all call
+and data fields replay. The role proof does not match `_Xran` itself:
+its linked body is 106 bytes against the native 117. Bootstrap's 472-byte
+root remains nonexact. The reports are under `build/csv-range-merged/merged.*.json`;
+these are comparisons of the merged image, not replacements for the
+configured unit receipts.
 
 Rebuild that context from the tracked sources and unit settings with:
 
