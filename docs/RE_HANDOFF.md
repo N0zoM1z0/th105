@@ -59,6 +59,7 @@ units if their own source inputs change.
 | [UDP initializer `0x00412E10`](NETWORK_UDP_INITIALIZE_2026_10_16.md#compare-the-full-initializer-with-the-native-vector-call-and-thread-addresses) | The 441-byte candidate still differs in owner/initial-state register allocation. The separate mixed worker link now matches the assignment, range erase and complete growth chain. |
 | [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switches and raw direct-color arms match. The shared direct-format row takes the incoming `bits` slot before the WORD index or DWORD stride can use it. Splitting declaration scopes did not change that choice. |
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md) | Separate linked controls recover the 118-byte startup or the catch/continuation. The exact EH-table control adds two unwanted state stores. |
+| [Tracked-key vector growth `0x0040A920`](INPUT_TRACKED_KEY_2026_11_04.md#growth-needs-both-_ufill-calls-and-a-one-word-frame) | Compiler-owned, 462 bytes. Outlining both fills recovers the instruction sequence and call graph but leaves an extra stack word and perturbs the caller. Keep the exact registration and insert while resolving the fill's visibility and frame size. |
 | [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md) | Keep the CRC, the exact 117-byte `find` and the registration chain; recover the output offset reload around `SetFilePointer`. |
 
 ## Recent exact checkpoints

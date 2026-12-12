@@ -5668,6 +5668,20 @@ required_body_hashes = [{ address = "0x0040A7F0", size = 126, sha256 = "1ea2f5cd
 required_direct_edges = [{ caller = "0x0040A6C0", site = "0x0040A77C", target = "0x0040A7F0", caller_status = "matching" }]
 
 [[rules]]
+id = "vc8-tracked-key-vector-growth-106a"
+addresses = ["0x0040A920"]
+expected_count = 1
+expected_bytes = 462
+expected_names = ["sub_40A920"]
+origin = "compiler_generated"
+subsystem = "vc8_stl"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The exact checked byte-vector insert calls _Insert_n at 0x0040A836. The VC8 instantiation with _Ufill outlined on both paths reproduces all three exits, the branch graph and all 12 call roles; only stack reservation and displacements differ. See docs/INPUT_TRACKED_KEY_2026_11_04.md."
+required_body_hashes = [{ address = "0x0040A920", size = 462, sha256 = "852d8c80187e61675ed8712523a59a650105b5765cf216cbdcfaf33918da9383" }]
+required_direct_edges = [{ caller = "0x0040A7F0", site = "0x0040A836", target = "0x0040A920", caller_status = "identified" }]
+
+[[rules]]
 id = "profile-ime-window-init-authored-106a"
 addresses = ["0x0040E780"]
 expected_count = 1
