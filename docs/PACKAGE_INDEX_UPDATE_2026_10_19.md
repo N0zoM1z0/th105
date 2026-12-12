@@ -203,6 +203,14 @@ unwind map. The 99-byte constructor at `0x0041D220` matches, including its
 13 alignment bytes. The value-node `_Buynode @ 0x0041CDB0` still emits
 130 bytes including its catch, versus 140 native. Its candidate calls
 `operator new` directly where the target calls the allocator at `0x0041D440`.
+The native nil-node builder at `0x0041D160` calls that same allocator; both
+call sites load `ECX = 1`. Outlining the stock SDK `allocate` or `_Allocate`,
+either locally or in a separate CIL input, still lets LTCG fold the count.
+The outlined member is only 11 bytes rather than the native 81, which checks
+overflow using a runtime count. Those controls shorten the value-node
+builder to 125 bytes and the nil-node builder from 55 to 50. Keep the
+current link until the allocator boundary can preserve the count naturally.
+See `build/package-node-work/cont40-node-controls.log`.
 
 ```sh
 timeout 85s nice -n 19 scripts/repo-python scripts/build.py --unit gpt-web-package-archive-store --compare --json

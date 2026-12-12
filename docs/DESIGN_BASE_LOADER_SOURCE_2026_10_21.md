@@ -81,6 +81,23 @@ unchanged. Next test what changes reference counts or
 which element seeds a color, rather than shuffling declarations within
 a tie. Evidence: `build/design-current/cont35-{seed-size,seed-ties,seed-move-search,publication-blocks}.log`.
 
+Changing reference counts alone is also limited in the current model.
+Holding the 28 memberships fixed and varying the reference counts of up to
+three individual elements by one or two, then recomputing both the birth
+order and final sort, reaches at most 25 native homes. The best two-element
+control increases the object-loop index and the plain-map input pair by
+one reference each (23 homes). This assumes existing order within seed
+rank ties; none of these count changes is a source witness. See
+`build/design-current/cont40-seed-and-weight.log`.
+
+The typed texture result does not supply that change. Passing the handle
+out by its `value` field or by the existing value-return overload leaves
+the spacing-first candidate at 53 differences. Packing the token once
+between texture loading and the error test moves no stack home; it only
+replaces `TEST EAX,EAX` with `CMP EAX,ESI` at `0x0040B1A7`. Publishing the
+packed result at a shared exit changes the loop layout. Keep the existing
+per-path publication (`build/design-current/cont40-texture-result-lifetimes.log`).
+
 The count and handle declarations are not a useful lever on their own.
 Reusing the zero assignment value as the texture loader's result word, or
 using the loader's returned pointer, leaves the spacing-first payload
