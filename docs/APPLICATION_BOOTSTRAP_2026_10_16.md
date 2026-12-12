@@ -31,6 +31,21 @@ first is at `0x00407EE3`. The four accepted linked helpers, COFF window
 paths, scene lifecycle entries and merged CSV/application bodies still
 match. See `build/bootstrap-live/selected*.json`.
 
+Keeping the unexported initializer through the real COFF `WinMain` does
+not change the six encodings. The scratch link uses abstract interface
+views and binds the concrete methods to the native slot addresses. Its
+complete 695-byte caller and call at `0x00665A6A` replay. Giving `WinMain`
+to LTCG instead specializes the receiver to the singleton: the initializer
+grows to 554 bytes and addresses `0x00702828` directly. Keep the ordinary
+member boundary. A coherent VC8 RTM build of the two bootstrap CIL inputs
+with the same SP1 headers and donors also retains the six differences.
+See `build/bootstrap-live/{winmain-control-proof.json,winmain-abstract-control.log,profile.log}`.
+
+The target tables at `0x006C74AC` and `0x006C74C4` name global-scope
+`CSceneManager` and `CFade`. Their base descriptors name global-scope
+`ISceneManager` and `IFade`. The scratch abstract interfaces are not used
+as evidence for the bases' original method declarations.
+
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 
 `exact-first-application-bootstrap-linked` compiles the bootstrap root with
