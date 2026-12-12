@@ -14,8 +14,11 @@ copy as in the target. That increases the differences from 65 to 72 without
 changing other arms. Giving raw indexed input its own output cursor can
 recover the loop's register roles, but also changes the common entry and
 both RLE arms. Track the cursor split and its common-entry lifetime together
-(`build/bitmap-current/goal-raw-entry-order.log`). Both switches still match;
-the fresh CSV link also matches the 0x00409080 loader.
+(`build/bitmap-current/goal-raw-entry-order.log`). Grouping the raw source
+and destination as a typed pair causes the same common-entry changes:
+121 differences if initialized after the height check, 128 before it.
+The byte-pointer row increment alone is neutral. Both switches still match
+(`build/bitmap-current/cont44-indexed-stream-pair.log`).
 
 The target's WORD row index and DWORD byte stride both reuse the incoming
 `bits` slot. They are compatible with each other in the selected C2
