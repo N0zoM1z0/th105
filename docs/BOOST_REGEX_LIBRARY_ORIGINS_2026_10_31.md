@@ -113,31 +113,34 @@ iterator increment. The erased nodes have a nil byte at `+0x45` and a
 string/string value at `+0x0C`. Both erasure paths call the value destructor
 at `0x006A49C0` before freeing the node.
 
-The actual Boost release link emits 810 bytes for single-iterator erase
-and passes part of its private entry on the stack. Preserving the SDK's
-ordinary `thiscall` entry restores `RET 12`. Separate VC8 instantiations of
-the extrema, rotations and iterator increment match their five complete
-bodies, including `_Inc`'s call and tail jump to the invalid-parameter
-handler. Outlining typed node destruction in a scratch provider gives
-14 calls in the target's role order and brings the closest size to 731
-bytes. It still calls a wrapper rather than the pair destructor directly.
-The standalone subtree release also differs.
+### Close the subtree release and pair cleanup in ordinary COFF
 
-The ordinary **119-byte** `pair<const string, string>` destructor matches
-when the real CIL provider uses `/EHs` and retains the public destructor's
-ECX receiver. With the private stack receiver it emits 122 bytes; with
-`/EHsc` it loses the cleanup. The complete comparison resolves both
-`operator delete` calls and replays **79 EH bytes**: the GS handler, the
-unwind action, FuncInfo and the map. The unwind action tail-calls the
-independently reproduced **38-byte** string destructor at `0x00401E00`.
-No installed Boost or SDK source was changed. The remaining erasure work
-is to recover the direct destructor call and the node cursor lifetimes
-with the observed entry convention.
+The stock **61-byte** `_Erase @ 0x006AA9C0` and its **119-byte** pair
+destructor now match in one VC8 `/EHs` object. Outlining only the pair
+destructor preserves the node wrapper's inlining. The recursive tree call,
+the direct destructor of the pair at node `+0x0C` and the final delete then
+occupy their native slots. The same object matches the 38-byte string
+destructor at `0x00401E00` and the pair's **79 EH bytes**, including its
+tail jump to that string destructor. No Boost or SDK header changes are
+needed.
 
-Build the original library with `scripts/repo-python scripts/original_boost_link.py`.
-The bounded provider controls and comparison are in `build/boost-w32-current/`:
-`cont26-tree-providers.log`, `cont26-tree-EH.log` and
-`cont26-string-tree/proof.json`.
+```sh
+timeout 40s nice -n 19 scripts/repo-python scripts/build.py \
+  --unit boost-collate-tree-release --compare --json > build/boost-collate-release.json
+scripts/repo-python scripts/compare-boost-collate-release-eh.py build/boost-collate-release.json
+```
+
+For the 707-byte single-iterator erase, keep the ordinary `/EHs` entry
+and the real iterator, extrema, rotation and pair call boundaries. Stock
+COFF now gives a **709-byte** body: relocation replay matches the first
+143 bytes (including the throw and iterator increment) and the final
+334 bytes (fixup, release and return) after accounting for a two-byte shift.
+The remaining mismatch is the splice between those windows, starting
+with the erased node's left child in ECX rather than EAX at `0x006AA77F`.
+Borrowing the extremum slots changes the frame, and a separate CIL erase
+called from COFF realigns ESP and emits 748 bytes. Focus on the splice
+rather than the already-matching destruction or balancing loop. See
+`build/boost-w32-current/cont41-{erase-regions,collate-head-ref,mixed-tree}.log`.
 
 ## Follow-up: complete equivalence groups
 
