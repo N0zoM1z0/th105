@@ -1,5 +1,7 @@
 // Text texture creation in the font and D3D9 CIL context.
+#ifndef TH105_TEXT_TEXTURE_EXTERNAL_FONT
 #include "assets/TextFontLinked.cpp"
+#endif
 #include "ui/Title.hpp"
 #include "assets/TextFontRuntime.hpp"
 #include "engine/D3DBackend.hpp"

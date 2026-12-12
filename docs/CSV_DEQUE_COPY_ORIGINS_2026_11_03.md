@@ -193,8 +193,10 @@ timeout 220s nice -n 19 scripts/repo-python scripts/compare-csv-range-insert.py 
 
 The command reuses current compiler inputs and only rebuilds stale or missing
 ones, serially. It does not replace any configured build. It uses the stock
-speed-biased push instantiations, the cdecl string constructor and the same
-seven contributed CIL units. To replay the resulting 45 regions, pass
+speed-biased push instantiations and the cdecl string constructor.
+The merge now uses the [aligned font renderer](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#share-the-font-and-csv-string-providers-in-one-link)
+as its sole font provider and shares the string and deque growth with the
+markup parser. To replay the 45 CSV regions, pass
 `--merged-image build/csv-range-merged/merged.dll` instead. The adjacent MAP
 must identify all the outlined providers. The smaller default link still
 matches its 33 regions, but is rejected if supplied as the merged image.

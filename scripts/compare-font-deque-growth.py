@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Replay markup's actual SDK deque growth and its complete length-error exit."""
+import argparse
 import json
+from pathlib import Path
 import struct
 
 import capstone
@@ -18,7 +20,7 @@ GROW = 0x40FE30
 XLEN = 0x4101F0
 
 
-def qualify(pe, game, maps, owner, parser, read):
+def qualify(pe, game, maps, owner, parser, read, *, merged=False):
     functions, names = core.parse_map(maps), core.parse_map_symbols(maps)
     base = core.IMAGE_BASE
 
@@ -40,9 +42,12 @@ def qualify(pe, game, maps, owner, parser, read):
         return name, named(names, name, file)
 
     cil = 'i ' + owner
-    growth_name, growth = member('?_Growmap@?$deque@V?$basic_string@D', cil)
-    xlen_name, xlen = member('?_Xlen@?$deque@V?$basic_string@D', cil)
-    alloc_name, alloc = member('??$_Allocate@PAV?$basic_string@D', cil.replace('.ltcg.obj', '.coff4.obj'))
+    push_owner = 'i O2-construct-export.obj' if merged else cil
+    alloc_owner = push_owner if merged else cil.replace('.ltcg.obj', '.coff4.obj')
+    assign_owner = cil if merged else cil.replace('.ltcg.obj', '.coff1.obj')
+    growth_name, growth = member('?_Growmap@?$deque@V?$basic_string@D', push_owner)
+    xlen_name, xlen = member('?_Xlen@?$deque@V?$basic_string@D', push_owner)
+    alloc_name, alloc = member('??$_Allocate@PAV?$basic_string@D', alloc_owner)
     require(direct(source, parser+0x12F) == growth and direct(read, 0x4120CF) == GROW,
             'parser does not call the typed deque growth')
     require(direct(source, growth+27) == xlen and direct(read, GROW+27) == XLEN,
@@ -58,7 +63,7 @@ def qualify(pe, game, maps, owner, parser, read):
         ('@__security_check_cookie@4', 'libcmt:secchk.obj', 0x689D25),
         ('___CxxFrameHandler3', 'libcmt:trnsctrl.obj', 0x6899E7),
         (length.STRING_DTOR, cil, 0x401E00),
-        (length.STRING_ASSIGN, cil.replace('.ltcg.obj', '.coff1.obj'), 0x4021C0),
+        (length.STRING_ASSIGN, assign_owner, 0x4021C0),
         ('??0logic_error@std@@QAE@ABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@@Z', cil, 0x401670),
         (bad.THROW, 'libcmt:throw.obj', nr.THROW),
     ):
@@ -86,6 +91,13 @@ def qualify(pe, game, maps, owner, parser, read):
     require(len(grow['calls']) == 7 and not grow['absolute'] and
             direct(source, growth+75) == alloc and direct(read, GROW+75) == 0x40E5B0,
             'deque growth call/allocator inventory differs')
+    _, tidy = member('?_Tidy@?$deque@V?$basic_string@D', cil)
+    tidy_body = replay(tidy, 0x40FF90, 152)
+    tidy_body['alignment_bytes'] = alignment(tidy, 0x40FF90, 152)
+    sites = (0x235, 0x2B2, 0x4B7, 0x4F0, 0x529, 0x644, 0x678, 0x69F)
+    require(all(direct(source, parser+off) == tidy and direct(read, 0x411FA0+off) == 0x40FF90
+                for off in sites), 'parser does not call the proved deque cleanup')
+    tidy_body['parser_calls'] = [0x411FA0+off for off in sites]
     handler = named(names, '__ehhandler$' + xlen_name, 'CIL library: CIL module')
     action = named(names, '__unwindfunclet$' + xlen_name + '$0', 'CIL library: CIL module')
     info = word(handler+18)
@@ -107,7 +119,8 @@ def qualify(pe, game, maps, owner, parser, read):
     require(core.readonly_data(pe, literal, len(message)) == read(0x6D697C, len(message)) == message,
             'deque length error message differs')
     cookie = named(names, '___security_cookie', 'libcmt:gs_cookie.obj')
-    vt = named(names, length.LENGTH_VTABLE, 'libcpmt:string.obj')
+    exception_coff = 'ExactFirst_CsvFileLoading.coff0.obj'
+    vt = named(names, length.LENGTH_VTABLE, exception_coff if merged else 'libcpmt:string.obj')
     require(source(cookie, 4) == read(0x6F7A88, 4) and
             core.primary_type_name(pe, vt) == core.primary_type_name(game, 0x6C0888) == '.?AVlength_error@std@@',
             'deque length error cookie or RTTI differs')
@@ -138,7 +151,7 @@ def qualify(pe, game, maps, owner, parser, read):
     xlen_body.update(alignment_bytes=alignment(xlen, XLEN, 123), eh=eh, metadata=metadata, throw_data=throw_data)
 
     bad_info, bad_data = bad.throw_metadata(pe, game, names, read, source_owner=owner)
-    bad_vt = named(names, bad.VTABLE, owner.replace('.ltcg.obj', '.coff1.obj'))
+    bad_vt = named(names, bad.VTABLE, exception_coff if merged else owner.replace('.ltcg.obj', '.coff1.obj'))
     require(core.primary_type_name(pe, bad_vt) == core.primary_type_name(game, 0x6C05A0) == '.?AVbad_alloc@std@@',
             'deque allocation error RTTI differs')
     allocation = core.linked_body(pe, functions, alloc)
@@ -147,18 +160,32 @@ def qualify(pe, game, maps, owner, parser, read):
     allocator = replay_throw(alloc, 0x40E5B0, allocation, allocation_cfg, offsets,
                              [(68, bad_info, 0x6E3C18), (81, bad_vt, 0x6C05A0)])
     allocator['throw_data'] = bad_data
-    return dict(growth=grow, length_error=xlen_body, allocator=allocator, throw_routine=throw_routine)
+    return dict(growth=grow, length_error=xlen_body, allocator=allocator, tidy=tidy_body,
+                throw_routine=throw_routine)
 
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--merged-image', type=Path, help='replay on the merged CSV DLL and its MAP')
+    args = cli.parse_args()
     unit = load_manifest()['units'][UNIT]
-    parser, = core.compare_linked(UNIT, unit, {'0x00411FA0'})
+    build = core.ROOT / unit['object']
+    image = args.merged_image or build
+    map_path = image.with_suffix('.map')
+    text = map_path.read_text()
+    if args.merged_image:
+        from linked_lifecycle import unique_symbol
+
+        spec, = [f for f in unit['functions'] if f['address'] == '0x00411FA0']
+        parser = unique_symbol(core.parse_map_symbols(text), spec['symbol_base'], build.with_suffix('.ltcg.obj').name)
+        owner = 'main.ltcg.obj'
+    else:
+        root, = core.compare_linked(UNIT, unit, {'0x00411FA0'})
+        parser, owner = int(root['linked_function_va'], 0), build.with_suffix('.ltcg.obj').name
     c = core.comparator()
     target = c.verify_target()
-    image = core.ROOT / unit['object']
-    map_path = image.with_suffix('.map')
-    report = qualify(pefile.PE(str(image)), pefile.PE(str(c.TARGET)), map_path.read_text(),
-                     image.with_suffix('.ltcg.obj').name, int(parser['linked_function_va'], 0), c.target_bytes)
+    report = qualify(pefile.PE(str(image)), pefile.PE(str(c.TARGET)), text, owner, parser, c.target_bytes,
+                     merged=bool(args.merged_image))
     print(json.dumps(dict(unit=UNIT, target_sha256=target, image_sha256=core.sha(image),
                           map_sha256=core.sha(map_path), **report), indent=2))
 

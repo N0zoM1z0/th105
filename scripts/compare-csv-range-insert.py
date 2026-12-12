@@ -60,8 +60,9 @@ MERGED_INPUTS = (
     "gpt-web-text-texture-runtime", "exact-first-bgm-stream-lifetime", "exact-first-network-rejection",
     "gpt-web-bgm-service-runtime", "gpt-web-audio-scheduler-listeners",
     "exact-first-application-bootstrap-linked", "exact-first-input-state-update",
-    "exact-first-texture-stage-binding-linked",
+    "exact-first-texture-stage-binding-linked", "exact-first-text-font-renderer",
 )
+TEXT_RUNTIME = "src/ui/TextTextureRuntime.cpp"
 
 
 def member_symbol(symbols, address, *, nonconst_copy=False):
@@ -99,7 +100,7 @@ def current_context(name, unit, work):
     return local, core.build_linked(name, local)
 
 
-def merged_link_inputs(unit, work, args, win, contexts):
+def merged_link_inputs(unit, work, args, win, contexts, text_runtime):
     from linked_xiph_sdk import inputs as xiph_inputs
     csv_image = core.ROOT / unit["object"]
     bindings = {b["symbol"]: b for b in core.target_bindings(unit)}
@@ -111,6 +112,8 @@ def merged_link_inputs(unit, work, args, win, contexts):
     # CSV already owns the binder and lookup. Take only the real aligned
     # Scenario/rectangle/line caller graph from the binder's standalone unit.
     seen.add("src/ui/TextureHandleRuntime.cpp")
+    # The font growth COFF source already includes these string operations.
+    seen.add("src/library/FontMarkupStringOperations.cpp")
     additions = []
     for donor, metadata in contexts:
         image = core.ROOT / donor["object"]
@@ -125,7 +128,9 @@ def merged_link_inputs(unit, work, args, win, contexts):
             path = work / image.with_suffix(".codestubs.obj").name
             path.write_bytes(core.code_stub_object(stubs))
             additions.append(win(path))
-        if donor["source"] != "src/assets/TextureStageBinding.cpp":
+        if donor["source"] == TEXT_RUNTIME:
+            additions.append(text_runtime)
+        elif donor["source"] != "src/assets/TextureStageBinding.cpp":
             additions.append(win(image.with_suffix(".ltcg.obj")))
         for kind in ("coff", "cil"):
             for i, item in enumerate(donor.get(f"linked_{kind}_sources", [])):
@@ -202,15 +207,15 @@ def build_control(unit, work, contexts=()):
     run(coff[:-2] + ["/Fo" + win(placement_obj), win(core.ROOT / "src/library/FontMarkupPlacementDelete.cpp")],
         "placement-delete")
 
-    def link(stem, exports=(), *, push_object=providers, merge=False):
+    def link(stem, exports=(), *, push_object=providers, text_runtime=None):
         args = ["/MAP:" + win(stem.with_suffix(".map")) if a.startswith("/MAP:") else
                 "/OUT:" + win(stem.with_suffix(".dll")) if a.startswith("/OUT:") else inputs.get(a, a)
                 for a in settings["link_command"]]
         args += [push_object, win(placement_obj)] + ["/EXPORT:" + n for n in exports]
-        if merge:
+        if text_runtime:
             from linked_design_map_erase import SCENARIO
 
-            args = merged_link_inputs(unit, work, args, win, contexts)
+            args = merged_link_inputs(unit, work, args, win, contexts, text_runtime)
             # Keep the real COFF destructor and its checked Design tree erasure.
             args.append("/INCLUDE:" + SCENARIO)
         run(args, stem.name)
@@ -222,10 +227,16 @@ def build_control(unit, work, contexts=()):
     if contexts:
         speed = compile_source(work / "O2-construct-export.cpp", includes + "template " + front + "template " + back,
                                defaults)
+        # The exact renderer input supplies the real font bodies. Compile its
+        # texture caller against the declarations instead of a second definition.
+        texture, metadata = next((u, m) for u, m in contexts if u["source"] == TEXT_RUNTIME)
+        text_object = Path(texture["object"]).with_suffix(".ltcg.cpp").name
+        text_runtime = compile_source(work / text_object, (core.ROOT / TEXT_RUNTIME).read_text(),
+                                      metadata["compile_command"], ("/DTH105_TEXT_TEXTURE_EXTERNAL_FONT",))
         merged = work / "merged"
         # Preserve native own alignment on the two Design SDK frames. The
         # byte-vector and pointer-vector error paths keep their 117-byte frame.
-        link(merged, [*exports, CONSTRUCT, *DESIGN_RANGE_EDGES], push_object=speed, merge=True)
+        link(merged, [*exports, CONSTRUCT, *DESIGN_RANGE_EDGES], push_object=speed, text_runtime=text_runtime)
         return merged
     exact_abi = work / "range-insert"
     link(exact_abi, sorted(exports))

@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Compare the renderer's checked string growth, including retry and rethrow."""
+import argparse
 import json
+from pathlib import Path
 import struct
 
 import pefile
@@ -18,10 +20,11 @@ ALLOC = 0x402590
 HANDLER = 0x6BD900
 
 
-def qualify(pe, game, maps, owner, parser, read):
+def qualify(pe, game, maps, owner, parser, read, *, merged=False):
     functions, symbols = core.parse_map(maps), core.parse_map_symbols(maps)
     base = core.IMAGE_BASE
-    coff = owner.replace('.ltcg.obj', '.coff1.obj')
+    allocator_owner = owner if merged else owner.replace('.ltcg.obj', '.coff1.obj')
+    vtable_owner = 'ExactFirst_CsvFileLoading.coff0.obj' if merged else allocator_owner
 
     def source(a, n):
         data = pe.get_data(a - base, n)
@@ -60,7 +63,7 @@ def qualify(pe, game, maps, owner, parser, read):
 
     copy_name = '?_Copy' + STRING + 'IAEXII@Z'
     start = bind(copy_name, 'i ' + owner, COPY)
-    alloc = bind(bad.BYTE, 'i ' + coff, ALLOC)
+    alloc = bind(bad.BYTE, 'i ' + allocator_owner, ALLOC)
     exports = {base + e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols}
     require(not ({start, alloc} & exports), 'string growth or allocator has become a public export')
     handler = named(symbols, '__ehhandler$' + copy_name, 'CIL library: CIL module')
@@ -136,7 +139,7 @@ def qualify(pe, game, maps, owner, parser, read):
                 alignment_bytes=alignment(start, COPY, 315),
                 final_catch=dict(address=hex(COPY+0x10B), size=48, sha256=digest(rethrow), calls=calls))
 
-    sv = named(symbols, bad.VTABLE, coff)
+    sv = named(symbols, bad.VTABLE, vtable_owner)
     require(core.primary_type_name(pe, sv) == core.primary_type_name(game, 0x6C05A0) == '.?AVbad_alloc@std@@',
             'string allocator bad_alloc vtable differs')
     si, throw_info = bad.throw_metadata(pe, game, symbols, read, source_owner=owner)
@@ -155,7 +158,7 @@ def qualify(pe, game, maps, owner, parser, read):
         lifetime.append(result)
 
     entries = [('?assign' + STRING + 'QAEAAV12@ABV12@II@Z', owner, 0x4020D0, 218),
-               ('?assign' + STRING + 'QAEAAV12@PBDI@Z', coff, 0x4021C0, 193),
+               ('?assign' + STRING + 'QAEAAV12@PBDI@Z', allocator_owner, 0x4021C0, 193),
                ('?erase' + STRING + 'QAEAAV12@II@Z', owner, 0x402290, 131)]
     witnesses = [(bind(name, 'i ' + file, target), target, n) for name, file, target, n in entries]
     callers = []
@@ -174,17 +177,30 @@ def qualify(pe, game, maps, owner, parser, read):
 
 
 def main():
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument('--merged-image', type=Path, help='replay on the merged CSV DLL and its MAP')
+    args = cli.parse_args()
     unit = load_manifest()['units'][UNIT]
-    entries = core.compare_linked(UNIT, unit, set())
-    parser, = [x for x in entries if x['address'] == '0x00411FA0']
-    require(len(entries) == 4 and all(x['result'] == 'exact' for x in entries if x is not parser),
-            'an accepted font renderer peer differs')
+    build = core.ROOT / unit['object']
+    image = args.merged_image or build
+    maps = image.with_suffix('.map')
+    text = maps.read_text()
+    if args.merged_image:
+        from linked_lifecycle import unique_symbol
+
+        spec, = [f for f in unit['functions'] if f['address'] == '0x00411FA0']
+        parser = unique_symbol(core.parse_map_symbols(text), spec['symbol_base'], build.with_suffix('.ltcg.obj').name)
+        owner = 'main.ltcg.obj'
+    else:
+        entries = core.compare_linked(UNIT, unit, set())
+        root, = [x for x in entries if x['address'] == '0x00411FA0']
+        require(len(entries) == 4 and all(x['result'] == 'exact' for x in entries if x is not root),
+                'an accepted font renderer peer differs')
+        parser, owner = int(root['linked_function_va'], 0), build.with_suffix('.ltcg.obj').name
     comp = core.comparator()
     target = comp.verify_target()
-    image = core.ROOT / unit['object']
-    maps = image.with_suffix('.map')
-    report = qualify(pefile.PE(str(image)), pefile.PE(str(comp.TARGET)), maps.read_text(),
-                     image.with_suffix('.ltcg.obj').name, int(parser['linked_function_va'], 0), comp.target_bytes)
+    report = qualify(pefile.PE(str(image)), pefile.PE(str(comp.TARGET)), text, owner, parser,
+                     comp.target_bytes, merged=bool(args.merged_image))
     print(json.dumps(dict(unit=UNIT, target_sha256=target, image_sha256=core.sha(image),
                           map_sha256=core.sha(maps), **report), indent=2))
 

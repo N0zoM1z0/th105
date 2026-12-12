@@ -70,7 +70,10 @@ matches the same range failure in the merged image. The merged proof now
 also checks both 123-byte aligned Design range instantiations called at
 `0x0040B3D5` and `0x0040B3DA`. They match the native `0x0040C350`, not
 the 117-byte body. The configured link keeps `/OPT:NOICF`; the merge uses
-exports only to recover the aligned frames for comparison.
+exports only to recover the aligned frames for comparison. The same merged
+image now also keeps the [font renderer and its shared string/deque growth](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#share-the-font-and-csv-string-providers-in-one-link).
+The renderer and helpers match, while the 1,744-byte parser retains its
+31-byte residual.
 
 ## Other open comparisons
 

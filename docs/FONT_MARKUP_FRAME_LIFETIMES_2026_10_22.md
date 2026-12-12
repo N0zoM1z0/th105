@@ -22,6 +22,33 @@ replayed. All 11 accepted authored functions in the affected units and
 the deque and string growth helpers still match. See
 `build/markup-next/goal-plain-width-*.json`.
 
+## Share the font and CSV string providers in one link
+
+The merged CSV image now uses the aligned font renderer as its only font
+definition. Its texture caller uses the ordinary declarations and stays
+exact at 111 bytes. Both call edges into the renderer and parser keep their
+private register conventions. The renderer stays 326/326 and the parser
+keeps all 63 calls, 12 absolute fields and 170 EH bytes, with the same 31
+body differences starting at `0x004121AE`.
+
+The parser now calls the same string-deque grower as CSV. Its 341-byte body,
+123-byte length error, 90-byte map allocator and 152-byte cleanup all
+match. The 315-byte string growth matches with both catches, 167 EH bytes
+and the 85-byte allocator. The merge uses the CSV link's instances of the
+common string code and exception metadata, not a second font-specific copy.
+The renderer's 94-byte checked subscript and all 45 CSV range regions also
+match.
+
+```sh
+scripts/repo-python scripts/compare-csv-range-insert.py --build-merged
+scripts/repo-python scripts/compare-font-deque-growth.py --merged-image build/csv-range-merged/merged.dll
+scripts/repo-python scripts/compare-font-string-growth.py --merged-image build/csv-range-merged/merged.dll
+```
+
+Reports: `build/markup-next/goal-merge-real-font/strict-{range,deque,string}.json`.
+The replays reject a redirected cleanup edge or a wrong retry continuation.
+The standalone font comparison remains unchanged.
+
 ## Earlier: borrow the stock deque count
 
 In this control both argument-taking tags read a borrowed reference to the stock
