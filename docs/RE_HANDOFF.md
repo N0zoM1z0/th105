@@ -59,7 +59,9 @@ The [native render providers](GAGE_RENDER_CONTEXT_2026_10_21.md#preserve-the-rea
 also close the five substantial sprite and gauge vslot bodies in the
 configured link. The merged CSV proof now includes the real Scenario
 caller graph to recover the 107-byte texture binder and keep both range
-catches in place.
+catches in place. The sprite's [196-byte checked lookup](RESOURCE_HANDLE_TOKEN_2026_11_10.md#use-the-same-unwind-abi-in-the-design-link)
+and its 79-byte cleanup also match in both links after preserving the
+ordinary ECX lock destructor.
 
 ## Other open comparisons
 

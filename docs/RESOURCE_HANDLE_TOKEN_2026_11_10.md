@@ -26,6 +26,23 @@ The gain caller still matches 109/109. Its actual lookup call at
 `0x00401D2B` and the title-resource release call at `0x00404DB7` reach
 the same target. Reports are in `build/text-texture-match/`.
 
+## Use the same unwind ABI in the Design link
+
+The sprite renderers call the real `CHandleManager4::lookup_token` in the
+CSV/Design link. Its 196-byte main body already matched, but LTCG put the
+receiver of `ScopedTextureTokenLock::~ScopedTextureTokenLock` in EAX, so the
+unwind action began with `lea eax,[ebp-0x10]` instead of the native ECX form.
+Preserving the ordinary member entry restores the 8-byte action and the
+complete 13-byte release body at `0x00401870`. The Design vtable comparison
+now verifies both bodies, 79 EH bytes and their named relocations. Changing
+the funclet back to EAX is rejected.
+
+The same lookup and cleanup match beside the 107-byte binder in the merged
+CSV link. The five sprite/gauge render bodies, the checked map insertion
+and erase proofs, and all previously exact CSV and donor comparisons
+retain their bytes. See
+`build/design-current/goal-design-native-render/final/lock/`.
+
 ## BGM handle lookup
 
 `BgmLoadManagerView::lookup @ 0x00404330` has the same check and cleanup

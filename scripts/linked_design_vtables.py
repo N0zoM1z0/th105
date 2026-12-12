@@ -165,6 +165,55 @@ def render_replay(source, target, symbols, functions, owner, ledger):
     return replay
 
 
+def token_lookup(source, target, symbols, functions, owner, read):
+    """The native renderer's checked lookup retains the ordinary unwind receiver."""
+    import linked_pe as core
+    from linked_lifecycle import cleanup_eh
+    from workflow_manifest import load_manifest
+
+    lookup = "?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z"
+    release = "??1ScopedTextureTokenLock@th105@@QAE@XZ"
+    calls = {unique_symbol(symbols, name, file): (name, address) for name, file, address in (
+        (release, owner, 0x401870),
+        ("?at@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEAAPAPAXI@Z", owner, 0x417A90),
+        ("__invalid_parameter_noinfo", "libcmt:invarg.obj", 0x68A143),
+        ("@__security_check_cookie@4", "libcmt:secchk.obj", 0x689D25),
+        ("___CxxFrameHandler3", "libcmt:trnsctrl.obj", 0x6899E7),
+    )}
+    unit = load_manifest()["units"]["exact-first-csv-file-loading"]
+    bindings = core.target_bindings(unit)
+    sb, tb = source.OPTIONAL_HEADER.ImageBase, target.OPTIONAL_HEADER.ImageBase
+    sr = (sb, sb + source.OPTIONAL_HEADER.SizeOfImage)
+    tr = (tb, tb + target.OPTIONAL_HEADER.SizeOfImage)
+    exports = {e.name.decode(): sb + e.address for e in source.DIRECTORY_ENTRY_EXPORT.symbols}
+    cookie = unique_symbol(symbols, "___security_cookie", "libcmt:gs_cookie.obj")
+    if core.pe_data(source, cookie, 4) != read(0x6F7A88, 4):
+        raise ValueError("Design texture lookup security cookie differs")
+    refs = [{"kind": "runtime", "symbol": "___security_cookie", "source_address": cookie,
+             "address": 0x6F7A88, "size": 4}]
+    result = []
+    for name, address, size in ((lookup, 0x417800, 196), (release, 0x401870, 13)):
+        start = unique_symbol(symbols, name, owner)
+        body = core.linked_body(source, functions, start)
+        eh = []
+        if name == lookup:
+            spec = {"symbol_base": lookup, "address": "0x00417800",
+                    "eh_cleanup": {"handler": "0x006BDD98", "info": "0x006E43E8"}}
+            refs, eh = cleanup_eh(spec, source, target, functions, exports, owner, start, body,
+                                  read(address, size), refs, bindings, [], calls.__getitem__, tr, read)
+        canonical, relative, absolute = core.canonicalize(body, start, address, bindings,
+            calls.__getitem__, sr, tr, [], internal_refs=refs)
+        pad = -(address + size) % 16
+        if (canonical != read(address, size)
+                or not source.get_data(start + size - sb, pad) == read(address + size, pad) == b"\xcc" * pad):
+            raise ValueError("Design texture lookup body or alignment differs: " + name)
+        core.validate_body_relocations(source, start, size + pad, absolute)
+        result.append({"symbol": name, "address": address, "source_address": start, "size": size,
+                       "canonical_sha256": hashlib.sha256(canonical).hexdigest(), "int3": pad,
+                       "replayed_rel32": relative, "absolute": absolute, "cleanup_eh": eh})
+    return result
+
+
 def witnesses(source, target, symbols, functions, owner, ledger):
     candidates = {int(a, 0) for a in ledger}
     render = render_replay(source, target, symbols, functions, owner, ledger)
@@ -195,6 +244,10 @@ def witnesses(source, target, symbols, functions, owner, ledger):
         if cls in ("CSprite", "CGage"):
             result[-1]["validated_renderers"] = [render(name, va, at)
                 for name, va, at in zip(names, slots, target_slots) if name in RENDER_METHODS]
+        if cls == "CSprite":
+            base = target.OPTIONAL_HEADER.ImageBase
+            result[-1]["validated_token_lookup"] = token_lookup(source, target, symbols, functions,
+                owner, lambda at, size: target.get_data(at - base, size))
     if len({v["source_address"] for v in result}) != len(TABLES):
         raise ValueError("design vtables alias")
     return result
