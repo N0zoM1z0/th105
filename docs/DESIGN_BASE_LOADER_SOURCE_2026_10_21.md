@@ -86,9 +86,16 @@ Holding the 28 memberships fixed and varying the reference counts of up to
 three individual elements by one or two, then recomputing both the birth
 order and final sort, reaches at most 25 native homes. The best two-element
 control increases the object-loop index and the plain-map input pair by
-one reference each (23 homes). This assumes existing order within seed
-rank ties; none of these count changes is a source witness. See
-`build/design-current/cont40-seed-and-weight.log`.
+one reference each (23 homes). This assumes the existing order within seed-rank ties. Allowing ties
+to move as well gives seven model solutions with two single-reference
+changes and the same 28 memberships. Every solution needs a fourth
+reference to the plain object's insertion pair. The other change is
+either one fewer use of the texture token, or one more use in the
+number-map/checked-iterator color. This makes the plain pair the first
+place to look. Naming it, passing it through an inline by-value helper,
+or reading its pointer back for the enable flag does not move the
+homes. Reusing the pair's pointer for the list append instead changes the
+layout. See `build/design-current/goal-{stack-inverse-ties,plain-map-transport,publish-pair-owner}.log`.
 
 The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves
@@ -154,6 +161,23 @@ map `value_type`, and introducing a local checked rectangle-vector view
 all retain the 53-byte residual. Moving the shared coordinate into the
 object input record expands the payload. See
 `build/design-current/goal-{number-width-lifetime,design-live-groups}.log`.
+
+### The real class vtable does not change the loader's stack order
+
+Linking the real result-screen constructor and the other
+`CDesignBase` virtuals keeps the loader through its vtable without
+exporting it. Both forms still have the same 53 non-relocation differences
+across the full 2,696 bytes, with the same call and fixup sites. The export
+does not account for the stack displacements. A coherent RTM rebuild of
+all three CIL inputs with the same headers is also unchanged at those
+sites (`build/design-current/goal-design-coherent-compiler.log`).
+
+The same link reproduces the ten native slots at `0x006C08AC`, their
+locator, the class hierarchy and both base descriptors: 136 bytes after
+replaying 18 named HIGHLOW fields. The emitted derived type descriptor
+still says `.?AVCDesignBase@th105@@`, while native has
+`.?AVCDesignBase@@`. Retain that distinction for whole-image recovery.
+Evidence: `build/design-current/goal-design-vtable-{result.log,proof.json}`.
 
 ## Earlier: fetch the gauge handle after pushing both dimensions
 

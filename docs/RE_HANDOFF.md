@@ -33,8 +33,11 @@ stack displacements across 2,696 bytes**. Storing number spacing before
 columns recovers the native spill reuse without moving the instruction
 sites or changing the 104-byte standalone initializer. The tied map-pair,
 column/list-receiver and width/list-entry colors still need to change order.
-Naming publication values and explicitly advancing the rectangle's byte
-cursor did not recover those homes. Keep the [exact map insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#checked-node-insertion-is-exact-in-the-loader-link),
+The stack-sort model now reproduces all native homes with two reference
+count changes plus seed-tie reordering. Every solution adds one reference
+to the plain insertion pair; the source controls still do not produce
+that change. Retaining the loader through its real vtable leaves the
+same residual. Keep the [exact map insertion](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#checked-node-insertion-is-exact-in-the-loader-link),
 the 360-byte gauge callee, and the accepted CSV peers intact.
 
 ```sh
