@@ -46,8 +46,11 @@ plus another count and seed-order change, but it assumes the existing color
 membership. Native code uses a separate list argument. Passing the pair's
 member straight to `push_back` loses that storage, while copying the pointer
 back with `memcpy` still leaves three pair references in the presort trace.
-Moving SDK `insert` to a separate CIL input is also neutral. The global-class
-RTTI control is a separate result, not a loader fix.
+Moving SDK `insert` to a separate CIL input is also neutral. The selected
+`::CDesignBase` now emits the full native 216-byte vtable/RTTI graph through
+the real result-screen constructor. Both the normal comparison and this
+unexported loader link have the same 53 differences. Sharing the list
+append across cases changes the extent; keep the separate appends.
 
 ## Next useful scopes
 

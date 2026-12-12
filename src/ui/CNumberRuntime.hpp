@@ -6,10 +6,10 @@
 #include <new>
 
 class CNumber;
+class CDesignBase;
 
 namespace th105 {
 using ::CNumber;
-class CDesignBase;
 struct INumberValue;
 void __stdcall render_bound(CNumber *number, float x, float y);
 void __stdcall render_floating(CNumber *number, float value,
@@ -44,7 +44,7 @@ public:
     void bind_value(T value);
 
 private:
-    friend class th105::CDesignBase;
+    friend class CDesignBase;
     friend void __stdcall th105::render_bound(CNumber *number, float x, float y);
     friend void __stdcall th105::render_floating(CNumber *number, float value,
         float x, float y, int integer_digits, int fractional_digits,

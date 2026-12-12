@@ -44,7 +44,7 @@ def audit(path, function):
 
     dq, tidy = (definition(name + DEQUE_TYPE) for name in ("??1", "?_Tidy@"))
     cleanup_calls = (
-        ("??1Menu@th105@@UAE@XZ", 0x440730), ("??1CDesignBase@th105@@UAE@XZ", 0x421890),
+        ("??1Menu@th105@@UAE@XZ", 0x440730), ("??1CDesignBase@@UAE@XZ", 0x421890),
         ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1CSprite@@UAE@XZ", 0x40AD50),
         ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1CTile@@UAE@XZ", 0x40AD50),
         ("??1CSprite@@UAE@XZ", 0x40AD50), ("??1ProfileDeckResourceGroupNative20@th105@@QAE@XZ", 0x42E900),

@@ -6,7 +6,7 @@ from linked_lifecycle import unique_symbol
 from linked_reader_vtables import inspect_table
 
 
-LOADER = "?load@CDesignBase@th105@@UAEXPBD@Z"
+LOADER = "?load@CDesignBase@@UAEXPBD@Z"
 # Both the configured CSV link and the merged range proof use this same COFF input.
 RENDER_OWNER = "ExactFirst_CsvFileLoading.coff7.obj"
 EXCEPTION_OWNER = "ExactFirst_CsvFileLoading.coff0.obj"

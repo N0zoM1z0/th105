@@ -4,7 +4,7 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/ui/DesignBaseLifetime.hpp"
-sha256 = "637fd6b1614d9b89e7fc3d4e5e2a65f29835f12aa98a05f047d161466fb97c1b"
+sha256 = "9409496b427ab914802807776f82b32c57fa95e447f67c60780a2214c58160d5"
 
 [[sources]]
 path = "src/engine/ColorInterface.hpp"
@@ -12,7 +12,7 @@ sha256 = "71db76e78b423b322a52fe5d0b64559238fdb1fc33170b1f2954d7efd051b093"
 
 [[sources]]
 path = "src/ui/SelectConstructor.cpp"
-sha256 = "9b512fd94b3c80417fec92eb1712342b40cf82bc0046ee9a0d3de7425aeecd56"
+sha256 = "4386c73c661ac3d53b25b4a597cfc42ae3768a9e24cf75e9f848de8651832df7"
 
 [[sources]]
 path = "src/ui/SelectConstructor.hpp"
@@ -43,8 +43,8 @@ address = "0x004217F0"
 size = 153
 sha256 = "d4aab242f4bb7480f5dd4be64e5c9e758983cb484a034497af5e659c4eda8b54"
 unit = "cross-v106a-design-base-lifetime"
-symbol_base = "??0CDesignBase@th105@@QAE@XZ"
-emitted_symbol = "??0CDesignBase@th105@@QAE@XZ"
+symbol_base = "??0CDesignBase@@QAE@XZ"
+emitted_symbol = "??0CDesignBase@@QAE@XZ"
 kind = "default_constructor"
 
 [[anchors]]
@@ -52,6 +52,6 @@ address = "0x00421890"
 size = 154
 sha256 = "6e049b6b301522e2ab32a3c72e6ebdc6c6c7047bf0c26759e196aeac01ff31c9"
 unit = "cross-v106a-design-base-lifetime"
-symbol_base = "??1CDesignBase@th105@@UAE@XZ"
-emitted_symbol = "??1CDesignBase@th105@@UAE@XZ"
+symbol_base = "??1CDesignBase@@UAE@XZ"
+emitted_symbol = "??1CDesignBase@@UAE@XZ"
 kind = "destructor"

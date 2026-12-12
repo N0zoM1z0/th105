@@ -12,9 +12,7 @@ instead of casting it to a separate lookup view. The full **298-byte**
 constructor and **101-byte** unwind graph still match; the two cleanup
 states call the design and tile destructors. The selected constructor now
 keeps the loader through the design vtable without a source substitution.
-That link still differs in the same 53 stack displacements, and the
-namespaced design type descriptor still needs to move to global scope.
-See `build/design-owner-live/{exact-first-scenario-result-constructor,result-eh,result-vtable}.json`.
+See `build/design-owner-live/global/{exact-first-scenario-result-constructor,result-eh,unexported-loader}.json`.
 
 ## Publish the gauge object directly after reading its position
 
@@ -276,21 +274,23 @@ does not account for the stack displacements. A coherent RTM rebuild of
 all three CIL inputs with the same headers is also unchanged at those
 sites (`build/design-current/goal-design-coherent-compiler.log`).
 
-A follow-up link moves the class to global scope and keeps
-`th105::CDesignBase` as a source alias. The real result-screen constructor
-then emits the native `.?AVCDesignBase@@` type descriptor at `0x006E6388`.
-The 28-byte descriptor and the 24-byte `IColor` descriptor match along
-with the ten-slot vtable, locator, hierarchy and base descriptors:
-**188 bytes with 20 named HIGHLOW fields**. This also verifies the
-initially null cached-name pointer in each descriptor.
+The selected class is now `::CDesignBase`; `th105::CDesignBase` is a
+source alias. The real result-screen constructor emits the native
+`.?AVCDesignBase@@` descriptor at `0x006E6388`. The linked ten-slot vtable
+at `0x006C08AC` and the full RTTI graph match **216 bytes with 24 named
+HIGHLOW fields**, including both type descriptors and `IColor`'s own
+hierarchy. COFF also proves the vector-deleting slot's weak reference to the
+exact scalar-deleting body at `0x00421930`. See
+`build/design-owner-live/global/{result-rtti,result-vtable-complete}.json`.
 
-In that same link, the complete loader has the same 53 stack
-displacements after replaying 48 relative fields, 17 absolute fields,
-seven switch words, and 120 EH bytes. The true class name closes the
-RTTI difference, not the frame difference. The shared header still uses
-the namespaced class; changing its identity in the selected tree requires
-replaying the consumers. See
-`build/design-current/goal-design-global-{rtti,body}-proof.json`.
+Replaying the affected units preserves all 180 accepted functions, plus
+the Select and profile-deck constructor cleanup graphs. The complete
+unexported loader replays 48 relative calls, 17 absolute fields, seven
+switch destinations and 120 EH bytes. It still differs in the same 53
+stack displacements. Sharing the list-entry pointer across the first three
+cases raises the residual to 160; using one append after dispatch shrinks
+the payload to 2,592 bytes. Keep the four appends while recovering the
+pre-color lifetimes. See `build/design-owner-live/global/{replay.log,unexported-loader.json,list-entry-lifetime.log}`.
 
 ## Earlier: fetch the gauge handle after pushing both dimensions
 

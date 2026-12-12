@@ -5,15 +5,16 @@ void CSpriteEx::set_texture(th105::DesignTextureHandle handle,int x,int y,int wi
 {
  set_texture_options(handle,x,y,width,height,0,0);
 }
-namespace th105 {
-#define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 // Same real helper and native checked iterator as the accepted 40CC50 body.
 // Its visibility tests the four constant-ID inline sites versus loop ID200+i.
-void CDesignBase::find_object(UiDesignObject **object, int object_id)
+void CDesignBase::find_object(th105::UiDesignObject **object, int object_id)
 {
  std::map<unsigned int, ::CDesignObjectBase *>::iterator it=object_tree_20.find(object_id);
- if(it==object_tree_20.end()) *object=0; else *object=reinterpret_cast<UiDesignObject *>(it->second);
+ if(it==object_tree_20.end()) *object=0; else *object=reinterpret_cast<th105::UiDesignObject *>(it->second);
 }
+
+namespace th105 {
+#define AT(p,t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(p)+(o)))
 CSelect::CSelect()
  : background_2b4(0),names_34c(0),random_names_3f4(0),field_60c(0),
    pictures_19b8(),names_19f8(),music_2ccc(0)

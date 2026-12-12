@@ -2901,7 +2901,7 @@ address = "0x00425D40"
 symbol_base = "CTitle_dtor"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "??1CDesignBase@th105@@UAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
 dir32_targets = [
   "__ehhandler$??1CTitle@th105@@UAE@XZ=__ehhandler$??1CTitle@th105@@UAE@XZ",
@@ -7753,7 +7753,7 @@ symbol_base = "CProfileCharacterSelect_dtor"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
-  "??1CDesignBase@th105@@UAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
 dir32_targets = [
   "__ehhandler$??1CProfileCharacterSelect@th105@@UAE@XZ=__ehhandler$??1CProfileCharacterSelect@th105@@UAE@XZ",
@@ -7779,7 +7779,7 @@ symbol_base = "??1CProfileKeyConfig@th105@@UAE@XZ"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
-  "??1CDesignBase@th105@@UAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
 dir32_targets = [
   "__ehhandler$??1CProfileKeyConfig@th105@@UAE@XZ=__ehhandler$??1CProfileKeyConfig@th105@@UAE@XZ",
@@ -7815,33 +7815,33 @@ notes = "Current RTTI/vtable-owned CDesignBase lifetime. The 0x34 layout uses th
 
 [[units.cross-v106a-design-base-lifetime.functions]]
 address = "0x004217F0"
-symbol_base = "??0CDesignBase@th105@@QAE@XZ"
+symbol_base = "??0CDesignBase@@QAE@XZ"
 rel32_targets = [
   "?_Buynode@?$list@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@2@XZ=0x00435E50",
   "?_Buynode@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@2@XZ=0x00420A40",
 ]
 dir32_targets = [
-  "??_7CDesignBase@th105@@6B@=_cdesign_base_vtable",
-  "__ehhandler$??0CDesignBase@th105@@QAE@XZ=_cdesign_base_ctor_eh",
+  "??_7CDesignBase@@6B@=_cdesign_base_vtable",
+  "__ehhandler$??0CDesignBase@@QAE@XZ=_cdesign_base_ctor_eh",
 ]
 
 [[units.cross-v106a-design-base-lifetime.functions]]
 address = "0x00421890"
-symbol_base = "??1CDesignBase@th105@@UAE@XZ"
+symbol_base = "??1CDesignBase@@UAE@XZ"
 rel32_targets = [
   "?erase@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x00421050",
   "??3@YAXPAX@Z=0x006898EA",
   "?_Tidy@?$list@PAVCDesignObjectBase@@V?$allocator@PAVCDesignObjectBase@@@std@@@std@@IAEXXZ=0x00435EB0",
 ]
 dir32_targets = [
-  "__ehhandler$??1CDesignBase@th105@@UAE@XZ=_cdesign_base_dtor_eh",
+  "__ehhandler$??1CDesignBase@@UAE@XZ=_cdesign_base_dtor_eh",
 ]
 
 [[units.cross-v106a-design-base-lifetime.functions]]
 address = "0x00421930"
-symbol_base = "??_GCDesignBase@th105@@UAEPAXI@Z"
+symbol_base = "??_GCDesignBase@@UAEPAXI@Z"
 rel32_targets = [
-  "??1CDesignBase@th105@@UAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -7912,7 +7912,7 @@ notes = "Current RTTI-owned CMenuContinue/CMenuEnd 0x40 lifetime island. Natural
 address = "0x00444E80"
 symbol_base = "CMenuContinue_ctor"
 rel32_targets = [
-  "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "?get_game_config_for_continue@th105@@YAPAUContinueGameConfigView@1@XZ=0x0043AF10",
   "?refresh_continue_network_state@th105@@YAXXZ=0x0043BAF0",
 ]
@@ -7926,7 +7926,7 @@ dir32_targets = [
 [[units.cross-v106a-menu-continue-end-lifetimes.functions]]
 address = "0x00444F20"
 symbol_base = "CMenuContinue_dtor"
-rel32_targets = ["??1CDesignBase@th105@@UAE@XZ=0x00421890"]
+rel32_targets = ["??1CDesignBase@@UAE@XZ=0x00421890"]
 dir32_targets = [
   "__ehhandler$??1CMenuContinue@th105@@UAE@XZ=_menu_design_lifetime_dtor_eh",
   "??_7CMenuContinue@th105@@6B@=??_7CMenuContinue@th105@@6B@",
@@ -7946,7 +7946,7 @@ rel32_targets = [
 address = "0x00445100"
 symbol_base = "CMenuEnd_ctor"
 rel32_targets = [
-  "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "?initialize_runtime_4404f0@CMenuEnd@th105@@AAEXXZ=0x004404F0",
   "?hide_profile_message_43f8d0@CMenuEnd@th105@@AAEXXZ=0x0043F8D0",
   "?get_network_session_for_menu_end@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
@@ -7962,7 +7962,7 @@ dir32_targets = [
 [[units.cross-v106a-menu-continue-end-lifetimes.functions]]
 address = "0x004451A0"
 symbol_base = "CMenuEnd_dtor"
-rel32_targets = ["??1CDesignBase@th105@@UAE@XZ=0x00421890"]
+rel32_targets = ["??1CDesignBase@@UAE@XZ=0x00421890"]
 dir32_targets = [
   "__ehhandler$??1CMenuEnd@th105@@UAE@XZ=_menu_design_lifetime_dtor_eh",
   "??_7CMenuEnd@th105@@6B@=??_7CMenuEnd@th105@@6B@",
@@ -10580,7 +10580,7 @@ address = "0x00454BF0"
 symbol_base = "??1ScenarioResultResource@th105@@QAE@XZ"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "??1CDesignBase@th105@@UAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
 ]
 dir32_targets = [
   "__ehhandler$??1ScenarioResultResource@th105@@QAE@XZ=__ehhandler$??1ScenarioResultResource@th105@@QAE@XZ",
@@ -13069,7 +13069,7 @@ symbol_base = "??1CMenuPractice@th105@@UAE@XZ"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
-  "??1CDesignBase@th105@@UAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
 ]
 dir32_targets = [
@@ -13742,12 +13742,12 @@ notes = "Current CProfileKeyConfig 0x330 runtime core. Exact ctor/render/update 
 address = "0x0044BA90"
 symbol_base = "??0CProfileKeyConfig@th105@@QAE@PAUPlayerSlotRecord@1@H@Z"
 rel32_targets = [
-  "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
   "??0GuideOverlay@th105@@QAE@XZ=0x0043F540",
   "?get_active_input_source_43b050@th105@@YACXZ=0x0043B050",
-  "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
+  "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
   "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
   "?set_profile_color@PlayerSlotRecord@th105@@QAEXEEE@Z=0x00431440",
@@ -14416,11 +14416,11 @@ notes = "The actual shared CTitle constructs its native handle-value, CSprite, C
 address = "0x00425DF0"
 symbol_base = "??0CTitle@th105@@QAE@XZ"
 rel32_targets = [
-  "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0",
   "_get_combined_menu_input=0x0043B020",
-  "?find_object@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x0040CC50",
+  "?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x0040CC50",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
   "?get_game_mode@th105@@YAHXZ=0x0043AC40",
 ]
@@ -14671,7 +14671,7 @@ link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
 link_runtime_data = ["___security_cookie"]
-preserve_public_members = ["?load@CDesignBase@th105@@UAEXPBD@Z", "?set_texture_options@CTile@@QAEXIHHHHHH@Z"]
+preserve_public_members = ["?load@CDesignBase@@UAEXPBD@Z", "?set_texture_options@CTile@@QAEXIHHHHHH@Z"]
 link_data_targets = [
   "?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object",
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
@@ -16231,11 +16231,11 @@ notes = "Current RTTI-owned CProfileCharacterSelect constructor on the exact-bac
 address = "0x004487E0"
 symbol_base = "CProfileCharacterSelect_ctor"
 rel32_targets = [
-  "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
-  "??1CDesignBase@th105@@UAE@XZ=0x00421890",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "??0GuideOverlay@th105@@QAE@XZ=0x0043F540",
   "?get_score_data_for_character_select@th105@@YAPAUScoreDataCharacterSelectView@1@XZ=0x0043AF20",
-  "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
+  "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
   "?refresh_character_preview@CProfileCharacterSelect@th105@@AAEXXZ=0x004484F0",
   "@__security_check_cookie@4=0x00689D25",
@@ -18613,7 +18613,7 @@ notes = "The actual shared CDesignBase::set_color virtual provider owns native t
 
 [[units.gpt-web-profile-render-list-color-runtime.functions]]
 address = "0x0040BFE0"
-symbol_base = "?set_color@CDesignBase@th105@@UAEXI@Z"
+symbol_base = "?set_color@CDesignBase@@UAEXI@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-battle-input-ready]
@@ -20190,23 +20190,23 @@ notes = "Seven complete CDesignBase bodies: existing render135, color virtuals81
 
 [[units.gpt-web-design-base-render.functions]]
 address = "0x0040BD10"
-symbol_base = "?render_through@CDesignBase@th105@@UAEXI@Z"
+symbol_base = "?render_through@CDesignBase@@UAEXI@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?find_object@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x0040CC50",
+  "?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x0040CC50",
 ]
 
 [[units.gpt-web-design-base-render.functions]]
 address = "0x0040BEC0"
-symbol_base = "?render_offset_through@CDesignBase@th105@@UAEXMMI@Z"
+symbol_base = "?render_offset_through@CDesignBase@@UAEXMMI@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?find_object@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x0040CC50",
+  "?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x0040CC50",
 ]
 
 [[units.gpt-web-design-base-render.functions]]
 address = "0x0040CC50"
-symbol_base = "?find_object@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z"
+symbol_base = "?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0",
@@ -20214,23 +20214,23 @@ rel32_targets = [
 
 [[units.gpt-web-design-base-render.functions]]
 address = "0x0040C040"
-symbol_base = "?set_vertex_colors@CDesignBase@th105@@UAEXPBI@Z"
+symbol_base = "?set_vertex_colors@CDesignBase@@UAEXPBI@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [[units.gpt-web-design-base-render.functions]]
 address = "0x0040C0A0"
-symbol_base = "?multiply_color@CDesignBase@th105@@UAEXI@Z"
+symbol_base = "?multiply_color@CDesignBase@@UAEXI@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [[units.gpt-web-design-base-render.functions]]
 address = "0x0040BE20"
-symbol_base = "?render_offset@CDesignBase@th105@@UAEXMM@Z"
+symbol_base = "?render_offset@CDesignBase@@UAEXMM@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [[units.gpt-web-design-base-render.functions]]
 address = "0x0040BC80"
-symbol_base = "?render@CDesignBase@th105@@UAEXXZ"
-export_name = "?render@CDesignBase@th105@@UAEXXZ"
+symbol_base = "?render@CDesignBase@@UAEXXZ"
+export_name = "?render@CDesignBase@@UAEXXZ"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 [units.gpt-web-design-base-load]
 kind = "probe"
@@ -20270,7 +20270,7 @@ notes = "Complete310-byte CDesignBase vslot14 cleanup. Native four-byte handle v
 
 [[units.gpt-web-design-base-cleanup.functions]]
 address = "0x0040BB40"
-symbol_base = "?virtual_cleanup@CDesignBase@th105@@UAEXXZ"
+symbol_base = "?virtual_cleanup@CDesignBase@@UAEXXZ"
 rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "__invalid_parameter_noinfo=0x0068A143", "??3@YAXPAX@Z=0x006898EA", "_memmove_s=0x00689EB0", "?_Xran@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@KAXXZ=0x0040C350"]
 
 [[units.gpt-web-design-base-cleanup.functions.error_tails]]
@@ -20288,7 +20288,7 @@ notes = "Complete118-byte UI design lookup420B90: native map at+20, signed-ID co
 
 [[units.gpt-web-design-object-bind-alt.functions]]
 address = "0x00420B90"
-symbol_base = "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z"
+symbol_base = "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0",
@@ -22095,7 +22095,7 @@ notes = "Complete JP1.06a CSelect::CSelect (0x004231A0), canonical exact 4247/42
 [[units.exact-first-select-constructor.functions]]
 address = "0x004231A0"
 symbol_base = "??0CSelect@th105@@QAE@XZ"
-rel32_targets = ["??0CDesignBase@th105@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@th105@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1CSprite@@UAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@SelectPaletteCall@th105@@QAEXPBDPBEH@Z=0x00408F70", "?load_texture@SelectTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXUDesignTextureHandle@th105@@HHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "_character_key_to_name=0x0043BF80", "_get_network_session=0x0043B090", "_get_player_slot_record=0x0043AFE0", "_get_score_data=0x0043AF20"]
+rel32_targets = ["??0CDesignBase@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1CSprite@@UAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@SelectPaletteCall@th105@@QAEXPBDPBEH@Z=0x00408F70", "?load_texture@SelectTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXUDesignTextureHandle@th105@@HHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "_character_key_to_name=0x0043BF80", "_get_network_session=0x0043B090", "_get_player_slot_record=0x0043AFE0", "_get_score_data=0x0043AF20"]
 dir32_targets = ["??_7CSprite@@6B@=_select_sprite_vtable_anchor", "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback", "??0CSprite@@QAE@XZ=??0UiSprite94@th105@@QAE@XZ", "__real@4040000000000000=_select_ctor_double_32", "__real@4020000000000000=_select_ctor_double_8"]
 
 [units.exact-first-reimu-action-initialization]
@@ -25811,7 +25811,7 @@ notes = "Complete 413-byte combo loader through the real CDesignBase/CDesignNumb
 address = "0x0046A8C0"
 symbol_base = "?load_combo_46a8c0@InfoComboResourceRuntimeView@th105@@QAEXXZ"
 rel32_targets = [
- "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
+ "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
  "??2@YAPAXI@Z=0x00689DCB",
  "??3@YAXPAX@Z=0x006898EA",
 ]
@@ -26038,7 +26038,7 @@ notes = "Full845-byte CSelect normal destructor canonical exact through actual p
 [[units.exact-first-select-destructor.functions]]
 address = "0x00424260"
 symbol_base = "??1CSelectLifetime@th105@@UAE@XZ"
-rel32_targets = ["?_Tidy@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXXZ=0x00420A80", "??1CInputManager@@UAE@XZ=0x00409D50", "??0CDesignBase@th105@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@th105@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1UiSprite94@th105@@QAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@SelectPaletteCall@th105@@QAEXPBDPBEH@Z=0x00408F70", "?load_texture@SelectTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "_character_key_to_name=0x0043BF80", "_get_network_session=0x0043B090", "_get_player_slot_record=0x0043AFE0", "_get_score_data=0x0043AF20", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??3@YAXPAX@Z=0x006898EA", "??1CSprite@@UAE@XZ=0x0040AD50"]
+rel32_targets = ["?_Tidy@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXXZ=0x00420A80", "??1CInputManager@@UAE@XZ=0x00409D50", "??0CDesignBase@@QAE@XZ=0x004217F0", "??0CInputManager@@QAE@XZ=0x00409CF0", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240", "??1CDesignBase@@UAE@XZ=0x00421890", "??1CInputManagerCluster@@UAE@XZ=0x00420C10", "??1CSceneBase@th105@@UAE@XZ=0x0041DF50", "??1UiSprite94@th105@@QAE@XZ=0x0040AD50", "??1CTile@@UAE@XZ=0x0040AD50", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x0040CC50", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?load_palette@SelectPaletteCall@th105@@QAEXPBDPBEH@Z=0x00408F70", "?load_texture@SelectTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160", "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "__invalid_parameter_noinfo=0x0068A143", "_character_key_to_name=0x0043BF80", "_get_network_session=0x0043B090", "_get_player_slot_record=0x0043AFE0", "_get_score_data=0x0043AF20", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??3@YAXPAX@Z=0x006898EA", "??1CSprite@@UAE@XZ=0x0040AD50"]
 dir32_targets = ["_title_color_vtable_anchor=_title_color_vtable_anchor_external", "__ehhandler$??1CSelectLifetime@th105@@UAE@XZ=_select_destructor_eh", "___security_cookie=___security_cookie", "??_7CSelectLifetime@th105@@6B@=??_7CSelect@th105@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback"]
 
 [units.exact-first-replay-storage-constructor]
@@ -28058,7 +28058,7 @@ dir32_targets = [
 ]
 rel32_targets = [
   "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0",
-  "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
+  "??0CDesignBase@@QAE@XZ=0x004217F0",
   "??0ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E880",
   "?_Buynode@?$_Tree@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@FCU?$less@F@std@@V?$allocator@U?$pair@$$CBFC@std@@@2@$0A@@std@@@2@XZ=0x0043BBC0",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
@@ -28069,7 +28069,7 @@ rel32_targets = [
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
-  "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
+  "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
   "__invalid_parameter_noinfo=0x0068A143",
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -28165,12 +28165,12 @@ notes = "Exact 800-byte constructor. Same-TU visibility of the real object binde
 address = "0x00440B50"
 symbol_base = "??0BattleMenuConstructorView@th105@@QAE@PAUBattleController@1@@Z"
 rel32_targets = [
- "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
+ "??0CDesignBase@@QAE@XZ=0x004217F0",
  "__invalid_parameter_noinfo=0x0068A143",
  "?erase@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@0@Z=0x0040DF70",
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "?push_back@?$vector@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x0040DCF0",
- "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
+ "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
 ]
 
 [[units.exact-first-battle-menu-constructor.functions]]
@@ -28676,9 +28676,9 @@ notes = "Complete298-byte result resource constructor. Real CDesignBase and four
 address = "0x00454C70"
 symbol_base = "??0ScenarioResultResourceOwner128@th105@@QAE@XZ"
 rel32_targets = [
- "??0CDesignBase@th105@@QAE@XZ=0x004217F0",
- "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
- "?find_object@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x0040CC50",
+ "??0CDesignBase@@QAE@XZ=0x004217F0",
+ "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
+ "?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x0040CC50",
  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
  "?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0",
 ]
@@ -29215,7 +29215,7 @@ rel32_targets = ["?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleT
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0040B000"
-symbol_base = "?load@CDesignBase@th105@@UAEXPBD@Z"
+symbol_base = "?load@CDesignBase@@UAEXPBD@Z"
 design_object_vtables = true
 rel32_targets = [
   "?_Construct_n@?$vector@UDesignTextureRectangle@th105@@V?$allocator@UDesignTextureRectangle@th105@@@std@@@std@@QAEXIABUDesignTextureRectangle@th105@@@Z=0x0040C610",
@@ -29885,7 +29885,7 @@ notes = "Complete826-byte CMenuPractice constructor with shared real cursor/look
 address = "0x00446170"
 symbol_base = "??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z"
 dir32_targets = ["__ehhandler$??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z=__ehhandler$??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z", "___security_cookie=___security_cookie", "_g_scene_mode=_g_scene_mode", "??_7CMenuPractice@th105@@6B@=??_7CMenuPractice@th105@@6B@", "_select_tile_vtable_anchor=_select_tile_vtable_anchor", "??1?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ=??1?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ", "??0?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ=??0?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ", "?g_practice_settings@th105@@3PAUPracticeBattleSettingsView@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A", "_g_active_menu_input=_g_active_menu_input", "??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@=??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@", "??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@=??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@", "?g_title_resource_manager_value@th105@@3UTitleResourceManagerValueView@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
-rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??0CDesignBase@th105@@QAE@XZ=0x004217F0", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?insert@?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@2@V32@ABQAUUiDesignObject@th105@@@Z=0x004460E0", "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?configure_subcursor@CMenuPractice@th105@@QAEXH@Z=0x00445C80"]
+rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??0CDesignBase@@QAE@XZ=0x004217F0", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?insert@?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@2@V32@ABQAUUiDesignObject@th105@@@Z=0x004460E0", "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?configure_subcursor@CMenuPractice@th105@@QAEXH@Z=0x00445C80"]
 
 [units.exact-first-config-menu-constructor]
 kind = "probe"
@@ -29898,7 +29898,7 @@ notes = "Complete 868-byte CMenuConfig constructor; canonical exact after clampi
 [[units.exact-first-config-menu-constructor.functions]]
 address = "0x00441520"
 symbol_base = "??0CMenuConfig@th105@@QAE@XZ"
-rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??0CDesignBase@th105@@QAE@XZ=0x004217F0", "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10", "?bind_object_alt@CDesignBase@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390"]
+rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??0CDesignBase@@QAE@XZ=0x004217F0", "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10", "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390"]
 dir32_targets = ["__ehhandler$??0CMenuConfig@th105@@QAE@XZ=__ehhandler$??0CMenuConfig@th105@@QAE@XZ", "___security_cookie=___security_cookie", "_g_scene_mode=_g_scene_mode", "??_7CMenuConfig@th105@@6B@=??_7CMenuConfig@th105@@6B@", "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback", "??0CSprite@@QAE@XZ=??0UiSprite94@th105@@QAE@XZ", "??_C@_0BM@NMNIHFEF@data?1menu?1config?1config?4dat?$AA@=_menu_config_design_path", "_g_active_menu_input=_g_active_menu_input", "??_C@_0BL@OCLANECO@data?1menu?1config?1mater?4bmp?$AA@=_menu_config_meter_path", "?g_title_resource_manager_value@th105@@3UTitleResourceManagerValueView@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
 
 [units.exact-first-connect-join-state]

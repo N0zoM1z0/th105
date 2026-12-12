@@ -2,10 +2,9 @@
 #include "DesignObjects.hpp"
 #include "Title.hpp"
 
-namespace th105 {
-
 void CDesignBase::virtual_cleanup()
 {
+    using namespace th105;
     while (!objects_14.empty()) {
         delete objects_14.back();
         objects_14.pop_back();
@@ -15,5 +14,3 @@ void CDesignBase::virtual_cleanup()
             texture_handles_04.at(index));
     texture_handles_04.clear();
 }
-
-} // namespace th105

@@ -20,7 +20,10 @@ struct UiDesignObject;
 // retain complete canonical matches with the native container.
 typedef ::IColor DesignColorLifetimeView;
 
-class CDesignBase : public DesignColorLifetimeView {
+} // namespace th105
+
+// The native RTTI names this class at global scope.
+class CDesignBase : public IColor {
 public:
     // Default construction and virtual destruction are both implicit.
     // Deliberately implicit virtual destructor.  The current target does not
@@ -36,14 +39,17 @@ public:
     virtual void render_offset(float x, float y);
     virtual void render_through(unsigned int object_id);
     virtual void render();
-    void find_object(UiDesignObject **object, int object_id);
-    void bind_object_alt(UiDesignObject **object, int object_id);
+    void find_object(th105::UiDesignObject **object, int object_id);
+    void bind_object_alt(th105::UiDesignObject **object, int object_id);
 
-    std::vector<DesignTextureHandle> texture_handles_04;
+    std::vector<th105::DesignTextureHandle> texture_handles_04;
     std::list< ::CDesignObjectBase *> objects_14;
     std::map<unsigned int, ::CDesignObjectBase *> object_tree_20;
     std::list< ::CDesignObjectBase *>::iterator current_2c;
 };
+
+namespace th105 {
+using ::CDesignBase;
 
 typedef char DesignColorLifetimeView_size_must_be_0x04[
     sizeof(DesignColorLifetimeView) == 0x04 ? 1 : -1];

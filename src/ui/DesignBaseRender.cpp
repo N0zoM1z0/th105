@@ -1,8 +1,6 @@
 #include "DesignBaseLifetime.hpp"
 #include "DesignObjects.hpp"
 
-namespace th105 {
-
 void CDesignBase::set_vertex_colors(const unsigned int *colors)
 {
     for (std::list<CDesignObjectBase *>::iterator it = objects_14.begin();
@@ -37,19 +35,15 @@ void CDesignBase::render()
     current_2c = objects_14.begin();
 }
 
-} // namespace th105
-
 #include "DesignObjectLookup.cpp"
-
-namespace th105 {
 
 void CDesignBase::render_through(unsigned int object_id)
 {
-    UiDesignObject *last;
+    th105::UiDesignObject *last;
     find_object(&last, object_id);
     while (current_2c != objects_14.end()) {
         (*current_2c)->render();
-        if (reinterpret_cast<UiDesignObject *>(*current_2c) == last) {
+        if (reinterpret_cast<th105::UiDesignObject *>(*current_2c) == last) {
             ++current_2c;
             break;
         }
@@ -61,11 +55,11 @@ void CDesignBase::render_through(unsigned int object_id)
 
 void CDesignBase::render_offset_through(float x, float y, unsigned int object_id)
 {
-    UiDesignObject *last;
+    th105::UiDesignObject *last;
     find_object(&last, object_id);
     while (current_2c != objects_14.end()) {
         (*current_2c)->render_offset(x, y);
-        if (reinterpret_cast<UiDesignObject *>(*current_2c) == last) {
+        if (reinterpret_cast<th105::UiDesignObject *>(*current_2c) == last) {
             ++current_2c;
             break;
         }
@@ -74,5 +68,3 @@ void CDesignBase::render_offset_through(float x, float y, unsigned int object_id
     if (current_2c == objects_14.end())
         current_2c = objects_14.begin();
 }
-
-} // namespace th105

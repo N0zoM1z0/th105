@@ -103,8 +103,11 @@ static __forceinline void publish_design_entry(
     }
 }
 
+} // namespace th105
+
 void CDesignBase::load(const char *path)
 {
+    using namespace th105;
     FileReaderOwner file;
     file.open(path);
     char filename[260];
@@ -123,7 +126,7 @@ void CDesignBase::load(const char *path)
         unsigned int filename_size;
         reader->read(&filename_size, 4);
         reader->read(filename, filename_size);
-        wsprintfA(texture_path, "%s%s", directory, filename);
+        ::wsprintfA(texture_path, "%s%s", directory, filename);
         unsigned int handle;
         g_title_resource_manager.load_texture(&handle, texture_path, 0, 0);
         texture_handles_04.at(index) = handle;
@@ -237,6 +240,8 @@ void CDesignBase::load(const char *path)
     } while (++index < section_count);
     current_2c = objects_14.begin();
 }
+
+namespace th105 {
 
 typedef char LoaderObjectSize[sizeof(CDesignObjectBase) == 0x18 ? 1 : -1];
 typedef char LoaderSpriteSize[sizeof(CSprite) == 0x94 ? 1 : -1];
