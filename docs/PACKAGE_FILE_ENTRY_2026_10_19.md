@@ -1,5 +1,29 @@
 # Package-entry opener, 2026-10-19
 
+## Reload the offset output after CreateFileA
+
+Keep the offset pointer volatile in the opener, and publish the size before
+reading and publishing the offset. VC8 now reloads the output pointer from
+the incoming stack slot after `CreateFileA`, reproducing the native seek
+through `SetFilePointer` and the full 356-byte extent. The output stores
+and later seek retain ordinary 32-bit values; no snapshot of the offset is
+carried across the API call.
+
+The remaining **seven differences** are register encodings: the collision
+loop passes the second filename in EDX instead of ECX at `0x0041C04C`,
+and the size/offset publication at `0x0041C05B..0x0041C06D` uses different
+temporaries. All eight relative and eight absolute fields, both RET12 exits,
+and the 117-byte checked lookup replay. Borrowing the name and output values,
+or moving publication into an inline helper, leaves these seven bytes
+unchanged.
+
+All 28 accepted CSV entries and 27 exact direct consumer entries remain
+exact. The merged CSV, Design, font and application replays also pass on
+the same image. The wave dispatch retains its earlier unbound destructor
+edge; its two accepted reader entries both match. See
+`build/package-node-work/goal-opener-selected/` and
+`goal-opener-reload-{registers,helpers}.log` in the parent directory.
+
 ## Keep the opener through its real reader call
 
 `FileReaderOwner::open` at `0x0040CF40` retains the unexported opener.

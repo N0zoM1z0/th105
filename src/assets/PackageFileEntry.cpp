@@ -19,7 +19,7 @@ typedef char PackageIteratorSize[sizeof(PackageEntryMap::iterator) == 8 ? 1 : -1
 
 // @41BFA0: behavior reviewed; standalone STL call boundaries remain nonexact.
 FileHandle __stdcall open_package_file_entry(
-    const char *path, FileSize *entry_size, FileSize *entry_offset)
+    const char *path, FileSize *entry_size, FileSize *volatile entry_offset)
 {
     unsigned int hash = case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(path),
@@ -45,8 +45,12 @@ FileHandle __stdcall open_package_file_entry(
         unsigned int index;
     };
     const ArchiveSelection selection = {node->size_08, node->archive_index_04};
-    *entry_size = selection.size;
-    *entry_offset = node->offset_0c;
+    // Publish size before reading the offset; the seek reloads the output
+    // pointer after CreateFileA rather than keeping it in a callee-saved register.
+    volatile FileSize *const size_output = entry_size;
+    *size_output = selection.size;
+    const FileSize archive_offset = node->offset_0c;
+    *entry_offset = archive_offset;
     FileHandle file = CreateFileA(
         g_package_archive_store.names_1c[selection.index].c_str(),
         0x80000000u, 1, 0, 3, 0x80, 0);

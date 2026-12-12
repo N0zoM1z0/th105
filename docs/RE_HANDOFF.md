@@ -86,7 +86,7 @@ The renderer and helpers match, while the 1,744-byte parser retains its
 | [UDP packet acquire `0x00417660`](NETWORK_UDP_PACKET_ACQUIRE_2026_10_16.md#exact-acquisition-in-the-configured-sender-link) | Closed in the configured sender link: 410 bytes and 88 EH bytes. `compare-network-token-erase.py --packet-allocation` also proves the 95-byte packet append and 80-byte allocator with all six sender peers unchanged. |
 | [UDP initializer `0x00412E10`](NETWORK_UDP_INITIALIZE_2026_10_16.md#compare-the-full-initializer-with-the-native-vector-call-and-thread-addresses) | The 441-byte candidate still differs in owner and initial-state register allocation. The separate mixed link closes the vector assignment, erase and growth, not the initializer. |
 | [Pointer-vector growth `0x00404530`](VECTOR_INSERT_SHARED_BODY_2026_11_08.md#checked-pointer-vector-support-in-the-sender-link) | The 502-byte growth body matches in a control whose append is 110 bytes. The configured sender keeps the native 100-byte append. To join them, retain the in-buffer source reloads and loop alignment with the exact append. |
-| [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md) | The exact reader keeps it unexported, and exact registration witnesses the 117-byte `find`. Recover the output pointer reload after `CreateFileA`. |
+| [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md#reload-the-offset-output-after-createfilea) | The output-pointer reload restores all 356 bytes of extent. Seven register-encoding differences remain in the collision comparison and output publication; the private `find` stays exact. |
 
 ## Recent reproducible helper proofs
 
