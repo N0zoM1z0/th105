@@ -654,16 +654,25 @@ def cleanup_eh(function: dict, pe, target, functions: dict, exports: dict, cil_o
     return [*refs, handler_ref], reports
 
 
+def int_catch_entry(functions, exports, symbol, cil_owner, adjacent):
+    # VC8 can name the same catch role with a different ordinal in another link.
+    pattern = re.escape("__catch$" + symbol + "$") + r"[0-9]+"
+    names = [name for name, _ in functions.get(adjacent, ()) if re.fullmatch(pattern, name)]
+    if len(names) != 1:
+        raise ValueError("int catch needs one compiler-named entry adjacent to its parent")
+    name = names[0]
+    return private_entry(functions, exports, name, cil_owner, compiler=True), name
+
+
 def int_catch_eh(function, pe, target, functions, symbols, exports, cil_owner, start, raw,
                  target_raw, refs, bindings, resolve, game_range, read_target):
     """One unwound-state-free VC8 catch(int), with an in-body catch and resume."""
     spec, symbol = function["eh_int_catch"], function["symbol_base"]
     dst = int(function["address"], 0)
     dst_handler, dst_info, dst_catch, dst_resume = (int(spec[k], 0) for k in ("handler", "info", "catch", "resume"))
-    prefix = "__catch$" + symbol + "$0"
-    catch = private_entry(functions, exports, prefix, cil_owner, compiler=True)
+    catch, catch_symbol = int_catch_entry(functions, exports, symbol, cil_owner, start + len(raw))
     handler = private_entry(functions, exports, "__ehhandler$" + symbol, cil_owner, compiler=True)
-    if (catch != start + len(raw) or catch - start != dst_catch - dst
+    if (catch - start != dst_catch - dst
             or not dst < dst_catch < dst_resume < dst + len(target_raw)):
         raise ValueError("int catch must immediately follow its bounded main fragment")
     raw += core.linked_body(pe, functions, catch)
@@ -735,4 +744,4 @@ def int_catch_eh(function, pe, target, functions, symbols, exports, cil_owner, s
         "data_references": fields})
     return raw, (catch, resume), [*refs,
         dict(kind="eh_handler", source_address=handler, address=dst_handler, symbol="__ehhandler$" + symbol),
-        dict(kind="eh_resume", source_address=resume, address=dst_resume, symbol=prefix)], reports
+        dict(kind="eh_resume", source_address=resume, address=dst_resume, symbol=catch_symbol)], reports

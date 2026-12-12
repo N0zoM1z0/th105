@@ -31,13 +31,13 @@ exit each store `-1` to the EH state. The continuation starts seven bytes
 late and the complete body is 787 rather than 771 bytes. These are code
 differences, not different EH table states.
 
-The existing strict comparison rejects the body even when the diagnostic
-finds the catch by its table role. Keep the selected source; accepting the
-alternate symbol name alone would not recover this link. Opening the
-bootstrap link's `try` only after the first running check makes the
-256-byte-caption body longer, and putting the catch inside each iteration
-also moves the startup away from the native running test. See
-`build/worker-current/{formal-worker-caller-27.json,worker-eh-roles-27.json,try-scope-27.log}`.
+The strict comparison now finds the adjacent `$4` catch without a script
+substitution. A fresh link still fails at the native-size check; the callback
+replays exact. The accepted graphics worker's `$0` handler, catch and tables
+also replay. See `build/worker-current/goal-catch-{control-build.log,control-caller.json,graphics-formal.json}`.
+Opening the bootstrap link's `try` only after the first running check makes
+the 256-byte-caption body longer; a catch inside each iteration moves the
+startup away from the native running test (`try-scope-27.log`).
 
 In the short-caption link, a nonthrowing declaration for listener removal
 eliminates both state stores and yields 774 bytes. A scalar render result

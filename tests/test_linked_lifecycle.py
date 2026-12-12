@@ -124,6 +124,22 @@ class LifecycleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "int catch"):
                 core.validate_contract(bad, set())
 
+    def test_int_catch_ordinal_must_name_a_private_adjacent_compiler_entry(self):
+        parent = "_worker"
+        adjacent = self.start + 0x2B5
+        name = "__catch$_worker$4"
+        functions = {adjacent: [(name, "CIL library: CIL module")]}
+        self.assertEqual(life.int_catch_entry(functions, {}, parent, self.owner, adjacent),
+                         (adjacent, name))
+        for bad in ({adjacent + 4: functions[adjacent]},
+                    {adjacent: [("__catch$_other$4", self.owner)]},
+                    {adjacent: [(name, "unrelated.coff.obj")]},
+                    {adjacent: functions[adjacent] + [("__catch$_worker$5", self.owner)]}):
+            with self.assertRaises(ValueError):
+                life.int_catch_entry(bad, {}, parent, self.owner, adjacent)
+        with self.assertRaisesRegex(ValueError, "not unique private CIL code"):
+            life.int_catch_entry(functions, {"public": adjacent}, parent, self.owner, adjacent)
+
     def test_catch_entries_must_be_instruction_boundaries(self):
         # Normal jump to the shared exit, plus a table-reached catch and resume.
         body = bytes.fromhex("eb08b808104000c3eb00c3")

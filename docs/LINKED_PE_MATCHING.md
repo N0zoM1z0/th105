@@ -263,7 +263,8 @@ color graph uses this distinction for the renderer and its private leaves.
 
 `eh_int_catch` names the native GS handler, FuncInfo, catch entry and resume
 entry (`handler`, `info`, `catch`, `resume`). The worker's unique private CIL
-catch and its actual EAX continuation are checked in the complete body.
+catch must immediately follow the main fragment and be the entry named by
+the catch descriptor. VC8's generated suffix (`$0`, `$4`, etc.) is not fixed.
 Only one unnamed `catch(int)` with two null unwind actions is supported.
 The decoder follows the attested exceptional entries, and the comparison
 replays the complete handler, tables and `.H` type descriptor as well as the
