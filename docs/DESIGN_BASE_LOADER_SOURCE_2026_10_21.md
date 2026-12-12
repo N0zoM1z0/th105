@@ -106,8 +106,11 @@ object count its own address adds a 29th color: it puts the checked-loop
 iterator stores and column/list receiver at their native homes, but moves
 the cleanup and other live homes (149 differences). Keep the shared count
 and look for a change that reorders the existing colors rather than adding
-one. See `build/design-current/cont32-{count-and-handle-colors,count-type}.log`
-and the `cont32-count-for-each-loop` trace under `cont20-trace/`.
+one. Separate typed views of the shared count still compile to the same
+53-byte residual; reusing the filename-length or texture-result word
+instead disturbs the entry or loop layout. See
+`build/design-current/cont42-section-lifetimes.log` and the
+`cont32-count-for-each-loop` trace under `cont20-trace/`.
 
 Using the checked iterator's arrow operator, or moving its actual throwing
 range exit to COFF, does not improve the 53-byte control. With COFF, the

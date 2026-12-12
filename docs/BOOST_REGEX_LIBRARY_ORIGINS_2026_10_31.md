@@ -113,16 +113,21 @@ iterator increment. The erased nodes have a nil byte at `+0x45` and a
 string/string value at `+0x0C`. Both erasure paths call the value destructor
 at `0x006A49C0` before freeing the node.
 
-### Close the subtree release and pair cleanup in ordinary COFF
+### Match the complete collation erase chain in ordinary COFF
 
-The stock **61-byte** `_Erase @ 0x006AA9C0` and its **119-byte** pair
-destructor now match in one VC8 `/EHs` object. Outlining only the pair
-destructor preserves the node wrapper's inlining. The recursive tree call,
-the direct destructor of the pair at node `+0x0C` and the final delete then
-occupy their native slots. The same object matches the 38-byte string
-destructor at `0x00401E00` and the pair's **79 EH bytes**, including its
-tail jump to that string destructor. No Boost or SDK header changes are
-needed.
+Explicitly instantiating the stock range erase in the same VC8 `/EHs`
+object reproduces **201 bytes at `0x006B1640`** and all **707 bytes at
+`0x006AA6F0`**. Let the compiler see the iterator and tree helpers and keep
+only the pair destructor outlined. Declaring the helpers `extern template`
+keeps the same 14 call roles but shifts the node splice and emits 709
+bytes. The stock range instantiation restores the native register choices
+without a replacement erase implementation or SDK edits.
+
+The unit matches **1,440 callable bytes** across ten entries: both erases,
+subtree release, iterator increment, extrema, rotations and both destructors.
+The separate replay matches **79 EH bytes each** for single-node erase and
+the pair destructor, including both string cleanup tails. It also checks the
+full `out_of_range` message, RTTI and the three catchable-type records.
 
 ```sh
 timeout 40s nice -n 19 scripts/repo-python scripts/build.py \
@@ -130,17 +135,12 @@ timeout 40s nice -n 19 scripts/repo-python scripts/build.py \
 scripts/repo-python scripts/compare-boost-collate-release-eh.py build/boost-collate-release.json
 ```
 
-For the 707-byte single-iterator erase, keep the ordinary `/EHs` entry
-and the real iterator, extrema, rotation and pair call boundaries. Stock
-COFF now gives a **709-byte** body: relocation replay matches the first
-143 bytes (including the throw and iterator increment) and the final
-334 bytes (fixup, release and return) after accounting for a two-byte shift.
-The remaining mismatch is the splice between those windows, starting
-with the erased node's left child in ECX rather than EAX at `0x006AA77F`.
-Borrowing the extremum slots changes the frame, and a separate CIL erase
-called from COFF realigns ESP and emits 748 bytes. Focus on the splice
-rather than the already-matching destruction or balancing loop. See
-`build/boost-w32-current/cont41-{erase-regions,collate-head-ref,mixed-tree}.log`.
+See `build/boost-w32-current/cont42-collate-full{,-eh}.json`. Earlier
+controls that borrowed the extremum slots changed the frame; compiling
+the erase in CIL with a COFF range caller realigned ESP and emitted 748
+bytes. The 709-byte control already matched the first 143 bytes and final
+334 bytes after shifting by two; keeping the actual helper definitions
+visible closes the splice too.
 
 ## Follow-up: complete equivalence groups
 

@@ -3112,7 +3112,7 @@ origin = "compiler_generated"
 subsystem = "std"
 disposition = "exclude"
 confidence = "observed"
-evidence = "The checked range erase calls the native string/string tree erase and recursive subtree release. Nil byte +0x45 and both owned strings at node +0x0C agree with the original Boost collation tree. Ordinary VC8 /EHs instantiations reproduce all 61 subtree bytes and the 119-byte pair destructor with 79 EH bytes. Single-node erase remains nonexact in the splice. See docs/BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md."
+evidence = "Stock checked VC8 /EHs reproduces the collation map range erase, single-node erase and subtree release when the range instantiation can see the SDK helpers and only the pair destructor is outlined. The 707-byte single-node erase and 119-byte pair destructor each match 79 EH bytes. See docs/BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md."
 required_body_hashes = [
   { address = "0x006A49C0", size = 119, sha256 = "42beb316caf6db43980c94bc319a5e40fd13d72c9e9bf3a5b916ccd7a9c77ef8" },
   { address = "0x006AA6F0", size = 707, sha256 = "94276f5313b6e0f5e3398cb2aef7dfb9df24bf57e9dd48dd9ff6a0dcf3c398f8" },
@@ -3131,6 +3131,9 @@ required_dword_values = [
   { address = "0x006BC75A", value = "0x006E282C" },
   { address = "0x006E2828", value = "0x006BC740" },
   { address = "0x006AA6F3", value = "0x006B8C38" },
+  { address = "0x006AA759", value = "0x006E3BA4" },
+  { address = "0x006B8C4A", value = "0x006DEC74" },
+  { address = "0x006DEC70", value = "0x006B8C30" },
 ]
 
 [[rules]]

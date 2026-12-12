@@ -10,3 +10,8 @@ typedef std::_Tree<std::_Tmap_traits<std::string, std::string,
 template __declspec(noinline) CollateNamePair::~pair();
 template void CollateNameTree::_Erase(CollateNameTree::_Nodeptr);
 template std::string::~basic_string();
+
+// Instantiate the actual range entry with its iterator and tree helpers
+// visible. Separating the helpers changes register allocation in the splice.
+template CollateNameTree::iterator CollateNameTree::erase(
+    CollateNameTree::iterator, CollateNameTree::iterator);

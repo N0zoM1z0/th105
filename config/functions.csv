@@ -3806,7 +3806,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006AA260,130,0x006AA2E1,sub_6AA260,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AA2F0,509,0x006AA4EC,sub_6AA2F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006AA4F0,509,0x006AA6EC,sub_6AA4F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006AA6F0,707,0x006AA9B2,sub_6AA6F0,CollateNameMap_erase,vc8_stl,identified,0.00,__thiscall; RET12,,false,,docs/BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md,helper,"The Boost narrow string/string map's single-iterator erase. Complete native CFG closes after rebalance and pair destruction. Original release link emits 810 bytes; scoped provider controls restore the 14 native call roles and RET12 but remain nonexact."
+0x006AA6F0,707,0x006AA9B2,sub_6AA6F0,CollateNameMap_erase,vc8_stl,identified,0.00,__thiscall; RET12,,false,,docs/BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md,helper,Exact 707-byte checked collation map erase through the stock VC8 range instantiation; complete exception data replays.
 0x006AA9C0,61,0x006AA9FC,sub_6AA9C0,CollateNameMap_erase_subtree,vc8_stl,identified,0.00,__thiscall; RET4,,false,,docs/BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md,helper,"Recursive right-subtree release and iterative left walk with the observed nil byte +0x45. All 61 bytes match in boost-collate-tree-release when the SDK calls the ordinary pair destructor directly."
 0x006AAA00,615,0x006AAC66,sub_6AAA00,,boost_regex,identified,0.00,__thiscall; RET8,Boost narrow get_next_set_literal,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete collating-literal parser including the digraph result and one unwind state.
 0x006AAC70,1918,0x006AB3ED,sub_6AAC70,,boost_regex,identified,0.00,__thiscall; RET8,Basic regex creator compact append_set,false,scripts/probes/BoostRegexReleaseInstancesOrigin.cpp,scripts/repo-python scripts/build.py --unit boost-regex-checked-set-builders --compare --json,helper,Complete Boost narrow compact set builder with six cleanup actions; docs/BOOST_RELEASE_LIBRARY_ORIGINS_2026_10_31.md.
@@ -3864,7 +3864,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006B0F00,761,0x006B11F8,sub_6B0F00,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B1280,444,0x006B143B,sub_6B1280,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B1440,508,0x006B163B,sub_6B1440,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B1640,201,0x006B1708,sub_6B1640,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006B1640,201,0x006B1708,sub_6B1640,CollateNameMap_erase_range,vc8_stl,identified,0.00,__thiscall; RET20,,false,,docs/BOOST_REGEX_LIBRARY_ORIGINS_2026_10_31.md,helper,Exact range erase with the direct calls to the typed node erase and subtree release.
 0x006B1710,224,0x006B17EF,sub_6B1710,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B17F0,309,0x006B1924,sub_6B17F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B1930,397,0x006B1ABC,sub_6B1930,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
