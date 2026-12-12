@@ -20585,13 +20585,13 @@ rel32_targets = [
   "?start_text_render@th105@@YGXPAUTextFontOwner194@1@@Z=0x004119A0",
   "?finish_text_render@th105@@YGXPAUTextFontOwner194@1@@Z=0x00411AD0",
   "?draw_font_glyph@th105@@YGXPAUTextFontOwner194@1@IPAI1@Z=0x00411B80",
-  "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDUMarkupWidth@1@PAI@Z=0x00411FA0",
+  "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDPAI2@Z=0x00411FA0",
   "?blend_font_surface@th105@@YGPAEPAUTextFontOwner194@1@PBIPAI@Z=0x004127C0",
 ]
 
 [[units.exact-first-text-font-renderer.functions]]
 address = "0x00411FA0"
-symbol_base = "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDUMarkupWidth@1@PAI@Z"
+symbol_base = "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDPAI2@Z"
 private_from = { caller = "0x00412670", site = "0x0041276A", source_only_caller = true }
 eh_cleanup = { handler = "0x006BE2A8", info = "0x006E49EC" }
 rel32_targets = [

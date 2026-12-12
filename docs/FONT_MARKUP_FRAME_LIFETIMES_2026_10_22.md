@@ -6,9 +6,25 @@ v1.06a SHA256
 The selected parser in `exact-first-text-font-renderer` has **31 differing
 bytes over 1,744**. The 326-byte renderer is exact.
 
-## Borrow the stock deque count for the two argument-taking tags
+## Pass the ordinary width pointer and use the checked deque's public size
 
-Both argument-taking tags now read a borrowed reference to the stock
+The width carrier is no longer needed. With an ordinary nullable pointer
+and `words.size() > 1` inside each argument-taking tag, VC8 still passes
+font in EDX, height output in ECX, and cursor and width output on the
+stack. The renderer stays exact at 326 bytes. The 1,744-byte parser
+retains the native post-grow `LEA` at `0x004120E2`.
+Keeping the named count reference with the ordinary pointer changes the
+LEA's SIB byte; the two public calls preserve it.
+
+The parser's canonical body is unchanged: 31 differences starting at
+`0x004121AE`, with all 63 calls, 12 absolute fields, and 170 EH bytes
+replayed. All 11 accepted authored functions in the affected units and
+the deque and string growth helpers still match. See
+`build/markup-next/goal-plain-width-*.json`.
+
+## Earlier: borrow the stock deque count
+
+In this control both argument-taking tags read a borrowed reference to the stock
 deque's count. Unlike a value snapshot, the reference does not move or
 combine either count test. It corrects the `LEA` at `0x004120E2`
 (`0x0B` → `0x19`) with no other payload changes. The constructor, renderer,
