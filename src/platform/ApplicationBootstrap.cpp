@@ -9,9 +9,12 @@
 #include "audio/DirectSound.hpp"
 #include <string.h>
 
+// A link with ApplicationLifecycle.cpp uses its real thread-handle methods.
+#ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 #define TH105_SEPARATE_BATTLE_THREAD_WAIT
 #include "platform/BattleThreadHandleRuntime.cpp"
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
+#endif
 
 namespace th105 {
 extern "C" __declspec(dllimport) unsigned long __stdcall GetModuleFileNameA(void *, char *, unsigned long);

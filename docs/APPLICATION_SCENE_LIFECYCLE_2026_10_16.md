@@ -198,6 +198,30 @@ thread in the lifecycle link remain exact. The commit's absolute fields
 now replay through the real singleton symbol and its recorded addends.
 See `build/worker-current/goal-application-owner/`.
 
+## Link the real application singleton and worker callees together
+
+The merged CSV link no longer resolves `g_application_state` to an absolute
+alias. `ApplicationLifecycle.cpp` contributes the 184-byte zero-filled
+object, exact 255-byte constructor, 17-byte CRT initializer and 73-byte
+atexit cleanup. Bootstrap uses that input's thread-handle methods, and
+initialization uses the critical-section methods already supplied by BGM.
+Both sets are compiled once.
+
+`scripts/compare-merged-application.py` replays 13 complete bodies on
+`build/csv-range-merged/merged.dll`: the constructor, wait helper, three
+thread entries, scene commit/list append/retirement, graphics worker, frame
+presenter and three scheduler listener methods. It checks the three actual
+`CreateThread` callback arguments and the nonexact control worker's direct
+calls to the verified scene, thread-wait, presenter and scheduler callees.
+The merged control worker is 790 bytes, with its catch 696 bytes from entry;
+the native body is 771 bytes with the catch at +693. The callback and callees
+match, not the control body.
+
+The application, Design, CSV and font replays used the same image. The
+previous exact CSV and donor results remain unchanged. Reports are in
+`build/worker-current/goal-joined-owned-state/`, including
+`strict.application.json` and `strict-range.json`.
+
 ## Scene commit exact through inherited alignment (2026-12-09)
 
 `application_commit_pending_scene` `0x00408080` is canonical exact in

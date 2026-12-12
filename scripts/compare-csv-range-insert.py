@@ -61,8 +61,16 @@ MERGED_INPUTS = (
     "gpt-web-bgm-service-runtime", "gpt-web-audio-scheduler-listeners",
     "exact-first-application-bootstrap-linked", "exact-first-input-state-update",
     "exact-first-texture-stage-binding-linked", "exact-first-text-font-renderer",
+    # Keep graphics before control so it owns the shared VC8 catch(int) descriptor.
+    "cross-v106a-application-graphics-worker", "exact-first-application-initialization",
+    "cross-v106a-application-scene-lifecycle",
 )
-TEXT_RUNTIME = "src/ui/TextTextureRuntime.cpp"
+APPLICATION_STATE = "?g_application_state@th105@@3UApplicationState@1@A"
+SHARED_INPUTS = {
+    "src/ui/TextTextureRuntime.cpp": "TH105_TEXT_TEXTURE_EXTERNAL_FONT",
+    "src/platform/ApplicationBootstrapGrowthLinked.cpp": "TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE",
+    "src/platform/ApplicationLifecycle.cpp": "TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE",
+}
 
 
 def member_symbol(symbols, address, *, nonconst_copy=False):
@@ -100,15 +108,25 @@ def current_context(name, unit, work):
     return local, core.build_linked(name, local)
 
 
-def merged_link_inputs(unit, work, args, win, contexts, text_runtime):
+def merged_link_inputs(unit, work, args, win, contexts, shared_inputs):
     from linked_xiph_sdk import inputs as xiph_inputs
     csv_image = core.ROOT / unit["object"]
     bindings = {b["symbol"]: b for b in core.target_bindings(unit)}
     seen = {"src/library/FontMarkupPlacementDelete.cpp", *unit["linked_coff_sources"],
             *(x["source"] for x in unit["linked_cil_sources"])}
-    # The receive link already contributes AngleLookup. Bootstrap's wait
-    # address is the configured external reference, not a second provider.
-    seen.update(("src/engine/AngleLookup.cpp", "src/platform/BattleThreadHandleRuntime.cpp"))
+    # Keep one bootstrap (the gamepad-growth input), with the real thread
+    # handle from ApplicationLifecycle and critical section from BGM.
+    seen.update(("src/engine/AngleLookup.cpp", "src/platform/BattleThreadHandleRuntime.cpp",
+                 "src/platform/ApplicationBootstrapLinked.cpp"))
+    real_code = {
+        "?mt19937_seed_u32@th105@@YAXI@Z", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ",
+        "_bootstrap_control_thread@4", "_bootstrap_graphics_thread@4", "_bootstrap_scene_thread@4",
+        "_application_graphics_worker", "?present_d3d_frame@th105@@YA_NXZ",
+        "?create_audio_scheduler_listener_event@th105@@YAPAXXZ",
+        "?wait_audio_scheduler_listener_event@th105@@YGHPAX@Z",
+        "?remove_audio_scheduler_listener_event@th105@@YGHPAX@Z",
+    }
+    stubs_seen = {}
     # CSV already owns the binder and lookup. Take only the real aligned
     # Scenario/rectangle/line caller graph from the binder's standalone unit.
     seen.add("src/ui/TextureHandleRuntime.cpp")
@@ -120,16 +138,27 @@ def merged_link_inputs(unit, work, args, win, contexts, text_runtime):
         if donor.get("link_xiph_sdk"):
             require(xiph_inputs(donor, image) == metadata["xiph_archives"], "stale merged Vorbis inputs")
         for bind in core.target_bindings(donor):
+            if bind["symbol"] == APPLICATION_STATE:
+                require(bind["address"] == 0x702820, "wrong application singleton target")
+                continue  # ApplicationLifecycle.cpp owns the real initialized object.
             require(bindings.setdefault(bind["symbol"], bind)["address"] == bind["address"],
                     "inconsistent merged data binding: " + bind["symbol"])
-        stubs = [b for b in core.code_bindings(donor) if not b["in_link"]
-                 and b["symbol"] != "?mt19937_seed_u32@th105@@YAXI@Z"]
+        stubs = []
+        for b in core.code_bindings(donor):
+            name = b["symbol"]
+            if b["in_link"] or name in real_code:
+                continue
+            if name in stubs_seen:
+                require(stubs_seen[name] == b["address"], "inconsistent merged code binding: " + name)
+            else:
+                stubs.append(b)
+                stubs_seen[name] = b["address"]
         if stubs:
             path = work / image.with_suffix(".codestubs.obj").name
             path.write_bytes(core.code_stub_object(stubs))
             additions.append(win(path))
-        if donor["source"] == TEXT_RUNTIME:
-            additions.append(text_runtime)
+        if donor["source"] in shared_inputs:
+            additions.append(shared_inputs[donor["source"]])
         elif donor["source"] != "src/assets/TextureStageBinding.cpp":
             additions.append(win(image.with_suffix(".ltcg.obj")))
         for kind in ("coff", "cil"):
@@ -207,15 +236,15 @@ def build_control(unit, work, contexts=()):
     run(coff[:-2] + ["/Fo" + win(placement_obj), win(core.ROOT / "src/library/FontMarkupPlacementDelete.cpp")],
         "placement-delete")
 
-    def link(stem, exports=(), *, push_object=providers, text_runtime=None):
+    def link(stem, exports=(), *, push_object=providers, shared_inputs=None):
         args = ["/MAP:" + win(stem.with_suffix(".map")) if a.startswith("/MAP:") else
                 "/OUT:" + win(stem.with_suffix(".dll")) if a.startswith("/OUT:") else inputs.get(a, a)
                 for a in settings["link_command"]]
         args += [push_object, win(placement_obj)] + ["/EXPORT:" + n for n in exports]
-        if text_runtime:
+        if shared_inputs:
             from linked_design_map_erase import SCENARIO
 
-            args = merged_link_inputs(unit, work, args, win, contexts, text_runtime)
+            args = merged_link_inputs(unit, work, args, win, contexts, shared_inputs)
             # Keep the real COFF destructor and its checked Design tree erasure.
             args.append("/INCLUDE:" + SCENARIO)
         run(args, stem.name)
@@ -227,16 +256,20 @@ def build_control(unit, work, contexts=()):
     if contexts:
         speed = compile_source(work / "O2-construct-export.cpp", includes + "template " + front + "template " + back,
                                defaults)
-        # The exact renderer input supplies the real font bodies. Compile its
-        # texture caller against the declarations instead of a second definition.
-        texture, metadata = next((u, m) for u, m in contexts if u["source"] == TEXT_RUNTIME)
-        text_object = Path(texture["object"]).with_suffix(".ltcg.cpp").name
-        text_runtime = compile_source(work / text_object, (core.ROOT / TEXT_RUNTIME).read_text(),
-                                      metadata["compile_command"], ("/DTH105_TEXT_TEXTURE_EXTERNAL_FONT",))
+        # These inputs use the declarations of services already defined in
+        # the merged font, application lifecycle and BGM translation units.
+        shared = {}
+        for donor, metadata in contexts:
+            source = donor["source"]
+            if source in SHARED_INPUTS:
+                name = Path(donor["object"]).with_suffix(".ltcg.cpp").name
+                shared[source] = compile_source(work / name, (core.ROOT / source).read_text(),
+                    metadata["compile_command"], ("/D" + SHARED_INPUTS[source],
+                                                  "/I" + win((core.ROOT / source).parent)))
         merged = work / "merged"
         # Preserve native own alignment on the two Design SDK frames. The
         # byte-vector and pointer-vector error paths keep their 117-byte frame.
-        link(merged, [*exports, CONSTRUCT, *DESIGN_RANGE_EDGES], push_object=speed, text_runtime=text_runtime)
+        link(merged, [*exports, CONSTRUCT, *DESIGN_RANGE_EDGES], push_object=speed, shared_inputs=shared)
         return merged
     exact_abi = work / "range-insert"
     link(exact_abi, sorted(exports))
