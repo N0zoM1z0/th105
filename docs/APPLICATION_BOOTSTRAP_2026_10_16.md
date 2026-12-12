@@ -12,24 +12,24 @@ bytes too early.
 
 The comparison replays all four relative and 45 absolute fields. The call
 at `0x00407E43` matches its setup: EAX holds width, ESI holds HWND, and height
-and sync are on the stack. The bootstrap root remains 23 bytes off; audio,
-IME, gamepad, the COFF window paths and both linked scene lifecycle routines
-remain exact. See `build/application-bootstrap-work/graphics-{selected,caller,window,scene}-17.json`.
+and sync are on the stack. Audio, IME, gamepad, the COFF window paths and
+the linked scene lifecycle routines remain exact. See `build/application-bootstrap-work/graphics-{selected,caller,window,scene}-17.json`.
 
-## Snapshot the startup bindings before publishing them
+## Publish the normalized mode byte separately from the window handles
 
-Collect HWND, instance and the normalized mode flag from the copied options
-before writing them to the application and global state. This moves the flag
-comparison at `0x00407DBB` ahead of the window and instance loads, as in the
-target. The aligned bootstrap `0x00407DA0` drops from 35 to **23 differences
-in 472 bytes**, with all 13 relative and 12 absolute fields replayed. The first
-remaining difference is the instance load at `0x00407DC2`: ESI instead of ECX.
-The two virtual `initialize` calls still exchange EAX and EDX.
+Copy the normalized `bool` to the mode global with `memcpy`, and keep the
+window and instance snapshots as separate locals. VC8 now compares the
+flag first, publishes HWND and instance, then materializes the result in
+DL and stores the mode byte. The normalized flag's placement before or
+after the handle snapshots in source is byte-neutral with the copy; keeping
+all three in one record leaves ten extra differences.
 
-Audio, IME and gamepad remain exact in the same link, and the standalone
-window-path helper remains 137/137. The graphics callee emits the same 541
-bytes and the caller's private argument transport is unchanged. See
-`build/application-bootstrap-work/snapshot-{proof,linked,window}-13.json`.
+The aligned bootstrap `0x00407DA0` drops from 23 to **6 differences in
+472 bytes**. All 13 relative and 12 absolute fields replay. The remaining
+bytes are the EAX/EDX operands of the two virtual `initialize` calls; the
+first is at `0x00407EE3`. The four accepted linked helpers, COFF window
+paths, scene lifecycle entries and merged CSV/application bodies still
+match. See `build/bootstrap-live/selected*.json`.
 
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 
