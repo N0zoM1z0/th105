@@ -214,6 +214,11 @@ map `value_type`, and introducing a local checked rectangle-vector view
 all retain the 53-byte residual. Moving the shared coordinate into the
 object input record expands the payload. See
 `build/design-current/goal-{number-width-lifetime,design-live-groups}.log`.
+Staging columns and both digit counts together in `CNumber::initialize`
+keeps the same 53 differences. Copying the incoming float spacing by
+representation instead changes the number case and raises the residual to
+106 without moving the earlier homes. Keep the ordinary spacing assignment
+(`build/design-live/number-metric-store.log`).
 
 The remaining spill order is not sensitive to frame-pointer omission or
 the full-optimization switch. Compiling the same source with `/Oy-`, `/Ox`
