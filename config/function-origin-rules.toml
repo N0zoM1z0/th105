@@ -1567,6 +1567,26 @@ required_direct_edges = [
 ]
 
 [[rules]]
+id = "vc8-timeline-record-construction-106a"
+addresses = ["0x00453EA0", "0x00454010"]
+expected_count = 2
+expected_bytes = 411
+expected_names = ["sub_453EA0", "sub_454010"]
+origin = "compiler_generated"
+subsystem = "ui"
+disposition = "exclude"
+confidence = "observed"
+evidence = "scripts/verify-scene-timeline-loader-payload.py --entry-construction follows the exact timeline loader's SDK list append into _Buynode, placement construction, and the implicit RenderTimelineEntry copy. Native scalar color members recover the full copy and both checked deque copies, including all catch and cleanup records."
+required_body_hashes = [
+ { address = "0x00453EA0", size = 263, sha256 = "1d2c135bbc3e8b3db783a71b5097d9b2d05dcb2432d95e76da7af0698204bb92" },
+ { address = "0x00454010", size = 148, sha256 = "1f05df6c367f3411f2fccf2fc5caa4c04c3ce0f14275d283cad49cef666082ba" },
+]
+required_direct_edges = [
+ { caller = "0x004540B0", site = "0x004540C4", target = "0x00454010" },
+ { caller = "0x00453FB0", site = "0x00453FEE", target = "0x00453EA0" },
+]
+
+[[rules]]
 id = "vc8-udp-packet-append-allocation-106a"
 addresses = ["0x00417A30", "0x00417DD0"]
 expected_count = 2

@@ -25,7 +25,9 @@ struct RenderTimelineEntry {
     float uv_secondary_height_50;
     unsigned char alpha_54;
     unsigned char flag_55;
-    unsigned char colors_56[6];
+    unsigned char red_56, color_57;
+    unsigned char green_58, color_59;
+    unsigned char blue_5a, color_5b;
     float scale_secondary_x_5c;
     float scale_secondary_y_60;
     float rotation_secondary_z_64;
@@ -55,6 +57,11 @@ typedef char RenderTimelineEntry_translate_offset[
     offsetof(RenderTimelineEntry, translate_x_28) == 0x28 ? 1 : -1];
 typedef char RenderTimelineEntry_alpha_offset[
     offsetof(RenderTimelineEntry, alpha_54) == 0x54 ? 1 : -1];
+typedef char RenderTimelineEntry_color_offsets[
+    offsetof(RenderTimelineEntry, red_56) == 0x56 &&
+    offsetof(RenderTimelineEntry, green_58) == 0x58 &&
+    offsetof(RenderTimelineEntry, blue_5a) == 0x5a &&
+    offsetof(RenderTimelineEntry, color_5b) == 0x5b ? 1 : -1];
 typedef char RenderTimelineEntry_blend_offset[
     offsetof(RenderTimelineEntry, blend_mode_68) == 0x68 ? 1 : -1];
 typedef char RenderTimelineEntry_frame_offset[

@@ -1655,9 +1655,9 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004539C0,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a
 0x00453AC0,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a
 0x00453BC0,authored_game,battle,authored,observed,canonical-exact-authored
-0x00453EA0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00453EA0,compiler_generated,ui,exclude,observed,vc8-timeline-record-construction-106a
 0x00453FB0,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a
-0x00454010,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00454010,compiler_generated,ui,exclude,observed,vc8-timeline-record-construction-106a
 0x004540B0,compiler_generated,ui,exclude,observed,vc8-generated-replay-menu-delete-std-comdats-106a
 0x004540F0,authored_game,ui,authored,observed,canonical-exact-authored
 0x00454780,authored_game,battle,authored,observed,canonical-exact-authored
