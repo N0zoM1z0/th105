@@ -32,7 +32,13 @@ expression rather than the referenced local.
 - Splitting `-= half; += center` gives the native add order but leaves the
   multiply as it is (71).
 
-The selected 68-difference source is unchanged.
+Capturing the raster base or half-width earlier does not change VC8's
+operand choice. Splitting the calculation into a row pointer and then
+stepping by the two horizontal offsets still gives 71 differences. The
+active-color loop reloads the width on the back edge in both builds; its
+branch displacement differs because the destination setup moves its
+preheader by four bytes. Keep the selected 68-difference source. See
+`build/markup-next/cont47-accent-{diff,offset-state}.log`.
 
 Scope: `TextFont_draw_text_accent_dot @ 0x00411DF0`, Japanese 1.06a target
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.

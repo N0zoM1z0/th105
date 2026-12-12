@@ -143,6 +143,14 @@ reference to the source height between `br` and Ruby does not change the
 31-byte residual. Sharing the whole config changes the frame instead; see
 `build/markup-next/cont43-shared-cursor-borrows.log`.
 
+Borrowing the Ruby source height before either constructor is neutral;
+borrowing the whole config there raises the count to 72. A direct post-constructor
+height calculation does get ECX, but pushes the face address only after
+finishing the quotient instead of between `MOV EDI,EDX` and `SHR EDI,31`.
+Changing the token subscripts to the preserved const overload also leaves
+all 31 differences in place; the const and mutable entries each emit 94
+bytes. See `build/markup-next/cont47-{ruby-config-owner,const-word-views}.log`.
+
 Passing the line deltas by value through an inlined helper is byte-neutral.
 Binding the checked Ruby reading before saving X changes more of the caller
 schedule, not just the spill. Making VC8 RTM compile and link the parser's
