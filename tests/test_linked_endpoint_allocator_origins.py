@@ -11,21 +11,22 @@ class LinkedEndpointAllocatorTests(unittest.TestCase):
     def spec(self):
         s=tomllib.loads(linked.ANCHORS.read_text())
         return s,[dict(address='0x00413CC0',size='81')],linked.load_manifest()['units']
-    def test_actual_source_and_unmodified_ordinary_unit(self):
+    def test_allocator_uses_the_actual_linked_endpoint_owner(self):
         s,r,u=self.spec();unit,a=linked.validate_spec(s,r,u,s['target_sha256'])
-        self.assertEqual(unit['kind'],'probe')
-        self.assertNotIn(linked.SYMBOL,linked.network.EXPORTS)
-        self.assertEqual(len(linked.network.SOURCES),4)
+        self.assertEqual(unit['kind'],'linked_candidate')
+        self.assertNotIn(a['symbol'],{f['symbol_base'] for f in unit['functions']})
+        self.assertIn('0x00415C10',{f['address'] for f in unit['functions']})
     def test_wrong_source_or_profile_rejected(self):
-        for k,v in [('source','scripts/probes/Other.cpp'),('enable_gs',False),('profile','vc8-sp1-ltcg-o2')]:
+        for k,v in [('source','scripts/probes/Other.cpp'),('enable_gs',False),('profile','vc8-sp1-probe-o2')]:
             s,r,u=self.spec();u=copy.deepcopy(u);u[linked.UNIT][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
     def test_wrong_family_extent_or_mask_rejected(self):
         for k,v in [('symbol','?allocate@Other'),('size',83),('mask',[14])]:
             s,r,u=self.spec();s['anchors'][0][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
-    def test_source_closure_cannot_be_omitted(self):
-        s,r,u=self.spec();s['source_pins'].pop(next(iter(s['source_pins'])))
+    def test_checked_endpoint_caller_cannot_be_omitted(self):
+        s,r,u=self.spec();u=copy.deepcopy(u);unit=u[linked.UNIT]
+        unit['functions']=[f for f in unit['functions'] if f['address']!='0x00415C10']
         with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
     def fixture(self):
         start=0x10001000;targets=[0x10002000,0x10003000,0x10004000];info=0x10005000;vt=0x10006000
