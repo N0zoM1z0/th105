@@ -18411,24 +18411,24 @@ notes = "Five exact CBitmapData COFF members. The BMP loader uses exact-first-cb
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x00419F80"
-symbol_base = "??0CBitmapData@th105@@QAE@XZ"
-dir32_targets = ["??_7CBitmapData@th105@@6B@=??_7CBitmapData@th105@@6B@"]
+symbol_base = "??0CBitmapData@@QAE@XZ"
+dir32_targets = ["??_7CBitmapData@@6B@=??_7CBitmapData@@6B@"]
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x00419FA0"
-symbol_base = "??_GCBitmapData@th105@@UAEPAXI@Z"
+symbol_base = "??_GCBitmapData@@UAEPAXI@Z"
 rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26", "??3@YAXPAX@Z=0x006898EA"]
-dir32_targets = ["??_7CBitmapData@th105@@6B@=??_7CBitmapData@th105@@6B@"]
+dir32_targets = ["??_7CBitmapData@@6B@=??_7CBitmapData@@6B@"]
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x00419FD0"
-symbol_base = "??1CBitmapData@th105@@UAE@XZ"
+symbol_base = "??1CBitmapData@@UAE@XZ"
 rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26"]
-dir32_targets = ["??_7CBitmapData@th105@@6B@=??_7CBitmapData@th105@@6B@"]
+dir32_targets = ["??_7CBitmapData@@6B@=??_7CBitmapData@@6B@"]
 
 [[units.gpt-web-cbitmap-data-runtime.functions]]
 address = "0x0041ABD0"
-symbol_base = "?copy_from@CBitmapData@th105@@UAEXPBUCBitmapSourceView@2@@Z"
+symbol_base = "?copy_from@CBitmapData@@UAEXPBUCBitmapSourceView@th105@@@Z"
 rel32_targets = ["??_U@YAPAXI@Z=0x00665B8A", "_memcpy=0x0068AA30"]
 
 
@@ -18466,7 +18466,7 @@ entries = ["0x0041B890", "0x0041C110", "0x00407C40", "0x0041C180", "0x0041B880"]
 
 [[units.exact-first-cbitmap-bmp.functions]]
 address = "0x00419FF0"
-symbol_base = "?load_bitmap@CBitmapData@th105@@UAE_NPBD@Z"
+symbol_base = "?load_bitmap@CBitmapData@@UAE_NPBD@Z"
 alignment_sites = ["0x0041A1F7", "0x0041A1FE", "0x0041A53D", "0x0041A64D", "0x0041A6AD", "0x0041A6BD"]
 switch_payload = { size = 2277, sha256 = "202e6627e36cbac6554aa366b53570c913e099afdedf82ec39c6bd8bd2886c25", alignment_hex = "8bff", load_offset = 1069, jump_offset = 1076, table_offset = 2232, table_entries = 5, map_offset = 2252, map_size = 25 }
 eh_cleanup = { handler = "0x006BDC3B", info = "0x006E42B4" }
@@ -29184,7 +29184,7 @@ private_from = { caller = "0x0041BCF0", site = "0x0041BD49", through_exact_calle
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0041ACA0"
-symbol_base = "?load_from_file@CBitmapData@th105@@UAE_NPBD@Z"
+symbol_base = "?load_from_file@CBitmapData@@UAE_NPBD@Z"
 eh_cleanup = { handler = "0x006BDBD8", info = "0x006E425C" }
 rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20", "??_U@YAPAXI@Z=0x00665B8A", "??_V@YAXPAX@Z=0x0068AA26", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
@@ -29623,7 +29623,7 @@ bitmap_array_callbacks = true
 eh_cleanup = { handler = "0x006BD9C6", info = "0x006E4010" }
 rel32_targets = [
   "?load_dds_texture@th105@@YGJPAPAUDdsTexture9@1@PBDPAI2@Z=0x004094E0",
-  "?upload@TextureFileLoading@th105@@SGXPBVCBitmapData@2@PAXIE@Z=0x0041AE60",
+  "?upload@TextureFileLoading@th105@@SGXPBVCBitmapData@@PAXIE@Z=0x0041AE60",
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
   "_strcpy_s=0x0068AD95", "_D3DXCreateTexture@32=0x0068989C",
@@ -29632,7 +29632,7 @@ rel32_targets = [
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0041AE60"
-symbol_base = "?upload@TextureFileLoading@th105@@SGXPBVCBitmapData@2@PAXIE@Z"
+symbol_base = "?upload@TextureFileLoading@th105@@SGXPBVCBitmapData@@PAXIE@Z"
 private_from = { caller = "0x00409080", site = "0x0040946D", through_exact_caller = true }
 alignment_sites = ["0x0041B0F8", "0x0041B0FF"]
 switch_payload = { size = 1041, sha256 = "14f3720a85d0c5d20753c343bb3e5e40fcf3786965d8f2361c1cf42a072f3b8f", alignment_hex = "8bff", table_offset = 956, table_entries = 4, map_offset = 972, map_size = 25, load_offset = 40, jump_offset = 47, additional_tables = [{ alignment_hex = "8d4900", table_offset = 1000, table_entries = 4, map_offset = 1016, map_size = 25, load_offset = 612, jump_offset = 619 }] }
@@ -29646,7 +29646,7 @@ rel32_targets = ["?create_file_texture@th105@@YGJIIIIPAPAUDdsTexture9@1@@Z=0x004
 
 [[units.exact-first-csv-file-loading.functions]]
 address = "0x0041A910"
-symbol_base = "?load_png@CBitmapData@th105@@UAE_NPBD@Z"
+symbol_base = "?load_png@CBitmapData@@UAE_NPBD@Z"
 eh_cleanup = { handler = "0x006BDC08", info = "0x006E4288" }
 rel32_targets = ["?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40", "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20", "_png_sig_cmp=0x0066B870", "_png_create_read_struct=0x0066FD60", "_png_create_info_struct=0x0066CC20", "_png_destroy_read_struct=0x0066FD90", "_png_set_read_fn=0x00670280", "_png_set_sig_bytes=0x0066B840", "_png_read_info=0x0066D130", "_png_set_bgr=0x0066FE60", "??_U@YAPAXI@Z=0x00665B8A", "_png_read_row=0x0066E400", "_png_read_end=0x0066E940", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 

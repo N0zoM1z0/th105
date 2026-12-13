@@ -3,11 +3,9 @@
 #include <new>
 #include <stdlib.h>
 
-namespace th105 {
-
 bool CBitmapData::load_from_file(const char *path)
 {
-    FileReaderOwner file;
+    th105::FileReaderOwner file;
     if (!file.open(path))
         return false;
 
@@ -49,5 +47,3 @@ bool CBitmapData::load_from_file(const char *path)
 
     return true;
 }
-
-} // namespace th105

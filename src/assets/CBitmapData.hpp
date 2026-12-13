@@ -12,6 +12,11 @@ struct CBitmapSourceView {
     const unsigned char *data_14;
 };
 
+struct TextureFileLoading;
+
+} // namespace th105
+
+// The native primary vtable names this class at global scope.
 class CBitmapData {
 public:
     CBitmapData();
@@ -20,10 +25,10 @@ public:
     virtual bool load_bitmap(const char *path);
     virtual bool load_png(const char *path);
     virtual bool load_from_file(const char *path);
-    virtual void copy_from(const CBitmapSourceView *source);
+    virtual void copy_from(const th105::CBitmapSourceView *source);
 
 private:
-    friend struct TextureFileLoading;
+    friend struct th105::TextureFileLoading;
     unsigned char format_04;
     unsigned char reserved_05[3];
     int field_08;
@@ -34,4 +39,6 @@ private:
     unsigned char *buffer_1c;
 };
 
+namespace th105 {
+using ::CBitmapData;
 } // namespace th105

@@ -1980,7 +1980,7 @@ type_name = ".?AVCDS3DBuffer@@"
 address = "0x00419FA0"
 size = 47
 unit = "gpt-web-cbitmap-data-runtime"
-symbol_base = "??_GCBitmapData@th105@@UAEPAXI@Z"
+symbol_base = "??_GCBitmapData@@UAEPAXI@Z"
 sha256 = "8a406d08359aea4decd1f3b16a71ba9d8a2a695e72dba95ee58230469aa9fdb1"
 
 [[anchors.owners]]

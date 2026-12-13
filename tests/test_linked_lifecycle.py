@@ -184,7 +184,7 @@ class LifecycleTests(unittest.TestCase):
         member = copy.deepcopy(unit)
         member["functions"][0]["symbol_base"] = "?load@FileBuffer@@QAE_NPBD@Z"
         core.validate_contract(member, set())
-        member["functions"][0]["symbol_base"] = "?load_from_file@CBitmapData@th105@@UAE_NPBD@Z"
+        member["functions"][0]["symbol_base"] = "?load_from_file@CBitmapData@@UAE_NPBD@Z"
         core.validate_contract(member, set())
         private = copy.deepcopy(unit)
         private["functions"][0]["private_from"] = dict(caller="0x00405600", site="0x00405633")

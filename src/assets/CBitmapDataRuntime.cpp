@@ -19,6 +19,8 @@ void __cdecl CBitmapData_png_read(
     file->reader->read(destination, size);
 }
 
+} // namespace th105
+
 CBitmapData::CBitmapData()
 {
     typedef char PaletteOffset[offsetof(CBitmapData, palette_18) == 0x18 ? 1 : -1];
@@ -36,6 +38,8 @@ CBitmapData::~CBitmapData()
     if (buffer_1c != 0)
         ::operator delete[](buffer_1c);
 }
+
+namespace th105 {
 
 #pragma pack(push, 2)
 struct BitmapImageFileHeader14 {
@@ -75,8 +79,11 @@ struct BitmapSourcePaletteColor {
     unsigned char alpha;
 };
 
+} // namespace th105
+
 bool CBitmapData::load_bitmap(const char *path)
 {
+    using namespace th105;
     FileReaderOwner file;
     if (!file.open(path))
         return false;
@@ -288,6 +295,7 @@ bool CBitmapData::load_bitmap(const char *path)
 
 bool CBitmapData::load_png(const char *path)
 {
+    using namespace th105;
     FileReaderOwner file;
     if (!file.open(path))
         return false;
@@ -376,7 +384,7 @@ bool CBitmapData::load_png(const char *path)
 
 
 
-void CBitmapData::copy_from(const CBitmapSourceView *source)
+void CBitmapData::copy_from(const th105::CBitmapSourceView *source)
 {
     field_08 = source->field_00;
     field_0c = source->field_04;
@@ -402,8 +410,6 @@ void CBitmapData::copy_from(const CBitmapSourceView *source)
 
 typedef char CBitmapDataSize[sizeof(CBitmapData) == 0x20 ? 1 : -1];
 typedef char CBitmapSourceViewSize[
-    sizeof(CBitmapSourceView) == 0x18 ? 1 : -1];
-
-} // namespace th105
+    sizeof(th105::CBitmapSourceView) == 0x18 ? 1 : -1];
 
 #include "CBitmapFileLoad.cpp"

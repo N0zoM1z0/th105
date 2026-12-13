@@ -1,5 +1,25 @@
 # Bitmap texture fallback and pixel upload source
 
+## Recover the bitmap class used by the texture loader
+
+`CBitmapData` is a global class in the target. Keeping `th105::CBitmapData`
+as a source alias gives the loader's array callbacks the native vtable and
+type descriptor, instead of a namespaced RTTI string. The five-slot table at
+`0x006D6E10` and its full RTTI graph match **116 bytes with 12 HIGHLOW
+fields**, including the locator at `0x006DCFB0` and the type descriptor
+at `0x006FA678` with its writable cache. The complete array callbacks still
+match 23 and 21 bytes. In the real CSV merge, both the aligned BMP payload
+(2,277 bytes plus 88 bytes of EH) and the encoded file loader (448 bytes
+plus 79 bytes of EH) still match through that vtable. See
+`build/bitmap-global/merged-bitmap-members.json`.
+
+The uploader remains at 65 differences. Sharing the 16-bit output cursor
+between WORD RLE and raw indexed output is neutral if raw indexed reloads
+it each iteration. Carrying the shared cursor around that loop changes the
+common-entry register and gives 121 differences, even when the capture
+follows the height guard. Both switch tables still match. See
+`build/bitmap-live/word-output-roles.log`.
+
 ## Indexed upload: color assignment and cursor setup
 
 A trace of the linked uploader reproduces all 1,041 selected bytes. C2
