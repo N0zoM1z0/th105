@@ -27,24 +27,31 @@ the 78-byte rebased suffix. It still clears EBX too late, omits the two latch
 clears and loads the notification handle once instead of separately on the
 pending and failure paths. Resetting the byte at both waits preserves the
 frame but does not recover that schedule. Keep the current worker and use
-the separate array to study the scalar lifetime without altering the frame. See
-`build/goal-21/worker/{scalar-records,scalar-latch-and-caption}.log` and
-`scalar-caption-as-real-array-object.coverage.json` in the same directory.
+the separate array to study the scalar lifetime without altering the frame.
+A read-only C2 trace shows both forms share the FP-setup and EH-state zero
+before `Color`. By `Color` exit the scalar uses immediate zeros for startup
+and has moved the EBX zero to the first timer block. The divergence is not a
+late instruction-scheduling change. See `build/control-cont13/notify-trace/`
+and `build/goal-21/worker/scalar-caption-as-real-array-object.coverage.json`.
 
 The native caption path reloads `control_fps_030` after publication while
 keeping the other two samples in registers. Copying that field into the
 caption argument still lets VC8 forward the stored value. A volatile read
 forces the reload but changes scheduling and moves the catch one byte late.
-Reversing the snapshot's capture order changes register assignments without
-reducing the full-body mismatch; the 139-byte EH graph and rebased 78-byte
-suffix still match. See `build/goal-21/worker/{fps-published-read,fps-volatile-pair}.log`
-and `build/control-cont13/fps-published-read/caption-fps-first-typed-snapshot.coverage.json`.
+In the scalar control, staging that read with the two other caption values
+also restores the native FPS publication registers. It still reloads control
+FPS into EDX instead of ECX and emits 770 bytes. The catch starts one byte
+early; all 13 relative and 29 absolute fields, 139 EH bytes, and the rebased
+78-byte suffix replay. Keep the selected source. See
+`build/control-cont13/caption-argument-owner/scalar-record-after-publication.coverage.json`.
 
-With the separate caption array and scalar readiness, making one or both
-notification handle reads volatile still merges them before a shared
-`SetEvent`. Keeping two call sites instead emits two notifications and
-three waits. The target has two handle loads but only one notification and
-two waits, so neither form is selected (`build/goal-21/worker/notify-volatile-edge.log`).
+The native notification path has two handle loads entering one `SetEvent`.
+The scalar control has only one load before `Color`. Marking the alternatives
+volatile still emits one load. Spelling two calls retains two loads but
+also emits two notifications and three waits. An explicit
+nonthrowing import declaration does not merge those sites. See
+`build/goal-21/worker/notify-volatile-edge.log` and
+`build/control-cont13/notify-trace/{scalar,split}.ir.log`.
 
 ## Earlier reduction from 790 to 774 bytes: listener removal
 
