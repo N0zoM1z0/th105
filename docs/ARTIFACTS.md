@@ -11,16 +11,21 @@ workspace; it would also remove ignored inputs.
 
 `build/match-units/` and `build/origin-anchors/` contain reproducible
 outputs. From a fresh or cleaned workspace, build just the required unit
-before comparing or tracing it. Do not pass `--reuse` when that output is
-missing. The origin-proof commands regenerate their own `proof.json` files.
+before comparing or tracing it. `compare-linked-unit.py` reads an existing
+DLL and its map; it does not rebuild them. For the shared CSV image, run
+`compare-csv-range-insert.py --build-merged` to build the image and regenerate
+the range proof. The origin-proof commands regenerate their own `proof.json`
+files.
 
 Scripts in `build/` are private diagnostics, not prerequisites for configured
 builds. Keep the current reproducible reports and any inputs needed for open
-compiler questions. Discard superseded trial DLLs, maps, objects and import
-libraries; keep a recipe or result only when it is useful. If a replay-only
-diagnostic cannot find its image, rebuild that context instead of substituting
-another artifact. Use the configured unit and checked-in EH audit for the
-matched Scenario interpreter.
+compiler questions. Once a trial is superseded, discard its DLL, map, object
+and import library together. A Git revision and a small source edit are
+sufficient to reconstruct a trial source tree; keep a separate tree only
+when it contains inputs that cannot be recovered. If a replay-only diagnostic
+cannot find its image, rebuild that context instead of substituting another
+artifact. Use the configured unit and checked-in EH audit for the matched
+Scenario interpreter.
 
 The retained Design controls are in `build/design-current/cont20-trace/` and
 `build/design-current/cont20-schedule-dag/`. After rebuilding the CSV unit,

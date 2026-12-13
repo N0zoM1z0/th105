@@ -60,10 +60,9 @@ the current status report and ledgers for counts, not this baseline document.
 1. Reconcile high-confidence IDA candidate boundaries against exact control
    flow and record exceptions without inferring adjacency-based sizes.
 2. Separate authored code from compiler/runtime/third-party islands.
-3. Expand the cold-replayable authored anchors while preserving current-target
-   ABI/layout evidence and exact acceptance. The historical 553-anchor count
-   is superseded; obtain the current count from the tracking report.
-4. Maintain the reviewed authored/excluded denominator and recompute it from
-   tracking ledgers before reporting aggregate function or byte percentages.
+3. Keep each accepted unit reproducible, comparing only the changed bodies,
+   owned extents and affected consumers during routine reconstruction.
+4. Derive authored and excluded totals from the tracking ledgers. Authored
+   function coverage does not include final PE placement or global data.
 5. Treat standalone-object failure under LTCG as a classification result, not
    permission to weaken exact acceptance.

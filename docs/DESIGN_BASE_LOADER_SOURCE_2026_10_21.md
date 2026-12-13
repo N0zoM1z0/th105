@@ -2,7 +2,11 @@
 
 Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-The complete loader at `0040B000..0040BA69` remains nonexact.
+The callable span is `[0x0040B000, 0x0040BA6A)`. The configured CSV link
+compares 2,696 bytes, including alignment and seven switch words. It has
+53 differing bytes, all in ESP-relative displacements, starting at
+`0x0040B0BA`. The switch words, 48 relative calls, 17 absolute operands and
+120 EH bytes replay. See the [address-scoped command](RE_HANDOFF.md#first-task-design-loader-0x0040b000).
 
 ## All four direct calls now reach the real loader
 
@@ -176,8 +180,11 @@ Neither brings the loader closer than the selected 53 differences. See
 
 The plain insertion's key type does not change its reference count. Signed,
 unsigned and `unsigned long` keys passed through the same inlined helper all
-leave 53 differences. An ordinary registration object owning the real map
-`value_type`, constructed inside the ID guard, emits the same payload as
+leave 53 differences. The earlier whole-map `unsigned long` control used
+`2e21cc86` plus the three edits in `build/design-current/goal_design_key_width.py`.
+
+An ordinary registration object owning the real map `value_type`,
+constructed inside the ID guard, emits the same payload as
 the current helper. The C2 trace assigns its named `_registration` exactly
 the baseline pair's three references. Inlining the branch by hand gives 67
 differences with identical color membership, sort and homes: the extra 14

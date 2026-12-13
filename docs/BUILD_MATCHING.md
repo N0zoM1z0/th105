@@ -1549,40 +1549,27 @@ outside the raw section even though the image loader supplies zero.  Record the
 loader-backed relocation fact explicitly so canonical comparison remains
 reproducible.
 
-### The accepted match-unit graph must contain only canonical-exact functions
+### Configured comparisons and exact acceptance are separate
 
-Semantic probes are valuable, but do not add a near-match to `match-units.toml`
-just to preserve the experiment. The graph is an accepted-exact manifest: its
-unit/function counts are tested against the matching ledger and the aggregate
-cold replay. Keep source/KB evidence for useful pending bodies separately.
-`CMenuConnect::update_state_middle @ 0x00444490` demonstrates the distinction:
-restoring real nested switches and the case-5/case-10 common cleanup tail reduces
-the source to a well-bounded 708/699 TU residual, but it stays outside the exact
-manifest until canonical zero-difference is reached.
+`match-units.toml` describes how to build and compare functions, including
+pending candidates such as `CDesignBase::load @ 0x0040B000`. Exact replay
+selects accepted entries from `config/matches.csv`. Keep failed trial variants
+out of the build graph unless they are needed for a reproducible comparison.
+
+`CMenuConnect::update_state_middle @ 0x00444490` once emitted 708 bytes
+against 699. Breaking from the switch cases to one trailing `return true`
+closed the residual in `exact-first-connect-join-state`. The old pending
+Yukari event bridge and Youmu control-mode examples are also now accepted,
+in `gpt-web-yukari-event-bridge` and `gpt-web-youmu-control-mode` respectively.
+
 ### Keep pointer-origin witnesses stable when exact rows graduate
 
-A class-vtable pointer manifest is durable ownership evidence, not a temporary
-list of non-matching rows.  The roster Fighter manifest is the reference case:
-73 physical roots are supported by 138 canonical PE dword slots and each named
-owner must imply one consistent primary-vtable base.  Keep all 73 anchors in the
-manifest even after source becomes canonical exact.  Let the origin selector
-skip rows whose function ledger status is already `matching`, and validate that
-the active selected set equals `all anchors - matching anchors`.  This avoids an
-overlap between the origin rule and the canonical-exact baseline without
-erasing the vtable evidence that established class ownership.
-
-The count/byte guard on the active origin rule must still change as exact roots
-graduate.  In the current checkpoint the full manifest stays 73 roots /
-1,133,382 bytes, while two exact Youmu roots leave an active 71 roots /
-1,133,087 bytes.  Continue replaying every pointer slot and every candidate size,
-including anchors currently skipped from disposition assignment.
-
-Do not put semantic near-matches into `match-units.toml` to make them easier to
-replay.  `Yukari_handle_event_bridge` and `Youmu_update_control_mode` both have
-complete source and tightly bounded optimizer residuals, but remain source-only
-until zero-difference.  The accepted match-unit graph is reserved for canonical
-exact functions; pending experiments belong in source, the function ledger, the
-knowledge base, and disposable `.analysis` artifacts.
+The roster Fighter manifest records physical vtable-slot witnesses for class
+ownership. Retain those slots when their functions become exact. The origin
+selector skips rows already marked `matching`; removing their slots from the
+manifest would discard the evidence for the owner and primary-vtable base.
+Validate the pointer slots and candidate boundaries when changing the witness
+set, rather than using a dated selection total as a progress gate.
 
 ### Shared Fighter source-ownership and ABI-equivalence lesson
 
