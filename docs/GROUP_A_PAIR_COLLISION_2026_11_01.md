@@ -23,6 +23,10 @@ loads `second` before the outer count guard, VC8 does so after it. Loop form
 helper and a scratch LTCG link all leave it unchanged. Using a reference
 parameter for either or both receivers also gives the same 398-byte body
 in each predicate (`build/goal-21/pair/reference-receivers*.log`).
+A two-pointer aggregate passed across the actual member boundary also uses
+`RET 8`, but changes stack homes and still saves ESI after the guard.
+Declaring one counter in the outer body for both inner loops is byte-neutral.
+The pair layout and counter scope do not explain the eager save.
 
 In the closed CIL graph with the real callers, private specialization passes
 the context in EBX and the second object in ESI instead of the native ECX

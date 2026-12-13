@@ -63,6 +63,12 @@ live Y before the second query, not on the spelling of the multiply
 in a one-field value or reference leaves the EBX/EBP allocation unchanged.
 Using the mutable Y field of `AccentPosition` instead changes the frame and
 loses the exact prefix (`build/goal-21/accent/coverage-length-owners.log`).
+Passing the whole point by value, with either aggregate or constructor
+initialization, also changes the helper to a `0x24` frame. Keep the two
+scalar arguments. Capturing the raster base and half width before the
+partial row expression keeps the native `EDX` base and `ECX` width but
+still allocates the product to `EAX` instead of `EBX`. See
+`build/final-review/accent-{coordinate-abi,pitch-pressure}.log`.
 
 Scope: `TextFont_draw_text_accent_dot @ 0x00411DF0`, Japanese 1.06a target
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
