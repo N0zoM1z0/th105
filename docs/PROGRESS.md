@@ -6,9 +6,9 @@ until each boundary is reconciled with target control flow.
 | Measure | Count |
 | --- | ---: |
 | Tracked 1.06a function candidates | 4,031 |
-| Origin/boundary review pending | 8 |
-| Confirmed authored functions | 1,726 |
-| Confirmed authored code bytes | 2,308,645 |
+| Origin/boundary review pending | 6 |
+| Confirmed authored functions | 1,728 |
+| Confirmed authored code bytes | 2,308,975 |
 | Classified exclusions | 2,297 |
 | Source-present authored mappings | 1,725 |
 | Canonical exact functions | 1,709 |

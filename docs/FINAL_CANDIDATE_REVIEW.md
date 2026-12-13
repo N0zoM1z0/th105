@@ -91,6 +91,16 @@ pair destructor.
   atexit thunk at `0x006BF0E0` passes the same object to `0x0043DC70`, whose
   154-byte teardown only destroys the deque, string array and two profile
   strings in reverse order. Unlike the constructor, this is member cleanup.
+- The DirectInput global initializer at `0x006BE800` calls `0x0040D200`,
+  then registers `0x006BEE80` with `_atexit`; that thunk jumps to `0x0040D2A0`.
+  Both routines are specialized to the singleton at `0x00702A28`. VC8's
+  empty `vector` constructor only calls `_Buy(0)`; after that initialization,
+  the native constructor explicitly zeros the interface/keyboard/mouse
+  pointers and calls the three `clear` members. The destructor calls the
+  exact game shutdown before releasing the vectors in reverse order. Both
+  therefore have authored work beyond the implicit members. Recover the
+  148- and 182-byte bodies with their `/GS` handlers at `0x006BDE79` and
+  `0x006BD777` and unwind maps at `0x006E4474` and `0x006E3D14`.
 
 ## UDP tree cleanup
 
