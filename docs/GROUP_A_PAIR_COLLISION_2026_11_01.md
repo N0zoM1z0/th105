@@ -24,6 +24,13 @@ helper and a scratch LTCG link all leave it unchanged. Using a reference
 parameter for either or both receivers also gives the same 398-byte body
 in each predicate (`build/goal-21/pair/reference-receivers*.log`).
 
+In the closed CIL graph with the real callers, private specialization passes
+the context in EBX and the second object in ESI instead of the native ECX
+context and two stack arguments. Compiling the real attack-candidate resolver
+in COFF keeps the group-A entry's native ABI, but gives the same 398-byte
+body and 22 differences. The family-2 dispatcher remains 525/525 in that
+mixed link. See `build/goal-21/pair/{shared-collision,shared-collision-coff}.log`.
+
 Reading the incoming pointer through a volatile parameter before the loop
 moves ESI into the entry block and recovers the native restore path. The
 398-byte A predicate then differs in only 15 bytes: the save and pointer

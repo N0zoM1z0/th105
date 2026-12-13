@@ -32,6 +32,13 @@ native ECX receiver and stack index. Keep the current COFF unit and focus on
 the pop/zero lifetime inside the caller. See
 `build/goal-21/sequence/{prove_link.py,subscript.log,subscript-cil.log}`.
 
+Keeping advance private through its three real CIL callers (local practice,
+spell consume and the deferred counter) changes the receiver ABI. That link
+loads the receiver from `[ESP+8]` after saving EBP and uses `RET 4`; native
+starts with `MOV EBP,ECX` and uses `RET`. Advance is 194/198 in that link,
+while the SDK subscript and IColor destructor remain exact. Keep the normal
+receiver boundary (`build/goal-21/sequence/private-callers.log`).
+
 The new fully matching rotation and implicit sprite copy motivated a bounded
 check of the existing source-present advance at 45D040. The canonical native
 body remains 198 bytes, SHA-256

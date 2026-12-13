@@ -595,6 +595,13 @@ small links. Preserve normal externally called entries where the stronger
 alignment would otherwise change their ABI. For an example see the
 [RIFF reader](WAVE_RESOURCE_DISPATCH_2026_10_31.md).
 
+The [D3D listener removal](D3D_LISTENER_REMOVAL_2026_10_29.md) needs the
+opposite boundary at the root: both real shutdown callers see the same
+unexported, out-of-line function. With the root exported, the otherwise
+identical link still has 37 differences. Keeping it private recovers the
+EBX load before the lock and the complete 140-byte body, while both callers
+still pass the listener on the stack.
+
 ### Operand-order tracing
 
 When a SIB or commutative operand pair is reversed, trace `OptLeftWeightTree`
