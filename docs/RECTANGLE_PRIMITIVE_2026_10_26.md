@@ -190,3 +190,11 @@ helpers in the same image. Replacing the Scenario caller with the fade
 caller instead loses the eager EDI save and emits 394 bytes. Keep Scenario's
 alignment edge; the fade caller does not replace it or remove the frame pad.
 See `build/final-review/rectangle-fade-context-*.json`.
+
+A 2×2 array retains the same frame pad. Explicit four-byte alignment on the
+vertex type, its array or a strip wrapper instead makes VC8 self-align the
+stack: `AND ESP,-8` followed by `SUB ESP,0x50`. The array/byte union also
+self-aligns with `/GS-` and adds a stack cookie under `/GS`. The target has
+neither realignment nor a cookie. These outcomes distinguish the two frame
+modes; the smaller subtraction alone does not resolve the inherited frame.
+See `build/final-review/rectangle-alignment-declaration.log`.

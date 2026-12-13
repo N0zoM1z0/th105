@@ -14,10 +14,10 @@ one in ECX for the guard and head increment; that control emits 201 bytes.
 Binding a separate remaining count restores the native inner test and zero
 stores, but replaces `ADD [count],-1` with a load, `SUB` and store. This is a
 203-byte control, not a better source. Naming the second lookup's ID or a
-short health value did not recover the target tail. Keep the SDK pop.
-The 118-byte readiness check and 346-byte consume caller remain exact.
-See `build/sequence-advance-cont6-formal.json` and
-`build/sequence-advance-cont6/{count,tail,profile}.log`.
+short health value did not recover the target tail. Keep the SDK pop. The 118-byte readiness check and 346-byte consume caller
+remain exact (`build/final-review/cross-v106a-front-sequence-ready-cont9.json`).
+See `build/sequence-advance-cont6/{count,tail,profile}.log` for the counter
+and tail controls.
 
 The exact rotation also shares zero after global coloring, in EBP. C2's
 post-color cleanup at `0x10C25A90` visits physical registers whose cost field
@@ -61,24 +61,21 @@ callable bytes and advance still differs. The exact rotation already uses
 immediate zeros in its SDK pop, so the residual is not a different deque
 implementation. See `build/goal-21/sequence/{spell-provider,rotation-neighbor}.log`.
 
-The new fully matching rotation and implicit sprite copy motivated a bounded
-check of the existing source-present advance at 45D040. The canonical native
-body remains 198 bytes, SHA-256
-b2d9f98e42afffc206e502e400b6112aac95632fbec533c2ef1f191226958a28.
-Raw target was hash-attested; no new IDA semantics were used.
+The native function has two checked-front range tests, then reads the
+count and head again for the pop. SDK `pop_front()` alone emits only 163
+bytes: its sprite destructor is correct, but it omits both iterator checks.
+`erase(begin())` instead emits 168 bytes and an out-of-line erase call.
 
-Replacing the handwritten checked-pop block with the actual typed card deque's
-pop_front emits only 163 bytes. Its generated destructor is correctly bound to
-the IColor vtable, but pop_front does not supply the target's checked iterator
-construction/dereference checks. Calling real erase(begin()) instead emits 168
-bytes with an out-of-line erase call and iterator stack lifetime absent from
-the native body. Neither control is accepted. Do not insert an unused front()
-call, a dummy iterator or a manual register barrier to recreate checks.
-
-The directly affected front-ready peer stays exact 118 in both controls; consume
-stays 346/nonexact at+204. Source and temporary manifest binding are fully restored.
-The earlier truthful-destructor/zero-propagation result remains a separate known
-boundary; these controls do not resolve it. No ledger or progress changes.
+Destroying the checked `front()` result directly (by reference, pointer
+or `allocator::destroy`) emits 196 bytes. It carries the checked head
+index across the pop guard; the target rereads both head and map after
+that guard. The control does recover the tail's EAX record ID and CX
+health store, as does making only the post-increment head read volatile.
+Neither fixes the pop. Making the inner count read volatile restores the
+immediate clears and first index, but replaces `CMP [count],0` with a
+load/test and emits 199 bytes with the wrong tail registers. Keep the
+ordinary SDK read. See
+`build/final-review/sequence-{checked-front-value,zero-alias}.log`.
 
 ## Real sequence subscript control, 2026-11-09
 

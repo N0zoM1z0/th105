@@ -35,7 +35,12 @@ offset publication into actual inline node members leaves the same seven
 register differences, with all 16 relocations and the 117-byte checked lookup
 replayed. Returning the archive index after both stores instead widens the
 mismatch to 30 bytes. Keep the early index snapshot
-(`build/final-review/package-node-member-publication.log`).
+(`build/final-review/package-node-member-publication.log`). Unlike the
+volatile offset parameter, making the size parameter itself volatile
+extends the mismatch into archive lookup and seek, even if the size store
+also stays volatile. A volatile read of the second filename leaves its EDX
+allocation and the seven-byte residual unchanged
+(`build/final-review/package-output-role.log`).
 
 Adding a borrowed offset field to the size/index snapshot leaves the seven
 register differences if the offset is still read into a value before the
