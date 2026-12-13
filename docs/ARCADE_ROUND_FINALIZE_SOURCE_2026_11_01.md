@@ -17,6 +17,20 @@ See `build/goal-21/arcade/selected-cont19.payload.json` and the `*.cont19.json`
 replays. The `switch_payload` contract requires the full 308-byte comparison
 for acceptance.
 
+A read-only VC8 trace reproduces the selected COFF payload and distinguishes
+three allocation decisions. The costume `SETE` remains uncolored after
+`Color` and becomes AL during local lowering. The rolled stage already
+shares AL with the common stage value after `Color`. The switch index is
+also colored globally: EDI is eligible, but ties with EAX and loses. A named
+round accessor and an explicit bound do not change that choice. See
+`build/goal-21/arcade/{color-selected,costume-and-round-flow,stage-publication-scope}.log`.
+
+The same source in CIL with external setup, score, slot and RNG calls
+reproduces the 270-byte candidate. Linking all four real providers into
+that input keeps their bodies exact (6, 6, 16 and 27 bytes), but shortens
+finalization to 266 bytes and still uses AL for both booleans and EAX for
+the switch. Keep the ordinary COFF unit (`build/goal-21/arcade/{ExternalRoundInputs,RealRoundInputs}.compare.json`).
+
 ## Earlier controls: cdecl cleanups and register saves
 
 Linking the real stage/BGM getters as CIL reproduces the five separate
@@ -28,8 +42,8 @@ the self-alignment, but restores the two merged `add esp,8` instructions.
 That link reproduces the 264-byte COFF candidate and its switch payload
 exactly. Compiling only one of the two real getters as CIL, with the other
 in COFF, still emits the 280-byte aligned root with separate cleanups in
-both cases. Either getter is enough to trigger the frame change. The open
-question is what keeps the two cleanups separate without that frame.
+both cases. Either getter is enough to trigger the frame change in the
+older source.
 
 With SDK `find` still in COFF, adding the real out-of-line random roller to
 CIL leaves the 264-byte body unchanged. Adding the actual scene launcher
