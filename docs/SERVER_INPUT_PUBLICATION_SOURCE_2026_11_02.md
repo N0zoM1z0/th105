@@ -43,6 +43,13 @@ collapses the two native call sites, and grouping or aligning the WORDs
 does not recover their native stack homes. See
 `build/goal-21/server/{shared-send-flow,input-word-ownership}.log`.
 
+A promoted reference for the masked sample reaches 409 bytes, but adds a
+`MOVZX EAX,AX` before the sequence increment and still keeps the sample in
+EBX. Copying the low words out of DWORD temporaries produces the same 269
+unequal bytes. The selected short locals remain closer; matching the size
+alone does not recover the native publication schedule. See
+`build/final-review/server-history-card.log`.
+
 ## November 8: use real short values at deque boundaries
 
 The publisher now passes actual `short` temporaries to `deque<short>` instead

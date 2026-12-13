@@ -183,3 +183,10 @@ from an inline factory instead creates a `0xA4` self-aligned frame. Filling
 the same strip through an inline reference uses `0x50` but still adds an
 EBP frame and realignment. Neither recovers the native FPO frame. See
 `build/final-review/rectangle-{rtm,strip-owner}.log`.
+
+Adding the real `render_scene_fade_overlay` caller as CIL leaves the complete
+rectangle comparison unchanged, even with the 64-byte-aligned orientation
+helpers in the same image. Replacing the Scenario caller with the fade
+caller instead loses the eager EDI save and emits 394 bytes. Keep Scenario's
+alignment edge; the fade caller does not replace it or remove the frame pad.
+See `build/final-review/rectangle-fade-context-*.json`.

@@ -128,7 +128,12 @@ still uses the same narrow load, or the same five-difference payload with
 promotion, for both flat and nested declarations. The exact general-hit
 resolver loads the same `+0x2A` member with `MOV AX` at `0x0046C2D8`, so
 widening the shared field would not explain both consumers. Keep the 16-bit
-member (`build/goal-21/response/aligned-reply-fields.log`).
+member (`build/goal-21/response/aligned-reply-fields.log`). A two-byte class
+member with an implicit conversion also narrows back to `MOV DX` unless the
+conversion binds a temporary. With the bound temporary it reproduces the
+same five register differences as the promoted scalar. Inline getters and
+short-lived output references do not change that result; volatile accesses
+lengthen the body. See `build/final-review/reply-{record-word,codec-boundary,local-vs-global}.log`.
 
 ## Where VC8 widens a matching WORD copy
 
