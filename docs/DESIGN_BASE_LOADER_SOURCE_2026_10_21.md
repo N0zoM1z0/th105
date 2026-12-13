@@ -178,6 +178,13 @@ extent, but leaves 69 positional differences in the quick comparison.
 Neither brings the loader closer than the selected 53 differences. See
 `build/design-current/goal-{plain-pair-owns-object,design-publication-workspace}.log`.
 
+Putting the independent list entry and map value in one constructed record
+adds four bytes, even with the map member first or with the flag write
+through that member. A separate map value and object reference for the flag
+write leaves the 53 differences. Keep their storage independent. VC8 `/Z7`
+and `/Zc:forScope-` leave the CSV link's `.text` identical, so neither changes
+stack color order. See `build/goal-21/design/{plain-publication-pair-owner,front-end-profile}.log`.
+
 The plain insertion's key type does not change its reference count. Signed,
 unsigned and `unsigned long` keys passed through the same inlined helper all
 leave 53 differences. The earlier whole-map `unsigned long` control used

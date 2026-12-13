@@ -275,6 +275,13 @@ both tags changes the allocation cleanup earlier in the function. Keep
 the common exit; changing its source spelling does not separate the cursor
 register lifetimes (`build/font-live/dispatch.log`).
 
+In the two-field `<br>` control, copying X with `memcpy` still places the
+X store before the Y increment. A cursor-reference pair moves the Y
+increment first but still uses ECX for X and puts the deque address setup
+last. Making either store volatile grows the parser and changes unwind
+bytes. Keep the original scalar updates and their 31-byte residual
+(`build/goal-21/font/line-store-alias.log`).
+
 ## Preserve the deque cleanup interface
 
 With the colors in the same CIL input and the token buffer separate, preserve
