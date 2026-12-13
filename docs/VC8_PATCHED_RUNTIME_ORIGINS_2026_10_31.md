@@ -19,6 +19,15 @@ The complete 881-member cabinet directory contains neither `c2.dll` nor
 for the remaining register-allocation comparisons. The directory check used
 the hash-verified cabinet below and did not run the installer.
 
+Microsoft's KB932232 Vista update also has no C++ compiler in its cabinet:
+`PCW_CAB_VS_10447` contains 55 members, including `VCExpress.exe` and the
+debugger, but no `cl.exe`, `c1xx.dll`, `c2.dll`, or `link.exe`. The Microsoft
+Update Catalog payload matched its published SHA-1
+`d0e8a39f7d177239273c24ec41396780783ff17b`; its SHA-256 is
+`30aaa081428e423da4f746c98f1c6db950fa2aac5117f12ab98ef2af6f6a8b7e`.
+The package was only opened as an archive. It does not provide a later
+backend for the outstanding comparisons.
+
 ## Official package and extraction
 
 Official download page:

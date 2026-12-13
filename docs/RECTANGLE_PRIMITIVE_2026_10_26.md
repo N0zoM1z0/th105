@@ -212,3 +212,12 @@ the separate bind, also preserves all 22 differences and all seven
 relocations. Explicit four-byte packing of the vertex type is neutral;
 it does not behave like an explicit alignment declaration. See
 `build/final-review/rectangle-render-helper-edgelife.log`.
+
+The full binder link also pads the line primitive's two-vertex buffer:
+`draw_line` still emits 148 bytes, but reserves `0x2C` instead of `0x28`
+and differs at 18 positions. The binder remains 107/107. Keep the exact
+COFF line; this shows the linked padding affects both addressed vertex
+arrays, not just the rectangle's four-vertex declaration. The real loading
+watch caller at `0x004269D0` matches all 217 bytes with or without Scenario.
+With Scenario, the rectangle keeps the same 22 differences; without it, EDI
+is saved late again. See `build/final-review/rectangle-{exact-line-control,loading-watch-context}.log`.

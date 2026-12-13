@@ -46,6 +46,11 @@ An aggregate owning both counters and the stride also emits 1,037 bytes.
 Keeping only the counters in the aggregate retains both dispatch tables,
 but still puts the two clears before `SHR`. See
 `build/final-review/bitmap-indexed-{setup-order,after-height,run-cursor-pitch}.log`.
+Keeping the D3D locked rectangle's signed `int` pitch at the private upload
+boundary and converting before division reproduces the complete payload,
+including both tables. Using `long` at that boundary is also neutral. The
+shift order is not explained by the signed ingress type
+(`build/final-review/bitmap-locked-pitch-abi.log`).
 
 For raw indexed input, moving the source initialization before the height
 check makes C2 load it first, not after the compare alongside the output
