@@ -86,4 +86,11 @@ Combining the loop index with the result in a struct changes stack homes but
 still does not reuse the dead first-argument slot as the target does. See
 `build/goal-21/pair/{primary-actual-geometry,primary-parameter-transport,primary-index-ownership}.log`.
 
+A read-only C2 trace reproduces the 195-byte candidate. `Color` assigns the
+signed index to BL (its only eligible register) and already leaves `this` in
+a stack home at both calls. The four broad-phase arithmetic intermediates
+are still uncolored at that point. Changing the order of those subtractions
+alone therefore does not explain the receiver spill. See
+`build/final-review/primary-color-roles/color-primary.log`.
+
 Unit: `exact-first-group-a-primary-collision`.

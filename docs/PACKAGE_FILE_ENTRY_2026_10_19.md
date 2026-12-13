@@ -30,7 +30,12 @@ comparisons leaves the same seven differences
 index with the size output pointer preserves all seven differences, regardless
 of member order. Grouping the offset and its pointer changes the publication
 or seek registers without fixing the size half. Keep the two output lifetimes
-separate (`build/goal-21/package/output-snapshot.log`).
+separate (`build/goal-21/package/output-snapshot.log`). Moving the size and
+offset publication into actual inline node members leaves the same seven
+register differences, with all 16 relocations and the 117-byte checked lookup
+replayed. Returning the archive index after both stores instead widens the
+mismatch to 30 bytes. Keep the early index snapshot
+(`build/final-review/package-node-member-publication.log`).
 
 Adding a borrowed offset field to the size/index snapshot leaves the seven
 register differences if the offset is still read into a value before the

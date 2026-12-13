@@ -14,6 +14,10 @@ register allocation or alter matching thresholds.
 The original Microsoft KB971090 runtime resolves these two complete shapes
 and twelve more reviewed bodies. It is a compatible runtime reference, not
 proof that every object in the shipped executable used the same patch release.
+The complete 881-member cabinet directory contains neither `c2.dll` nor
+`c1xx.dll`. This patch is a runtime reference, not a later compiler backend
+for the remaining register-allocation comparisons. The directory check used
+the hash-verified cabinet below and did not run the installer.
 
 ## Official package and extraction
 
