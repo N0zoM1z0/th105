@@ -13,8 +13,18 @@ exactly. Compiling only one of the two real getters as CIL, with the other
 in COFF, still emits the 280-byte aligned root with separate cleanups in
 both cases. Either getter is enough to trigger the frame change. The open
 question is what keeps the two cleanups separate without that frame.
-Inlining `selector_random_roll` cannot explain it: the original calls its
-out-of-line body. See `build/goal-21/arcade/Trial-{stage,bgm}-cil-other-coff.unit.root.json`.
+
+With SDK `find` still in COFF, adding the real out-of-line random roller to
+CIL leaves the 264-byte body unchanged. Adding the actual scene launcher
+instead raises finalization's accumulated alignment weight from 3 to 10.
+The linker makes finalization an alignment provider and marks both policy
+getters as inherited; the root again emits 280 bytes. The separate cleanups
+therefore do not depend on the stage/BGM lookup implementation. Spelling
+`WaitForSingleObject` directly inside the launcher's loop removes the
+five-weight `wait()` edge and brings back the 264-byte body, including the
+merged cleanups. Ordinary and volatile stage/BGM field stores do not split
+those cleanups either. See
+`build/goal-21/arcade/{policy-companions,policy-stack-trace,policy-publication}.log`.
 
 The target keeps `this` in EDI and the opponent character in EBP. Naming
 roles for the checked list, round field and player slots keeps VC8's
