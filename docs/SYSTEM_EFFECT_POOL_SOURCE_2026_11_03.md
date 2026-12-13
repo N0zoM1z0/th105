@@ -5,6 +5,26 @@ The native system-effect pool acquisition at `0x456B70` is 499 bytes, SHA-256 `c
 The source specializes the actual typed pool. Under an ordinary scoped lock it either creates a SystemEffectObject and appends its slot and generation, or reuses a free slot, updates the generation and reconstructs the object. It publishes the observed two-word handle and returns the checked slot. The guard uses normal C++ inlining rather than a forced inline directive. The current shared AnimationSpriteState constructor is bound to its independently exact native `0x421FF0`; no earlier obsolete class-name alias is used. The caller is
 reproducible in `exact-first-system-effect-tracked-acquire`.
 
+## Borrow the checked slot through the generation update
+
+Keep the reference returned by `back()` until the generation counter is
+updated, then read the slot. VC8 now coalesces the first checked tail node
+and its slot in EDI and keeps the new object and the free-list receiver in
+EBP. Both tail lookups remain. The body is **499 bytes with 22 differences**,
+down from 498 bytes and 317 differences. All remaining differences are in
+`0x00456C7F..0x00456C95`: the target reads the DWORD slot before advancing
+the generation, while the selected build reads it just afterward.
+
+Reading the borrowed slot before the bump restores the earlier register
+permutation. Moving the read between increment and wrap, or publishing the
+low word through a second read of the reference, also regresses. Keep the
+borrow through the counter update; the next question is whether VC8 can
+schedule that load earlier without losing EDI. The 91-byte caller and all
+three checked library entries remain exact, including `_Xran`'s 79 EH bytes.
+The 123-byte pool unwind replay is unchanged, with the guard still resolved
+by cleanup role. See `build/system-pool-cont14/` for the complete comparison,
+EH replay and scope controls.
+
 ## Replay both checked container paths in the acquisition object
 
 The actual pool object now compares the 94-byte `list<unsigned>::erase`

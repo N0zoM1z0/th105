@@ -43,9 +43,10 @@ SystemEffectObject *CHandleManagerEx<SystemEffectObject>::acquire(unsigned *hand
         slots_04.push_back(object);
         generations_14.push_back(*handle_token >> 16);
     } else {
-        slot = free_slots_24.back();
+        const unsigned &recycled_slot = free_slots_24.back();
         if (++generation_counter_30 > 0xffff)
             generation_counter_30 = 1;
+        slot = recycled_slot;
         memcpy(handle_bytes, &slot, sizeof(unsigned short));
         memcpy(handle_bytes + 2, &generation_counter_30, sizeof(unsigned short));
 
