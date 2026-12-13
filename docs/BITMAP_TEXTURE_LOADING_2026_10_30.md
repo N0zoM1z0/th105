@@ -37,7 +37,12 @@ lookup ahead of the counter initializations and selecting a stride between
 them shortens the payload to 1,037 bytes and moves both dispatch regions.
 Delaying the stride until after the height guard keeps the extent but still
 moves case destinations. Keep the existing preheader
-(`build/goal-21/bitmap/indexed-stride-birth.log`).
+(`build/goal-21/bitmap/indexed-stride-birth.log`). Moving only the pitch
+calculation between the two counter declarations also emits 1,037 bytes.
+An independent local pitch preserves both switches but increases the
+residual to 88 bytes without fixing the zero/shift order. Initializing
+both run counters after the height guard changes the dispatch layout.
+See `build/final-review/bitmap-indexed-{setup-order,after-height}.log`.
 
 For raw indexed input, moving the source initialization before the height
 check makes C2 load it first, not after the compare alongside the output

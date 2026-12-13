@@ -122,6 +122,14 @@ behind one writer delays the frame load past slot publication without changing
 the widened result register. Keep the existing declarations and separate
 writes (`build/goal-21/response/{paired-caller-probe,event-number-transport,reply-destination-owner}.log`).
 
+Adding the real collision phase closes one more caller edge. Its COFF body
+matches all 1,452 bytes and the linked call reaches the exact 525-byte
+family-2 dispatcher. Both response candidates remain unchanged. Letting
+LTCG specialize the unexported response instead emits 136 bytes with an
+EDI object input, not the target's two stack arguments. Keep the public
+ABI (`build/final-review/reply-with-collision-phase/coff-owner.log` and
+`build/final-review/reply-with-collision-phase.log`).
+
 A layout-preserving 32-bit bitfield pair starting at `PatRecord88+0x28`
 keeps the accumulator increment signed and the reply code unsigned. VC8
 still uses the same narrow load, or the same five-difference payload with
