@@ -1,5 +1,26 @@
 # UDP initialization and native worker ownership
 
+## Preserve the shared deque cleanup's ECX entry
+
+`NetworkWinsock_initialize_udp` at `0x00412E10` now matches all **441 bytes**.
+The old link specialized `std::deque<unsigned int>::_Tidy` to take its
+receiver in ESI, so the initializer could not keep its own receiver there
+across that call. Retaining the real SDK member through a comparison-link
+export keeps the native ECX entry at `0x00413A90`. VC8 then keeps the owner
+in ESI and uses EDI for both the initial state and the socket-failure
+reference decrement. No C++ source or calling-convention declaration changes.
+
+The complete replay verifies 13 relative fields and 16 absolute fields,
+including the three exact thread addresses. The call at `0x00412F3D` reaches
+the real cleanup, whose full 104 bytes match including its loop alignment.
+The four standalone Winsock entries and both MenuConnect callers at
+`0x00442530` and `0x004425D0` still match. See `build/goal-21/udp/` for the
+formal comparisons and `initializer-tidy-proof.json`.
+
+```sh
+scripts/repo-python scripts/build.py --unit cross-v106a-network-udp-initialize-linked --compare --json
+```
+
 ## Exact peer-vector growth through the mixed worker link
 
 `vector<NetworkInitializePeer20>::_Insert_n @ 0x00413EC0` now matches all
@@ -39,9 +60,9 @@ and 641 bytes respectively, including both catches and their continuations.
 Measuring only to the first catch symbol undercounts both. See
 `build/udp-init-current/cont36-growth-complete-extents.log`.
 
-## Compare the full initializer with the native vector call and thread addresses
+## Earlier: restore the vector call and thread addresses
 
-`cross-v106a-network-udp-initialize-linked` now compares the whole
+The original `cross-v106a-network-udp-initialize-linked` replay compared the whole
 `0x00412E10` body. The separate CIL `erase` and `_Insert_n` implementations
 restore the `0x24` aligned GS frame and the native `_Assign_n` interface:
 the vector is pushed, the peer value is in EDX, and the callee pops four

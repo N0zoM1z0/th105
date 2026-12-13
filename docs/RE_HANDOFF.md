@@ -32,7 +32,9 @@ still match. The gamepad enumeration callback `0x0040D9F0` also matches all
 and [gamepad bootstrap](DIRECTINPUT_GAMEPAD_BOOTSTRAP_2026_10_30.md#keep-the-first-checked-lookup-inline-and-the-later-four-out-of-line).
 The [mouse initializer `0x0040D810`](DIRECTINPUT_MOUSE_SOURCE_2026_10_30.md)
 also matches its 282-byte body, with the real bootstrap caller and exact
-22-byte property-error reporter.
+22-byte property-error reporter. The [UDP initializer `0x00412E10`](NETWORK_UDP_INITIALIZE_2026_10_16.md#preserve-the-shared-deque-cleanups-ecx-entry)
+now matches 441 bytes by keeping the real deque cleanup's shared ECX entry.
+Both MenuConnect callers still match.
 
 ## First task: Design loader `0x0040B000`
 

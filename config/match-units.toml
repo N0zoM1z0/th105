@@ -19353,7 +19353,8 @@ enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 linked_cil_sources = [{ source = "src/library/NetworkInitializePeerVector.cpp", inline_mode = "disabled" }]
-notes = "Full 441-byte UDP initializer candidate with native aligned frame and private _Assign_n argument transport. All three exact thread callback addresses replay. Register assignment of the owner and initial state is still nonexact."
+preserve_public_members = ["?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ"]
+notes = "Canonical 441-byte UDP initializer. Preserve the SDK deque cleanup's shared ECX entry so the owner stays in ESI and the initial state and release share EDI. The aligned GS frame, private _Assign_n transport and all three exact thread addresses replay."
 link_code_targets = [
   "?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ=0x00414640",
   "_network_winsock_send_thread@4=0x00416D90",
