@@ -16,6 +16,11 @@ ordinary pointer copy before the lock, wrapping it in a record, or using
 the real typed backend instead of its view does not change the load.
 A volatile parameter snapshot hoists it across the lock but uses EDI and
 moves the erase result from the native stack slot. That trial is not selected.
+A scoped lock that owns the typed key still sinks the load past entry.
+Wrapping the entire operation in an inline function instead outlines the
+SDK search and tail-jumps to `LeaveCriticalSection`. Preserve the inline
+search and normal return; changing lock ownership is not the missing lever.
+See `build/goal-21/listener/{key-lifetime,ownership}.log`.
 
 The native CFG locks the backend critical section at `0x007036A4`, searches
 the list at `0x0070384C`, conditionally erases the checked result, then always

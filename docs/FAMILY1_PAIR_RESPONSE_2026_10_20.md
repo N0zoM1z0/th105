@@ -95,9 +95,15 @@ Binding the promoted value to a const reference retains the full-width load,
 but into ECX. It also moves the byte decrement before the status store and
 changes the registers for the subsequent event and effect calls. Naming the
 old slot value or borrowing the frame for both WORD reads doesn't undo that
-permutation. Keep the two-byte baseline and trace register allocation with the
-widened temporary before changing any field types. See
-`build/goal-21/response/{baseline.json,ltcg.json,ordering.log}`.
+permutation. A second, 164-byte control recovers the entire instruction
+order with the widened load: publish the reply code through a promoted
+reference, bind the debit to a short value object's lifetime, and bind the
+signed event argument to `const int &`. Only five register-encoding bytes
+then differ: the code is in ECX instead of EDX, and the event uses EDX/EAX
+instead of ECX/EDX. Moving the code read before the slot publication makes VC8
+save EBP. Keep the two-byte baseline. Compare the allocation of the 5-byte
+control with the baseline before trying more casts. See
+`build/goal-21/response/{baseline.json,ltcg.json,nearmiss.log,publication.log,event-ref.cpp}`.
 
 ## Native execution and counterexample
 
