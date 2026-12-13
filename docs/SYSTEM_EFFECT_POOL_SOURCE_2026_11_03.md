@@ -29,8 +29,18 @@ A disjoint pointer to the checked node value does not hoist the DWORD load.
 VC8 sinks it farther, past the handle-pointer reload. A disjoint pointer to
 the counter instead reverses the low-generation read and slot store.
 An explicit checked `--end()` keeps the original residual. Keep the two
-lookups and trace the slot's live range across the counter wrap rather than
-adding alias annotations (`build/goal-21/pool/probe.log`).
+lookups rather than adding alias annotations (`build/goal-21/pool/probe.log`).
+
+The exact weather pool at `0x00437520` is a useful control: it reads the
+slot before the bump with the same two checked lookups. In the pinned C2
+`Color` trace its slot's priority (`0x4F`) beats the fresh object (`0x3C`),
+so the slot gets EDI. The system pool gives the fresh object `0x54`. Reading
+the slot early leaves it at `0x4D`; the selected late read raises it to
+`0x55` and gives EDI back to the slot. Splitting token publication across
+the counter-wrap paths does not restore the early read with that order.
+The next useful control is the fresh object's lifetime, not another spelling
+of `back()`. See `build/goal-21/pool/{weather,system-early,system-selected}-color.log`
+and `branch-publication.log`.
 
 ## Verify the vtable installed by both construction paths
 
