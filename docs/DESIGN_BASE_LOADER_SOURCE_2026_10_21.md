@@ -27,8 +27,11 @@ selects the payload overload and rejects a call redirected to the sentinel.
 Naming the checked list endpoint in either the plain or number arm is neutral
 on its own. Naming both shortens the payload to 2,688 bytes, and capturing
 the endpoint before the number map insertion grows it to 2,744. Neither is
-selected. See `build/design-profile-cont18/` for the joined Profile, loader,
-map insertion, and stack-trial evidence.
+selected. Compiling the Profile caller as CIL also leaves the loader payload
+unchanged, but inlines the caller's two title-texture loads and grows the
+caller to 747 bytes. Keep the exact COFF caller for this link. See
+`build/design-profile-cont18/` for the joined Profile, loader, map insertion,
+and stack-trial evidence.
 
 ## Use the owned design for both result-screen lookups
 
