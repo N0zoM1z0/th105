@@ -14,13 +14,21 @@ before `EnterCriticalSection`; VC8 loads it into EAX just before the search
 loop. The original erase and unlock path already match. Shifting the
 ordinary pointer copy before the lock, wrapping it in a record, or using
 the real typed backend instead of its view does not change the load.
-A volatile parameter snapshot hoists it across the lock but uses EDI and
-moves the erase result from the native stack slot. That trial is not selected.
+A volatile parameter snapshot hoists the load and reduces the mismatch
+to 14 positions, but puts the listener in EDI instead of EBX. The C2 frame
+trace also shows why its frame grows from `0x0c` to `0x14`: the checked
+iterator used by `find` and the hidden return from `erase` share one
+eight-byte stack slot in the selected build, but get separate slots in
+the hoisted trial. Assigning the erase result back to `found`, explicitly
+reusing the begin iterator, and borrowing the returned iterator do not
+recover that overlap. Keep the nonvolatile baseline. See
+`build/goal-21/listener/{selected-stack,volatile-argument-first-stack,erase-result}.log`.
+
 A scoped lock that owns the typed key still sinks the load past entry.
 Wrapping the entire operation in an inline function instead outlines the
 SDK search and tail-jumps to `LeaveCriticalSection`. Preserve the inline
-search and normal return; changing lock ownership is not the missing lever.
-See `build/goal-21/listener/{key-lifetime,ownership}.log`.
+search and normal return while recovering the listener lifetime. See
+`build/goal-21/listener/{key-lifetime,ownership,find-owners}.log`.
 
 The native CFG locks the backend critical section at `0x007036A4`, searches
 the list at `0x0070384C`, conditionally erases the checked result, then always
