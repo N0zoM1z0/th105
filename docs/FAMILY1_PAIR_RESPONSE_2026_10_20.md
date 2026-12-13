@@ -101,9 +101,13 @@ reference, bind the debit to a short value object's lifetime, and bind the
 signed event argument to `const int &`. Only five register-encoding bytes
 then differ: the code is in ECX instead of EDX, and the event uses EDX/EAX
 instead of ECX/EDX. Moving the code read before the slot publication makes VC8
-save EBP. Keep the two-byte baseline. Compare the allocation of the 5-byte
-control with the baseline before trying more casts. See
-`build/goal-21/response/{baseline.json,ltcg.json,nearmiss.log,publication.log,event-ref.cpp}`.
+save EBP. In the widened control, C2's global `Color` pass assigns ECX when
+ECX and EDX have equal weights. Reading the code before publishing the slot
+rules out both ECX and EDX at that pass, hence the EBP save. In the
+selected narrow build, the load stays uncolored until local allocation and
+lands in DX. Keep the two-byte baseline. Look for a source lifetime that
+preserves the widened load without making it globally colored. See
+`build/goal-21/response/{color-selected.log,color-all-inline.log,color-after-slot-value-before-slot-publication.log}`.
 
 ## Native execution and counterexample
 

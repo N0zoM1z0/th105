@@ -74,8 +74,12 @@ member boundary. A coherent VC8 RTM build of the two bootstrap CIL inputs
 with the same SP1 headers and donors also retains the six differences.
 See `build/bootstrap-live/{winmain-control-proof.json,winmain-abstract-control.log,profile.log}`.
 
-The scratch abstract interfaces do not establish the bases' original
-method declarations. The normal concrete fade table is compared above.
+An explicit typed vtable view, with or without a local slot pointer, also
+emits the same six differences and keeps the graphics helper exact. A
+pointer-to-virtual-member invocation introduces an extra thunk call. The
+ordinary virtual calls remain selected; the remaining difference is in
+register allocation, not in the source dispatch syntax. See
+`build/goal-21/bootstrap/dispatch.log`.
 
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 
