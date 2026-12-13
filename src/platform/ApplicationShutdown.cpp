@@ -1,4 +1,5 @@
 #include "platform/ApplicationState.hpp"
+#include "engine/D3DBackendListenerRuntime.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
@@ -14,7 +15,6 @@ struct ApplicationImePrefix { void *context_00; };
 extern "C" ApplicationImePrefix g_application_ime_prefix;
 void __cdecl shutdown_direct_sound();
 void __cdecl shutdown_direct_input();
-extern "C" void __stdcall remove_application_reset_listener(DeviceResetListener *listener);
 
 void ApplicationState::shutdown()
 {
@@ -51,7 +51,7 @@ void ApplicationState::shutdown()
         ImmReleaseContext(g_main_window, g_application_ime_prefix.context_00);
     shutdown_direct_sound();
     shutdown_direct_input();
-    remove_application_reset_listener(&g_render_mode_manager);
+    remove_reset_listener(&g_render_mode_manager);
     shutdown_d3d_backend();
     CoUninitialize();
 }

@@ -17,7 +17,4 @@ private:
     UnknownInterface *effect_04;
 };
 
-extern "C" void __stdcall remove_battle_base_effect(
-    BattleBaseEffectLifetimeView *effect);
-
 } // namespace th105

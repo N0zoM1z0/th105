@@ -32,7 +32,7 @@ void BattleBaseEffectLifetimeView::control_b()
 
 void BattleBaseEffectLifetimeView::shutdown()
 {
-    remove_battle_base_effect(this);
+    remove_reset_listener(reinterpret_cast<DeviceResetListener *>(this));
     if (effect_04 != 0) {
         effect_04->release();
         effect_04 = 0;

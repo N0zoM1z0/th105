@@ -8,6 +8,7 @@
 namespace th105 {
 
 struct DeviceResetListener;
+extern "C" void __stdcall remove_reset_listener(DeviceResetListener *listener);
 
 struct D3DBackendListenerRuntimeView {
     CriticalSectionWrapper critical_section_000;

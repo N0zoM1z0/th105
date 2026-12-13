@@ -34,7 +34,10 @@ The [mouse initializer `0x0040D810`](DIRECTINPUT_MOUSE_SOURCE_2026_10_30.md)
 also matches its 282-byte body, with the real bootstrap caller and exact
 22-byte property-error reporter. The [UDP initializer `0x00412E10`](NETWORK_UDP_INITIALIZE_2026_10_16.md#preserve-the-shared-deque-cleanups-ecx-entry)
 now matches 441 bytes by keeping the real deque cleanup's shared ECX entry.
-Both MenuConnect callers still match.
+Both MenuConnect callers still match. The [D3D listener removal `0x00414D50`](D3D_LISTENER_REMOVAL_2026_10_29.md)
+now matches all 140 bytes with one private, typed entry shared by the effect
+and application shutdown callers. Both callers and the SDK erase match in
+the same link.
 
 ## First task: Design loader `0x0040B000`
 
@@ -78,7 +81,6 @@ selected native COFF caller for that proof.
 | [UDP lifetime and tree erase](NETWORK_UDP_REQUEST_2026_10_16.md#keep-the-erase-boundaries-when-joining-receive-and-lifetime) | The configured owner constructor and destructor are exact. Outlining the actual SDK erase children restores the merged constructor's pending-tree EAX operand in a trial. Verify the complete joined graph before choosing it; the peer range erase still differs. |
 | [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md#reload-the-offset-output-after-createfilea) | **7 / 356**, all register encodings. Separate the second filename's late lowering from the size/offset registers. The exact private `find` stays in place. |
 | [Group A/B interaction `0x0046C930`](FAMILY1_PAIR_RESPONSE_2026_10_20.md) | **2 / 164**, both in the same WORD-load opcode. RTM and a small LTCG link retain the nonmatch. A promoted reference restores `movzx` but swaps ECX/EDX and alters scheduling. |
-| [D3D listener removal `0x00414D50`](D3D_LISTENER_REMOVAL_2026_10_29.md) | **37 / 140**. The SDK erase has the correct stack ABI; the listener load still needs to move before the lock without changing the iterator frame. |
 
 For link integration, start from the [tracked CSV merge](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md):
 `scripts/repo-python scripts/compare-csv-range-insert.py --build-merged` rebuilds
