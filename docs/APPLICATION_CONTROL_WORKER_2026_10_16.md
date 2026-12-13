@@ -31,6 +31,21 @@ the separate array to study the scalar lifetime without altering the frame. See
 `build/goal-21/worker/{scalar-records,scalar-latch-and-caption}.log` and
 `scalar-caption-as-real-array-object.coverage.json` in the same directory.
 
+The native caption path reloads `control_fps_030` after publication while
+keeping the other two samples in registers. Copying that field into the
+caption argument still lets VC8 forward the stored value. A volatile read
+forces the reload but changes scheduling and moves the catch one byte late.
+Reversing the snapshot's capture order changes register assignments without
+reducing the full-body mismatch; the 139-byte EH graph and rebased 78-byte
+suffix still match. See `build/goal-21/worker/{fps-published-read,fps-volatile-pair}.log`
+and `build/control-cont13/fps-published-read/caption-fps-first-typed-snapshot.coverage.json`.
+
+With the separate caption array and scalar readiness, making one or both
+notification handle reads volatile still merges them before a shared
+`SetEvent`. Keeping two call sites instead emits two notifications and
+three waits. The target has two handle loads but only one notification and
+two waits, so neither form is selected (`build/goal-21/worker/notify-volatile-edge.log`).
+
 ## Put the no-throw contract on the listener removal definition
 
 The merged worker now emits **774 bytes instead of 790**. Annotating the
