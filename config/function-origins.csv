@@ -327,12 +327,12 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D9F0,authored_game,input,authored,observed,direct-input-enumerate-gamepad-device-authored-106a
 0x0040DB40,authored_game,input,authored,observed,canonical-exact-authored
 0x0040DBF0,compiler_generated,input,exclude,observed,original-boost-linked-vector-back-106a
-0x0040DC40,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040DC40,compiler_generated,input,exclude,observed,vc8-reviewed-vector-clear-and-erase-106a
 0x0040DC80,compiler_generated,input,exclude,observed,vc8-gamepad-state-vector-growth-106a
 0x0040DCC0,compiler_generated,input,exclude,observed,vc8-generated-direct-input-vectors-106a
 0x0040DCF0,compiler_generated,runtime,exclude,observed,vc8-vector-uint-push-back-caller-identity-106a
-0x0040DD60,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x0040DDC0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0040DD60,compiler_generated,input,exclude,observed,vc8-reviewed-vector-clear-and-erase-106a
+0x0040DDC0,compiler_generated,input,exclude,observed,vc8-reviewed-vector-clear-and-erase-106a
 0x0040DE30,compiler_generated,input,exclude,observed,vc8-generated-direct-input-vectors-106a
 0x0040DE50,compiler_generated,input,exclude,observed,vc8-gamepad-state-vector-growth-106a
 0x0040DEE0,compiler_generated,runtime,exclude,observed,vc8-vector-uint-insert-106a
@@ -811,7 +811,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00424E90,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a
 0x00424EC0,compiler_generated,runtime,exclude,observed,vc8-generated-design-base-load-emitted-106a
 0x00425110,compiler_generated,input,exclude,observed,vc8-generated-direct-input-vectors-106a
-0x004251A0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x004251A0,compiler_generated,ui,exclude,observed,vc8-select-int-vector-push-back-106a
 0x00425230,authored_game,ui,authored,observed,canonical-exact-authored
 0x00425350,authored_game,ui,authored,observed,canonical-exact-authored
 0x004256B0,compiler_generated,runtime,exclude,observed,vc8-scalar-deleting-wrappers-106a
@@ -853,7 +853,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004272F0,authored_game,battle,authored,observed,canonical-exact-authored
 0x00427320,authored_game,battle,authored,observed,canonical-exact-authored
 0x00427390,authored_game,config,authored,observed,game-config-save-authored-106a
-0x00427700,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00427700,authored_game,config,authored,observed,gameconfig-defaults-constructor-authored-106a
 0x00427800,authored_game,config,authored,observed,canonical-exact-authored
 0x00427BC0,authored_game,ui,authored,observed,canonical-exact-authored
 0x00427BD0,authored_game,ui,authored,observed,canonical-exact-authored
@@ -896,11 +896,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00429A30,authored_game,battle,authored,observed,canonical-exact-authored
 0x00429B70,authored_game,battle,authored,observed,canonical-exact-authored
 0x0042A0A0,authored_game,ui,authored,observed,canonical-exact-authored
-0x0042A140,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0042A140,compiler_generated,runtime,exclude,observed,vc8-reviewed-game-unwind-aliases-106a
 0x0042A150,authored_game,ui,authored,observed,canonical-exact-authored
 0x0042A350,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x0042A4B0,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
-0x0042A530,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0042A530,compiler_generated,runtime,exclude,inferred,vc8-reviewed-member-destructors-106a
 0x0042A560,authored_game,battle,authored,observed,canonical-exact-authored
 0x0042AA90,compiler_generated,battle,exclude,observed,vc8-generated-fixed-slot-std-comdats-106a
 0x0042AB10,compiler_generated,battle,exclude,observed,vc8-generated-battle-input-slot-config-std-comdats-106a
@@ -1146,7 +1146,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x004377C0,authored_game,battle,authored,observed,canonical-exact-authored
 0x00437840,authored_game,battle,authored,observed,canonical-exact-authored
 0x004378C0,compiler_generated,runtime,exclude,observed,vc8-scalar-deleting-wrappers-106a
-0x004378E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x004378E0,compiler_generated,runtime,exclude,observed,vc8-reviewed-game-unwind-aliases-106a
 0x004378F0,authored_game,battle,authored,observed,canonical-exact-authored
 0x004379A0,compiler_generated,battle,exclude,observed,vc8-effect-manager-adjustor-thunks-106a
 0x004379B0,compiler_generated,characters,exclude,observed,vc8-generated-roster-object-pools-std-comdats-106a
@@ -1319,7 +1319,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0043D670,authored_game,engine,authored,observed,canonical-exact-authored
 0x0043D780,compiler_generated,battle,exclude,observed,vc8-generated-script-command-registry-std-comdats-106a
 0x0043D980,compiler_generated,std,exclude,observed,boost-narrow-std-equivalence-106a
-0x0043DC70,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0043DC70,compiler_generated,runtime,exclude,inferred,vc8-reviewed-member-destructors-106a
 0x0043DD10,compiler_generated,std,exclude,observed,boost-narrow-std-equivalence-106a
 0x0043DDD0,compiler_generated,runtime,exclude,observed,vc8-generated-scene-resource-bootstrap-emitted-106a
 0x0043DED0,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a

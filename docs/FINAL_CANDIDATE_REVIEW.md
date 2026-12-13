@@ -51,3 +51,33 @@ newly reviewed entries are:
   the unwind-map/FuncInfo section at `0x006E2FB4` (60 bytes) also matches.
   The two unwind actions call the string destructor and the folded
   `std::runtime_error` destructor at `0x006A4B30`.
+
+## Game and SDK lifetimes
+
+- The exact DirectInput shutdown at `0x0040D3F0` calls checked VC8 `vector<void
+  *>::clear` at `0x0040DC40` and `vector<int>::clear` at `0x0040DD60`. Their
+  corresponding bodies in the shutdown link use the stock SDK emitters but
+  do not have the same inline choices as these native helpers. The 58-byte
+  device clear outsources the range erase to `0x0040DDC0` (99 bytes); its
+  checked iterator ownership and returned iterator match the SDK operation.
+  The 87-byte int clear inlines the erase, including `_memmove_s` and the
+  end-pointer update. The same clears appear in the global input initializer.
+- `0x004251A0` is the checked int vector's `push_back`: incoming int reference,
+  capacity test, one-element fill or checked `insert` fallback. The exact
+  `CSelectScenario` and `CMenuResult` constructors both call it. Their
+  `SelectIntVector16::append` symbol records a typed view of that SDK method.
+- `0x0042A140` and `0x004378E0` are five-byte `E9` aliases of exact destructors
+  `0x00439FC0` and `0x00437280`. They are entered from cleanup actions reached
+  through `CMenuReplay` constructor/destructor and `CScenarioData`
+  constructor/destructor unwind maps. The actions already compute the
+  appropriate member receiver from the saved frame; the aliases add no work.
+- `0x0042A530` destroys a single fixed-slot element in two VC8 copy cleanup
+  loops. The body destroys the deque at `+0x3C` and runs the VC8 reverse
+  destructor iterator on the two contiguous `0x14`-byte deques at `+0x08`.
+- `0x00427700` is the 248-byte authored `GameConfig` constructor, called by
+  `0x006BEC10` on `g_game_config` (`0x006FC598`). It sets `Profile1P.dat` and
+  `Profile2P.dat`, the default port/address and initial menu/audio values.
+  It needs source, a complete comparison, and its EH replay. The registered
+  atexit thunk at `0x006BF0E0` passes the same object to `0x0043DC70`, whose
+  154-byte teardown only destroys the deque, string array and two profile
+  strings in reverse order. Unlike the constructor, this is member cleanup.

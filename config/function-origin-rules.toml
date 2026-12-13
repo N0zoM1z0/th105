@@ -4530,6 +4530,91 @@ evidence = "Original immutable Boost non-instance source TU, unchanged release w
 required_body_hashes = [{ address = "0x006B4AB0", size = 163, sha256 = "4515c25ce373d6a19a3174d24a741c3f1658c36ee2af304967f21543a0a103bb" }, { address = "0x006B4B60", size = 86, sha256 = "f43f1333059344346c53dc1cf8f9f040d80482bf3a518c30056c046fc7528b75" }, { address = "0x006B4BE0", size = 87, sha256 = "60a3c2f029c8cbda49b372dcdea39fde26646f50fe0396f8dccf1a4cd79d2274" }, { address = "0x006B4E00", size = 39, sha256 = "5ccffcc6fe458b679b057c822a80345c3811acb429909c7b1e9cf4295ceab813" }, { address = "0x006B4E30", size = 39, sha256 = "b30b28881acfdaca52bdfa67d9d5c2186490bcf85f9984027a2e6904c3359716" }, { address = "0x006B5150", size = 87, sha256 = "ae6f79c57c528c677f709395490d708eb61c5f927e96cf1ed131f82c5d78c8d2" }, { address = "0x006B5220", size = 177, sha256 = "798efc2ad0e93f8eecebe5881dd38eda01f76359bb28cf2e71c5251c1f6dfd38" }, { address = "0x006B5470", size = 194, sha256 = "1635e15e196d27243955c997d26d1d464dbefdebca73db7d2491a84c7cb1d740" }]
 
 [[rules]]
+id = "vc8-reviewed-vector-clear-and-erase-106a"
+addresses = ["0x0040DC40", "0x0040DD60", "0x0040DDC0"]
+expected_count = 3
+expected_bytes = 244
+origin = "compiler_generated"
+subsystem = "input"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The canonical shutdown binds the two checked SDK vector clear members to these target entries. The device-vector clear calls its native range erase, whose iterator-owner check, four-byte element move and iterator result identify the stock method. The int-vector clear does the erase inline. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [
+  { address = "0x0040DC40", size = 58, sha256 = "ec491282f7d2325a87955be717faefc81057a1bd412d2306e3b7a330a79fc784" },
+  { address = "0x0040DD60", size = 87, sha256 = "f5799dcc8619ce79f23cb6ac18fd4878372884cf3591635377aba0f46d222cd2" },
+  { address = "0x0040DDC0", size = 99, sha256 = "9bcdc9df91107b7aba563c0c104124cc167ced8f8862671b0af1e933b132d84c" },
+]
+required_direct_edges = [
+  { caller = "0x0040D3F0", site = "0x0040D505", target = "0x0040DC40", caller_status = "matching" },
+  { caller = "0x0040D3F0", site = "0x0040D519", target = "0x0040DD60", caller_status = "matching" },
+  { caller = "0x0040DC40", site = "0x0040DC6F", target = "0x0040DDC0" },
+]
+
+[[rules]]
+id = "vc8-select-int-vector-push-back-106a"
+addresses = ["0x004251A0"]
+expected_count = 1
+expected_bytes = 130
+origin = "compiler_generated"
+subsystem = "ui"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Two exact scene/menu constructors pass an int by reference to the same append COMDAT. The checked VC8 vector capacity test, one-element uninitialized fill, checked end iterator and insertion fallback identify vector<int>::push_back. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [{ address = "0x004251A0", size = 130, sha256 = "5dd745365646ec28ba8fe46f762475a77eaa65e5003610cc76d44ebb7562ccca" }]
+required_direct_edges = [
+  { caller = "0x00425350", site = "0x0042553C", target = "0x004251A0", caller_status = "matching" },
+  { caller = "0x00447690", site = "0x004477B6", target = "0x004251A0", caller_status = "matching" },
+]
+
+[[rules]]
+id = "vc8-reviewed-game-unwind-aliases-106a"
+addresses = ["0x0042A140", "0x004378E0"]
+expected_count = 2
+expected_bytes = 10
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "observed"
+evidence = "Two one-jump aliases are reached only from VC8 unwind actions that recover a subobject receiver from the CMenuReplay or CScenarioData frame. Their destinations are already-exact game destructors; there is no independent source work in either alias. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [
+  { address = "0x0042A140", size = 5, sha256 = "d150685b5e769baf25ee8ff0ba78bdd3a17b9fc4ad7368b10b7a3dfdd44bb995" },
+  { address = "0x004378E0", size = 5, sha256 = "a94ab3cdf1303b3faa5bdfc7b1b72ecc79f03455f9b93b54d246f30bdcbf58d3" },
+]
+
+[[rules]]
+id = "vc8-reviewed-member-destructors-106a"
+addresses = ["0x0042A530", "0x0043DC70"]
+expected_count = 2
+expected_bytes = 189
+origin = "compiler_generated"
+subsystem = "runtime"
+disposition = "exclude"
+confidence = "inferred"
+evidence = "The fixed-slot body reached from two SDK copy-cleanup loops only destroys its three deque members. The global GameConfig teardown only destroys the observed deque and string members in reverse construction order. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [
+  { address = "0x0042A530", size = 35, sha256 = "dbbb0e8a6425be58993062d5cf13d6ba009b3cb5702abd82996bd5e85927b3ee" },
+  { address = "0x0043DC70", size = 154, sha256 = "d153e13bccb204acace1294d8e051cd64223550697c6b9c8bbf8d308697f8a63" },
+]
+required_direct_edges = [
+  { caller = "0x0042BE20", site = "0x0042BE99", target = "0x0042A530" },
+  { caller = "0x0042BF70", site = "0x0042BFEB", target = "0x0042A530" },
+  { caller = "0x006BF0E0", site = "0x006BF0E5", target = "0x0043DC70", kind = "jump" },
+]
+
+[[rules]]
+id = "gameconfig-defaults-constructor-authored-106a"
+addresses = ["0x00427700"]
+expected_count = 1
+expected_bytes = 248
+origin = "authored_game"
+subsystem = "config"
+disposition = "authored"
+confidence = "observed"
+evidence = "The CRT initializer constructs the GameConfig singleton here before registering its member teardown. Profile1P.dat/Profile2P.dat, port and address defaults, enabled flags and volumes are application choices, not implicit member lifetime. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [{ address = "0x00427700", size = 248, sha256 = "3dc972c955fbde47468a7e5750805224bf0eee4750d93459ec4945e17d7dcf1d" }]
+required_dword_values = [{ address = "0x006BEC11", value = "0x006FC598" }]
+
+[[rules]]
 id = "boost-regex-restart-parser-review-106a"
 addresses = ["0x006A0B10", "0x006A0E60", "0x006A90C0", "0x006A94F0", "0x006B2760"]
 expected_count = 5
