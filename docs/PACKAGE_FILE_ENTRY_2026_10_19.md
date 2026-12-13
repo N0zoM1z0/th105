@@ -40,7 +40,11 @@ volatile offset parameter, making the size parameter itself volatile
 extends the mismatch into archive lookup and seek, even if the size store
 also stays volatile. A volatile read of the second filename leaves its EDX
 allocation and the seven-byte residual unchanged
-(`build/final-review/package-output-role.log`).
+(`build/final-review/package-output-role.log`). Copying the contiguous
+index and size fields as one eight-byte representation gives the same
+result. Marking the output addresses disjoint instead increases the
+residual without moving the second filename out of EDX. See
+`build/final-review/package-{native-field-pair,disjoint-outputs}.log`.
 
 Adding a borrowed offset field to the size/index snapshot leaves the seven
 register differences if the offset is still read into a value before the

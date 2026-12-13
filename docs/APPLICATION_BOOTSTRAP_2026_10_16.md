@@ -70,9 +70,14 @@ views and binds the concrete methods to the native slot addresses. Its
 complete 695-byte caller and call at `0x00665A6A` replay. Giving `WinMain`
 to LTCG instead specializes the receiver to the singleton: the initializer
 grows to 554 bytes and addresses `0x00702828` directly. Keep the ordinary
-member boundary. A coherent VC8 RTM build of the two bootstrap CIL inputs
-with the same SP1 headers and donors also retains the six differences.
-See `build/bootstrap-live/{winmain-control-proof.json,winmain-abstract-control.log,profile.log}`.
+member boundary. Exporting the initializer while linking the real
+`WinMain` as CIL with the current global RTTI names preserves the 472-byte
+body and the same six differences, but grows `WinMain` to 713 bytes.
+That scratch context does not replace the exact COFF caller. A coherent
+VC8 RTM build of the two bootstrap CIL inputs with the same SP1 headers
+and donors also retains the six differences.
+See `build/bootstrap-live/{winmain-control-proof.json,winmain-abstract-control.log,profile.log}`
+and `build/final-review/bootstrap-winmain-public-context.log`.
 
 An explicit vtable view at the original call site keeps the same six
 register differences. Capturing the manager's table before publishing

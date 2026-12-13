@@ -123,6 +123,32 @@ those declaration choices as causes of the remaining load difference.
 See `build/final-review/reply-with-both-exact-pairs.log` and
 `build/final-review/reply-return-and-parameter-ownership.log`.
 
+Replacing the three geometry bindings in that CIL graph with real source
+still leaves two differences for the ordinary copy and five for the widened
+reference. The six linked geometry bodies at `0x0046B3B0`, `0x0046B590`,
+`0x0046B5E0`, `0x0046B7B0`, `0x0046B8B0`, and `0x0046BA10` all match, as do
+the predicates and dispatcher. Removing the diagnostic no-inline markers
+from the ordinary case produces the same result. See
+`build/final-review/reply-exact-geometry-context.log`.
+
+`resolve_general_attack_hit` provides a second width control in the same
+collision family. At `0x0046C24C`, its below-threshold path zero-extends a
+WORD before copying AX to the owner's WORD field. The read-only trace
+already shows `_movzxw` before `Sizeext`; the threshold-crossing path's
+corresponding copy stays narrow. Both use direct WORD assignments in the
+exact source.
+The two nearby frame-output copies also stay narrow. This distinguishes
+an earlier width decision from the late `Sizeext` promotion seen in geometry
+preparation. Moving the adjacent `field_4a4` write across the copy flips
+its width in either direction in the two general-hit branches. The reply
+also widens a genuine short snapshot taken before the slot write, but
+allocates it in EBP and grows to 166 bytes. Taking the snapshot after the
+slot write preserves 164 bytes and the narrow DX load. The remaining
+problem is to preserve the early width decision without extending the
+value's lifetime across the slot write. See
+`build/goal-21/response/color-size-extension-general-hit.log` and
+`build/final-review/reply-{general-hit-branch-order,direct-word-statement-order}.log`.
+
 Adding the real collision phase closes one more caller edge. Its COFF body
 matches all 1,452 bytes and the linked call reaches the exact 525-byte
 family-2 dispatcher. Both response candidates remain unchanged. Letting

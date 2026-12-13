@@ -205,3 +205,10 @@ supply Scenario's alignment: without Scenario the rectangle emits 394
 bytes and saves EDI late. With both callers the 395-byte payload and all
 22 frame differences are unchanged. See
 `build/final-review/rectangle-profile-caller-context.log`.
+
+Inlining the existing `submit_textured_primitive` body likewise leaves
+this 395-byte payload unchanged. Inlining just `submit_primitive`, after
+the separate bind, also preserves all 22 differences and all seven
+relocations. Explicit four-byte packing of the vertex type is neutral;
+it does not behave like an explicit alignment declaration. See
+`build/final-review/rectangle-render-helper-edgelife.log`.
