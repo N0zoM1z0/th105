@@ -50,6 +50,11 @@ all 79 bytes. A named generation-vector destination changes the store
 schedule but does not fix the early slot's register assignment. Binding
 only its index or the placement pointer by value is byte-neutral. See
 `build/goal-21/pool/{real-ctor-coff,generation-entry-view}.log`.
+Initializing `CObjectBase::state_000` in the member list instead changes
+the constructor stores but leaves the early slot in EBP. Defaulting the
+texture handle or explicitly initializing `AnimationObjectBase` leaves the
+498-byte early build unchanged. Keep the existing constructor sequence
+(`build/final-review/pool-real-constructor-components.log`).
 
 An inline helper that reads the recycled index, publishes the token and
 performs the separate checked erase reproduces the 498-byte early-read

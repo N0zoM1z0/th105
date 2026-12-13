@@ -35,6 +35,15 @@ in COFF keeps the group-A entry's native ABI, but gives the same 398-byte
 body and 22 differences. The family-2 dispatcher remains 525/525 in that
 mixed link. See `build/goal-21/pair/{shared-collision,shared-collision-coff}.log`.
 
+Closing the other side of the graph does not change the entry either. With
+all six real extent and descriptor providers, both 398-byte predicates keep
+the same 22 differences, whether the providers are COFF or CIL. All six
+provider bodies match in both links. A read-only C2 trace places the early
+receiver read before the count comparison even before global allocation;
+the narrowed 15-difference control is not a late change to the comparison.
+See `build/final-review/pair-real-geometry-providers.log` and the `color-*.log`
+traces under `build/final-review/pair-traversal-ownership/`.
+
 Reading the incoming pointer through a volatile parameter before the loop
 moves ESI into the entry block and recovers the native restore path. The
 398-byte A predicate then differs in only 15 bytes: the save and pointer

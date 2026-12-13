@@ -24,6 +24,10 @@ shares AL with the common stage value after `Color`. The switch index is
 also colored globally: EDI is eligible, but ties with EAX and loses. A named
 round accessor and an explicit bound do not change that choice. See
 `build/goal-21/arcade/{color-selected,costume-and-round-flow,stage-publication-scope}.log`.
+Using one-based story rounds also normalizes to the same 308 bytes, including
+the switch table. An explicit guard for the wrapped zero adds eight bytes
+and moves the table. Keep the switch on the stored count
+(`build/final-review/arcade-story-round-key.log`).
 
 The same source in CIL with external setup, score, slot and RNG calls
 reproduces the 270-byte candidate. Linking all four real providers into
