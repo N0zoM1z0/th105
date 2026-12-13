@@ -21,8 +21,14 @@ The five globals have source-owned zero storage and exact 22-byte startup and
 spacing between the globals and between the font and Design initializers
 still needs final placement. Adding these callers leaves the loader payload
 unchanged at 53 stack displacements; the 57 CSV merge regions and shared
-resource-token proof still pass. See
-`build/design-profile-cont18/{join.py,verify-profile.py,joined-profile-proof.json,loader.json,merged-range.json}`.
+resource-token proof still pass. The Profile globals instantiate the separate
+no-argument tree `_Buynode` for the sentinel. The Design insertion proof
+selects the payload overload and rejects a call redirected to the sentinel.
+Naming the checked list endpoint in either the plain or number arm is neutral
+on its own. Naming both shortens the payload to 2,688 bytes, and capturing
+the endpoint before the number map insertion grows it to 2,744. Neither is
+selected. See `build/design-profile-cont18/` for the joined Profile, loader,
+map insertion, and stack-trial evidence.
 
 ## Use the owned design for both result-screen lookups
 

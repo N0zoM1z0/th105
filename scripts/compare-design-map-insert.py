@@ -27,8 +27,9 @@ def qualify(pe, game, maps, owner, read, unit):
     def loc(symbol, file='i ' + owner):
         return named(names, symbol, file)
 
-    def member(prefix, target):
-        symbol, = (s for s in names if s.startswith(prefix) and 'IPAVCDesignObjectBase@@' in s)
+    def member(prefix, target, suffix=''):
+        symbol, = (s for s in names if s.startswith(prefix) and s.endswith(suffix)
+                   and 'IPAVCDesignObjectBase@@' in s)
         roles[loc(symbol)] = (symbol, target)
         return symbol
 
@@ -36,7 +37,8 @@ def qualify(pe, game, maps, owner, read, unit):
     outer = member('?insert@?$_Tree@', 0x40C160)
     left = member('?_Lrotate@?$_Tree@', 0x40C770)
     right = member('?_Rrotate@?$_Tree@', 0x40C7C0)
-    node = member('?_Buynode@?$_Tree@', 0x40C820)
+    # The real Profile globals also instantiate the no-argument sentinel overload.
+    node = member('?_Buynode@?$_Tree@', 0x40C820, 'ABU?$pair@$$CBIPAVCDesignObjectBase@@@2@D@Z')
     decrement = member('?_Dec@const_iterator', 0x40CB70)
     invalid = '__invalid_parameter_noinfo'
     loader = unique_symbol(names, LOADER, owner)
