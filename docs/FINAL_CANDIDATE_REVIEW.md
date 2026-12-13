@@ -4,6 +4,34 @@ Use `scripts/repo-python scripts/audit-candidate-boundaries.py --review` for
 reachability triage. The reported gaps in switch owners and the apparent
 fall-through after nonreturning calls need manual checks against the pinned PE.
 
+## Archive and scalar entry points
+
+- `0x0040CF30` is the public cdecl archive loader entry called three times
+  by the exact `WinMain`. Its two instructions load the path into ECX and
+  tail-jump to the private implementation at `0x0041BA70`. The selected
+  source already provides that public interface. The CSV link compares the
+  complete nine-byte entry and the complete 629-byte implementation; the
+  latter already had authored credit. The original TU split is unknown.
+- `0x00406330` is an aligned float absolute-value adapter used by the game
+  action roots. Under the same strict-noexcept VC8 profile, taking the
+  addresses of the unmodified SDK `abs(float)` and `fabsf` yields 35 and
+  27 bytes with no aligned frame. A live 64-byte-aligned input copy consumed
+  by `fabsf` reproduces the complete 46-byte adapter and the `_fabs` call,
+  including both x87 float round trips. The source is a separate unit so the
+  accepted angle lookups and their bootstrap context are not changed.
+  Replay `exact-first-absolute-scalar-float` for this leaf.
+
+## Font string subscript
+
+The `gpt-web-text-font-color-linked` image directly emits the pinned VC8
+`std::string::at(size_t)` for the color parser. Its 33-byte private entry
+matches `0x00412920` after rebinding the actual `MSVCP80.dll` `_String_base::_Xran`
+import to `0x00665B33`. The six direct calls in the CIL parser have the same
+inter-call spacing as the six native sites. The body implements only SDK
+range checking and SSO selection. The file-local COFF wrapper can still
+serve as a compilation witness without treating the accessor as authored
+markup logic. The parser itself remains nonexact.
+
 ## Short library entries
 
 - `0x0067CB50` is Xiph `_host_is_big_endian`, not a game stub. The official

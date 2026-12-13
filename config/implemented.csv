@@ -1277,6 +1277,8 @@ ReimuObject_initialize_action_entry
 FileReaderOwner_open
 open_package_file_entry
 register_package_file_entry
+absolute_scalar_float
+load_package_archive
 load_package_archive_impl
 PackageArchiveStore_ctor
 PackageArchiveStore_dtor

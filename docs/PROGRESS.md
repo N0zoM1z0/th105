@@ -6,13 +6,13 @@ until each boundary is reconciled with target control flow.
 | Measure | Count |
 | --- | ---: |
 | Tracked 1.06a function candidates | 4,031 |
-| Origin/boundary review pending | 3 |
-| Confirmed authored functions | 1,728 |
-| Confirmed authored code bytes | 2,308,975 |
-| Classified exclusions | 2,300 |
-| Source-present authored mappings | 1,725 |
-| Canonical exact functions | 1,709 |
-| Canonical exact authored bytes | 2,298,089 |
+| Origin/boundary review pending | 0 |
+| Confirmed authored functions | 1,730 |
+| Confirmed authored code bytes | 2,309,030 |
+| Classified exclusions | 2,301 |
+| Source-present authored mappings | 1,727 |
+| Canonical exact functions | 1,711 |
+| Canonical exact authored bytes | 2,298,144 |
 
 The former 1.06 reconstruction state is intentionally excluded. Exact totals
 count only 1.06a functions whose configured VC8 unit passes the canonical

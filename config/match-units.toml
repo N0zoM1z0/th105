@@ -1892,6 +1892,19 @@ symbol_base = "?atan2_degrees@th105@@YAMMM@Z"
 rel32_targets = ["_atan2=0x0068BB70"]
 dir32_targets = ["__real@40490fdb=_orientation_pi"]
 
+[units.exact-first-absolute-scalar-float]
+kind = "probe"
+source = "src/engine/AbsoluteScalarFloat.cpp"
+object = "build/match-units/ExactFirst_AbsoluteScalarFloat.obj"
+profile = "vc8-sp1-probe-o2-fp-strict-noexcept"
+enable_gs = false
+notes = "The game-owned scalar adapter supplies a 64-byte-aligned input temporary to the SDK float absolute-value operation. docs/FINAL_CANDIDATE_REVIEW.md."
+
+[[units.exact-first-absolute-scalar-float.functions]]
+address = "0x00406330"
+symbol_base = "?absolute_scalar_float@th105@@YAMM@Z"
+rel32_targets = ["_fabs=0x0068BAAE"]
+
 [units.cross-v106a-angle-lookup]
 kind = "probe"
 source = "src/engine/AngleLookup.cpp"
