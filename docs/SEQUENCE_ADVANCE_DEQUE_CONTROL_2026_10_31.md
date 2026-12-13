@@ -39,6 +39,17 @@ starts with `MOV EBP,ECX` and uses `RET`. Advance is 194/198 in that link,
 while the SDK subscript and IColor destructor remain exact. Keep the normal
 receiver boundary (`build/goal-21/sequence/private-callers.log`).
 
+The real spell lookup `0x00432D20` also preserves the 190-byte advance when
+linked in COFF. Its 179 bytes and three absolute operands replay exactly.
+Giving the lookup to LTCG instead emits 177 bytes for the lookup and 203 for
+advance; the latter still shares zero and now has a separate EBP frame.
+The checked subscript and IColor destructor remain exact in both links.
+Compiling the real rotation in the same COFF input with the same
+`FighterSequenceSlot` deque also changes nothing: rotation matches all 265
+callable bytes and advance still differs. The exact rotation already uses
+immediate zeros in its SDK pop, so the residual is not a different deque
+implementation. See `build/goal-21/sequence/{spell-provider,rotation-neighbor}.log`.
+
 The new fully matching rotation and implicit sprite copy motivated a bounded
 check of the existing source-present advance at 45D040. The canonical native
 body remains 198 bytes, SHA-256

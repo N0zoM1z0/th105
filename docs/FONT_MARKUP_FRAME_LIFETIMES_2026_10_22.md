@@ -227,7 +227,10 @@ ECX as the target does, the two lifetimes must already be disjoint at
 register allocation. Borrowing the two cursor fields together or sharing a
 reference to the source height between `br` and Ruby does not change the
 31-byte residual. Sharing the whole config changes the frame instead; see
-`build/markup-next/cont43-shared-cursor-borrows.log`.
+`build/markup-next/cont43-shared-cursor-borrows.log`. Promoting outline to a
+reference temporary does not preserve the full `<br>` block; promoting or
+copying the Ruby cursor pair still loads Y first and raises the residual to
+34 (`build/goal-21/font/tag-input-lifetimes.log`).
 
 Borrowing the Ruby source height before either constructor is neutral;
 borrowing the whole config there raises the count to 72. A direct post-constructor
