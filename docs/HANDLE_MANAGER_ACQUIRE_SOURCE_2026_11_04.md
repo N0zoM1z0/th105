@@ -37,8 +37,13 @@ the real merge. The two six-byte ranges
 start at `0x004050F6` and `0x0040517B`. VC8 advances the WORD generation
 load ahead of the slot store in both branches. Passing the counter by
 value or reference through an inline helper and copying the slot with
-`memcpy` leave that order unchanged. The text texture entry in the same
-merge has the same two residuals.
+`memcpy` leave that order unchanged. Moving the acquisition to a separate
+CIL input, with or without separate checked `at` and `erase` providers,
+is also neutral. A control that gives `CHandleManager4` the actual SDK
+members and removes the receiver cast keeps both differences, even with
+an implicit polymorphic prefix. The text texture entry in the same merge
+has the same two residuals. See `build/design-rectangle-live/acquire-ltcg-owner.log`
+and `build/design-rectangle-live/acquire-owned-fields.log`.
 
 The Design acquisition replays ten direct calls, four absolute references,
 four INT3 bytes and the complete 79-byte cleanup. Preserving the SDK append's
