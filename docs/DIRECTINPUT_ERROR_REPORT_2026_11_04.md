@@ -1,51 +1,21 @@
 # DirectInput error reporting
 
-## Mouse initialization in the bootstrap link (2026-12-09)
+`report_direct_input_error` (`0x0040D540`) matches all 22 bytes through the
+exact mouse initializer. The caller passes the property-error message in
+EAX at `0x0040D90C`; the reporter pushes it for `MessageBoxA` alongside the
+actual DirectInput window and title. The call witness and all three external
+address operands replay in `exact-first-directinput-mouse-bootstrap`.
 
-Compiled with the bootstrap root under LTCG (the context that made gamepad
-initialization exact), `initialize_mouse_device` (`0x0040D810`) without the
-`#pragma optimize("g", off)` matches everything except its last error path:
-LTCG inlines `report_direct_input_error`, while the target calls `0x0040D540`
-with the message in EAX. `__declspec(noinline)` keeps the call but passes the
-message on the stack. The target's single call site therefore does not explain
-why LTCG kept the helper out of line with a private ABI; that is the open
-question for both functions. Also tried in the scratch bootstrap link:
-compiling mouse initialization with `/Ob1`, and putting the reporter in its
-own module compiled with `/GS-`, without `/EHsc` or with `/GR-`; LTCG still
-inlines it (or, with `/Ob1`, passes the message on the stack).
-Routing more mouse error paths through the reporter: with two or three
-call sites LTCG still inlines every one; with four it inlines none and the
-reporter becomes a different stub. The target's single out-of-line call with
-the message in EAX is not reproduced by extra visible callers either.
-The target's other DirectInput initializers (`initialize_direct_input`,
-keyboard `0x0040D560`, gamepad `0x0040D620`) show seven more `MessageBoxA`
-sequences shaped like an inlined reporter. Routing all nine through the
-reporter in one scratch link, without the pragma, inlines every one. A
-per-callee inline count limit therefore does not explain the single
-out-of-line call. With only the mouse file, `/Ob0` reproduces the whole body
-except that the message is folded into the helper (2026-12-09).
+Keep the ordinary C++ function signature. Switching the mouse initializer
+from global-optimization suppression to scoped inline-depth control, with
+its real local message record, retains the out-of-line call without changing
+the reporter's private ABI. See [mouse initialization](DIRECTINPUT_MOUSE_SOURCE_2026_10_30.md#keep-the-four-messages-in-one-local-record)
+for the selected code and full replay.
 
-`report_direct_input_error @ 0x0040D540` matches all 22 bytes. The real
-mouse property-failure call at `0x0040D90C` supplies the message in EAX.
-The linked comparison verifies the DirectInput window, title and
-`MessageBoxA` IAT reference as well as the complete body.
-
-The ordinary reporter is unchanged. In the actual mouse TU, disabling
-VC8's global optimization only for `initialize_mouse_device` keeps the
-out-of-line call and prevents specialization to its sole CP932 message.
-The resulting mouse body is 311 bytes against the target's 282 and is not
-accepted. All five exact `cross-v106a-system-utilities` functions replayed,
-including keyboard initialization, after restoring optimization at the end
-of the mouse function.
-
-Separate `/Ob0` and `/Ob1` reporter inputs with the ordinary mouse build
-had retained a call but folded the message into the helper (25 bytes,
-with no EAX argument). Disabling global optimization in the reporter
-rather than the caller did not recover the target body either.
-
-```bash
-scripts/repo-python scripts/build.py --unit exact-first-directinput-mouse-bootstrap --json
-scripts/repo-python scripts/compare-linked-unit.py exact-first-directinput-mouse-bootstrap --address 0x0040D540 --json
-```
-
-Reports are in `build/directinput-error-work/formal-{reporter,mouse,utilities}.json`.
+Earlier controls separated two problems. Marking the reporter `noinline`
+retained an ordinary stack argument. Compiling it separately with `/Ob0` or
+`/Ob1` could prevent inlining, but the linker still specialized the body to
+its only surviving message. Sending the other real DirectInput errors through
+the helper did not reproduce the native single out-of-line call either. The
+local message record prevents premature specialization without adding callers
+or changing the C++ interface.

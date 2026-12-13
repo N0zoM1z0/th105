@@ -30,6 +30,9 @@ cleanup graph; the wave dispatcher, RIFF reader and wave-service consumers
 still match. The gamepad enumeration callback `0x0040D9F0` also matches all
 334 bytes with its private SDK call transport. See [wave resource dispatch](WAVE_RESOURCE_DISPATCH_2026_10_31.md#cv3-reader-exact)
 and [gamepad bootstrap](DIRECTINPUT_GAMEPAD_BOOTSTRAP_2026_10_30.md#keep-the-first-checked-lookup-inline-and-the-later-four-out-of-line).
+The [mouse initializer `0x0040D810`](DIRECTINPUT_MOUSE_SOURCE_2026_10_30.md)
+also matches its 282-byte body, with the real bootstrap caller and exact
+22-byte property-error reporter.
 
 ## First task: Design loader `0x0040B000`
 
