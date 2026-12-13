@@ -32,12 +32,12 @@ owned switch and EH bytes. Run `python3 scripts/ci.py` before committing with
 ## Where to resume
 
 The [candidate review](FINAL_CANDIDATE_REVIEW.md) is complete for the tracked
-inventory. Use the live `--category authored --state non-exact` list. Review
-found three more authored lifetimes. The `DirectInputBackend` constructor
-`0x0040D200` and destructor `0x0040D2A0` are now exact with full EH and startup
-ownership. The `GameConfig` constructor `0x00427700` still needs source and
-full EH replay. The reviewed archive public entry and scalar absolute-value
-adapter are already exact.
+inventory. The review-added `GameConfig` constructor `0x00427700` now matches
+with all four cleanup states; VC8 constructs both anonymous struct views of
+its string storage. The `DirectInputBackend` constructor `0x0040D200` and
+destructor `0x0040D2A0` match with full EH and startup ownership. The review-added
+archive entry and scalar absolute-value adapter also match. Use the live
+`--category authored --state non-exact` list to resume the original backlog.
 
 **Design loader `0x0040B000`.** The complete selected CSV link differs in 53
 stack displacements, starting at the rectangle seed store `0x0040B0BA`.

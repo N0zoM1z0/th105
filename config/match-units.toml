@@ -33997,6 +33997,24 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 
+[units.exact-first-game-config-defaults]
+kind = "probe"
+source = "src/config/GameConfigDefaults.cpp"
+object = "build/match-units/ExactFirst_GameConfigDefaults.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+notes = "GameConfig's VC8 anonymous union generates overlapping pair and array lifetimes. Replay the four funclets, handler and unwind metadata with scripts/audit-game-config-constructor-eh.py."
+
+[[units.exact-first-game-config-defaults.functions]]
+address = "0x00427700"
+symbol_base = "??0GameConfigDefaultsView@th105@@QAE@XZ"
+rel32_targets = [
+  "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
+  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
+]
+dir32_targets = ["__ehhandler$??0GameConfigDefaultsView@th105@@QAE@XZ=game_config_constructor_handler"]
+
 [units.exact-first-directinput-lifetime]
 kind = "linked_candidate"
 source = "src/input/DirectInputLifetime.cpp"

@@ -115,16 +115,21 @@ pair destructor.
 - `0x00427700` is the 248-byte authored `GameConfig` constructor, called by
   `0x006BEC10` on `g_game_config` (`0x006FC598`). It sets `Profile1P.dat` and
   `Profile2P.dat`, the default port/address and initial menu/audio values.
-  It needs source, a complete comparison, and its EH replay. The registered
-  atexit thunk at `0x006BF0E0` passes the same object to `0x0043DC70`. Its
-  154-byte body destroys the deque, invokes the two-element string array
-  destructor at receiver `+0x00`, then performs the individual string
-  teardowns at `+0x1C` and `+0x00`. The array and individual calls point into
-  the same storage, not four separate strings. The constructor likewise
-  initializes these two string records inline before calling the array
-  constructor on them. A natural `std::string[2]` default-initializer control
-  emits 221 bytes and two unwind states instead of the target's 248 and four;
-  it does not explain the duplicated lifetime.
+  VC8's anonymous-struct extension explains the two views of the same
+  storage: one anonymous union member holds two named strings and the other
+  holds a two-element string array. VC8 constructs both views. The registered
+  atexit thunk at `0x006BF0E0` passes the same object to `0x0043DC70`, which
+  destroys the deque, the string array, and the individual strings in reverse
+  order. A plain `std::string[2]` emits 221 bytes and two unwind states; a
+  union with a directly named nontrivial array is rejected by VC8 (C2621).
+  The two anonymous struct views compile and give the target's four states.
+
+  `scripts/repo-python scripts/build.py --unit exact-first-game-config-defaults --compare --json`
+  verifies all 248 callable bytes. `scripts/repo-python scripts/audit-game-config-constructor-eh.py`
+  verifies the four funclets and handler (76 bytes at `0x006B7A60`) and the
+  unwind map and FuncInfo (68 bytes at `0x006DDBAC`) from the same COFF object.
+  The SP1 CIL control reorders a state store before the second string's
+  initialization. The generated member-only destructor remains excluded.
 - The DirectInput global initializer at `0x006BE800` calls `0x0040D200`,
   then registers `0x006BEE80` with `_atexit`; that thunk jumps to `0x0040D2A0`.
   Both routines are specialized to the singleton at `0x00702A28`. VC8's
