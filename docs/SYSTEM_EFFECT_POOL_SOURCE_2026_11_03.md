@@ -25,6 +25,19 @@ The 123-byte pool unwind replay is unchanged, with the guard still resolved
 by cleanup role. See `build/system-pool-cont14/` for the complete comparison,
 EH replay and scope controls.
 
+## Verify the vtable installed by both construction paths
+
+The pool object emits the four-slot `SystemEffectObject` table at
+`0x006C2860` and the `SystemEffectObjectBase` table at `0x006C278C`.
+Both table graphs match **478 bytes and 43 DIR32 fields**, including the
+base adjustments for `CObjectBase` at `+4` and `AnimationObjectBase` at
+`+0x0C`. Both weak vector-deleting entries select scalar bodies that match
+the same 30 bytes at `0x00454FC0`, explaining the native fold. The pool's
+fresh and recycled paths both install the derived table. The five
+configured object methods also replay exact. See
+`build/system-pool-cont14/{effect-rtti,effect-virtuals}.json`; the RTTI
+replay uses `build/system-pool-cont14/effect-rtti.py`.
+
 ## Replay both checked container paths in the acquisition object
 
 The actual pool object now compares the 94-byte `list<unsigned>::erase`
