@@ -15,6 +15,12 @@ plain local or the parameter itself) changes the frame and the early
 registers (373 differences). Not applied: `TextFontRender.cpp` also feeds
 three linked units with exact functions.
 
+Returning the rebased row by reference from a helper or from the compound
+assignment itself preserves the 71-difference control. VC8 still loads the
+pitch into EAX before multiplying. Reusing the row variable as the
+active-color loop count is equivalent to a separate countdown and does
+not fix the preheader. See `build/goal-21/accent/{ascent-lvalue,active-row-counter}.log`.
+
 ## The pitch multiply needs an expression operand (2026-12-08)
 
 At `0x00411EB5` the target multiplies in place, `imul ebx,[esi+150]`, and then

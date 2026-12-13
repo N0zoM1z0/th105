@@ -101,6 +101,12 @@ therefore reproducible independently of the volatile table view; the
 remaining question is the manager call's register assignment. See
 `build/goal-21/bootstrap/tick-dispatch-publication.log`.
 
+The native manager initializer leaves AL from its final async scene launch
+call. Declaring the initializer to return that byte, and returning the real
+launch result in CIL, leaves the entire 472-byte bootstrap unchanged. It
+also grows the manager initializer from 162 to 164 bytes. Keep the void
+interface (`build/goal-21/bootstrap/scene-return-type.log`).
+
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 
 `exact-first-application-bootstrap-linked` compiles the bootstrap root with
