@@ -4530,6 +4530,41 @@ evidence = "Original immutable Boost non-instance source TU, unchanged release w
 required_body_hashes = [{ address = "0x006B4AB0", size = 163, sha256 = "4515c25ce373d6a19a3174d24a741c3f1658c36ee2af304967f21543a0a103bb" }, { address = "0x006B4B60", size = 86, sha256 = "f43f1333059344346c53dc1cf8f9f040d80482bf3a518c30056c046fc7528b75" }, { address = "0x006B4BE0", size = 87, sha256 = "60a3c2f029c8cbda49b372dcdea39fde26646f50fe0396f8dccf1a4cd79d2274" }, { address = "0x006B4E00", size = 39, sha256 = "5ccffcc6fe458b679b057c822a80345c3811acb429909c7b1e9cf4295ceab813" }, { address = "0x006B4E30", size = 39, sha256 = "b30b28881acfdaca52bdfa67d9d5c2186490bcf85f9984027a2e6904c3359716" }, { address = "0x006B5150", size = 87, sha256 = "ae6f79c57c528c677f709395490d708eb61c5f927e96cf1ed131f82c5d78c8d2" }, { address = "0x006B5220", size = 177, sha256 = "798efc2ad0e93f8eecebe5881dd38eda01f76359bb28cf2e71c5251c1f6dfd38" }, { address = "0x006B5470", size = 194, sha256 = "1635e15e196d27243955c997d26d1d464dbefdebca73db7d2491a84c7cb1d740" }]
 
 [[rules]]
+id = "vc8-package-container-review-106a"
+addresses = ["0x0041C590", "0x0041C600", "0x0041CC40", "0x0041CDB0", "0x0041D3B0", "0x0041D3E0", "0x0041D440", "0x0041D4A0", "0x0041D720"]
+expected_count = 9
+expected_bytes = 902
+origin = "compiler_generated"
+subsystem = "assets"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The SDK package string-vector and map call graph identifies checked range erase, move/fill helpers, value-node construction and the allocator. The rebuilt archive image reproduces four vector helper bodies. The native value-node builder's EH catch at 0x0041CE27 is included; do not infer exactness for that builder from its canonical caller. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [
+  { address = "0x0041C590", size = 109, sha256 = "dbc74009476596c67bfa53ecbf4e80aac4c97dac43168ec49f0cb91dab46e138" },
+  { address = "0x0041C600", size = 46, sha256 = "2c6fe54aa42b0abdb83fe83f19401d9456285b722990be4458bd7ad059ece6a7" },
+  { address = "0x0041CC40", size = 199, sha256 = "d0027cbd4b98a38015dffe57700f19d95d996087e4033584c115b716e9c88d33" },
+  { address = "0x0041CDB0", size = 140, sha256 = "1a3933bf647b782673e7f0b18751330528151740102f266b0f691523a64495a4" },
+  { address = "0x0041D3B0", size = 38, sha256 = "c12123b57460930abfd76b8136416cf3f55d512f85f1497faf4ed9f032510f6e" },
+  { address = "0x0041D3E0", size = 81, sha256 = "1fb4d151a874cb8ff6b50521cc88a004f2d92b9846230d8a9090f95f3ac7f9c4" },
+  { address = "0x0041D440", size = 81, sha256 = "f85a894b6fc162b0c797eaac9f9a19f8916d93f05b8aabe0d090b4ea04fe21ad" },
+  { address = "0x0041D4A0", size = 76, sha256 = "1d752890781b31ca1d6ab3c5e6f445c151df370ff201a1c018e16abede5da7ae" },
+  { address = "0x0041D720", size = 132, sha256 = "e6ced23411a33fc7e5b69f88b474c93d98ede88c8c6e506084d40cb8c2cc4154" },
+]
+required_direct_edges = [
+  { caller = "0x0041C320", site = "0x0041C34F", target = "0x0041C590" },
+  { caller = "0x0041C910", site = "0x0041CB96", target = "0x0041C600" },
+  { caller = "0x0041C8D0", site = "0x0041C8EA", target = "0x0041CC40" },
+  { caller = "0x0041C690", site = "0x0041C717", target = "0x0041CDB0" },
+  { caller = "0x0041C910", site = "0x0041CBB3", target = "0x0041D3B0" },
+  { caller = "0x0041C910", site = "0x0041CBF6", target = "0x0041D3E0" },
+  { caller = "0x0041CDB0", site = "0x0041CDE0", target = "0x0041D440" },
+  { caller = "0x0041D160", site = "0x0041D165", target = "0x0041D440" },
+  { caller = "0x0041C590", site = "0x0041C5CF", target = "0x0041D4A0" },
+  { caller = "0x0041D3E0", site = "0x0041D400", target = "0x0041D720" },
+]
+required_dword_values = [{ address = "0x006E3E4C", value = "0x0041CE27" }]
+
+[[rules]]
 id = "vc8-reviewed-vector-clear-and-erase-106a"
 addresses = ["0x0040DC40", "0x0040DD60", "0x0040DDC0"]
 expected_count = 3

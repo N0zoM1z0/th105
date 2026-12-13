@@ -81,3 +81,28 @@ newly reviewed entries are:
   atexit thunk at `0x006BF0E0` passes the same object to `0x0043DC70`, whose
   154-byte teardown only destroys the deque, string array and two profile
   strings in reverse order. Unlike the constructor, this is member cleanup.
+
+## Package vector and map
+
+The archive-store link separates the native `vector<string>` operations
+from game archive policy. Rebuild `gpt-web-package-archive-store`, then run
+`scripts/check-package-vector-insert.py` for the parent insertion and its
+EH. In that image the private `_Ufill` (`0x0041C600`, 46 bytes), `fill`
+(`0x0041D3B0`, 38), `_Unchecked_move_backward` (`0x0041D3E0`, 81), and
+`_Move_backward_opt` (`0x0041D720`, 132) match with their relative calls
+and cookie reference rebound. The 109-byte string range erase at
+`0x0041C590` takes its iterator arguments from the vector's `clear`. It
+calls the forward assignment loop at `0x0041D4A0` (76 bytes), destroys
+trailing strings, and updates the vector end.
+
+The checked map range erase at `0x0041CC40` clears the tree on a complete
+range or iterates the single-node erase. Its 199-byte span includes the
+five skipped bytes `EB 03 8D 49 00` at `0x0041CCBB`. The 140-byte value-node
+`_Buynode` at `0x0041CDB0` ends at the catch's rethrow, not at its ordinary
+`RET 16`: the handler at `0x006BD871` references FuncInfo `0x006E3E64`, whose
+catch record explicitly points to `0x0041CE27`. Both node builders pass one
+node to the 81-byte allocator `0x0041D440`. It guards `count * 0x28`, and
+both the vptr locator and catchable-type record on the overflow path name
+`std::bad_alloc`. The linked `_Buynode` control still folds away that shared
+allocator call; its caller's exact match identifies the SDK edge but does
+not make the builder exact.
