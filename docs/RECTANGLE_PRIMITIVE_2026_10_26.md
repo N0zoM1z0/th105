@@ -176,3 +176,10 @@ primitive count, or stride does not avoid the alignment decision. All six
 field orders emit 421 bytes and change the prologue to `sub esp,5Ch`. Keep
 format, count and stride out of the addressed vertex storage. See
 `build/goal-21/rectangle/strip-const-descriptor.log`.
+
+A coherent VC8 RTM link with the same headers and donors reproduces the
+395-byte body and all 22 frame differences. Returning the vertex strip
+from an inline factory instead creates a `0xA4` self-aligned frame. Filling
+the same strip through an inline reference uses `0x50` but still adds an
+EBP frame and realignment. Neither recovers the native FPO frame. See
+`build/final-review/rectangle-{rtm,strip-owner}.log`.

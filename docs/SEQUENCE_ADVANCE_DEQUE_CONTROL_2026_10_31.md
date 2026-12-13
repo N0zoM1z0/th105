@@ -19,6 +19,17 @@ The 118-byte readiness check and 346-byte consume caller remain exact.
 See `build/sequence-advance-cont6-formal.json` and
 `build/sequence-advance-cont6/{count,tail,profile}.log`.
 
+The exact rotation also shares zero after global coloring, in EBP. C2's
+post-color cleanup at `0x10C25A90` visits physical registers whose cost field
+is at most two. It visits EBP (cost two) in rotation and restores the
+immediate stores. In advance, ECX holds zero but its cost is `0x1000000`;
+the pass skips it. The difference is not in deque inlining or the initial
+constant-sharing pass. A post-decrement test restores immediate zeros but
+adds eight bytes for the counter update. Ordinary receiver and index
+wrappers leave the ECX allocation. See
+`build/final-review/color-seq-zero-{mdm,weights}.log` and
+`build/final-review/sequence-{local-pop,receiver-flow}.log`.
+
 A narrow LTCG link with the same SDK pop also emits 190 bytes with 128
 differences in the common range. The earlier diagnostic stopped at the
 emitted IColor vptr. The full table has the deleting destructor and three
