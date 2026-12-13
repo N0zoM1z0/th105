@@ -116,6 +116,13 @@ slot earlier also preserves the five. Capturing its pointer by value instead
 lets VC8 reuse the earlier frame, eliminating the reload observed at
 `0x0046C998`. Keep that reload (`build/goal-21/response/{destination-word,event-frame-lifetime}.log`).
 
+Linking the real event dispatch, effect emission and extent reset in CIL
+reproduces both complete response candidates: two differences for the
+ordinary source, five for the widened load. All three callee bodies also
+match in the same images, at 28, 100 and 23 bytes respectively. The load
+choice survives visibility of the actual effect callees. See
+`build/goal-21/response/{actual-effects,prove-effects}.log`.
+
 ## Native execution and counterexample
 
 original 46DFF0 parent in the established bounded environment. Pair entries then
