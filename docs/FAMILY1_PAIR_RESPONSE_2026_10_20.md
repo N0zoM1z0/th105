@@ -109,6 +109,13 @@ lands in DX. Keep the two-byte baseline. Look for a source lifetime that
 preserves the widened load without making it globally colored. See
 `build/goal-21/response/{color-selected.log,color-all-inline.log,color-after-slot-value-before-slot-publication.log}`.
 
+Changing the destination to a full-width short bitfield or a two-byte
+subobject leaves both candidates unchanged: two differences for the ordinary
+assignment and five for the promoted reference. Borrowing the event's frame
+slot earlier also preserves the five. Capturing its pointer by value instead
+lets VC8 reuse the earlier frame, eliminating the reload observed at
+`0x0046C998`. Keep that reload (`build/goal-21/response/{destination-word,event-frame-lifetime}.log`).
+
 ## Native execution and counterexample
 
 original 46DFF0 parent in the established bounded environment. Pair entries then

@@ -19,6 +19,18 @@ the samples grows the body to 799 bytes. Keep the scene snapshot and work
 on the two back edges without separating the notification call. Evidence:
 `build/control-cont13/{selected-coverage.json,worker-layout-trials.log,scene-result-trials.log}`.
 
+Declaring the caption array separately from the worker record lets a scalar
+readiness byte keep BL and all four native stack homes (owner, FP word,
+listener and caption). The control emits 767 bytes, replays 13 relative and
+29 absolute fields, and retains both waits, one `SetEvent`, 139 EH bytes and
+the 78-byte rebased suffix. It still clears EBX too late, omits the two latch
+clears and loads the notification handle once instead of separately on the
+pending and failure paths. Resetting the byte at both waits preserves the
+frame but does not recover that schedule. Keep the current worker and use
+the separate array to study the scalar lifetime without altering the frame. See
+`build/goal-21/worker/{scalar-records,scalar-latch-and-caption}.log` and
+`scalar-caption-as-real-array-object.coverage.json` in the same directory.
+
 ## Put the no-throw contract on the listener removal definition
 
 The merged worker now emits **774 bytes instead of 790**. Annotating the
