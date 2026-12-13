@@ -9,9 +9,12 @@ function saves EDI before the empty-list guard and EBP/ESI afterward.
 Moving only the getters' actual SDK `find` instantiation to COFF removes
 the self-alignment, but restores the two merged `add esp,8` instructions.
 That link reproduces the 264-byte COFF candidate and its switch payload
-exactly. The open question is what keeps the two cleanups separate without
-forcing the aligned frame. Inlining `selector_random_roll` is not the answer:
-the original calls its out-of-line body.
+exactly. Compiling only one of the two real getters as CIL, with the other
+in COFF, still emits the 280-byte aligned root with separate cleanups in
+both cases. Either getter is enough to trigger the frame change. The open
+question is what keeps the two cleanups separate without that frame.
+Inlining `selector_random_roll` cannot explain it: the original calls its
+out-of-line body. See `build/goal-21/arcade/Trial-{stage,bgm}-cil-other-coff.unit.root.json`.
 
 The target keeps `this` in EDI and the opponent character in EBP. Naming
 roles for the checked list, round field and player slots keeps VC8's

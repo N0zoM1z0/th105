@@ -20,7 +20,9 @@ What remains is where the second receiver is saved: the target pushes ESI and
 loads `second` before the outer count guard, VC8 does so after it. Loop form
 (`for`, `while`, guarded `do`), top-level view pointers, the scope of
 `second_index` (which reuses the `second` argument slot), an inline box-pair
-helper and a scratch LTCG link all leave it unchanged.
+helper and a scratch LTCG link all leave it unchanged. Using a reference
+parameter for either or both receivers also gives the same 398-byte body
+in each predicate (`build/goal-21/pair/reference-receivers*.log`).
 
 Reading the incoming pointer through a volatile parameter before the loop
 moves ESI into the entry block and recovers the native restore path. The
