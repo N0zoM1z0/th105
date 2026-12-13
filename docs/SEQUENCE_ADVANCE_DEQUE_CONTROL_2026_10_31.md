@@ -19,6 +19,19 @@ The 118-byte readiness check and 346-byte consume caller remain exact.
 See `build/sequence-advance-cont6-formal.json` and
 `build/sequence-advance-cont6/{count,tail,profile}.log`.
 
+A narrow LTCG link with the same SDK pop also emits 190 bytes with 128
+differences in the common range. The earlier diagnostic stopped at the
+emitted IColor vptr. The full table has the deleting destructor and three
+`_purecall` slots, not just the destructor recorded in the relocation ledger.
+Checking those slots, the RTTI name and the linked table's five HIGHLOW
+fields resolves the vptr for the diagnostic. The linked destructor at
+`0x0040AE80` also matches 31/31. Replacing the view's subscript with the real
+SDK member, compiled in COFF or kept public in CIL, gives the exact 94-byte
+helper in both links and the same 190-byte advance. Both calls use the
+native ECX receiver and stack index. Keep the current COFF unit and focus on
+the pop/zero lifetime inside the caller. See
+`build/goal-21/sequence/{prove_link.py,subscript.log,subscript-cil.log}`.
+
 The new fully matching rotation and implicit sprite copy motivated a bounded
 check of the existing source-present advance at 45D040. The canonical native
 body remains 198 bytes, SHA-256
