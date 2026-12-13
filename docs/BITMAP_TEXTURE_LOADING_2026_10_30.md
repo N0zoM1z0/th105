@@ -42,7 +42,10 @@ calculation between the two counter declarations also emits 1,037 bytes.
 An independent local pitch preserves both switches but increases the
 residual to 88 bytes without fixing the zero/shift order. Initializing
 both run counters after the height guard changes the dispatch layout.
-See `build/final-review/bitmap-indexed-{setup-order,after-height}.log`.
+An aggregate owning both counters and the stride also emits 1,037 bytes.
+Keeping only the counters in the aggregate retains both dispatch tables,
+but still puts the two clears before `SHR`. See
+`build/final-review/bitmap-indexed-{setup-order,after-height,run-cursor-pitch}.log`.
 
 For raw indexed input, moving the source initialization before the height
 check makes C2 load it first, not after the compare alongside the output
@@ -86,7 +89,10 @@ indexed and DWORD `y` counters raises the residual to 74; the DWORD arm
 keeps its six original differences. Splitting the typed rows while sharing
 the WORD and DWORD `y` counters makes the WORD latch match, but again moves
 the DWORD spills. The two fixes cannot be selected independently
-(`build/bitmap-live/row-lifetime.log`).
+(`build/bitmap-live/row-lifetime.log`). Sharing the element-stride local
+between WORD and DWORD within either dispatch is byte-neutral. Sharing it
+across both dispatches instead changes the previously exact raw direct-color
+arms and raises the residual to 79 (`build/final-review/bitmap-shared-element-strides.log`).
 
 ## Which spill groups change when the RLE rows are split (2026-12-10)
 

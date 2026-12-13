@@ -285,9 +285,11 @@ register lifetimes (`build/font-live/dispatch.log`).
 In the two-field `<br>` control, copying X with `memcpy` still places the
 X store before the Y increment. A cursor-reference pair moves the Y
 increment first but still uses ECX for X and puts the deque address setup
-last. Making either store volatile grows the parser and changes unwind
-bytes. Keep the original scalar updates and their 31-byte residual
-(`build/goal-21/font/line-store-alias.log`).
+last. Binding the vertical sum before computing X puts Y in the native
+EAX, but again uses ECX for X and stores X before updating Y. The full
+comparison rises to 54 differences with unchanged unwind actions. Keep
+the original scalar updates. See `build/goal-21/font/line-store-alias.log`
+and `build/final-review/parser-line-vertical-temporary.log`.
 
 ## Preserve the deque cleanup interface
 
