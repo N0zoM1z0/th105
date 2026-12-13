@@ -41,6 +41,13 @@ flags through the load. The control is not selected. See
 `build/pair-current/goal-entry-cmp-before-load.log` and
 `goal-receiver-{baseline,early}-shrink.log`.
 
+Taking the initial count by value before that pointer read splits the load
+from its comparison and grows the body to 409 bytes. Passing the count to an
+inline predicate or packaging it with the pointer instead reproduces the
+398-byte, 15-difference control. Keep the memory comparison and look for why
+the native scheduler puts the ESI save and load between it and the branch
+(`build/goal-21/pair/entry-count-snapshot.log`).
+
 `/Og-` turns off the shrink-wrap gate but also outlines the box view and
 changes the function more broadly. Inlining just that view still leaves
 572 bytes in each predicate. `/Ox` with and without SSE reproduces both

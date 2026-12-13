@@ -21,6 +21,12 @@ pitch into EAX before multiplying. Reusing the row variable as the
 active-color loop count is equivalent to a separate countdown and does
 not fix the preheader. See `build/goal-21/accent/{ascent-lvalue,active-row-counter}.log`.
 
+Capturing the active-color pointer and row count together makes VC8 load
+height before forming the destination address, as in the target. But it
+also replaces the direct memory comparison with a pointer load and `TEST`.
+Borrowing the pointer instead of copying it restores the selected comparison
+and loses the height order. See `build/goal-21/accent/{active-raster-preheader,pass-row-fields}.log`.
+
 ## The pitch multiply needs an expression operand (2026-12-08)
 
 At `0x00411EB5` the target multiplies in place, `imul ebx,[esi+150]`, and then
@@ -53,7 +59,10 @@ also jumps over a seven-byte alignment LEA before the pixel loop, unlike
 the target's fall-through. Borrowing the clip Y through the same reference
 or changing the byte-count typedef does not avoid the gap. Work on the
 live Y before the second query, not on the spelling of the multiply
-(`build/font-live/accent-{pitch,row}.log`).
+(`build/font-live/accent-{pitch,row}.log`). Wrapping the first GDI byte count
+in a one-field value or reference leaves the EBX/EBP allocation unchanged.
+Using the mutable Y field of `AccentPosition` instead changes the frame and
+loses the exact prefix (`build/goal-21/accent/coverage-length-owners.log`).
 
 Scope: `TextFont_draw_text_accent_dot @ 0x00411DF0`, Japanese 1.06a target
 SHA256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
