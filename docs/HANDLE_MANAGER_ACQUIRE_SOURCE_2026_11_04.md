@@ -45,6 +45,24 @@ an implicit polymorphic prefix. The text texture entry in the same merge
 has the same two residuals. See `build/design-rectangle-live/acquire-ltcg-owner.log`
 and `build/design-rectangle-live/acquire-owned-fields.log`.
 
+### The wave caller explains the store-order split
+
+In the exact wave link, `acquire` writes into the caller-owned return slot.
+Using a real `ResourceHandleToken` member of the four-byte wave result, in
+place of its cast from a packed DWORD, retains the native store order.
+Moving just the token to a local and packing it into the return slot instead
+reproduces all twelve texture differences at the same two addresses. This
+happens whether the pack is directly after `acquire` or at the return.
+The standing wave unit still matches all 364 bytes and 79 EH bytes; the
+storage controls compare the instruction stream with its relocation fields
+held out. See `build/design-rectangle-live/wave-token-alias-control.log` and
+`current-wave-acquire.json` in the same directory.
+
+The native `load_texture` and `create_text_texture` both pass a local, at
+`0x00404CA3` and `0x00404D12`. Do not change them to write the output early.
+Join the wave and texture callers around one real acquisition owner and see
+whether the public wave result prevents the scheduling change in that link.
+
 The Design acquisition replays ten direct calls, four absolute references,
 four INT3 bytes and the complete 79-byte cleanup. Preserving the SDK append's
 ECX receiver in the configured links fixes the caller's register operand.

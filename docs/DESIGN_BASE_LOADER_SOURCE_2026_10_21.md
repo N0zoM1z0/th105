@@ -160,7 +160,9 @@ the pair before the ID guard worsens the plain case. Moving the actual SDK
 `/Ob0` moves the loader's boundaries. Constructing the pair between
 coordinate reads or copying the list argument from it after insertion
 also disrupts the plain-case schedule without changing the rectangle-seed
-home. Naming the vector fill value, whether constructed locally or returned
+home. Returning a registration status and disabling the entry in the caller
+leaves all 53 displacements unchanged. Constructing the pair before the
+status test worsens the plain case (`build/design-rectangle-live/register-result-trials.log`). Naming the vector fill value, whether constructed locally or returned
 by an inline helper, keeps the seed in the same slot. Preserve the separate
 list argument and look for a change in pre-color lifetime. See
 `build/design-current/goal-plain-publication-adapter.log`,
