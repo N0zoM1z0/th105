@@ -48,8 +48,9 @@ bool SharedSceneRenderDelegate::render()
     return false;
 }
 
-typedef char CFade_color_offset[offsetof(CFade, color_04) == 0x04 ? 1 : -1];
-typedef char CFade_timer_offset[offsetof(CFade, timer_08) == 0x08 ? 1 : -1];
+} // namespace th105
+
+using th105::g_render_mode_manager;
 
 bool CFade::initialize()
 {
@@ -103,6 +104,8 @@ bool CFade::render()
     }
     return false;
 }
+
+namespace th105 {
 
 struct EndingRenderCluster93 {
     unsigned char bytes_00[0x93];

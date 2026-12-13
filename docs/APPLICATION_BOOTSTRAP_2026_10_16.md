@@ -16,7 +16,22 @@ All nineteen accepted functions in the affected units still match,
 including the 695-byte `WinMain` and the five manager methods. The merged
 application and CSV range checks also pass. The bootstrap still differs in
 only the same six virtual-dispatch bytes; the control worker is unchanged
-at 774 emitted bytes. `CFade` still uses the project namespace.
+at 774 emitted bytes in that comparison.
+
+## Recover the fade table emitted by WinMain
+
+`WinMain` now emits global `::CFade : ::IFade`. Its vptr immediate at
+`0x006659F1` resolves to the native five-slot table `0x006C74C4`, including
+COL `0x006DBDA4` and both global type descriptors. The complete table and
+RTTI match **184 bytes / 19 COFF DIR32 fields**. Four slot bodies replay
+through `RenderSceneConsumers.cpp`; the one-byte fade shutdown body also
+matches the shared target leaf at `0x0041F890`.
+
+The 695-byte `WinMain` and 68 other accepted bodies match after the change.
+The merged application still matches all thirteen accepted bodies. The
+bootstrap retains its two dispatch-register swaps (six bytes), and the
+control loop still emits 769 against the native 771. See
+`build/bootstrap-live/fade/{rtti,merged-application,exact-first-application-bootstrap-linked}.json`.
 
 ## Publish the back-buffer width in each branch
 
@@ -59,9 +74,8 @@ member boundary. A coherent VC8 RTM build of the two bootstrap CIL inputs
 with the same SP1 headers and donors also retains the six differences.
 See `build/bootstrap-live/{winmain-control-proof.json,winmain-abstract-control.log,profile.log}`.
 
-The fade table at `0x006C74C4` names global-scope `CFade` and `IFade`.
 The scratch abstract interfaces do not establish the bases' original
-method declarations.
+method declarations. The normal concrete fade table is compared above.
 
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 

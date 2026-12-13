@@ -2,8 +2,6 @@
 
 #include <stddef.h>
 
-namespace th105 {
-
 struct IFade {
     virtual bool initialize();
     virtual void shutdown();
@@ -29,4 +27,7 @@ typedef char FadeExtent[sizeof(CFade) == 12 ? 1 : -1];
 typedef char FadeColorOffset[offsetof(CFade, color_04) == 4 ? 1 : -1];
 typedef char FadeTimerOffset[offsetof(CFade, timer_08) == 8 ? 1 : -1];
 
+namespace th105 {
+using ::IFade;
+using ::CFade;
 } // namespace th105

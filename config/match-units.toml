@@ -6910,11 +6910,11 @@ notes = "TH105 1.06a scene/UI frame consumers. Current RTTI identifies CFade, En
 
 [[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041E250"
-symbol_base = "?update_fade@CFade@th105@@UAE_NXZ"
+symbol_base = "?update_fade@CFade@@UAE_NXZ"
 
 [[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041E270"
-symbol_base = "?advance_to_midpoint@CFade@th105@@UAE_NXZ"
+symbol_base = "?advance_to_midpoint@CFade@@UAE_NXZ"
 
 [[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041E040"
@@ -6930,7 +6930,7 @@ dir32_targets = [
 
 [[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041E290"
-symbol_base = "?render@CFade@th105@@UAE_NXZ"
+symbol_base = "?render@CFade@@UAE_NXZ"
 rel32_targets = [
   "?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000",
   "?draw_rect@RenderModeManager@th105@@QAEHMMMMIE@Z=0x004012A0",
@@ -18775,7 +18775,7 @@ rel32_targets = [
 ]
 dir32_targets = [
   "?g_application_state@th105@@3UApplicationState@1@A=?g_application_entry@th105@@3UApplicationEntryView@1@A",
-  "??_7CFade@th105@@6B@=??_7StartupFadeView@th105@@6B@",
+  "??_7CFade@@6B@=??_7CFade@@6B@",
   "??_7CSceneManager@@6B@=??_7CSceneManager@@6B@",
 ]
 
@@ -27854,7 +27854,7 @@ rel32_targets = ["?render_scene_fade_overlay@th105@@YAEXZ=0x0043AAD0"]
 
 [[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041E240"
-symbol_base = "?initialize@CFade@th105@@UAE_NXZ"
+symbol_base = "?initialize@CFade@@UAE_NXZ"
 
 
 [units.exact-first-network-primary-byte-accessors]

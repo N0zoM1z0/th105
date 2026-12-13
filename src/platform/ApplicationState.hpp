@@ -6,10 +6,10 @@
 #include <list>
 
 class CSceneManager;
+class CFade;
 
 namespace th105 {
 class IScene;
-class CFade;
 using ::CSceneManager;
 
 // Native application singleton at 702820. Its shutdown method is separate

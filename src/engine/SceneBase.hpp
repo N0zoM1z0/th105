@@ -1,8 +1,8 @@
 #pragma once
 
-namespace th105 {
-
 class CFade;
+
+namespace th105 {
 // Historical binding name: application +78 holds the shared fade pointer.
 extern "C" CFade *g_active_scene_id;
 
