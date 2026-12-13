@@ -1,5 +1,20 @@
 # Group-A versus primary collision, 0046B940
 
+Read the descriptor before forming the first box address. In the plain-box
+branch, bind the opposing box before the first box and use unsigned DWORD
+subtractions for the four gaps. This preserves native wraparound and reloads
+the opposing pointer on each iteration without duplicating it inside the
+branch. VC8 now reproduces the index extension, descriptor load, index
+shift and shared box address at `0x0046B980..0x0046B995`. The plain branch
+also evaluates the gaps in the target's order, but uses EBP for the scratch
+word instead of EBX.
+
+The complete candidate is **195 bytes versus 197**, with **141 differences
+in the common extent** (previously 179 in 197). It still spills `this` to
+stack rather than keeping it in EBP and retains BL across the plain-box
+path instead of spilling the index. The direct 285-byte resolver caller
+replays exactly. See `build/goal-21/pair/{exact-first-group-a-primary-collision,cross-v106a-candidate-fighter-resolver}.selected.json`.
+
 The canonical Japanese 1.06a function is [46B940,46BA05),197 bytes, SHA256
 `85ed2b3aae25817a15189dd4b28b698617c2566fd9b433ccecec6af1cb545d9b`.
 Exact attack-candidate resolver 46DA10 calls it at 46DACC. Its two outgoing
@@ -32,7 +47,7 @@ Focused whole-body controls:
   `171f718877017f47736cfa592fad7fd99c3712c8978dc184d2fe3b01b4308b73`.
 - Returning the initialized result at the null guard is codegen-identical.
 
-The final candidate remains **nonexact**. Native persistent receiver/index and
+That candidate remains **nonexact**. Native persistent receiver/index and
 stack lifetimes differ; equal total size is not a match. No register forcing,
 padding, fake ABI or partial-byte credit is used. Source-level complete object
 extents and original class/TU spellings are not recovered; the existing narrow

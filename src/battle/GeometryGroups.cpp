@@ -45,20 +45,22 @@ int CollisionContext::test_group_a_against_primary_box(
     for (signed char index = 0;
          index < prepared_count(first, 0x1af);
          ++index) {
-        CollisionAabb *aabb = prepared_box(first, 0x204, index);
         ShapeWords *descriptor = prepared_descriptor(first, 0x304, index);
         int hit;
 
         if (descriptor != 0) {
+            CollisionAabb *aabb = prepared_box(first, 0x204, index);
             hit = test_aabb_against_descriptor_shape(
                 aabb, descriptor, primary_box(second));
         } else {
-            int overlap = primary_box(second)->top - aabb->bottom;
-            overlap &= aabb->top - primary_box(second)->bottom;
-            overlap &= aabb->left - primary_box(second)->right;
-            overlap &= primary_box(second)->left - aabb->right;
-            if ((static_cast<unsigned>(overlap) & 0x80000000u) != 0) {
-                accumulate_collision_extents(aabb, primary_box(second));
+            CollisionAabb *const primary = primary_box(second);
+            CollisionAabb *aabb = prepared_box(first, 0x204, index);
+            unsigned overlap = static_cast<unsigned>(primary->top) - aabb->bottom;
+            overlap &= static_cast<unsigned>(aabb->top) - primary->bottom;
+            overlap &= static_cast<unsigned>(aabb->left) - primary->right;
+            overlap &= static_cast<unsigned>(primary->left) - aabb->right;
+            if ((overlap & 0x80000000u) != 0) {
+                accumulate_collision_extents(aabb, primary);
                 hit = 1;
             } else {
                 hit = 0;
