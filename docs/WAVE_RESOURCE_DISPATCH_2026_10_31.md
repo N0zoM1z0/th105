@@ -1,5 +1,26 @@
 # Wave resource dispatch and array ownership
 
+## CV3 reader exact
+
+The CV3 reader `0x00419590` now matches all 247 callable bytes and its
+79-byte cleanup graph in `exact-first-wave-resource-dispatch`. Bind the
+destination payload slot before opening the file, but take the size field's
+address only for the second read. VC8 keeps the destination in EBX, recycles
+its incoming stack slot for the reader owner, and forms the size pointer in
+EDI just before the second call. After allocating the new payload, reload its
+size before publishing the pointer. This lets EDI carry the final read size
+and reproduces the indirect call setup without a volatile access.
+
+The public destructor binding resolves the unwind funclet's jump to
+`0x0040CF20`; the public open call replays to `0x0040CF40`. The GS handler,
+FuncInfo and unwind map match as well. The same build still matches the
+151-byte dispatcher and 459-byte RIFF reader, and the separate wave-service
+build preserves its 224-byte loader and 364-byte token acquisition.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-wave-resource-dispatch --compare --json
+```
+
 ## RIFF reader exact (2026-12-09)
 
 `load_wave_data` `0x00419690` is canonical exact (459/459) in
@@ -14,19 +35,6 @@ without touching the source:
 - `FileReaderOwner::open` in `preserve_public_members`. With EBX excluded,
   LTCG otherwise pushes `open`'s `this`; the target calls it through ECX, as
   its many other callers do.
-
-The CV3 reader `0x00419590` loads `output` into EBX at entry and puts the
-`FileReaderOwner` in `output`'s dead parameter home (`mov [esp+20],0`).
-Ours loaded `output` only after `open`, so `file` needed its own slot. Binding
-`unsigned int *const data_size = &output->data_size_18` at the top gives the
-same entry load and home reuse (43 differing instructions down to 25). What
-remains is that this binding computes `lea ebx,[edi+18]` at entry and swaps
-EBX/EDI; the target forms that address only before the second read. A
-`WaveData &` local, a reference parameter, a `&output->format_00` binding and
-`__cdecl` keep the late load. The unit-wide comparison stays blocked on
-the reader's cleanup handler. Compare single functions with
-`compare-linked-unit.py --address`.
-
 
 Scope: original Japanese TH105 v1.06a, executable SHA-256
 56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e.
@@ -89,7 +97,7 @@ and 364/364, including the acquisition's cleanup EH. See
 `sol-turn24-selected-00408ED0.json`, `sol-turn24-selected-directsound.json`
 and `sol-turn24-selected-service-peers.json` in `build/wave-dispatch-work/`.
 
-The same link emits 460 of 459 RIFF bytes and 248 of 247 CV3 bytes. Naming the
+The earlier link emitted 460 of 459 RIFF bytes and 248 of 247 CV3 bytes. Naming the
 four tags separately restores the RIFF `0x1C` frame and the cleanup receiver
 at `EBP-0x28`. Preserving the public `FileReaderOwner` destructor keeps its
 native ECX receiver and restores the complete eight-byte RIFF unwind action.

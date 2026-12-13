@@ -10,21 +10,24 @@ namespace th105 {
 
 bool __stdcall load_cv3_wave_data(WaveData *output, const char *path)
 {
-    unsigned int *const data_size = &output->data_size_18;
+    unsigned char **const data = &output->data_14;
     FileReaderOwner file;
     if (!file.open(path))
         return false;
 
     CFileReader *reader = file.reader;
     reader->read(&output->format_00, 18);
+    unsigned int *const data_size = &output->data_size_18;
     reader->read(data_size, 4);
-    if (output->data_size_18 != 0) {
-        if (output->data_14 != 0) {
-            delete[] output->data_14;
-            output->data_14 = 0;
+    if (*data_size != 0) {
+        if (*data != 0) {
+            delete[] *data;
+            *data = 0;
         }
-        output->data_14 = new unsigned char[output->data_size_18];
-        reader->read(output->data_14, output->data_size_18);
+        unsigned char *const payload = new unsigned char[*data_size];
+        const unsigned int bytes = *data_size;
+        *data = payload;
+        reader->read(payload, bytes);
     }
     return true;
 }

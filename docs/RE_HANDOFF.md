@@ -25,6 +25,10 @@ Run `python3 scripts/ci.py` before committing with `gpt-6.2-sol: `.
 [ARTIFACTS.md](ARTIFACTS.md) explains which inputs to preserve and how to
 rebuild deleted trial outputs.
 
+The CV3 reader `0x00419590` now matches its full 247-byte body and 79-byte
+cleanup graph; the wave dispatcher, RIFF reader and wave-service consumers
+still match. See [wave resource dispatch](WAVE_RESOURCE_DISPATCH_2026_10_31.md#cv3-reader-exact).
+
 ## First task: Design loader `0x0040B000`
 
 [`CDesignBase::load`](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md) is the largest
