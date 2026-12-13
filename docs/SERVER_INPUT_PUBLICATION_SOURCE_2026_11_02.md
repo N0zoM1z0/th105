@@ -27,16 +27,20 @@ separate packet accesses and two direct pops while isolating the current
 sample's register lifetime. See
 `build/goal-21/server/{outer-lock-and-history,history-trim-pairs}.log`.
 
-Both send sites still call the real `NetworkWinsockSendClientView::send_server`
-when linked with its definition and the two real lock methods. The server and
-client senders match all 548 and 464 bytes, and each lock method matches its
-11-byte body. The linked publisher remains 408 bytes with 134 differences:
-it calls the outer `leave()` and returns rather than using the two native tail
-jumps. Merging the sends in source also collapses the two native call sites.
-Keep the selected COFF path. Its two WORD temporaries occupy the opposite
-stack homes from the target, but grouping them into one record or aligning
-them to four bytes does not fix the frame. See
-`build/goal-21/server/PublisherRealSenderLock.{publisher,senders}.json` and
+With the real Winsock sender and lock methods, but without the deque
+insertion definitions, the CIL publisher emits 408 bytes and calls outer
+`leave()` before returning instead of using the two native tail jumps.
+Adding the pinned SDK `deque<short>::push_front` and `push_back` as CIL
+inputs restores both tail jumps and exactly reproduces the selected 407-byte
+COFF candidate, including all 109 common-byte differences. The SDK bodies
+match 122 bytes at `0x0042A4B0` and 119 at `0x0042AA90`. The two senders
+(548 and 464 bytes) and two lock methods (11 each) stay exact. See
+`build/goal-21/server/PublisherRealSenderLockDequeCIL.{publisher,senders}.json`
+and `build/goal-21/server/actual-sender-locks-deque-cil-replay.log`.
+
+Keep both sends and the two addressable WORD values. Combining the sends
+collapses the two native call sites, and grouping or aligning the WORDs
+does not recover their native stack homes. See
 `build/goal-21/server/{shared-send-flow,input-word-ownership}.log`.
 
 ## November 8: use real short values at deque boundaries
