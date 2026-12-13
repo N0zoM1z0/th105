@@ -8,10 +8,10 @@ type descriptor, instead of a namespaced RTTI string. The five-slot table at
 `0x006D6E10` and its full RTTI graph match **116 bytes with 12 HIGHLOW
 fields**, including the locator at `0x006DCFB0` and the type descriptor
 at `0x006FA678` with its writable cache. The complete array callbacks still
-match 23 and 21 bytes. In the real CSV merge, both the aligned BMP payload
-(2,277 bytes plus 88 bytes of EH) and the encoded file loader (448 bytes
-plus 79 bytes of EH) still match through that vtable. See
-`build/bitmap-global/merged-bitmap-members.json`.
+match 23 and 21 bytes. All five virtuals in the real CSV merge also match:
+scalar-deleting destructor 47 bytes, aligned BMP payload 2,277, PNG loader
+703, encoded loader 448 and buffer copy 196. The three loader cleanup
+graphs match another 246 bytes. See `build/bitmap-global/merged-bitmap-slots.json`.
 
 The uploader remains at 65 differences. Sharing the 16-bit output cursor
 between WORD RLE and raw indexed output is neutral if raw indexed reloads
@@ -19,6 +19,12 @@ it each iteration. Carrying the shared cursor around that loop changes the
 common-entry register and gives 121 differences, even when the capture
 follows the height guard. Both switch tables still match. See
 `build/bitmap-live/word-output-roles.log`.
+
+The raw direct-color arms now read each DWORD from the byte buffer with a
+typed copy. The raw 16-bit arm still reads one DWORD per pair of pixels;
+both arms retain their exact instructions and leave the uploader's canonical
+payload unchanged. The WORD RLE reads remain separate because converting
+them shifts the dispatch boundaries.
 
 ## Indexed upload: color assignment and cursor setup
 
