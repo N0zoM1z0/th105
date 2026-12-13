@@ -85,6 +85,13 @@ payload. The strict byte counts by arm are 4 in indexed RLE, 31 in WORD
 RLE, 6 in DWORD RLE and 24 in indexed raw. Neither raw direct-color arm
 nor either switch table differs.
 
+In WORD RLE, reading either color through the same byte-copy helper used in
+DWORD RLE reproduces the selected payload. Reading either run length through
+the helper does not: the switch destinations change. Even with direct WORD
+loads, keeping the run length in a WORD local instead of promoting it to
+`int` moves the dispatch destinations. Keep the promoted length while
+investigating the shared row spills. See `build/goal-21/bitmap/word-{fields,run}.log`.
+
 C2 puts the shared RLE row pointer in the incoming `bits` slot together
 with the indexed RLE pixel pointer and the raw DWORD stride. The local
 at settled `ESP+0x10` holds indexed and WORD RLE `y`. A WORD-only typed

@@ -61,4 +61,13 @@ descriptor and extent providers in separate CIL inputs leaves a 206-byte
 candidate; the COFF-provider control with explicit loop entry remains 199.
 See `build/primary-collision-work/`.
 
+Putting the real resolver `0x0046DA10` and the predicate in one CIL input
+lets VC8 pass the two objects in ESI/EDI and put `this` on the stack. The
+162-byte predicate has `RET 4`, unlike the target's ECX receiver and `RET 8`.
+Adding the aligned `AngleLookup.cpp` input leaves that body unchanged.
+Preserving the predicate's public member ABI reproduces the complete
+195-byte COFF comparison, including both call operands. Keep the native
+entry and look for the index spill within the loop. See
+`build/goal-21/pair/primary-{private,public}-link.log`.
+
 Unit: `exact-first-group-a-primary-collision`.

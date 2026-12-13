@@ -93,6 +93,14 @@ and fade method definitions as separate CIL inputs reproduces the selected
 bootstrap payload and all four exact helpers; method visibility alone does
 not fix either call (`actual-both.bootstrap.compare.json` in the same directory).
 
+Copying the manager table pointer through `memcpy` after the timestamp store
+also yields the two-byte residual at `0x00407EE3` and `0x00407EE5`, without a
+volatile table read. Copying the timestamp itself or binding it to a const
+reference does not change the register choice. The native store order is
+therefore reproducible independently of the volatile table view; the
+remaining question is the manager call's register assignment. See
+`build/goal-21/bootstrap/tick-dispatch-publication.log`.
+
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 
 `exact-first-application-bootstrap-linked` compiles the bootstrap root with

@@ -26,7 +26,11 @@ and `goal-opener-cil-context.log` under `build/package-node-work/`.
 The VC8 aliases `_strcmpi`, `stricmp` and `strcmpi` resolve to the same
 `libcmt:stricmp.obj` entry. Using them for the tail comparison or both
 comparisons leaves the same seven differences
-(`build/design-owner-live/opener-crt-names.log`).
+(`build/design-owner-live/opener-crt-names.log`). Grouping the size and
+index with the size output pointer preserves all seven differences, regardless
+of member order. Grouping the offset and its pointer changes the publication
+or seek registers without fixing the size half. Keep the two output lifetimes
+separate (`build/goal-21/package/output-snapshot.log`).
 
 All 28 accepted CSV entries and 27 exact direct consumer entries remain
 exact. The merged CSV, Design, font and application replays also pass on
