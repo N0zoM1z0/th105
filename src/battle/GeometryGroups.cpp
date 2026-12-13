@@ -37,24 +37,27 @@ int CollisionContext::test_group_a_against_primary_box(
     CollisionObject *first,
     CollisionObject *second)
 {
+    const signed char &count = *reinterpret_cast<const signed char *>(
+        reinterpret_cast<const unsigned char *>(first) + 0x1af);
     int result = 0;
     if (primary_box(second) == 0) {
         return 0;
     }
 
     for (signed char index = 0;
-         index < prepared_count(first, 0x1af);
+         index < count;
          ++index) {
         ShapeWords *descriptor = prepared_descriptor(first, 0x304, index);
-        int hit;
 
         if (descriptor != 0) {
             CollisionAabb *aabb = prepared_box(first, 0x204, index);
-            hit = test_aabb_against_descriptor_shape(
+            const int shaped_hit = test_aabb_against_descriptor_shape(
                 aabb, descriptor, primary_box(second));
+            result |= shaped_hit;
         } else {
             CollisionAabb *const primary = primary_box(second);
             CollisionAabb *aabb = prepared_box(first, 0x204, index);
+            int hit;
             unsigned overlap = static_cast<unsigned>(primary->top) - aabb->bottom;
             overlap &= static_cast<unsigned>(aabb->top) - primary->bottom;
             overlap &= static_cast<unsigned>(aabb->left) - primary->right;
@@ -65,8 +68,8 @@ int CollisionContext::test_group_a_against_primary_box(
             } else {
                 hit = 0;
             }
+            result |= hit;
         }
-        result |= hit;
     }
     return result;
 }

@@ -27905,7 +27905,7 @@ source = "src/battle/GeometryGroups.cpp"
 object = "build/match-units/ExactFirst_GroupAPrimaryCollision.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Group-A collision against the primary box reloads the opposing pointer each iteration. Descriptor-first lookup and unsigned gap arithmetic reproduce the native calculation order. The 195-byte candidate remains nonexact against the 197-byte target."
+notes = "Exact Group-A collision against the primary box. Bind the count before the opposing-box guard and accumulate each branch's hit in that branch. Compares all 197 bytes including the internal alignment instruction and both REL32 calls."
 [[units.exact-first-group-a-primary-collision.functions]]
 address = "0x0046B940"
 symbol_base = "?test_group_a_against_primary_box@CollisionContext@th105@@QAEHPAUCollisionObject@2@0@Z"
