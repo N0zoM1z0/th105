@@ -32,6 +32,14 @@ of member order. Grouping the offset and its pointer changes the publication
 or seek registers without fixing the size half. Keep the two output lifetimes
 separate (`build/goal-21/package/output-snapshot.log`).
 
+Adding a borrowed offset field to the size/index snapshot leaves the seven
+register differences if the offset is still read into a value before the
+store. Publishing the borrowed field directly moves later registers. The
+seek must also keep its direct dereference: naming a distance after
+`CreateFileA` preserves the reload but changes two operand bytes. An early
+invalid-handle return moves the shared exits and shortens the body to 345
+bytes. See `build/goal-21/package/{lazy-archive-offset,seek-result-flow}.log`.
+
 All 28 accepted CSV entries and 27 exact direct consumer entries remain
 exact. The merged CSV, Design, font and application replays also pass on
 the same image. The wave dispatch retains its earlier unbound destructor

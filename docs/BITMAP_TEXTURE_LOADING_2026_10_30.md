@@ -32,7 +32,12 @@ A trace of the linked uploader reproduces all 1,041 selected bytes. C2
 already places both indexed RLE zero initializations before the pitch shift
 on exit from `Color`; the target inserts `SHR ECX,1` between them at
 `0x0041AEAE`. Typed palette loads and pitch/initial-index spellings did not
-fix that order (`build/bitmap-current/goal-upload-trace/order.log`).
+fix that order (`build/bitmap-current/goal-upload-trace/order.log`). Moving the first palette
+lookup ahead of the counter initializations and selecting a stride between
+them shortens the payload to 1,037 bytes and moves both dispatch regions.
+Delaying the stride until after the height guard keeps the extent but still
+moves case destinations. Keep the existing preheader
+(`build/goal-21/bitmap/indexed-stride-birth.log`).
 
 For raw indexed input, moving the source initialization before the height
 check makes C2 load it first, not after the compare alongside the output
