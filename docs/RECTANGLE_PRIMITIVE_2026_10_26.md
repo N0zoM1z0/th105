@@ -162,3 +162,17 @@ four vertices in aligned byte storage with `/GS-` instead self-aligns the
 frame and emits 382 bytes. Replacing the vertex array's representation does
 not remove just the inherited pad. See
 `build/goal-21/rectangle/{storage,gs-off}.log`.
+
+A fixed-size `_alloca` does not become the native `SUB ESP,0x50`: VC8 creates
+an EBP frame and calls `__alloca_probe_16`. A typed position subobject or a
+named const reference to the vertex array keeps the 395-byte linked body
+with the same frame pad. Avoid taking the address through an inline
+`static_cast<const Vertex (&)[4]>`: this VC8 build drops all but the first
+coordinate store and passes the coordinate bits as the pointer. The
+miscompile occurs in both COFF and LTCG; naming the array reference or
+using an ordinary const pointer preserves the vertex data. See
+`build/goal-21/rectangle/{fixed-vertex-storage,array-view-address,vertex-subobject-view}.log`
+and `coff-{array-cast,named-reference}.bin` in the same directory. The
+standalone `array-cast-repro.cpp` confirms the difference: the inline cast
+uses `MOV EAX,[ESP]` to pass X, while the named reference uses
+`LEA EAX,[ESP]` to pass the array address.
