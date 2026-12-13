@@ -71,21 +71,7 @@ void CNetworkClientPacketContinuationView::import_ack_info_tail_44e6d0(
     critical_25c.leave();
 }
 
-class CNetworkServerAdaptiveDelayView {
-public:
-    void update_adaptive_delay_44f550(int unused);
-
-    unsigned char reserved_000[0x80];
-    signed char adaptive_delay_080;
-    signed char base_delay_081;
-    unsigned char reserved_082[0x16];
-    unsigned int sequence_098;
-    unsigned char reserved_09c[0x644];
-    int sample_count_6e0;
-    int sample_sum_6e4;
-    unsigned int high_water_6e8;
-};
-
+// Partial primary table. Entries 0x1c and 0x34 belong to the same server.
 class NetworkServerInputVirtualBase {
 public:
     virtual ~NetworkServerInputVirtualBase();
@@ -95,7 +81,7 @@ public:
     virtual void slot_04();
     virtual void slot_05();
     virtual void slot_06();
-    virtual void slot_07();
+    virtual void publish_input_frame_44f9a0();
     virtual void slot_08();
     virtual void slot_09();
     virtual void slot_0a();
@@ -106,7 +92,8 @@ public:
 
 class CNetworkServerInputPublishView : public NetworkServerInputVirtualBase {
 public:
-    void publish_input_frame_44f9a0();
+    virtual void publish_input_frame_44f9a0();
+    virtual void update_adaptive_delay(int unused);
 
     unsigned char reserved_004[0x44];
     CriticalSectionWrapper critical_048;
@@ -114,7 +101,8 @@ public:
     unsigned short current_07c;
     unsigned short previous_07e;
     signed char adaptive_delay_080;
-    unsigned char reserved_081[0x0f];
+    signed char base_delay_081;
+    unsigned char reserved_082[0x0e];
     InputPacket24 input_packet_090;
     unsigned char reserved_0b4[0x28];
     CriticalSectionWrapper critical_0dc;
@@ -126,14 +114,17 @@ public:
     CInputManagerEx *input_208;
     unsigned char reserved_20c[0x1a8];
     NetworkWinsockSendClientView sender_3b4;
-    unsigned char packet_buffer_5b4[0x134];
+    // Send buffer start and intervening storage up to the sampling fields.
+    unsigned char packet_buffer_5b4[0x12c];
+    int sample_count_6e0;
+    int sample_sum_6e4;
     unsigned int high_water_6e8;
 };
 
-void CNetworkServerAdaptiveDelayView::update_adaptive_delay_44f550(int)
+void CNetworkServerInputPublishView::update_adaptive_delay(int)
 {
-    const unsigned int distance = sequence_098 - high_water_6e8;
-    if (distance < 10 && sequence_098 > 0) {
+    const unsigned int distance = input_packet_090.sequence_008 - high_water_6e8;
+    if (distance < 10 && input_packet_090.sequence_008 > 0) {
         ++sample_count_6e0;
         sample_sum_6e4 += distance;
         int result = sample_sum_6e4;
@@ -228,9 +219,11 @@ typedef char CNetworkClientPacketContinuationView_sender_offset[
 typedef char CNetworkClientPacketContinuationView_buffer_offset[
     offsetof(CNetworkClientPacketContinuationView, packet_buffer_5b4) == 0x5b4
         ? 1 : -1];
-typedef char CNetworkServerAdaptiveDelayView_counter_offset[
-    offsetof(CNetworkServerAdaptiveDelayView, sample_count_6e0) == 0x6e0
-        ? 1 : -1];
+typedef char CNetworkServerInputPublishView_sampling_offsets[
+    offsetof(CNetworkServerInputPublishView, base_delay_081) == 0x81 &&
+    offsetof(CNetworkServerInputPublishView, input_packet_090) + offsetof(InputPacket24, sequence_008) == 0x98 &&
+    offsetof(CNetworkServerInputPublishView, sample_count_6e0) == 0x6e0 &&
+    offsetof(CNetworkServerInputPublishView, sample_sum_6e4) == 0x6e4 ? 1 : -1];
 typedef char CNetworkServerInputPublishView_history_offset[
     offsetof(CNetworkServerInputPublishView, input_packet_090) + offsetof(InputPacket24, values_010) == 0x0a0
         ? 1 : -1];

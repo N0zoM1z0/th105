@@ -1,5 +1,19 @@
 # Complete server input-frame publication source
 
+## Keep the publisher and adaptive sampling on the same server
+
+The native primary table at `0x006C16EC` binds `0x0044F9A0` at slot `0x1C`
+and `0x0044F550` at slot `0x34`. Declare both as virtual members of the same
+partial server owner. The sampler now reads the packet's actual sequence
+field rather than a duplicate view at `+0x98`.
+
+The sampler still matches all 162 bytes; the two client peers also match.
+The publisher's complete 407-byte candidate is unchanged. The link with the
+real sampler, both senders, the critical-section methods and both VC8 deque
+insertions reproduces the same publisher bytes and both outer-lock tail
+exits. See `build/final-review/server-shared-owner-configured.json` and
+`build/final-review/server-shared-adaptive-delay-cil.log`.
+
 ## Snapshot the sequence and send limit under the outer lock
 
 The `InputWindow` record keeps the current sequence in ECX and the
