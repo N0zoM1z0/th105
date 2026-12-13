@@ -88,7 +88,10 @@ load's overlap with the timestamp in EAX before register allocation, not
 a different interface declaration. All three versions compare the full
 472 bytes with 13 relative and 12 absolute fields; the 547-byte graphics
 helper stays exact. See `build/goal-21/bootstrap/{timestamp,table-stamp,noalias}.log`
-and the `*-stages.log` compiler traces there.
+and the `*-stages.log` compiler traces there. Adding the real scene-manager
+and fade method definitions as separate CIL inputs reproduces the selected
+bootstrap payload and all four exact helpers; method visibility alone does
+not fix either call (`actual-both.bootstrap.compare.json` in the same directory).
 
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 

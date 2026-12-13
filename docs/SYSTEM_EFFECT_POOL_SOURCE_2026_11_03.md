@@ -38,9 +38,11 @@ so the slot gets EDI. The system pool gives the fresh object `0x54`. Reading
 the slot early leaves it at `0x4D`; the selected late read raises it to
 `0x55` and gives EDI back to the slot. Splitting token publication across
 the counter-wrap paths does not restore the early read with that order.
-The next useful control is the fresh object's lifetime, not another spelling
-of `back()`. See `build/goal-21/pool/{weather,system-early,system-selected}-color.log`
-and `branch-publication.log`.
+Passing `new SystemEffectObject` directly to `push_back` or through inline
+factories leaves the early-read payload unchanged. The remaining useful
+question is whether a different real constructor or cleanup boundary can
+shift the two priorities. See `build/goal-21/pool/{weather,system-early,system-selected}-color.log`
+and `{branch-publication,fresh-color}.log` in the same directory.
 
 ## Verify the vtable installed by both construction paths
 
