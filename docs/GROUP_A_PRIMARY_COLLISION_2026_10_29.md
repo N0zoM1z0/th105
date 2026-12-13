@@ -70,4 +70,10 @@ Preserving the predicate's public member ABI reproduces the complete
 entry and look for the index spill within the loop. See
 `build/goal-21/pair/primary-{private,public}-link.log`.
 
+Constant pointers to the descriptor-test and extent-update members lower to
+the same direct calls as the selected source. Inline helpers taking the
+actual context and box references likewise reproduce the 195-byte payload.
+Neither moves the receiver from the stack into EBP; keep the ordinary calls
+(`build/goal-21/pair/primary-call-lifetimes.log`).
+
 Unit: `exact-first-group-a-primary-collision`.
