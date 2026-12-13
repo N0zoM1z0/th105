@@ -378,8 +378,7 @@ static int __stdcall parse_text_markup(
                     font->config_00c.face_000, font->config_00c.height_108
                 };
                 const int ruby_height = sample.height / 3;
-                const char *const face = sample.face;
-                strcpy_s(config.face_000, 256, face);
+                config.set_face(sample.face);
                 struct RubyColor { unsigned char blue, green, red; };
                 const RubyColor color = {
                     font->config_00c.colors_100[4], font->config_00c.colors_100[2],
@@ -414,10 +413,8 @@ static int __stdcall parse_text_markup(
                             ++characters;
                         }
                         const int gap = (span - length * ruby_height / 2) / (characters + 1);
-                        config.origin_x_118 = gap;
-                        config.origin_y_11c = 0;
-                        config.spacing_x_120 = gap;
-                        config.spacing_y_124 = 0;
+                        config.set_origin(gap, 0);
+                        config.set_spacing(gap, 0);
                     }
                     ruby.configure(&config);
                     ruby.render_text(font->text_170.c_str(), width_out, height_out);
