@@ -236,6 +236,13 @@ Borrowing the Ruby source height before either constructor is neutral;
 borrowing the whole config there raises the count to 72. A direct post-constructor
 height calculation does get ECX, but pushes the face address only after
 finishing the quotient instead of between `MOV EDI,EDX` and `SHR EDI,31`.
+Initializing a style aggregate with the quotient first and the face second
+gets `IMUL ECX` and the native push position. This time `Color` assigns the
+face to EAX instead of ECX, so the window still differs in two bytes, now at
+`0x004122BE` and `0x004122C0`. The full body still differs in 31 bytes and all
+170 cleanup bytes agree. See `build/final-review/parser-ruby-style-sample.log`
+and `parser-ruby-quotient-trace.log` in the same directory.
+
 Changing the token subscripts to the preserved const overload also leaves
 all 31 differences in place; the const and mutable entries each emit 94
 bytes. See `build/markup-next/cont47-{ruby-config-owner,const-word-views}.log`.
