@@ -59,6 +59,14 @@ still matches the full **167-byte release** at `0x00405200` and the
 The loader remains at 53 differences. See
 `build/design-owner-live/token-runtime/token-entries.json`.
 
+The real loader's [token acquisition](HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md#the-design-loader-reaches-the-same-private-entry)
+now matches its recycled-slot path and full cleanup. The two token writes
+still differ in scheduling. The loader remains at 53 differences. Moving
+only the four checked rectangle reads into an inline helper or passing the
+plain-map pair through an inline mutable-key adapter is neutral. Extracting
+filename parsing and texture acquisition together moves the loader's
+instruction boundaries. See `build/design-rectangle-live/stack-trials.log`.
+
 ### The native number spill membership is reproducible
 
 In `CNumber::initialize`, storing spacing before columns admits the
@@ -1295,9 +1303,11 @@ and **42/42** at `0x0040C240`. The callable SHA-256 is
 This is a compiler exclusion, not a loader match.
 
 Rebuild with `scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json`.
-The local relocation replay is `build/design-load-work/sol-rectangle-proof.py`,
-run on `build/match-units/ExactFirst_CsvFileLoading` with loader extent `2653`.
-Its result is `build/design-load-work/sol21-rectangle-proof.json`.
+The local replay is `build/design-load-work/sol-rectangle-proof.py`. For the
+current 2,666-byte loader use `?load@CDesignBase@@UAEXPBD@Z` and resolve the
+fill to the real CIL symbol rather than requiring a COFF owner. All nine
+regions still match (`build/design-rectangle-live/rectangle-verified.json`),
+including the 180-byte helper and its 115 bytes of EH.
 
 The earlier selected loader emitted **2,653 callable / 2,684 payload bytes**,
 with 860 instructions. None of the seven rebased switch destinations match. Its

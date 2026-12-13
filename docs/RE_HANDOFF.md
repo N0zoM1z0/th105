@@ -53,6 +53,13 @@ the real result-screen constructor. Both the normal comparison and this
 unexported loader link have the same 53 differences. Sharing the list
 append across cases changes the extent; keep the separate appends.
 
+The [texture acquisition](HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md#the-design-loader-reaches-the-same-private-entry)
+called from `0x0040B190` is down to **12 / 364** in the real merge, with
+all 79 EH bytes exact. The same two residuals remain in the independently
+emitted text acquisition. Both schedule the generation load ahead of the
+slot store. The wave context already matches this callee; compare its
+scheduling inputs rather than changing the token's representation again.
+
 ## Next useful scopes
 
 | Scope | Open question |

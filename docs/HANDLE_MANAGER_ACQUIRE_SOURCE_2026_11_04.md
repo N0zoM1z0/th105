@@ -27,6 +27,29 @@ exact-first-wave-service-load --compare --json`. See
 body, relocations, and cleanup comparison. The original nominal type and
 translation unit are unknown.
 
+## The Design loader reaches the same private entry
+
+At `0x0040B190`, the Design loader passes its token to the private EDI
+entry. Capturing the recycled generation after `pop_back` and before the
+checked subscript reduces the linked acquisition from 50 to 12 differing
+bytes out of 364 in the controlled CSV link. The same 12 bytes remain in
+the real merge. The two six-byte ranges
+start at `0x004050F6` and `0x0040517B`. VC8 advances the WORD generation
+load ahead of the slot store in both branches. Passing the counter by
+value or reference through an inline helper and copying the slot with
+`memcpy` leave that order unchanged. The text texture entry in the same
+merge has the same two residuals.
+
+The Design acquisition replays ten direct calls, four absolute references,
+four INT3 bytes and the complete 79-byte cleanup. Preserving the SDK append's
+ECX receiver in the configured links fixes the caller's register operand.
+In the merge, both the 110-byte generation append (`0x0040DCF0`) and its
+143-byte checked insert (`0x0040DEE0`) match. The smaller CSV link still
+specializes the insert call, leaving four bytes in the append. Retaining
+the insert and `_Insert_n` interfaces in a control also matches both bodies.
+The wave unit remains the exact authored witness for the acquisition itself.
+See `build/design-rectangle-live/{acquire-verified,acquire-merged,acquire-public-uint-insert-n}.json`.
+
 `linked_wave_pointer_back_origins.py` validates the actual source and native
 wave-root/acquisition/deque-back call graph and pins the full native acquisition
 hash. It proves the deque helper's origin independently; it does not establish
