@@ -1,4 +1,4 @@
-// Current JP1.06a gamepad bootstrap and enumeration source; still nonexact.
+// Current JP1.06a gamepad bootstrap and enumeration source.
 // The included input runtime supplies the actual axis callback and vector types.
 #include "input/InputManager.cpp"
 namespace th105 {
@@ -27,7 +27,8 @@ int __stdcall enumerate_gamepad_device(const EnumDeviceInstance *instance,void *
  if(!g_direct_input_backend.direct_input)return 0;
  void *empty=0;
  g_direct_input_backend.gamepad_devices.push_back(empty);
- if(static_cast<EnumDirectInput *>(g_direct_input_backend.direct_input)->vtable->create_device(static_cast<EnumDirectInput *>(g_direct_input_backend.direct_input),instance->instance_guid,&g_direct_input_backend.gamepad_devices.back(),0)<0){
+ // CreateDevice receives the checked iterator's slot directly.
+ if(static_cast<EnumDirectInput *>(g_direct_input_backend.direct_input)->vtable->create_device(static_cast<EnumDirectInput *>(g_direct_input_backend.direct_input),instance->instance_guid,&*(g_direct_input_backend.gamepad_devices.end() - 1),0)<0){
   g_direct_input_backend.gamepad_devices.pop_back();return 0;
  }
  EnumGamepadDevice *device=static_cast<EnumGamepadDevice *>(g_direct_input_backend.gamepad_devices.back());
@@ -37,8 +38,7 @@ int __stdcall enumerate_gamepad_device(const EnumDeviceInstance *instance,void *
  GamepadCaps caps;caps.size=sizeof(caps);
  device=static_cast<EnumGamepadDevice *>(g_direct_input_backend.gamepad_devices.back());
  device->vtable->get_caps(device,&caps);
- int buttons=caps.buttons;
- g_direct_input_backend.gamepad_button_counts.push_back(buttons);
+ g_direct_input_backend.gamepad_button_counts.push_back(static_cast<int>(caps.buttons));
  device=static_cast<EnumGamepadDevice *>(g_direct_input_backend.gamepad_devices.back());
  device->vtable->enum_objects(device,configure_gamepad_axis,0,3);
  return 1;

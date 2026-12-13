@@ -11,15 +11,17 @@ class LinkedGamepadAllocatorTests(unittest.TestCase):
     def spec(self):
         s=tomllib.loads(linked.ANCHORS.read_text())
         return s,[dict(address='0x0040E000',size='84')],linked.load_manifest()['units']
-    def test_actual_source_and_unmodified_ordinary_unit(self):
+    def test_actual_source_keeps_the_initialization_owner(self):
         s,r,u=self.spec();unit,a=linked.validate_spec(s,r,u,s['target_sha256'])
-        context=linked.build_context(unit)
-        self.assertEqual(unit['kind'],'probe');self.assertEqual(context['source'],unit['source'])
+        context=linked.build_context()
+        self.assertEqual(unit['kind'],'linked_candidate')
+        self.assertEqual(context['source'],linked.ALLOCATOR_SOURCE)
+        self.assertEqual([f['address'] for f in context['functions']],['0x0040D9F0','0x0040D620'])
         self.assertEqual(context['link_runtime'],'import')
         self.assertNotIn('preserve_public_members',context)
         self.assertTrue(all(f['symbol_base']!=linked.SYMBOL for f in context['functions']))
     def test_wrong_source_or_profile_rejected(self):
-        for k,v in [('source','scripts/probes/Other.cpp'),('enable_gs',False),('profile','vc8-sp1-ltcg-o2')]:
+        for k,v in [('source','src/audio/WaveResourceDispatch.cpp'),('enable_gs',False),('profile','vc8-sp1-probe-o2')]:
             s,r,u=self.spec();u=copy.deepcopy(u);u[linked.UNIT][k]=v
             with self.assertRaises(ValueError):linked.validate_spec(s,r,u,s['target_sha256'])
     def test_wrong_family_extent_or_mask_rejected(self):

@@ -1,15 +1,37 @@
 # DirectInput gamepad bootstrap and device enumeration
 
-Complete current-target source is retained for initialization 40D620 and device
-callback 40D9F0 in DirectInputGamepadBootstrap.cpp. Neither is exact. Their
-ordinary unit is exact-first-directinput-gamepad-bootstrap:
-- Initialization 176/native176, first mismatch+2 at frame 54h versus 60h.
-- Device callback 327/native334, first mismatch at entry: native aligned EBP.
+The device callback `0x0040D9F0` matches all 334 bytes in
+`exact-first-directinput-gamepad-bootstrap`, including nine calls and
+nineteen address operands. Initialization `0x0040D620` remains exact in
+`exact-first-application-bootstrap-linked`.
 
-This extends the actual caller graph around the separately exact 166-byte axis
-callback. It adds no exact bytes and does not change its source or receipt.
+## Keep the first checked lookup inline and the later four out of line
 
-## The helpers' private ABIs come from the whole program (2026-12-08)
+Use the checked `end() - 1` iterator where `CreateDevice` takes the slot's
+address. The axis callback uses the same checked expression. Keep the later
+device lookups as ordinary `back()` calls, and explicitly instantiate that
+SDK member with `noinline` in the CIL provider. The button-count append
+remains an ordinary COFF instantiation, with the vector receiver in ECX.
+
+`AngleLookup.cpp` supplies the native wide-alignment CIL context. Without
+it, the pointer append carries its value address in EBX. With it, VC8
+passes the vector in ESI and pushes the value address, restoring the callback
+frame. Finally pass the converted button count directly to `push_back`.
+Materializing the named `int buttons` first kept five stack displacements
+different; the real temporary lets VC8 reuse the null-device slot.
+
+The linked 67-byte `back()` and 100-byte pointer append also match, with
+their calls replayed. The 166-byte axis callback is exact both in the
+enumeration image and in its separate unit. The other twelve accepted
+functions in the affected input and application units, and the separate
+84-byte state-allocator origin check, still pass. Reports are in
+`build/goal-21/gamepad/`.
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-directinput-gamepad-bootstrap --compare --json
+```
+
+## Earlier private-ABI controls (2026-12-08)
 
 The target's helpers are LTCG code with private receivers: pointer-vector
 `push_back` (`0x00404400`) takes ESI, the four out-of-line `back()` calls
@@ -56,7 +78,7 @@ are never instantiated; actual callable slots are 12/16 on the root interface,
 and 12/16/44/52 on the device. The range callback remains the existing real
 InputManager.cpp implementation.
 
-## Comparison and residual
+## Earlier COFF and whole-program trials
 
 Both target bodies are fully bounded through their real RET 8/RET0 exits.
 Whole native hashes:
@@ -73,9 +95,8 @@ image, but its independent public exact receipt is the accepted proof.
 
 Native 404400 pointer-vector push is also reached by real BGM/resource/UDP pool
 callers, not solely this callback. Four later back() calls reach 40DBF0, whereas
-the linked local context tends to inline them. This identifies a genuine
-shared-template/TU question, not permission to add noinline, register uses,
-extra callers or fabricated public/private signatures.
+the linked local context tends to inline them. These trials isolated the shared template and the CIL-to-COFF boundary
+needed by the selected unit above.
 
 New relocation rows are limited to the observed backend field addresses,
 original readonly format/error strings and the two normal stdcall callback

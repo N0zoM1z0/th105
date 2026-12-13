@@ -17,6 +17,7 @@ from workflow_manifest import load_manifest,source_dependencies
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-gamepad-allocator-origin-anchors.toml'
 UNIT='exact-first-directinput-gamepad-bootstrap'
+ALLOCATOR_SOURCE='src/input/DirectInputGamepadBootstrap.cpp'
 SYMBOL='?allocate@?$allocator@URawGamepadState@th105@@@std@@QAEPAURawGamepadState@th105@@I@Z'
 PARENT='?initialize_gamepad_devices@th105@@YAEXZ'
 PUBLIC=['?enumerate_gamepad_device@th105@@YGHPBUEnumDeviceInstance@1@PAX@Z','?configure_gamepad_axis@th105@@YGHPBUDirectInputObjectInstanceView@1@PAX@Z',PARENT]
@@ -46,21 +47,19 @@ def validate_spec(spec,selected,units,target_sha):
             and all(c in '0123456789abcdef'for c in a['sha256']),
             'gamepad allocator typed selection differs')
     u=units[UNIT]
-    require(u.get('kind')=='probe'and u.get('profile')=='vc8-sp1-probe-o2'
-            and u.get('enable_gs')is True and u.get('source')=='src/input/DirectInputGamepadBootstrap.cpp'
-            and not u.get('preserve_public_members')and not u.get('linked_coff_sources')
-            and [(f['address'],f['symbol_base'])for f in u['functions']]==list(zip(
-                ['0x0040D9F0','0x0040D620'],[PUBLIC[0],PUBLIC[2]])),
+    require(u.get('kind')=='linked_candidate' and u.get('profile')==core.PROFILE
+            and u.get('enable_gs') is True and ROOT/ALLOCATOR_SOURCE in source_dependencies(u)
+            and [(f['address'],f['symbol_base']) for f in u['functions']]==[('0x0040D9F0',PUBLIC[0])],
             'gamepad allocator needs the actual complete source context')
-    expected={str(p.relative_to(ROOT))for p in source_dependencies(u)}
+    expected={str(p.relative_to(ROOT)) for p in source_dependencies({'source':ALLOCATOR_SOURCE})}
     require(isinstance(spec['source_pins'],dict)and set(spec['source_pins'])==expected
             and all(isinstance(v,str)and len(v)==64 and all(c in '0123456789abcdef'for c in v)for v in spec['source_pins'].values()),
             'gamepad allocator actual source closure differs')
     return u,a
 
-def build_context(unit):
-    # Origin-only CIL replay of the real source. Do not replace its ordinary
-    # comparison unit or pretend the larger linked parents are exact.
+def build_context():
+    # Rebuild the unsplit enumeration and initialization together. The
+    # enumeration-only match unit does not retain the state allocator.
     data=['?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=direct_input_gamepad_bootstrap_runtime',
           '?gamepad_data_format@th105@@3QBEB=direct_input_gamepad_format',
           '?direct_input_enum_gamepads_error@th105@@3QBDB=direct_input_enum_gamepads_error',
@@ -68,10 +67,11 @@ def build_context(unit):
     data += [n+'='+n for n in ['__imp__MessageBoxA@16','__imp__TerminateProcess@8',
         '__imp__GetCurrentProcess@0','__imp__UnhandledExceptionFilter@4',
         '__imp__SetUnhandledExceptionFilter@4','__imp__IsDebuggerPresent@0']]
-    return dict(kind='linked_candidate',source=unit['source'],
+    return dict(kind='linked_candidate',source=ALLOCATOR_SOURCE,
         object='build/origin-anchors/gamepad-allocator/Linked.dll',profile=core.PROFILE,
         enable_gs=True,link_runtime='import',link_data_targets=data,
-        functions=[dict(address=f['address'],symbol_base=f['symbol_base'])for f in unit['functions']])
+        functions=[dict(address='0x0040D9F0',symbol_base=PUBLIC[0]),
+                   dict(address='0x0040D620',symbol_base=PUBLIC[2])])
 
 def verify_sources(spec,tools):
     for name,sha in spec['source_pins'].items():
@@ -149,9 +149,9 @@ def qualify(pe,game,functions,symbols,owner,anchor,rows,read):
 def validate(rule,selected,rows,read,target_sha):
     try:
         require(ROOT/str(rule['linked_gamepad_allocator_anchor_file'])==ANCHORS,'unreviewed gamepad allocator anchor path')
-        spec=tomllib.loads(ANCHORS.read_text());unit,anchor=validate_spec(spec,selected,load_manifest()['units'],target_sha)
+        spec=tomllib.loads(ANCHORS.read_text());_,anchor=validate_spec(spec,selected,load_manifest()['units'],target_sha)
         tools,pins=core.pinned_tools(False);verify_sources(spec,tools)
-        unit=build_context(unit)
+        unit=build_context()
         core.build_linked(UNIT,unit)
         image=ROOT/unit['object'];pe=pefile.PE(str(image));game=pefile.PE(str(core.comparator().TARGET))
         maps=image.with_suffix('.map').read_text();functions=core.parse_map(maps);symbols=core.parse_map_symbols(maps)

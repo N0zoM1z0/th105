@@ -29773,25 +29773,41 @@ symbol_base = "?configure_gamepad_axis@th105@@YGHPBUDirectInputObjectInstanceVie
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.exact-first-directinput-gamepad-bootstrap]
-kind = "probe"
-source = "src/input/DirectInputGamepadBootstrap.cpp"
-object = "build/match-units/ExactFirst_DirectInputGamepadBootstrap.obj"
-profile = "vc8-sp1-probe-o2"
+kind = "linked_candidate"
+source = "src/input/DirectInputGamepadEnumerationLinked.cpp"
+object = "build/match-units/ExactFirst_DirectInputGamepadEnumerationLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
-notes = "Complete current gamepad enumeration334/bootstrap176 source. Ordinary helper ABIs and linked inlining remain nonexact; no register facade or callback-body credit. Existing exact axis callback is retained in its separate true-CIL unit."
+link_runtime = "import"
+linked_cil_sources = [
+  { source = "src/library/DirectInputDeviceVector.cpp", inline_mode = "explicit" },
+  { source = "src/engine/AngleLookup.cpp", inline_mode = "default" },
+]
+linked_coff_sources = ["src/library/DirectInputButtonVector.cpp"]
+link_data_targets = [
+  "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=direct_input_gamepad_bootstrap_runtime",
+  "?gamepad_data_format@th105@@3QBEB=direct_input_gamepad_format",
+  "?direct_input_enum_gamepads_error@th105@@3QBDB=direct_input_enum_gamepads_error",
+  "?direct_input_error_title@th105@@3QBDB=_direct_input_error_title",
+  "__imp__MessageBoxA@16=__imp__MessageBoxA@16",
+  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
+  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
+  "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
+  "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
+  "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
+]
+link_code_addresses = ["?configure_gamepad_axis@th105@@YGHPBUDirectInputObjectInstanceView@1@PAX@Z=0x0040DB40"]
+preserve_public_members = ["?configure_gamepad_axis@th105@@YGHPBUDirectInputObjectInstanceView@1@PAX@Z"]
+notes = "Exact device enumeration with its actual axis callback. The explicit SDK back() instance retains the private EAX receiver. AngleLookup prevents incoming EBX transport, leaving ESI and a stacked value reference for the pointer append."
 
 [[units.exact-first-directinput-gamepad-bootstrap.functions]]
 address = "0x0040D9F0"
 symbol_base = "?enumerate_gamepad_device@th105@@YGHPBUEnumDeviceInstance@1@PAX@Z"
 rel32_targets = [
- "?push_back@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEXABQAX@Z=0x00404400",
- "?back@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEAAPAXXZ=0x0040DBF0",
- "?push_back@?$vector@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x0040DCF0",
- "__invalid_parameter_noinfo=0x0068A143",
-]
-dir32_targets = [
- "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=direct_input_gamepad_bootstrap_runtime",
- "?gamepad_data_format@th105@@3QBEB=direct_input_gamepad_format",
+  "?push_back@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEXABQAX@Z=0x00404400",
+  "?back@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEAAPAXXZ=0x0040DBF0",
+  "?push_back@?$vector@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x0040DCF0",
+  "__invalid_parameter_noinfo=0x0068A143",
 ]
 
 [units.exact-first-input-state-update]

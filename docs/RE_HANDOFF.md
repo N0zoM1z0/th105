@@ -27,7 +27,9 @@ rebuild deleted trial outputs.
 
 The CV3 reader `0x00419590` now matches its full 247-byte body and 79-byte
 cleanup graph; the wave dispatcher, RIFF reader and wave-service consumers
-still match. See [wave resource dispatch](WAVE_RESOURCE_DISPATCH_2026_10_31.md#cv3-reader-exact).
+still match. The gamepad enumeration callback `0x0040D9F0` also matches all
+334 bytes with its private SDK call transport. See [wave resource dispatch](WAVE_RESOURCE_DISPATCH_2026_10_31.md#cv3-reader-exact)
+and [gamepad bootstrap](DIRECTINPUT_GAMEPAD_BOOTSTRAP_2026_10_30.md#keep-the-first-checked-lookup-inline-and-the-later-four-out-of-line).
 
 ## First task: Design loader `0x0040B000`
 

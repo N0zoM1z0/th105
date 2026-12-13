@@ -137,7 +137,7 @@ int __stdcall configure_gamepad_axis(
     property.maximum = 1000;
 
     DirectInputPollDevice *device = static_cast<DirectInputPollDevice *>(
-        g_direct_input_backend.gamepad_devices.back());
+        *(g_direct_input_backend.gamepad_devices.end() - 1));
     return device->vtable->set_property(
                device, reinterpret_cast<const void *>(4), &property) >= 0;
 }
