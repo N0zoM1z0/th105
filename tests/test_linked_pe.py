@@ -163,6 +163,12 @@ class LinkedPeTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             linked.validate_contract(bad, {"pool"})
 
+    def test_global_pointer_template_vtable(self):
+        owner = "?$Owner@PAVPayload@@"
+        self.assertEqual(linked.single_destructor_vtable_owner("??_7" + owner + "@@6B@"), owner)
+        self.assertIsNone(linked.single_destructor_vtable_owner("??_7" + owner + "H@@6B@"))
+        self.assertIsNone(linked.single_destructor_vtable_owner("??_7" + owner + "@6B@"))
+
     def test_pointer_template_vtable_rejects_other_argument_shapes(self):
         good = "??_7?$Owner@PAUPayload@game@@@game@@6B@"
         self.assertIsNotNone(linked.single_destructor_vtable_owner(good))

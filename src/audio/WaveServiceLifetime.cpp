@@ -2,8 +2,8 @@
 #include "audio/BgmStreamAllocation.cpp"
 namespace th105 {
 struct WaveServiceLifetime {
-    ResourceHandleManagerLifetime64<WaveBufferResource *> wave_handles_000;
-    ResourceHandleManagerLifetime64<SoundBufferResource *> sound_handles_064;
+    CHandleManager<CWaveBuffer *> wave_handles_000;
+    CHandleManager<CDSBuffer *> sound_handles_064;
     DirectSoundResourceBaseLifetime buffers_0c8[32];
     DirectSoundResourceLifetime spatial_buffers_248[32];
     unsigned next_448, next_44c;

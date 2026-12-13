@@ -196,7 +196,10 @@ the cleanup and other live homes (149 differences). Keep the shared count
 and look for a change that reorders the existing colors rather than adding
 one. Separate typed views of the shared count still compile to the same
 53-byte residual; reusing the filename-length or texture-result word
-instead disturbs the entry or loop layout. See
+instead disturbs the entry or loop layout. A cursor record combining the
+bound and index does not help: using it for object traversal alone leaves
+107 differences, and using it for texture traversal changes the extent.
+See `build/design-rectangle-live/section-cursor-16.log`,
 `build/design-current/cont42-section-lifetimes.log` and the
 `cont32-count-for-each-loop` trace under `cont20-trace/`.
 

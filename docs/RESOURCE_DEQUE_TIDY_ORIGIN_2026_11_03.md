@@ -10,7 +10,7 @@ numerator. Whole native SHA256:
 The already-exact 98-byte WaveBufferHandleManager destructor at 0x401F10 calls
 0x413E10 at 0x401F6A. Four other exact resource or script destructors also
 call this body. The real typed resource-manager source and original STL
-instantiations emit the WaveBufferResource deque `_Tidy` specialization inside
+instantiations emit the `std::deque<CWaveBuffer *>::_Tidy` specialization inside
 the existing `exact-first-resource-manager-lifetime` static-CIL unit. Its real
 compiler-selected private receiver is ESI; there is no hand-written ABI,
 synthetic caller or instruction body.

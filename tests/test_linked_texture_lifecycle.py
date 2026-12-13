@@ -22,7 +22,7 @@ class TextureLifecycleTests(unittest.TestCase):
                 {"address": "0x00405040", "symbol_base": texture.SCALAR, "vtable_entry": texture.VTABLE},
             ],
             "link_vtables": [
-                {"symbol": texture.VTABLE, "target": "??_7TextureResourceHandleManager64@th105@@6B@",
+                {"symbol": texture.VTABLE, "target": texture.VTABLE,
                  "entry": texture.SCALAR + "=0x00405040", "target_type_name": ".?AV?$CHandleManager@PAUIDirect3DTexture9@@@@"},
                 {"symbol": "??_7NetworkUdpPacketCriticalSectionView@th105@@6B@",
                  "target": "??_7CriticalSectionWrapper@th105@@6B@",

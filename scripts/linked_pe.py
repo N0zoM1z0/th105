@@ -118,11 +118,11 @@ def single_destructor_vtable_owner(symbol: object) -> str | None:
     if not isinstance(symbol, str):
         return None
     named = r"\?\?_7[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@6B@"
-    # Observed VC8 encoding: namespace-qualified owner<T*>, with T a named
+    # VC8 owner<T*> at global or namespace scope, with T a named
     # class/struct. No nested/value/multiple arguments or arbitrary suffix.
     pointer_template = (
         r"\?\?_7\?\$[A-Za-z_]\w*@PA[UV][A-Za-z_]\w*"
-        r"(?:@[A-Za-z_]\w*)*@@@[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@6B@"
+        r"(?:@[A-Za-z_]\w*)*@@(?:@[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*)?@@6B@"
     )
     if not (re.fullmatch(named, symbol) or re.fullmatch(pointer_template, symbol)):
         return None

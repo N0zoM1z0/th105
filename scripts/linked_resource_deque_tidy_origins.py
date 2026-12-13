@@ -14,8 +14,8 @@ from workflow_manifest import load_manifest, source_dependencies
 ROOT = Path(__file__).resolve().parents[1]
 UNIT = 'exact-first-resource-manager-lifetime'
 ANCHORS = ROOT / 'config/linked-resource-deque-tidy-origin-anchors.toml'
-SYMBOL = '?_Tidy@?$deque@PAUWaveBufferResource@th105@@V?$allocator@PAUWaveBufferResource@th105@@@std@@@std@@IAEXXZ'
-OWNER = '??1?$ResourceHandleManagerLifetime64@PAUWaveBufferResource@th105@@@th105@@UAE@XZ'
+SYMBOL = '?_Tidy@?$deque@PAVCWaveBuffer@@V?$allocator@PAVCWaveBuffer@@@std@@@std@@IAEXXZ'
+OWNER = '??1?$CHandleManager@PAVCWaveBuffer@@@@UAE@XZ'
 TARGET = 0x413e10
 FREE = 0x6898ea
 BODY_SHA = '4de2dcbf24ee43a38316c27c60d25deff6dc0e0bdedb8f30de7cbc94a7e3b21d'

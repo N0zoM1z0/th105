@@ -1,7 +1,7 @@
 #include "assets/ResourceHandleManagerLifetime.hpp"
 namespace th105 {
 struct TextureServiceLifetime {
-    ResourceHandleManagerLifetime64<TextureResource *> manager_00;
+    CHandleManager<IDirect3DTexture9 *> manager_00;
     unsigned cached_handles_64[8];
     TextureServiceLifetime()
     {

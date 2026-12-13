@@ -39,3 +39,17 @@ append `0x0040DCF0` and 143-byte checked insert `0x0040DEE0` match as well
 (`selected-merged-append.json` in the same directory). The smaller CSV link
 still specializes the insert call. The Design loader itself retains its 53
 stack-displacement differences; matching its callee did not change the frame.
+
+## Native resource-manager lifetime types
+
+The separate wave and texture lifetime sources now use the global
+`CHandleManager<T>` template, with the original argument types. The linked
+tables at `0x006D6994`, `0x006D699C`, and `0x006D69AC` name
+`CWaveBuffer *`, `CDSBuffer *`, and `IDirect3DTexture9 *` respectively.
+The three complete vtable/RTTI graphs match **392 bytes and 27 HIGHLOW
+fields**. Both global startup paths, the three manager constructors and
+their cleanup graphs, and all three normal and deleting destructors retain
+their exact comparisons. The resource deque cleanup also remains exact.
+
+See `build/resource-lifetime-cont16/` for the three scoped lifecycle
+comparisons, `rtti.json`, and `resource-deque.json`.

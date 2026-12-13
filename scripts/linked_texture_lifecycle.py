@@ -16,7 +16,7 @@ FLAG = "link_texture_manager_lifetime"
 SOURCE = "src/assets/TextureServiceLifetime.cpp"
 GLOBAL = "?g_texture_service_lifetime@th105@@3UTextureServiceLifetime@1@A"
 KEY = "texture_service_lifetime_object"
-CLASS = "?$ResourceHandleManagerLifetime64@PAUTextureResource@th105@@@th105"
+CLASS = "?$CHandleManager@PAUIDirect3DTexture9@@"
 CTOR = "??0" + CLASS + "@@QAE@XZ"
 DTOR = "??1" + CLASS + "@@UAE@XZ"
 SCALAR = "??_G" + CLASS + "@@UAEPAXI@Z"
@@ -68,7 +68,7 @@ def validate(unit: dict, data_keys: set[str]) -> None:
             raise ValueError("texture constructor/normal destructor cannot use a scalar-entry contract")
     tables = unit.get("link_vtables", [])
     required = {
-        VTABLE: ("??_7TextureResourceHandleManager64@th105@@6B@", SCALAR + "=0x00405040", ".?AV?$CHandleManager@PAUIDirect3DTexture9@@@@"),
+        VTABLE: (VTABLE, SCALAR + "=0x00405040", ".?AV?$CHandleManager@PAUIDirect3DTexture9@@@@"),
         "??_7NetworkUdpPacketCriticalSectionView@th105@@6B@": (
             "??_7CriticalSectionWrapper@th105@@6B@",
             "??_GNetworkUdpPacketCriticalSectionView@th105@@UAEPAXI@Z=0x0040ABE0", ".?AVCCriticalSection@@"),
