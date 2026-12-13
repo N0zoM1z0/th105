@@ -1,6 +1,10 @@
 // Complete BGM caller/provider reconstruction context; original class names/TUs unknown.
 // OggStreamSource is a typed reader-prefix view. Its lifetime is not accepted here.
+#ifdef TH105_WAVE_MERGED
+#include "assets/FileReader.hpp"
+#else
 #include "assets/CsvFileLoading.cpp"
+#endif
 #include "audio/DirectSound.hpp"
 #include "audio/BgmBufferRuntime.hpp"
 #include "audio/OggDataSource.hpp"
@@ -39,6 +43,7 @@ static const Guid iid_direct_sound_buffer8 = {0x6825a449,0x7524,0x4d82,{0x92,0x0
 extern const float logarithmic_volume_scale, direct_sound_volume_units;
 extern "C" const char create_sound_buffer_error[], direct_sound_error_title[];
 extern "C" __declspec(dllimport) int __stdcall MessageBoxA(void *,const char *,const char *,unsigned);
+#ifndef TH105_WAVE_MERGED
 HResult __stdcall create_secondary_buffer8(
     const DirectSoundBufferDescription *description,
     DirectSoundBuffer8 **buffer)
@@ -59,6 +64,8 @@ HResult __stdcall create_secondary_buffer8(
     temporary_buffer->release();
     return result;
 }
+
+#endif
 
 int __stdcall linear_gain_to_ds_volume(float gain)
 {

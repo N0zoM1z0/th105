@@ -1,0 +1,41 @@
+#pragma once
+
+#include "assets/ResourceHandleManager.hpp"
+#include "engine/CriticalSectionWrapper.hpp"
+#include <deque>
+#include <list>
+#include <vector>
+
+namespace th105 {
+
+// Common 0x64 prefix of the resource managers that use the stable slot table.
+struct TextureTokenManager {
+    void **acquire(ResourceHandleToken &token);
+    void release(unsigned int packed_token);
+
+    void *vtable_00;
+    std::deque<void *> cells_04;
+    std::vector<void **> slots_18;
+    std::vector<unsigned int> generations_28;
+    std::list<unsigned int> free_slots_38;
+    unsigned int generation_44;
+    CriticalSectionWrapper lock_48;
+};
+
+typedef char TextureTokenManagerSize[sizeof(TextureTokenManager) == 0x64 ? 1 : -1];
+typedef char TextureTokenManagerSlots[offsetof(TextureTokenManager, slots_18) == 0x18 ? 1 : -1];
+typedef char TextureTokenManagerGenerations[offsetof(TextureTokenManager, generations_28) == 0x28 ? 1 : -1];
+typedef char TextureTokenManagerFreeSlots[offsetof(TextureTokenManager, free_slots_38) == 0x38 ? 1 : -1];
+typedef char TextureTokenManagerLock[offsetof(TextureTokenManager, lock_48) == 0x48 ? 1 : -1];
+
+class ScopedTextureTokenLock {
+public:
+    explicit ScopedTextureTokenLock(CriticalSectionWrapper *lock) : lock_(lock)
+    { EnterCriticalSection(&lock_->critical_section_04); }
+    ~ScopedTextureTokenLock() { LeaveCriticalSection(&lock_->critical_section_04); }
+
+private:
+    CriticalSectionWrapper *lock_;
+};
+
+} // namespace th105

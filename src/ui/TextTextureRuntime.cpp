@@ -15,6 +15,12 @@ extern template std::vector<void **>::reference
 extern template std::list<unsigned>::iterator
     std::list<unsigned>::erase(std::list<unsigned>::iterator);
 
+#include "assets/TextureTokenManager.hpp"
+#ifndef TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL
+#include "assets/TextureTokenAcquire.cpp"
+#include "assets/TextureTokenRelease.cpp"
+#endif
+
 namespace th105 {
 
 struct TextTextureLockedRect {
@@ -73,85 +79,26 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
     return status;
 }
 
-struct TextTextureTokenManager {
-    void **acquire(ResourceHandleToken &token);
-    void release(unsigned packed_token);
-    void *vptr_00;
-    std::deque<void *> cells_04;
-    std::vector<void **> slots_18;
-    std::vector<unsigned> generations_28;
-    std::list<unsigned> free_slots_38;
-    unsigned generation_44;
-    CriticalSectionWrapper lock_48;
-};
-
-class TextTextureTokenLock {
-public:
-    explicit TextTextureTokenLock(CriticalSectionWrapper *lock) : lock_(lock)
-    { EnterCriticalSection(&lock_->critical_section_04); }
-    ~TextTextureTokenLock() { LeaveCriticalSection(&lock_->critical_section_04); }
-private:
-    CriticalSectionWrapper *lock_;
-};
-
-void **TextTextureTokenManager::acquire(ResourceHandleToken &token)
-{
-    TextTextureTokenLock scope(&lock_48);
-    unsigned slot;
-    if (free_slots_38.empty()) {
-        slot = cells_04.size();
-        if (++generation_44 > 0xffff)
-            generation_44 = 1;
-        token.slot_00 = static_cast<unsigned short>(slot);
-        token.generation_02 = static_cast<unsigned short>(generation_44);
-        cells_04.push_back(0);
-        slots_18.push_back(&cells_04.back());
-        generations_28.push_back(token.generation_02);
-    } else {
-        slot = free_slots_38.back();
-        if (++generation_44 > 0xffff)
-            generation_44 = 1;
-        token.slot_00 = static_cast<unsigned short>(slot);
-        token.generation_02 = static_cast<unsigned short>(generation_44);
-        free_slots_38.pop_back();
-        const unsigned generation = token.generation_02;
-        generations_28[slot] = generation;
-    }
-    return slots_18.at(slot);
-}
-
-void TextTextureTokenManager::release(unsigned packed_token)
-{
-    const ResourceHandleToken &token = *reinterpret_cast<const ResourceHandleToken *>(&packed_token);
-    EnterCriticalSection(&lock_48.critical_section_04);
-    if (generations_28[token.slot_00] == token.generation_02) {
-        generations_28[token.slot_00] = 0;
-        free_slots_38.push_back(token.slot_00);
-    }
-    LeaveCriticalSection(&lock_48.critical_section_04);
-}
-
 TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
     const void *config, unsigned width, unsigned height,
     unsigned *width_out, unsigned *height_out)
 {
-    union TokenValue { unsigned value; ResourceHandleToken token; } handle;
-    handle.value = 0;
-    TextTextureTokenManager &manager = *reinterpret_cast<TextTextureTokenManager *>(this);
-    void **cell = manager.acquire(handle.token);
+    ResourceHandleToken token;
+    memset(&token, 0, sizeof token);
+    TextureTokenManager &manager = *reinterpret_cast<TextureTokenManager *>(this);
+    void **cell = manager.acquire(token);
     *cell = 0;
     if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text,
             static_cast<TextTextureFontView *>(const_cast<void *>(config)), width, height,
             width_out, height_out) < 0) {
-        manager.release(handle.value);
+        unsigned packed;
+        memcpy(&packed, &token, sizeof packed);
+        manager.release(packed);
         return TextureHandleResult();
     }
     TextureHandleResult result;
-    result.value = handle.value;
+    memcpy(&result.value, &token, sizeof result.value);
     return result;
 }
 
-typedef char TextManagerSize[sizeof(TextTextureTokenManager) == 0x64 ? 1 : -1];
-typedef char TextManagerSlots[offsetof(TextTextureTokenManager, slots_18) == 0x18 ? 1 : -1];
-typedef char TextManagerLock[offsetof(TextTextureTokenManager, lock_48) == 0x48 ? 1 : -1];
 } // namespace th105

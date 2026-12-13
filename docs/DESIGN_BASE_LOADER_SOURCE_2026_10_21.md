@@ -59,13 +59,13 @@ still matches the full **167-byte release** at `0x00405200` and the
 The loader remains at 53 differences. See
 `build/design-owner-live/token-runtime/token-entries.json`.
 
-The real loader's [token acquisition](HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md#the-design-loader-reaches-the-same-private-entry)
-now matches its recycled-slot path and full cleanup. The two token writes
-still differ in scheduling. The loader remains at 53 differences. Moving
-only the four checked rectangle reads into an inline helper or passing the
-plain-map pair through an inline mutable-key adapter is neutral. Extracting
-filename parsing and texture acquisition together moves the loader's
-instruction boundaries. See `build/design-rectangle-live/stack-trials.log`.
+The loader's [token acquisition](HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md)
+now matches its complete 364-byte body and 79-byte cleanup in the shared
+wave/texture link. The loader remains at 53 stack-displacement differences.
+Moving only the four checked rectangle reads into an inline helper or
+passing the plain-map pair through an inline mutable-key adapter is neutral.
+Extracting filename parsing and texture acquisition together moves the
+loader's instruction boundaries. See `build/design-rectangle-live/stack-trials.log`.
 
 ### The native number spill membership is reproducible
 

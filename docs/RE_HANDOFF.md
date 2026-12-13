@@ -53,14 +53,12 @@ the real result-screen constructor. Both the normal comparison and this
 unexported loader link have the same 53 differences. Sharing the list
 append across cases changes the extent; keep the separate appends.
 
-The [texture acquisition](HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md#the-design-loader-reaches-the-same-private-entry)
-called from `0x0040B190` is down to **12 / 364** in the real merge, with
-all 79 EH bytes exact. The same two residuals remain in the independently
-emitted text acquisition. Both schedule the generation load ahead of the
-slot store. Moving the exact wave caller's token from its return slot to a
-local reproduces those same twelve bytes. Both native texture wrappers use
-locals; test a shared acquisition owner reached by the real wave and texture
-callers instead of publishing either texture result early.
+The shared [resource acquisition](HANDLE_MANAGER_ACQUIRE_SOURCE_2026_11_04.md)
+called from `0x0040B190` now matches all **364 bytes plus 79 EH bytes** in
+the real merge. Wave passes its caller-owned return slot; the three texture
+sites still pass locals. The four calls reach one implementation, and the
+three smaller callers and the 167-byte release all replay exact. The
+loader's next useful scope is its own frame, not acquisition scheduling.
 
 ## Next useful scopes
 

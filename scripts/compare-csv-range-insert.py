@@ -77,13 +77,14 @@ MERGED_INPUTS = (
     "exact-first-texture-stage-binding-linked", "gpt-web-text-font-owner", "exact-first-text-font-renderer",
     # Keep graphics before control so it owns the shared VC8 catch(int) descriptor.
     "cross-v106a-application-graphics-worker", "exact-first-application-initialization",
-    "cross-v106a-application-scene-lifecycle",
+    "cross-v106a-application-scene-lifecycle", "exact-first-wave-service-load",
 )
 APPLICATION_STATE = "?g_application_state@th105@@3UApplicationState@1@A"
 SHARED_INPUTS = {
-    "src/ui/TextTextureRuntime.cpp": "TH105_TEXT_TEXTURE_EXTERNAL_FONT",
-    "src/platform/ApplicationBootstrapGrowthLinked.cpp": "TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE",
-    "src/platform/ApplicationLifecycle.cpp": "TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE",
+    "src/ui/TextTextureRuntime.cpp": ("TH105_TEXT_TEXTURE_EXTERNAL_FONT", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
+    "src/platform/ApplicationBootstrapGrowthLinked.cpp": ("TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE",),
+    "src/platform/ApplicationLifecycle.cpp": ("TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE",),
+    "src/audio/WaveServiceLoad.cpp": ("TH105_WAVE_MERGED", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
 }
 
 
@@ -279,8 +280,8 @@ def build_control(unit, work, contexts=()):
             if source in SHARED_INPUTS:
                 name = Path(donor["object"]).with_suffix(".ltcg.cpp").name
                 shared[source] = compile_source(work / name, (core.ROOT / source).read_text(),
-                    metadata["compile_command"], ("/D" + SHARED_INPUTS[source],
-                                                  "/I" + win((core.ROOT / source).parent)))
+                    metadata["compile_command"], tuple("/D" + name for name in SHARED_INPUTS[source])
+                    + ("/I" + win((core.ROOT / source).parent),))
         merged = work / "merged"
         # Preserve native own alignment on the two Design SDK frames. The
         # byte-vector and pointer-vector error paths keep their 117-byte frame.
@@ -325,7 +326,7 @@ def inspect_cfg(raw, start, catches, throw):
             "range insert catch endings or loop alignment differ")
 
 
-def qualify(stem, *, outlined_pushes=False):
+def qualify(stem, *, outlined_pushes=False, resource_tokens=False):
     image, maps = stem.with_suffix(".dll"), stem.with_suffix(".map")
     c = core.comparator()
     target_hash = c.verify_target()
@@ -521,6 +522,10 @@ def qualify(stem, *, outlined_pushes=False):
                 proof["loader_call"] = site
             ranges.append(proof)
         result["vector_range_failures"] = ranges
+    if resource_tokens:
+        from linked_resource_tokens import qualify as qualify_tokens
+        result["resource_tokens"] = qualify_tokens(pe, game, functions, symbols, c.target_bytes,
+                                                    load_manifest()["units"])
     return result
 
 
@@ -531,10 +536,15 @@ def main():
                       help="replay a prepared range link, requiring both outlined pushes and their callees")
     mode.add_argument("--build-merged", action="store_true",
                       help="build the larger genuine CIL context and replay all outlined range helpers")
+    parser.add_argument("--resource-tokens", action="store_true",
+                        help="also replay the shared token manager in a prepared merged image")
     args = parser.parse_args()
+    if args.resource_tokens and not (args.merged_image or args.build_merged):
+        parser.error("--resource-tokens requires a merged image")
     if args.merged_image:
         require(args.merged_image.suffix.lower() == ".dll", "merged image must be a linked DLL with an adjacent MAP")
-        print(json.dumps(qualify(args.merged_image.with_suffix(""), outlined_pushes=True), indent=2))
+        print(json.dumps(qualify(args.merged_image.with_suffix(""), outlined_pushes=True,
+                                 resource_tokens=args.resource_tokens), indent=2))
         return
     work = core.ROOT / ("build/csv-range-merged" if args.build_merged else "build/csv-range-insert")
     work.mkdir(exist_ok=True)
@@ -543,7 +553,8 @@ def main():
     if args.build_merged:
         unit, _ = current_context(UNIT, unit, work)
         contexts = [current_context(name, units[name], work) for name in MERGED_INPUTS]
-    result = qualify(build_control(unit, work, contexts), outlined_pushes=args.build_merged)
+    result = qualify(build_control(unit, work, contexts), outlined_pushes=args.build_merged,
+                     resource_tokens=args.build_merged)
     print(json.dumps(result, indent=2))
 
 

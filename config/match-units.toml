@@ -20333,8 +20333,8 @@ notes = "Text texture wrapper 111/111 and private backend 270/270 through its re
 address = "0x00404D00"
 symbol_base = "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z"
 rel32_targets = [
-  "?acquire@TextTextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z=0x00405090",
-  "?release@TextTextureTokenManager@th105@@QAEXI@Z=0x00405200",
+  "?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z=0x00405090",
+  "?release@TextureTokenManager@th105@@QAEXI@Z=0x00405200",
   "?populate_text_texture@th105@@YGJPAPAUTextTexture9@1@PBDPAUTextFontOwner194@1@IIPAI3@Z=0x004097A0",
 ]
 
@@ -30659,32 +30659,32 @@ link_runtime_data = ["___security_cookie"]
 link_xiph_sdk = true
 link_data_targets = ["__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__MessageBoxA@16=__imp__MessageBoxA@16", "_direct_sound_buffer8_acquire_error=_direct_sound_buffer8_acquire_error", "_direct_sound_3d_buffer8_acquire_error=_direct_sound_3d_buffer8_acquire_error", "?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B=?iid_direct_sound_3d_buffer@th105@@3UGuid@1@B", "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A", "_create_sound_buffer_error=_create_sound_buffer_error", "_direct_sound_error_title=_direct_sound_error_title", "__imp__timeGetTime@0=__imp__timeGetTime@0", "?bgm_minimum_gain@th105@@3MB=_bgm_transition_minimum_gain", "?logarithmic_volume_scale@th105@@3MB=_logarithmic_volume_scale", "?direct_sound_volume_units@th105@@3MB=_direct_sound_volume_units", "_wave_lock_error=_direct_sound_lock_error", "_wave_error_title=?sound_error_title@th105@@3QBDB"]
 notes = "Wave load 224/224 and private token acquisition 364/364 with its full cleanup EH. The checked slot accessor and list erase retain separate SDK CIL boundaries."
-linked_cil_sources = [{ source = "src/library/WaveSlotAccessor.cpp", inline_mode = "disabled" }, { source = "src/library/WaveFreeSlotErase.cpp", inline_mode = "disabled" }]
+linked_cil_sources = [{ source = "src/library/TextureSlotAccessor.cpp", inline_mode = "disabled" }, { source = "src/library/WaveFreeSlotErase.cpp", inline_mode = "disabled" }]
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntVector.cpp"]
-preserve_public_members = ["??1WaveLoadLock@th105@@QAE@XZ"]
+preserve_public_members = ["??1ScopedTextureTokenLock@th105@@QAE@XZ"]
 link_vtables = [{ symbol = "??_7BgmBufferRuntime@th105@@6B@", target = "??_7DirectSoundResourceBase@th105@@6B@", initializer = "?initialize@BgmBufferRuntime@th105@@UAE_NPBXI@Z=0x00418310", entry = "??_GBgmBufferRuntime@th105@@UAEPAXI@Z=0x004182A0", target_type_name = ".?AVCDSBuffer@@" }]
 
 [[units.exact-first-wave-service-load.functions]]
 address = "0x00401AF0"
-symbol_base = "?load_wave@WaveLoadService@th105@@QAE?AUBgmHandleResult@2@PBD@Z"
-rel32_targets = ["?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990", "?acquire@WaveLoadManager64@th105@@QAEPAPAVBgmBufferRuntime@2@AAUResourceHandleToken@2@@Z=0x00405090", "?release@WaveLoadManager64@th105@@QAEXI@Z=0x00405200", "?load_wave_file@BgmBufferRuntime@th105@@QAE_NPBD@Z=0x004184B0", "??2@YAPAXI@Z=0x00689DCB"]
+symbol_base = "?load_wave@WaveLoadService@th105@@QAE?AUWaveLoadResult@2@PBD@Z"
+rel32_targets = ["?linear_gain_to_ds_volume@th105@@YGHM@Z=0x00418990", "?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z=0x00405090", "?release@TextureTokenManager@th105@@QAEXI@Z=0x00405200", "?load_wave_file@BgmBufferRuntime@th105@@QAE_NPBD@Z=0x004184B0", "??2@YAPAXI@Z=0x00689DCB"]
 
 [[units.exact-first-wave-service-load.functions]]
 address = "0x00405090"
-symbol_base = "?acquire@WaveLoadManager64@th105@@QAEPAPAVBgmBufferRuntime@2@AAUResourceHandleToken@2@@Z"
+symbol_base = "?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z"
 private_from = { caller = "0x00401AF0", site = "0x00401B0E", through_exact_caller = true }
 eh_cleanup = { handler = "0x006BE668", info = "0x006E4E34" }
 rel32_targets = [
-  "?push_back@?$deque@PAVBgmBufferRuntime@th105@@V?$allocator@PAVBgmBufferRuntime@th105@@@std@@@std@@QAEXABQAVBgmBufferRuntime@th105@@@Z=0x00405310",
-  "?back@?$deque@PAVBgmBufferRuntime@th105@@V?$allocator@PAVBgmBufferRuntime@th105@@@std@@@std@@QAEAAPAVBgmBufferRuntime@th105@@XZ=0x004052B0",
-  "?push_back@?$vector@PAPAVBgmBufferRuntime@th105@@V?$allocator@PAPAVBgmBufferRuntime@th105@@@std@@@std@@QAEXABQAPAVBgmBufferRuntime@th105@@@Z=0x00404400",
+  "?push_back@?$deque@PAXV?$allocator@PAX@std@@@std@@QAEXABQAX@Z=0x00405310",
+  "?back@?$deque@PAXV?$allocator@PAX@std@@@std@@QAEAAPAXXZ=0x004052B0",
+  "?push_back@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEXABQAPAX@Z=0x00404400",
   "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x0040DCF0",
   "?erase@?$list@IV?$allocator@I@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x004026A0",
-  "?at@?$vector@PAPAVBgmBufferRuntime@th105@@V?$allocator@PAPAVBgmBufferRuntime@th105@@@std@@@std@@QAEAAPAPAVBgmBufferRuntime@th105@@I@Z=0x00417A90",
+  "?at@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEAAPAPAXI@Z=0x00417A90",
   "__invalid_parameter_noinfo=0x0068A143",
   "@__security_check_cookie@4=0x00689D25",
   "___CxxFrameHandler3=0x006899E7",
-  "??1WaveLoadLock@th105@@QAE@XZ=0x00401870",
+  "??1ScopedTextureTokenLock@th105@@QAE@XZ=0x00401870",
 ]
 
 [[units.exact-first-character-destructor.functions]]
