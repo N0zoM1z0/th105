@@ -24,7 +24,19 @@ INSERT = "??$_Insert@V?$_Deque_const_iterator@V?$basic_string"
 FORWARD = "??$insert@V?$_Deque_const_iterator@V?$basic_string"
 PLACEMENT_DELETE = "??3@YAXPAX0@Z"
 DEQUE = "@?$deque@V?$basic_string"
+FONT_OWNER_SOURCE = "src/assets/TextFontOwner.cpp"
+FONT_OWNER = "GptWeb_TextFontOwner.ltcg.obj"
+FONT_PARSER = "?parse_text_markup@th105@@YGHPAUTextFontOwner194@1@PBDPAI2@Z"
+FONT_REGIONS = (
+    (0x4113E0, 67, "??0TextFontConfig128@th105@@QAE@XZ"),
+    (0x411430, 138, "??0TextFontOwner194@th105@@QAE@XZ"),
+    (0x4114C0, 210, "??1TextFontOwner194@th105@@QAE@XZ"),
+    (0x4115A0, 439, "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z"),
+    (0x4040B0, 26, "?_Buynode@?$list@PAIV?$allocator@PAI@std@@@std@@IAEPAU_Node@?$_List_nod@PAIV?$allocator@PAI@std@@@2@XZ"),
+    (0x408A00, 71, "?_Tidy@?$list@PAIV?$allocator@PAI@std@@@std@@IAEXXZ"),
+)
 CALLS = {
+    **{address: symbol for address, _, symbol in FONT_REGIONS},
     0x4020D0: "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z",
     0x402810: PLACEMENT_DELETE,
     0x40E5B0: "??$_Allocate@PAV?$basic_string",
@@ -51,6 +63,8 @@ CALLS = {
     0x689EB0: "_memmove_s",
     0x68A143: "__invalid_parameter_noinfo",
     0x68A153: "__CxxThrowException@8",
+    0x665B8A: "??_U@YAPAXI@Z",
+    0x68AA26: "??_V@YAXPAX@Z",
 }
 PUBLIC = (0x40F8F0, 0x410190, 0x410E20, 0x410E80, 0x410F40, 0x410FC0, 0x411100, 0x4111C0)
 CONSTRUCT = ("??$_Construct@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@std@@"
@@ -60,7 +74,7 @@ MERGED_INPUTS = (
     "gpt-web-text-texture-runtime", "exact-first-bgm-stream-lifetime", "exact-first-network-rejection",
     "gpt-web-bgm-service-runtime", "gpt-web-audio-scheduler-listeners",
     "exact-first-application-bootstrap-linked", "exact-first-input-state-update",
-    "exact-first-texture-stage-binding-linked", "exact-first-text-font-renderer",
+    "exact-first-texture-stage-binding-linked", "gpt-web-text-font-owner", "exact-first-text-font-renderer",
     # Keep graphics before control so it owns the shared VC8 catch(int) descriptor.
     "cross-v106a-application-graphics-worker", "exact-first-application-initialization",
     "cross-v106a-application-scene-lifecycle",
@@ -130,8 +144,9 @@ def merged_link_inputs(unit, work, args, win, contexts, shared_inputs):
     # CSV already owns the binder and lookup. Take only the real aligned
     # Scenario/rectangle/line caller graph from the binder's standalone unit.
     seen.add("src/ui/TextureHandleRuntime.cpp")
-    # The font growth COFF source already includes these string operations.
-    seen.add("src/library/FontMarkupStringOperations.cpp")
+    # Use the real CIL owner instead of the renderer unit's COFF copy.
+    # The font growth COFF source already includes the shared string operations.
+    seen.update((FONT_OWNER_SOURCE, "src/library/FontMarkupStringOperations.cpp"))
     additions = []
     for donor, metadata in contexts:
         image = core.ROOT / donor["object"]
@@ -456,11 +471,38 @@ def qualify(stem, *, outlined_pushes=False):
         code(ctor_handler, 0x6ba781, handler_body, [(18, info, 0x6e02c4)], tail=True)
         data(info, 0x6e02c4, 36, [(8, unwind, 0x6e02bc)])
         data(unwind, 0x6e02bc, 8, [(4, action, 0x6ba770)])
+
+        parser = unique_symbol(symbols, FONT_PARSER, "ExactFirst_TextFontRenderer.ltcg.obj")
+        parser_body = core.linked_body(pe, functions, parser)
+        require(len(parser_body) == 1744, "Ruby arm needs the full markup parser")
+        parser_entries = {i.address for i in core.decode_closed_body(parser_body, parser)}
+        font_entries = {}
+        for address, size, name in FONT_REGIONS:
+            at = unique_symbol(symbols, name, FONT_OWNER)
+            body = core.linked_body(pe, functions, at)
+            require(len(body) == size, f"wrong font owner extent at {address:#x}")
+            core.decode_closed_body(body, at)
+            core.decode_closed_body(c.target_bytes(address, size), address)
+            code(at, address, body)
+            padding(at + size, address + size, -(address + size) % 16)
+            font_entries[address] = at
+        font_calls = []
+        for site, destination in ((0x412298, 0x411430), (0x4122A9, 0x4113E0),
+                                  (0x41240D, 0x4115A0), (0x41244E, 0x4114C0)):
+            src = parser + site - 0x411FA0
+            require(src in parser_entries, f"unowned Ruby call instruction at {site:#x}")
+            for pos, raw, dest in ((site, c.target_bytes(site, 5), destination),
+                                   (src, read(src, 5), font_entries[destination])):
+                require(raw[:1] == b"\xe8" and pos + 5 + struct.unpack_from("<i", raw, 1)[0] == dest,
+                        f"Ruby arm does not call its font owner at {site:#x}")
+            core.validate_body_relocations(pe, src, 5, [])
+            font_calls.append(dict(site=hex(site), source_site=hex(src), target=hex(destination)))
     result = dict(target_sha256=target_hash, image_sha256=core.sha(image), map_sha256=core.sha(maps),
                   symbol=symbol, regions=regions)
     if outlined_pushes:
         from linked_noreturn import BYTE_SYMBOL, HELPER
 
+        result["font_owner_calls"] = font_calls
         game = pefile.PE(str(c.TARGET), fast_load=True)
         owner = "main.ltcg.obj"
         loader = unique_symbol(symbols, LOADER, owner)

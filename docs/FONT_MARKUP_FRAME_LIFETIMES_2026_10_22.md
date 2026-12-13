@@ -49,6 +49,24 @@ Reports: `build/markup-next/goal-merge-real-font/strict-{range,deque,string}.jso
 The replays reject a redirected cleanup edge or a wrong retry continuation.
 The standalone font comparison remains unchanged.
 
+## Use the exact font owner in the Ruby arm
+
+The CSV merge now links `TextFontOwner.cpp` from the existing CIL owner unit,
+not the renderer's 142/203/404-byte COFF constructor, destructor and
+configure bodies. The actual Ruby arm calls the native **138-, 210- and
+439-byte** bodies, and the **67-byte** config constructor. Its three owner
+bodies, config constructor, and the list sentinel allocator and `_Tidy`
+match **951 bytes** before alignment. The replay checks the four calls from
+the parser and all 17 calls in those six bodies.
+
+Keep the config constructor's ordinary ECX entry in the merge. With the
+owner in CIL but that constructor unexported, VC8 passes the parser's
+config address in EAX at `0x0041229D`, introducing a 32nd parser difference.
+Using the owner unit's existing export restores ECX. The 326-byte renderer
+and 170-byte parser cleanup still match; the parser retains 31 differences.
+See `build/font-live/ruby-selected/final-merged-csv.json` and
+`final-merge-parser.json` in the same directory.
+
 ## Earlier: borrow the stock deque count
 
 In this control both argument-taking tags read a borrowed reference to the stock
@@ -185,6 +203,14 @@ preserves both calls but leaves the same 31 parser differences, as does
 returning the full comparison result to the tag conditions. Keep the COFF
 provider and investigate the cursor lifetimes after the comparisons. See
 `build/font-live/compare-provider.log` and `counted-comparison.log`.
+
+The selected Ruby style setup now uses the existing config setters for the
+face, origin and spacing. They preserve the 1,744-byte parser and all four
+unwind actions. `set_colors` is not interchangeable for matching here:
+placing it before the saved-Y and height stores gives 42 differences, and
+placing it after them gives 76. Keep the separate channel stores. Applying
+the height directly through the configured field also changes the frame and
+one cleanup action. See `build/font-live/ruby-{style-current,combined-setters}.log`.
 
 ## The remaining tag registers diverge before final scheduling
 

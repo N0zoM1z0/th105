@@ -64,7 +64,7 @@ scheduling inputs rather than changing the token's representation again.
 
 | Scope | Open question |
 | --- | --- |
-| [Font parser `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#the-remaining-tag-registers-diverge-before-final-scheduling) | **31 / 1,744**. Explicit jumps to the shared exit leave the same residual. Split the `<br>` register assignment from Ruby's cursor save and height divide. The renderer and both checked deque entries still match. |
+| [Font parser `0x00411FA0`](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md#the-remaining-tag-registers-diverge-before-final-scheduling) | **31 / 1,744**. The real merge now reaches the exact CIL font owner and config constructors, configure and destructor from Ruby. The `<br>` register assignment, Ruby cursor save and signed height divide still differ. |
 | [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md) | **65 / 1,041**. Both switches and the raw direct-color arms match. Splitting the typed rows fixes the WORD latch but regresses the DWORD stack homes. |
 | [Control worker `0x004081E0`](APPLICATION_CONTROL_WORKER_2026_10_16.md) | **774 / 771 bytes** in the real merge. The 118-byte startup and all EH records match; catch and cleanup match after moving back three bytes. Preserve both waits while recovering the BL lifetime and shared notification. |
 | [Application bootstrap `0x00407DA0`](APPLICATION_BOOTSTRAP_2026_10_16.md) | **6 / 472**. Only the EAX/EDX encodings of the two virtual initialization calls differ. `WinMain` now emits the native scene-manager RTTI; that correction does not change the six bytes. |
