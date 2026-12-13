@@ -129,6 +129,16 @@ match in the same images, at 28, 100 and 23 bytes respectively. The load
 choice survives visibility of the actual effect callees. See
 `build/goal-21/response/{actual-effects,prove-effects}.log`.
 
+Keeping those effect providers and adding both the real group-A predicate
+and its family-2 dispatch caller still reproduces the two candidate hashes.
+The dispatch matches all 525 bytes in both images. The predicate retains its
+398-byte nonmatch with the public ECX receiver and two stack arguments.
+Treating the indexed event argument as `int`, `long` or `unsigned long`
+also leaves the widened candidate unchanged. Grouping the two output fields
+behind one writer delays the frame load past slot publication without changing
+the widened result register. Keep the existing declarations and separate
+writes (`build/goal-21/response/{paired-caller-probe,event-number-transport,reply-destination-owner}.log`).
+
 A layout-preserving 32-bit bitfield pair starting at `PatRecord88+0x28`
 keeps the accumulator increment signed and the reply code unsigned. VC8
 still uses the same narrow load, or the same five-difference payload with
