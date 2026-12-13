@@ -47,6 +47,8 @@ MARKUP_DEQUE_EXPORTS = frozenset({
     "V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ",
 })
 SDK_PRESERVED_ABIS = MARKUP_DEQUE_EXPORTS | {
+    "?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ",
+    "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ",
     "?push_back@?$vector@IV?$allocator@I@std@@@std@@QAEXABI@Z",
     "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ",
 }

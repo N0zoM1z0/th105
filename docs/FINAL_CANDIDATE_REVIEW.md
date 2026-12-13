@@ -116,9 +116,15 @@ pair destructor.
   `0x006BEC10` on `g_game_config` (`0x006FC598`). It sets `Profile1P.dat` and
   `Profile2P.dat`, the default port/address and initial menu/audio values.
   It needs source, a complete comparison, and its EH replay. The registered
-  atexit thunk at `0x006BF0E0` passes the same object to `0x0043DC70`, whose
-  154-byte teardown only destroys the deque, string array and two profile
-  strings in reverse order. Unlike the constructor, this is member cleanup.
+  atexit thunk at `0x006BF0E0` passes the same object to `0x0043DC70`. Its
+  154-byte body destroys the deque, invokes the two-element string array
+  destructor at receiver `+0x00`, then performs the individual string
+  teardowns at `+0x1C` and `+0x00`. The array and individual calls point into
+  the same storage, not four separate strings. The constructor likewise
+  initializes these two string records inline before calling the array
+  constructor on them. A natural `std::string[2]` default-initializer control
+  emits 221 bytes and two unwind states instead of the target's 248 and four;
+  it does not explain the duplicated lifetime.
 - The DirectInput global initializer at `0x006BE800` calls `0x0040D200`,
   then registers `0x006BEE80` with `_atexit`; that thunk jumps to `0x0040D2A0`.
   Both routines are specialized to the singleton at `0x00702A28`. VC8's
@@ -127,8 +133,9 @@ pair destructor.
   pointers and calls the three `clear` members. The destructor calls the
   exact game shutdown before releasing the vectors in reverse order. Both
   therefore have authored work beyond the implicit members. Recover the
-  148- and 182-byte bodies with their `/GS` handlers at `0x006BDE79` and
-  `0x006BD777` and unwind maps at `0x006E4474` and `0x006E3D14`.
+  148- and 182-byte bodies have `/GS` handlers at `0x006BDE79` and `0x006BD777`
+  and unwind maps at `0x006E4474` and `0x006E3D14`. The destructor now matches
+  with its full EH; see [the lifetime comparison](DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md#the-global-backend-destructor-is-exact).
 
 ## UDP tree cleanup
 

@@ -73,6 +73,9 @@ struct RawGamepadState {
 };
 
 struct DirectInputBackend {
+    DirectInputBackend();
+    ~DirectInputBackend();
+
     void *window_handle;
     void *direct_input;
     void *keyboard_device;

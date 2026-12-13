@@ -1,12 +1,6 @@
 #include <string.h>
 #include "InputCluster.hpp"
 
-namespace th105 {
-
-DirectInputBackend g_direct_input_backend;
-
-} // namespace th105
-
 void CInputManager::update_player_input_counters_from_raw()
 {
     signed char source_id = bindings.source_id;

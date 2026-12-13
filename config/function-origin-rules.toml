@@ -4579,19 +4579,19 @@ required_dword_values = [
 
 [[rules]]
 id = "directinput-backend-global-lifetime-106a"
-addresses = ["0x0040D200", "0x0040D2A0"]
-expected_count = 2
-expected_bytes = 330
+addresses = ["0x0040D200"]
+expected_count = 1
+expected_bytes = 148
 origin = "authored_game"
 subsystem = "input"
 disposition = "authored"
 confidence = "observed"
-evidence = "The CRT global initializer at 0x006BE800 calls the 148-byte constructor and registers the 182-byte destructor through the atexit thunk. The constructor explicitly resets three device pointers and calls clear on each of the three already initialized vectors, beyond implicit member construction. The destructor calls the game shutdown before destroying the three vectors. docs/FINAL_CANDIDATE_REVIEW.md."
-required_body_hashes = [
-  { address = "0x0040D200", size = 148, sha256 = "01cf38506ceada4674dc27125c17ad2f49ef8f3c3457bb428bb2efe9549b7208" },
-  { address = "0x0040D2A0", size = 182, sha256 = "56a903ae01a7cfcdb6a01a08f9f6ab62a4c7bcb49b2223265898f97dd711f1e6" },
+evidence = "The CRT global initializer at 0x006BE800 calls the 148-byte constructor and registers the destructor through the atexit thunk. The constructor explicitly resets three device pointers and calls clear on each of the three already initialized vectors, beyond implicit member construction. The paired destructor is already exact. docs/DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md."
+required_body_hashes = [{ address = "0x0040D200", size = 148, sha256 = "01cf38506ceada4674dc27125c17ad2f49ef8f3c3457bb428bb2efe9549b7208" }]
+required_selected_body_calls = [
+  { owner = "0x0040D200", site = "0x0040D265", target = "0x0040DC40", target_status = "identified" },
+  { owner = "0x0040D200", site = "0x0040D279", target = "0x0040DD60", target_status = "identified" },
 ]
-required_selected_body_calls = [{ owner = "0x0040D2A0", site = "0x0040D2D2", target = "0x0040D3F0" }]
 required_dword_values = [
   { address = "0x006BE801", value = "0xFFD4E9FB" },
   { address = "0x006BE806", value = "0x006BEE80" },

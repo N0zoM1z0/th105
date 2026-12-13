@@ -33997,6 +33997,59 @@ rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 
+[units.exact-first-directinput-lifetime]
+kind = "linked_candidate"
+source = "src/input/DirectInputLifetime.cpp"
+object = "build/match-units/ExactFirst_DirectInputLifetime.dll"
+profile = "vc8-sp1-ltcg-o2"
+enable_gs = true
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+link_data_targets = []
+link_code_targets = ["?shutdown_direct_input@th105@@YAXXZ=0x0040D3F0"]
+preserve_public_members = ["?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ"]
+notes = "Source-owned DirectInput singleton and real CRT lifetime edges. The constructor still has a private clear receiver allocation difference."
+
+[[units.exact-first-directinput-lifetime.link_objects]]
+symbol = "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A"
+target = "direct_input_lifetime_fields"
+size = 324
+layout_source = "src/input/DirectInputLifetime.cpp"
+initializer = "0x006BE800"
+initializer_table = "0x006C037C"
+atexit = "0x0068AF1E"
+destructor_callback = "0x006BEE80"
+
+[[units.exact-first-directinput-lifetime.functions]]
+address = "0x0040D200"
+symbol_base = "??0DirectInputBackend@th105@@QAE@XZ"
+private_global = { object = "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A", role = "constructor" }
+eh_cleanup = { handler = "0x006BDE79", info = "0x006E4484" }
+rel32_targets = [
+  "?clear@?$vector@PAXV?$allocator@PAX@std@@@std@@QAEXXZ=0x0040DC40",
+  "?clear@?$vector@URawGamepadState@th105@@V?$allocator@URawGamepadState@th105@@@std@@@std@@QAEXXZ=0x0040DC80",
+  "?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ=0x0040DD60",
+  "??1?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@XZ=0x00405060",
+  "??1?$vector@URawGamepadState@th105@@V?$allocator@URawGamepadState@th105@@@std@@@std@@QAE@XZ=0x00405060",
+  "@__security_check_cookie@4=0x00689D25",
+  "___CxxFrameHandler3=0x006899E7",
+]
+
+[[units.exact-first-directinput-lifetime.functions]]
+address = "0x0040D2A0"
+symbol_base = "??1DirectInputBackend@th105@@QAE@XZ"
+private_global = { object = "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A", role = "destructor" }
+eh_cleanup = { handler = "0x006BD777", info = "0x006E3D2C" }
+rel32_targets = [
+  "?shutdown_direct_input@th105@@YAXXZ=0x0040D3F0",
+  "??3@YAXPAX@Z=0x006898EA",
+  "??1?$vector@PAXV?$allocator@PAX@std@@@std@@QAE@XZ=0x00405060",
+  "??1?$vector@URawGamepadState@th105@@V?$allocator@URawGamepadState@th105@@@std@@@std@@QAE@XZ=0x00405060",
+  "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ=0x0040C240",
+  "@__security_check_cookie@4=0x00689D25",
+  "___CxxFrameHandler3=0x006899E7",
+]
+
 [units.exact-first-directinput-shutdown-linked]
 kind = "linked_candidate"
 source = "src/input/DirectInputShutdownLinked.cpp"
