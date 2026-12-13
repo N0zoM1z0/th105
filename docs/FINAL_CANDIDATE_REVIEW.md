@@ -27,3 +27,27 @@ fall-through after nonreturning calls need manual checks against the pinned PE.
   nonreturning `boost::throw_exception` specialization, followed by `INT3`.
   Replay with `scripts/repo-python scripts/build.py --unit boost-regex-source-core
   --compare --json` (12 exact library comparisons).
+
+## Boost restart and parser instances
+
+`scripts/repo-python scripts/build.py --unit boost-regex-release-library-origin
+--compare --json` passes the complete stock Boost 1.40 instance unit. The
+newly reviewed entries are:
+
+- `0x006A0B10`: three-byte `find_restart_lit`. Both narrow Boost iterator
+  variants emit the same stub. The target's restart table at `0x006D6138`
+  uses this address in both literal-restart slots; the source table uses
+  `find_restart_lit` in both slots as well.
+- `0x006A0E60` (`get_restart_type`), `0x006A90C0` (`parse_options`) and
+  `0x006B2760` (`parse_basic`): the original callable sizes stand at 73,
+  194 and 328 bytes. Full COMDATs are 122, 268 and 392 bytes, respectively.
+  `parse_options` owns two identical selector maps, each with its own jump
+  table; neither can be skipped. `parse_basic` has five relocated tail jumps.
+- `0x006A94F0` (`raise_error`): the original 132-byte candidate stopped at
+  the call to `raise_runtime_error`. The stock COFF object also emits the
+  cleanup and `/GS` epilogue after that call, as does the target through
+  `0x006A95CC` inclusive (221 bytes total). Using the same release object,
+  replay of the unwind-action/handler section at `0x006BCC10` (56 bytes) and
+  the unwind-map/FuncInfo section at `0x006E2FB4` (60 bytes) also matches.
+  The two unwind actions call the string destructor and the folded
+  `std::runtime_error` destructor at `0x006A4B30`.

@@ -3573,7 +3573,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006A0AA0,12,0x006A0AAB,sub_6A0AA0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A0AB0,50,0x006A0AE1,sub_6A0AB0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A0AF0,18,0x006A0B01,sub_6A0AF0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006A0B10,3,0x006A0B12,sub_6A0B10,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006A0B10,3,0x006A0B12,sub_6A0B10,boost_regex_find_restart_lit,runtime,identified,0.00,__thiscall,bool find_restart_lit(void),false,,docs/FINAL_CANDIDATE_REVIEW.md,,One false-return body shared by two matcher restart-table slots.
 0x006A0B20,12,0x006A0B2B,sub_6A0B20,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A0B30,133,0x006A0BB4,sub_6A0B30,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A0BC0,53,0x006A0BF4,sub_6A0BC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3586,7 +3586,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006A0D70,5,0x006A0D74,sub_6A0D70,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A0D80,58,0x006A0DB9,sub_6A0D80,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A0DC0,118,0x006A0E35,sub_6A0DC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006A0E60,73,0x006A0EA8,sub_6A0E60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006A0E60,73,0x006A0EA8,sub_6A0E60,boost_regex_get_restart_type,runtime,identified,0.00,__thiscall,unsigned get_restart_type(re_syntax_base *),false,,docs/FINAL_CANDIDATE_REVIEW.md,,Code ends at RET 4; the 122-byte complete COMDAT includes alignment and switch payload.
 0x006A0EE0,84,0x006A0F33,sub_6A0EE0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A0F60,28,0x006A0F7B,sub_6A0F60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A0F80,27,0x006A0F9A,sub_6A0F80,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3785,11 +3785,11 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006A8F60,146,0x006A8FF1,sub_6A8F60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A9000,86,0x006A9055,sub_6A9000,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A9060,86,0x006A90B5,sub_6A9060,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006A90C0,194,0x006A9181,sub_6A90C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006A90C0,194,0x006A9181,sub_6A90C0,boost_regex_parse_options,runtime,identified,0.00,__thiscall,unsigned parse_options(void),false,,docs/FINAL_CANDIDATE_REVIEW.md,,The 268-byte complete COMDAT includes both compact switch tables and selectors.
 0x006A91D0,247,0x006A92C6,sub_6A91D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A92D0,321,0x006A9410,sub_6A92D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A9420,193,0x006A94E0,sub_6A9420,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006A94F0,132,0x006A9573,sub_6A94F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006A94F0,221,0x006A95CC,sub_6A94F0,boost_regex_raise_error,runtime,identified,0.00,__cdecl,,false,,docs/FINAL_CANDIDATE_REVIEW.md,,The Boost COMDAT includes the emitted cleanup after the call marked noreturn by IDA; its RET is at 0x006A95CC.
 0x006A95D0,46,0x006A95FD,sub_6A95D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A9600,39,0x006A9626,sub_6A9600,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006A9630,120,0x006A96A7,sub_6A9630,,,identified,0.00,__thiscall,,false,,Complete 120-byte target main span and Boost clone_impl RTTI vtable slot; VC8 operator new and class copy call; shared EH handler 0x006B6E2B uses FuncInfo and free unwind action pinned in origin rule,,Copy helper now has Boost origin review; original TU boundary unresolved
@@ -3878,7 +3878,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006B24B0,255,0x006B25AE,sub_6B24B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B25B0,5,0x006B25B4,sub_6B25B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B25C0,403,0x006B2752,sub_6B25C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B2760,328,0x006B28A7,sub_6B2760,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006B2760,328,0x006B28A7,sub_6B2760,boost_regex_parse_basic,runtime,identified,0.00,__thiscall,bool parse_basic(void),false,,docs/FINAL_CANDIDATE_REVIEW.md,,Code ends at RET; full 392-byte COMDAT includes the compact switch payload.
 0x006B28F0,443,0x006B2AAA,sub_6B28F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B2B10,52,0x006B2B43,sub_6B2B10,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B2B50,52,0x006B2B83,sub_6B2B50,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

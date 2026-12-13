@@ -3573,7 +3573,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A0AA0,third_party,runtime,exclude,observed,boost-original-checked-matcher-leaves-106a
 0x006A0AB0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006A0AF0,third_party,runtime,exclude,observed,boost-original-checked-matcher-leaves-106a
-0x006A0B10,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A0B10,third_party,boost_regex,exclude,observed,boost-regex-restart-parser-review-106a
 0x006A0B20,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006A0B30,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006A0BC0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
@@ -3586,7 +3586,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A0D70,third_party,boost_regex,exclude,observed,boost-sp-counted-get-deleter-106a
 0x006A0D80,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A0DC0,third_party,boost_regex,exclude,observed,boost-release-switch-library-106a
-0x006A0E60,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A0E60,third_party,boost_regex,exclude,observed,boost-regex-restart-parser-review-106a
 0x006A0EE0,third_party,boost_regex,exclude,observed,boost-release-switch-library-106a
 0x006A0F60,compiler_generated,runtime,exclude,observed,vc8-generated-uint-value8-tree-family-106a
 0x006A0F80,compiler_generated,runtime,exclude,observed,vc8-generated-uint-value8-tree-family-106a
@@ -3785,11 +3785,11 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006A8F60,compiler_generated,battle,exclude,observed,vc8-generated-script-command-registry-std-comdats-106a
 0x006A9000,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A9060,compiler_generated,battle,exclude,observed,vc8-generated-script-command-lifetime-std-comdats-106a
-0x006A90C0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A90C0,third_party,boost_regex,exclude,observed,boost-regex-restart-parser-review-106a
 0x006A91D0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A92D0,compiler_generated,std,exclude,observed,vc8-boost-narrow-library-106a
 0x006A9420,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
-0x006A94F0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006A94F0,third_party,boost_regex,exclude,observed,boost-regex-restart-parser-review-106a
 0x006A95D0,third_party,runtime,exclude,observed,boost-original-public-exception-copies-106a
 0x006A9600,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006A9630,third_party,runtime,exclude,inferred,boost-exception-clone-allocate-virtuals-106a
@@ -3878,7 +3878,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006B24B0,unknown,,review,unknown,ida-1.06a-initial-inventory
 0x006B25B0,third_party,boost_regex,exclude,observed,boost-original-matcher-stack-dispatch-106a
 0x006B25C0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
-0x006B2760,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B2760,third_party,boost_regex,exclude,observed,boost-regex-restart-parser-review-106a
 0x006B28F0,third_party,boost_regex,exclude,observed,boost-release-switch-library-106a
 0x006B2B10,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a
 0x006B2B50,compiler_generated,battle,exclude,observed,vc8-generated-effect-manager-lifetimes-std-comdats-106a
