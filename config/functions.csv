@@ -2891,7 +2891,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0067C6C0,225,0x0067C7A0,sub_67C6C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0067C7B0,58,0x0067C7E9,sub_67C7B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0067C7F0,860,0x0067CB4B,sub_67C7F0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x0067CB50,3,0x0067CB52,sub_67CB50,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x0067CB50,3,0x0067CB52,sub_67CB50,_host_is_big_endian,audio,identified,0.00,__cdecl,int host_is_big_endian(void),false,,docs/FINAL_CANDIDATE_REVIEW.md,,Matched the three-byte SDK vorbisfile.obj body and its sole _ov_read call.
 0x0067CB60,18,0x0067CB71,sub_67CB60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0067CB80,108,0x0067CBEB,sub_67CB80,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0067CBF0,23,0x0067CC06,sub_67CBF0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3538,7 +3538,7 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x0069E220,1346,0x0069E761,sub_69E220,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0069E762,1346,0x0069ECA3,sub_69E762,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0069ECA4,460,0x0069EE6F,___mtold12,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x0069EE70,3,0x0069EE72,sub_69EE70,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x0069EE70,3,0x0069EE72,sub_69EE70,_matherr,runtime,identified,0.00,__cdecl,int _matherr(struct _exception *),false,,docs/FINAL_CANDIDATE_REVIEW.md,,Default CRT body matches both pinned libcmt archive versions; two CRT calls and the fallback pointer identify it.
 0x0069EE73,17,0x0069EE83,__frnd,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0069EE84,225,0x0069EF64,__commit,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x0069EF65,71,0x0069EFAB,___ansicp,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3909,8 +3909,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006B4A60,72,0x006B4AA7,sub_6B4A60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B4AB0,163,0x006B4B52,sub_6B4AB0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B4B60,86,0x006B4BB5,sub_6B4B60,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B4BC0,10,0x006B4BC9,sub_6B4BC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B4BD0,12,0x006B4BDB,sub_6B4BD0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006B4BC0,10,0x006B4BC9,sub_6B4BC0,boost_regex_get_mem_block,runtime,identified,0.00,__fastcall,void * get_mem_block(void),false,,docs/FINAL_CANDIDATE_REVIEW.md,,Boost regex.cpp matches the cache load and tail transfer.
+0x006B4BD0,12,0x006B4BDB,sub_6B4BD0,boost_regex_put_mem_block,runtime,identified,0.00,__fastcall,void put_mem_block(void *),false,,docs/FINAL_CANDIDATE_REVIEW.md,,Boost regex.cpp matches the cache load and checked member call.
 0x006B4BE0,87,0x006B4C36,sub_6B4BE0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B4C40,8,0x006B4C47,sub_6B4C40,,,identified,0.00,__thiscall,,true,,Complete eight-byte sub ecx offset and E9 thunk; .rdata vtable pointer and adjacent VC8 RTTI COL offset agree with adjustment; target Boost type descriptor and jump destination pinned in origin rule,,Compiler-generated secondary-base adjustor; target callee origin reviewed separately
 0x006B4C50,32,0x006B4C6F,sub_6B4C50,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
@@ -3942,10 +3942,10 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006B5380,120,0x006B53F7,sub_6B5380,,,identified,0.00,__thiscall,,false,,Complete 120-byte target main span and Boost clone_impl RTTI vtable slot; VC8 operator new and class copy call; shared EH handler 0x006B6E2B uses FuncInfo and free unwind action pinned in origin rule,,Copy helper now has Boost origin review; original TU boundary unresolved
 0x006B5400,55,0x006B5436,sub_6B5400,,,identified,0.00,__thiscall,,false,,All 55 target bytes decode through a terminal E8 to VC8 __CxxThrowException with INT3 after; Boost clone_impl RTTI vtable slot and copied exception code pinned in origin rule,,No RET because throw runtime does not return; related clone allocation methods have separate Boost origin review
 0x006B5440,31,0x006B545E,sub_6B5440,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B5460,6,0x006B5465,sub_6B5460,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006B5460,6,0x006B5465,sub_6B5460,boost_regex_raise_runtime_error,runtime,identified,0.00,__fastcall,void raise_runtime_error(const std::runtime_error &),false,,docs/FINAL_CANDIDATE_REVIEW.md,,Boost regex.cpp matches the six-byte nonreturning wrapper.
 0x006B5470,194,0x006B5531,sub_6B5470,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B5540,99,0x006B55A2,sub_6B5540,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B55B0,6,0x006B55B5,sub_6B55B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006B55B0,6,0x006B55B5,sub_6B55B0,boost_regex_error_raise,runtime,identified,0.00,__thiscall,void regex_error::raise(void) const,false,,docs/FINAL_CANDIDATE_REVIEW.md,,Boost regex.cpp matches the six-byte nonreturning wrapper.
 0x006B55C0,6,0x006B55C5,GetUserDefaultLCID,,,identified,0.00,,,true,,Hash-attested 1.06a complete six-byte FF25 indirect jump through 0x006C008C; PE import descriptor names KERNEL32.dll!GetUserDefaultLCID; see docs/ORIGIN_BOUNDARY_REVIEW_2026_09_26.md,,Direct IAT import thunk; no independent source body.
 0x006B55D0,12,0x006B55DB,sub_6B55D0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B55E0,11,0x006B55EA,sub_6B55E0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,

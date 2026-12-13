@@ -31,6 +31,11 @@ owned switch and EH bytes. Run `python3 scripts/ci.py` before committing with
 
 ## Where to resume
 
+Finish boundary and origin review before tuning the remaining authored bodies.
+The [candidate review notes](FINAL_CANDIDATE_REVIEW.md) record the evidence for
+resolved batches. Start with the live `--category review` list and the raw PE
+boundary audit; don't treat a RET scan as proof of switch or EH ownership.
+
 **Design loader `0x0040B000`.** The complete selected CSV link differs in 53
 stack displacements, starting at the rectangle seed store `0x0040B0BA`.
 Its seven switch entries and 120 EH bytes agree. Start at map insertion in

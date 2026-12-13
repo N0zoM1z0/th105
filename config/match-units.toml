@@ -31495,6 +31495,16 @@ symbol_base = "?put@mem_block_cache@re_detail@boost@@QAEXPAX@Z"
 rel32_targets = ["??0scoped_static_mutex_lock@boost@@QAE@AAVstatic_mutex@1@_N@Z=0x006B5E90", "??3@YAXPAX@Z=0x006898EA", "??1scoped_static_mutex_lock@boost@@QAE@XZ=0x006B5EB0"]
 
 [[units.boost-regex-source-core.functions]]
+address = "0x006B4BC0"
+symbol_base = "?get_mem_block@re_detail@boost@@YIPAXXZ"
+rel32_targets = ["?get@mem_block_cache@re_detail@boost@@QAEPAXXZ=0x006B4AB0"]
+
+[[units.boost-regex-source-core.functions]]
+address = "0x006B4BD0"
+symbol_base = "?put_mem_block@re_detail@boost@@YIXPAX@Z"
+rel32_targets = ["?put@mem_block_cache@re_detail@boost@@QAEXPAX@Z=0x006B4B60"]
+
+[[units.boost-regex-source-core.functions]]
 address = "0x006B4BE0"
 symbol_base = "??1?$error_info_injector@Vregex_error@boost@@@exception_detail@boost@@UAE@XZ"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA", "??1exception@std@@UAE@XZ=0x00689FDA"]
@@ -31518,6 +31528,16 @@ rel32_targets = ["??0runtime_error@std@@QAE@ABV01@@Z=0x006A59A0"]
 address = "0x006B5220"
 symbol_base = "??0?$clone_impl@U?$error_info_injector@Vregex_error@boost@@@exception_detail@boost@@@exception_detail@boost@@QAE@ABU?$error_info_injector@Vregex_error@boost@@@12@@Z"
 rel32_targets = ["??0?$error_info_injector@Vregex_error@boost@@@exception_detail@boost@@QAE@ABU012@@Z=0x006B4FC0"]
+
+[[units.boost-regex-source-core.functions]]
+address = "0x006B5460"
+symbol_base = "?raise_runtime_error@re_detail@boost@@YIXABVruntime_error@std@@@Z"
+rel32_targets = ["??$throw_exception@Vruntime_error@std@@@boost@@YAXABVruntime_error@std@@@Z=0x006A9710"]
+
+[[units.boost-regex-source-core.functions]]
+address = "0x006B55B0"
+symbol_base = "?raise@regex_error@boost@@QBEXXZ"
+rel32_targets = ["??$throw_exception@Vregex_error@boost@@@boost@@YAXABVregex_error@0@@Z=0x006B5540"]
 
 [[units.boost-regex-source-core.functions]]
 address = "0x006B5470"

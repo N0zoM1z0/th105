@@ -2891,7 +2891,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0067C6C0,third_party,audio,exclude,observed,xiph-sdk-relocated-anchors-106a
 0x0067C7B0,third_party,audio,exclude,observed,xiph-sdk-relocation-free-anchors-106a
 0x0067C7F0,third_party,audio,exclude,observed,xiph-sdk-relocated-anchors-106a
-0x0067CB50,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0067CB50,third_party,audio,exclude,observed,xiph-vorbisfile-host-endian-106a
 0x0067CB60,third_party,audio,exclude,observed,xiph-sdk-relocation-free-anchors-106a
 0x0067CB80,third_party,audio,exclude,observed,xiph-sdk-relocated-anchors-106a
 0x0067CBF0,third_party,audio,exclude,observed,xiph-sdk-relocation-free-anchors-106a
@@ -3538,7 +3538,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0069E220,vc8_runtime,runtime,exclude,observed,vc8-pinned-archive-relocated-clones-106a
 0x0069E762,vc8_runtime,runtime,exclude,observed,vc8-pinned-archive-relocated-clones-106a
 0x0069ECA4,vc8_runtime,runtime,exclude,observed,vc8-pinned-archive-symbols-106a
-0x0069EE70,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x0069EE70,vc8_runtime,runtime,exclude,observed,vc8-default-matherr-106a
 0x0069EE73,vc8_runtime,runtime,exclude,observed,vc8-pinned-archive-symbols-106a
 0x0069EE84,vc8_runtime,runtime,exclude,observed,vc8-pinned-archive-symbols-106a
 0x0069EF65,vc8_runtime,runtime,exclude,observed,vc8-pinned-archive-symbols-106a
@@ -3909,8 +3909,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006B4A60,third_party,boost_regex,exclude,observed,boost-regex-source-raw-buffer-106a
 0x006B4AB0,third_party,boost_regex,exclude,observed,boost-regex-source-core-106a
 0x006B4B60,third_party,boost_regex,exclude,observed,boost-regex-source-core-106a
-0x006B4BC0,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x006B4BD0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B4BC0,third_party,boost_regex,exclude,observed,boost-regex-source-core-wrappers-106a
+0x006B4BD0,third_party,boost_regex,exclude,observed,boost-regex-source-core-wrappers-106a
 0x006B4BE0,third_party,boost_regex,exclude,observed,boost-regex-source-core-106a
 0x006B4C40,compiler_generated,runtime,exclude,inferred,boost-exception-rtti-adjustor-thunks-106a
 0x006B4C50,third_party,boost_regex,exclude,observed,boost-clone-impl-throw-destructors-106a
@@ -3942,10 +3942,10 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006B5380,third_party,runtime,exclude,inferred,boost-exception-clone-allocate-virtuals-106a
 0x006B5400,third_party,runtime,exclude,inferred,boost-exception-clone-throw-virtuals-106a
 0x006B5440,third_party,boost_regex,exclude,observed,boost-narrow-boost-equivalence-106a
-0x006B5460,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B5460,third_party,boost_regex,exclude,observed,boost-regex-source-core-wrappers-106a
 0x006B5470,third_party,boost_regex,exclude,observed,boost-regex-source-core-106a
 0x006B5540,third_party,boost_regex,exclude,observed,boost-regex-source-throw-106a
-0x006B55B0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B55B0,third_party,boost_regex,exclude,observed,boost-regex-source-core-wrappers-106a
 0x006B55C0,import_thunk,platform,exclude,observed,kernel32-late-import-thunks-106a
 0x006B55D0,third_party,boost_regex,exclude,observed,linked-original-boost-small-106a
 0x006B55E0,third_party,boost_regex,exclude,observed,linked-original-boost-small-106a
