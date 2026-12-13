@@ -118,6 +118,11 @@ or `novtable` base in a private header, leaves all six bytes unchanged.
 Typing the two startup-option fields as concrete pointers or as interface
 pointers also preserves the entire 472-byte candidate and the exact graphics
 helper (`build/final-review/bootstrap-option-callback-types.log`).
+Borrowing `timeGetTime` once for both calls, including through a function
+reference, also preserves the full payload. Omitting `dllimport` and using
+the real WinMM library instead creates direct calls to its import thunk;
+the two virtual calls still use the same registers. Keep the native IAT
+calls (`build/final-review/bootstrap-clock-call-lifetime.log`).
 Reusing a single table-pointer temporary does not make the manager use EDX.
 `/arch:SSE` and `/GA` leave the ordinary body and the early-table control
 unchanged; `/arch:SSE2` instead grows the ordinary body to 510 bytes. See

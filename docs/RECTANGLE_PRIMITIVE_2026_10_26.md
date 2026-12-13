@@ -198,3 +198,10 @@ self-aligns with `/GS-` and adds a stack cookie under `/GS`. The target has
 neither realignment nor a cookie. These outcomes distinguish the two frame
 modes; the smaller subtraction alone does not resolve the inherited frame.
 See `build/final-review/rectangle-alignment-declaration.log`.
+
+The real Profile overlay at `0x0043F900` also calls this rectangle body,
+while its own 97 bytes and tail to `CDesignBase::render` match. It does not
+supply Scenario's alignment: without Scenario the rectangle emits 394
+bytes and saves EDI late. With both callers the 395-byte payload and all
+22 frame differences are unchanged. See
+`build/final-review/rectangle-profile-caller-context.log`.
