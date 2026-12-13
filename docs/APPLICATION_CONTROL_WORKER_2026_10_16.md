@@ -1,5 +1,24 @@
 # Application control worker `0x004081E0`
 
+## Initialize readiness from the captured scene
+
+Capture the previous scene once and initialize readiness from its low render
+bit, or zero when there is no scene. In the real merge this removes the
+pre-call store of one and the post-call AND against the stack field. VC8
+now emits the native `AND AL,1` and then stores the result. The complete
+worker shrinks from **774 to 769 bytes** against 771, with fewer byte
+differences. The frame and first 118 bytes stay exact. Both waits and the
+shared `SetEvent` remain; the 139-byte EH graph and rebased 78-byte catch
+and continuation still match. The catch is now two bytes early.
+
+A scalar readiness byte restores BL but loses the native startup clear
+and emits 767 bytes. Carrying the byte through the two wait latches also
+changes the frame. Grouping the three FPS samples or using them directly
+for the caption is neutral; evaluating caption enable before publishing
+the samples grows the body to 799 bytes. Keep the scene snapshot and work
+on the two back edges without separating the notification call. Evidence:
+`build/control-cont13/{selected-coverage.json,worker-layout-trials.log,scene-result-trials.log}`.
+
 ## Put the no-throw contract on the listener removal definition
 
 The merged worker now emits **774 bytes instead of 790**. Annotating the
