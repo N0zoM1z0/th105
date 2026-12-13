@@ -29,7 +29,10 @@ The same source in CIL with external setup, score, slot and RNG calls
 reproduces the 270-byte candidate. Linking all four real providers into
 that input keeps their bodies exact (6, 6, 16 and 27 bytes), but shortens
 finalization to 266 bytes and still uses AL for both booleans and EAX for
-the switch. Keep the ordinary COFF unit (`build/goal-21/arcade/{ExternalRoundInputs,RealRoundInputs}.compare.json`).
+the switch. The score getter alone accounts for the shorter body and changes
+the entry save from EDI to EBP. The match-setup getter and random roller,
+linked individually, both keep the 270-byte body and the costume mismatch.
+Keep the ordinary COFF unit. See `build/goal-21/arcade/RoundInputs*.compare.json`.
 
 ## Earlier controls: cdecl cleanups and register saves
 
