@@ -3874,8 +3874,8 @@ address,size,span_end,current_name,proposed_name,module,status,match_percent,cal
 0x006B1CC0,26,0x006B1CD9,sub_6B1CC0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B1CE0,526,0x006B1EED,sub_6B1CE0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B1EF0,997,0x006B22D4,sub_6B1EF0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B2380,302,0x006B24AD,sub_6B2380,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
-0x006B24B0,255,0x006B25AE,sub_6B24B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
+0x006B2380,302,0x006B24AD,sub_6B2380,BoostTraitsErrorMap_subscript,runtime,identified,0.00,__thiscall,,false,,docs/FINAL_CANDIDATE_REVIEW.md,,VC8 map subscript from int to string; complete body and unwind sections match.
+0x006B24B0,255,0x006B25AE,sub_6B24B0,BoostTraitsClassMap_subscript,runtime,identified,0.00,__thiscall,,false,,docs/FINAL_CANDIDATE_REVIEW.md,,VC8 map subscript from string to unsigned long; complete body and unwind sections match.
 0x006B25B0,5,0x006B25B4,sub_6B25B0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B25C0,403,0x006B2752,sub_6B25C0,,,unclassified,0.00,,,false,,IDA 1.06a auto-analysis candidate; boundary unreviewed,,
 0x006B2760,328,0x006B28A7,sub_6B2760,boost_regex_parse_basic,runtime,identified,0.00,__thiscall,bool parse_basic(void),false,,docs/FINAL_CANDIDATE_REVIEW.md,,Code ends at RET; full 392-byte COMDAT includes the compact switch payload.

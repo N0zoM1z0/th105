@@ -4530,6 +4530,25 @@ evidence = "Original immutable Boost non-instance source TU, unchanged release w
 required_body_hashes = [{ address = "0x006B4AB0", size = 163, sha256 = "4515c25ce373d6a19a3174d24a741c3f1658c36ee2af304967f21543a0a103bb" }, { address = "0x006B4B60", size = 86, sha256 = "f43f1333059344346c53dc1cf8f9f040d80482bf3a518c30056c046fc7528b75" }, { address = "0x006B4BE0", size = 87, sha256 = "60a3c2f029c8cbda49b372dcdea39fde26646f50fe0396f8dccf1a4cd79d2274" }, { address = "0x006B4E00", size = 39, sha256 = "5ccffcc6fe458b679b057c822a80345c3811acb429909c7b1e9cf4295ceab813" }, { address = "0x006B4E30", size = 39, sha256 = "b30b28881acfdaca52bdfa67d9d5c2186490bcf85f9984027a2e6904c3359716" }, { address = "0x006B5150", size = 87, sha256 = "ae6f79c57c528c677f709395490d708eb61c5f927e96cf1ed131f82c5d78c8d2" }, { address = "0x006B5220", size = 177, sha256 = "798efc2ad0e93f8eecebe5881dd38eda01f76359bb28cf2e71c5251c1f6dfd38" }, { address = "0x006B5470", size = 194, sha256 = "1635e15e196d27243955c997d26d1d464dbefdebca73db7d2491a84c7cb1d740" }]
 
 [[rules]]
+id = "vc8-boost-traits-map-subscripts-106a"
+addresses = ["0x006B2380", "0x006B24B0"]
+expected_count = 2
+expected_bytes = 557
+origin = "compiler_generated"
+subsystem = "std"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The stock synchronous-EH Boost traits constructor calls the two decorated VC8 map subscript methods. The same object reproduces each whole target COMDAT and both unwind sections. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [
+  { address = "0x006B2380", size = 302, sha256 = "2cc922c1df2a63a2d184e485c0028035e5deea96853c724dd20510e72f48c3f8" },
+  { address = "0x006B24B0", size = 255, sha256 = "bd5b4410856813915998da94f7279c849f9fb9adfc15fce11bdfa8f4bdba80cb" },
+]
+required_direct_edges = [
+  { caller = "0x006B3790", site = "0x006B3ACB", target = "0x006B2380" },
+  { caller = "0x006B3790", site = "0x006B3BD6", target = "0x006B24B0" },
+]
+
+[[rules]]
 id = "vc8-package-container-review-106a"
 addresses = ["0x0041C590", "0x0041C600", "0x0041CC40", "0x0041CDB0", "0x0041D3B0", "0x0041D3E0", "0x0041D440", "0x0041D4A0", "0x0041D720"]
 expected_count = 9

@@ -52,6 +52,16 @@ newly reviewed entries are:
   The two unwind actions call the string destructor and the folded
   `std::runtime_error` destructor at `0x006A4B30`.
 
+The Windows traits constructor at `0x006B3790` also identifies the checked
+`std::map` subscripts at `0x006B2380` (int to string, 302 bytes) and `0x006B24B0`
+(string to unsigned long, 255). The same unmodified Boost instance source
+needs the `boost-regex-checked-set-builders` unit's `/EHs` profile here;
+the release `/EHsc` object differs. Both full bodies match with relocations.
+The unwind sections match separately at `0x006BD070`/`0x006E3464` (43 and
+52 bytes) and `0x006BD0A0`/`0x006E3498` (35 and 44 bytes). Each map's pair
+cleanup is bound to its own specialization, not the neighboring map's
+pair destructor.
+
 ## Game and SDK lifetimes
 
 - The exact DirectInput shutdown at `0x0040D3F0` calls checked VC8 `vector<void

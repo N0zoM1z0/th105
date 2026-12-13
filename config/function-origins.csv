@@ -3874,8 +3874,8 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x006B1CC0,third_party,boost_regex,exclude,observed,boost-release-small-library-106a
 0x006B1CE0,third_party,boost_regex,exclude,observed,boost-release-library-106a
 0x006B1EF0,third_party,boost_regex,exclude,observed,boost-regex-basic-escape-collation-106a
-0x006B2380,unknown,,review,unknown,ida-1.06a-initial-inventory
-0x006B24B0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x006B2380,compiler_generated,std,exclude,observed,vc8-boost-traits-map-subscripts-106a
+0x006B24B0,compiler_generated,std,exclude,observed,vc8-boost-traits-map-subscripts-106a
 0x006B25B0,third_party,boost_regex,exclude,observed,boost-original-matcher-stack-dispatch-106a
 0x006B25C0,third_party,boost_regex,exclude,observed,boost-narrow-library-106a
 0x006B2760,third_party,boost_regex,exclude,observed,boost-regex-restart-parser-review-106a
