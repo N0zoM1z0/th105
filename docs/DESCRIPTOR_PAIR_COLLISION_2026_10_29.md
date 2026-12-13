@@ -1,99 +1,46 @@
 # Descriptor and group-B collision predicates, JP1.06a
 
-46BA10 and 46BCA0 now have complete selected source. Neither is exact and no
-new exact-byte credit is added. The preexisting independent origin rule pins
-both full native hashes, their connecting call and nine exact-helper calls.
+## Shape-pair predicate `0x0046BA10`
 
-## Shape-pair predicate 46BA10
+The 252-byte function matches in `cross-v106a-hit-geometry`, with canonical
+SHA-256 `3be2cc0099c532a34618e3294822af7e05ae13518319cfa40a2a0570b49e247f`.
+The two-return `RET 16` body ANDs the four coarse separations and uses bit 31
+to gate five short-circuited calls to the point predicate `0x0046B8B0`. These
+test the second shape's two box endpoints and two descriptor-offset points,
+and the first shape's initial point. A hit calls the 110-byte descriptor
+extent accumulator `0x0046B5E0` and returns 1.
 
-Native 252-byte SHA256:
-3be2cc0099c532a34618e3294822af7e05ae13518319cfa40a2a0570b49e247f.
-Selected 252-byte SHA256:
-6aa4877c05811598f24e932aed320dc9f14d758195aa949f86fe00615e1507f1.
-First mismatch+9 is broad-phase load/save scheduling.
+The same-TU helper context matters: the isolated candidate only emitted 232
+bytes. The original signed comparison also let VC8 combine the last AND
+into a TEST. The explicit bit-31 test restores the native instructions.
 
-All bytes form the complete two-return RET 16 body. Four coarse separation
-values are ANDed; bit 31 gates five short-circuited calls to the exact 142-byte
-point predicate 46B8B0. They test the second shape's two box endpoints, its two
-descriptor-offset points, and the first shape's initial point against the
-second descriptor. A hit calls the exact 110-byte pair-extent accumulator 46B5E0
-and returns 1; otherwise it returns 0. The retained source accurately expresses
-these paths. Replacing the signed comparison with the observed bit 31 test
-restores the target AND/TEST/JNS path and full 252-byte size, not exactness.
+## Group-B pair traversal `0x0046BCA0`
 
-The same-TU visibility matters: the isolated function emits 232 bytes, while
-its real HitGeometry context emits 250 before and 252 after the bit 31 correction.
-No fake inline/noinline rule is added. Four accepted same-TU helpers remain
-exact at 142/248/67/110 bytes in the final formal build.
+The complete 398-byte predicate matches in `exact-first-group-b-pair-collision`,
+with canonical SHA-256
+`16e4c866f3f10ab7056cc41a4e7d29389a94e62799d33384c1d00b406e146e4b`.
+The [shared second-count reference](GROUP_A_PAIR_COLLISION_2026_11_01.md)
+restores the native eager ESI save and argument load in both pair predicates.
 
-## Group-B pair traversal 46BCA0
+Both counts are signed bytes at `+0x1B0`. Each object has five group-B boxes
+starting at `+0x1B4` and five descriptor pointers at `+0x318`. The original
+source candidate cached the first descriptor across calls; the native loop
+reloads it at both call sites. With two descriptors it calls `0x0046BA10`;
+with one it calls `0x0046B7B0` with the shaped box first. Two plain boxes
+use the bitwise sign of the four separating gaps before calling
+`0x0046B3B0`. Both loops accumulate every result and the entry returns with
+`RET 8`.
 
-Native 398-byte SHA256:
-16e4c866f3f10ab7056cc41a4e7d29389a94e62799d33384c1d00b406e146e4b.
-Selected 398-byte SHA256:
-374065bab8dd3f6e5c4e3e5558ab51c058137dabd780fa4edb758f45d02b97e6.
-There are 44 differing byte positions, starting+20. The remaining differences
-are the placement of the saved second receiver and commutative broad-phase
-operand scheduling, including the corresponding restore order.
-
-The complete RET 8 body uses signed-byte counts at+1B0 and signed-byte nested
-indices. The actual group-B block contains five 16-byte boxes at+1B4 before
-group A begins+204, with five descriptor pointers at+318 before primary+32C.
-The new pointer-only typed view preserves these offsets with static assertions;
-it is not allocated or claimed as a complete CollisionObject class.
-
-For each pair, two descriptors select 46BA10; one descriptor selects 46B7B0
-with the shaped box first. Two plain boxes AND four separation values, check
-bit 31 and call 46B3B0 on a hit. Every pair contributes through bitwise OR;
-there is no early-success exit or added count clamp.
-
-The old unselected traversal cached the first descriptor across helper calls
-and kept common box pointers alive across branches. Native reloads the first
-descriptor at each call and computes the boxes within their actual branch.
-Restoring these lifetimes changes 321 to 354/360/379 bytes; typed arrays then
-restore 398 bytes and most of the full instruction stream. Replacing plain-box
-pointer uses by repeated raw address arithmetic grows 405 and is not selected.
-The outer for spelling and a single-expression AND control are byte-neutral.
-No register forcing, fabricated use, padding or native numerical test matrix
-is introduced. Equal length is not acceptance.
-
-## Commands and scope
-
+```sh
 scripts/repo-python scripts/build.py --unit cross-v106a-hit-geometry --compare --json
 scripts/repo-python scripts/build.py --unit exact-first-group-b-pair-collision --compare --json
+```
 
-Selected source is HitGeometry.cpp plus the new isolated GroupBPairCollision.cpp.
-GeometryGroups.cpp remains an unselected older traversal hypothesis for this
-address; no shared header or existing caller changes. The authored-origin rule is
-retained, with the connecting caller now recorded as source-present. Original
-source/class/TU spelling remains unknown.
+## Historical call-chain check
 
-## Complete bounded call-chain comparison, 2026-11-10
-
-The current nonexact pair predicate and point helper were checked together,
-not as independent formulas with mocked helper returns. Each world executes
-one complete root, all actual point tests, its actual descriptor accumulator
-and the native integer intersection accumulator at 46B3B0. The compiled world
-uses the current strictly relocated five HitGeometry bodies; the reference
-world uses the pinned Japanese 1.06a PE throughout. Execution outside these six
-reviewed functions fails the diagnostic.
-
-There are 4096 cases for the single-descriptor root 46B7B0 and 4096 for the
-pair root 46BA10. Half of each set draws coordinates/descriptor words from
--32..32; the other half uses zero, small signed values, signed extrema and
-positive/negative 2^30. The deterministic seed is 0x46BA10. These deliberately
-exercise machine-arithmetic boundaries and do not assert that every generated
-shape is a valid gameplay asset.
-
-All 8192 cases agree on the return value and complete 0x1000-byte owner state.
-Both worlds preserve the four input records, restore the expected RET 12/RET16
-stack and all four callee-saved registers. The single root reports 43 hits and
-the pair root 51. Both worlds execute 940 actual point-predicate calls and 94
-integer intersection accumulations. Every one of the pair root's five
-short-circuit corner sites is exercised, respectively 207, 195, 187, 181 and
-170 times in each world. No provider result or register packet is substituted.
-
-This establishes agreement for the sampled full call chains, including the recently
-corrected wrapping broad phase. It neither proves all integer inputs nor converts
-the 139/142-byte point or 252-byte nonexact pair candidate into exact functions. No
-executable source, mapping or acceptance ledger changes in this checkpoint.
+Before byte exactness, a bounded execution comparison exercised the two
+shape roots (`0x0046B7B0` and `0x0046BA10`) through their real point and extent
+helpers. All 8,192 cases agreed on returns and the complete owner state,
+including cases with extreme signed coordinates. All five short-circuit
+point calls were reached. This checked the wrapping-arithmetic correction;
+the byte-exact comparison above is the acceptance evidence.

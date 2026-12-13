@@ -1,4 +1,4 @@
-// Complete JP1.06a group-B pair predicate. 398/398 differs only in where ESI is saved.
+// Group-B pair traversal with native per-call descriptor reloads.
 #include "Collision.hpp"
 #include <stddef.h>
 namespace th105 {
@@ -24,10 +24,11 @@ int CollisionContext::test_group_b_against_group_b(
     CollisionObject *first,
     CollisionObject *second)
 {
+    const signed char &second_count = group_b(second)->count;
     int result = 0;
     for (signed char first_index = 0; first_index < group_b(first)->count; ++first_index) {
         if (group_b(first)->descriptors[first_index] != 0) {
-            for (signed char second_index = 0; second_index < group_b(second)->count; ++second_index) {
+            for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
                     group_b(second)->descriptors[second_index];
                 if (second_descriptor != 0)
@@ -40,7 +41,7 @@ int CollisionContext::test_group_b_against_group_b(
                         (&group_b(second)->boxes[second_index]));
             }
         } else {
-            for (signed char second_index = 0; second_index < group_b(second)->count; ++second_index) {
+            for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
                     group_b(second)->descriptors[second_index];
                 int hit;

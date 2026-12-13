@@ -28494,7 +28494,7 @@ source = "src/battle/GroupBPairCollision.cpp"
 object = "build/match-units/ExactFirst_GroupBPairCollision.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete398-byte group-B pair geometry predicate. Typed prepared arrays and per-call descriptor reloads preserve signed-byte nested loops and all extent-accumulating paths. Remains nonexact in saved-register lifetime and AABB arithmetic scheduling. docs/DESCRIPTOR_PAIR_COLLISION_2026_10_29.md."
+notes = "Exact 398-byte group-B pair traversal. Bind the second count once for both inner loops and reread each first descriptor at the call site. See docs/DESCRIPTOR_PAIR_COLLISION_2026_10_29.md."
 
 [[units.exact-first-group-b-pair-collision.functions]]
 address = "0x0046BCA0"
@@ -31056,7 +31056,7 @@ source = "src/battle/GroupAPairCollision.cpp"
 object = "build/match-units/ExactFirst_GroupAPairCollision.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Complete398-byte group-A/B traversal with exact-producer-backed typed arrays and native per-call first-descriptor reloads. Old cached321-byte hypothesis is unselected. New398 remains nonexact+20/44 positions; no allocation-control grid or prefix credit."
+notes = "Exact 398-byte group-A/B traversal. The second count reference places the eager ESI save and load after the first count comparison. The typed prepared arrays retain both first-descriptor reloads at the call sites."
 
 [[units.exact-first-group-a-pair-collision.functions]]
 address = "0x0046BB10"

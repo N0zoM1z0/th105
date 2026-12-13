@@ -1,5 +1,4 @@
-// Complete group-A/group-B traversal; native per-call descriptor reloads.
-// Whole 398/398 differs only in where ESI is saved; see GROUP_A_PAIR_COLLISION_2026_11_01.md.
+// Group-A/group-B traversal with native per-call descriptor reloads.
 #include "battle/Collision.hpp"
 #include <stddef.h>
 namespace th105 {
@@ -32,10 +31,11 @@ int CollisionContext::test_group_a_against_group_b(
     CollisionObject *first,
     CollisionObject *second)
 {
+    const signed char &second_count = prepared(second)->count_b;
     int result = 0;
     for (signed char first_index = 0; first_index < prepared(first)->count_a; ++first_index) {
         if (prepared(first)->descriptors_a[first_index] != 0) {
-            for (signed char second_index = 0; second_index < prepared(second)->count_b; ++second_index) {
+            for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
                     prepared(second)->descriptors_b[second_index];
                 if (second_descriptor != 0)
@@ -47,7 +47,7 @@ int CollisionContext::test_group_a_against_group_b(
                         (&prepared(first)->boxes_a[first_index]), prepared(first)->descriptors_a[first_index], (&prepared(second)->boxes_b[second_index]));
             }
         } else {
-            for (signed char second_index = 0; second_index < prepared(second)->count_b; ++second_index) {
+            for (signed char second_index = 0; second_index < second_count; ++second_index) {
                 ShapeWords *second_descriptor =
                     prepared(second)->descriptors_b[second_index];
                 int hit;
