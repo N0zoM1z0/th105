@@ -25,6 +25,14 @@ The 123-byte pool unwind replay is unchanged, with the guard still resolved
 by cleanup role. See `build/system-pool-cont14/` for the complete comparison,
 EH replay and scope controls.
 
+A scratch overload taking the real two-WORD `ResourceHandleToken`, by
+pointer or by reference, reproduces both complete callable bodies. The
+early read still emits 498 bytes and the late read still emits 499 with 22
+differences. Moving the returned pointer outside the guard's lexical
+scope is also neutral. Keep the packed-token caller and work on the
+index/counter order, not the token type or lock wrapper. See
+`build/final-review/pool-{true-token-owner,guard-result-lifetime}.log`.
+
 A disjoint pointer to the checked node value does not hoist the DWORD load.
 VC8 sinks it farther, past the handle-pointer reload. A disjoint pointer to
 the counter instead reverses the low-generation read and slot store.

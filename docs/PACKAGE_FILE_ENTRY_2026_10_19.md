@@ -45,6 +45,12 @@ index and size fields as one eight-byte representation gives the same
 result. Marking the output addresses disjoint instead increases the
 residual without moving the second filename out of EDX. See
 `build/final-review/package-{native-field-pair,disjoint-outputs}.log`.
+The exact neighboring registrar also uses ECX for the second filename
+(`0x0041BEE0`), but it advances the node through EAX before copying it to
+EDI. Inlining a tail helper that updates the opener's node by reference,
+as the registrar does, leaves the opener's EDX load unchanged. Keep the
+opener's direct ESI advance
+(`build/final-review/package-collision-walk-ownership.log`).
 
 Adding a borrowed offset field to the size/index snapshot leaves the seven
 register differences if the offset is still read into a value before the
