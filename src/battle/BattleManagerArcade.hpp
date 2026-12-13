@@ -1,13 +1,26 @@
 #pragma once
 
 #include "BattleManagerVirtuals.hpp"
+#include <list>
 
 namespace th105 {
 
-// Current CBattleManagerArcade constructor publishes vtable 0x006C154C after
-// CBattleManager construction. The fields below are exposed through accessors
-// because only their current offsets, not the intervening derived layout, are
-// yet proved.
+// The Arcade constructor at 0x00438D80 constructs this list at +0x5b4.
+// Keep the rest of the CBattleManager view partial.
+struct ArcadeOpponentProgress {
+    std::list<int> opponents_00;
+    unsigned int round_0c;
+    unsigned char fade_pending_10;
+    unsigned char unknown_11[3];
+};
+
+typedef char ArcadeOpponentProgress_round_offset[
+    offsetof(ArcadeOpponentProgress, round_0c) == 0x0c ? 1 : -1];
+typedef char ArcadeOpponentProgress_fade_offset[
+    offsetof(ArcadeOpponentProgress, fade_pending_10) == 0x10 ? 1 : -1];
+typedef char ArcadeOpponentProgress_extent[
+    sizeof(ArcadeOpponentProgress) == 0x14 ? 1 : -1];
+
 struct CBattleManagerArcade : CBattleManager {
     virtual void prepare_battle_setup_472110(MatchSetup *setup);
     virtual void transition_slot_34(int value);
@@ -16,15 +29,15 @@ struct CBattleManagerArcade : CBattleManager {
     void prepare_arcade_transition_473050();
     void finalize_arcade_round_473110();
 
-    __forceinline int &transition_resource_5bc()
+    ArcadeOpponentProgress &opponent_progress_5b4()
     {
-        return *reinterpret_cast<int *>(
-            reinterpret_cast<unsigned char *>(this) + 0x5bc);
+        return *reinterpret_cast<ArcadeOpponentProgress *>(
+            reinterpret_cast<unsigned char *>(this) + 0x5b4);
     }
 
     __forceinline unsigned char &fade_transition_pending_5c4()
     {
-        return *(reinterpret_cast<unsigned char *>(this) + 0x5c4);
+        return opponent_progress_5b4().fade_pending_10;
     }
 };
 

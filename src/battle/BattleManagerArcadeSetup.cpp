@@ -4,7 +4,6 @@
 #include "input/InputSelection.hpp"
 
 #include <deque>
-#include <list>
 
 namespace th105 {
 
@@ -22,8 +21,8 @@ struct PlayerSlotRecordArcadeSetupView {
 
 void CBattleManagerArcade::finalize_arcade_round_473110()
 {
-    std::list<int> &opponents = *reinterpret_cast<std::list<int> *>(
-        reinterpret_cast<unsigned char *>(this) + 0x5b4);
+    ArcadeOpponentProgress &progress = opponent_progress_5b4();
+    std::list<int> &opponents = progress.opponents_00;
     if (opponents.empty())
         return;
 
@@ -45,8 +44,7 @@ void CBattleManagerArcade::finalize_arcade_round_473110()
         setup->stage_04 = stage;
         setup->bgm_id_05 = static_cast<signed char>(get_bgm_for_character(character));
     } else {
-        switch (*reinterpret_cast<unsigned *>(
-            reinterpret_cast<unsigned char *>(this) + 0x5c0)) {
+        switch (progress.round_0c) {
         case 0:
         case 1:
             setup->stage_04 = 0;

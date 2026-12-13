@@ -89,7 +89,8 @@ void CBattleManagerArcade::prepare_arcade_transition_473050()
 
 int CBattleManagerArcade::run_info_phase_pipeline_472f10()
 {
-    if (fade_transition_pending_5c4() != 0) {
+    ArcadeOpponentProgress &progress = opponent_progress_5b4();
+    if (progress.fade_pending_10 != 0) {
         if (static_cast<unsigned char>(is_scene_fade_in_progress()) != 0)
             return 0;
         if (get_async_scene_load_request() != 0)
@@ -97,7 +98,7 @@ int CBattleManagerArcade::run_info_phase_pipeline_472f10()
 
         prepare_arcade_transition_473050();
         start_scene_fade_out(0xff000000u, 60);
-        fade_transition_pending_5c4() = 0;
+        progress.fade_pending_10 = 0;
         return 0;
     }
 
@@ -111,11 +112,11 @@ int CBattleManagerArcade::run_info_phase_pipeline_472f10()
     }
 
     if (phase_object_8c.status_08() <= 0) {
-        if (transition_resource_5bc() != 0 &&
+        if (!progress.opponents_00.empty() &&
             fighter_0c->terminal_finalize_4eb == 0) {
             fade_bgm(1000, 0);
             start_scene_fade_in(0xff000000u, 60);
-            fade_transition_pending_5c4() = 1;
+            progress.fade_pending_10 = 1;
         } else {
             transition_slot_34(6);
         }

@@ -1,5 +1,21 @@
 # Complete Arcade round finalization source
 
+## The transition tests the opponent list size
+
+`0x00438D80` constructs the checked opponent list at `this+0x5B4` and
+zeros its size at `+0x5BC`. The info-phase transition tests that size, not a
+separate resource field. The finalizer and info-phase pipeline now use the
+same typed view of the list, round counter and fade byte. Keep the existing
+receiver expressions in the exact preparation paths: sharing the local view
+there makes VC8 change the round store and the list-read schedule.
+
+The finalizer still has the same nine differences in the complete 308-byte
+comparison. The four affected exact bodies at `0x473050`, `0x473870`,
+`0x473520` and `0x473250` replay, including 79 and 82 bytes of owned EH for
+the setup and transition overrides and the five-byte deque destructor shim.
+See `build/final-review/arcade-typed-progress-{complete.log,eh.json}` and
+`build/final-review/cross-v106a-battle-manager-arcade-*-typed-progress-retained.json`.
+
 ## Publish the stage and BGM once in source
 
 Choose the stage inside the character branch, then publish it and look up
