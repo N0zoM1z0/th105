@@ -119,6 +119,32 @@ call identifies its 199-byte range-erase instance at `0x00413B10` or
 five skipped alignment bytes between the normal paths. Their two
 single-iterator erase targets are already identified separately.
 
+## UDP checked-access and GUID leaves
+
+The original wrappers kept the matching parents intact but did not establish
+which SDK operation VC8 had outlined. Three separate `exact-first-network-rejection`
+CIL trials now call the SDK functions directly and recover their full native
+bodies. The selected source is unchanged:
+
+- `0x004161E0`: call `endpoints_14c.clear()` from the actual connection-start
+  member and instantiate the stock `vector<NetworkReceiveAddress16>::clear`
+  out of line. C2 passes the vector in ESI. All 52 bytes agree after two
+  invalid-parameter calls and the typed range-erase call are rebound.
+- `0x00413740`: call the stock mutable `vector<NetworkReceivePeer20>::operator[]`
+  at the previously outlined request sites and retain the inline const
+  subscripts in the scan. The emitted member matches all 33 bytes, with
+  ESI receiver, EDI index and the invalid-parameter call. The trial uses
+  seven out-of-line calls rather than the target's eight; keep the selected
+  exact request body instead of adopting the trial.
+- `0x004152A0`: trace the key from `get_connect_key` at `0x0043ABA0` through
+  the two connect-menu sites and UDP initializer. Its constant at `0x006C161C`
+  is the Windows memory representation of the RFC 4122 version-4 GUID
+  `5ff7108f-cebf-45a6-91b7-74dc28fd7d96`, not an arbitrary 16-byte buffer.
+  Directly calling `IsEqualGUID` from the pinned `Guiddef.h`, outlined in
+  the CIL trial, emits all 148 native bytes. Both request calls remain at
+  offsets `+0x6F` and `+0x7D`. The spelling using `InlineIsEqualGUID` would
+  emit four comparisons instead of the observed expanded `memcmp`.
+
 ## Package vector and map
 
 The archive-store link separates the native `vector<string>` operations

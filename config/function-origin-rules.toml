@@ -4530,6 +4530,34 @@ evidence = "Original immutable Boost non-instance source TU, unchanged release w
 required_body_hashes = [{ address = "0x006B4AB0", size = 163, sha256 = "4515c25ce373d6a19a3174d24a741c3f1658c36ee2af304967f21543a0a103bb" }, { address = "0x006B4B60", size = 86, sha256 = "f43f1333059344346c53dc1cf8f9f040d80482bf3a518c30056c046fc7528b75" }, { address = "0x006B4BE0", size = 87, sha256 = "60a3c2f029c8cbda49b372dcdea39fde26646f50fe0396f8dccf1a4cd79d2274" }, { address = "0x006B4E00", size = 39, sha256 = "5ccffcc6fe458b679b057c822a80345c3811acb429909c7b1e9cf4295ceab813" }, { address = "0x006B4E30", size = 39, sha256 = "b30b28881acfdaca52bdfa67d9d5c2186490bcf85f9984027a2e6904c3359716" }, { address = "0x006B5150", size = 87, sha256 = "ae6f79c57c528c677f709395490d708eb61c5f927e96cf1ed131f82c5d78c8d2" }, { address = "0x006B5220", size = 177, sha256 = "798efc2ad0e93f8eecebe5881dd38eda01f76359bb28cf2e71c5251c1f6dfd38" }, { address = "0x006B5470", size = 194, sha256 = "1635e15e196d27243955c997d26d1d464dbefdebca73db7d2491a84c7cb1d740" }]
 
 [[rules]]
+id = "vc8-network-direct-sdk-leaves-106a"
+addresses = ["0x00413740", "0x004152A0", "0x004161E0"]
+expected_count = 3
+expected_bytes = 233
+origin = "compiler_generated"
+subsystem = "network"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The real receive/connection CIL graph directly calls the stock VC8 vector subscript and clear members and the Windows SDK IsEqualGUID function. Each emits the complete private target body. The connection key consumed by the request is a version-4 GUID copied from 0x006C161C, independent of the SDK equality byte match. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [
+  { address = "0x00413740", size = 33, sha256 = "896fd2d1d220dcb7e201f9585899f82334fd9d04962d7df76a58c812ea17530c" },
+  { address = "0x004152A0", size = 148, sha256 = "07f35d67c624a6a61eff8cd9328dedbca75cbeaaa173967e4073a6e08b7bef9f" },
+  { address = "0x004161E0", size = 52, sha256 = "b31d3ff82e5c5d81c397cdcc4f38083c7e12cfbbcf2a48dd7cbe97b930b53e1f" },
+]
+required_direct_edges = [
+  { caller = "0x00415560", site = "0x004156B8", target = "0x00413740", caller_status = "matching" },
+  { caller = "0x00415560", site = "0x004155CF", target = "0x004152A0", caller_status = "matching" },
+  { caller = "0x00415560", site = "0x004155DD", target = "0x004152A0", caller_status = "matching" },
+  { caller = "0x00415340", site = "0x004154D7", target = "0x004161E0", caller_status = "matching" },
+]
+required_dword_values = [
+  { address = "0x006C161C", value = "0x5FF7108F" },
+  { address = "0x006C1620", value = "0x45A6CEBF" },
+  { address = "0x006C1624", value = "0xDC74B791" },
+  { address = "0x006C1628", value = "0x967DFD28" },
+]
+
+[[rules]]
 id = "directinput-backend-global-lifetime-106a"
 addresses = ["0x0040D200", "0x0040D2A0"]
 expected_count = 2

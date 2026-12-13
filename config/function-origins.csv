@@ -444,7 +444,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00413390,authored_game,network,authored,observed,canonical-exact-authored
 0x00413420,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
 0x004136E0,compiler_generated,runtime,exclude,observed,vc8-stl-members-caller-identity-106a
-0x00413740,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x00413740,compiler_generated,network,exclude,observed,vc8-network-direct-sdk-leaves-106a
 0x00413770,compiler_generated,runtime,exclude,observed,generated-container-tail-aliases-106a
 0x00413780,authored_game,network,authored,observed,canonical-exact-authored
 0x00413820,authored_game,network,authored,observed,canonical-exact-authored
@@ -494,7 +494,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00414EB0,authored_game,ui,authored,observed,canonical-exact-authored
 0x00414F10,authored_game,ui,authored,observed,canonical-exact-authored
 0x00415050,authored_game,ui,authored,observed,canonical-exact-authored
-0x004152A0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x004152A0,compiler_generated,network,exclude,observed,vc8-network-direct-sdk-leaves-106a
 0x00415340,authored_game,network,authored,observed,network-udp-connection-authored-106a
 0x00415560,authored_game,network,authored,observed,network-udp-request-authored-106a
 0x00415AB0,authored_game,network,authored,observed,canonical-exact-authored
@@ -503,7 +503,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x00415D50,authored_game,network,authored,observed,canonical-exact-authored
 0x00415D60,authored_game,network,authored,observed,network-udp-connection-worker-authored-106a
 0x00416160,compiler_generated,network,exclude,observed,vc8-network-receive-endpoint-vector-106a
-0x004161E0,unknown,,review,unknown,ida-1.06a-initial-inventory
+0x004161E0,compiler_generated,network,exclude,observed,vc8-network-direct-sdk-leaves-106a
 0x00416220,compiler_generated,network,exclude,observed,vc8-network-request-multimap-insert-106a
 0x00416290,compiler_generated,network,exclude,observed,vc8-network-receive-endpoint-vector-106a
 0x00416320,compiler_generated,network,exclude,observed,vc8-network-receive-endpoint-vector-106a
