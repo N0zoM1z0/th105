@@ -27965,6 +27965,7 @@ source = "src/engine/D3DBackendListenerRemovalLinked.cpp"
 object = "build/match-units/ExactFirst_D3DBackendListenerRemoval.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
+linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }]
 link_data_targets = [
   "?g_d3d_backend@th105@@3UD3DBackend@1@A=d3d_backend_listener_runtime_address",
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
@@ -27977,7 +27978,7 @@ link_data_targets = [
   "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
   "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
 ]
-notes = "Complete global reset-listener removal source; real find/erase and critical-section providers. Whole140/140 remains nonexact from+10 argument lifetime and erase call ABI. No forced private helper ABI or exact credit."
+notes = "The wide-alignment CIL context restores the SDK erase's stacked receiver. Listener removal still has 37 differences in its 140-byte body, all before or at the listener equality check."
 
 [[units.exact-first-d3d-listener-removal-linked.functions]]
 address = "0x00414D50"
