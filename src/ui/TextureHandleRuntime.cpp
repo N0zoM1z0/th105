@@ -24,19 +24,18 @@ unsigned char TitleResourceManager::release_title_resource_handle(DesignTextureH
         static_cast<D3DUnknown *>(*texture)->Release();
         *texture = 0;
     }
-    reinterpret_cast<TextureTokenManager *>(this)->release(handle);
+    tokens_00.release(handle);
     return 1;
 }
 
 void **CHandleManager4::lookup_token(unsigned int packed_token)
 {
-    TextureTokenManager &manager = *reinterpret_cast<TextureTokenManager *>(this);
-    ScopedTextureTokenLock scope(&manager.lock_48);
+    ScopedTextureTokenLock scope(&tokens_00.lock_48);
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);
-    if (manager.generations_28.size() <= token.slot_00
-        || manager.generations_28[token.slot_00] != token.generation_02)
+    if (tokens_00.generations_28.size() <= token.slot_00
+        || tokens_00.generations_28[token.slot_00] != token.generation_02)
         return 0;
-    return manager.slots_18.at(token.slot_00);
+    return tokens_00.slots_18.at(token.slot_00);
 }
 } // namespace th105

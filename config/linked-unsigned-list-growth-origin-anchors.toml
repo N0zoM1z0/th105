@@ -2,7 +2,7 @@ schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 unit = "exact-first-bgm-service-lifetime"
 [source_pins]
-"src/assets/ResourceHandleManager.hpp" = "211e69b06bd3e529243444e4d1628730ed8d434e02d7f907d87a3019217e3f42"
+"src/assets/ResourceHandleManager.hpp" = "cbd1695428dfa8e78279c29a1ad609f4d7e3717bece1dd639bedb632c80d1850"
 "src/audio/BgmHandleResult.hpp" = "2f3e4d32d5d0a4a0748c9fa06d2cfc4ca37897abc15d52675348382a7d591ca6"
 "src/audio/BgmServiceLifetime.cpp" = "90d84d315879d20c4c8ba7510288b9dbb008da638bc2d4512e1f6832e2aa9e79"
 "src/audio/BgmStreamAllocation.cpp" = "d20a88b28ad04ff5d4b6cf15bffa49edd823653f5e31442a155772fdfab7a302"

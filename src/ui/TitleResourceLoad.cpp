@@ -17,11 +17,10 @@ unsigned *TitleResourceManager::load_texture(unsigned *result,const char *path,
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
-    TextureTokenManager *manager = reinterpret_cast<TextureTokenManager *>(this);
-    void **cell = manager->acquire(token);
+    void **cell = tokens_00.acquire(token);
     *cell = 0;
     if (TextureFileLoading::load(reinterpret_cast<DdsTexture9 **>(cell),path,width,height)<0) {
-        manager->release(packed_resource_token(token));
+        tokens_00.release(packed_resource_token(token));
         *result = 0;
         return result;
     }

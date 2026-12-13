@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ResourceHandleManager.hpp"
+#include "TextureTokenManager.hpp"
 
 namespace th105 {
 

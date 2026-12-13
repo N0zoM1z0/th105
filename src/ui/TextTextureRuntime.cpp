@@ -85,15 +85,14 @@ TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
-    TextureTokenManager &manager = *reinterpret_cast<TextureTokenManager *>(this);
-    void **cell = manager.acquire(token);
+    void **cell = tokens_00.acquire(token);
     *cell = 0;
     if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text,
             static_cast<TextTextureFontView *>(const_cast<void *>(config)), width, height,
             width_out, height_out) < 0) {
         unsigned packed;
         memcpy(&packed, &token, sizeof packed);
-        manager.release(packed);
+        tokens_00.release(packed);
         return TextureHandleResult();
     }
     TextureHandleResult result;

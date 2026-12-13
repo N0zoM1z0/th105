@@ -28,6 +28,18 @@ typedef char TextureTokenManagerGenerations[offsetof(TextureTokenManager, genera
 typedef char TextureTokenManagerFreeSlots[offsetof(TextureTokenManager, free_slots_38) == 0x38 ? 1 : -1];
 typedef char TextureTokenManagerLock[offsetof(TextureTokenManager, lock_48) == 0x48 ? 1 : -1];
 
+// The texture service adds eight binding-cache entries after the manager.
+struct CHandleManager4 {
+    TextureTokenManager tokens_00;
+    unsigned int cached_handles_64[8];
+
+    void **lookup_token(unsigned int packed_token);
+};
+
+typedef char TextureServiceExtent[sizeof(CHandleManager4) == 0x84 ? 1 : -1];
+typedef char TextureServiceTokenOffset[offsetof(CHandleManager4, tokens_00) == 0 ? 1 : -1];
+typedef char TextureServiceCacheOffset[offsetof(CHandleManager4, cached_handles_64) == 0x64 ? 1 : -1];
+
 class ScopedTextureTokenLock {
 public:
     explicit ScopedTextureTokenLock(CriticalSectionWrapper *lock) : lock_(lock)

@@ -40,6 +40,18 @@ append `0x0040DCF0` and 143-byte checked insert `0x0040DEE0` match as well
 still specializes the insert call. The Design loader itself retains its 53
 stack-displacement differences; matching its callee did not change the frame.
 
+## Give the texture service a typed token member
+
+The texture service's `0x84`-byte runtime view now contains the real
+`TextureTokenManager` at offset zero, followed by eight cached bindings at
+`+0x64`. Title and text loads, lookup, and release use that member rather
+than casting the enclosing object to a different class. The 31 canonical
+CSV hashes are unchanged. The full merged loader matches the standalone
+payload, including the seven jump words and 120 EH bytes; its only remaining
+differences are the same 53 stack displacements. The shared acquisition and
+all four call edges still replay exactly. See
+`build/design-rectangle-live/typed-manager-17/{merged-loader,merged}.json`.
+
 ## Native resource-manager lifetime types
 
 The separate wave and texture lifetime sources now use the global

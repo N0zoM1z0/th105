@@ -2,7 +2,7 @@ schema_version = 1
 target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e"
 unit = "cross-v106a-network-winsock-send-client"
 [source_pins]
-"src/assets/ResourceHandleManager.hpp" = "211e69b06bd3e529243444e4d1628730ed8d434e02d7f907d87a3019217e3f42"
+"src/assets/ResourceHandleManager.hpp" = "cbd1695428dfa8e78279c29a1ad609f4d7e3717bece1dd639bedb632c80d1850"
 "src/engine/AngleLookup.cpp" = "d121c701beae20401dc3ab6902d7a9a620f734fd3e04c062db9d44f27dd62ee3"
 "src/engine/CriticalSectionWrapper.hpp" = "4d5b4b8731d7fe40d8827900b877c012d12f12b6bf349153c2c9995673fbb3c5"
 "src/library/UnsignedIntDeque.cpp" = "b786a31bf60b08b5302b9f03110eea452c6001af416286653d2d6c2d36a2a838"

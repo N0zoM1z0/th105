@@ -38,7 +38,8 @@ timeout 120s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
 ```
 
-See `build/design-owner-live/token-runtime/exact-first-csv-file-loading.json`.
+The same complete payload has now been verified in the real CSV/wave merge
+(`build/design-rectangle-live/typed-manager-17/merged-loader.json`).
 Start with the lifetimes that create stack-color ties. Early token packing
 and a direct copy to the output still give the token four presort references;
 the existing group order does not move. The inverse

@@ -1,6 +1,6 @@
 #include "Tile.hpp"
 #include "engine/RenderModeManager.hpp"
-#include "assets/ResourceHandleManager.hpp"
+#include "assets/TextureTokenManager.hpp"
 
 #include <stddef.h>
 

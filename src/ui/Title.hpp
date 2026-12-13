@@ -1,6 +1,6 @@
 #pragma once
 
-#include "assets/ResourceHandleManager.hpp"
+#include "assets/TextureTokenManager.hpp"
 #include "engine/TextureHandleValue.hpp"
 #include "../engine/SceneBase.hpp"
 #include "MenuCursor.hpp"
