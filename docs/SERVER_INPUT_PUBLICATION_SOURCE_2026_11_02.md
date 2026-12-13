@@ -18,6 +18,15 @@ EBX after the early branch: the target uses EBP for the masked input and EBX
 for the history-trim zero. See `build/server-publish-current/typed-window-{18,audit-18}.json`
 and `linked-18.log` in the same directory.
 
+Moving the outer lock pointer into a reference or a small receiver object
+leaves the 407-byte candidate unchanged. Reusing a single deque reference
+through both insertion and trimming instead shrinks it to 394 bytes and
+moves the trim and send sites. An explicit guarded `do`/`while` preserves
+the 407-byte body; writing a nested two-pop loop emits 397 bytes. Keep the
+separate packet accesses and two direct pops while isolating the current
+sample's register lifetime. See
+`build/goal-21/server/{outer-lock-and-history,history-trim-pairs}.log`.
+
 ## November 8: use real short values at deque boundaries
 
 The publisher now passes actual `short` temporaries to `deque<short>` instead

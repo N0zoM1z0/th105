@@ -41,6 +41,12 @@ flags through the load. The control is not selected. See
 `build/pair-current/goal-entry-cmp-before-load.log` and
 `goal-receiver-{baseline,early}-shrink.log`.
 
+`/Og-` turns off the shrink-wrap gate but also outlines the box view and
+changes the function more broadly. Inlining just that view still leaves
+572 bytes in each predicate. `/Ox` with and without SSE reproduces both
+398-byte baselines. Keep global optimization and work on the entry load
+rather than disabling the whole pass (`build/goal-21/pair/shrink-wrap-*.log`).
+
 ## DWORD arithmetic in both group predicates
 
 Both 398-byte predicates now subtract the coarse box gaps as `unsigned`

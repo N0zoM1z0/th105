@@ -44,6 +44,13 @@ question is whether a different real constructor or cleanup boundary can
 shift the two priorities. See `build/goal-21/pool/{weather,system-early,system-selected}-color.log`
 and `{branch-publication,fresh-color}.log` in the same directory.
 
+Putting the real `AnimationSpriteState` constructor in the pool's COFF input
+leaves both slot-read candidates unchanged; the constructor still matches
+all 79 bytes. A named generation-vector destination changes the store
+schedule but does not fix the early slot's register assignment. Binding
+only its index or the placement pointer by value is byte-neutral. See
+`build/goal-21/pool/{real-ctor-coff,generation-entry-view}.log`.
+
 ## Verify the vtable installed by both construction paths
 
 The pool object emits the four-slot `SystemEffectObject` table at
