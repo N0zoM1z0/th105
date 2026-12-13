@@ -84,13 +84,20 @@ the object is 40ab7cf6. Its existing accepted 147-byte46C9E0 member replays
 exact, while the existing 164-byte46C930 member retains its+52 narrowing
 residual. Adding this comparison does not turn either pending member exact.
 
-For `0x0046C930`, binding a const reference to the promoted collision result
-does emit the native zero-extending load, but into ECX instead of EDX. It
-also moves the earlier byte decrement ahead of result publication and changes
-the later event/effect registers. Simple promoted locals and inline setter
-or getter controls retain the original word move. Neither control is a
-better match; see `build/info-combo-work/collision-wide-ref.json` and the
-neighboring helper comparisons.
+For the separate `0x0046C930` interaction, the complete 164-byte replay
+differs only at `0x0046C982`: VC8 emits `mov dx,[eax+0x2a]` where the target
+uses `movzx edx,[eax+0x2a]`. Both store DX to the same WORD field. RTM COFF
+against the same headers, and a small SP1 LTCG link with the same call
+bindings, retain those two differing opcode bytes. Ordinary promotion and a
+two-byte representation copy both narrow back to the word load.
+
+Binding the promoted value to a const reference retains the full-width load,
+but into ECX. It also moves the byte decrement before the status store and
+changes the registers for the subsequent event and effect calls. Naming the
+old slot value or borrowing the frame for both WORD reads doesn't undo that
+permutation. Keep the two-byte baseline and trace register allocation with the
+widened temporary before changing any field types. See
+`build/goal-21/response/{baseline.json,ltcg.json,ordering.log}`.
 
 ## Native execution and counterexample
 

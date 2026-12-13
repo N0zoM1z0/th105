@@ -25,6 +25,13 @@ The 123-byte pool unwind replay is unchanged, with the guard still resolved
 by cleanup role. See `build/system-pool-cont14/` for the complete comparison,
 EH replay and scope controls.
 
+A disjoint pointer to the checked node value does not hoist the DWORD load.
+VC8 sinks it farther, past the handle-pointer reload. A disjoint pointer to
+the counter instead reverses the low-generation read and slot store.
+An explicit checked `--end()` keeps the original residual. Keep the two
+lookups and trace the slot's live range across the counter wrap rather than
+adding alias annotations (`build/goal-21/pool/probe.log`).
+
 ## Verify the vtable installed by both construction paths
 
 The pool object emits the four-slot `SystemEffectObject` table at

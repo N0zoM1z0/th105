@@ -154,3 +154,11 @@ sets that flag because the function takes the address of `vertices`, an
 the vertex type both leave the flag set. So either the target's vertex storage is
 typed differently, or the target function is not inherited and its shrink-wrap
 gate fails for another reason; both give the same bytes. The source is unchanged.
+
+A word-packed stream and a byte stream written with typed copies both retain
+the 22 frame differences when the rectangle is built without a stack cookie.
+With `/GS`, byte storage adds a cookie of its own. Placement-constructing the
+four vertices in aligned byte storage with `/GS-` instead self-aligns the
+frame and emits 382 bytes. Replacing the vertex array's representation does
+not remove just the inherited pad. See
+`build/goal-21/rectangle/{storage,gs-off}.log`.
