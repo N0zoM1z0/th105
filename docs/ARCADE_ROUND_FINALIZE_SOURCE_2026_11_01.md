@@ -1,26 +1,25 @@
 # Complete Arcade round finalization source
 
-## The separate stack pops come from LTCG (2026-12-09)
+## Separate cdecl cleanups and register saves
 
-The two `add esp,4` after each cdecl call are an LTCG result. A scratch
-`/GL` link of `BattleManagerArcadeSetup.cpp` with
-`CharacterStageBgmLookup.cpp` as a second CIL input emits all five pops
-separately, as the target does. Then only the register assignment and the
-prologue still differ. COFF, and LTCG with every callee undefined, merge them
-into `add esp,8`. A COFF match is therefore impossible; the function needs a
-linked unit with the stage/BGM lookups visible and `selector_random_roll`
-out of line. (`OutcomeRandom.cpp` as CIL inlines it.)
+Linking the real stage/BGM getters as CIL reproduces the five separate
+`add esp,4` instructions. It also makes the caller self-align and save all
+three registers at entry, emitting 280 code bytes. The native 270-byte
+function saves EDI before the empty-list guard and EBP/ESI afterward.
+Moving only the getters' actual SDK `find` instantiation to COFF removes
+the self-alignment, but restores the two merged `add esp,8` instructions.
+That link reproduces the 264-byte COFF candidate and its switch payload
+exactly. The open question is what keeps the two cleanups separate without
+forcing the aligned frame. Inlining `selector_random_roll` is not the answer:
+the original calls its out-of-line body.
 
-The remaining difference is the register assignment: the target keeps `this` in EDI and
-the opponent character in EBP, while VC8 picks EBP and EDI. Six COFF
-spellings leave it unchanged: a non-const or `*begin()` character, `size() == 0`,
-an `int` switch index and a named slot pointer. A const-reference character
-regresses to 255. This matters under LTCG too. With the exact caller
-`transition_slot_34` `0x00473250` exported, LTCG passes `this` in the callee-saved
-register the body uses (EBX in the scratch build). From the
-`MdmFlexParams` rule seen on the UDP request, a body that keeps `this` in EDI
-should fall back to ECX plus `mov edi,ecx`, as the target does; that is
-untested.
+The target keeps `this` in EDI and the opponent character in EBP. Naming
+roles for the checked list, round field and player slots keeps VC8's
+opposite allocation. Joining the actual transition caller in CIL without
+exporting finalization instead specializes its receiver to EBX and still
+self-aligns. Keep the current source and ordinary receiver boundary until
+both the cleanup and register-save differences are separated. See
+`build/goal-21/arcade/{base.json,outlined.json,lifetimes.log}`.
 
 The existing CBattleManagerArcade::finalize_arcade_round_473110 is now formally
 authored/source-present. No C++ statement, header, compiler flag or helper
