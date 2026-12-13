@@ -1,5 +1,6 @@
 #include "engine/Sprite.hpp"
 #include "ProfileUiInfrastructure.hpp"
+#include "DesignBaseLifetime.hpp"
 #include "ProfileMenu.hpp"
 #include "Title.hpp"
 #include "UiPrimitives.hpp"
@@ -34,10 +35,6 @@ extern unsigned char g_ui_selection_snapshot;
 extern unsigned char g_ui_selection_fade;
 extern unsigned char g_profile_network_pair;
 extern std::list<UiSelectionMenu *> g_ui_selection_menu_stack;
-extern ProfileRenderListView g_profile_menu_background;
-extern ProfileRenderListView g_profile_overlay_list;
-extern ProfileRenderListView g_profile_footer_background;
-extern ProfileRenderListView g_profile_player_list;
 extern UiDesignObject *g_profile_player_buttons[2];
 extern DesignTextureHandle g_profile_back_texture;
 extern DesignTextureHandle g_profile_cursor_texture;
@@ -70,8 +67,8 @@ bool __cdecl render_profile_ui_frame()
             (static_cast<unsigned int>(g_ui_selection_fade) << 24) |
             0x00ffffffu;
         draw_profile_overlay(g_ui_selection_fade);
-        g_profile_menu_background.set_color(color);
-        g_profile_menu_background.render();
+        g_profile_menu_background.CDesignBase::set_color(color);
+        g_profile_menu_background.CDesignBase::render();
 
         CSprite *players[2];
         if (get_network_session() && g_profile_network_pair) {
@@ -109,10 +106,10 @@ unsigned char __cdecl shutdown_profile_ui()
     trim_profile_ui_menu_stack();
     reinterpret_cast<ProfileNameListShutdownView *>(&g_profile_name_list)
         ->shutdown();
-    g_profile_overlay_list.clear();
-    g_profile_menu_background.clear();
-    g_profile_player_list.clear();
-    g_profile_footer_background.clear();
+    g_profile_overlay_list.CDesignBase::virtual_cleanup();
+    g_profile_menu_background.CDesignBase::virtual_cleanup();
+    g_profile_player_list.CDesignBase::virtual_cleanup();
+    g_profile_footer_background.CDesignBase::virtual_cleanup();
     g_title_resource_manager.release_title_resource_handle(g_profile_back_texture);
     g_title_resource_manager.release_title_resource_handle(
         g_profile_list_seat_texture);

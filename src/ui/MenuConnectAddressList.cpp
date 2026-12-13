@@ -1,4 +1,5 @@
 #include "assets/FileReader.cpp"
+#include "ProfileUiFont.hpp"
 #include "ui/Title.hpp"
 #include "ui/Tile.hpp"
 #include "input/InputSelection.hpp"
@@ -6,7 +7,7 @@
 #include <string>
 #include <cstring>
 extern "C" const char connect_address_list_path[];
-extern "C" unsigned char profile_editor_records[];
+
 namespace th105 {
 struct AddressFileHandleView { void *vtable; FileHandle file; unsigned last; };
 class CMenuConnectAddressListView {
@@ -50,7 +51,7 @@ bool CMenuConnectAddressListView::load_address_list_443130()
   ++i;
  }
  delete[] buffer;
- texture=g_title_resource_manager.create_text_texture(text.c_str(),profile_editor_records,256,256,0,0).value;
+ texture=g_title_resource_manager.create_text_texture(text.c_str(),&profile_editor_records,256,256,0,0).value;
  tile.set_texture(texture,0,0,256,16);
  cursor.bind_vertical(reinterpret_cast<CInputManager *>(get_combined_menu_input()),rows.size(),1);
  return true;

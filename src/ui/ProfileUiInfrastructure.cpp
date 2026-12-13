@@ -2,6 +2,7 @@
 #include "ProfileMenu.hpp"
 #include "UiPrimitives.hpp"
 #include "ProfileUiInfrastructure.hpp"
+#include "DesignBaseLifetime.hpp"
 
 #include "../engine/RenderModeManager.hpp"
 #include "../input/InputManager.hpp"
@@ -18,9 +19,6 @@ extern UiDesignObject *g_profile_message_choice_b;
 extern UiDesignObject *g_profile_message_choice_c;
 extern UiDesignObject *g_profile_message_choice_d;
 extern MenuCursorState g_profile_global_cursor;
-extern ProfileRenderListView g_profile_overlay_list;
-extern ProfileRenderListView g_profile_footer_background;
-extern ProfileRenderListView g_profile_player_list;
 extern UiDesignObject *g_profile_player_anchor;
 
 void hide_profile_message()
@@ -56,15 +54,15 @@ void draw_profile_overlay(unsigned char alpha)
         480.0f,
         (3 * alpha / 4) << 24,
         1);
-    g_profile_overlay_list.set_color(
+    g_profile_overlay_list.CDesignBase::set_color(
         (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
-    g_profile_overlay_list.render();
+    g_profile_overlay_list.CDesignBase::render();
 }
 
 void CProfileMenu::render_profile_menu_footer()
 {
     if (g_profile_message_main->enabled) {
-        g_profile_footer_background.render();
+        g_profile_footer_background.CDesignBase::render();
         g_profile_message_sprite.render(
             static_cast<float>(g_profile_message_main->x + 4.0),
             static_cast<float>(g_profile_message_main->y + 10.0));
@@ -102,7 +100,7 @@ extern "C" void __stdcall render_menu_list(bool alternate)
 void Menu::render_profile_player_slot(
     PlayerSlotRecord *player, float x, float y)
 {
-    g_profile_player_list.render_offset(x, y);
+    g_profile_player_list.CDesignBase::render_offset(x, y);
     UiDesignObject *anchor = g_profile_player_anchor;
     reinterpret_cast<CSprite *>(
         reinterpret_cast<unsigned char *>(player) + 4)->render(

@@ -91,7 +91,7 @@ _g_scene_mode,0x006E694C,16000000,0,IDA 1.06a CProfileMenu ctor stores scene mod
 ??_7CProfileMenu@th105@@6B@,0x006C2484,e0d64400,0,IDA 1.06a CProfileMenu ctor writes off_6C2484 as its vtable; attested 2026-08-21,address
 ??1GuideOverlay@th105@@QAE@XZ,0x0043F330,6aff685b,0,IDA 1.06a CProfileMenu ctor passes sub_43F330 as GuideOverlay vector destructor; attested 2026-08-21,address
 ??0GuideOverlay@th105@@QAE@XZ,0x0043F540,8bc133c9,0,IDA 1.06a CProfileMenu ctor passes sub_43F540 as GuideOverlay vector constructor; attested 2026-08-21,address
-_profile_editor_records,0x006FD0B8,00000000,0,IDA 1.06a CProfileMenu ctor initializes 24 profile-editor records from this shared storage; attested 2026-08-21,address
+_profile_editor_records,0x006FD0B8,00000000,0,Shared Profile UI TextFontOwner194; startup at 0x006BEC50 calls the 0x00411430 constructor and registers cleanup at 0x006BF1D0,address
 _profile_menu_design_path,0x006C2494,646174612f70726f66696c652f70726f66696c652e64617400,0,IDA 1.06a CProfileMenu ctor loads the NUL-terminated data/profile/profile.dat design path from this address; attested 2026-08-21,address
 _g_active_menu_input,0x006FD030,00000000,0,IDA 1.06a CProfileMenu ctor reads this shared active-menu-input pointer and uses +0x3C when non-null; attested 2026-08-21,address
 __real@43800000,0x006C197C,00008043,0,TH105 1.06a current target identifies 256.0f at 0x006C197C; attested 2026-08-21,literal
@@ -434,15 +434,15 @@ __imp__CopyFileA@12,0x006C0048,ea522e00,0,TH105 1.06a PE import table maps 0x006
 ?g_profile_message_choice_b@th105@@3PAUUiDesignObject@1@A,0x006FD038,00000000,0,Current Profile UI initialization/message helpers independently read/write loader-zero state at 0x006FD038; canonical mapped zero bytes attested 2026-08-22,address
 ?g_profile_message_choice_c@th105@@3PAUUiDesignObject@1@A,0x006FD03C,00000000,0,Current Profile UI initialization/message helpers independently read/write loader-zero state at 0x006FD03C; canonical mapped zero bytes attested 2026-08-22,address
 ?g_profile_message_choice_d@th105@@3PAUUiDesignObject@1@A,0x006FD040,00000000,0,Current Profile UI initialization/message helpers independently read/write loader-zero state at 0x006FD040; canonical mapped zero bytes attested 2026-08-22,address
-?g_profile_overlay_list@th105@@3UProfileRenderListView@1@A,0x006FD07C,00000000,0,Current profile overlay renderer uses loader-zero render-list object at 0x006FD07C; target draw_profile_overlay calls set-color/render on this receiver; attested 2026-08-22,address
-?g_profile_footer_background@th105@@3UProfileRenderListView@1@A,0x006FD294,00000000,0,Current profile footer renderer uses loader-zero render-list object at 0x006FD294 before drawing message sprite; attested 2026-08-22,address
+?g_profile_overlay_list@th105@@3VCDesignBase@@A,0x006FD07C,00000000,0,Profile overlay CDesignBase; startup 0x006BECD0 and cleanup 0x006BF270,address
+?g_profile_footer_background@th105@@3VCDesignBase@@A,0x006FD294,00000000,0,Profile footer CDesignBase; startup 0x006BED30 and cleanup 0x006BF260,address
 ?g_profile_message_sprite@th105@@3UProfileSpriteView@1@A,0x006E69F0,68066c00,0,Current profile UI helpers use CSprite-like object at 0x006E69F0 whose initial vptr is 0x006C0668; canonical bytes attested 2026-08-22,address
 __real@42b00000,0x006C1884,0000b042,0,Current profile character-list renderer uses 88.0f at 0x006C1884; canonical bytes attested 2026-08-22,literal
 __real@43b00000,0x006C1880,0000b043,0,Current profile character-list renderer uses 352.0f at 0x006C1880; canonical bytes attested 2026-08-22,literal
 __real@43c20000,0x006C186C,0000c243,0,Current profile character-list renderer uses 388.0f at 0x006C186C; canonical bytes attested 2026-08-22,literal
 __real@43c40000,0x006C1868,0000c443,0,Current profile character-list renderer uses 392.0f at 0x006C1868; canonical bytes attested 2026-08-22,literal
 ?g_profile_character_background@th105@@3UProfileSpriteView@1@A,0x006E6B30,68066c00,0,Current profile character-list renderer calls CSprite render on object 0x006E6B30 whose initial vptr is 0x006C0668; attested 2026-08-22,address
-?g_profile_player_list@th105@@3UProfileRenderListView@1@A,0x006FD048,00000000,0,Current profile player-slot helper renders loader-zero UI list object at 0x006FD048 before rendering the player sprite; attested 2026-08-22,address
+?g_profile_player_list@th105@@3VCDesignBase@@A,0x006FD048,00000000,0,Profile player list CDesignBase; startup 0x006BED10 and cleanup 0x006BF250,address
 ?g_profile_player_anchor@th105@@3PAUUiDesignObject@1@A,0x006FCFF8,00000000,0,Current profile player-slot helper reads loader-zero UiDesignObject pointer at 0x006FCFF8 for x/y anchor offsets; attested 2026-08-22,address
 __real@4056000000000000,0x006C0858,0000000000005640,0,Current profile player-slot helper adds IEEE-754 double 88.0 from 0x006C0858 to player sprite x; canonical bytes attested 2026-08-22,literal
 ?g_profile_tile@th105@@3UProfileTileView@1@A,0x006E6A88,18076c00,0,Current profile tile-list renderer calls CTile render on object 0x006E6A88 whose initial vptr is 0x006C0718; canonical bytes attested 2026-08-22,address
@@ -460,7 +460,7 @@ _profile_menu_window_path,0x006C18F8,646174612f6d656e752f6d656e7557696e646f772e6
 _profile_menu_profile_edit_path,0x006C18D8,646174612f6d656e752f6d656e7550726f66696c65456469742e64617400,0,Current 1.06a profile UI initializer loads target-owned data/menu/menuProfileEdit.dat from 0x006C18D8; canonical bytes attested 2026-08-22,address
 _profile_cursor_path,0x006C18C0,646174612f6d656e752f637572736f722e626d7000,0,Current 1.06a profile UI initializer loads target-owned data/menu/cursor.bmp from 0x006C18C0; canonical bytes attested 2026-08-22,address
 _profile_list_seat_path,0x006C18A0,646174612f6d656e752f70726f66696c655f6c6973745f736561742e626d7000,0,Current 1.06a profile UI initializer loads target-owned data/menu/profile_list_seat.bmp from 0x006C18A0; canonical bytes attested 2026-08-22,address
-?g_profile_menu_background@th105@@3UProfileRenderListView@1@A,0x006FD24C,00000000,0,Current 1.06a profile UI init/render/shutdown paths share loader-zero render-list object at 0x006FD24C; canonical mapped zero prefix attested 2026-08-22,address
+?g_profile_menu_background@th105@@3VCDesignBase@@A,0x006FD24C,00000000,0,Profile menu background CDesignBase; startup 0x006BECF0 and cleanup 0x006BF240,address
 ?g_profile_message_cursor@th105@@3UMenuCursorState@1@A,0x006FD018,00000000,0;4;8;12;16,Current 1.06a profile UI initializer owns a second loader-zero MenuCursorState at 0x006FD018 and initializes all five dword fields; attested 2026-08-22,address
 ?g_profile_cursor_texture@th105@@3UDesignTextureHandle@1@A,0x006FD0B4,00000000,0,Current 1.06a profile UI initializer publishes cursor.bmp packed texture handle to loader-zero cell 0x006FD0B4; shutdown releases the same cell; attested 2026-08-22,address
 ?g_profile_list_seat_texture@th105@@3UDesignTextureHandle@1@A,0x006FD280,00000000,0,Current 1.06a profile UI initializer publishes profile_list_seat.bmp packed texture handle to loader-zero cell 0x006FD280; shutdown releases the same cell; attested 2026-08-22,address

@@ -1,12 +1,12 @@
 #include "ProfileMenu.hpp"
 #include "ProfileUiInfrastructure.hpp"
+#include "ProfileUiFont.hpp"
 
 #include "../input/InputManager.hpp"
 
 extern "C" void __cdecl dispatch_indexed_event(unsigned int index);
 extern "C" bool __cdecl is_menu_initial_press(
     unsigned char key, bool modifier_a, bool modifier_b, bool modifier_c);
-extern "C" unsigned char profile_editor_records[];
 
 namespace th105 {
 
@@ -28,7 +28,7 @@ void Menu::show_profile_result(const char *message)
 
     g_profile_message_texture =
         g_title_resource_manager.create_text_texture(
-            message, profile_editor_records, 512, 32, 0, 0);
+            message, &profile_editor_records, 512, 32, 0, 0);
 
     g_profile_message_sprite.set_texture(
         g_profile_message_texture, 0, 0, 307, 18);
@@ -42,7 +42,7 @@ void Menu::show_profile_message(const char *message, bool alternate)
 
     g_profile_message_texture =
         g_title_resource_manager.create_text_texture(
-            message, profile_editor_records, 512, 32, 0, 0);
+            message, &profile_editor_records, 512, 32, 0, 0);
 
     g_profile_message_sprite.set_texture(
         g_profile_message_texture, 0, 0, 307, 18);

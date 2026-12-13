@@ -1,4 +1,5 @@
 #include "CNumberRuntime.hpp"
+#include "ProfileUiFont.hpp"
 #include "MenuConnectStateRuntime.hpp"
 #include "Title.hpp"
 #include "UiPrimitives.hpp"
@@ -8,7 +9,7 @@
 #include <deque>
 #include <string>
 
-extern "C" unsigned char profile_editor_records[];
+
 extern "C" const char connect_ctor_initial_text[];
 extern "C" const char connect_ctor_design_path[];
 
@@ -65,7 +66,7 @@ CMenuConnect::CMenuConnect()
 
     texture_060.value = g_title_resource_manager.create_text_texture(
         connect_ctor_initial_text,
-        profile_editor_records,
+        &profile_editor_records,
         256,
         256,
         0,

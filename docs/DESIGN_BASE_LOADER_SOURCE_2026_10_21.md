@@ -4,6 +4,26 @@ Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
 The complete loader at `0040B000..0040BA69` remains nonexact.
 
+## All four direct calls now reach the real loader
+
+`initialize_profile_ui` (`0x0043FCA0`) makes the four native direct calls to
+`0x0040B000`. Use qualified `CDesignBase::load` calls on the four actual
+`CDesignBase` globals, not the method-only Profile list view. The native
+startup and cleanup edges also identify the adjacent shared font at
+`0x006FD0B8` as the same `TextFontOwner194` used by the renderer. The Profile
+initializer calls its real `configure` at `0x0043FD89`.
+
+The joined VC8 image matches all 666 caller bytes, 19 relative calls, and 46
+absolute fields (14 internal HIGHLOW). The four loader calls at `0x0043FD98`,
+`0x0043FDA7`, `0x0043FDEB`, and `0x0043FE55` reach the same unexported CIL body.
+The five globals have source-owned zero storage and exact 22-byte startup and
+10-byte cleanup bodies with the selected CRT table entries replayed. Native
+spacing between the globals and between the font and Design initializers
+still needs final placement. Adding these callers leaves the loader payload
+unchanged at 53 stack displacements; the 57 CSV merge regions and shared
+resource-token proof still pass. See
+`build/design-profile-cont18/{join.py,verify-profile.py,joined-profile-proof.json,loader.json,merged-range.json}`.
+
 ## Use the owned design for both result-screen lookups
 
 The result-screen constructor `0x00454C70` calls `CDesignBase::find_object`

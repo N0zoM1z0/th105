@@ -38,8 +38,10 @@ timeout 120s nice -n 19 scripts/repo-python scripts/build.py --unit exact-first-
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
 ```
 
-The same complete payload has now been verified in the real CSV/wave merge
-(`build/design-rectangle-live/typed-manager-17/merged-loader.json`).
+All four direct calls from `initialize_profile_ui` now use `CDesignBase`.
+The 666-byte caller and the five Profile startup/cleanup pairs match in the
+CSV/wave link; the unexported loader still has the same 53 differences
+(`build/design-profile-cont18/{joined-profile-proof,loader}.json`).
 Start with the lifetimes that create stack-color ties. Early token packing
 and a direct copy to the output still give the token four presort references;
 the existing group order does not move. The inverse

@@ -1,9 +1,10 @@
 #include "ProfileMenu.hpp"
+#include "ProfileUiFont.hpp"
 
 #include "../input/InputManager.hpp"
 
 extern "C" const char profile_menu_design_path[];
-extern "C" unsigned char profile_editor_records[];
+
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" void __cdecl reset_profile_menu_data();
 extern "C" void __stdcall render_menu_list(bool alternate);
@@ -12,7 +13,7 @@ namespace th105 {
 
 CProfileMenu::CProfileMenu()
 {
-    editor_3b0.initialize(profile_editor_records, 0x18);
+    editor_3b0.initialize(&profile_editor_records, 0x18);
     design_348.load(profile_menu_design_path);
 
     if (g_active_menu_input != 0)
