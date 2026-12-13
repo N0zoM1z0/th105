@@ -112,15 +112,16 @@ match in the same images, at 28, 100 and 23 bytes respectively. The load
 choice survives visibility of the actual effect callees. See
 `build/goal-21/response/{actual-effects,prove-effects}.log`.
 
-Keeping those effect providers and adding both the real group-A predicate
-and its family-2 dispatch caller still reproduces the two candidate hashes.
-The dispatch matches all 525 bytes in both images. The predicate retains its
-398-byte nonmatch with the public ECX receiver and two stack arguments.
-Treating the indexed event argument as `int`, `long` or `unsigned long`
-also leaves the widened candidate unchanged. Grouping the two output fields
-behind one writer delays the frame load past slot publication without changing
-the widened result register. Keep the existing declarations and separate
-writes (`build/goal-21/response/{paired-caller-probe,event-number-transport,reply-destination-owner}.log`).
+With both now-exact pair predicates in the same CIL input, the two response
+candidates keep the same residuals. Both predicates match 398/398, the
+family-2 dispatch matches 525/525, and the group-B clash matches 542/542.
+The 147-byte group-B response changes its entry save in that link, so its
+exact COFF unit remains selected. Using a byte return or C++ references
+for the two object arguments in the COFF probe also leaves both root
+candidates unchanged. This rules out the repaired predicate lifetimes and
+those declaration choices as causes of the remaining load difference.
+See `build/final-review/reply-with-both-exact-pairs.log` and
+`build/final-review/reply-return-and-parameter-ownership.log`.
 
 Adding the real collision phase closes one more caller edge. Its COFF body
 matches all 1,452 bytes and the linked call reaches the exact 525-byte
