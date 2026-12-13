@@ -43,25 +43,16 @@ Every hit path resets extents. Predicate failure also reaches 46CC9B, bypassing
 all result writes **and the reset**. Eight physical returns do not mean eight
 distinct logical outcomes or an unconditional reset on every return.
 
-## Source selection and compiler evidence
+## Historical `0x0046CA80` source-shape controls
 
-`CollisionContext::resolve_group_b_object_clash` in `ObjectResponses.cpp`
-was retained, unselected source. Full target review supports its behavior,
-including the unusual cross-source slot. It is now mapped/source-present as
-`CollisionContext_resolve_group_b_object_clash`; one source comment records
-that asymmetry. No shared header, layout, flag or existing binding changes.
+The first registered `ObjectResponses.cpp` version preserved the cross-source
+slot but emitted 557 bytes. Its first strict difference was the entry branch
+displacement at `0x0046CA98`. It duplicated the right-only response and merged
+part of the right-8 tail into the common outcome; the target shares the
+right-only response and has a separate left-5/right-8 return. These controls
+predate the exact 542-byte source described above.
 
-The existing probe `cross-v106a-object-responses` now also compares this member
-with its real decorated predicate/reset symbols. A fresh formal build still
-reports **557 versus 542, nonexact**, first strict difference+18/46CA98 in the
-entry branch displacement. The source has 139 instructions versus target 137.
-After branch-destination normalization, the large initial path structure is
-retained; the later store/register schedule and physical tail sharing differ.
-The target shares the right-only response and has a separate left 5/right8
-return. The source duplicates the right-only response and merges part of the
-right 8 tail into the common outcome. No prefix/window earns exact credit.
-
-| Fresh control | Complete candidate result |
+| Control | Complete candidate result |
 | --- | --- |
 | Retained natural source, pinned SP1 |557; canonical 0237b566; nonexact|
 | RTM on the same source |Same complete 0237b566 payload|
@@ -77,21 +68,13 @@ right 8 tail into the common outcome. No prefix/window earns exact credit.
 
 One natural two-object outcome helper is outlined by ordinary VC8, creating
 an extra call boundary absent from the target; the diagnostic comparator
-rejects that unresolved local call. It is not mapped to an invented target.
-All controls stay private and unselected. They do not prove a compiler/LTCG
-impossibility, original source spelling or an original TU boundary.
+rejects that unresolved local call.
 
-Final source SHA256 is
-`394303cb54595c26e3b4188fe908ac73764b7bb35ee98551205df2b16d1e282f`.
-The complete selected canonical 557-byte payload SHA256 is
-`0237b566331f3cee99ab8d84485aafd831daf37cc6cb5e05bceecbf66f8731dc`.
-The formal producer records compiler/source/object/manifest/input hashes;
-the object is 40ab7cf6. Its existing accepted 147-byte46C9E0 member replays
-exact, while the existing 164-byte46C930 member retains its+52 narrowing
-residual. Adding this comparison does not turn either pending member exact.
+## Remaining `0x0046C930` interaction
 
-For the separate `0x0046C930` interaction, the complete 164-byte replay
-differs only at `0x0046C982`: VC8 emits `mov dx,[eax+0x2a]` where the target
+The other two members of `cross-v106a-object-responses` are exact: 147 bytes
+at `0x0046C9E0` and 542 at `0x0046CA80`. The 164-byte interaction differs
+only in the load at `0x0046C982`: VC8 emits `mov dx,[eax+0x2a]` where the target
 uses `movzx edx,[eax+0x2a]`. Both store DX to the same WORD field. RTM COFF
 against the same headers, and a small SP1 LTCG link with the same call
 bindings, retain those two differing opcode bytes. Ordinary promotion and a
@@ -146,6 +129,26 @@ promotion, for both flat and nested declarations. The exact general-hit
 resolver loads the same `+0x2A` member with `MOV AX` at `0x0046C2D8`, so
 widening the shared field would not explain both consumers. Keep the 16-bit
 member (`build/goal-21/response/aligned-reply-fields.log`).
+
+## Where VC8 widens a matching WORD copy
+
+The exact geometry preparation at `0x0045C500` gives a useful comparison.
+Its state and action snapshots each copy a WORD through AX, but the emitted
+loads at `0x0045C508` and `0x0045C522` are `MOVZX EAX`. The compiler trace
+shows that neither is widened by `Color` or local register assignment.
+`Sizeext` widens both when it sees two qualifying AX definitions in the same
+basic block and confirms the full-register writes do not conflict.
+
+The response has one qualifying DX definition for the reply and one AX
+definition for the debit. Neither reaches the threshold. The later event
+and effect loads already define EDX, so they do not count as DX writes.
+Copying the signed-destination cast from geometry preparation leaves the
+response unchanged. Narrow locals and layout-preserving bitfields for the
+event and effect inputs also leave the two-byte residual. Keep the selected
+source; the exact geometry comparison shows why identical WORD-copy syntax
+need not emit the same load. See
+`build/goal-21/response/color-extension-gates-{geometry,response}.log` and the
+`*-size-extension-replay.json` files in the same directory.
 
 ## Native execution and counterexample
 

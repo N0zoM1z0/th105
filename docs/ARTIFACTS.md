@@ -12,7 +12,9 @@ workspace; it would also remove ignored inputs.
 `build/match-units/` and `build/origin-anchors/` contain reproducible
 outputs. From a fresh or cleaned workspace, build just the required unit
 before comparing or tracing it. `compare-linked-unit.py` reads an existing
-DLL and its map; it does not rebuild them. For the shared CSV image, run
+DLL and its map; it does not rebuild them. The linker-generated `.exp` and
+same-stem export `.lib` beside a configured match DLL are not needed for its
+comparison. Keep SDK and third-party import libraries used as link inputs. For the shared CSV image, run
 `compare-csv-range-insert.py --build-merged` to build the image and regenerate
 the range proof. The origin-proof commands regenerate their own `proof.json`
 files.

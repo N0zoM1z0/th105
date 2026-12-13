@@ -22,17 +22,11 @@ Local proof: `build/rectangle-current/selected-formal-20.json` and
 
 ## Historical COFF source registration, 2026-11-04
 
-The complete rectangle source is registered as source-present, still nonexact. Fresh
-target and candidate replay confirms 394/395 bytes and 85 unequal common positions;
-three bounded call-observer cases agree. Those cases do not execute real D3D or
-establish broad floating-point or runtime equivalence. No exact bytes are added.
-Earlier unselected references below are historical.
-
-The complete rectangle provider is **nonexact**. The current source emits 394
-bytes against 395 target bytes; complete canonical relocation replay finds 85
-unequal positions in the common 394-byte range, first at 4012A9. Its finite
-source-lifetime lane is closed after two whole-payload byte-neutral controls.
-No implemented.csv or matches.csv row is added.
+The first source-present COFF probe emitted 394 bytes against 395 native,
+with 85 unequal common positions starting at `0x004012A9`. Three bounded
+call-observer cases agreed without executing Direct3D. The linked comparison
+above supersedes that COFF result; the rectangle remains source-present but
+nonexact.
 
 ## Observed target evidence
 

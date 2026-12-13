@@ -46,24 +46,22 @@ notification handle reads volatile still merges them before a shared
 three waits. The target has two handle loads but only one notification and
 two waits, so neither form is selected (`build/goal-21/worker/notify-volatile-edge.log`).
 
-## Put the no-throw contract on the listener removal definition
+## Earlier reduction from 790 to 774 bytes: listener removal
 
-The merged worker now emits **774 bytes instead of 790**. Annotating the
-real removal definition eliminates both `mov [ebp-4], -1` stores and the
-jump between the normal and catch continuations. Annotating only the
-worker's declaration was ineffective when the listener implementation was
+Annotating the real removal definition eliminated both `mov [ebp-4], -1`
+stores and the jump between the normal and catch continuations. Annotating
+only the worker's declaration was ineffective with the listener definition
 visible to LTCG. Removal closes a Win32 event and erases an existing node
 of plain handles; there is no C++ throw path in the native removal chain.
 
-The listener entries still match **169/193/184 bytes**, and the merged
-image still matches all 13 application, graphics and scheduler bodies
-and the 45 CSV range regions. The worker retains both wait sites and its
-single `SetEvent`; the catch still begins at `+0x2B8` instead of `+0x2B5`.
+All three listener entries, 13 merged peers and 45 CSV range regions
+remained exact. The worker still had both waits and one `SetEvent`, but
+its catch began at `+0x2B8` instead of `+0x2B5`.
 See `build/control-live/{listeners-selected,merged-selected-application,merged-selected-range}.json`.
 
-## A 256-byte caption reproduces the aligned startup
+## Caption width and the aligned startup
 
-The selected 256-byte caption array matches the first **118 bytes** in
+The 256-byte caption array first matched the initial **118 bytes** in
 the real merged link, up to the running flag check at `0x00408256`. It
 recovers the `0x11C` frame, the native owner, FP word and listener homes,
 and both immediate `_controlfp_s` cleanups without losing the initial

@@ -6,7 +6,12 @@ The callable span is `[0x0040B000, 0x0040BA6A)`. The configured CSV link
 compares 2,696 bytes, including alignment and seven switch words. It has
 53 differing bytes, all in ESP-relative displacements, starting at
 `0x0040B0BA`. The switch words, 48 relative calls, 17 absolute operands and
-120 EH bytes replay. See the [address-scoped command](RE_HANDOFF.md#first-task-design-loader-0x0040b000).
+120 EH bytes replay. After building `exact-first-csv-file-loading`, compare
+this address with:
+
+```sh
+scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
+```
 
 ## All four direct calls now reach the real loader
 
