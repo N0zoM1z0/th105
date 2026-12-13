@@ -35,6 +35,10 @@ Finish boundary and origin review before tuning the remaining authored bodies.
 The [candidate review notes](FINAL_CANDIDATE_REVIEW.md) record the evidence for
 resolved batches. Start with the live `--category review` list and the raw PE
 boundary audit; don't treat a RET scan as proof of switch or EH ownership.
+Most remaining review entries already have a bounded body; the open question
+is whether the small wrappers were authored or emitted from SDK calls. The
+review also found one source-missing authored entry, the GameConfig defaults
+constructor `0x00427700`. Include it in the matching phase.
 
 **Design loader `0x0040B000`.** The complete selected CSV link differs in 53
 stack displacements, starting at the rectangle seed store `0x0040B0BA`.

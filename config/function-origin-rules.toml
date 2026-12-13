@@ -4530,6 +4530,35 @@ evidence = "Original immutable Boost non-instance source TU, unchanged release w
 required_body_hashes = [{ address = "0x006B4AB0", size = 163, sha256 = "4515c25ce373d6a19a3174d24a741c3f1658c36ee2af304967f21543a0a103bb" }, { address = "0x006B4B60", size = 86, sha256 = "f43f1333059344346c53dc1cf8f9f040d80482bf3a518c30056c046fc7528b75" }, { address = "0x006B4BE0", size = 87, sha256 = "60a3c2f029c8cbda49b372dcdea39fde26646f50fe0396f8dccf1a4cd79d2274" }, { address = "0x006B4E00", size = 39, sha256 = "5ccffcc6fe458b679b057c822a80345c3811acb429909c7b1e9cf4295ceab813" }, { address = "0x006B4E30", size = 39, sha256 = "b30b28881acfdaca52bdfa67d9d5c2186490bcf85f9984027a2e6904c3359716" }, { address = "0x006B5150", size = 87, sha256 = "ae6f79c57c528c677f709395490d708eb61c5f927e96cf1ed131f82c5d78c8d2" }, { address = "0x006B5220", size = 177, sha256 = "798efc2ad0e93f8eecebe5881dd38eda01f76359bb28cf2e71c5251c1f6dfd38" }, { address = "0x006B5470", size = 194, sha256 = "1635e15e196d27243955c997d26d1d464dbefdebca73db7d2491a84c7cb1d740" }]
 
 [[rules]]
+id = "vc8-network-cleanup-range-review-106a"
+addresses = ["0x00412CA0", "0x00412CB0", "0x00413990", "0x00413A50", "0x00413B10", "0x00413D20"]
+expected_count = 6
+expected_bytes = 520
+origin = "compiler_generated"
+subsystem = "network"
+disposition = "exclude"
+confidence = "observed"
+evidence = "The exact UDP owner lifetime unit identifies both VC8 tree destructor aliases, _Tidy instantiations and their range erases. The range bodies differ only in REL32 fields, including the independently identified single-node erase for each specialization. docs/FINAL_CANDIDATE_REVIEW.md."
+required_body_hashes = [
+  { address = "0x00412CA0", size = 5, sha256 = "ffeced9d36c2a89eafdbd53d41d269f78260d817da6ad45e29bd4be591aca658" },
+  { address = "0x00412CB0", size = 5, sha256 = "8663dc9b83ff16f7c24a69eec2adcabd2246ac8460ca14c074b2c7b11461fa57" },
+  { address = "0x00413990", size = 56, sha256 = "a03d1e99c6e32e0648ce22da4371fda0234d3afb54cf88941c6a694255a19981" },
+  { address = "0x00413A50", size = 56, sha256 = "86a973f51f629e0486ee729360f55ed2109203bdfc020b6ef5c91b255e2fe207" },
+  { address = "0x00413B10", size = 199, sha256 = "4b605f47fdc2b63acfbf13e44222a6a754675d172d9b323036922d1b06449c0d" },
+  { address = "0x00413D20", size = 199, sha256 = "005761be39c42292f88d2cc686e55a60496501c3dcf6d4c632e176a4472a096d" },
+]
+required_direct_edges = [
+  { caller = "0x00412CC0", site = "0x00412DB8", target = "0x00413990", caller_status = "matching" },
+  { caller = "0x00412CC0", site = "0x00412D44", target = "0x00413A50", caller_status = "matching" },
+  { caller = "0x00413990", site = "0x004139AA", target = "0x00413B10" },
+  { caller = "0x00413A50", site = "0x00413A6A", target = "0x00413D20" },
+]
+required_tail_jumps = [
+  { address = "0x00412CA0", target = "0x00413990", target_origin = "compiler_generated" },
+  { address = "0x00412CB0", target = "0x00413A50", target_origin = "compiler_generated" },
+]
+
+[[rules]]
 id = "vc8-boost-traits-map-subscripts-106a"
 addresses = ["0x006B2380", "0x006B24B0"]
 expected_count = 2

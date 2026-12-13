@@ -92,6 +92,23 @@ pair destructor.
   154-byte teardown only destroys the deque, string array and two profile
   strings in reverse order. Unlike the constructor, this is member cleanup.
 
+## UDP tree cleanup
+
+In `exact-first-network-udp-lifetime`, the 357-byte constructor and 333-byte
+owner destructor still compare exactly. Their cleanup uses two checked tree
+specializations: the peer multimap at receiver offset `+0xFC` and the pending
+map at `+0x15C`. Unwind actions at `0x006BE1F5`, `0x006BE23A` and `0x006BE5F5`
+compute those receivers in EAX before jumping to the five-byte SDK destructor
+aliases `0x00412CA0` and `0x00412CB0`. The actions are named by the owner
+unwind maps at `0x006E4940` and `0x006E4DB0`.
+
+These aliases jump to the `_Tidy` methods at `0x00413990` and `0x00413A50`.
+Each 56-byte body erases a full range and frees the sentinel; its outgoing
+call identifies its 199-byte range-erase instance at `0x00413B10` or
+`0x00413D20`. The range bodies differ only in REL32 fields and each contains
+five skipped alignment bytes between the normal paths. Their two
+single-iterator erase targets are already identified separately.
+
 ## Package vector and map
 
 The archive-store link separates the native `vector<string>` operations
