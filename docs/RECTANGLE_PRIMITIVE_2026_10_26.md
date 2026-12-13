@@ -176,3 +176,9 @@ and `coff-{array-cast,named-reference}.bin` in the same directory. The
 standalone `array-cast-repro.cpp` confirms the difference: the inline cast
 uses `MOV EAX,[ESP]` to pass X, while the named reference uses
 `LEA EAX,[ESP]` to pass the array address.
+
+A strip descriptor containing the four vertices and a real constant format,
+primitive count, or stride does not avoid the alignment decision. All six
+field orders emit 421 bytes and change the prologue to `sub esp,5Ch`. Keep
+format, count and stride out of the addressed vertex storage. See
+`build/goal-21/rectangle/strip-const-descriptor.log`.
