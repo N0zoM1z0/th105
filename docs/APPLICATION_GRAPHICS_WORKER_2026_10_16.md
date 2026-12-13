@@ -1,5 +1,16 @@
 # Application graphics worker: exact 401-byte body
 
+## Share the application singleton with the control worker
+
+The graphics worker now uses `ApplicationState` and its real `CFade` pointer,
+not a separately bound graphics view. In the merged DLL, all four references
+to the singleton (the base, option byte `+0x2D`, and two event references at
+`+0x60`) relocate to the same initialized object used by the control worker.
+The complete 401-byte body and 126 bytes of EH still match. The control
+worker keeps its 769-byte candidate and identical canonical differences.
+See `build/control-cont13/graphics-selected-app.json` and
+`graphics-selected-control.json` in the same directory.
+
 ## Observed extent and ownership
 
 The only target is original Japanese TH10.5 v1.06a, SHA-256

@@ -108,13 +108,12 @@ def qualify(image, units, c):
         replay(f, scene_owner, size, scene_bind, app_refs)
     for f, size in zip(units[THREAD_ENTRIES]['functions'], (28, 28, 48), strict=True):
         replay(f, callback_owner, size, scene_bind, app_refs)
-    gfx_bind = core.target_bindings(graphics)
-    runtime_refs, _ = object_witnesses(graphics, pe, game, functions, symbols, exports,
-        graphics_owner, c.known_data_targets(), read, bindings=gfx_bind, imports=imports)
+    # The standalone worker's absolute view becomes a real object relocation in the merge.
+    gfx_bind = [b for b in core.target_bindings(graphics) if b['symbol'] != state['symbol']]
     worker, = graphics['functions']
-    replay(worker, graphics_owner, 401, gfx_bind, runtime_refs)
+    replay(worker, graphics_owner, 401, gfx_bind, app_refs)
     presenter, = [f for f in units['cross-v106a-render-primitives']['functions'] if f['address'] == '0x00401060']
-    replay(presenter, owner(graphics, '.coff0.obj'), 81, gfx_bind, runtime_refs)
+    replay(presenter, owner(graphics, '.coff0.obj'), 81, gfx_bind, app_refs)
     for f, size in zip(listeners['functions'], (169, 193, 184), strict=True):
         replay(f, owner(listeners), size, core.target_bindings(listeners))
 
