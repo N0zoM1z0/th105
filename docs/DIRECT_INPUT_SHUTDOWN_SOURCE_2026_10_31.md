@@ -1,28 +1,27 @@
 # DirectInput shutdown and gamepad state vector
 
-## The global backend destructor is exact
+## Both global backend lifetimes are exact
 
-`DirectInputBackend::~DirectInputBackend` at `0x0040D2A0` compares 182/182
-bytes in `exact-first-directinput-lifetime`. Its source calls game shutdown
-before ordinary reverse destruction of the three checked vectors. LTCG
-specializes the call to the actual singleton. The comparison verifies the
-17-byte CRT initializer and five-byte registered callback, the loader-zero
-object layout and the complete 126-byte unwind regions. The `vector<int>`
-cleanup keeps its ordinary ECX entry; the pointer and gamepad-state vector
-cleanups take the receiver in ESI.
+`exact-first-directinput-lifetime` matches the constructor at `0x0040D200`
+(148 bytes plus 104 EH bytes) and the destructor at `0x0040D2A0` (182 plus
+126), including the 17-byte CRT initializer, five-byte registered callback
+and layout of the 324-byte singleton. The destructor calls the real game
+shutdown before the ordinary reverse destruction of its checked vectors.
 
-```sh
+The constructor needs both the checked range erases out of line and the
+actual aligned angle-lookup CIL input. Without the aligned context, the
+first clear uses EBX or EAX; alignment alone gives it a stack argument.
+Together with the real shutdown caller and out-of-line SDK erases, VC8
+uses ESI for both vector clears and schedules the first receiver load
+before the last vector initialization, as in the target. Keep the two
+`vector<int>` lifetime members at their ordinary ECX entries. The separate
+`/Ob0` provider control gave the two ESI clear arguments but inserted
+exception-state stores into the constructor.
+
+```bash
 scripts/repo-python scripts/build.py --unit exact-first-directinput-lifetime --json
-scripts/repo-python scripts/compare-linked-unit.py exact-first-directinput-lifetime --address 0x0040D2A0 --json
+scripts/repo-python scripts/compare-linked-unit.py exact-first-directinput-lifetime --json
 ```
-
-The paired constructor `0x0040D200` has source but remains nonexact. Calling
-all three real clears from CIL preserves the native main store order, but
-uses EBX for the first clear's receiver and adds a save/restore, changing
-its `/GS` handler. Keeping the separate `/Ob0` clear providers restores the
-two ESI arguments but inserts exception-state stores into the constructor.
-Keep the destructor's ECX cleanup and real startup ownership when changing
-that context.
 
 ## Exact under LTCG with out-of-line vector clears (2026-12-09)
 

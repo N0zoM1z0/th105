@@ -134,8 +134,8 @@ pair destructor.
   exact game shutdown before releasing the vectors in reverse order. Both
   therefore have authored work beyond the implicit members. Recover the
   148- and 182-byte bodies have `/GS` handlers at `0x006BDE79` and `0x006BD777`
-  and unwind maps at `0x006E4474` and `0x006E3D14`. The destructor now matches
-  with its full EH; see [the lifetime comparison](DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md#the-global-backend-destructor-is-exact).
+  and unwind maps at `0x006E4474` and `0x006E3D14`. Both now match with full
+  EH; see [the lifetime comparison](DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md#both-global-backend-lifetimes-are-exact).
 
 ## UDP tree cleanup
 

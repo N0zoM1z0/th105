@@ -4578,28 +4578,6 @@ required_dword_values = [
 ]
 
 [[rules]]
-id = "directinput-backend-global-lifetime-106a"
-addresses = ["0x0040D200"]
-expected_count = 1
-expected_bytes = 148
-origin = "authored_game"
-subsystem = "input"
-disposition = "authored"
-confidence = "observed"
-evidence = "The CRT global initializer at 0x006BE800 calls the 148-byte constructor and registers the destructor through the atexit thunk. The constructor explicitly resets three device pointers and calls clear on each of the three already initialized vectors, beyond implicit member construction. The paired destructor is already exact. docs/DIRECT_INPUT_SHUTDOWN_SOURCE_2026_10_31.md."
-required_body_hashes = [{ address = "0x0040D200", size = 148, sha256 = "01cf38506ceada4674dc27125c17ad2f49ef8f3c3457bb428bb2efe9549b7208" }]
-required_selected_body_calls = [
-  { owner = "0x0040D200", site = "0x0040D265", target = "0x0040DC40", target_status = "identified" },
-  { owner = "0x0040D200", site = "0x0040D279", target = "0x0040DD60", target_status = "identified" },
-]
-required_dword_values = [
-  { address = "0x006BE801", value = "0xFFD4E9FB" },
-  { address = "0x006BE806", value = "0x006BEE80" },
-  { address = "0x006BE80B", value = "0xFFFCC70F" },
-  { address = "0x006BEE81", value = "0xFFD4E41B" },
-]
-
-[[rules]]
 id = "vc8-network-cleanup-range-review-106a"
 addresses = ["0x00412CA0", "0x00412CB0", "0x00413990", "0x00413A50", "0x00413B10", "0x00413D20"]
 expected_count = 6

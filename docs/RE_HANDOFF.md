@@ -33,10 +33,9 @@ owned switch and EH bytes. Run `python3 scripts/ci.py` before committing with
 
 The [candidate review](FINAL_CANDIDATE_REVIEW.md) is complete for the tracked
 inventory. Use the live `--category authored --state non-exact` list. Review
-found three more authored lifetimes. The `DirectInputBackend` destructor
-`0x0040D2A0` is now exact with full EH and startup ownership. Its constructor
-`0x0040D200` has source; the first clear's EBX receiver adds a save that changes
-the handler. The `GameConfig` constructor `0x00427700` still needs source and a
+found three more authored lifetimes. The `DirectInputBackend` constructor
+`0x0040D200` and destructor `0x0040D2A0` are now exact with full EH and startup
+ownership. The `GameConfig` constructor `0x00427700` still needs source and
 full EH replay. The reviewed archive public entry and scalar absolute-value
 adapter are already exact.
 

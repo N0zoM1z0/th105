@@ -312,7 +312,7 @@ address,origin,subsystem,disposition,confidence,evidence_id
 0x0040D0B0,authored_game,platform,authored,observed,canonical-exact-authored
 0x0040D160,authored_game,platform,authored,observed,canonical-exact-authored
 0x0040D1D0,authored_game,platform,authored,observed,canonical-exact-authored
-0x0040D200,authored_game,input,authored,observed,directinput-backend-global-lifetime-106a
+0x0040D200,authored_game,input,authored,observed,canonical-exact-authored
 0x0040D2A0,authored_game,input,authored,observed,canonical-exact-authored
 0x0040D360,authored_game,input,authored,observed,canonical-exact-authored
 0x0040D3F0,authored_game,input,authored,observed,direct-input-shutdown-authored-106a

@@ -34006,9 +34006,16 @@ enable_gs = true
 link_runtime = "static"
 link_runtime_data = ["___security_cookie"]
 link_data_targets = []
-link_code_targets = ["?shutdown_direct_input@th105@@YAXXZ=0x0040D3F0"]
-preserve_public_members = ["?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ", "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ"]
-notes = "Source-owned DirectInput singleton and real CRT lifetime edges. The constructor still has a private clear receiver allocation difference."
+linked_cil_sources = [
+  { source = "src/input/DirectInputShutdown.cpp", inline_mode = "default" },
+  { source = "src/engine/AngleLookup.cpp", inline_mode = "default" },
+]
+preserve_public_members = [
+  "?clear@?$vector@HV?$allocator@H@std@@@std@@QAEXXZ",
+  "??1?$vector@HV?$allocator@H@std@@@std@@QAE@XZ",
+  "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z",
+]
+notes = "Source-owned DirectInput singleton with real CRT lifetime edges, the shutdown caller and aligned game math in the CIL context."
 
 [[units.exact-first-directinput-lifetime.link_objects]]
 symbol = "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A"
