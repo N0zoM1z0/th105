@@ -1,4 +1,10 @@
-# Family 1 pair 46CA80: complete source review, still nonexact
+# Family 1 collision responses
+
+`resolve_group_b_object_clash` at `0x0046CA80` now matches all 542 bytes in
+`cross-v106a-object-responses`. The source gives the negative right-side value
+its own branch and shares the right-only response tail. The earlier 557-byte
+comparison below is historical. The separate A/B interaction at `0x0046C930`
+still differs in two bytes.
 
 ## Target observations
 
@@ -122,6 +128,14 @@ ordinary source, five for the widened load. All three callee bodies also
 match in the same images, at 28, 100 and 23 bytes respectively. The load
 choice survives visibility of the actual effect callees. See
 `build/goal-21/response/{actual-effects,prove-effects}.log`.
+
+A layout-preserving 32-bit bitfield pair starting at `PatRecord88+0x28`
+keeps the accumulator increment signed and the reply code unsigned. VC8
+still uses the same narrow load, or the same five-difference payload with
+promotion, for both flat and nested declarations. The exact general-hit
+resolver loads the same `+0x2A` member with `MOV AX` at `0x0046C2D8`, so
+widening the shared field would not explain both consumers. Keep the 16-bit
+member (`build/goal-21/response/aligned-reply-fields.log`).
 
 ## Native execution and counterexample
 

@@ -76,4 +76,14 @@ actual context and box references likewise reproduce the 195-byte payload.
 Neither moves the receiver from the stack into EBP; keep the ordinary calls
 (`build/goal-21/pair/primary-call-lifetimes.log`).
 
+The 195-byte candidate is unchanged when its real callees are visible to
+LTCG. The same images reproduce all 139 bytes of extent accumulation at
+`0x0046B3B0`, 67 of descriptor accumulation at `0x0046B590`, and 248 of the
+shape test at `0x0046B7B0`. The resolver still matches in its separate COFF
+unit; the linked comparator rejects its literal `TEST EAX,0x400000` as a
+game address. The non-null object references also reproduce all 195 bytes.
+Combining the loop index with the result in a struct changes stack homes but
+still does not reuse the dead first-argument slot as the target does. See
+`build/goal-21/pair/{primary-actual-geometry,primary-parameter-transport,primary-index-ownership}.log`.
+
 Unit: `exact-first-group-a-primary-collision`.

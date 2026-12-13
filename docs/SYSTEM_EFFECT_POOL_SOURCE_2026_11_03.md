@@ -51,6 +51,12 @@ schedule but does not fix the early slot's register assignment. Binding
 only its index or the placement pointer by value is byte-neutral. See
 `build/goal-21/pool/{real-ctor-coff,generation-entry-view}.log`.
 
+An inline helper that reads the recycled index, publishes the token and
+performs the separate checked erase reproduces the 498-byte early-read
+candidate. Returning the index before the erase instead grows the body to
+512 bytes. Neither isolates the slot load from the fresh-path register
+assignment (`build/goal-21/pool/recycle-owner-edge.log`).
+
 ## Verify the vtable installed by both construction paths
 
 The pool object emits the four-slot `SystemEffectObject` table at
