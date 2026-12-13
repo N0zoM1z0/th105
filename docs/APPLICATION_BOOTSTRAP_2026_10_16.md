@@ -92,6 +92,12 @@ and the `*-stages.log` compiler traces there. Adding the real scene-manager
 and fade method definitions as separate CIL inputs reproduces the selected
 bootstrap payload and all four exact helpers; method visibility alone does
 not fix either call (`actual-both.bootstrap.compare.json` in the same directory).
+The same result holds when all three `CreateThread` operands name real
+callbacks in the bootstrap's CIL input. The control, graphics and disposal
+entries match 28, 28 and 281 bytes, respectively. The otherwise unused
+scene-creation entry also matches its 48 bytes. All four accepted bootstrap
+helpers stay exact, and the 472-byte root keeps the same canonical hash
+(`build/goal-21/bootstrap/real-all-startup-threads.compare.json`).
 
 Copying the manager table pointer through `memcpy` after the timestamp store
 also yields the two-byte residual at `0x00407EE3` and `0x00407EE5`, without a
@@ -106,6 +112,13 @@ call. Declaring the initializer to return that byte, and returning the real
 launch result in CIL, leaves the entire 472-byte bootstrap unchanged. It
 also grows the manager initializer from 162 to 164 bytes. Keep the void
 interface (`build/goal-21/bootstrap/scene-return-type.log`).
+
+Declaring the virtual methods `const` or `volatile`, or testing an abstract
+or `novtable` base in a private header, leaves all six bytes unchanged.
+Reusing a single table-pointer temporary does not make the manager use EDX.
+`/arch:SSE` and `/GA` leave the ordinary body and the early-table control
+unchanged; `/arch:SSE2` instead grows the ordinary body to 510 bytes. See
+`build/goal-21/bootstrap/{virtual-slot-qualifiers,shared-table-temporary,indirect-call-scheduling-profile}.log`.
 
 ## Audio and IME initializers are exact in the LTCG link (2026-12-09)
 
