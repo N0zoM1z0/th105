@@ -37,17 +37,13 @@ void CBattleManagerArcade::finalize_arcade_round_473110()
         setup->sides_08[1].fighter_option_05 = 0;
 
     if ((get_score_data()->flags_04 & 0x100) != 0) {
-        if (setup->sides_08[0].character_key_00 == 6) {
-            setup->stage_04 = static_cast<signed char>(
-                selector_random_roll(2) ? 14 : 16);
-            setup->bgm_id_05 = static_cast<signed char>(
-                get_bgm_for_character(character));
-        } else {
-            setup->stage_04 = static_cast<signed char>(
-                get_stage_for_character(character));
-            setup->bgm_id_05 = static_cast<signed char>(
-                get_bgm_for_character(character));
-        }
+        signed char stage;
+        if (setup->sides_08[0].character_key_00 == 6)
+            stage = static_cast<signed char>(selector_random_roll(2) ? 14 : 16);
+        else
+            stage = static_cast<signed char>(get_stage_for_character(character));
+        setup->stage_04 = stage;
+        setup->bgm_id_05 = static_cast<signed char>(get_bgm_for_character(character));
     } else {
         switch (*reinterpret_cast<unsigned *>(
             reinterpret_cast<unsigned char *>(this) + 0x5c0)) {

@@ -81,6 +81,7 @@ selected native COFF caller for that proof.
 | [UDP lifetime and tree erase](NETWORK_UDP_REQUEST_2026_10_16.md#keep-the-erase-boundaries-when-joining-receive-and-lifetime) | The configured owner constructor and destructor are exact. Outlining the actual SDK erase children restores the merged constructor's pending-tree EAX operand in a trial. Verify the complete joined graph before choosing it; the peer range erase still differs. |
 | [Package opener `0x0041BFA0`](PACKAGE_FILE_ENTRY_2026_10_19.md#reload-the-offset-output-after-createfilea) | **7 / 356**, all register encodings. Separate the second filename's late lowering from the size/offset registers. The exact private `find` stays in place. |
 | [Group A/B interaction `0x0046C930`](FAMILY1_PAIR_RESPONSE_2026_10_20.md) | **2 / 164**, both in the same WORD-load opcode. RTM and a small LTCG link retain the nonmatch. A promoted reference restores `movzx` but swaps ECX/EDX and alters scheduling. |
+| [Arcade finalization `0x00473110`](ARCADE_ROUND_FINALIZE_SOURCE_2026_11_01.md) | **9 / 308**, all register encodings. Common stage and BGM publication restores separate cleanups and the native prologue and switch. Focus on the costume byte, rolled-stage result and switch index. |
 
 For link integration, start from the [tracked CSV merge](CSV_DEQUE_COPY_ORIGINS_2026_11_03.md):
 `scripts/repo-python scripts/compare-csv-range-insert.py --build-merged` rebuilds
