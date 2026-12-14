@@ -59,13 +59,14 @@ struct TextFontConfig128 {
         spacing_y_124 = y;
     }
 };
+struct TextFontPosition { int x, y; };
+
 struct TextFontOwner194 {
     void *dc_000;
     void *font_004;
     void *old_font_008;
     TextFontConfig128 config_00c;
-    int cursor_x_134;
-    int cursor_y_138;
+    TextFontPosition cursor_134;
     int font_ascent_13c;
     void *surface_base_140;
     void *surface_cursor_144;
@@ -79,8 +80,7 @@ struct TextFontOwner194 {
     unsigned char accent_16c;
     unsigned char unknown_flag_16d;
     std::string text_170;
-    int saved_x_18c;
-    int saved_y_190;
+    TextFontPosition saved_18c;
 
     TextFontOwner194();
 #if defined(TH105_FONT_MARKUP_PROVIDER) || defined(TH105_FONT_MARKUP_CIL)
@@ -92,9 +92,13 @@ struct TextFontOwner194 {
     void render_text(const char *text, unsigned *width_out, unsigned *height_out);
 };
 
+typedef char PositionSize[sizeof(TextFontPosition) == 8 ? 1 : -1];
+typedef char PositionYOffset[offsetof(TextFontPosition, y) == 4 ? 1 : -1];
 typedef char ConfigSize[sizeof(TextFontConfig128) == 0x128 ? 1 : -1];
 typedef char OwnerSize[sizeof(TextFontOwner194) == 0x194 ? 1 : -1];
 typedef char ConfigOffset[offsetof(TextFontOwner194, config_00c) == 0x00c ? 1 : -1];
+typedef char CursorOffset[offsetof(TextFontOwner194, cursor_134) == 0x134 ? 1 : -1];
+typedef char SavedPositionOffset[offsetof(TextFontOwner194, saved_18c) == 0x18c ? 1 : -1];
 typedef char ListOffset[offsetof(TextFontOwner194, temporary_colors_15c) == 0x15c ? 1 : -1];
 typedef char TextOffset[offsetof(TextFontOwner194, text_170) == 0x170 ? 1 : -1];
 }

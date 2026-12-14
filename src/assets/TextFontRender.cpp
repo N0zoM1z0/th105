@@ -55,8 +55,8 @@ static void __stdcall start_text_render(TextTextureFontView *font)
     TextMetricsA metrics;
     GetTextMetricsA(font->dc_000, &metrics);
     font->font_ascent_13c = metrics.ascent;
-    font->cursor_x_134 = font->config_00c.origin_x_118 + font->config_00c.outline_111;
-    font->cursor_y_138 = font->config_00c.origin_y_11c + font->config_00c.outline_111;
+    font->cursor_134.x = font->config_00c.origin_x_118 + font->config_00c.outline_111;
+    font->cursor_134.y = font->config_00c.origin_y_11c + font->config_00c.outline_111;
     font->accent_16c = 0;
     font->unknown_flag_16d = 0;
     font->active_color_154 = font->base_color_158;
@@ -183,15 +183,15 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
     const unsigned stride = (bytes / metrics.gmBlackBoxY) & ~3u;
     const int width = static_cast<int>(metrics.gmBlackBoxX);
     const int height = static_cast<int>(metrics.gmBlackBoxY);
-    const int right = font->cursor_x_134 + metrics.gmptGlyphOrigin.x + width;
-    const int bottom = font->font_ascent_13c - metrics.gmptGlyphOrigin.y + font->cursor_y_138 + height;
+    const int right = font->cursor_134.x + metrics.gmptGlyphOrigin.x + width;
+    const int bottom = font->font_ascent_13c - metrics.gmptGlyphOrigin.y + font->cursor_134.y + height;
     if (bottom >= static_cast<int>(font->surface_height_148))
         return;
     if (right > static_cast<int>(font->surface_width_14c)) {
         if (!font->config_00c.wrap_112)
             return;
-        font->cursor_x_134 = font->config_00c.origin_x_118 + font->config_00c.outline_111;
-        font->cursor_y_138 += font->config_00c.height_108 + font->config_00c.spacing_y_124;
+        font->cursor_134.x = font->config_00c.origin_x_118 + font->config_00c.outline_111;
+        font->cursor_134.y += font->config_00c.height_108 + font->config_00c.spacing_y_124;
     }
     if (bytes != 0) {
         unsigned char *glyph = new unsigned char[bytes];
@@ -199,8 +199,8 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
         GetGlyphOutlineA(font->dc_000, character, 5, &metrics, bytes, coverage,
             &g_text_glyph_transform);
         unsigned *destination = static_cast<unsigned *>(font->surface_base_140) +
-            (font->font_ascent_13c - metrics.gmptGlyphOrigin.y + font->cursor_y_138) * font->surface_pitch_dwords_150 +
-            font->cursor_x_134 + metrics.gmptGlyphOrigin.x;
+            (font->font_ascent_13c - metrics.gmptGlyphOrigin.y + font->cursor_134.y) * font->surface_pitch_dwords_150 +
+            font->cursor_134.x + metrics.gmptGlyphOrigin.x;
         unsigned *color = font->active_color_154;
         if (color) {
             color += font->font_ascent_13c - metrics.gmptGlyphOrigin.y;
@@ -226,9 +226,9 @@ static void __stdcall draw_font_glyph(TextFontOwner194 *font,
         delete[] glyph;
     }
     if (font->accent_16c)
-        th105::draw_text_accent_dot(font, font->cursor_x_134 + metrics.gmCellIncX / 2,
-            font->cursor_y_138 - font->config_00c.height_108);
-    font->cursor_x_134 += metrics.gmCellIncX + font->config_00c.spacing_x_120;
+        th105::draw_text_accent_dot(font, font->cursor_134.x + metrics.gmCellIncX / 2,
+            font->cursor_134.y - font->config_00c.height_108);
+    font->cursor_134.x += metrics.gmCellIncX + font->config_00c.spacing_x_120;
     if (width_out) {
         const unsigned extent = static_cast<unsigned>(right);
         *width_out = *width_out > extent ? *width_out : extent;
@@ -359,18 +359,11 @@ static int __stdcall parse_text_markup(
             const TextFontConfig128 &config = font->config_00c;
             const int next_x = config.origin_x_118 + config.outline_111;
             const int delta_y = config.height_108 + config.spacing_y_124;
-            font->cursor_y_138 += delta_y;
-            font->cursor_x_134 = next_x;
+            font->cursor_134.y += delta_y;
+            font->cursor_134.x = next_x;
         } else if (markup_is(words[0], "ruby", 4)) {
             if (words.size() > 1) {
-                typedef char RubyOriginContiguous[
-                    offsetof(TextFontOwner194, cursor_y_138) ==
-                        offsetof(TextFontOwner194, cursor_x_134) + sizeof(int) &&
-                    offsetof(TextFontOwner194, saved_y_190) ==
-                        offsetof(TextFontOwner194, saved_x_18c) + sizeof(int) ? 1 : -1];
-                unsigned char *const owner = reinterpret_cast<unsigned char *>(font);
-                memcpy(owner + offsetof(TextFontOwner194, saved_x_18c),
-                    owner + offsetof(TextFontOwner194, cursor_x_134), sizeof(int) * 2);
+                font->saved_18c = font->cursor_134;
                 font->text_170 = words[1];
                 font->unknown_flag_16d = 1;
             }
@@ -386,16 +379,16 @@ static int __stdcall parse_text_markup(
                     font->config_00c.colors_100[0]
                 };
                 config.colors_100[4] = config.colors_100[5] = color.blue;
-                const int saved_y = font->saved_y_190;
+                const int saved_y = font->saved_18c.y;
                 config.height_108 = ruby_height;
                 config.colors_100[0] = config.colors_100[1] = color.red;
                 config.colors_100[2] = config.colors_100[3] = color.green;
                 if (saved_y >= ruby_height) {
                     const TextSurfaceRows rows = {font->surface_height_148, font->surface_pitch_dwords_150};
                     set_font_surface(&ruby, static_cast<unsigned *>(font->surface_base_140) +
-                        (saved_y - ruby_height) * rows.pitch + font->saved_x_18c,
+                        (saved_y - ruby_height) * rows.pitch + font->saved_18c.x,
                         font->surface_width_14c, rows);
-                    const int span = font->cursor_x_134 - font->config_00c.spacing_x_120 - font->saved_x_18c;
+                    const int span = font->cursor_134.x - font->config_00c.spacing_x_120 - font->saved_18c.x;
                     if (span > 0) {
                         const int length = static_cast<int>(font->text_170.size());
                         const char *const text = font->text_170.c_str();

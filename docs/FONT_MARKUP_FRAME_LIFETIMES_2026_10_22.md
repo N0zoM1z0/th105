@@ -6,6 +6,32 @@ v1.06a SHA256
 The surface renderer is exact at 326 bytes in
 `exact-first-text-font-renderer`.
 
+## Use the native two-coordinate value for the Ruby snapshot
+
+The live and saved positions are now ordinary `TextFontPosition` members at
+`0x134` and `0x18c`. Both hold two adjacent signed 32-bit coordinates.
+The Ruby arm uses `font->saved_18c = font->cursor_134` instead of addressing
+the owner representation through byte offsets and copying it with `memcpy`.
+The layout checks preserve both offsets and the complete 0x194-byte owner.
+
+The fresh configured renderer comparison retains the same source-body and
+canonical hashes for all four functions: renderer 326/326, deque subscript
+94/94, cleanup 152/152 and the parser's existing 16 differences in 1,744
+bytes. All 63 calls, 12 data references and 170 EH bytes agree. The six
+previously exact COFF font bodies, five owner bodies, four linked color
+bodies and two texture bodies replay. The accent remains nonexact.
+
+A direct vertical-first declaration, reference destinations and separate
+line-height/start helpers all leave the <br> residual unchanged. A real
+vertical-first coordinate value moves the Y result into EAX but leaves X
+in ECX; the cleanup receiver is then prepared too late. Returning the
+already computed length instead of the original pointer difference changes
+the parser's extent. Keep the shared cleanup and investigate the actual
+allocation lifetime rather than volatile writes or independent early exits.
+Focused evidence: `build/gpt-web-markup/verify/`,
+`typed_position.log`, `shared_line.log` and `early_return.log` in
+`build/gpt-web-markup/`.
+
 ## Copy the Ruby origin as a pair, then compute the height independently
 
 The selected parser now has **16 differences in 1,744 bytes**, all in the
