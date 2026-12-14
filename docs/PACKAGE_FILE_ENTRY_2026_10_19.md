@@ -87,6 +87,12 @@ including the three arguments on the stack. The opener still emits
 Removing the comparison export does not recover the offset reload:
 VC8 still preserves the pointer in EBX across `CreateFileA`.
 
+Giving the opener internal C++ linkage in the real reader TU, with or
+without `inline`, preserves the 356-byte comparison and both `RET 12`
+exits. The same seven register encodings differ, and `find` still matches.
+A `__cdecl` control emits plain `RET` instead. See
+`build/goal-100/package-local-source-linkage.log`.
+
 The SDK `find` at `0x0041C450` now replays through the exact
 `register_package_file_entry` call at `0x0041BD49`. That stronger
 witness keeps the lookup private and verifies all 117 bytes without

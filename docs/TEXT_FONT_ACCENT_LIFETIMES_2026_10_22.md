@@ -36,6 +36,14 @@ active loop's alignment instruction. Grouping the first query's dimensions
 and stride moves their stack homes. Keep the bound incoming Y and the
 independent measurement fields (`build/goal-100/accent-{multiply-types,row-flow,raster-geometry}.log`).
 
+Wrapping just X in a one-DWORD parameter preserves the prefix but moves
+the half-width into ECX and the center into EDX, leaving 69 differences.
+Splitting the two horizontal steps gives the same 71-difference result as
+with plain scalar parameters. Wrapping just Y instead adds four bytes to
+the frame and loses the prefix, even with the same four-byte parameter
+width. Keep the scalar Y and its in-place rebase. See
+`build/goal-100/accent-scalar-coordinate-split.log`.
+
 ## The pitch multiply needs an expression operand (2026-12-08)
 
 At `0x00411EB5` the target multiplies in place, `imul ebx,[esi+150]`, and then
