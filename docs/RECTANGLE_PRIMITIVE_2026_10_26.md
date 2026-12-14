@@ -197,7 +197,13 @@ stack: `AND ESP,-8` followed by `SUB ESP,0x50`. The array/byte union also
 self-aligns with `/GS-` and adds a stack cookie under `/GS`. The target has
 neither realignment nor a cookie. These outcomes distinguish the two frame
 modes; the smaller subtraction alone does not resolve the inherited frame.
-See `build/final-review/rectangle-alignment-declaration.log`.
+See `build/final-review/rectangle-alignment-declaration.log`. Splitting the
+strip into a first vertex and a three-vertex tail (or the reverse) also
+self-aligns, whether the call receives the enclosing object or its first
+member. Those variants emit 382 bytes, not the target's 395. An addressed
+20- or 60-byte subobject is not enough to recover the native frame when
+its owner still holds the full strip. See
+`build/final-review/rectangle-vertex-strip-subobjects.log`.
 
 The real Profile overlay at `0x0043F900` also calls this rectangle body,
 while its own 97 bytes and tail to `CDesignBase::render` match. It does not

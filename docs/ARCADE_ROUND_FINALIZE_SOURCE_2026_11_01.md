@@ -45,6 +45,16 @@ the switch table. An explicit guard for the wrapped zero adds eight bytes
 and moves the table. Keep the switch on the stored count
 (`build/final-review/arcade-story-round-key.log`).
 
+The exact preparation override at `0x00473520` also turns the RNG result
+into a stage with `SETE AL`; it keeps that result in AL through a common
+stage store. Finalization instead has two separate stores and uses DL in
+the rolled arm. A bound roll predicate leaves the finalizer unchanged;
+spelling the stage as `14 + 2 * (roll == 0)` changes the arithmetic but
+still uses AL. Changing the switch to signed `int` or `unsigned long`,
+reversing labels within pairs, and combining the two case stores are also
+neutral. Keep the original stage join and switch layout. See
+`build/final-review/arcade-round-scalar-flow.log`.
+
 The same source in CIL with external setup, score, slot and RNG calls
 reproduces the 270-byte candidate. Linking all four real providers into
 that input keeps their bodies exact (6, 6, 16 and 27 bytes), but shortens
