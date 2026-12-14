@@ -273,6 +273,34 @@ change the store order. Keep the independent typed assignments rather than
 selecting an aggregate copy solely for its widened load. See
 `build/gpt-web/reply2/{record,word-record}.log`.
 
+### Compilation-unit ownership controls (2026-12-14)
+
+The response retains the two/five-difference baselines when compiled in the
+same ordinary COFF unit as the general-hit resolver, neighboring collision
+responses and dispatcher roots. Putting these definitions before or after
+the response, including reversed order, does not change either result.
+Separately compiled CIL getter and setter providers also preserve the
+respective direct and promoted response bodies after the LTCG link. This
+rules out those particular front-end ownership and inlining hypotheses.
+The expression-level comma sequencing and helper-publication trials likewise
+retain the two/five-difference alternatives. See
+`build/gpt-web/reply2/{coff-context,cross-tu-getter,cross-tu-setter,expressions}.log`.
+
+The larger merged CIL experiment links nine source inputs covering 23
+candidate bodies, including the actual general-hit resolver, outcome paths,
+fighter-state update and primary collision test. The response grows to 193
+bytes, with its first difference at `0x0046C96F`. Both 398-byte predicates,
+the 525-byte dispatcher and all six geometry bodies still compare exactly.
+Several other bodies are nonexact or rejected by the strict reference/extent
+checks; the larger link is a diagnostic, not a replacement exact unit. The
+separate-input variant did not finish within the trial's time bound. See
+`build/gpt-web/reply2/graph-ordinary-merged.log`.
+
+The selected COFF unit has been rebuilt: `0x0046C9E0` and `0x0046CA80`
+remain exact, and `0x0046C930` retains its two-byte residual at `0x0046C982`.
+The ordinary source remains selected. No additional exact credit follows
+from these experiments.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
