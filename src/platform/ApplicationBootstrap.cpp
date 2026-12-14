@@ -88,8 +88,6 @@ struct BootstrapDirectSound8 : DirectSound8 {
 
 static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *window);
 static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool synchronized);
-struct BootstrapAudioOptions { unsigned value; };
-typedef char BootstrapAudioOptionsSize[sizeof(BootstrapAudioOptions) == 4 ? 1 : -1];
 static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions flags);
 
 bool ApplicationState::initialize(const ApplicationStartupOptions *options)
@@ -120,8 +118,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
         initialize_render_mode_manager();
     }
     if (options_08.input_enabled_21) {
-        HWND__ *const window = static_cast<HWND__ *>(window_00);
-        if (!initialize_direct_input(window, static_cast<HINSTANCE__ *>(instance_04)))
+        if (!initialize_direct_input(static_cast<HWND__ *>(window_00), static_cast<HINSTANCE__ *>(instance_04)))
             return false;
         if (!initialize_keyboard_device())
             return false;
@@ -130,8 +127,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
         initialize_mouse_device();
     }
     if (options_08.audio_enabled_22) {
-        const BootstrapAudioOptions audio_options = {options_08.audio_option_10};
-        if (!initialize_audio(static_cast<HWND__ *>(window_00), audio_options))
+        if (!initialize_audio(static_cast<HWND__ *>(window_00), options_08.audio_option_10))
             return false;
     }
     if (options_08.ime_enabled_23)

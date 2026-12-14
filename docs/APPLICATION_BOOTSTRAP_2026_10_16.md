@@ -1,5 +1,28 @@
 # Application bootstrap and its private helper island
 
+## Recover the native audio options value member — exact root
+
+The four-byte audio option at startup-options offset +0x10 is itself the
+by-value `BootstrapAudioOptions` record accepted by the private DirectSound
+initializer. The startup constructor initializes its actual value member.
+Passing this record directly from the copied startup options removes the
+intermediate aggregate construction in the bootstrap root. The original
+direct HWND/HINSTANCE call can also be restored.
+
+The pinned VC8 SP1 linked build now matches **all 472 bytes** of
+`0x00407DA0`, including both DirectInput argument registers, both callback
+dispatches, all 13 relative references and 12 absolute references. The
+read-only local register-allocation trace established that the prior
+DirectInput snapshot changed the temporary allocation sequence; the
+actual audio record source shape resolves that coupling without artificial
+locals or forced registers.
+
+The exact root, all four linked helpers and every previously exact
+comparison in the 14 affected units were replayed; the already nonexact
+control worker remains pending. See
+`build/gpt-web-bootstrap-alloc/formal-bootstrap.json` and the other unit
+reports in that directory.
+
 ## Isolate the input-window snapshot
 
 The selected root now snapshots only the DirectInput window handle before

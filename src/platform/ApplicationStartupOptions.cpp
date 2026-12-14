@@ -15,7 +15,7 @@ ApplicationStartupOptions::ApplicationStartupOptions()
     graphics_flag_25 = false;
     flag_26 = false;
     flag_27 = false;
-    audio_option_10 = 0;
+    audio_option_10.value = 0;
     initial_state_18 = 0;
     application_callbacks_14 = 0;
     secondary_callbacks_1c = 0;
