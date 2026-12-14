@@ -151,6 +151,13 @@ Keeping the incremented generation live through publication changes the
 496-byte candidate's scheduling but does not recover the register roles.
 See `build/system-pool-work/goal-pool-generation-value.log`.
 
+A typed publication helper reproduces the 499-byte candidate with 22
+mismatches when it bumps the generation before loading the borrowed slot.
+Loading the slot first brings back the 498-byte body with 317 mismatches;
+passing both as values has the same result in either argument order. Keep
+working on the checked slot's lifetime, not how the helper packages the
+published token. See `build/final-review/pool-token-publication-expression.log`.
+
 The selected source now uses the same two WORD copies and unsigned
 high-word read as the exact weather pools. It no longer accesses the
 caller's `unsigned` as an unrelated struct. The native ordering, including

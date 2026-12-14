@@ -149,6 +149,19 @@ value's lifetime across the slot write. See
 `build/goal-21/response/color-size-extension-general-hit.log` and
 `build/final-review/reply-{general-hit-branch-order,direct-word-statement-order}.log`.
 
+A read-only VC8 SP1 trace locates the general-hit widening inside `SizeOpt`.
+For the below-threshold copy, `SzoHiZero` splits the load and its register
+copy; `SzoHiGarbage` widens the latter to an unsigned conversion. The reply
+enters the same pass as one memory-to-memory WORD assignment and stays that
+way. Changing WORD signedness or binding the destination leaves the baseline
+unchanged. Taking the debit snapshot before publishing the reply either
+leaves the narrow load or moves instructions; applying the debit first gives
+`MOVZX ECX` but increases the mismatch to 43 bytes. Keep the target's store
+order. The next useful control is a genuine split load and store that the
+optimizer keeps through `SizeOpt`, without carrying the value across the
+slot write. See `build/final-review/reply-sizeopt-block.py` and
+`build/final-review/reply-{debit-between-read-and-store,actual-signed-field,slot-result-publication}.log`.
+
 Adding the real preparation and phase to the full predicate/geometry CIL
 link gives a 157-byte reply: it saves ESI at entry and merges the false
 exits, but still loads the reply with `MOV DX`. The raw reply is identical
