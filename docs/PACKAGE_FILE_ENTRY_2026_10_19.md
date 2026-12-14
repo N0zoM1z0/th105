@@ -85,6 +85,36 @@ and `regression/`. The separate BMP consumer build timed out; other
 transitive consumers have not been freshly replayed in this checkpoint.
 The opener still differs at its two filename register bytes.
 
+## Isolate the residual from the CSV compilation graph
+
+The archive-loader's independent real CIL graph, with its actual global
+store, reader implementation, and CRC COFF provider, reproduces the same
+356-byte opener with two differences. Moving the opener before or after
+the loader preserves the residual and the complete 117-byte map find.
+The six store-reference fields resolve to the corresponding real object
+members and have complete relocation coverage. This is a smaller
+diagnostic context, not a replacement for the selected CSV unit: its
+reader caller grows to 261 bytes with EH and an out-of-line package-reader
+constructor, rather than the native 213-byte caller. See
+`build/gpt-web-package-archive-graph/graph.py` and its linked image.
+
+Separate actual SDK find/end/dereference/equality CIL providers also
+preserve the two-difference named loop and 15-difference raw tail.
+Changing the real CRC return/length ABI to four-byte PODs and scalar
+variants, putting the hash and iterator into a single 12-byte record,
+and using Boost scoped-array or a common linked-record base do not
+improve the opener. The alternative Boost and hash ownership models
+were diagnostics only, not validated replacements for the exact
+node/CRC providers. The matched search state and successor-check
+variants likewise do not close the residual. Local evidence is in
+`build/gpt-web-package-{find-provider,hash-abi,lookup-record,array-owner,chain-base}/`.
+
+The fresh strict selected comparison in
+`build/gpt-web-package-archive-graph/formal/selected.json` confirms the
+213-byte caller and 117-byte lookup are exact; the opener still differs
+at 41C04C and 41C04E. Keep the selected source. Changing compilation
+graphs or adding another value wrapper is not by itself an improvement.
+
 ## Distinguish global filename coloring from final allocation
 
 The current plain-pointer source reproduces the same two-byte residual as
