@@ -16,14 +16,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(
 extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(
     void *file,
     unsigned long *size_high);
-extern "C" __declspec(dllimport) void *__stdcall CreateFileA(
-    const char *path,
-    unsigned long access,
-    unsigned long share_mode,
-    void *security_attributes,
-    unsigned long creation_disposition,
-    unsigned long flags,
-    void *template_file);
 
 CFileReader::~CFileReader()
 {

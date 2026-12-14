@@ -32,6 +32,24 @@ recover the two-byte residual but is not better supported than the
 ordinary value copy. See `build/gpt-web-package-request/` and
 `build/gpt-web-package-scalar-current/`.
 
+## Use the native CreateFileA security-attributes type
+
+The shared reader declaration now uses the SDK's `_SECURITY_ATTRIBUTES *`
+for CreateFileA rather than an untyped pointer. FileReader.cpp uses that
+declaration instead of repeating the import prototype. The opener passes
+a null security-attributes pointer; the native import identity, call
+arguments and typed-offset publication are unchanged.
+
+The fresh selected CSV image replays all 31 comparisons with the same
+canonical hashes (28 exact, three existing mismatches). Nine independent
+reader member comparisons, GameConfig load/save, the two archive-store
+lifetime functions and CNumber initialization also pass, for 14 exact
+comparisons across nine additional units. See
+`build/gpt-web-package-native-file-api/{core,other-csv,other-assets}.json`
+and `regression/`. The separate BMP consumer build timed out; other
+transitive consumers have not been freshly replayed in this checkpoint.
+The opener still differs at its two filename register bytes.
+
 ## Distinguish global filename coloring from final allocation
 
 The current plain-pointer source reproduces the same two-byte residual as

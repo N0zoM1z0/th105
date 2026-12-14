@@ -2,6 +2,8 @@
 
 #include "PackageExtentValues.hpp"
 
+struct _SECURITY_ATTRIBUTES;
+
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
 extern "C" __declspec(dllimport) int __stdcall WriteFile(
     void *file, const void *buffer, unsigned long bytes_to_write,
@@ -10,7 +12,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(
     void *file, long distance, long *distance_high, unsigned long origin);
 extern "C" __declspec(dllimport) void *__stdcall CreateFileA(
     const char *path, unsigned long access, unsigned long share_mode,
-    void *security_attributes, unsigned long creation_disposition,
+    _SECURITY_ATTRIBUTES *security_attributes, unsigned long creation_disposition,
     unsigned long flags, void *template_file);
 
 namespace th105 {
