@@ -66,6 +66,14 @@ modeling the base object's handle as a scalar changes the constructor stores
 without fixing the register assignment. Keep both handle types. See
 `build/goal-100/{pool/reimu-color.log,pool/reimu-control.json,pool-layout-ctors.log}`.
 
+Naming the pool receiver as Reimu does is byte-neutral for both slot-read
+orders. Naming the free-list receiver separately changes the fresh arm,
+and borrowing all four fields grows the body to 505 bytes without recovering
+the native permutation. A nonalias return annotation on fresh allocation
+also leaves both candidates unchanged. See
+`build/goal-100/pool-container-reference-roles.log` and
+`build/goal-100/pool-fresh-object-alias-contract.log`.
+
 Putting the real `AnimationSpriteState` constructor in the pool's COFF input
 leaves both slot-read candidates unchanged; the constructor still matches
 all 79 bytes. A named generation-vector destination changes the store

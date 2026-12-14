@@ -243,3 +243,10 @@ See `build/goal-100/rectangle-debug-caller.log` and
 still reserve `0x50` and save EDI late, but change the rendering body;
 `/Oy-` adds an EBP frame. None separates eager saves from the LTCG frame
 pad. See `build/goal-100/rectangle-profile-prologues.log`.
+
+Putting `fenv_access(on)` only on an inline helper for the half-pixel
+subtraction reproduces the full 394-byte COFF candidate. The real Scenario
+link still emits 395 bytes with the same 22 differences, whether the helper
+returns the adjusted coordinate or stores it through a reference. The pad
+is independent of where this source places the floating-point pragma.
+See `build/goal-100/rectangle-subpixel-{owner,linked}.log`.
