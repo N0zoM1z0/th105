@@ -19,6 +19,14 @@ remain exact (`build/final-review/cross-v106a-front-sequence-ready-cont9.json`).
 See `build/sequence-advance-cont6/{count,tail,profile}.log` for the counter
 and tail controls.
 
+Rebuilding the pre-SDK body with today's headers explains its apparently
+correct 198-byte size. Its explicit sprite destructor calls a virtual slot
+where the target directly restores the base vptr. That adds three bytes, which
+are canceled by a three-byte saving on the count reload from the deque
+receiver. Switching just that cleanup to the real element destructor emits
+187 bytes and brings back zero sharing. Keep the SDK pop rather than tuning
+the old virtual-call body (`build/goal-100/sequence-old-body.log`).
+
 The exact rotation also shares zero after global coloring, in EBP. C2's
 post-color cleanup at `0x10C25A90` visits physical registers whose cost field
 is at most two. It visits EBP (cost two) in rotation and restores the

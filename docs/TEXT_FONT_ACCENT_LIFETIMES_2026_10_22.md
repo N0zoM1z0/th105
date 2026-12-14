@@ -27,6 +27,15 @@ also replaces the direct memory comparison with a pointer load and `TEST`.
 Borrowing the pointer instead of copying it restores the selected comparison
 and loses the height order. See `build/goal-21/accent/{active-raster-preheader,pass-row-fields}.log`.
 
+The split offset control emits the same 417 bytes after converting the
+multiply to unsigned or taking the low DWORD of a 64-bit product. Keeping
+separate destination expressions in the two raster arms also converges to
+that control. Dropping `AccentPosition` and using a separate row scalar does
+recover a memory operand for `IMUL`, but in EDX, and adds a jump over the
+active loop's alignment instruction. Grouping the first query's dimensions
+and stride moves their stack homes. Keep the bound incoming Y and the
+independent measurement fields (`build/goal-100/accent-{multiply-types,row-flow,raster-geometry}.log`).
+
 ## The pitch multiply needs an expression operand (2026-12-08)
 
 At `0x00411EB5` the target multiplies in place, `imul ebx,[esi+150]`, and then
