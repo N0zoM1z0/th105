@@ -32,6 +32,38 @@ recover the two-byte residual but is not better supported than the
 ordinary value copy. See `build/gpt-web-package-request/` and
 `build/gpt-web-package-scalar-current/`.
 
+## Distinguish global filename coloring from final allocation
+
+The current plain-pointer source reproduces the same two-byte residual as
+the earlier filename accessor. A fresh read-only C2 trace of the selected
+named loop and the split raw-tail loop shows why. Before `Color`, the
+named tail is a global pseudo-register (6), whereas the raw tail uses a
+local temporary (0xF1). At color exit the named tail has become EAX;
+the raw tail remains uncolored. Both variants retain the same 184
+pre-color and 173 post-color tuples, and the size and offset loads are
+still local temporaries. Final allocation in the raw variant consumes
+EDX for the filename, rotates the subsequent output allocation and
+produces 15 differences rather than two.
+
+The trace links reproduce the complete selected and raw bodies and the
+exact 117-byte find. See `build/gpt-web-package-color-join/{selected,raw}.log`.
+Fresh selected-address reports `formal-root.json` and `formal-find.json`
+in that directory confirm the unchanged residual and the exact lookup.
+The supplemental ChoosePhysReg probe did not decode the global-color
+record index reliably; the tuple observations, not that probe's index,
+support this conclusion.
+
+The checked iterator's const base view, result-pair ownership, a shared
+collision helper with the registrar, nested/base-class node records,
+typed byte-count/extent fields, and archive-store member-call contexts
+did not obtain a better complete body. Repeated checked dereferences
+introduced extra validation calls. The ordinary reference offset ABI
+shortened the body to 353 bytes. These controls are retained in the
+local `build/gpt-web-package-*-join/` scratch contexts; none is selected.
+The remaining problem is to recover the original lifetime at global
+coloring or the checked-iterator temporary sequence without changing
+the observed prefix or typed-offset publication.
+
 ## Recover the ECX tail allocation in a diagnostic successor walk
 
 Keeping the collision successor separate until the successful search join,
