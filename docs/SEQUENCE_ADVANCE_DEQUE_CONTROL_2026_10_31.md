@@ -1,5 +1,34 @@
 # Sequence advance: genuine deque control
 
+## Selected native subscript interface
+
+The spell runtime now calls the real out-of-line VC8
+`std::deque<FighterSequenceSlot>::operator[]` rather than a handwritten
+checked-entry facade. The existing generated-origin witness at
+0x004399C0 replays all 94 bytes through
+`cross-v106a-battle-info-record-render`; its 353-byte renderer remains
+exact. With the new source and symbol bindings, the readiness (118),
+consume (346) and /GS preparation (259) bodies retain full exactness.
+Commit `d1ad701a` makes this genuine container interface the selected
+source. It does not change the 190-byte advance comparison.
+
+Changing the card's implicit destructor to an explicit empty one or
+grouping its two real header words into a base/member or standard pair
+does not change the advance. A shared operation that copies and returns
+the front card before popping is outlined; the copy-or-discard output
+helper can inline but still emits 190 bytes. The ordinary front-reference
+helper preserves the exact 265-byte rotation with the shared card type
+and leaves advance unchanged. Binding the two lookup keys to the actual
+unsigned deque index in a pair or selection record also preserves the
+zero-sharing residual. None of those alternative structures is selected.
+
+Reproduction: `build/gpt-web/sequence15/` contains the selected comparison
+reports and bounded experiments (`record-layout.log`,
+`selection-lifetime.log`, `take-front-rotation-control.log`). Keep the
+genuine SDK subscript and pop. The remaining question is why the compiler
+keeps the shared ECX zero rather than rematerializing the four native
+immediates; another spelling sweep is unlikely to answer it.
+
 ## Reread the index into the same signed local
 
 Assign the second checked record ID to `record_id` before calling the
