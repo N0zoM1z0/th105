@@ -53,8 +53,8 @@ th105::FileSize CFileReader::size() const
 
 bool CPackageFileReader::read(void *destination, th105::FileSize size)
 {
-    if (entry_offset + entry_size < position + size)
-        size = entry_offset + entry_size - position;
+    if (entry_offset.value + entry_size < position + size)
+        size = entry_offset.value + entry_size - position;
 
     ReadFile(file, destination, size, &bytes_read, 0);
     if (bytes_read == 0)
@@ -71,18 +71,18 @@ long CPackageFileReader::seek(long offset, int origin)
     switch (origin) {
     case 0:
         position =
-            SetFilePointer(file, entry_offset + offset, 0, 0) - entry_offset;
+            SetFilePointer(file, entry_offset.value + offset, 0, 0) - entry_offset.value;
         return position;
     case 1:
-        position = SetFilePointer(file, offset, 0, 1) - entry_offset;
+        position = SetFilePointer(file, offset, 0, 1) - entry_offset.value;
         return position;
     case 2:
         position = SetFilePointer(
                        file,
-                       entry_size - offset + entry_offset,
+                       entry_size - offset + entry_offset.value,
                        0,
                        0) -
-            entry_offset;
+            entry_offset.value;
         return position;
     default:
         return 0;
@@ -103,9 +103,9 @@ inline CFileReader::CFileReader(const char *path)
 inline CPackageFileReader::CPackageFileReader(const char *path)
 {
     file = th105::open_package_file_entry(path, &entry_size, &entry_offset);
-    position = entry_offset;
+    position = entry_offset.value;
     if (file != 0)
-        xor_key = static_cast<unsigned char>((entry_offset >> 1) | 0x23);
+        xor_key = static_cast<unsigned char>((entry_offset.value >> 1) | 0x23);
 }
 
 namespace th105 {

@@ -1,5 +1,7 @@
 #pragma once
 
+#include "PackageExtentValues.hpp"
+
 namespace th105 {
 
 // This is a borrowed filename. The node constructor makes its own copy.
@@ -9,11 +11,17 @@ struct PackagePath {
 typedef char PackagePathSize[sizeof(PackagePath) == 4 ? 1 : -1];
 
 // Current 1.06a package lookup @41BFA0 fixes the three scalar roles.
+struct PackageFilename {
+    char *text;
+    const char *c_str() const { return text; }
+};
+typedef char PackageFilenameSize[sizeof(PackageFilename) == 4 ? 1 : -1];
+
 struct PackageFileIndexNode {
-    char *path_00;
+    PackageFilename path_00;
     unsigned int archive_index_04;
     unsigned int size_08;
-    unsigned int offset_0c;
+    PackageByteOffset offset_0c;
     PackageFileIndexNode *next_10;
 
     PackageFileIndexNode(PackagePath source, unsigned int archive_index,

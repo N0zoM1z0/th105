@@ -1,5 +1,49 @@
 # Package-entry opener, 2026-10-19
 
+## Recover the filename and archive-offset value members
+
+The pointer-sized filename member and four-byte archive-offset value member
+work together. Returning the filename through its ordinary `c_str()` accessor
+and copying the real offset member to the reader's matching output type restores
+both publication stores, checked archive indexing, and the seek sequence. The
+new formal `exact-first-csv-file-loading` comparison has **two differences in
+356 bytes**, at `0x0041C04C` and `0x0041C04E`: EAX instead of ECX in the second
+collision-name load/push. All eight relative and eight absolute fields replay.
+The complete comparison preserves the exact 117-byte private map lookup, the
+213-byte real reader caller, and all 28 previously exact entries. The two other
+nonexact payloads in the unit retain their canonical hashes. This is not an
+exact promotion.
+
+The observed opener ABI is stdcall with three stack arguments and two RET12
+exits. In the combined candidate, an unexported LTCG opener instead specializes
+the path argument into EAX and emits RET8. The comparison export now retains
+the observed ABI, as independently witnessed by the still-exact reader call.
+It does not assert that the game actually exported this function. A separate
+COFF reader also retains the two-byte opener residual, but that reader context
+has not been fully replayed. A borrowed `PackagePath` value argument preserves
+RET12 without the export but changes the reader path's callee-saved register
+and introduces 14 differences.
+
+The read-only C2 trace shows that the accessor result is already colored EAX
+before final temporary assignment. Consequently the size load now gets EDX,
+the size output pointer EAX, the offset value ECX, and the offset pointer EDX.
+The next useful question is the genuine lifetime that gives the second filename
+ECX without disturbing this now-correct sequence. Output-reference getters,
+value getters, conversion operators, named tail results, and inline comparison
+helpers reproduce the two-byte residual or worsen it. No artificial register
+forcing or padding is used. Real archive singleton ownership, signed/unsigned
+scalar offsets, typed map keys, and shared collision helpers did not improve
+the seven-byte baseline on their own.
+
+Evidence: `build/gpt-web-package-combined/formal-selected.json`,
+`reader_context.py`, `tail-trace.log`, and `regression/` in the same directory.
+Focused fresh comparisons also preserve the nine reader member bodies,
+43-byte node destructor, private constructor, and SDK pair conversion (12
+entries across seven units). Archive-store rebuilds reached the tool time
+limit; no completed comparison is claimed for that unit or for other
+transitive consumer units in this checkpoint. Keep the selected mismatch
+visible until the actual strict comparison is exact.
+
 ## Keep the real archive fields and isolate register allocation
 
 The artificial local `ArchiveSelection` aggregate is not necessary. Capture

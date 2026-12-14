@@ -1,5 +1,7 @@
 #pragma once
 
+#include "PackageExtentValues.hpp"
+
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
 extern "C" __declspec(dllimport) int __stdcall WriteFile(
     void *file, const void *buffer, unsigned long bytes_to_write,
@@ -91,7 +93,7 @@ public:
     virtual th105::FileSize size() const;
 
     th105::FileSize entry_size;
-    th105::FileSize entry_offset;
+    th105::PackageByteOffset entry_offset;
     th105::FileSize position;
     unsigned char xor_key;
     unsigned char reserved_19[3];
@@ -122,6 +124,6 @@ public:
 FileHandle __stdcall open_package_file_entry(
     const char *path,
     FileSize *entry_size,
-    FileSize *entry_offset);
+    PackageByteOffset *entry_offset);
 
 } // namespace th105
