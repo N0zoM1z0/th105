@@ -414,6 +414,38 @@ These trials used the field names at `dfaa5ac7`, before the hit-budget
 rename. The current selected unit has been rebuilt with the new names;
 its complete body still differs only at `0x0046C982`.
 
+### Cross-version extension gate and layout controls (2026-12-14)
+
+The read-only SP1 backend trace of the adapted TH123 leaf now establishes
+the same late width decision as the TH105 control: the success block has
+one CX and one DX narrow definition (physical indexes 10 and 11). Both
+are eligible for Sizeext but fail its count gate. This is a compiler
+trace of the reconstructed reference leaf, not the compiler state of
+the original executable. In the native TH123 leaf the CX load is widened.
+The raw TH123 exact-unit scan finds 121 comparable load/WORD-store pairs;
+the long frame copy/assignment runs provide repeated-register controls,
+and the resource-step routine at 0x00463A00 uses its copied value in
+subsequent signed division. Neither explains the isolated reply width.
+See `build/gpt-web/reply6/th123-trace/color-th123-width.log` and
+`reference-scan.log` beside the trace directory.
+
+New source trials preserve the two- and five-byte baselines when using
+template member access, checked 1/2/4-byte packing, or live scalar
+assignment expressions. Explicit little-endian reconstruction from
+two byte fields instead adds loads and shifts; do not replace the
+native WORD member. Capturing the hit budget, frame, hitstop and debit
+in overlapping lifetimes gives EDX with the wrong frame register
+(ECX), or EBP and a larger prologue. Local frame-pointer restrict
+qualifiers do not recover the target sequence. The remaining documented
+processor/architecture switches likewise preserve both baselines.
+See `build/gpt-web/reply6/{templated-0,pack-0,payload-order-0,payload-frame-0,assignment-0,byte-decode,remaining-profile}.log`.
+
+Keep the selected natural source and pinned profile. The repeated
+width decision in the two version controls warrants distinguishing
+an original compiler-revision difference from a source lifetime
+difference; neither explanation has been established. Do not repeat
+the closed packing, scalar conversion or template-access controls.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
