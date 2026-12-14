@@ -78,6 +78,14 @@ also leaves both candidates unchanged. See
 `build/goal-100/pool-container-reference-roles.log` and
 `build/goal-100/pool-fresh-object-alias-contract.log`.
 
+Changing the free-list element to a four-byte value type preserves all 94
+bytes of its checked `erase` and reproduces both acquisition bodies byte
+for byte after replaying the call. The const `at()` overload also matches
+all 90 bytes; substituting it at either checked lookup leaves the same
+residual. The slot's local integer signedness and grouping the base
+constructor's state and handle as a subobject do not recover the early
+load in EDI. See `build/goal-100/pool-{free-list-element-owner,checked-const-at,index-value-owner,constructor-state-owner}.log`.
+
 Putting the real `AnimationSpriteState` constructor in the pool's COFF input
 leaves both slot-read candidates unchanged; the constructor still matches
 all 79 bytes. A named generation-vector destination changes the store
