@@ -99,7 +99,7 @@ struct CollisionObjectClashFrame {
 
 struct CollisionObject {
     unsigned char unknown_000[0x104];
-    unsigned char facing_104;
+    signed char facing_104;
     unsigned char unknown_105[0x53];
     CollisionObjectFrame50 *frame_158;
     unsigned char unknown_15c[0x10];
@@ -121,6 +121,8 @@ struct CollisionObject {
     CollisionObjectClashFrame *frame_1a8;
 };
 
+typedef char CollisionObject_facing_offset[
+    offsetof(CollisionObject, facing_104) == 0x104 ? 1 : -1];
 typedef char CollisionObject_hit_budget_offsets[
     offsetof(CollisionObject, remaining_hits_184) == 0x184 &&
     offsetof(CollisionObject, snapshot_remaining_hits_1a0) == 0x1a0 ? 1 : -1];

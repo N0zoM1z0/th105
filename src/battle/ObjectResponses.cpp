@@ -19,7 +19,8 @@ bool CollisionContext::try_group_a_vs_group_b_interaction(
     other->value_174 -= source->prepared_frame_1a4->quantity_1c;
     dispatch_indexed_event(source->prepared_frame_1a4->indexed_event_44);
     emit_effect_at_collision_center(
-        source->prepared_frame_1a4->effect_46, source->facing_104);
+        source->prepared_frame_1a4->effect_46,
+        static_cast<unsigned char>(source->facing_104));
     reset_collision_extents();
     return true;
 }
