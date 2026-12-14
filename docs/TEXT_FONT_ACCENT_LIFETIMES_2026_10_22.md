@@ -44,6 +44,16 @@ the frame and loses the prefix, even with the same four-byte parameter
 width. Keep the scalar Y and its in-place rebase. See
 `build/goal-100/accent-scalar-coordinate-split.log`.
 
+Borrowing the second GDI metrics through a writable or read-only view is
+byte-neutral. Copying the first metrics into a separate destination for
+the second query adds 48 bytes. Template-specialized raster rows, or
+whole passes that borrow both cursors, reproduce the selected body; a
+single loop instead tests the color mode per pixel and emits 355 bytes.
+Reassociating ascent to the left of the product still exchanges EBX and
+EBP and multiplies through EAX. Keep the shared GDI buffer, independent
+raster arms and scalar Y. See
+`build/goal-100/accent-{metrics-query-ownership,raster-pass-owner,bearing-association}.log`.
+
 ## The pitch multiply needs an expression operand (2026-12-08)
 
 At `0x00411EB5` the target multiplies in place, `imul ebx,[esi+150]`, and then
