@@ -85,6 +85,27 @@ and `regression/`. The separate BMP consumer build timed out; other
 transitive consumers have not been freshly replayed in this checkpoint.
 The opener still differs at its two filename register bytes.
 
+## Keep the native private find convention in smaller graphs
+
+A smaller CIL graph consisting of the actual reader, CRC, registrar and
+optional archive loader/file-buffer consumers selects a different find
+convention. Its key pointer is passed in EBX, and the complete find body
+is 106 bytes with plain returns, instead of the native 117 bytes with
+RET 4. The direct-field collision tail then gets ECX, but the path is in
+EDI and the earlier lookup is wrong. Retaining the real loader instead of
+exporting the registrar does not resolve this. This graph is only a
+diagnostic (`build/gpt-web-package-minimal-graph/minimal.py`).
+
+The complete selected graph retains the correct private find and the
+two-byte opener residual even with alternate real map comparators,
+inline comparison calling conventions, output-reference lookup wrappers,
+and early selection-field bindings. Retaining additional actual reader
+and registrar exports or changing REF/ICF linker options does not help.
+The focused strict replay in
+`build/gpt-web-package-link-context/formal/selected.json` confirms the
+unchanged exact 213-byte reader and 117-byte find. A smaller graph must
+preserve those interfaces before it can replace the selected unit.
+
 ## Isolate the residual from the CSV compilation graph
 
 The archive-loader's independent real CIL graph, with its actual global
