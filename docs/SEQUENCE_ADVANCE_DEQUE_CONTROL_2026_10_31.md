@@ -69,6 +69,10 @@ helper in both links and the same 190-byte advance. Both calls use the
 native ECX receiver and stack index. Keep the current COFF unit and focus on
 the pop/zero lifetime inside the caller. See
 `build/goal-21/sequence/{prove_link.py,subscript.log,subscript-cil.log}`.
+A scratch controller with an actual 0x14-byte SDK deque member (or base)
+also reproduces the 190-byte instruction stream. Exposing the storage
+through the declared type instead of the existing view does not change
+the zero sharing (`build/goal-100/sequence-owned-deque-storage.log`).
 
 Keeping advance private through its three real CIL callers (local practice,
 spell consume and the deferred counter) changes the receiver ABI. That link

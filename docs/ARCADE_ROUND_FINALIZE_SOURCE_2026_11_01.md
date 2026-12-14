@@ -54,6 +54,19 @@ constructor-proven `0x5B4` normal-manager extent still emits the same
 current accessor. The EAX/EDI tie does not come from the partial view
 (`build/goal-100/arcade-owned-round.log`).
 
+Taking a round value before the score lookup gets the native EDI switch
+index, but hoists the load ahead of the call and raises the comparison to
+89 differences. Taking the value only inside the story arm retains the
+late load and puts the index back in EAX. Writing out the shared stage
+store for stages 2, 3 and 5 keeps the table and stage-store bytes, but
+exchanges the manager and character registers at entry. Linking the
+actual score getter does not sink the early read into the story arm:
+both early captures use EBP for the switch in that link, while the
+six-byte getter matches. Keep the selected per-case stores. See
+`build/goal-100/arcade-round-value-scope.log`,
+`build/goal-100/arcade-fixed-stage-shared-tail.log` and the comparisons
+under `build/goal-100/arcade-round-score/`.
+
 The exact preparation override at `0x00473520` also turns the RNG result
 into a stage with `SETE AL`; it keeps that result in AL through a common
 stage store. Finalization instead has two separate stores and uses DL in

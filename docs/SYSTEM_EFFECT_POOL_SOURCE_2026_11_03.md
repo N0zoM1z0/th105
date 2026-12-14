@@ -27,7 +27,11 @@ EH replay and scope controls. Using `unsigned long` for the four-byte
 counter or moving its increment and wrap into a four-byte class produces
 the same early and late bodies. The counter representation does not
 recover the early slot read with EDI
-(`build/goal-100/pool-generation-counter-representation.log`).
+(`build/goal-100/pool-generation-counter-representation.log`). Testing the
+upper word instead of comparing to `0xffff` gives 20 positional differences,
+but only because VC8 substitutes `TEST`/`JE` for `CMP`/`JBE`; the slot load
+is still late. Keep the native comparison
+(`build/goal-100/pool-generation-word-fit.log`).
 
 A scratch overload taking the real two-WORD `ResourceHandleToken`, by
 pointer or by reference, reproduces both complete callable bodies. The
