@@ -108,6 +108,15 @@ load/test and emits 199 bytes with the wrong tail registers. Keep the
 ordinary SDK read. See
 `build/final-review/sequence-{checked-front-value,zero-alias}.log`.
 
+The explicit pop still shares ECX when its two joins are written as forward
+branches. Assigning the known-zero count to the head after the decrement, or
+copying the clear through `memcpy`, does not change that choice. Size mode
+outlines the slot destructor; explicitly qualifying the sprite's nonvirtual
+teardown lets the rest of the size-mode control compare, but it emits 185 bytes
+and shares EBX from the outer guard through both index pushes. Neither size
+scheduling nor the spelling of the joins replaces the SDK pop. See
+`build/goal-100/sequence-{explicit-size-scope,forced-inline-member-scope,pop-zero-joins}.log`.
+
 ## Real sequence subscript control, 2026-11-09
 
 After proving the actual sequence record's push-back provider, a separate
