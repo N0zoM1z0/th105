@@ -1,5 +1,33 @@
 # Sequence advance: genuine deque control
 
+## Embedded spell-data owner and lookup ABI
+
+The fighter's spell-data member now has the actual `SpellDataOwner` type
+at +0x4f0. The 0x68-byte extent ends immediately before the +0x558
+counter. The former +0x534 pointer placeholder was the count of the
+owner's selection-ID deque at +0x34. Constructor initialization,
+selection-size reads and spell-resource loading all support this layout.
+Commit `408547bb` removes the byte-buffer casts and checks the owner,
+counter and sequence offsets. All nine previously exact functions in
+the six directly affected units retain their matches; the collision
+response unit also remains exact.
+
+A scratch comparison with the real 179-byte record lookup rejects
+narrow key formals: short and unsigned short produce 196-byte bodies;
+long and unsigned produce 195-byte bodies. The selected int parameter
+matches all 179 bytes and leaves advance at 190. Alternative nonvoid
+advance return contracts change the epilogue and do not match.
+Neither RTM nor SP1 changes the 190-byte residual under speed,
+explicit-inlining, no-intrinsics or SSE2 profiles. The SDK range-erase
+controls retain an extra call; generalized discard helpers either
+outline or add instructions. Keep the selected void advance, int map
+key, checked subscript and genuine SDK pop.
+
+See `build/gpt-web/sequence16/{lookup-abi,return-contract,owner,rtm,pop}.log`
+and the selected unit comparisons beside them. The eight-byte length
+difference remains; this is a source-layout improvement, not another
+exact promotion.
+
 ## Selected native subscript interface
 
 The spell runtime now calls the real out-of-line VC8
