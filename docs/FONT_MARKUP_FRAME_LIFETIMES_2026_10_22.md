@@ -45,6 +45,17 @@ that keeps both sums live until the deque cleanup setup. See
 `build/goal-100/markup-line-word-publication.log` and
 `build/goal-100/markup-outline-field-type.log`.
 
+Grouping origin and spacing as two-axis members of the actual font config
+leaves the parser byte-identical, as do full-byte bitfields backed by
+16- or 32-bit storage for the adjacent style flags. A vertical-first
+value object does give Y the native EAX: C2 colors Y first and then
+selects ECX for X from a tie with EDX. The X store moves before the Y
+update, and the deque receiver can only use ECX afterward. Moving the
+return after a common deque scope changes the call graph rather than
+restoring that receiver lifetime. See
+`build/goal-100/markup-line-{style-pairs,style-flag-width,trace-vertical-owner}.log`
+and `build/goal-100/markup-closed-tag-lifetime.log`.
+
 ## Earlier: pass the ordinary width pointer and use the checked deque's public size
 
 The width carrier is no longer needed. With an ordinary nullable pointer
