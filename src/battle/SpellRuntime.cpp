@@ -41,15 +41,16 @@ void Fighter::advance_fighter_sequence_55c()
         std::deque<FighterSequenceSlot> &controller = sequence_queue(this);
         controller.front();
         controller.pop_front();
-        state_55a = static_cast<signed char>(controller.size());
+        state_55a = static_cast<signed char>(sequence_queue(this).size());
         if (state_55a == 0) {
             return;
         }
 
         int record_id = controller[0].record_id_00;
         SpellDataOwner *lookup = &spell_lookup_4f0;
-        if (static_cast<unsigned char>(
-                lookup->find_local_then_common_spell_record(record_id)->selector_1c) == 0xff) {
+        const SpellRecordView *record =
+            lookup->find_local_then_common_spell_record(record_id);
+        if (static_cast<unsigned char>(record->selector_1c) == 0xff) {
             record_id = controller[0].record_id_00;
             max_health_176 = lookup->find_local_then_common_spell_record(record_id)
                 ->value_1e.value;

@@ -2142,7 +2142,7 @@ source = "src/battle/SpellRuntime.cpp"
 object = "build/match-units/CrossV106a_FrontSequenceReady.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Whole-corpus retained-source recovery of the front sequence-entry readiness check; both checked accesses resolve to the same current helper."
+notes = "Exact readiness, sequence advance and consumption. The direct count reload and local record pointer close the native 198-byte advance; actual VC8 checked deque subscript and integer map lookup remain unchanged."
 
 [[units.cross-v106a-front-sequence-ready.functions]]
 address = "0x0045D1B0"
