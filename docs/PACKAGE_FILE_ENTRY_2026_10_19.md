@@ -1,5 +1,49 @@
 # Package-entry opener, 2026-10-19
 
+## Recover the ECX tail allocation in a diagnostic successor walk
+
+Keeping the collision successor separate until the successful search join,
+and reading its actual filename member directly, produces the native ECX
+load/push at `0x0041C04B..0x0041C04E`. Its output publication, archive
+indexing and seek sequence also match. The earlier checked iterator instead
+keeps its node in EBX across the checks; the request starts in ESI and is
+reloaded into EDI. A jump over the loop alignment is also introduced, so the
+strict comparator rejects this candidate's extent. The selected ordinary
+while-loop remains the better complete candidate.
+
+The read-only `RegSimpleAssignBody` trace identifies the coupling: the
+successor candidate has one initial temporary allocation (the key address
+in EAX), then assigns the uncolored tail name ECX. In the selected raw-name
+control, the checked iterator's second node load also consumes a temporary
+register (ECX), leaving EDX for the tail and changing subsequent publication.
+The accessor version colors the tail EAX before this stage. The desired
+prefix therefore needs to keep the native iterator check/load sequence
+while changing the allocation phase of the checked node or filename.
+See `build/gpt-web-package-successor-current/nested-named.raw.cpp`,
+`nested-named.raw.bin` and `allocation.log`. The raw diagnostic is not a
+canonical match.
+
+A second independent control computes the actual path length using a
+postincrement pointer scan, then reads the tail filename directly. Its
+complete 356-byte comparison has 37 differences, all before or at the
+second comparison's request-path push at `0x0041C04D`; the remaining
+182 bytes, from `0x0041C04E`, match. All 16 address fields and the 117-byte
+private find replay. The control has the correct tail ECX but uses EDI for
+the request, and its hash/iterator prefix differs. See
+`build/gpt-web-package-length-current/raw-pointer-postincrement.cpp`
+and its canonical `.bin`.
+
+Changing the actual SDK checked iterator's CIL instantiation, separating
+the reader or filename accessor into CIL, and using a real byte-count
+member or offset-copy method do not close the coupled prefix/tail
+difference. In particular, an unexported successor candidate with a
+separate CIL reader restores the 213-byte caller but returns to a
+15-byte opener residual. Keep the selected source and the original
+three-stack-argument interface. Fresh selected-address replay confirms
+the 356-byte opener's two differences, exact 117-byte find and exact
+213-byte reader in
+`build/gpt-web-package-successor-current/selected-replay.json`.
+
 ## Restore the ordinary collision walk and size assignment
 
 With the filename and offset member types in place, the opener no longer
