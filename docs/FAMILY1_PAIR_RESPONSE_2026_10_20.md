@@ -223,6 +223,13 @@ need not emit the same load. See
 `build/goal-21/response/color-extension-gates-{geometry,response}.log` and the
 `*-size-extension-replay.json` files in the same directory.
 
+A linear scan of the accepted authored bodies found three other adjacent
+widened copies. `0x0045B2A6` reuses AX for the counter division; `0x004605EE`
+uses it for the chained health assignment; `0x0043E39D` is in a block with
+multiple AX loads for the scene's input records. None shows an isolated
+WORD-to-WORD assignment lowering to a widened EDX load. The scan output is
+`build/goal-100/reply-word-copy-controls.log`.
+
 ## Native execution and counterexample
 
 original 46DFF0 parent in the established bounded environment. Pair entries then
