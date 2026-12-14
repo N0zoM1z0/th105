@@ -64,6 +64,17 @@ reversing labels within pairs, and combining the two case stores are also
 neutral. Keep the original stage join and switch layout. See
 `build/final-review/arcade-round-scalar-flow.log`.
 
+The exact profile-deck update at `0x0044A410` uses `SETE CL` and
+`SETE AL` for two identical `flags_40c[3] = !flags_40c[3]` statements
+(`0x0044A579` and `0x0044A5CF`). The opcode alone does not distinguish
+the source forms; the branch context matters. In the Arcade finalizer,
+naming the costume predicate as a bool, byte or promoted integer leaves
+all 308 emitted bytes unchanged. Binding the stage predicate as a bool
+reference adds a second test, while binding an integer predicate replaces
+`TEST`/`SETE` with arithmetic. Neither moves the stage into DL while
+keeping the native instruction sequence. See
+`build/goal-100/arcade-{scan-predicate-transport,stage-promoted-predicate}.log`.
+
 The same source in CIL with external setup, score, slot and RNG calls
 reproduces the 270-byte candidate. Linking all four real providers into
 that input keeps their bodies exact (6, 6, 16 and 27 bytes), but shortens

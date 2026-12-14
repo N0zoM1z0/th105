@@ -34,6 +34,17 @@ tie, rather than a different helper signature. See
 `build/goal-100/markup-line-color-summary.log` and
 `build/goal-100/markup-line-inline-cursor-api.log`.
 
+The eight-byte Ruby copy fixes the ordering of that contiguous snapshot,
+but a four-byte copy of the computed `<br>` X still lowers to the same
+scalar store. Copying both computed coordinates individually is also
+byte-neutral. Writing Y first before computing X gives Y the native EAX
+color, but moves its store ahead of the X read and leaves 34 differences.
+Declaring `outline_111` as a bool in a scratch header leaves the same
+16 differences. Keep the scalar `<br>` updates and look for a change
+that keeps both sums live until the deque cleanup setup. See
+`build/goal-100/markup-line-word-publication.log` and
+`build/goal-100/markup-outline-field-type.log`.
+
 ## Earlier: pass the ordinary width pointer and use the checked deque's public size
 
 The width carrier is no longer needed. With an ordinary nullable pointer

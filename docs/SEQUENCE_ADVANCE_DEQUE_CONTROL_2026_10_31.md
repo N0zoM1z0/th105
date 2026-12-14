@@ -48,6 +48,15 @@ wrappers leave the ECX allocation. See
 `build/final-review/color-seq-zero-{mdm,weights}.log` and
 `build/final-review/sequence-{local-pop,receiver-flow}.log`.
 
+A search of the authored target bodies for the `+0x10` empty test,
+`+0x0C` head increment and `+0x10` decrement together found only advance
+and rotation. Both use immediate zeros for the two head clears. Recasting
+the post-pop count branch as a positive test, a zero-case switch, or a
+switch on the published assignment does not change the 190-byte advance.
+The rotation remains the control for the pop itself, not just for the
+later count branch. See `build/goal-100/sequence-pop-immediate-controls.log`
+and `build/goal-100/sequence-state-branch-ownership.log`.
+
 A narrow LTCG link with the same SDK pop also emits 190 bytes with 128
 differences in the common range. The earlier diagnostic stopped at the
 emitted IColor vptr. The full table has the deleting destructor and three
