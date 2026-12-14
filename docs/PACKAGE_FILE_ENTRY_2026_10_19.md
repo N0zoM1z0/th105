@@ -38,11 +38,12 @@ the seven-byte baseline on their own.
 Evidence: `build/gpt-web-package-combined/formal-selected.json`,
 `reader_context.py`, `tail-trace.log`, and `regression/` in the same directory.
 Focused fresh comparisons also preserve the nine reader member bodies,
-43-byte node destructor, private constructor, and SDK pair conversion (12
-entries across seven units). Archive-store rebuilds reached the tool time
-limit; no completed comparison is claimed for that unit or for other
-transitive consumer units in this checkpoint. Keep the selected mismatch
-visible until the actual strict comparison is exact.
+43-byte node destructor, private constructor, and SDK pair conversion, plus
+the archive-store constructor and destructor at `0x0041B8C0` and `0x0041B980`
+(14 entries across eight units). The archive-store replay completed on a
+longer bounded retry. Other transitive consumer units have not been rebuilt
+in this checkpoint. Keep the selected mismatch visible until the actual
+strict comparison is exact.
 
 ## Keep the real archive fields and isolate register allocation
 
