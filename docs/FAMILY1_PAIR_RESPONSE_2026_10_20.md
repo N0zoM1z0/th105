@@ -621,6 +621,35 @@ This makes another undirected spelling sweep low value. A genuinely new
 compiler revision or source-backed lifetime hypothesis is needed. Rebuild
 logs: `build/gpt-web/reply12/{return-provider,pch,event-pair}.log`.
 
+### VC7.1 compiler-generation discriminator
+
+The target's Rich header also contains build-4035 records, so the
+possibility of an older compiler for this leaf was tested independently.
+The existing reference-repository VC7.1 Professional and SP1 compilers
+produce identical 165-byte direct bodies under /O2, with 127 unequal
+positions in the common prefix; /G7 or /arch:SSE2 changes the length
+to 166 and retains the narrow DX load. The promoted control widens to
+ECX instead. Both previously exact response siblings regress under
+these profiles. The available VC7.1 Standard compiler also fails to
+recover the native optimized shape. These results support keeping
+VC8 rather than introducing a new compiler profile on the basis of
+Rich metadata alone. They do not prove the compilation origin of
+every old-toolset input. See `build/gpt-web/reply13/older-compiler*.log`
+and `vc71-processor.log`.
+
+An independently implemented setter returning the previous hitstop,
+including a genuine std::swap variant, does not explain the width:
+discarding its result produces either a larger 170-byte direct body
+or the existing 164-byte/five-difference promoted body. The ordinary
+assignment-return setter retains the original residual. Keep the
+plain field assignment; see `setter-exchange.log`.
+
+Microsoft's published file table also identifies an x86 C2 14.0.50727.881
+from May 7, 2007 ([debugger line-number fix](https://support.microsoft.com/en-au/topic/fix-the-visual-studio-2005-debugger-highlights-the-wrong-line-when-you-debug-an-application-that-was-created-by-using-the-managed-c-project-template-caeaabc8-5183-0c5e-428f-d11199845cf1)).
+This is another pre-September-2008 revision worth distinguishing from
+the installed SP1, but no verified binary was recovered or executed.
+The release description is not evidence that it changes this load.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
