@@ -42,6 +42,33 @@ lifecycle entries (148, 53, 281), and two mouse-bootstrap entries (282,
 22). See `build/gpt-web-bootstrap/*.minimal.json`. The root stays
 implemented, not exact.
 
+## Type the DirectInput handle boundary
+
+The caller's window and instance are HWND and HINSTANCE respectively:
+the callee at `0x0040D360` stores the first in the HWND global, and passes
+the second to IDirectInput8::Initialize (slot +0x1C). The selected C++
+declaration, implementation, COM view and all four caller bindings now
+preserve these distinct handle types. The callee remains exact (138/138).
+The bootstrap still differs at the same two bytes; typing the handles
+in the startup-options and application records also leaves that residual.
+The direct-expression form instead recovers the input call and loses
+the two native virtual dispatch encodings (six differences).
+
+The focused rebuilds preserve 44 accepted comparisons across the
+bootstrap, system utilities, scene lifecycle, mouse initialization,
+file list, profile writer, effect resources and connect-main state.
+The already nonexact application control worker still differs at
+`0x004081F3` (stack frame size). Reports are under
+`build/gpt-web-bootstrap-focus/*.typed.json`.
+
+Further source trials of grouped handle values, startup-option references,
+base-interface callbacks, and positive or split initialization guards
+either retain the two/six-byte patterns or grow the body. Rebuilding
+with the actual system-utilities or render-mode implementation retains
+the same virtual dispatch residual in the direct-expression form.
+The remaining root problem is the coupled allocation of the input-window
+register and the later virtual-call registers, not the handle ABI.
+
 ## Give the scene manager its native global RTTI
 
 `WinMain` allocates the four-byte `::CSceneManager`, derived from

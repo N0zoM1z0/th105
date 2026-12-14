@@ -10,7 +10,7 @@ struct DirectInput8VtableView {
     long (__stdcall *create_device)(
         DirectInput8View *, const GUID *, DirectInputDevice8View **, void *);
     void *slots_10[3];
-    long (__stdcall *initialize)(DirectInput8View *, void *, unsigned long);
+    long (__stdcall *initialize)(DirectInput8View *, HINSTANCE, unsigned long);
 };
 struct DirectInput8View {
     DirectInput8VtableView *vtable;

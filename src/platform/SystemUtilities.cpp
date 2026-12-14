@@ -52,12 +52,12 @@ unsigned char ModulePathTextView::extra_bytes(unsigned char value)
     return value < 0xFF;
 }
 
-unsigned char __stdcall initialize_direct_input(void *window, void *instance)
+unsigned char __stdcall initialize_direct_input(HWND window, HINSTANCE instance)
 {
     if (g_direct_input_interface != 0)
         return 1;
 
-    g_direct_input_window = static_cast<HWND>(window);
+    g_direct_input_window = window;
     if (CoCreateInstance(
             direct_input_class_id,
             0,

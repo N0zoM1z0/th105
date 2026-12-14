@@ -120,8 +120,8 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
         initialize_render_mode_manager();
     }
     if (options_08.input_enabled_21) {
-        void *const window = window_00;
-        if (!initialize_direct_input(window, instance_04))
+        HWND__ *const window = static_cast<HWND__ *>(window_00);
+        if (!initialize_direct_input(window, static_cast<HINSTANCE__ *>(instance_04)))
             return false;
         if (!initialize_keyboard_device())
             return false;
