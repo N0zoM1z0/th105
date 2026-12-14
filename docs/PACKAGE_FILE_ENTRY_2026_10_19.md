@@ -102,6 +102,22 @@ A separate successor local, published before or after `_stricmp`, keeps
 the original seven differences. See
 `build/goal-100/package-tail-{public-abi,successor-ownership}.log`.
 
+POD wrappers for the filename or the two individual output arguments,
+and an lvalue reference for the size output, preserve both `RET 12`
+exits and the same seven differences. Passing the outputs together as
+one eight-byte record also keeps the stack cleanup but shrinks the body
+to 345 bytes. Keep the three independent arguments. An inline checked
+chain cursor (`advance()` returning success) instead specializes to
+`RET 8`; separating the increment from the null test preserves the
+original comparison. See `build/goal-100/package-value-argument-records.log`
+and `build/goal-100/package-chain-cursor-owner.log`.
+
+A const view of the archive names emits identical bytes. A const map view
+calls a separately emitted `find` overload; all 117 bytes of that overload
+match at `0x0041C450`. Replaying its call in the scratch image leaves the
+same seven opener differences. See `build/goal-100/package-const-map.log`
+and `build/goal-100/package-archive-access-owner.log`.
+
 The SDK `find` at `0x0041C450` now replays through the exact
 `register_package_file_entry` call at `0x0041BD49`. That stronger
 witness keeps the lookup private and verifies all 117 bytes without
