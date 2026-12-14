@@ -473,6 +473,33 @@ record likewise preserve the narrow copy. These controls require no
 selected source or toolchain changes. See `inclass-fixed.log`,
 `flag-layout.log`, `dest-pair.log` and `control-flow-0.log`.
 
+### Root ABI and independent real CIL providers
+
+A scan of recognized function bodies in both reference executables finds
+the same distinction at the exact frame and destination offsets: the
+general-hit resolvers copy the source hitstop with a narrow MOV, while
+the A/B reply leaves use MOVZX (TH105 0x0046C982 and TH123 0x0047B69E).
+See `build/gpt-web/reply8/scan-siblings.log`. This is a bounded
+recognized-function scan, not a claim about unreviewed code.
+
+Actual reference parameters (not pointer aliases inside the body) retain
+the 164-byte two/five-difference controls for all three pointer/reference
+combinations. Byte-sized return alternatives do too; WORD and DWORD
+returns change the epilogue. Signed hitstop storage with explicit
+zero-extension restores the same five differences, not a new allocation.
+The predicate-conditioned publications and typed effect-index member
+conversions likewise do not improve the selected source.
+
+A fresh split CIL link uses the current response body plus independent
+geometry, event/effect and family-2 caller translation units. With
+explicit-only inlining in the three providers, the root retains 164 bytes
+and its two opcode differences. Default inlining instead produces 193
+bytes. The secondary-provider comparisons are rejected by the primary
+CIL ownership check, and the sibling pair response is not exact in either
+diagnostic link. Keep the selected ordinary COFF unit; its two accepted
+siblings still replay exactly. Logs and build inputs are in
+`build/gpt-web/reply8/`; neither link replaces the selected unit.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
