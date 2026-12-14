@@ -166,7 +166,12 @@ from its store, and promoting the event index to unsigned all leave the
 same five register differences in the widened control. Moving the event's
 frame capture before the debit instead removes the reload at `0x0046C998`
 and shortens the body to 158 bytes. Keep the event read after the debit.
-See `build/goal-100/reply/allocation.log`.
+See `build/goal-100/reply/allocation.log`. Inlining the entire reply
+publication with the borrowed frame and debit also retains the five register
+encodings. The checked SDK `copy` and `copy_backward` add `memmove_s` calls;
+copying through an explicit short local does widen the load, but shifts the
+reply's status and slot stores. Keep the original independent assignments
+(`build/goal-100/reply-{publication-helper,word-transport}.log`).
 
 Adding the real preparation and phase to the full predicate/geometry CIL
 link gives a 157-byte reply: it saves ESI at entry and merges the false

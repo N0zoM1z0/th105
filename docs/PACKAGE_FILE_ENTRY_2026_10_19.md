@@ -34,8 +34,11 @@ separate (`build/goal-21/package/output-snapshot.log`). Moving the size and
 offset publication into actual inline node members leaves the same seven
 register differences, with all 16 relocations and the 117-byte checked lookup
 replayed. Returning the archive index after both stores instead widens the
-mismatch to 30 bytes. Keep the early index snapshot
-(`build/final-review/package-node-member-publication.log`). Unlike the
+mismatch to 30 bytes. Declaring that late node view disjoint reduces it to
+24, but leaves the archive-index read on the wrong side of the size store.
+The early index and size snapshots do not have to share a local record to
+reproduce the seven-byte baseline. See `build/goal-100/package-publication-reload.log`
+and `build/final-review/package-node-member-publication.log`. Unlike the
 volatile offset parameter, making the size parameter itself volatile
 extends the mismatch into archive lookup and seek, even if the size store
 also stays volatile. A volatile read of the second filename leaves its EDX
