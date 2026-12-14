@@ -141,6 +141,15 @@ with 32-bit return values also leave both slot-zero calls unchanged when
 their results are discarded. See `build/goal-100/bootstrap-clock-receiver-owner.log`
 and `build/goal-100/bootstrap-initializer-result-width.log`.
 
+Inlining the clock and both callbacks through one application view gives the
+same six differences, even when the helper is defined after the caller or
+has its own size/speed optimization scope. Borrowing the three fields
+separately moves a receiver load before the clock and grows the body to 474
+bytes. In the two-difference table control, naming or borrowing the method
+pointer still leaves both manager loads in EAX. Copying the method pointer
+instead changes the fade registers without fixing the manager. See
+`build/goal-100/bootstrap-{callback-family-owner,inline-scheduling-scope,table-target-lifetime}.log`.
+
 A scan of the authored bodies found no matching slot-zero control that
 stores EAX just before loading the table into EDX. The later `create_scene`
 call in this same root does use EDX, but it still needs EAX for the stack
