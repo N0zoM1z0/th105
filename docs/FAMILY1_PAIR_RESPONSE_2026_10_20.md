@@ -159,7 +159,14 @@ leaves the narrow load or moves instructions; applying the debit first gives
 `MOVZX ECX` but increases the mismatch to 43 bytes. Keep the target's store
 order. The next useful control is a genuine split load and store that the
 optimizer keeps through `SizeOpt`, without carrying the value across the
-slot write. See `build/final-review/reply-sizeopt-block.py` and
+slot write. Binding the incoming slot byte as an `unsigned` reference
+through the reply read puts the widened code in EDX without an EBP save.
+However, it puts the frame in ECX, widens the slot load, and moves the code
+read ahead of the slot write (41 differences). Publishing the slot first
+loses EDX again. This is a different allocation from the early narrow
+slot controls, not a replacement for the two-byte baseline. See
+`build/goal-100/reply-slot-{birth,join}.log`,
+`build/final-review/reply-sizeopt-block.py` and
 `build/final-review/reply-{debit-between-read-and-store,actual-signed-field,slot-result-publication}.log`.
 Changing the debit's bound value to unsigned, splitting its subtraction
 from its store, and promoting the event index to unsigned all leave the
