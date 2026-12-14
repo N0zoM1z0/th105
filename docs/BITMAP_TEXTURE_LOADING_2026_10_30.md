@@ -57,6 +57,12 @@ reading the first length and color as a two-byte record loses the native
 preheader and shifts the switches. Keep the separate initial reads
 (`build/goal-100/bitmap-first-run.log`).
 
+Reordering the indexed count, offset, row and stride initializers after
+an early palette read still shortens the payload to 1,037 bytes and moves
+case destinations. Local swaps that preserve the tables reproduce the
+original 65 differences, including both clears before the shift. See
+`build/goal-100/bitmap-indexed-rle-preheader-orders.log`.
+
 For raw indexed input, moving the source initialization before the height
 check makes C2 load it first, not after the compare alongside the output
 copy as in the target. That increases the differences from 65 to 72 without
@@ -149,6 +155,13 @@ also changes the WORD RLE arm. Borrowing the uploader's existing stride
 and dividing it inside the helper instead reproduces the 65-difference
 payload. Computing the stride in the caller did not preserve the loop
 padding. See `build/goal-100/bitmap-indexed-rle-owner.log`.
+
+An explicit row-cursor type also confirms that sharing the storage, not
+whether it is spelled `void *`, drives the two direct RLE arms. One cursor
+borrowed by both arms reproduces all 1,041 bytes of the selected build.
+Separate typed cursors leave the tables intact but increase the WORD and
+DWORD residuals to 35 and 17 bytes respectively. See
+`build/goal-100/bitmap-direct-row-cursor-owner.log`.
 
 ## Upload stack homes in the RLE cases (2026-12-09)
 
