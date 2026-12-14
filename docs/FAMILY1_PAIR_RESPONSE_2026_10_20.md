@@ -446,6 +446,33 @@ an original compiler-revision difference from a source lifetime
 difference; neither explanation has been established. Do not repeat
 the closed packing, scalar conversion or template-access controls.
 
+### Predicate ABI and late event conversion (2026-12-14)
+
+The real 398-byte group-A/B predicate independently matches with int,
+unsigned int, long and unsigned long results. A 16-bit result changes
+the body to 399 bytes; bool changes it to 400. Every independently exact
+full-width alternative retains the response's original two/five differences.
+Keep the current full-width predicate ABI and nonzero test.
+
+The address-taken short event local produces an early full-width
+MOVZX EAX from frame +0x44, followed by the separate sign extension
+for dispatch. The unmodified backend trace confirms that it already
+has the 32-bit destination before Sizeext; the only narrow definitions
+in that block remain the AX debit and DX hitstop, one each. Thus the
+second conversion cannot supply the missing narrow DX definition.
+Combinations with the effect argument's local value do not recover the
+required sequence. See `build/gpt-web/reply7/color-event-pointer-gates.log`
+and `predicate.log` / `event-stage-0.log` in the same directory.
+
+Defining the response inside the actual context class, or inline
+outside it, with the real family-2 caller before/after the definition
+does not change the direct baseline. Explicit-inlining mode leaves an
+extra local construction call in three promoted controls; those are
+rejected. Named flag bitfields and an aligned 8/8/16-bit destination
+record likewise preserve the narrow copy. These controls require no
+selected source or toolchain changes. See `inclass-fixed.log`,
+`flag-layout.log`, `dest-pair.log` and `control-flow-0.log`.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
