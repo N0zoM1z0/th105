@@ -531,6 +531,26 @@ calls or larger bodies. None is selected. See
 These are diagnostic trials against the parent of the facing-type commit;
 formal selected-unit comparisons after that commit are beside them.
 
+### Actual owner and combined late argument controls
+
+Replacing the collision view with a typedef of the constructor-backed
+`AttackObject` itself (rather than a derived view) retains the narrow
+and promoted 164-byte baselines. Both `PatRecord88 *` and `FrameData *`
+with a checked static downcast, and direct, borrowed state and frame
+access, were compiled. The actual decorated predicate identity is
+resolved from the produced object. No owner replacement is selected.
+
+Combining a reloaded frame pointer or frame-slot reference with genuine
+event WORD transport, a bound effect WORD and the signed-facing byte's
+unsigned conversion still cannot provide the second DX definition.
+The 54 controls use AX/CX for the effect WORD or generate additional
+frame reloads. Both local TH123 compiler trees have the same compiler
+file hashes as their corresponding TH105 RTM/SP1 trees, so they do not
+offer an independent backend revision. Evidence:
+`build/gpt-web/reply10/{actual-owner,late-values-0,late-values-18,late-values-36}.log`.
+Do not repeat these owner/argument permutations; the unchanged selected
+response unit remains the two-byte baseline.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
