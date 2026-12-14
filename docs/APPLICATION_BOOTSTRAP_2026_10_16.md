@@ -132,6 +132,21 @@ therefore reproducible independently of the volatile table view; the
 remaining question is the manager call's register assignment. See
 `build/goal-21/bootstrap/tick-dispatch-publication.log`.
 
+An inline helper that publishes the clock and returns the manager, and a
+value object carrying the tick and manager together, both reproduce the
+ordinary virtual calls with the same six differences. Sampling the clock
+inside the value object's constructor moves the receiver load ahead of the
+clock call and grows the function to 474 bytes. Separate scratch declarations
+with 32-bit return values also leave both slot-zero calls unchanged when
+their results are discarded. See `build/goal-100/bootstrap-clock-receiver-owner.log`
+and `build/goal-100/bootstrap-initializer-result-width.log`.
+
+A scan of the authored bodies found no matching slot-zero control that
+stores EAX just before loading the table into EDX. The later `create_scene`
+call in this same root does use EDX, but it still needs EAX for the stack
+argument when it loads the table. See
+`build/goal-100/bootstrap-dispatch-neighbors.log`.
+
 The native manager initializer leaves AL from its final async scene launch
 call. Declaring the initializer to return that byte, and returning the real
 launch result in CIL, leaves the entire 472-byte bootstrap unchanged. It
