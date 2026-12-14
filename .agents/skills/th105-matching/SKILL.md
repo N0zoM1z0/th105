@@ -92,3 +92,17 @@ A private register entry alone does not prove that LTCG is required. Recover
 true visibility, cleanup and all source callers first, then compile a closed
 unit. This recipe does not establish another helper's convention or original
 source spelling.
+
+
+## Target-proven narrow forwarding ABI
+
+The complete 164-byte A/B collision reply at `0x0046C930` and 100-byte
+effect wrapper at `0x0046B650` are exact after declaring the effect
+identifier as `short` and direction as `unsigned char` in **both** the
+wrapper and downstream virtual sink. The independently exact manager spawn
+slot supplies the actual scalar types. Full-width stack transport does not
+prove full-width formals: narrowing the wrapper alone introduces redundant
+conversion instructions and falsely rejects the hypothesis. Replay the
+closed caller/provider chain and other directly affected callers before
+selecting the ABI. Commands: `scripts/repo-python scripts/build.py --unit cross-v106a-object-responses --compare --json`
+and the `cross-v106a-collision-effect-center` unit.

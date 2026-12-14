@@ -4,7 +4,7 @@
 `cross-v106a-object-responses`. The source gives the negative right-side value
 its own branch and shares the right-only response tail. The earlier 557-byte
 comparison below is historical. The separate A/B interaction at `0x0046C930`
-still differs in two bytes.
+now also matches all 164 bytes after restoring the narrow effect interface.
 
 ## Target observations
 
@@ -70,7 +70,41 @@ One natural two-object outcome helper is outlined by ordinary VC8, creating
 an extra call boundary absent from the target; the diagnostic comparator
 rejects that unresolved local call.
 
-## Remaining `0x0046C930` interaction
+## Exact `0x0046C930` interaction: narrow effect ABI
+
+Commit `9d3c21ab` resolves the long-standing MOVZX/MOV difference without
+changing the interaction's statements. The collision-center wrapper and its
+virtual effect-sink slot must both accept a `short` effect identifier and
+`unsigned char` direction. Changing only the wrapper's formal parameters
+had previously broken its body, because it then widened the values again
+for the incorrectly full-width virtual declaration.
+
+The type contract is backed by the real manager: the shared bootstrap at
+`0x004378F0` constructs CEffectManager<EffectObject>, its primary vtable
+at `0x006C1490` has `0x00437C00` in slot +0x0C, and the independently
+exact spawn function uses `short, float, float, unsigned char, unsigned char,
+int` (see [the earlier direction-interface evidence](REIMU_ACTION_INITIALIZATION_2026_10_25.md#independently-supported-direction-interface)).
+The two relevant narrow formals recover the native 100-byte wrapper and
+164-byte interaction simultaneously. The established four-byte flag/context
+transport views are not otherwise changed in this checkpoint.
+
+`scripts/repo-python scripts/build.py --unit cross-v106a-object-responses --compare --json`
+now returns exact for all three bodies (147, 164 and 542 bytes). The
+effect-center, shared battle-phase, battle-round-resolution, candidate
+outcome, terminal outcome, general hit resolver and both outcome-path
+units also replay exactly; the three real effect-manager spawn bodies
+remain 115 bytes each. The pinned VC8 SP1 profile and exact comparator
+are unchanged. Evidence: `build/gpt-web/reply14/`, particularly
+`final-exact.json`, `narrow-provider.log` and `spawn-family.json`.
+
+The factory claim importer currently rejects a pre-existing main-only
+ownership entry (`extent_end does not match the last remote chunk`).
+Explicitly spelling the existing extents did not resolve it, so that
+trial was reverted without changing any ownership record. This checkpoint
+is a canonical repository exact; a new factory acceptance receipt is not
+available through that importer.
+
+## Historical `0x0046C930` interaction diagnostics
 
 The other two members of `cross-v106a-object-responses` are exact: 147 bytes
 at `0x0046C9E0` and 542 at `0x0046CA80`. The 164-byte interaction differs

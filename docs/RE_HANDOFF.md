@@ -33,9 +33,10 @@ body, owned switch/EH extents and directly affected accepted peers. Regenerate
 progress on promotions, run `python3 scripts/ci.py` before committing, and use
 `gpt-6.2-sol: ` for commit subjects.
 
-Start with one complete comparison. For the two-byte collision reply, use
-`cross-v106a-object-responses`; for bootstrap, use
-`exact-first-application-bootstrap-linked`. The package opener, bitmap upload
+Start with one complete comparison. The collision reply at `0x0046C930` is
+now exact in `cross-v106a-object-responses` (narrow effect wrapper and virtual
+sink ABI). For sequence advance, use `cross-v106a-front-sequence-ready`; for
+bootstrap, use `exact-first-application-bootstrap-linked`. The package opener, bitmap upload
 and Design loader share `exact-first-csv-file-loading`; compare the affected
 addresses and their exact consumers rather than rebuilding every unit.
 
@@ -49,7 +50,6 @@ another checkout.
 
 | Target | Current comparison and next useful question |
 | --- | --- |
-| [`0x0046C930` collision reply](FAMILY1_PAIR_RESPONSE_2026_10_20.md#remaining-0x0046c930-interaction) | Two differences in 164 bytes: `MOV DX` vs `MOVZX EDX`. The analogous TH123 leaf at `0x0047B660` reproduces the same two-byte residual in ECX with adapted natural source. The hitstop field identity and offsets are now recovered in source. A bound effect WORD supplies a second AX definition across the event call, causing Sizeext to widen the debit instead of the hitstop; the extra conversion remains. A read-only trace of the adapted TH123 leaf confirms the same count-gate failure (one CX and one DX definition); checked packing, template access and remaining processor options preserve the residual. The pre-reset 2008 ledger also records the same offset-0x52 residual for the older 164-byte reply at 0x0046BF20, and its archived source reproduces the current residual under RTM/SP1. Prioritize a shared source explanation or an authentic pre-September-2008 compiler revision rather than attributing the pattern to 2011-only changes. The ordinary source and all directly affected exact peers remain verified. |
 | [`0x00407DA0` bootstrap](APPLICATION_BOOTSTRAP_2026_10_16.md) | Six differences in 472 bytes at two virtual calls. Early table capture gives the native registers but moves the timestamp store; keep the native IAT calls and store order. |
 | [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#reload-the-offset-output-after-createfilea) | Seven differences in 356 bytes. Keep the exact private `find`, the second filename load, and the offset-pointer reload after `CreateFileA`. |
 | [`0x00473110` Arcade finalizer](ARCADE_ROUND_FINALIZE_SOURCE_2026_11_01.md) | Nine differences across 270 callable and 38 switch bytes. The list/round view is recovered. The remaining choices are costume, rolled-stage and switch registers. |
