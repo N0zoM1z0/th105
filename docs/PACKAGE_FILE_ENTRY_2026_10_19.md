@@ -64,6 +64,32 @@ longer bounded retry. Other transitive consumer units have not been rebuilt
 in this checkpoint. Keep the selected mismatch visible until the actual
 strict comparison is exact.
 
+## The native opener is unchanged in TH123
+
+The corresponding TH123 JP1.10a body at `0x0041C080` contains the same 126
+instructions at the same relative offsets as TH105's `0x0041BFA0`.
+All 292 non-reference bytes agree, including the ECX load/push in the
+second collision comparison. The eight relative calls and eight absolute
+operands have corresponding CRC, checked-find, CRT, archive-container and
+Win32 import destinations. The TH123 executable SHA-256 is
+`f0db93660ceb8635a1921e0ba4686fcfbd5c492311dee6ef7061b7bada16731e`.
+The read-only sibling comparison is useful evidence for a shared original
+source shape; TH123's reconstructed opener is itself unaccepted.
+
+The selected ordinary while-loop and typed offset copy still differ
+only at `0x0041C04C` and `0x0041C04E`. The private find remains 117/117,
+and all 16 address fields replay. Current-source diagnostics using a
+borrowed path/hash owner, a const-map lookup (with the complete alternate
+117-byte find checked), filename copy ownership, positive search
+continuations and comparison/member accessors do not improve the two
+register bytes. The same source also retains the residual with VC8 RTM
+and SP1, in a single CIL input or with the opener separated before/after
+the other input. Ob1/Ob2 and the processor-target variants do not help.
+See `build/gpt-web-package-turn/`, `build/gpt-web-package-cil-current/`
+and `build/gpt-web-package-profile/` for the isolated candidates.
+Keep the ordinary loop and investigate the shared filename/iterator
+allocation context rather than introducing more spelling variants.
+
 ## Keep the real archive fields and isolate register allocation
 
 The artificial local `ArchiveSelection` aggregate is not necessary. Capture
