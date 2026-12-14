@@ -48,6 +48,11 @@ and moves the table. Keep the switch on the stored count
 field of the same DWORD leaves all 308 bytes unchanged. Binding the two sides
 separately changes the preceding character compare/store but still uses AL
 for the costume. Keep the shared side layout (`build/goal-100/arcade-side-type.log`).
+Making `ArcadeOpponentProgress` a direct derived member after the
+constructor-proven `0x5B4` normal-manager extent still emits the same
+308 bytes, whether the switch reads the member directly or through the
+current accessor. The EAX/EDI tie does not come from the partial view
+(`build/goal-100/arcade-owned-round.log`).
 
 The exact preparation override at `0x00473520` also turns the RNG result
 into a stage with `SETE AL`; it keeps that result in AL through a common
