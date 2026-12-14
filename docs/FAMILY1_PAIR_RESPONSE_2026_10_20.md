@@ -248,6 +248,31 @@ peers (147 and 542 bytes); the interaction's first mismatch remains at
 `0x0046C982`. Keep the direct assignment and investigate the earlier
 `SizeOpt` split rather than additional lexical scopes or subobject spelling.
 
+### Constructor-owned object layout and aggregate assignment (2026-12-14)
+
+The flat collision view is not responsible for the width residual. A trial
+using the actual `AttackObject` inheritance hierarchy and its
+`AttackObjectState` at `+0x158` passes compile-time offset checks for the live
+and prepared frame pointers, slot snapshot, reply fields and receiver quantity.
+Direct member access, borrowed state references/pointers and a borrowed frame
+all retain the 164-byte direct and promoted bodies (two and five differences,
+respectively). The inherited facing field also retains the target access at
+`+0x104`. This does not warrant replacing the shared collision view to solve
+this instruction. See `build/gpt-web/reply2/attack-owner.log`.
+
+Copying `std::pair<unsigned char, unsigned short>` as a single result payload
+at `+0x184` does emit `MOVZX EDX,[EAX+0x2A]`, but its 170-byte body copies a
+DWORD over the slot, code and reserved byte `+0x185`. The target writes the
+slot and WORD independently and preserves the reserved byte. Assigning the
+pair members individually instead emits a 163-byte body with a different
+schedule and a narrow load. A setter preserving the reserved byte also adds
+instructions. Two-byte aggregate, union and class representations for the
+frame and destination WORDs do not eliminate the residual: direct and
+borrowed scalar-aggregate copies still produce `MOV DX`; local value copies
+change the store order. Keep the independent typed assignments rather than
+selecting an aggregate copy solely for its widened load. See
+`build/gpt-web/reply2/{record,word-record}.log`.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
