@@ -32,6 +32,38 @@ Focused evidence: `build/gpt-web-markup/verify/`,
 `typed_position.log`, `shared_line.log` and `early_return.log` in
 `build/gpt-web-markup/`.
 
+## Isolate the remaining line-break allocation from the parser ABI
+
+After the typed cursor checkpoint, the native non-static member, stdcall
+member and static member variants were compiled in the real renderer
+context. Each retains the exact 326-byte renderer, the 1,744-byte parser
+with 16 differences beginning at `0x004121AE`, and the four exact unwind
+actions. Reordering the height argument first does not retain the exact
+renderer caller. The successful member variants do not establish the
+original source declaration and are not selected as production changes.
+
+Returning a genuine two-coordinate aggregate or constructed value from an
+inline helper also fails to solve the register choice. Returning Y first
+colors Y into EAX, but assigns X to ECX and emits its store before the
+vertical update; the cleanup receiver setup follows both stores. The
+Y-first aggregate, constructor and assignment variants each have 45
+parser differences. Returning the entire next position, including current
+Y, changes the earlier function body too. Preserve the natural scalar
+line update rather than selecting these regressions. Scratch evidence:
+`build/gpt-web-markup/member_trials.log` and `position_return.log`.
+
+A fresh merged CSV/font/application link from the typed source has image
+SHA-256 `32a04ae8deeebdb930ea8bc731903c68e62485735cece90a2fc1f5b31c5449ff`.
+It independently reproduces the same parser extent, 16 differences, all
+63 relative calls, 12 absolute fields, exact 170-byte EH, exact renderer
+and 94-byte checked deque subscript. The range, font deque growth and
+font string growth checks pass against this image. The first merge attempt
+reached its time limit after rebuilding inputs; the cached retry completed.
+See `build/gpt-web-markup/verify/merged-{range,parser,deque,string}.json`.
+No function is promoted: the remaining issue is the native EDX/EAX pair
+being live across preparation of the ECX deque receiver, not a missing
+calling-convention declaration or a different merge context.
+
 ## Copy the Ruby origin as a pair, then compute the height independently
 
 The selected parser now has **16 differences in 1,744 bytes**, all in the
