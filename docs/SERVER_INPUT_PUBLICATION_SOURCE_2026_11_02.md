@@ -1,21 +1,24 @@
 # Complete server input-frame publication source
 
-## Insert the masked short directly
+## Share the outer leave, not the two sends
 
-Pass the masked `short` itself to the history deque. Snapshot the previous
-word before publishing the sequence and current word, and keep a separate
-reusable `short` for the two output appends. This restores EBP for the live
-sample and EBX for the trim-loop zero. The complete body still emits 407
-of 409 bytes, with **68 differing positions** instead of 109. The second
-send and adaptive callback match at `0x0044FAAE..0x0044FAE3`, as do both
-inlined pops. The trim comparisons still use different temporaries, the
-history words trade stack homes, and the final leave reload goes directly
-into ECX instead of through EBX.
+Keep one outer `leave()` after the branch. VC8 duplicates it into the
+native fast and slow tail jumps and restores the final EBX reload. Give the
+two output appends independent `short` values; their lifetimes do not
+overlap, so VC8 reuses the native stack home for both. All bytes from the
+second send at `0x0044FAAE` through the end now match. The complete
+409-byte body has **53 differences**, confined to the first history
+publication and the two trim comparisons. Both inlined pops match.
 
-The focused unit replays all three exact peers (48-byte sender, 78-byte ACK
-and 162-byte sampler) and both publisher tail jumps. See
-`build/goal-100/server/formal-68.json` and `server-signed-sample-order.log`
-under `build/goal-100/` for the source controls.
+Passing the masked `short` directly to history had already restored EBP
+for the sample and EBX for the trim zero, reducing the former 109
+differences to 68 in a 407-byte body. Keep that change. The remaining
+question is how to place the previous-word read after the packet stores
+and recover the two trim comparison registers without losing the suffix.
+
+The focused unit still replays the exact 48-byte sender, 78-byte ACK and
+162-byte sampler. See `build/goal-100/server/formal-53.json` and
+`build/goal-100/server-joined-history-slots.log`.
 
 ## Keep the publisher and adaptive sampling on the same server
 
