@@ -40,19 +40,15 @@ FileHandle __stdcall open_package_file_entry(
         }
     }
 
-    struct ArchiveSelection {
-        FileSize size;
-        unsigned int index;
-    };
-    const ArchiveSelection selection = {node->size_08, node->archive_index_04};
+    const unsigned int index = node->archive_index_04;
     // Publish size before reading the offset; the seek reloads the output
     // pointer after CreateFileA rather than keeping it in a callee-saved register.
     volatile FileSize *const size_output = entry_size;
-    *size_output = selection.size;
+    *size_output = node->size_08;
     const FileSize archive_offset = node->offset_0c;
     *entry_offset = archive_offset;
     FileHandle file = CreateFileA(
-        g_package_archive_store.names_1c[selection.index].c_str(),
+        g_package_archive_store.names_1c[index].c_str(),
         0x80000000u, 1, 0, 3, 0x80, 0);
     if (file != reinterpret_cast<FileHandle>(-1)) {
         SetFilePointer(file, *entry_offset, 0, 0);

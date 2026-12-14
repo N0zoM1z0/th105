@@ -1,5 +1,37 @@
 # Package-entry opener, 2026-10-19
 
+## Keep the real archive fields and isolate register allocation
+
+The artificial local `ArchiveSelection` aggregate is not necessary. Capture
+only the archive index, write the size directly from the node, and retain the
+separate offset value and reload. The focused VC8 SP1 rebuild emits identical
+comparison hashes for all 31 entries (28 exact, three existing mismatches),
+including the 356-byte opener and the exact 117-byte private `find`. The
+CNumber, bitmap and WaveBuffer consumer units also replay all five exact
+entries. See `build/gpt-web-package-focus/formal-csv.json` and the three
+consumer reports in that directory. Other dependent units were not rebuilt
+for this checkpoint.
+
+A read-only trace of `RegSimpleAssignBody` in the pinned C2 DLL explains the
+second-name difference: the temporary-register cursor advances EAX to ECX
+when loading the lookup result address, then ECX to EDX when loading the
+checked iterator. The following preferred ESI allocation does not advance
+that cursor. The first filename has already been colored EAX; final lowering
+therefore allocates EDX to the second filename. The size and offset are
+already colored EAX and ESI respectively, and final lowering allocates ECX
+and EDX to the two output pointers. This is a coupled lifetime/temporary
+allocation problem, rather than a missing branch, field or relocation.
+The target's second filename is ECX and its size/offset values are EDX/ECX.
+See `build/gpt-web-package-focus/allocation.log` and the earlier
+`goal-opener-selected/c2.log`.
+
+Const/reference iterator declarations, naming the end iterator, explicit
+pair dereference, a positive lookup branch and a scoped iterator all keep the
+same seven differences. Direct output copies and stronger size/offset value
+types do not improve the residual. Continue looking for a target-backed
+change in the lifetime of the real values rather than adding an artificial
+temporary to manipulate the register cursor. No exact credit is added here.
+
 ## Reload the offset output after CreateFileA
 
 Keep the offset pointer volatile in the opener, and publish the size before
