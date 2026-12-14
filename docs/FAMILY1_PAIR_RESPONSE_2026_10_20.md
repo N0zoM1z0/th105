@@ -399,6 +399,35 @@ multiple AX loads for the scene's input records. None shows an isolated
 WORD-to-WORD assignment lowering to a widened EDX load. The scan output is
 `build/goal-100/reply-word-copy-controls.log`.
 
+### Late extension counterexample (2026-12-14)
+
+A source-backed two-byte value object for the effect argument (`+0x46`)
+can leave its load as `MOV AX` until `Sizeext`. The read-only C2 trace of
+that variant counts two AX definitions in the success block (the debit
+and effect, physical register index 9), but only one DX definition
+(the hitstop, index 11). The pass therefore widens the earlier debit
+load to `MOVZX EAX`; its liveness check rejects extending the later
+AX definition. The candidate is 167 bytes, with an additional register
+conversion before the effect call. This establishes that the count spans
+the event call, but not that the extra effect conversion can disappear.
+The unmodified compiler subsequently runs final lowering and late global
+optimization; neither removes it in this control. Ordinary local WORD,
+union and scalar transport of the event argument folds back to MOVSX;
+address-taken forms retain an extra conversion. The widened hitstop
+remains blocked on a DX width decision without additional instructions.
+See `build/gpt-web/reply4/color-effect-width-gates.log` and `event-0.log`,
+`event-16.log`, `effect-counts-0.log` beside it.
+
+As a separate source-shape test prompted by the TH123 leaf, splitting the
+TH105 guard from the complete response leaf (or just its success tail)
+leaves an extra local call with ordinary inline visibility. Forcing actual
+inlining in the scratch control reproduces the direct 164-byte baseline,
+including its two-byte discrepancy, for member and free functions with
+pointer/reference arguments. No helper is selected. The experiments
+precede the hitstop field rename; the original field spellings can be
+reproduced from the parent of `93aab6c7`. The trace above uses the renamed
+fields and the same checked layout.
+
 ## Native execution and counterexample
 
 original 46DFF0 parent in the established bounded environment. Pair entries then
