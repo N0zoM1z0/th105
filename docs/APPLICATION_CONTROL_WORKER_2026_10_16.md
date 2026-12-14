@@ -51,7 +51,13 @@ volatile still emits one load. Spelling two calls retains two loads but
 also emits two notifications and three waits. An explicit
 nonthrowing import declaration does not merge those sites. See
 `build/goal-21/worker/notify-volatile-edge.log` and
-`build/control-cont13/notify-trace/{scalar,split}.ir.log`.
+`build/control-cont13/notify-trace/{scalar,split}.ir.log`. Reading one
+handle through the saved application owner keeps two loads, one `SetEvent`
+and two waits, but adds a receiver reload and grows the complete worker to
+780 bytes. All 139 EH bytes and the rebased 78-byte suffix still match.
+A representation copy from the same owner leaves one load. See
+`build/final-review/worker-event-publication-owner.log` and
+`build/control-cont13/event-publication-owner/handle-join-state-owner-for-failure.coverage.json`.
 
 ## Earlier reduction from 790 to 774 bytes: listener removal
 
@@ -485,22 +491,27 @@ creation callback, full GS/EH handler and SetWindowTextA IAT slot.
 
 ## Focused result and remaining unknowns
 
-```bash
-python3 scripts/audit-candidate-boundaries.py 0x004081E0 --json
-python3 scripts/build.py --unit cross-v106a-application-control-worker --compare --json
+The boundary audit shows the EH-only interval. The configured COFF probe
+emits 782 bytes against 771 and first differs at the `0x118` frame reservation.
+
+```sh
+scripts/repo-python scripts/audit-candidate-boundaries.py 0x004081E0 --json
+scripts/repo-python scripts/build.py --unit cross-v106a-application-control-worker --compare --json
 ```
 
-The boundary report exposes
-the EH-only interval; the tables above reconcile it. The earlier 787-byte COFF candidate had three pacing tails. Its biased frame,
-combined first two cdecl argument cleanups, and explicit post-try EH state
-store remain useful differences to isolate.
-All target-range relocations are resolved; the overlong candidate is never an
-accepted boundary or executable replacement.
+The selected source's merged comparison instead emits 769 bytes with the
+native `0x11C` frame and no extra EH-state resets. The worker still differs
+in its body and catch placement, even though the 139 EH bytes and rebased
+78-byte suffix match. See `build/control-cont13/selected-coverage.json`.
+Compare a prepared merged image by attesting its singleton and donors first:
 
-The earlier frame-pointer-retention control produced 803 bytes and reserved
-280 bytes versus the native 284. The record now restores that frame shape
-without changing flags. The remaining frame word and post-try state writes
-need evidence from the original local lifetimes or call context.
+```sh
+scripts/repo-python scripts/compare-merged-application.py IMAGE > build/application-witness.json
+scripts/repo-python build/control-live/worker-coverage.py IMAGE build/application-witness.json
+```
+
+The private worker diagnostic can grade a displaced catch; it is not an
+acceptance unit.
 
 An independent authored-origin rule checks the exact callback edge, exact
 input/thread-wait/presentation calls, existing scheduler source, complete body, FP

@@ -149,7 +149,16 @@ value's lifetime across the slot write. See
 `build/goal-21/response/color-size-extension-general-hit.log` and
 `build/final-review/reply-{general-hit-branch-order,direct-word-statement-order}.log`.
 
-Adding the real collision phase closes one more caller edge. Its COFF body
+Adding the real preparation and phase to the full predicate/geometry CIL
+link gives a 157-byte reply: it saves ESI at entry and merges the false
+exits, but still loads the reply with `MOV DX`. The raw reply is identical
+when the integer angle calls are external or their real implementations
+are linked. Compiling preparation as COFF in that graph also gives the
+same raw reply. Keep the 164-byte COFF baseline rather than attributing
+the missing width to the angle or preparation boundary. See
+`build/final-review/reply-with-preparation-angle-chain.log`.
+
+Adding the real collision phase to the smaller graph closes one more caller edge. Its COFF body
 matches all 1,452 bytes and the linked call reaches the exact 525-byte
 family-2 dispatcher. Both response candidates remain unchanged. Letting
 LTCG specialize the unexported response instead emits 136 bytes with an
