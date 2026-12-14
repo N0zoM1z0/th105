@@ -67,9 +67,25 @@ The trace links reproduce the complete selected and raw bodies and the
 exact 117-byte find. See `build/gpt-web-package-color-join/{selected,raw}.log`.
 Fresh selected-address reports `formal-root.json` and `formal-find.json`
 in that directory confirm the unchanged residual and the exact lookup.
-The supplemental ChoosePhysReg probe did not decode the global-color
-record index reliably; the tuple observations, not that probe's index,
-support this conclusion.
+The later read-only ChoosePhysReg trace identifies the actual global
+record and physical-register choice. For the named tail, global record
+6 has weight 8, no preference edges, and zero costs for the available
+registers; VC8 selects physical register 1 (EAX). The raw-tail version
+has no such global filename record and assigns it during final lowering.
+The successor version has the correct ECX temporary but keeps the checked
+iterator node across its earlier validation calls, changing the prefix.
+The complete trace links reproduce the selected two-difference body and
+the raw 15-difference body, with the exact find in both. See
+`build/gpt-web-package-physreg/{selected,raw,successor}.log`.
+
+A hash-key value type used in the actual SDK map, explicit SDK owner/node
+checks, paired comparison arguments, and mutable/byte/void path argument
+types do not produce a better complete body. The explicit SDK checks
+again recover the ECX tail in a raw diagnostic with the wrong prefix.
+The remaining distinction is not the filename's pointer type, nor a
+preference edge on the selected global record. Keep the real checked
+iterator and pursue a genuine change to the preceding temporary
+allocation sequence.
 
 The checked iterator's const base view, result-pair ownership, a shared
 collision helper with the registrar, nested/base-class node records,
