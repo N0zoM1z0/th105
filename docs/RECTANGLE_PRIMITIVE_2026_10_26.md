@@ -227,3 +227,13 @@ arrays, not just the rectangle's four-vertex declaration. The real loading
 watch caller at `0x004269D0` matches all 217 bytes with or without Scenario.
 With Scenario, the rectangle keeps the same 22 differences; without it, EDI
 is saved late again. See `build/final-review/rectangle-{exact-line-control,loading-watch-context}.log`.
+
+The debug geometry caller at `0x0045E950` does not replace Scenario's
+alignment edge either. The diagnostic CIL link uses the shared line
+method: without Scenario, the rectangle emits 394 bytes and saves EDI
+late; with Scenario, its payload is byte-identical to the 395-byte
+selection. Keep the debug caller's exact COFF unit: the CIL caller has
+unaccounted unreachable bytes. Byte- and word-packed vertex types and
+TU-wide `/Zp2` or `/Zp4` leave both the eager saves and `0x54` pad unchanged.
+See `build/goal-100/rectangle-debug-caller.log` and
+`build/goal-100/rectangle-packed-stream.log`.

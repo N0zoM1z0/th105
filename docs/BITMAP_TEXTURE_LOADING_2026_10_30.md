@@ -50,7 +50,12 @@ Keeping the D3D locked rectangle's signed `int` pitch at the private upload
 boundary and converting before division reproduces the complete payload,
 including both tables. Using `long` at that boundary is also neutral. The
 shift order is not explained by the signed ingress type
-(`build/final-review/bitmap-locked-pitch-abi.log`).
+(`build/final-review/bitmap-locked-pitch-abi.log`). Starting the byte index at
+`-2` and advancing it through the first length read preserves both switches
+and all four setup differences. Advancing it through the color lookup or
+reading the first length and color as a two-byte record loses the native
+preheader and shifts the switches. Keep the separate initial reads
+(`build/goal-100/bitmap-first-run.log`).
 
 For raw indexed input, moving the source initialization before the height
 check makes C2 load it first, not after the compare alongside the output
