@@ -1,21 +1,31 @@
 # Sequence advance: genuine deque control
 
+## Reread the index into the same signed local
+
+Assign the second checked record ID to `record_id` before calling the
+lookup again. VC8 now emits EAX for the signed ID and CX for the health
+load. From the instruction after the first index push to the end, all
+instructions match when aligned and all four calls resolve to the native
+targets. The four call displacements still reflect the eight-byte shift.
+The 118-byte readiness check, 346-byte consume caller and 259-byte sequence
+preparation replay in their two units. See `build/goal-100/sequence/` for the
+`*.count-use.json` reports.
+
 ## The selected pop shares an integer zero
 
-The current `/GS-` replay of `0x0045D040` emits 190 bytes, not the 198 bytes
+The `/GS-` replay of `0x0045D040` still emits 190 bytes, not the 198 bytes
 reported for an earlier source. Its checked front and non-virtual sprite
-teardown are already in place. It shares ECX for the inner empty test, two
-head clears and the first checked-index argument. The target uses separate
-immediates for those operations. The tail also chooses different registers
-for the second record ID and the health load.
+teardown are in place. It shares ECX for the inner empty test, two head
+clears and the first checked-index argument. The target uses separate
+immediates for those operations. Using the published count assignment in
+the following condition does not change the pop (`sequence-published-count.log`
+under `build/goal-100/`).
 
 Testing the count against one removes the shared zero, but C2 instead keeps
 one in ECX for the guard and head increment; that control emits 201 bytes.
 Binding a separate remaining count restores the native inner test and zero
 stores, but replaces `ADD [count],-1` with a load, `SUB` and store. This is a
-203-byte control, not a better source. Naming the second lookup's ID or a
-short health value did not recover the target tail. Keep the SDK pop. The 118-byte readiness check and 346-byte consume caller
-remain exact (`build/final-review/cross-v106a-front-sequence-ready-cont9.json`).
+203-byte control, not a better source. Keep the SDK pop.
 See `build/sequence-advance-cont6/{count,tail,profile}.log` for the counter
 and tail controls.
 

@@ -47,9 +47,9 @@ void Fighter::advance_fighter_sequence_55c()
             reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0);
         if (lookup->find_local_then_common_spell_record(record_id)
                 ->selector_1c == -1) {
-            max_health_176 = lookup->find_local_then_common_spell_record(
-                static_cast<short>(controller->entry_at_checked(0)
-                    ->record_id_00))->value_1e.value;
+            record_id = controller->entry_at_checked(0)->record_id_00;
+            max_health_176 = lookup->find_local_then_common_spell_record(record_id)
+                ->value_1e.value;
         }
     }
 }
