@@ -600,6 +600,27 @@ entry. This is a diagnostic only, not a new accepted build. See
 and `mixed-natural-body-diagnostic.json`. The selected ordinary COFF
 response unit remains the authoritative comparison.
 
+### PCH and return-contract discrimination
+
+Real `/Yc` and `/Yu` builds with both RTM and SP1, using the collision header
+alone or with standard library and SDK headers, retain the two/five-byte
+residuals in all twelve comparisons. The effect wrapper also matches its
+100-byte target when forwarding the underlying virtual emitter's pointer
+return, and the reset matches its 23-byte target when returning the last
+assigned integer. These alternatives do not change the reply body; the
+native code does not establish either alternative return contract.
+Keep the selected void declarations. Packing the existing event/effect
+words into an alternate DWORD view and extracting each half likewise
+reproduces the original residuals.
+
+Among 599 retained 164-byte scratch payloads with at most eight differing
+bytes in the first 25 bytes, only 43 distinct payloads were found; 441
+were the ordinary two-difference or promoted five-difference baselines.
+No retained payload has the target four-byte hitstop load at offset 0x52.
+This makes another undirected spelling sweep low value. A genuinely new
+compiler revision or source-backed lifetime hypothesis is needed. Rebuild
+logs: `build/gpt-web/reply12/{return-provider,pch,event-pair}.log`.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
