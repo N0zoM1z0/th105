@@ -50,7 +50,11 @@ The exact neighboring registrar also uses ECX for the second filename
 EDI. Inlining a tail helper that updates the opener's node by reference,
 as the registrar does, leaves the opener's EDX load unchanged. Keep the
 opener's direct ESI advance
-(`build/final-review/package-collision-walk-ownership.log`).
+(`build/final-review/package-collision-walk-ownership.log`). Using the SDK's
+`unsigned long` for the stored size and `long` for the stored offset leaves
+the same seven differences and the exact lookup. Changing the 32-bit
+field types does not explain the register choices
+(`build/final-review/package-file-size-type.log`).
 
 Adding a borrowed offset field to the size/index snapshot leaves the seven
 register differences if the offset is still read into a value before the
