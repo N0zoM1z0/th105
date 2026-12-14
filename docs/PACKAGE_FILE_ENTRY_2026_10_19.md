@@ -85,6 +85,35 @@ and `regression/`. The separate BMP consumer build timed out; other
 transitive consumers have not been freshly replayed in this checkpoint.
 The opener still differs at its two filename register bytes.
 
+## Isolate the checked iterator's local values
+
+Specializing the actual VC8 const-iterator dereference and equality
+members in an isolated CIL input, without editing the installed SDK,
+reproduces the selected 356-byte/two-difference body and the raw
+15-difference control. Naming the checked node, owner, sentinel or
+comparison result does not change either body. Explicitly reloading the
+node after the invalid-parameter call also preserves both controls;
+separate valid and invalid returns instead retain an extra live node
+and produce a 50-difference raw body. Both original validation checks
+remain present in these tests. See
+`build/gpt-web-package-{sdk-deref-shape,check-join-shape,sdk-equality-shape}/`.
+
+Moving the real registrar/CRC/reader definitions within the CIL input,
+changing the registrar's key/source scope, and initializing the lookup
+key through a pointer/reference or its inline output helper likewise
+preserve both controls and the 117-byte find. Recursive search helpers
+do not inline to the native body. Release /Z7 and normal inline depth
+are neutral; lower depths lose the native inline boundaries. /Zi is
+blocked by the local PDB manager mismatch. None of these diagnostics
+requires changing the selected source or toolchain.
+
+The selected-address replay at
+`build/gpt-web-package-sdk-equality-shape/formal/selected.json`
+confirms the exact registrar, reader and find, with the two unchanged
+opener differences. The native checked-iterator source remains the
+better choice; do not replace it with an equivalent specialization
+merely to name its temporary values.
+
 ## Keep the native private find convention in smaller graphs
 
 A smaller CIL graph consisting of the actual reader, CRC, registrar and
