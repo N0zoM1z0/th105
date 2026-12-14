@@ -2147,14 +2147,14 @@ notes = "Whole-corpus retained-source recovery of the front sequence-entry readi
 [[units.cross-v106a-front-sequence-ready.functions]]
 address = "0x0045D1B0"
 symbol_base = "Fighter_is_front_sequence_entry_ready_55a"
-rel32_targets = ["?entry_at_checked@FighterSequenceController@th105@@QAEPAUFighterSequenceSlot@2@H@Z=0x004399C0"]
+rel32_targets = ["??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0"]
 
 [[units.cross-v106a-front-sequence-ready.functions]]
 address = "0x0045D040"
 symbol_base = "?advance_fighter_sequence_55c@Fighter@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?entry_at_checked@FighterSequenceController@th105@@QAEPAUFighterSequenceSlot@2@H@Z=0x004399C0",
+  "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
   "?find_local_then_common_spell_record@SpellDataOwner@th105@@QAEPAUSpellRecordView@2@H@Z=0x00432D20",
 ]
 
@@ -2162,7 +2162,7 @@ rel32_targets = [
 address = "0x0045D230"
 symbol_base = "?consume_spell_sequence_entry@Fighter@th105@@QAEEXZ"
 rel32_targets = [
-  "?entry_at_checked@FighterSequenceController@th105@@QAEPAUFighterSequenceSlot@2@H@Z=0x004399C0",
+  "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
   "?invoke_indexed_record@PlayerIndexedCallbackView@th105@@QAEXHH@Z=0x00432DE0",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
   "?update_observed_record_statistics@ScoreData@th105@@QAEXHHHH@Z=0x0042D010",
