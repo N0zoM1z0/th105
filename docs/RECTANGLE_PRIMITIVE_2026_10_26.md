@@ -250,3 +250,12 @@ link still emits 395 bytes with the same 22 differences, whether the helper
 returns the adjusted coordinate or stores it through a reference. The pad
 is independent of where this source places the floating-point pragma.
 See `build/goal-100/rectangle-subpixel-{owner,linked}.log`.
+
+Initializing the four vertex colors before the filled check gives plain
+COFF both eager saves and the `0x50` frame. It also keeps all four color
+stores before the branch, where the target has none. This separates the
+save decision from the frame pad without yielding a better body. Passing
+the four input coordinates as one bounds record or two corner records
+instead reproduces the late-save COFF body byte for byte. See
+`build/goal-100/rectangle-color-common-owner.log` and
+`build/goal-100/rectangle-value-bounds-abi.log`.
