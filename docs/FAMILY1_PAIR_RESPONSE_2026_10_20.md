@@ -551,6 +551,34 @@ offer an independent backend revision. Evidence:
 Do not repeat these owner/argument permutations; the unchanged selected
 response unit remains the two-byte baseline.
 
+### Historical 2008 discriminator
+
+The archived source and comparison ledger at `dce97d18` (parent of the
+canonical-target reset `c10b80ae`) describe the earlier executable with
+SHA-256 `49c23d9467b9927ba687ed2b873c4bc2d2f39ddadc9f55051ccf10172c0b7c11`,
+PE timestamp 2008-09-22 11:41:47 UTC. Although the old target manifest
+mislabels it 1.06a, the [developer's release log](https://tasofro.net/log2008.html)
+dates 1.06 to 2008-09-23 and the [2011 log](https://tasofro.net/log2011.html)
+dates 1.06a to 2011-10-27. The old `config/functions.csv` row at
+0x0046BF20 and `docs/BATTLE.md` lines 578–589 explicitly report 162/164
+bytes and the same MOVZX/MOV residual at offset 0x52. This is historical
+record evidence, not a new comparison against the missing old executable.
+
+The retained old ObjectResponses.cpp and its independent frame-view header
+were extracted from Git into a scratch directory and recompiled with the
+current pinned SP1 and RTM toolchains. Both complete bodies match the
+current canonical 1.06a body except at 0x0046C982–83. See
+`build/gpt-web/reply11/historical-replay.log`. The older observation means
+a backend change introduced only for the 2011 rebuild cannot explain the
+origin of this instruction choice. Microsoft's 3080 (November 2008),
+4025 (March 2009) and 5587 (November 2010) compiler releases all postdate
+the old executable. If pursuing a compiler-revision explanation, prioritize
+an authentic pre-September-2008 backend, for example the documented
+[KB936142 revision 870](https://legacyupdate.net/kb/article/936142/fix-a-visual-c-application-closes-unexpectedly-when-you-try-to-compile-the-application-by-using-the-gs-flag-in-visual-studio-2005)
+from April 2007. No such additional compiler binary was available locally;
+the documented GS defect does not establish the cause of this residual.
+The target and the active toolchain remain unchanged.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
