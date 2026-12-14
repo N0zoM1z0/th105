@@ -88,6 +88,14 @@ reference adds a second test, while binding an integer predicate replaces
 keeping the native instruction sequence. See
 `build/goal-100/arcade-{scan-predicate-transport,stage-promoted-predicate}.log`.
 
+An inline stage selector returns the same AL result, whether it returns
+an ordinary byte or a stage value object. Copying the roll predicate as
+one byte still uses AL and changes the arithmetic. Borrowing the score
+record or copying the round count as a DWORD leaves the whole payload
+unchanged; a switch on the score bit instead puts the story arm first and
+reduces the payload to 292 bytes. See
+`build/goal-100/arcade-{rolled-stage-selection-owner,policy-representation,score-mode-control-flow}.log`.
+
 The same source in CIL with external setup, score, slot and RNG calls
 reproduces the 270-byte candidate. Linking all four real providers into
 that input keeps their bodies exact (6, 6, 16 and 27 bytes), but shortens
