@@ -52,6 +52,16 @@ question is whether a different real constructor or cleanup boundary can
 shift the two priorities. See `build/goal-21/pool/{weather,system-early,system-selected}-color.log`
 and `{branch-publication,fresh-color}.log` in the same directory.
 
+The Reimu pool at `0x00493340` is a closer control than weather: its 519-byte
+body also has the fresh allocation and placement construction unwind states,
+and reads the slot before the bump. `Color` ranks its slot at `0x51` and fresh
+object at `0x48`, compared with `0x4D` and `0x54` in the early-read system pool.
+The traced Reimu object still compares exact. Modeling the system texture token
+as a scalar or an aggregate instead of `DesignTextureHandle` is byte-neutral;
+modeling the base object's handle as a scalar changes the constructor stores
+without fixing the register assignment. Keep both handle types. See
+`build/goal-100/{pool/reimu-color.log,pool/reimu-control.json,pool-layout-ctors.log}`.
+
 Putting the real `AnimationSpriteState` constructor in the pool's COFF input
 leaves both slot-read candidates unchanged; the constructor still matches
 all 79 bytes. A named generation-vector destination changes the store

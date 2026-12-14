@@ -43,7 +43,11 @@ round accessor and an explicit bound do not change that choice. See
 Using one-based story rounds also normalizes to the same 308 bytes, including
 the switch table. An explicit guard for the wrapped zero adds eight bytes
 and moves the table. Keep the switch on the stored count
-(`build/final-review/arcade-story-round-key.log`).
+(`build/final-review/arcade-story-round-key.log`). Declaring the actual
+`MatchSetup::Side` costume field as `bool`, signed byte, or an eight-bit
+field of the same DWORD leaves all 308 bytes unchanged. Binding the two sides
+separately changes the preceding character compare/store but still uses AL
+for the costume. Keep the shared side layout (`build/goal-100/arcade-side-type.log`).
 
 The exact preparation override at `0x00473520` also turns the RNG result
 into a stage with `SETE AL`; it keeps that result in AL through a common
