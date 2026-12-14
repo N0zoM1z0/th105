@@ -161,6 +161,12 @@ order. The next useful control is a genuine split load and store that the
 optimizer keeps through `SizeOpt`, without carrying the value across the
 slot write. See `build/final-review/reply-sizeopt-block.py` and
 `build/final-review/reply-{debit-between-read-and-store,actual-signed-field,slot-result-publication}.log`.
+Changing the debit's bound value to unsigned, splitting its subtraction
+from its store, and promoting the event index to unsigned all leave the
+same five register differences in the widened control. Moving the event's
+frame capture before the debit instead removes the reload at `0x0046C998`
+and shortens the body to 158 bytes. Keep the event read after the debit.
+See `build/goal-100/reply/allocation.log`.
 
 Adding the real preparation and phase to the full predicate/geometry CIL
 link gives a 157-byte reply: it saves ESI at entry and merges the false

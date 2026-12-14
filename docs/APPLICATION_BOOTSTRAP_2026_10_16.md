@@ -103,6 +103,16 @@ changing the dispatch registers. The explicit IME join is byte-neutral.
 See `build/final-review/bootstrap-d3d-dispatch-trace/trace.log` and
 `build/final-review/bootstrap-ime-join.log`.
 
+A constant C++ member pointer to `CSceneManager::initialize` does not
+lower to the native slot-zero call. It emits an extra direct call to a
+vcall thunk (`mov eax,[ecx]; jmp [eax]`); taking the pointer on the base
+interface or using a generic member-pointer invoker does the same. A
+callback template that makes ordinary virtual calls instead reproduces
+all 472 baseline bytes, with the same six differences. Capturing the
+receiver between reading and publishing the clock is also byte-neutral.
+See `build/goal-100/bootstrap-dispatch.log` and `bootstrap/member-pointer.log`
+under the same `build/goal-100/` directory.
+
 Adding the real scene-manager
 and fade method definitions as separate CIL inputs reproduces the selected
 bootstrap payload and all four exact helpers; method visibility alone does
