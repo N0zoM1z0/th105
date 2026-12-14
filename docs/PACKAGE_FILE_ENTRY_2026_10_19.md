@@ -1,5 +1,25 @@
 # Package-entry opener, 2026-10-19
 
+## Retain the ordinary owned filename pointer
+
+The pointer-sized `PackageFilename` accessor wrapper is not required for
+the two-byte opener residual. The real owned field can be a plain
+`char *`; bind the filename to an ordinary local at the collision
+comparison. A named loop condition and a named filename inside a
+`for (;;)` traversal both produce the selected 356-byte body, including
+the correct typed offset copy and seek. The node constructor, copy and
+destructor continue to allocate/copy/free the same filename, with the
+same 20-byte node layout. Keep the observed offset value member.
+
+The fresh CSV DLL's complete 31 comparisons were partitioned into
+`core.json`, `other-csv.json` and `other-assets.json` under
+`build/gpt-web-package-plain-name/`. All canonical hashes are identical
+to the previous selected report (28 exact, three unchanged mismatches).
+The independent node destructor, private constructor, SDK pair
+conversion, archive-store constructor/destructor, CNumber and BMP
+comparisons also pass; see the local `regression/` reports.
+The two filename register bytes remain unresolved.
+
 ## Recover the ECX tail allocation in a diagnostic successor walk
 
 Keeping the collision successor separate until the successful search join,

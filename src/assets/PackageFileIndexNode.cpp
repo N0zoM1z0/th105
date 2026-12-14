@@ -16,8 +16,8 @@ PackageFileIndexNode::PackageFileIndexNode(
 {
     const char *const path = source.text;
     size_t length = strlen(path) + 1;
-    path_00.text = new char[length];
-    strcpy_s(path_00.text, length, path);
+    path_00 = new char[length];
+    strcpy_s(path_00, length, path);
     archive_index_04 = archive_index;
     size_08 = size;
     offset_0c.value = offset;
@@ -26,9 +26,9 @@ PackageFileIndexNode::PackageFileIndexNode(
 
 PackageFileIndexNode::PackageFileIndexNode(const PackageFileIndexNode &other)
 {
-    size_t length = strlen(other.path_00.text) + 1;
-    path_00.text = new char[length];
-    strcpy_s(path_00.text, length, other.path_00.text);
+    size_t length = strlen(other.path_00) + 1;
+    path_00 = new char[length];
+    strcpy_s(path_00, length, other.path_00);
     archive_index_04 = other.archive_index_04;
     size_08 = other.size_08;
     offset_0c = other.offset_0c;
@@ -37,8 +37,8 @@ PackageFileIndexNode::PackageFileIndexNode(const PackageFileIndexNode &other)
 
 PackageFileIndexNode::~PackageFileIndexNode()
 {
-    if (path_00.text != 0)
-        delete[] path_00.text;
+    if (path_00 != 0)
+        delete[] path_00;
     if (next_10 != 0)
         delete next_10;
 }
