@@ -38,18 +38,18 @@ bool Fighter::is_front_sequence_entry_ready_55a(signed char index)
 void Fighter::advance_fighter_sequence_55c()
 {
     if (sequence_queue(this).size() > 0) {
-        sequence_queue(this).front();
-        sequence_queue(this).pop_front();
-        state_55a = static_cast<signed char>(sequence_queue(this).size());
+        std::deque<FighterSequenceSlot> &controller = sequence_queue(this);
+        controller.front();
+        controller.pop_front();
+        state_55a = static_cast<signed char>(controller.size());
         if (state_55a == 0) {
             return;
         }
 
-        std::deque<FighterSequenceSlot> &controller = sequence_queue(this);
         int record_id = controller[0].record_id_00;
         SpellDataOwner *lookup = &spell_lookup_4f0;
-        if (lookup->find_local_then_common_spell_record(record_id)
-                ->selector_1c == -1) {
+        if (static_cast<unsigned char>(
+                lookup->find_local_then_common_spell_record(record_id)->selector_1c) == 0xff) {
             record_id = controller[0].record_id_00;
             max_health_176 = lookup->find_local_then_common_spell_record(record_id)
                 ->value_1e.value;
