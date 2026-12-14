@@ -125,6 +125,19 @@ EDI and the earlier lookup is wrong. Retaining the real loader instead of
 exporting the registrar does not resolve this. This graph is only a
 diagnostic (`build/gpt-web-package-minimal-graph/minimal.py`).
 
+Explicitly instantiating the native find in a separate CIL provider
+does not restore the 117-byte boundary in this reduced graph
+(`build/gpt-web-package-minimal-provider/minimal.py`). The raw tail still
+gets ECX but the key is in EBX. In the full graph, alternative exception
+models, natural node/store packing, comparison result branches, and
+combinations of path-length scans with iterator/key lifetimes preserve
+the known residual or worsen the prefix. None yields an improved complete
+body. The fresh selected-address report under
+`build/gpt-web-package-minimal-provider/formal/selected.json` confirms
+the exact registrar, caller and find alongside the two-byte opener
+mismatch. Keep the existing source rather than adding artificial
+register lifetimes or alignment.
+
 The complete selected graph retains the correct private find and the
 two-byte opener residual even with alternate real map comparators,
 inline comparison calling conventions, output-reference lookup wrappers,
