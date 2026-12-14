@@ -86,11 +86,11 @@ struct BootstrapDirectSound8 : DirectSound8 {
     virtual HResult __stdcall verify_certification(ULong *) = 0;
 };
 
-static void __stdcall initialize_window_paths(void *instance, void *window);
-static bool __stdcall initialize_graphics(void *window, int width, int height, bool synchronized);
+static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *window);
+static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool synchronized);
 struct BootstrapAudioOptions { unsigned value; };
 typedef char BootstrapAudioOptionsSize[sizeof(BootstrapAudioOptions) == 4 ? 1 : -1];
-static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags);
+static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions flags);
 
 bool ApplicationState::initialize(const ApplicationStartupOptions *options)
 {
@@ -107,12 +107,12 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
     mt19937_seed_u32(timeGetTime());
     if (CoInitialize(0) < 0)
         return false;
-    initialize_window_paths(instance_04, window_00);
+    initialize_window_paths(static_cast<HINSTANCE__ *>(instance_04), static_cast<HWND__ *>(window_00));
     if (!options_08.cursor_visible_24)
         ShowCursor(0);
     running_04c = true;
     if (options_08.graphics_enabled_20) {
-        if (!initialize_graphics(window_00, options_08.graphics_option_08,
+        if (!initialize_graphics(static_cast<HWND__ *>(window_00), options_08.graphics_option_08,
                 options_08.graphics_option_0c, options_08.graphics_flag_25))
             return false;
         graphics_058.start(bootstrap_graphics_thread, 0);
@@ -131,7 +131,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
     }
     if (options_08.audio_enabled_22) {
         const BootstrapAudioOptions audio_options = {options_08.audio_option_10};
-        if (!initialize_audio(window_00, audio_options))
+        if (!initialize_audio(static_cast<HWND__ *>(window_00), audio_options))
             return false;
     }
     if (options_08.ime_enabled_23)
@@ -150,7 +150,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
     return true;
 }
 
-static void __stdcall initialize_window_paths(void *instance, void *window)
+static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *window)
 {
     g_bootstrap_window = window;
     g_bootstrap_instance = instance;
@@ -163,7 +163,7 @@ static void __stdcall initialize_window_paths(void *instance, void *window)
     strcpy_s(g_module_path_text.path, sizeof(g_module_path_text.path), path);
 }
 
-static bool __stdcall initialize_graphics(void *window, int width, int height, bool synchronized)
+static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool synchronized)
 {
     g_d3d_backend.saved_window_style_1a0 = GetWindowLongA(window, -16);
     g_d3d_backend.direct3d_01c = Direct3DCreate9(32);
@@ -218,7 +218,7 @@ static bool __stdcall initialize_graphics(void *window, int width, int height, b
     return true;
 }
 
-static bool __stdcall initialize_audio(void *window, BootstrapAudioOptions flags)
+static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions flags)
 {
     BootstrapSoundCaps96 caps;
     if (CoCreateInstance(sound_class_id, 0, 3, sound_interface_id,

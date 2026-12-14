@@ -69,6 +69,30 @@ the same virtual dispatch residual in the direct-expression form.
 The remaining root problem is the coupled allocation of the input-window
 register and the later virtual-call registers, not the handle ABI.
 
+## Type the private bootstrap window arguments
+
+The private path, graphics and audio helpers now take the observed Win32
+handle types throughout their public-to-private calls. The path publishes
+the instance and window, graphics passes HWND to window queries and device
+creation, and audio passes HWND to SetCooperativeLevel. The native private
+argument allocation is unchanged; update the decorated comparison symbols
+rather than replacing the private conventions with source register facades.
+
+Focused COFF and linked comparisons retain all ten accepted entries:
+the path (137 bytes), graphics (547), audio (583), IME (111), gamepad (176),
+three scene lifecycle bodies (148, 53, 281), and the mouse initializer and
+its reporter (282, 22). The root remains 472 bytes with the same two
+input-window register differences. The reports are
+`build/gpt-web-bootstrap-cont/*.handles.json`.
+
+The read-only C2 callback traces also show that the two virtual targets
+are still virtual registers at color exit in both the direct-expression
+and window-snapshot forms. Lowering selects EDX for the direct form but
+EAX for the snapshot form; the native create-scene dispatch is unchanged
+in both. This narrows the next question to the register selection during
+lowering, not a different virtual-table or callback ABI. The traces are
+`build/gpt-web-bootstrap-cont/{direct,snapshot}-callbacks.log`.
+
 ## Give the scene manager its native global RTTI
 
 `WinMain` allocates the four-byte `::CSceneManager`, derived from

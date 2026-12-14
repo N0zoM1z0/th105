@@ -18812,11 +18812,11 @@ notes = "The private path helper at 0x0040D020 matches all 137 bytes in COFF. Co
 
 [[units.cross-v106a-application-bootstrap.functions]]
 address = "0x0040D020"
-symbol_base = "?initialize_window_paths@th105@@YGXPAX0@Z"
+symbol_base = "?initialize_window_paths@th105@@YGXPAUHINSTANCE__@@PAUHWND__@@@Z"
 rel32_targets = [
-  "?initialize_window_paths@th105@@YGXPAX0@Z=0x0040D020",
-  "?initialize_graphics@th105@@YG_NPAXHH_N@Z=0x004147E0",
-  "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z=0x00418670",
+  "?initialize_window_paths@th105@@YGXPAUHINSTANCE__@@PAUHWND__@@@Z=0x0040D020",
+  "?initialize_graphics@th105@@YG_NPAUHWND__@@HH_N@Z=0x004147E0",
+  "?initialize_audio@th105@@YG_NPAUHWND__@@UBootstrapAudioOptions@1@@Z=0x00418670",
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
   "?initialize_render_mode_manager@th105@@YA_NXZ=0x00401430",
   "?initialize_direct_input@th105@@YGEPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
@@ -34173,23 +34173,23 @@ link_code_targets = [
 address = "0x00407DA0"
 symbol_base = "?initialize@ApplicationState@th105@@QAE_NPBUApplicationStartupOptions@2@@Z"
 rel32_targets = [
-  "?initialize_window_paths@th105@@YGXPAX0@Z=0x0040D020",
-  "?initialize_graphics@th105@@YG_NPAXHH_N@Z=0x004147E0",
-  "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z=0x00418670",
+  "?initialize_window_paths@th105@@YGXPAUHINSTANCE__@@PAUHWND__@@@Z=0x0040D020",
+  "?initialize_graphics@th105@@YG_NPAUHWND__@@HH_N@Z=0x004147E0",
+  "?initialize_audio@th105@@YG_NPAUHWND__@@UBootstrapAudioOptions@1@@Z=0x00418670",
   "?initialize_ime_window_state@th105@@YAXXZ=0x0040E780",
   "?initialize_gamepad_devices@th105@@YAEXZ=0x0040D620",
 ]
 
 [[units.exact-first-application-bootstrap-linked.functions]]
 address = "0x004147E0"
-symbol_base = "?initialize_graphics@th105@@YG_NPAXHH_N@Z"
+symbol_base = "?initialize_graphics@th105@@YG_NPAUHWND__@@HH_N@Z"
 private_static_leaf = true
 private_from = { caller = "0x00407DA0", site = "0x00407E43", source_file = "src/platform/ApplicationBootstrap.cpp", via = [] }
 rel32_targets = ["_memset=0x0068A440"]
 
 [[units.exact-first-application-bootstrap-linked.functions]]
 address = "0x00418670"
-symbol_base = "?initialize_audio@th105@@YG_NPAXUBootstrapAudioOptions@1@@Z"
+symbol_base = "?initialize_audio@th105@@YG_NPAUHWND__@@UBootstrapAudioOptions@1@@Z"
 private_static_leaf = true
 private_from = { caller = "0x00407DA0", site = "0x00407EBE", source_file = "src/platform/ApplicationBootstrap.cpp", via = [] }
 rel32_targets = [
