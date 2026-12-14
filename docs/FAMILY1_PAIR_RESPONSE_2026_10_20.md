@@ -180,6 +180,16 @@ copying through an explicit short local does widen the load, but shifts the
 reply's status and slot stores. Keep the original independent assignments
 (`build/goal-100/reply-{publication-helper,word-transport}.log`).
 
+A value record holding a promoted reply code and the debit does get
+`MOVZX EDX,[EAX+0x2A]`, but reads the debit before the WORD store and
+spills the record. Borrowing the debit instead avoids the spill but
+returns the reply code to ECX. A view that reads each field at use time
+reproduces the original narrow load. The byte slot's wraparound spelling
+does not explain the tie either: byte and signed intermediates, unsigned
+remainder, and predecrement preserve the same two- and five-difference
+baselines. See `build/goal-100/reply-payload-{owner,elision}.log` and
+`build/goal-100/reply-slot-base-conversion.log`.
+
 Adding the real preparation and phase to the full predicate/geometry CIL
 link gives a 157-byte reply: it saves ESI at entry and merges the false
 exits, but still loads the reply with `MOV DX`. The raw reply is identical
