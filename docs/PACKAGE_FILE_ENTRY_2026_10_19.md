@@ -57,7 +57,11 @@ opener's direct ESI advance
 `unsigned long` for the stored size and `long` for the stored offset leaves
 the same seven differences and the exact lookup. Changing the 32-bit
 field types does not explain the register choices
-(`build/final-review/package-file-size-type.log`).
+(`build/final-review/package-file-size-type.log`). Reassigning one output
+cursor from size to offset keeps the 356-byte extent and exact lookup, but
+loads the offset destination into EAX and increases the mismatch to 10–15
+bytes, depending on when the offset is read. Keep the destinations separate
+(`build/goal-100/package-reused-output-cursor.log`).
 
 Adding a borrowed offset field to the size/index snapshot leaves the seven
 register differences if the offset is still read into a value before the

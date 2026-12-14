@@ -222,7 +222,11 @@ Giving them explicit eight-byte alignment independently is byte-neutral.
 An aligned record for all three, or just for the two `_splitpath_s`
 outputs, fixes the rectangle seed at `ESP+0x94` but moves other spills
 and raises the residual to 63. Path grouping alone is not the missing
-stack allocation decision (`build/design-current/goal-design-aligned-paths.log`).
+stack allocation decision (`build/design-current/goal-design-aligned-paths.log`). Explicit eight-byte alignment on the plain-map input pair and
+rectangle default, alone or together, also leaves the same 53 stack
+displacements. The combined trial has the same loader bytes outside the
+relocation sites, even though the rest of the linked image is not identical.
+See `build/goal-100/design-addressed-value-alignment-text.log`.
 
 The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves
