@@ -66,6 +66,21 @@ reference brings it back to 770 bytes; VC8 still merges the two handle
 loads, and the cleanup registers change. Keep the two native wait paths
 in the root. See `build/goal-100/worker-render-disposition.log`.
 
+Inline FPS publication (returning either the two graphics samples or all
+three counters) and scoped ownership of the D3D critical section both
+reproduce the scalar caption body byte for byte. Neither changes the
+notification join. In the fresh selected and scalar links, all 13
+application peers, 13 worker calls, 29 absolute fields, and 139 worker EH
+bytes replay. The catch remains two bytes early in the selected link and
+one byte early in the scalar one. See `build/goal-100/worker-fps-window-owner.log`
+and `build/goal-100/worker-locked-render/{selected,scalar}-coverage.json`.
+
+The matching Alice and Udonge action entries also re-materialize EBX=0
+after calls on multiple edges, but those edges join repeated zero stores
+in shared switch tails, not a loop condition. In the worker both waits
+instead jump back to `0x00408256`, where `running_04c` is compared to an
+immediate zero. See `build/goal-100/scan-control-loop-zero.log`.
+
 ## Earlier reduction from 790 to 774 bytes: listener removal
 
 Annotating the real removal definition eliminated both `mov [ebp-4], -1`
