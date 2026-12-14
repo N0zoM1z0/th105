@@ -1,5 +1,47 @@
 # Sequence advance: genuine deque control
 
+## Selected 195-byte body: one count-load address remains
+
+Commit `ecdc6ee8` restores the native immediate zeros through the actual
+byte representation of the record selector sentinel (unsigned char,
+0xff) and a single deque reference bound after the outer size guard.
+The selected body now emits 195 bytes. A complete instruction alignment
+confirms 60 instructions in both bodies, all eight branch destinations
+and six external calls, and precisely one remaining operand difference:
+at 0x0045D0B3 the object reads ESI+0x10 while native reads EBP+0x56C.
+Both designate the same deque count; the latter encoding is three bytes
+longer. All following instructions and targets agree after alignment.
+This is not yet a strict exact match. Readiness, consume and preparation
+remain exact (118, 346, 259 bytes).
+
+Reading the sentinel as a signed -1 had let the compiler share the
+decrement constant and retain the shared ECX zero. The unsigned byte
+comparison restores all four zero immediates without changing the
+sentinel's meaning. With a direct fighter-member count reload instead
+of the deque reference, the generated body is 201 bytes: global
+coloring interchanges EBP and EDI and loads the initial head from the
+fighter directly. Read-only color traces distinguish the two cases:
+the deque receiver is selected first; the competing weights are 36
+versus 34 in the 195-byte body, and 36 versus 38 in the 201-byte body.
+The latter moves the fighter receiver ahead of the other value in
+allocation order. The remaining task is to preserve the native
+count-load base and receiver lifetimes together.
+
+A scan also identifies the corresponding 198-byte TH123 function at
+0x00468D10, with the same immediate resets and full fighter-relative
+count load. The 94-byte const deque subscript independently matches
+the native nonconst subscript body, but changing the call's constness
+does not resolve advance. The direct native deque member, explicit
+checked iterators, real pop variants, helper boundaries, local
+references and conditional spelling controls likewise retain the
+195/201-byte alternatives. Keep the genuine SDK operations and the
+selected improved body.
+
+Evidence: `build/gpt-web/sequence17/aligned.json`,
+`final-compare.json`, `scan.log`, `unsigned-selector.log`, and
+`trace/color-{selected,direct}.log` in that directory. Earlier
+190-byte comparisons below are historical.
+
 ## Embedded spell-data owner and lookup ABI
 
 The fighter's spell-data member now has the actual `SpellDataOwner` type
