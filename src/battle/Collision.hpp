@@ -108,18 +108,22 @@ struct CollisionObject {
     short value_174;
     unsigned char unknown_176[0x0a];
     unsigned result_180;
-    unsigned char result_slot_184;
+    // Remaining hit budget in the collision pass.
+    unsigned char remaining_hits_184;
     unsigned char unknown_185;
     unsigned short hitstop_186;
     signed char counter_188;
     signed char gate_189;
     unsigned char unknown_18a[0x16];
-    unsigned char snapshot_result_slot_1a0;
+    unsigned char snapshot_remaining_hits_1a0;
     unsigned char unknown_1a1[0x03];
     CollisionObjectFrame4c *prepared_frame_1a4;
     CollisionObjectClashFrame *frame_1a8;
 };
 
+typedef char CollisionObject_hit_budget_offsets[
+    offsetof(CollisionObject, remaining_hits_184) == 0x184 &&
+    offsetof(CollisionObject, snapshot_remaining_hits_1a0) == 0x1a0 ? 1 : -1];
 typedef char CollisionObject_hitstop_offset[
     offsetof(CollisionObject, hitstop_186) == 0x186 ? 1 : -1];
 typedef char CollisionObject_prepared_frame_offset[

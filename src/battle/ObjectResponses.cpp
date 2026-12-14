@@ -14,7 +14,7 @@ bool CollisionContext::try_group_a_vs_group_b_interaction(
     }
 
     source->result_180 = 9;
-    source->result_slot_184 = source->snapshot_result_slot_1a0 - 1;
+    source->remaining_hits_184 = source->snapshot_remaining_hits_1a0 - 1;
     source->hitstop_186 = source->prepared_frame_1a4->source_hitstop_2a;
     other->value_174 -= source->prepared_frame_1a4->quantity_1c;
     dispatch_indexed_event(source->prepared_frame_1a4->indexed_event_44);
@@ -63,54 +63,54 @@ void CollisionContext::resolve_group_b_object_clash(
         short right_value_12 = right->frame_1a8->value_12;
         if (left_value_12 == right_value_12) {
             left->result_180 = 4;
-            left->result_slot_184 = left->snapshot_result_slot_1a0 - 1;
+            left->remaining_hits_184 = left->snapshot_remaining_hits_1a0 - 1;
             right->result_180 = 4;
-            right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+            right->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
         } else if (left_value_12 < right_value_12) {
             left->result_180 = 4;
-            left->result_slot_184 = left->snapshot_result_slot_1a0 - 1;
-            right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+            left->remaining_hits_184 = left->snapshot_remaining_hits_1a0 - 1;
+            right->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
             right->result_180 = 8;
         } else if (right_value_12 != 0) {
             left->result_180 = 8;
-            left->result_slot_184 = left->snapshot_result_slot_1a0 - 1;
+            left->remaining_hits_184 = left->snapshot_remaining_hits_1a0 - 1;
             right->result_180 = 4;
-            right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+            right->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
         } else if (left_value_12 < right->frame_1a8->value_10) {
             // Observed 1.06a cross-source slot; this branch is asymmetric.
             left->result_180 = 4;
-            left->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+            left->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
         } else {
             left->result_180 = 8;
-            left->result_slot_184 = left->snapshot_result_slot_1a0 - 1;
+            left->remaining_hits_184 = left->snapshot_remaining_hits_1a0 - 1;
             right->result_180 = 5;
-            right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+            right->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
         }
     } else {
         CollisionObjectClashFrame *right_frame = right->frame_1a8;
         if (right_frame->value_12 != 0) {
             if (right_frame->value_10 < 0) {
-                right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+                right->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
                 right->result_180 = 4;
             } else {
                 left->result_180 = 5;
-                left->result_slot_184 = left->snapshot_result_slot_1a0 - 1;
+                left->remaining_hits_184 = left->snapshot_remaining_hits_1a0 - 1;
                 right->result_180 = 8;
-                right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+                right->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
             }
         } else {
             short left_value_10 = left->frame_1a8->value_10;
             if (left_value_10 > right_frame->value_10) {
-                right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+                right->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
                 right->result_180 = 4;
             } else if (left_value_10 < right_frame->value_10) {
                 left->result_180 = 4;
-                left->result_slot_184 = left->snapshot_result_slot_1a0 - 1;
+                left->remaining_hits_184 = left->snapshot_remaining_hits_1a0 - 1;
             } else {
                 left->result_180 = 8;
-                left->result_slot_184 = left->snapshot_result_slot_1a0 - 1;
+                left->remaining_hits_184 = left->snapshot_remaining_hits_1a0 - 1;
                 right->result_180 = 8;
-                right->result_slot_184 = right->snapshot_result_slot_1a0 - 1;
+                right->remaining_hits_184 = right->snapshot_remaining_hits_1a0 - 1;
             }
         }
     }

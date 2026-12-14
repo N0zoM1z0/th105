@@ -60,12 +60,12 @@ struct CollisionGeometryObject {
     unsigned short live_state_174;
     unsigned char unknown_176[0x0a];
     unsigned live_result_180;
-    unsigned char live_result_slot_184;
+    unsigned char live_remaining_hits_184;
     unsigned char unknown_185[0x0f];
     OrientedRecord *extension_194;
     short snapshot_state_198;
     unsigned snapshot_result_19c;
-    unsigned char snapshot_result_slot_1a0;
+    unsigned char snapshot_remaining_hits_1a0;
     unsigned short prepared_1a2;
     FrameGeometry *prepared_frame_1a4;
     void *snapshot_sequence_1a8;
@@ -273,7 +273,7 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
     // the box geometry below is transformed on each preparation.
     self->snapshot_state_198 = static_cast<short>(self->live_state_174);
     self->snapshot_result_19c = self->live_result_180;
-    self->snapshot_result_slot_1a0 = self->live_result_slot_184;
+    self->snapshot_remaining_hits_1a0 = self->live_remaining_hits_184;
     self->prepared_1a2 = 0;
     self->snapshot_action_1ac = static_cast<short>(self->live_action_13c);
     self->snapshot_facing_1ae = self->facing_104;

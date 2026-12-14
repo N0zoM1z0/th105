@@ -368,6 +368,27 @@ change. Both accepted object-response siblings remain exact. The reply itself
 still differs in the same two opcode bytes; naming the fields adds no exact
 credit.
 
+### Collision hit budget (2026-12-14)
+
+Geometry preparation copies the live byte at object `+0x184` to
+`+0x1A0` (native instructions `0x0045C515` and `0x0045C548`).
+The collision dispatcher tests the live byte for nonzero at `0x0046DBAB`;
+the collision phase checks it before admitting active candidates.
+The interaction publishes snapshot minus one to the live byte, as do
+the clash branches. These observations support the remaining-hit-budget
+interpretation in the collision-specific object views. The names do not
+assert the original source identifier or a single interpretation of this
+byte in every character action.
+
+The selected collision object, geometry snapshot and object-clash views
+now use `remaining_hits_184` and `snapshot_remaining_hits_1a0`.
+Their widths, wraparound and asymmetric cross-source clash assignment
+are unchanged. Compile-time offsets are checked. The preparation,
+family-1 and family-2 dispatcher, and both response sibling bodies
+replay exactly; the 164-byte interaction retains the same two opcode
+differences. The separate attack-candidate and character-action views
+remain unchanged.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
