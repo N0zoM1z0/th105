@@ -237,3 +237,9 @@ unaccounted unreachable bytes. Byte- and word-packed vertex types and
 TU-wide `/Zp2` or `/Zp4` leave both the eager saves and `0x54` pad unchanged.
 See `build/goal-100/rectangle-debug-caller.log` and
 `build/goal-100/rectangle-packed-stream.log`.
+
+`/hotpatch` leaves the unaligned COFF comparison byte-identical to its
+394-byte control, including the late EDI save. `/fp:except` and `/fp:strict`
+still reserve `0x50` and save EDI late, but change the rendering body;
+`/Oy-` adds an EBP frame. None separates eager saves from the LTCG frame
+pad. See `build/goal-100/rectangle-profile-prologues.log`.

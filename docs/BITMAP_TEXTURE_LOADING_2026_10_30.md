@@ -143,6 +143,13 @@ source/destination register roles but changes the common entry. Keep the
 selected source and preserve the common entry when testing that cursor
 split. See `build/bitmap-current/{indexed-rows,raw-trials}.log`.
 
+Moving the entire indexed RLE arm into an inlined member keeps both switch
+tables, but a private local stride raises the residual from 65 to 88 and
+also changes the WORD RLE arm. Borrowing the uploader's existing stride
+and dividing it inside the helper instead reproduces the 65-difference
+payload. Computing the stride in the caller did not preserve the loop
+padding. See `build/goal-100/bitmap-indexed-rle-owner.log`.
+
 ## Upload stack homes in the RLE cases (2026-12-09)
 
 The remaining `0x0041AE60` differences are register and stack-home choices in

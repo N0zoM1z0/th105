@@ -224,11 +224,15 @@ definition for the debit. Neither reaches the threshold. The later event
 and effect loads already define EDX, so they do not count as DX writes.
 Copying the signed-destination cast from geometry preparation leaves the
 response unchanged. Narrow locals and layout-preserving bitfields for the
-event and effect inputs also leave the two-byte residual. Keep the selected
+event and effect inputs also leave the two-byte residual. Making the event
+sign extension explicit with shifts folds back to `MOVSX` and does not
+widen the reply. Splitting the event read with a two-byte `memcpy` adds
+three bytes, but still leaves the reply as `MOV DX`. Keep the selected
 source; the exact geometry comparison shows why identical WORD-copy syntax
 need not emit the same load. See
-`build/goal-21/response/color-extension-gates-{geometry,response}.log` and the
-`*-size-extension-replay.json` files in the same directory.
+`build/goal-21/response/color-extension-gates-{geometry,response}.log`, the
+`*-size-extension-replay.json` files beside them and
+`build/goal-100/reply-event-representation.log`.
 
 A linear scan of the accepted authored bodies found three other adjacent
 widened copies. `0x0045B2A6` reuses AX for the counter division; `0x004605EE`
