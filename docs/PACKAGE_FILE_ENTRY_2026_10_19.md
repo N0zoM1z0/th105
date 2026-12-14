@@ -1,5 +1,24 @@
 # Package-entry opener, 2026-10-19
 
+## Restore the ordinary collision walk and size assignment
+
+With the filename and offset member types in place, the opener no longer
+needs a named first filename, a separate do/while tail, or a volatile size
+output alias. An ordinary while loop using `c_str()` and direct assignment
+to `*entry_size` reproduce the same 356-byte canonical body, still with only
+the two second-filename register differences. The offset pointer must still
+be reloaded after opening the archive; removing its volatile qualification
+in this context instead emits 353 bytes.
+
+The fresh full CSV-unit comparison preserves the canonical hashes of all 31
+entries (28 exact and three existing mismatches). All 11 exact entries in
+the direct CNumber, bitmap, BGM stream, BGM playback and wave dispatch units
+also pass. Reports: `build/gpt-web-package-final-focus/formal-natural.json`
+and `regression/` in the same directory. The read-only phase trace under
+`build/gpt-web-package-next/phase.log` confirms both filename temporaries
+are colored EAX before final lowering; the remaining target ECX choice is
+unresolved.
+
 ## Recover the filename and archive-offset value members
 
 The pointer-sized filename member and four-byte archive-offset value member

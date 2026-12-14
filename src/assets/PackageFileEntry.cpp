@@ -30,21 +30,17 @@ FileHandle __stdcall open_package_file_entry(
 
     PackageFileIndexNode *node = &entry->second;
     if (node->next_10 != 0) {
-        const char *const first_name = node->path_00.text;
-        if (_stricmp(first_name, path) != 0) {
-            do {
-                node = node->next_10;
-                if (node == 0)
-                    return 0;
-            } while (_stricmp(node->path_00.c_str(), path) != 0);
+        while (_stricmp(node->path_00.c_str(), path) != 0) {
+            node = node->next_10;
+            if (!node)
+                return 0;
         }
     }
 
     const unsigned int index = node->archive_index_04;
     // Publish size before reading the offset; the seek reloads the output
     // pointer after CreateFileA rather than keeping it in a callee-saved register.
-    volatile FileSize *const size_output = entry_size;
-    *size_output = node->size_08;
+    *entry_size = node->size_08;
     *entry_offset = node->offset_0c;
     FileHandle file = CreateFileA(
         g_package_archive_store.names_1c[index].c_str(),
