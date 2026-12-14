@@ -1,5 +1,24 @@
 # Sequence advance: genuine deque control
 
+## Exact advance through a local spell-record result
+
+Commit `1683580d` closes all 198 bytes of 0x0045D040 in the selected
+`cross-v106a-front-sequence-ready` unit. Keep the genuine checked
+front, pop and subscript, unsigned-byte sentinel comparison and
+repeated lookup from the previous checkpoint. Reload the size through
+the fighter's sequence member and bind the first lookup result to an
+ordinary local `const SpellRecordView *record` before testing its
+selector. This preserves the native receiver allocation while restoring
+the six-byte fighter-relative count load. Both mutable and const local
+pointers and a const record reference match; changing the shared lookup
+ABI is unnecessary. The 118-byte readiness, 346-byte consume and
+259-byte preparation functions still compare exactly.
+
+The successful discriminator was a named result lifetime, not a different
+container layout, compiler profile or artificial register constraint.
+See `build/gpt-web/sequence18/isolate.log`, `formal-exact.json` and
+`prepare-exact.json`. The earlier 195/201-byte comparisons are historical.
+
 ## Selected 195-byte body: one count-load address remains
 
 Commit `ecdc6ee8` restores the native immediate zeros through the actual
