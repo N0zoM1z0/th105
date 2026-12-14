@@ -16,9 +16,21 @@ The fresh CSV DLL's complete 31 comparisons were partitioned into
 `build/gpt-web-package-plain-name/`. All canonical hashes are identical
 to the previous selected report (28 exact, three unchanged mismatches).
 The independent node destructor, private constructor, SDK pair
-conversion, archive-store constructor/destructor, CNumber and BMP
-comparisons also pass; see the local `regression/` reports.
-The two filename register bytes remain unresolved.
+conversion, archive-store constructor/destructor, nine reader member
+bodies, CNumber, BMP, BGM stream/playback and wave dispatch comparisons
+also pass: 25 exact comparisons across 13 focused units. See the local
+`regression/` reports. The two filename register bytes remain unresolved.
+
+A real 12-byte by-value request record (filename and two output pointers)
+also retains the 356-byte, two-difference opener without a comparison
+export. However, the ordinary reader caller shrinks to 171 bytes;
+forcing the actual reader constructor inline instead grows it to 241
+bytes. Neither reproduces the observed 213-byte reader. Keep the three
+separate parameters. The direct scalar offset and `memcpy` variants
+reintroduce output-store differences; a volatile scalar source read can
+recover the two-byte residual but is not better supported than the
+ordinary value copy. See `build/gpt-web-package-request/` and
+`build/gpt-web-package-scalar-current/`.
 
 ## Recover the ECX tail allocation in a diagnostic successor walk
 
