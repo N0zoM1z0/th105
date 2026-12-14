@@ -1,5 +1,26 @@
 # Application bootstrap and its private helper island
 
+## Bind the graphics thread receiver and snapshot the input window
+
+The graphics branch now binds the real `BattleThreadHandle&` for both
+`start` and `set_priority`. This changes VC8's register selection in the
+later scene-manager and fade virtual calls to the native EDX table and EAX
+target, without introducing a manual vtable or moving the clock store.
+The complete 472-byte root initially had four differences at the DirectInput
+call. Snapshotting just the window handle in that branch reduces this to
+**two differences**, at `0x00407E83` and `0x00407E85`: the window argument
+uses EAX instead of EDX. The instance argument is already in native ECX.
+All 13 relative and 12 absolute fields replay.
+
+Capturing both handles instead reintroduces the virtual-call register
+differences; taking a reference to the window alone does not improve the
+four-byte candidate. The selected source is ordinary C++ and preserves
+the native sequence of observable calls and stores. The formal linked
+comparison retains exact graphics (547), audio (583), IME (111) and gamepad
+(176); the COFF path helper (137), three scene lifecycle entries (148, 53,
+281) and two mouse-bootstrap entries (282, 22) also replay. See
+`build/gpt-web-bootstrap/*checkpoint.json` and the focused trial logs there.
+
 ## Give the scene manager its native global RTTI
 
 `WinMain` allocates the four-byte `::CSceneManager`, derived from
