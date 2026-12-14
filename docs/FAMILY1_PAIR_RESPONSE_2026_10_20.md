@@ -500,6 +500,37 @@ diagnostic link. Keep the selected ordinary COFF unit; its two accepted
 siblings still replay exactly. Logs and build inputs are in
 `build/gpt-web/reply8/`; neither link replaces the selected unit.
 
+### Collision facing type and early local-copy elimination
+
+The constructor-backed animation state places its signed facing byte at
+object +0x104. Geometry preparation tests that byte against zero with
+signed branches. The A/B reply instead zero-extends the byte at
+0x0046C9AE when passing the effect direction. The collision object view
+now stores a signed char and explicitly converts to unsigned char at
+that call boundary. This preserves the observed byte representation
+and agrees with the other animation/geometry views; it does not change
+the hitstop instruction. The two accepted response siblings and all
+five other direct CollisionObject consumer units replay exactly.
+
+Read-only backend traces of a named narrow local and an address-taken
+narrow local establish that both are already reduced to a memory-to-memory
+WORD assignment before SizeOpt. In contrast, the promoted-reference
+control retains the conversion and independent register value. The
+remaining problem is therefore not the absence of a source local
+declaration, but preserving an independent narrow value through the
+early global optimization without changing the target schedule.
+See `build/gpt-web/reply9/ir/{local,address,promoted}-early.log` and
+`ir-trace.log` in its parent directory.
+
+Disabling global optimization enlarges the direct body to 222 bytes.
+Callee noalias/nothrow and exception-specification controls preserve
+the two/five-byte residuals; scoped publication objects add loads.
+Checked and unchecked SDK copy algorithms retain extra memory-move
+calls or larger bodies. None is selected. See
+`build/gpt-web/reply9/{profile,attributes,scoped,copy,facing}.log`.
+These are diagnostic trials against the parent of the facing-type commit;
+formal selected-unit comparisons after that commit are beside them.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
