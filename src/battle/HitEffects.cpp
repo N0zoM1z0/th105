@@ -3,8 +3,8 @@
 namespace th105 {
 
 void CollisionContext::emit_effect_at_collision_center(
-    int effect_code,
-    int direction)
+    short effect_code,
+    unsigned char direction)
 {
     EffectSink *sink = g_effect_sink;
     sink->emit_effect(

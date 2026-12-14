@@ -384,7 +384,7 @@ struct CollisionContext {
     bool try_candidate_flag_outcome(
         AttackCandidate *candidate,
         Fighter *fighter);
-    void emit_effect_at_collision_center(int effect_code, int direction);
+    void emit_effect_at_collision_center(short effect_code, unsigned char direction);
     int test_descriptor_point_inside(
         const struct CollisionAabb *aabb,
         const struct ShapeWords *descriptor,
@@ -448,10 +448,10 @@ struct EffectSink {
     virtual void unknown_04();
     virtual void unknown_08();
     virtual void *emit_effect(
-        int effect_code,
+        short effect_code,
         float x,
         float y,
-        int direction,
+        unsigned char direction,
         int one,
         void *context);
     virtual void unknown_10();

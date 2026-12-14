@@ -522,7 +522,7 @@ source = "src/battle/ObjectResponses.cpp"
 object = "build/match-units/CrossV106a_ObjectResponses.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "TH105 1.06a cross-version exact group-B response helper with reviewed current-target callees."
+notes = "All three collision response functions match exactly. The effect-center wrapper and virtual sink use narrow ID/direction parameters, recovering the native 164-byte A/B interaction."
 
 [[units.cross-v106a-object-responses.functions]]
 address = "0x0046C9E0"
@@ -538,7 +538,7 @@ symbol_base = "?try_group_a_vs_group_b_interaction@CollisionContext@th105@@QAE_N
 rel32_targets = [
   "?test_group_a_against_group_b@CollisionContext@th105@@QAEHPAUCollisionObject@2@0@Z=0x0046BB10",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
-  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXHH@Z=0x0046B650",
+  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
   "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
 ]
 
@@ -807,7 +807,7 @@ notes = "TH105 1.06a structural-remap terminal round effect publisher; round cou
 [[units.cross-v106a-battle-round-resolution.functions]]
 address = "0x00470D00"
 symbol_base = "publish_fighter_terminal_effect_470300"
-rel32_targets = ["?emit_effect_at_collision_center@CollisionContext@th105@@QAEXHH@Z=0x0046B650"]
+rel32_targets = ["?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650"]
 dir32_targets = ["?g_round_counter@th105@@3EA=?g_round_counter@th105@@3EA"]
 
 [units.cross-v106a-battle-dispatcher]
@@ -2082,7 +2082,7 @@ rel32_targets = [
   "__ftol2_sse=0x0068A1A0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAUFighter@1@@Z=0x0045E070",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
-  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXHH@Z=0x0046B650",
+  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
   "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
 ]
 
@@ -28068,7 +28068,7 @@ rel32_targets = [
   "?reset_fighter_action_scratch@FighterActionScratch@th105@@QAEXXZ=0x00435110",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?is_y_at_or_below_stage_surface@th105@@YIHPAUFighter@1@@Z=0x00435DC0",
-  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXHH@Z=0x0046B650",
+  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
   "?calculate_descriptor_scaled_quantity_1c@AttackCandidate@th105@@QAEHXZ=0x0045C0B0",
   "?adjust_capped_counter_558@Fighter@th105@@QAEXF@Z=0x0045CED0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAUFighter@1@@Z=0x0045E070",
@@ -32715,7 +32715,7 @@ rel32_targets = [
  "?adjust_capped_counter_558@Fighter@th105@@QAEXF@Z=0x0045CED0",
  "?update_fighter_facing_from_other_x@th105@@YI_NPAUFighter@1@@Z=0x0045E070",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
- "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXHH@Z=0x0046B650",
+ "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
  "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
  "?apply_terminal_outcome@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAUFighter@2@@Z=0x0046C6E0",
 ]
