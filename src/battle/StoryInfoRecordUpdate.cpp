@@ -1,7 +1,7 @@
 #include "battle/InfoManagerResources.hpp"
 #include "ui/UiPrimitives.hpp"
 #include "battle/Collision.hpp"
-// Complete source, still nonexact; see docs/STORY_INFO_SOURCE_2026_11_03.md.
+// Exact 323-byte Story HUD update; see docs/STORY_INFO_SOURCE_2026_11_03.md.
 namespace th105 {
 // These cells belong to the same Fighter installed by Story binding.
 typedef char story_health_offset[offsetof(Fighter, health_174) == 0x174 ? 1 : -1];

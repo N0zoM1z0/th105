@@ -7,13 +7,12 @@ whole-PE placement, folding, or global-data layout.
 
 ## Resume from the live ledgers
 
-The [45-candidate boundary and origin review](FINAL_CANDIDATE_REVIEW.md) is
-complete. All five authored functions added by that review match, including
-the `GameConfig` and `DirectInputBackend` lifetimes with their owned cleanup
-code. Four functions from the original non-exact backlog now match:
-`0x0046B940`, `0x0046BB10`, `0x0046BCA0`, and the [server publisher
-`0x0044F9A0`](SERVER_INPUT_PUBLICATION_SOURCE_2026_11_02.md). The goal is still
-to make every remaining authored function exact.
+The [boundary and origin review](FINAL_CANDIDATE_REVIEW.md) is complete.
+The collision predicates at `0x0046B940`, `0x0046BB10`, and `0x0046BCA0`
+were already exact when the latest pass began. That pass promoted the
+[server publisher `0x0044F9A0`](SERVER_INPUT_PUBLICATION_SOURCE_2026_11_02.md)
+in `bf318c74`. Later checkpoints recorded diagnostics, not new matches.
+Use the live ledgers below for the remaining scope.
 
 ```sh
 git status --short --branch
@@ -34,11 +33,17 @@ body, owned switch/EH extents and directly affected accepted peers. Regenerate
 progress on promotions, run `python3 scripts/ci.py` before committing, and use
 `gpt-6.2-sol: ` for commit subjects.
 
-The status command lists the configured unit, not necessarily the closest
-scratch context. In particular, the control worker's configured unit is a
-**COFF probe**. The better 769-byte comparison is in the merged CSV/application
-image. See the worker note and [local artifacts](ARTIFACTS.md) before replaying
-it or any other private diagnostic.
+Start with one complete comparison. For the two-byte collision reply, use
+`cross-v106a-object-responses`; for bootstrap, use
+`exact-first-application-bootstrap-linked`. The package opener, bitmap upload
+and Design loader share `exact-first-csv-file-loading`; compare the affected
+addresses and their exact consumers rather than rebuilding every unit.
+
+The status command lists configured units. The control worker's configured
+unit is a COFF probe; its closest known comparison uses the merged
+CSV/application image. See its note and [local artifacts](ARTIFACTS.md) for
+rebuilding scratch contexts. Local historical reports may not be present in
+another checkout.
 
 ## Remaining work
 
@@ -50,7 +55,7 @@ it or any other private diagnostic.
 | [`0x00473110` Arcade finalizer](ARCADE_ROUND_FINALIZE_SOURCE_2026_11_01.md) | Nine differences across 270 callable and 38 switch bytes. The list/round view is recovered. The remaining choices are costume, rolled-stage and switch registers. |
 | [`0x00456B70` system-effect pool](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md) | 22 differences in 499 bytes. The earlier slot read loses EDI; the later read keeps EDI but crosses the generation update. Both checked list lookups and the unwind remain relevant. |
 | [`0x004012A0` rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md) | 22 positions in 395 bytes from an extra four-byte frame pad. Scenario supplies the eager saves; the exact Loading Watch and Profile callers do not. The same linked chain pads the otherwise exact line renderer too. |
-| [`0x0045D040` sequence advance](SEQUENCE_ADVANCE_DEQUE_CONTROL_2026_10_31.md) | 190 emitted vs 198 native bytes. After the first index push, the instructions and call targets now agree. Keep the SDK pop and compare its zero rematerialization with the exact rotation at `0x0045DDA0`. |
+| [`0x0045D040` sequence advance](SEQUENCE_ADVANCE_DEQUE_CONTROL_2026_10_31.md) | 190 emitted vs 198 native bytes. After the first index push, the instructions and call targets agree when aligned. Both functions share zero after global coloring, but VC8 rematerializes it only in the exact rotation at `0x0045DDA0`. Keep the SDK pop and look for a source-backed change to that lifetime. |
 | [`0x004081E0` control worker](APPLICATION_CONTROL_WORKER_2026_10_16.md) | 769 vs 771 in the real merge; the first 118 and all 139 EH bytes agree. Keep the two waits and one `SetEvent`; the target loads its handle separately on each path. |
 | [`0x00411FA0` markup parser](FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md) | 16 differences in 1,744 bytes, all in the `<br>` cursor update. Both Ruby arms, the renderer and 170 parser EH bytes now agree. |
 | [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md) | 68 differences in 417 bytes. Work on the raster preheader and the lifetime of Y through the second GDI query. |

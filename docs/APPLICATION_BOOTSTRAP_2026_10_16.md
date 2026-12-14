@@ -195,7 +195,8 @@ copy realigns its own stack), so it is compared through the root's call at
 whose address it passes to `EnumDevices`, is named in `link_code_addresses`.
 The source keeps the device count as `unsigned` before narrowing it, which
 gives the target's full-width `size()` and `movzx`. Mouse initialization
-(`0x0040D810`) is still nonexact in the same context.
+(`0x0040D810`) did not match in this link. Its accepted 282-byte comparison
+is in the separate `exact-first-directinput-mouse-bootstrap` unit.
 
 The bootstrap declarations now name the real callees: `0x00401430` is
 `initialize_render_mode_manager`, `0x0040D620` is

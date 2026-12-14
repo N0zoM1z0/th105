@@ -17,7 +17,7 @@ typedef char PackageVectorSize[sizeof(PackageArchiveNames) == 16 ? 1 : -1];
 typedef char PackageStringSize[sizeof(std::string) == 28 ? 1 : -1];
 typedef char PackageIteratorSize[sizeof(PackageEntryMap::iterator) == 8 ? 1 : -1];
 
-// @41BFA0: behavior reviewed; standalone STL call boundaries remain nonexact.
+// 0x0041BFA0: compare through exact-first-csv-file-loading.
 FileHandle __stdcall open_package_file_entry(
     const char *path, FileSize *entry_size, FileSize *volatile entry_offset)
 {

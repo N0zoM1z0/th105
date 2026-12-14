@@ -82,10 +82,10 @@ edge; its two accepted reader entries both match. See
 
 `FileReaderOwner::open` at `0x0040CF40` retains the unexported opener.
 The exact 213-byte reader witnesses the direct call at `0x0040CF87`,
-including the three arguments on the stack. The opener still emits
-353 of the native 356 bytes with 50 differences in the common extent.
-Removing the comparison export does not recover the offset reload:
-VC8 still preserves the pointer in EBX across `CreateFileA`.
+including the three arguments on the stack. Removing the comparison export
+alone had left the older opener at 353/356 bytes with 50 differences:
+VC8 kept the offset pointer in EBX across `CreateFileA`. The selected source
+now emits 356 bytes and reloads the offset pointer as described above.
 
 Giving the opener internal C++ linkage in the real reader TU, with or
 without `inline`, preserves the 356-byte comparison and both `RET 12`
@@ -125,14 +125,13 @@ relying on the nonexact opener. The opener still calls the same body
 at `0x0041BFDB`. See
 `build/package-node-work/goal-private-opener-csv.json`.
 
-## Read the chain head before the remaining names
+## Earlier filename and archive-index controls
 
-Name the head entry's filename separately before the first `_stricmp`.
-Only a mismatch advances to the remaining nodes, which still reload their
-names after each next-pointer check. The first comparison at `0x0041C029`
-now matches. The complete opener differs in **50 of 353 common bytes**
-against 356 native, two fewer than before. The later comparison, output
-publication and offset reload still differ.
+Naming the head entry's filename before `_stricmp` matched the first
+comparison at `0x0041C029`. Only a mismatch advances the chain, and each
+remaining filename is read after its next-pointer check. In that earlier
+353-byte body, the first-name change left 50 differences against the
+356-byte target.
 
 All eight relative and eight absolute fields replay. The shared `find`
 remains exact at 117 bytes, the CSV unit keeps all 23 exact comparisons,
@@ -140,7 +139,7 @@ and its Design and bitmap candidates are unchanged. The dependent bitmap,
 audio and CNumber units also keep their accepted matches. See
 `build/package-node-work/opener-15/{exact-first-csv-file-loading-26.json,initial-match-26.log}`.
 
-## Snapshot the size and archive index together
+### Size/index snapshot before the offset fix
 
 The size/index record makes VC8 calculate the archive-name index in EAX.
 The `LEA`/`SUB` and both indexed operands at `0x0041C0A2..0x0041C0B2`

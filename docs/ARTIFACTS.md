@@ -24,14 +24,15 @@ scripts/repo-python scripts/compare-csv-range-insert.py --build-merged
 The origin-proof commands regenerate their own `proof.json` files.
 
 Scripts in `build/` are private diagnostics, not prerequisites for configured
-builds. Keep the current reproducible reports and any inputs needed for open
-compiler questions. Once a trial is superseded, discard its DLL, map, object
-and import library together. A Git revision and a small source edit are
-sufficient to reconstruct a trial source tree; keep a separate tree only
-when it contains inputs that cannot be recovered. Historical trial notes may
-point to a recipe or result without a local PE/COFF build. Rebuild the needed
-context instead of substituting another image. Use the configured unit and
-checked-in EH audit for the matched Scenario interpreter.
+builds. A sweep often overwrites one scratch DLL and map for every trial. Those
+files represent the last trial, not the best result in the log. Keep the recipe,
+useful source change and comparison result; discard superseded DLLs, maps,
+objects and export sidecars together. Keep a separate source tree or image only
+when an open question depends on inputs that are difficult to recreate.
+
+Rebuild the named context if a historical note only has a report or a recipe.
+Do not substitute an unrelated image. For the matched Scenario interpreter,
+use the configured unit and checked-in EH audit.
 
 The retained Design controls are in `build/design-current/cont20-trace/` and
 `build/design-current/cont20-schedule-dag/`. After rebuilding the CSV unit,

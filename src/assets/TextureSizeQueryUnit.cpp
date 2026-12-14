@@ -1,5 +1,5 @@
 // Genuine provider visibility for the exact LTCG texture query.
-// The ordinary 417800 probe remains separate and nonexact. Include its one
-// actual definition here; do not link both match-unit objects into an app.
+// The separate 0x00417800 proof is in exact-first-wave-handle-gain.
+// Include the real lookup here for visibility; do not link both unit objects.
 #include "ResourceHandleLookupRuntime.cpp"
 #include "TextureSizeQuery.cpp"

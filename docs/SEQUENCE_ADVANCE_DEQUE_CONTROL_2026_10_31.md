@@ -125,9 +125,8 @@ with the real `std::deque<FighterSequenceSlot>::operator[]`. The emitted
 94-byte provider matches `0x4399C0` in full, including all invalid-parameter
 calls. This is the existing 0x98-byte record, not a short-element deque.
 
-Readiness remains exact 118. Advance remains 198/native198, first difference +46, and
-consume remains 346/native346, first difference+204. Their complete canonical
-candidate hashes are unchanged from the current source. Actual subscript visibility
-therefore does not resolve either known residual. The control stays private rather
-than publishing another declaration-only rename; no source, ledger or acceptance
-status changes.
+In that older build, readiness remained exact (118 bytes); advance and
+consume were both exact-sized but first differed at +46 and +204,
+respectively. Switching to the actual subscript changed none of those bodies.
+The later selected advance emits 190 bytes and consume is now exact
+(346 bytes), as recorded above.
