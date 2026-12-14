@@ -10,9 +10,10 @@ whole-PE placement, folding, or global-data layout.
 The [45-candidate boundary and origin review](FINAL_CANDIDATE_REVIEW.md) is
 complete. All five authored functions added by that review match, including
 the `GameConfig` and `DirectInputBackend` lifetimes with their owned cleanup
-code. Three functions from the original non-exact backlog now match:
-`0x0046B940`, `0x0046BB10`, and `0x0046BCA0`. The goal is still to make every
-remaining authored function exact.
+code. Four functions from the original non-exact backlog now match:
+`0x0046B940`, `0x0046BB10`, `0x0046BCA0`, and the [server publisher
+`0x0044F9A0`](SERVER_INPUT_PUBLICATION_SOURCE_2026_11_02.md). The goal is still
+to make every remaining authored function exact.
 
 ```sh
 git status --short --branch
@@ -55,7 +56,6 @@ it or any other private diagnostic.
 | [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md) | 68 differences in 417 bytes. Work on the raster preheader and the lifetime of Y through the second GDI query. |
 | [`0x0041AE60` bitmap upload](BITMAP_TEXTURE_LOADING_2026_10_30.md) | 65 differences across 1,041 compared bytes. Keep both switch tables, direct-color paths and bitmap RTTI. Focus on indexed shift order and WORD spill homes. |
 | [`0x0040B000` design loader](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#the-native-number-spill-membership-is-reproducible) | 53 stack displacements across 2,696 compared bytes. The seven switch entries and 120 EH bytes agree. Prioritize a real change to the plain-map pair's lifetime around `0x0040B5B8`; keep the list argument independent. |
-| [`0x0044F9A0` server publisher](SERVER_INPUT_PUBLICATION_SOURCE_2026_11_02.md) | 53 differences in 409 bytes; the history stack homes, both pops and the suffix from `0x0044FAAE` match. Recover the early publication order and register operands without disturbing those matches. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful

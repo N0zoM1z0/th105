@@ -169,10 +169,9 @@ void CNetworkServerInputPublishView::publish_input_frame_44f9a0()
             0x50,
             &packet->result_004.value);
     } else {
-        const short current = input_208->resolved_mask & 0x3ff;
-        const short previous_value = static_cast<short>(previous_07e);
+        const short current = (current_07c = input_208->resolved_mask & 0x3ff);
         input_packet_090.sequence_008 = window.sequence + 1u;
-        current_07c = current;
+        const short previous_value = static_cast<short>(previous_07e);
         input_packet_090.values_010.push_front(previous_value);
         input_packet_090.values_010.push_front(current);
         while (input_packet_090.values_010.size() >

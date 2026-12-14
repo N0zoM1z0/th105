@@ -1,6 +1,19 @@
 # Complete server input-frame publication source
 
-## Share the outer leave, not the two sends
+## Use the packet assignment as the history sample
+
+Initialize the signed history sample from the masked `current_07c`
+assignment, then advance the sequence and snapshot the previous word.
+VC8 now stores the masked AX to the field, keeps the same value in EBP
+for history, and loads the previous word afterward. The two trim
+comparison registers also match without changing the loop. The complete
+`0x0044F9A0` body is **exact at 409/409 bytes**, including both tail
+jumps. Placing the sequence update before the assignment expression still
+leaves 47 differences. The exact sender, ACK and sampler in the same unit
+all replay. See `build/goal-100/server/formal-exact.json` and
+`build/goal-100/server-packet-publication-expression.log`.
+
+## Earlier: share the outer leave, not the two sends
 
 Keep one outer `leave()` after the branch. VC8 duplicates it into the
 native fast and slow tail jumps and restores the final EBX reload. Give the
