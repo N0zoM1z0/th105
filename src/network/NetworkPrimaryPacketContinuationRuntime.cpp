@@ -172,14 +172,12 @@ void CNetworkServerInputPublishView::publish_input_frame_44f9a0()
         return;
     }
 
-    const unsigned short current =
-        input_208->resolved_mask & 0x3ff;
-    current_07c = current;
+    const short current = input_208->resolved_mask & 0x3ff;
+    const short previous_value = static_cast<short>(previous_07e);
     input_packet_090.sequence_008 = window.sequence + 1u;
-    short previous_value = static_cast<short>(previous_07e);
-    short current_value = static_cast<short>(current);
+    current_07c = current;
     input_packet_090.values_010.push_front(previous_value);
-    input_packet_090.values_010.push_front(current_value);
+    input_packet_090.values_010.push_front(current);
     while (input_packet_090.values_010.size() >
            2 * (input_packet_090.sequence_008 - high_water_6e8)) {
         input_packet_090.values_010.pop_back();
@@ -197,10 +195,10 @@ void CNetworkServerInputPublishView::publish_input_frame_44f9a0()
     update_adaptive_delay(0);
 
     critical_0dc.enter();
-    current_value = static_cast<short>(current);
-    output_a_160.push_back(current_value);
-    current_value = previous_value;
-    output_b_1dc.push_back(current_value);
+    short output_value = current;
+    output_a_160.push_back(output_value);
+    output_value = previous_value;
+    output_b_1dc.push_back(output_value);
     critical_0dc.leave();
     lock->leave();
 }

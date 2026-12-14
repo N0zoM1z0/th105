@@ -55,7 +55,7 @@ it or any other private diagnostic.
 | [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md) | 68 differences in 417 bytes. Work on the raster preheader and the lifetime of Y through the second GDI query. |
 | [`0x0041AE60` bitmap upload](BITMAP_TEXTURE_LOADING_2026_10_30.md) | 65 differences across 1,041 compared bytes. Keep both switch tables, direct-color paths and bitmap RTTI. Focus on indexed shift order and WORD spill homes. |
 | [`0x0040B000` design loader](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#the-native-number-spill-membership-is-reproducible) | 53 stack displacements across 2,696 compared bytes. The seven switch entries and 120 EH bytes agree. Prioritize a real change to the plain-map pair's lifetime around `0x0040B5B8`; keep the list argument independent. |
-| [`0x0044F9A0` server publisher](SERVER_INPUT_PUBLICATION_SOURCE_2026_11_02.md) | 407 vs 409 bytes, first 124 bytes exact. Keep both sends and outer-lock tails. Work on the masked sample and the two addressable history words. |
+| [`0x0044F9A0` server publisher](SERVER_INPUT_PUBLICATION_SOURCE_2026_11_02.md) | 68 differences in the common 407 bytes; target 409. The masked sample and trim zero now use the native registers. Fix the history word stack homes, publication order, and final leave reload. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful
