@@ -190,6 +190,15 @@ remainder, and predecrement preserve the same two- and five-difference
 baselines. See `build/goal-100/reply-payload-{owner,elision}.log` and
 `build/goal-100/reply-slot-base-conversion.log`.
 
+Declaring a reply getter or setter before the caller and defining it after the
+caller does not change either baseline, for free functions or actual members.
+A setter that takes status, slot and code together loads the code before the
+stores, widens into EBP and emits 166 bytes. Passing the frame instead keeps
+164 bytes but brings back `MOV DX`. Reassigning one local frame pointer after
+the debit and the event call still produces the same five differences in the
+promoted control. Keep the direct WORD assignment and the frame reload.
+See `build/goal-100/reply-{late-inline-provider,member-inline-provider,publication-parameter-order,reloaded-frame-owner}.log`.
+
 Adding the real preparation and phase to the full predicate/geometry CIL
 link gives a 157-byte reply: it saves ESI at entry and merges the false
 exits, but still loads the reply with `MOV DX`. The raw reply is identical
