@@ -1,6 +1,7 @@
 #include "FileReader.hpp"
 #include "PackageArchiveStore.hpp"
 #include "PackageFileIndexNode.hpp"
+#include <windows.h>
 #include <map>
 #include <string>
 #include <vector>
@@ -47,9 +48,9 @@ FileHandle __stdcall open_package_file_entry(
     *entry_offset = node->offset_0c;
     FileHandle file = CreateFileA(
         g_package_archive_store.names_1c[index].c_str(),
-        0x80000000u, 1, 0, 3, 0x80, 0);
-    if (file != reinterpret_cast<FileHandle>(-1)) {
-        SetFilePointer(file, entry_offset->value, 0, 0);
+        GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    if (file != INVALID_HANDLE_VALUE) {
+        SetFilePointer(file, entry_offset->value, NULL, FILE_BEGIN);
         return file;
     }
     return 0;

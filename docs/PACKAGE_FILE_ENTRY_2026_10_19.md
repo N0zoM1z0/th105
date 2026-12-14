@@ -32,6 +32,24 @@ recover the two-byte residual but is not better supported than the
 ordinary value copy. See `build/gpt-web-package-request/` and
 `build/gpt-web-package-scalar-current/`.
 
+## Express the archive open and seek through the SDK constants
+
+The opener now uses the actual Win32 access/share/disposition/attribute
+names, INVALID_HANDLE_VALUE, and FILE_BEGIN instead of numeric values.
+The SDK declarations agree with the recovered file I/O interface. The
+selected CSV image retains all 31 canonical hashes (28 exact, three
+existing mismatches); the separate CNumber unit remains exact. Reports
+are in `build/gpt-web-package-sdk-flags/`.
+
+Additional source controls in this pass used actual iterator owner/node
+checks, CRT function adapters, a hashed path value, linked-list search
+algorithms, archive-name reference lifetimes, and four-byte handle return
+types. The explicit checked-node diagnostics again obtain ECX with a
+different prefix; the ordinary scalar/POD handle returns retain the
+two-byte residual, and the other controls preserve it or worsen the
+complete body. The selected source still differs only at 41C04C and
+41C04E. No change to the compiler or comparison rules was used.
+
 ## Unify the native synchronous file I/O declarations
 
 The reader, archive loader, and configuration loader share one declaration
