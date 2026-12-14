@@ -229,6 +229,25 @@ same five register differences as the promoted scalar. Inline getters and
 short-lived output references do not change that result; volatile accesses
 lengthen the body. See `build/final-review/reply-{record-word,codec-boundary,local-vs-global}.log`.
 
+The focused follow-up on 2026-12-14 rules out additional source-level
+layout and lifetime controls. Grouping `CollisionObject`'s status, slot,
+reserved byte and code into a layout-preserving subobject, or grouping
+`PatRecord88`'s two response words, gives the same 164-byte bodies (two
+differences for direct assignment, five for the promoted reference). The
+result holds for named and anonymous groups, signed/enum status and signed
+snapshot-slot views. A const prepared-frame pointer, unsigned receiver
+quantity, or both also leave those baselines unchanged; the early code
+snapshot still saves EBP and emits 166 bytes. Shortening the lexical scopes
+of the promoted code, debit and event, or factoring their reads into inline
+getters, does not alter the five differences. Transporting a named code
+through writable references, pointers, a templated setter or a value holder
+loses the widening and changes the event/effect registers (17 differences).
+None of these trial header or source changes belongs in the selected source.
+The current `cross-v106a-object-responses` build still matches both accepted
+peers (147 and 542 bytes); the interaction's first mismatch remains at
+`0x0046C982`. Keep the direct assignment and investigate the earlier
+`SizeOpt` split rather than additional lexical scopes or subobject spelling.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
