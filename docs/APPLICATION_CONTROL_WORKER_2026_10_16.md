@@ -59,6 +59,13 @@ A representation copy from the same owner leaves one load. See
 `build/final-review/worker-event-publication-owner.log` and
 `build/control-cont13/event-publication-owner/handle-join-state-owner-for-failure.coverage.json`.
 
+Returning the three actual frame outcomes from an inline pacing helper
+keeps both waits and one notification, but lengthens the scalar control
+from 770 to 788 bytes. Returning the sampled handle through an output
+reference brings it back to 770 bytes; VC8 still merges the two handle
+loads, and the cleanup registers change. Keep the two native wait paths
+in the root. See `build/goal-100/worker-render-disposition.log`.
+
 ## Earlier reduction from 790 to 774 bytes: listener removal
 
 Annotating the real removal definition eliminated both `mov [ebp-4], -1`

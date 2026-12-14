@@ -93,6 +93,15 @@ exits. The same seven register encodings differ, and `find` still matches.
 A `__cdecl` control emits plain `RET` instead. See
 `build/goal-100/package-local-source-linkage.log`.
 
+Reusing the head filename local in the tail changes the unexported
+opener's ABI: LTCG moves an argument out of the stack frame, emits
+`RET 8`, and adds a jump over the loop padding. Preserving the public
+ABI restores both `RET 12` exits and the 117-byte lookup, but leaves 15
+register differences, including the original second filename load.
+A separate successor local, published before or after `_stricmp`, keeps
+the original seven differences. See
+`build/goal-100/package-tail-{public-abi,successor-ownership}.log`.
+
 The SDK `find` at `0x0041C450` now replays through the exact
 `register_package_file_entry` call at `0x0041BD49`. That stronger
 witness keeps the lookup private and verifies all 117 bytes without
