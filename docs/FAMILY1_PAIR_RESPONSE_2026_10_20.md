@@ -579,6 +579,27 @@ from April 2007. No such additional compiler binary was available locally;
 the documented GS defect does not establish the cause of this residual.
 The target and the active toolchain remain unchanged.
 
+### Private call boundary and mixed COFF/CIL control
+
+The actual family-2 dispatcher calls the reply at 0x0046DC38 and
+0x0046DCF4. Removing the reply's export from the merged CIL control lets
+default inlining erase the separate root. With an explicit noinline
+diagnostic declaration, LTCG retains a 136-byte private body receiving
+the objects in ESI/EDI and context in EBX; the target uses ECX and two
+stack arguments. Its hitstop load is still narrow. Neither private
+form satisfies the strict caller/body comparison.
+
+Compiling the actual dispatcher as an independent ordinary COFF input
+forces the unexported CIL leaf to retain its conventional calling
+convention. The complete 164-byte body then has the same two differences
+after diagnostic replay of the four actual map-resolved call destinations
+at offsets 0x22, 0x73, 0x90 and 0x97. The configured strict witness
+rejects the COFF caller's ownership, and the pair sibling differs at
+entry. This is a diagnostic only, not a new accepted build. See
+`build/gpt-web/reply11/{private-natural,private-noinline,mixed-natural}.log`
+and `mixed-natural-body-diagnostic.json`. The selected ordinary COFF
+response unit remains the authoritative comparison.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
