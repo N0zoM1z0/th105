@@ -32,6 +32,40 @@ types do not improve the residual. Continue looking for a target-backed
 change in the lifetime of the real values rather than adding an artificial
 temporary to manipulate the register cursor. No exact credit is added here.
 
+## Eliminate scalar ABI and ownership variants
+
+The next focused compilation pass preserved the seven-byte baseline even
+when the two reader output fields and their corresponding pointer arguments
+were changed from `unsigned long` to `unsigned int` independently and
+together. Changing the reader position to `unsigned int` as well had the
+same result. These were complete C++ type changes in an isolated reader
+header/source context, not reinterpret-casts at the call boundary. All four
+variants retained the 356-byte opener, eight relative and eight absolute
+references, and the exact 117-byte private lookup. See
+`build/gpt-web-package-compare/scalar_abi.py`. The observed ABI does not
+distinguish these scalar spellings, so keep the selected reader declaration.
+
+The actual node metadata can also be grouped into a three-word member,
+an index/size pair, or a size/offset extent without improving the remaining
+register allocation. Likewise, a const map key reference, a value-path hash,
+a copied checked iterator, an archive-name reference, and a base-tree
+reference keep the same residual. Other collision-loop control forms
+either preserve that residual or introduce further differences.
+See `build/gpt-web-package-cont/` and `build/gpt-web-package-compare/`
+for the isolated C++ candidates.
+
+A cross-check of saved near-match 356-byte candidate bodies (at most 70
+different bytes) found no candidate with the target ECX load/push at
+`0x0041C04B..0x0041C04E`. The best remaining body still has differences
+at `0x0041C04C`, `0x0041C04E`, `0x0041C05C`, `0x0041C062`,
+`0x0041C065`, `0x0041C067`, and `0x0041C06D`. The isolated comparator
+rechecked those seven addresses and the exact shared lookup against the
+selected linked image. These negative results do not establish the
+original source spelling. In particular, they favor investigating the
+earlier checked-iterator/filename allocation lifetime rather than adding
+more interchangeable output types or merging candidate byte sequences.
+No candidate was promoted and no authored exact credit is added.
+
 ## Reload the offset output after CreateFileA
 
 Keep the offset pointer volatile in the opener, and publish the size before
