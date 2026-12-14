@@ -16,9 +16,18 @@ differences to 68 in a 407-byte body. Keep that change. The remaining
 question is how to place the previous-word read after the packet stores
 and recover the two trim comparison registers without losing the suffix.
 
+The current and output temporaries share one four-byte stack home;
+`previous_value` owns the other, both at their native offsets. In a
+control that reads the previous word after storing the current one, the
+native store/read order is already present after `Color`. However, the
+current store still reads BP instead of AX, and the change also colors the
+trim comparisons differently and moves the output stack homes. Do not trade
+away the exact suffix to fix just the read order.
+
 The focused unit still replays the exact 48-byte sender, 78-byte ACK and
-162-byte sampler. See `build/goal-100/server/formal-53.json` and
-`build/goal-100/server-joined-history-slots.log`.
+162-byte sampler. See `build/goal-100/server/formal-53.json`,
+`build/goal-100/server/stack-colors.log`, and the two `color-*.log` traces
+in that directory. The traced objects reproduce the untraced payloads.
 
 ## Keep the publisher and adaptive sampling on the same server
 
