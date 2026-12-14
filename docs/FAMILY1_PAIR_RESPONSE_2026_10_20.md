@@ -301,6 +301,30 @@ remain exact, and `0x0046C930` retains its two-byte residual at `0x0046C982`.
 The ordinary source remains selected. No additional exact credit follows
 from these experiments.
 
+### Cross-version width witness (2026-12-14)
+
+The read-only TH123 reference executable contains the analogous leaf at
+`0x0047B660` (144 bytes through `RET 8`), separately called by the compound
+object wrapper. It has the same slot/status, frame `+0x2A` reply, frame
+`+0x1C` debit, event and effect sequence. Its native reply is
+`MOVZX ECX,[EAX+0x2A]` at `0x0047B69E` followed by a WORD store at object
+`+0x196`. In TH105 the extra initial frame-flag guard changes the physical
+register rotation, so the corresponding reply uses EDX and the status
+precedes slot publication.
+
+Adapting the selected TH105 C++ to the reference's verified offsets and
+removing only that absent guard reproduces the complete TH123 leaf with the
+same two-opcode-byte residual: `MOV CX` instead of `MOVZX ECX`. Interchanging
+the status and slot statements does not change this result. The promoted
+TH105 reference form fixes the reference's widened load but changes five
+bytes in its debit/event register allocation. A short snapshot taken before
+the status write widens too, but moves the load ahead of that store. The
+paired residual in two versions suggests a shared source idiom or compiler
+width decision rather than a TH105-specific class-layout discrepancy. This
+is a diagnostic reference comparison, not a promotion in either repository.
+The scratch source and full comparison are in
+`build/gpt-web/reply3/th123-control/` and `th123-control.log` beside it.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
