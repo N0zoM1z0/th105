@@ -389,6 +389,31 @@ replay exactly; the 164-byte interaction retains the same two opcode
 differences. The separate attack-candidate and character-action views
 remain unchanged.
 
+### Remaining-hit owner and late call allocation controls
+
+A byte-sized hit-budget value object with a decrement-and-copy method,
+or a copied value decremented through its ordinary operator, preserves
+the direct/promoted 164-byte baselines. An integer assignment operator
+instead changes the initial status/slot schedule. The same result holds
+for signed and unsigned storage and each tested conversion result type.
+No additional value-class machinery is selected.
+
+The late-call tests combine genuine effect/frame/facing local values
+and both narrow and promoted event transports. None supplies a second
+DX definition that yields the desired widened hitstop and preserves the
+remaining instructions. Bound effect WORDs still land in AX or CX, or
+retain an extra conversion. Promoting both effect arguments does not
+alter the hitstop's ECX allocation in the five-difference control.
+
+Parameter and local `register` declarations are codegen-neutral.
+Restricting either object parameter produces a 158-byte body by losing
+the native prepared-frame reload across the receiver update. Do not
+replace the target's alias-visible reads with a stronger alias contract.
+See `build/gpt-web/reply5/{hit-count-0,hit-count-24,effect-color-0,late-effect-0,late-effect-20,frame-effect-0,qualifiers}.log`.
+These trials used the field names at `dfaa5ac7`, before the hit-budget
+rename. The current selected unit has been rebuilt with the new names;
+its complete body still differs only at `0x0046C982`.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
