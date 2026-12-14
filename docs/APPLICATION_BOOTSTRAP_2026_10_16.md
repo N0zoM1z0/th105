@@ -69,6 +69,20 @@ the same virtual dispatch residual in the direct-expression form.
 The remaining root problem is the coupled allocation of the input-window
 register and the later virtual-call registers, not the handle ABI.
 
+## Preserve the Win32 handle types in shared bootstrap storage
+
+The path initializer publishes its HWND and HINSTANCE arguments at
+`0x00702A1C` and `0x00702A20`. The HWND is consumed by
+`ImmGetContext` and `GetWindowRect` in the IME initializer. Use these
+distinct pointer types in the globals, IME import declarations and matching
+relocation symbols, without changing either address or allowed addends.
+The root remains 470/472 with the same two input-window register differences.
+All ten previously exact comparisons in the four affected units remain
+exact; see `build/gpt-web-bootstrap-cont/typed-globals-bootstrap.json`
+and `*.typed-globals.json` in that directory. Typing the scene-factory
+virtual return as `IScene *` in a separate diagnostic compile also leaves
+the two/six-byte patterns unchanged; it is not a selected source change.
+
 ## Type the private bootstrap window arguments
 
 The private path, graphics and audio helpers now take the observed Win32

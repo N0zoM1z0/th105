@@ -27,8 +27,8 @@ extern "C" __declspec(dllimport) long __stdcall CoInitialize(void *);
 extern "C" __declspec(dllimport) int __stdcall ShowCursor(int);
 extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const Guid &, void *, unsigned long, const Guid &, void **);
 
-extern void *g_bootstrap_window;
-extern void *g_bootstrap_instance;
+extern HWND__ *g_bootstrap_window;
+extern HINSTANCE__ *g_bootstrap_instance;
 extern bool g_bootstrap_mode;
 extern const char graphics_error_title[], graphics_create_error[];
 extern const char graphics_display_error[], graphics_device_error[];

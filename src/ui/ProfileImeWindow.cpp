@@ -1,8 +1,10 @@
 #include "ProfileMenuControllerRuntime.hpp"
 #include <stddef.h>
 
+struct HWND__;
+
 namespace th105 {
-extern void *g_bootstrap_window;
+extern HWND__ *g_bootstrap_window;
 
 struct ImeRect16 { long left, top, right, bottom; };
 struct ImePoint8 { long x, y; };
@@ -12,9 +14,9 @@ struct ImeCandidateForm32 {
     ImeRect16 area;
 };
 
-extern "C" void *__stdcall ImmGetContext(void *window);
+extern "C" void *__stdcall ImmGetContext(HWND__ *window);
 extern "C" int __stdcall ImmSetCandidateWindow(void *context, const ImeCandidateForm32 *form);
-extern "C" __declspec(dllimport) int __stdcall GetWindowRect(void *window, ImeRect16 *rect);
+extern "C" __declspec(dllimport) int __stdcall GetWindowRect(HWND__ *window, ImeRect16 *rect);
 
 void initialize_ime_window_state()
 {
