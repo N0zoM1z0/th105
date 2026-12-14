@@ -24,6 +24,16 @@ growth helpers still match. See `build/goal-100/markup/formal-ruby-16-coverage.j
 `formal-ruby-merged-parser.json` beside it, and
 `build/goal-100/markup-ruby-copy-height-publication.log`.
 
+The current C2 trace gives the `<br>` X value equal weights for EAX, ECX,
+and EDX; `Color` chooses EAX. The Y sum is still uncolored when that
+choice is made. The traced link reproduces the current parser bytes and
+cleanup. Moving the two values through an inline cursor helper does not
+change the result, even with `__fastcall` and X as the second argument.
+The next useful control is a real lifetime that affects the allocation
+tie, rather than a different helper signature. See
+`build/goal-100/markup-line-color-summary.log` and
+`build/goal-100/markup-line-inline-cursor-api.log`.
+
 ## Earlier: pass the ordinary width pointer and use the checked deque's public size
 
 The width carrier is no longer needed. With an ordinary nullable pointer

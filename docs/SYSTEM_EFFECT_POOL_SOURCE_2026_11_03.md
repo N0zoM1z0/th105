@@ -23,7 +23,11 @@ schedule that load earlier without losing EDI. The 91-byte caller and all
 three checked library entries remain exact, including `_Xran`'s 79 EH bytes.
 The 123-byte pool unwind replay is unchanged, with the guard still resolved
 by cleanup role. See `build/system-pool-cont14/` for the complete comparison,
-EH replay and scope controls.
+EH replay and scope controls. Using `unsigned long` for the four-byte
+counter or moving its increment and wrap into a four-byte class produces
+the same early and late bodies. The counter representation does not
+recover the early slot read with EDI
+(`build/goal-100/pool-generation-counter-representation.log`).
 
 A scratch overload taking the real two-WORD `ResourceHandleToken`, by
 pointer or by reference, reproduces both complete callable bodies. The
