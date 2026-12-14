@@ -50,8 +50,8 @@ void BattleInputGate::update_local_practice_battle_controls_427190()
                 g_scene_renderer->first_0c->advance_fighter_sequence_55c();
                 g_scene_renderer->second_10->advance_fighter_sequence_55c();
             }while(--count!=0);
-            reinterpret_cast<SpellDataOwner *>(g_scene_renderer->first_0c->spell_lookup_4f0)->set_sequence_mode(1);
-            reinterpret_cast<SpellDataOwner *>(g_scene_renderer->second_10->spell_lookup_4f0)->set_sequence_mode(1);
+            g_scene_renderer->first_0c->spell_lookup_4f0.set_sequence_mode(1);
+            g_scene_renderer->second_10->spell_lookup_4f0.set_sequence_mode(1);
         }
         if(is_menu_initial_press(60,0,0,0)) {
             int count=5;

@@ -6,6 +6,7 @@
 #include "GameMode.hpp"
 #include "PatResourceContracts.hpp"
 #include "FighterInputSnapshot.hpp"
+#include "SpellData.hpp"
 
 namespace th105 {
 
@@ -233,9 +234,7 @@ struct Fighter {
     unsigned char unknown_4ec;
     unsigned char gate_4ed;
     unsigned char unknown_4ee[0x02];
-    unsigned char spell_lookup_4f0[0x44];
-    void *spell_nonzero_gate_534;
-    unsigned char unknown_538[0x20];
+    SpellDataOwner spell_lookup_4f0;
     short counter_558;
     signed char state_55a;
     signed char state_55b;
@@ -339,6 +338,12 @@ struct Fighter {
     signed char classify_fighter_x_boundary();
     int test_proposed_x_against_stage_height(float delta_x);
 };
+
+typedef char Fighter_spell_owner_layout[
+    sizeof(SpellDataOwner) == 0x68 &&
+    offsetof(Fighter, spell_lookup_4f0) == 0x4f0 &&
+    offsetof(Fighter, counter_558) == 0x558 &&
+    offsetof(Fighter, sequence_controller_55c) == 0x55c ? 1 : -1];
 
 bool __fastcall update_fighter_facing_from_other_x(Fighter *fighter);
 

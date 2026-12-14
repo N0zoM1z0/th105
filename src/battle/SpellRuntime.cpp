@@ -47,8 +47,7 @@ void Fighter::advance_fighter_sequence_55c()
 
         std::deque<FighterSequenceSlot> &controller = sequence_queue(this);
         int record_id = controller[0].record_id_00;
-        SpellDataOwner *lookup =
-            reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0);
+        SpellDataOwner *lookup = &spell_lookup_4f0;
         if (lookup->find_local_then_common_spell_record(record_id)
                 ->selector_1c == -1) {
             record_id = controller[0].record_id_00;
@@ -88,18 +87,16 @@ unsigned char Fighter::consume_spell_sequence_entry()
     advance_fighter_sequence_55c();
     if (state_55a > 0) {
         SpellRecordView *record =
-            reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0)
-                ->find_local_then_common_spell_record(static_cast<short>(
-                    sequence_queue(this)[0].record_id_00));
+            spell_lookup_4f0.find_local_then_common_spell_record(
+                static_cast<short>(sequence_queue(this)[0].record_id_00));
         // A bound cost temporary delays the store past the next call's setup
         // and keeps the 16-bit load.
         const SpellRecordCopyShort &health = SpellRecordCopyShort(record->value_1e.value);
         max_health_176 = health;
         if (sequence_queue(this)[0].record_id_00 < 200) {
             const int id = sequence_queue(this)[0].record_id_00;
-            post_advance_value_650 = reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0)
-                ->find_local_then_common_spell_record(id)
-                ->value_3c.value;
+            post_advance_value_650 =
+                spell_lookup_4f0.find_local_then_common_spell_record(id)->value_3c.value;
         } else {
             post_advance_value_650 = -1;
         }
@@ -120,11 +117,11 @@ extern unsigned g_spell_texture_upload_state;
 void Fighter::prepare_next_spell_sequence_entry()
 {
     if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&sequence_controller_55c)->size()) >= state_55b ||
-        reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0)->selection_ids_34.size() == 0)
+        spell_lookup_4f0.selection_ids_34.size() == 0)
         return;
     counter_558=0;
     FighterSequenceSlot sequence_record;
-    SpellDataOwner *lookup=reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0);
+    SpellDataOwner *lookup = &spell_lookup_4f0;
     sequence_record.record_id_00=lookup->select_spell_record_id();
     SpellRecordView *record=lookup->find_local_then_common_spell_record(sequence_record.record_id_00);
     if (!record)return;

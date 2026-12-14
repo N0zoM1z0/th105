@@ -220,11 +220,10 @@ void Fighter::initialize_fighter_battle_state()
     statistic_candidate_64c = -1;
 
     if (state_72c == 2) {
-        SpellDataOwner *lookup =
-            reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0);
+        SpellDataOwner *lookup = &spell_lookup_4f0;
         lookup->set_sequence_mode(0);
         state_55b = static_cast<signed char>(
-            reinterpret_cast<const SpellDataOwner *>(spell_lookup_4f0)->selection_ids_34.size());
+            spell_lookup_4f0.selection_ids_34.size());
         state_55a = 0;
         reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
         for (int i = 0; i < state_55b; ++i) {
@@ -256,7 +255,7 @@ void Fighter::initialize_fighter_battle_state()
         return;
     }
 
-    reinterpret_cast<SpellDataOwner *>(spell_lookup_4f0)->set_sequence_mode(1);
+    spell_lookup_4f0.set_sequence_mode(1);
     state_55b = 5;
     state_55a = 0;
     reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();

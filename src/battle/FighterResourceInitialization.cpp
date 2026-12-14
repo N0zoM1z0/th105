@@ -85,11 +85,10 @@ void Fighter::initialize_fighter_spell_resources()
     load_pat_data_and_palette_resources();
     load_indexed_character_wave_resources();
 
-    reinterpret_cast<SpellDataOwner *>(
-        reinterpret_cast<unsigned char *>(this) + 0x4f0)->load_spell_data(
-            record_key_330,
-            state_72c == 2,
-            0);
+    spell_lookup_4f0.load_spell_data(
+        record_key_330,
+        state_72c == 2,
+        0);
 
     const char *const character_name = character_key_to_name(record_key_330);
     wsprintfA(
