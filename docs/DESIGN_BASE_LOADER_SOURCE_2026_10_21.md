@@ -228,6 +228,15 @@ displacements. The combined trial has the same loader bytes outside the
 relocation sites, even though the rest of the linked image is not identical.
 See `build/goal-100/design-addressed-value-alignment-text.log`.
 
+An explicit signature/count header enlarges the payload to 2,700 bytes.
+Grouping the count with the coordinate scratch keeps the 2,696-byte
+extent but moves more spills. Moving the list argument up to the plain
+object's construction changes the coordinate-read schedule, not the four
+measured stack homes. Nonthrowing annotations on the two real reader
+implementations and forwarding through `read_file_buffer` leave the same
+53 differences. Keep the separate stream words and the existing reader
+boundary. See `build/goal-100/design-{stream-header-lifetimes,entry-lifetime-anchors,reader-boundary}.log`.
+
 The typed texture result does not supply that change. Passing the handle
 out by its `value` field or by the existing value-return overload leaves
 53 differences. The presort trace shows why packing the token earlier does
