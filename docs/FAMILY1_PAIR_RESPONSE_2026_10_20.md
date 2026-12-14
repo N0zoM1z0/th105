@@ -325,6 +325,29 @@ is a diagnostic reference comparison, not a promotion in either repository.
 The scratch source and full comparison are in
 `build/gpt-web/reply3/th123-control/` and `th123-control.log` beside it.
 
+### Call argument widths and value transport (2026-12-14)
+
+Recompile the actual event and effect providers before changing their
+caller-facing types. `dispatch_indexed_event` is 28/28 with the current
+unsigned integer parameter; signed `int` changes the range branch, and
+16-bit parameters produce 33-byte bodies. The effect helper is 100/100
+with either signed or unsigned full-width parameters individually, but
+narrowing either parameter changes its body. Replaying the reply against
+both independently exact full-width signedness alternatives retains the
+two/five-difference baselines. A narrower callee contract is therefore not
+a viable source of the missing extension. See
+`build/gpt-web/reply3/{callee_width,callee_width_callers}.log`.
+
+The integer predicate result can be named and returned after the successful
+path without altering either residual. Keeping a boolean result live instead
+changes the epilogue. A genuine code snapshot between slot publication and
+status publication widens into ECX but moves the status store. Distinct
+frame-duration and countdown value types with ordinary conversion/assignment
+operators, and an unsigned two-WORD duration pair indexed by attacker versus
+defender role, do not improve the original source. Keep the current scalar
+members and independently verified call contracts. The full-width and narrow
+forms remain 164 bytes with five and two differing positions respectively.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.
