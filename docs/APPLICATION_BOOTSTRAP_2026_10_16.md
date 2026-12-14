@@ -93,7 +93,17 @@ load's overlap with the timestamp in EAX before register allocation, not
 a different interface declaration. All three versions compare the full
 472 bytes with 13 relative and 12 absolute fields; the 547-byte graphics
 helper stays exact. See `build/goal-21/bootstrap/{timestamp,table-stamp,noalias}.log`
-and the `*-stages.log` compiler traces there. Adding the real scene-manager
+and the `*-stages.log` compiler traces there. The exact D3D reset at
+`0x00414A10` is a control for the same slot-zero call: its ordinary virtual
+listener call leaves the table and method target uncolored after `Color`,
+then lowering chooses EDX and EAX. The bootstrap chooses the opposite pair
+at lowering. Duplicating the clock publication across the IME paths makes
+VC8 cache the IAT function in ESI and grow the root to 476 bytes without
+changing the dispatch registers. The explicit IME join is byte-neutral.
+See `build/final-review/bootstrap-d3d-dispatch-trace/trace.log` and
+`build/final-review/bootstrap-ime-join.log`.
+
+Adding the real scene-manager
 and fade method definitions as separate CIL inputs reproduces the selected
 bootstrap payload and all four exact helpers; method visibility alone does
 not fix either call (`actual-both.bootstrap.compare.json` in the same directory).
