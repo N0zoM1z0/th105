@@ -1,25 +1,46 @@
 # Application bootstrap and its private helper island
 
-## Bind the graphics thread receiver and snapshot the input window
+## Isolate the input-window snapshot
 
-The graphics branch now binds the real `BattleThreadHandle&` for both
-`start` and `set_priority`. This changes VC8's register selection in the
-later scene-manager and fade virtual calls to the native EDX table and EAX
-target, without introducing a manual vtable or moving the clock store.
-The complete 472-byte root initially had four differences at the DirectInput
-call. Snapshotting just the window handle in that branch reduces this to
-**two differences**, at `0x00407E83` and `0x00407E85`: the window argument
-uses EAX instead of EDX. The instance argument is already in native ECX.
-All 13 relative and 12 absolute fields replay.
+The selected root now snapshots only the DirectInput window handle before
+the call. The original direct graphics-thread member calls can remain
+unchanged. This is sufficient to recover both native scene-manager/fade
+virtual calls (EDX table, EAX target) and preserve timestamp publication.
+The complete 472-byte root has **two differences**: at `0x00407E83` and
+`0x00407E85`, the window uses EAX instead of EDX. The instance uses native
+ECX. All 13 relative and 12 absolute fields replay.
 
-Capturing both handles instead reintroduces the virtual-call register
-differences; taking a reference to the window alone does not improve the
-four-byte candidate. The selected source is ordinary C++ and preserves
-the native sequence of observable calls and stores. The formal linked
-comparison retains exact graphics (547), audio (583), IME (111) and gamepad
-(176); the COFF path helper (137), three scene lifecycle entries (148, 53,
-281) and two mouse-bootstrap entries (282, 22) also replay. See
-`build/gpt-web-bootstrap/*checkpoint.json` and the focused trial logs there.
+The earlier graphics-thread reference by itself moved the six virtual-call
+differences to four DirectInput argument differences. Adding the window
+snapshot reduced those to two; removing the reference again gives identical
+canonical root bytes. Reusing the original window local, returning it
+through an inline getter, or capturing it in an inline input owner has
+the same residual. Capturing both handles can reintroduce the virtual-call
+differences. Prefer the minimal branch-local snapshot.
+
+Read-only VC8 SP1 C2 traces distinguish global allocation from lowering.
+Without a snapshot, both input arguments are still virtual registers at
+color exit; lowering selects ECX/EDX with the original graphics member
+calls, or EAX/ECX with the graphics-thread reference. With the snapshot,
+the window has already acquired the EAX color before lowering, and the
+instance receives ECX during lowering. Scheduling then puts the instance
+load first. Thus the remaining issue is the window register assignment,
+not the argument evaluation order or call convention. See
+`build/gpt-web-bootstrap/{original,graphics-ref,checkpoint}-input-trace.log`
+and `reuse_trials.log`.
+
+Adding the real DirectInput/keyboard/mouse translation unit or the real
+render-mode initializer to the LTCG link, while preserving the original
+out-of-line calls, yields the same canonical root SHA-256
+`45d356bc7723b452053c41e32c496e4ddc2c9495592dbdaa27d4e26c66111e70`.
+Those trials are not selected units; they rule out merely exposing these
+callee bodies as a way to eliminate the residual.
+
+The formal minimal-source comparisons retain exact graphics (547), audio
+(583), IME (111), gamepad (176), COFF window path (137), three scene
+lifecycle entries (148, 53, 281), and two mouse-bootstrap entries (282,
+22). See `build/gpt-web-bootstrap/*.minimal.json`. The root stays
+implemented, not exact.
 
 ## Give the scene manager its native global RTTI
 

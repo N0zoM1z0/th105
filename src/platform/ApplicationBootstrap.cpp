@@ -115,9 +115,8 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
         if (!initialize_graphics(window_00, options_08.graphics_option_08,
                 options_08.graphics_option_0c, options_08.graphics_flag_25))
             return false;
-        BattleThreadHandle &graphics = graphics_058;
-        graphics.start(bootstrap_graphics_thread, 0);
-        graphics.set_priority(-15);
+        graphics_058.start(bootstrap_graphics_thread, 0);
+        graphics_058.set_priority(-15);
         initialize_render_mode_manager();
     }
     if (options_08.input_enabled_21) {

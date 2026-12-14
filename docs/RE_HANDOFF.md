@@ -50,7 +50,7 @@ another checkout.
 
 | Target | Current comparison and next useful question |
 | --- | --- |
-| [`0x00407DA0` bootstrap](APPLICATION_BOOTSTRAP_2026_10_16.md) | Two differences in 472 bytes at the DirectInput window argument. The real graphics-thread receiver and window snapshot recover both native virtual calls and timestamp publication. Keep the instance in ECX; recover the window in EDX at `0x00407E83` and `0x00407E85`. |
+| [`0x00407DA0` bootstrap](APPLICATION_BOOTSTRAP_2026_10_16.md) | Two differences in 472 bytes at the DirectInput window argument. The branch-local window snapshot alone recovers both native virtual calls and timestamp publication. C2 assigns the window EAX before lowering; real input/render callees do not change this. Recover EDX at `0x00407E83` and `0x00407E85`. |
 | [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#reload-the-offset-output-after-createfilea) | Seven differences in 356 bytes. Keep the exact private `find`, the second filename load, and the offset-pointer reload after `CreateFileA`. |
 | [`0x00473110` Arcade finalizer](ARCADE_ROUND_FINALIZE_SOURCE_2026_11_01.md) | Nine differences across 270 callable and 38 switch bytes. The list/round view is recovered. The remaining choices are costume, rolled-stage and switch registers. |
 | [`0x00456B70` system-effect pool](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md) | 22 differences in 499 bytes. The earlier slot read loses EDI; the later read keeps EDI but crosses the generation update. Both checked list lookups and the unwind remain relevant. |
