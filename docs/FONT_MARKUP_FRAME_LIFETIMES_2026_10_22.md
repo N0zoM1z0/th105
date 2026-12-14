@@ -3,10 +3,28 @@
 Scope: `TextFont_parse_text_markup @ 0x00411FA0`, original Japanese TH10.5
 v1.06a SHA256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-The selected parser in `exact-first-text-font-renderer` has **31 differing
-bytes over 1,744**. The 326-byte renderer is exact.
+The surface renderer is exact at 326 bytes in
+`exact-first-text-font-renderer`.
 
-## Pass the ordinary width pointer and use the checked deque's public size
+## Copy the Ruby origin as a pair, then compute the height independently
+
+The selected parser now has **16 differences in 1,744 bytes**, all in the
+`<br>` cursor update (`0x004121AE..0x004121D0`). An eight-byte copy of the
+adjacent cursor fields into the saved origin gives VC8 the native EDX/EAX
+loads and publishes both words after setting up the reading lookup. This
+change alone shifts the face copy in the closing Ruby arm. Computing the
+height directly from the source style before calling `set_face` restores
+the native signed divide and call setup. Capturing the quotient and face
+together instead leaves 37 differences with the same origin copy.
+
+Both the standalone and merged parser replay all 63 calls, 12 absolute
+fields and 170 EH bytes. The renderer and its checked helpers, the other
+three affected font and texture units, and the merged CSV range and font
+growth helpers still match. See `build/goal-100/markup/formal-ruby-16-coverage.json`,
+`formal-ruby-merged-parser.json` beside it, and
+`build/goal-100/markup-ruby-copy-height-publication.log`.
+
+## Earlier: pass the ordinary width pointer and use the checked deque's public size
 
 The width carrier is no longer needed. With an ordinary nullable pointer
 and `words.size() > 1` inside each argument-taking tag, VC8 still passes

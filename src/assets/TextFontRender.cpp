@@ -363,10 +363,14 @@ static int __stdcall parse_text_markup(
             font->cursor_x_134 = next_x;
         } else if (markup_is(words[0], "ruby", 4)) {
             if (words.size() > 1) {
-                struct RubyOrigin { int y, x; };
-                const RubyOrigin origin = {font->cursor_y_138, font->cursor_x_134};
-                font->saved_y_190 = origin.y;
-                font->saved_x_18c = origin.x;
+                typedef char RubyOriginContiguous[
+                    offsetof(TextFontOwner194, cursor_y_138) ==
+                        offsetof(TextFontOwner194, cursor_x_134) + sizeof(int) &&
+                    offsetof(TextFontOwner194, saved_y_190) ==
+                        offsetof(TextFontOwner194, saved_x_18c) + sizeof(int) ? 1 : -1];
+                unsigned char *const owner = reinterpret_cast<unsigned char *>(font);
+                memcpy(owner + offsetof(TextFontOwner194, saved_x_18c),
+                    owner + offsetof(TextFontOwner194, cursor_x_134), sizeof(int) * 2);
                 font->text_170 = words[1];
                 font->unknown_flag_16d = 1;
             }
@@ -374,11 +378,8 @@ static int __stdcall parse_text_markup(
             if (font->unknown_flag_16d) {
                 TextFontOwner194 ruby;
                 TextFontConfig128 config;
-                const struct RubyFace { const char *face; int height; } sample = {
-                    font->config_00c.face_000, font->config_00c.height_108
-                };
-                const int ruby_height = sample.height / 3;
-                config.set_face(sample.face);
+                const int ruby_height = font->config_00c.height_108 / 3;
+                config.set_face(font->config_00c.face_000);
                 struct RubyColor { unsigned char blue, green, red; };
                 const RubyColor color = {
                     font->config_00c.colors_100[4], font->config_00c.colors_100[2],
