@@ -4,21 +4,6 @@
 #include <string>
 #include <string.h>
 
-extern "C" __declspec(dllimport) int __stdcall ReadFile(
-    void *file,
-    void *buffer,
-    unsigned long bytes_to_read,
-    unsigned long *bytes_read,
-    void *overlapped);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(
-    void *file,
-    long distance,
-    long *distance_high,
-    unsigned long origin);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(
-    void *file,
-    unsigned long *size_high);
-
 namespace th105 {
 
 // Call-site lifetime view of the current CFileReader object used by GameConfig.

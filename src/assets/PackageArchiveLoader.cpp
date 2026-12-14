@@ -6,10 +6,6 @@
 #include <string>
 #include <vector>
 
-extern "C" __declspec(dllimport) int __stdcall ReadFile(
-    void *file, void *buffer, unsigned long size,
-    unsigned long *bytes_read, void *overlapped);
-
 namespace th105 {
 void __cdecl mt19937_seed_u32(unsigned int seed);
 unsigned int __cdecl mt19937_next_u32();

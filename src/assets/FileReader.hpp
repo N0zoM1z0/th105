@@ -3,13 +3,19 @@
 #include "PackageExtentValues.hpp"
 
 struct _SECURITY_ATTRIBUTES;
+struct _OVERLAPPED;
 
 extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
+extern "C" __declspec(dllimport) int __stdcall ReadFile(
+    void *file, void *buffer, unsigned long bytes_to_read,
+    unsigned long *bytes_read, _OVERLAPPED *overlapped);
 extern "C" __declspec(dllimport) int __stdcall WriteFile(
     void *file, const void *buffer, unsigned long bytes_to_write,
-    unsigned long *bytes_written, void *overlapped);
+    unsigned long *bytes_written, _OVERLAPPED *overlapped);
 extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(
     void *file, long distance, long *distance_high, unsigned long origin);
+extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(
+    void *file, unsigned long *size_high);
 extern "C" __declspec(dllimport) void *__stdcall CreateFileA(
     const char *path, unsigned long access, unsigned long share_mode,
     _SECURITY_ATTRIBUTES *security_attributes, unsigned long creation_disposition,

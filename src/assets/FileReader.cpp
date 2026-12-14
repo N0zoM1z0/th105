@@ -1,22 +1,6 @@
 #include "FileReader.hpp"
 #include "PackageArchiveStore.hpp"
 
-extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
-extern "C" __declspec(dllimport) int __stdcall ReadFile(
-    void *file,
-    void *buffer,
-    unsigned long bytes_to_read,
-    unsigned long *bytes_read,
-    void *overlapped);
-extern "C" __declspec(dllimport) unsigned long __stdcall SetFilePointer(
-    void *file,
-    long distance,
-    long *distance_high,
-    unsigned long origin);
-extern "C" __declspec(dllimport) unsigned long __stdcall GetFileSize(
-    void *file,
-    unsigned long *size_high);
-
 CFileReader::~CFileReader()
 {
     if (file != 0)

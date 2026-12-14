@@ -32,6 +32,23 @@ recover the two-byte residual but is not better supported than the
 ordinary value copy. See `build/gpt-web-package-request/` and
 `build/gpt-web-package-scalar-current/`.
 
+## Unify the native synchronous file I/O declarations
+
+The reader, archive loader, and configuration loader share one declaration
+of each Win32 file import. ReadFile and WriteFile take the SDK's actual
+`_OVERLAPPED *` rather than a generic pointer; the selected call sites still
+pass null and preserve synchronous I/O. GetFileSize, SetFilePointer and
+CloseHandle no longer need duplicate prototypes in the callers. This
+corrects the source interface without changing its Win32 calling convention.
+
+The selected CSV image has the same canonical hashes for all 31 comparisons
+(28 exact, three existing mismatches). Nine reader functions, GameConfig
+load/save, both archive-store lifetime functions, and the separate BMP
+loader pass fresh comparisons (14 exact across nine additional units).
+See `build/gpt-web-package-overlapped/{core,other-csv,other-assets}.json`
+and `regression/`. Other transitive consumers are not freshly replayed.
+The opener still has two register-encoding differences.
+
 ## Use the native CreateFileA security-attributes type
 
 The shared reader declaration now uses the SDK's `_SECURITY_ATTRIBUTES *`
