@@ -110,7 +110,7 @@ struct CollisionObject {
     unsigned result_180;
     unsigned char result_slot_184;
     unsigned char unknown_185;
-    unsigned short result_186;
+    unsigned short hitstop_186;
     signed char counter_188;
     signed char gate_189;
     unsigned char unknown_18a[0x16];
@@ -119,6 +119,11 @@ struct CollisionObject {
     CollisionObjectFrame4c *prepared_frame_1a4;
     CollisionObjectClashFrame *frame_1a8;
 };
+
+typedef char CollisionObject_hitstop_offset[
+    offsetof(CollisionObject, hitstop_186) == 0x186 ? 1 : -1];
+typedef char CollisionObject_prepared_frame_offset[
+    offsetof(CollisionObject, prepared_frame_1a4) == 0x1a4 ? 1 : -1];
 
 struct ByteStrideRange {
     unsigned char unknown_00[0x04];

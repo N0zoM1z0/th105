@@ -78,8 +78,8 @@ public:
     short boosted_response_quantity_24;
     short threshold_increment_26;
     short result_accumulator_increment_28;
-    unsigned short candidate_output_2a;
-    unsigned short fighter_output_2c;
+    unsigned short source_hitstop_2a;
+    unsigned short target_hitstop_2c;
     unsigned short result_2e;
     unsigned short result_30;
     short owner_capped_counter_quantity_32;
@@ -146,6 +146,9 @@ typedef char PatRecord88_size_must_be_0x88[
     sizeof(PatRecord88) == 0x88 ? 1 : -1];
 typedef char PatRecord88_tag_must_be_at_0x14[
     offsetof(PatRecord88, tag_14) == 0x14 ? 1 : -1];
+typedef char PatRecord88_hitstop_word_offsets[
+    offsetof(PatRecord88, source_hitstop_2a) == 0x2a &&
+    offsetof(PatRecord88, target_hitstop_2c) == 0x2c ? 1 : -1];
 typedef char PatRecord88_nested_vectors_must_begin_at_0x58[
     offsetof(PatRecord88, group_b_collision_boxes_58) == 0x58 ? 1 : -1];
 typedef char PatTransientPairNode_size_must_be_0x0c[

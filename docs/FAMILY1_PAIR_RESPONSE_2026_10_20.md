@@ -348,6 +348,26 @@ defender role, do not improve the original source. Keep the current scalar
 members and independently verified call contracts. The full-width and narrow
 forms remain 164 bytes with five and two differing positions respectively.
 
+### Hitstop field identity (2026-12-14)
+
+The native object manager update at `0x004937D0` reads the unsigned WORD
+at object `+0x186`, decrements it when nonzero, and returns before the
+object update virtual call. The exact general-hit resolver at `0x0046C2D8`
+and `0x0046C2E3` publishes frame WORDs `+0x2A/+0x2C` to that same offset
+in the source and target objects. Fighter continuity also consumes the
+countdown before updating other timers. The reply writes the first of these
+frame WORDs to the source object at `0x0046C986`. This establishes the
+hitstop interpretation, independently of the widening residual.
+
+The selected source now uses `source_hitstop_2a`, `target_hitstop_2c` and
+`CollisionObject::hitstop_186`, with compile-time offset checks and unchanged
+16-bit storage. Earlier probes retain the neutral `candidate_output_2a`,
+`fighter_output_2c` and `result_186` spellings. The complete PAT loader unit
+and the 1,579-byte general-hit resolver replay exactly after the field-name
+change. Both accepted object-response siblings remain exact. The reply itself
+still differs in the same two opcode bytes; naming the fields adds no exact
+credit.
+
 ## Where VC8 widens a matching WORD copy
 
 The exact geometry preparation at `0x0045C500` gives a useful comparison.

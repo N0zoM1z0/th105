@@ -126,8 +126,8 @@ action_decided:
     }
 
     candidate->result_slot_184 = candidate->snapshot_result_slot_1a0 - 1;
-    candidate->result_186 = frame->candidate_output_2a;
-    fighter->result_186 = frame->fighter_output_2c;
+    candidate->result_186 = frame->source_hitstop_2a;
+    fighter->result_186 = frame->target_hitstop_2c;
 
     short hit_quantity;
     if (boosted_path) {

@@ -15,7 +15,7 @@ bool CollisionContext::try_group_a_vs_group_b_interaction(
 
     source->result_180 = 9;
     source->result_slot_184 = source->snapshot_result_slot_1a0 - 1;
-    source->result_186 = source->prepared_frame_1a4->candidate_output_2a;
+    source->hitstop_186 = source->prepared_frame_1a4->source_hitstop_2a;
     other->value_174 -= source->prepared_frame_1a4->quantity_1c;
     dispatch_indexed_event(source->prepared_frame_1a4->indexed_event_44);
     emit_effect_at_collision_center(

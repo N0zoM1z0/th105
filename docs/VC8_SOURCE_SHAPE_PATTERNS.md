@@ -654,7 +654,7 @@ scope. Do not move symbol numbers with inert parameters or locals.
   - Network client pacing 0x44EAD0: `[+0x88] + [+0x84]` follows neither source
     operand order nor declaration order. Only swapping the if/else that
     increments the two counters flips it, and that breaks the layout.
-  - Object responses 0x46C930 loads `candidate_output_2a` with `movzx`, while
+  - Object responses 0x46C930 loads `source_hitstop_2a` (formerly `candidate_output_2a`) with `movzx`, while
     the general hit resolver's identical store uses `mov ax`. `short`, `int` and
     local-variable conversions do not change it. Neither do a signed
     `result_186`, two-byte struct copies, or a late-defined single-store helper

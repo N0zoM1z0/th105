@@ -191,8 +191,8 @@ void Fighter::load_pat_data_and_palette_resources()
             read_file_buffer(file.reader, &frame.boosted_response_quantity_24, 2);
             read_file_buffer(file.reader, &frame.threshold_increment_26, 2);
             read_file_buffer(file.reader, &frame.result_accumulator_increment_28, 2);
-            read_file_buffer(file.reader, &frame.candidate_output_2a, 2);
-            read_file_buffer(file.reader, &frame.fighter_output_2c, 2);
+            read_file_buffer(file.reader, &frame.source_hitstop_2a, 2);
+            read_file_buffer(file.reader, &frame.target_hitstop_2c, 2);
             read_file_buffer(file.reader, &frame.result_2e, 2);
             read_file_buffer(file.reader, &frame.result_30, 2);
             read_file_buffer(file.reader, &frame.owner_capped_counter_quantity_32, 2);
