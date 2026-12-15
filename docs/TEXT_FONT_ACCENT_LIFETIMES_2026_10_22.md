@@ -45,6 +45,13 @@ operations in one statement); a plain parameter is far worse. Keeping the
 selected order (ascent first, 14 bytes) remains the best state. The same
 forms in the LTCG renderer unit behave alike.
 
+A single `((y - origin) + ascent) * pitch` tree is reassociated to
+`ascent - origin + y` with Y read from its parameter slot, in COFF (373) and
+in the LTCG renderer (152 listing lines). Copying Y into a local declared
+before the metrics, after them or just before the bounds check gives 347 to
+373: the operand order comes from c2's canonicalization, not from Y's symbol
+number.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
