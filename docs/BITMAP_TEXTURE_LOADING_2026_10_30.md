@@ -18,6 +18,14 @@ after, and RLE 24/32 swaps index and pixel between EBX and EDI. Function-scope
 reads leave the same or worse state. Moving the RLE 8 `index` initialization
 or the `word_stride` assignment changes the whole allocation (190 to 210).
 
+In the target the RLE 24/32 run and color loads use EBX as scratch because
+the index already holds EDI; in our build the index web avoids EDI (a
+neighbor prefers it) and takes EBX. Run, color and source element types
+(`int`, `unsigned`, `long`, `unsigned long`) are all neutral. Taking the
+index out of `RlePosition`, whether local, function-scope or shared with the
+RLE 8 index, does give it EDI but moves the source to EBX and the pixel to
+EBP (72 listing lines); sharing the whole position with RLE 8 is worse (98).
+
 ## Separate raw row cursors bring the uploader to 47 differences (2026-12-15)
 
 The uploader now differs in **47 of 954 body bytes**; both switch tables still
