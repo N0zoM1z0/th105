@@ -114,7 +114,12 @@ split-cursor control, but the second pointer load then uses EAX and the
 tail filename returns to EDX.
 
 See `build/gpt-6.2-sol-package-opener/guard-rotation/` for the allocation
-traces and selected comparison.
+traces and selected comparison. Widening the unqualified successor address
+for comparison against zero already produces the memory `cmp` before
+`Color`, so that form does not spend a register. An unsigned sign-bit bias
+keeps a separate EDX load even without `volatile`, but neither it nor the
+subsequent comparison folds after local allocation. The two phase traces
+are under `build/gpt-6.2-sol-package-opener/lookup-lifetimes/`.
 
 ### Allocating the node reload in ESI does not advance the rotation
 
@@ -176,7 +181,13 @@ snapshot passed into a separate `__fastcall` CIL comparison helper still gets
 EAX before `RegAssign`; the inlined helper does not carry its parameter's ECX
 preference. `range-forms/` records both phase traces and the canonical replay.
 Changing the STL end test to `!=` or keeping the comparison result in the
-loop condition retains the selected build's two tail differences.
+loop condition retains the selected build's two tail differences. Using the
+actual SDK `owner->end()` in the saved-owner check likewise leaves the EAX
+choice unchanged when the snapshot follows `_Ptr`; taking it first instead
+puts the sentinel in ESI. A pair or 64-bit copy of the actual cursor can
+preserve the full native checked prefix without a qualified read, but it
+spends the ECX pick just like the direct comparison. See the canonical
+controls in `build/gpt-6.2-sol-package-opener/lookup-lifetimes/controls.json`.
 
 ### Copying the comparison operand does not supply the rotation
 
