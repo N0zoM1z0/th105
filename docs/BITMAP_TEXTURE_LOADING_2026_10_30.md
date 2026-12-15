@@ -1,8 +1,42 @@
 # Bitmap texture fallback and pixel upload source
 
+## Start the RLE 24/32 index after `destination` dies (8 bytes, 2026-12-15)
+
+Only **8 of 954 body bytes** now differ once the two `jmp [table+edx*4]`
+operands are rebased: RLE 8 clears its index before `shr ecx,1`, and RLE 24/32
+stores the row pointer before the doubled stride instead of after it. Every
+register and spill home matches.
+
+The cost trace (`c2.dll:0x10b14b70`) showed why RLE 24/32 kept the index out
+of EDI: its index web interfered with the `destination` web, whose copy
+preferences for ESI and EDI added one to each. The target's index therefore
+starts after the row pointer has taken `destination`. The arm now reads:
+
+```cpp
+const unsigned *source = reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
+dword_stride = pitch / 4;
+int index = 0;
+int run = source[0];
+unsigned color = source[1];
+int y = 0;
+if (y >= bitmap->field_0c) break;
+int count = 0;
+unsigned *row = static_cast<unsigned *>(destination);
+do { ... unsigned *pixel = row; ... ++y; row += dword_stride; } while (y < bitmap->field_0c);
+```
+
+with plain `count` and `index` instead of `RlePosition`. The order matters:
+of the 24 orders of the stride, index, run and color setup, only this one
+reaches 8 bytes (others 8 to 14 listing lines against 6), and of 54
+placements of count, index and row around the height test, only count and
+row after it, index before it, keep the loop body exact. Putting the row
+before `count` or writing `row = row + dword_stride` is neutral; advancing it
+before `++y` is worse.
+
 ## Index every RLE row from `destination` (31 differences, 2026-12-15)
 
-The uploader now differs in **31 of 954 body bytes**. All three RLE arms
+The uploader now differs in **31 of 954 body bytes** (23 after rebasing the
+two switch-table operands). All three RLE arms
 compute their pixel pointer as `destination + y * stride`, as the 8-bit arm
 already did, so VC8 strength-reduces it into the native row cursor that is
 stored after the stride doubling. The 16-bit arm uses the function-scope
@@ -34,8 +68,8 @@ the raw 16- and 24/32-bit arms are neutral; indexing their rows from
 
 ## Separate raw row cursors bring the uploader to 47 differences (2026-12-15)
 
-The uploader now differs in **47 of 954 body bytes**; both switch tables still
-match after rebasing. Two changes do it together:
+The uploader now differs in **47 of 954 body bytes** (39 after rebasing the
+two switch-table operands); both switch tables still match after rebasing. Two changes do it together:
 
 - The raw 8- and 16-bit arms copy `destination` into a row pointer before
   their loops and advance that pointer, as the raw 24/32-bit arm already did.

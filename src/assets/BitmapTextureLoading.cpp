@@ -95,29 +95,32 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
         case 24: case 32: {
             const unsigned *source = reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
             dword_stride = pitch / 4;
-            RlePosition position = {0, 0};
+            int index = 0;
             int run = source[0];
             unsigned color = source[1];
             int y = 0;
             if (y >= bitmap->field_0c) break;
+            int count = 0;
+            unsigned *row = static_cast<unsigned *>(destination);
             do {
                 int x = 0;
                 if (x < bitmap->field_08) {
-                    unsigned *pixel = static_cast<unsigned *>(destination) + y * dword_stride;
+                    unsigned *pixel = row;
                     do {
-                        ++position.count;
+                        ++count;
                         *pixel = color;
-                        if (position.count >= run) {
-                            position.index += 2;
-                            position.count = 0;
+                        if (count >= run) {
+                            index += 2;
+                            count = 0;
                             if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
-                            run = source[position.index];
-                            color = source[position.index + 1];
+                            run = source[index];
+                            color = source[index + 1];
                         }
                         ++pixel;
                     } while (++x < bitmap->field_08);
                 }
                 ++y;
+                row += dword_stride;
             } while (y < bitmap->field_0c);
             break;
         }
