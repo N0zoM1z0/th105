@@ -55,6 +55,11 @@ filename locals, a named comparison result, a `bool` or named-`next` guard,
 `!= NULL`, an inline lookup helper (which drops the aligned frame), a
 `const_iterator`, an assigned iterator and a plain `unsigned long *` offset
 output all change the layout or leave the same two-byte state.
+A random sample of 60 combinations of the loop form, guard spelling, `const`
+hash, a named or inline archive index, size/offset publication order and the
+positive or negative CreateFile test never beats the selected two bytes. The
+helper-built TH123 form (`while` loop, plain output pointer) is much worse
+here (27 to 93 listing lines).
 
 ## A named first comparison leaves one rotation step
 
