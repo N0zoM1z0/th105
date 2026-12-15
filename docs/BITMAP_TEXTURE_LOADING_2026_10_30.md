@@ -46,6 +46,32 @@ its own CIL input also leaves both index placements unchanged. See
 pick control. `current-baseline.json` checks the selected 954-byte body,
 both switch maps and the exact loader witness.
 
+### The destination split happens while spilling the shared zero
+
+Both index placements reach global allocation with a single incoming `bits`
+web feeding all six format arms. In both builds, RLE 8's run and index take
+ESI and EDI from that web. The next spill is for the shared constant zero
+(`OPENTERLOAD` of 0), not for `bits`. In the early-index build, the spill
+rewrite at `c2.dll:0x10B132F4` also replaces the incoming pointer's allocation
+record and reloads its RLE 8 use from the original stack argument. That split
+restores ESI as a choice for the pointer in the other arms. The late-index
+build spills the same zero but leaves the pointer web intact. Reading `bits`
+through a reference or a size-four `memcpy` makes no difference. Neither does
+reading the first palette pointer or initial height earlier.
+
+Initializing a real column cursor before the first palette lookup and
+resetting it on the row back edge brings the ESI destination split back with
+the late index. It keeps `shr ecx,1` ahead of the index clear, but uses ESI for
+X, EDI for the run, and EBX for the index inside RLE 8. All three reset
+placements still change the loop. The useful distinction is the live range
+across the first palette load, not whether the branch reads from `bits` or
+`destination`. The target does not keep X live across that load.
+
+`build/gpt-6.2-sol-bitmap-upload/trace/{baseline,late-index,late-first-column-at-count}.destination.log`
+records the split. `destination-split-baseline.json` in the parent directory
+rechecks the unchanged upload body, both switch tables and the exact caller
+at `0x00409080`.
+
 ## Start the RLE 24/32 index after `destination` dies (8 bytes, 2026-12-15)
 
 Only **8 of 954 body bytes** now differ once the two `jmp [table+edx*4]`
