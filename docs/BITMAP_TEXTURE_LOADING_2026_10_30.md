@@ -22,11 +22,15 @@ index webs, costing about 200 listing lines.
 RLE 8 now reads its run and palette index bytes directly (`source[0]`,
 `source[index]`) instead of through the `bitmap_buffer_field` copy helper;
 the bytes are unchanged. With direct reads, all 180 initializer orders that
-put `word_stride` before `index` still cost 200 to 218 lines. The first
-divergence is a whole zero web disappearing: the index clear merges with the
-function-wide zero CSE, which then moves `destination` from ESI to EBP. As in
-the control worker, the extent of that zero CSE is decided in c2's global
-optimizer, not by statement order.
+put `word_stride` before `index` still cost 200 to 218 lines. Some variants merge the index into a shared zero web. Moving only `int index = 0`
+after the pitch division is a different case: both zero definitions reach
+`Color`, the index stays in EDI, and the shift precedes the clear as in the
+target. The shorter index lifetime leaves EDI available during the initial
+palette reads. The same trial colors `destination` to EBP instead of ESI and
+moves the RLE 16 index from EBX to ESI. Keep the early birth until the native
+scheduling order can be recovered without those allocation changes. See
+`build/gpt-6.2-sol-bitmap-upload/trace/{baseline,late-index}.log` and
+`late-index.diff` in its parent directory.
 
 ## Start the RLE 24/32 index after `destination` dies (8 bytes, 2026-12-15)
 

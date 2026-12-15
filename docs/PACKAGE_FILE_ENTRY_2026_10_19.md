@@ -61,6 +61,13 @@ positive or negative CreateFile test never beats the selected two bytes. The
 helper-built TH123 form (`while` loop, plain output pointer) is much worse
 here (27 to 93 listing lines).
 
+Keeping separate head and collision cursors puts the loop filename in ECX
+without touching C2, but promotes the checked iterator's `_Ptr` load into EBX
+before the end comparison. It consequently moves the request path into EDI for
+the walk and adds a jump to the loop preheader. The single-cursor baseline still
+strictly differs only at `0x0041C04C` and `0x0041C04E`. See `baseline.json` and
+`walk-head-tail-cursors.diff` under `build/gpt-6.2-sol-package-opener/`.
+
 ## A named first comparison leaves one rotation step
 
 Writing the first comparison through a named local and the rest as a
