@@ -79,6 +79,14 @@ and `sub esp,0x50` are present, but the fill call replaces the native vertex
 stores. The nested-call spelling alone does not reproduce the native frame.
 See the `*-no-scenario.diff` controls in `build/gpt-6.2-sol-rectangle/`.
 
+Exporting only the real `draw_rect_int` wrapper, not `draw_rect`, gives the
+same late EDI save with a native COFF wrapper and no Scenario. With the
+wrapper in CIL, VC8 instead puts the rectangle receiver in EAX; retaining
+Scenario does not restore ECX and still adds the frame pad. The wrapper
+at `0x00401260` tail-forwards through ECX in the target. Neither of these
+linkage changes explains the native frame. See `baseline-*-wrapper-*.diff`
+and `baseline-wrapper-*.diff` in the same directory.
+
 ## Historical COFF source registration, 2026-11-04
 
 The first source-present COFF probe emitted 394 bytes against 395 native,

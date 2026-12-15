@@ -118,6 +118,16 @@ plain accent at 373 bytes. The probe script is
 with `GDBSCRIPT`); `build/tools/accent/` holds the standalone sources and a
 fast COFF compiler wrapper.
 
+The grouped `(vertical + ascent) * pitch` trial loses the in-place add
+before register allocation. `Color` gives Y priority `0x60`; the glyph
+byte count stays at `0x6e`, takes EBX, and leaves Y in EBP. The selected
+build gives Y priority `0xc8`, ahead of the same byte-count web. Merely swapping EBX and
+EBP in the grouped form would leave the extra ascent load and the product
+in EAX. Aim to keep the add in the Y web. Zeroing the real `GlyphMetrics`
+with `memset` is byte-neutral in the selected form and does not change either
+failed product shape. See `{baseline,native-ref,compact}.color.log` and
+`baseline-memset.json` in `build/gpt-6.2-sol-accent/`.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
