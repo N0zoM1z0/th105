@@ -53,6 +53,23 @@ alignment must disable shrink-wrapping. `MdmCanShrinkWrap`
 `0x100300` (`0x100000` is the alignment-provider bit). Which of these the
 original had is the open question.
 
+## Which source features can refuse shrink-wrapping (2026-12-15)
+
+Without inherited alignment, `MdmCanShrinkWrap` refuses only for function
+flags that come from the IL or from inlinees (`PropagateFlags`,
+`c2.dll:0x10b6bfa0`, copies `+0xAC` bits 0x10/0x20/0x100/0x200/0x40000 and
+`+0xB0` bits 0x10000/0x1000000 into the caller). `RdrGetTuples` sets them
+from helper IDs: 0xD8 (`_alloca`) gives `+0xAC` 0x200; 0xDB, 0x11E and 0x14C
+give 0x100; 0x65B/0x65C give `+0xB0` 0x1000000. `+0xB0` 0x10000 marks an
+inlined call placed inside another call's argument list (`OPARGPLACE` from
+`SduHoistArgs`), but neither `bind_texture(DesignTextureHandle(), 0)` with
+any handle constructor spelling nor a small nested-call test sets it in a
+COFF build. In the current link `draw_rect` reaches the gate with only
+`+0x48` = 8 (inherited), `+0xAC` 0xC68 and `+0xB0` 0x1. None of the refusing
+features belongs in a rectangle routine, so the inherited-alignment route,
+with vertex storage that does not trigger the pad, remains the likelier
+explanation.
+
 ## Historical COFF source registration, 2026-11-04
 
 The first source-present COFF probe emitted 394 bytes against 395 native,
