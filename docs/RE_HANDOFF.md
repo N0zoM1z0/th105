@@ -45,7 +45,7 @@ probes) are the fastest way to see why VC8 picks a register or an order.
 
 | Target | Unit | Current comparison and next useful question |
 | --- | --- | --- |
-| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. A volatile first successor read supplies the missing rotation but replaces the memory compare with a load and test. The later node reload cannot supply that pick: even its unpreferred ESI fallback leaves rotation unchanged. Keep the memory guard and look for a different temporary before the filenames, or preserve ECX through global coloring of the tail name. |
+| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. In the raw loop, excluding EDX from the first filename pick in the debugger gives 356/356 with all 16 relocations; the native guard does not need to change. Find a real source lifetime that makes the allocator skip EDX there, or a global-color preference for ECX on the named tail. The ordinary build takes EDX at the raw head; the ESI node reload does not rotate. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful

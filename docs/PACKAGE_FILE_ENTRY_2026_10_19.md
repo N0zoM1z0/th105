@@ -28,8 +28,13 @@ ESI from a preference set by `lea node, [t+0x10]`, because `node` is already
 ESI after global coloring, so the pointer does not move. Clearing the hint
 on the *checked* `_Ptr` load gives that load EDX in a debugger and makes every
 later temporary in the raw loop match. To keep the native ECX check, the raw
-loop instead needs one more rotating caller-saved pick before the first
-filename, or two fewer picks before that point.
+loop can instead skip EDX at the first filename. In the debugger, excluding
+only EDX during that pick sends the head to EAX, the tail to ECX and the
+size to EDX. The complete 356-byte body matches after all 16 relocations;
+no additional allocation is needed. The ordinary raw build has no live EDX
+at that point and still takes it for the head. See
+`build/gpt-6.2-sol-package-opener/head-exclusion/` for both traces and
+canonical comparisons.
 
 ## The named loop needs only its loop filename web in ECX
 
@@ -126,6 +131,13 @@ The allocator traces and the strict selected comparison are in
 `build/gpt-6.2-sol-package-opener/reload-preference/`. The selected opener
 still differs at `0x0041C04C` and `0x0041C04E`; the registrar, reader,
 checked find and bitmap uploader remain exact.
+
+Removing the export and splitting the opener or reader into a separate CIL
+input does not recover the rotation. The named loop instead passes the
+request in EAX and returns with `RET 8`; the named-head/raw-tail loop keeps
+`RET 12` and the EDX tail. A separate native COFF reader keeps `RET 12` for
+the named opener but leaves its two differing bytes. The only direct call
+in the target is the reader at `0x0040CF87`.
 
 ### Copying the comparison operand does not supply the rotation
 
