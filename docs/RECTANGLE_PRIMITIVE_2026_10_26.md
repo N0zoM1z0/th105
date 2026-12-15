@@ -1,6 +1,30 @@
 # Rectangle primitive 4012A0: independent complete review
 
-## Selected linked comparison
+## Exact: pass the borrowed vertex stream by value
+
+`DrawPrimitiveUP` consumes the same four 20-byte vertices through a local
+view that borrows the whole array. Pass that view by value to the inlined
+adapter for the COM `const void *` argument. Copying the view inside the
+submission call preserves an argument-placement marker in VC8. The vertex
+stores and the actual COM signature are unchanged.
+
+In the pinned VC8 SP1 LTCG build, `LoLowerArgplace` (`0x10C4A878`) turns
+`func+0xB0` from `0x10001` to `0x20001`. `MdmCanShrinkWrap` rejects that
+flag even though the normalized stack alignment is zero. The result has
+both ESI and EDI saved at entry and the native `0x50` frame, without
+needing the Scenario caller in this unit. Putting the nontrivial copy in
+the texture argument also refused shrink-wrapping, but changed the sequence
+of pushes. Putting it in the primitive count instead of the stream pointer
+swapped EAX and ECX at the final call.
+
+The configured comparison is exact at `0x004012A0`, **395/395 bytes**,
+including five relative calls and two absolute fields. The separate binder
+link, which still includes Scenario and the rectangle, remained exact at
+`0x00404DF0` (107 bytes). The line primitive and integer wrapper replayed
+at 148 and 51 bytes. Reports and the compiler trace are in
+`build/gpt-6.2-sol-rectangle/handle-scope/`.
+
+## Earlier Scenario-linked comparison
 
 The real `CScenarioData::render` → `draw_rect` → texture binder chain reproduces
 both register saves at entry and all 128 instruction positions. The only
@@ -275,9 +299,9 @@ see the inherited-alignment section of `RE_HANDOFF.md` for the mechanism.
 scripts/repo-python scripts/build.py --unit exact-first-rectangle-primitive --compare --json
 ```
 
-The selected unit is now linked and is expected to report the frame mismatch
-above. `exact-first-texture-stage-binding-linked` separately verifies the
-binder.
+The current unit links only the rectangle and its verified external call
+targets; it matches the complete body. `exact-first-texture-stage-binding-linked`
+separately verifies the binder in the Scenario link.
 
 ## Frame fix in the binder link (2026-12-09)
 

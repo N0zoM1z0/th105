@@ -10,6 +10,8 @@ whole-PE placement, folding, or global-data layout.
 The remaining authored functions are listed below. The
 [bitmap uploader](BITMAP_TEXTURE_LOADING_2026_10_30.md#exact-reload-the-rle-8-base-before-advancing-bits)
 matches all 1,041 bytes of its linked payload, including both dispatches.
+The [rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md#exact-pass-the-borrowed-vertex-stream-by-value)
+matches all 395 bytes with the native `0x50` frame and both entry saves.
 
 ```sh
 git status --short --branch
@@ -42,7 +44,6 @@ probes) are the fastest way to see why VC8 picks a register or an order.
 | --- | --- | --- |
 | [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. A volatile first successor read supplies the missing rotation and matches the last 196 bytes, but replaces the memory compare with a load and test. Look for source that preserves the native guard while advancing the rotation, or leaves ECX available after the checked `_Ptr` load. |
 | [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#the-width-and-surface-reads-separate-the-scalar-row-updates) | `gpt-web-text-font-render` | 14 of 417 bytes: the origin subtraction and ascent addition are swapped. Separating the real width and surface reads keeps a scalar row in EBX through both updates, but still loads pitch into a temporary. The widening intrinsic keeps a memory operand but fixes the result in EAX. The remaining question is how to keep the two-operand product in the same EBX row. |
-| [`0x004012A0` rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md) | `exact-first-rectangle-primitive` | 22 positions in 395 bytes from a four-byte frame pad. The Scenario chain also pads the native `0x28` line frame to `0x2c` when the line is in CIL. A by-value line record keeps both entry saves without Scenario, but adds outline temporaries. Look for eager saves without changing the scalar calls or either native frame. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful

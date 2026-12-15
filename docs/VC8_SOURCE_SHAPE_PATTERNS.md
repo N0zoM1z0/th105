@@ -654,6 +654,12 @@ needs inherited alignment but not the provider bit. A const iterator conversion
 retains enough alignment weight to keep the register saves at entry after
 `_Xlen` leaves CIL. `MdmFixFrameAlignment` then skips the extra four-byte pad.
 
+The [rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md#exact-pass-the-borrowed-vertex-stream-by-value)
+uses the other route: a borrowed vertex stream copied by value inside the
+submission arguments. `LoLowerArgplace` sets `func+0xB0 & 0x20000`, so VC8
+keeps the entry register saves without inheriting alignment or padding the
+frame.
+
 The local `build/tools/aligned_ancestors.py` searches the target call graph.
 For a built link, `build/tools/link_trace.py STEM OBJDIR build/tools/probes/cg_edges.probe`
 prints alignment flags and weights for nodes selected by `NAMES`. See
