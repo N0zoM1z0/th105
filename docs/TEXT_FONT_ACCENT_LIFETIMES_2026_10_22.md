@@ -78,6 +78,16 @@ reference used only in the bounds check, a reference only around the final
 offset, and plain statements with one step through a reference all leave Y
 loaded late (340 to 380 differing bytes).
 
+The reordering is c2's `Factoring` pass. `FactVarSort` (`0x10b26490`) merge-sorts
+the operands of each `+`/`-` chain with `FactCmpUseCount` (`0x10b265b0`),
+which puts operands with more occurrences (counted by `FactUseCounts` in a hash
+of identical leaves, times a weight) first. A probe at `0x10b26668` shows every
+operand of the standalone chain with count 1, in both the early-return and the
+straight-line version, so the stable sort keeps whatever order earlier passes
+produced; the early return changes that incoming order, not the counts. An
+operand that occurs twice within the same chain would sort first, but the
+native expression has no repeated leaf.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
