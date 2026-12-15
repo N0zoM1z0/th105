@@ -37,6 +37,22 @@ matching pick, and `GFORCE=pri/d9/d16=reg` overrides a global `Color` choice.
 These forced runs show which allocation the target needs before you search
 for the source that produces it.
 
+**How `Color` priorities accumulate.** The priority that orders global
+coloring (field `+0x0C` of each candidate record, printed as `pri` by the
+traces) is summed block by block at `c2.dll:0x10b11480..0x10b114e3`. For each
+block, the allocator computes a factor: a per-block count times the block
+weight (`edi * [esp+0x28]`). Each candidate referenced in the block gains
+`references * factor`; each candidate merely live through the block loses
+the factor (or the bare weight in one mode). A value with many uses in a few
+blocks therefore beats one that is live across many blocks. To flip two
+priorities without changing emitted bytes, change which blocks a value is live
+through or referenced in, not how an expression is spelled. In the system
+effect pool the fresh object (0x54) still beats the recycled slot (0x4D) for
+every constructor and acquisition spelling tried. Run `build/tools/c2_trace.py` with
+`GDBSCRIPT=build/tools/probes/watch_priority.gdb`, `FNSUB` and
+`WATCH=name=address,...` to log each write to a record's `+0x0C`; record
+addresses repeat between runs of the same compile.
+
 **Reduce the function to a standalone file for fast trials.** Copying the
 function with minimal stand-in types and compiling it with `cl /O2 /GS- /GR
 /EHsc /MT` takes about a second per variant. The Arcade reduction reproduced
