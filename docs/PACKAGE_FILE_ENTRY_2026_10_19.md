@@ -68,6 +68,18 @@ the walk and adds a jump to the loop preheader. The single-cursor baseline still
 strictly differs only at `0x0041C04C` and `0x0041C04E`. See `baseline.json` and
 `walk-head-tail-cursors.diff` under `build/gpt-6.2-sol-package-opener/`.
 
+A labeled collision loop reproduces both allocation paths without changing
+which nodes are tested. With a named tail filename it has the very same
+356-byte body and two mismatches. Reading the field directly instead makes
+it a local pick: the checked `_Ptr` load takes ECX and advances the rotation
+to EDX. The node base takes ESI by preference without advancing it again, so
+the filename takes EDX. An inlined `__fastcall` predicate for the checked `_Ptr` test
+has the same result as `__cdecl`. Testing the address of the offset-zero
+filename field gives the tail ECX, but again keeps the checked `_Ptr` in EBX
+and moves the error exit. Neither is a source replacement. See
+`trace/{labeled-fallthrough,labeled-tail-local,tested-slot}.log` and
+`labeled-control-selected.json` under `build/gpt-6.2-sol-package-opener/`.
+
 ## A named first comparison leaves one rotation step
 
 Writing the first comparison through a named local and the rest as a
