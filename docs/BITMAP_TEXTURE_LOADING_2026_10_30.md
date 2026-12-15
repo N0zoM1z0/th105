@@ -1,5 +1,15 @@
 # Bitmap texture fallback and pixel upload source
 
+## Only the RLE 8 index clear remains (4 bytes, 2026-12-15)
+
+With plain `count` and `index` in RLE 24/32 (index before the height test,
+count after it), the pixel pointer can go back to `destination + y *
+dword_stride`. The strength-reduced row is then stored after the doubled
+stride, as in the target, and the index still gets EDI. The uploader differs
+only at `0x0041AEAE..B1`: RLE 8 emits `xor edi,edi` before `shr ecx,1`.
+The explicit row pointer of the previous section is no longer needed, and
+sharing the index with RLE 8 is neutral.
+
 ## Start the RLE 24/32 index after `destination` dies (8 bytes, 2026-12-15)
 
 Only **8 of 954 body bytes** now differ once the two `jmp [table+edx*4]`

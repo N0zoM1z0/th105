@@ -101,11 +101,10 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             int y = 0;
             if (y >= bitmap->field_0c) break;
             int count = 0;
-            unsigned *row = static_cast<unsigned *>(destination);
             do {
                 int x = 0;
                 if (x < bitmap->field_08) {
-                    unsigned *pixel = row;
+                    unsigned *pixel = static_cast<unsigned *>(destination) + y * dword_stride;
                     do {
                         ++count;
                         *pixel = color;
@@ -120,7 +119,6 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                     } while (++x < bitmap->field_08);
                 }
                 ++y;
-                row += dword_stride;
             } while (y < bitmap->field_0c);
             break;
         }
