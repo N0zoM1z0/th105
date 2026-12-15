@@ -215,6 +215,32 @@ and selected replay, and `scale-cil/` for the separately compiled helper
 trials. The selected body still differs at 14 of 417 positions; the glyph
 caller and the other five accepted entries in the COFF unit remain exact.
 
+### Instruction legalization chooses the pitch load
+
+The ordered, referenced row already reaches `Lower` with Y first and
+memory pitch second, just like the selected build. `LoOkInstr` reverses
+the ordered variant anyway: the input Y is an unassigned global-register
+candidate, the destination is a different temporary, and pitch is a based
+operand. The branch at `0x10C43D16` sets `0x80` to swap the sources;
+legalization then loads pitch into a register. In the selected build the
+product consumes the one-use result of the origin subtraction. Both that
+input and the output have temporary definitions, so the same routine
+chooses `0x20` and keeps pitch in memory.
+
+Exchanging the operands again immediately before `Lower` does not help.
+Clearing only the `0x80` action in the debugger, leaving the copy action
+`0x04`, lets the referenced height-slot variant match all 417 bytes after
+relocation replay. The compiler coalesces the copy with EBX and schedules
+the width and base reads correctly. The source task is therefore to get
+that ordinary legalization result: keep the rebased row as a one-use
+arithmetic value, or avoid the based-operand swap without changing the
+address. Member pointers and byte-offset accessors normalize to the same
+based operand.
+
+The action traces and the debugger control are in
+`build/gpt-6.2-sol-accent/scale-phases/`. The unmodified compiler still
+reports the selected 14 differences and all six exact peers pass.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
