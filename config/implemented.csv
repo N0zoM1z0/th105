@@ -1157,7 +1157,7 @@ push_ui_selection_menu
 BgmPlaybackServiceView_allocate_handle
 EventEffectState_dispatch_emitter_state
 MenuCursorState_update
-AnimationSpriteState_ctor
+AnimationObjectBase_ctor
 GuideOverlay_dtor
 GuideOverlay_update
 DirectSoundResource_dtor

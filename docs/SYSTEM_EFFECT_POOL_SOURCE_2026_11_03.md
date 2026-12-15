@@ -5,6 +5,30 @@ The native system-effect pool acquisition at `0x456B70` is 499 bytes, SHA-256 `c
 The source specializes the actual typed pool. Under an ordinary scoped lock it either creates a SystemEffectObject and appends its slot and generation, or reuses a free slot, updates the generation and reconstructs the object. It publishes the observed two-word handle and returns the checked slot. The guard uses normal C++ inlining rather than a forced inline directive. The current shared AnimationSpriteState constructor is bound to its independently exact native `0x421FF0`; no earlier obsolete class-name alias is used. The caller is
 reproducible in `exact-first-system-effect-tracked-acquire`.
 
+
+## Exact: the base constructor at 0x421FF0 is out of line
+
+`0x00456B70` is exact (499/499 bytes) with the same acquisition template body
+as the Reimu, effect and weather pools and one change to the object hierarchy:
+`AnimationObjectBase` declares its constructor, and `0x00421FF0` is that
+constructor. `AnimationSpriteState` has no constructor of its own; the base
+constructor builds its sprite member and then resets the state, so the 79
+bytes and EH at `0x00421FF0` are unchanged. (Keeping a user constructor on
+`AnimationSpriteState` does not work: VC8 does not inline it, because of its
+unwind state, and the base constructor becomes a separate wrapper.) All six target calls to `0x00421FF0` come
+from constructing an `AnimationObjectBase` subobject (`AnimationObject`,
+`AttackObject`, `CSelectObject`, `InfoEffectObject` and both system pool
+arms), and nothing constructs `AnimationSpriteState` on its own.
+
+The C2 priority trace shows why this matters. When the base constructor is
+inline, its `this` adjustment (`lea [object+0xC]`) is one more global
+candidate that ends in the fresh constructor block and in the recycled one.
+That raises both blocks' factors (5 and 4 instead of the Reimu pool's 3 and
+2), so the fresh object's priority (0x54) beats the recycled slot (0x4D) and
+takes EDI. With the out-of-line constructor the slot wins EDI and the object
+takes EBP, as in the target. A forced `Color` run (object to EBP, slot to EDI)
+had already shown that this swap alone makes the body exact.
+
 ## The sibling pools use one template body
 
 The exact Reimu pool 0x493340, the effect pools and the weather pool all use the

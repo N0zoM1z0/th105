@@ -6,8 +6,11 @@
 #include <stddef.h>
 
 
+// Every target construction of the base calls its out-of-line constructor at
+// 0x00421FF0, which constructs the inline animation state.
 class AnimationObjectBase {
 public:
+    AnimationObjectBase();
     AnimationSpriteState effect_000;
 };
 

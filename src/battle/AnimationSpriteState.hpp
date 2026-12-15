@@ -3,10 +3,10 @@
 
 // Nonpolymorphic0x12C animation state owner. Its0xE8 sprite member has its own
 // CEffectSprite vptr; the following state is not part of that RTTI class.
-// The nominal original owner name remains unknown. Constructor421FF0 resets
-// the outer state only after the sprite member has completed construction.
+// The nominal original owner name remains unknown. It has no constructor of
+// its own; AnimationObjectBase resets the state after the sprite member has
+// completed construction.
 struct AnimationSpriteState {
-    AnimationSpriteState();
     CEffectSprite sprite_000;
     float object_x_0e8;
     float object_y_0ec;

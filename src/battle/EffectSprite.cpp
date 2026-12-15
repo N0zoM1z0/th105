@@ -1,9 +1,9 @@
-#include "AnimationSpriteState.hpp"
+#include "AttackObject.hpp"
 
 
 
-AnimationSpriteState::AnimationSpriteState()
+AnimationObjectBase::AnimationObjectBase()
 {
-    reinterpret_cast<th105::FighterActionScratch *>(this)
+    reinterpret_cast<th105::FighterActionScratch *>(&effect_000)
         ->reset_fighter_action_scratch();
 }
