@@ -80,6 +80,25 @@ and moves the error exit. Neither is a source replacement. See
 `trace/{labeled-fallthrough,labeled-tail-local,tested-slot}.log` and
 `labeled-control-selected.json` under `build/gpt-6.2-sol-package-opener/`.
 
+An inlined predicate around the **tail** `_stricmp` makes even a direct
+filename field argument a globally colored EAX value. The call still
+passes its two arguments on the stack. Using `__fastcall` on the inline
+predicate or reversing its formals does not give the filename an ECX
+preference. A cached pointer to the same CRT function, by contrast, keeps
+the field form as a local EDX pick. Neither change removes the residual.
+
+A source-level postincrement length scan supplies a different control.
+VC8 assigns the byte read to CL during local allocation, which leaves the
+rotation at EDX for the key address and EAX for the checked `_Ptr` read.
+The raw tail then takes ECX and the later publication agrees. The native
+prefix instead uses EAX for the key address, ECX for the checked read, and
+EBX for the request. `std::char_traits<char>::length` retains that prefix
+but also retains the raw tail's EDX pick. The manual scan therefore fixes
+the rotation by changing live code, not by recovering the native prefix.
+See `build/gpt-6.2-sol-package-opener/rotation-control/` for both allocation
+traces and the selected strict replay: 2/356 unequal positions; the reader,
+checked find, and registrar (including its EH data) remain exact.
+
 ## A named first comparison leaves one rotation step
 
 Writing the first comparison through a named local and the rest as a
