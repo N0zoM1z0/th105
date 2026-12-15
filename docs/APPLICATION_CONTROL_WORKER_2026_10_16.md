@@ -81,6 +81,41 @@ in shared switch tails, not a loop condition. In the worker both waits
 instead jump back to `0x00408256`, where `running_04c` is compared to an
 immediate zero. See `build/goal-100/scan-control-loop-zero.log`.
 
+## Nested frame pacing leaves only the FPS publication (2026-12-15)
+
+With the ordinary locals, writing frame pacing as nested `if` statements
+instead of `goto` labels brings the real merge to 766 bytes against 771 with
+16 shape edits:
+
+```cpp
+if (!self.options_08.graphics_flag_25) {
+    if (!g_render_mode_manager.reset_flag_2a) {
+        // clear the reset flag, render scene/manager/fade into ready
+        if (ready) {
+            // set the reset flag
+            if (present_d3d_frame())
+                ++self.render_count_044;
+            else
+                SetEvent(self.event_060);
+        }
+    } else {
+        SetEvent(self.event_060);
+    }
+}
+wait_audio_scheduler_listener_event(listener);
+```
+
+VC8 now duplicates the wait tail itself: both waits, the two separate handle
+loads joining one `SetEvent`, and the `xor ebx,ebx` restores after the waits
+all match, and the zero register starts before `_controlfp_s`. Keeping a
+`continue` after the successful present instead gives 794 bytes, and testing
+the reset flag first is worse (790). The only difference left is the FPS
+publication: the target loads the control, render and present counts into
+EDX, EAX and ECX and reloads `control_fps_030` for the caption, while the
+build uses EAX, ECX and EDX and pushes all three from registers. Taking any
+caption argument from the local counts instead of the published fields is
+neutral.
+
 ## Separate locals replace the worker record (2026-12-15)
 
 The worker now declares `ready`, `owner`, `fp_state`, `listener` and `title`

@@ -108,35 +108,29 @@ extern "C" void __cdecl application_control_worker()
                 application_commit_pending_scene();
             }
         frame_pacing:
-            if (self.options_08.graphics_flag_25)
-                goto frame_wait;
-            if (g_render_mode_manager.reset_flag_2a)
-                goto notify_graphics;
-
-            EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-            g_render_mode_manager.reset_flag_2a = 0;
-            LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-            {
-                IScene *const scene = self.previous_scene_07c;
-                ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
-                ready &= self.manager_074->render();
-                if (self.fade_078)
-                    ready &= static_cast<unsigned char>(self.fade_078->render());
-                if (!ready)
-                    goto frame_wait;
+            if (!self.options_08.graphics_flag_25) {
+                if (!g_render_mode_manager.reset_flag_2a) {
+                    EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+                    g_render_mode_manager.reset_flag_2a = 0;
+                    LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+                    IScene *const scene = self.previous_scene_07c;
+                    ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
+                    ready &= self.manager_074->render();
+                    if (self.fade_078)
+                        ready &= static_cast<unsigned char>(self.fade_078->render());
+                    if (ready) {
+                        EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+                        g_render_mode_manager.reset_flag_2a = 1;
+                        LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
+                        if (present_d3d_frame())
+                            ++self.render_count_044;
+                        else
+                            SetEvent(self.event_060);
+                    }
+                } else {
+                    SetEvent(self.event_060);
+                }
             }
-
-            EnterCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-            g_render_mode_manager.reset_flag_2a = 1;
-            LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
-            if (present_d3d_frame()) {
-                ++self.render_count_044;
-                wait_audio_scheduler_listener_event(listener);
-                continue;
-            }
-        notify_graphics:
-            SetEvent(self.event_060);
-        frame_wait:
             wait_audio_scheduler_listener_event(listener);
         }
     } catch (int) {
