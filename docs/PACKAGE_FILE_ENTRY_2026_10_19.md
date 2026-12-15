@@ -151,14 +151,24 @@ starting at branch `0x0041C015` matches, as does the earlier end-iterator
 check. The checked comparison takes no local register, so
 the raw retry filename gets ECX.
 
-Reading `_Ptr` first makes VC8 color it EAX and fold the sentinel read,
-but also reloads the owner from the frame into ECX. That local pick moves
-the retry filename back to EDX. Qualifying the earlier end comparison
-instead changes its frame and request-path allocation. The next useful
-question is how to keep the original owner value through the late
-nonrotating `_Ptr` read. `build/gpt-6.2-sol-package-opener/slot-pair/` has
-the 356-byte comparisons with all 16 relocations and the read-only traces:
-the other operand is folded by color exit, before local allocation.
+Reading `_Ptr` first in the SDK specialization makes VC8 color it EAX and
+fold the sentinel read, but the owner then reloads from the frame into ECX.
+That local pick moves the retry filename back to EDX. Qualifying the earlier
+end comparison instead changes the frame and request-path allocation.
+`build/gpt-6.2-sol-package-opener/slot-pair/` has the complete comparisons and
+traces showing the memory-operand fold by color exit, before local allocation.
+
+A source-only control keeps the actual iterator owner in ESI: read the owner
+once through a volatile reference to its SDK slot, use that snapshot for
+both owner checks, and then read `_Ptr` before the sentinel compare. This
+produces `mov eax,[esp+0x14]; cmp eax,[esi+4]` and changes only `0x0041C00F`
+and `0x0041C013`. All 16 relocations, the rest of the body, and the private
+find agree. `Color` gives the checked pointer web `8/2/4` zero cost in EAX,
+ECX, EDX and EDI; its only unassigned neighbor has no preference. Selecting
+ECX just for that web in the debugger gives 356/356. The source question is
+now how to give that checked value an ECX preference or an EAX conflict
+without consuming the local rotation. The ordinary and diagnostic reports
+and traces are under `build/gpt-6.2-sol-package-opener/owner-keep/`.
 
 ### Copying the comparison operand does not supply the rotation
 

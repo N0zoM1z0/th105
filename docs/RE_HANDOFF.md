@@ -45,7 +45,7 @@ probes) are the fastest way to see why VC8 picks a register or an order.
 
 | Target | Unit | Current comparison and next useful question |
 | --- | --- | --- |
-| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. A [checked-iterator control](PACKAGE_FILE_ENTRY_2026_10_19.md#the-checked-comparison-can-leave-the-tail-rotation-intact) matches the full tail in an unmodified VC8 link. Its only six differences are at the earlier sentinel compare: VC8 puts the sentinel in ESI and keeps `_Ptr` in memory. Reading `_Ptr` first folds the sentinel into memory but reloads the owner and spends the ECX rotation. Keep the original owner through the nonrotating read. |
+| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. A [saved-owner control](PACKAGE_FILE_ENTRY_2026_10_19.md#the-checked-comparison-can-leave-the-tail-rotation-intact) preserves the native tail and differs only at `0x0041C00F` and `0x0041C013`: the checked `_Ptr` is in EAX instead of ECX. `Color` sees a tie; choosing ECX in the debugger gives 356/356. Find a real ECX preference or EAX conflict for the checked value without spending a local rotation. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful
