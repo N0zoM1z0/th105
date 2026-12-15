@@ -56,12 +56,9 @@ extern "C" void __cdecl application_control_worker()
         while (self.running_04c) {
             unsigned long previous_time = self.timestamp_038;
             if (timeGetTime() - previous_time >= 1000) {
-                const int control_count = self.control_count_034;
-                const int render_count = self.render_count_044;
-                const int present_count = self.present_count_048;
-                self.control_fps_030 = control_count;
-                self.render_fps_03c = render_count;
-                self.present_fps_040 = present_count;
+                self.control_fps_030 = self.control_count_034;
+                self.render_fps_03c = self.render_count_044;
+                self.present_fps_040 = self.present_count_048;
                 self.timestamp_038 = previous_time + 1000;
                 self.control_count_034 = 0;
                 self.render_count_044 = 0;

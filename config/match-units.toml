@@ -6884,7 +6884,7 @@ notes = "TH105 1.06a RenderModeManager primitive-submit/present/sampler family. 
 address = "0x00401060"
 symbol_base = "?present_d3d_frame@th105@@YA_NXZ"
 dir32_targets = [
-  "?g_render_mode_manager@th105@@3URenderModeManager@1@A+0x2A=g_render_mode_manager_reset_flag",
+  "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_reset_flag",
   "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A",
   "__imp__TryEnterCriticalSection@4=__imp__TryEnterCriticalSection@4",
   "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
@@ -18881,17 +18881,98 @@ export_name = "application_graphics_worker"
 eh_int_catch = { handler = "0x006BD7A0", info = "0x006E3D84", catch = "0x00408649", resume = "0x00408656" }
 rel32_targets = ["?present_d3d_frame@th105@@YA_NXZ=0x00401060", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7"]
 
-[units.cross-v106a-application-control-worker]
-kind = "probe"
-source = "src/platform/ApplicationControlWorker.cpp"
-object = "build/match-units/CrossV106a_ApplicationControlWorker.obj"
-profile = "vc8-sp1-probe-o2"
+[units.exact-first-application-control-worker-linked]
+kind = "linked_candidate"
+source = "src/platform/ApplicationControlContextLinked.cpp"
+object = "build/match-units/ExactFirst_ApplicationControlWorkerLinked.dll"
+profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
-notes = "COFF probe of the singleton control loop reached from callback 0x00408800. This probe differs at the frame reservation; the stronger non-exact merged comparison has the native frame and matches the 118-byte startup. See docs/APPLICATION_CONTROL_WORKER_2026_10_16.md."
+link_runtime = "static"
+link_runtime_data = ["___security_cookie"]
+linked_cil_sources = [{ source = "src/engine/AngleLookup.cpp", inline_mode = "default" }, { source = "src/platform/ApplicationBootstrapLinked.cpp", inline_mode = "default" }, { source = "src/platform/ApplicationSceneLifecycle.cpp", inline_mode = "default" }, { source = "src/audio/AudioSchedulerListeners.cpp", inline_mode = "default" }]
+linked_coff_sources = ["src/audio/AudioSchedulerListenerErase.cpp"]
+preserve_public_members = ["?initialize@ApplicationState@th105@@QAE_NPBUApplicationStartupOptions@2@@Z"]
+notes = "Complete singleton control loop in its real LTCG context: the bootstrap root, the scene producer and consumer, and the audio-scheduler listeners compiled as CIL, so the listener calls after the try need no EH-state reset. Exact with the typed catch(int), resume and GS handler. docs/APPLICATION_CONTROL_WORKER_2026_10_16.md."
+link_data_targets = [
+  "?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A=?g_audio_scheduler_state@th105@@3UAudioSchedulerState@1@A",
+  "__imp__TryEnterCriticalSection@4=__imp__TryEnterCriticalSection@4",
+  "?g_control_mouse_state@th105@@3UControlMouseState20@1@A=?g_control_mouse_state@th105@@3UControlMouseState20@1@A",
+  "?control_fps_format@th105@@3QBDB=?control_fps_format@th105@@3QBDB",
+  "?control_fps_prefix@th105@@3QBDB=?control_fps_prefix@th105@@3QBDB",
+  "__imp__SetWindowTextA@8=__imp__SetWindowTextA@8",
+  "__imp__wsprintfA=__imp__wsprintfA",
+  "?g_application_state@th105@@3UApplicationState@1@A=?g_application_state@th105@@3UApplicationState@1@A",
+  "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_reset_flag",
+  "__imp__CoInitialize@4=__imp__CoInitialize@4",
+  "__imp__CoUninitialize@0=__imp__CoUninitialize@0",
+  "__imp__CreateEventA@16=__imp__CreateEventA@16",
+  "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
+  "__imp__CloseHandle@4=__imp__CloseHandle@4",
+  "__imp__SetEvent@4=__imp__SetEvent@4",
+  "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
+  "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4",
+  "__imp__TerminateProcess@8=__imp__TerminateProcess@8",
+  "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0",
+  "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4",
+  "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4",
+  "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0",
+  "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=application_control_input_base",
+  "?direct_input_enum_gamepads_error@th105@@3QBDB=direct_input_enum_gamepads_error",
+  "?direct_input_error_title@th105@@3QBDB=_direct_input_error_title",
+  "?gamepad_data_format@th105@@3QBEB=_gamepad_data_format",
+  "?g_bootstrap_instance@th105@@3PAUHINSTANCE__@@A=?g_bootstrap_instance@th105@@3PAUHINSTANCE__@@A",
+  "?g_bootstrap_mode@th105@@3_NA=?g_bootstrap_mode@th105@@3_NA",
+  "?g_bootstrap_window@th105@@3PAUHWND__@@A=?g_bootstrap_window@th105@@3PAUHWND__@@A",
+  "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A",
+  "?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A=?g_direct_sound_globals@th105@@3UDirectSoundGlobals@1@A",
+  "?g_module_path_text@th105@@3UModulePathTextView@1@A=?g_module_path_text@th105@@3UModulePathTextView@1@A",
+  "?graphics_create_error@th105@@3QBDB=?graphics_create_error@th105@@3QBDB",
+  "?graphics_device_error@th105@@3QBDB=?graphics_device_error@th105@@3QBDB",
+  "?graphics_display_error@th105@@3QBDB=?graphics_display_error@th105@@3QBDB",
+  "?graphics_error_title@th105@@3QBDB=?graphics_error_title@th105@@3QBDB",
+  "?sound_buffer_error@th105@@3QBDB=?sound_buffer_error@th105@@3QBDB",
+  "?sound_class_id@th105@@3UGuid@1@B=?sound_class_id@th105@@3UGuid@1@B",
+  "?sound_cooperative_error@th105@@3QBDB=?sound_cooperative_error@th105@@3QBDB",
+  "?sound_create_error@th105@@3QBDB=?sound_create_error@th105@@3QBDB",
+  "?sound_error_title@th105@@3QBDB=?sound_error_title@th105@@3QBDB",
+  "?sound_initialize_error@th105@@3QBDB=?sound_initialize_error@th105@@3QBDB",
+  "?sound_interface_id@th105@@3UGuid@1@B=?sound_interface_id@th105@@3UGuid@1@B",
+  "?sound_listener_error@th105@@3QBDB=?sound_listener_error@th105@@3QBDB",
+  "?sound_listener_id@th105@@3UGuid@1@B=?sound_listener_id@th105@@3UGuid@1@B",
+  "_g_profile_menu_controller=_g_profile_menu_controller",
+  "__imp__CoCreateInstance@20=__imp__CoCreateInstance@20",
+  "__imp__CreateThread@24=__imp__CreateThread@24",
+  "__imp__GetExitCodeThread@8=__imp__GetExitCodeThread@8",
+  "__imp__GetModuleFileNameA@12=__imp__GetModuleFileNameA@12",
+  "__imp__GetWindowInfo@8=__imp__GetWindowInfo@8",
+  "__imp__GetWindowLongA@8=__imp__GetWindowLongA@8",
+  "__imp__GetWindowRect@8=__imp__GetWindowRect@8",
+  "__imp__MessageBoxA@16=__imp__MessageBoxA@16",
+  "__imp__SetThreadPriority@8=__imp__SetThreadPriority@8",
+  "__imp__ShowCursor@4=__imp__ShowCursor@4",
+  "__imp__timeBeginPeriod@4=__imp__timeBeginPeriod@4",
+  "__imp__timeGetTime@0=__imp__timeGetTime@0",
+]
+link_code_addresses = ["?enumerate_gamepad_device@th105@@YGHPBUEnumDeviceInstance@1@PAX@Z=0x0040D9F0", "_bootstrap_scene_creation_thread@4=0x00408840"]
+link_code_targets = [
+  "?present_d3d_frame@th105@@YA_NXZ=0x00401060",
+  "_application_graphics_worker=0x004084F0",
+  "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
+  "?initialize_render_mode_manager@th105@@YA_NXZ=0x00401430",
+  "?initialize_direct_input@th105@@YGEPAUHWND__@@PAUHINSTANCE__@@@Z=0x0040D360",
+  "?initialize_keyboard_device@th105@@YAEXZ=0x0040D560",
+  "?initialize_mouse_device@th105@@YAEXZ=0x0040D810",
+  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
+  "_ImmGetContext@4=0x0066B824",
+  "_ImmSetCandidateWindow@8=0x0066B81E",
+  "_Direct3DCreate9@4=0x006898A8",
+]
 
-[[units.cross-v106a-application-control-worker.functions]]
+[[units.exact-first-application-control-worker-linked.functions]]
 address = "0x004081E0"
 symbol_base = "_application_control_worker"
+export_name = "application_control_worker"
+eh_int_catch = { handler = "0x006BE3E0", info = "0x006E4C24", catch = "0x00408495", resume = "0x004084A5" }
 rel32_targets = [
   "?create_audio_scheduler_listener_event@th105@@YAPAXXZ=0x00419350",
   "?wait_audio_scheduler_listener_event@th105@@YGHPAX@Z=0x004194D0",
@@ -18902,12 +18983,8 @@ rel32_targets = [
   "_application_commit_pending_scene=0x00408080",
   "?present_d3d_frame@th105@@YA_NXZ=0x00401060",
   "_memset=0x0068A440",
-  "__security_check_cookie=0x00689D25",
-]
-dir32_targets = [
-  "?g_render_mode_manager@th105@@3URenderModeManager@1@A+0x2A=g_render_mode_manager_reset_flag",
-  "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=application_control_input_base",
-  "?g_application_state@th105@@3UApplicationState@1@A=?g_application_control@th105@@3UApplicationControlView@1@A",
+  "@__security_check_cookie@4=0x00689D25",
+  "___CxxFrameHandler3=0x006899E7",
 ]
 
 [units.cross-v106a-application-scene-lifecycle]

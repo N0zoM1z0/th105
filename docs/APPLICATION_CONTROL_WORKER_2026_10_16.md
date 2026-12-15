@@ -1,5 +1,43 @@
 # Application control worker `0x004081E0`
 
+
+## Exact in its own linked unit (2026-12-15)
+
+`application_control_worker` (`0x004081E0`) is exact, 771/771 bytes with the
+typed `catch(int)` funclet and EH data, in
+`exact-first-application-control-worker-linked`:
+
+```sh
+scripts/repo-python scripts/build.py --unit exact-first-application-control-worker-linked --compare --json
+```
+
+The last change publishes the FPS counts straight from the counters:
+
+```cpp
+self.control_fps_030 = self.control_count_034;
+self.render_fps_03c = self.render_count_044;
+self.present_fps_040 = self.present_count_048;
+self.timestamp_038 = previous_time + 1000;
+self.control_count_034 = 0;
+self.render_count_044 = 0;
+self.present_count_048 = 0;
+```
+
+The caption then reloads `control_fps_030`, so that count's web loses its push
+use, sorts after the render and present counts and takes EDX, as in the
+target. Writing `self.timestamp_038 += 1000` instead costs two bytes, and
+interleaving each publication with its reset is also worse.
+
+The unit compiles `ApplicationControlContextLinked.cpp` (which includes the
+worker) with the bootstrap root, the scene producer and consumer, and the
+audio-scheduler listeners as CIL. Without the listeners in the link, the
+calls after the `try` may throw and VC8 adds `mov [ebp-4],-1` on both exits.
+The worker reads the input backend through `application_control_input_base`
+and the reset flag through `g_render_mode_manager_reset_flag`, and passes the
+scene thread's address literal (`0x00408840`). The official merged CSV image
+(`compare-csv-range-insert.py --build-merged`) gives the same 771 bytes with
+zero differences. The old COFF probe unit was removed.
+
 ## Initialize readiness from the captured scene
 
 Capture the previous scene once and initialize readiness from its low render
@@ -582,20 +620,19 @@ input alias allows only the keyboard/mouse pointer and keyboard-buffer addends;
 other new mappings attest the singleton, title literals, mouse output,
 creation callback, full GS/EH handler and SetWindowTextA IAT slot.
 
-## Focused result and remaining unknowns
+## Earlier: focused result before the exact unit
 
-The boundary audit shows the EH-only interval. The configured COFF probe
-emits 782 bytes against 771 and first differs at the `0x118` frame reservation.
+The boundary audit shows the EH-only interval. A plain COFF compile emitted
+782 bytes against 771 and first differed at the `0x118` frame reservation,
+so the COFF probe unit was dropped once the linked unit matched.
 
 ```sh
 scripts/repo-python scripts/audit-candidate-boundaries.py 0x004081E0 --json
-scripts/repo-python scripts/build.py --unit cross-v106a-application-control-worker --compare --json
 ```
 
-The selected source's merged comparison instead emits 769 bytes with the
-native `0x11C` frame and no extra EH-state resets. The worker still differs
-in its body and catch placement, even though the 139 EH bytes and rebased
-78-byte suffix match. See `build/control-cont13/selected-coverage.json`.
+The merged comparison of that source emitted 769 bytes with the native
+`0x11C` frame and no extra EH-state resets, but still differed in its body
+and catch placement.
 Compare a prepared merged image by attesting its singleton and donors first:
 
 ```sh
