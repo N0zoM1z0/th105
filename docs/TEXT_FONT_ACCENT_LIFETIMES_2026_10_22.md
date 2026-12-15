@@ -66,6 +66,18 @@ outrank it, leaving Y in its parameter slot. The target's Y must therefore
 outrank the width web some other way. Local copies of Y, or a single local
 for the whole chain, do not.
 
+Growing the standalone function toward the accent shows what flips the order.
+An early `return` after the first query and before the first use of Y (the
+`bytes == 0xffffffff` test, or the same test as a nested `if`) makes VC8
+emit `ascent - origin + y` with Y as the last operand; without it, or when
+`bearing_top` is computed before that test, the order stays `y - origin +
+ascent` in place. So the order depends on where Y's register web starts. In
+the target Y is loaded into EBX in the prologue, before the first
+`GetGlyphOutlineA`, which is what the selected reference produces. A const
+reference used only in the bounds check, a reference only around the final
+offset, and plain statements with one step through a reference all leave Y
+loaded late (340 to 380 differing bytes).
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
