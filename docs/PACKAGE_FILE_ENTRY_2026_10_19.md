@@ -630,7 +630,18 @@ No candidate was promoted and no authored exact credit is added.
 
 ## Reload the offset output after CreateFileA
 
-Keep the offset pointer volatile in the opener, and publish the size before
+A volatile read confined to the seek's actual reload gives the same
+canonical body as qualifying the whole offset parameter. Keeping the
+publication pointers together in a borrowed record also leaves the
+filename allocation unchanged. On the lookup side, reusing the length
+scalar for the CRC key and wrapping the checked cursor in an inline
+borrow both preserve the raw control's 17 differences. The CRT spellings
+`stricmp`, `strcmpi`, and `_strcmpi` resolve to `_stricmp`'s entry in the
+pinned CRT and leave the named loop's two differences. These comparisons
+and the exact private find are recorded in
+`build/gpt-6.2-sol-package-opener/lookup-stage/controls.json`.
+
+The selected source keeps the offset pointer volatile and publishes the size before
 reading and publishing the offset. VC8 now reloads the output pointer from
 the incoming stack slot after `CreateFileA`, reproducing the native seek
 through `SetFilePointer` and the full 356-byte extent. The output stores
