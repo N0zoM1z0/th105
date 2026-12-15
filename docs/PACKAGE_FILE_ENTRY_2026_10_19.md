@@ -204,10 +204,17 @@ Moving the real registrar/CRC/reader definitions within the CIL input,
 changing the registrar's key/source scope, and initializing the lookup
 key through a pointer/reference or its inline output helper likewise
 preserve both controls and the 117-byte find. Recursive search helpers
-do not inline to the native body. Release /Z7 and normal inline depth
-are neutral; lower depths lose the native inline boundaries. /Zi is
-blocked by the local PDB manager mismatch. None of these diagnostics
-requires changing the selected source or toolchain.
+do not inline to the native body. Release `/Z7` and normal inline depth
+are neutral; lower depths lose the native inline boundaries.
+
+The `/Zi` C1902 error was caused by Wine not finding `ntlm_auth` during
+PDB server authentication. Prepending Factory's existing `wine-auth/bin`
+to `PATH` lets pinned VC8 compile `/GL /Zi` and link with or without
+`/DEBUG` in this game's prefix. The named, raw and split collision loops
+retain their respective differences, so debug information does not fix
+this allocation. See `pdb-smoke-auth.log` and the `*@zi*.diff` files under
+`build/gpt-6.2-sol-package-opener/`. The selected source and profile are
+unchanged.
 
 The selected-address replay at
 `build/gpt-web-package-sdk-equality-shape/formal/selected.json`
