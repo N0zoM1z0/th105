@@ -215,6 +215,31 @@ and selected replay, and `scale-cil/` for the separately compiled helper
 trials. The selected body still differs at 14 of 417 positions; the glyph
 caller and the other five accepted entries in the COFF unit remain exact.
 
+### The last additive sort can recover the complete row setup
+
+For the grouped `(row - origin + ascent) * pitch`, the decisive sort is
+immediately before `OptFinalPeeps`. That pass turns `-origin` into a
+subtraction from the next term in the sorted list. In the height-slot
+control the ascent address is temporary `0x105`, giving key `0x14008`;
+Y's `0x10080` sorts behind it. Earlier permutations are sorted again.
+Changing just the ascent key to `0x10008` in the debugger puts Y next to
+`-origin` and reproduces all 417 bytes, including the entry loads. The
+unmodified compiler's different entry allocation is a consequence of the
+arithmetic tree in this control.
+
+There is also an unmodified compiler control: expressing the GDI error
+as a widened `bytes + 1` comparison and aligning the scan width by
+subtracting its remainder moves the ascent address to `0x108`. The
+ascent key is now `0x10008`, and 50 consecutive bytes from the origin
+subtraction through the drawing setup match. The wide check and width
+calculation change the first-query sequence, and the full 433-byte result
+does not match. Look for a change to the real query or placement source
+that preserves the native prefix and gives that last sort the same order.
+
+The two controls and the selected replay are in
+`build/gpt-6.2-sol-accent/scale-phases/`. The selected body still differs
+in 14 bytes; all six accepted peers in the unit remain exact.
+
 ### Instruction legalization chooses the pitch load
 
 The ordered, referenced row already reaches `Lower` with Y first and
