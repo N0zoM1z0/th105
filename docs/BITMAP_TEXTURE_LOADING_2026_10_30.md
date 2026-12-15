@@ -32,6 +32,20 @@ scheduling order can be recovered without those allocation changes. See
 `build/gpt-6.2-sol-bitmap-upload/trace/{baseline,late-index}.log` and
 `late-index.diff` in its parent directory.
 
+The late-index trace shows why the change crosses format arms. The
+`destination` web now interferes with the initial RLE 8 run and index,
+losing ESI to the run and EDI to the index. Its ESI/EDI copy preferences
+still exist, but neither register is allowed when `Color` reaches the
+RLE 16 index. That index therefore picks ESI instead of EBX. Forcing only
+the RLE 16 pick back to EBX does not restore the destination web. Typed
+per-format pointers and inlined case helpers still generate the same
+interference when the stride is shared. Moving the real bitmap module to
+its own CIL input also leaves both index placements unchanged. See
+`late-color-control/` under
+`build/gpt-6.2-sol-bitmap-upload/` for the two mask traces and the forced
+pick control. `current-baseline.json` checks the selected 954-byte body,
+both switch maps and the exact loader witness.
+
 ## Start the RLE 24/32 index after `destination` dies (8 bytes, 2026-12-15)
 
 Only **8 of 954 body bytes** now differ once the two `jmp [table+edx*4]`
