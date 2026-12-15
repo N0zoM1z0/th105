@@ -81,6 +81,27 @@ in shared switch tails, not a loop condition. In the worker both waits
 instead jump back to `0x00408256`, where `running_04c` is compared to an
 immediate zero. See `build/goal-100/scan-control-loop-zero.log`.
 
+## The native EBX is a split zero web (2026-12-15)
+
+A `Color` trace of the selected merged link (`local_alloc_probe`-style probe
+run through the worker's own link command) shows one global zero-constant web
+`ffffffd9/1f/c` (31 references) in EBX for the whole function; the readiness
+byte lives in the stack record, so every zero compare uses `bl`. In the target
+EBX holds that zero at entry (both `_controlfp_s` zero arguments and the EH
+state) and through the loop, but BL carries readiness in the render block and
+`xor ebx,ebx` restores the zero on both wait back edges. That is the shape of
+a split global register: c2 has `InsertSplitPoints`/`ColMakeSplitPoint`
+(`0x10b13460`, `0x10b185d0`) and value-aware interference (`ItfCSE*`,
+`0x10b84830..`), which lets two webs with equal values share a register.
+
+A scalar `ready` declared at the loop top or before `try` takes BL and matches
+the render block, but the zero web then starts inside the loop at its first
+use (767 bytes; `bool` 770, `int` 758). Explicit `ready = 0` after either wait
+is a dead store and changes nothing. The record homes also shift by four
+unless the caption array is declared separately, as noted below. Find what
+makes c2 split the zero web around the readiness byte instead of starting a
+new one.
+
 ## Earlier reduction from 790 to 774 bytes: listener removal
 
 Annotating the real removal definition eliminated both `mov [ebp-4], -1`
