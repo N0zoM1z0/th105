@@ -83,7 +83,7 @@ Exporting only the real `draw_rect_int` wrapper, not `draw_rect`, gives the
 same late EDI save with a native COFF wrapper and no Scenario. With the
 wrapper in CIL, VC8 instead puts the rectangle receiver in EAX; retaining
 Scenario does not restore ECX and still adds the frame pad. The wrapper
-at `0x00401260` tail-forwards through ECX in the target. Neither of these
+at `0x00401260` calls `draw_rect` with ECX unchanged, then returns. Neither of these
 linkage changes explains the native frame. See `baseline-*-wrapper-*.diff`
 and `baseline-wrapper-*.diff` in the same directory.
 
@@ -111,6 +111,31 @@ and `baseline%bounds-no-scenario.sw.log` in the same directory. The selected
 comparison in `build/gpt-6.2-sol-rectangle/selected.json` still reports 22
 unequal positions and replays five relative and two absolute fields;
 `binder.json` reports the binder exact.
+
+## Check the line primitive in the binder link
+
+The exact binder link is not a model of the original callers' frame sizes.
+In `exact-first-texture-stage-binding-linked`, both `draw_rect` and `draw_line`
+reach `MdmCanShrinkWrap` with alignment 8 and set the frame-pad flag. That
+relocates the line's vertex stores as well: the link uses `sub esp,0x2c`
+where the native line and its exact COFF build use `sub esp,0x28`. The binder
+has alignment 8 too, but does not set the frame-pad flag and remains exact.
+This separates what the Scenario chain explains for the binder from what
+it reproduces for the two drawing routines. The next alignment candidate
+should preserve the native line frame if it uses the line as a CIL witness.
+
+Constructing the four vertices individually leaves the rectangle's `0x54`
+frame in the Scenario link and late EDI without it. Making the whole strip
+a constructor-owned aggregate saves EDI at entry without Scenario, but
+uses `AND ESP,-8` and changes the argument base to EBP. A 32-bit fill argument
+masked to its low byte, by-value paint bitfields, and a constant member
+pointer to `draw_line` all retain the no-Scenario baseline's late save.
+
+See `build/gpt-6.2-sol-rectangle/binder-route/frame-trio.log` and
+`binder-route/0x00401180.diff` for the shared link. The independent replays
+`line.json` and `binder.json` are exact (148 and 107 bytes); `selected.json`
+still differs at 22 of 395 positions after replaying the five relative and
+two absolute fields.
 
 ## Historical COFF source registration, 2026-11-04
 
