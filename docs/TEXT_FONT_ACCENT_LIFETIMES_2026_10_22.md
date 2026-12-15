@@ -189,6 +189,32 @@ traces and `selected-replay.json`. The selected source remains 14 bytes off
 in the 417-byte body; all six exact peers in `gpt-web-text-font-render`,
 including the 624-byte glyph caller, replay unchanged.
 
+### The width and surface reads separate the scalar row updates
+
+With the first height in the incoming Y slot, a distinct read of the second
+query's width between the origin subtraction and ascent addition keeps a
+plain scalar Y in EBX through both GDI calls, without changing the loops.
+In the diagnostic this width read is volatile. It keeps the subtraction in
+EBX, but VC8 loads ascent into ECX and uses ECX for the sum and product.
+Qualifying the surface-base read as well keeps both row updates in EBX;
+the multiply then loads pitch into a separate register. These variants
+add no data reads, but schedule the existing ones differently from the
+target.
+
+The `__emul` control on the referenced row agrees up to and including the
+in-place ascent addition. Its trace shows a one-operand `imul` with an
+explicit EAX input before allocation, not the native two-operand
+`imul ebx,[esi+0x150]`. Extracting the low half by a four-byte copy does not
+change that choice. Conversely, ordinary multiplication in a separate CIL
+helper inlines back to the same pitch-load and register-multiply sequence.
+The controls narrow the problem to folding the two-operand product into
+the same live row, without changing the query or loop code.
+
+See `build/gpt-6.2-sol-accent/scale-lowering/` for the allocation traces
+and selected replay, and `scale-cil/` for the separately compiled helper
+trials. The selected body still differs at 14 of 417 positions; the glyph
+caller and the other five accepted entries in the COFF unit remain exact.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
