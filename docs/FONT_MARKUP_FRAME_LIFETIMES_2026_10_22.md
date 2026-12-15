@@ -51,6 +51,17 @@ draw shows); the EDX-colored values in the parser all belong to the `/ruby`
 arm. An early `return` in the `<br>` arm rearranges the global registers
 (194 lines).
 
+A consistent model for that state: in the target the string-size loads for the
+`<br>` and Ruby comparisons (`mov ecx,[eax+0x14]` before each counted
+`compare`) and `next_x` are local rotation picks. In our build the size loads
+are global `Color` candidates (keys `14/2/4` and `10/2/4`, both ECX) because
+`markup_is`'s `tag` parameter and `size()` result are named inline symbols, and
+`next_x` is a global candidate (EAX). With the size loads as picks, the
+pointer runs: `<br>` size ECX, `next_x` EDX, dy EAX, Ruby size ECX, Ruby
+snapshot EDX, matching the target. `!compare`, a separate `size_t` local,
+`length()`, a pointer parameter and the `operator==` form (which changes the
+code) all keep the size loads global.
+
 ## Use the native two-coordinate value for the Ruby snapshot
 
 The live and saved positions are now ordinary `TextFontPosition` members at
