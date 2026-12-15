@@ -14,8 +14,8 @@ Row-pair storage, a packed vertex, and passing the first scalar's address do
 not remove the pad. Four named vertex fields instead produce a self-aligned
 frame with `AND ESP,-8`, which the target does not have. Binding the exact
 binder's address without compiling its call chain restores the wrong late
-EDI save. Keep the chain while looking for why the target does not pad its
-local frame.
+EDI save. The chain explains the selected build's save placement, but it
+also pads the independently exact line primitive when both are in CIL.
 
 Local proof: `build/rectangle-current/selected-formal-20.json` and
 `build/rectangle-current/binder-replay-20.json`.
@@ -30,9 +30,9 @@ size that is a multiple of eight. The counter then sets `[0x10D0F870]`
 probe at `0x10c58462` in the real link confirms that `draw_rect` reaches the
 pad only through this counter. The `lea` of the 80-byte `vertices` array
 passed to `DrawPrimitiveUP` is that operand. The target makes the same call
-with `lea ecx,[esp+0xc]`, so whatever the original passed was not an 80-byte
-aggregate symbol. `&vertices[0]` and `&vertices[0].x` still refer to the
-array. Wrapping the array in a struct or union self-aligns the frame
+with `lea ecx,[esp+0xc]`; the instruction does not distinguish an array
+from another source-level owner. In the selected build, `&vertices[0]` and
+`&vertices[0].x` still refer to the array. Wrapping the array in a struct or union self-aligns the frame
 (`AND ESP,-8`). Four separate vertex locals are not valid source: VC8 drops
 the three it cannot see being read. Removing `#pragma fenv_access` doubles
 the residual. Fast trials (compile the IL object, then relink with
@@ -136,6 +136,31 @@ See `build/gpt-6.2-sol-rectangle/binder-route/frame-trio.log` and
 `line.json` and `binder.json` are exact (148 and 107 bytes); `selected.json`
 still differs at 22 of 395 positions after replaying the five relative and
 two absolute fields.
+
+## Nested draw arguments do not explain the eager saves
+
+The VC8 public symbols identify `MscSWGatherLiveness` as the late operand
+scan and the two global inputs to `MdmCanShrinkWrap` as `_Globopt_flag`
+and `_FWvmSafe`. The latter belongs to managed code generation, not a
+native shrink-wrap option. The inliner's `GetCandidateInsertionPoint`
+sets the argument flag `func+0xB0 & 0x10000` only if `SduHoistArgs` produces
+an `OPARGPLACE` after detecting a nested multibyte argument allocation.
+It is not enough for one call to be written inside another.
+
+Passing an inline stream descriptor with a pointer and stride (eight
+bytes) or an outline edge with four coordinates (sixteen bytes) saves EDI
+at entry without Scenario, but the frame trace shows why: VC8 chooses
+its own eight-byte alignment and emits `AND ESP,-8`. Adding the real
+primitive count to the stream or ARGB to the edge gives twelve- and
+twenty-byte records. Both scalarize back to the unaligned baseline,
+including the late save. Moving the factory and consumer to a separate
+CIL input, or binding the texture in a nontrivial descriptor constructor,
+does not set the argument flag either. There is no new calling convention
+to carry into the source.
+
+The traces and focused replays are in
+`build/gpt-6.2-sol-rectangle/arg-hoist/`. The selected rectangle still has
+the `0x54` frame; the separate line and binder units remain exact.
 
 ## Historical COFF source registration, 2026-11-04
 
