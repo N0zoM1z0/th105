@@ -42,19 +42,16 @@ extern ApplicationState g_application_state;
 
 extern "C" void __cdecl application_control_worker()
 {
-    struct WorkerState {
-        unsigned char ready;
-        ApplicationState *owner;
-        unsigned fp_state;
-        void *listener;
-        char title[256];
-    };
-    WorkerState state;
-    state.owner = &g_application_state;
-    state.listener = create_audio_scheduler_listener_event();
+    unsigned char ready;
+    ApplicationState *owner;
+    unsigned fp_state;
+    void *listener;
+    char title[256];
+    owner = &g_application_state;
+    listener = create_audio_scheduler_listener_event();
     ApplicationState &self = g_application_state;
-    _controlfp_s(&state.fp_state, 0, 0);
-    _controlfp_s(&state.fp_state, _RC_UP, _MCW_RC);
+    _controlfp_s(&fp_state, 0, 0);
+    _controlfp_s(&fp_state, _RC_UP, _MCW_RC);
     try {
         while (self.running_04c) {
             unsigned long previous_time = self.timestamp_038;
@@ -70,9 +67,9 @@ extern "C" void __cdecl application_control_worker()
                 self.render_count_044 = 0;
                 self.present_count_048 = 0;
                 if (self.options_08.flag_26) {
-                    wsprintfA(state.title, control_fps_format, control_fps_prefix,
+                    wsprintfA(title, control_fps_format, control_fps_prefix,
                         self.control_fps_030, self.render_fps_03c, self.present_fps_040);
-                    SetWindowTextA(self.window_00, state.title);
+                    SetWindowTextA(self.window_00, title);
                 }
             }
             if (self.options_08.input_enabled_21) {
@@ -121,11 +118,11 @@ extern "C" void __cdecl application_control_worker()
             LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
             {
                 IScene *const scene = self.previous_scene_07c;
-                state.ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
-                state.ready &= self.manager_074->render();
+                ready = scene ? static_cast<unsigned char>(scene->render()) & 1 : 0;
+                ready &= self.manager_074->render();
                 if (self.fade_078)
-                    state.ready &= static_cast<unsigned char>(self.fade_078->render());
-                if (!state.ready)
+                    ready &= static_cast<unsigned char>(self.fade_078->render());
+                if (!ready)
                     goto frame_wait;
             }
 
@@ -134,19 +131,19 @@ extern "C" void __cdecl application_control_worker()
             LeaveCriticalSection(&g_d3d_backend.critical_section_000.critical_section_04);
             if (present_d3d_frame()) {
                 ++self.render_count_044;
-                wait_audio_scheduler_listener_event(state.listener);
+                wait_audio_scheduler_listener_event(listener);
                 continue;
             }
         notify_graphics:
             SetEvent(self.event_060);
         frame_wait:
-            wait_audio_scheduler_listener_event(state.listener);
+            wait_audio_scheduler_listener_event(listener);
         }
     } catch (int) {
-        state.owner->running_04c = false;
+        owner->running_04c = false;
     }
-    _controlfp_s(&state.fp_state, _CW_DEFAULT, 0xffffffffu);
-    remove_audio_scheduler_listener_event(state.listener);
+    _controlfp_s(&fp_state, _CW_DEFAULT, 0xffffffffu);
+    remove_audio_scheduler_listener_event(listener);
 }
 typedef char ControlWorkerMouseSize[sizeof(ControlMouseState20) == 20 ? 1 : -1];
 typedef char ControlWorkerTimestampOffset[offsetof(ApplicationState, timestamp_038) == 0x38 ? 1 : -1];

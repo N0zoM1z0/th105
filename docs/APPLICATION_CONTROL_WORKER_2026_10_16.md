@@ -81,6 +81,21 @@ in shared switch tails, not a loop condition. In the worker both waits
 instead jump back to `0x00408256`, where `running_04c` is compared to an
 immediate zero. See `build/goal-100/scan-control-loop-zero.log`.
 
+## Separate locals replace the worker record (2026-12-15)
+
+The worker now declares `ready`, `owner`, `fp_state`, `listener` and `title`
+as ordinary locals instead of one `WorkerState` record. In the real merge it
+emits 767 bytes against 771 with 36 shape edits (from 769 and 55): the
+readiness byte lives in BL, and the owner, FP word, listener and caption keep
+their native homes (`ebp-0x124`, `-0x120`, `-0x11C`, `-0x118`). The order of
+the declarations, and declaring `ready` at the loop top instead, change
+nothing. What remains: the zero register starts inside the loop instead of
+before `_controlfp_s` (the two zero arguments and the EH state are
+immediates), the FPS caption pushes the published samples from registers
+instead of reloading `control_fps_030`, and the tail has one handle load and
+no `xor ebx,ebx` after the waits. The scene-lifecycle unit that compiles the
+same source stays exact.
+
 ## The native EBX is a split zero web (2026-12-15)
 
 A `Color` trace of the selected merged link (`local_alloc_probe`-style probe
