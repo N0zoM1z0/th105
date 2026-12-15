@@ -52,6 +52,20 @@ before the metrics, after them or just before the bounds check gives 347 to
 373: the operand order comes from c2's canonicalization, not from Y's symbol
 number.
 
+A small standalone COFF function with the same shape (a struct field `a`, an
+address-taken local `m.y`, a parameter `y`, bounds `m.x + bt + y` and
+`bt + y` with `bt = a - m.y`) reproduces the native code exactly when Y keeps
+a register: both bounds and `sub y,[m.y]; add y,[a]; imul y,[p]` in place,
+whether written as one tree or as plain `y -= ...; y += ...; y *= ...`
+statements. Written through `int &v = y`, the same statements commute the
+multiply (`mov reg,[p]; imul reg,y`). So the reference in the selected
+source is what costs the multiply order; plain statements are the native
+shape. In the full accent they fail only because VC8 merges them into one
+tree, Y keeps three references, and the bytes (EBX) and width (EBP) webs
+outrank it, leaving Y in its parameter slot. The target's Y must therefore
+outrank the width web some other way. Local copies of Y, or a single local
+for the whole chain, do not.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
