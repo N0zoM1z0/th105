@@ -10,6 +10,15 @@ only at `0x0041AEAE..B1`: RLE 8 emits `xor edi,edi` before `shr ecx,1`.
 The explicit row pointer of the previous section is no longer needed, and
 sharing the index with RLE 8 is neutral.
 
+A trace of `SchComputeStaticPriority` (`c2.dll:0x10c71f00`, probe at
+`0x10c720af`) shows that in the RLE 8 entry block the index clear and
+`shr ecx,1` have the same height (4) and priority (5120), so the ready list
+keeps IR order. Emitting the native order needs the index assignment after
+`word_stride`, but every such placement (declaration early or late, any
+type, any order of the other initializers, RLE 16 written either way)
+renumbers the symbols and changes the interference of the RLE 8 and RLE 16
+index webs, costing about 200 listing lines.
+
 ## Start the RLE 24/32 index after `destination` dies (8 bytes, 2026-12-15)
 
 Only **8 of 954 body bytes** now differ once the two `jmp [table+edx*4]`
