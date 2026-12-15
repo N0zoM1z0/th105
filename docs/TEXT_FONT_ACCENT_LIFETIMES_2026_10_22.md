@@ -19,9 +19,9 @@ step-by-step `bottom` are gone. The function now has **14 differences in 417
 bytes** (from 68): the target subtracts the origin before adding the ascent,
 and everything else matches, including the in-place `imul ebx,[esi+0x150]`.
 
-Each other arrangement breaks something else, because VC8 sorts commutative
-operands by complexity before symbol number, so a memory operand goes left of
-the referenced `vertical`:
+The other arrangements break something else. In the early sort, a font-field
+read is heavier than the referenced `vertical`. Reversing that sort alone
+[does not change the emitted arithmetic](#reusing-the-incoming-y-slot-for-height-restores-the-entry-registers):
 
 - `-= origin; += ascent; *= pitch` (any multiply spelling, a pitch local or a
   pitch reference) loads the pitch into EAX first: 71 bytes.
@@ -151,6 +151,20 @@ same results as the corresponding private-layout trials.
 See `compact-height-uses-y-home-borrow-early.{json,height-owner.log}` and
 `height-owner-selected.json` in `build/gpt-6.2-sol-accent/`. The selected
 source is unchanged at 14 differences; the 624-byte glyph caller is exact.
+
+Changing the early operand order is not enough. In the height-slot variant,
+reversing the two leaves of the grouped add at `OptLeftWeightTree` puts Y
+first all the way into lowering at `c2.dll:0x10BB5F60`. Exchanging the weights
+there as well still produces the same 417-byte payload after relocation
+replay. The same diagnostic on the multiply in the separate-statement form
+also leaves the payload unchanged. Before `Color`, lowering has already
+loaded the ascent (grouped form) or pitch (separate form) into an arithmetic
+temporary. An inline helper returning an updated row reference preserves the
+in-place add but still uses that temporary for the multiply; the by-value
+helper preserves the grouped form's extra ascent load. Look for a source
+shape that keeps the arithmetic destination tied to Y, rather than another
+way to reverse the early sort. See `{add,mul}.row-late-weight.{log,json}`
+and `row-lowering-selected.json` in `build/gpt-6.2-sol-accent/`.
 
 ## Destination offset order (2026-12-09)
 
