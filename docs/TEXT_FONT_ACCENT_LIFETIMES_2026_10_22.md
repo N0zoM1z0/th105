@@ -128,6 +128,30 @@ with `memset` is byte-neutral in the selected form and does not change either
 failed product shape. See `{baseline,native-ref,compact}.color.log` and
 `baseline-memset.json` in `build/gpt-6.2-sol-accent/`.
 
+### Reusing the incoming Y slot for height restores the entry registers
+
+The target loads Y into EBX on entry, then saves the first query's height
+in Y's incoming stack slot. A scratch version makes that lifetime explicit:
+copy Y on entry, assign the first height to the old parameter, and bind a
+reference to that height. With the native-order grouped product, this keeps
+Y in EBX and the byte count in EBP. The comparison is exact through the
+second query and the origin subtraction, then differs at `0x00411EA6`:
+VC8 loads the ascent into EAX and uses EAX for the sum and product. The
+remaining 66 differences in the complete body include the shifted loop
+preheader. A height value rather than a reference loses the entry allocation.
+
+The `Color` trace puts Y ahead of the byte count (`0x76` versus `0x72`),
+reversing their order in the plain grouped trial (`0x60` versus `0x6E`).
+The ascent still loads into EAX after global allocation. That separates the
+entry-lifetime problem from the add's operand order: raising Y's priority
+alone cannot fold the ascent load into `add ebx,[esi+0x13c]`. Using the
+pinned SDK's actual `GLYPHMETRICS`, `MAT2` and GDI declarations gives the
+same results as the corresponding private-layout trials.
+
+See `compact-height-uses-y-home-borrow-early.{json,height-owner.log}` and
+`height-owner-selected.json` in `build/gpt-6.2-sol-accent/`. The selected
+source is unchanged at 14 differences; the 624-byte glyph caller is exact.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
