@@ -94,8 +94,20 @@ incoming order directly: the straight-line function and the one that computes
 early-return version and a register-passed Y pass `[-origin, ascent, y]`. The
 source spelling of the chain does not change this (six orders tried), and Y's
 SSA definition (a register copy or the preceding call) does not decide it
-either. The order is fixed by an earlier canonicalization that is still
-unidentified; that is the next thing to trace.
+either.
+
+The incoming order comes from `FactCanonSort` (`0x10b26860`), called by
+`OptTree` before `Factoring`. It gives every operand a key in its `+0x10`
+field: `OptNodeComplexity << 16` plus a dependency bit mask (for a symbol,
+the value at `[sym+0x14]+0x10` when `[sym+0x14]+0x1c == 2`; for an
+indirection, the mask of its base). The list is then ordered by descending
+key. A probe at `0x10b2696e` gives, in the plain accent and in the
+early-return standalone function, Y = `0x10020` and the ascent load =
+`0x14008`: the address `font + 0x13c` has become a CSE temporary whose mask
+adds bit `0x4000` to font's `0x8`, so it sorts above Y. In the straight-line
+standalone function that address is not a temporary (`0x10008`) and Y sorts
+first. A natural source must therefore keep the ascent address from becoming
+that temporary (or give Y a higher mask bit) while keeping the early return.
 
 ## Destination offset order (2026-12-09)
 
