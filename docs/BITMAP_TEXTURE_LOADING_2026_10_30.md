@@ -1,5 +1,28 @@
 # Bitmap texture fallback and pixel upload source
 
+## Separate raw row cursors bring the uploader to 47 differences (2026-12-15)
+
+The uploader now differs in **47 of 954 body bytes**; both switch tables still
+match after rebasing. Two changes do it together:
+
+- The raw 8- and 16-bit arms copy `destination` into a row pointer before
+  their loops and advance that pointer, as the raw 24/32-bit arm already did.
+  In raw 8 the copy precedes the source load and the height test, which gives
+  the native `mov edi,esi; mov esi,[eax+1Ch]` and leaves `destination` in ESI
+  for every arm.
+- The RLE 16-bit arm uses the same guarded `do`/`while` row loop as the
+  RLE 24/32-bit arm.
+
+Either change alone is worse (60 to 137 differences), because the
+`destination` web then loses ESI to the raw 8-bit source. What remains is the
+early `xor edi,edi` in RLE 8, the RLE 16 spill homes for Y and the row
+(`[esp+10h]`/`[esp+28h]` swapped), and in RLE 24/32 the index/pixel EBX/EDI
+swap plus the row and stride homes. Plain `count`/`index` locals, a local row
+pointer instead of the shared `rle_row`, a `for` loop in RLE 24/32, and moving
+`++y` around the row step leave 50 to 185 differences. All 31 functions in
+`exact-first-csv-file-loading` and the CNumber initializer unit keep their
+results.
+
 ## Recover the bitmap class used by the texture loader
 
 `CBitmapData` is a global class in the target. Keeping `th105::CBitmapData`

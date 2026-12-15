@@ -69,8 +69,10 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             RlePosition position = {0, 0};
             int run = source[0];
             unsigned short color = source[1];
+            int y = 0;
+            if (y >= bitmap->field_0c) break;
             rle_row = destination;
-            for (int y = 0; y < bitmap->field_0c; ++y) {
+            do {
                 int x = 0;
                 if (x < bitmap->field_08) {
                     unsigned short *pixel = static_cast<unsigned short *>(rle_row);
@@ -87,8 +89,9 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                         ++pixel;
                     } while (++x < bitmap->field_08);
                 }
+                ++y;
                 rle_row = static_cast<unsigned short *>(rle_row) + word_stride;
-            }
+            } while (y < bitmap->field_0c);
             break;
         }
         case 24: case 32: {
@@ -127,15 +130,15 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
         unsigned dword_stride;
         switch(format) {
         case 8: {
+            unsigned short *row = static_cast<unsigned short *>(destination);
             word_stride=pitch/2;
             int y = 0;
-            if (y >= bitmap->field_0c) break;
             const unsigned char *source=bitmap->buffer_1c;
+            if (y >= bitmap->field_0c) break;
             do {
-                unsigned short *row = static_cast<unsigned short *>(destination);
                 for(int x=0;x<bitmap->field_08;++x)
                     row[x]=bitmap->palette_18[source[x]];
-                destination = row + word_stride;
+                row += word_stride;
                 source += bitmap->field_10;
             } while (++y < bitmap->field_0c);
             break;
@@ -145,11 +148,11 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             dword_stride = pitch / 4;
             int width = bitmap->field_08 >> 1;
             int source_stride = bitmap->field_10 >> 1;
+            unsigned *row = static_cast<unsigned *>(destination);
             for (int y = 0; y < bitmap->field_0c; ++y) {
-                unsigned *row = static_cast<unsigned *>(destination);
                 for (int x = 0; x < width; ++x)
                     row[x] = bitmap_buffer_field<unsigned>(source, x);
-                destination = row + dword_stride;
+                row += dword_stride;
                 source += source_stride * static_cast<int>(sizeof(unsigned));
             }
             break;
