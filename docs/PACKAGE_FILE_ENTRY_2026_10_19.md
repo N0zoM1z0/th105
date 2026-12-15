@@ -1,5 +1,38 @@
 # Package-entry opener, 2026-10-19
 
+## The residual is one local-register rotation step
+
+The two filename loads before `_stricmp` are EAX and ECX in the target. With the
+named `name` local both loads share one symbol, which global coloring puts in
+EAX. Without the local they become two local temporaries, and VC8's EAX/ECX/EDX
+rotation (see [VC8 source-shape patterns](VC8_SOURCE_SHAPE_PATTERNS.md))
+assigns them. Writing the loop as
+
+```cpp
+if (node->next_10) {
+    for (; _stricmp(node->path_00, path) != 0; node = node->next_10) {
+        if (!node->next_10)
+            return 0;
+    }
+}
+```
+
+keeps the native loop layout and the callee-saved path in EBX. Every later
+temporary is then exactly one rotation step early: EDX/EAX for the names, ECX
+for the size, and so on. Moving the rotation pointer to EAX before the first
+name load in the real LTCG link makes all 356 bytes exact. So the target makes
+one more local pick between the checked iterator's `_Ptr` load (ECX at
+`0x0041C00E`) and the first name load. The only instruction there is the node
+initialization `mov esi,[esp+0x14]; add esi,0x10`. In our build that load takes
+ESI from a preference set by `lea node, [t+0x10]`, because `node` is already
+ESI after global coloring, so the pointer does not move. If the target's
+`node` were a local temporary, its pick would skip the caller-saved registers
+across `_stricmp`, take ESI and reset the pointer to EAX, which is exactly the
+missing step. `while` loops, a `next` temporary, comparison spellings, and
+`node` initialized through a reference, a `value_type` reference, an iterator
+copy or a separate const pointer all give the same one-step-early result;
+dropping the local from the original `for (;;)` loop changes the loop layout.
+
 ## Retain the ordinary owned filename pointer
 
 The pointer-sized `PackageFilename` accessor wrapper is not required for
