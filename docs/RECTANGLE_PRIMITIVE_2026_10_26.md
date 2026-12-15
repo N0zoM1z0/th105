@@ -70,6 +70,15 @@ features belongs in a rectangle routine, so the inherited-alignment route,
 with vertex storage that does not trigger the pad, remains the likelier
 explanation.
 
+Keeping the genuine `draw_line` definition in CIL without Scenario still
+saves EDI only in the outline arm. In the same link, passing the result of
+an inlined fill-and-bind helper directly to `submit_primitive` is no
+better: the emitted rectangle is unchanged. Leaving the fill out of line
+makes EDI hold the returned stream across the binder, so both entry saves
+and `sub esp,0x50` are present, but the fill call replaces the native vertex
+stores. The nested-call spelling alone does not reproduce the native frame.
+See the `*-no-scenario.diff` controls in `build/gpt-6.2-sol-rectangle/`.
+
 ## Historical COFF source registration, 2026-11-04
 
 The first source-present COFF probe emitted 394 bytes against 395 native,

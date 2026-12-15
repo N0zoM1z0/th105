@@ -96,20 +96,20 @@ source spelling of the chain does not change this (six orders tried), and Y's
 SSA definition (a register copy or the preceding call) does not decide it
 either.
 
-The incoming order comes from `FactCanonSort` (`0x10b26860`), called by
-`OptTree` before `Factoring`. It gives every operand a key in its `+0x10`
-field: `OptNodeComplexity << 16` plus a dependency bit mask (for a symbol,
-the value at `[sym+0x14]+0x10` when `[sym+0x14]+0x1c == 2`; for an
-indirection, the mask of its base). The list is then ordered by descending
-key. A probe at `0x10b2696e` gives Y = `0x10020` in every version. The
-ascent load's base is a compiler temporary for `font + 0x13c` (defined by an
-add) in all of them, but its key differs: `0x10008` in the straight-line
-standalone function, so Y sorts first, and `0x14008` in the early-return
-standalone function and in the plain accent, so the ascent sorts above Y. The
-extra `0x4000` is the temporary's dependency bit; what assigns that bit is the
-next thing to trace (the writer of `[sym+0x14]+0x10`). A natural source must
-keep that bit off the ascent temporary, or give Y a higher bit, while keeping
-the early return.
+The incoming order comes from `FactCanonSort` (`0x10b26860`), which sorts the
+keys at operand `+0x10` in descending order. The extra `0x4000` is **not**
+a dependency flag: `[sym+0x14]` is null for both Y and the ascent-address
+symbol in these cases. The fallback at `0x10bb6803` shifts a compiler
+temporary's number left by six, and the based operand at `0x10bb67bd`
+shifts that result left by eight before truncating to 16 bits and adding the
+operand tag. The `font + 0x13c` temporary is `0x80` in `v1.cpp` and `0x81`
+in `w5.cpp`, giving `0x10008` and `0x14008` respectively. Y stays
+`0x10020`. The full plain accent's temporary is `0x105`, also giving
+`0x14008`. Equivalent source can change this key without changing Y's own
+symbol number. For example, `bytes + 1u == 0` changes the factoring trace,
+but VC8 emits `lea; test` rather than the native first `cmp`, and Y still
+lacks its early EBX home. See the `MASKRAW` lines under
+`build/gpt-6.2-sol-accent/`.
 
 Spelling the ascent through `const int &ascent = font->font_ascent_13c`, or
 through a second `font` pointer in the chain or in `bearing_top`, leaves the
