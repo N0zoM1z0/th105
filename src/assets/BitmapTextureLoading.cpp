@@ -28,8 +28,8 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
         int index;
     };
     void *destination = bits;
-    void *rle_row;
     unsigned word_stride;
+    unsigned dword_stride;
     if(bitmap->explicit_size_14) {
         switch(format) {
         case 8: {
@@ -71,11 +71,10 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
             unsigned short color = source[1];
             int y = 0;
             if (y >= bitmap->field_0c) break;
-            rle_row = destination;
             do {
                 int x = 0;
                 if (x < bitmap->field_08) {
-                    unsigned short *pixel = static_cast<unsigned short *>(rle_row);
+                    unsigned short *pixel = static_cast<unsigned short *>(destination) + y * word_stride;
                     do {
                         ++position.count;
                         *pixel = color;
@@ -90,23 +89,21 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                     } while (++x < bitmap->field_08);
                 }
                 ++y;
-                rle_row = static_cast<unsigned short *>(rle_row) + word_stride;
             } while (y < bitmap->field_0c);
             break;
         }
         case 24: case 32: {
-            const unsigned char *source = bitmap->buffer_1c;
-            unsigned stride = pitch / 4;
+            const unsigned *source = reinterpret_cast<const unsigned *>(bitmap->buffer_1c);
+            dword_stride = pitch / 4;
             RlePosition position = {0, 0};
-            int run = bitmap_buffer_field<int>(source, 0);
-            unsigned color = bitmap_buffer_field<unsigned>(source, 1);
+            int run = source[0];
+            unsigned color = source[1];
             int y = 0;
             if (y >= bitmap->field_0c) break;
-            rle_row = destination;
             do {
                 int x = 0;
                 if (x < bitmap->field_08) {
-                    unsigned *pixel = static_cast<unsigned *>(rle_row);
+                    unsigned *pixel = static_cast<unsigned *>(destination) + y * dword_stride;
                     do {
                         ++position.count;
                         *pixel = color;
@@ -114,20 +111,18 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                             position.index += 2;
                             position.count = 0;
                             if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
-                            run = bitmap_buffer_field<int>(source, position.index);
-                            color = bitmap_buffer_field<unsigned>(source, position.index + 1);
+                            run = source[position.index];
+                            color = source[position.index + 1];
                         }
                         ++pixel;
                     } while (++x < bitmap->field_08);
                 }
                 ++y;
-                rle_row = static_cast<unsigned *>(rle_row) + stride;
             } while (y < bitmap->field_0c);
             break;
         }
         }
     } else {
-        unsigned dword_stride;
         switch(format) {
         case 8: {
             unsigned short *row = static_cast<unsigned short *>(destination);

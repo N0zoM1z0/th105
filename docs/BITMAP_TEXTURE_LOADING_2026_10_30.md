@@ -1,5 +1,23 @@
 # Bitmap texture fallback and pixel upload source
 
+## Index every RLE row from `destination` (31 differences, 2026-12-15)
+
+The uploader now differs in **31 of 954 body bytes**. All three RLE arms
+compute their pixel pointer as `destination + y * stride`, as the 8-bit arm
+already did, so VC8 strength-reduces it into the native row cursor that is
+stored after the stride doubling. The 16-bit arm uses the function-scope
+`word_stride`, and the 24/32-bit arm now uses the function-scope
+`dword_stride` shared with the raw 16- and 24/32-bit arms; the shared
+`rle_row` is gone. RLE 16 is now exact, and every RLE 24/32 spill home
+matches. A local `stride` or `word_stride` in RLE 24/32 leaves its homes
+shifted (50 lines of listing difference against 26).
+
+Two clusters remain: RLE 8 clears its index before `shr ecx,1` instead of
+after, and RLE 24/32 swaps index and pixel between EBX and EDI. Function-scope
+`x` or `y` across the arms, an unsigned run, and memcpy instead of typed run
+reads leave the same or worse state. Moving the RLE 8 `index` initialization
+or the `word_stride` assignment changes the whole allocation (190 to 210).
+
 ## Separate raw row cursors bring the uploader to 47 differences (2026-12-15)
 
 The uploader now differs in **47 of 954 body bytes**; both switch tables still
