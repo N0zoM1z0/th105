@@ -23,6 +23,14 @@ pointer instead of the shared `rle_row`, a `for` loop in RLE 24/32, and moving
 `exact-first-csv-file-loading` and the CNumber initializer unit keep their
 results.
 
+The RLE 24/32 residual does not depend on declaration order or scope. All 24
+orders of its stride, position, run and color setup, and every combination of
+moving its Y, X, stride, pixel and position to function scope, stay at 47
+bytes. Typed `const unsigned *` run reads are also neutral. A local RLE 16
+row instead of the shared `rle_row` gives RLE 16 the native Y/row homes but
+moves the row store above the height test and shifts every RLE 24/32 home
+(52 lines of listing difference against 50).
+
 ## Recover the bitmap class used by the texture loader
 
 `CBitmapData` is a global class in the target. Keeping `th105::CBitmapData`
