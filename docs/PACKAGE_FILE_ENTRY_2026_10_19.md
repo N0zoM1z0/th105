@@ -40,6 +40,40 @@ on the `_Ptr` load in a debugger gives that load EDX and makes every later
 temporary match. So the target needs exactly one extra local pick there, or
 two fewer before it.
 
+## A named first comparison leaves one rotation step
+
+Writing the first comparison through a named local and the rest as a
+`do`/`while` loop keeps the native loop layout:
+
+```cpp
+if (node->next_10) {
+    const char *name = node->path_00;
+    if (_stricmp(name, path) != 0) {
+        do {
+            node = node->next_10;
+            if (!node)
+                return 0;
+        } while (_stricmp(node->path_00, path) != 0);
+    }
+}
+```
+
+Global coloring gives `name` EAX, so the first load matches. The second load
+is a local temporary at rotation pointer EDX and takes EDX instead of ECX
+(28 lines of difference). Moving the pointer back to ECX at that load in the
+real link makes all 356 bytes exact. A `goto` loop, `char *` or a separately
+named first comparison give the same state; a `while` that reloads `name`
+merges both loads into one symbol again.
+
+The pre-allocation IR shows why the earlier `_Ptr` reload cannot simply be
+removed: the iterator's `_Ptr` field is itself a candidate symbol, but `find`
+writes the iterator through its hidden return pointer, so the field stays in
+memory. The local pass then reloads it once for the checked `_Ptr != _Myhead`
+test (ECX, a rotation pick) and once for `node` (ESI, by preference from
+`lea node,[t+0x10]`). Binding the result to a `const iterator &` changes
+nothing. The missing step must therefore come from a pick with EDX
+unavailable, or from a construct not yet identified.
+
 ## Retain the ordinary owned filename pointer
 
 The pointer-sized `PackageFilename` accessor wrapper is not required for
