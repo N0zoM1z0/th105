@@ -72,6 +72,12 @@ the affected function.
 - `build/tools/stack_colors.py`, `shrinkwrap_gate.py` and
   `shrinkwrap_locations.py` trace allocation and saves. `callers_up.py` and
   `aligned_ancestors.py` find candidate caller paths in the target.
+- `build/tools/ltcg_trial.sh STEM SRC VARIANT ADDR SIZE SYMBOL` recompiles one
+  LTCG unit's IL object with `VARIANT` in place of `SRC`, relinks it through
+  `link_trace.py` (optionally with `PROBE=...`) and diffs `SYMBOL` against the
+  target with `linked_sbs.py`. It restores `SRC` and needs a prior full build of
+  the unit; a trial takes a few seconds instead of a full unit build.
+  `local_alloc_probe.py` also accepts a symbol address in `GFORCE`.
 - `build/tools/c2_trace.py SOURCE FUNCTION LOG` compiles one source with the
   pinned `cl` under GDB and logs the `Color` choices for a function. With
   `GDBSCRIPT=build/tools/probes/local_alloc.gdb` (function filter in
