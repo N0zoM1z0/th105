@@ -88,6 +88,15 @@ produced; the early return changes that incoming order, not the counts. An
 operand that occurs twice within the same chain would sort first, but the
 native expression has no repeated leaf.
 
+Printing the list at `0x10b264ec` (just before `MscMergeSort`) shows the
+incoming order directly: the straight-line function and the one that computes
+`bearing_top` before the early return pass `[-origin, y, ascent]`; the
+early-return version and a register-passed Y pass `[-origin, ascent, y]`. The
+source spelling of the chain does not change this (six orders tried), and Y's
+SSA definition (a register copy or the preceding call) does not decide it
+either. The order is fixed by an earlier canonicalization that is still
+unidentified; that is the next thing to trace.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
