@@ -26,6 +26,12 @@ index out of `RlePosition`, whether local, function-scope or shared with the
 RLE 8 index, does give it EDI but moves the source to EBX and the pixel to
 EBP (72 listing lines); sharing the whole position with RLE 8 is worse (98).
 
+All 120 orders of the RLE 8 `count`, `index`, `color`, `word_stride` and `y`
+initializations leave the early index clear: three keep the current 26
+listing lines and the rest give 78 to 208. Typed `const unsigned *` reads in
+the raw 16- and 24/32-bit arms are neutral; indexing their rows from
+`destination` like the RLE arms costs 158 to 210.
+
 ## Separate raw row cursors bring the uploader to 47 differences (2026-12-15)
 
 The uploader now differs in **47 of 954 body bytes**; both switch tables still
