@@ -40,6 +40,22 @@ on the `_Ptr` load in a debugger gives that load EDX and makes every later
 temporary match. So the target needs exactly one extra local pick there, or
 two fewer before it.
 
+## The named loop needs only its loop filename web in ECX
+
+With the selected named `for (;;)` loop, `name` has two global webs: the first
+comparison (`c/2/4`, EAX) and the loop comparison (`18/2/8`, also EAX). Forcing
+only the loop web to ECX in the real LTCG link (`GFORCE=18/2/8#1=2` with an
+occurrence-aware copy of the probe) makes all 356 bytes exact; nothing else
+moves. Its cost table is empty: the neighbors are the fixed frame record and
+`path`, whose EAX preference does not count because `path` cannot use EAX
+across the calls. So the target must give that web a live neighbor that wants
+EAX or is pinned to it, or an ECX preference of its own (see
+[how `Color` breaks ties](VC8_SOURCE_SHAPE_PATTERNS.md)). Two separately named
+filename locals, a named comparison result, a `bool` or named-`next` guard,
+`!= NULL`, an inline lookup helper (which drops the aligned frame), a
+`const_iterator`, an assigned iterator and a plain `unsigned long *` offset
+output all change the layout or leave the same two-byte state.
+
 ## A named first comparison leaves one rotation step
 
 Writing the first comparison through a named local and the rest as a

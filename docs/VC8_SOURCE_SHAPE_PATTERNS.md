@@ -53,6 +53,23 @@ every constructor and acquisition spelling tried. Run `build/tools/c2_trace.py` 
 `WATCH=name=address,...` to log each write to a record's `+0x0C`; record
 addresses repeat between runs of the same compile.
 
+**How `Color` breaks ties between free registers.** Before choosing, the
+cost routine at `c2.dll:0x10b14b70` clears a per-register weight table at
+`0x10d14f10` and walks the candidate's interference neighbors. For each
+neighbor whose field `+0x40` is positive, every preference edge of that
+neighbor (`+0x38` list: target register record, amount) adds its amount to the
+candidate's weight for that register, but only if the register is in the
+neighbor's own allowed set. A neighbor that can use exactly one register adds
+`+0x40 * 100` to that register. The candidate's own preference edges then
+subtract their amounts. `Color` takes the lowest weight in the order EAX, ECX,
+EDX, ESI, EDI, EBX, EBP. So a free EAX loses only when a live neighbor wants
+it, when a neighbor is pinned to it, or when the candidate prefers another
+register; with no such edge the first free register wins. Log these terms with
+breakpoints at `0x10b14bd2` (neighbor, its `+0x40` and preferences),
+`0x10b14c2c` (neighbor preference added), `0x10b14caa` (single-register
+neighbor) and `0x10b14d59` (own preference). Create software breakpoints after
+`c2.dll` loads: the probe already uses hardware slots.
+
 **Inline wrapper constructors add invisible coloring candidates.** An inline
 constructor whose only work is to call an out-of-line member or base
 constructor emits no extra code. Its adjusted `this` is still a separate
