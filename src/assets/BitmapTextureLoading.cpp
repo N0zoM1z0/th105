@@ -33,21 +33,24 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
     if(bitmap->explicit_size_14) {
         switch(format) {
         case 8: {
+            word_stride = pitch / 2;
             const unsigned char *source=bitmap->buffer_1c;
             unsigned run = source[0];
             unsigned count = 0;
             int index=0;
             unsigned short color=bitmap->palette_18[source[1]];
-            word_stride=pitch/2;
             int y = 0;
             if (y >= bitmap->field_0c) break;
+            // Reload the locked base before reusing bits as the pixel cursor.
+            unsigned short *const pixels =
+                static_cast<unsigned short *>(static_cast<void *const volatile &>(bits));
             do {
                 int x = 0;
                 if (x < bitmap->field_08) {
-                    unsigned short *pixel = static_cast<unsigned short *>(destination) + y * word_stride;
+                    bits = pixels + y * word_stride;
                     do {
                         ++count;
-                        *pixel = color;
+                        *static_cast<unsigned short *>(bits) = color;
                         if (count >= run) {
                             index += 2;
                             count = run < count;
@@ -56,7 +59,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                             color = bitmap->palette_18[source[index+1]];
                         }
                         ++x;
-                        ++pixel;
+                        bits = static_cast<unsigned short *>(bits) + 1;
                     } while (x < bitmap->field_08);
                 }
                 ++y;

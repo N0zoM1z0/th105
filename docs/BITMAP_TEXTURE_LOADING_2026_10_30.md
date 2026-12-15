@@ -1,6 +1,29 @@
 # Bitmap texture fallback and pixel upload source
 
-## Only the RLE 8 index clear remains (4 bytes, 2026-12-15)
+## Exact: reload the RLE 8 base before advancing `bits`
+
+`TextureFileLoading::upload` at `0x0041AE60` matches all 954 callable bytes
+and the full 1,041-byte payload in `exact-first-csv-file-loading`. Both
+four-entry jump tables, both 25-byte index maps, their alignment, and all
+four dispatch address fields compare. The exact 1,106-byte loader at
+`0x00409080` witnesses the private call at `0x0040946D` and retains its
+cleanup EH.
+
+RLE 8 copies the incoming locked base after the height check (`0x0041AEC3`),
+then advances the by-value `bits` argument as the pixel cursor. The volatile
+read preserves that second load; the saved base is used to start each row.
+Reloading without reusing `bits` did not recover the native stack homes.
+With both in place, setting the word stride at the start of the case gives
+`shr ecx,1` before `xor edi,edi` without changing the other arms. No caller,
+ABI, layout, or comparison settings changed.
+
+Replay with `scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json`,
+then `scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0041AE60 --address 0x00409080 --json`.
+The report is `build/gpt-6.2-sol-bitmap-upload/exact-upload-loader.json`.
+The same build rechecked the other 24 accepted comparisons in the unit;
+the CNumber unit that shares `ScriptFileLoading.cpp` also remains exact.
+
+## Earlier: isolate the four-byte RLE 8 index-clear residual
 
 With plain `count` and `index` in RLE 24/32 (index before the height test,
 count after it), the pixel pointer can go back to `destination + y *
@@ -27,8 +50,7 @@ after the pitch division is a different case: both zero definitions reach
 `Color`, the index stays in EDI, and the shift precedes the clear as in the
 target. The shorter index lifetime leaves EDI available during the initial
 palette reads. The same trial colors `destination` to EBP instead of ESI and
-moves the RLE 16 index from EBX to ESI. Keep the early birth until the native
-scheduling order can be recovered without those allocation changes. See
+moves the RLE 16 index from EBX to ESI. See
 `build/gpt-6.2-sol-bitmap-upload/trace/{baseline,late-index}.log` and
 `late-index.diff` in its parent directory.
 
