@@ -20442,7 +20442,7 @@ source = "src/assets/TextFontRender.cpp"
 object = "build/match-units/GptWeb_TextFontRender.obj"
 profile = "vc8-sp1-probe-o2-ob1"
 enable_gs = true
-notes = "Native COFF glyph, accent and font helpers. The parser and renderer are compared together in exact-first-text-font-renderer; see docs/FONT_MARKUP_FRAME_LIFETIMES_2026_10_22.md."
+notes = "Native COFF glyph, accent and font helpers. Accent 0x00411DF0 matches all 417 bytes with the measurement DC read before the incoming Y copy. The parser and renderer are compared together in exact-first-text-font-renderer; see docs/TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md."
 
 [[units.gpt-web-text-font-render.functions]]
 address = "0x00411B80"

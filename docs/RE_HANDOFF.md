@@ -7,11 +7,14 @@ whole-PE placement, folding, or global-data layout.
 
 ## Resume from the live ledgers
 
-The remaining authored functions are listed below. The
+Only the package opener remains. The
 [bitmap uploader](BITMAP_TEXTURE_LOADING_2026_10_30.md#exact-reload-the-rle-8-base-before-advancing-bits)
 matches all 1,041 bytes of its linked payload, including both dispatches.
 The [rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md#exact-pass-the-borrowed-vertex-stream-by-value)
 matches all 395 bytes with the native `0x50` frame and both entry saves.
+The [accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#exact-read-the-measurement-dc-before-copying-y)
+matches all 417 bytes; the six COFF peers and the accepted functions in both
+linked font units still match.
 
 ```sh
 git status --short --branch
@@ -43,7 +46,6 @@ probes) are the fastest way to see why VC8 picks a register or an order.
 | Target | Unit | Current comparison and next useful question |
 | --- | --- | --- |
 | [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. A volatile first successor read supplies the missing rotation and matches the last 196 bytes, but replaces the memory compare with a load and test. Look for source that preserves the native guard while advancing the rotation, or leaves ECX available after the checked `_Ptr` load. |
-| [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#the-last-additive-sort-can-recover-the-complete-row-setup) | `gpt-web-text-font-render` | 14 of 417 bytes: the origin subtraction and ascent addition are swapped. The grouped height-slot variant reaches 417/417 if the last additive sort puts Y ahead of ascent. An unmodified build gets that order with ascent temporary `0x108` instead of `0x105`, but changes the first-query code. Find a source form that keeps the native prefix as well. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful

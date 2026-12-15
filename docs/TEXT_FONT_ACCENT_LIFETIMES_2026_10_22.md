@@ -1,9 +1,32 @@
 # Accent clipping bearing and coverage lifetime
 
+## Exact: read the measurement DC before copying Y
 
-## Add the ascent, then multiply the origin difference
+`TextFont_draw_text_accent_dot` (`0x00411DF0`) matches all 417 bytes in
+`gpt-web-text-font-render`. Read the measurement DC through a volatile
+reference to the actual member and copy its value before saving incoming Y.
+After the query, save height in the old Y slot before reading width. The fetch
+still reloads the DC and overwrites the same metrics buffer; the destination
+row uses the fetch origin in `(row - origin + ascent) * pitch`.
 
-The selected source now writes
+In the pinned VC8 COFF build, `HshInsertEntry` assigns a temporary to the
+ordinary DC load, but not to the volatile load. The ascent address moves
+from `0x105` to `0x104`; its additive sort key drops from `0x14008` to
+`0x10008`. The final list is `[-origin, Y, ascent]`, so `OptFinalPeeps`
+subtracts origin from Y and the multiply keeps the memory pitch. Putting
+the Y copy after the measurement call emits the same instructions apart
+from the incoming-Y load, which lands after the call instead of in the
+prologue. Reading the DC into a local first and saving height before width
+keeps both query sequences, the entry loads and the drawing loops exact.
+
+See `build/gpt-6.2-sol-accent/final/` for the read-only ascent trace and the
+strict COFF report, including the six exact peers. The accepted entries in
+`exact-first-text-font-renderer` and `gpt-web-text-font-color-linked` also
+replayed exactly. The sections below document earlier controls.
+
+## Earlier near-match: add the ascent, then multiply the origin difference
+
+The near-match wrote
 
 ```cpp
 int &vertical = top_y;
@@ -15,7 +38,7 @@ vertical += center_x;
 
 and checks the bounds with the plain `height + bearing_top + top_y` expression,
 using `center_x` and `top_y` directly. The `AccentPosition` copy and the
-step-by-step `bottom` are gone. The function now has **14 differences in 417
+step-by-step `bottom` were removed. That left **14 differences in 417
 bytes** (from 68): the target subtracts the origin before adding the ascent,
 and everything else matches, including the in-place `imul ebx,[esi+0x150]`.
 
@@ -34,7 +57,7 @@ read is heavier than the referenced `vertical`. Reversing that sort alone
 
 These were measured in `gpt-web-text-font-render`, which builds in seconds.
 
-## Every grouping of the native operation order loses (2026-12-15)
+## Grouping alone does not recover the native order (2026-12-15)
 
 A generated sweep wrote the native order (subtract origin, add ascent,
 multiply pitch, subtract half width, add `center_x`) in all 16 groupings into
@@ -42,7 +65,7 @@ statements, each single-operation group as a compound or a plain assignment,
 through a local reference, a pointer or the plain parameter (87 distinct
 sources). The best are 68 differing bytes (reference or pointer, the last two
 operations in one statement); a plain parameter is far worse. Keeping the
-selected order (ascent first, 14 bytes) remains the best state. The same
+ascent-first order (14 bytes) was the best result of that sweep. The same
 forms in the LTCG renderer unit behave alike.
 
 A single `((y - origin) + ascent) * pitch` tree is reassociated to
@@ -211,9 +234,9 @@ The controls narrow the problem to folding the two-operand product into
 the same live row, without changing the query or loop code.
 
 See `build/gpt-6.2-sol-accent/scale-lowering/` for the allocation traces
-and selected replay, and `scale-cil/` for the separately compiled helper
-trials. The selected body still differs at 14 of 417 positions; the glyph
-caller and the other five accepted entries in the COFF unit remain exact.
+and the pre-fix replay, and `scale-cil/` for the separately compiled helper
+trials. The ascent-first body differed at 14 of 417 positions; the glyph
+caller and the other five accepted entries in the COFF unit were exact.
 
 ### The last additive sort can recover the complete row setup
 
@@ -233,12 +256,11 @@ subtracting its remainder moves the ascent address to `0x108`. The
 ascent key is now `0x10008`, and 50 consecutive bytes from the origin
 subtraction through the drawing setup match. The wide check and width
 calculation change the first-query sequence, and the full 433-byte result
-does not match. Look for a change to the real query or placement source
-that preserves the native prefix and gives that last sort the same order.
+does not match. The exact source instead moves the ascent address back one
+slot by qualifying the measurement DC read.
 
-The two controls and the selected replay are in
-`build/gpt-6.2-sol-accent/scale-phases/`. The selected body still differs
-in 14 bytes; all six accepted peers in the unit remain exact.
+The two controls and the pre-fix replay are in
+`build/gpt-6.2-sol-accent/scale-phases/`.
 
 ### Instruction legalization chooses the pitch load
 
@@ -263,8 +285,8 @@ address. Member pointers and byte-offset accessors normalize to the same
 based operand.
 
 The action traces and the debugger control are in
-`build/gpt-6.2-sol-accent/scale-phases/`. The unmodified compiler still
-reports the selected 14 differences and all six exact peers pass.
+`build/gpt-6.2-sol-accent/scale-phases/`. The eventual source fix uses the
+additive-sort route above rather than changing legalization.
 
 ## Destination offset order (2026-12-09)
 

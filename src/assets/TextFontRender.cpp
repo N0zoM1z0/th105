@@ -116,26 +116,31 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetGlyphOutlineA(
 
 static void __stdcall draw_text_accent_dot(TextTextureFontView *font, int center_x, int top_y)
 {
+    // Read the measurement DC on entry; the fetch reads it again below.
+    void *query_dc = static_cast<void *const volatile &>(font->dc_000);
+    int row_y = top_y;
     GlyphMetrics metrics = GlyphMetrics();
-    const unsigned long bytes = GetGlyphOutlineA(font->dc_000, '.', 5,
+    const unsigned long bytes = GetGlyphOutlineA(query_dc, '.', 5,
         &metrics, 0, 0, &g_text_accent_transform);
     if (bytes == 0xffffffffu)
         return;
+    // The incoming Y is now held in row_y; reuse its slot for the measured height.
+    top_y = static_cast<int>(metrics.gmBlackBoxY);
+    const int &height = top_y;
     const int width = static_cast<int>(metrics.gmBlackBoxX);
-    const int height = static_cast<int>(metrics.gmBlackBoxY);
     const unsigned stride = (bytes / metrics.gmBlackBoxY) & ~3u;
     const int bearing_top = font->font_ascent_13c - metrics.gmptGlyphOrigin.y;
-    if (height + bearing_top + top_y >= static_cast<int>(font->surface_height_148) ||
-        bearing_top + top_y < 0 || bytes == 0)
+    if (height + bearing_top + row_y >= static_cast<int>(font->surface_height_148) ||
+        bearing_top + row_y < 0 || bytes == 0)
         return;
     unsigned char *glyph = new unsigned char[bytes];
     unsigned char *coverage = glyph;
     GetGlyphOutlineA(font->dc_000, '.', 5, &metrics, bytes, coverage,
         &g_text_accent_transform);
     // Rebase the incoming Y coordinate using the second query's origin.
-    int &vertical = top_y;
-    vertical += font->font_ascent_13c;
-    vertical = (vertical - metrics.gmptGlyphOrigin.y) * font->surface_pitch_dwords_150;
+    int &vertical = row_y;
+    vertical = ((vertical - metrics.gmptGlyphOrigin.y) + font->font_ascent_13c) *
+        font->surface_pitch_dwords_150;
     vertical -= static_cast<int>(metrics.gmBlackBoxX >> 1);
     vertical += center_x;
     unsigned *destination = static_cast<unsigned *>(font->surface_base_140) + vertical;
