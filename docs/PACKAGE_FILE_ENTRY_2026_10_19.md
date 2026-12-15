@@ -121,6 +121,28 @@ See `build/gpt-6.2-sol-package-opener/guard-rotation/` for the allocation
 traces and selected comparison. The selected opener remains two bytes off;
 the reader, checked find, and newly exact bitmap uploader replay unchanged.
 
+### Copying the comparison operand does not supply the rotation
+
+The borrowed-view copy that works for the rectangle does not help this
+caller. Copying the tail filename into a by-value view and extracting its
+pointer inside the `_stricmp` argument leaves the load a local EDX pick.
+Moving `_stricmp` into the view's inlined predicate instead colors that
+load globally in EAX. Putting the publication block before the retry in
+source also preserves the original allocation order when VC8 recovers the
+native layout.
+
+The native registrar `0x0041BCF0` offers another comparison: it loads
+its successor into EAX, tests it there, then copies it to EDI before its
+ECX filename load. The opener loads and tests its successor directly in
+ESI. Inlining the registrar's pointer-by-reference walk into the opener
+reproduces the opener's memory guard but leaves its raw filename rotation
+unchanged. The registrar's extra register at the successor test is not
+part of the opener's sequence.
+
+See `build/gpt-6.2-sol-package-opener/borrowed-rotation/` for the traces
+and the strict selected replay. The selected opener still differs in two
+bytes; the registrar, reader, checked find, and bitmap uploader are exact.
+
 ## A named first comparison leaves one rotation step
 
 Writing the first comparison through a named local and the rest as a
