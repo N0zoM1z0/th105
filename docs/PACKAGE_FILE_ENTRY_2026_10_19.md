@@ -139,6 +139,27 @@ request in EAX and returns with `RET 8`; the named-head/raw-tail loop keeps
 the named opener but leaves its two differing bytes. The only direct call
 in the target is the reader at `0x0040CF87`.
 
+### The checked comparison can leave the tail rotation intact
+
+A by-value pair for the checked dereference's two node pointers, with the
+later `_Ptr` read qualified volatile, makes the unmodified VC8 link match
+all but six bytes at `0x0041C00F..0x0041C014`. The validation reads the
+sentinel first. VC8 colors it ESI and folds the later `_Ptr` read into the
+compare: `mov esi,[esi+4]; cmp [esp+0x14],esi`. The target instead loads
+`_Ptr` into ECX and compares it against `[esi+4]`. The 239-byte suffix
+starting at branch `0x0041C015` matches, as does the earlier end-iterator
+check. The checked comparison takes no local register, so
+the raw retry filename gets ECX.
+
+Reading `_Ptr` first makes VC8 color it EAX and fold the sentinel read,
+but also reloads the owner from the frame into ECX. That local pick moves
+the retry filename back to EDX. Qualifying the earlier end comparison
+instead changes its frame and request-path allocation. The next useful
+question is how to keep the original owner value through the late
+nonrotating `_Ptr` read. `build/gpt-6.2-sol-package-opener/slot-pair/` has
+the 356-byte comparisons with all 16 relocations and the read-only traces:
+the other operand is folded by color exit, before local allocation.
+
 ### Copying the comparison operand does not supply the rotation
 
 The borrowed-view copy that works for the rectangle does not help this

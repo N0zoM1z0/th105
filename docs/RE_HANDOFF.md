@@ -45,7 +45,7 @@ probes) are the fastest way to see why VC8 picks a register or an order.
 
 | Target | Unit | Current comparison and next useful question |
 | --- | --- | --- |
-| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. In the raw loop, excluding EDX from the first filename pick in the debugger gives 356/356 with all 16 relocations; the native guard does not need to change. Find a real source lifetime that makes the allocator skip EDX there, or a global-color preference for ECX on the named tail. The ordinary build takes EDX at the raw head; the ESI node reload does not rotate. |
+| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. A [checked-iterator control](PACKAGE_FILE_ENTRY_2026_10_19.md#the-checked-comparison-can-leave-the-tail-rotation-intact) matches the full tail in an unmodified VC8 link. Its only six differences are at the earlier sentinel compare: VC8 puts the sentinel in ESI and keeps `_Ptr` in memory. Reading `_Ptr` first folds the sentinel into memory but reloads the owner and spends the ECX rotation. Keep the original owner through the nonrotating read. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful
