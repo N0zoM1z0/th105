@@ -38,6 +38,21 @@ the three it cannot see being read. Removing `#pragma fenv_access` doubles
 the residual. Fast trials (compile the IL object, then relink with
 `link_trace.py`) take a few seconds.
 
+## The target needs entry saves without inherited alignment
+
+A plain COFF compile of the selected source has the native `0x50` frame and
+saves ESI at entry, but shrink-wraps the EDI save into the line-drawing
+branch. The linked unit saves both registers at entry only because the
+Scenario chain gives `draw_rect` inherited alignment (`func+0x48` = 8), and
+that same alignment turns the vertex-array flag into the `0x54` pad. The
+target saves both at entry with no pad, so something other than inherited
+alignment must disable shrink-wrapping. `MdmCanShrinkWrap`
+(`c2.dll:0x10c54fe0`) also refuses when `[0x10d0d708]` is zero,
+`[0x10d07a24]` is set, the function symbol has `+0x20` bit `0x1000` or
+`0x400`, `func+0xb0` has `0x30000` or `0x1000000`, or `func+0xac` has
+`0x100300` (`0x100000` is the alignment-provider bit). Which of these the
+original had is the open question.
+
 ## Historical COFF source registration, 2026-11-04
 
 The first source-present COFF probe emitted 394 bytes against 395 native,
