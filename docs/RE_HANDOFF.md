@@ -55,7 +55,6 @@ another checkout.
 | [`0x004081E0` control worker](APPLICATION_CONTROL_WORKER_2026_10_16.md) | 769 vs 771 in the real merge; the first 118 and all 139 EH bytes agree. Keep the two waits and one `SetEvent`; the target loads its handle separately on each path. |
 | [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#add-the-ascent-then-multiply-the-origin-difference) | 14 differences in 417 bytes. Only the order of the origin subtraction and ascent addition differs. Compound add/sub forms swap the multiply, a single `((y - origin) + ascent) * pitch` tree loses the EBX home of Y, and a separate subtraction before `(y + ascent) * pitch` commutes the add. |
 | [`0x0041AE60` bitmap upload](BITMAP_TEXTURE_LOADING_2026_10_30.md#only-the-rle-8-index-clear-remains-4-bytes-2026-12-15) | 4 of 954 body bytes after rebasing the switch operands: RLE 8 emits `xor edi,edi` before `shr ecx,1`. Every register, home and the rest of the schedule match. |
-| [`0x0040B000` design loader](DESIGN_BASE_LOADER_SOURCE_2026_10_21.md#the-native-number-spill-membership-is-reproducible) | 53 stack displacements across 2,696 compared bytes. The seven switch entries and 120 EH bytes agree. Prioritize a real change to the plain-map pair's lifetime around `0x0040B5B8`; keep the list argument independent. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful

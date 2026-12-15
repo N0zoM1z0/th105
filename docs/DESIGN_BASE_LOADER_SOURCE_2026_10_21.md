@@ -13,6 +13,28 @@ this address with:
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
 ```
 
+
+## Exact: ordinary locals for the object inputs (2026-12-15)
+
+`CDesignBase::load` (`0x0040B000`) is exact, 2,666/2,666 bytes in
+`exact-first-csv-file-loading`, with the seven switch destinations and the EH
+data. The only change from the 53-displacement state is that the per-object
+inputs are separate locals:
+
+```cpp
+unsigned int input_texture;
+int input_width, input_spacing, input_integer_digits, input_columns, input_fractional_digits;
+unsigned int input_sprite_flags, input_gauge_flags;
+int input_height;
+```
+
+instead of members of a local `ObjectInputs` record. The record made all nine
+values one stack symbol, which VC8's stack packing could not split, so the
+plain-map pair and the number spill colors sorted into the wrong homes.
+Declaring `coordinate` inside the object loop instead is much worse (222
+listing lines). The CNumber initializer and the COFF design-load probe stay
+exact.
+
 ## All four direct calls now reach the real loader
 
 `initialize_profile_ui` (`0x0043FCA0`) makes the four native direct calls to
