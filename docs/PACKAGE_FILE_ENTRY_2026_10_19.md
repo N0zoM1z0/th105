@@ -31,7 +31,14 @@ across `_stricmp`, take ESI and reset the pointer to EAX, which is exactly the
 missing step. `while` loops, a `next` temporary, comparison spellings, and
 `node` initialized through a reference, a `value_type` reference, an iterator
 copy or a separate const pointer all give the same one-step-early result;
-dropping the local from the original `for (;;)` loop changes the loop layout.
+dropping the local from the original `for (;;)` loop changes the loop layout. Later trials kept the
+one-step-early state or broke the layout: an inline lookup helper, `do`/`while`
+and `for`-with-`break` loops, named pair pointers or references, a map
+reference, a `const_iterator`, declaring the iterator before assigning
+`find`, and dropping `volatile` from the offset parameter. Clearing the hint
+on the `_Ptr` load in a debugger gives that load EDX and makes every later
+temporary match. So the target needs exactly one extra local pick there, or
+two fewer before it.
 
 ## Retain the ordinary owned filename pointer
 

@@ -20,6 +20,24 @@ local frame.
 Local proof: `build/rectangle-current/selected-formal-20.json` and
 `build/rectangle-current/binder-replay-20.json`.
 
+## The exact trigger for the frame pad
+
+In `MdmDetermineDoubleAlignAndFpo` (`c2.dll:0x10c57f80`) the pad comes from the
+counter at `[esp+0x30]` (`0x10c582e5`). It is set by an address-of operand
+(kind 3) whose local symbol has type class 6 or 7 (aggregate or array) and a
+size that is a multiple of eight. The counter then sets `[0x10D0F870]`
+(`0x10c5848f`), and `MdmFixFrameAlignment` pads the 0x50 frame to 0x54. A
+probe at `0x10c58462` in the real link confirms that `draw_rect` reaches the
+pad only through this counter. The `lea` of the 80-byte `vertices` array
+passed to `DrawPrimitiveUP` is that operand. The target makes the same call
+with `lea ecx,[esp+0xc]`, so whatever the original passed was not an 80-byte
+aggregate symbol. `&vertices[0]` and `&vertices[0].x` still refer to the
+array. Wrapping the array in a struct or union self-aligns the frame
+(`AND ESP,-8`). Four separate vertex locals are not valid source: VC8 drops
+the three it cannot see being read. Removing `#pragma fenv_access` doubles
+the residual. Fast trials (compile the IL object, then relink with
+`link_trace.py`) take a few seconds.
+
 ## Historical COFF source registration, 2026-11-04
 
 The first source-present COFF probe emitted 394 bytes against 395 native,
