@@ -51,7 +51,6 @@ another checkout.
 | Target | Current comparison and next useful question |
 | --- | --- |
 | [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#retain-the-ordinary-owned-filename-pointer) | Two differences in 356 bytes: the second filename load/push uses EAX instead of ECX. An ordinary owned filename pointer and named comparison preserve the exact caller, lookup and typed offset copy. A separate successor diagnostic gets ECX but loses the native checked-iterator prefix. |
-| [`0x00473110` Arcade finalizer](ARCADE_ROUND_FINALIZE_SOURCE_2026_11_01.md) | Nine differences across 270 callable and 38 switch bytes. The list/round view is recovered. The remaining choices are costume, rolled-stage and switch registers. |
 | [`0x00456B70` system-effect pool](SYSTEM_EFFECT_POOL_SOURCE_2026_11_03.md) | 22 differences in 499 bytes. The earlier slot read loses EDI; the later read keeps EDI but crosses the generation update. Both checked list lookups and the unwind remain relevant. |
 | [`0x004012A0` rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md) | 22 positions in 395 bytes from an extra four-byte frame pad. Scenario supplies the eager saves; the exact Loading Watch and Profile callers do not. The same linked chain pads the otherwise exact line renderer too. |
 | [`0x004081E0` control worker](APPLICATION_CONTROL_WORKER_2026_10_16.md) | 769 vs 771 in the real merge; the first 118 and all 139 EH bytes agree. Keep the two waits and one `SetEvent`; the target loads its handle separately on each path. |

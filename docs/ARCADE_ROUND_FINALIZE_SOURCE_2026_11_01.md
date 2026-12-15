@@ -1,5 +1,29 @@
 # Complete Arcade round finalization source
 
+## Exact: read through the receiver and store each stage directly
+
+`0x00473110` is exact: all 270 code bytes, the nine switch words and both
+alignment bytes match, and the preparation override at `0x00473520` and the
+transition caller at `0x00473250` stay exact. Two source changes fix the
+three register mismatches:
+
+- Read the opponent list and the round count through
+  `opponent_progress_5b4()` at each use, instead of binding local
+  `progress`/`opponents` references. This alone produces the native `SETE CL`
+  for the costume and the EDI switch index.
+- Store `selector_random_roll(2) ? 14 : 16` and the stage lookup directly into
+  `setup->stage_04` in each arm, with no shared `stage` local. This produces
+  the native `SETE DL`/`LEA EDX` rolled stage.
+
+Each change on its own leaves part of the original mismatch. A standalone
+reduction with a plain `std::list<int>` member at `+0x5B4` reproduces both
+the old 270-byte output and the exact one, so the effect does not depend on
+the partial `CBattleManager` view. See `build/arcade-finalize/formal-setup-unit.json`.
+
+The sections below describe the investigation before the fix. The VC8 trace
+explains the old output: the local references and the shared stage variable
+changed which register each value was assigned.
+
 ## The transition tests the opponent list size
 
 `0x00438D80` constructs the checked opponent list at `this+0x5B4` and

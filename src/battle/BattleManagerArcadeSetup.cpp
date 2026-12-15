@@ -21,12 +21,10 @@ struct PlayerSlotRecordArcadeSetupView {
 
 void CBattleManagerArcade::finalize_arcade_round_473110()
 {
-    ArcadeOpponentProgress &progress = opponent_progress_5b4();
-    std::list<int> &opponents = progress.opponents_00;
-    if (opponents.empty())
+    if (opponent_progress_5b4().opponents_00.empty())
         return;
 
-    const int character = opponents.front();
+    const int character = opponent_progress_5b4().opponents_00.front();
     MatchSetup *setup = get_match_setup();
     setup->sides_08[1].character_key_00 = character;
     if (setup->sides_08[0].character_key_00 == character)
@@ -36,15 +34,13 @@ void CBattleManagerArcade::finalize_arcade_round_473110()
         setup->sides_08[1].fighter_option_05 = 0;
 
     if ((get_score_data()->flags_04 & 0x100) != 0) {
-        signed char stage;
         if (setup->sides_08[0].character_key_00 == 6)
-            stage = static_cast<signed char>(selector_random_roll(2) ? 14 : 16);
+            setup->stage_04 = selector_random_roll(2) ? 14 : 16;
         else
-            stage = static_cast<signed char>(get_stage_for_character(character));
-        setup->stage_04 = stage;
-        setup->bgm_id_05 = static_cast<signed char>(get_bgm_for_character(character));
+            setup->stage_04 = get_stage_for_character(character);
+        setup->bgm_id_05 = get_bgm_for_character(character);
     } else {
-        switch (progress.round_0c) {
+        switch (opponent_progress_5b4().round_0c) {
         case 0:
         case 1:
             setup->stage_04 = 0;

@@ -11719,7 +11719,7 @@ source = "src/battle/BattleManagerArcadeSetup.cpp"
 object = "build/match-units/CrossV106a_BattleManagerArcadeSetup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current CBattleManagerArcade vtable slot +0x04 owns the 842-byte prepare_battle_setup override. Natural checked deque<int>/list<int> source recovers the seven-opponent roster, ScoreData-gated extra characters, PlayerSlot payload setup, stage/BGM selection, round reset and exact base-setup tail. The same TU keeps finalize_arcade_round_473110 as a semantics-complete pending caller target without claiming it exact."
+notes = "Current CBattleManagerArcade vtable slot +0x04 owns the 842-byte prepare_battle_setup override. Natural checked deque<int>/list<int> source recovers the seven-opponent roster, ScoreData-gated extra characters, PlayerSlot payload setup, stage/BGM selection, round reset and exact base-setup tail. The same TU reproduces finalize_arcade_round_473110 exactly, including its nine-entry switch payload."
 
 [[units.cross-v106a-battle-manager-arcade-setup-override.functions]]
 address = "0x00473520"
