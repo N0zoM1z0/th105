@@ -37,6 +37,20 @@ the destructor is tail-duplicated into the arm. An early `return` in the arm,
 a `new_line()` member on the owner and a member on the position do not make
 the receiver a rotation temporary.
 
+**Exact under two forced decisions.** With the selected source, forcing `Color`
+to give the named `next_x` EDX (`GFORCE=10/4/8=3`) and moving the rotation
+pointer back to EDX before the Ruby snapshot's first load
+(`FORCE='<- OPBASED:0x134=edx'`) makes all 1,744 parser bytes exact in the real
+LTCG link. So the target has X in EDX, dy as a rotation pick in EAX, and one
+more rotation pick in ECX before the Ruby block. The deque receiver is the
+only ECX value there. Every arm ends with the same receiver sequence in the
+target, so a receiver pick in every arm would also shift the later arms;
+only the `<br>` arm can differ. X could prefer EDX through another web of the
+same variable (global coloring gives such webs a -2 preference, as the accent
+draw shows); the EDX-colored values in the parser all belong to the `/ruby`
+arm. An early `return` in the `<br>` arm rearranges the global registers
+(194 lines).
+
 ## Use the native two-coordinate value for the Ruby snapshot
 
 The live and saved positions are now ordinary `TextFontPosition` members at
