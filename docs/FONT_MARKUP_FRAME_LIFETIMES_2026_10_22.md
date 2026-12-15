@@ -6,6 +6,28 @@ v1.06a SHA256
 The surface renderer is exact at 326 bytes in
 `exact-first-text-font-renderer`.
 
+
+## Exact: compare the tag with compare(const char *)
+
+`0x00411FA0` is exact (1,744/1,744 bytes in the LTCG renderer unit). The `<br>`
+and Ruby tags use `words[0].compare("br") == 0` and `words[0].compare("ruby") == 0`
+instead of the `markup_is` wrapper around `compare(0, size(), name, length)`.
+The inline `compare(const char *)` folds the literal length to the same pushed
+2 and 4, so the calls are unchanged, but the tag size loads are now local
+temporaries rather than global `Color` candidates. The `<br>` arm then writes
+the same wrap as the glyph renderer:
+
+```cpp
+font->cursor_134.x = font->config_00c.origin_x_118 + font->config_00c.outline_111;
+font->cursor_134.y += font->config_00c.height_108 + font->config_00c.spacing_y_124;
+```
+
+With both changes the local rotation gives X EDX and dy EAX and schedules the
+receiver `lea ecx` before both stores, exactly as forced earlier. A named
+`next_x`, a `config` reference or the y statement first each leave the X/dy
+registers swapped. The renderer, deque subscript and cleanup stay exact, and
+the COFF and linked font units that share this source are unchanged.
+
 ## A plain COFF compile reproduces the `<br>` block
 
 Compiling `TextFontRendererLinked.cpp` without `/GL` emits the same six-instruction

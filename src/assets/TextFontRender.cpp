@@ -294,16 +294,6 @@ static char &__cdecl checked_markup_character(std::string *text, unsigned index)
 }
 #endif
 
-// The early br and ruby checks use the counted SDK comparison directly.
-static __forceinline bool markup_is(const std::string &tag, const char *name, size_t length)
-{
-#ifdef TH105_TEXT_FONT_LINKED
-    return tag.compare(0, tag.size(), name, length) == 0;
-#else
-    return tag == name;
-#endif
-}
-
 // The separate COFF parser keeps this register interface at the CIL call.
 #ifdef TH105_SEPARATE_FONT_MARKUP
 int __fastcall parse_text_markup(unsigned *height_out, TextFontOwner194 *font,
@@ -346,13 +336,10 @@ static int __stdcall parse_text_markup(
             }
         }
         delete[] buffer;
-        if (markup_is(words[0], "br", 2)) {
-            const TextFontConfig128 &config = font->config_00c;
-            const int next_x = config.origin_x_118 + config.outline_111;
-            const int delta_y = config.height_108 + config.spacing_y_124;
-            font->cursor_134.y += delta_y;
-            font->cursor_134.x = next_x;
-        } else if (markup_is(words[0], "ruby", 4)) {
+        if (words[0].compare("br") == 0) {
+            font->cursor_134.x = font->config_00c.origin_x_118 + font->config_00c.outline_111;
+            font->cursor_134.y += font->config_00c.height_108 + font->config_00c.spacing_y_124;
+        } else if (words[0].compare("ruby") == 0) {
             if (words.size() > 1) {
                 font->saved_18c = font->cursor_134;
                 font->text_170 = words[1];
