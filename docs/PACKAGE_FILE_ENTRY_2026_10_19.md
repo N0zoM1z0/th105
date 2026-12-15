@@ -42,10 +42,11 @@ With the selected named `for (;;)` loop, `name` has two global webs: the first
 comparison (`c/2/4`, EAX) and the loop comparison (`18/2/8`, also EAX). Forcing
 only the loop web to ECX in the real LTCG link (`GFORCE=18/2/8#1=2` with an
 occurrence-aware copy of the probe) makes all 356 bytes exact; nothing else
-moves. Its cost table is empty: the neighbors are the fixed frame record and
-`path`, whose EAX preference does not count because `path` cannot use EAX
-across the calls. So the target must give that web a live neighbor that wants
-EAX or is pinned to it, or an ECX preference of its own (see
+moves. The register costs are zero despite two neighbors: a rematerialized
+zero used by the Win32 calls and `path`, whose EAX preference does not count
+because `path` cannot use EAX across the calls. The target therefore needs a
+live neighbor that wants EAX or is pinned to it, or an ECX preference of its
+own (see
 [how `Color` breaks ties](VC8_SOURCE_SHAPE_PATTERNS.md)). Two separately named
 filename locals, a named comparison result, a `bool` or named-`next` guard,
 `!= NULL`, an inline lookup helper (which drops the aligned frame), a
@@ -169,11 +170,16 @@ both owner checks, and then read `_Ptr` before the sentinel compare. This
 produces `mov eax,[esp+0x14]; cmp eax,[esi+4]` and changes only `0x0041C00F`
 and `0x0041C013`. All 16 relocations, the rest of the body, and the private
 find agree. `Color` gives the checked pointer web `8/2/4` zero cost in EAX,
-ECX, EDX and EDI; its only unassigned neighbor has no preference. Selecting
-ECX just for that web in the debugger gives 356/356. The source question is
-now how to give that checked value an ECX preference or an EAX conflict
-without consuming the local rotation. The ordinary and diagnostic reports
-and traces are under `build/gpt-6.2-sol-package-opener/owner-keep/`.
+ECX, EDX and EDI. Its only unassigned neighbor is the Win32 zero operand:
+`OPENTERLOAD 0` spans the validation blocks, but the pushes use a different
+split web. The validation web has no preference and contributes no cost.
+Binding the actual default arguments through a separate CIL unit, or joining
+success and failure at one return, does not make it compete for EAX. See
+`build/gpt-6.2-sol-package-opener/range-interference/` for both color traces and
+the canonical controls. Selecting ECX just for the checked pointer in the
+debugger gives 356/356 (`owner-keep/`). The remaining source question is how
+to give that value an ECX preference or a real EAX conflict without spending
+a local pick.
 
 Using the qualified slot directly gives the correct ECX comparison, but
 `RegAssign` picks ECX locally and leaves EDX for the retry filename. A named
@@ -607,6 +613,10 @@ continuations and comparison/member accessors do not improve the two
 register bytes. The same source also retains the residual with VC8 RTM
 and SP1, in a single CIL input or with the opener separated before/after
 the other input. Ob1/Ob2 and the processor-target variants do not help.
+The current source and saved-owner control also keep their respective two
+mismatches with `/GA` and an EXE link. A real `unsigned long` key, typed
+four-byte CRC key, and explicit unsigned map comparator all retain the same
+opener shapes and exact private find (`build/gpt-6.2-sol-package-opener/map-key-context/`).
 See `build/gpt-web-package-turn/`, `build/gpt-web-package-cil-current/`
 and `build/gpt-web-package-profile/` for the isolated candidates.
 Keep the ordinary loop and investigate the shared filename/iterator
