@@ -99,6 +99,28 @@ See `build/gpt-6.2-sol-package-opener/rotation-control/` for both allocation
 traces and the selected strict replay: 2/356 unequal positions; the reader,
 checked find, and registrar (including its EH data) remain exact.
 
+### The first successor guard can supply the missing rotation
+
+Reading the first successor through a volatile reference, with both names
+read directly in the raw loop, leaves the checked iterator prefix intact.
+`RegAssign` now spends the EDX rotation on the successor read, then uses
+EAX and ECX for the two filenames. The last 196 bytes, from `0x0041C040`,
+match after replaying their relative calls. This isolates the rotation
+from both filename coloring and the checked iterator test.
+
+The guard itself does not match: VC8 inserts `mov edx,[esi+0x20]` before
+rebasing the node and emits `test edx,edx`, rather than the target's single
+`cmp [esi+0x10],0` after the rebase. The loop alignment also changes. Ordinary
+successor accessors, including a separate CIL provider, keep the memory
+compare but remove its temporary allocation. Making only the later
+iterator value access volatile restores the checked prefix in the
+split-cursor control, but the second pointer load then uses EAX and the
+tail filename returns to EDX.
+
+See `build/gpt-6.2-sol-package-opener/guard-rotation/` for the allocation
+traces and selected comparison. The selected opener remains two bytes off;
+the reader, checked find, and newly exact bitmap uploader replay unchanged.
+
 ## A named first comparison leaves one rotation step
 
 Writing the first comparison through a named local and the rest as a
