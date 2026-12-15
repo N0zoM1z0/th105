@@ -7,12 +7,8 @@ whole-PE placement, folding, or global-data layout.
 
 ## Resume from the live ledgers
 
-The [boundary and origin review](FINAL_CANDIDATE_REVIEW.md) is complete.
-The collision predicates at `0x0046B940`, `0x0046BB10`, and `0x0046BCA0`
-were already exact when the latest pass began. That pass promoted the
-[server publisher `0x0044F9A0`](SERVER_INPUT_PUBLICATION_SOURCE_2026_11_02.md)
-in `bf318c74`. The application bootstrap `0x00407DA0` is now exact through the native audio option value member.
-Use the live ledgers below for the remaining scope.
+1726 of 1730 source-present authored functions are exact. The four that remain
+are listed below; each note leads with its current state.
 
 ```sh
 git status --short --branch
@@ -22,38 +18,31 @@ scripts/repo-python scripts/report-reconstruction-status.py --summary
 scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
 ```
 
-Read [AGENTS.md](../AGENTS.md) and [BUILD_MATCHING.md](BUILD_MATCHING.md).
-Use pinned PE bytes or a freshly attested analyzer. Build serially with
-`timeout` and `nice -n 19`. For a COFF unit, run
+Read [AGENTS.md](../AGENTS.md) (including its commit-subject prefix) and
+[BUILD_MATCHING.md](BUILD_MATCHING.md). Build serially with `timeout` and
+`nice -n 19`. For a COFF unit, run
 `scripts/repo-python scripts/build.py --unit UNIT --compare --json`. For a
-linked unit, build with `--unit UNIT --json` when needed and run
+linked unit, build with `--unit UNIT --json` and run
 `scripts/repo-python scripts/compare-linked-unit.py UNIT --address ADDRESS --json`.
-Reuse a linked image only while its provenance is current. Replay the changed
-body, owned switch/EH extents and directly affected accepted peers. Regenerate
-progress on promotions, run `python3 scripts/ci.py` before committing, and use
-`gpt-6.2-sol: ` for commit subjects.
+Replay the changed body, owned switch/EH extents and directly affected exact
+peers (the opener and bitmap upload share `exact-first-csv-file-loading` with
+many exact functions). Regenerate progress on promotions and run
+`python3 scripts/ci.py` before committing.
 
-Start with one complete comparison. The collision reply at `0x0046C930` is
-now exact in `cross-v106a-object-responses` (narrow effect wrapper and virtual
-sink ABI). For sequence advance, use `cross-v106a-front-sequence-ready`; for
-bootstrap, use `exact-first-application-bootstrap-linked`. The package opener, bitmap upload
-and Design loader share `exact-first-csv-file-loading`; compare the affected
-addresses and their exact consumers rather than rebuilding every unit.
-
-The status command lists configured units. The control worker's configured
-unit is a COFF probe; its closest known comparison uses the merged
-CSV/application image. See its note and [local artifacts](ARTIFACTS.md) for
-rebuilding scratch contexts. Local historical reports may not be present in
-another checkout.
+Historical scratch directories under `build/` keep their scripts, logs and
+sources but no longer their DLLs, maps or objects; rebuild a context from its
+recipe when needed (see [local artifacts](ARTIFACTS.md)). The c2 tracers in
+`build/tools/` (`c2_trace.py`, `link_trace.py`, `ltcg_trial.sh` and the
+probes) are the fastest way to see why VC8 picks a register or an order.
 
 ## Remaining work
 
-| Target | Current comparison and next useful question |
-| --- | --- |
-| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-residual-is-one-local-register-rotation-step) | Two differences in 356 bytes. A `for (; _stricmp(...); node = node->next_10)` loop plus one extra local-register rotation step is exact in a forced LTCG run. Find the source that makes the `node` initialization a local pick (or adds one pick) before the first name load. |
-| [`0x004012A0` rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md) | 22 positions in 395 bytes from an extra four-byte frame pad. Scenario supplies the eager saves; the exact Loading Watch and Profile callers do not. The same linked chain pads the otherwise exact line renderer too. |
-| [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#add-the-ascent-then-multiply-the-origin-difference) | 14 differences in 417 bytes. Only the order of the origin subtraction and ascent addition differs. Compound add/sub forms swap the multiply, a single `((y - origin) + ascent) * pitch` tree loses the EBX home of Y, and a separate subtraction before `(y + ascent) * pitch` commutes the add. |
-| [`0x0041AE60` bitmap upload](BITMAP_TEXTURE_LOADING_2026_10_30.md#only-the-rle-8-index-clear-remains-4-bytes-2026-12-15) | 4 of 954 body bytes after rebasing the switch operands: RLE 8 emits `xor edi,edi` before `shr ecx,1`. Every register, home and the rest of the schedule match. |
+| Target | Unit | Current comparison and next useful question |
+| --- | --- | --- |
+| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes. The selected named `for (;;)` loop is exact once the loop filename web is forced from EAX to ECX in the real link. Find source that gives that web an ECX preference or an EAX-pinned live neighbor without changing the loop layout. |
+| [`0x0041AE60` bitmap upload](BITMAP_TEXTURE_LOADING_2026_10_30.md#only-the-rle-8-index-clear-remains-4-bytes-2026-12-15) | `exact-first-csv-file-loading` | 4 of 954 body bytes: RLE 8 emits `xor edi,edi` before `shr ecx,1`. Both have equal scheduler priority, so IR order decides; every source that moves the index assignment merges it into the function-wide zero CSE. |
+| [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#every-grouping-of-the-native-operation-order-loses-2026-12-15) | `gpt-web-text-font-render` | 14 of 417 bytes: the origin subtraction and ascent addition are swapped. Plain statements are the native shape, but `FactCanonSort` keys the ascent temporary (`0x14008`) above Y (`0x10020`) once the early return is present. Trace what sets the `0x4000` dependency bit. |
+| [`0x004012A0` rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md) | `exact-first-rectangle-primitive` | 22 positions in 395 bytes from a four-byte frame pad. The inherited alignment that keeps both register saves at entry also turns the 80-byte vertex array's address into the pad. Find vertex storage that is not an 8-multiple aggregate symbol yet stays a single readable object. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful

@@ -1,18 +1,17 @@
-# CDesignBase::load: current source and comparison frontier
+# CDesignBase::load: source and comparison
 
 Target: original Japanese TH10.5 v1.06a, SHA-256
 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`.
-The callable span is `[0x0040B000, 0x0040BA6A)`. The configured CSV link
-compares 2,696 bytes, including alignment and seven switch words. It has
-53 differing bytes, all in ESP-relative displacements, starting at
-`0x0040B0BA`. The switch words, 48 relative calls, 17 absolute operands and
-120 EH bytes replay. After building `exact-first-csv-file-loading`, compare
-this address with:
+The callable span is `[0x0040B000, 0x0040BA6A)`; the configured CSV link
+compares it with alignment and seven switch words. After building
+`exact-first-csv-file-loading`, compare this address with:
 
 ```sh
 scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading --address 0x0040B000 --json
 ```
 
+The sections after the first record the earlier frontier, when ESP-relative
+displacements still differed.
 
 ## Exact: ordinary locals for the object inputs (2026-12-15)
 

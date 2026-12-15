@@ -85,6 +85,13 @@ the affected function.
   `build/tools/local_alloc_probe.py` to `link_trace.py`; its `FORCE` and
   `GFORCE` options are described in the
   [rotation note](VC8_SOURCE_SHAPE_PATTERNS.md).
+  With `GDBSCRIPT=build/tools/probes/factoring_sort.gdb` it prints each
+  `+`/`-` chain's operands and their `FactCanonSort` keys, the order that
+  decides VC8's reassociation (see the
+  [accent note](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md)).
+  `build/tools/accent/mini_cc.py SOURCE` compiles a standalone COFF test and
+  prints its listing in a second; `variant_diff.py SPEC` swaps a source into a
+  unit, builds, diffs one address and restores the file.
 - `build/tools/link_trace.py STEM OBJDIR PROBE` reads a freshly built
   `build/match-units/STEM.link.json`. Copy the unit's object inputs into
   `OBJDIR` for the trace; the script writes `o.dll` and `o.map` there.

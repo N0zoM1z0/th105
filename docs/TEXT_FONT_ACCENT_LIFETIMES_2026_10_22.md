@@ -101,13 +101,22 @@ The incoming order comes from `FactCanonSort` (`0x10b26860`), called by
 field: `OptNodeComplexity << 16` plus a dependency bit mask (for a symbol,
 the value at `[sym+0x14]+0x10` when `[sym+0x14]+0x1c == 2`; for an
 indirection, the mask of its base). The list is then ordered by descending
-key. A probe at `0x10b2696e` gives, in the plain accent and in the
-early-return standalone function, Y = `0x10020` and the ascent load =
-`0x14008`: the address `font + 0x13c` has become a CSE temporary whose mask
-adds bit `0x4000` to font's `0x8`, so it sorts above Y. In the straight-line
-standalone function that address is not a temporary (`0x10008`) and Y sorts
-first. A natural source must therefore keep the ascent address from becoming
-that temporary (or give Y a higher mask bit) while keeping the early return.
+key. A probe at `0x10b2696e` gives Y = `0x10020` in every version. The
+ascent load's base is a compiler temporary for `font + 0x13c` (defined by an
+add) in all of them, but its key differs: `0x10008` in the straight-line
+standalone function, so Y sorts first, and `0x14008` in the early-return
+standalone function and in the plain accent, so the ascent sorts above Y. The
+extra `0x4000` is the temporary's dependency bit; what assigns that bit is the
+next thing to trace (the writer of `[sym+0x14]+0x10`). A natural source must
+keep that bit off the ascent temporary, or give Y a higher bit, while keeping
+the early return.
+
+Spelling the ascent through `const int &ascent = font->font_ascent_13c`, or
+through a second `font` pointer in the chain or in `bearing_top`, leaves the
+plain accent at 373 bytes. The probe script is
+`build/tools/probes/factoring_sort.gdb` (run through `build/tools/c2_trace.py`
+with `GDBSCRIPT`); `build/tools/accent/` holds the standalone sources and a
+fast COFF compiler wrapper.
 
 ## Destination offset order (2026-12-09)
 

@@ -80,8 +80,8 @@ the two native virtual dispatch encodings (six differences).
 The focused rebuilds preserve 44 accepted comparisons across the
 bootstrap, system utilities, scene lifecycle, mouse initialization,
 file list, profile writer, effect resources and connect-main state.
-The already nonexact application control worker still differs at
-`0x004081F3` (stack frame size). Reports are under
+The application control worker then still differed at `0x004081F3`
+(stack frame size); it is now exact in its own linked unit. Reports are under
 `build/gpt-web-bootstrap-focus/*.typed.json`.
 
 Further source trials of grouped handle values, startup-option references,
