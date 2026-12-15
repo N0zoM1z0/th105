@@ -7,7 +7,9 @@ whole-PE placement, folding, or global-data layout.
 
 ## Resume from the live ledgers
 
-The remaining authored functions are listed below. The [bitmap uploader](BITMAP_TEXTURE_LOADING_2026_10_30.md#exact-reload-the-rle-8-base-before-advancing-bits) now matches all 1,041 bytes of its linked payload, including both dispatches.
+The remaining authored functions are listed below. The
+[bitmap uploader](BITMAP_TEXTURE_LOADING_2026_10_30.md#exact-reload-the-rle-8-base-before-advancing-bits)
+matches all 1,041 bytes of its linked payload, including both dispatches.
 
 ```sh
 git status --short --branch
@@ -25,8 +27,8 @@ linked unit, build with `--unit UNIT --json` and run
 `scripts/repo-python scripts/compare-linked-unit.py UNIT --address ADDRESS --json`.
 Replay the changed body, owned switch/EH extents and directly affected exact
 peers. The opener shares `exact-first-csv-file-loading` with the newly exact
-bitmap uploader and other accepted functions. Regenerate progress on promotions and run
-`python3 scripts/ci.py` before committing.
+bitmap uploader and other accepted functions. Regenerate progress on
+promotions and run `python3 scripts/ci.py` before committing.
 
 Historical scratch directories under `build/` keep their scripts, logs and
 sources but no longer their DLLs, maps or objects; rebuild a context from its
@@ -39,7 +41,7 @@ probes) are the fastest way to see why VC8 picks a register or an order.
 | Target | Unit | Current comparison and next useful question |
 | --- | --- | --- |
 | [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. Inlining a tail predicate colors even a direct field argument EAX; a manual length scan gets ECX only by changing the key and iterator registers. Look for a preferred (non-rotating) ECX allocation for the native checked `_Ptr` load, leaving ECX available for the raw tail. |
-| [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#reusing-the-incoming-y-slot-for-height-restores-the-entry-registers) | `gpt-web-text-font-render` | 14 of 417 bytes: the origin subtraction and ascent addition are swapped. In a diagnostic using the native order, borrowing height in the old Y slot restores EBX for Y and EBP for the byte count, but the add still loads ascent into EAX before the multiply. The remaining question in that version is how to fold ascent into the in-place add. |
+| [`0x00411DF0` accent draw](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#a-scalar-row-can-keep-the-native-entry-registers) | `gpt-web-text-font-render` | 14 of 417 bytes: the origin subtraction and ascent addition are swapped. An absolute glyph row range gets a scalar Y into EBX through both GDI calls, but changes the loops and still reassociates the row arithmetic. Look for an in-place row update and the native height countdown together. |
 | [`0x004012A0` rectangle](RECTANGLE_PRIMITIVE_2026_10_26.md) | `exact-first-rectangle-primitive` | 22 positions in 395 bytes from a four-byte frame pad. The Scenario chain also pads the native `0x28` line frame to `0x2c` when the line is in CIL. A by-value line record keeps both entry saves without Scenario, but adds outline temporaries. Look for eager saves without changing the scalar calls or either native frame. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and

@@ -166,6 +166,29 @@ shape that keeps the arithmetic destination tied to Y, rather than another
 way to reverse the early sort. See `{add,mul}.row-late-weight.{log,json}`
 and `row-lowering-selected.json` in `build/gpt-6.2-sol-accent/`.
 
+### A scalar row can keep the native entry registers
+
+An ordinary scalar row does not inherently lose EBX. Starting the coverage
+loops at the rebased row and ending at `first_row + height` raises that
+scalar's allocation priority to `0x90`, ahead of the GDI byte count at
+`0x76`. Without the absolute range, the byte count takes EBX at `0x6e`.
+After relocation replay, the range variant agrees through the second GDI
+call except for the four early branches to its relocated epilogue.
+
+The range is not a replacement: it emits 433 bytes, retains absolute
+row comparisons instead of the native height countdown, and still starts
+the second-query arithmetic with `ascent - origin` in ECX. A by-reference
+three-operation helper retains the native origin subtraction but still
+loads pitch into EAX; by-value helpers return to the scalar entry problem.
+An early volatile Y read changes the prologue without repairing either
+arithmetic form. Look for a real row use that raises its allocation priority
+without adding an absolute range to the loops.
+
+See `build/gpt-6.2-sol-accent/row-range/` for the two read-only `Color`
+traces and `selected-replay.json`. The selected source remains 14 bytes off
+in the 417-byte body; all six exact peers in `gpt-web-text-font-render`,
+including the 624-byte glyph caller, replay unchanged.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
