@@ -33,6 +33,14 @@ row after it, index before it, keep the loop body exact. Putting the row
 before `count` or writing `row = row + dword_stride` is neutral; advancing it
 before `++y` is worse.
 
+The RLE 8 clear is harder. On this base, every initialization order that puts
+`word_stride` before `index` costs 200 or more listing lines: the index then
+shares the zero with `count` and `y`, and the RLE 16 index moves to ESI. An
+`unsigned`, `long` or `size_t` index does not keep the zeros apart. RLE 8 also
+needs the shared `word_stride`: a local stride shuffles all its homes (52) and
+an inline `pitch / 2` is worse (135). Rewriting RLE 8 like RLE 24/32, with an
+explicit row and `count` after the height test, costs more than 200.
+
 ## Index every RLE row from `destination` (31 differences, 2026-12-15)
 
 The uploader now differs in **31 of 954 body bytes** (23 after rebasing the
