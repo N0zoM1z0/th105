@@ -19,12 +19,13 @@ expression forms; the rotation rule below explains why.
 `Color` leaves uncolored get a register in the per-block lowering pass
 `c2.dll:0x10bda5c0`, which calls `0x10bda7c0` for each new temporary. A
 temporary with a copy-derived preference takes that register without moving
-anything. Otherwise the allocator scans the class list `EAX, ECX, EDX, ESI,
-EDI, EBX, EBP` (`0x10d0cfd0`) from a rotation pointer (`0x10d0f854` for
-dwords) and takes the first register that is free and not in the
-temporary's conflict set. The pointer then moves just past the chosen
-register, and it restarts at EAX whenever it would start on a callee-saved
-register. The pointer resets at the start of each function and advances in
+anything. Otherwise the DWORD rotating path scans `EAX, ECX, EDX` from
+`0x10d0f854`, wrapping to EAX at the end of the caller-saved part of the
+register class (`0x10d0cfd0`). It takes the first free register outside the
+temporary's conflict set and advances the pointer. If all three are
+unavailable, the separate fallback can take a callee-saved register without
+advancing. See the [package opener control](PACKAGE_FILE_ENTRY_2026_10_19.md#allocating-the-node-reload-in-esi-does-not-advance-the-rotation).
+The pointer resets at the start of each function and advances in
 block-processing order, so one extra or missing local temporary anywhere
 earlier changes the register of every later temporary. That is why one
 added `SETcc` rotated the Arcade bytes, and why a local can change registers

@@ -45,7 +45,7 @@ probes) are the fastest way to see why VC8 picks a register or an order.
 
 | Target | Unit | Current comparison and next useful question |
 | --- | --- | --- |
-| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. A volatile first successor read supplies the missing rotation and matches the last 196 bytes, but replaces the memory compare with a load and test. Look for source that preserves the native guard while advancing the rotation, or leaves ECX available after the checked `_Ptr` load. |
+| [`0x0041BFA0` package opener](PACKAGE_FILE_ENTRY_2026_10_19.md#the-named-loop-needs-only-its-loop-filename-web-in-ecx) | `exact-first-csv-file-loading` | 2 of 356 bytes: the tail filename is in EAX instead of ECX. A volatile first successor read supplies the missing rotation but replaces the memory compare with a load and test. The later node reload cannot supply that pick: even its unpreferred ESI fallback leaves rotation unchanged. Keep the memory guard and look for a different temporary before the filenames, or preserve ECX through global coloring of the tail name. |
 
 The exact [pair predicates](GROUP_A_PAIR_COLLISION_2026_11_01.md) and
 [primary-box traversal](GROUP_A_PRIMARY_COLLISION_2026_10_29.md) are useful

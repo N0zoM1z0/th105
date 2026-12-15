@@ -25,20 +25,11 @@ one more local pick between the checked iterator's `_Ptr` load (ECX at
 `0x0041C00E`) and the first name load. The only instruction there is the node
 initialization `mov esi,[esp+0x14]; add esi,0x10`. In our build that load takes
 ESI from a preference set by `lea node, [t+0x10]`, because `node` is already
-ESI after global coloring, so the pointer does not move. If the target's
-`node` were a local temporary, its pick would skip the caller-saved registers
-across `_stricmp`, take ESI and reset the pointer to EAX, which is exactly the
-missing step. `while` loops, a `next` temporary, comparison spellings, and
-`node` initialized through a reference, a `value_type` reference, an iterator
-copy or a separate const pointer all give the same one-step-early result;
-dropping the local from the original `for (;;)` loop changes the loop layout. Later trials kept the
-one-step-early state or broke the layout: an inline lookup helper, `do`/`while`
-and `for`-with-`break` loops, named pair pointers or references, a map
-reference, a `const_iterator`, declaring the iterator before assigning
-`find`, and dropping `volatile` from the offset parameter. Clearing the hint
-on the `_Ptr` load in a debugger gives that load EDX and makes every later
-temporary match. So the target needs exactly one extra local pick there, or
-two fewer before it.
+ESI after global coloring, so the pointer does not move. Clearing the hint
+on the *checked* `_Ptr` load gives that load EDX in a debugger and makes every
+later temporary in the raw loop match. To keep the native ECX check, the raw
+loop instead needs one more rotating caller-saved pick before the first
+filename, or two fewer picks before that point.
 
 ## The named loop needs only its loop filename web in ECX
 
@@ -118,8 +109,23 @@ split-cursor control, but the second pointer load then uses EAX and the
 tail filename returns to EDX.
 
 See `build/gpt-6.2-sol-package-opener/guard-rotation/` for the allocation
-traces and selected comparison. The selected opener remains two bytes off;
-the reader, checked find, and newly exact bitmap uploader replay unchanged.
+traces and selected comparison.
+
+### Allocating the node reload in ESI does not advance the rotation
+
+The alternative of making the later node reload at `0x0041C01C` pick ESI
+without a preference does not work. In the named-head/raw-tail control,
+clearing that preference in the debugger makes `RegAssign` take EDX and
+emit `mov edx; cmp [edx+0x20],0; lea esi,[edx+0x10]`. With EDX occupied it
+wraps to EAX and the tail gets ECX, but the reload and guard now use EAX.
+With all three caller-saved choices occupied, the nonrotating fallback
+picks ESI and restores the native reload and guard, leaving the tail in
+EDX. Removing the preference alone cannot supply the missing rotation.
+
+The allocator traces and the strict selected comparison are in
+`build/gpt-6.2-sol-package-opener/reload-preference/`. The selected opener
+still differs at `0x0041C04C` and `0x0041C04E`; the registrar, reader,
+checked find and bitmap uploader remain exact.
 
 ### Copying the comparison operand does not supply the rotation
 
