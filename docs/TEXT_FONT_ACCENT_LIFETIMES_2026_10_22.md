@@ -34,6 +34,17 @@ the referenced `vertical`:
 
 These were measured in `gpt-web-text-font-render`, which builds in seconds.
 
+## Every grouping of the native operation order loses (2026-12-15)
+
+A generated sweep wrote the native order (subtract origin, add ascent,
+multiply pitch, subtract half width, add `center_x`) in all 16 groupings into
+statements, each single-operation group as a compound or a plain assignment,
+through a local reference, a pointer or the plain parameter (87 distinct
+sources). The best are 68 differing bytes (reference or pointer, the last two
+operations in one statement); a plain parameter is far worse. Keeping the
+selected order (ascent first, 14 bytes) remains the best state. The same
+forms in the LTCG renderer unit behave alike.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
