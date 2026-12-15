@@ -34,7 +34,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
         switch(format) {
         case 8: {
             const unsigned char *source=bitmap->buffer_1c;
-            unsigned run = bitmap_buffer_field<unsigned char>(source, 0);
+            unsigned run = source[0];
             unsigned count = 0;
             int index=0;
             unsigned short color=bitmap->palette_18[source[1]];
@@ -52,7 +52,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
                             index += 2;
                             count = run < count;
                             if (x == bitmap->field_08 - 1 && y == bitmap->field_0c - 1) break;
-                            run = bitmap_buffer_field<unsigned char>(source, index);
+                            run = source[index];
                             color = bitmap->palette_18[source[index+1]];
                         }
                         ++x;

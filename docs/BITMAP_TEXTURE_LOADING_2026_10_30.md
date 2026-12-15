@@ -19,6 +19,15 @@ type, any order of the other initializers, RLE 16 written either way)
 renumbers the symbols and changes the interference of the RLE 8 and RLE 16
 index webs, costing about 200 listing lines.
 
+RLE 8 now reads its run and palette index bytes directly (`source[0]`,
+`source[index]`) instead of through the `bitmap_buffer_field` copy helper;
+the bytes are unchanged. With direct reads, all 180 initializer orders that
+put `word_stride` before `index` still cost 200 to 218 lines. The first
+divergence is a whole zero web disappearing: the index clear merges with the
+function-wide zero CSE, which then moves `destination` from ESI to EBP. As in
+the control worker, the extent of that zero CSE is decided in c2's global
+optimizer, not by statement order.
+
 ## Start the RLE 24/32 index after `destination` dies (8 bytes, 2026-12-15)
 
 Only **8 of 954 body bytes** now differ once the two `jmp [table+edx*4]`
