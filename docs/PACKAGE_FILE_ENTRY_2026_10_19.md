@@ -170,6 +170,14 @@ now how to give that checked value an ECX preference or an EAX conflict
 without consuming the local rotation. The ordinary and diagnostic reports
 and traces are under `build/gpt-6.2-sol-package-opener/owner-keep/`.
 
+Using the qualified slot directly gives the correct ECX comparison, but
+`RegAssign` picks ECX locally and leaves EDX for the retry filename. A named
+snapshot passed into a separate `__fastcall` CIL comparison helper still gets
+EAX before `RegAssign`; the inlined helper does not carry its parameter's ECX
+preference. `range-forms/` records both phase traces and the canonical replay.
+Changing the STL end test to `!=` or keeping the comparison result in the
+loop condition retains the selected build's two tail differences.
+
 ### Copying the comparison operand does not supply the rotation
 
 The borrowed-view copy that works for the rectangle does not help this
