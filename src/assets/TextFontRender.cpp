@@ -114,14 +114,8 @@ extern GlyphTransform g_text_accent_transform;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetGlyphOutlineA(
     void *, unsigned, unsigned, GlyphMetrics *, unsigned, void *, const GlyphTransform *);
 
-struct AccentPosition {
-    int center_x, top_y;
-    AccentPosition(int x, int y) : center_x(x), top_y(y) {}
-};
-
 static void __stdcall draw_text_accent_dot(TextTextureFontView *font, int center_x, int top_y)
 {
-    const AccentPosition position(center_x, top_y);
     GlyphMetrics metrics = GlyphMetrics();
     const unsigned long bytes = GetGlyphOutlineA(font->dc_000, '.', 5,
         &metrics, 0, 0, &g_text_accent_transform);
@@ -131,11 +125,8 @@ static void __stdcall draw_text_accent_dot(TextTextureFontView *font, int center
     const int height = static_cast<int>(metrics.gmBlackBoxY);
     const unsigned stride = (bytes / metrics.gmBlackBoxY) & ~3u;
     const int bearing_top = font->font_ascent_13c - metrics.gmptGlyphOrigin.y;
-    int bottom = height;
-    bottom += bearing_top;
-    bottom += top_y;
-    if (bottom >= static_cast<int>(font->surface_height_148) ||
-        bearing_top + position.top_y < 0 || bytes == 0)
+    if (height + bearing_top + top_y >= static_cast<int>(font->surface_height_148) ||
+        bearing_top + top_y < 0 || bytes == 0)
         return;
     unsigned char *glyph = new unsigned char[bytes];
     unsigned char *coverage = glyph;
@@ -143,10 +134,10 @@ static void __stdcall draw_text_accent_dot(TextTextureFontView *font, int center
         &g_text_accent_transform);
     // Rebase the incoming Y coordinate using the second query's origin.
     int &vertical = top_y;
-    vertical -= metrics.gmptGlyphOrigin.y;
     vertical += font->font_ascent_13c;
-    vertical *= font->surface_pitch_dwords_150;
-    vertical += position.center_x - static_cast<int>(metrics.gmBlackBoxX >> 1);
+    vertical = (vertical - metrics.gmptGlyphOrigin.y) * font->surface_pitch_dwords_150;
+    vertical -= static_cast<int>(metrics.gmBlackBoxX >> 1);
+    vertical += center_x;
     unsigned *destination = static_cast<unsigned *>(font->surface_base_140) + vertical;
     if (font->active_color_154) {
         for (int y = 0; y < height; ++y) {

@@ -1,5 +1,39 @@
 # Accent clipping bearing and coverage lifetime
 
+
+## Add the ascent, then multiply the origin difference
+
+The selected source now writes
+
+```cpp
+int &vertical = top_y;
+vertical += font->font_ascent_13c;
+vertical = (vertical - metrics.gmptGlyphOrigin.y) * font->surface_pitch_dwords_150;
+vertical -= static_cast<int>(metrics.gmBlackBoxX >> 1);
+vertical += center_x;
+```
+
+and checks the bounds with the plain `height + bearing_top + top_y` expression,
+using `center_x` and `top_y` directly. The `AccentPosition` copy and the
+step-by-step `bottom` are gone. The function now has **14 differences in 417
+bytes** (from 68): the target subtracts the origin before adding the ascent,
+and everything else matches, including the in-place `imul ebx,[esi+0x150]`.
+
+Each other arrangement breaks something else, because VC8 sorts commutative
+operands by complexity before symbol number, so a memory operand goes left of
+the referenced `vertical`:
+
+- `-= origin; += ascent; *= pitch` (any multiply spelling, a pitch local or a
+  pitch reference) loads the pitch into EAX first: 71 bytes.
+- `-= origin; vertical = (vertical + ascent) * pitch` commutes the add, which
+  ends Y's EBX web early and gives EBX to the byte count: 79 bytes.
+- One `((vertical - origin) + ascent) * pitch` tree, through the reference, a
+  pointer or the plain parameter, no longer loads Y into EBX at entry: 373.
+- Dropping the reference and updating `top_y` directly also loses that EBX
+  home, whatever the arithmetic order.
+
+These were measured in `gpt-web-text-font-render`, which builds in seconds.
+
 ## Destination offset order (2026-12-09)
 
 The target builds the destination offset in place in EBX:
