@@ -328,6 +328,17 @@ neutral when the vector allocator and destructor use the same type.
 See `build/design-current/goal-design-rectangle-record-type.log` and
 `build/design-owner-live/rectangle-subobjects.log`.
 
+### Publication spellings do not move the homes (2026-12-15)
+
+In the fast CSV relink the loader shows 104 listing lines of difference with
+the selected mix (inline insertion in the sprite and gauge arms, the
+`publish_design_entry` helper in the plain and number arms). All 15 other
+inline/helper assignments across the four arms are worse (110 to 146).
+Building the inserted pair with `std::make_pair`, an explicit
+`std::pair<unsigned int, CDesignObjectBase *>` or the map's `value_type`, in
+the helper, the inline arms or both, leaves exactly 104: the pair's spelling
+does not change its reference count.
+
 ### The embedded number has native RTTI in the loader link
 
 [`::CNumber`](DESIGN_NUMBER_LIFETIME_2026_10_21.md#keep-cnumber-at-global-scope)
