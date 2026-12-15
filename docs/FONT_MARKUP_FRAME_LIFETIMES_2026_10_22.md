@@ -20,6 +20,23 @@ the deque receiver can take ECX before both stores. In the selected source
 `next_x` is a named local and is globally colored EAX; dy is a local
 temporary and gets ECX.
 
+## The `<br>` block needs X in EDX and the rotation pointer left on EDX
+
+Forcing allocations in the real LTCG link (see the local-temporary rotation
+entry in [VC8 source-shape patterns](VC8_SOURCE_SHAPE_PATTERNS.md)) pins down
+the target state. In the selected source `next_x` is globally colored EAX and
+dy is a local temporary that gets ECX from the rotation. Forcing `Color` to
+give X EDX makes the whole `<br>` block byte-exact, including the early
+`lea ecx`, but dy then takes EAX and leaves the pointer on ECX, so the Ruby
+snapshot that follows takes ECX/EDX instead of EDX/EAX. Forcing a local X to
+EDX and restoring the pointer to EDX before the Ruby read leaves only the
+order of the two adds and the `lea ecx`. So the target consumes one more
+rotation step in this block than the selected source. The ECX holder in the
+target block is the deque receiver, which is precolored in our build because
+the destructor is tail-duplicated into the arm. An early `return` in the arm,
+a `new_line()` member on the owner and a member on the position do not make
+the receiver a rotation temporary.
+
 ## Use the native two-coordinate value for the Ruby snapshot
 
 The live and saved positions are now ordinary `TextFontPosition` members at

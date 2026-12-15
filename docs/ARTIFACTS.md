@@ -72,6 +72,13 @@ the affected function.
 - `build/tools/stack_colors.py`, `shrinkwrap_gate.py` and
   `shrinkwrap_locations.py` trace allocation and saves. `callers_up.py` and
   `aligned_ancestors.py` find candidate caller paths in the target.
+- `build/tools/c2_trace.py SOURCE FUNCTION LOG` compiles one source with the
+  pinned `cl` under GDB and logs the `Color` choices for a function. With
+  `GDBSCRIPT=build/tools/probes/local_alloc.gdb` (function filter in
+  `FNSUB`) it logs every local-temporary pick instead. For an LTCG unit, pass
+  `build/tools/local_alloc_probe.py` to `link_trace.py`; its `FORCE` and
+  `GFORCE` options are described in the
+  [rotation note](VC8_SOURCE_SHAPE_PATTERNS.md).
 - `build/tools/link_trace.py STEM OBJDIR PROBE` reads a freshly built
   `build/match-units/STEM.link.json`. Copy the unit's object inputs into
   `OBJDIR` for the trace; the script writes `o.dll` and `o.map` there.

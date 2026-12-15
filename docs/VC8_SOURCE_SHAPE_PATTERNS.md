@@ -13,10 +13,29 @@ finalizer 0x473110, reading the list and round through the receiver accessor
 at each use produced the native `SETE CL` and EDI switch index, and storing
 each stage choice directly into the destination produced the native `SETE
 DL`. When only registers differ, try removing such locals before tuning
-expression forms. In the same function, consecutive byte `SETcc` temporaries
-took AL, CL and DL in turn: inserting one extra `SETcc` earlier rotated every
-later one by a register. The Font markup `<br>` update did not rotate the same
-way, so do not assume the rotation everywhere.
+expression forms; the rotation rule below explains why.
+
+**Local temporaries rotate through EAX, ECX and EDX.** Values that global
+`Color` leaves uncolored get a register in the per-block lowering pass
+`c2.dll:0x10bda5c0`, which calls `0x10bda7c0` for each new temporary. A
+temporary with a copy-derived preference takes that register without moving
+anything. Otherwise the allocator scans the class list `EAX, ECX, EDX, ESI,
+EDI, EBX, EBP` (`0x10d0cfd0`) from a rotation pointer (`0x10d0f854` for
+dwords) and takes the first register that is free and not in the
+temporary's conflict set. The pointer then moves just past the chosen
+register, and it restarts at EAX whenever it would start on a callee-saved
+register. The pointer resets at the start of each function and advances in
+block-processing order, so one extra or missing local temporary anywhere
+earlier changes the register of every later temporary. That is why one
+added `SETcc` rotated the Arcade bytes, and why a local can change registers
+when a value elsewhere moves between global coloring and local lowering.
+`build/tools/local_alloc_probe.py` logs every pick (path, pointer, register,
+instruction) when run through `build/tools/link_trace.py` for an LTCG unit;
+`build/tools/probes/local_alloc.gdb` does the same for a direct `cl` compile.
+The LTCG probe's `FORCE=pattern=reg` option moves the pointer before a
+matching pick, and `GFORCE=pri/d9/d16=reg` overrides a global `Color` choice.
+These forced runs show which allocation the target needs before you search
+for the source that produces it.
 
 **Reduce the function to a standalone file for fast trials.** Copying the
 function with minimal stand-in types and compiling it with `cl /O2 /GS- /GR
