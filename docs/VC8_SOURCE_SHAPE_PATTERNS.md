@@ -53,6 +53,17 @@ every constructor and acquisition spelling tried. Run `build/tools/c2_trace.py` 
 `WATCH=name=address,...` to log each write to a record's `+0x0C`; record
 addresses repeat between runs of the same compile.
 
+**Inline wrapper constructors add invisible coloring candidates.** An inline
+constructor whose only work is to call an out-of-line member or base
+constructor emits no extra code. Its adjusted `this` is still a separate
+candidate in global coloring, and it raises the priority factor of every block
+where it ends. In the system effect pool 0x456B70 this was the whole residual:
+treating the out-of-line function 0x421FF0 as `AnimationObjectBase`'s own
+constructor, with the contained state left constructorless, removed the
+candidate and gave EDI to the slot instead of the fresh object. If an out-of-line
+function is only ever called to construct one base or member, consider making
+it that class's constructor. Check every target caller before you rename it.
+
 **Reduce the function to a standalone file for fast trials.** Copying the
 function with minimal stand-in types and compiling it with `cl /O2 /GS- /GR
 /EHsc /MT` takes about a second per variant. The Arcade reduction reproduced
