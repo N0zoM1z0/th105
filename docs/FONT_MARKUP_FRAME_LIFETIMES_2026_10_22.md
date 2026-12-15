@@ -6,6 +6,20 @@ v1.06a SHA256
 The surface renderer is exact at 326 bytes in
 `exact-first-text-font-renderer`.
 
+## A plain COFF compile reproduces the `<br>` block
+
+Compiling `TextFontRendererLinked.cpp` without `/GL` emits the same six-instruction
+`<br>` sequence as the linked unit, so a trial takes seconds instead of the
+76-second link. Over 140 combinations of config reference, named X and Y
+deltas, statement order, operand order, cursor reference, compound or plain
+assignment, and `int`/`unsigned` locals produce only four sequences. The
+closest uses the config reference, a named `delta_y` and the X statement
+first. It interleaves the loads and adds as the target does and keeps dy in
+EAX, but puts X in ECX and stores X before Y. The target keeps X in EDX so that
+the deque receiver can take ECX before both stores. In the selected source
+`next_x` is a named local and is globally colored EAX; dy is a local
+temporary and gets ECX.
+
 ## Use the native two-coordinate value for the Ruby snapshot
 
 The live and saved positions are now ordinary `TextFontPosition` members at

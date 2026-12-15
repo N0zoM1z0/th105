@@ -5,6 +5,21 @@ The native system-effect pool acquisition at `0x456B70` is 499 bytes, SHA-256 `c
 The source specializes the actual typed pool. Under an ordinary scoped lock it either creates a SystemEffectObject and appends its slot and generation, or reuses a free slot, updates the generation and reconstructs the object. It publishes the observed two-word handle and returns the checked slot. The guard uses normal C++ inlining rather than a forced inline directive. The current shared AnimationSpriteState constructor is bound to its independently exact native `0x421FF0`; no earlier obsolete class-name alias is used. The caller is
 reproducible in `exact-first-system-effect-tracked-acquire`.
 
+## The sibling pools use one template body
+
+The exact Reimu pool 0x493340, the effect pools and the weather pool all use the
+same acquisition body; only the inlined object constructor differs. Compiling
+the system pool from the same macro form gives the same 498-byte early-read
+candidate with 317 differences: a pure EBP/EDI/EBX permutation. In the C2
+`Color` trace the fresh object (priority 0x54) beats the slot (0x4D); in Reimu
+the slot wins (0x51 against 0x48). None of these changed the bytes or the
+priorities: value-initializing `new SystemEffectObject()`, an explicit
+`AnimationObjectBase` constructor, explicit base initializers, a defaulted
+texture handle, a plain `unsigned` handle, or a `__forceinline` lock guard.
+Assigning the texture handle in the constructor body stops VC8 from inlining
+the constructor. Zero-based field 17 of a traced `CHOICE` record is a tuple index, not a
+liveness feature.
+
 ## Borrow the checked slot through the generation update
 
 Keep the reference returned by `back()` until the generation counter is

@@ -5,6 +5,26 @@ the function where it was proven.
 
 ## Patterns that produced exact matches
 
+**Local references and shared locals change register coloring.** Binding a
+member subobject to a local reference (`Progress &p = this->progress;`) or
+funnelling two branch results through one local before a single store can
+leave every instruction in place but give the wrong registers. In the Arcade
+finalizer 0x473110, reading the list and round through the receiver accessor
+at each use produced the native `SETE CL` and EDI switch index, and storing
+each stage choice directly into the destination produced the native `SETE
+DL`. When only registers differ, try removing such locals before tuning
+expression forms. In the same function, consecutive byte `SETcc` temporaries
+took AL, CL and DL in turn: inserting one extra `SETcc` earlier rotated every
+later one by a register. The Font markup `<br>` update did not rotate the same
+way, so do not assume the rotation everywhere.
+
+**Reduce the function to a standalone file for fast trials.** Copying the
+function with minimal stand-in types and compiling it with `cl /O2 /GS- /GR
+/EHsc /MT` takes about a second per variant. The Arcade reduction reproduced
+the old 270-byte output exactly and the fix transferred unchanged to the real
+unit. A COFF compile of an LTCG unit's TU can also reproduce a local block, as
+it did for the markup `<br>` sequence, but check that first.
+
 **Integer comparisons can retain the written cutoff.** VC8 may emit
 `x < 1` as `cmp x, 1; jge` and `x <= 0` as `cmp x, 0; jg`. A register
 operand can also share its value with later instructions, as in
