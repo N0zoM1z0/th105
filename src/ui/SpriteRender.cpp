@@ -1,20 +1,18 @@
 #include "engine/RenderModeManager.hpp"
-#include "assets/TextureTokenManager.hpp"
+#include "ui/Title.hpp"
 #include "battle/EffectSprite.hpp"
 
 #include <stddef.h>
 
 namespace th105 {
 
-extern CHandleManager4 g_sprite_texture_manager;
-extern D3DDevice9 *g_sprite_texture_device;
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 
 } // namespace th105
 
-using th105::g_sprite_texture_manager;
-using th105::g_sprite_texture_device;
+using th105::g_title_resource_manager;
+using th105::g_d3d_backend;
 using th105::g_render_mode_manager;
 using th105::lookup_orientation_cosine_quantized_abs;
 using th105::lookup_orientation_sine_quantized_abs;
@@ -65,12 +63,12 @@ static __forceinline void submit_sprite(CSprite &sprite, float x, float y, unsig
 
     unsigned handle = sprite.value_04;
     if (handle == 0) {
-        g_sprite_texture_device->SetTexture(0, 0);
-        g_sprite_texture_manager.cached_handles_64[0] = handle;
-    } else if (handle != g_sprite_texture_manager.cached_handles_64[0]) {
-        void **texture = g_sprite_texture_manager.lookup_token(handle);
-        g_sprite_texture_device->SetTexture(0, *texture);
-        g_sprite_texture_manager.cached_handles_64[0] = handle;
+        g_d3d_backend.device_020->SetTexture(0, 0);
+        g_title_resource_manager.cached_handles_64[0] = handle;
+    } else if (handle != g_title_resource_manager.cached_handles_64[0]) {
+        void **texture = g_title_resource_manager.lookup_token(handle);
+        g_d3d_backend.device_020->SetTexture(0, *texture);
+        g_title_resource_manager.cached_handles_64[0] = handle;
     }
     g_render_mode_manager.device_04->SetFVF(fvf);
     g_render_mode_manager.device_04->DrawPrimitiveUP(

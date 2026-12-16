@@ -2,7 +2,9 @@
 #include "assets/CBitmapDataRuntime.cpp"
 #include "assets/PaletteDataRuntime.cpp"
 #include "assets/BitmapTextureLoading.cpp"
-#include "ui/TitleResourceLoad.cpp"
+#define TH105_ANGLE_LOOKUPS_COFF
+#include "ui/DesignBaseLoadLinked.cpp"
+#undef TH105_ANGLE_LOOKUPS_COFF
 
 namespace th105 {
 

@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 85-source selection and pinned PNG/zlib providers
-compile, but LINK ends with 217 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 91-source selection and pinned PNG/zlib providers
+compile, but LINK ends with 195 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -121,10 +121,15 @@ of the eight-byte object at `0x006FA258`; its CRT cleanup matches the target
 at `0x006BEE40`. Select's constructor and portrait binding now call the
 real texture loader directly. The full Select constructor still matches its
 callable body, remote unwind code and unwind metadata
-(`build/game-link/select-texture/ctor-eh.json`). Next, connect the Select
-palette producer and link the design/sprite renderers.
+(`build/game-link/select-texture/ctor-eh.json`). The design loader and its
+sprite, tile, gauge and number renderers now link to the same texture manager
+and D3D device. A standalone Wine test loaded `title.dat` from the installed
+archives and drew its 15 objects; readback found 305,810 pixels different
+from the first pixel (`build/game-link/design-owner/smoke-run.log`). This was
+a design frame, not a launch of the full title scene.
 
-Audio playback and the remaining scene shells still need work. The end-to-end
+Next, connect the scene script/runtime and menu input owners. Select palette,
+audio playback and remaining scene shells still need work. The end-to-end
 smoke must reach the title menu and a local match.
 
 ## Paused: last function match

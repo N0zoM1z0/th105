@@ -1,13 +1,11 @@
 #include "Tile.hpp"
 #include "engine/RenderModeManager.hpp"
-#include "assets/TextureTokenManager.hpp"
+#include "ui/Title.hpp"
 
 #include <stddef.h>
 
 namespace th105 {
 
-extern CHandleManager4 g_ui_tile_texture_manager;
-extern D3DDevice9 *g_ui_tile_texture_device;
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 
@@ -74,12 +72,12 @@ void CTile::render(float x, float y, int column, int row)
 
     unsigned handle = value_04;
     if (handle == 0) {
-        g_ui_tile_texture_device->SetTexture(0, 0);
-        g_ui_tile_texture_manager.cached_handles_64[0] = handle;
-    } else if (handle != g_ui_tile_texture_manager.cached_handles_64[0]) {
-        void **texture = g_ui_tile_texture_manager.lookup_token(handle);
-        g_ui_tile_texture_device->SetTexture(0, *texture);
-        g_ui_tile_texture_manager.cached_handles_64[0] = handle;
+        g_d3d_backend.device_020->SetTexture(0, 0);
+        g_title_resource_manager.cached_handles_64[0] = handle;
+    } else if (handle != g_title_resource_manager.cached_handles_64[0]) {
+        void **texture = g_title_resource_manager.lookup_token(handle);
+        g_d3d_backend.device_020->SetTexture(0, *texture);
+        g_title_resource_manager.cached_handles_64[0] = handle;
     }
     g_render_mode_manager.device_04->SetFVF(0x144);
     g_render_mode_manager.device_04->DrawPrimitiveUP(

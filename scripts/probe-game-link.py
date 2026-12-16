@@ -64,6 +64,12 @@ ui/RenderTimelineEntry.cpp
 ui/RenderTimelineEntryLifetime.cpp
 ui/RenderTimelineEntryDestructor.cpp
 battle/ScriptCommandRegistry.cpp
+ui/CNumberNativeProviders.cpp
+ui/DesignBaseRender.cpp
+ui/DesignObjectBinding.cpp
+ui/DesignObjectLookup.cpp
+ui/DesignRenderNativeProviders.cpp
+ui/ProfileRenderListColorRuntime.cpp
 ui/MenuCursor.cpp
 ui/MenuSceneData.cpp
 ui/Title.cpp
@@ -92,7 +98,7 @@ audio/DirectSoundDevice.cpp
 library/AudioListenerListTidy.cpp
 assets/TextureServiceLifetime.cpp
 assets/TextureLoaderRuntime.cpp
-assets/TextureStageBinding.cpp
+library/DesignRectangleVector.cpp
 assets/PackageArchiveStore.cpp
 assets/PackageArchiveLoader.cpp
 assets/PackageFileIndexRuntime.cpp
@@ -186,6 +192,7 @@ def main():
     code = run(msvc / 'bin/cl.exe', [
         '/nologo', '/c', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
+        '/DTH105_DESIGN_LOOKUP_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

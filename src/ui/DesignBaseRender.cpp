@@ -35,7 +35,9 @@ void CDesignBase::render()
     current_2c = objects_14.begin();
 }
 
+#ifndef TH105_DESIGN_LOOKUP_ELSEWHERE
 #include "DesignObjectLookup.cpp"
+#endif
 
 void CDesignBase::render_through(unsigned int object_id)
 {
