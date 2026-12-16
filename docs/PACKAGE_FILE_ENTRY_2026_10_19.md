@@ -98,6 +98,16 @@ real projection without a live filename cache across the call. See
 `last-name-preview-controls.json`, `last-name-preview.log`, and
 `last-name-compare-merge.log` in `build/gpt-6.2-sol-package-opener/status-edge-flow/`.
 
+Reading the previous node's name at the start of each retry avoids a
+cache across `_stricmp`. When the cursor is advanced before selecting
+that fallback, VC8 drops the fallback before `Color` and emits the same
+356 bytes and two EAX differences as the selected source. Moving either
+the guard or the name projection to a separate CIL input gives the same
+364-byte ECX and 356-byte EDI controls as the same-input versions. A
+separate input alone does not delay the relevant simplification. See
+`advance-preview-controls.json` and `retry-advance-preview-old-name-local.log`
+in the same directory.
+
 Keeping separate head and collision cursors puts the loop filename in ECX
 without touching C2, but promotes the checked iterator's `_Ptr` load into EBX
 before the end comparison. It consequently moves the request path into EDI for
