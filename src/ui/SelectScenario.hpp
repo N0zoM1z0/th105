@@ -104,7 +104,7 @@ private:
     MatchSetup *match_setup_08;
     CInputManager *input_0c;
     std::string scenario_name_10;
-    SelectIntVector16 scenario_ids_2c;
+    std::vector<int> scenario_ids_2c;
     int scenario_count_3c;
     DesignTextureHandle texture_40;
     CSprite color_44;
@@ -116,7 +116,7 @@ private:
     CSprite color_21c;
     UiDesignObject *selection_data_2b0;
     UiDesignObject *scenario_data_2b4;
-    void *preview_data_2b8;
+    CSprite *preview_data_2b8;
     MenuCursorState player_cursor_2bc;
     MenuCursorState scenario_cursor_2d0;
     TitleDesignResource design_2e4;

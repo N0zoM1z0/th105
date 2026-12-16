@@ -381,6 +381,7 @@ ui/CNumberNativeProviders.cpp
 ui/DesignBaseRender.cpp
 ui/DesignObjectBinding.cpp
 ui/DesignObjectLookup.cpp
+ui/DesignTree.cpp
 ui/DesignRenderNativeProviders.cpp
 ui/ProfileRenderListColorRuntime.cpp
 ui/MenuCursor.cpp
@@ -399,6 +400,19 @@ ui/MenuPracticeUpdate.cpp
 ui/ProfileKeyConfigRuntime.cpp
 ui/ProfileKeyCapture.cpp
 ui/ProfileSubmenuLifetime.cpp
+ui/ProfileCharacterSelectConstructor.cpp
+ui/ProfileCharacterSelectRender.cpp
+ui/ProfileCharacterSelectUpdate.cpp
+ui/ProfileCharacterSelectPreview.cpp
+ui/SelectScenarioCtor.cpp
+ui/SelectScenario.cpp
+ui/SelectScenarioHooks.cpp
+ui/SelectScenarioPreview.cpp
+ui/SelectScenarioFlow.cpp
+ui/SelectScenarioRender.cpp
+ui/MenuSelect.cpp
+ui/MenuSelectPlayer.cpp
+ui/MenuSelectPrimary.cpp
 ui/MenuContinueEndLifetime.cpp
 ui/MenuContinueEndRuntime.cpp
 ui/MenuEndInitialization.cpp
@@ -658,6 +672,12 @@ LINK_ALIASES = (
     ('?g_shared_event_state@th105@@3USharedEventState@1@A',
      '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
     ('_dispatch_indexed_event', '?dispatch_indexed_event@th105@@YAXI@Z'),  # 0x0043B1A0
+    ('??0TitleDesignResource@th105@@QAE@XZ', '??0CDesignBase@@QAE@XZ'),  # 0x004217F0
+    ('??1TitleDesignResource@th105@@QAE@XZ', '??1CDesignBase@@UAE@XZ'),  # 0x00421890
+    ('?bind_object@TitleDesignResource@th105@@QAEXPAPAUUiDesignObject@2@H@Z',
+     '?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z'),  # 0x0040CC50
+    ('?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAUUiDesignObject@2@H@Z',
+     '?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z'),  # 0x00420B90
     ('?is_menu_initial_press@th105@@YA_NHHHH@Z',
      '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0; one stack dword per argument
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0

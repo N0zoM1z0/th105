@@ -3,9 +3,9 @@
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
 extern "C" const char scenario_stand_path_format[];
-extern "C" const char *__cdecl get_scenario_name(int scenario_id);
-
 namespace th105 {
+
+const char *__cdecl character_key_to_name(int character);
 
 void CSelectScenario::apply_scenario(int scenario_id)
 {
@@ -19,7 +19,7 @@ void CSelectScenario::apply_scenario(int scenario_id)
         return;
 
     wsprintfA(
-        path, scenario_stand_path_format, get_scenario_name(scenario_id));
+        path, scenario_stand_path_format, character_key_to_name(scenario_id));
     DesignTextureHandle loaded = *g_title_resource_manager.load_texture(
         &handle, path, &width, &height);
     texture_218 = loaded;

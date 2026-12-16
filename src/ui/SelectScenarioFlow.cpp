@@ -1,6 +1,7 @@
 #include "SelectScenario.hpp"
 #include "UiSelectionState.hpp"
 #include "MenuSelect.hpp"
+#include "audio/BgmTransition.hpp"
 
 #include "../input/InputSelection.hpp"
 
@@ -9,7 +10,6 @@ extern "C" const char title_bgm_path[];
 extern "C" void __cdecl dispatch_indexed_event(unsigned index);
 extern "C" bool __cdecl is_menu_initial_press(
     int primary, int modifier_a, int modifier_b, int modifier_c);
-extern "C" void __cdecl start_scene_fade(int duration, int color);
 void __cdecl install_menu_object(void *object);
 extern "C" void __cdecl _invalid_parameter_noinfo();
 extern "C" int g_scene_mode;
@@ -84,7 +84,7 @@ void CSelectScenario::on_scene_enter(int previous_scene)
     int index = 0;
     while (index < scenario_count_3c) {
         if (match_setup_08->sides_08[0].character_key_00 ==
-            reinterpret_cast<std::vector<int> &>(scenario_ids_2c)[index]) {
+            scenario_ids_2c[index]) {
             player_cursor_2bc.selection = index;
             break;
         }
@@ -122,7 +122,7 @@ int CSelectScenario::update_selection()
         dispatch_indexed_event(0x27);
         unsigned int index = player_cursor_2bc.selection;
         match_setup_08->sides_08[0].character_key_00 =
-            reinterpret_cast<std::vector<int> &>(scenario_ids_2c)[index];
+            scenario_ids_2c[index];
         apply_scenario(match_setup_08->sides_08[0].character_key_00);
         if (input_0c->hold.vertical > 0) {
             timer_338 = 10;
@@ -136,7 +136,7 @@ int CSelectScenario::update_selection()
     } else if (input_0c->hold.buttons[0] == one) {
         dispatch_indexed_event(0x28);
         prepare_scenario_match(0);
-        start_scene_fade(1000, 0);
+        fade_bgm(1000, 0);
         return 6;
     } else if (input_0c->hold.buttons[1] == one) {
         dispatch_indexed_event(0x29);

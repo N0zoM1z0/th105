@@ -2,10 +2,9 @@
 
 #include "../input/InputSelection.hpp"
 
-extern "C" void __cdecl select_input_slot(int slot, bool allow_duplicate);
-extern "C" void __cdecl reload_selected_profiles();
-
 namespace th105 {
+
+void close_config_menu();
 
 bool CMenuSelect::update_player_assignment()
 {
@@ -38,10 +37,10 @@ bool CMenuSelect::update_player_assignment()
 
             invalidate_selected_input(active_player_70);
             if (active_player_70 == 0)
-                select_input_slot(0, false);
+                rebind_selected_input_43b640(0, 0);
             else if (active_player_70 == 1)
-                select_input_slot(1, true);
-            reload_selected_profiles();
+                rebind_selected_input_43b640(1, 1);
+            close_config_menu();
             state_04 = 0;
         }
         break;

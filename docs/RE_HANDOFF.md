@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 13
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 10
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -98,8 +98,17 @@ with the rebuilt binary separately from exact comparisons.
    continue and end menus now have native owners and linked replay save and
    score display. The menu, continue reset, replay save, shared-event consumers
    and profile key-config comparisons passed; see `build/game-link/battle-menus/`.
-   The roster factory at `0x004642F0`, profile character-select virtuals,
-   network replay and Title/Select menu constructors still need providers.
+   Scenario Select and the Select profile menu now reach their native constructors,
+   update and render code. Scenario Select uses the checked VC8 vector, the linked
+   `ScoreData` and the real player-profile sprite. The affected comparisons passed;
+   see `build/game-link/select-menus/`. The profile character picker now reaches the
+   unresolved deck-editor constructor at `0x0044AAC0`.
+   The roster factory at `0x004642F0`, network replay and four Title menu
+   constructors still need providers. Reimu's constructor at `0x00493A40` forwards
+   its stack argument unchanged to `0x00462AB0`, which reads fields from
+   `MatchSetup::Side`. The narrow roster `int` declarations therefore need to become
+   typed pointers. The roster also needs real `Character`/`CharacterEx` lifetimes
+   and virtuals, not just constructor aliases.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

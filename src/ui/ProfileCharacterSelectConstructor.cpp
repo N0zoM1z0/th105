@@ -5,6 +5,7 @@
 #include "Title.hpp"
 #include "DesignBaseLifetime.hpp"
 #include "../input/InputManager.hpp"
+#include "config/ScoreData.hpp"
 
 #include <stddef.h>
 
@@ -12,15 +13,6 @@ extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" const char profile_character_select_design_path[];
 
 namespace th105 {
-
-struct PlayerSlotRecord;
-
-struct ScoreDataCharacterSelectView {
-    unsigned unknown_00;
-    int extended_roster_04;
-};
-
-ScoreDataCharacterSelectView *__cdecl get_score_data_for_character_select();
 
 CProfileCharacterSelect::CProfileCharacterSelect(
     PlayerSlotRecord *player)
@@ -47,7 +39,7 @@ CProfileCharacterSelect::CProfileCharacterSelect(
     player_9c = player;
     design_13c.load(profile_character_select_design_path);
 
-    if (get_score_data_for_character_select()->extended_roster_04 != 0) {
+    if (get_score_data()->flags_04 != 0) {
         for (int i = 0; i < 16; ++i) {
             design_13c.bind_object_alt(&items_170[i], 100 + i);
             items_170[i]->enabled = true;

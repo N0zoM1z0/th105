@@ -1,9 +1,8 @@
 #include "SelectScenario.hpp"
 #include "engine/RenderModeManager.hpp"
+#include "config/ScoreData.hpp"
 
 #include <math.h>
-
-extern "C" void *__cdecl get_score_data();
 
 namespace th105 {
 
@@ -31,13 +30,13 @@ bool CSelectScenario::render()
             (static_cast<unsigned int>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
         color_174.set_color(color);
 
-        std::vector<int> &ids = *reinterpret_cast<std::vector<int> *>(&scenario_ids_2c);
+        std::vector<int> &ids = scenario_ids_2c;
         color_174.render(
             static_cast<UiDesignObject *>(selection_data_2b0)->x,
             static_cast<UiDesignObject *>(selection_data_2b0)->y + offset,
             0, ids[scenario_index]);
 
-        if ((static_cast<unsigned char *>(get_score_data())[ids[scenario_index] + 8] &
+        if ((get_score_data()->event_columns_08[ids[scenario_index]] &
                 (1 << match_setup_08->match_identifier_00)) != 0) {
             color_dc.set_color(color);
             color_dc.render(
@@ -55,7 +54,7 @@ bool CSelectScenario::render()
     design_2e4.render();
 
     UiDesignObject *scenario = static_cast<UiDesignObject *>(scenario_data_2b4);
-    static_cast<UiDesignObject *>(preview_data_2b8)->render(
+    preview_data_2b8->render(
         scenario->x + 88.0, scenario->y + 10.0);
 
     g_render_mode_manager.set_mode(1);

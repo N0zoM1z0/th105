@@ -1,8 +1,11 @@
 #include "SelectScenario.hpp"
 
 #include "../input/InputSelection.hpp"
+#include "config/ScoreData.hpp"
+#include "PlayerSlotRecord.hpp"
 
-extern "C" void *__cdecl get_score_data();
+template __declspec(noinline) void std::vector<int>::push_back(const int &);
+
 extern "C" const char select_background_path[];
 extern "C" const char select_clear_path[];
 extern "C" const char select_character_name_path[];
@@ -44,15 +47,14 @@ CSelectScenario::CSelectScenario()
         color_174.set_texture(texture_170, 0, 0, width, 64);
     }
 
-    preview_data_2b8 =
-        reinterpret_cast<unsigned char *>(get_player_slot_record(0)) + 4;
+    preview_data_2b8 = &get_player_slot_record(0)->sprite_004;
 
     scenario_ids_2c.clear();
     long scenario_id = 0;
     do {
-        unsigned char *score = static_cast<unsigned char *>(get_score_data());
-        if (score[scenario_id + 0x1C] != 0)
-            scenario_ids_2c.append(static_cast<int>(scenario_id));
+        ScoreData *score = get_score_data();
+        if (score->primary_available_1c[scenario_id] != 0)
+            scenario_ids_2c.push_back(static_cast<int>(scenario_id));
         ++scenario_id;
     } while (scenario_id < 15);
     scenario_count_3c = scenario_ids_2c.size();
