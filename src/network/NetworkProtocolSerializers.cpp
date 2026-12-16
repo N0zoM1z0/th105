@@ -1,25 +1,19 @@
 #include "NetworkSimplePackets.hpp"
+#include "NetworkBaseMembers.hpp"
 
 namespace th105 {
 
-struct NetworkPacketByte12 {
-    unsigned char reserved_000[8];
-    unsigned char value_008;
-
-    unsigned int serialize_type1(unsigned char *out) const;
-    void parse_type1(const unsigned char *in);
-};
-
-unsigned int NetworkPacketByte12::serialize_type1(unsigned char *out) const
+unsigned int ScenePacket0C::serialize(void *buffer)
 {
+    unsigned char *out = static_cast<unsigned char *>(buffer);
     out[0] = 1;
-    out[1] = value_008;
+    out[1] = payload_008[0];
     return 2;
 }
 
-void NetworkPacketByte12::parse_type1(const unsigned char *in)
+void ScenePacket0C::parse(const unsigned char *in)
 {
-    value_008 = in[1];
+    payload_008[0] = in[1];
 }
 
 unsigned int SceneAckPacket0C::serialize(void *buffer)

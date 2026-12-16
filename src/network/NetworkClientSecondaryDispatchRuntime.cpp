@@ -32,7 +32,7 @@ public:
 
     int send_scene_packet(void *packet, int option);
     int send_simple_packet(void *packet, int option);
-    int consume_replay(ReplayPacket28 *packet);
+    void consume_replay(ReplayPacket28 *packet);
 
     unsigned char reserved_004[0x44];
     CriticalSectionWrapper critical_048;

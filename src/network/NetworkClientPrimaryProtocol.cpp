@@ -8,6 +8,8 @@
 
 #include <stddef.h>
 
+template short &std::deque<short>::front();
+
 namespace th105 {
 
 struct CNetworkClientPrimaryProtocolView {

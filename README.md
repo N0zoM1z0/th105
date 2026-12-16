@@ -46,8 +46,8 @@ Copyrighted executables and game data are not included.
 
 ## Experimental game link
 
-`scripts/repo-python scripts/probe-game-link.py` compiles the startup graph and
-attempts a real Windows executable link. It requires LLVM dlltool and x86
+`scripts/repo-python scripts/probe-game-link.py` builds the native PE32 game
+at `build/game-link/application/th105-game.exe`. It requires LLVM dlltool and x86
 MinGW DirectInput data and GUID archives; see `--dlltool` and `--dx-lib-dir`.
 It also builds the [pinned PNG and zlib providers](docs/PNG_PROVIDER_VERSION_2026_11_03.md)
 from source under `.tools/upstream/` and links the static Ogg/Vorbis 1.0.1
@@ -62,12 +62,11 @@ scripts/repo-python scripts/upstream_boost.py --fetch --instances
 scripts/repo-python scripts/upstream_boost_sources.py --fetch
 ```
 
-The probe currently compiles but fails at link time. It has not produced a
-playable EXE; exact-match DLLs and standalone Wine fixtures are not game
-builds. See the [current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage)
-for the link frontier.
+The rebuilt executable has reached the title and character selection in Wine.
+Interactive local battle is still being validated. See the
+[current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage) for evidence.
 
-Once the link succeeds, run the rebuilt EXE under Wine with your own original
+Run the rebuilt EXE under Wine with your own original
 `th105a.dat` and `th105b.dat`:
 
 ```bash

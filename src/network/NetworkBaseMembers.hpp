@@ -7,15 +7,11 @@
 
 namespace th105 {
 
-struct PacketResultBase4 {
-    PacketResultBase4() : result_004() {}
-    unsigned int result_004;
-};
-
-class ScenePacket0C : public PacketResultBase4 {
+class ScenePacket0C : public NetworkPacketBase8 {
 public:
     ScenePacket0C() {}
     virtual unsigned int serialize(void *buffer);
+    virtual void parse(const unsigned char *input);
 
     unsigned char payload_008[4];
 };

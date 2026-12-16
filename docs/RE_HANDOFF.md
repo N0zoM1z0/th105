@@ -11,11 +11,16 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` menu build and application relink reported
-`LNK1120: 25 unresolved externals` and no duplicates. All five title/profile
-menu constructors now resolve. The Connect menu exposes the remaining
-native client/server lifetime, callback vtable, and Winsock thread paths.
-**No rebuilt game EXE exists**.
+The VC8 SP1 WinMain-rooted link now produces a PE32 GUI executable at
+`build/game-link/application/th105-game.exe` without unresolved symbols.
+The full build and link both exited zero; the production image for this
+checkpoint has SHA-256
+`a9a6b711fd356fdad6266ec9f0e3552e4f7eadf444ea59cc9e7712de3db91967`.
+The first linked image (SHA-256
+`1c92ce41034d089bc47d31fed68b7e426e1ef6e951854508c85e3f9d28da1754`)
+ran in Wine with the original `th105a.dat` and `th105b.dat`, reached the
+opening, title and character selection, then remained at the loading screen
+in the first scripted run. **Interactive local battle is not yet verified.**
 The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -52,13 +57,17 @@ allocation through teardown. The constructor, update, render, and destructor
 compare exact with the real design, spell resources, and checked deque.
 Connect (`0x00444190`) now uses one `0x118C` menu owner for construction,
 rendering and teardown. Its endpoint text/search paths bind the pinned Boost
-1.40 sources. The remaining calls are listed in
-`build/game-link/menu-link/connect-network-link.log`. The server and client
-primary vtables start at `0x006C16EC` and `0x006C1754` respectively, each with
-17 slots. Their six-slot UDP callback tables at `0x006C16CC` and `0x006C1734`
-receive `this` at `+0x6DC`. The constructor-only views currently omit the
-primary methods. Bind both tables on the real session owners before testing
-local play.
+1.40 sources. The session calls listed in
+`build/game-link/menu-link/connect-network-link.log` now resolve. The server
+and client primary vtables at `0x006C16EC` and
+`0x006C1754` have 17 slots. Their six-slot UDP callback tables at
+`0x006C16CC` and `0x006C1734` receive `this` at `+0x6DC`; the C++ overrides
+forward that adjusted receiver to the existing callback bodies. The base,
+derived and UDP lifetimes share concrete owners. The full constructor EH
+replay and affected exact comparisons are under
+`build/game-link/network-owners/`; the first runtime screenshots are in
+`build/game-link/run/rebuilt-n85ciwo_/`. Next: determine which request stalls
+at the loading screen, then verify stage selection and battle input.
 
 ### Next integration slice
 
@@ -79,7 +88,8 @@ local play.
    frames away from the initial index, rendered 16,035 nonuniform pixels,
    pruned and reused the slot with a new token, and released all 11 textures.
    Replay it with `build-select-only.py` after refreshing application objects;
-   `smoke-run.log` records the result. The full game link still fails.
+   `smoke-run.log` records the result. The linked game has since rendered
+   the title and character selection using the same assets.
 2. **Local-match path.** `src/ui/SharedScene{Bootstrap,Teardown}.cpp` now
    allocate and release the real `0x54` fighter context, stage manager, weather
    state, battle effect pool and `0x30` pair-input settings; the bootstrap

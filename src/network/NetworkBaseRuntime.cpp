@@ -1,50 +1,8 @@
-#include "../engine/CriticalSectionWrapper.hpp"
-#include "../input/InputManager.hpp"
-#include "../battle/EffectSprite.hpp"
-#include "NetworkBaseMembers.hpp"
-
-#include <deque>
-#include <stddef.h>
+#include "NetworkOwners.hpp"
 
 namespace th105 {
 
-// The current +0x3b4 member has its own independently observed polymorphic
-// lifetime at 0x00412cc0.  Only its physical extent is needed by this TU.
-class NetworkWinsockState314 {
-public:
-    virtual ~NetworkWinsockState314();
-
-private:
-    unsigned char reserved_004[0x310];
-};
-
-// Narrow lifetime view of the complete current 0x6dc CNetworkBase owner.
-// The empty C++ destructor intentionally relies on reverse member destruction;
-// do not replace it with a handwritten cleanup list.
-class CNetworkBaseLifetimeView {
-public:
-    virtual ~CNetworkBaseLifetimeView();
-
-private:
-    unsigned char reserved_004[0x44];
-    CriticalSectionWrapper critical_048;
-    unsigned char reserved_064[0x2c];
-    InputPacket24ConstructorView input_packet_090;
-    std::deque<short> queues_0b4[2];
-    CriticalSectionWrapper critical_0dc;
-    NetworkInputEndpoint7C inputs_0f8[2];
-    unsigned char reserved_1f0[0x1c];
-    NetworkQueuePair48 queue_pair_20c;
-    unsigned char reserved_254[0x08];
-    CriticalSectionWrapper critical_25c;
-    unsigned char reserved_278[0x04];
-    ::CSprite sprites_27c[2];
-    unsigned char reserved_3a4[0x10];
-    NetworkWinsockState314 winsock_3b4;
-    std::deque<short> queue_6c8;
-};
-
-CNetworkBaseLifetimeView::~CNetworkBaseLifetimeView()
+CNetworkBase::~CNetworkBase()
 {
 }
 
@@ -116,10 +74,6 @@ typedef char NetworkInputEndpoint7C_size_must_be_0x7c[
     sizeof(NetworkInputEndpoint7C) == 0x7c ? 1 : -1];
 typedef char NetworkQueueSlot20_size_must_be_0x20[
     sizeof(NetworkQueueSlot20) == 0x20 ? 1 : -1];
-typedef char NetworkWinsockState314_size_must_be_0x314[
-    sizeof(NetworkWinsockState314) == 0x314 ? 1 : -1];
-typedef char CNetworkBaseLifetimeView_size_must_be_0x6dc[
-    sizeof(CNetworkBaseLifetimeView) == 0x6dc ? 1 : -1];
 typedef char CNetworkBaseResetView_input_offset_must_be_0xf8[
     offsetof(CNetworkBaseResetView, inputs_0f8) == 0xf8 ? 1 : -1];
 typedef char CNetworkBaseResetView_input_pointer_offset_must_be_0x208[

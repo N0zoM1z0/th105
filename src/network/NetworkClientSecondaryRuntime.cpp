@@ -5,7 +5,7 @@
 namespace th105 {
 
 struct NetworkClientOwnerSecondaryView {
-    int dispatch_secondary_request(int context, const void *packet);
+    void dispatch_secondary_request(int context, const void *packet);
 
     unsigned char reserved_000[0x04];
     unsigned char state_blob_004[0x44];

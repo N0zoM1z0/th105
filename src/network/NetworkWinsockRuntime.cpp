@@ -8,8 +8,10 @@
 #include <stddef.h>
 
 namespace th105 {
-extern "C" const char network_udp_socket_error[];
-extern "C" const char network_udp_bind_error[];
+extern "C" const char network_udp_socket_error[] =
+    "\x83\x5c\x83\x50\x83\x62\x83\x67\x82\xcc\x8f\x89\x8a\xfa\x89\xbb\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern "C" const char network_udp_bind_error[] =
+    "bind\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 extern "C" unsigned long __stdcall network_winsock_send_thread(void *owner);
 extern "C" unsigned long __stdcall network_winsock_receive_thread(void *owner);
 extern "C" unsigned long __stdcall network_udp_service_thread_416f40(void *owner);

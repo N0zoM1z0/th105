@@ -352,6 +352,38 @@ network/NetworkWinsockStorage.cpp
 network/NetworkWinsockRuntime.cpp
 network/NetworkWinsockConnectionStart.cpp
 network/NetworkDerivedConstructor.cpp
+network/NetworkDerivedLifetime.cpp
+network/NetworkOwnerCallbacks.cpp
+network/NetworkBaseConstructorRuntime.cpp
+network/NetworkBaseRuntime.cpp
+network/NetworkInputConstructor.cpp
+network/NetworkEventDefaults.cpp
+network/NetworkSendStateCheck.cpp
+network/NetworkWinsockConstructorRuntime.cpp
+network/NetworkWinsockProbeThread.cpp
+network/NetworkWinsockReceiveLinked.cpp
+network/NetworkWinsockConnectionWorker.cpp
+network/NetworkServerSecondaryDispatchRuntime.cpp
+network/NetworkClientSecondaryDispatchRuntime.cpp
+network/NetworkClientSecondaryRuntime.cpp
+network/NetworkSecondaryRouteRuntime.cpp
+network/NetworkServerContinuationRuntime.cpp
+network/NetworkServerStateRuntime.cpp
+network/NetworkAckInfoSendersRuntime.cpp
+network/NetworkAckInfoPacketRuntime.cpp
+network/NetworkRequestInfoRuntime.cpp
+network/NetworkPrimaryPacketContinuationRuntime.cpp
+network/NetworkPrimaryStateRuntime.cpp
+network/NetworkPrimaryByteAccessors.cpp
+network/NetworkServerPrimaryProtocol.cpp
+network/NetworkClientPrimaryProtocol.cpp
+network/NetworkClientReplayRuntime.cpp
+network/NetworkClientPacing.cpp
+network/NetworkClientSnapshotImport.cpp
+network/NetworkReplayRequestDispatch.cpp
+network/NetworkReplayConsumer.cpp
+network/NetworkReceiveLock.cpp
+network/NetworkProtocolSerializers.cpp
 network/NetworkWinsockShutdown.cpp
 network/NetworkWinsockPeerRemoval.cpp
 network/NetworkPacketLeafRuntime.cpp
@@ -1433,7 +1465,7 @@ LINK_ALIASES = (
     ('?send_415340@ConnectStatusRuntimeView@th105@@QAEDPBDGPBUConnectPacket40@2@G@Z',
      '?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z'),  # 0x00415340
     *((f'?{name}@th105@@YAPAUConnectSessionRuntimeView@1@XZ',
-       f'?{name}@th105@@YAPAVCNetworkBaseCtorDependency@1@XZ')
+       f'?{name}@th105@@YAPAUCNetworkBase@1@XZ')
       for name in ('create_connect_session_43ce00', 'create_connect_client_43ce80')),  # 0x0043CE00/0x0043CE80
     ('?hide_profile_message_43f8d0@CMenuConnect@th105@@AAEXXZ',
      '?hide_profile_message@th105@@YAXXZ'),  # 0x0043F8D0; receiver unused
@@ -1496,6 +1528,113 @@ LINK_ALIASES = (
     ('_prepare_result_match', '?prepare_title_match_mode@th105@@YAXHH@Z'),  # 0x0043B8F0
     ('_prepare_scenario_match', '?prepare_scenario_match@th105@@YAXH@Z'),  # 0x0043AE90
     ('_get_scenario_name', '?character_key_to_name@th105@@YAPBDH@Z'),  # 0x0043BF80
+    # Primary session vtables use the owner at offset zero. Return widths at
+    # slots 15/16 are one byte in both implementations.
+    ('?reset_runtime@CNetworkBase@th105@@UAEXXZ',
+     '?reset_runtime@CNetworkBaseResetView@th105@@QAEXXZ'),  # 0x0043CA60
+    ('?reset_runtime@CNetworkServer@th105@@UAEXXZ',
+     '?reset_server@CNetworkServerSmallRuntimeView@th105@@QAEXXZ'),  # 0x0043CBD0
+    ('?import_state@CNetworkServer@th105@@UAEXPBUNetworkStateRecord4C@2@@Z',
+     '?import_state@CNetworkServerStateView@th105@@QAEXPBUNetworkStateRecord4C@2@@Z'),  # 0x0044FD80
+    ('?import_state@CNetworkClient@th105@@UAEXPBUNetworkStateRecord4C@2@@Z',
+     '?import_ack_info_tail_44e6d0@CNetworkClientPacketContinuationView@th105@@QAEXPBUNetworkStateRecord4C@2@@Z'),  # 0x0044E6D0
+    ('?export_state@CNetworkServer@th105@@UAE_NPAUNetworkStateRecord4C@2@@Z',
+     '?export_state@CNetworkServerStateView@th105@@QAE_NPAUNetworkStateRecord4C@2@@Z'),  # 0x0044FFE0
+    ('?export_state@CNetworkClient@th105@@UAE_NPAUNetworkStateRecord4C@2@@Z',
+     '?publish_snapshot@CNetworkClientPublishView@th105@@QAE_NPAUNetworkStateRecord4C@2@@Z'),  # 0x0044F390
+    ('?send_ack_info_if_ready@CNetworkServer@th105@@UAEXXZ',
+     '?send_ack_info_if_ready@CNetworkServerAckSenderView@th105@@QAEXXZ'),  # 0x0044FE30
+    ('?send_ack_info_if_ready@CNetworkClient@th105@@UAEXXZ',
+     '?send_ack_info_if_ready@CNetworkClientAckSenderView@th105@@QAEXXZ'),  # 0x0044F0F0
+    ('?send_request_info@CNetworkServer@th105@@UAEXXZ',
+     '?send_request_info@CNetworkServerRequestView@th105@@QAEXXZ'),  # 0x0044F7E0
+    ('?send_request_info@CNetworkClient@th105@@UAEXXZ',
+     '?send_request_info@CNetworkClientRequestView@th105@@QAEXXZ'),  # 0x0044E9A0
+    ('?import_aux@CNetworkServer@th105@@UAEXPBX@Z',
+     '?import_aux@CNetworkServerSmallRuntimeView@th105@@QAEXPBUNetworkAuxRecord39@2@@Z'),  # 0x0044FF90
+    ('?import_aux@CNetworkClient@th105@@UAEXPBX@Z',
+     '?import_snapshot@ClientImportView@th105@@UAEXPBVNetworkAckInfoPacket40@2@@Z'),  # 0x0044F200
+    ('?publish_input@CNetworkServer@th105@@UAEXXZ',
+     '?publish_input_frame_44f9a0@CNetworkServerInputPublishView@th105@@UAEXXZ'),  # 0x0044F9A0
+    ('?publish_input@CNetworkClient@th105@@UAEXXZ',
+     '?publish_input_value@CNetworkClientPrimaryStateView@th105@@QAEXXZ'),  # 0x0044ED10
+    ('?consume_record@CNetworkServer@th105@@UAEXPBUNetworkReplayRecord24@2@@Z',
+     '?consume_ack@CNetworkServerAckRecordView@th105@@QAEXPBUNetworkAckRecord24@2@@Z'),  # 0x0044F930
+    ('?consume_record@CNetworkClient@th105@@UAEXPBUNetworkReplayRecord24@2@@Z',
+     '?consume_sequence@CNetworkClientReplayView@th105@@QAEXPBUNetworkReplayRecord24@2@@Z'),  # 0x0044EDB0
+    ('?maintain_endpoints@CNetworkServer@th105@@UAE_NXZ',
+     '?maintain_endpoints@CNetworkServerSmallRuntimeView@th105@@QAE_NXZ'),  # 0x0044F8E0
+    ('?maintain_endpoints@CNetworkClient@th105@@UAE_NXZ',
+     '?advance_frame@ClientPacingView@th105@@UAE_NXZ'),  # 0x0044EAD0
+    ('?sync_peer_state@CNetworkServer@th105@@UAEEE@Z',
+     '?sync_peer_state@CNetworkServerPrimaryStateView@th105@@QAEEE@Z'),  # 0x0044F730
+    ('?sync_peer_state@CNetworkClient@th105@@UAEEE@Z',
+     '?sync_peer_state@CNetworkClientPrimaryStateView@th105@@QAEEE@Z'),  # 0x0044E8F0
+    ('?set_state@CNetworkServer@th105@@UAEXC@Z',
+     '?set_state@NetworkServerByteView@th105@@QAEXC@Z'),  # 0x0043CBA0
+    ('?set_state@CNetworkClient@th105@@UAEXC@Z',
+     '?set_state@NetworkClientByteView@th105@@QAEXC@Z'),  # 0x0043CD10
+    ('?state@CNetworkServer@th105@@UBEHXZ',
+     '?state@NetworkServerByteView@th105@@QBEHXZ'),  # 0x0043CBB0
+    ('?state@CNetworkClient@th105@@UBEHXZ',
+     '?state@NetworkClientByteView@th105@@QBEHXZ'),  # 0x0043CD20
+    ('?update_delay@CNetworkServer@th105@@UAEXH@Z',
+     '?update_adaptive_delay@CNetworkServerInputPublishView@th105@@UAEXH@Z'),  # 0x0044F550
+    ('?read_status_byte@CNetworkServer@th105@@UBECXZ',
+     '?read_byte_80@NetworkServerByteView@th105@@QBECXZ'),  # 0x0043CBC0
+    ('?read_status_byte@CNetworkClient@th105@@UBECXZ',
+     '?read_byte_81@NetworkClientByteView@th105@@QBECXZ'),  # 0x0043CD30
+    ('?flush_send_state@CNetworkServer@th105@@UAEEXZ',
+     '?flush_send_state@CNetworkServerPrimaryProtocolView@th105@@QAE_NXZ'),  # 0x0044F520
+    ('?flush_send_state@CNetworkClient@th105@@UAEEXZ',
+     '?send_state_ready@CNetworkClientPrimaryProtocolView@th105@@QAEEXZ'),  # 0x0044E730
+    ('?send_state@CNetworkServer@th105@@UAEEXZ',
+     '?send_state_or_terminate@CNetworkServerPrimaryProtocolView@th105@@QAEEXZ'),  # 0x0044F830
+    ('?send_state@CNetworkClient@th105@@UAEEXZ',
+     '?send_if_needed@CNetworkClientPrimaryProtocolView@th105@@QAE_NXZ'),  # 0x0044E750
+    # These callback call sites already pass the +0x6DC secondary receiver.
+    ('?dispatch_packet@ServerCallbacks@th105@@QAEXIPBEH@Z',
+     '?dispatch_packet@CNetworkServerSecondaryDispatchView@th105@@UAEXIPBEH@Z'),  # 0x0044FB40
+    ('?route_payload@ServerCallbacks@th105@@QAEHIPAHPBEHPAPAXPAG@Z',
+     '?route_payload@CNetworkServerSecondaryRouteView@th105@@UAEHIPAHPBEHPAPAXPAG@Z'),  # 0x0044F600
+    ('?configure@ClientCallbacks@th105@@QAEXHPBXH@Z',
+     '?configure@CNetworkClientSecondaryView@th105@@UAEXHPBXH@Z'),  # 0x0044E7E0
+    ('?set_option_bits@ClientCallbacks@th105@@QAEXH@Z',
+     '?set_option_bits@CNetworkClientSecondaryView@th105@@UAEXH@Z'),  # 0x0044E840
+    ('?dispatch_packet@ClientCallbacks@th105@@QAEXPBEH@Z',
+     '?dispatch_packet@CNetworkClientSecondaryDispatchView@th105@@UAEXPBEH@Z'),  # 0x0044EE80
+    ('?handle_request@ClientCallbacks@th105@@QAEXHPBXH@Z',
+     '?handle_request@CNetworkClientSecondaryView@th105@@UAEXHPBUNetworkInboundReplay6@2@H@Z'),  # 0x0044EA30
+    ('?route_payload@ClientCallbacks@th105@@QAEHHPAHPBEHPAPAXPAG@Z',
+     '?route_payload@CNetworkClientSecondaryRouteView@th105@@UAEHHPAHPBEHPAPAXPAG@Z'),  # 0x0044E880
+    ('?send_delay@ClientSendDelayView@th105@@QAEHE@Z',
+     '?send_delay@CNetworkClientPrimaryProtocolView@th105@@QAEHE@Z'),  # 0x0044E9E0
+    ('?publish_callback@NetworkWinsockState314CtorView@th105@@QAEXPAX@Z',
+     '?publish_callback@NetworkSendStateView@th105@@QAEXPAX@Z'),  # 0x00413360
+    ('?shutdown_412fd0@NetworkWinsockState314CtorView@th105@@QAEXXZ',
+     '?shutdown_412fd0@NetworkWinsockPeerRemovalView@th105@@QAEXXZ'),  # 0x00412FD0
+    ('?wait_for_exit@NetworkInitializeThread8@th105@@QAEXXZ',
+     '?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ'),  # 0x00414640
+    ('?send_packet@NetworkServerPrimarySecondaryDispatchView@th105@@QAEXIPAXH@Z',
+     '?send_packet@CNetworkServerPrimaryProtocolView@th105@@QAEXIPAVNetworkGenericPacket8@2@H@Z'),  # 0x0044F4E0
+    ('?dispatch_secondary_request@NetworkServerPrimarySecondaryDispatchView@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z',
+     '?dispatch@DispatchOwner@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z'),  # 0x0044E460
+    ('?dispatch_secondary_request@NetworkClientOwnerSecondaryView@th105@@QAEXHPBX@Z',
+     '?dispatch@DispatchOwner@th105@@QAEXIPBVNetworkRequestReplay10@2@@Z'),  # 0x0044E460
+    ('?consume_replay@NetworkClientPrimarySecondaryDispatchView@th105@@QAEXPAVReplayPacket28@2@@Z',
+     '?consume@ReplayConsumerView@th105@@QAEXPAUReplayInputPacketView@2@@Z'),  # 0x0044E210
+    ('?send_simple_packet@NetworkClientPrimarySecondaryDispatchView@th105@@QAEHPAXH@Z',
+     '?send_simple_packet@NetworkClientPacketOwnerView@th105@@QAEHPAVPacketSerializeView@2@H@Z'),  # 0x0044D770
+    ('?send_scene_packet@NetworkClientPrimarySecondaryDispatchView@th105@@QAEHPAXH@Z',
+     '?send_packet_with_result_44e6a0@CNetworkClientPacketContinuationView@th105@@QAEHPAVNetworkPacketWithResult8@2@H@Z'),  # 0x0044E6A0
+    ('?reset_base@CNetworkServerSmallRuntimeView@th105@@QAEXXZ',
+     '?reset_runtime@CNetworkBaseResetView@th105@@QAEXXZ'),  # 0x0043CA60
+    ('?front_checked@ShortDeque8@th105@@QAEPAFXZ',
+     '?front@?$deque@FV?$allocator@F@std@@@std@@QAEAAFXZ'),  # 0x004321B0
+    ('?send@DispatchSend@th105@@QAEXIPBXIHPAI@Z',
+     '?send_server@NetworkWinsockSendClientView@th105@@QAEXIPBXIIPAI@Z'),  # 0x00416B60
+    ('?append@ReplayInputSinkView@th105@@QAEXG@Z',
+     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
     # Client watch and replay use the same packet owner and synchronized input.
     ('?pump_watch_44d880@LoadingNetworkSessionView@th105@@QAEXXZ',
      '?pump_replay_request_44d880@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D880

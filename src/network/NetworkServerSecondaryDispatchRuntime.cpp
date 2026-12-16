@@ -32,7 +32,7 @@ public:
     virtual void slot_0a();
     virtual void slot_0b(int reason);
 
-    int dispatch_secondary_request(
+    void dispatch_secondary_request(
         unsigned int context, const NetworkRequestReplay10 *request);
     void send_packet(unsigned int channel, void *packet, int option);
 

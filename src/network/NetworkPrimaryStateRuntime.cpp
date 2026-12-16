@@ -83,7 +83,7 @@ unsigned char CNetworkClientPrimaryStateView::sync_peer_state(
             buffer,
             packet->serialize(buffer),
             0x50,
-            &packet->result_004);
+            &packet->result_004.value);
         lock->leave();
         return 0;
     }
@@ -169,7 +169,7 @@ unsigned char CNetworkServerPrimaryStateView::sync_peer_state(
             buffer,
             packet->serialize(buffer),
             0x50,
-            &packet->result_004);
+            &packet->result_004.value);
         lock->leave();
         return 0;
     }

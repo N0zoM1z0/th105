@@ -4,7 +4,7 @@
 #include "network/NetworkInputDelayQueue.hpp"
 #include <stddef.h>
 namespace th105 {
-extern "C" unsigned int g_network_frame_tick;
+extern "C" { unsigned int g_network_frame_tick; }
 class ClientPacingView {
 public:
     virtual ~ClientPacingView();

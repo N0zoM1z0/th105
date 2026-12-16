@@ -1868,7 +1868,7 @@ type_name = ".?AVCLoadingWatch@@"
 address = "0x0043CC80"
 size = 30
 unit = "gpt-web-network-derived-lifetime"
-symbol_base = "??_GCNetworkServerLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GCNetworkServer@th105@@UAEPAXI@Z"
 sha256 = "6bf8cb2563d7c8319340620a4352300537fe9be26270a313d8f9b964bdc396e0"
 
 [[anchors.owners]]
@@ -1882,7 +1882,7 @@ type_name = ".?AVCNetworkServer@@"
 address = "0x0043CDB0"
 size = 30
 unit = "gpt-web-network-derived-lifetime"
-symbol_base = "??_GCNetworkClientLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GCNetworkClient@th105@@UAEPAXI@Z"
 sha256 = "2d4459c99689c279b2ba2f3c0bb9fbf3e2891e759f03cc21af4cc20272e30736"
 
 [[anchors.owners]]
@@ -1938,7 +1938,7 @@ type_name = ".?AVCDesignNumber@@"
 address = "0x0043CB10"
 size = 30
 unit = "gpt-web-network-base-runtime"
-symbol_base = "??_GCNetworkBaseLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GCNetworkBase@th105@@UAEPAXI@Z"
 sha256 = "cd4dbcd3b598bde46507f94b63c5d80f9ac0dd0fba452014b0eb776d8d34cb68"
 
 [[anchors.owners]]
