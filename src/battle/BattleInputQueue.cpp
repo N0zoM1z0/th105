@@ -1,6 +1,6 @@
 #include "BattleController.hpp"
 
-extern template short &std::deque<short>::front();
+template __declspec(noinline) short &std::deque<short>::front();
 
 namespace th105 {
 

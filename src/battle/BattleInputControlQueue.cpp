@@ -1,5 +1,7 @@
 #include "BattleController.hpp"
 
+template __declspec(noinline) void std::deque<short>::push_back(const short &);
+
 namespace th105 {
 
 namespace {

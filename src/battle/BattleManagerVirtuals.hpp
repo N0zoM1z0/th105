@@ -38,7 +38,6 @@ struct CBattleManager : CBattleManagerBase {
     void run_global_action_owned_phase_view();
     void resolve_fighter_body_collision();
     void run_global_position_status_timer_phase_view();
-    void run_attack_projectile_collision_phase();
     void run_transition_phase_5_4724e0();
 
     __forceinline unsigned char &transition_state_5b0()

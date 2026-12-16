@@ -2,8 +2,6 @@
 
 namespace th105 {
 
-InfoManager *g_info_manager;
-
 namespace {
 
 struct InfoManagerCounterView;

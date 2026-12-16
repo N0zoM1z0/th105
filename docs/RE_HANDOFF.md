@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 61
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 21
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -92,9 +92,11 @@ with the rebuilt binary separately from exact comparisons.
    graph and their affected comparisons pass. The `0xA8` Story manager shares
    the real battle-manager base. Its two publishers, stage render reset,
    scenario row parser, and result resource constructor compare exact.
-   The remaining local-battle edges include the roster factory at `0x004642F0`,
-   collision, fighter phase helpers, and battle menus. Network replay and
-   Title/Select constructors also remain unresolved.
+   Collision, fighter phase, and SystemEffect providers now resolve. The
+   application uses the exact Group A/Group B pair tests; the older duplicate
+   implementations were removed from `GeometryGroups.cpp`. The remaining
+   local-battle edges include the roster factory at `0x004642F0` and battle
+   menus. Network replay and Title/Select constructors also remain unresolved.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

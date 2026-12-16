@@ -3,7 +3,6 @@
 #include <list>
 #include <stddef.h>
 namespace th105 {
-namespace {
 struct ClashObject {
     unsigned char unknown_000[0x1a0];
     unsigned char snapshot_remaining_hits_1a0;
@@ -67,5 +66,4 @@ void ClashContext::dispatch_family1_object_clashes()
         }
     }
 }
-} // namespace
 } // namespace th105

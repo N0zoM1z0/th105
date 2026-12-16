@@ -6,7 +6,6 @@
 
 namespace th105 {
 void __fastcall prepare_collision_geometry_from_frame(void *object);
-namespace {
 struct PhaseFighter;
 struct PhaseObject {
     unsigned char unknown_000[0x158];
@@ -140,5 +139,4 @@ void PhaseFighter::add_health(short amount)
     health_174 = static_cast<short>(
         health_174 + amount >= max_health_176 ? max_health_176 : health_174 + amount);
 }
-} // namespace
 } // namespace th105

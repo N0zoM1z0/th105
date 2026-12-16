@@ -131,6 +131,8 @@ battle/ActionStateLeafSetters.cpp
 battle/SystemEffectManagerSpawn.cpp
 battle/SystemEffectTrackedAcquire.cpp
 battle/SystemEffectTrackedUpdate.cpp
+battle/SystemEffectPoolAcquire.cpp
+battle/SystemEffectObject.cpp
 battle/BattleSetup.cpp
 battle/BattleInputConsume.cpp
 battle/BattleInputControlQueue.cpp
@@ -177,14 +179,30 @@ battle/BattlePhaseWrappers.cpp
 battle/BattlePresentationPhase.cpp
 battle/FighterPhases.cpp
 battle/FighterResets.cpp
+battle/FighterPosition.cpp
+battle/FighterFacing.cpp
+battle/FighterState.cpp
+battle/FighterCommonUpdate.cpp
+battle/FighterCommonUpdateHelpers.cpp
+battle/FighterContinuity.cpp
+battle/FighterCpuInputRuntime.cpp
+battle/FighterInputRuntime.cpp
 battle/FighterRoundTransition.cpp
 battle/FighterScriptedInputRuntime.cpp
 battle/CharacterStageBgmLookup.cpp
 battle/PairEmbeddedMode.cpp
+battle/EventEffectRecordLookup.cpp
 battle/EventSubobject130.cpp
 battle/PostSequenceTransition.cpp
 battle/SpellRuntime.cpp
+battle/SpellDataRuntime.cpp
+battle/SpellDataShuffle.cpp
+battle/SpellDataInputSetup.cpp
+battle/SpellDisplayCallback.cpp
 battle/FighterSequenceFinalize.cpp
+battle/FighterSequenceEffect.cpp
+config/ScoreObservations.cpp
+config/ScoreSequenceResult.cpp
 battle/ScenarioStringDispatch.cpp
 battle/ScenarioTransitionConsume.cpp
 battle/HitEffects.cpp
@@ -196,6 +214,23 @@ battle/CollisionPreparation.cpp
 battle/Family1Clashes.cpp
 battle/Family2Dispatch.cpp
 battle/CandidateFighterResolver.cpp
+battle/FloatCollisionExtents.cpp
+battle/ForwardedHitQuantity.cpp
+battle/ObjectResponses.cpp
+battle/GeneralHitResolver.cpp
+battle/OutcomePaths.cpp
+battle/GroupAPairCollision.cpp
+battle/GroupBPairCollision.cpp
+battle/GeometryGroups.cpp
+battle/HitGeometry.cpp
+battle/HitQuantities.cpp
+battle/HitScalars.cpp
+battle/HitScratch.cpp
+battle/HitScratchEntry.cpp
+battle/OutcomeSelector.cpp
+battle/TerminalOutcomes.cpp
+battle/CandidateOutcomes.cpp
+battle/HitDetection.cpp
 input/LocalPracticeBattleControls.cpp
 input/PracticeBattlePolicy.cpp
 characters/FighterStateHelpers.cpp
@@ -487,6 +522,36 @@ LINK_ALIASES = (
      '?resolve_fighter_body_collision@CollisionContext@th105@@QAEXXZ'),  # 0x0046CCA0
     ('?resolve_fighter_body_collision@CBattleManagerStory@th105@@QAEXXZ',
      '?resolve_fighter_body_collision@CollisionContext@th105@@QAEXXZ'),  # 0x0046CCA0
+    ('?run_attack_projectile_collision_phase@CollisionContext@th105@@QAEXXZ',
+     '?run_attack_projectile_collision_phase@CollisionPhase@th105@@QAEXXZ'),  # 0x0046DFF0
+    ('?dispatch_family1_object_clashes@CollisionPhase@th105@@QAEXXZ',
+     '?dispatch_family1_object_clashes@ClashContext@th105@@QAEXXZ'),  # 0x0046DD40
+    ('?dispatch_family2_against_family1@CollisionPhase@th105@@QAEXXZ',
+     '?dispatch_family2_against_family1@CollisionContext@th105@@QAEXXZ'),  # 0x0046DB30
+    ('?resolve_attack_candidate_against_fighter@CollisionPhase@th105@@QAEXPAXPAUPhaseFighter@2@@Z',
+     '?resolve_attack_candidate_against_fighter@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAUFighter@2@@Z'),  # 0x0046DA10
+    ('?resolve_group_b_object_clash@ClashContext@th105@@QAEXPAX0@Z',
+     '?resolve_group_b_object_clash@CollisionContext@th105@@QAEXPAUCollisionObject@2@0@Z'),  # 0x0046CA80
+    ('?apply_deferred_counter_558@PhaseFighter@th105@@QAEXF@Z',
+     '?apply_deferred_counter_558@Fighter@th105@@QAEXF@Z'),  # 0x0045D510
+    ('?process_fighter_transient_status@th105@@YIXPAX@Z',
+     '?process_fighter_transient_status@th105@@YIXPAUFighter@1@@Z'),  # 0x0045E3D0
+    ('?step@FighterEmbeddedState3d0@th105@@QAEXXZ',
+     '?step_4652f0@FighterEmbeddedState3d0Runtime@th105@@QAEXXZ'),  # 0x004652F0
+    ('?dispatch_action_indexed_event@FighterIndexedEventDispatchView@th105@@QAEXI@Z',
+     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+    ('?g_battle_object_manager@th105@@3PAUBattleObjectManagerPairView@1@A',
+     '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
+    ('?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A',
+     '?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A'),  # 0x00702288
+    ('?dispatch_wave_handle@OpaqueWaveHandleService@th105@@QAEXI@Z',
+     '?dispatch_wave_handle@WaveServiceLifetime@th105@@QAEXI@Z'),  # 0x00401D50
+    ('?get_network_session_for_control_collect@th105@@YAPAUCNetworkBase@1@XZ',
+     '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
+    ('?is_menu_control_pressed@th105@@YAEEEEE@Z',
+     '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0; AL return
+    ('?select_deck@PracticePlayerSlotView@th105@@QAEXE@Z',
+     '?select_deck@PlayerSlotRecord@th105@@QAEXC@Z'),  # 0x004313B0; slot byte
     ('?reset_fighter_fields_6bc_728@th105@@YIXPAX@Z',
      '?reset_fighter_fields_6bc_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046AFF0
     ('?reset_fighter_fields_6bc_728_view@CBattleManagerStory@th105@@QAEXXZ',
@@ -510,6 +575,8 @@ LINK_ALIASES = (
      '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
     ('?g_battle_input_gate@th105@@3PAUPresentationInputView@1@A',
      '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
+    ('?g_battle_input_gate@th105@@3PAUPracticeBattlePolicyView@1@A',
+     '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
     ('?g_scene_renderer@th105@@3PAULocalPracticeSceneView@1@A',
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_scene_renderer@th105@@3PAUPracticeSceneView@1@A',
@@ -522,6 +589,8 @@ LINK_ALIASES = (
      '?is_ready_4712b0@BattleInputReadyView@th105@@QAEEXZ'),  # 0x004712B0
     ('?queue_control_word@BattleInputGate@th105@@QAEXG@Z',
      '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
+    ('?push_back@ShortDeque8@th105@@QAEPAFPBF@Z',
+     '?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z'),  # 0x0042AA90; return unused
     ('?update_scripted_input_state_462e20@Fighter@th105@@QAEXXZ',
      '?update@ScriptedInputView@th105@@QAEXXZ'),  # 0x00463E40
     ('?reset_transition_counters_45e010@FighterTransitionView@th105@@QAEXXZ',

@@ -96,7 +96,7 @@ int CBattleManagerStory::run_120_frame_pipeline_472e10()
         if (was_pending != 0 && fighter_0c->terminal_pending_4e9 == 0)
             fighter_0c->health_174 = fighter_0c->max_health_176;
 
-        run_attack_projectile_collision_phase();
+        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
@@ -115,7 +115,7 @@ int CBattleManagerStory::run_180_frame_pipeline_472ea0()
         if (frame_counter_04 >= 180)
             reset_fighter_fields_6b4_728_view();
         run_global_action_owned_phase_view();
-        run_attack_projectile_collision_phase();
+        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }

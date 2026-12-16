@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-int g_fighter_state_4b8_default;
+extern int g_fighter_state_4b8_default;
 
 struct FighterEmbeddedState3d0 {
     void step();

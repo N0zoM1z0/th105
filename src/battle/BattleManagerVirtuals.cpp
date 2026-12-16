@@ -117,7 +117,7 @@ int CBattleManager::run_full_pipeline_471630()
 {
     pre_reset_slot_40();
     run_global_action_owned_phase_view();
-    run_attack_projectile_collision_phase();
+    reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();
     run_post_update_callbacks_and_global_state(this);
@@ -134,7 +134,7 @@ int CBattleManager::run_120_frame_pipeline_472e10()
             reset_fighter_fields_6bc_728(this);
         run_global_action_owned_phase_view();
         if (fighter_0c->unknown_4ec == 0 || fighter_10->unknown_4ec == 0)
-            run_attack_projectile_collision_phase();
+            reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }
@@ -152,7 +152,7 @@ int CBattleManager::run_180_frame_pipeline_472ea0()
         if (frame_counter_04 >= 180)
             reset_fighter_fields_6b4_728(this);
         run_global_action_owned_phase_view();
-        run_attack_projectile_collision_phase();
+        reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
         resolve_fighter_body_collision();
         run_global_position_status_timer_phase_view();
     }

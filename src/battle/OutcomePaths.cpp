@@ -4,7 +4,6 @@ namespace th105 {
 
 // This caller consumes only AL from the current helper.  Keep the shared
 // callee declaration unchanged and use a narrow caller-facing view here.
-bool __fastcall is_y_at_or_below_stage_surface_bool_view(Fighter *fighter);
 
 namespace {
 
@@ -213,7 +212,7 @@ bool CollisionContext::dispatch_outcome_path(
     case 6:
         if (!try_outcome_path_a(candidate, fighter))
             return true;
-        if (is_y_at_or_below_stage_surface_bool_view(fighter))
+        if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
             set_fighter_action(fighter, 0x8f);
         else
             set_fighter_action(fighter, 0x91);
