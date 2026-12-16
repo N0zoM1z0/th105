@@ -30,11 +30,11 @@ typedef void (Fighter::*PrepareSpellEntryFunction)();
 typedef void (Fighter::*InitializeFighterFunction)();
 typedef void (FighterSequenceController::*EnqueueSequenceFunction)(
     const FighterSequenceSlot *);
-typedef void (SpellDataOwner::*ParseSpellResourcesFunction)(
+typedef void (SpellCardCsvLoader::*ParseSpellResourcesFunction)(
     const char *,
     const char *,
-    DwordDeque4 *,
-    SpellTree *);
+    SpellTextureHandles *,
+    SpellRecordMap *);
 typedef void (SpellDataOwner::*FinalizeSpellDataFunction)();
 typedef short (SpellDataOwner::*SelectSpellRecordFunction)();
 typedef void (ScoreData::*UpdateObservedStatisticsFunction)(
@@ -44,7 +44,7 @@ typedef void (ScoreData::*UpdateObservedStatisticsFunction)(
     int);
 
 enum CoreFunctionAddress {
-    ADDRESS_PARSE_SPELL_RESOURCES = 0x00432E20,
+    ADDRESS_PARSE_SPELL_RESOURCES = 0x004343A0,
     ADDRESS_UPDATE_OBSERVED_STATISTICS = 0x0042C100,
     ADDRESS_CONSUME_SPELL_ENTRY = 0x0045BC30,
     ADDRESS_PREPARE_SPELL_ENTRY = 0x0045C690,

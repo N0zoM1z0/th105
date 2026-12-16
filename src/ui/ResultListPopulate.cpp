@@ -33,9 +33,9 @@ void ResultListPopulateView::populate()
   ObservedRecord24 &record=get_score_data()->records_198[character_id_b4][index];
   if(record.key_00!=loaded_character) {
    loaded_character=record.key_00;
-   reinterpret_cast<SpellDataOwner *>(&names)->load_spell_csv_via_32e20(loaded_character,1,0);
+   names.load_spell_csv_via_32e20(loaded_character,1,0);
   }
-  SpellRecordView *spell=reinterpret_cast<SpellDataOwner *>(&names)->find_local_then_common_spell_record(record.key_08);
+  SpellRecordView *spell=names.find_local_then_common_spell_record(record.key_08);
   if(spell) {
    char row[1024];
    if(record.sequence_result_count_0c!=0) {
@@ -53,7 +53,7 @@ void ResultListPopulateView::populate()
    values_e0.push_back(record.difficulty_04);
   }
  }
- reinterpret_cast<SpellDataOwner *>(&names)->clear_spell_entries();
+ names.clear_spell_entries();
  finalize();
 }
 }

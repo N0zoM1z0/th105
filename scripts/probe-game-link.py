@@ -93,6 +93,12 @@ config/ScorePersist.cpp
 config/ScoreStoryProgress.cpp
 config/ScoreDefaults.cpp
 ui/ProfileDeckResourceLifetime.cpp
+ui/ProfileDeckCommonSpellResources.cpp
+battle/CommonSpellStorage.cpp
+battle/SpellCardCsvLoad.cpp
+battle/SpellCardParser.cpp
+battle/SpellDataClear.cpp
+battle/SpellRecordLookup.cpp
 assets/ReplayCodec.cpp
 config/ScoreMusicLookup.cpp
 config/DefaultDeckLoader.cpp

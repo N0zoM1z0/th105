@@ -2,6 +2,7 @@
 #include "engine/TextureHandleValue.hpp"
 
 #include <deque>
+#include <map>
 
 #include "assets/String28.hpp"
 
@@ -177,30 +178,51 @@ struct ShortDeque8 {
 
 typedef char NativeSpellIdDequeSize[sizeof(std::deque<short>) == 0x14 ? 1 : -1];
 
-struct SpellDataOwner {
-    DwordDeque4 image_handles_00;
-    SpellTree local_tree_14;
+typedef std::deque<unsigned> SpellTextureHandles;
+typedef std::map<int, SpellRecordView> SpellRecordMap;
+
+// The parser never reads the receiver. The checked deque/map are passed
+// explicitly so the same parser can build per-character and common cards.
+struct SpellCardCsvLoader {
+    void parse_spell_csv_and_build_card_resources(
+        const char *character_name,
+        const char *path,
+        SpellTextureHandles *image_owner,
+        SpellRecordMap *destination);
+};
+
+struct ProfileDeckResourceGroupNative20 : SpellCardCsvLoader {
+    SpellTextureHandles handles_00;
+    SpellRecordMap tree_14;
+
+    ProfileDeckResourceGroupNative20();
+    ~ProfileDeckResourceGroupNative20();
+    void clear_spell_entries();
+    SpellRecordView *find_local_then_common_spell_record(int key);
+    unsigned char load_spell_csv_via_32e20(
+        int character_key,
+        signed char story_mode,
+        unsigned char use_owner);
+};
+
+typedef char SpellResourceGroupSize[sizeof(ProfileDeckResourceGroupNative20) == 0x20 ? 1 : -1];
+typedef char SpellResourceGroupMap[offsetof(ProfileDeckResourceGroupNative20, tree_14) == 0x14 ? 1 : -1];
+
+struct SpellDataOwner : ProfileDeckResourceGroupNative20 {
     std::deque<short> loaded_spell_ids_20;
     std::deque<short> selection_ids_34;
     unsigned char selected_value_by_index_48[0x20];
 
-    void clear_spell_entries();
     void parse_spell_csv_via_325b0(
         const char *character_name,
         const char *path,
         DwordDeque4 *image_owner,
         SpellTree *destination,
         std::deque<short> *selected_spell_ids);
-    void parse_spell_csv_and_build_card_resources(
-        const char *character_name,
-        const char *path,
-        DwordDeque4 *image_owner,
-        SpellTree *destination);
     void finalize_loaded_spell_data();
     void shuffle_selection();
     void set_sequence_mode(unsigned char value);
     short select_spell_record_id();
-    SpellRecordView *find_local_then_common_spell_record(int key);
     unsigned char load_spell_data(
         int character_key,
         signed char arg2,
@@ -209,14 +231,13 @@ struct SpellDataOwner {
         int character_key,
         signed char story_mode,
         std::deque<short> *selected_spell_ids);
-    unsigned char load_spell_csv_via_32e20(
-        int character_key,
-        signed char story_mode,
-        unsigned char use_owner);
 };
 
-extern SpellTree g_common_spell_tree;
-extern DwordDeque4 g_common_spell_image_handles;
+typedef char SpellDataOwnerIds[offsetof(SpellDataOwner, loaded_spell_ids_20) == 0x20 ? 1 : -1];
+typedef char SpellDataOwnerSize[sizeof(SpellDataOwner) == 0x68 ? 1 : -1];
+
+extern SpellRecordMap g_common_spell_tree;
+extern SpellTextureHandles g_common_spell_image_handles;
 extern DesignTextureHandle g_common_spell_extra_handle;
 
 } // namespace th105

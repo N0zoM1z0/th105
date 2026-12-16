@@ -1,25 +1,15 @@
-#include "SpellData.hpp"
-
-#include <map>
+#include "battle/SpellData.hpp"
 
 namespace th105 {
 
-SpellTree g_common_spell_tree;
-
-typedef std::map<int, SpellRecordView> NativeSpellMap;
-
-SpellRecordView *SpellDataOwner::find_local_then_common_spell_record(int key)
+SpellRecordView *ProfileDeckResourceGroupNative20::find_local_then_common_spell_record(int key)
 {
-    NativeSpellMap &local =
-        *reinterpret_cast<NativeSpellMap *>(&local_tree_14);
-    NativeSpellMap::iterator it = local.find(key);
-    if (it != local.end())
+    SpellRecordMap::iterator it = tree_14.find(key);
+    if (it != tree_14.end())
         return &it->second;
 
-    NativeSpellMap &common =
-        *reinterpret_cast<NativeSpellMap *>(&g_common_spell_tree);
-    it = common.find(key);
-    if (it != common.end())
+    it = g_common_spell_tree.find(key);
+    if (it != g_common_spell_tree.end())
         return &it->second;
     return 0;
 }

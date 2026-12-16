@@ -12,6 +12,7 @@
 #include "battle/CharacterPolicyMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "ui/ConfigAudioHelpers.hpp"
+#include "ui/CommonSpellResources.hpp"
 #include "audio/BgmService.hpp"
 
 namespace th105 {
@@ -35,11 +36,6 @@ struct SceneBootstrapBindings {
 };
 typedef char binding_size[sizeof(SceneBootstrapBindings) == sizeof(InputBindings) ? 1 : -1];
 
-struct SceneBootstrapDeckRefresh {
-    unsigned char reload_common_resources(unsigned char red, unsigned char green,
-                                           unsigned char blue);
-};
-extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
 extern HWND g_main_window;
 
 bool __cdecl initialize_profile_ui(void *input);

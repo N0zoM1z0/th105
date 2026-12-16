@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 63 unresolved references and produces
+compile, but LINK ends with 57 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -285,13 +285,22 @@ implicit cleanup also replay (`build/game-link/score-storage/owned-extents.log`)
 In private Wine staging the real story-event routine skipped publication
 in setup mode 2, then wrote a 65-byte `score.dat` in local mode. The 252-byte
 decoded payload matched the expected masks, counts and 24-byte record. This
-exercised save and codec, not load or no-file defaults. The link still has 63
-unresolved symbols: the score defaults now expose the missing common spell
-table and two spell-resource methods.
+exercised save and codec.
 
-Next, connect the common spell/card owner and the shared battle runtime,
-then wire the profile UI and async battle setup. The complete Wine smoke
-must reach the title menu, respond to input, and enter a local match.
+Common and per-character spell cards now use the native checked map/deque
+and the live text-font owner. Target CRT slots `0x006C02D0..0x006C02D8`
+identify the handle deque, record map and font at `0x006FA6C8`, `0x006FA874`
+and `0x006FA6E0`. The 1,646-byte card parser, its unwind data, and the
+startup/cleanup callers compare exactly. The original-DAT Wine smoke loaded
+six common cards, uploaded seven card/text textures plus the card bar, and
+read 3,252 nontransparent text texels. With the name map populated, it ran
+the no-file score defaults, saved and reloaded all 1,128 story records, and
+verified release of all eight common texture tokens
+(`build/game-link/common-cards/smoke-run.log`).
+
+Next, connect the shared battle runtime, profile UI and async battle setup.
+The complete Wine smoke must reach the title menu, respond to input, and
+enter a local match.
 
 ## Paused: last function match
 

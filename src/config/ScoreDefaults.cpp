@@ -9,7 +9,6 @@
 #include <stddef.h>
 #include "ScoreData.hpp"
 namespace th105 {
-extern SpellTree g_common_spell_tree;
 const char *__cdecl character_key_to_name(int);
 int __cdecl resolve_scenario_event_name(String28);
 void ScoreData::initialize_defaults_42ed70()
@@ -25,15 +24,15 @@ void ScoreData::initialize_defaults_42ed70()
     auxiliary_indices_8c.erase(auxiliary_indices_8c.begin(), auxiliary_indices_8c.end());
     ProfileDeckResourceGroupNative20 resources;
     typedef std::map<int, SpellRecordView> SpellMap;
-    SpellMap &common = reinterpret_cast<SpellMap &>(g_common_spell_tree);
+    SpellMap &common = g_common_spell_tree;
     for (SpellMap::iterator it = common.begin(); it != common.end(); ++it)
         common_counts_9c.insert(std::pair<int, int>(it->first, 0));
     for (int character = 0; character < 15; ++character) {
         character_counts_a8[character].clear();
-        reinterpret_cast<SpellDataOwner *>(&resources)->load_spell_csv_via_32e20(character, 0, 0);
+        resources.load_spell_csv_via_32e20(character, 0, 0);
         for (SpellMap::iterator it = resources.tree_14.begin(); it != resources.tree_14.end(); ++it)
             character_counts_a8[character].insert(std::pair<int, int>(it->first, 0));
-        reinterpret_cast<SpellDataOwner *>(&resources)->clear_spell_entries();
+        resources.clear_spell_entries();
         std::deque<unsigned short> deck;
         defaults.load_default_deck(&deck, character);
         for (unsigned index = 0; index < deck.size(); ++index) {

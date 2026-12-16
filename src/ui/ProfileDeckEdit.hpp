@@ -4,6 +4,7 @@
 #include <map>
 
 #include "Menu.hpp"
+#include "ui/CommonSpellResources.hpp"
 #include "MenuCursor.hpp"
 #include "GuideOverlay.hpp"
 #include "Title.hpp"
@@ -26,15 +27,6 @@ struct ProfileDeckResourceGroup20 {
 
     ~ProfileDeckResourceGroup20();
     void clear_resources();
-};
-
-// CProfileDeckEdit::~CProfileDeckEdit creates one one-byte local receiver and
-// uses the same address for the two calls below. The callees do not require
-// payload fields from this receiver.
-struct ProfileDeckRefreshFacade {
-    void clear_common_resources();
-    unsigned char reload_common_resources(
-        unsigned char red, unsigned char green, unsigned char blue);
 };
 
 class CProfileDeckEdit : public Menu {

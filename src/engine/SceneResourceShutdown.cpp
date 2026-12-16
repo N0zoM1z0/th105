@@ -3,6 +3,7 @@
 #include <string>
 #include <stddef.h>
 #include "ui/Title.hpp"
+#include "ui/CommonSpellResources.hpp"
 #include "ui/PlayerSlotRecord.hpp"
 #include "ui/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
@@ -24,8 +25,6 @@ extern CNetworkBase *g_network_session;
 void __cdecl destroy_shared_battle_runtime();
 unsigned char __cdecl shutdown_profile_ui();
 void __cdecl shutdown_battle_effect_program();
-struct SceneBootstrapDeckRefresh { void clear_common_resources(); };
-extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
 extern HWND g_main_window;
 
 typedef char ShutdownNetworkTexture[offsetof(CNetworkBase,texture_278)==0x278?1:-1];

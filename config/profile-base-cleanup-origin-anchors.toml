@@ -4,7 +4,7 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/config/ScoreDefaults.cpp"
-sha256 = "96d72a64c6b994cf3c14cc053077f199e37c2dec9942053a4e7eaaef1620a6e2"
+sha256 = "c5420652362c138d090340dae51e12bb0891beabe6a9f164bfa2f681765f8487"
 
 [[sources]]
 path = "src/config/ScoreData.hpp"
@@ -16,11 +16,11 @@ sha256 = "3b15f1054f1e42744d4ee85635a8e6969cc9570b1aa043fcb197f7abd7543277"
 
 [[sources]]
 path = "src/ui/ProfileDeckResourceLifetime.hpp"
-sha256 = "b7325a149e26eb23561f628d518e70784009b99bfb180cc309c47fa9b0b96a9b"
+sha256 = "219a01f5035ba61eb0ed675ac468bebf86bb5561239304299a0ed3d03de8e5a8"
 
 [[sources]]
 path = "src/battle/SpellData.hpp"
-sha256 = "e599fb15690e1c40441cb78ede4acc891188b99a582d5ed4cf8d7cc696790441"
+sha256 = "cd761d66c34cdad74151bd458688cb46251139c8add6fb9a725f3b1e1aa8ba52"
 
 [[sources]]
 path = "src/assets/CsvContext.hpp"

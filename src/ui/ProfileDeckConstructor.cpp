@@ -7,6 +7,7 @@
 #include "ui/DesignBaseLifetime.hpp"
 #include "ui/DesignObjectLookup.cpp"
 #include "ui/ProfileDeckResourceLifetime.hpp"
+#include "ui/CommonSpellResources.hpp"
 #include "battle/EffectSprite.hpp"
 #include "ui/Tile.hpp"
 #include "assets/TextFontOwner.hpp"
@@ -30,14 +31,6 @@ typedef std::map<int, SpellRecordView> DeckSpellMap;
 typedef std::map<unsigned, UiDesignObject *> DeckDesignMap;
 
 
-
-struct ProfileDeckRefreshFacade {
-    void clear_common_resources();
-    unsigned char reload_common_resources(unsigned char red, unsigned char green, unsigned char blue);
-};
-struct DeckResourceLoadView {
-    unsigned char load_spell_csv(int character, signed char story_mode, unsigned char use_owner);
-};
 
 class ProfileDeckConstructorView : public Menu {
 public:
@@ -146,9 +139,9 @@ ProfileDeckConstructorView::ProfileDeckConstructorView(
     ProfileDeckRefreshFacade refresh;
     refresh.clear_common_resources();
     refresh.reload_common_resources(96, 96, 255);
-    reinterpret_cast<DeckResourceLoadView *>(&resources_398)->load_spell_csv(character_08, 0, 1);
+    resources_398.load_spell_csv_via_32e20(character_08, 0, 1);
     local_tree_3b8 = reinterpret_cast<SpellTree *>(&resources_398.tree_14);
-    common_tree_3bc = &g_common_spell_tree;
+    common_tree_3bc = reinterpret_cast<SpellTree *>(&g_common_spell_tree);
     flags_40c[1] = 0;
     flags_40c[2] = 0;
     flags_40c[3] = 0;
