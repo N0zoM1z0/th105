@@ -78,6 +78,8 @@ ui/RenderTimelineEntry.cpp
 ui/RenderTimelineEntryLifetime.cpp
 ui/RenderTimelineEntryDestructor.cpp
 battle/GameMode.cpp
+battle/BattleEffectBootstrap.cpp
+battle/BattleBaseEffectLifetime.cpp
 battle/OutcomeRandom.cpp
 ui/ScenarioMatchPreparation.cpp
 battle/CharacterPolicyMaps.cpp
@@ -250,6 +252,21 @@ def write_game_resources(path):
     path.write_bytes(blob)
 
 
+def write_battle_effect_source(path):
+    # This is the compiled D3DX effect payload, not x86 code. The scene
+    # initializer passes its exact address and size to D3DXCreateEffect.
+    target = comparator()
+    target.verify_target()
+    effect = target.target_bytes(0x006C69C0, 0xAC8)
+    if len(effect) != 0xAC8 or effect[:4] != b'\x01\x09\xff\xfe':
+        raise ValueError('invalid native D3DX effect payload')
+    initializer = ',\n'.join(', '.join(f'0x{b:02x}' for b in effect[i:i + 16])
+                             for i in range(0, len(effect), 16))
+    path.write_text('namespace th105 {\n'
+                    'extern const unsigned char battle_effect_program[0xac8] = {\n' +
+                    initializer + '\n};\n}\n', encoding='ascii')
+
+
 def build_dx_imports(dlltool):
     # GNU long import members can make VC8 emit an empty import table. Use
     # short COFF members with undecorated DLL exports and stdcall COFF names.
@@ -293,6 +310,9 @@ def main():
     dx_libs.extend(build_dx_imports(args.dlltool))
     resources = OUT / 'th105.res'
     write_game_resources(resources)
+    effect_source = OUT / 'battle_effect_program.cpp'
+    write_battle_effect_source(effect_source)
+    sources.append(effect_source)
     code = run(msvc / 'bin/cl.exe', [
         '/nologo', '/c', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',

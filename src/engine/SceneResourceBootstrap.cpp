@@ -9,6 +9,7 @@
 #include "input/MenuInputRuntime.hpp"
 #include "config/GameConfig.hpp"
 #include "battle/EventEffectRecords.hpp"
+#include "battle/BattleBaseEffectLifetime.hpp"
 #include "battle/CharacterPolicyMaps.hpp"
 #include "config/ScoreData.hpp"
 #include "ui/ConfigAudioHelpers.hpp"
@@ -39,7 +40,6 @@ typedef char binding_size[sizeof(SceneBootstrapBindings) == sizeof(InputBindings
 
 extern HWND g_main_window;
 
-void __cdecl initialize_scene_auxiliary_6654a0();
 void __cdecl initialize_player_profiles_from_game_config();
 
 } // namespace th105

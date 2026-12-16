@@ -9,6 +9,7 @@
 #include "ui/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
 #include "config/ScoreData.hpp"
+#include "battle/BattleBaseEffectLifetime.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/WaveService.hpp"
 #include "D3DBackend.hpp"
@@ -24,7 +25,6 @@ struct CNetworkBase {
 };
 extern CNetworkBase *g_network_session;
 void __cdecl destroy_shared_battle_runtime();
-void __cdecl shutdown_battle_effect_program();
 extern HWND g_main_window;
 
 typedef char ShutdownNetworkTexture[offsetof(CNetworkBase,texture_278)==0x278?1:-1];
@@ -47,7 +47,7 @@ void __cdecl shutdown_scene_resources()
     destroy_shared_battle_runtime();
     shutdown_profile_ui();
     g_bootstrap_deck_refresh.clear_common_resources();
-    shutdown_battle_effect_program();
+    shutdown_scene_auxiliary_6654c0();
     g_player_slot_records[0].cleanup();
     g_player_slot_records[1].cleanup();
     for (int i=0;i<128;++i)

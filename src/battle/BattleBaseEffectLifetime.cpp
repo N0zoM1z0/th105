@@ -5,12 +5,12 @@
 namespace th105 {
 
 
-BattleBaseEffectLifetimeView::BattleBaseEffectLifetimeView()
+BattleBaseEffect::BattleBaseEffect()
     : effect_04(0)
 {
 }
 
-BattleBaseEffectLifetimeView::~BattleBaseEffectLifetimeView()
+BattleBaseEffect::~BattleBaseEffect()
 {
     if (effect_04 != 0) {
         effect_04->release();
@@ -18,21 +18,21 @@ BattleBaseEffectLifetimeView::~BattleBaseEffectLifetimeView()
     }
 }
 
-void BattleBaseEffectLifetimeView::control_a()
+void BattleBaseEffect::on_device_lost()
 {
     if (effect_04 != 0)
-        static_cast<D3DXEffectInterface *>(effect_04)->OnLostDevice();
+        effect_04->OnLostDevice();
 }
 
-void BattleBaseEffectLifetimeView::control_b()
+void BattleBaseEffect::on_device_reset()
 {
     if (effect_04 != 0)
-        static_cast<D3DXEffectInterface *>(effect_04)->OnResetDevice();
+        effect_04->OnResetDevice();
 }
 
-void BattleBaseEffectLifetimeView::shutdown()
+void BattleBaseEffect::shutdown()
 {
-    remove_reset_listener(reinterpret_cast<DeviceResetListener *>(this));
+    remove_reset_listener(this);
     if (effect_04 != 0) {
         effect_04->release();
         effect_04 = 0;

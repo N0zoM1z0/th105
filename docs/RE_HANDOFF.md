@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 47 unresolved references and produces
+compile, but LINK ends with 45 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -313,6 +313,14 @@ smoke loaded ten design objects from the original DATs, created and listed
 two default profiles in private staging, drew 306,803 nonuniform pixels,
 and released all 13 textures. It did not launch the profile editor through
 Title; its older list/string call sites still need the same providers.
+
+Scene startup and shutdown now use the real battle effect at `0x006FD394`.
+The build embeds the original 2,760-byte D3DX effect as read-only data in
+an ignored generated source file. The effect owner's two reset slots and
+CRT registration were checked in the linked image. In Wine, the original
+`SampleTexhnique` completed four effect passes, accepted both reset callbacks,
+and released and reloaded cleanly (`build/game-link/battle-effect/`). No
+battle scene was involved in this smoke.
 
 Next, connect the shared battle runtime, the remaining scene factories and
 async battle setup. The complete Wine smoke must reach the title menu,

@@ -1,20 +1,28 @@
 #pragma once
-#include "audio/DirectSound.hpp"
+#include "engine/RenderModeManager.hpp"
 
 namespace th105 {
 
-class BattleBaseEffectLifetimeView {
+struct D3DXEffectInterface;
+
+class BattleBaseEffect : public DeviceResetListener {
 public:
-    BattleBaseEffectLifetimeView();
-    ~BattleBaseEffectLifetimeView();
-    virtual void control_a();
-    virtual void control_b();
+    BattleBaseEffect();
+    ~BattleBaseEffect();
+    virtual void on_device_lost();
+    virtual void on_device_reset();
 
     bool initialize(const void *data, unsigned size);
     void shutdown();
+    D3DXEffectInterface *effect() const { return effect_04; }
 
 private:
-    UnknownInterface *effect_04;
+    D3DXEffectInterface *effect_04;
 };
+
+typedef char BattleBaseEffectSize[sizeof(BattleBaseEffect) == 8 ? 1 : -1];
+extern BattleBaseEffect g_battle_effect;
+void __cdecl initialize_scene_auxiliary_6654a0();
+void __cdecl shutdown_scene_auxiliary_6654c0();
 
 } // namespace th105

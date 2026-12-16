@@ -16668,13 +16668,13 @@ notes = "Current BattleBaseEffect +0x40 member lifetime from exact BattleObjectM
 
 [[units.gpt-web-battle-base-effect-lifetime.functions]]
 address = "0x00417FB0"
-symbol_base = "??0BattleBaseEffectLifetimeView@th105@@QAE@XZ"
-dir32_targets = ["??_7BattleBaseEffectLifetimeView@th105@@6B@=??_7BattleBaseEffect@@6B@"]
+symbol_base = "??0BattleBaseEffect@th105@@QAE@XZ"
+dir32_targets = ["??_7BattleBaseEffect@th105@@6B@=??_7BattleBaseEffect@@6B@"]
 
 [[units.gpt-web-battle-base-effect-lifetime.functions]]
 address = "0x00417FC0"
-symbol_base = "??1BattleBaseEffectLifetimeView@th105@@QAE@XZ"
-dir32_targets = ["??_7BattleBaseEffectLifetimeView@th105@@6B@=??_7BattleBaseEffect@@6B@"]
+symbol_base = "??1BattleBaseEffect@th105@@QAE@XZ"
+dir32_targets = ["??_7BattleBaseEffect@th105@@6B@=??_7BattleBaseEffect@@6B@"]
 
 [units.gpt-web-direct-sound-resource-lifetime]
 kind = "probe"
@@ -26327,16 +26327,16 @@ notes = "Scene-owned global BattleBaseEffect initialization6654A0 and shutdown66
 [[units.exact-first-battle-effect-bootstrap.functions]]
 address = "0x006654A0"
 symbol_base = "?initialize_scene_auxiliary_6654a0@th105@@YAXXZ"
-rel32_targets = ["?initialize@BattleEffectBootstrapView@th105@@QAE_NPBXI@Z=0x00417FF0"]
+rel32_targets = ["?initialize@BattleBaseEffect@th105@@QAE_NPBXI@Z=0x00417FF0"]
 dir32_targets = [
- "?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A=?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A",
+ "?g_battle_effect@th105@@3VBattleBaseEffect@1@A=?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A",
  "?battle_effect_program@th105@@3QBEB=?battle_effect_program@th105@@3QBEB",
 ]
 [[units.exact-first-battle-effect-bootstrap.functions]]
 address = "0x006654C0"
 symbol_base = "?shutdown_scene_auxiliary_6654c0@th105@@YAXXZ"
-rel32_targets = ["?shutdown@BattleEffectBootstrapView@th105@@QAEXXZ=0x00418040"]
-dir32_targets = ["?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A=?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A"]
+rel32_targets = ["?shutdown@BattleBaseEffect@th105@@QAEXXZ=0x00418040"]
+dir32_targets = ["?g_battle_effect@th105@@3VBattleBaseEffect@1@A=?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A"]
 
 [units.exact-first-wave-buffer-release]
 kind = "probe"
@@ -26433,7 +26433,7 @@ rel32_targets = [
  "?destroy_shared_battle_runtime@th105@@YAXXZ=0x004394E0",
  "?shutdown_profile_ui@th105@@YAEXZ=0x004402E0",
  "?clear_common_resources@ProfileDeckRefreshFacade@th105@@QAEXXZ=0x00433990",
- "?shutdown_battle_effect_program@th105@@YAXXZ=0x006654C0",
+ "?shutdown_scene_auxiliary_6654c0@th105@@YAXXZ=0x006654C0",
  "?cleanup@PlayerSlotRecord@th105@@QAEXXZ=0x00431390",
  "?release_handle@WaveServiceLifetime@th105@@QAEEI@Z=0x00401BD0",
  "?save_427390@GameConfig@th105@@QAEXXZ=0x00427390",
@@ -27913,11 +27913,11 @@ additional_tables = [
 
 [[units.gpt-web-battle-base-effect-lifetime.functions]]
 address = "0x00418070"
-symbol_base = "?control_a@BattleBaseEffectLifetimeView@th105@@UAEXXZ"
+symbol_base = "?on_device_lost@BattleBaseEffect@th105@@UAEXXZ"
 
 [[units.gpt-web-battle-base-effect-lifetime.functions]]
 address = "0x00418090"
-symbol_base = "?control_b@BattleBaseEffectLifetimeView@th105@@UAEXXZ"
+symbol_base = "?on_device_reset@BattleBaseEffect@th105@@UAEXXZ"
 
 [[units.gpt-web-scene-manager-initialize.functions]]
 address = "0x0041E140"
@@ -28018,7 +28018,7 @@ notes = "Actual initializer/listener/critical-section CIL context; real named D3
 
 [[units.exact-first-battle-base-effect-initialize-linked.functions]]
 address = "0x00417FF0"
-symbol_base = "?initialize@BattleBaseEffectLifetimeView@th105@@QAE_NPBXI@Z"
+symbol_base = "?initialize@BattleBaseEffect@th105@@QAE_NPBXI@Z"
 rel32_targets = [
   "?register_reset_listener@D3DBackendListenerRuntimeView@th105@@QAEXPAUDeviceResetListener@2@@Z=0x00414CB0",
   "_D3DXCreateEffect@36=0x006898A2",
@@ -28076,7 +28076,7 @@ notes = "The shared unexported reset-listener entry takes its argument on the st
 
 [[units.exact-first-d3d-listener-removal-linked.functions]]
 address = "0x00418040"
-symbol_base = "?shutdown@BattleBaseEffectLifetimeView@th105@@QAEXXZ"
+symbol_base = "?shutdown@BattleBaseEffect@th105@@QAEXXZ"
 rel32_targets = ["_remove_reset_listener@4=0x00414D50"]
 
 [[units.exact-first-d3d-listener-removal-linked.functions]]
@@ -30668,7 +30668,7 @@ rel32_targets = [
 ]
 
 [units.exact-first-render-mode-initialize]
-preserve_public_members = ["?initialize@BattleBaseEffectLifetimeView@th105@@QAE_NPBXI@Z"]
+preserve_public_members = ["?initialize@BattleBaseEffect@th105@@QAE_NPBXI@Z"]
 kind = "linked_candidate"
 source = "src/engine/RenderModeInitialize.cpp"
 object = "build/match-units/ExactFirst_RenderModeInitialize.dll"
