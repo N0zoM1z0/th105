@@ -15,7 +15,7 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 77-source selection compiles, but LINK ends with
+(`--dlltool`). The current 78-source selection compiles, but LINK ends with
 243 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -83,6 +83,13 @@ The renderer now owns `g_render_mode_manager` and links the native lost/reset,
 primitive, sampler and present paths. The VC8 COFF object reproduces all 52
 initialized bytes after vptr relocation and both virtual slot targets. Its
 initial depth comparison is `D3DCMP_LESSEQUAL` (`build/game-link/render-mode/`).
+
+The angle table must be filled before WinMain, not left at its on-disk zero
+state. The target CRT slot `0x006C0368` jumps through `0x006BE770` to `0x004065B0`,
+which fills 3600 cosine entries, pins the four quadrants and seeds MT19937
+with zero. The game now links the natural initializer. A standalone VC8/Wine
+run verified all 3600 reconstructed values and the first seed-zero random
+value (`build/game-link/angle-startup/`).
 
 Next, wire the texture service at `0x00702798` to its concrete manager/cache
 lifetime and the title texture loader. For Select's palette, `0x006FA258`

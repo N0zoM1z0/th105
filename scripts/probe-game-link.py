@@ -45,6 +45,7 @@ engine/SceneResourceBootstrap.cpp
 engine/SceneResourceShutdown.cpp
 engine/Mt19937.cpp
 engine/AngleLookup.cpp
+engine/AngleLookupStartup.cpp
 ui/RenderSceneConsumers.cpp
 ui/ProfileImeWindow.cpp
 ui/AsyncSceneLoad.cpp
