@@ -7040,7 +7040,7 @@ symbol_base = "?advance_to_midpoint@CFade@@UAE_NXZ"
 
 [[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041E040"
-symbol_base = "?render@SharedSceneRenderDelegate@th105@@UAE_NXZ"
+symbol_base = "?render@CBattle@th105@@UAE_NXZ"
 rel32_targets = [
   "?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000",
   "?finish_frame@RenderModeManager@th105@@QAEXXZ=0x00401040",

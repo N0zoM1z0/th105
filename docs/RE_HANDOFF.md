@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 26
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 27
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -49,10 +49,15 @@ with the rebuilt binary separately from exact comparisons.
    the recovered shared startup/shutdown flow but still need live battle
    owners. `AsyncSceneLoad.cpp` dispatches real requests; request 1 preloads
    indexed audio and calls shared startup, request 2 prepares scene managers
-   by mode, and requests 3–5 need story/battle providers. Wire their storage
-   and consumers into `SceneFactoryRuntime.cpp`, then the `CBattle` scene
-   family. Keep Title/Select menu constructors and the remaining scene
-   factories on the live link list; their declarations are not implementations.
+   by mode, and requests 3–5 need story/battle providers. The factory now
+   allocates the real `CBattle` family (`0x08` local/Watch and `0x0C` SV/CL).
+   Its next dependency is the shared battle-manager pointer at `0x006FBCA4`:
+   `SceneManagerBootstrap.cpp` publishes it, and the battle scenes call
+   vtable slots `+0x0C` (update) and `+0x38` (render). Unify the manager
+   lifetimes and virtual methods before linking those publishers. The battle
+   scene and factory comparisons pass; the compile now reaches the separate
+   network replay providers and renderer storage. Title/Select menu and
+   remaining factory constructors are still on the live link list.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

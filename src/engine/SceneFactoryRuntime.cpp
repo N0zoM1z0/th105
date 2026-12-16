@@ -1,4 +1,5 @@
 #include "SceneManager.hpp"
+#include "battle/BattleScenes.hpp"
 #include "ui/TitleScene.hpp"
 #include "ui/Opening.hpp"
 #include "ui/Logo.hpp"
@@ -9,11 +10,7 @@
 namespace th105 {
 
 struct CSelectScenario { unsigned char bytes[0x3EC]; CSelectScenario(); };
-struct CBattle { unsigned char bytes[0x08]; CBattle(); };
 struct Ending { unsigned char bytes[0x98]; Ending(); };
-struct CBattleSV { unsigned char bytes[0x0C]; CBattleSV(); };
-struct CBattleCL { unsigned char bytes[0x0C]; CBattleCL(); };
-struct CBattleWatch { unsigned char bytes[0x08]; CBattleWatch(); };
 
 } // namespace th105
 

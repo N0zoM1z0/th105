@@ -34,7 +34,7 @@ int CBattleSV::update()
     BattleNetworkUpdateSessionView *session=reinterpret_cast<BattleNetworkUpdateSessionView *>(get_network_session());
     if(session->disconnected())return 2;
     if(!has_ui_selection_state_changed() && g_scene_renderer->phase_088!=5) {
-        reinterpret_cast<BattleNetworkUpdatePeer *>(battle_peer_08())->update();
+        reinterpret_cast<BattleNetworkUpdatePeer *>(battle_peer_08)->update();
         session->advance();
         if(session->transition_mode()!=3) {
             while(session->continue_transition()) {
@@ -63,7 +63,7 @@ int CBattleCL::update()
     BattleNetworkUpdateSessionView *session=reinterpret_cast<BattleNetworkUpdateSessionView *>(get_network_session());
     if(session->disconnected())return 2;
     if(!has_ui_selection_state_changed() && g_scene_renderer->phase_088!=5) {
-        reinterpret_cast<BattleNetworkUpdatePeer *>(battle_peer_08())->update();
+        reinterpret_cast<BattleNetworkUpdatePeer *>(battle_peer_08)->update();
         session->advance();
         if(session->transition_mode()!=3) {
             while(session->continue_transition()) {

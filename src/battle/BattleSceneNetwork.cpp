@@ -102,7 +102,7 @@ void CBattleSV::on_scene_enter(int)
             break;
         event.wait();
     }
-    battle_peer_08() =
+    battle_peer_08 =
         reinterpret_cast<PlayerSlotRecordView *>(get_player_slot_record(0))
             ->battle_peer_138();
 }
@@ -117,7 +117,7 @@ void CBattleCL::on_scene_enter(int)
             break;
         event.wait();
     }
-    battle_peer_08() =
+    battle_peer_08 =
         reinterpret_cast<PlayerSlotRecordView *>(get_player_slot_record(0))
             ->battle_peer_138();
 }

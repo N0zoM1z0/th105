@@ -2,6 +2,7 @@
 #include "Opening.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "battle/BattleController.hpp"
+#include "battle/BattleScenes.hpp"
 #include "battle/EffectSprite.hpp"
 #include "UiPrimitives.hpp"
 
@@ -33,13 +34,7 @@ struct SceneRendererView {
 
 extern SceneRendererView *g_scene_renderer;
 
-struct SharedSceneRenderDelegate {
-    virtual void scene_slot_0();
-    virtual void scene_slot_1();
-    virtual bool render();
-};
-
-bool SharedSceneRenderDelegate::render()
+bool CBattle::render()
 {
     if (g_render_mode_manager.begin_frame()) {
         g_scene_renderer->render();

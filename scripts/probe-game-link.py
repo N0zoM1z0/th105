@@ -68,6 +68,10 @@ ui/LoadingWatchRenderRuntime.cpp
 battle/LoadingWatch.cpp
 battle/BattleInputSlotConfig.cpp
 battle/BattleSetupSlots.cpp
+battle/BattleSceneLifetime.cpp
+battle/BattleSceneDerivedCtors.cpp
+battle/BattleSceneNetwork.cpp
+battle/BattleNetworkUpdate.cpp
 ui/SceneConstructorWave.cpp
 ui/SceneLifetimeWave.cpp
 ui/SceneRenderClusterConstructor.cpp
@@ -96,6 +100,7 @@ ui/MatchModePreparation.cpp
 network/NetworkResultBinding.cpp
 network/NetworkResultFinalize.cpp
 network/NetworkSessionClear.cpp
+network/NetworkSession.cpp
 network/NetworkWinsockStorage.cpp
 network/NetworkWinsockProcess.cpp
 network/NetworkWinsockShutdown.cpp
@@ -252,7 +257,8 @@ assets/PackageArchiveStore.cpp
 
 
 # Each pair is the same target entry point with two comparison source names.
-# Match-unit evidence: scene constructor/lifetime waves, render consumers and Watch update.
+# Match-unit evidence: scene constructor/lifetime waves, render consumers,
+# Watch update and battle scene/network units.
 LINK_ALIASES = (
     ('?g_main_window@th105@@3PAUHWND__@@A', '?g_bootstrap_window@th105@@3PAUHWND__@@A'),  # 0x00702A1C
     ('?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ',
@@ -271,6 +277,10 @@ LINK_ALIASES = (
      '?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00452E60
     ('?render@EndingRenderCluster93@th105@@QAEXXZ',
      '?render@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00450FC0
+    ('?g_scene_renderer@th105@@3PAUBattleSceneRendererView@1@A',
+     '?g_scene_renderer@th105@@3PAUSceneRendererView@1@A'),  # 0x006FBCA4
+    ('?g_scene_renderer@th105@@3PAUBattleNetworkUpdateRenderer@1@A',
+     '?g_scene_renderer@th105@@3PAUSceneRendererView@1@A'),  # 0x006FBCA4
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',
      '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0
