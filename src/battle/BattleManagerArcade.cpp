@@ -3,6 +3,7 @@
 #include "../audio/BgmTransition.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
+#include "FighterPhaseContext.hpp"
 
 namespace th105 {
 
@@ -10,11 +11,6 @@ void __fastcall reset_fighter_fields_6b4_728(void *context);
 void __fastcall run_post_update_callbacks_and_global_state(void *context);
 extern InfoManager *g_info_manager;
 
-
-struct FighterPhaseContextArcadeSetupView {
-    void begin_slot_4641f0(int slot);
-    void configure_slot_463290(int slot, int value);
-};
 
 struct BattleObjectArcadeSetupManagerView {
     void reset_battle_render_state_and_signal_465f70();
@@ -44,7 +40,6 @@ struct ArcadeTransitionListView {
 };
 
 extern BattleObjectArcadeSetupManagerView *g_battle_object_manager;
-extern FighterPhaseContextArcadeSetupView *g_fighter_phase_context;
 extern "C" const char arcade_bgm_path_format[];
 extern "C" void __cdecl load_bgm_source(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
@@ -71,8 +66,8 @@ void CBattleManagerArcade::prepare_arcade_transition_473050()
     wsprintfA(path, arcade_bgm_path_format, setup->bgm_id_05);
     load_bgm_source(path);
 
-    g_fighter_phase_context->begin_slot_4641f0(1);
-    g_fighter_phase_context->configure_slot_463290(1, 2);
+    g_fighter_phase_context->begin_slot(1);
+    g_fighter_phase_context->swap_slots_4642b0(1, 2);
     *reinterpret_cast<unsigned char *>(
         reinterpret_cast<unsigned char *>(this) + 0x5b0) = 0;
     reinterpret_cast<BattleController *>(this)

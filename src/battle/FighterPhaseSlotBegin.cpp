@@ -1,26 +1,25 @@
-#include "FighterPhaseContextRuntime.hpp"
+#include "FighterPhaseContext.hpp"
 
 #include <windows.h>
 
+extern template void std::list<th105::FighterPhaseObjectView *>::push_back(th105::FighterPhaseObjectView *const &);
+
 namespace th105 {
 
-void FighterPhaseContextRuntimeView::begin_slot_4641f0(unsigned slot)
+void FighterPhaseContext::begin_slot(unsigned slot)
 {
     if (slot > 2)
         return;
 
-    int *handle = reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(this) + 0x28) + slot;
-    if (*handle == 0)
+    FighterPhaseObjectView *&handle = owned_slots_028[slot];
+    if (handle == 0)
         return;
 
-    *(reinterpret_cast<unsigned char *>(this) + 0x34 + slot) = 0;
+    active_slots_034[slot] = 0;
     reset_slot_state_465040();
-    reinterpret_cast<IntListView *>(
-        reinterpret_cast<unsigned char *>(this) + 0x48)->push_back(*handle);
-    *handle = 0;
-    SetEvent(*reinterpret_cast<HANDLE *>(
-        reinterpret_cast<unsigned char *>(this) + 0x24));
+    released_48.push_back(handle);
+    handle = 0;
+    SetEvent(done_24);
 }
 
 } // namespace th105

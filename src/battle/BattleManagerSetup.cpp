@@ -1,12 +1,9 @@
 #include "BattleManagerVirtuals.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
+#include "FighterPhaseContext.hpp"
 
 namespace th105 {
-
-struct FighterPhaseContextManagerSetupView {
-    void initialize_slot_464270(int slot, MatchSetup::Side *side, int value);
-};
 
 struct BattleObjectManagerSetupView {
     void reset_battle_render_state_and_signal_465f70();
@@ -16,7 +13,6 @@ struct BattleAudioManagerSetupView {
     void set_stage_music_433860(int stage, int value);
 };
 
-extern FighterPhaseContextManagerSetupView *g_fighter_phase_context;
 extern BattleObjectManagerSetupView *g_battle_object_manager;
 extern unsigned char g_round_counter;
 extern int g_match_identifier;
@@ -47,10 +43,8 @@ void CBattleManager::prepare_battle_setup_472110(MatchSetup *setup)
     wsprintfA(path, arcade_bgm_path_format, setup->bgm_id_05);
     load_bgm_source(path);
 
-    g_fighter_phase_context->initialize_slot_464270(
-        0, &setup->sides_08[0], 0);
-    g_fighter_phase_context->initialize_slot_464270(
-        1, &setup->sides_08[1], 0);
+    g_fighter_phase_context->initialize_slot(0, &setup->sides_08[0], false);
+    g_fighter_phase_context->initialize_slot(1, &setup->sides_08[1], false);
     reinterpret_cast<BattleController *>(this)
         ->initialize_battle_fighter_pair_46a490();
     transition_state_5b0() = 0;

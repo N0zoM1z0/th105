@@ -82,8 +82,10 @@ with the rebuilt binary separately from exact comparisons.
    and the render call resolves. Normal and Story match setup and the
    common fighter-pair initializer now address linked globals instead of
    reading or writing the original executable's fixed addresses. All four
-   setup and stage-music comparisons pass. The mode dispatcher and teardown
-   still need the Story and Info manager providers; the roster factory,
+   setup and stage-music comparisons pass. The fighter context also owns
+   synchronous initialization and its native pending and release queues,
+   including the slot swap used between rounds. The mode dispatcher and
+   teardown still need the Story and Info manager providers; the roster factory,
    network replay, and Title/Select constructors are also unresolved.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,

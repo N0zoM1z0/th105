@@ -117,6 +117,8 @@ battle/BattleSetupStateHelpers.cpp
 battle/SharedBattlePhase.cpp
 battle/BattlePhaseBlockRuntime.cpp
 battle/FighterPhaseContextLifetime.cpp
+battle/FighterPhaseInitialization.cpp
+battle/FighterPhaseSlotBegin.cpp
 battle/FighterPhaseContextRuntime.cpp
 battle/FighterPhaseRenderState.cpp
 battle/FighterEmbeddedStateRuntime.cpp

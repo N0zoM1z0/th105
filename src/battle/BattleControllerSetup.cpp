@@ -13,20 +13,6 @@ namespace th105 {
 
 typedef void (__thiscall *FighterVslot44)(Fighter *fighter);
 
-struct FighterPhaseContextSetupView {
-    void begin_slot_4641f0(int slot);
-    void configure_slot_463290(int slot, int value);
-    Fighter *get_slot_character_463270(unsigned slot);
-    unsigned char is_slot_active_463280(unsigned slot);
-    void finish_slot_464240(int slot);
-    void initialize_slot_464270(
-        int slot,
-        MatchSetup::Side *setup_side,
-        int value);
-};
-
-
-
 struct BattleRendererSetupView {
     void refresh_roster_state_471470();
 };
@@ -48,11 +34,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer,
     const char *format,
     ...);
-
-inline FighterPhaseContextSetupView *fighter_phase_context_for_setup()
-{
-    return reinterpret_cast<FighterPhaseContextSetupView *>(g_fighter_phase_context);
-}
 
 inline EffectSink *effect_sink_for_setup()
 {
@@ -80,16 +61,16 @@ void BattleController::prepare_match_roster_470060()
     }
 
     effect_sink_for_setup()->publish_roster_fighter_20(fighter_10);
-    fighter_phase_context_for_setup()->begin_slot_4641f0(1);
-    fighter_phase_context_for_setup()->configure_slot_463290(1, 2);
+    g_fighter_phase_context->begin_slot(1);
+    g_fighter_phase_context->swap_slots_4642b0(1, 2);
     fighter_10 =
-        fighter_phase_context_for_setup()->get_slot_character_463270(1);
+        reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(1));
 
-    if (!fighter_phase_context_for_setup()->is_slot_active_463280(1)) {
+    if (!g_fighter_phase_context->is_slot_active(1)) {
         fighter_10->reset_for_roster_45e040(fighter_0c);
         reinterpret_cast<FighterVslot44>(
             (*reinterpret_cast<void ***>(fighter_10))[17])(fighter_10);
-        fighter_phase_context_for_setup()->finish_slot_464240(1);
+        g_fighter_phase_context->finish_fighter_slot_setup(1);
     }
 
     fighter_0c->reset_for_roster_45e040(fighter_10);
@@ -144,10 +125,8 @@ void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
         battle_object_setup_manager();
     g_match_identifier = match_identifier;
     object_manager->reset_battle_render_state_and_signal_465f70();
-    fighter_phase_context_for_setup()->initialize_slot_464270(
-        0, &setup->sides_08[0], 0);
-    fighter_phase_context_for_setup()->initialize_slot_464270(
-        1, &setup->sides_08[1], 0);
+    g_fighter_phase_context->initialize_slot(0, &setup->sides_08[0], false);
+    g_fighter_phase_context->initialize_slot(1, &setup->sides_08[1], false);
     initialize_battle_fighter_pair_46a490();
 
     if (g_battle_phase_block != 0) {

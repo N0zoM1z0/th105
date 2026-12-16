@@ -4,6 +4,9 @@
 #include <windows.h>
 #include <string.h>
 
+template void std::list<th105::FighterPhaseObjectView *>::push_back(th105::FighterPhaseObjectView *const &);
+template void std::list<th105::FighterPhaseInitRequest>::push_back(const th105::FighterPhaseInitRequest &);
+
 namespace th105 {
 
 struct FighterPhaseOwnedHandle {
