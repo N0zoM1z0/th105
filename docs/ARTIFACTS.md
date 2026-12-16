@@ -15,6 +15,12 @@ before comparing or tracing it. `compare-linked-unit.py` reads an existing
 DLL and its map; it does not rebuild them. The linker-generated `.exp` and
 same-stem export `.lib` beside a configured match DLL are not needed for its
 comparison. Keep SDK and third-party import libraries used as link inputs.
+For application fixtures that consume `build/game-link/application/obj/`,
+rerun `scripts/repo-python scripts/probe-game-link.py` to regenerate the
+objects. A link failure can still leave a complete compile; check `compile.log`
+before running an individual fixture. Keep the fixture source, recipe and
+useful runtime log rather than duplicated objects or staging directories.
+
 Build the shared CSV image and its range proof with:
 
 ```sh

@@ -54,9 +54,10 @@ from source under `.tools/upstream/` and links the static Ogg/Vorbis 1.0.1
 providers from `.tools/upstream/OggVorbis-win32sdk-1.0.1.zip`. The
 [Xiph fetch script](scripts/fetch-xiph-sdk-object.py) records the archive URL
 and hash; the probe checks both the archive and the three library members.
-The probe currently stops at unresolved providers, and the exact-match DLLs
-are not playable builds. See the [current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage)
-for the link log and the original archives needed for a runtime smoke test.
+The probe currently compiles but fails at link time. It has not produced a
+playable EXE; exact-match DLLs and standalone Wine fixtures are not game
+builds. See the [current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage)
+for the link frontier and private runtime staging instructions.
 
 ## Workflow status
 
