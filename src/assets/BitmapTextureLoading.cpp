@@ -1,11 +1,11 @@
 #include "assets/DdsTextureLoading.cpp"
 #include "assets/CBitmapData.hpp"
+#include "assets/PaletteData.hpp"
 #include <string.h>
 namespace th105 {
 extern int g_bitmap_texture_levels;
 extern int g_bitmap_texture_base_level;
-extern unsigned g_bitmap_texture_palette;
-extern bool g_bitmap_texture_encoded;
+extern bool g_bootstrap_mode;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 struct TextureFileLoading {
     static void __stdcall upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char format);
@@ -184,10 +184,10 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
         strcpy_s(base,260,path);
         base[strlen(path)-4]=0;
         int levels=1;
-        if (g_bitmap_texture_palette) {
+        if (g_texture_palette.data()) {
             int index = 0;
             do {
-                bitmaps[index].palette_18 = reinterpret_cast<const unsigned short *>(g_bitmap_texture_palette);
+                bitmaps[index].palette_18 = static_cast<const unsigned short *>(g_texture_palette.data());
             } while (++index < 3);
         }
         CBitmapData *bitmap=bitmaps;
@@ -197,7 +197,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
             if(level==0) strcpy_s(source,261,path);
             else wsprintfA(source,"%s_%d.bmp",base,level);
             bool loaded;
-            if(g_bitmap_texture_encoded) {
+            if(g_bootstrap_mode) {
                 unsigned length=strlen(source);
                 strcpy_s(encoded,260,source);
                 memcpy(encoded+length-4,".cv2",4);
@@ -217,7 +217,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                 wsprintfA(source,"%s_%d.bmp",base,i+g_bitmap_texture_base_level);
                 mip->format_04=0;
                 bool loaded;
-                if(g_bitmap_texture_encoded) {
+                if(g_bootstrap_mode) {
                     unsigned length=strlen(source);
                     strcpy_s(encoded,260,source);
                     memcpy(encoded+length-4,".cv2",4);
@@ -262,8 +262,8 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                     DdsLockedRect locked;
                     const long lock_status = (*output)->LockRect(level, &locked, 0, 0);
                     if (lock_status == 0) {
-                        if (mip->format_04 == 8 && g_bitmap_texture_palette)
-                            mip->palette_18 = reinterpret_cast<const unsigned short *>(g_bitmap_texture_palette);
+                        if (mip->format_04 == 8 && g_texture_palette.data())
+                            mip->palette_18 = static_cast<const unsigned short *>(g_texture_palette.data());
                         upload(mip, locked.bits, locked.pitch, mip->format_04);
                         (*output)->UnlockRect(0);
                     }

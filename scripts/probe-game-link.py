@@ -9,6 +9,7 @@ import subprocess
 
 import pefile
 from linked_pe import comparator, pinned_tools
+from linked_png_sdk import inputs as png_libraries
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/game-link/application'
@@ -69,7 +70,6 @@ ui/Title.cpp
 ui/TitleConstructorRuntime.cpp
 ui/TitleRender.cpp
 ui/TitleUpdateRuntime.cpp
-ui/TextureHandleRuntime.cpp
 ui/SelectConstructor.cpp
 ui/SelectDestructor.cpp
 ui/SelectSceneEntry.cpp
@@ -91,6 +91,7 @@ audio/AudioSchedulerListenerErase.cpp
 audio/DirectSoundDevice.cpp
 library/AudioListenerListTidy.cpp
 assets/TextureServiceLifetime.cpp
+assets/TextureLoaderRuntime.cpp
 assets/TextureStageBinding.cpp
 assets/PackageArchiveStore.cpp
 assets/PackageArchiveLoader.cpp
@@ -98,7 +99,6 @@ assets/PackageFileIndexRuntime.cpp
 assets/PackageFileEntry.cpp
 assets/FileReader.cpp
 assets/CaseInsensitivePathHash.cpp
-library/ZlibCrcTable.cpp
 '''.split()
 
 
@@ -190,6 +190,7 @@ def main():
     ], 'compile')
     if code:
         return code
+    png = png_libraries({'link_png_sdk': True, 'link_runtime': 'static'}, image, generate=True)
     return run(msvc / 'bin/link.exe', [
         '/nologo', '/LTCG', '/SUBSYSTEM:WINDOWS', '/MACHINE:X86', '/BASE:0x400000', '/OPT:REF', '/MANIFEST:NO',
         '/MAP:' + win(image.with_suffix('.map')), '/OUT:' + win(image),
@@ -197,7 +198,7 @@ def main():
         *(win(objects / (p.stem + '.obj')) for p in sources), win(resources),
         'Kernel32.Lib', 'User32.Lib', 'Gdi32.Lib', 'WinMM.Lib', 'Shell32.Lib', 'Ole32.Lib',
         'OleAut32.Lib', 'Imm32.Lib', 'AdvAPI32.Lib', 'WS2_32.Lib', 'WinINet.Lib',
-        *(win(p) for p in dx_libs),
+        *(win(p) for p in dx_libs), *(win(ROOT / entry['path']) for entry in png),
         # Both names denote the same HWND cell at 0x00702A1C.
         '/ALTERNATENAME:?g_main_window@th105@@3PAUHWND__@@A=?g_bootstrap_window@th105@@3PAUHWND__@@A',
     ], 'link')

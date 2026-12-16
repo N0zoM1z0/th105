@@ -49,6 +49,8 @@ Copyrighted executables and game data are not included.
 `scripts/repo-python scripts/probe-game-link.py` compiles the startup graph and
 attempts a real Windows executable link. It requires LLVM dlltool and x86
 MinGW DirectInput data and GUID archives; see `--dlltool` and `--dx-lib-dir`.
+It also builds the [pinned PNG and zlib providers](docs/PNG_PROVIDER_VERSION_2026_11_03.md)
+from source under `.tools/upstream/`.
 The probe currently stops at unresolved providers, and the exact-match DLLs
 are not playable builds. See the [current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage)
 for the link log and the original archives needed for a runtime smoke test.

@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 86-source selection compiles, but LINK ends with
-219 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 85-source selection and pinned PNG/zlib providers
+compile, but LINK ends with 218 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -109,11 +109,17 @@ existing D3D backend device. A Wine smoke bound and unbound a real D3D9
 texture, rejected the released token and reused its slot with a new generation
 (`build/game-link/texture-owner/smoke-run.log`).
 
-Next, link the archive-backed title texture loader. For Select's palette,
-`0x006FA258` is mutable format/data storage: the bitmap loader reads its
-pointer at `0x006FA25C`, and CRT cleanup frees it at `0x006BEE40`. The unrelated
-critical section starts at `0x006FA260`. Do not link the 16-byte comparison
-prefix as a constant.
+The production link now includes the archive-backed texture loader. Under
+Wine, a standalone VC8 build mounted the three installed DATs and uploaded,
+bound and released all three textures referenced by `title.dat` plus
+`menu_item.bmp` (`build/game-link/texture-loader/smoke-run.log`). The archives
+lack the separate `base.cv2` entry; the loader correctly returns a zero
+handle for it. The title render path draws the design and menu instead.
+
+The bitmap loader now reads the live palette pointer at `0x006FA25C`, part
+of the eight-byte object at `0x006FA258`; its CRT cleanup matches the target
+at `0x006BEE40`. Next, route Select's palette and texture calls to the real
+owners and link the design/sprite renderers.
 
 Audio playback and the remaining scene shells still need work. The end-to-end
 smoke must reach the title menu and a local match.

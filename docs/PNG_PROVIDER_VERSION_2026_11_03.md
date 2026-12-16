@@ -20,13 +20,30 @@ A correct runnable provider still requires independent recovery or verification 
 
 The linked comparison context now builds official libpng 1.5.2 at commit `dcc3505c7bd0660876fc80110f8e3581900a186a`, with the byte-pinned upstream prebuilt configuration, pinned zlib 1.2.5 headers and the existing zlib 1.2.3 implementation. All fetched source and header files are checked against their official Git blob identifiers and local SHA-256 locks. The generated PNG configuration must match the locked prebuilt bytes. The game's native `1.5.2` argument remains unchanged.
 
-and runs a synthetic 1x1 RGB PNG through them under Wine. The provider accepts
+A synthetic 1x1 RGB PNG was decoded by these providers under Wine. The provider accepts
 `1.5.2`, the width/height/rowbytes/bit-depth/interlace/channels/pixel-depth offsets
 match the reconstructed prefix, and BGR output is `56,34,12`. This is a bounded
 provider test, not execution of the original game or proof of full target-library
 equivalence. All 14 previously accepted roots in the affected CSV/bitmap link and
 both replay-codec roots replay exactly; the affected linked CSV deque-copy origin
 proof also passes.
+
+## Local inputs for the game link
+
+If these private source directories are missing, populate them with the
+versions checked by `config/png-source-lock.json` and
+`config/png-zlib-header-lock.json`:
+
+```sh
+mkdir -p .tools/upstream
+git clone --depth 1 --branch v1.5.2 https://github.com/pnggroup/libpng .tools/upstream/libpng-1.5.2
+git clone --depth 1 --branch v1.2.3 https://github.com/madler/zlib .tools/upstream/zlib-1.2.3
+git clone --depth 1 --branch v1.2.5 https://github.com/madler/zlib .tools/upstream/zlib-1.2.5-headers
+```
+
+The probe compiles these inputs into private archives under `build/`. It uses
+zlib's actual CRC table for the package reader and its inflate implementation
+for PNG, rather than linking a second CRC provider.
 
 ## Native source fingerprint
 

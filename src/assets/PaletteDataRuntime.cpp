@@ -1,5 +1,6 @@
 // Reconstructed in the real reader/package CIL graph.
 #include "FileReader.hpp"
+#include "PaletteData.hpp"
 
 #include <new>
 #include <stdlib.h>
@@ -37,16 +38,11 @@ struct PaletteSourceColor {
     unsigned char reserved;
 };
 
-class PaletteDataView {
-public:
-    bool load_bmp_palette(const char *path, unsigned char output_format);
-    bool load_raw_palette(const char *path);
-
-private:
-    unsigned char format_00;
-    unsigned char reserved_01[3];
-    void *data_04;
-};
+PaletteDataView::~PaletteDataView()
+{
+    if (data_04)
+        ::operator delete(data_04);
+}
 
 bool PaletteDataView::load_bmp_palette(
     const char *path,
