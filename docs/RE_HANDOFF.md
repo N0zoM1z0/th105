@@ -47,8 +47,13 @@ with the rebuilt binary separately from exact comparisons.
    rather than a separate global. Affected exact comparisons pass (the CSV
    unit still reports only the existing package-opener residual). The link now
    reaches the Info and battle effect emitters and the fighter slot-reset
-   provider. Exercise spawn, animation, render, and release in Wine once the
-   runtime graph closes; the separate frame fixture does not exercise the pool.
+   provider. The isolated Select actor fixture in `build/game-link/select-actors/`
+   links the real Select specialization without the other three effect families.
+   Under Wine with the base DATs it spawned a Reimu stand actor, advanced 162
+   frames away from the initial index, rendered 16,035 nonuniform pixels,
+   pruned and reused the slot with a new token, and released all 11 textures.
+   Replay it with `build-select-only.py` after refreshing application objects;
+   `smoke-run.log` records the result. The full game link still fails.
 2. **Local-match path.** `src/ui/SharedScene{Bootstrap,Teardown}.cpp` preserve
    the recovered shared startup/shutdown flow but still need live battle
    owners. `AsyncSceneLoad.cpp` dispatches real requests; request 1 preloads
