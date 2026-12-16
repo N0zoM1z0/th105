@@ -1,8 +1,9 @@
 #include "ui/UiPrimitives.hpp"
 #include "ui/TitleScene.hpp"
 #include "engine/RenderModeManager.hpp"
-extern "C" float __cdecl lookup_orientation_cosine(int angle);
 namespace th105 {
+float __cdecl lookup_orientation_cosine(int angle);
+
 bool CTitle::render()
 {
     if (!g_render_mode_manager.begin_frame())

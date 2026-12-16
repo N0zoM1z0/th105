@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 79-source selection compiles, but LINK ends with
-221 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 83-source selection compiles, but LINK ends with
+225 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -95,6 +95,13 @@ The title and selection asset paths and selection grids are now defined in
 `src/ui/MenuSceneData.cpp`. Select entry and update share the original 16-entry
 character grid. All 21 source-owned data symbols match the full target
 payloads (`build/game-link/menu-data/data-check.log`).
+
+The title scene now brings its real update, render, enter, exit and destructor
+into the game link, and uses the same angle lookup and menu cursor as the
+rest of the game. All six vtable slots, the update's two jump tables and six
+allocation unwind paths were checked against the target
+(`build/game-link/title-owner/`). This exposes the title submenu constructors
+and input, audio and UI resource providers in the link log.
 
 Next, wire the texture service at `0x00702798` to its concrete manager/cache
 lifetime and the title texture loader. For Select's palette, `0x006FA258`

@@ -5,12 +5,12 @@
 extern "C" void __cdecl play_bgm(const char *path);
 extern "C" void __cdecl clear_network_session();
 extern "C" const char title_bgm_path[];
-extern "C" float __cdecl lookup_orientation_cosine(int angle);
 
 const char title_bgm_path[] = "data/bgm/op.ogg";
-const unsigned int title_color_vtable_anchor[] = {0x0040AE80};
 
 namespace th105 {
+
+float __cdecl lookup_orientation_cosine(int angle);
 
 void CTitle::unknown_scene_method()
 {

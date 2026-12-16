@@ -1,10 +1,10 @@
 #include "ui/TitleScene.hpp"
+#include "battle/GameMode.hpp"
 
 namespace th105 {
 
 extern "C" void *__cdecl get_combined_menu_input();
 unsigned int get_session_setup_option();
-int get_game_mode();
 extern "C" const char title_base_path[];
 extern "C" const char title_menu_item_path[];
 extern "C" const char title_design_path[];

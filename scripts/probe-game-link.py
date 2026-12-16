@@ -63,8 +63,12 @@ ui/RenderTimelineEntry.cpp
 ui/RenderTimelineEntryLifetime.cpp
 ui/RenderTimelineEntryDestructor.cpp
 battle/ScriptCommandRegistry.cpp
+ui/MenuCursor.cpp
 ui/MenuSceneData.cpp
+ui/Title.cpp
 ui/TitleConstructorRuntime.cpp
+ui/TitleRender.cpp
+ui/TitleUpdateRuntime.cpp
 ui/SelectConstructor.cpp
 ui/SelectDestructor.cpp
 ui/SelectSceneEntry.cpp

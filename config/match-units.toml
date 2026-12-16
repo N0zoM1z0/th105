@@ -2734,7 +2734,7 @@ notes = "TH105 1.06a title scene-exit selection-state wrapper; both current UI-s
 
 [[units.cross-v106a-title-scene-exit.functions]]
 address = "0x00425720"
-symbol_base = "on_scene_exit"
+symbol_base = "?on_scene_exit@CTitle@th105@@UAEXH@Z"
 rel32_targets = [
   "_has_ui_selection_state_changed=0x0043B6E0",
   "_set_ui_selection_state_tracking=0x0043B110",
@@ -2907,7 +2907,7 @@ source = "src/ui/Title.cpp"
 object = "build/match-units/CrossV106a_TitleDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "TH105 1.06a /GS CTitle destructor recovered after current IColor/CTitle/IScene vtable identities were reconciled; source-owned title_color_vtable_anchor now names the current IColor scalar-deleting destructor target."
+notes = "TH105 1.06a /GS CTitle destructor and its scalar-deleting entry use the real CTitle and IScene vtables."
 
 [[units.cross-v106a-title-dtor.functions]]
 address = "0x00425D40"
@@ -2921,7 +2921,6 @@ dir32_targets = [
   "___security_cookie=___security_cookie",
   "??_7CTitle@th105@@6B@=??_7CTitle@th105@@6B@",
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
-  "_title_color_vtable_anchor=_title_color_vtable_anchor",
   "??_7IScene@th105@@6B@=??_7IScene@th105@@6B@",
 ]
 
@@ -3376,7 +3375,7 @@ notes = "TH105 1.06a title menu-wave boundary recovery. Historical 137-byte body
 [[units.cross-v106a-title-menu-wave.functions]]
 address = "0x004258F0"
 symbol_base = "advance_menu_item_wave"
-rel32_targets = ["_lookup_orientation_cosine=0x004064B0"]
+rel32_targets = ["?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0"]
 dir32_targets = ["__real@4024000000000000=__real@4024000000000000"]
 
 [units.cross-v106a-plain-file-reader-virtuals]
@@ -14431,7 +14430,7 @@ rel32_targets = [
   "_get_combined_menu_input=0x0043B020",
   "?find_object@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x0040CC50",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
-  "?get_game_mode@th105@@YAHXZ=0x0043AC40",
+  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
 ]
 dir32_targets = [
   "__ehhandler$??0CTitle@th105@@QAE@XZ=__ehhandler$??0CTitle@th105@@QAE@XZ",
@@ -14457,6 +14456,7 @@ notes = "RTTI/vtable-owned CTitle::update at 0x00425990. The recovered +0x210 Me
 [[units.gpt-web-title-update-runtime.functions]]
 address = "0x00425990"
 symbol_base = "?update@CTitle@th105@@UAEHXZ"
+switch_payload = { size = 940, sha256 = "a7d95c2ba334497a189db033ac0ec536da25ca234bf936e523a9e8cd8c8f7f89", alignment_hex = "8bff", table_offset = 864, table_entries = 7, jump_offset = 59, additional_tables = [{ alignment_hex = "", table_offset = 892, table_entries = 12, jump_offset = 328 }] }
 rel32_targets = [
   "?advance_menu_item_wave@CTitle@th105@@QAEXXZ=0x004258F0",
   "?prepare_title_match_mode@th105@@YAXHH@Z=0x0043B8F0",
@@ -33531,7 +33531,7 @@ rel32_targets = [
  "?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000",
  "?set_mode@RenderModeManager@th105@@QAEXH@Z=0x00404750",
  "?finish_frame@RenderModeManager@th105@@QAEXXZ=0x00401040",
- "_lookup_orientation_cosine=0x004064B0",
+ "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
  "?render@CTile@@QAEXMMHH@Z=0x004099F0",
 ]
 dir32_targets = ["?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A"]
