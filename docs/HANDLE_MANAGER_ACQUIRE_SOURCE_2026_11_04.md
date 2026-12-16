@@ -1,5 +1,14 @@
 # Resource handle manager acquisition
 
+The game build now uses a concrete `CHandleManager<IDirect3DTexture9 *>`
+for textures. The `--resource-tokens` check still requires the original
+single shared entry. The current VC8 merge emits a separate texture acquire
+body, with the two six-byte store-order differences described below; the
+wave acquire and the three selected callers still match. The CSV range
+replay runs without this extra check unless `--resource-tokens` is supplied.
+
+## Original merged context
+
 One private acquisition entry now serves the same four callers as the
 original Japanese 1.06a executable: wave load `0x00401B0E`, title texture load
 `0x00404CA3`, text texture creation `0x00404D12`, and the Design loader

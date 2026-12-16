@@ -10,15 +10,14 @@
 #include <vector>
 #include <string.h>
 
-extern template std::vector<void **>::reference
-    std::vector<void **>::at(std::size_t);
+extern template std::vector<IDirect3DTexture9 **>::reference
+    std::vector<IDirect3DTexture9 **>::at(std::size_t);
 extern template std::list<unsigned>::iterator
     std::list<unsigned>::erase(std::list<unsigned>::iterator);
 
 #include "assets/TextureTokenManager.hpp"
 #ifndef TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL
-#include "assets/TextureTokenAcquire.cpp"
-#include "assets/TextureTokenRelease.cpp"
+#include "assets/TextureManagerTokens.cpp"
 #endif
 
 namespace th105 {
@@ -85,7 +84,7 @@ TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
-    void **cell = tokens_00.acquire(token);
+    IDirect3DTexture9 **cell = tokens_00.acquire(token);
     *cell = 0;
     if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text,
             static_cast<TextTextureFontView *>(const_cast<void *>(config)), width, height,

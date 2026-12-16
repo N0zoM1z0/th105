@@ -166,8 +166,8 @@ def render_replay(source, target, symbols, functions, owner, ledger):
     return replay
 
 
-POINTER_AT = "?at@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@QAEAAPAPAXI@Z"
-POINTER_XRAN = "?_Xran@?$vector@PAPAXV?$allocator@PAPAX@std@@@std@@KAXXZ"
+POINTER_AT = "?at@?$vector@PAPAUIDirect3DTexture9@@V?$allocator@PAPAUIDirect3DTexture9@@@std@@@std@@QAEAAPAPAUIDirect3DTexture9@@I@Z"
+POINTER_XRAN = "?_Xran@?$vector@PAPAUIDirect3DTexture9@@V?$allocator@PAPAUIDirect3DTexture9@@@std@@@std@@KAXXZ"
 DESIGN_RANGE_EDGES = {
     f"?_Xran@?$vector@UDesignTexture{element}@th105@@V?$allocator@UDesignTexture{element}@th105@@@std@@@std@@KAXXZ": site
     for element, site in (("Handle", 0x40B3D5), ("Rectangle", 0x40B3DA))
@@ -297,7 +297,7 @@ def token_lookup(source, target, symbols, functions, owner, read):
     from workflow_manifest import load_manifest
 
     lookup = "?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z"
-    release = "??1ScopedTextureTokenLock@th105@@QAE@XZ"
+    release = "??1ScopedTextureManagerLock@th105@@QAE@XZ"
     calls = {unique_symbol(symbols, name, file): (name, address) for name, file, address in (
         (release, owner, 0x401870),
         (POINTER_AT, owner, 0x417A90),

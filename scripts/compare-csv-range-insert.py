@@ -84,7 +84,8 @@ SHARED_INPUTS = {
     "src/ui/TextTextureRuntime.cpp": ("TH105_TEXT_TEXTURE_EXTERNAL_FONT", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
     "src/platform/ApplicationBootstrapGrowthLinked.cpp": ("TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE",),
     "src/platform/ApplicationLifecycle.cpp": ("TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE",),
-    "src/audio/WaveServiceLoad.cpp": ("TH105_WAVE_MERGED", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
+    # The CSV unit owns the concrete texture tokens, not the wave token provider.
+    "src/audio/WaveServiceLoad.cpp": ("TH105_WAVE_MERGED",),
 }
 
 
@@ -537,7 +538,7 @@ def main():
     mode.add_argument("--build-merged", action="store_true",
                       help="build the larger genuine CIL context and replay all outlined range helpers")
     parser.add_argument("--resource-tokens", action="store_true",
-                        help="also replay the shared token manager in a prepared merged image")
+                        help="also require all four callers to reach one exact token manager in the merged image")
     args = parser.parse_args()
     if args.resource_tokens and not (args.merged_image or args.build_merged):
         parser.error("--resource-tokens requires a merged image")
@@ -554,7 +555,7 @@ def main():
         unit, _ = current_context(UNIT, unit, work)
         contexts = [current_context(name, units[name], work) for name in MERGED_INPUTS]
     result = qualify(build_control(unit, work, contexts), outlined_pushes=args.build_merged,
-                     resource_tokens=args.build_merged)
+                     resource_tokens=args.resource_tokens)
     print(json.dumps(result, indent=2))
 
 

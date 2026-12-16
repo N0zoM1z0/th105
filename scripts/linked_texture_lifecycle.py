@@ -14,7 +14,7 @@ import linked_pe as core
 
 FLAG = "link_texture_manager_lifetime"
 SOURCE = "src/assets/TextureServiceLifetime.cpp"
-GLOBAL = "?g_texture_service_lifetime@th105@@3UTextureServiceLifetime@1@A"
+GLOBAL = "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"
 KEY = "texture_service_lifetime_object"
 CLASS = "?$CHandleManager@PAUIDirect3DTexture9@@"
 CTOR = "??0" + CLASS + "@@QAE@XZ"

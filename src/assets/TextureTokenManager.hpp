@@ -1,6 +1,7 @@
 #pragma once
 
 #include "assets/ResourceHandleManager.hpp"
+#include "assets/ResourceHandleManagerLifetime.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
 #include <deque>
 #include <list>
@@ -30,8 +31,14 @@ typedef char TextureTokenManagerLock[offsetof(TextureTokenManager, lock_48) == 0
 
 // The texture service adds eight binding-cache entries after the manager.
 struct CHandleManager4 {
-    TextureTokenManager tokens_00;
+    TextureManagerLayout tokens_00;
     unsigned int cached_handles_64[8];
+
+    CHandleManager4()
+    {
+        for (unsigned stage = 0; stage < 8; ++stage)
+            cached_handles_64[stage] = 0;
+    }
 
     void **lookup_token(unsigned int packed_token);
 };
@@ -48,6 +55,17 @@ public:
 
 private:
     CriticalSectionWrapper *lock_;
+};
+
+// The concrete texture manager owns the same Win32 lock as the token view.
+class ScopedTextureManagerLock {
+public:
+    explicit ScopedTextureManagerLock(NetworkUdpPacketCriticalSectionView *lock) : lock_(lock)
+    { EnterCriticalSection(&lock_->critical_section_04); }
+    ~ScopedTextureManagerLock() { LeaveCriticalSection(&lock_->critical_section_04); }
+
+private:
+    NetworkUdpPacketCriticalSectionView *lock_;
 };
 
 } // namespace th105

@@ -11,6 +11,8 @@ template<class T> class CHandleManager {
 public:
     CHandleManager();
     virtual ~CHandleManager();
+    T *acquire(th105::ResourceHandleToken &token);
+    void release(unsigned packed_token);
     std::deque<T> resources_04;
     std::vector<T *> slots_18;
     std::vector<unsigned> generations_28;

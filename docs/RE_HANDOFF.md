@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 83-source selection compiles, but LINK ends with
-225 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 86-source selection compiles, but LINK ends with
+219 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -103,11 +103,17 @@ allocation unwind paths were checked against the target
 (`build/game-link/title-owner/`). This exposes the title submenu constructors
 and input, audio and UI resource providers in the link log.
 
-Next, wire the texture service at `0x00702798` to its concrete manager/cache
-lifetime and the title texture loader. For Select's palette, `0x006FA258`
-is mutable format/data storage: the bitmap loader reads the palette pointer
-at `0x006FA25C`, and the unrelated critical section starts at `0x006FA260`.
-Do not link the 16-byte comparison prefix as a constant.
+`g_title_resource_manager` now owns the concrete texture manager at
+`0x00702798` and its eight binding-cache cells. Bind and release use the
+existing D3D backend device. A Wine smoke bound and unbound a real D3D9
+texture, rejected the released token and reused its slot with a new generation
+(`build/game-link/texture-owner/smoke-run.log`).
+
+Next, link the archive-backed title texture loader. For Select's palette,
+`0x006FA258` is mutable format/data storage: the bitmap loader reads its
+pointer at `0x006FA25C`, and CRT cleanup frees it at `0x006BEE40`. The unrelated
+critical section starts at `0x006FA260`. Do not link the 16-byte comparison
+prefix as a constant.
 
 Audio playback and the remaining scene shells still need work. The end-to-end
 smoke must reach the title menu and a local match.

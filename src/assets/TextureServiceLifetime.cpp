@@ -1,15 +1,9 @@
-#include "assets/ResourceHandleManagerLifetime.hpp"
+#include "ui/Title.hpp"
+
 namespace th105 {
-struct TextureServiceLifetime {
-    CHandleManager<IDirect3DTexture9 *> manager_00;
-    unsigned cached_handles_64[8];
-    TextureServiceLifetime()
-    {
-        for (unsigned i = 0; i < 8; ++i)
-            cached_handles_64[i] = 0;
-    }
-};
-TextureServiceLifetime g_texture_service_lifetime;
-typedef char TextureServiceSize[sizeof(TextureServiceLifetime) == 0x84 ? 1 : -1];
-typedef char TextureCacheOffset[offsetof(TextureServiceLifetime,cached_handles_64) == 0x64 ? 1 : -1];
-}
+
+TitleResourceManager g_title_resource_manager;
+typedef char TitleResourceManagerSize[sizeof(TitleResourceManager) == 0x84 ? 1 : -1];
+typedef char TitleResourceManagerCache[offsetof(TitleResourceManager, cached_handles_64) == 0x64 ? 1 : -1];
+
+} // namespace th105

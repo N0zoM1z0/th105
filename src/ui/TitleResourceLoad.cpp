@@ -1,6 +1,5 @@
 // The loader needs the real reader/bitmap and token-manager CIL providers.
 #include "TextureHandleRuntime.cpp"
-#include "assets/TextureTokenAcquire.cpp"
 #include <string.h>
 
 namespace th105 {
@@ -17,7 +16,7 @@ unsigned *TitleResourceManager::load_texture(unsigned *result,const char *path,
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
-    void **cell = tokens_00.acquire(token);
+    IDirect3DTexture9 **cell = tokens_00.acquire(token);
     *cell = 0;
     if (TextureFileLoading::load(reinterpret_cast<DdsTexture9 **>(cell),path,width,height)<0) {
         tokens_00.release(packed_resource_token(token));

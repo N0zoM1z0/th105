@@ -69,6 +69,7 @@ ui/Title.cpp
 ui/TitleConstructorRuntime.cpp
 ui/TitleRender.cpp
 ui/TitleUpdateRuntime.cpp
+ui/TextureHandleRuntime.cpp
 ui/SelectConstructor.cpp
 ui/SelectDestructor.cpp
 ui/SelectSceneEntry.cpp
@@ -89,6 +90,8 @@ audio/AudioSchedulerListeners.cpp
 audio/AudioSchedulerListenerErase.cpp
 audio/DirectSoundDevice.cpp
 library/AudioListenerListTidy.cpp
+assets/TextureServiceLifetime.cpp
+assets/TextureStageBinding.cpp
 assets/PackageArchiveStore.cpp
 assets/PackageArchiveLoader.cpp
 assets/PackageFileIndexRuntime.cpp

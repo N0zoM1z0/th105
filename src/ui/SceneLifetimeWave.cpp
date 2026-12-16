@@ -1,15 +1,11 @@
 #include "engine/SceneBase.hpp"
 #include "ui/Tile.hpp"
 #include "ui/Opening.hpp"
+#include "ui/Title.hpp"
 #include "battle/EffectSprite.hpp"
 #include <deque>
 
 namespace th105 {
-
-struct TitleResourceManagerLifetimeView {
-    unsigned char release_title_resource_handle(unsigned packed_token);
-};
-extern TitleResourceManagerLifetimeView g_title_resource_manager;
 
 struct SceneRenderCluster93 {
     unsigned char bytes_00[0x93];

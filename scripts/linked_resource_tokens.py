@@ -27,7 +27,7 @@ def qualify(pe, game, functions, symbols, read, units):
     src, dst = (p.OPTIONAL_HEADER.ImageBase for p in (pe, game))
     src_range, dst_range = (src, src + pe.OPTIONAL_HEADER.SizeOfImage), (dst, dst + game.OPTIONAL_HEADER.SizeOfImage)
     exports = {e.name.decode(): src + e.address for e in pe.DIRECTORY_ENTRY_EXPORT.symbols}
-    start = private_entry(functions, exports, name, owner)
+    start = private_entry(functions, exports, name, wave_owner)
     bindings = [b for unit in (wave, csv, text) for b in core.target_bindings(unit)]
     types = core.source_vtables(pe, symbols, functions, core.target_vtables(wave), wave_owner)
     cookie = unique_symbol(symbols, '___security_cookie', 'libcmt:gs_cookie.obj')
@@ -62,16 +62,16 @@ def qualify(pe, game, functions, symbols, read, units):
         return dict(address=address, source_address=va, symbol=symbol, owner=module, size=size, padding=padding,
                     sha256=hashlib.sha256(body).hexdigest(), rel32=rel32, absolute=absolute, eh=eh)
 
-    bodies = [replay(acquire, owner, 0x405090, 364, 4),
+    bodies = [replay(acquire, wave_owner, 0x405090, 364, 4),
               replay(spec(wave, 0x401AF0), wave_owner, 0x401AF0, 224),
               replay(spec(csv, 0x404C90), owner, 0x404C90, 99),
               replay(spec(text, 0x404D00), text_owner, 0x404D00, 111),
-              replay(dict(symbol_base=lock), owner, 0x401870, 13, 3)]
+              replay(dict(symbol_base=lock), wave_owner, 0x401870, 13, 3)]
     bodies.append(replay(dict(symbol_base=release, rel32_targets=[
         '__invalid_parameter_noinfo=0x0068A143',
         '?_Buynode@?$list@IV?$allocator@I@std@@@std@@IAEPAU_Node@?$_List_nod@IV?$allocator@I@std@@@2@PAU342@0ABI@Z=0x004129E0',
         '?_Incsize@?$list@IV?$allocator@I@std@@@std@@IAEXI@Z=0x00402700',
-    ]), owner, 0x405200, 167))
+    ]), wave_owner, 0x405200, 167))
     caller_sites = ((bodies[1]['source_address'] + 0x1e, 0x401B0E),
                     (bodies[2]['source_address'] + 0x13, 0x404CA3),
                     (bodies[3]['source_address'] + 0x12, 0x404D12),
