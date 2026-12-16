@@ -84,7 +84,8 @@ SHARED_INPUTS = {
     "src/ui/TextTextureRuntime.cpp": ("TH105_TEXT_TEXTURE_EXTERNAL_FONT", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
     "src/platform/ApplicationBootstrapGrowthLinked.cpp": ("TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE",),
     "src/platform/ApplicationLifecycle.cpp": ("TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE",),
-    # The CSV unit owns the concrete texture tokens, not the wave token provider.
+    # The merged wave input supplies the DirectSound gain and volume leaves.
+    "src/audio/BgmServiceRuntime.cpp": ("TH105_BGM_BUFFER_VOLUME_ELSEWHERE",),
     "src/audio/WaveServiceLoad.cpp": ("TH105_WAVE_MERGED",),
 }
 
@@ -538,7 +539,7 @@ def main():
     mode.add_argument("--build-merged", action="store_true",
                       help="build the larger genuine CIL context and replay all outlined range helpers")
     parser.add_argument("--resource-tokens", action="store_true",
-                        help="also require all four callers to reach one exact token manager in the merged image")
+                        help="also compare both typed token managers and all four callers in the merged image")
     args = parser.parse_args()
     if args.resource_tokens and not (args.merged_image or args.build_merged):
         parser.error("--resource-tokens requires a merged image")

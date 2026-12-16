@@ -2,9 +2,25 @@
 
 #include "audio/BgmBufferRuntime.hpp"
 #include "assets/ResourceHandleManagerLifetime.hpp"
+#include "assets/ResourceHandleManager.hpp"
 #include <stddef.h>
+#include <string.h>
 
 namespace th105 {
+
+struct __declspec(align(4)) WaveLoadResult {
+    ResourceHandleToken token;
+    WaveLoadResult() { memset(&token, 0, sizeof token); }
+
+    unsigned packed() const
+    {
+        unsigned value;
+        memcpy(&value, &token, sizeof value);
+        return value;
+    }
+};
+
+typedef char WaveLoadResultSize[sizeof(WaveLoadResult) == 4 ? 1 : -1];
 
 struct WaveServiceLifetime {
     CHandleManager<CWaveBuffer *> wave_handles_000;
@@ -18,7 +34,11 @@ struct WaveServiceLifetime {
     ~WaveServiceLifetime();
     bool initialize();
     void release_buffers();
+    WaveLoadResult load_wave(const char *path);
+    unsigned char release_handle(unsigned handle);
     void set_master_gain(float gain);
+    void set_handle_gain(unsigned handle, float gain);
+    void dispatch_wave_handle(unsigned handle);
 };
 
 extern WaveServiceLifetime g_wave_service_lifetime;

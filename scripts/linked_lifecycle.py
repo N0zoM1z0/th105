@@ -104,6 +104,9 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
             source_method = (re.fullmatch(r"\?\?[01][A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@[QU]AE@XZ", symbol)
                              or re.fullmatch(r"\?[A-Za-z_]\w*@[^?]+@@[QU][AB]E.+", symbol))
             sdk_deque_append = re.fullmatch(r"\?push_back@\?\$deque@.+@std@@QAEXAB.+@Z", symbol)
+            sound_pool_acquire = symbol == (
+                "?acquire@?$CHandleManager@PAVCDSBuffer@@@@QAEPAPAVCDSBuffer@@AAUResourceHandleToken@th105@@@Z")
+            sound_pool_lookup = symbol == "?lookup_token@?$CHandleManager@PAVCDSBuffer@@@@QAEPAPAVCDSBuffer@@I@Z"
             source_stdcall = re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@YG[A-Z].+@Z", symbol)
             private = f.get("private_from")
             ctor = re.fullmatch(r"\?\?0[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@QAE@XZ", symbol)
@@ -115,13 +118,14 @@ def validate_contract(unit: dict, data_keys: set[str]) -> None:
             # A namespace-scope free function behind an exact forwarding tail
             # has the same entry proof as one with a fully replayed direct caller.
             source_free = re.fullmatch(r"\?[A-Za-z_]\w*(?:@[A-Za-z_]\w*)*@@Y[AGI].+@Z", symbol)
-            private_ok = (private is None and (source_method or source_free)
+            private_ok = (private is None and (source_method or source_free or sound_pool_lookup)
                           or isinstance(private, dict) and
                           (through_exact or dtor
                            or source_only and (ctor or source_stdcall)))
             public_lifetime = (
                 runtime == "static" and runtime_data == ["___security_cookie"]
-                and (source_method or sdk_deque_append and through_exact and private.get("through_exact_caller") is True
+                and (source_method or sound_pool_lookup
+                     or (sdk_deque_append or sound_pool_acquire) and through_exact and private.get("through_exact_caller") is True
                      or source_stdcall and source_only
                      or source_free and (through_exact or private is None)) and private_ok
                 and not any(k in f for k in

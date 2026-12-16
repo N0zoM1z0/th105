@@ -14,9 +14,9 @@ from workflow_manifest import load_manifest, source_dependencies
 ROOT=Path(__file__).resolve().parents[1]
 ANCHORS=ROOT/'config/linked-wave-pointer-back-origin-anchors.toml'
 UNIT='exact-first-wave-service-load'
-SYMBOL='?back@?$deque@PAXV?$allocator@PAX@std@@@std@@QAEAAPAXXZ'
-PARENT='?acquire@TextureTokenManager@th105@@QAEPAPAXAAUResourceHandleToken@2@@Z'
-ROOT_SYMBOL='?load_wave@WaveLoadService@th105@@QAE?AUWaveLoadResult@2@PBD@Z'
+SYMBOL='?back@?$deque@PAVCDSBuffer@@V?$allocator@PAVCDSBuffer@@@std@@@std@@QAEAAPAVCDSBuffer@@XZ'
+PARENT='?acquire@?$CHandleManager@PAVCDSBuffer@@@@QAEPAPAVCDSBuffer@@AAUResourceHandleToken@th105@@@Z'
+ROOT_SYMBOL='?load_wave@WaveServiceLifetime@th105@@QAE?AUWaveLoadResult@2@PBD@Z'
 SHA='441225b23a8adf199f3af64f8d6f488b0269c7b71888543618d7877696ffdabd'
 HEADERS={'include/deque':'2970afda6fd33a55bb0f3860124a28e5c9e532dda18a240ac5749fb0a8cc0fc7','include/xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b','include/xutility':'104560e2ad5e433eb62c06d70882534306ba345f5f74e6907a6b270df3bd7cea'}
 

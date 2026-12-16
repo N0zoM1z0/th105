@@ -153,6 +153,14 @@ audio/WaveServiceLifetime.cpp
 audio/WaveBufferInitialize.cpp
 audio/WaveBufferRelease.cpp
 audio/WaveMasterGain.cpp
+audio/WaveHandlePool.cpp
+audio/WaveServiceLoad.cpp
+audio/WaveResourceRelease.cpp
+audio/WaveHandleGain.cpp
+audio/SoundVolumeService.cpp
+battle/BattleEvents.cpp
+ui/ConfigAudioHelpers.cpp
+ui/IndexedEventWaveResources.cpp
 audio/BgmService.cpp
 audio/BgmServiceInitialize.cpp
 audio/BgmServiceLeaves.cpp
@@ -263,6 +271,7 @@ def main():
         '/DTH105_DESIGN_LOOKUP_ELSEWHERE', '/DTH105_TEXTURE_LOADER_ELSEWHERE',
         '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED', '/DTH105_ARCHIVE_READER_ELSEWHERE',
         '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL', '/DTH105_DS_BUFFER_ELSEWHERE',
+        '/DTH105_BGM_RUNTIME_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

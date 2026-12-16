@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 69 unresolved references and produces
+compile, but LINK ends with 63 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -267,10 +267,20 @@ matches all 4,247 main bytes and its 649-byte EH envelope. A Wine smoke read
 pixels, and exercised the strip's scroll, fade and texture teardown
 (`build/game-link/guide-overlay/`). It did not launch Select through the game.
 
-Next, connect indexed effects to the wave service's live handle table and
-archive loader, wire the profile UI and finish async battle setup. The
-complete Wine smoke must reach the title menu, respond to input, and enter
-a local match.
+Indexed effects now share the wave service's typed `CDSBuffer *` pool and
+128-entry table at `0x006FCA98`. In Wine, event 39 decoded from the original
+DATs into a 4,408-byte DirectSound buffer, played and restarted, reflected
+the config gain, rejected the released token and reused the slot with a new
+generation (`build/game-link/wave-events/smoke-run.log`). The focused units
+match in their comparison contexts. The linked `0x004184B0` leaf uses a
+four-byte larger stack frame in the service comparison DLL than in the
+original; the standalone callable comparison remains exact. The full
+preload still needs `initialize_shared_battle_runtime` at `0x00438F50`.
+
+Next, wire the remaining startup/shutdown owners, including the shared
+battle runtime and profile UI, then finish async loading and the battle
+providers. The complete Wine smoke must reach the title menu, respond to
+input, and enter a local match.
 
 ## Paused: last function match
 

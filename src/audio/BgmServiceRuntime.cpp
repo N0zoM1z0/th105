@@ -4,6 +4,9 @@ extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 #ifndef TH105_WAVE_MERGED
 #include "audio/BgmServiceLookup.cpp"
+#endif
+
+#if !defined(TH105_WAVE_MERGED) && !defined(TH105_BGM_BUFFER_VOLUME_ELSEWHERE)
 #include "audio/BgmBufferVolume.cpp"
 #include <math.h>
 #pragma function(log10)

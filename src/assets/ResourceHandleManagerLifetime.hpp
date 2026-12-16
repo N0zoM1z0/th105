@@ -12,6 +12,7 @@ public:
     CHandleManager();
     virtual ~CHandleManager();
     T *acquire(th105::ResourceHandleToken &token);
+    T *lookup_token(unsigned packed_token);
     void release(unsigned packed_token);
     std::deque<T> resources_04;
     std::vector<T *> slots_18;

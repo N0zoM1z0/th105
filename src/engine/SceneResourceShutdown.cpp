@@ -6,6 +6,8 @@
 #include "ui/PlayerSlotRecord.hpp"
 #include "ui/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "audio/WaveService.hpp"
 #include "D3DBackend.hpp"
 
 namespace th105 {
@@ -25,9 +27,6 @@ unsigned char __cdecl shutdown_profile_ui();
 void __cdecl shutdown_battle_effect_program();
 struct SceneBootstrapDeckRefresh { void clear_common_resources(); };
 extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
-struct ShutdownWaveView { void release_handle(unsigned); };
-extern ShutdownWaveView g_shutdown_wave;
-extern unsigned g_indexed_event_handles[128];
 extern HWND g_main_window;
 
 typedef char ShutdownNetworkTexture[offsetof(CNetworkBase,texture_278)==0x278?1:-1];
@@ -54,7 +53,7 @@ void __cdecl shutdown_scene_resources()
     g_player_slot_records[0].cleanup();
     g_player_slot_records[1].cleanup();
     for (int i=0;i<128;++i)
-        g_shutdown_wave.release_handle(g_indexed_event_handles[i]);
+        g_wave_service_lifetime.release_handle(g_indexed_event_handles[i]);
     g_game_config.flag_70 = g_d3d_backend.presentation_158.windowed_20 == 0;
     if (g_game_config.flag_70)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);

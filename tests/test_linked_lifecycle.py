@@ -132,6 +132,28 @@ class LifecycleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "cleanup EH requires"):
                 core.validate_contract(bad, set())
 
+    def test_sound_pool_cleanup_accepts_only_the_typed_members(self):
+        acquire = '?acquire@?$CHandleManager@PAVCDSBuffer@@@@QAEPAPAVCDSBuffer@@AAUResourceHandleToken@th105@@@Z'
+        lookup = '?lookup_token@?$CHandleManager@PAVCDSBuffer@@@@QAEPAPAVCDSBuffer@@I@Z'
+        parent = dict(address='0x00401AF0', symbol_base='_load',
+                      rel32_targets=[acquire + '=0x00405090'])
+        callee = dict(address='0x00405090', symbol_base=acquire,
+                      private_from=dict(caller='0x00401AF0', site='0x00401B0E', through_exact_caller=True),
+                      eh_cleanup=dict(handler='0x006BE668', info='0x006E4E34'))
+        unit = dict(profile=core.PROFILE, object='build/test.dll', link_runtime='static',
+                    link_runtime_data=['___security_cookie'], link_data_targets=[],
+                    enable_gs=True, functions=[parent, callee])
+        core.validate_contract(unit, set())
+        del callee['private_from']
+        with self.assertRaisesRegex(ValueError, 'cleanup EH requires'):
+            core.validate_contract(unit, set())
+        unit['functions'] = [dict(address='0x00417800', symbol_base=lookup,
+                                  eh_cleanup=dict(handler='0x006BDD98', info='0x006E43E8'))]
+        core.validate_contract(unit, set())
+        unit['functions'][0]['symbol_base'] = lookup.replace('CDSBuffer', 'CWaveBuffer')
+        with self.assertRaisesRegex(ValueError, 'cleanup EH requires'):
+            core.validate_contract(unit, set())
+
     def test_int_catch_contract_requires_exact_fields_and_static_gs(self):
         unit = dict(profile=core.PROFILE, object="build/test.dll", link_runtime="static",
             link_runtime_data=["___security_cookie"], link_data_targets=[], enable_gs=True,

@@ -1,4 +1,5 @@
 #include "ui/TitleScene.hpp"
+#include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include <new>
 
@@ -10,7 +11,6 @@ namespace th105 {
 extern "C" int g_scene_mode;
 extern "C" int g_next_scene_mode;
 extern "C" bool __cdecl has_ui_selection_state_changed();
-extern "C" void __cdecl dispatch_indexed_event(unsigned int index);
 
 void *__cdecl get_player2_input();
 void __cdecl prepare_title_match_mode(int game_mode, int setup_option);
