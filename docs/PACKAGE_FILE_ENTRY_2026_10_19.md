@@ -73,10 +73,15 @@ The retry can also keep ECX without a second status test. A helper that
 receives a safe filename preview uses the successor pointer as the live
 EAX neighbor instead. This emits 364 bytes: two null tests and two ESI
 copies where the target loads the successor straight into ESI and tests it
-once. In the late compare merger, the second null-test block starts with
-the filename `mov` when the merger inspects it; the comparison is only
-scheduled ahead of that load later. The operand trace and complete
-relocation replay are in `build/gpt-6.2-sol-package-opener/status-edge-flow/`.
+once. The late compare merger checks the neighboring blocks' boundary
+instructions, not all tests dominated by the incoming edge. In the status
+variant it encounters the successor load rather than another status test.
+In the null-test variant it encounters the filename load rather than the
+second null test; the scheduler moves that test ahead of the load only
+later. Moving the preview behind the check leaves a single test but puts
+the successor in EDI and the filename in EDX. See the `compare-merge.log`
+traces and `one-test-controls.json` under
+`build/gpt-6.2-sol-package-opener/status-edge-flow/`.
 
 Keeping separate head and collision cursors puts the loop filename in ECX
 without touching C2, but promotes the checked iterator's `_Ptr` load into EBX
