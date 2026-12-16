@@ -1,4 +1,6 @@
+#include "audio/BgmPlayback.hpp"
 #include <stddef.h>
+
 namespace th105 {
 struct SharedEventStateSystemView {
     unsigned char set_target_20_enabled_2c(unsigned char enabled, float target);
@@ -9,7 +11,6 @@ extern SharedEventStateSystemView g_shared_event_state_system;
 extern unsigned char g_stage_music_mode;
 void __cdecl start_scene_fade_in(unsigned color, int duration);
 void __cdecl start_scene_fade_out(unsigned color, int duration);
-void __cdecl play_bgm(const char *path);
 
 struct FighterEvent130SystemView {
     void trigger_global_effect(int value);

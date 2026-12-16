@@ -112,9 +112,15 @@ with the rebuilt binary separately from exact comparisons.
    construction and destruction. It owns the spell queues, render history, and
    cut-in sprite; the destructor releases wave handles through the linked audio
    owner. Constructor `0x00462AB0`, destructor `0x00462CE0` (including its cold
-   tails), and cut-in teardown `0x00465420` compare exact. The roster allocation
-   paths still need this base's virtual providers, the `0x7A4` `CharacterEx` layer,
-   and each concrete fighter and object-manager lifetime.
+   tails), and cut-in teardown `0x00465420` compare exact. The application now
+   includes the base and the `0x7A4` `CharacterEx` layer, with the shared sequence,
+   battle reset, movement, input flag and system-command providers. Their affected
+   comparisons and both `CharacterEx` destructor entries pass; see
+   `build/game-link/character-owner/`. The `CharacterEx` system-command default at
+   `0x004775F7` dispatches slot `+0x60`, just past the slots covered by the current
+   roster-vtable audit. All fifteen mapped tables have their roster-specific event
+   handler there (Reimu `0x004A3220`). Keep that slot when binding the concrete
+   fighter vtables and their object-manager lifetimes to the factory.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

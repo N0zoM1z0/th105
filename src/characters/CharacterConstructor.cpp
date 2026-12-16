@@ -33,4 +33,10 @@ Character::Character(const MatchSetup::Side *setup)
         state_72c = 0;
 }
 
+// The abstract Character table uses the empty slot at 0x0041F890.
+// CharacterEx replaces it with the shared per-frame update.
+void Character::update_shared_state()
+{
+}
+
 } // namespace th105

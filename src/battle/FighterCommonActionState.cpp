@@ -17,8 +17,8 @@ struct FighterActionScratchView { void reset(); };
 typedef std::deque<FighterSequenceSlot> CommonNativeSequenceDeque;
 typedef char CommonNativeSequenceDeque_size[(sizeof(CommonNativeSequenceDeque)==0x14)?1:-1];
 
-// Canonical 1.06a RTTI names this shared Fighter layer CharacterEx.
-class CharacterEx {
+// Layout view for the shared CharacterEx action root, not an owning class.
+class CharacterExActionStateView {
 public:
     virtual void slot_00();
     virtual void slot_04();
@@ -124,17 +124,17 @@ public:
     short word_7a2;
 };
 
-#define OFFCHECK(field, off) typedef char FighterCommonActionState_##field[(offsetof(CharacterEx, field)==off)?1:-1]
+#define OFFCHECK(field, off) typedef char FighterCommonActionState_##field[(offsetof(CharacterExActionStateView, field)==off)?1:-1]
 OFFCHECK(reserved_004,0x004); OFFCHECK(action_13c,0x13c); OFFCHECK(frame_counter_144,0x144); OFFCHECK(frame_limit_14c,0x14c);
 OFFCHECK(byte_47e,0x47e);
 OFFCHECK(sequence_controller_55c,0x55c); OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(state_72c,0x72c);
 OFFCHECK(word_730,0x730); OFFCHECK(flag_776,0x776); OFFCHECK(word_7a2,0x7a2);
-typedef char FighterCommonActionState_size[(sizeof(CharacterEx)==0x7a4)?1:-1];
+typedef char FighterCommonActionState_size[(sizeof(CharacterExActionStateView)==0x7a4)?1:-1];
 #undef OFFCHECK
 
-float __fastcall stage_surface_height_at_x(CharacterEx *fighter);
+float __fastcall stage_surface_height_at_x(CharacterExActionStateView *fighter);
 
-void CharacterEx::update_common_action_state()
+void CharacterExActionStateView::update_common_action_state()
 {
   double v30; // st7
   int v32; // eax

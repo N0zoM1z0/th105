@@ -1,6 +1,5 @@
 #include "AttackObject.hpp"
-
-
+#include "Collision.hpp"
 
 AnimationObjectBase::AnimationObjectBase()
 {

@@ -2078,7 +2078,7 @@ type_name = ".?AVCDesignGage@@"
 address = "0x0064B770"
 size = 36
 unit = "exact-first-character-ex-lifetime"
-symbol_base = "??_GCharacterExLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GCharacterEx@th105@@UAEPAXI@Z"
 sha256 = "da85bd1331540f98efa1a89c4567591ef6a47008e7a7f40b3b552d731ce4a2d8"
 
 [[anchors.owners]]

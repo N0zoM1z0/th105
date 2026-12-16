@@ -1,4 +1,6 @@
+#include "battle/Collision.hpp"
 #include <stddef.h>
+
 namespace th105 {
 
 struct FighterMovementActionStateView {
@@ -17,8 +19,6 @@ struct FighterMovementActionStateView {
     int field_6b4;
     int field_6b8;
 
-    bool is_at_or_below_stage_surface();
-    bool update_facing_from_other_fighter();
     void update_movement_action_state();
 };
 
@@ -29,19 +29,20 @@ typedef char CheckField6b4[(offsetof(FighterMovementActionStateView, field_6b4) 
 
 void FighterMovementActionStateView::update_movement_action_state()
 {
-    if (is_at_or_below_stage_surface()) {
+    Fighter *fighter = reinterpret_cast<Fighter *>(this);
+    if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
         repeat_47f = 0;
         repeat_480 = 0;
     }
 
-    if (!is_at_or_below_stage_surface())
+    if (!static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
         return;
 
     if (state_13c == 6 || state_13c == 7 || state_13c == 8)
         return;
 
     if (field_6b8 < 0) {
-        update_facing_from_other_fighter();
+        update_fighter_facing_from_other_x(fighter);
         if (field_6b4 == 0) {
             if (state_13c != 6)
                 set_action(6);
@@ -63,28 +64,28 @@ void FighterMovementActionStateView::update_movement_action_state()
         if (state_13c != 2) {
             if (state_13c != 1) {
                 set_action(1);
-                update_facing_from_other_fighter();
+                update_fighter_facing_from_other_x(fighter);
                 return;
             }
         }
         if (state_13c != 1) {
             set_action(2);
-            update_facing_from_other_fighter();
+            update_fighter_facing_from_other_x(fighter);
             return;
         }
     } else if (field_6b4 != 0) {
-        update_facing_from_other_fighter();
+        update_fighter_facing_from_other_x(fighter);
         int const direction = static_cast<signed char>(facing_104) * field_6b4;
         if (direction > 0) {
             if (state_13c != 4) {
                 set_action(4);
-                update_facing_from_other_fighter();
+                update_fighter_facing_from_other_x(fighter);
                 return;
             }
         } else {
             if (state_13c != 5) {
                 set_action(5);
-                update_facing_from_other_fighter();
+                update_fighter_facing_from_other_x(fighter);
                 return;
             }
         }
@@ -93,11 +94,11 @@ void FighterMovementActionStateView::update_movement_action_state()
             set_action(3);
         } else if (state_13c != 0 && state_13c != 3 && state_13c != 10) {
             set_action(0);
-            update_facing_from_other_fighter();
+            update_fighter_facing_from_other_x(fighter);
             return;
         }
     }
-    update_facing_from_other_fighter();
+    update_fighter_facing_from_other_x(fighter);
 }
 
 } // namespace th105

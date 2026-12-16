@@ -296,6 +296,24 @@ battle/FighterGates.cpp
 battle/StageGeometry.cpp
 characters/CHandleManagerEx.cpp
 characters/AnimationSequenceVirtuals.cpp
+characters/AnimationSequenceFinalize.cpp
+characters/CharacterConstructor.cpp
+characters/CharacterDestructor.cpp
+characters/CharacterExLifetime.cpp
+characters/CharacterSpellResourceClear.cpp
+characters/FighterMovementActionState.cpp
+characters/FighterCommandFlagsRuntime.cpp
+characters/FighterSystemCommandRuntime.cpp
+characters/FighterSparseResetRuntime.cpp
+characters/FighterOwnedObjectSpawn.cpp
+battle/AttackObject.cpp
+battle/FighterCutinLifetime.cpp
+battle/FighterInitialization.cpp
+battle/FighterInputSnapshotResetRuntime.cpp
+battle/FighterRender.cpp
+battle/FighterSharedUpdate40.cpp
+battle/FighterTextureState.cpp
+battle/SharedEventStateForwarder.cpp
 characters/CharacterObjectRuntime.cpp
 battle/FighterPatResourceLoading.cpp
 battle/PatRecordLifetime.cpp
@@ -681,6 +699,69 @@ LINK_ALIASES = (
     ('?is_menu_initial_press@th105@@YA_NHHHH@Z',
      '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0; one stack dword per argument
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
+    # The Character and AttackObject vtables reuse these unadjusted entries.
+    # The void virtual declarations discard the providers' incidental EAX.
+    ('?set_action@AttackObject@@UAEXF@Z',
+     '?set_action_and_finalize@AnimationSequenceObjectView@th105@@UAEHF@Z'),  # 0x0045BFE0
+    ('?set_action_sequence@AttackObject@@UAEXFH@Z',
+     '?set_action_sequence_and_finalize@AnimationSequenceObjectView@th105@@UAEHFH@Z'),  # 0x0045C000
+    ('?select_sequence@AttackObject@@UAEXH@Z',
+     '?select_sequence@AnimationSequenceObjectView@th105@@UAEHH@Z'),  # 0x0045C390
+    ('?reset_sequence@AttackObject@@UAEXXZ',
+     '?reset_sequence@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C460
+    ('?next_sequence_block@AttackObject@@UAEEXZ',
+     '?next_sequence_block@AnimationSequenceObjectView@th105@@UAEEXZ'),  # 0x0045C220
+    ('?previous_sequence_block@AttackObject@@UAEXXZ',
+     '?previous_sequence_block@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C2B0
+    ('?set_sequence_frame@AttackObject@@UAEXF@Z',
+     '?set_sequence_frame@AnimationSequenceObjectView@th105@@UAEHF@Z'),  # 0x0045C180
+    ('?next_sequence_frame@AttackObject@@UAEEXZ',
+     '?next_sequence_frame@AnimationSequenceObjectView@th105@@UAEEXZ'),  # 0x0045C1A0
+    ('?previous_sequence_frame@AttackObject@@UAEXXZ',
+     '?previous_sequence_frame@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C1F0
+    ('?prepare_render_transform@Character@th105@@UAEXXZ',
+     '?render@FighterRenderView@th105@@QAEXXZ'),  # 0x0045E6E0
+    ('?initialize_battle_state@Character@th105@@UAEXXZ',
+     '?initialize_fighter_battle_state@Fighter@th105@@QAEXXZ'),  # 0x00460200
+    ('?update_movement_action_state@Character@th105@@UAEXXZ',
+     '?update_movement_action_state@FighterMovementActionStateView@th105@@QAEXXZ'),  # 0x0045AF60
+    ('?update_shared_state@CharacterEx@th105@@UAEXXZ',
+     '?update_shared_state_40@FighterSharedUpdate40View@th105@@QAEXXZ'),  # 0x00476D10
+    ('?initialize_battle_state@CharacterEx@th105@@UAEXXZ',
+     '?reset_sparse_4776d0@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0
+    ('?reset_base_460200@FighterSparseResetView@th105@@QAEXXZ',
+     '?initialize_fighter_battle_state@Fighter@th105@@QAEXXZ'),  # 0x00460200
+    ('?handle_system_command@CharacterEx@th105@@UAEEH@Z',
+     '?handle_system_command_4773a0@FighterSystemCommandView@th105@@QAEEH@Z'),  # 0x004773A0
+    ('?build_command_flags@CharacterEx@th105@@UAEEXZ',
+     '?build_command_flags_476b10@FighterCommandFlagsView@th105@@QAEEXZ'),  # 0x00476B10
+    ('?finalize_sequence_entry_45bb10@FighterSharedUpdate40View@th105@@QAEXH@Z',
+     '?finalize_sequence_entry_45bb10@Fighter@th105@@QAEXH@Z'),  # 0x0045D110
+    ('?publish_texture_state@FighterSharedUpdate40View@th105@@QAEXCF@Z',
+     '?publish_texture_state@FighterTextureStateView@th105@@QAEXCF@Z'),  # 0x0045F560
+    ('?is_state_13c_in_32_95@th105@@YI_NPAUFighterSharedUpdate40View@1@@Z',
+     '?is_state_13c_in_32_95@th105@@YI_NPAUFighter@1@@Z'),  # 0x0045E0E0
+    ('?emit_fighter_effect_433cc0@FighterSharedUpdate40View@th105@@QAEXHMMHH@Z',
+     '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z'),  # 0x00435240
+    ('?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdate40View@1@@Z',
+     '?stage_surface_height_at_x@th105@@YIMPAUFighter@1@@Z'),  # 0x00435D60
+    ('?spawn_owned_object_via_manager@FighterSharedUpdate40View@th105@@QAEHHMMHEHH@Z',
+     '?spawn_owned_object_via_manager@FighterOwnedObjectSpawnView@th105@@QAEHHMMHHHH@Z'),  # 0x00465190
+    ('?set_target_20_enabled_2c@SharedEventStateSystemView@th105@@QAEEEM@Z',
+     '?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z'),  # 0x00427290
+    ('?set_target_28_enabled_2e@SharedEventStateSystemView@th105@@QAEEEM@Z',
+     '?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z'),  # 0x004272D0
+    ('?set_shared_second_target_476ad0@FighterSystemCommandView@th105@@QAEEEM@Z',
+     '?set_shared_second_target@SharedEventStateForwarder@th105@@QAEDDM@Z'),  # 0x00476AD0
+    ('?trigger_global_effect@FighterEvent130SystemView@th105@@QAEXH@Z',
+     '?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z'),  # 0x00434E90
+    ('?set_global_pair@FighterEvent130SystemView@th105@@QAEXMM@Z',
+     '?set_global_pair@EventSubobject130@th105@@QAEPAXMM@Z'),  # 0x00434E10
+    ('?set_stage_music@FighterEvent130SystemView@th105@@QAEXHH@Z',
+     '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
+    ('?g_shared_event_state_system@th105@@3USharedEventStateSystemView@1@A',
+     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
+    ('?g_stage_music_mode@th105@@3EA', '?g_battle_transition_mode@th105@@3EA'),  # 0x006FA88F
     ('?set_action@AnimationObject@@UAEXF@Z',
      '?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z'),  # 0x00435200
     ('?set_action_sequence@AnimationObject@@UAEXFH@Z',

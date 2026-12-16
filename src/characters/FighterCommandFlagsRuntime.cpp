@@ -2,8 +2,18 @@
 #include <deque>
 namespace th105 {
 
-extern const unsigned char g_command_pattern_map_left[];
-extern const unsigned char g_command_pattern_map_right[];
+// The command alphabet uses ASCII '0' through 'X'. Only the horizontal
+// symbols L and R differ between the target's two orientation tables.
+extern const unsigned char g_command_pattern_map_left[44] = {
+    11, 9, 8, 10, 1, 0, 2, 5, 4, 6, 0, 0, 0, 0, 0, 0,
+    0, 16, 32, 64, 128, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0,
+    0, 0, 1, 0, 0, 0, 0, 0, 240, 0, 0, 0
+};
+extern const unsigned char g_command_pattern_map_right[44] = {
+    11, 9, 8, 10, 1, 0, 2, 5, 4, 6, 0, 0, 0, 0, 0, 0,
+    0, 16, 32, 64, 128, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0,
+    0, 0, 2, 0, 0, 0, 0, 0, 240, 0, 0, 0
+};
 
 struct FighterCommandFlagsView {
     unsigned char reserved_000[0x104];
@@ -32,11 +42,11 @@ unsigned char FighterCommandFlagsView::match_command_463500(
     if (facing_104 > 0) {
         for (int i = 0; i < static_cast<signed char>(length); ++i)
             translated[i] = g_command_pattern_map_right[
-                static_cast<signed char>(pattern[i])];
+                static_cast<signed char>(pattern[i]) - '0'];
     } else {
         for (int i = 0; i < static_cast<signed char>(length); ++i)
             translated[i] = g_command_pattern_map_left[
-                static_cast<signed char>(pattern[i])];
+                static_cast<signed char>(pattern[i]) - '0'];
     }
 
     int pattern_index = 0;

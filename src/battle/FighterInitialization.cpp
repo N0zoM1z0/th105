@@ -16,7 +16,6 @@ extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
 namespace th105 {
 extern int g_fighter_state_4b8_default;
 
-void __fastcall initialize_fighter_phase_62380(Fighter *fighter);
 void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
@@ -124,7 +123,7 @@ void Fighter::initialize_fighter_battle_state()
     field_700 = 0;
     field_704 = 0;
     field_708 = 0;
-    initialize_fighter_phase_62380(this);
+    reset_input_snapshot_4633a0();
     initialize_fighter_phase_631e0(this);
 
     x_ec = static_cast<float>(

@@ -1,6 +1,9 @@
-#include <stddef.h>
 #include "battle/BattleObjectManagerRuntime.hpp"
-#include "battle/SpellData.hpp"
+#include <deque>
+#include <stddef.h>
+
+// The checked index operator is outlined at 0x0042D1B0.
+template __declspec(noinline) unsigned &std::deque<unsigned>::operator[](unsigned);
 
 namespace th105 {
 
@@ -12,7 +15,7 @@ struct FighterTextureStateView {
     unsigned char unknown_174[0x1c0];
     signed char player_index_334;
     unsigned char unknown_335[0x357];
-    DwordDeque4 texture_handles_68c;
+    std::deque<unsigned> texture_handles_68c;
     short texture_state_duration_6a0;
     signed char texture_index_6a2;
 };
@@ -34,17 +37,14 @@ void FighterTextureStateView::publish_texture_state(
 
     if (other_fighter_170->texture_state_duration_6a0 != 0 ||
         texture_state_duration_6a0 != 0) {
-        const unsigned handle = static_cast<unsigned>(
-            *texture_handles_68c.entry_at_checked(texture_index));
+        const unsigned handle = texture_handles_68c[texture_index];
         g_battle_object_manager->textures_d8[player_index_334] = handle;
         texture_state_duration_6a0 = duration;
         return;
     }
 
-    g_battle_object_manager->textures_d8[0] =
-        *texture_handles_68c.entry_at_checked(texture_index);
-    g_battle_object_manager->textures_d8[1] =
-        *texture_handles_68c.entry_at_checked(texture_index_6a2);
+    g_battle_object_manager->textures_d8[0] = texture_handles_68c[texture_index];
+    g_battle_object_manager->textures_d8[1] = texture_handles_68c[texture_index_6a2];
     texture_state_duration_6a0 = duration;
 }
 
