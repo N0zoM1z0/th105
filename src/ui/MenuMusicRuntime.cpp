@@ -1,22 +1,16 @@
 #include "MenuMusic.hpp"
 
 #include "ProfileMenu.hpp"
-#include "../config/ScoreData.hpp"
-#include "../input/InputManager.hpp"
+#include "UiSelectionState.hpp"
+#include "audio/BgmPlayback.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "config/ScoreData.hpp"
+#include "input/MenuInputRuntime.hpp"
 
-#include <set>
-
-extern "C" void __cdecl dispatch_indexed_event(unsigned index);
-extern "C" bool __cdecl is_menu_initial_press(
-    int primary, int modifier_a, int modifier_b, int modifier_c);
-extern "C" void __cdecl play_bgm(const char *path);
-extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" const char menu_music_design_path[];
+extern "C" const char menu_music_design_path[] = "data/menu/musicroom/musicroom.dat";
 extern "C" const char title_bgm_path[];
 
 namespace th105 {
-
-void __cdecl install_menu_object(void *object);
 
 
 CMenuMusic::CMenuMusic()
@@ -64,7 +58,7 @@ bool CMenuMusic::update_primary()
         static_cast<unsigned char>(cursor[1].update());
     row_change += row_change;
     const int zero = 0;
-    if (cursor[0].update() | row_change) {
+    if (static_cast<unsigned char>(cursor[0].update()) | row_change) {
         if (cursors_11c[1].selection == 15)
             cursors_11c[0].selection = zero;
         dispatch_indexed_event(0x27);
@@ -80,7 +74,7 @@ bool CMenuMusic::update_primary()
         dispatch_indexed_event(0x28);
         install_menu_object(new CProfileMenu());
     } else if (input->buttons[1] == 1 ||
-               is_menu_initial_press(1, zero, zero, zero)) {
+               is_menu_initial_press(1, false, false, false)) {
         dispatch_indexed_event(0x29);
         play_bgm(title_bgm_path);
         return false;

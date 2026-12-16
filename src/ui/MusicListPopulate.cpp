@@ -1,30 +1,23 @@
 // JP1.06a MusicList population: real CSV/string/deque lifetimes and locked label.
 #include "ui/MenuMusic.hpp"
-#include "assets/CsvReader.hpp"
+#include "assets/CsvContext.hpp"
 #include "config/ScoreData.hpp"
-#include <set>
-extern "C" const char music_csv_path[];
+
+extern "C" const char music_csv_path[] = "data/csv/system/music.csv";
+
 namespace th105 {
-struct MusicCsvReader : CsvReader {
- MusicCsvReader() {
-  row_map_04=0;row_map_capacity_08=0;row_start_0c=0;row_count_10=0;
-  outer_iterator_aux_14=0;outer_iterator_owner_18=0;outer_row_position_1c=0;
-  inner_iterator_aux_20=0;current_row_24=0;current_field_position_28=0;
- }
-};
-typedef char MusicCsvReaderSize[sizeof(MusicCsvReader) == 0x30 ? 1 : -1];
 void MusicList::populate()
 {
  rows_004.clear();
  paths_b4.clear();
  titles_c8.clear();
- MusicCsvReader reader;
+ CsvContext reader;
  reader.load(music_csv_path);
  do {
   std::string title,path;
-  reader.next_string(&path);
+  reader.next_string(path);
   paths_b4.push_back(path);
-  reader.next_string(&title);
+  reader.next_string(title);
   if(get_score_data()->contains_bgm_path(path.c_str()))
    rows_004.push_back(title);
   else

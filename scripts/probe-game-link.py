@@ -164,6 +164,9 @@ ui/MenuConfigPresentation.cpp
 ui/MenuConfigUpdate.cpp
 ui/MenuConfigSecondary.cpp
 ui/ConfigClose.cpp
+ui/MenuMusicRuntime.cpp
+ui/MusicListLifetime.cpp
+ui/MusicListPopulate.cpp
 ui/GuideOverlay.cpp
 ui/GuideOverlayUpdate.cpp
 ui/MenuSceneData.cpp

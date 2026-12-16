@@ -1,5 +1,6 @@
 #include "ui/TitleScene.hpp"
 #include "ui/MenuConfig.hpp"
+#include "ui/MenuMusic.hpp"
 #include "ui/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -20,13 +21,11 @@ void __cdecl fade_bgm(int duration, int target);
 
 class CMenuConnect { public: CMenuConnect(); unsigned char storage_00[0x118C]; };
 class CMenuReplay { public: CMenuReplay(); unsigned char storage_00[0x280]; };
-class CMenuMusic { public: CMenuMusic(); unsigned char storage_00[0x1EC]; };
 class CMenuResult { public: CMenuResult(); unsigned char storage_00[0x1148]; };
 class CProfileMenu { public: CProfileMenu(); unsigned char storage_00[0x8EC]; };
 
 typedef char ConnectSize[sizeof(CMenuConnect) == 0x118C ? 1 : -1];
 typedef char ReplaySize[sizeof(CMenuReplay) == 0x280 ? 1 : -1];
-typedef char MusicSize[sizeof(CMenuMusic) == 0x1EC ? 1 : -1];
 typedef char ResultSize[sizeof(CMenuResult) == 0x1148 ? 1 : -1];
 typedef char ProfileSize[sizeof(CProfileMenu) == 0x8EC ? 1 : -1];
 

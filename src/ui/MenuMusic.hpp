@@ -4,7 +4,7 @@
 #include "GuideOverlay.hpp"
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
-#include "Title.hpp"
+#include "DesignBaseLifetime.hpp"
 
 #include <deque>
 #include <string>
@@ -33,7 +33,7 @@ private:
     bool update_primary();
 
     MusicList music_list_004;
-    TitleDesignResource design_0e0;
+    CDesignBase design_0e0;
     UiDesignObject *row_anchor_114;
     unsigned int reserved_118;
     MenuCursorState cursors_11c[2];

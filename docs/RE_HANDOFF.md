@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 37 unresolved references and produces
+compile, but LINK ends with 36 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -394,6 +394,14 @@ fixture selected `Profile2P.dat`, obtained the trimmed display name, accepted
 and dismissed a prompt through the live input state, and rendered 82,088
 nonuniform pixels (`build/game-link/profile-menu-support/`). The full profile
 editor still needs its remaining submenu and file-operation providers.
+
+Title now constructs the native `CMenuMusic`, backed by `CDesignBase`,
+`CsvContext`, and live score unlocks. The Wine list fixture read all 31 tracks
+from the original DATs, unlocked `data/bgm/op.ogg`, rendered both columns,
+and released the text textures (`build/game-link/music-room/`). The constructor,
+update, render, list population, and Title dispatch remain exact; the fixture
+does not open Music Room through Title. Its Profile submenu still needs the
+native `CProfileMenu` constructor.
 
 Next, connect the Select actors, shared battle runtime, scene factories
 and async battle setup. The complete Wine smoke must reach the title menu,
