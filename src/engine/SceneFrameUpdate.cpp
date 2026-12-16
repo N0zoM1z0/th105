@@ -1,7 +1,7 @@
 #include "input/MenuInputRuntime.hpp"
+#include "ui/SceneTransitionState.hpp"
 
 namespace th105 {
-extern float g_scene_fade_value, g_scene_fade_delta;
 void __cdecl update_profile_ui_selection();
 
 void __cdecl update_scene_runtime()

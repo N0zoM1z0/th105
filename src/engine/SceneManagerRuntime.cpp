@@ -1,5 +1,6 @@
 #include "RenderModeManager.hpp"
 #include "SceneManager.hpp"
+#include "ui/SceneTransitionState.hpp"
 
 namespace th105 {
 
@@ -20,7 +21,6 @@ void __cdecl initialize_scene_resources_43e2e0();
 void __cdecl shutdown_scene_resources();
 void __cdecl update_scene_runtime();
 unsigned char __cdecl render_scene_fade_overlay();
-unsigned char __cdecl start_async_engine_scene_load(int scene);
 
 } // namespace th105
 

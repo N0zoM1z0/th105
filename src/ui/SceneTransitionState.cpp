@@ -2,10 +2,11 @@
 
 namespace th105 {
 
-extern int g_async_scene_load_request;
-extern float g_scene_fade_value;
-extern float g_scene_fade_delta;
-extern unsigned int g_scene_fade_color;
+BattleThreadHandle g_async_scene_thread;
+int g_async_scene_load_request;
+float g_scene_fade_value;
+float g_scene_fade_delta;
+unsigned g_scene_fade_color;
 
 int get_async_scene_load_request()
 {

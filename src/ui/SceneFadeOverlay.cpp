@@ -1,9 +1,8 @@
 #include "engine/RenderModeManager.hpp"
+#include "SceneTransitionState.hpp"
 
 namespace th105 {
 
-extern float g_scene_fade_value;
-extern unsigned g_scene_fade_color;
 bool __cdecl render_profile_ui_frame();
 
 unsigned char __cdecl render_scene_fade_overlay()

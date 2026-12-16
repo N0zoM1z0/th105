@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 105-source selection and pinned PNG/zlib providers
-compile, but LINK ends with 139 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 107-source selection and pinned PNG/zlib providers
+compile, but LINK ends with 130 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -146,8 +146,17 @@ and its unwind sections. In Wine, X11 Down and Z events passed through
 DirectInput into the production hold counters and moved a real menu cursor
 one row (`build/game-link/menu-input/key-run.log`).
 
-Next, wire scene transitions and the real BGM cue functions. The end-to-end
-smoke must reach the title menu and a local match.
+The async scene launcher and shutdown now share the real eight-byte thread
+owner (`0x006FBDC8`). Fade setters, update and overlay share the same three
+live fade cells. All 14 affected comparisons matched, including the async
+worker's 22-byte aligned dispatch payload and the launcher's 79-byte unwind
+envelope checked separately (`build/game-link/scene-transition/`). The Wine
+smoke exercised both fade setters and the shared thread handle; the five
+actual worker cases still need their dependencies.
+
+Next, unify match setup storage for the local Select and loading path, and
+connect the BGM cue functions. The end-to-end smoke must reach the title
+menu and a local match.
 
 ## Paused: last function match
 

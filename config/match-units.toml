@@ -11890,12 +11890,12 @@ notes = "Current asynchronous scene-load launcher and COM worker. Reusing the ex
 address = "0x0043B840"
 symbol_base = "?start_async_engine_scene_load@th105@@YAEH@Z"
 rel32_targets = [
-  "?is_running@AsyncSceneThreadControl@th105@@QAEEXZ=0x004146B0",
-  "?start@AsyncSceneThreadControl@th105@@QAEEP6GIPAX@Z0@Z=0x00414600",
+  "?is_running@BattleThreadHandle@th105@@QAE_NXZ=0x004146B0",
+  "?start@BattleThreadHandle@th105@@QAE_NP6GKPAX@Z0@Z=0x00414600",
 ]
 dir32_targets = [
-  "?async_scene_load_worker@th105@@YGIPAX@Z=?async_scene_load_worker@th105@@YGIPAX@Z",
-  "?g_async_scene_thread@th105@@3UAsyncSceneThreadControl@1@A=?g_async_scene_thread@th105@@3UAsyncSceneThreadControl@1@A",
+  "?async_scene_load_worker@th105@@YGKPAX@Z=?async_scene_load_worker@th105@@YGKPAX@Z",
+  "?g_async_scene_thread@th105@@3VBattleThreadHandle@1@A=?g_async_scene_thread@th105@@3VBattleThreadHandle@1@A",
   "?g_async_scene_load_request@th105@@3HA=?g_async_scene_load_request@th105@@3HA",
   "__imp__CreateEventA@16=__imp__CreateEventA@16",
   "__imp__WaitForSingleObject@8=__imp__WaitForSingleObject@8",
@@ -11904,9 +11904,9 @@ dir32_targets = [
 
 [[units.cross-v106a-async-scene-load.functions]]
 address = "0x0043B580"
-symbol_base = "?async_scene_load_worker@th105@@YGIPAX@Z"
+symbol_base = "?async_scene_load_worker@th105@@YGKPAX@Z"
 rel32_targets = [
-  "?set_priority@AsyncSceneThreadControl@th105@@QAEHH@Z=0x00414690",
+  "?set_priority@BattleThreadHandle@th105@@QAEHH@Z=0x00414690",
   "?load_indexed_event_wave_resources@th105@@YAXXZ=0x0043AA50",
   "?prepare_scene_resources_by_mode@th105@@YAXXZ=0x0043AC10",
   "?apply_story_match_setup@th105@@YAHPAUMatchSetup@1@@Z=0x00434CC0",
@@ -11917,7 +11917,7 @@ dir32_targets = [
   "__imp__CoInitialize@4=__imp__CoInitialize@4",
   "__imp__CoUninitialize@0=__imp__CoUninitialize@0",
   "?g_async_scene_load_request@th105@@3HA=?g_async_scene_load_request@th105@@3HA",
-  "?g_async_scene_thread@th105@@3UAsyncSceneThreadControl@1@A=?g_async_scene_thread@th105@@3UAsyncSceneThreadControl@1@A",
+  "?g_async_scene_thread@th105@@3VBattleThreadHandle@1@A=?g_async_scene_thread@th105@@3VBattleThreadHandle@1@A",
   "?g_match_setup@th105@@3UMatchSetup@1@A=?g_match_setup@th105@@3UMatchSetup@1@A",
 ]
 
@@ -26420,8 +26420,8 @@ notes = "Complete43D670 scene-owned resource shutdown policy; ordered networking
 address = "0x0043D670"
 symbol_base = "?shutdown_scene_resources@th105@@YAXXZ"
 rel32_targets = [
- "?set_priority@AsyncSceneThreadControl@th105@@QAEHH@Z=0x00414690",
- "?wait_for_exit@AsyncSceneThreadControl@th105@@QAEXXZ=0x00414640",
+ "?set_priority@BattleThreadHandle@th105@@QAEHH@Z=0x00414690",
+ "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
  "?persist@ScoreData@th105@@QAEXXZ=0x0042D3F0",
  "?shutdown@ShutdownSocketView@th105@@QAEXXZ=0x00412FD0",
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",

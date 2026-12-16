@@ -3,10 +3,9 @@
 #include <string>
 #include <stddef.h>
 #include "ui/Title.hpp"
+#include "ui/SceneTransitionState.hpp"
 
 namespace th105 {
-struct AsyncSceneThreadControl { int set_priority(int); void wait_for_exit(); };
-extern AsyncSceneThreadControl g_async_scene_thread;
 struct ScoreData { void persist(); };
 extern ScoreData g_score_data;
 struct ShutdownSocketView { void shutdown(); };

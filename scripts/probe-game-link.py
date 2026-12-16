@@ -49,6 +49,8 @@ engine/AngleLookupStartup.cpp
 ui/RenderSceneConsumers.cpp
 ui/ProfileImeWindow.cpp
 ui/AsyncSceneLoad.cpp
+ui/SceneTransitionState.cpp
+ui/SceneFadeOverlay.cpp
 ui/SceneConstructorWave.cpp
 ui/SceneLifetimeWave.cpp
 ui/SceneRenderClusterConstructor.cpp
