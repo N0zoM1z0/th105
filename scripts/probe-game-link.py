@@ -335,6 +335,10 @@ network/NetworkWinsockStorage.cpp
 network/NetworkWinsockProcess.cpp
 network/NetworkWinsockShutdown.cpp
 network/NetworkWinsockPeerRemoval.cpp
+network/NetworkPacketLeafRuntime.cpp
+network/NetworkSmallAccessors.cpp
+network/NetworkWinsockSendClient.cpp
+battle/BattleInputFlush.cpp
 battle/CharacterPolicyMaps.cpp
 battle/ScenarioEventNameResolver.cpp
 config/GameConfig.cpp
@@ -1321,6 +1325,25 @@ LINK_ALIASES = (
         '?texture@YukariActionStateView@th105@@QAEXCF@Z',
         '?texture@YuyukoActionStateView@th105@@QAEXCF@Z',
     )),
+    # Client watch and replay use the same packet owner and synchronized input.
+    ('?pump_watch_44d880@LoadingNetworkSessionView@th105@@QAEXXZ',
+     '?pump_replay_request_44d880@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D880
+    ('?pump_watch_44d880@BattleNetworkSessionView@th105@@QAEXXZ',
+     '?pump_replay_request_44d880@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D880
+    ('?prepare_watch_transition_44e2c0@BattleNetworkSessionView@th105@@QAEXXZ',
+     '?save_replay_if_enabled_44e2c0@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044E2C0
+    ('?flush_replay_values_44d800@BattleNetworkUpdateSessionView@th105@@QAEXXZ',
+     '?flush_replay_values_44d800@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D800
+    ('?reset_locked_44d700@NetworkInputSinkView@th105@@QAEXXZ',
+     '?reset_locked_44d700@NetworkReplayStateView@th105@@QAEXXZ'),  # 0x0044D700
+    ('?append_replay_value_42b270@NetworkInputSinkView@th105@@QAEXG@Z',
+     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
+    ('?build_replay_filename_42a560@NetworkInputSinkView@th105@@QAEXPADPBD1@Z',
+     '?build_filename_42a560@ReplayFilenameView@th105@@QAEHPADPBD1@Z'),  # 0x0042A560; return unused
+    ('?save_replay_428d90@NetworkInputSinkView@th105@@QAEXPBD@Z',
+     '?save_replay_428d90@ReplayInputStorageSaveView@th105@@QAEXPBD@Z'),  # 0x00428D90
+    ('_compress_network_replay', '?encode_score_payload_4067f0@th105@@YAIPBEIPAEI@Z'),  # 0x004067F0; AL
+    ('_decompress_network_replay', '?decode_score_payload_406890@th105@@YAIPBEIPAEI@Z'),  # 0x00406890; ignored result
     # The command and object views below keep the target's checked-deque,
     # input and spawn call boundaries. Spawn forwarding preserves all seven
     # dword argument slots; the manager consumes facing and layer as bytes.

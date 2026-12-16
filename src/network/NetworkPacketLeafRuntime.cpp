@@ -27,7 +27,7 @@ struct ReplayPacketDequeOwner28 {
 
 class NetworkInputSinkView {
 public:
-    void flush_to(void *destination);
+    void flush_to(std::deque<short> *destination);
     void reset_locked_44d700();
     void append_replay_value_42b270(unsigned short value);
     void build_replay_filename_42a560(
@@ -40,7 +40,7 @@ public:
 
 extern "C" const char connect_config_file[];
 extern "C" const char connect_config_section[];
-extern "C" const char network_save_replay_key[];
+extern "C" const char network_save_replay_key[] = "savereplay";
 
 class NetworkClientPacketOwnerView {
 public:
@@ -126,7 +126,9 @@ extern "C" unsigned char __cdecl compress_network_replay(
     unsigned int source_size,
     void *destination,
     unsigned int destination_size);
-extern "C" int g_replay_request_poll_counter;
+extern "C" {
+int g_replay_request_poll_counter;
+}
 
 ReplayPacketDequeOwner28::~ReplayPacketDequeOwner28()
 {

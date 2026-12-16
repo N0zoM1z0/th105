@@ -11,10 +11,10 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG reports `LNK1120: 9
-unresolved externals` and no duplicate symbols. The remaining roots are five
-title/profile menu constructors and four watch/replay call sites. **No rebuilt
-game EXE exists**.
+The latest VC8 SP1 `/GL` compile succeeded. LTCG reports `LNK1120: 5
+unresolved externals` and no duplicate symbols. The remaining roots are the
+Profile Deck, Profile, Replay, Connect and Result menu constructors. **No
+rebuilt game EXE exists**.
 The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -144,9 +144,12 @@ with the rebuilt binary separately from exact comparisons.
    are in `build/game-link/shared-leaves/`. The shared action/render helpers
    now resolve, and secondary animation, collision geometry and roster objects
    read the live camera and viewport members at `0x006FBCC0`. All twelve affected
-   comparison units passed (`build/game-link/live-camera/`). Continue with
-   the title menu owners and the replay/watch providers in
-   `src/network/NetworkPacketLeafRuntime.cpp`.
+   comparison units passed (`build/game-link/live-camera/`). The Watch request
+   pump (`0x0044D880`), replay value flush (`0x0044D800`) and conditional replay
+   save (`0x0044E2C0`) now resolve through the native client packet owner and
+   existing synchronized input and codec paths. The packet interface and its
+   known comparison consumers passed (`build/game-link/network-watch/`).
+   Continue with the five menu owners before testing local play.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the
