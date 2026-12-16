@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 30
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 27
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -45,20 +45,25 @@ with the rebuilt binary separately from exact comparisons.
    the PAT sequence, render, pool, and tracked-list implementations. Sprite
    render effects use the live `BattleBaseEffect` pointer at `0x006FD394 + 4`
    rather than a separate global. Affected exact comparisons pass (the CSV
-   unit still reports only the existing package-opener residual). The link now
-   reaches the Info and battle effect emitters and the fighter slot-reset
-   provider. The isolated Select actor fixture in `build/game-link/select-actors/`
+   unit still reports only the existing package-opener residual). The Info
+   and battle effect emitters and fighter slot-reset now have live providers.
+   The isolated Select actor fixture in `build/game-link/select-actors/`
    links the real Select specialization without the other three effect families.
    Under Wine with the base DATs it spawned a Reimu stand actor, advanced 162
    frames away from the initial index, rendered 16,035 nonuniform pixels,
    pruned and reused the slot with a new token, and released all 11 textures.
    Replay it with `build-select-only.py` after refreshing application objects;
    `smoke-run.log` records the result. The full game link still fails.
-2. **Local-match path.** `src/ui/SharedScene{Bootstrap,Teardown}.cpp` preserve
-   the recovered shared startup/shutdown flow but still need live battle
-   owners. `AsyncSceneLoad.cpp` dispatches real requests; request 1 preloads
-   indexed audio and calls shared startup, request 2 prepares scene managers
-   by mode, and requests 3–5 need story/battle providers. The application
+2. **Local-match path.** `src/ui/SharedScene{Bootstrap,Teardown}.cpp` now
+   allocate and release the real `0x54` fighter context, stage manager, weather
+   state, battle effect pool and `0x30` pair-input settings; the bootstrap
+   also owns the 23-entry stage BGM lookup. The fighter context uses the live
+   thread handle and typed release queue. Its lifetime, shared bootstrap,
+   teardown and render-phase comparisons pass. The remaining edges here are
+   `destroy_scene_managers` and the actual roster factory at `0x004642F0`.
+   `AsyncSceneLoad.cpp` dispatches real requests: 1 preloads indexed audio and
+   starts shared runtime, 2 prepares the mode's scene managers, and 3–5 need
+   story/battle providers. The application
    includes `BattleObjectManager`'s real render workers, stage backgrounds,
    and event/weather effects. The stage manager embeds the same `BattleBaseEffect`
    type as the sprite service and gets its separate `0x4D0` D3DX program from

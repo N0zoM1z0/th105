@@ -60,6 +60,8 @@ ui/TextTextureRuntime.cpp
 ui/PlayerSlotDeckView.cpp
 ui/PlayerSlotDeckSelection.cpp
 ui/AsyncSceneLoad.cpp
+ui/SharedSceneBootstrap.cpp
+ui/SharedSceneTeardown.cpp
 ui/SceneTransitionState.cpp
 ui/SceneFadeOverlay.cpp
 ui/Logo.cpp
@@ -111,6 +113,11 @@ battle/CollisionList.cpp
 battle/SystemEffectTrackedRelease.cpp
 battle/BattleSetupStateStorage.cpp
 battle/BattleSetupStateHelpers.cpp
+battle/SharedBattlePhase.cpp
+battle/FighterPhaseContextLifetime.cpp
+battle/FighterPhaseContextRuntime.cpp
+battle/FighterPhaseRenderState.cpp
+battle/FighterEmbeddedStateRuntime.cpp
 battle/BattleRenderHelpers.cpp
 battle/BattleBackgroundLayout.cpp
 battle/BattleObjectManagerRuntime.cpp
@@ -409,6 +416,12 @@ LINK_ALIASES = (
      '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
     ('?g_battle_background_layout@th105@@3UBattleBackgroundLayoutRenderView@1@A',
      '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
+    ('?g_effect_sink@th105@@3PAUEffectSink@1@A',
+     '?g_battle_effect_pool@th105@@3PAV?$CEffectManager@VEffectObject@@@@A'),  # 0x006FBCB0
+    ('?emit_fighter_effect_433cc0@EffectObjectEntryView@th105@@QAEXHMMHH@Z',
+     '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z'),  # 0x00435240
+    ('?emit_fighter_effect_433cc0@EffectObjectUpdateView@th105@@QAEXHMMHH@Z',
+     '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z'),  # 0x00435240
     ('?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A',
      '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',

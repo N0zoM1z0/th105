@@ -2,17 +2,9 @@
 #include "SharedBattlePhase.hpp"
 #include "FighterPhaseContext.hpp"
 #include "BattleObjectManagerRuntime.hpp"
+#include "SharedBattleRuntime.hpp"
 
 namespace th105 {
-
-
-struct PhaseStaticService {
-    void *vtable_00;
-
-    void phase_010c0();
-    void phase_04980(int value);
-    void phase_04a10(int value);
-};
 
 struct InfoManagerPhaseView;
 typedef void (__thiscall *InfoManagerPhaseCallback)(
@@ -20,12 +12,6 @@ typedef void (__thiscall *InfoManagerPhaseCallback)(
 
 struct InfoManagerPhaseView {
     InfoManagerPhaseCallback *vtable_00;
-};
-
-FighterPhaseContext *g_fighter_phase_context;
-EffectSink *g_effect_sink;
-PhaseStaticService g_battle_phase_static_service = {
-    reinterpret_cast<void *>(0x006c09a8)
 };
 
 void Fighter::emit_fighter_effect_433cc0(
@@ -42,26 +28,26 @@ void Fighter::emit_fighter_effect_433cc0(
 void SharedBattlePhaseController::run_shared_battle_phase_sequence()
 {
     g_battle_object_manager->phase_466980();
-    g_battle_phase_static_service.phase_04a10(1);
-    g_battle_phase_static_service.phase_04980(2);
+    g_render_mode_manager.set_blend_mode(1);
+    g_render_mode_manager.set_mode(2);
     g_fighter_phase_context->phase_463970();
-    g_battle_phase_static_service.phase_04980(1);
+    g_render_mode_manager.set_mode(1);
     g_battle_object_manager->phase_4669f0();
     g_fighter_phase_context->phase_463a00(-2);
     g_fighter_phase_context->phase_463ab0();
     g_fighter_phase_context->phase_463a60();
-    g_effect_sink->phase_18(-1);
+    g_battle_effect_pool->render_effects_for_layer(-1);
     g_fighter_phase_context->phase_463a00(-1);
     g_fighter_phase_context->phase_463820();
     g_fighter_phase_context->phase_463a00(1);
     g_fighter_phase_context->phase_463a00(2);
-    g_effect_sink->phase_18(1);
+    g_battle_effect_pool->render_effects_for_layer(1);
     g_battle_object_manager->phase_466a50();
 }
 
 void SharedBattlePhaseController::run_battle_phase_and_info_callback()
 {
-    g_battle_phase_static_service.phase_010c0();
+    g_render_mode_manager.prepare_frame();
     run_shared_battle_phase_sequence();
 
     InfoManagerPhaseView *manager =

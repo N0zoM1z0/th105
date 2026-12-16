@@ -1,6 +1,7 @@
 #include "Collision.hpp"
 #include "FighterPhaseContext.hpp"
 #include "GlobalBattlePairState.hpp"
+#include "SharedBattleRuntime.hpp"
 
 #include <math.h>
 
@@ -219,26 +220,6 @@ void GlobalBattlePairState::initialize_pair_metadata(
     update_second();
 }
 
-struct PairInputState {
-    unsigned char enabled_00;
-    unsigned char unknown_01[3];
-    int value_04;
-    int value_08;
-    int value_0c;
-    int value_10;
-    int value_14;
-    int value_18;
-    int value_1c;
-    int value_20;
-    int value_24;
-    int value_28;
-    unsigned char flag_2c;
-    unsigned char unknown_2d;
-    unsigned char flag_2e;
-
-    void reset();
-};
-
 void PairInputState::reset()
 {
     flag_2c = 0;
@@ -270,7 +251,5 @@ unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)
 
 typedef char GlobalBattlePairState_size_must_be_0x6c[
     sizeof(GlobalBattlePairState) == 0x6c ? 1 : -1];
-typedef char PairInputState_prefix_must_be_0x30[
-    sizeof(PairInputState) == 0x30 ? 1 : -1];
 
 } // namespace th105
