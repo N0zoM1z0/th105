@@ -701,10 +701,6 @@ LINK_ALIASES = (
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
     # The Character and AttackObject vtables reuse these unadjusted entries.
     # The void virtual declarations discard the providers' incidental EAX.
-    ('?set_action@AttackObject@@UAEXF@Z',
-     '?set_action_and_finalize@AnimationSequenceObjectView@th105@@UAEHF@Z'),  # 0x0045BFE0
-    ('?set_action_sequence@AttackObject@@UAEXFH@Z',
-     '?set_action_sequence_and_finalize@AnimationSequenceObjectView@th105@@UAEHFH@Z'),  # 0x0045C000
     ('?select_sequence@AttackObject@@UAEXH@Z',
      '?select_sequence@AnimationSequenceObjectView@th105@@UAEHH@Z'),  # 0x0045C390
     ('?reset_sequence@AttackObject@@UAEXXZ',

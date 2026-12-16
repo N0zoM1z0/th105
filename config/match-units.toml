@@ -9376,13 +9376,13 @@ notes = "AttackObject/CharacterObject sequence setter overrides. Kept in a decla
 
 [[units.cross-v106a-animation-sequence-finalize.functions]]
 address = "0x0045BFE0"
-symbol_base = "set_action_and_finalize"
-rel32_targets = ["?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z=0x00435200"]
+symbol_base = "?set_action@AttackObject@@UAEXF@Z"
+rel32_targets = ["?set_action@AnimationObject@@UAEXF@Z=0x00435200"]
 
 [[units.cross-v106a-animation-sequence-finalize.functions]]
 address = "0x0045C000"
-symbol_base = "set_action_sequence_and_finalize"
-rel32_targets = ["?set_action_sequence@AnimationSequenceObjectView@th105@@QAEXFH@Z=0x00435220"]
+symbol_base = "?set_action_sequence@AttackObject@@UAEXFH@Z"
+rel32_targets = ["?set_action_sequence@AnimationObject@@UAEXFH@Z=0x00435220"]
 
 [units.cross-v106a-animation-sequence-dispatch]
 kind = "probe"

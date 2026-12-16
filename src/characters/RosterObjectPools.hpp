@@ -33,7 +33,7 @@ struct RosterObjectTail {
         {                                                                      \
         }                                                                      \
         virtual void update_slot_28();                                         \
-        virtual int finalize_action();                                         \
+        virtual void finalize_action();                                        \
     };                                                                         \
     typedef char FighterName##ObjectTail_size_must_match[                      \
         sizeof(FighterName##ObjectTail) == 0x1c + TailBytes ? 1 : -1];        \

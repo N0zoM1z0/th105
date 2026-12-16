@@ -148,7 +148,7 @@ public:
     virtual void set_sequence_frame(short frame);
     virtual unsigned char next_sequence_frame();
     virtual void previous_sequence_frame();
-    virtual int finalize_action() = 0;
+    virtual void finalize_action() = 0;
 
     AttackObjectState state_158;
 };

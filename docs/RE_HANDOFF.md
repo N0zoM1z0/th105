@@ -116,7 +116,9 @@ with the rebuilt binary separately from exact comparisons.
    includes the base and the `0x7A4` `CharacterEx` layer, with the shared sequence,
    battle reset, movement, input flag and system-command providers. Their affected
    comparisons and both `CharacterEx` destructor entries pass; see
-   `build/game-link/character-owner/`. The `CharacterEx` system-command default at
+   `build/game-link/character-owner/`. `AttackObject` now owns the two exact action
+   setters (`0x0045BFE0` and `0x0045C000`) and calls the roster's void `+0x3C`
+   initializer directly. The `CharacterEx` system-command default at
    `0x004775F7` dispatches slot `+0x60`, just past the slots covered by the current
    roster-vtable audit. All fifteen mapped tables have their roster-specific event
    handler there (Reimu `0x004A3220`). Keep that slot when binding the concrete

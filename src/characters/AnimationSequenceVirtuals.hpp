@@ -14,8 +14,8 @@ typedef std::map<int, AnimationSequenceBlock *> AnimationSequenceMap;
 class AnimationSequenceObjectView {
 public:
     virtual void scalar_delete_slot_00();
-    virtual int set_action_sequence_and_finalize(short action, int sequence);
-    virtual int set_action_and_finalize(short action);
+    virtual void set_action_sequence_and_finalize(short action, int sequence);
+    virtual void set_action_and_finalize(short action);
     virtual int select_sequence(int sequence);
     virtual int reset_sequence();
     virtual unsigned char next_sequence_block();
@@ -28,7 +28,7 @@ public:
     virtual void render_slot_30();
     virtual void render_slot_34();
     virtual void render_slot_38();
-    virtual int finalize_action() = 0;
+    virtual void finalize_action() = 0;
 
     void set_action(short action);
     void set_action_sequence(short action, int sequence);
