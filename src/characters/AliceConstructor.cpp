@@ -1,3 +1,5 @@
+#include "battle/GameMode.hpp"
+
 namespace th105 {
 
 // Narrow current-target constructor views.  This TU intentionally models only
@@ -15,7 +17,7 @@ private:
 
 class Character {
 public:
-    Character(int init_arg);
+    Character(const MatchSetup::Side *setup);
     virtual ~Character();
 
 protected:
@@ -27,11 +29,11 @@ protected:
 
 class Alice : public Character {
 public:
-    Alice(int init_arg);
+    Alice(const MatchSetup::Side *setup);
 };
 
-Alice::Alice(int init_arg)
-    : Character(init_arg)
+Alice::Alice(const MatchSetup::Side *setup)
+    : Character(setup)
 {
     field_138 = -6.0f;
     owned_manager_658 = new AliceObjectManager(this);

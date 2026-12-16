@@ -1,10 +1,11 @@
 #include <deque>
 #include "YoumuObjectRecords.hpp"
+#include "battle/GameMode.hpp"
 
 namespace th105 {
 class YoumuCharacterBaseView {
 public:
-    YoumuCharacterBaseView(int init_arg);
+    YoumuCharacterBaseView(const MatchSetup::Side *setup);
     virtual ~YoumuCharacterBaseView() = 0;
 protected:
     unsigned char unknown_004[0x654];
@@ -14,7 +15,7 @@ protected:
 // Prefix view only; unknown storage does not assert the complete base size.
 class YoumuCharacterExView : public YoumuCharacterBaseView {
 public:
-    YoumuCharacterExView(int init_arg) : YoumuCharacterBaseView(init_arg) {}
+    YoumuCharacterExView(const MatchSetup::Side *setup) : YoumuCharacterBaseView(setup) {}
     virtual ~YoumuCharacterExView() {}
 };
 class YoumuConstructorView;
@@ -26,14 +27,15 @@ private:
 };
 class YoumuConstructorView : public YoumuCharacterExView {
 public:
-    YoumuConstructorView(int init_arg);
+    YoumuConstructorView(const MatchSetup::Side *setup);
     unsigned char unknown_65c[0x148];
     YoumuObjectRecord record_7a4;
     std::deque<YoumuObjectRecord> records_7d0;
 };
 typedef char YoumuCtorRecordOffset[offsetof(YoumuConstructorView, record_7a4)==0x7a4 ? 1 : -1];
 typedef char YoumuCtorDequeOffset[offsetof(YoumuConstructorView, records_7d0)==0x7d0 ? 1 : -1];
-YoumuConstructorView::YoumuConstructorView(int init_arg) : YoumuCharacterExView(init_arg)
+YoumuConstructorView::YoumuConstructorView(const MatchSetup::Side *setup)
+    : YoumuCharacterExView(setup)
 {
     owned_manager_658 = new YoumuCtorObjectManager(this);
 }

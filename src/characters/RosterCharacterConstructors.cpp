@@ -1,8 +1,10 @@
+#include "battle/GameMode.hpp"
+
 namespace th105 {
 
 class Character {
 public:
-    Character(int init_arg);
+    Character(const MatchSetup::Side *setup);
     virtual ~Character();
 protected:
     unsigned char unknown_004[0x134];
@@ -21,9 +23,9 @@ private:                                                                     \
 };                                                                           \
 class Name : public Character {                                              \
 public:                                                                      \
-    Name(int init_arg);                                                      \
+    Name(const MatchSetup::Side *setup);                                    \
 };                                                                           \
-Name::Name(int init_arg) : Character(init_arg)                               \
+Name::Name(const MatchSetup::Side *setup) : Character(setup)                 \
 {                                                                            \
     owned_manager_658 = new Name##ObjectManager(this);                       \
 }
@@ -50,9 +52,9 @@ private:
 };
 class Iku : public Character {
 public:
-    Iku(int init_arg);
+    Iku(const MatchSetup::Side *setup);
 };
-Iku::Iku(int init_arg) : Character(init_arg)
+Iku::Iku(const MatchSetup::Side *setup) : Character(setup)
 {
     field_138 = -6.0f;
     owned_manager_658 = new IkuObjectManager(this);
