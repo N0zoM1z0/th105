@@ -10,6 +10,7 @@ import subprocess
 import pefile
 from linked_pe import comparator, pinned_tools
 from linked_png_sdk import inputs as png_libraries
+from linked_xiph_sdk import inputs as xiph_libraries
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/game-link/application'
@@ -121,6 +122,8 @@ audio/AudioSchedulerLifecycle.cpp
 audio/AudioSchedulerListeners.cpp
 audio/AudioSchedulerListenerErase.cpp
 audio/DirectSoundDevice.cpp
+audio/BgmStreamRuntime.cpp
+audio/BgmRuntimeData.cpp
 library/AudioListenerListTidy.cpp
 assets/TextureServiceLifetime.cpp
 assets/TextureLoaderRuntime.cpp
@@ -219,12 +222,13 @@ def main():
         '/nologo', '/c', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
         '/DTH105_DESIGN_LOOKUP_ELSEWHERE', '/DTH105_TEXTURE_LOADER_ELSEWHERE',
-        '/DTH105_SCRIPT_LIFETIME_ELSEWHERE',
+        '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:
         return code
     png = png_libraries({'link_png_sdk': True, 'link_runtime': 'static'}, image, generate=True)
+    xiph = xiph_libraries({'link_xiph_sdk': True, 'link_runtime': 'static'}, image, generate=True)
     return run(msvc / 'bin/link.exe', [
         '/nologo', '/LTCG', '/SUBSYSTEM:WINDOWS', '/MACHINE:X86', '/BASE:0x400000', '/OPT:REF', '/MANIFEST:NO',
         '/MAP:' + win(image.with_suffix('.map')), '/OUT:' + win(image),
@@ -232,7 +236,7 @@ def main():
         *(win(objects / (p.stem + '.obj')) for p in sources), win(resources),
         'Kernel32.Lib', 'User32.Lib', 'Gdi32.Lib', 'WinMM.Lib', 'Shell32.Lib', 'Ole32.Lib',
         'OleAut32.Lib', 'Imm32.Lib', 'AdvAPI32.Lib', 'WS2_32.Lib', 'WinINet.Lib',
-        *(win(p) for p in dx_libs), *(win(ROOT / entry['path']) for entry in png),
+        *(win(p) for p in dx_libs), *(win(ROOT / entry['path']) for entry in png + xiph),
         # Both names denote the same HWND cell at 0x00702A1C.
         '/ALTERNATENAME:?g_main_window@th105@@3PAUHWND__@@A=?g_bootstrap_window@th105@@3PAUHWND__@@A',
     ], 'link')

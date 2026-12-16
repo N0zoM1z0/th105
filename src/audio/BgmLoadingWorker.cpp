@@ -9,25 +9,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
 
 namespace th105 {
 
-OggStreamSource::~OggStreamSource() {}
-
-BgmStreamRuntime::~BgmStreamRuntime()
-{
-    if (next_136c)
-        next_136c->previous_1370 = 0;
-    if (buffer_24.resource_04) {
-        buffer_24.resource_04->release();
-        buffer_24.resource_04 = 0;
-    }
-    if (source_30.stream_size) {
-        if (source_30.reader)
-            delete source_30.reader;
-        source_30.reader = 0;
-        ov_clear(&source_30.vorbis_file);
-        source_30.stream_size = 0;
-    }
-}
-
 void BgmLoadManagerView::release(unsigned handle)
 {
     EnterCriticalSection(&lock_34.critical_section_04);

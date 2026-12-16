@@ -1,32 +1,11 @@
-// Complete BGM caller/provider reconstruction context; original class names/TUs unknown.
-// OggStreamSource is a typed reader-prefix view. Its lifetime is not accepted here.
+// Archive-backed Vorbis decoding and the native DirectSound stream ring.
 #ifdef TH105_WAVE_MERGED
 #include "assets/FileReader.hpp"
 #else
 #include "assets/CsvFileLoading.cpp"
 #endif
 #include "audio/DirectSound.hpp"
-#include "audio/BgmBufferRuntime.hpp"
-#include "audio/OggDataSource.hpp"
-namespace th105 {
-struct OggStreamSource : FileReaderOwner {
-    unsigned long stream_size;
-    long position_adjustment;
-    unsigned long unknown_0c;
-    OggVorbisFile vorbis_file;
-    VorbisInfo *vorbis_info;
-    unsigned char unknown_2e4[0x1004];
-    double loop_start;
-    double loop_end;
-    WaveFormat wave_format;
-
-    OggStreamSource();
-    ~OggStreamSource();
-    bool open(const char *path);
-    void load_sfl_metadata(const char *path);
-
-};
-}
+#include "audio/BgmStreamRuntime.hpp"
 
 // Shared DirectSound providers.
 #include "audio/DirectSound.hpp"
@@ -518,7 +497,7 @@ typedef char OggPcmLoopEndOffset[
 #pragma fenv_access(off)
 #pragma float_control(pop)
 
-// Stream start, ring update and linked-stream handoff candidates.
+// Stream lifetime, start, ring update and linked-stream handoff.
 #include "audio/DirectSound.hpp"
 #include <string>
 #include <cstring>
@@ -587,26 +566,42 @@ bool BgmBufferRuntime::load_raw(const void *source,unsigned bytes,const void *fo
     return true;
 }
 
-struct BgmStreamRuntime {
-    std::string name_00;
-    int state_1c;
-    bool active_20;
-    BgmBufferRuntime buffer_24;
-    OggStreamSource source_30;
-    unsigned cursor_1340, previous_cursor_1344, eof_cursor_1348;
-    unsigned scheduled_134c, transition_1350;
-    int duration_1354;
-    float gain_1358,start_135c,target_1360,master_1364;
-    bool flag_1368;
-    BgmStreamRuntime *next_136c,*previous_1370;
-    unsigned unknown_1374;
-    BgmStreamRuntime();
-    ~BgmStreamRuntime();
-    bool start();
-    bool update();
-    void handoff(BgmStreamRuntime *other);
-    void prepare(std::string path, float master, float gain);
-};
+OggStreamSource::OggStreamSource() : stream_size(0)
+{
+}
+
+BgmStreamRuntime::BgmStreamRuntime()
+{
+    gain_1358 = 1.0f;
+    scheduled_134c = 0;
+    duration_1354 = 0;
+    transition_1350 = 0;
+    active_20 = false;
+    flag_1368 = false;
+    state_1c = 3;
+    next_136c = 0;
+    previous_1370 = 0;
+}
+
+OggStreamSource::~OggStreamSource() {}
+
+BgmStreamRuntime::~BgmStreamRuntime()
+{
+    if (next_136c)
+        next_136c->previous_1370 = 0;
+    if (buffer_24.resource_04) {
+        buffer_24.resource_04->release();
+        buffer_24.resource_04 = 0;
+    }
+    if (source_30.stream_size) {
+        if (source_30.reader)
+            delete source_30.reader;
+        source_30.reader = 0;
+        ov_clear(&source_30.vorbis_file);
+        source_30.stream_size = 0;
+    }
+}
+
 typedef char StreamSize[sizeof(BgmStreamRuntime)==0x1378?1:-1];
 typedef char StreamSource[offsetof(BgmStreamRuntime,source_30)==0x30?1:-1];
 typedef char StreamCursor[offsetof(BgmStreamRuntime,cursor_1340)==0x1340?1:-1];
