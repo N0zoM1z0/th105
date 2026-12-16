@@ -75,6 +75,10 @@ input/DirectInputLifetime.cpp
 input/DirectInputShutdown.cpp
 input/DirectInputStartupData.cpp
 input/DirectInputGamepadBootstrap.cpp
+audio/AudioSchedulerLifecycle.cpp
+audio/AudioSchedulerListeners.cpp
+audio/AudioSchedulerListenerErase.cpp
+library/AudioListenerListTidy.cpp
 assets/PackageArchiveStore.cpp
 assets/PackageArchiveLoader.cpp
 assets/PackageFileIndexRuntime.cpp

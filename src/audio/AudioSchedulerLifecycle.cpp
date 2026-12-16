@@ -3,10 +3,14 @@
 extern template void std::list<void *>::_Tidy();
 
 #include "audio/AudioSchedulerInitialization.cpp"
+#ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 #define TH105_SEPARATE_BATTLE_THREAD_WAIT
 #include "platform/BattleThreadHandleRuntime.cpp"
 #undef TH105_SEPARATE_BATTLE_THREAD_WAIT
+#endif
+#ifndef TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE
 #include "engine/CriticalSectionWrapper.cpp"
+#endif
 
 namespace th105 {
 

@@ -14,8 +14,8 @@ scripts/repo-python scripts/probe-game-link.py
 This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It expects the x86 MinGW DirectX import
-libraries (see `--dx-lib-dir`). The current 70-source selection compiles,
-but LINK ends with 252 unresolved references and produces no game EXE. Use
+libraries (see `--dx-lib-dir`). The current 74-source selection compiles,
+but LINK ends with 249 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -62,9 +62,14 @@ created a real Wine window, initialized keyboard and mouse, enumerated
 gamepads, and verified the same object was cleared at shutdown
 (`build/game-link/directinput/smoke-run.log`).
 
-Next, link the real audio scheduler and its thread/lock providers; render and
-other scene shells still need ownership work. The end-to-end smoke must run
-the rebuilt EXE to the title menu and into a local match.
+The game now links the real audio scheduler and shares the application thread
+and critical-section providers. Its standalone LTCG smoke started via CRT
+initialization, signaled a listener, removed it and exited cleanly
+(`build/game-link/audio-scheduler/smoke-run.log`).
+
+Next, close render and audio playback ownership and the remaining scene
+shells. The end-to-end smoke must run the rebuilt EXE to the title menu
+and into a local match.
 
 ## Paused: last function match
 
