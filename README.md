@@ -44,7 +44,7 @@ scripts/repo-python scripts/verify-target.py
 
 Copyrighted executables and game data are not included.
 
-## Experimental game link
+## Build and run the native game
 
 `scripts/repo-python scripts/probe-game-link.py` builds the native PE32 game
 at `build/game-link/application/th105-game.exe`. It requires LLVM dlltool and x86
@@ -62,9 +62,9 @@ scripts/repo-python scripts/upstream_boost.py --fetch --instances
 scripts/repo-python scripts/upstream_boost_sources.py --fetch
 ```
 
-The rebuilt executable has reached the title and character selection in Wine.
-Interactive local battle is still being validated. See the
-[current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage) for evidence.
+The rebuilt executable has been verified in Wine from the title through
+character and stage selection into interactive VS Com. See the
+[native runtime smoke](docs/NATIVE_RUNTIME.md) for the procedure and evidence.
 
 Run the rebuilt EXE under Wine with your own original
 `th105a.dat` and `th105b.dat`:
@@ -77,7 +77,8 @@ The launcher prints the staged EXE's SHA-256 and uses a fresh directory under
 `build/game-link/run/` for saves and logs. It never falls back to an installed
 EXE. `--reference` explicitly runs the pinned original as a control.
 `--include-c` opts in to a supplemental `th105c.dat`; leave it off for the
-Japanese baseline when that archive contains translated assets.
+Japanese baseline when that archive contains translated assets. On WSL, use
+DATs on the Linux filesystem to avoid slow `/mnt/d` loading.
 
 ## Workflow status
 

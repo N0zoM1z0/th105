@@ -11,16 +11,12 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The VC8 SP1 WinMain-rooted link now produces a PE32 GUI executable at
+The VC8 SP1 WinMain-rooted link produces a PE32 GUI executable at
 `build/game-link/application/th105-game.exe` without unresolved symbols.
-The full build and link both exited zero; the production image for this
-checkpoint has SHA-256
-`a9a6b711fd356fdad6266ec9f0e3552e4f7eadf444ea59cc9e7712de3db91967`.
-The first linked image (SHA-256
-`1c92ce41034d089bc47d31fed68b7e426e1ef6e951854508c85e3f9d28da1754`)
-ran in Wine with the original `th105a.dat` and `th105b.dat`, reached the
-opening, title and character selection, then remained at the loading screen
-in the first scripted run. **Interactive local battle is not yet verified.**
+The [native runtime smoke](NATIVE_RUNTIME.md) verified the production EXE
+from the title through character and stage selection into interactive VS
+Com. Use Linux-local copies of the two original base DATs on WSL; `/mnt/d`
+file access made the first loading test appear stalled.
 The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -65,9 +61,7 @@ and client primary vtables at `0x006C16EC` and
 forward that adjusted receiver to the existing callback bodies. The base,
 derived and UDP lifetimes share concrete owners. The full constructor EH
 replay and affected exact comparisons are under
-`build/game-link/network-owners/`; the first runtime screenshots are in
-`build/game-link/run/rebuilt-n85ciwo_/`. Next: determine which request stalls
-at the loading screen, then verify stage selection and battle input.
+`build/game-link/network-owners/`.
 
 ### Next integration slice
 
@@ -181,15 +175,11 @@ at the loading screen, then verify stage selection and battle input.
    save (`0x0044E2C0`) now resolve through the native client packet owner and
    existing synchronized input and codec paths. The packet interface and its
    known comparison consumers passed (`build/game-link/network-watch/`).
-   Continue with the five menu owners before testing local play.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
-   build/game-link/installed-data` once the link succeeds. It stages the EXE,
-   DAT links and private saves under `build/game-link/run/` and uses the
-   repository's `.analysis/game-link-smoke-wine` prefix. With `xvfb-run` and
-   `LIBGL_ALWAYS_SOFTWARE=1`, the explicit `--reference` control reached Title,
-   accepted Down/Z to open VS Com, and entered loading after character and
-   stage selection. Use the same path to verify the rebuilt EXE through an
-   interactive battle. Leave `--include-c` off for the Japanese baseline.
+   build/game-link/local-data` to replay the verified local path. The launcher
+   stages the build and private saves and uses `.analysis/game-link-smoke-wine`.
+   Leave `--include-c` off for the Japanese baseline. Other battle modes and
+   online gameplay were not part of this smoke.
 
 ### Verified pieces worth reusing
 
