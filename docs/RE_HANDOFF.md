@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 45 unresolved references and produces
+compile, but LINK ends with 44 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -321,6 +321,15 @@ CRT registration were checked in the linked image. In Wine, the original
 `SampleTexhnique` completed four effect passes, accepted both reset callbacks,
 and released and reloaded cleanly (`build/game-link/battle-effect/`). No
 battle scene was involved in this smoke.
+
+Select's match-mode dispatcher now links against the live session pointer.
+All 556 bytes at `0x0043AC60` match, including its eight relocated switch
+entries and alignment. In Wine, the local branch copied the edited deck,
+loaded the opponent's original DAT deck, linked the keyboard owner, and
+selected the alternate palette when both characters matched. The practice
+branch chose category 3. The smoke fixed the RNG seed after DAT index
+loading, which also uses the game's MT state
+(`build/game-link/match-runtime/smoke-run.log`).
 
 Next, connect the shared battle runtime, the remaining scene factories and
 async battle setup. The complete Wine smoke must reach the title menu,

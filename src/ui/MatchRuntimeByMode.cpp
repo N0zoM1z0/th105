@@ -15,7 +15,13 @@ struct MatchNetworkDeckView {
     int selected_value_208;
 };
 
-extern MatchNetworkDeckView *g_network_session;
+struct CNetworkBase;
+extern CNetworkBase *g_network_session;
+
+static __forceinline MatchNetworkDeckView *match_network_decks()
+{
+    return reinterpret_cast<MatchNetworkDeckView *>(g_network_session);
+}
 
 unsigned __cdecl mt19937_next_u32();
 
@@ -68,23 +74,23 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             &g_match_setup.sides_08[0].deck_08, deck_index);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        g_network_session->selected_value_208 =
-            *g_network_session->selected_source_200;
+        match_network_decks()->selected_value_208 =
+            *match_network_decks()->selected_source_200;
         g_match_setup.sides_08[0].transition_link_1c =
-            g_network_session->deck_1f0;
+            match_network_decks()->deck_1f0;
         g_match_setup.sides_08[1].transition_link_1c =
-            g_network_session->deck_1f8;
+            match_network_decks()->deck_1f8;
         break;
 
     case GAME_MODE_NETWORK_WATCH:
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        g_network_session->selected_value_208 =
-            *g_network_session->selected_source_200;
+        match_network_decks()->selected_value_208 =
+            *match_network_decks()->selected_source_200;
         g_match_setup.sides_08[0].transition_link_1c =
-            g_network_session->deck_1f0;
+            match_network_decks()->deck_1f0;
         g_match_setup.sides_08[1].transition_link_1c =
-            g_network_session->deck_1f8;
+            match_network_decks()->deck_1f8;
         break;
 
     case GAME_MODE_NETWORK_SERVER:

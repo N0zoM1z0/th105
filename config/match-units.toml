@@ -13236,7 +13236,7 @@ dir32_targets = [
   "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@A",
   "?g_player_slot_records@th105@@3PAUPlayerSlotRecord@1@A=?g_player_slot_records@th105@@3PAEA",
   "?g_selected_input_sources@th105@@3PACA=?g_selected_input_sources@th105@@3PACA",
-  "?g_network_session@th105@@3PAUMatchNetworkDeckView@1@A=?g_network_session@th105@@3PAUCNetworkBase@1@A",
+  "?g_network_session@th105@@3PAUCNetworkBase@1@A=?g_network_session@th105@@3PAUCNetworkBase@1@A",
   "?g_match_identifier_source@th105@@3HA=?g_match_identifier_source@th105@@3HA",
   "?g_match_setup@th105@@3UMatchSetup@1@A=?g_match_setup@th105@@3UMatchSetup@1@A",
 ]

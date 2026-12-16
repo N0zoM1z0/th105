@@ -82,6 +82,7 @@ battle/BattleEffectBootstrap.cpp
 battle/BattleBaseEffectLifetime.cpp
 battle/OutcomeRandom.cpp
 ui/ScenarioMatchPreparation.cpp
+ui/MatchRuntimeByMode.cpp
 battle/CharacterPolicyMaps.cpp
 battle/ScenarioEventNameResolver.cpp
 config/GameConfig.cpp
