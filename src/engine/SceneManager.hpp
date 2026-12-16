@@ -2,11 +2,11 @@
 
 // The WinMain allocation uses the global types recorded in native RTTI.
 struct ISceneManager {
-    virtual void initialize();
-    virtual void shutdown();
-    virtual void update();
-    virtual unsigned char render();
-    virtual void *create_scene(int scene);
+    virtual void initialize() = 0;
+    virtual void shutdown() = 0;
+    virtual void update() = 0;
+    virtual unsigned char render() = 0;
+    virtual void *create_scene(int scene) = 0;
 };
 
 class CSceneManager : public ISceneManager {

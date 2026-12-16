@@ -1,31 +1,10 @@
 // JP1.06a 0x004540F0. Complete timeline command loader; full code and switch payload replay.
-#include "battle/ScriptCommandRegistry.hpp"
-#include "ui/RenderTimeline.hpp"
-#include "ui/SceneTimelineEntries.hpp"
+#include "ui/SceneRenderClusterRuntime.hpp"
 #include "ui/Title.hpp"
-#include <map>
-#include <list>
-#include <string>
-#include <stddef.h>
+
 namespace th105 {
 struct TimelineCommandHeader { void *vtable_00; int id_04; };
-struct SceneTimelineLoaderView {
-    int bpm_00;
-    unsigned start_tick_04, elapsed_08, end_time_0c;
-    unsigned previous_tick_10, accumulated_time_14;
-    CScript script_18;
-    std::map<int,RenderTimelineEntry *> objects_4c;
-    std::list<RenderTimelineEntry> records_58;
-    SceneTimelineEntries events_64;
-    std::string music_path_70;
-    unsigned event_flag_8c;
-    unsigned char flags_90[4];
-    bool load_script(const char *path);
-};
-typedef char LoaderSize[sizeof(SceneTimelineLoaderView)==0x94?1:-1];
-typedef char ScriptOffset[offsetof(SceneTimelineLoaderView,script_18)==0x18?1:-1];
-typedef char EventOffset[offsetof(SceneTimelineLoaderView,events_64)==0x64?1:-1];
-bool SceneTimelineLoaderView::load_script(const char *path)
+bool SceneRenderCluster::load_script(const char *path)
 {
     CScript *script = &script_18;
     if(!script->load(path,0)) return false;
@@ -46,7 +25,7 @@ bool SceneTimelineLoaderView::load_script(const char *path)
             break;
         }
         case 2:
-            music_path_70=static_cast<TCommand1<std::string> *>(command)->arg0_08;
+            path_70=static_cast<TCommand1<std::string> *>(command)->arg0_08;
             break;
         case 1: {
             typedef TCommand5<int,std::string,int,int,int> Picture;
@@ -97,7 +76,7 @@ bool SceneTimelineLoaderView::load_script(const char *path)
                 static_cast<float>(bpm_00)+static_cast<float>(accumulated_time_14));
             event.target.float_0c=c->arg3;
             event.easing_10=c->arg4;
-            events_64.insert(event);
+            values_64.insert(event);
             break;
         }
         case 7:case 8:case 9:case 10: {
@@ -114,7 +93,7 @@ bool SceneTimelineLoaderView::load_script(const char *path)
                 static_cast<float>(bpm_00)+static_cast<float>(accumulated_time_14));
             event.target.uint_0c=c->arg3;
             event.easing_10=c->arg4;
-            events_64.insert(event);
+            values_64.insert(event);
             break;
         }
         case 14: {
@@ -128,7 +107,7 @@ bool SceneTimelineLoaderView::load_script(const char *path)
             event.type_14=16;
             event.start_04=time;
             event.end_08=time;
-            events_64.insert(event);
+            values_64.insert(event);
             break;
         }
         case 17:
@@ -138,7 +117,7 @@ bool SceneTimelineLoaderView::load_script(const char *path)
         command=script->next_command();
     }
     start_tick_04=0;
-    event_flag_8c=0;
+    field_8c=0;
     return true;
 }
 }

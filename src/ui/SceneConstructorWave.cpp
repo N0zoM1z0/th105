@@ -1,5 +1,6 @@
 #include "engine/SceneBase.hpp"
 #include "ui/Fade.hpp"
+#include "ui/Opening.hpp"
 #include "ui/Title.hpp"
 #include "ui/Tile.hpp"
 
@@ -67,17 +68,6 @@ public:
     CEffectSprite sprite_08;
     CTile tile_f0;
     int state_194;
-};
-
-class OpeningConstructorView : public CSceneBase {
-public:
-    OpeningConstructorView();
-    virtual ~OpeningConstructorView();
-    virtual int update();
-
-    SceneRenderClusterOwner93 cluster_08;
-    unsigned char reserved_9b;
-    unsigned char active_9c;
 };
 
 class NetworkSessionSceneControl {
@@ -151,23 +141,6 @@ int CLogoConstructorView::update()
     return state_194 >= 180;
 }
 
-OpeningConstructorView::OpeningConstructorView()
-{
-    cluster_08.initialize();
-    cluster_08.load_script("data/scene/opening/opening.txt");
-    active_9c = 1;
-}
-
-int OpeningConstructorView::update()
-{
-    if (cluster_08.update_451400()) {
-        return (*reinterpret_cast<int *>(
-            get_combined_menu_input_counters() + 8) - 1) ? 1 : 2;
-    }
-    fade_04->color_04 = 0xFFFFFF;
-    return 2;
-}
-
 CLoadingWatchConstructorView::CLoadingWatchConstructorView()
 {
     unsigned loaded;
@@ -192,9 +165,24 @@ typedef char Loading_timer_offset[
     offsetof(CLoadingConstructorView, timer_b8) == 0xB8 ? 1 : -1];
 typedef char Logo_state_offset[
     offsetof(CLogoConstructorView, state_194) == 0x194 ? 1 : -1];
-typedef char Opening_active_offset[
-    offsetof(OpeningConstructorView, active_9c) == 0x9C ? 1 : -1];
 typedef char Watch_state_offset[
     offsetof(CLoadingWatchConstructorView, state_a0) == 0xA0 ? 1 : -1];
 
 } // namespace th105
+
+Opening::Opening()
+{
+    cluster_08.register_builtin_commands();
+    cluster_08.load_script("data/scene/opening/opening.txt");
+    active_9c = 1;
+}
+
+int Opening::update()
+{
+    if (cluster_08.update_451400()) {
+        return (*reinterpret_cast<int *>(
+            th105::get_combined_menu_input_counters() + 8) - 1) ? 1 : 2;
+    }
+    fade_04->color_04 = 0xFFFFFF;
+    return 2;
+}

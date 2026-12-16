@@ -1,5 +1,6 @@
 #include "engine/SceneBase.hpp"
 #include "ui/Tile.hpp"
+#include "ui/Opening.hpp"
 #include "battle/EffectSprite.hpp"
 #include <deque>
 
@@ -23,13 +24,6 @@ public:
     virtual ~EndingLifetimeView();
     SceneRenderCluster93 cluster_04;
     unsigned char alpha_97;
-};
-
-class OpeningLifetimeView : public IScene {
-public:
-    virtual ~OpeningLifetimeView();
-    unsigned unknown_04;
-    SceneRenderCluster93 cluster_08;
 };
 
 class CLoadingLifetimeView : public IScene {
@@ -62,7 +56,6 @@ public:
 };
 
 EndingLifetimeView::~EndingLifetimeView() { cluster_04.cleanup(); }
-OpeningLifetimeView::~OpeningLifetimeView() { cluster_08.cleanup(); }
 CLoadingLifetimeView::~CLoadingLifetimeView() { g_title_resource_manager.release_title_resource_handle(texture_04); }
 CLogoLifetimeView::~CLogoLifetimeView() { g_title_resource_manager.release_title_resource_handle(texture_04); }
 CLoadingWatchLifetimeView::~CLoadingWatchLifetimeView() { g_title_resource_manager.release_title_resource_handle(texture_04); }
@@ -77,3 +70,8 @@ typedef char Loading_timer_off[offsetof(CLoadingLifetimeView,timer_b8)==0xb8?1:-
 typedef char Watch_timer_off[offsetof(CLoadingWatchLifetimeView,timer_9c)==0x9c?1:-1];
 
 } // namespace th105
+
+Opening::~Opening()
+{
+    cluster_08.cleanup_452e60();
+}

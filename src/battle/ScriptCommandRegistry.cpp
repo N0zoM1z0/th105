@@ -1,4 +1,4 @@
-#include "ScriptCommandRegistry.hpp"
+#include "ui/SceneRenderClusterRuntime.hpp"
 
 #include <utility>
 
@@ -51,7 +51,7 @@ template void CScript::register_command<
 
 namespace th105 {
 
-void SceneTimelineRegistry::register_builtin_commands()
+void SceneRenderCluster::register_builtin_commands()
 {
     script_18.register_command<TCommand2<int, int> >(0, "bpm");
     script_18.register_command<TCommand1<std::string> >(2, "bgm");

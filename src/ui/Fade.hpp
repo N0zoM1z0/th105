@@ -3,11 +3,11 @@
 #include <stddef.h>
 
 struct IFade {
-    virtual bool initialize();
-    virtual void shutdown();
-    virtual bool update_fade();
-    virtual bool advance_to_midpoint();
-    virtual bool render();
+    virtual bool initialize() = 0;
+    virtual void shutdown() = 0;
+    virtual bool update_fade() = 0;
+    virtual bool advance_to_midpoint() = 0;
+    virtual bool render() = 0;
 };
 
 class CFade : public IFade {

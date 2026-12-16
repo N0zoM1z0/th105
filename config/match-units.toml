@@ -6987,11 +6987,11 @@ dir32_targets = ["?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_rende
 
 [[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041F8A0"
-symbol_base = "?render@Opening@th105@@UAE_NXZ"
+symbol_base = "?render@Opening@@UAE_NXZ"
 rel32_targets = [
   "?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000",
   "?prepare_frame@RenderModeManager@th105@@QAEXXZ=0x004010C0",
-  "?render@OpeningRenderListView@th105@@QAEXXZ=0x00450FC0",
+  "?render@SceneRenderCluster@th105@@QAEXXZ=0x00450FC0",
   "?finish_frame@RenderModeManager@th105@@QAEXXZ=0x00401040",
 ]
 dir32_targets = ["?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A"]
@@ -10448,7 +10448,7 @@ dir32_targets = [
 
 [[units.cross-v106a-script-command-registry.functions]]
 address = "0x00453BC0"
-symbol_base = "?register_builtin_commands@SceneTimelineRegistry@th105@@QAEXXZ"
+symbol_base = "?register_builtin_commands@SceneRenderCluster@th105@@QAEXXZ"
 rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "??$register_command@V?$TCommand2@HH@@@CScript@@QAEXHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00452ED0",
@@ -12076,7 +12076,7 @@ notes = "Shared Opening/Ending timeline-list renderer. Existing exact scene call
 
 [[units.cross-v106a-render-timeline-list.functions]]
 address = "0x00450FC0"
-symbol_base = "?render@RenderTimelineList@th105@@QAEXXZ"
+symbol_base = "?render@SceneRenderCluster@th105@@QAEXXZ"
 rel32_targets = [
   "?set_mode@RenderModeManager@th105@@QAEXH@Z=0x00404750",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
@@ -14068,18 +14068,18 @@ rel32_targets = [
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x0041F900"
-symbol_base = "??1OpeningLifetimeView@th105@@UAE@XZ"
+symbol_base = "??1Opening@@UAE@XZ"
 rel32_targets = [
-  "?cleanup@SceneRenderCluster93@th105@@QAEXXZ=0x00452E60",
-  "??1SceneRenderCluster93@th105@@QAE@XZ=0x0041F1F0",
+  "?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ=0x00452E60",
+  "??1SceneRenderCluster@th105@@QAE@XZ=0x0041F1F0",
 ]
-dir32_targets = ["??_7OpeningLifetimeView@th105@@6B@=??_7Opening@@6B@"]
+dir32_targets = ["??_7Opening@@6B@=??_7Opening@@6B@"]
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x0041FA00"
-symbol_base = "??_GOpeningLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GOpening@@UAEPAXI@Z"
 rel32_targets = [
-  "??1OpeningLifetimeView@th105@@UAE@XZ=0x0041F900",
+  "??1Opening@@UAE@XZ=0x0041F900",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -14178,15 +14178,15 @@ notes = "Current Opening/Ending shared render-cluster constructor. Exact scene o
 
 [[units.gpt-web-scene-render-cluster-constructor.functions]]
 address = "0x0041F120"
-symbol_base = "??0SceneRenderClusterConstructorLayout@th105@@QAE@XZ"
+symbol_base = "??0SceneRenderCluster@th105@@QAE@XZ"
 rel32_targets = [
   "??0CScript@@QAE@XZ=0x00405600",
-  "?_Buynode@?$_Tree@V?$_Tmap_traits@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@$0A@@std@@@2@XZ=0x00420A40",
-  "?_Buynode@?$list@USceneListRecord124@th105@@V?$allocator@USceneListRecord124@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@USceneListRecord124@th105@@V?$allocator@USceneListRecord124@th105@@@std@@@2@XZ=0x0041EB30",
+  "?_Buynode@?$_Tree@V?$_Tmap_traits@HPAURenderTimelineEntry@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAURenderTimelineEntry@th105@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAURenderTimelineEntry@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAURenderTimelineEntry@th105@@@std@@@4@$0A@@std@@@2@XZ=0x00420A40",
+  "?_Buynode@?$list@URenderTimelineEntry@th105@@V?$allocator@URenderTimelineEntry@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@URenderTimelineEntry@th105@@V?$allocator@URenderTimelineEntry@th105@@@std@@@2@XZ=0x0041EB30",
   "?_Buynode@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@2@XZ=0x0041EB90",
 ]
 dir32_targets = [
-  "__ehhandler$??0SceneRenderClusterConstructorLayout@th105@@QAE@XZ=__ehhandler$??0SceneRenderCluster@th105@@QAE@XZ",
+  "__ehhandler$??0SceneRenderCluster@th105@@QAE@XZ=__ehhandler$??0SceneRenderCluster@th105@@QAE@XZ",
 ]
 
 [units.gpt-web-scene-constructor-runtime]
@@ -14248,23 +14248,23 @@ dir32_targets = [
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
 address = "0x0041F850"
-symbol_base = "?update@OpeningConstructorView@th105@@UAEHXZ"
+symbol_base = "?update@Opening@@UAEHXZ"
 rel32_targets = [
-  "?update_451400@SceneRenderClusterOwner93@th105@@QAEEXZ=0x00451400",
+  "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
   "?get_combined_menu_input_counters@th105@@YAPADXZ=0x0043B030",
 ]
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
 address = "0x0041F970"
-symbol_base = "??0OpeningConstructorView@th105@@QAE@XZ"
+symbol_base = "??0Opening@@QAE@XZ"
 rel32_targets = [
-  "??0SceneRenderClusterOwner93@th105@@QAE@XZ=0x0041F120",
-  "?initialize@SceneRenderClusterOwner93@th105@@QAEXXZ=0x00453BC0",
-  "?load_script@SceneRenderClusterOwner93@th105@@QAEXPBD@Z=0x004540F0",
+  "??0SceneRenderCluster@th105@@QAE@XZ=0x0041F120",
+  "?register_builtin_commands@SceneRenderCluster@th105@@QAEXXZ=0x00453BC0",
+  "?load_script@SceneRenderCluster@th105@@QAE_NPBD@Z=0x004540F0",
 ]
 dir32_targets = [
-  "__ehhandler$??0OpeningConstructorView@th105@@QAE@XZ=__ehhandler$??0Opening@th105@@QAE@XZ",
-  "??_7OpeningConstructorView@th105@@6B@=??_7Opening@@6B@",
+  "__ehhandler$??0Opening@@QAE@XZ=__ehhandler$??0Opening@th105@@QAE@XZ",
+  "??_7Opening@@6B@=??_7Opening@@6B@",
 ]
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
@@ -14307,7 +14307,7 @@ symbol_base = "?create_scene@CSceneManager@@UAEPAXH@Z"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
   "??0CLogo@th105@@QAE@XZ=0x0041F780",
-  "??0Opening@th105@@QAE@XZ=0x0041F970",
+  "??0Opening@@QAE@XZ=0x0041F970",
   "??0CLoading@th105@@QAE@XZ=0x0041F4F0",
   "??0CTitle@th105@@QAE@XZ=0x00425DF0",
   "??0CSelect@th105@@QAE@XZ=0x004231A0",
@@ -14442,7 +14442,6 @@ dir32_targets = [
   "__ehhandler$??0CTitle@th105@@QAE@XZ=__ehhandler$??0CTitle@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
   "??_7CSceneBase@th105@@6B@=??_7CSceneBase@th105@@6B@",
-  "_g_active_scene_id=_g_active_scene_id",
   "??_7CTitle@th105@@6B@=??_7CTitle@th105@@6B@",
   "??_7CSprite@@6B@=_select_sprite_vtable_anchor",
   "??_7CTile@@6B@=??_7CTile@@6B@",
@@ -15324,7 +15323,7 @@ notes = "Current scene-timeline easing helper. Ordinary float C++ clamps progres
 
 [[units.gpt-web-scene-interpolation-easing.functions]]
 address = "0x00450120"
-symbol_base = "?apply_easing@SceneRenderClusterUpdateView@th105@@QAEMHM@Z"
+symbol_base = "?apply_easing@SceneRenderCluster@th105@@QAEMHM@Z"
 rel32_targets = [
   "_scene_easing_sine=0x00406360",
   "_scene_easing_cosine=0x004063D0",
@@ -15341,14 +15340,14 @@ notes = "Current Opening/Ending shared SceneRenderCluster update. The exact cons
 
 [[units.gpt-web-scene-render-cluster-runtime.functions]]
 address = "0x00451400"
-symbol_base = "?update_451400@SceneRenderClusterUpdateView@th105@@QAE_NXZ"
+symbol_base = "?update_451400@SceneRenderCluster@th105@@QAE_NXZ"
 rel32_targets = [
   "_begin_scene_timeline=0x0043CF00",
   "_set_scene_timeline_mode=0x0043CF80",
   "_invalid_parameter_noinfo=0x0068A143",
-  "?find@?$_Tree@V?$_Tmap_traits@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
-  "?interpolate_scene_byte_4501b0@SceneRenderClusterUpdateView@th105@@QAEXPAE0PBUSceneInterpolationEntry24@2@I@Z=0x004501B0",
-  "?interpolate_scene_float_450290@SceneRenderClusterUpdateView@th105@@QAEXPAM0PBUSceneInterpolationEntry24@2@I@Z=0x00450290",
+  "?find@?$_Tree@V?$_Tmap_traits@HPAURenderTimelineEntry@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAURenderTimelineEntry@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
+  "?interpolate_scene_byte_4501b0@SceneRenderCluster@th105@@QAEXPAE0PBUSceneInterpolationEntry24@2@I@Z=0x004501B0",
+  "?interpolate_scene_float_450290@SceneRenderCluster@th105@@QAEXPAM0PBUSceneInterpolationEntry24@2@I@Z=0x00450290",
   "?erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@QAE?AViterator@12@V312@@Z=0x0041ECF0",
   "?_Inc@const_iterator@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@QAEXXZ=0x0041EAC0",
 ]
@@ -15364,11 +15363,11 @@ notes = "Current SceneRenderCluster explicit cleanup owned by exact Ending/Openi
 
 [[units.gpt-web-scene-render-cluster-cleanup.functions]]
 address = "0x00452E60"
-symbol_base = "?cleanup_452e60@SceneRenderClusterCleanupView@th105@@QAEXXZ"
+symbol_base = "?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ"
 rel32_targets = [
   "?_Erase@?$_Tree@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@USceneInterpolationEntry24@th105@@USceneTimelineStartLess@2@V?$allocator@USceneInterpolationEntry24@th105@@@std@@$00@std@@@2@@Z=0x0041EBD0",
-  "?clear@?$list@USceneListRecord124Cleanup@th105@@V?$allocator@USceneListRecord124Cleanup@th105@@@std@@@std@@QAEXXZ=0x0041F080",
-  "?_Erase@?$_Tree@V?$_Tmap_traits@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAXU?$less@H@std@@V?$allocator@U?$pair@$$CBHPAX@std@@@2@$0A@@std@@@2@@Z=0x0043BC40",
+  "?clear@?$list@URenderTimelineEntry@th105@@V?$allocator@URenderTimelineEntry@th105@@@std@@@std@@QAEXXZ=0x0041F080",
+  "?_Erase@?$_Tree@V?$_Tmap_traits@HPAURenderTimelineEntry@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAURenderTimelineEntry@th105@@@std@@@4@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAURenderTimelineEntry@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAURenderTimelineEntry@th105@@@std@@@4@$0A@@std@@@2@@Z=0x0043BC40",
   "?clear_commands@CScript@@QAEXXZ=0x004056C0",
 ]
 
@@ -16049,7 +16048,6 @@ dir32_targets = [
   "__ehhandler$??0CSelectScenario@th105@@QAE@XZ=__ehhandler$??0CSelectScenario@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
   "??_7CSceneBase@th105@@6B@=??_7CSceneBase@th105@@6B@",
-  "_g_active_scene_id=_g_active_scene_id",
   "??_7CSelectScenario@th105@@6B@=??_7CSelectScenario@th105@@6B@",
   "_select_sprite_vtable_anchor=_select_sprite_vtable_anchor",
   "_select_tile_vtable_anchor=_select_tile_vtable_anchor",
@@ -28861,7 +28859,7 @@ notes = "Complete18-command timeline loader with actual handle/sprite ownership 
 
 [[units.exact-first-scene-timeline-loader.functions]]
 address = "0x004540F0"
-symbol_base = "?load_script@SceneTimelineLoaderView@th105@@QAE_NPBD@Z"
+symbol_base = "?load_script@SceneRenderCluster@th105@@QAE_NPBD@Z"
 rel32_targets = [
  "??0RenderTimelineEntry@th105@@QAE@XZ=0x00450E30",
  "??1RenderTimelineEntry@th105@@QAE@XZ=0x0041EC10",
@@ -28890,11 +28888,11 @@ source = "src/ui/SceneRenderClusterLifetime.cpp"
 object = "build/match-units/ExactFirst_SceneRenderClusterLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Complete247-byte implicit scene cluster destructor with actual timeline record and start-time multiset ownership. The unmapped delete helper only emits the destructor; it has no native credit."
+notes = "Complete 247-byte scene cluster destructor with actual timeline record and start-time multiset ownership."
 
 [[units.exact-first-scene-render-cluster-lifetime.functions]]
 address = "0x0041F1F0"
-symbol_base = "??1SceneClusterLifetimeView@th105@@QAE@XZ"
+symbol_base = "??1SceneRenderCluster@th105@@QAE@XZ"
 rel32_targets = [
  "??1CScript@@QAE@XZ=0x00405660",
  "??3@YAXPAX@Z=0x006898EA",
@@ -28913,13 +28911,13 @@ notes = "Actual member easing call preserves the incoming scene receiver in ECX.
 
 [[units.exact-first-scene-interpolation.functions]]
 address = "0x004501B0"
-symbol_base = "?interpolate_scene_byte_4501b0@SceneRenderClusterUpdateView@th105@@QAEXPAE0PBUSceneInterpolationEntry24@2@I@Z"
-rel32_targets = ["?apply_easing@SceneRenderClusterUpdateView@th105@@QAEMHM@Z=0x00450120"]
+symbol_base = "?interpolate_scene_byte_4501b0@SceneRenderCluster@th105@@QAEXPAE0PBUSceneInterpolationEntry24@2@I@Z"
+rel32_targets = ["?apply_easing@SceneRenderCluster@th105@@QAEMHM@Z=0x00450120"]
 
 [[units.exact-first-scene-interpolation.functions]]
 address = "0x00450290"
-symbol_base = "?interpolate_scene_float_450290@SceneRenderClusterUpdateView@th105@@QAEXPAM0PBUSceneInterpolationEntry24@2@I@Z"
-rel32_targets = ["?apply_easing@SceneRenderClusterUpdateView@th105@@QAEMHM@Z=0x00450120"]
+symbol_base = "?interpolate_scene_float_450290@SceneRenderCluster@th105@@QAEXPAM0PBUSceneInterpolationEntry24@2@I@Z"
+rel32_targets = ["?apply_easing@SceneRenderCluster@th105@@QAEMHM@Z=0x00450120"]
 
 [units.exact-first-background-initialize]
 kind = "probe"

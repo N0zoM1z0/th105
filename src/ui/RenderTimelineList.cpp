@@ -1,15 +1,15 @@
-#include "RenderTimeline.hpp"
+#include "SceneRenderClusterRuntime.hpp"
 #include "engine/RenderModeManager.hpp"
 
 namespace th105 {
 
-void RenderTimelineList::render()
+void SceneRenderCluster::render()
 {
     g_render_mode_manager.set_mode(2);
     g_render_mode_manager.set_blend_mode(1);
 
-    for (std::list<RenderTimelineEntry>::iterator it = entries_58.begin();
-         it != entries_58.end(); ++it) {
+    for (std::list<RenderTimelineEntry>::iterator it = records_58.begin();
+         it != records_58.end(); ++it) {
         it->render();
     }
 

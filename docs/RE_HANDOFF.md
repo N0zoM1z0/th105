@@ -14,10 +14,10 @@ scripts/repo-python scripts/probe-game-link.py
 This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It expects the x86 MinGW DirectX import
-libraries (see `--dx-lib-dir`). The current 46-source selection compiles, but
-LINK reports 241 unresolved externals and produces no game EXE. The next
-linker's `build/game-link/application/link.log` is the working list, not an
-inventory of missing game functions.
+libraries (see `--dx-lib-dir`). The current 59-source selection compiles, but
+LINK ends with 252 unresolved references and produces no game EXE. Adding the
+real timeline providers exposed more transitive dependencies. Use
+`build/game-link/application/link.log` as the working list.
 
 The window callback now uses `ApplicationState` at `0x00702820` rather than
 its own undefined view. All six comparisons in
@@ -28,19 +28,27 @@ and zero-initialized path/window cells missing from the comparison-only graph.
 Its native object matches all 25 constant payloads and four zero-storage
 symbols against the original PE (`build/game-link/startup-data-check.log`).
 
-Start the next ownership pass with scene ID 1: the factory wants `Opening`,
-but the constructor/update, lifetime and render files use separate class
-views. Join the actual constructor, destructor, virtual slots and embedded
-render cluster before binding the other scene shells. Keep using exact
-comparisons for every affected unit; do not fill the runtime link with stubs.
+Scene ID 1 now constructs the real `Opening`: one type owns construction,
+update, render, teardown and the timeline cluster. The factory's Opening
+constructor reference resolves, `CSceneBase` reads the live application fade
+pointer, and the startup callback interfaces no longer reference undefined
+base implementations. Focused reports are under `build/game-link/scene-owner/`,
+including the six Opening vtable slots, the shared constructor/destructor EH
+and both complete timeline switch payloads.
 
-A separate VC8-built package-reader EXE ran under the repository's private
-Wine smoke prefix and passed mount, collision head/retry, decoded reads and
-missing-entry checks on synthetic data (`build/game-link/package-run.log`).
-For a title/menu smoke with the game EXE, stage the original `th105b.dat` and
-`th105a.dat` beside it; `th105c.dat` is optional. No local installation with
-those archives was found. Do not use the target executable in place of the
-rebuilt game or commit any game data.
+The original Japanese installation is available locally. The standalone
+VC8-built archive smoke mounted `th105b.dat`, `th105a.dat` and `th105c.dat`
+under Wine and read the opening script entry (`opening.cv0`, 10,587 bytes;
+`build/game-link/scene-owner/installed-run.log`). The DAT links are staged
+privately under `build/game-link/installed-data/`. Use them after the game
+links; do not run the shipped executable in place of the rebuilt game or
+commit the assets.
+
+Next, resolve one startup provider group at a time. The link still has missing
+owners in render/input/audio, and VC8 reports conflicting `CSelect` RTTI from
+the constructor and derived-scene views. Unify that type before treating any
+linked image as runnable. For the first end-to-end smoke, launch the rebuilt
+EXE under Wine, wait for the title menu, and enter one local match.
 
 ## Paused: last function match
 

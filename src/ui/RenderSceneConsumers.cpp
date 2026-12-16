@@ -1,4 +1,5 @@
 #include "Fade.hpp"
+#include "Opening.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/EffectSprite.hpp"
@@ -176,32 +177,20 @@ bool CLogo::render()
     return false;
 }
 
-struct OpeningRenderListView {
-    void render();
-};
-
-struct Opening {
-    virtual void opening_slot_0();
-    virtual void opening_slot_1();
-    virtual bool render();
-
-    unsigned unknown_04;
-    OpeningRenderListView list_08;
-};
-
-typedef char Opening_list_offset[
-    offsetof(Opening, list_08) == 0x08 ? 1 : -1];
+} // namespace th105
 
 bool Opening::render()
 {
     if (g_render_mode_manager.begin_frame()) {
         g_render_mode_manager.prepare_frame();
-        list_08.render();
+        cluster_08.render();
         g_render_mode_manager.finish_frame();
         return true;
     }
     return false;
 }
+
+namespace th105 {
 
 struct CLoadingSV {
     virtual void loading_slot_0();
