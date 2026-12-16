@@ -97,6 +97,14 @@ input/DirectInputLifetime.cpp
 input/DirectInputShutdown.cpp
 input/DirectInputStartupData.cpp
 input/DirectInputGamepadBootstrap.cpp
+input/InputCluster.cpp
+input/InputLogical.cpp
+input/InputManagerConstructor.cpp
+input/InputManagerLifetime.cpp
+input/InputMerge.cpp
+input/InputPipeline.cpp
+input/InputProfileRuntime.cpp
+input/MenuInputRuntime.cpp
 audio/AudioSchedulerLifecycle.cpp
 audio/AudioSchedulerListeners.cpp
 audio/AudioSchedulerListenerErase.cpp

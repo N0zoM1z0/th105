@@ -1,9 +1,9 @@
 #include "ui/TitleScene.hpp"
 #include "battle/GameMode.hpp"
+#include "input/MenuInputRuntime.hpp"
 
 namespace th105 {
 
-extern "C" void *__cdecl get_combined_menu_input();
 unsigned int get_session_setup_option();
 extern "C" const char title_base_path[];
 extern "C" const char title_menu_item_path[];
@@ -33,10 +33,9 @@ CTitle::CTitle()
 
     design_1dc.load(title_design_path);
 
-    void *input = get_combined_menu_input();
+    CInputManagerCluster *input = get_combined_menu_input();
     if (input)
-        cursor_210.input_counter = reinterpret_cast<int *>(
-            reinterpret_cast<unsigned char *>(input) + 0x3C);
+        cursor_210.input_counter = &input->hold.vertical;
     else
         cursor_210.input_counter = 0;
     cursor_210.selection = 0;

@@ -3,6 +3,7 @@
 #include "ui/Opening.hpp"
 #include "ui/Title.hpp"
 #include "ui/Tile.hpp"
+#include "input/MenuInputRuntime.hpp"
 
 #include <deque>
 
@@ -10,7 +11,6 @@ namespace th105 {
 
 unsigned char __cdecl start_async_engine_scene_load(int scene);
 int __cdecl get_async_scene_load_request();
-char *__cdecl get_combined_menu_input_counters();
 
 struct SceneRenderClusterOwner93 {
     unsigned char bytes_00[0x90];
@@ -180,8 +180,7 @@ Opening::Opening()
 int Opening::update()
 {
     if (cluster_08.update_451400()) {
-        return (*reinterpret_cast<int *>(
-            th105::get_combined_menu_input_counters() + 8) - 1) ? 1 : 2;
+        return (get_combined_menu_input_counters()[2] - 1) ? 1 : 2;
     }
     fade_04->color_04 = 0xFFFFFF;
     return 2;

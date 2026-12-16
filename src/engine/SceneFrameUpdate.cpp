@@ -1,12 +1,6 @@
-#include "input/InputCluster.hpp"
-#include <list>
-#include <vector>
+#include "input/MenuInputRuntime.hpp"
 
 namespace th105 {
-extern InputStateTableStorage g_frame_input_state;
-extern CInputManagerEx g_frame_player_input;
-extern std::vector<CInputManagerEx> g_frame_result_inputs;
-extern CInputManagerCluster g_combined_menu_input;
 extern float g_scene_fade_value, g_scene_fade_delta;
 void __cdecl update_profile_ui_selection();
 

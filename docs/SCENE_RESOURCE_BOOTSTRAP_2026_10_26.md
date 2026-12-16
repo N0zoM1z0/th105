@@ -26,6 +26,16 @@ and `sol-local-noinline-color.txt` under `build/scene-bootstrap-work/`.
 The scene-manager caller, result input accessor, input table initializer and
 all 13 existing generated-container origin anchors also replay successfully.
 
+## Actual input owners in the game build
+
+Startup and frame update now share `CInputManagerEx` at `0x006FBD60`, the
+actual gamepad vector at `0x006FCA2C` and the combined cluster at `0x006FCF80`.
+The keyboard/gamepad defaults remain a local scalar profile record. Giving
+that record an array changed GS stack placement; it should not be confused
+with the arrays in the real input objects. The 3,722-byte body, both deque
+helpers and the complete 158-byte EH envelope still match
+(`build/game-link/menu-input/bootstrap-eh.log`).
+
 ## Earlier stack storage and actual input-type controls
 
 The former opaque-deque candidate was 3,722 bytes with eleven mismatches.

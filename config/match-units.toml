@@ -2202,7 +2202,7 @@ address = "0x0040A510"
 symbol_base = "reset_input_state_table"
 rel32_targets = [
   "_memset=0x0068A440",
-  "?clear_input_key_list_storage@th105@@YGXPAX@Z=0x0040A790",
+  "?clear_input_key_list_storage@th105@@YGXPAV?$vector@EV?$allocator@E@std@@@std@@@Z=0x0040A790",
 ]
 
 [units.cross-v106a-menu-select-update]
@@ -14223,7 +14223,7 @@ address = "0x0041F670"
 symbol_base = "?update@CLogoConstructorView@th105@@UAEHXZ"
 rel32_targets = [
   "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
-  "?get_combined_menu_input_counters@th105@@YAPADXZ=0x0043B030",
+  "_get_combined_menu_input_counters=0x0043B030",
 ]
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
@@ -14245,7 +14245,7 @@ address = "0x0041F850"
 symbol_base = "?update@Opening@@UAEHXZ"
 rel32_targets = [
   "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
-  "?get_combined_menu_input_counters@th105@@YAPADXZ=0x0043B030",
+  "_get_combined_menu_input_counters=0x0043B030",
 ]
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
@@ -16454,9 +16454,9 @@ notes = "Exact PlayerSlot deck-selection caller owns this 0x34 profile-block ass
 
 [[units.gpt-web-profile-block-assign.functions]]
 address = "0x00409D60"
-symbol_base = "?assign_profile_block@PlayerProfileBlockOwnerView@th105@@QAEXPBE@Z"
+symbol_base = "?assign_profile@CInputManager@@QAEXPBX@Z"
 rel32_targets = ["_memset=0x0068A440"]
-dir32_targets = ["?g_input_source_limit@th105@@3HA=?g_input_source_limit@th105@@3HA"]
+dir32_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=_direct_input_backend_key_capture"]
 
 [units.gpt-web-story-page-load]
 kind = "probe"
@@ -24218,15 +24218,15 @@ notes = "Scene resource bootstrap matches 3722 callable bytes, with 10 alignment
 address = "0x0043E2E0"
 symbol_base = "?initialize_scene_resources_43e2e0@th105@@YAXXZ"
 rel32_targets = [
-  "??0SceneBootstrapInputBase@th105@@QAE@XZ=0x00409CF0",
-  "??1SceneBootstrapInputBase@th105@@UAE@XZ=0x00409D50",
+  "??0CInputManager@@QAE@XZ=0x00409CF0",
+  "??1CInputManager@@UAE@XZ=0x00409D50",
   "??3@YAXPAX@Z=0x006898EA",
-  "?_Assign_n@?$vector@USceneBootstrapInputEx@th105@@V?$allocator@USceneBootstrapInputEx@th105@@@std@@@std@@IAEXIABUSceneBootstrapInputEx@th105@@@Z=0x0043DDD0",
-  "?add_tracked_key@SceneBootstrapKeyTable@th105@@QAEXE@Z=0x0040A6C0",
+  "?_Assign_n@?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@IAEXIABVCInputManagerEx@@@Z=0x0043DDD0",
+  "?add_tracked_key@InputStateTableStorage@th105@@QAEXE@Z=0x0040A6C0",
   "?apply_se_percent@th105@@YAXH@Z=0x0043B1F0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
-  "?assign_profile@SceneBootstrapInputBase@th105@@QAEXPBUSceneBootstrapBindings@2@@Z=0x00409D60",
+  "?assign_profile@CInputManager@@QAEXPBX@Z=0x00409D60",
   "?initialize_player_profiles_from_game_config@th105@@YAXXZ=0x0043BA10",
   "?initialize_profile_ui@th105@@YA_NPAX@Z=0x0043FCA0",
   "?initialize_scene_auxiliary_6654a0@th105@@YAXXZ=0x006654A0",
@@ -24234,9 +24234,9 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@Z=0x0043DD10",
   "?load_42f6f0@ScoreDataDefaultsView@th105@@QAE_NXZ=0x0042F6F0",
-  "?push_back@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@QAEXABQAUSceneBootstrapInputBase@th105@@@Z=0x006183F0",
+  "?push_back@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@QAEXABQAVCInputManager@@@Z=0x006183F0",
   "?reload_common_resources@SceneBootstrapDeckRefresh@th105@@QAEEEEE@Z=0x00434AC0",
-  "?reset@SceneBootstrapKeyTable@th105@@QAEXXZ=0x0040A510",
+  "?reset_input_state_table@InputStateTableStorage@th105@@QAEXXZ=0x0040A510",
   "?set_volume@BgmVolumeService@th105@@QAEXM@Z=0x00403A30",
   "@__security_check_cookie@4=0x00689D25",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -24244,6 +24244,12 @@ rel32_targets = [
 ]
 dir32_targets = [
   "?g_bootstrap_score@th105@@3UScoreDataDefaultsView@1@A=?g_score_data@th105@@3UScoreData@1@A",
+  "?g_frame_input_state@th105@@3UInputStateTableStorage@1@A=?g_bootstrap_keys@th105@@3USceneBootstrapKeyTable@1@A",
+  "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_bootstrap_keyboard@th105@@3USceneBootstrapInputBase@1@A",
+  "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_bootstrap_gamepads@th105@@3V?$vector@USceneBootstrapInputEx@th105@@V?$allocator@USceneBootstrapInputEx@th105@@@std@@@std@@A",
+  "?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_bootstrap_combined_input@th105@@3USceneBootstrapInputCluster@1@A",
+  "?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_bootstrap_selected_inputs@th105@@3PAPAXA",
+  "?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=_direct_input_backend_key_capture",
   "??_C@_05LKEOIMOD@sfjnv?$AA@+0x4=??_C@_05LKEOIMOD@sfjnv?$AA@$slice_4",
   "??_C@_06BCPMPNLJ@nbsjtb?$AA@+0x4=??_C@_06BCPMPNLJ@nbsjtb?$AA@$slice_4",
   "??_C@_06BCPMPNLJ@nbsjtb?$AA@+0x6=??_C@_06BCPMPNLJ@nbsjtb?$AA@$slice_6",
@@ -24269,20 +24275,20 @@ dir32_targets = [
 
 [[units.exact-first-scene-resource-bootstrap.functions]]
 address = "0x00618290"
-symbol_base = "?_Growmap@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@IAEXI@Z"
+symbol_base = "?_Growmap@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXI@Z"
 rel32_targets = [
-  "??$_Allocate@PAPAUSceneBootstrapInputBase@th105@@@std@@YAPAPAPAUSceneBootstrapInputBase@th105@@IPAPAPAU12@@Z=0x00439580",
+  "??$_Allocate@PAPAVCInputManager@@@std@@YAPAPAPAVCInputManager@@IPAPAPAV1@@Z=0x00439580",
   "??3@YAXPAX@Z=0x006898EA",
-  "?_Xlen@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@KAXXZ=0x00449940",
+  "?_Xlen@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@KAXXZ=0x00449940",
   "_memmove_s=0x00689EB0",
 ]
 
 [[units.exact-first-scene-resource-bootstrap.functions]]
 address = "0x006183F0"
-symbol_base = "?push_back@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@QAEXABQAUSceneBootstrapInputBase@th105@@@Z"
+symbol_base = "?push_back@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@QAEXABQAVCInputManager@@@Z"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
-  "?_Growmap@?$deque@PAUSceneBootstrapInputBase@th105@@V?$allocator@PAUSceneBootstrapInputBase@th105@@@std@@@std@@IAEXI@Z=0x00618290",
+  "?_Growmap@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXI@Z=0x00618290",
 ]
 
 [units.exact-first-fighter-pat-resources]

@@ -42,10 +42,17 @@ public:
     };
 
     void reset_counters();
+    void assign_profile(const void *source);
 };
 
 class CInputManagerEx : public CInputManager {
 public:
+    CInputManagerEx()
+    {
+        use_injected_input = false;
+        injected_mask = 0;
+    }
+
     unsigned short injected_mask;
     unsigned short resolved_mask;
     bool use_injected_input;

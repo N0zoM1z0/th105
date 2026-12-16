@@ -1,4 +1,5 @@
 #include "ui/TitleScene.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include <new>
 
 namespace th105 {
@@ -10,7 +11,6 @@ extern "C" int g_scene_mode;
 extern "C" int g_next_scene_mode;
 extern "C" bool __cdecl has_ui_selection_state_changed();
 extern "C" void __cdecl dispatch_indexed_event(unsigned int index);
-extern "C" signed char *__cdecl get_combined_menu_input_counters();
 
 void *__cdecl get_player2_input();
 void __cdecl prepare_title_match_mode(int game_mode, int setup_option);
@@ -54,7 +54,7 @@ int CTitle::update()
     if (has_ui_selection_state_changed())
         return 2;
 
-    int *input = reinterpret_cast<int *>(get_combined_menu_input_counters());
+    int *input = get_combined_menu_input_counters();
     if (cursor_210.update())
         dispatch_indexed_event(0x27);
 

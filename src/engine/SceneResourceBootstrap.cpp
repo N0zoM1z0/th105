@@ -6,7 +6,7 @@
 #include <map>
 #include <string>
 #include <vector>
-#include "input/InputManager.hpp"
+#include "input/MenuInputRuntime.hpp"
 #include "battle/EventEffectRecords.hpp"
 #include "battle/CharacterPolicyMaps.hpp"
 #include "config/ScoreDataDefaults.hpp"
@@ -14,8 +14,8 @@
 
 namespace th105 {
 
-// Root-local 0x34 binding record: every observed button is a DWORD field.
-// Scalar field spelling is a hypothesis; see the target evidence note.
+// Native startup builds a local 0x34 profile record before copying it into
+// the input owner. The defaults are independent DWORD fields in this record.
 struct SceneBootstrapBindings {
     signed char source_id;
     int up;
@@ -31,53 +31,13 @@ struct SceneBootstrapBindings {
     int button6;
     int button7;
 };
-typedef char binding_size[sizeof(SceneBootstrapBindings) == 0x34 ? 1 : -1];
+typedef char binding_size[sizeof(SceneBootstrapBindings) == sizeof(InputBindings) ? 1 : -1];
 
-struct SceneBootstrapInputBase {
-    SceneBootstrapInputBase();
-    virtual ~SceneBootstrapInputBase();
-    virtual void update();
-    SceneBootstrapBindings bindings;
-    HoldCounters hold;
-    void assign_profile(const SceneBootstrapBindings *source);
-};
-
-struct SceneBootstrapInputEx : SceneBootstrapInputBase {
-    unsigned short injected_mask;
-    unsigned short resolved_mask;
-    bool use_injected_input;
-    SceneBootstrapInputEx() {
-        use_injected_input = false;
-        injected_mask = 0;
-        // The target does not initialize resolved_mask at +0x62.
-    }
-    virtual void update();
-};
-
-typedef char input_base_size[sizeof(SceneBootstrapInputBase) == 0x60 ? 1 : -1];
-typedef char input_ex_size[sizeof(SceneBootstrapInputEx) == 0x68 ? 1 : -1];
-
-struct SceneBootstrapInputCluster : SceneBootstrapInputBase {
-    std::deque<SceneBootstrapInputBase *> sources;
-    signed char active_source;
-};
-
-struct SceneBootstrapKeyTable {
-    void reset();
-    void add_tracked_key(unsigned char key);
-};
 struct SceneBootstrapDeckRefresh {
     unsigned char reload_common_resources(unsigned char red, unsigned char green,
                                            unsigned char blue);
 };
 extern std::map<int, std::string> g_bootstrap_character_names;
-extern SceneBootstrapKeyTable g_bootstrap_keys;
-extern SceneBootstrapInputBase g_bootstrap_keyboard;
-extern SceneBootstrapInputCluster g_bootstrap_combined_input;
-extern std::vector<SceneBootstrapInputEx> g_bootstrap_gamepads;
-extern int g_input_source_limit;
-extern signed char g_selected_input_sources[2];
-extern void *g_bootstrap_selected_inputs[2];
 extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
 extern ScoreDataDefaultsView g_bootstrap_score;
 extern bool g_bootstrap_send_enter;
@@ -92,8 +52,8 @@ void __cdecl initialize_player_profiles_from_game_config();
 } // namespace th105
 
 // Keep the deque body visible to VC8's alias analysis, but retain both calls.
-template __declspec(noinline) void std::deque<th105::SceneBootstrapInputBase *>::push_back(
-    th105::SceneBootstrapInputBase *const &);
+template __declspec(noinline) void std::deque<CInputManager *>::push_back(
+    CInputManager *const &);
 
 namespace th105 {
 
@@ -162,20 +122,20 @@ void __cdecl initialize_scene_resources_43e2e0()
     g_bootstrap_effect_frames.insert(std::pair<int, int>(15, 260));
     g_bootstrap_effect_frames.insert(std::pair<int, int>(16, 270));
 
-    g_bootstrap_keys.reset();
-    g_bootstrap_keys.add_tracked_key(1);
-    g_bootstrap_keys.add_tracked_key(59);
-    g_bootstrap_keys.add_tracked_key(60);
-    g_bootstrap_keys.add_tracked_key(61);
-    g_bootstrap_keys.add_tracked_key(62);
-    g_bootstrap_keys.add_tracked_key(63);
-    g_bootstrap_keys.add_tracked_key(64);
-    g_bootstrap_keys.add_tracked_key(65);
-    g_bootstrap_keys.add_tracked_key(66);
-    g_bootstrap_keys.add_tracked_key(67);
-    g_bootstrap_keys.add_tracked_key(68);
-    g_bootstrap_keys.add_tracked_key(87);
-    g_bootstrap_keys.add_tracked_key(88);
+    g_frame_input_state.reset_input_state_table();
+    g_frame_input_state.add_tracked_key(1);
+    g_frame_input_state.add_tracked_key(59);
+    g_frame_input_state.add_tracked_key(60);
+    g_frame_input_state.add_tracked_key(61);
+    g_frame_input_state.add_tracked_key(62);
+    g_frame_input_state.add_tracked_key(63);
+    g_frame_input_state.add_tracked_key(64);
+    g_frame_input_state.add_tracked_key(65);
+    g_frame_input_state.add_tracked_key(66);
+    g_frame_input_state.add_tracked_key(67);
+    g_frame_input_state.add_tracked_key(68);
+    g_frame_input_state.add_tracked_key(87);
+    g_frame_input_state.add_tracked_key(88);
 
     SceneBootstrapBindings bindings;
     std::memset(&bindings, 0, sizeof(bindings));
@@ -191,8 +151,8 @@ void __cdecl initialize_scene_resources_43e2e0()
     bindings.button4 = 31;
     bindings.button5 = 32;
     bindings.button6 = 1;
-    g_bootstrap_keyboard.assign_profile(&bindings);
-    g_bootstrap_combined_input.sources.push_back(&g_bootstrap_keyboard);
+    g_frame_player_input.assign_profile(&bindings);
+    g_combined_menu_input.sources.push_back(&g_frame_player_input);
 
     std::memset(&bindings, 0, sizeof(bindings));
     bindings.button0 = 0;
@@ -202,18 +162,18 @@ void __cdecl initialize_scene_resources_43e2e0()
     bindings.button4 = 4;
     bindings.button5 = 5;
     bindings.button6 = 6;
-    g_bootstrap_gamepads.assign(g_input_source_limit, SceneBootstrapInputEx());
-    for (unsigned index = 0; index < g_bootstrap_gamepads.size(); ++index) {
+    g_frame_result_inputs.assign(g_direct_input_backend.gamepad_count, CInputManagerEx());
+    for (unsigned index = 0; index < g_frame_result_inputs.size(); ++index) {
         bindings.source_id = static_cast<signed char>(index);
-        g_bootstrap_gamepads[index].assign_profile(&bindings);
-        g_bootstrap_combined_input.sources.push_back(&g_bootstrap_gamepads[index]);
+        g_frame_result_inputs[index].assign_profile(&bindings);
+        g_combined_menu_input.sources.push_back(&g_frame_result_inputs[index]);
     }
 
-    g_bootstrap_selected_inputs[0] = 0;
+    g_selected_inputs[0] = 0;
     g_selected_input_sources[0] = -2;
-    g_bootstrap_selected_inputs[1] = 0;
+    g_selected_inputs[1] = 0;
     g_selected_input_sources[1] = -2;
-    initialize_profile_ui(&g_bootstrap_combined_input);
+    initialize_profile_ui(&g_combined_menu_input);
     initialize_scene_auxiliary_6654a0();
     initialize_player_profiles_from_game_config();
     g_bootstrap_deck_refresh.reload_common_resources(255, 96, 96);
