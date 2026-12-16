@@ -49,15 +49,14 @@ with the rebuilt binary separately from exact comparisons.
    and consumers into `SceneFactoryRuntime.cpp`, then the `CBattle` scene
    family. Keep Title/Select menu constructors and the remaining scene
    factories on the live link list; their declarations are not implementations.
-3. **Full Wine test.** Stage the rebuilt EXE with private links to the original
-   DATs (`th105b.dat`, `th105a.dat`, optional `th105c.dat`), and create private
-   `profile` and `Replay` directories. Existing DAT symlinks live under
-   `build/game-link/installed-data/`. Use this game's isolated
-   `.analysis/game-link-smoke-wine` with `scripts/shared_runtime.py --prefix`;
-   the fixtures use `xvfb-run` and `LIBGL_ALWAYS_SOFTWARE=1`. Verify boot to
-   Title, actual input, character selection, stage selection, and an
-   interactive local battle. Do not substitute the installed EXE or write to
-   its directory.
+3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
+   build/game-link/installed-data` once the link succeeds. It stages the EXE,
+   DAT links and private saves under `build/game-link/run/` and uses the
+   repository's `.analysis/game-link-smoke-wine` prefix. With `xvfb-run` and
+   `LIBGL_ALWAYS_SOFTWARE=1`, the explicit `--reference` control reached Title,
+   accepted Down/Z to open VS Com, and entered loading after character and
+   stage selection. Use the same path to verify the rebuilt EXE through an
+   interactive battle. Leave `--include-c` off for the Japanese baseline.
 
 ### Verified pieces worth reusing
 

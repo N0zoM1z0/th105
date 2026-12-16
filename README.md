@@ -57,7 +57,20 @@ and hash; the probe checks both the archive and the three library members.
 The probe currently compiles but fails at link time. It has not produced a
 playable EXE; exact-match DLLs and standalone Wine fixtures are not game
 builds. See the [current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage)
-for the link frontier and private runtime staging instructions.
+for the link frontier.
+
+Once the link succeeds, run the rebuilt EXE under Wine with your own original
+`th105a.dat` and `th105b.dat`:
+
+```bash
+scripts/repo-python scripts/run-game.py --data-dir /path/to/game-data
+```
+
+The launcher prints the staged EXE's SHA-256 and uses a fresh directory under
+`build/game-link/run/` for saves and logs. It never falls back to an installed
+EXE. `--reference` explicitly runs the pinned original as a control.
+`--include-c` opts in to a supplemental `th105c.dat`; leave it off for the
+Japanese baseline when that archive contains translated assets.
 
 ## Workflow status
 
