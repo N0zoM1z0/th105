@@ -504,6 +504,7 @@ audio/WaveResourceRelease.cpp
 audio/WaveHandleGain.cpp
 battle/AnimationAuxiliarySprite.cpp
 battle/AnimationRenderCallback.cpp
+battle/AnimationRenderPassFinalizer.cpp
 battle/CommonFighterActionInitialization.cpp
 battle/FighterCommonActionState.cpp
 battle/FighterDirectionalActionGate.cpp
@@ -1992,6 +1993,59 @@ LINK_ALIASES = (
      '?set_period@FighterPhaseRenderState@th105@@QAECC@Z'),  # 0x0045A9C0
     ('?set_color_mask@FighterPhaseRenderStateConfigView@th105@@QAEHH@Z',
      '?set_color_mask@FighterPhaseRenderState@th105@@QAEHH@Z'),  # 0x0045A9D0
+    ('?render_main@AnimationRenderObjectView@th105@@UAEXXZ',
+     '?render_main@AnimationObject@@UAEXXZ'),  # 0x00435280
+    ('?render_secondary@SecondaryAnimationRenderView@th105@@QAEXXZ',
+     '?render_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ'),  # 0x004302A0
+    ('?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ',
+     '?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ'),  # 0x00434F30
+    ('?dispatch_sequence_window@CommonActionEntryView@th105@@QAEXCHH@Z',
+     '?dispatch_indexed_sequence_window_45c8b0@Fighter@th105@@QAEXCHH@Z'),  # 0x0045DEB0
+    ('?advance_secondary_event_effect_cycle@CommonActionEntryView@th105@@QAEXXZ',
+     '?advance_secondary_event_effect_cycle@Fighter@th105@@QAEXXZ'),  # 0x00473F90
+    ('?dispatch_event@CommonActionEntryView@th105@@QAEXI@Z',
+     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+    ('?publish_layout_scalar@CommonActionEntryView@th105@@QAEXM@Z',
+     '?publish_battle_layout_scalar@FighterLandingTransitionView@th105@@QAEXM@Z'),  # 0x004359D0
+    ('?emit_effect@CommonActionEntryView@th105@@QAEXFMMEH@Z',
+     '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z'),  # 0x00435240
+    ('?zero_motion@CommonActionEntryView@th105@@QAEXXZ',
+     '?Fighter_zero_velocity_acceleration@FighterMotionResetView@th105@@QAEXXZ'),  # 0x0045AF40
+    ('?copy_action_word_176_to_174@CharacterExActionStateView@th105@@QAEXXZ',
+     '?copy_action_word_176_to_174@Fighter@th105@@QAEXXZ'),  # 0x0045B250
+    ('?has_crossed_stage_surface_while_descending@CharacterExActionStateView@th105@@QAEHXZ',
+     '?has_crossed_stage_surface_while_descending@FighterLandingTransitionView@th105@@QAEHXZ'),  # 0x005F9310
+    ('?has_crossed_stage_surface_while_descending@KomachiObjectUpdateView@th105@@QAEEXZ',
+     '?has_crossed_stage_surface_while_descending@FighterLandingTransitionView@th105@@QAEHXZ'),  # 0x005F9310; AL is 0 or 1
+    ('?zero_velocity_acceleration@CharacterExActionStateView@th105@@QAEXXZ',
+     '?Fighter_zero_velocity_acceleration@FighterMotionResetView@th105@@QAEXXZ'),  # 0x0045AF40
+    ('?dispatch_indexed_sequence_window_45c8b0@CharacterExActionStateView@th105@@QAEXCHH@Z',
+     '?dispatch_indexed_sequence_window_45c8b0@Fighter@th105@@QAEXCHH@Z'),  # 0x0045DEB0
+    ('?emit_fighter_effect_433cc0@CharacterExActionStateView@th105@@QAEXHMMHH@Z',
+     '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z'),  # 0x00435240
+    ('?dispatch_indexed_event_member@CharacterExActionStateView@th105@@QAEXI@Z',
+     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+    ('?publish_battle_layout_scalar@CharacterExActionStateView@th105@@QAEXM@Z',
+     '?publish_battle_layout_scalar@FighterLandingTransitionView@th105@@QAEXM@Z'),  # 0x004359D0
+    ('?classify_fighter_x_boundary@CharacterExActionStateView@th105@@QAECXZ',
+     '?classify_fighter_x_boundary@Fighter@th105@@QAECXZ'),  # 0x00435910
+    ('?advance_frame_and_dispatch@CharacterExActionStateView@th105@@QAEEXZ',
+     '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
+    ('?resolve_stage_surface_landing_transition@CharacterExActionStateView@th105@@QAEEXZ',
+     '?resolve_stage_surface_landing_transition@FighterLandingTransitionView@th105@@QAEEXZ'),  # 0x00473DD0
+    ('?stage_surface_height_at_x@th105@@YIMPAVCharacterExActionStateView@1@@Z',
+     '?stage_surface_height_at_x@th105@@YIMPAUFighter@1@@Z'),  # 0x00435D60
+    ('?reset_for_new_record@YoumuObjectRecordState@th105@@QAEXXZ',
+     '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
+    ('?g_battle_scene_renderer@th105@@3PAEA',
+     '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
+    ('?g_aya_action_match@th105@@3HA', '?g_match_identifier@th105@@3HA'),  # 0x006FA894
+    ('?g_sakuya_action_match@th105@@3HA', '?g_match_identifier@th105@@3HA'),  # 0x006FA894
+    ('?g_update_selector@th105@@3HA', '?g_match_identifier@th105@@3HA'),  # 0x006FA894
+    ('?g_update_mode@th105@@3EA', '?g_battle_transition_mode@th105@@3EA'),  # 0x006FA88F
+    ('?g_update_weather@th105@@3HA', '?g_event_effect_id@th105@@3HA'),  # 0x006FA890
+    ('?g_tenshi_weather_selector@th105@@3EA', '?g_battle_transition_mode@th105@@3EA'),  # 0x006FA88F
+    ('?g_tenshi_weather_counter@th105@@3FA', '?g_info_mode_value_6fa88c@th105@@3FA'),  # 0x006FA88C
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX
     # unadjusted relative to the corresponding vtable's subobject.

@@ -17127,9 +17127,6 @@ rel32_targets = [
   "?submit_textured_primitive@RenderModeManager@th105@@QAEJUDesignTextureHandle@2@IIPBXII@Z=0x00401130",
 ]
 dir32_targets = [
-  "?g_secondary_animation_x_offset@th105@@3MA=?g_secondary_animation_x_offset@th105@@3MA",
-  "?g_secondary_animation_y_origin@th105@@3MA=?g_secondary_animation_y_origin@th105@@3MA",
-  "?g_secondary_animation_scale@th105@@3MA=?g_secondary_animation_scale@th105@@3MA",
   "__real@4f800000=__real@4f800000",
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
 ]
@@ -23070,10 +23067,6 @@ dir32_targets = [
     "__real@c3960000=_sakuya_object_update_006c4204",
     "__real@c3b40000=_sakuya_object_update_006c49cc",
     "__real@c40c0000=_sakuya_object_update_006c49b8",
-    "?sakuya_update_right@th105@@3MA=_sakuya_object_update_006fbd24",
-    "?sakuya_update_left@th105@@3MA=_sakuya_object_update_006fbd1c",
-    "?sakuya_update_top@th105@@3MA=_sakuya_object_update_006fbd20",
-    "?sakuya_update_bottom@th105@@3MA=_sakuya_object_update_006fbd28",
 ]
 
 [units.exact-first-sakuya-object-update.functions.switch_payload]
@@ -23466,9 +23459,6 @@ rel32_targets = [
 ]
 dir32_targets = [
     "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
-    "?g_update_left@th105@@3MA=_yukari_object_update_006fbd1c",
-    "?g_update_right@th105@@3MA=_yukari_object_update_006fbd24",
-    "?g_update_top@th105@@3MA=_yukari_object_update_006fbd20",
     "__real@0000000000000000=_yukari_object_update_006cd148",
     "__real@3ba3d70a=_yukari_object_update_006c56f0",
     "__real@3c23d70a=_yukari_object_update_006c4680",
@@ -23646,9 +23636,6 @@ rel32_targets = [
 ]
 dir32_targets = [
     "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
-    "?g_update_left@th105@@3MA=_yuyuko_object_update_006fbd1c",
-    "?g_update_right@th105@@3MA=_yuyuko_object_update_006fbd24",
-    "?g_update_top@th105@@3MA=_yuyuko_object_update_006fbd20",
     "__real@3ba3d70a=_yuyuko_object_update_006c56f0",
     "__real@3d4ccccd=_yuyuko_object_update_006c4668",
     "__real@3e99999a=_yuyuko_object_update_006c3298",
@@ -23812,9 +23799,7 @@ rel32_targets = [
     "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
-    "?g_update_left@th105@@3MA=_tenshi_object_update_006fbd1c",
     "?g_update_mode@th105@@3EA=_tenshi_object_update_006fa88f",
-    "?g_update_right@th105@@3MA=_tenshi_object_update_006fbd24",
     "?g_update_selector@th105@@3HA=_tenshi_object_update_006fa894",
     "?g_update_weather@th105@@3HA=_tenshi_object_update_006fa890",
     "__real@3c23d70a=_tenshi_object_update_006c4680",

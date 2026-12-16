@@ -11,9 +11,10 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. After binding the shared roster
-leaves, LTCG reports `LNK1120: 52 unresolved externals` and no duplicate
-symbols. **No rebuilt game EXE exists**.
+The latest VC8 SP1 `/GL` compile succeeded. LTCG reports `LNK1120: 9
+unresolved externals` and no duplicate symbols. The remaining roots are five
+title/profile menu constructors and four watch/replay call sites. **No rebuilt
+game EXE exists**.
 The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -140,10 +141,12 @@ with the rebuilt binary separately from exact comparisons.
    (`0x004FCA60`/`0x0064CCB0`). The real VC8 checked-deque accessor compares
    94/94 at `0x004399C0`; the void phase-initializer ABI preserves exact command
    gate bodies, including Yukari's separate `0x0058C170` gate. Focused reports
-   are in `build/game-link/shared-leaves/`. Finish the common action/render
-   helpers and bind the camera/viewport operands to the live battle-pair
-   storage at `0x006FBCC0`. The remaining title menus and network replay/watch
-   entries still need their native owners.
+   are in `build/game-link/shared-leaves/`. The shared action/render helpers
+   now resolve, and secondary animation, collision geometry and roster objects
+   read the live camera and viewport members at `0x006FBCC0`. All twelve affected
+   comparison units passed (`build/game-link/live-camera/`). Continue with
+   the title menu owners and the replay/watch providers in
+   `src/network/NetworkPacketLeafRuntime.cpp`.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

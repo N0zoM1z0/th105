@@ -5,8 +5,7 @@
 namespace th105 {
 class KomachiActionStateView;
 extern int g_match_identifier;
-extern float komachi_boundary_6fbd24;
-extern float komachi_boundary_6fbd1c;
+
 unsigned __cdecl komachi_random(int);
 unsigned __cdecl komachi_random_u32();
 float __cdecl komachi_atan(float,float);

@@ -1,4 +1,5 @@
 #include "characters/KomachiActionState.hpp"
+#include "battle/GlobalBattlePairState.hpp"
 // Canonical JP1.06a 0x005E20E0 Komachi Fighter +0x28 action-state root.
 // See docs/KOMACHI_ACTION_STATE_2026_10_28.md.
 namespace th105 {
@@ -416,16 +417,16 @@ case 510:
     landing();field_17c=8;if(advance())set_action_and_finalize(0);if(entry(1))set_action_and_finalize(0);
     if(!sequence_index_13e && !frame_timer_142 && frame_index_140==10){
         float p[3]={0.0f,10.0f,0.0f};if(byte_60c>=4)p[2]=2.0f;
-        if(facing_104==1)spawn(812,static_cast<float>(komachi_boundary_6fbd24+100.0),y_f0,-1,1,p,3);
-        else spawn(812,static_cast<float>(komachi_boundary_6fbd1c-100.0),y_f0,static_cast<signed char>(-facing_104),1,p,3);
+        if(facing_104==1)spawn(812,static_cast<float>(g_global_battle_setup_state.viewport_right_64+100.0),y_f0,-1,1,p,3);
+        else spawn(812,static_cast<float>(g_global_battle_setup_state.viewport_left_5c-100.0),y_f0,static_cast<signed char>(-facing_104),1,p,3);
         skill_cost(10);
     }return;
 case 511:
     landing();field_17c=8;if(advance())set_action_and_finalize(0);if(entry(1))set_action_and_finalize(0);
     if(!sequence_index_13e && !frame_timer_142 && frame_index_140==10){
         float p[3]={0.0f,10.0f,0.0f};if(byte_60c>=4)p[2]=2.0f;
-        if(facing_104==-1)spawn(812,static_cast<float>(komachi_boundary_6fbd24+100.0),y_f0,-1,1,p,3);
-        else spawn(812,static_cast<float>(komachi_boundary_6fbd1c-100.0),y_f0,facing_104,1,p,3);
+        if(facing_104==-1)spawn(812,static_cast<float>(g_global_battle_setup_state.viewport_right_64+100.0),y_f0,-1,1,p,3);
+        else spawn(812,static_cast<float>(g_global_battle_setup_state.viewport_left_5c-100.0),y_f0,facing_104,1,p,3);
         skill_cost(10);
     }return;
 case 520:stream815(20.0);return;
@@ -649,8 +650,8 @@ case 603:
         velocity_x_f4=static_cast<float>(velocity_x_f4+static_cast<double>(0.1f));if(velocity_x_f4>4.0f)velocity_x_f4=3.0f;
         if(!(time_counter_144%2))spell_ground_particles(853,90,-45.0,5.0,3.0f);
         if(!(time_counter_144%4) && time_counter_144<=120){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(12)))+6.0),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(8)))+2.0),0.0f};
-            if(facing_104==1)spawn(853,static_cast<float>(komachi_boundary_6fbd1c-50.0),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(300)))+(static_cast<double>(y_f0)+20.0)),1,1,p,3);
-            else spawn(853,static_cast<float>(komachi_boundary_6fbd24+50.0),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(300)))+(static_cast<double>(y_f0)+20.0)),facing_104,1,p,3);}
+            if(facing_104==1)spawn(853,static_cast<float>(g_global_battle_setup_state.viewport_left_5c-50.0),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(300)))+(static_cast<double>(y_f0)+20.0)),1,1,p,3);
+            else spawn(853,static_cast<float>(g_global_battle_setup_state.viewport_right_64+50.0),static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(300)))+(static_cast<double>(y_f0)+20.0)),facing_104,1,p,3);}
         if(time_counter_144>=150){next_sequence_block();return;}
     }
     if(sequence_index_13e==2 && frame_index_140<=1){decelerate(static_cast<double>(0.1f),false);spell_ground_particles(853,60,-10.0,10.0,3.0f);}

@@ -2,6 +2,7 @@
 // Evidence: docs/TENSHI_OBJECT_UPDATE_2026_10_25.md.
 
 #include "TenshiObjectUpdate.hpp"
+#include "battle/GlobalBattlePairState.hpp"
 
 #include <math.h>
 
@@ -2628,8 +2629,8 @@ void TenshiObjectUpdateView::update_action_state()
     case 997:
         switch (sequence_index_13e) {
         case 0:
-            if (x_ec > g_update_right && facing_104*velocity_x_f4 > 0.0) velocity_x_f4 *= -1.0;
-            if (x_ec < g_update_left && facing_104*velocity_x_f4 < 0.0) velocity_x_f4 *= -1.0;
+            if (x_ec > g_global_battle_setup_state.viewport_right_64 && facing_104*velocity_x_f4 > 0.0) velocity_x_f4 *= -1.0;
+            if (x_ec < g_global_battle_setup_state.viewport_left_5c && facing_104*velocity_x_f4 < 0.0) velocity_x_f4 *= -1.0;
             velocity_y_f8 -= 0.25;
             field_108 = 3;
             field_10c = 45;

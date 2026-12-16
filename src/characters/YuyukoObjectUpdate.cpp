@@ -1,6 +1,7 @@
 // Complete manual JP1.06a56F700 source hypothesis; not canonically exact.
 // Evidence: docs/YUYUKO_OBJECT_UPDATE_2026_10_25.md.
 #include "characters/YuyukoObjectUpdate.hpp"
+#include "battle/GlobalBattlePairState.hpp"
 namespace th105 {
 #define D(v) static_cast<double>(v)
 #define RND(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
@@ -255,7 +256,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 PACKET(p216, 0, 0, 13);
                 spawn_unparented(810, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p216), 3);
             }
-            if (x_ec >= g_update_right || x_ec <= g_update_left || y_f0 >= g_update_top) {
+            if (x_ec >= g_global_battle_setup_state.viewport_right_64 || x_ec <= g_global_battle_setup_state.viewport_left_5c || y_f0 >= g_global_battle_setup_state.viewport_top_60) {
                 retire();
                 owner_348->dispatch_character_wave_handle(11);
                 field_374 = -atan2_degrees((target_170->y_f0+100.0)-y_f0, facing_104*(target_170->x_ec-x_ec));
@@ -369,7 +370,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 PACKET(p192, 0, 0, 13);
                 spawn_unparented(811, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p192), 3);
             }
-            if (!(x_ec >= g_update_right || x_ec <= g_update_left || y_f0 >= g_update_top)) {
+            if (!(x_ec >= g_global_battle_setup_state.viewport_right_64 || x_ec <= g_global_battle_setup_state.viewport_left_5c || y_f0 >= g_global_battle_setup_state.viewport_top_60)) {
                 MOVE();
                 break;
             }
@@ -1686,7 +1687,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 PACKET(p276, 0, 0, 13);
                 spawn_unparented(856, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p276), 3);
             }
-            if (x_ec >= g_update_right || x_ec <= g_update_left || y_f0 >= g_update_top) {
+            if (x_ec >= g_global_battle_setup_state.viewport_right_64 || x_ec <= g_global_battle_setup_state.viewport_left_5c || y_f0 >= g_global_battle_setup_state.viewport_top_60) {
                 retire();
                 owner_348->dispatch_character_wave_handle(11);
                 field_374 = -atan2_degrees((target_170->y_f0+100.0)-y_f0, facing_104*(target_170->x_ec-x_ec));
@@ -1987,9 +1988,9 @@ void YuyukoObjectUpdateView::update_action_state()
                 PACKET(p132, 0, 0, 3);
                 spawn_unparented(901, (RND(50)-25.0)+x_ec, (RND(50)-25.0)+y_f0, static_cast<unsigned char>(facing_104), -1, reinterpret_cast<const unsigned*>(p132), 3);
             }
-            if (x_ec >= g_update_right || x_ec <= g_update_left || y_f0 >= g_update_top || y_f0 <= 0.0) {
-                if (x_ec >= g_update_right || x_ec <= g_update_left) velocity_x_f4 = -velocity_x_f4;
-                if (y_f0 >= g_update_top || y_f0 <= 0.0) velocity_y_f8 = -velocity_y_f8;
+            if (x_ec >= g_global_battle_setup_state.viewport_right_64 || x_ec <= g_global_battle_setup_state.viewport_left_5c || y_f0 >= g_global_battle_setup_state.viewport_top_60 || y_f0 <= 0.0) {
+                if (x_ec >= g_global_battle_setup_state.viewport_right_64 || x_ec <= g_global_battle_setup_state.viewport_left_5c) velocity_x_f4 = -velocity_x_f4;
+                if (y_f0 >= g_global_battle_setup_state.viewport_top_60 || y_f0 <= 0.0) velocity_y_f8 = -velocity_y_f8;
                 params_340[0] = -atan2_degrees(velocity_y_f8, velocity_x_f4);
                 owner_348->dispatch_character_wave_handle(11);
                 int n = 0;

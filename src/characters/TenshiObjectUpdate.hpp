@@ -289,7 +289,7 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
 float __cdecl atan2_degrees(float y, float x);
 float __cdecl square_float_value(float value);
 
-extern float g_update_left, g_update_right, g_update_top;
+
 extern int g_update_weather, g_update_selector;
 extern unsigned char g_update_mode;
 

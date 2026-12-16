@@ -6,7 +6,7 @@
 namespace th105 {
 
 extern int g_match_identifier;
-extern float g_update_left, g_update_right, g_update_top;
+
 
 class YukariUpdateMotionView {
 public:

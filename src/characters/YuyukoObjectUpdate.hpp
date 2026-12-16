@@ -5,7 +5,7 @@
 
 namespace th105 {
 
-extern float g_update_left, g_update_right, g_update_top;
+
 extern int g_match_identifier;
 
 class YuyukoUpdateMotionView {

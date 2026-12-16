@@ -1,4 +1,5 @@
 #include "SecondaryAnimationRender.hpp"
+#include "battle/GlobalBattlePairState.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "ui/Title.hpp"
 
@@ -16,11 +17,6 @@ extern "C" SecondaryAnimationPoint *__stdcall D3DXVec2Hermite(
 extern "C" SecondaryAnimationPoint *__stdcall D3DXVec2Normalize(
     SecondaryAnimationPoint *destination,
     const SecondaryAnimationPoint *source);
-
-extern float g_secondary_animation_x_offset;
-extern float g_secondary_animation_y_origin;
-extern float g_secondary_animation_scale;
-
 
 void SecondaryAnimationRenderRuntimeView::set_vertex_color(unsigned int color)
 {
@@ -303,9 +299,9 @@ void SecondaryAnimationRenderRuntimeView::render_secondary()
     if (point_count <= 2)
         return;
 
-    float x_offset = g_secondary_animation_x_offset;
-    float y_origin = g_secondary_animation_y_origin;
-    float scale = g_secondary_animation_scale;
+    float x_offset = g_global_battle_setup_state.source_0c;
+    float y_origin = g_global_battle_setup_state.source_10;
+    float scale = g_global_battle_setup_state.mirrored_14;
     for (unsigned int i = 0; i < point_count; ++i) {
         vertices_50[i].x = (points_3c[i].x + x_offset) * scale;
         vertices_50[i].y = (y_origin - points_3c[i].y) * scale;

@@ -1,6 +1,7 @@
 // Canonical exact JP1.06a 0x0058DB80 YukariObject slot +0x28 action-state update root.
 // Evidence: docs/YUKARI_OBJECT_UPDATE_2026_10_25.md.
 #include "characters/YukariObjectUpdate.hpp"
+#include "battle/GlobalBattlePairState.hpp"
 #include <math.h>
 namespace th105 {
 #define D(v) static_cast<double>(v)
@@ -1277,15 +1278,15 @@ void YukariObjectUpdateView::update_action_state()
                 STEP();
                 if (params_340[0] == 0.0) {
                     y_f0 = 0;
-                    if (facing_104 != 0 && x_ec >= g_update_right) {
-                        x_ec = g_update_right;
+                    if (facing_104 != 0 && x_ec >= g_global_battle_setup_state.viewport_right_64) {
+                        x_ec = g_global_battle_setup_state.viewport_right_64;
                         params_340[0] = -90;
                         byte_184 = 1;
                         field_180 = 0;
                         ++word_364;
                     }
-                    if (facing_104 == -1 && x_ec <= g_update_left) {
-                        x_ec = g_update_left;
+                    if (facing_104 == -1 && x_ec <= g_global_battle_setup_state.viewport_left_5c) {
+                        x_ec = g_global_battle_setup_state.viewport_left_5c;
                         params_340[0] = -90;
                         byte_184 = 1;
                         field_180 = 0;
@@ -1293,10 +1294,10 @@ void YukariObjectUpdateView::update_action_state()
                     }
                 }
                 if (params_340[0] == -90.0f) {
-                    if (facing_104 != 0) x_ec = g_update_right;
-                    if (facing_104 == -1) x_ec = g_update_left;
-                    if (y_f0 >= g_update_top) {
-                        y_f0 = g_update_top;
+                    if (facing_104 != 0) x_ec = g_global_battle_setup_state.viewport_right_64;
+                    if (facing_104 == -1) x_ec = g_global_battle_setup_state.viewport_left_5c;
+                    if (y_f0 >= g_global_battle_setup_state.viewport_top_60) {
+                        y_f0 = g_global_battle_setup_state.viewport_top_60;
                         params_340[0] = 180;
                         byte_184 = 1;
                         field_180 = 0;
@@ -1304,16 +1305,16 @@ void YukariObjectUpdateView::update_action_state()
                     }
                 }
                 if (params_340[0] == 180.0f) {
-                    y_f0 = g_update_top;
-                    if (facing_104 == -1 && x_ec >= g_update_right) {
-                        x_ec = g_update_right;
+                    y_f0 = g_global_battle_setup_state.viewport_top_60;
+                    if (facing_104 == -1 && x_ec >= g_global_battle_setup_state.viewport_right_64) {
+                        x_ec = g_global_battle_setup_state.viewport_right_64;
                         params_340[0] = 90;
                         byte_184 = 1;
                         field_180 = 0;
                         ++word_364;
                     }
-                    if (facing_104 == 1 && x_ec <= g_update_left) {
-                        x_ec = g_update_left;
+                    if (facing_104 == 1 && x_ec <= g_global_battle_setup_state.viewport_left_5c) {
+                        x_ec = g_global_battle_setup_state.viewport_left_5c;
                         params_340[0] = 90;
                         byte_184 = 1;
                         field_180 = 0;
@@ -1321,8 +1322,8 @@ void YukariObjectUpdateView::update_action_state()
                     }
                 }
                 if (params_340[0] == 90.0f) {
-                    if (facing_104 == -1) x_ec = g_update_right;
-                    if (facing_104 == 1) x_ec = g_update_left;
+                    if (facing_104 == -1) x_ec = g_global_battle_setup_state.viewport_right_64;
+                    if (facing_104 == 1) x_ec = g_global_battle_setup_state.viewport_left_5c;
                     if (y_f0 <= 0.0) {
                         y_f0 = 0;
                         params_340[0] = 0;
@@ -1469,7 +1470,7 @@ void YukariObjectUpdateView::update_action_state()
         case 1:
         case 2:
             {
-                if ((facing_104*velocity_x_f4 > 0.0 && x_ec >= g_update_right) || (facing_104*velocity_x_f4 < 0.0 && x_ec <= g_update_left)) {
+                if ((facing_104*velocity_x_f4 > 0.0 && x_ec >= g_global_battle_setup_state.viewport_right_64) || (facing_104*velocity_x_f4 < 0.0 && x_ec <= g_global_battle_setup_state.viewport_left_5c)) {
                     velocity_x_f4 = -velocity_x_f4;
                     owner_348->dispatch_character_wave_handle(57);
                 }
@@ -1534,34 +1535,34 @@ void YukariObjectUpdateView::update_action_state()
                 PACKET(p168, RND(360), RND(30)*D(0.1f)+2.0, 1);
                 SPAWN(855, 1, p168);
             }
-            if (x_ec >= g_update_right && params_340[0] == 0.0) {
+            if (x_ec >= g_global_battle_setup_state.viewport_right_64 && params_340[0] == 0.0) {
                 PACKET(p360, 90, 6, 3);
                 p360[3] = 1;
-                spawn_unparented(855, g_update_right, y_f0, 1, 1, reinterpret_cast<const unsigned*>(p360), 4);
+                spawn_unparented(855, g_global_battle_setup_state.viewport_right_64, y_f0, 1, 1, reinterpret_cast<const unsigned*>(p360), 4);
                 p360[0] = -90;
-                spawn_unparented(855, g_update_right, y_f0, 1, 1, reinterpret_cast<const unsigned*>(p360), 4);
+                spawn_unparented(855, g_global_battle_setup_state.viewport_right_64, y_f0, 1, 1, reinterpret_cast<const unsigned*>(p360), 4);
                 {
                     retire();
                     return;
                 }
             }
-            if (x_ec <= g_update_left && params_340[0] == 180.0f) {
+            if (x_ec <= g_global_battle_setup_state.viewport_left_5c && params_340[0] == 180.0f) {
                 PACKET(p344, 90, 6, 3);
                 p344[3] = -1;
-                spawn_unparented(855, g_update_left, y_f0, 1, 1, reinterpret_cast<const unsigned*>(p344), 4);
+                spawn_unparented(855, g_global_battle_setup_state.viewport_left_5c, y_f0, 1, 1, reinterpret_cast<const unsigned*>(p344), 4);
                 p344[0] = -90;
-                spawn_unparented(855, g_update_left, y_f0, 1, 1, reinterpret_cast<const unsigned*>(p344), 4);
+                spawn_unparented(855, g_global_battle_setup_state.viewport_left_5c, y_f0, 1, 1, reinterpret_cast<const unsigned*>(p344), 4);
                 {
                     retire();
                     return;
                 }
             }
-            if (y_f0 >= g_update_top && params_340[0] == -90.0f) {
+            if (y_f0 >= g_global_battle_setup_state.viewport_top_60 && params_340[0] == -90.0f) {
                 PACKET(p328, 0, 6, 3);
                 p328[3] = 2;
-                spawn_unparented(855, x_ec, g_update_top, 1, 1, reinterpret_cast<const unsigned*>(p328), 4);
+                spawn_unparented(855, x_ec, g_global_battle_setup_state.viewport_top_60, 1, 1, reinterpret_cast<const unsigned*>(p328), 4);
                 p328[0] = 180;
-                spawn_unparented(855, x_ec, g_update_top, 1, 1, reinterpret_cast<const unsigned*>(p328), 4);
+                spawn_unparented(855, x_ec, g_global_battle_setup_state.viewport_top_60, 1, 1, reinterpret_cast<const unsigned*>(p328), 4);
                 {
                     retire();
                     return;
@@ -1608,38 +1609,38 @@ void YukariObjectUpdateView::update_action_state()
             }
             if (params_340[3] == -2.0f) {
                 y_f0 = 0;
-                if (x_ec >= g_update_right && velocity_x_f4 > 0.0) {
-                    x_ec = g_update_right;
+                if (x_ec >= g_global_battle_setup_state.viewport_right_64 && velocity_x_f4 > 0.0) {
+                    x_ec = g_global_battle_setup_state.viewport_right_64;
                     velocity_x_f4 = -velocity_x_f4;
                     byte_184 = 1;
                     field_180 = 0;
                 }
-                if (x_ec <= g_update_left && velocity_x_f4 < 0.0) {
-                    x_ec = g_update_left;
+                if (x_ec <= g_global_battle_setup_state.viewport_left_5c && velocity_x_f4 < 0.0) {
+                    x_ec = g_global_battle_setup_state.viewport_left_5c;
                     velocity_x_f4 = -velocity_x_f4;
                     byte_184 = 1;
                     field_180 = 0;
                 }
             }
             if (params_340[3] == 2.0f) {
-                y_f0 = g_update_top;
-                if (x_ec >= g_update_right && velocity_x_f4 > 0.0) {
-                    x_ec = g_update_right;
+                y_f0 = g_global_battle_setup_state.viewport_top_60;
+                if (x_ec >= g_global_battle_setup_state.viewport_right_64 && velocity_x_f4 > 0.0) {
+                    x_ec = g_global_battle_setup_state.viewport_right_64;
                     velocity_x_f4 = -velocity_x_f4;
                     byte_184 = 1;
                     field_180 = 0;
                 }
-                if (x_ec <= g_update_left && velocity_x_f4 < 0.0) {
-                    x_ec = g_update_left;
+                if (x_ec <= g_global_battle_setup_state.viewport_left_5c && velocity_x_f4 < 0.0) {
+                    x_ec = g_global_battle_setup_state.viewport_left_5c;
                     velocity_x_f4 = -velocity_x_f4;
                     byte_184 = 1;
                     field_180 = 0;
                 }
             }
             if (params_340[3] == 1.0) {
-                x_ec = g_update_right;
-                if (y_f0 >= g_update_top && velocity_y_f8 > 0.0) {
-                    y_f0 = g_update_top;
+                x_ec = g_global_battle_setup_state.viewport_right_64;
+                if (y_f0 >= g_global_battle_setup_state.viewport_top_60 && velocity_y_f8 > 0.0) {
+                    y_f0 = g_global_battle_setup_state.viewport_top_60;
                     velocity_y_f8 = -velocity_y_f8;
                     byte_184 = 1;
                     field_180 = 0;
@@ -1652,9 +1653,9 @@ void YukariObjectUpdateView::update_action_state()
                 }
             }
             if (params_340[3] == -1.0f) {
-                x_ec = g_update_left;
-                if (y_f0 >= g_update_top && velocity_y_f8 > 0.0) {
-                    y_f0 = g_update_top;
+                x_ec = g_global_battle_setup_state.viewport_left_5c;
+                if (y_f0 >= g_global_battle_setup_state.viewport_top_60 && velocity_y_f8 > 0.0) {
+                    y_f0 = g_global_battle_setup_state.viewport_top_60;
                     velocity_y_f8 = -velocity_y_f8;
                     byte_184 = 1;
                     field_180 = 0;
@@ -1673,9 +1674,9 @@ void YukariObjectUpdateView::update_action_state()
             FADE(15, 15);
             {
                 if (params_340[0] == 0.0) y_f0 = 0;
-                if (params_340[0] == 180.0f) y_f0 = g_update_top;
-                if (params_340[0] == -90.0f) x_ec = g_update_right;
-                if (params_340[0] == 90.0f) x_ec = g_update_left;
+                if (params_340[0] == 180.0f) y_f0 = g_global_battle_setup_state.viewport_top_60;
+                if (params_340[0] == -90.0f) x_ec = g_global_battle_setup_state.viewport_right_64;
+                if (params_340[0] == 90.0f) x_ec = g_global_battle_setup_state.viewport_left_5c;
             }
             break;
         }
