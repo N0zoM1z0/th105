@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The current 85-source selection and pinned PNG/zlib providers
-compile, but LINK ends with 218 unresolved references and produces no game EXE. Use
+compile, but LINK ends with 217 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -118,8 +118,11 @@ handle for it. The title render path draws the design and menu instead.
 
 The bitmap loader now reads the live palette pointer at `0x006FA25C`, part
 of the eight-byte object at `0x006FA258`; its CRT cleanup matches the target
-at `0x006BEE40`. Next, route Select's palette and texture calls to the real
-owners and link the design/sprite renderers.
+at `0x006BEE40`. Select's constructor and portrait binding now call the
+real texture loader directly. The full Select constructor still matches its
+callable body, remote unwind code and unwind metadata
+(`build/game-link/select-texture/ctor-eh.json`). Next, connect the Select
+palette producer and link the design/sprite renderers.
 
 Audio playback and the remaining scene shells still need work. The end-to-end
 smoke must reach the title menu and a local match.

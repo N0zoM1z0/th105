@@ -21,11 +21,11 @@ CSelect::CSelect()
 {
  unsigned width,height;
  char path[260];char name[128];
- background_2b4=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(select_ctor_bg,&width,&height);
+ background_2b4=g_title_resource_manager.load_texture(select_ctor_bg,&width,&height);
  background_2b8.set_texture(background_2b4,0,0,width,height);
- names_34c=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(select_ctor_names,&width,&height);
+ names_34c=g_title_resource_manager.load_texture(select_ctor_names,&width,&height);
  names_350.set_texture(names_34c,0,0,256,64);
- random_names_3f4=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(select_ctor_rnd_names,&width,&height);
+ random_names_3f4=g_title_resource_manager.load_texture(select_ctor_rnd_names,&width,&height);
  random_names_3f8.set_texture(random_names_3f4,0,0,256,64);
  character_design_150.load(select_ctor_character_design);
  int flags;
@@ -50,14 +50,14 @@ CSelect::CSelect()
  choice_count_094=choices_098.size();
  for(int i=0;i<2;++i) {
   wsprintfA(path,select_ctor_cursor_format,i+1);
-  cursor_textures_184[i]=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(path,&width,&height);
+  cursor_textures_184[i]=g_title_resource_manager.load_texture(path,&width,&height);
   cursor_images_18c[i].set_texture(cursor_textures_184[i],0,0,width,height);
   character_design_150.find_object(&slots_5fc[i],i+200);
   character_design_150.bind_object_alt(&slots_604[i],i+300);
  }
  character_design_150.find_object(&anchor_618,400);
- back_textures_61c[0]=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(select_ctor_back1,&width,&height);
- back_textures_61c[1]=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(select_ctor_back2,&width,&height);
+ back_textures_61c[0]=g_title_resource_manager.load_texture(select_ctor_back1,&width,&height);
+ back_textures_61c[1]=g_title_resource_manager.load_texture(select_ctor_back2,&width,&height);
  for(int i=0;i<2;++i) {
   back_images_624[i].set_texture(back_textures_61c[i],0,0,width,height);
   back_images_624[i].reset_transform();back_images_624[i].translate(anchor_618->x,anchor_618->y,0);
@@ -65,13 +65,13 @@ CSelect::CSelect()
  background_design_1984.load(select_ctor_bg_design);
  for(int i=0;i<choice_count_094;++i) {
   wsprintfA(path,select_ctor_bg_picture_format,choices_098[i]);
-  pictures_19b8[i]=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(path,&width,&height);
+  pictures_19b8[i]=g_title_resource_manager.load_texture(path,&width,&height);
   picture_images_1a38[i].set_texture(pictures_19b8[i],0,0,width,height);
   wsprintfA(path,select_ctor_bg_name_format,choices_098[i]);
-  names_19f8[i]=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(path,&width,&height);
+  names_19f8[i]=g_title_resource_manager.load_texture(path,&width,&height);
   name_images_2378[i].set_texture(names_19f8[i],0,0,width,height);
  }
- music_2ccc=reinterpret_cast<SelectTextureCall *>(&g_title_resource_manager)->load_texture(select_ctor_music,&width,&height);
+ music_2ccc=g_title_resource_manager.load_texture(select_ctor_music,&width,&height);
  music_2cd0.set_texture(music_2ccc,0,0,512,16);
  background_design_1984.find_object(&background_anchor_2cc4,100);
  background_design_1984.find_object(&background_anchor_2cc8,200);

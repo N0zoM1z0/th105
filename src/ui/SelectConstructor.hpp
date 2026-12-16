@@ -21,8 +21,6 @@ struct SelectEffectCall {
  virtual void slot00();virtual void load_04(const char *,unsigned);
  virtual void slot08();virtual void *spawn_0c(int,float,float,unsigned char,unsigned char,int);
 };
-// 404C90 writes/returns the hidden four-byte class result and RET16.
-struct SelectTextureCall { DesignTextureHandle load_texture(const char *,unsigned *,unsigned *); };
 struct SelectPaletteCall { void load_palette(const char *,const unsigned char *,int); };
 extern bool g_bootstrap_mode;
 extern "C" const int select_ids_6208[],select_ids_6248[],select_ids_6288[];
