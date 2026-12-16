@@ -45,19 +45,6 @@ void EndingConstructorView::on_scene_enter(int)
     cluster_04.load_script(ending_staffroll_path);
 }
 
-class CLoadingConstructorView : public IScene {
-public:
-    CLoadingConstructorView();
-    virtual ~CLoadingConstructorView();
-    virtual int update();
-
-    DesignTextureHandle texture_04;
-    CSprite sprite_08;
-    unsigned char reserved_9c[8];
-    std::deque<unsigned char> queue_a4;
-    unsigned short timer_b8;
-};
-
 class NetworkSessionSceneControl {
 public:
     virtual void slot_00();
@@ -96,21 +83,6 @@ EndingConstructorView::EndingConstructorView()
     alpha_97 = 0;
 }
 
-CLoadingConstructorView::CLoadingConstructorView()
-{
-    unsigned loaded;
-    texture_04.value = *g_title_resource_manager.load_texture(
-        &loaded, "data/scene/logo/0002.bmp", 0, 0);
-    sprite_08.set_texture(texture_04, 0, 0, 128, 32);
-    start_async_engine_scene_load(3);
-}
-
-int CLoadingConstructorView::update()
-{
-    ++timer_b8;
-    return (get_async_scene_load_request() != 0) + 5;
-}
-
 CLoadingWatchConstructorView::CLoadingWatchConstructorView()
 {
     unsigned loaded;
@@ -129,10 +101,6 @@ typedef char SceneRenderClusterOwner93_size[
     sizeof(SceneRenderClusterOwner93) == 0x93 ? 1 : -1];
 typedef char Ending_alpha_offset[
     offsetof(EndingConstructorView, alpha_97) == 0x97 ? 1 : -1];
-typedef char Loading_queue_offset[
-    offsetof(CLoadingConstructorView, queue_a4) == 0xA4 ? 1 : -1];
-typedef char Loading_timer_offset[
-    offsetof(CLoadingConstructorView, timer_b8) == 0xB8 ? 1 : -1];
 typedef char Watch_state_offset[
     offsetof(CLoadingWatchConstructorView, state_a0) == 0xA0 ? 1 : -1];
 

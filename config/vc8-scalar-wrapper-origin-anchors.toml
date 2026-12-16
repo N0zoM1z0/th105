@@ -1797,8 +1797,8 @@ type_name = ".?AVEnding@@"
 [[anchors]]
 address = "0x0041F620"
 size = 30
-unit = "gpt-web-scene-lifetime-wave"
-symbol_base = "??_GCLoadingLifetimeView@th105@@UAEPAXI@Z"
+unit = "exact-first-loading-scene"
+symbol_base = "??_GCLoading@@UAEPAXI@Z"
 sha256 = "a5ddd70a73f5b4a2a1b536564d17aa5cb2411510f325cde88f6a7444d30fbb9a"
 
 [[anchors.owners]]

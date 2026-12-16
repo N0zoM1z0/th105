@@ -143,7 +143,7 @@ calculate_descriptor_scaled_quantity_1c
 calculate_descriptor_scaled_quantity_20
 reset_info_manager_indexed_entry
 initialize_collision_list
-map_battle_setup_state_to_scene
+CLoadingSV_update
 CTitle_on_scene_exit
 CSelectScenario_on_scene_exit
 update_common_fighter_state_window
@@ -384,7 +384,7 @@ CFade_render
 Ending_render
 CLogo_render
 Opening_render
-CLoadingSV_render
+CLoading_render
 CBattle_ctor
 CBattle_dtor
 CBattleSV_ctor
@@ -1433,7 +1433,7 @@ CSelectNetwork_on_scene_enter
 CSelectCL_update_network_selection
 CSelectSV_update_network_selection
 CSelect_bind_character_portrait
-CLoadingCL_update_scene_mapping
+CLoadingCL_update
 ReplayStorage_ctor
 CInputManagerEx_ctor
 DirectSoundResource_load_wave

@@ -2,17 +2,15 @@
 #include "ui/TitleScene.hpp"
 #include "ui/Opening.hpp"
 #include "ui/Logo.hpp"
+#include "ui/LoadingScene.hpp"
 #include "ui/SelectNetworkScenes.hpp"
 
 namespace th105 {
 
-struct CLoading { unsigned char bytes[0x0BC]; CLoading(); };
 struct CSelectScenario { unsigned char bytes[0x3EC]; CSelectScenario(); };
 struct CBattle { unsigned char bytes[0x08]; CBattle(); };
 struct Ending { unsigned char bytes[0x98]; Ending(); };
-struct CLoadingSV { unsigned char bytes[0x0BC]; CLoadingSV(); };
 struct CBattleSV { unsigned char bytes[0x0C]; CBattleSV(); };
-struct CLoadingCL { unsigned char bytes[0x0BC]; CLoadingCL(); };
 struct CBattleCL { unsigned char bytes[0x0C]; CBattleCL(); };
 struct CLoadingWatch { unsigned char bytes[0x0A4]; CLoadingWatch(); };
 struct CBattleWatch { unsigned char bytes[0x08]; CBattleWatch(); };

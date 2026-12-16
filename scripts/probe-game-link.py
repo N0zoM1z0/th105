@@ -39,7 +39,6 @@ engine/RenderStatePolicy.cpp
 engine/RenderPairState.cpp
 engine/LinePrimitive.cpp
 engine/RectanglePrimitive.cpp
-engine/SceneBase.cpp
 engine/SceneManagerRuntime.cpp
 engine/SceneFactoryRuntime.cpp
 engine/SceneFrameUpdate.cpp
@@ -53,6 +52,7 @@ ui/AsyncSceneLoad.cpp
 ui/SceneTransitionState.cpp
 ui/SceneFadeOverlay.cpp
 ui/Logo.cpp
+ui/LoadingScene.cpp
 ui/SceneConstructorWave.cpp
 ui/SceneLifetimeWave.cpp
 ui/SceneRenderClusterConstructor.cpp

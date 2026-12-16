@@ -147,7 +147,7 @@ calculate_descriptor_scaled_quantity_1c,0x0045C0B0,function
 calculate_descriptor_scaled_quantity_20,0x0045C0E0,function
 reset_info_manager_indexed_entry,0x0046A8A0,function
 initialize_collision_list,0x0046B1D0,function
-map_battle_setup_state_to_scene,0x00426280,function
+CLoadingSV_update,0x00426280,function
 CTitle_on_scene_exit,0x00425720,function
 CSelectScenario_on_scene_exit,0x0041FB70,function
 update_common_fighter_state_window,0x0045B0F0,function
@@ -473,7 +473,7 @@ CFade_render,0x0041E290,function
 Ending_render,0x0041E920,function
 CLogo_render,0x0041F6A0,function
 Opening_render,0x0041F8A0,function
-CLoadingSV_render,0x0041F410,function
+CLoading_render,0x0041F410,function
 CBattle_ctor,0x0041DF60,function
 CBattle_dtor,0x0041DF70,function
 CBattle_scalar_deleting_destructor,0x0041E770,function
@@ -1635,7 +1635,7 @@ CSelectNetwork_on_scene_enter,0x004264B0,function
 CSelectCL_update_network_selection,0x00426580,function
 CSelectSV_update_network_selection,0x004262A0,function
 CSelect_bind_character_portrait,0x0041FB80,function
-CLoadingCL_update_scene_mapping,0x00426490,function
+CLoadingCL_update,0x00426490,function
 ReplayStorage_ctor,0x0043F1B0,function
 CInputManagerEx_ctor,0x0042C930,function
 DirectSoundResource_load_wave,0x004184B0,function

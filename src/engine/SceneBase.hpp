@@ -19,9 +19,6 @@ class CSceneBase : public IScene {
 public:
     CSceneBase() : fade_04(g_application_state.fade_078) {}
 
-    int advance_battle_setup_state();
-    int map_battle_setup_state_to_scene();
-
     CFade *fade_04;
 };
 

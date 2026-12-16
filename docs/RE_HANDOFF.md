@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The current 131-source selection and pinned PNG/zlib/Xiph
-providers compile, but LINK ends with 99 unresolved references and produces
+providers compile, but LINK ends with 94 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -210,9 +210,17 @@ does not launch the full game. The score constructor/destructor, CRT entries
 and unwind regions, and the full Opening update switch payload match the
 target (`build/game-link/opening-bgm/owned-extents.log`).
 
-Next, connect player-slot/bootstrap resources and the local loading scene.
-The complete game smoke still needs to reach the title menu, respond to input,
-and enter a local match.
+The scene factory now uses the shared 0xBC-byte `CLoading` for the local
+loading screen and its SV/CL variants. The base loads `0002.bmp`, starts async
+request 3 and renders the pulsing sprite; the network variants only remap
+the base update result. The focused comparisons, all three vtables and
+RTTI graphs, and 240 bytes of constructor/destructor EH matched
+(`build/game-link/loading-scene/`). The loading worker's battle setup still
+needs its providers before this screen can complete a real transition.
+
+Next, connect player-slot and bootstrap resources, then resolve the async
+local battle setup and match scene. The complete game smoke still needs to
+reach the title menu, respond to input, and enter a local match.
 
 ## Paused: last function match
 

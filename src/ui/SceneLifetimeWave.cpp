@@ -22,16 +22,6 @@ public:
     unsigned char alpha_97;
 };
 
-class CLoadingLifetimeView : public IScene {
-public:
-    virtual ~CLoadingLifetimeView();
-    unsigned texture_04;
-    CSprite sprite_08;
-    unsigned char reserved_9c[8];
-    std::deque<unsigned char> queue_a4;
-    unsigned short timer_b8;
-};
-
 class CLoadingWatchLifetimeView : public IScene {
 public:
     virtual ~CLoadingWatchLifetimeView();
@@ -43,13 +33,9 @@ public:
 };
 
 EndingLifetimeView::~EndingLifetimeView() { cluster_04.cleanup(); }
-CLoadingLifetimeView::~CLoadingLifetimeView() { g_title_resource_manager.release_title_resource_handle(texture_04); }
 CLoadingWatchLifetimeView::~CLoadingWatchLifetimeView() { g_title_resource_manager.release_title_resource_handle(texture_04); }
 
 typedef char Ending_alpha_off[offsetof(EndingLifetimeView,alpha_97)==0x97?1:-1];
-typedef char Loading_queue_off[offsetof(CLoadingLifetimeView,queue_a4)==0xa4?1:-1];
-typedef char Loading_size[sizeof(CLoadingLifetimeView)==0xbc?1:-1];
-typedef char Loading_timer_off[offsetof(CLoadingLifetimeView,timer_b8)==0xb8?1:-1];
 typedef char Watch_timer_off[offsetof(CLoadingWatchLifetimeView,timer_9c)==0x9c?1:-1];
 
 } // namespace th105
