@@ -6,6 +6,13 @@
 
 namespace th105 {
 
+RenderModeManager::RenderModeManager() : state_0c()
+{
+    state_0c.state_23_14 = 4; // D3DCMP_LESSEQUAL
+}
+
+RenderModeManager g_render_mode_manager;
+
 bool RenderModeManager::begin_frame()
 {
     if (TryEnterCriticalSection(

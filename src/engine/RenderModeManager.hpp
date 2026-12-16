@@ -39,6 +39,8 @@ struct RenderModeState28 {
 };
 
 struct RenderModeManager : DeviceResetListener {
+    RenderModeManager();
+
     D3DDevice9 *device_04;
     unsigned unknown_08;
     RenderModeState28 state_0c;
@@ -97,6 +99,8 @@ bool present_d3d_frame();
 
 typedef char RenderModeState_size_must_be_0x1c[
     sizeof(RenderModeState28) == 0x1c ? 1 : -1];
+typedef char RenderModeManager_size_must_be_0x34[
+    sizeof(RenderModeManager) == 0x34 ? 1 : -1];
 typedef char RenderModeManager_device_offset_must_be_0x04[
     offsetof(RenderModeManager, device_04) == 0x04 ? 1 : -1];
 typedef char RenderModeManager_state_offset_must_be_0x0c[

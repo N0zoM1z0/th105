@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 75-source selection compiles, but LINK ends with
-247 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 77-source selection compiles, but LINK ends with
+243 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -79,7 +79,17 @@ The probe now generates short COFF libraries for `d3d9.dll` and `d3dx9_33.dll`.
 A separate VC8 smoke matched all five target imports by name and called them
 under Wine (`build/game-link/dx-imports/`).
 
-Next, wire the renderer and texture service to real storage and providers.
+The renderer now owns `g_render_mode_manager` and links the native lost/reset,
+primitive, sampler and present paths. The VC8 COFF object reproduces all 52
+initialized bytes after vptr relocation and both virtual slot targets. Its
+initial depth comparison is `D3DCMP_LESSEQUAL` (`build/game-link/render-mode/`).
+
+Next, wire the texture service at `0x00702798` to its concrete manager/cache
+lifetime and the title texture loader. For Select's palette, `0x006FA258`
+is mutable format/data storage: the bitmap loader reads the palette pointer
+at `0x006FA25C`, and the unrelated critical section starts at `0x006FA260`.
+Do not link the 16-byte comparison prefix as a constant.
+
 Audio playback and the remaining scene shells still need work. The end-to-end
 smoke must reach the title menu and a local match.
 

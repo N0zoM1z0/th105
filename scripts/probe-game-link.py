@@ -31,8 +31,11 @@ engine/D3DBackendReset.cpp
 engine/D3DBackendListenerRemoval.cpp
 engine/RenderModeManager.cpp
 engine/RenderModeInitialize.cpp
+engine/RenderModeLost.cpp
+engine/RenderPrimitives.cpp
 engine/RenderStatePolicy.cpp
 engine/RenderPairState.cpp
+engine/LinePrimitive.cpp
 engine/RectanglePrimitive.cpp
 engine/SceneBase.cpp
 engine/SceneManagerRuntime.cpp
@@ -40,7 +43,6 @@ engine/SceneFactoryRuntime.cpp
 engine/SceneFrameUpdate.cpp
 engine/SceneResourceBootstrap.cpp
 engine/SceneResourceShutdown.cpp
-engine/FramePresent.cpp
 engine/Mt19937.cpp
 engine/AngleLookup.cpp
 ui/RenderSceneConsumers.cpp
