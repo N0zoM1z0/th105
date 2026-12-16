@@ -4,7 +4,7 @@ extern unsigned char g_battle_transition_mode;
 extern int g_event_runtime_state;
 int __cdecl selector_random_roll(int);
 float __cdecl lookup_orientation_sine(int);
-extern "C" float __cdecl lookup_orientation_cosine(int);
+float __cdecl lookup_orientation_cosine(int);
 float __cdecl lookup_orientation_cosine_quantized_abs(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
 struct WeatherMotionView { void set_components(float, float); };

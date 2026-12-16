@@ -1,4 +1,5 @@
 #include "BattleManagerStory.hpp"
+#include "BattleManagerBase.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
 #include "../ui/SceneTransitionState.hpp"
@@ -39,7 +40,7 @@ extern short g_info_mode_value_6fa88c;
 void CBattleManagerStory::reset_info_mode_and_present_471580()
 {
     g_info_mode_value_6fa88c = 0;
-    update_presentation_46b160_view();
+    reinterpret_cast<CBattleManagerBase *>(this)->CBattleManagerBase::update_presentation();
 }
 
 int CBattleManagerStory::run_scenario_gate_471590()

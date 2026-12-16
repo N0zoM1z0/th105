@@ -1,5 +1,6 @@
 #include "Collision.hpp"
 #include "SharedBattlePhase.hpp"
+#include "BattleManagerBase.hpp"
 #include "FighterPhaseContext.hpp"
 #include "BattleObjectManagerRuntime.hpp"
 #include "SharedBattleRuntime.hpp"
@@ -45,10 +46,10 @@ void SharedBattlePhaseController::run_shared_battle_phase_sequence()
     g_battle_object_manager->phase_466a50();
 }
 
-void SharedBattlePhaseController::run_battle_phase_and_info_callback()
+void CBattleManagerBase::render_battle()
 {
     g_render_mode_manager.prepare_frame();
-    run_shared_battle_phase_sequence();
+    reinterpret_cast<SharedBattlePhaseController *>(this)->run_shared_battle_phase_sequence();
 
     InfoManagerPhaseView *manager =
         reinterpret_cast<InfoManagerPhaseView *>(g_info_manager);

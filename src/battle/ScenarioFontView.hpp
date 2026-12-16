@@ -14,18 +14,10 @@ typedef char ScenarioFontConfigColorOffset[
 typedef char ScenarioFontConfigHeightOffset[
     offsetof(ScenarioEffectConfig128, count_108) ==
     offsetof(TextFontConfig128, height_108) ? 1 : -1];
-typedef char ScenarioFontOwnerViewSize[
-    sizeof(ScenarioEffectOwner194) == sizeof(TextFontOwner194) ? 1 : -1];
-typedef char ScenarioFontOwnerConfigOffset[
-    offsetof(ScenarioEffectOwner194, config_00c) ==
-    offsetof(TextFontOwner194, config_00c) ? 1 : -1];
-typedef char ScenarioFontOwnerColorsOffset[
-    offsetof(ScenarioEffectOwner194, colors_154) ==
-    offsetof(TextFontOwner194, active_color_154) ? 1 : -1];
 
-inline TextFontOwner194 &scenario_font_owner(ScenarioEffectOwner194 &owner)
+inline TextFontOwner194 &scenario_font_owner(TextFontOwner194 &owner)
 {
-    return *reinterpret_cast<TextFontOwner194 *>(&owner);
+    return owner;
 }
 
 inline const TextFontConfig128 *scenario_font_config(

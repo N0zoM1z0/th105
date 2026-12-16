@@ -1,16 +1,7 @@
 #include "battle/GameMode.hpp"
+#include "battle/BattleManagerArcade.hpp"
 
 namespace th105 {
-
-struct NormalSceneManagerBootstrap {
-    unsigned char storage_000[0x5b4];
-    NormalSceneManagerBootstrap();
-};
-
-struct ArcadeSceneManagerBootstrap {
-    unsigned char storage_000[0x5c8];
-    ArcadeSceneManagerBootstrap();
-};
 
 struct InfoManagerNormalBootstrap {
     unsigned char storage_000[0x688];
@@ -43,35 +34,27 @@ struct BattlePhaseBlockBootstrap {
     ~BattlePhaseBlockBootstrap();
 };
 
-struct SceneRendererDeleteView {
-    virtual ~SceneRendererDeleteView();
-};
-
 struct InfoManagerDeleteView {
     virtual ~InfoManagerDeleteView();
 };
 
-extern NormalSceneManagerBootstrap *g_scene_renderer_normal;
 extern InfoManagerNormalBootstrap *g_info_manager_normal;
 extern StorySceneManagerBootstrap *g_story_scene_renderer;
 extern InfoManagerStoryBootstrap *g_story_info_manager;
 extern BattlePhaseBlockBootstrap *g_battle_phase_block_bootstrap;
-extern SceneRendererDeleteView *g_scene_renderer_delete;
 extern InfoManagerDeleteView *g_info_manager_delete;
 
 void __cdecl initialize_story_managers();
 
 void __cdecl initialize_normal_scene_managers()
 {
-    g_scene_renderer_normal = new NormalSceneManagerBootstrap;
+    g_scene_renderer = new CBattleManager;
     g_info_manager_normal = new InfoManagerNormalBootstrap;
 }
 
 void __cdecl initialize_arcade_scene_managers()
 {
-    g_scene_renderer_normal =
-        reinterpret_cast<NormalSceneManagerBootstrap *>(
-            new ArcadeSceneManagerBootstrap);
+    g_scene_renderer = new CBattleManagerArcade;
     g_info_manager_normal = new InfoManagerNormalBootstrap;
 }
 
@@ -84,9 +67,9 @@ void __cdecl initialize_story_scene_managers()
 
 void __cdecl destroy_scene_managers()
 {
-    if (g_scene_renderer_delete) {
-        delete g_scene_renderer_delete;
-        g_scene_renderer_delete = 0;
+    if (g_scene_renderer) {
+        delete g_scene_renderer;
+        g_scene_renderer = 0;
     }
     if (g_info_manager_delete) {
         delete g_info_manager_delete;

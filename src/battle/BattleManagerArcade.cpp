@@ -111,7 +111,7 @@ int CBattleManagerArcade::run_info_phase_pipeline_472f10()
             ->counter_494 += 1;
     }
 
-    if (phase_object_8c.status_08() <= 0) {
+    if (phase_object_8c.update() <= 0) {
         if (!progress.opponents_00.empty() &&
             fighter_0c->terminal_finalize_4eb == 0) {
             fade_bgm(1000, 0);

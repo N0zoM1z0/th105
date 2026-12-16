@@ -61,6 +61,7 @@ ui/PlayerSlotDeckView.cpp
 ui/PlayerSlotDeckSelection.cpp
 ui/AsyncSceneLoad.cpp
 ui/SharedSceneBootstrap.cpp
+ui/SceneManagerStorage.cpp
 ui/SharedSceneTeardown.cpp
 ui/SceneTransitionState.cpp
 ui/SceneFadeOverlay.cpp
@@ -344,10 +345,12 @@ LINK_ALIASES = (
      '?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00452E60
     ('?render@EndingRenderCluster93@th105@@QAEXXZ',
      '?render@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00450FC0
+    ('?g_scene_renderer@th105@@3PAUSceneRendererView@1@A',
+     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_scene_renderer@th105@@3PAUBattleSceneRendererView@1@A',
-     '?g_scene_renderer@th105@@3PAUSceneRendererView@1@A'),  # 0x006FBCA4
+     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_scene_renderer@th105@@3PAUBattleNetworkUpdateRenderer@1@A',
-     '?g_scene_renderer@th105@@3PAUSceneRendererView@1@A'),  # 0x006FBCA4
+     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
     ('?set_action@AnimationObject@@UAEXF@Z',
      '?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z'),  # 0x00435200
@@ -407,7 +410,7 @@ LINK_ALIASES = (
     ('?emit_info_effect_6609c0@InfoEffectUpdateView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z',
      '?emit@InfoEffectGlobalCalls@th105@@QAEPAVInfoEffectObject@@HMMHH@Z'),  # 0x006609C0
     ('?g_effect_scene_state@th105@@3PAUEffectSceneStateView@1@A',
-     '?g_scene_renderer@th105@@3PAUSceneRendererView@1@A'),  # 0x006FBCA4
+     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_info_effect_emitter@th105@@3PAUInfoEffectEmitterView@1@A',
      '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
     ('?g_info_visual_manager@th105@@3PAUInfoVisualManagerView@1@A',

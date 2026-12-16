@@ -9,15 +9,7 @@ extern short g_info_mode_value_6fa88c;
 extern int g_pair_state;
 int __cdecl selector_random_roll(int limit);
 
-// The native tail accepts the same owner at ECX. This view names only the
-// already recovered presentation operation; it does not claim a second object.
-struct BattleTimerPresentationView {
-    void update_presentation_46b160();
-};
-struct BattleManagerEventTimerView : CBattleManager {
-    void update_event_timer();
-};
-void BattleManagerEventTimerView::update_event_timer()
+void CBattleManager::update_presentation()
 {
     if (phase_88 == 2) {
         if (g_pair_mode_primary != 16) {
@@ -39,6 +31,6 @@ void BattleManagerEventTimerView::update_event_timer()
             }
         }
     }
-    reinterpret_cast<BattleTimerPresentationView *>(this)->update_presentation_46b160();
+    CBattleManagerBase::update_presentation();
 }
 }

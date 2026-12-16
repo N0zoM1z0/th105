@@ -80,11 +80,11 @@ void CBattleManager::mark_terminal_pending_if_state_not_3_472490(Fighter *fighte
         fighter->terminal_pending_4e9 = 1;
 }
 
-void CBattleManager::update_phase_object_if_needed_4724b0()
+void CBattleManager::render_battle()
 {
-    run_shared_pre_phase_46bf00();
+    CBattleManagerBase::render_battle();
     if (phase_88 == 5 || phase_88 == 6)
-        phase_object_8c.run_phase_tail_0c();
+        phase_object_8c.render();
 }
 
 int CBattleManager::run_pipeline_and_transition_472d80()
@@ -175,7 +175,7 @@ int CBattleManager::run_info_phase_pipeline_472f10()
         reinterpret_cast<InfoManagerPhaseCounter494View *>(g_info_manager)
             ->counter_494 += 1;
     }
-    if (phase_object_8c.status_08() <= 0)
+    if (phase_object_8c.update() <= 0)
         transition_slot_34(6);
     run_global_action_owned_phase_view();
     resolve_fighter_body_collision();

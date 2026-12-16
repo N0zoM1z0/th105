@@ -25,8 +25,7 @@ void __cdecl dispatch_indexed_event(unsigned event_id);
 int CBattleManager::dispatch_battle_state_frame_472b20()
 {
     if (has_ui_selection_state_changed())
-        return *reinterpret_cast<int *>(
-            reinterpret_cast<unsigned char *>(this) + 0x84);
+        return state_84;
 
     if (get_network_session() != 0) {
         if (is_menu_initial_press(1, false, false, false)) {

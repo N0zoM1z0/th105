@@ -5,6 +5,7 @@
 #include "ui/DesignBaseLifetime.hpp"
 #include "ui/UiPrimitives.hpp"
 #include "ui/Tile.hpp"
+#include "assets/TextFontOwner.hpp"
 
 #include <list>
 #include <map>
@@ -34,38 +35,51 @@ struct ScenarioEffectConfig128 {
     int state_11c;
     int option_120;
     int option_124;
+
+    ScenarioEffectConfig128()
+    {
+        duration_10c = 400;
+        flag_110 = 0;
+        flag_111 = 0;
+        flag_112 = 0;
+        option_120 = 0;
+        option_124 = 0;
+        mode_118 = 0;
+        state_11c = 0;
+        interval_114 = 100000;
+    }
+
+    void set_face(const char *face)
+    {
+        strcpy_s(text_000, sizeof(text_000), face);
+    }
+
+    void set_colors(unsigned char r0, unsigned char g0, unsigned char b0,
+                    unsigned char r1, unsigned char g1, unsigned char b1)
+    {
+        color_100[0] = r0;
+        color_100[2] = g0;
+        color_100[4] = b0;
+        color_100[1] = r1;
+        color_100[3] = g1;
+        color_100[5] = b1;
+    }
+
+    void set_origin(int x, int y)
+    {
+        mode_118 = x;
+        state_11c = y;
+    }
+
+    void set_spacing(int x, int y)
+    {
+        option_120 = x;
+        option_124 = y;
+    }
 };
 
 typedef char ScenarioEffectConfig128_size_must_be_0x128[
     sizeof(ScenarioEffectConfig128) == 0x128 ? 1 : -1];
-
-// Legacy field-name view of TextFontOwner194, not a polymorphic effect object.
-// Native411430/4114C0 own the font/DC lifetime. The separate454F10 virtual
-// advance loop belongs to the enclosing524-byte CScenarioData, not this member.
-struct ScenarioEffectOwner194 {
-    ScenarioEffectOwner194();
-    ~ScenarioEffectOwner194();
-    void *dc_000;
-    void *field_004;
-    void *field_008;
-    ScenarioEffectConfig128 config_00c;
-    unsigned char reserved_134[0x10];
-    void *field_144;
-    unsigned char reserved_148[0x0c];
-    unsigned int *colors_154;
-    unsigned int *allocated_colors_158;
-    std::list<void *> payloads_15c;
-    unsigned int packed_color_168;
-    unsigned int field_16c;
-    std::string text_170;
-    unsigned int field_18c;
-    unsigned int field_190;
-
-    void configure(const ScenarioEffectConfig128 *config);
-};
-
-typedef char ScenarioEffectOwner194_size_must_be_0x194[
-    sizeof(ScenarioEffectOwner194) == 0x194 ? 1 : -1];
 
 // The result resource owns one CDesignBase, four primary design objects, three
 // secondary position objects, one tile, and three parallel value/color/scale
@@ -161,8 +175,9 @@ struct ScenarioTextEntryDC {
 typedef char ScenarioTextEntryDC_size_must_be_0xdc[
     sizeof(ScenarioTextEntryDC) == 0xdc ? 1 : -1];
 
-class CScenarioData {
+class CScenarioData : public ::Environment {
 public:
+    CScenarioData();
     virtual void configure(CInputManager *input);
     void set_effect_color_bytes(
         unsigned char c1, unsigned char c3, unsigned char c5);
@@ -172,7 +187,7 @@ public:
 
     SystemEffectManager< ::SystemEffectObject> system_effects_004;
     CInputManager *input_064;
-    ScenarioEffectOwner194 effect_owner_068;
+    TextFontOwner194 effect_owner_068;
     ScenarioEffectConfig128 effect_config_1fc;
     int field_324;
     int field_328;

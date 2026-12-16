@@ -1560,7 +1560,7 @@ type_name = ".?AV?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator
 address = "0x0046B330"
 size = 30
 unit = "cross-v106a-battle-manager-base-lifetime"
-symbol_base = "??_GCBattleManagerBaseLifecycle@th105@@UAEPAXI@Z"
+symbol_base = "??_GCBattleManagerBase@th105@@UAEPAXI@Z"
 sha256 = "975f771843e70348deb1b7bf835e6e9a6dba535b51bcbdfa26d02761b2962635"
 
 [[anchors.owners]]
@@ -1735,7 +1735,7 @@ type_name = ".?AVCMenuPractice@@"
 address = "0x004391E0"
 size = 30
 unit = "gpt-web-battle-manager-scene-lifetime"
-symbol_base = "??_GNormalSceneManagerLifetime@th105@@UAEPAXI@Z"
+symbol_base = "??_GCBattleManager@th105@@UAEPAXI@Z"
 sha256 = "409ea50e967c5aec2d0a342a3395d0360ff2ac086eaae259df12de7ac3d15d56"
 
 [[anchors.owners]]
@@ -1749,7 +1749,7 @@ type_name = ".?AVCBattleManager@@"
 address = "0x00439370"
 size = 43
 unit = "gpt-web-battle-manager-scene-lifetime"
-symbol_base = "??_GArcadeSceneManagerLifetime@th105@@UAEPAXI@Z"
+symbol_base = "??_GCBattleManagerArcade@th105@@UAEPAXI@Z"
 sha256 = "d0aab97232f311db33a7c733a05d0b18f8294294b2206cb12544af5551fc5fe1"
 
 [[anchors.owners]]

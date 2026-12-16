@@ -845,7 +845,7 @@ notes = "TH105 1.06a structural-remap active simulation wrapper; shared BattlePh
 address = "0x00470ED0"
 symbol_base = "?render@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = [
-  "?run_battle_phase_and_info_callback@SharedBattlePhaseController@th105@@QAEXXZ=0x0046BF00",
+  "?render_battle@CBattleManagerBase@th105@@UAEXXZ=0x0046BF00",
   "?render_scenario@BattlePhaseBlock@th105@@QAEXXZ=0x0045A2A0",
 ]
 dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A"]
@@ -2811,7 +2811,7 @@ dir32_targets = [
 
 [[units.cross-v106a-shared-battle-phase.functions]]
 address = "0x0046BF00"
-symbol_base = "run_battle_phase_and_info_callback"
+symbol_base = "?render_battle@CBattleManagerBase@th105@@UAEXXZ"
 rel32_targets = [
   "?prepare_frame@RenderModeManager@th105@@QAEXXZ=0x004010C0",
   "?run_shared_battle_phase_sequence@SharedBattlePhaseController@th105@@QAEXXZ=0x0046BE30",
@@ -5298,9 +5298,9 @@ symbol_base = "mark_terminal_pending_if_state_not_3_472490"
 
 [[units.cross-v106a-battle-manager-virtuals.functions]]
 address = "0x004724B0"
-symbol_base = "update_phase_object_if_needed_4724b0"
+symbol_base = "?render_battle@CBattleManager@th105@@UAEXXZ"
 rel32_targets = [
-  "?run_shared_pre_phase_46bf00@CBattleManager@th105@@QAEXXZ=0x0046BF00",
+  "?render_battle@CBattleManagerBase@th105@@UAEXXZ=0x0046BF00",
 ]
 
 [[units.cross-v106a-battle-manager-virtuals.functions]]
@@ -9867,7 +9867,7 @@ rel32_targets = [
 [[units.cross-v106a-battle-manager-story-core.functions]]
 address = "0x00471580"
 symbol_base = "?reset_info_mode_and_present_471580@CBattleManagerStory@th105@@UAEXXZ"
-rel32_targets = ["?update_presentation_46b160_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B160"]
+rel32_targets = ["?update_presentation@CBattleManagerBase@th105@@UAEXXZ=0x0046B160"]
 dir32_targets = ["?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA"]
 
 [units.cross-v106a-roster-object-tracked-list]
@@ -11352,32 +11352,32 @@ notes = "Current CBattleManagerBase lifetime. Three 2x0x0C collision-list arrays
 
 [[units.cross-v106a-battle-manager-base-lifetime.functions]]
 address = "0x0046B200"
-symbol_base = "??0CBattleManagerBaseLifecycle@th105@@QAE@XZ"
+symbol_base = "??0CBattleManagerBase@th105@@QAE@XZ"
 rel32_targets = ["??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C"]
 dir32_targets = [
-  "__ehhandler$??0CBattleManagerBaseLifecycle@th105@@QAE@XZ=__ehhandler$??0CBattleManagerBaseLifecycle@th105@@QAE@XZ",
+  "__ehhandler$??0CBattleManagerBase@th105@@QAE@XZ=__ehhandler$??0CBattleManagerBaseLifecycle@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
-  "??1CollisionListArrayElement@th105@@QAE@XZ=??1CollisionListArrayElement@th105@@QAE@XZ",
-  "??0CollisionListArrayElement@th105@@QAE@XZ=??0CollisionListArrayElement@th105@@QAE@XZ",
-  "??_7CBattleManagerBaseLifecycle@th105@@6B@=??_7CBattleManagerBaseLifecycle@th105@@6B@",
+  "??1CollisionList@th105@@QAE@XZ=??1CollisionListArrayElement@th105@@QAE@XZ",
+  "??0CollisionList@th105@@QAE@XZ=??0CollisionListArrayElement@th105@@QAE@XZ",
+  "??_7CBattleManagerBase@th105@@6B@=??_7CBattleManagerBaseLifecycle@th105@@6B@",
 ]
 
 [[units.cross-v106a-battle-manager-base-lifetime.functions]]
 address = "0x0046B2A0"
-symbol_base = "??1CBattleManagerBaseLifecycle@th105@@UAE@XZ"
+symbol_base = "??1CBattleManagerBase@th105@@UAE@XZ"
 rel32_targets = ["??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9"]
 dir32_targets = [
-  "__ehhandler$??1CBattleManagerBaseLifecycle@th105@@UAE@XZ=__ehhandler$??1CBattleManagerBaseLifecycle@th105@@UAE@XZ",
+  "__ehhandler$??1CBattleManagerBase@th105@@UAE@XZ=__ehhandler$??1CBattleManagerBaseLifecycle@th105@@UAE@XZ",
   "___security_cookie=___security_cookie",
-  "??1CollisionListArrayElement@th105@@QAE@XZ=??1CollisionListArrayElement@th105@@QAE@XZ",
-  "??_7CBattleManagerBaseLifecycle@th105@@6B@=??_7CBattleManagerBaseLifecycle@th105@@6B@",
+  "??1CollisionList@th105@@QAE@XZ=??1CollisionListArrayElement@th105@@QAE@XZ",
+  "??_7CBattleManagerBase@th105@@6B@=??_7CBattleManagerBaseLifecycle@th105@@6B@",
 ]
 
 [[units.cross-v106a-battle-manager-base-lifetime.functions]]
 address = "0x0046B330"
-symbol_base = "??_GCBattleManagerBaseLifecycle@th105@@UAEPAXI@Z"
+symbol_base = "??_GCBattleManagerBase@th105@@UAEPAXI@Z"
 rel32_targets = [
-  "??1CBattleManagerBaseLifecycle@th105@@UAE@XZ=0x0046B2A0",
+  "??1CBattleManagerBase@th105@@UAE@XZ=0x0046B2A0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -13330,13 +13330,13 @@ address = "0x00439130"
 symbol_base = "?initialize_normal_scene_managers@th105@@YAXXZ"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0NormalSceneManagerBootstrap@th105@@QAE@XZ=0x00438CC0",
+  "??0CBattleManager@th105@@QAE@XZ=0x00438CC0",
   "??0InfoManagerNormalBootstrap@th105@@QAE@XZ=0x0046F7A0",
 ]
 dir32_targets = [
   "__ehhandler$?initialize_normal_scene_managers@th105@@YAXXZ=__ehhandler$?initialize_normal_scene_managers@th105@@YAXXZ",
   "___security_cookie=___security_cookie",
-  "?g_scene_renderer_normal@th105@@3PAUNormalSceneManagerBootstrap@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
   "?g_info_manager_normal@th105@@3PAUInfoManagerNormalBootstrap@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
 ]
 
@@ -13345,13 +13345,13 @@ address = "0x004392C0"
 symbol_base = "?initialize_arcade_scene_managers@th105@@YAXXZ"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0ArcadeSceneManagerBootstrap@th105@@QAE@XZ=0x00438D80",
+  "??0CBattleManagerArcade@th105@@QAE@XZ=0x00438D80",
   "??0InfoManagerNormalBootstrap@th105@@QAE@XZ=0x0046F7A0",
 ]
 dir32_targets = [
   "__ehhandler$?initialize_arcade_scene_managers@th105@@YAXXZ=__ehhandler$?initialize_arcade_scene_managers@th105@@YAXXZ",
   "___security_cookie=___security_cookie",
-  "?g_scene_renderer_normal@th105@@3PAUNormalSceneManagerBootstrap@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
   "?g_info_manager_normal@th105@@3PAUInfoManagerNormalBootstrap@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
 ]
 
@@ -13381,7 +13381,7 @@ rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
-  "?g_scene_renderer_delete@th105@@3PAUSceneRendererDeleteView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
   "?g_info_manager_delete@th105@@3PAUInfoManagerDeleteView@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
   "?g_battle_phase_block_bootstrap@th105@@3PAUBattlePhaseBlockBootstrap@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
 ]
@@ -13446,56 +13446,56 @@ notes = "Current CBattleManager/CBattleManagerArcade lifetime island. Exact CBat
 
 [[units.gpt-web-battle-manager-scene-lifetime.functions]]
 address = "0x00438CC0"
-symbol_base = "??0NormalSceneManagerLifetime@th105@@QAE@XZ"
+symbol_base = "??0CBattleManager@th105@@QAE@XZ"
 rel32_targets = [
-  "??0BattleManagerBaseDependency@th105@@QAE@XZ=0x0046B200",
-  "??0ScenarioDataLifetime@th105@@QAE@XZ=0x00459C90",
+  "??0CBattleManagerBase@th105@@QAE@XZ=0x0046B200",
+  "??0CScenarioData@th105@@QAE@XZ=0x00459C90",
 ]
 dir32_targets = [
-  "__ehhandler$??0NormalSceneManagerLifetime@th105@@QAE@XZ=__ehhandler$??0NormalSceneManagerLifetime@th105@@QAE@XZ",
+  "__ehhandler$??0CBattleManager@th105@@QAE@XZ=__ehhandler$??0NormalSceneManagerLifetime@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
-  "??_7NormalSceneManagerLifetime@th105@@6B@=??_7CBattleManager@@6B@",
+  "??_7CBattleManager@th105@@6B@=??_7CBattleManager@@6B@",
 ]
 
 [[units.gpt-web-battle-manager-scene-lifetime.functions]]
 address = "0x00438D20"
-symbol_base = "??1NormalSceneManagerLifetime@th105@@UAE@XZ"
+symbol_base = "??1CBattleManager@th105@@UAE@XZ"
 rel32_targets = [
-  "??1ScenarioDataLifetime@th105@@QAE@XZ=0x00438A70",
-  "??1BattleManagerBaseDependency@th105@@UAE@XZ=0x0046B2A0",
+  "??1CScenarioData@th105@@QAE@XZ=0x00438A70",
+  "??1CBattleManagerBase@th105@@UAE@XZ=0x0046B2A0",
 ]
 dir32_targets = [
-  "__ehhandler$??1NormalSceneManagerLifetime@th105@@UAE@XZ=__ehhandler$??1NormalSceneManagerLifetime@th105@@UAE@XZ",
+  "__ehhandler$??1CBattleManager@th105@@UAE@XZ=__ehhandler$??1NormalSceneManagerLifetime@th105@@UAE@XZ",
   "___security_cookie=___security_cookie",
 ]
 
 [[units.gpt-web-battle-manager-scene-lifetime.functions]]
 address = "0x004391E0"
-symbol_base = "??_GNormalSceneManagerLifetime@th105@@UAEPAXI@Z"
+symbol_base = "??_GCBattleManager@th105@@UAEPAXI@Z"
 rel32_targets = [
-  "??1NormalSceneManagerLifetime@th105@@UAE@XZ=0x00438D20",
+  "??1CBattleManager@th105@@UAE@XZ=0x00438D20",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
 [[units.gpt-web-battle-manager-scene-lifetime.functions]]
 address = "0x00438D80"
-symbol_base = "??0ArcadeSceneManagerLifetime@th105@@QAE@XZ"
+symbol_base = "??0CBattleManagerArcade@th105@@QAE@XZ"
 rel32_targets = [
-  "??0NormalSceneManagerLifetime@th105@@QAE@XZ=0x00438CC0",
+  "??0CBattleManager@th105@@QAE@XZ=0x00438CC0",
   "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@XZ=0x00435E50",
 ]
 dir32_targets = [
-  "__ehhandler$??0ArcadeSceneManagerLifetime@th105@@QAE@XZ=__ehhandler$??0ArcadeSceneManagerLifetime@th105@@QAE@XZ",
+  "__ehhandler$??0CBattleManagerArcade@th105@@QAE@XZ=__ehhandler$??0ArcadeSceneManagerLifetime@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
-  "??_7ArcadeSceneManagerLifetime@th105@@6B@=??_7CBattleManagerArcade@@6B@",
+  "??_7CBattleManagerArcade@th105@@6B@=??_7CBattleManagerArcade@@6B@",
 ]
 
 [[units.gpt-web-battle-manager-scene-lifetime.functions]]
 address = "0x00439370"
-symbol_base = "??_GArcadeSceneManagerLifetime@th105@@UAEPAXI@Z"
+symbol_base = "??_GCBattleManagerArcade@th105@@UAEPAXI@Z"
 rel32_targets = [
   "?_Tidy@?$list@HV?$allocator@H@std@@@std@@IAEXXZ=0x00435EB0",
-  "??1NormalSceneManagerLifetime@th105@@UAE@XZ=0x00438D20",
+  "??1CBattleManager@th105@@UAE@XZ=0x00438D20",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -24986,7 +24986,7 @@ symbol_base = "?update_663b70@WeatherEffectUpdateView@th105@@QAEXXZ"
 rel32_targets = [
   "?lookup_orientation_sine@th105@@YAMH@Z=0x00406480",
   "?advance_frame_and_dispatch@WeatherEffectUpdateView@th105@@QAEEXZ=0x004351C0",
-  "_lookup_orientation_cosine=0x004064B0",
+  "?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z=0x00435520",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
@@ -25749,7 +25749,7 @@ notes = "Raw canonical 46B160 presentation tail, texture-duration effect delta, 
 
 [[units.exact-first-battle-presentation-phase.functions]]
 address = "0x0046B160"
-symbol_base = "?update_presentation_46b160@BattlePresentationController@th105@@QAEXXZ"
+symbol_base = "?update_presentation@CBattleManagerBase@th105@@UAEXXZ"
 rel32_targets = [
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?update_428260@PresentationInputView@th105@@QAEXXZ=0x00428260",
@@ -28658,7 +28658,7 @@ notes = "Complete 411-byte CScenarioData destruction and 1527-byte CScenarioData
 
 [[units.exact-first-scenario-data-lifetime.functions]]
 address = "0x00438A70"
-symbol_base = "??1ScenarioLifetimeView@th105@@QAE@XZ"
+symbol_base = "??1CScenarioData@th105@@QAE@XZ"
 rel32_targets = [
  "??3@YAXPAX@Z=0x006898EA",
  "??1ScenarioResultResource@th105@@QAE@XZ=0x00454BF0",
@@ -28668,6 +28668,7 @@ rel32_targets = [
  "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0",
  "??1?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@UAE@XZ=0x00437280",
 ]
+dir32_targets = ["__ehhandler$??1CScenarioData@th105@@QAE@XZ=__ehhandler$??1ScenarioLifetimeView@th105@@QAE@XZ"]
 
 [units.exact-first-script-lifecycle-linked]
 kind = "linked_candidate"
@@ -28707,7 +28708,7 @@ rel32_targets = [
 
 [[units.exact-first-scenario-data-lifetime.functions]]
 address = "0x00459C90"
-symbol_base = "??0ScenarioLifetimeView@th105@@QAE@XZ"
+symbol_base = "??0CScenarioData@th105@@QAE@XZ"
 rel32_targets = [
  "??0?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAE@XZ=0x00456E40",
  "??0TextFontOwner194@th105@@QAE@XZ=0x00411430",
@@ -28732,6 +28733,8 @@ rel32_targets = [
  "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
 ]
 dir32_targets = [
+ "??_7CScenarioData@th105@@6B@=??_7ScenarioLifetimeView@th105@@6B@",
+ "__ehhandler$??0CScenarioData@th105@@QAE@XZ=__ehhandler$??0ScenarioLifetimeView@th105@@QAE@XZ",
  "??_C@_05IEIONIFO@Label?$AA@=_scenario_ctor_name_01",
  "??_C@_09EDIHJNKH@Character?$AA@=_scenario_ctor_name_02",
  "??_C@_04DPOPNPPG@Face?$AA@=_scenario_ctor_name_03",
@@ -33401,7 +33404,7 @@ notes = "Native Arcade slot30 transition policy; derived layout beyond the obser
 
 [[units.exact-first-arcade-post-pipeline.functions]]
 address = "0x00472F80"
-symbol_base = "?post_pipeline_slot_30@BattleManagerArcadePostView@th105@@UAEXXZ"
+symbol_base = "?post_pipeline_slot_30@CBattleManagerArcade@th105@@UAEXXZ"
 
 [units.exact-first-battle-event-timer]
 kind = "probe"
@@ -33413,12 +33416,12 @@ notes = "Complete 472A70 battle event timer policy using current base layout and
 
 [[units.exact-first-battle-event-timer.functions]]
 address = "0x00472A70"
-symbol_base = "?update_event_timer@BattleManagerEventTimerView@th105@@QAEXXZ"
+symbol_base = "?update_presentation@CBattleManager@th105@@UAEXXZ"
 rel32_targets = [
  "?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
  "?trigger_secondary_event_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E40",
  "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
- "?update_presentation_46b160@BattleTimerPresentationView@th105@@QAEXXZ=0x0046B160",
+ "?update_presentation@CBattleManagerBase@th105@@UAEXXZ=0x0046B160",
 ]
 dir32_targets = [
  "?g_pair_mode_primary@th105@@3HA=?g_fighter_state_4b8_default@th105@@3HA",

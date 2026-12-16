@@ -51,7 +51,6 @@ struct CBattleManagerStory {
     void resolve_fighter_body_collision();
     void run_global_position_status_timer_phase_view();
     void run_post_update_callbacks_view();
-    void update_presentation_46b160_view();
 };
 
 typedef char CBattleManagerStory_fighter_offset_must_be_0x0c[
