@@ -6,6 +6,10 @@
 
 #include "ui/Title.hpp"
 
+#include <deque>
+
+template __declspec(noinline) void std::deque<unsigned>::push_back(const unsigned &);
+
 namespace th105 {
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
@@ -14,14 +18,12 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     ...);
 const char *__cdecl character_key_to_name(int character_key);
 
+// Native load_wave returns a four-byte aggregate through a hidden result
+// pointer and returns that pointer in EAX. Keep this call boundary for the
+// immediate dereference while linking to the same WaveServiceLifetime body.
 struct OpaqueWaveHandleService {
-    unsigned char opaque_00[0x68];
-
-    unsigned *__thiscall load_wave_handle(
-        unsigned *out_handle,
-        const char *path);
+    unsigned *load_wave_handle(unsigned *out_handle, const char *path);
 };
-
 extern OpaqueWaveHandleService g_wave_handle_service;
 
 void Fighter::load_indexed_character_wave_resources()
@@ -117,8 +119,8 @@ void Fighter::initialize_fighter_spell_resources()
         sprite->scale_y_8c = 1.0f;
     }
 
-    DwordDeque4 *const back_resources =
-        reinterpret_cast<DwordDeque4 *>(
+    std::deque<unsigned> *const back_resources =
+        reinterpret_cast<std::deque<unsigned> *>(
             reinterpret_cast<unsigned char *>(this) + 0x68c);
     for (int index = 0; index < 10; ++index) {
         wsprintfA(
@@ -134,7 +136,7 @@ void Fighter::initialize_fighter_spell_resources()
         if (loaded_handle == 0) {
             break;
         }
-        back_resources->push_back(&loaded_handle);
+        back_resources->push_back(loaded_handle);
     }
 
     reinterpret_cast<FighterCutinResource *>(

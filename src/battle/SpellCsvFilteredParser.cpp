@@ -1,10 +1,12 @@
 #include "battle/SpellData.hpp"
 #include "assets/CsvReader.hpp"
-#include "assets/SpellTexturePool.hpp" // composite upload-state declaration
+#include "assets/TextFontOwner.hpp"
 #include "ui/Title.hpp"
 #include <set>
 #include <map>
 #include <deque>
+
+extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
 namespace th105 {
 
@@ -15,12 +17,7 @@ extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
 extern unsigned g_spell_texture_load_state;
 extern unsigned g_spell_texture_upload_state;
-extern CompositeTextureUploadState g_spell_composite_upload_state;
-
-// 0x004021C0 is an independently compiled checked-string assign operation.
-struct FilteredSpellStringAssignView {
-    String28 &assign_bytes(const char *text, unsigned count);
-};
+extern TextFontOwner194 g_spell_composite_upload_state;
 
 void SpellDataOwner::parse_spell_csv_via_325b0(
     const char *character_name,
@@ -109,8 +106,7 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
                 for (int index = 0; index < batch_count; ++index)
                     (current++)->second.batch_texture_handle_40 =
                         composite_handle;
-                reinterpret_cast<FilteredSpellStringAssignView *>(&composite_paths)
-                    ->assign_bytes("", 0);
+                composite_paths.assign("", 0u);
                 batch_count = 0;
             }
         } else {

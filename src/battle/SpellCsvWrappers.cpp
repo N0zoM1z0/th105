@@ -37,4 +37,6 @@ unsigned char SpellDataOwner::load_spell_csv_via_325b0(
 
 } // namespace th105
 
+#ifndef TH105_SPELL_CARD_CSV_LOAD_ELSEWHERE
 #include "battle/SpellCardCsvLoad.cpp"
+#endif

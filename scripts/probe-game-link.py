@@ -316,6 +316,11 @@ battle/FighterTextureState.cpp
 battle/SharedEventStateForwarder.cpp
 characters/CharacterObjectRuntime.cpp
 battle/FighterPatResourceLoading.cpp
+battle/FighterResourceInitialization.cpp
+battle/SpellDataLoadSelector.cpp
+battle/SpellCsvWrappers.cpp
+battle/SpellCsvFilteredParser.cpp
+battle/SpellDataFinalize.cpp
 battle/PatRecordLifetime.cpp
 assets/PatFileReaderOwner.cpp
 battle/OutcomeRandom.cpp
@@ -715,6 +720,8 @@ LINK_ALIASES = (
      '?next_sequence_frame@AnimationSequenceObjectView@th105@@UAEEXZ'),  # 0x0045C1A0
     ('?previous_sequence_frame@AttackObject@@UAEXXZ',
      '?previous_sequence_frame@AnimationSequenceObjectView@th105@@UAEHXZ'),  # 0x0045C1F0
+    ('?load_wave_handle@OpaqueWaveHandleService@th105@@QAEPAIPAIPBD@Z',
+     '?load_wave@WaveServiceLifetime@th105@@QAE?AUWaveLoadResult@2@PBD@Z'),  # 0x00401AF0
     ('?prepare_render_transform@Character@th105@@UAEXXZ',
      '?render@FighterRenderView@th105@@QAEXXZ'),  # 0x0045E6E0
     ('?initialize_battle_state@Character@th105@@UAEXXZ',
@@ -957,6 +964,7 @@ def main():
         '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL', '/DTH105_DS_BUFFER_ELSEWHERE',
         '/DTH105_BGM_RUNTIME_ELSEWHERE', '/DTH105_PAT_RECORD_LIFETIME_ELSEWHERE',
         '/DTH105_INPUT_SELECTION_RUNTIME_ELSEWHERE', '/DTH105_MENU_CURSOR_BINDINGS_ELSEWHERE',
+        '/DTH105_SPELL_CARD_CSV_LOAD_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

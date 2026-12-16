@@ -4604,7 +4604,7 @@ rel32_targets = [
   "?load_spell_data@SpellDataOwner@th105@@QAEEHCE@Z=0x00432360",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
-  "?push_back@DwordDeque4@th105@@QAEXPBI@Z=0x00417240",
+  "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x00417240",
   "?load_for_character@FighterCutinResource@th105@@QAEXHH@Z=0x004651E0",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -24192,7 +24192,7 @@ rel32_targets = [
   "?_Dec@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@std@@QAEXXZ=0x004329B0",
   "?advance_row@CsvReader@th105@@QAE_NXZ=0x0040F680",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40",
-  "?assign_bytes@FilteredSpellStringAssignView@th105@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBDI@Z=0x004021C0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?clear_rows@CsvReader@th105@@QAEXXZ=0x0040FDB0",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
   "?erase@?$_Tree@V?$_Tset_traits@FU?$less@F@std@@V?$allocator@F@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x004335C0",
