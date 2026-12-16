@@ -16346,7 +16346,7 @@ notes = "The separately instantiated SDK row dereference retains its private EDI
 
 [[units.exact-first-csv-advance-row.functions]]
 address = "0x0040F680"
-symbol_base = "?advance_row_40f680@CsvReaderNativeView@th105@@QAE_NXZ"
+symbol_base = "?advance_row@CsvContext@th105@@QAE_NXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "??D?$_Deque_const_iterator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@$00@std@@QBEABV?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@1@XZ=0x0040F950",
@@ -16368,7 +16368,7 @@ notes = "Current native CsvReader operation lane. next_int (0x0040F480, 249/249)
 
 [[units.gpt-web-csv-reader-next-int.functions]]
 address = "0x0040F480"
-symbol_base = "?next_int_40f480@CsvReaderNativeView@th105@@QAEHXZ"
+symbol_base = "?next_int@CsvContext@th105@@QAEHXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "??C?$_Deque_iterator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@$00@std@@QBEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@1@XZ=0x0040F990",
@@ -16377,7 +16377,7 @@ rel32_targets = [
 
 [[units.gpt-web-csv-reader-next-int.functions]]
 address = "0x0040F580"
-symbol_base = "?next_string_40f580@CsvReaderNativeView@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+symbol_base = "?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
@@ -28522,11 +28522,11 @@ rel32_targets = [
  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z=0x00429970",
  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
  "??3@YAXPAX@Z=0x006898EA",
- "?load@CsvReader@th105@@QAE_NPBD@Z=0x0040F150",
+ "?load@CsvContext@th105@@QAE_NPBD@Z=0x0040F150",
  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
- "?next_int@CsvReader@th105@@QAEHXZ=0x0040F480",
+ "?next_int@CsvContext@th105@@QAEHXZ=0x0040F480",
  "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
- "?clear_rows@CsvReader@th105@@QAEXXZ=0x0040FDB0",
+ "?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ=0x0040FDB0",
  "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [

@@ -72,6 +72,8 @@ ui/RenderTimelineEntry.cpp
 ui/RenderTimelineEntryLifetime.cpp
 ui/RenderTimelineEntryDestructor.cpp
 battle/GameMode.cpp
+battle/CharacterPolicyMaps.cpp
+battle/ScenarioEventNameResolver.cpp
 config/GameConfig.cpp
 config/GameConfigDefaults.cpp
 config/GameConfigLoad.cpp
@@ -79,6 +81,10 @@ config/GameConfigSave.cpp
 config/ScoreData.cpp
 config/ScoreDataLifetime.cpp
 config/ScoreMusicLookup.cpp
+config/DefaultDeckLoader.cpp
+ui/ProfileDefaults.cpp
+assets/CsvReaderRuntime.cpp
+assets/CsvReaderAdvanceRow.cpp
 ui/ReplayHeaderVersion.cpp
 battle/ScriptCommandRegistry.cpp
 battle/ScriptCommandRuntime.cpp

@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 91 unresolved references and produces
+compile, but LINK ends with 87 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -182,8 +182,8 @@ serialization now share the CRT-owned `GameConfig` at `0x006FC598`. Shutdown
 reads the live D3D windowed flag. The original config constructor, load and
 save bodies and their EH replay exactly. A Wine smoke verified defaults
 without a config, then a write/read round-trip in a private staging directory
-(`build/game-link/game-config/`). The profile-loading caller still needs the
-real player-slot providers before it can join the executable link.
+(`build/game-link/game-config/`). Profile loading also needs the file and
+text-texture providers before it can join the executable link.
 
 The game link now includes the native BGM stream and pinned Xiph decoder.
 A separate VC8/Wine executable mounted the installed DATs, decoded
@@ -227,10 +227,18 @@ verified independent deck copies, keyboard binding and rejection of a
 missing gamepad on the real CRT-started slots (`build/game-link/player-slots/`).
 It did not load the profile files.
 
-Next, connect the default-deck loader to the live character name map and
-CSV context, then wire profile persistence and text rendering into startup.
-Wave resources and the async battle setup still need providers. The complete
-Wine smoke must reach the title menu, respond to input, and enter a local match.
+The game now links the real character-name and policy maps and the default
+deck loader. Bootstrap and the character-name lookup share the map at
+`0x006FCF70`; the deck loader owns the same 0x30-byte CSV context as the DAT
+parser. The deck loader's six-state EH and the parser's switch and cleanup
+match. In Wine, the production loader decoded the 15 character deck CSVs
+from the installed DATs and initialized 300 cards in each CRT-started slot.
+The smoke populated the native name map before running the loader; it did
+not run all of startup (`build/game-link/default-decks/`).
+
+Next, wire profile persistence and text rendering into startup. Wave
+resources and the async battle setup still need providers. The complete Wine
+smoke must reach the title menu, respond to input, and enter a local match.
 
 ## Paused: last function match
 

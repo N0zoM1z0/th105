@@ -1,36 +1,33 @@
-#include "CsvReaderNativeView.hpp"
+#include "CsvContext.hpp"
 
 #include <stdlib.h>
 
+template void th105::CsvContext::Rows::_Tidy();
+
 namespace th105 {
 
-int CsvReaderNativeView::next_int_40f480()
+int CsvContext::next_int()
 {
-    if (row_it_14 == rows_00.end())
+    if (row == rows.end())
         return 0;
-    if (field_it_20 == row_it_14->end())
+    if (field == row->end())
         return 0;
-    CsvRow::iterator current = field_it_20;
-    ++field_it_20;
+    Row::iterator current = field;
+    ++field;
     return atoi(current->c_str());
 }
 
-void CsvReaderNativeView::next_string_40f580(std::string &out)
+void CsvContext::next_string(std::string &out)
 {
-    if (row_it_14 == rows_00.end()) {
+    if (row == rows.end()) {
         out = "";
-    } else if (field_it_20 == row_it_14->end()) {
+    } else if (field == row->end()) {
         out = "";
     } else {
-        CsvRow::iterator current = field_it_20;
-        ++field_it_20;
+        Row::iterator current = field;
+        ++field;
         out = *current;
     }
-}
-
-void CsvReaderNativeView::clear_rows_40fdb0() throw()
-{
-    rows_00.clear();
 }
 
 } // namespace th105

@@ -39,7 +39,6 @@ struct SceneBootstrapDeckRefresh {
     unsigned char reload_common_resources(unsigned char red, unsigned char green,
                                            unsigned char blue);
 };
-extern std::map<int, std::string> g_bootstrap_character_names;
 extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
 extern ScoreDataDefaultsView g_bootstrap_score;
 extern HWND g_main_window;
@@ -66,7 +65,7 @@ void __cdecl initialize_scene_resources_43e2e0()
     for (int character = 0; character < 15; ++character) {
         for (unsigned offset = 0; offset < std::strlen(names[character]); ++offset)
             --names[character][offset];
-        g_bootstrap_character_names.insert(
+        g_scenario_event_name_map.insert(
             std::pair<int, std::string>(character, std::string(names[character])));
     }
 

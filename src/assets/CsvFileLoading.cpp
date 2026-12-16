@@ -77,22 +77,9 @@ bool FileBufferContext::load_csv(const char *path)
 }
 }
 
-#include <deque>
-#include <string>
+#include "assets/CsvContext.hpp"
+
 namespace th105 {
-struct CsvContext {
- typedef std::deque<std::string> Row;
- typedef std::deque<Row> Rows;
- Rows rows;
- Rows::iterator row;
- Row::iterator field;
- bool comment,quote;
- bool load(const char *path);
- void parse(const char *text);
- void reset();
- void clear_rows() throw();
-};
-typedef char CsvContextSize[sizeof(CsvContext)==0x30?1:-1];
 void CsvContext::clear_rows() throw(){ rows.clear(); }
 bool CsvContext::load(const char *path)
 {
