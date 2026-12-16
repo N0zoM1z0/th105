@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 112-source selection and pinned PNG/zlib providers
-compile, but LINK ends with 119 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 117-source selection and pinned PNG/zlib providers
+compile, but LINK ends with 112 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -176,10 +176,18 @@ with 304,311 non-uniform pixels, and waited for the async request to clear
 before returning scene 1. It released the texture at teardown. All 75 focused
 comparisons passed (`build/game-link/logo/`).
 
-Next, wire BGM playback and the local loading scene. Opening calls
-`load_bgm_source(path)` and `play_bgm(0)`; those destinations are already
-proven in the timeline comparison. The end-to-end smoke must reach the title
-menu and a local match.
+Startup volume and fullscreen choices, Select's default mode and shutdown
+serialization now share the CRT-owned `GameConfig` at `0x006FC598`. Shutdown
+reads the live D3D windowed flag. The original config constructor, load and
+save bodies and their EH replay exactly. A Wine smoke verified defaults
+without a config, then a write/read round-trip in a private staging directory
+(`build/game-link/game-config/`). The profile-loading caller still needs the
+real player-slot providers before it can join the executable link.
+
+Next, wire BGM playback, player-slot/bootstrap resources and the local
+loading scene. Opening calls `load_bgm_source(path)` and `play_bgm(0)`; those
+destinations are already proven in the timeline comparison. The end-to-end
+smoke must reach the title menu and a local match.
 
 ## Paused: last function match
 

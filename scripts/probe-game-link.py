@@ -66,6 +66,11 @@ ui/RenderTimelineEntry.cpp
 ui/RenderTimelineEntryLifetime.cpp
 ui/RenderTimelineEntryDestructor.cpp
 battle/GameMode.cpp
+config/GameConfig.cpp
+config/GameConfigDefaults.cpp
+config/GameConfigLoad.cpp
+config/GameConfigSave.cpp
+ui/ReplayHeaderVersion.cpp
 battle/ScriptCommandRegistry.cpp
 battle/ScriptCommandRuntime.cpp
 battle/ScriptCommandLifetime.cpp

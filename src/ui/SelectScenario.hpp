@@ -1,6 +1,7 @@
 #pragma once
 
 #include "battle/GameMode.hpp"
+#include "config/GameConfig.hpp"
 #include "GuideOverlay.hpp"
 #include "MenuCursor.hpp"
 #include "Title.hpp"
@@ -13,11 +14,6 @@
 #include <vector>
 
 namespace th105 {
-
-struct GameConfig {
-    unsigned char reserved_00[0x64];
-    int default_game_type;
-};
 
 struct SelectString24 {
     union {

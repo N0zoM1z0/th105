@@ -1,17 +1,6 @@
-#include <string>
+#include "config/GameConfig.hpp"
 
 namespace th105 {
-
-struct GameConfigProfileRuntimeView {
-    std::string profile_paths_00[2];
-    int timeout_38;
-    unsigned short values_3c[4];
-    int timeout_44;
-    unsigned char reserved_48[0x1c];
-    int default_game_type_64;
-
-    unsigned char load_config_427800();
-};
 
 struct PlayerSlotProfileRuntimeView {
     unsigned char opaque_000[0x33c];
@@ -25,7 +14,6 @@ struct PlayerSlotProfileRuntimeView {
         unsigned char blue);
 };
 
-extern GameConfigProfileRuntimeView g_game_config;
 extern PlayerSlotProfileRuntimeView g_player_slot_records[2];
 
 void __cdecl initialize_player_profiles_from_game_config()

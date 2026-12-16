@@ -7,6 +7,7 @@
 #include <string>
 #include <vector>
 #include "input/MenuInputRuntime.hpp"
+#include "config/GameConfig.hpp"
 #include "battle/EventEffectRecords.hpp"
 #include "battle/CharacterPolicyMaps.hpp"
 #include "config/ScoreDataDefaults.hpp"
@@ -40,10 +41,7 @@ struct SceneBootstrapDeckRefresh {
 extern std::map<int, std::string> g_bootstrap_character_names;
 extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
 extern ScoreDataDefaultsView g_bootstrap_score;
-extern bool g_bootstrap_send_enter;
 extern HWND g_main_window;
-extern int g_bootstrap_bgm_percent;
-extern int g_bootstrap_se_percent;
 
 bool __cdecl initialize_profile_ui(void *input);
 void __cdecl initialize_scene_auxiliary_6654a0();
@@ -178,12 +176,12 @@ void __cdecl initialize_scene_resources_43e2e0()
     initialize_player_profiles_from_game_config();
     g_bootstrap_deck_refresh.reload_common_resources(255, 96, 96);
     g_bootstrap_score.load_42f6f0();
-    if (g_bootstrap_send_enter)
+    if (g_game_config.flag_70)
         SendMessageA(g_main_window, 0x104, 13, 0);
     const float volume = static_cast<float>(
-        static_cast<double>(g_bootstrap_bgm_percent) * 0.01f * 0.75);
+        static_cast<double>(g_game_config.volume_bgm_68) * 0.01f * 0.75);
     g_bgm_volume_service.set_volume(volume);
-    apply_se_percent(g_bootstrap_se_percent);
+    apply_se_percent(g_game_config.volume_se_6c);
 }
 
 } // namespace th105

@@ -1,30 +1,13 @@
 // Original JP1.06a configuration save at 0x00427390.
 // See docs/GAME_CONFIG_SAVE_SOURCE_2026_11_01.md.
 #include "assets/FileReader.hpp"
+#include "GameConfig.hpp"
 #include <string>
 #include <deque>
 #include <stddef.h>
 namespace th105 {
 int __cdecl get_current_replay_header_code();
-struct GameConfigSaveView {
-    std::string profile_paths_00[2];
-    int timeout_38;
-    unsigned short values_3c[4];
-    int timeout_44;
-    std::deque<std::string> recent_entries_48;
-    unsigned char flag_5c, flag_5d, flag_5e, pad_5f;
-    int mode_60, default_game_type_64, volume_bgm_68, volume_se_6c;
-    unsigned char flag_70, continue_flag_71, pad_72[2];
-    void save_427390();
-};
-// Read/write-format view only; the global constructor's separate string/EH
-// topology is not claimed by this serializer.
-typedef char SaveStringSize[sizeof(std::string)==0x1c?1:-1];
-typedef char SaveDequeSize[sizeof(std::deque<std::string>)==0x14?1:-1];
-typedef char SaveViewSize[sizeof(GameConfigSaveView)==0x74?1:-1];
-typedef char SaveRecentOffset[offsetof(GameConfigSaveView,recent_entries_48)==0x48?1:-1];
-typedef char SaveModeOffset[offsetof(GameConfigSaveView,default_game_type_64)==0x64?1:-1];
-void GameConfigSaveView::save_427390()
+void GameConfig::save_427390()
 {
     CFileWriter writer("config.dat");
     unsigned version = get_current_replay_header_code();

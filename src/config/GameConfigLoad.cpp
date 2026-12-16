@@ -1,4 +1,5 @@
 #include "assets/FileReader.hpp"
+#include "GameConfig.hpp"
 
 #include <deque>
 #include <string>
@@ -39,28 +40,7 @@ struct GameConfigFileReaderView {
     unsigned long bytes_read;
 };
 
-struct GameConfigLoadView {
-    std::string profile_paths_00[2];
-    int timeout_38;
-    unsigned short values_3c[4];
-    int timeout_44;
-    std::deque<std::string> recent_entries_48;
-    unsigned char flag_5c;
-    unsigned char flag_5d;
-    unsigned char flag_5e;
-    unsigned char reserved_5f;
-    int mode_60;
-    int default_game_type_64;
-    int volume_bgm_68;
-    int volume_se_6c;
-    unsigned char flag_70;
-    unsigned char continue_flag_71;
-    unsigned char reserved_72[2];
-
-    unsigned char load_config_427800();
-};
-
-unsigned char GameConfigLoadView::load_config_427800()
+unsigned char GameConfig::load_config_427800()
 {
     GameConfigFileReaderView reader("config.dat");
     if (reader.file == 0)
@@ -113,12 +93,5 @@ unsigned char GameConfigLoadView::load_config_427800()
     ReadFile(reader.file, &continue_flag_71, 1, &reader.bytes_read, 0);
     return 1;
 }
-
-typedef char GameConfigLoadView_size_must_be_0x74[
-    sizeof(GameConfigLoadView) == 0x74 ? 1 : -1];
-typedef char GameConfigLoadView_recent_offset_must_be_0x48[
-    offsetof(GameConfigLoadView, recent_entries_48) == 0x48 ? 1 : -1];
-typedef char GameConfigLoadView_game_type_offset_must_be_0x64[
-    offsetof(GameConfigLoadView, default_game_type_64) == 0x64 ? 1 : -1];
 
 } // namespace th105

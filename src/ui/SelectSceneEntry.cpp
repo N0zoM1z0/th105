@@ -1,6 +1,7 @@
 #include "ui/SelectConstructor.hpp"
 #include "ui/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
+#include "config/GameConfig.hpp"
 
 extern "C" void __cdecl clear_menu_objects();
 
@@ -13,12 +14,7 @@ void CSelect::on_scene_exit(int)
 
 
 struct SelectEntryUiEnabledView { unsigned char unknown_00[0x14]; unsigned char enabled; };
-struct SelectEntryConfigView {
-    unsigned char unknown_00[0x64];
-    int identifier_64;
-};
 CInputManager *get_selected_input(unsigned slot);
-SelectEntryConfigView *get_game_config();
 extern "C" void __cdecl play_bgm(const char *);
 extern "C" const char title_bgm_path[];
 extern "C" const int select_character_ids_61c8[];
@@ -86,7 +82,7 @@ void CSelect::on_scene_enter(int previous_scene)
             variant_cursor_1970.selection=1;
     }
     reinterpret_cast<SelectEntryUiEnabledView *>(slots_2cb8[2])->enabled=extras_0b8[stage_cursor_195c.selection]>=0;
-    setup_00c->match_identifier_00=get_game_config()->identifier_64;
+    setup_00c->match_identifier_00=get_game_config()->default_game_type_64;
     bind_character(0,setup_00c->sides_08[0].character_key_00);
     bind_character(1,setup_00c->sides_08[1].character_key_00);
 }

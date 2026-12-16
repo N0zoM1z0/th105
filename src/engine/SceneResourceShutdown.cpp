@@ -4,6 +4,8 @@
 #include <stddef.h>
 #include "ui/Title.hpp"
 #include "ui/SceneTransitionState.hpp"
+#include "config/GameConfig.hpp"
+#include "D3DBackend.hpp"
 
 namespace th105 {
 struct ScoreData { void persist(); };
@@ -29,17 +31,10 @@ struct ShutdownProfileView {
     void cleanup();
 };
 extern ShutdownProfileView g_shutdown_profiles[2];
-struct ShutdownConfigView {
-    std::string profile_names[2];
-    void save();
-};
-extern ShutdownConfigView g_shutdown_config;
 struct ShutdownWaveView { void release_handle(unsigned); };
 extern ShutdownWaveView g_shutdown_wave;
 extern unsigned g_indexed_event_handles[128];
 extern HWND g_main_window;
-extern int g_config_window_mode_state;
-extern bool g_bootstrap_send_enter;
 
 typedef char ShutdownProfileSize[sizeof(ShutdownProfileView)==0x33c?1:-1];
 typedef char ShutdownNetworkTexture[offsetof(CNetworkBase,texture_278)==0x278?1:-1];
@@ -67,11 +62,11 @@ void __cdecl shutdown_scene_resources()
     g_shutdown_profiles[1].cleanup();
     for (int i=0;i<128;++i)
         g_shutdown_wave.release_handle(g_indexed_event_handles[i]);
-    g_bootstrap_send_enter = g_config_window_mode_state == 0;
-    if (g_bootstrap_send_enter)
+    g_game_config.flag_70 = g_d3d_backend.presentation_158.windowed_20 == 0;
+    if (g_game_config.flag_70)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
-    g_shutdown_config.profile_names[0] = g_shutdown_profiles[0].config_name_098;
-    g_shutdown_config.profile_names[1] = g_shutdown_profiles[1].config_name_098;
-    g_shutdown_config.save();
+    g_game_config.profile_paths_00[0] = g_shutdown_profiles[0].config_name_098;
+    g_game_config.profile_paths_00[1] = g_shutdown_profiles[1].config_name_098;
+    g_game_config.save_427390();
 }
 }

@@ -49,7 +49,6 @@ inline void bind_scenario_cursor_horizontal(
 } // namespace
 
 extern MatchSetup *get_match_setup();
-extern GameConfig *get_game_config();
 
 int CSelectScenario::update()
 {
@@ -91,7 +90,7 @@ void CSelectScenario::on_scene_enter(int previous_scene)
         ++index;
     }
 
-    match_setup_08->match_identifier_00 = get_game_config()->default_game_type;
+    match_setup_08->match_identifier_00 = get_game_config()->default_game_type_64;
     design_600[match_setup_08->match_identifier_00]->enabled = true;
     scenario_cursor_2d0.selection = match_setup_08->match_identifier_00;
     apply_scenario(match_setup_08->sides_08[0].character_key_00);

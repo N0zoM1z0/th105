@@ -13723,7 +13723,7 @@ notes = "Current 953-byte GameConfig config.dat load. The physical 0x74 owner us
 
 [[units.gpt-web-game-config-load.functions]]
 address = "0x00427800"
-symbol_base = "?load_config_427800@GameConfigLoadView@th105@@QAEEXZ"
+symbol_base = "?load_config_427800@GameConfig@th105@@QAEEXZ"
 rel32_targets = [
   "_memset=0x0068A440",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
@@ -13734,7 +13734,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?load_config_427800@GameConfigLoadView@th105@@QAEEXZ=__ehhandler$?load_config_427800@GameConfigLoadView@th105@@QAEEXZ",
+  "__ehhandler$?load_config_427800@GameConfig@th105@@QAEEXZ=__ehhandler$?load_config_427800@GameConfig@th105@@QAEEXZ",
   "___security_cookie=___security_cookie",
   "??_C@_0L@DMKLMINN@config?4dat?$AA@=??_C@_0L@DMKLMINN@config?4dat?$AA@",
   "??_7GameConfigFileReaderView@th105@@6B@=??_7CFileReader@@6B@",
@@ -13755,14 +13755,14 @@ notes = "Current 217-byte startup bridge. It loads the global GameConfig, uses t
 address = "0x0043BA10"
 symbol_base = "?initialize_player_profiles_from_game_config@th105@@YAXXZ"
 rel32_targets = [
-  "?load_config_427800@GameConfigProfileRuntimeView@th105@@QAEEXZ=0x00427800",
+  "?load_config_427800@GameConfig@th105@@QAEEXZ=0x00427800",
   "?load_profile@PlayerSlotProfileRuntimeView@th105@@QAE_NPBD@Z=0x00431AC0",
   "?initialize_defaults@PlayerSlotProfileRuntimeView@th105@@QAEXXZ=0x00432050",
   "?save_to_profile@PlayerSlotProfileRuntimeView@th105@@QAEXPBD@Z=0x004317A0",
   "?set_profile_color@PlayerSlotProfileRuntimeView@th105@@QAEXEEE@Z=0x00431440",
 ]
 dir32_targets = [
-  "?g_game_config@th105@@3UGameConfigProfileRuntimeView@1@A=?g_game_config@th105@@3UGameConfig@1@A",
+  "?g_game_config@th105@@3UGameConfig@1@A=?g_game_config@th105@@3UGameConfig@1@A",
   "?g_player_slot_records@th105@@3PAUPlayerSlotProfileRuntimeView@1@A=?g_player_slot_records@th105@@3PAEA",
   "??_C@_0O@PEIHJCHI@Profile1P?4dat?$AA@=??_C@_0O@PEIHJCHI@Profile1P?4dat?$AA@",
   "??_C@_0O@MFGPIIOF@Profile2P?4dat?$AA@=??_C@_0O@MFGPIIOF@Profile2P?4dat?$AA@",
@@ -25997,7 +25997,7 @@ rel32_targets = [
  "_play_bgm=0x0043CF80",
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "?get_selected_input@th105@@YAPAVCInputManager@@I@Z=0x0043B010",
- "?get_game_config@th105@@YAPAUSelectEntryConfigView@1@XZ=0x0043AF10",
+ "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10",
  "?bind_character@CSelect@th105@@QAEXHH@Z=0x0041FB80",
  "__invalid_parameter_noinfo=0x0068A143",
 ]
@@ -26437,9 +26437,10 @@ rel32_targets = [
  "?shutdown_battle_effect_program@th105@@YAXXZ=0x006654C0",
  "?cleanup@ShutdownProfileView@th105@@QAEXXZ=0x00431390",
  "?release_handle@ShutdownWaveView@th105@@QAEXI@Z=0x00401BD0",
- "?save@ShutdownConfigView@th105@@QAEXXZ=0x00427390",
+ "?save_427390@GameConfig@th105@@QAEXXZ=0x00427390",
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
 ]
+dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A+0x178=d3d_backend_reset_object"]
 
 [units.exact-first-bgm-service-initialize]
 kind = "probe"
@@ -31110,9 +31111,9 @@ enable_gs = true
 notes = "GameConfig save matches all 877 bytes using the native SDK containers, real CFileWriter lifetime and one serialized-length word for both loops. Separately verified 35 bytes of GS/cleanup code and 44 bytes of EH metadata. docs/GAME_CONFIG_SAVE_SOURCE_2026_11_01.md."
 [[units.exact-first-game-config-save.functions]]
 address = "0x00427390"
-symbol_base = "?save_427390@GameConfigSaveView@th105@@QAEXXZ"
+symbol_base = "?save_427390@GameConfig@th105@@QAEXXZ"
 rel32_targets = ["?get_current_replay_header_code@th105@@YAHXZ=0x0043AA40", "__invalid_parameter_noinfo=0x0068A143"]
-dir32_targets = ["__ehhandler$?save_427390@GameConfigSaveView@th105@@QAEXXZ=__ehhandler$?save_427390@GameConfigSaveView@th105@@QAEXXZ"]
+dir32_targets = ["__ehhandler$?save_427390@GameConfig@th105@@QAEXXZ=__ehhandler$?save_427390@GameConfig@th105@@QAEXXZ"]
 
 [units.exact-first-group-a-pair-collision]
 kind = "probe"
@@ -34071,13 +34072,13 @@ notes = "GameConfig's VC8 anonymous union generates overlapping pair and array l
 
 [[units.exact-first-game-config-defaults.functions]]
 address = "0x00427700"
-symbol_base = "??0GameConfigDefaultsView@th105@@QAE@XZ"
+symbol_base = "??0GameConfig@th105@@QAE@XZ"
 rel32_targets = [
   "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
 ]
-dir32_targets = ["__ehhandler$??0GameConfigDefaultsView@th105@@QAE@XZ=game_config_constructor_handler"]
+dir32_targets = ["__ehhandler$??0GameConfig@th105@@QAE@XZ=game_config_constructor_handler"]
 
 [units.exact-first-directinput-lifetime]
 kind = "linked_candidate"
