@@ -6,6 +6,7 @@ int g_next_scene_mode = -1;
 extern const char title_design_path[] = "data/scene/title/title.dat";
 extern const char title_menu_item_path[] = "data/scene/title/menu_item.bmp";
 extern const char title_base_path[] = "data/scene/title/base.bmp";
+extern const char ending_staffroll_path[] = "data/scene/staffroll/staffroll.txt";
 extern const char guide_texture_path_format[] = "data/guide/%02d.bmp";
 
 extern const char select_ctor_bg[] = "data/scene/select/bg.bmp";

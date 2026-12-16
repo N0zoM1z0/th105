@@ -247,6 +247,29 @@ assets/PackageArchiveStore.cpp
 '''.split()
 
 
+# Each pair is the same target entry point with two comparison source names.
+# Match-unit evidence: scene constructor/lifetime waves and render consumers.
+LINK_ALIASES = (
+    ('?g_main_window@th105@@3PAUHWND__@@A', '?g_bootstrap_window@th105@@3PAUHWND__@@A'),  # 0x00702A1C
+    ('?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ',
+     '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
+    ('??0SceneRenderClusterOwner93@th105@@QAE@XZ',
+     '??0SceneRenderCluster@th105@@QAE@XZ'),  # 0x0041F120
+    ('??1SceneRenderClusterOwner93@th105@@QAE@XZ',
+     '??1SceneRenderCluster@th105@@QAE@XZ'),  # 0x0041F1F0
+    ('??1SceneRenderCluster93@th105@@QAE@XZ',
+     '??1SceneRenderCluster@th105@@QAE@XZ'),  # 0x0041F1F0
+    ('?initialize@SceneRenderClusterOwner93@th105@@QAEXXZ',
+     '?register_builtin_commands@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00453BC0
+    ('?load_script@SceneRenderClusterOwner93@th105@@QAEXPBD@Z',
+     '?load_script@SceneRenderCluster@th105@@QAE_NPBD@Z'),  # 0x004540F0; caller discards result
+    ('?cleanup@SceneRenderCluster93@th105@@QAEXXZ',
+     '?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00452E60
+    ('?render@EndingRenderCluster93@th105@@QAEXXZ',
+     '?render@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00450FC0
+)
+
+
 def win(path):
     return 'Z:' + str(path).replace('/', '\\')
 
@@ -368,8 +391,7 @@ def main():
         'Kernel32.Lib', 'User32.Lib', 'Gdi32.Lib', 'WinMM.Lib', 'Shell32.Lib', 'Ole32.Lib',
         'OleAut32.Lib', 'Imm32.Lib', 'AdvAPI32.Lib', 'WS2_32.Lib', 'WinINet.Lib',
         *(win(p) for p in dx_libs), *(win(ROOT / entry['path']) for entry in png + xiph),
-        # Both names denote the same HWND cell at 0x00702A1C.
-        '/ALTERNATENAME:?g_main_window@th105@@3PAUHWND__@@A=?g_bootstrap_window@th105@@3PAUHWND__@@A',
+        *(f'/ALTERNATENAME:{view}={owner}' for view, owner in LINK_ALIASES),
     ], 'link')
 
 
