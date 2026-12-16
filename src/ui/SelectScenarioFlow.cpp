@@ -83,7 +83,7 @@ void CSelectScenario::on_scene_enter(int previous_scene)
 
     int index = 0;
     while (index < scenario_count_3c) {
-        if (match_setup_08->scenario_id ==
+        if (match_setup_08->sides_08[0].character_key_00 ==
             reinterpret_cast<std::vector<int> &>(scenario_ids_2c)[index]) {
             player_cursor_2bc.selection = index;
             break;
@@ -91,10 +91,10 @@ void CSelectScenario::on_scene_enter(int previous_scene)
         ++index;
     }
 
-    match_setup_08->game_type = get_game_config()->default_game_type;
-    design_600[match_setup_08->game_type]->enabled = true;
-    scenario_cursor_2d0.selection = match_setup_08->game_type;
-    apply_scenario(match_setup_08->scenario_id);
+    match_setup_08->match_identifier_00 = get_game_config()->default_game_type;
+    design_600[match_setup_08->match_identifier_00]->enabled = true;
+    scenario_cursor_2d0.selection = match_setup_08->match_identifier_00;
+    apply_scenario(match_setup_08->sides_08[0].character_key_00);
 }
 
 int CSelectScenario::update_selection()
@@ -111,19 +111,19 @@ int CSelectScenario::update_selection()
 
     if (scenario_cursor_2d0.update()) {
         dispatch_indexed_event(0x27);
-        match_setup_08->game_type = scenario_cursor_2d0.selection;
-        design_600[0]->enabled = match_setup_08->game_type == 0;
-        design_600[1]->enabled = match_setup_08->game_type == one;
-        design_600[2]->enabled = match_setup_08->game_type == 2;
-        design_600[3]->enabled = match_setup_08->game_type == 3;
+        match_setup_08->match_identifier_00 = scenario_cursor_2d0.selection;
+        design_600[0]->enabled = match_setup_08->match_identifier_00 == 0;
+        design_600[1]->enabled = match_setup_08->match_identifier_00 == one;
+        design_600[2]->enabled = match_setup_08->match_identifier_00 == 2;
+        design_600[3]->enabled = match_setup_08->match_identifier_00 == 3;
     }
 
     if (player_cursor_2bc.update()) {
         dispatch_indexed_event(0x27);
         unsigned int index = player_cursor_2bc.selection;
-        match_setup_08->scenario_id =
+        match_setup_08->sides_08[0].character_key_00 =
             reinterpret_cast<std::vector<int> &>(scenario_ids_2c)[index];
-        apply_scenario(match_setup_08->scenario_id);
+        apply_scenario(match_setup_08->sides_08[0].character_key_00);
         if (input_0c->hold.vertical > 0) {
             timer_338 = 10;
             transition_33c = static_cast<float>(transition_33c + 1.0);

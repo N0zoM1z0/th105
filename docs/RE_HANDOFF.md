@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 107-source selection and pinned PNG/zlib providers
-compile, but LINK ends with 130 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 108-source selection and pinned PNG/zlib providers
+compile, but LINK ends with 125 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -154,9 +154,17 @@ envelope checked separately (`build/game-link/scene-transition/`). The Wine
 smoke exercised both fade setters and the shared thread handle; the five
 actual worker cases still need their dependencies.
 
-Next, unify match setup storage for the local Select and loading path, and
-connect the BGM cue functions. The end-to-end smoke must reach the title
-menu and a local match.
+Select, story setup and the battle loader now use the same 0x50-byte
+`MatchSetup` at `0x006FCA48`, with real card deques in both sides. The CRT
+slot at `0x006C02E8`, both side callbacks and the startup/cleanup code replay
+exactly, as does the full match-mode dispatch table. In Wine, a CRT-started
+smoke wrote independent cards into both sides and checked the initial
+scene modes 22 and -1. All 55 affected comparisons and Select constructor
+EH passed (`build/game-link/match-setup/`).
+
+Next, connect the active input selectors to the shared keyboard/gamepad
+objects, and link the BGM cue functions. The end-to-end smoke must reach
+the title menu and a local match.
 
 ## Paused: last function match
 

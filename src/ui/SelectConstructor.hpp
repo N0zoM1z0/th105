@@ -46,7 +46,7 @@ public:
  // Full2ED8 allocation is separately observed in the accepted scene factory.
  // Unknown uninitialized byte ranges are layout evidence, not shaping locals.
  int state_008;
- SelectSetupEntryView *setup_00c;
+ MatchSetup *setup_00c;
  CInputManager *inputs_010[2];
  CInputManagerCluster input_018;
  unsigned char fields_090[3];bool locked_093;

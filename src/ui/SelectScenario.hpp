@@ -1,5 +1,6 @@
 #pragma once
 
+#include "battle/GameMode.hpp"
 #include "GuideOverlay.hpp"
 #include "MenuCursor.hpp"
 #include "Title.hpp"
@@ -12,12 +13,6 @@
 #include <vector>
 
 namespace th105 {
-
-struct MatchSetup {
-    int game_type;
-    int reserved_04;
-    int scenario_id;
-};
 
 struct GameConfig {
     unsigned char reserved_00[0x64];

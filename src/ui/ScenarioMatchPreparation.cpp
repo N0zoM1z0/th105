@@ -1,36 +1,13 @@
 #include "PlayerSlotDeckView.hpp"
+#include "battle/GameMode.hpp"
 #include <stddef.h>
 
 namespace th105 {
-
-struct ScenarioMatchRuntimeState {
-    unsigned char flag_4c;
-    unsigned char flag_4d;
-    unsigned char unknown_4e[2];
-    int deck_index_50;
-    unsigned char flag_54;
-    unsigned char flag_55;
-    unsigned char flag_56;
-    unsigned char unknown_57;
-    std::deque<unsigned short> deck_58;
-    void *current_deck_6c;
-    int field_70;
-    unsigned char flag_74;
-    unsigned char flag_75;
-    unsigned char flag_76;
-    unsigned char unknown_77[0x15];
-    int field_8c;
-    unsigned random_90;
-    unsigned char flag_94;
-    unsigned char flag_95;
-    unsigned char flag_96;
-};
 
 struct PlayerSlotRecordScenarioView {
     void select_deck(unsigned char source);
 };
 
-extern ScenarioMatchRuntimeState g_scenario_match_runtime;
 extern unsigned char g_scenario_deck_storage;
 extern unsigned char g_player_slot_records[];
 extern signed char g_selected_input_sources[];
@@ -40,27 +17,27 @@ void __cdecl prepare_scenario_match(int player)
 {
     (void)player;
     unsigned char one = 1;
-    g_scenario_match_runtime.flag_74 = one;
-    g_scenario_match_runtime.flag_56 = one;
+    g_match_setup.sides_08[1].fighter_option_04 = one;
+    g_match_setup.sides_08[0].fighter_category_06 = one;
 
     int zero = 0;
     PlayerSlotRecordScenarioView *record =
         reinterpret_cast<PlayerSlotRecordScenarioView *>(g_player_slot_records);
-    g_scenario_match_runtime.flag_54 = static_cast<unsigned char>(zero);
-    g_scenario_match_runtime.flag_76 = 2;
-    g_scenario_match_runtime.flag_55 = static_cast<unsigned char>(zero);
-    g_scenario_match_runtime.flag_75 = static_cast<unsigned char>(zero);
+    g_match_setup.sides_08[0].fighter_option_04 = static_cast<unsigned char>(zero);
+    g_match_setup.sides_08[1].fighter_category_06 = 2;
+    g_match_setup.sides_08[0].fighter_option_05 = static_cast<unsigned char>(zero);
+    g_match_setup.sides_08[1].fighter_option_05 = static_cast<unsigned char>(zero);
     reinterpret_cast<PlayerSlotDeckView *>(g_player_slot_records)->copy_deck(
-        &g_scenario_match_runtime.deck_58,
-        g_scenario_match_runtime.deck_index_50);
+        &g_match_setup.sides_08[0].deck_08,
+        g_match_setup.sides_08[0].character_key_00);
 
     record->select_deck(
         static_cast<unsigned char>(g_selected_input_sources[0]));
-    g_scenario_match_runtime.current_deck_6c = &g_scenario_deck_storage;
-    g_scenario_match_runtime.field_8c = zero;
-    g_scenario_match_runtime.random_90 = mt19937_next_u32();
-    g_scenario_match_runtime.flag_4c = static_cast<unsigned char>(zero);
-    g_scenario_match_runtime.flag_4d = static_cast<unsigned char>(zero);
+    g_match_setup.sides_08[0].transition_link_1c = &g_scenario_deck_storage;
+    g_match_setup.sides_08[1].transition_link_1c = 0;
+    g_match_setup.seed_48 = mt19937_next_u32();
+    g_match_setup.stage_04 = static_cast<unsigned char>(zero);
+    g_match_setup.bgm_id_05 = static_cast<unsigned char>(zero);
 }
 
 } // namespace th105

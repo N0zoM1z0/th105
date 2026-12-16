@@ -7,7 +7,6 @@
 namespace th105 {
 void __cdecl dispatch_indexed_event(unsigned index);
 int __cdecl selector_random_roll(int count);
-unsigned __cdecl prepare_select_match_43ac60(int unused);
 void __cdecl prepare_scenario_match(int player);
 void __cdecl fade_bgm(int duration, int target);
 extern "C" const int select_character_ids_61c8[];
@@ -93,7 +92,7 @@ int CSelect::update_characters_41fc90()
             } else {
                 setup_00c->random_4c[0] = 0;
             }
-            prepare_select_match_43ac60(0);
+            prepare_match_runtime_by_mode(0);
             fade_bgm(1000, 0);
             return 6;
         }

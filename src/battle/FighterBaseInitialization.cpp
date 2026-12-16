@@ -157,7 +157,7 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     store_byte(this, 0x335, setup->fighter_option_05);
     store_byte(this, 0x334, setup->fighter_option_04);
     reinterpret_cast<SpellDataOwnerInitializationView *>(spell_data)
-        ->initialize_input_430f70(setup->input_payload_08);
+        ->initialize_input_430f70(&setup->deck_08);
     store_ptr(this, 0x6b0, setup->transition_link_1c);
     store_byte(
         this,

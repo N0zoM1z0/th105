@@ -162,7 +162,7 @@ CharacterConstructorView::CharacterConstructorView(const MatchSetup::Side *setup
     option_335 = setup->fighter_option_05;
     option_334 = setup->fighter_option_04;
     spell_data_4f0.initialize_side_payload(
-        reinterpret_cast<const ShortDeque8 *>(setup->input_payload_08));
+        reinterpret_cast<const ShortDeque8 *>(&setup->deck_08));
     transition_link_6b0 = setup->transition_link_1c;
     if (transition_link_6b0 == 0)
         state_72c = setup->fighter_category_06;

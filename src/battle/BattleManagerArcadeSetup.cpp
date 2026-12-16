@@ -15,7 +15,7 @@ unsigned char __cdecl start_async_engine_scene_load(int scene);
 
 struct PlayerSlotRecordArcadeSetupView {
     void configure_character_payload_431e80(
-        unsigned char *payload,
+        std::deque<unsigned short> *payload,
         int character_key);
 };
 
@@ -80,7 +80,7 @@ void CBattleManagerArcade::finalize_arcade_round_473110()
     reinterpret_cast<PlayerSlotRecordArcadeSetupView *>(
         get_player_slot_record(1))
         ->configure_character_payload_431e80(
-            setup->sides_08[1].input_payload_08, character);
+            &setup->sides_08[1].deck_08, character);
     start_async_engine_scene_load(4);
 }
 
@@ -117,7 +117,7 @@ void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
     reinterpret_cast<PlayerSlotRecordArcadeSetupView *>(
         get_player_slot_record(1))
         ->configure_character_payload_431e80(
-            setup->sides_08[1].input_payload_08,
+            &setup->sides_08[1].deck_08,
             setup->sides_08[1].character_key_00);
 
     if ((get_score_data()->flags_04 & 0x100) != 0) {

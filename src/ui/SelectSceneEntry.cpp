@@ -34,7 +34,7 @@ static void bind_cursor(MenuCursorState *cursor,CInputManager *input,int count,b
 
 void CSelect::on_scene_enter(int previous_scene)
 {
-    setup_00c=reinterpret_cast<SelectSetupEntryView *>(get_match_setup());
+    setup_00c=get_match_setup();
     if(previous_scene!=2)play_bgm(title_bgm_path);
     fields_090[0]=1;
     fields_090[1]=(get_game_mode()!=0 && get_game_mode()!=GAME_MODE_VS_COM) ? 1 : 0;
@@ -81,12 +81,12 @@ void CSelect::on_scene_enter(int previous_scene)
                 break;
             }
         }
-        if(variants_0a8[stage_cursor_195c.selection]!=setup_00c->bgm_05 &&
+        if(variants_0a8[stage_cursor_195c.selection]!=setup_00c->bgm_id_05 &&
            select_ids_6288[stage_cursor_195c.selection]>=0)
             variant_cursor_1970.selection=1;
     }
     reinterpret_cast<SelectEntryUiEnabledView *>(slots_2cb8[2])->enabled=extras_0b8[stage_cursor_195c.selection]>=0;
-    setup_00c->identifier_00=get_game_config()->identifier_64;
+    setup_00c->match_identifier_00=get_game_config()->identifier_64;
     bind_character(0,setup_00c->sides_08[0].character_key_00);
     bind_character(1,setup_00c->sides_08[1].character_key_00);
 }

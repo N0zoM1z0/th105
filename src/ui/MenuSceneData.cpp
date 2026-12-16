@@ -1,5 +1,8 @@
 extern "C" {
 
+int g_scene_mode = 22;
+int g_next_scene_mode = -1;
+
 extern const char title_design_path[] = "data/scene/title/title.dat";
 extern const char title_menu_item_path[] = "data/scene/title/menu_item.bmp";
 extern const char title_base_path[] = "data/scene/title/base.bmp";

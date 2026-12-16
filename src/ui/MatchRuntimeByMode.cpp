@@ -5,27 +5,6 @@
 
 namespace th105 {
 
-struct MatchRuntimeStateView {
-    unsigned char flag_4c;
-    unsigned char flag_4d;
-    unsigned char reserved_4e[2];
-    int deck_index_50;
-    unsigned char flag_54;
-    unsigned char flag_55;
-    unsigned char flag_56;
-    unsigned char reserved_57;
-    std::deque<unsigned short> deck_58;
-    void *current_deck_6c;
-    int field_70;
-    unsigned char flag_74;
-    unsigned char flag_75;
-    unsigned char flag_76;
-    unsigned char reserved_77;
-    std::deque<unsigned short> deck_78;
-    void *alternate_deck_8c;
-    unsigned random_90;
-};
-
 struct MatchPlayerSlotView {
     unsigned char reserved_000[0x138];
     unsigned char selected_deck_state_138[0x204];
@@ -55,70 +34,66 @@ union MatchSelectedInputSourcesView {
     } bytes;
 };
 
-extern GameMode g_game_mode;
-extern MatchSetup g_match_setup;
-extern MatchRuntimeStateView g_scenario_match_runtime;
 extern MatchPlayerSlotView g_player_slot_records[2];
 extern MatchSelectedInputSourcesView g_selected_input_sources_view;
 extern MatchNetworkDeckView *g_network_session;
-extern int g_match_identifier_source;
 
 unsigned __cdecl mt19937_next_u32();
 
-unsigned __cdecl prepare_match_runtime_by_mode()
+unsigned __cdecl prepare_match_runtime_by_mode(int)
 {
     const GameMode mode = g_game_mode;
     const unsigned char one = 1;
 
-    g_scenario_match_runtime.flag_54 = 0;
-    g_scenario_match_runtime.flag_74 = one;
-    g_scenario_match_runtime.flag_56 = one;
-    g_scenario_match_runtime.flag_76 =
+    g_match_setup.sides_08[0].fighter_option_04 = 0;
+    g_match_setup.sides_08[1].fighter_option_04 = one;
+    g_match_setup.sides_08[0].fighter_category_06 = one;
+    g_match_setup.sides_08[1].fighter_category_06 =
         mode == GAME_MODE_PRACTICE ? 3 : 1;
 
-    const int deck_index = g_scenario_match_runtime.deck_index_50;
-    if (deck_index == g_scenario_match_runtime.field_70 &&
-        g_scenario_match_runtime.flag_55 == g_scenario_match_runtime.flag_75) {
-        g_scenario_match_runtime.flag_75 =
+    const int deck_index = g_match_setup.sides_08[0].character_key_00;
+    if (deck_index == g_match_setup.sides_08[1].character_key_00 &&
+        g_match_setup.sides_08[0].fighter_option_05 == g_match_setup.sides_08[1].fighter_option_05) {
+        g_match_setup.sides_08[1].fighter_option_05 =
             static_cast<unsigned char>(
-                one - g_scenario_match_runtime.flag_55);
+                one - g_match_setup.sides_08[0].fighter_option_05);
     }
 
     switch (mode) {
     case GAME_MODE_VS_PLAYER:
     case GAME_MODE_PRACTICE:
         reinterpret_cast<PlayerSlotDeckView *>(&g_player_slot_records[0])->copy_deck(
-            &g_scenario_match_runtime.deck_58, deck_index);
+            &g_match_setup.sides_08[0].deck_08, deck_index);
         g_player_slot_records[1].load_character_deck(
-            &g_scenario_match_runtime.deck_78,
-            g_scenario_match_runtime.field_70);
+            &g_match_setup.sides_08[1].deck_08,
+            g_match_setup.sides_08[1].character_key_00);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources_view.bytes.first);
-        g_scenario_match_runtime.current_deck_6c =
+        g_match_setup.sides_08[0].transition_link_1c =
             &g_player_slot_records[0].selected_deck_state_138;
-        g_scenario_match_runtime.alternate_deck_8c = 0;
+        g_match_setup.sides_08[1].transition_link_1c = 0;
         break;
 
     case GAME_MODE_VS_COM:
         reinterpret_cast<PlayerSlotDeckView *>(&g_player_slot_records[0])->copy_deck(
-            &g_scenario_match_runtime.deck_58, deck_index);
+            &g_match_setup.sides_08[0].deck_08, deck_index);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources_view.bytes.first);
-        g_scenario_match_runtime.current_deck_6c =
+        g_match_setup.sides_08[0].transition_link_1c =
             &g_player_slot_records[0].selected_deck_state_138;
-        g_scenario_match_runtime.alternate_deck_8c = 0;
+        g_match_setup.sides_08[1].transition_link_1c = 0;
         break;
 
     case GAME_MODE_NETWORK_CLIENT:
         reinterpret_cast<PlayerSlotDeckView *>(&g_player_slot_records[0])->copy_deck(
-            &g_scenario_match_runtime.deck_58, deck_index);
+            &g_match_setup.sides_08[0].deck_08, deck_index);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources_view.bytes.first);
         g_network_session->selected_value_208 =
             *g_network_session->selected_source_200;
-        g_scenario_match_runtime.current_deck_6c =
+        g_match_setup.sides_08[0].transition_link_1c =
             g_network_session->deck_1f0;
-        g_scenario_match_runtime.alternate_deck_8c =
+        g_match_setup.sides_08[1].transition_link_1c =
             g_network_session->deck_1f8;
         break;
 
@@ -127,21 +102,21 @@ unsigned __cdecl prepare_match_runtime_by_mode()
             g_selected_input_sources_view.bytes.first);
         g_network_session->selected_value_208 =
             *g_network_session->selected_source_200;
-        g_scenario_match_runtime.current_deck_6c =
+        g_match_setup.sides_08[0].transition_link_1c =
             g_network_session->deck_1f0;
-        g_scenario_match_runtime.alternate_deck_8c =
+        g_match_setup.sides_08[1].transition_link_1c =
             g_network_session->deck_1f8;
         break;
 
     case GAME_MODE_NETWORK_SERVER:
         reinterpret_cast<PlayerSlotDeckView *>(&g_player_slot_records[0])->copy_deck(
-            &g_scenario_match_runtime.deck_58, deck_index);
+            &g_match_setup.sides_08[0].deck_08, deck_index);
         reinterpret_cast<PlayerSlotDeckView *>(&g_player_slot_records[1])->copy_deck(
-            &g_scenario_match_runtime.deck_78,
-            g_scenario_match_runtime.field_70);
+            &g_match_setup.sides_08[1].deck_08,
+            g_match_setup.sides_08[1].character_key_00);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources_view.bytes.first);
-        g_scenario_match_runtime.current_deck_6c =
+        g_match_setup.sides_08[0].transition_link_1c =
             &g_player_slot_records[0].selected_deck_state_138;
         if ((unsigned char)g_selected_input_sources_view.word == 0xff &&
             (unsigned char)(g_selected_input_sources_view.word >> 8) == 0xfe) {
@@ -151,7 +126,7 @@ unsigned __cdecl prepare_match_runtime_by_mode()
                 static_cast<signed char>(
                     g_selected_input_sources_view.word >> 8));
         }
-        g_scenario_match_runtime.alternate_deck_8c =
+        g_match_setup.sides_08[1].transition_link_1c =
             &g_player_slot_records[1].selected_deck_state_138;
         break;
 
@@ -159,9 +134,9 @@ unsigned __cdecl prepare_match_runtime_by_mode()
         break;
     }
 
-    g_scenario_match_runtime.random_90 = mt19937_next_u32();
+    g_match_setup.seed_48 = mt19937_next_u32();
     g_match_setup.match_identifier_00 = g_match_identifier_source;
-    return g_scenario_match_runtime.random_90;
+    return g_match_setup.seed_48;
 }
 
 } // namespace th105

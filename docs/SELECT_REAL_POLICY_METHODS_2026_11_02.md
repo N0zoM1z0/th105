@@ -7,12 +7,17 @@ source implementation: `CSelect::update_selection` owns the existing complete
 The three large partial-owner declarations are removed. Their fields resolve
 to the independently checked CSelect members, not replacement storage.
 
-The shared `SelectSetupState.hpp` retains the already-reviewed setup field
-view from the entry TU: identifier, signed stage/music bytes, two existing
-MatchSetup::Side records, seed and three random flags at 4C..4E. This is still
-a pointer-only view, not a claim about original nominal setup type or heap
-allocation. Both full layout headers include it. Entry, character and stage
-policy now use one definition instead of three differently named records.
+The live game link now uses the actual `MatchSetup` owner in
+`src/battle/GameMode.hpp`. The target CRT initializer at `0x006BE9C0` constructs
+two 0x20-byte sides at `0x006FCA50` using the deque constructor
+`0x0043BF60` and cleanup `0x0043BF50`. The global's trailing random flags occupy
+`+0x4C..+0x4E`; the next symbol, the indexed sound-handle array, starts at
+`+0x50`. This replaces the separate borrowed Select and story setup views.
+See `build/game-link/match-setup/crt-and-switch.log`.
+
+In the original policy-method checkpoint, `SelectSetupState.hpp` was a
+pointer-only view inherited from the entry TU. It let entry, character and
+stage policy share a definition before the CRT ownership was established.
 
 Character refresh calls the existing actual CSelect::bind_character. Flow
 calls the two actual CSelect policy declarations. The selected-effect callback

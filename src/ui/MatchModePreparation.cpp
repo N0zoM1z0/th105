@@ -18,16 +18,15 @@ extern unsigned char g_player2_input_storage[];
 // Ordinary views here preserve the observed common input-selection suffix.
 // Other accessor TUs retain their own visibility/qualification hypotheses.
 extern unsigned g_session_setup_option;
-extern GameMode g_game_mode;
 unsigned char __cdecl start_async_engine_scene_load(int);
 void __cdecl prepare_title_match_mode(int mode,int option)
 {
- g_scenario_match_runtime.field_70=1;
- g_scenario_match_runtime.flag_96=1;
- g_scenario_match_runtime.deck_index_50=0;
- g_scenario_match_runtime.flag_4c=0;
- g_scenario_match_runtime.flag_94=0;
- g_scenario_match_runtime.flag_95=0;
+ g_match_setup.sides_08[1].character_key_00=1;
+ g_match_setup.random_4c[2]=1;
+ g_match_setup.sides_08[0].character_key_00=0;
+ g_match_setup.stage_04=0;
+ g_match_setup.random_4c[0]=0;
+ g_match_setup.random_4c[1]=0;
  g_game_mode=static_cast<GameMode>(mode);
  g_session_setup_option=option;
  g_selected_inputs[0]=0;

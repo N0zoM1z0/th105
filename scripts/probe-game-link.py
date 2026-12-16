@@ -64,6 +64,7 @@ ui/RenderTimelineList.cpp
 ui/RenderTimelineEntry.cpp
 ui/RenderTimelineEntryLifetime.cpp
 ui/RenderTimelineEntryDestructor.cpp
+battle/GameMode.cpp
 battle/ScriptCommandRegistry.cpp
 battle/ScriptCommandRuntime.cpp
 battle/ScriptCommandLifetime.cpp

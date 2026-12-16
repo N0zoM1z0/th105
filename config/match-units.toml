@@ -3490,7 +3490,7 @@ notes = "TH105 1.06a game-mode and MatchSetup accessors. Existing accepted battl
 [[units.cross-v106a-game-mode-getters.functions]]
 address = "0x0043AC40"
 symbol_base = "get_game_mode"
-dir32_targets = ["?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@C"]
+dir32_targets = ["?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@A"]
 
 [[units.cross-v106a-game-mode-getters.functions]]
 address = "0x0043AC50"
@@ -11726,7 +11726,7 @@ rel32_targets = [
   "?erase@?$deque@HV?$allocator@H@std@@@std@@QAE?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@2@V32@0@Z=0x00473340",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
-  "?configure_character_payload_431e80@PlayerSlotRecordArcadeSetupView@th105@@QAEXPAEH@Z=0x00431E80",
+  "?configure_character_payload_431e80@PlayerSlotRecordArcadeSetupView@th105@@QAEXPAV?$deque@GV?$allocator@G@std@@@std@@H@Z=0x00431E80",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?get_stage_for_character@th105@@YAEH@Z=0x0043C0B0",
   "?get_bgm_for_character@th105@@YAEH@Z=0x0043C100",
@@ -11752,7 +11752,7 @@ rel32_targets = [
   "?get_stage_for_character@th105@@YAEH@Z=0x0043C0B0",
   "?get_bgm_for_character@th105@@YAEH@Z=0x0043C100",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
-  "?configure_character_payload_431e80@PlayerSlotRecordArcadeSetupView@th105@@QAEXPAEH@Z=0x00431E80",
+  "?configure_character_payload_431e80@PlayerSlotRecordArcadeSetupView@th105@@QAEXPAV?$deque@GV?$allocator@G@std@@@std@@H@Z=0x00431E80",
   "?start_async_engine_scene_load@th105@@YAEH@Z=0x0043B840",
 ]
 
@@ -11859,7 +11859,7 @@ rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
 ]
 dir32_targets = [
-  "?g_scenario_match_runtime@th105@@3UScenarioMatchRuntimeState@1@A=?g_scenario_match_runtime@th105@@3UScenarioMatchRuntimeState@1@A",
+  "?g_match_setup@th105@@3UMatchSetup@1@A=?g_match_setup@th105@@3UMatchSetup@1@A",
   "?g_scenario_deck_storage@th105@@3EA=?g_scenario_deck_storage@th105@@3EA",
   "?g_player_slot_records@th105@@3PAEA=?g_player_slot_records@th105@@3PAEA",
   "?g_selected_input_sources@th105@@3PACA=?g_selected_input_sources@th105@@3PACA",
@@ -13147,7 +13147,7 @@ notes = "Current 521-byte match-runtime mode dispatcher. The contiguous 0x006FCA
 
 [[units.gpt-web-match-runtime-by-mode.functions]]
 address = "0x0043AC60"
-symbol_base = "?prepare_match_runtime_by_mode@th105@@YAIXZ"
+symbol_base = "?prepare_match_runtime_by_mode@th105@@YAIH@Z"
 rel32_targets = [
   "?copy_deck@PlayerSlotDeckView@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
   "?load_character_deck@MatchPlayerSlotView@th105@@QAEHPAV?$deque@GV?$allocator@G@std@@@std@@H@Z=0x00431E80",
@@ -13155,8 +13155,7 @@ rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
 ]
 dir32_targets = [
-  "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@C",
-  "?g_scenario_match_runtime@th105@@3UMatchRuntimeStateView@1@A=?g_scenario_match_runtime@th105@@3UScenarioMatchRuntimeState@1@A",
+  "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@A",
   "?g_player_slot_records@th105@@3PAUMatchPlayerSlotView@1@A=?g_player_slot_records@th105@@3PAEA",
   "?g_selected_input_sources_view@th105@@3TMatchSelectedInputSourcesView@1@A=?g_selected_input_sources@th105@@3PACA",
   "?g_network_session@th105@@3PAUMatchNetworkDeckView@1@A=?g_network_session@th105@@3PAUCNetworkBase@1@A",
@@ -13318,7 +13317,7 @@ rel32_targets = [
   "?initialize_story_scene_managers@th105@@YAXXZ=0x004393A0",
 ]
 dir32_targets = [
-  "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@C",
+  "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@A",
 ]
 
 [units.gpt-web-shared-scene-bootstrap]
@@ -24835,7 +24834,7 @@ rel32_targets = [
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?prepare_select_match_43ac60@th105@@YAIH@Z=0x0043AC60",
+  "?prepare_match_runtime_by_mode@th105@@YAIH@Z=0x0043AC60",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
 ]
 
@@ -28542,7 +28541,8 @@ rel32_targets = [
 dir32_targets = [
  "?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_combined_menu_input_storage@th105@@3PAEA",
  "?g_session_setup_option@th105@@3IA=?g_session_setup_option@th105@@3IC",
- "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@C",
+ "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@A",
+ "?g_match_setup@th105@@3UMatchSetup@1@A=?g_match_setup@th105@@3UMatchSetup@1@A",
 ]
 
 [units.exact-first-group-b-pair-collision]
@@ -32609,7 +32609,7 @@ notes = "Canonical exact 619/619 character-selection policy. Grouping each playe
 [[units.exact-first-select-character-update.functions]]
 address = "0x0041FC90"
 symbol_base = "?update_characters_41fc90@CSelect@th105@@QAEHXZ"
-rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?bind_character@CSelect@th105@@QAEXHH@Z=0x0041FB80", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?prepare_scenario_match@th105@@YAXH@Z=0x0043AE90", "?fade_bgm@th105@@YAXHH@Z=0x0043B140", "?selector_random_roll@th105@@YAHH@Z=0x004067D0", "?prepare_select_match_43ac60@th105@@YAIH@Z=0x0043AC60"]
+rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?bind_character@CSelect@th105@@QAEXHH@Z=0x0041FB80", "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40", "?prepare_scenario_match@th105@@YAXH@Z=0x0043AE90", "?fade_bgm@th105@@YAXHH@Z=0x0043B140", "?selector_random_roll@th105@@YAHH@Z=0x004067D0", "?prepare_match_runtime_by_mode@th105@@YAIH@Z=0x0043AC60"]
 
 [[units.gpt-web-network-primary-packet-continuation.functions]]
 address = "0x0044E6D0"

@@ -2,8 +2,9 @@
 
 namespace th105 {
 
-extern volatile GameMode g_game_mode;
-extern MatchSetup g_match_setup;
+GameMode g_game_mode;
+MatchSetup g_match_setup;
+int g_match_identifier_source;
 
 GameMode get_game_mode()
 {

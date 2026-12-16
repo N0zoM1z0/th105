@@ -58,7 +58,6 @@ extern InfoManagerStoryBootstrap *g_story_info_manager;
 extern BattlePhaseBlockBootstrap *g_battle_phase_block_bootstrap;
 extern SceneRendererDeleteView *g_scene_renderer_delete;
 extern InfoManagerDeleteView *g_info_manager_delete;
-extern GameMode g_game_mode;
 
 void __cdecl initialize_story_managers();
 

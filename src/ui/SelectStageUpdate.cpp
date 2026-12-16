@@ -7,9 +7,6 @@
 namespace th105 {
 void __cdecl dispatch_indexed_event(unsigned index);
 int __cdecl selector_random_roll(int count);
-// This caller pushes one ignored zero argument; the established cdecl body
-// returns an unsigned value which this caller discards.
-unsigned __cdecl prepare_select_match_43ac60(int unused);
 void __cdecl fade_bgm(int duration, int target);
 
 int CSelect::update_stage_420560()
@@ -54,15 +51,15 @@ int CSelect::update_stage_420560()
         if (stage_cursor_195c.selection) {
             setup_00c->stage_04 = static_cast<signed char>(choices_098[stage_cursor_195c.selection]);
             if (variant_cursor_1970.selection)
-                setup_00c->bgm_05 = static_cast<signed char>(extras_0b8[stage_cursor_195c.selection]);
+                setup_00c->bgm_id_05 = static_cast<signed char>(extras_0b8[stage_cursor_195c.selection]);
             else
-                setup_00c->bgm_05 = static_cast<signed char>(variants_0a8[stage_cursor_195c.selection]);
+                setup_00c->bgm_id_05 = static_cast<signed char>(variants_0a8[stage_cursor_195c.selection]);
         } else {
             unsigned index = selector_random_roll(choice_count_094 - 1) + 1;
             setup_00c->stage_04 = static_cast<signed char>(choices_098[index]);
-            setup_00c->bgm_05 = static_cast<signed char>(variants_0a8[index]);
+            setup_00c->bgm_id_05 = static_cast<signed char>(variants_0a8[index]);
             if (extras_0b8[index] >= 0 && selector_random_roll(2))
-                setup_00c->bgm_05 = static_cast<signed char>(extras_0b8[index]);
+                setup_00c->bgm_id_05 = static_cast<signed char>(extras_0b8[index]);
         }
         if (setup_00c->sides_08[0].character_key_00 == 6 || setup_00c->sides_08[1].character_key_00 == 6) {
             if (setup_00c->stage_04 != 14 && setup_00c->stage_04 != 16) {
@@ -73,7 +70,7 @@ int CSelect::update_stage_420560()
             }
         }
         dispatch_indexed_event(40);
-        prepare_select_match_43ac60(0);
+        prepare_match_runtime_by_mode(0);
         fade_bgm(1000, 0);
         return 6;
     }
