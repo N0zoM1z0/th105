@@ -13,12 +13,12 @@ ROOT=Path(__file__).resolve().parents[1]
 UNIT='exact-first-score-data-lifetime'
 ANCHORS=ROOT/'config/score-vector-default-origin-anchors.toml'
 OUTPUT=ROOT/'build/origin-anchors/score-vector-default'
-CTOR='??0?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAE@XZ'
+CTOR='??0?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ'
 DTOR=CTOR.replace('??0','??1',1)
-OWNER='??0ScoreDataLifetimeView@th105@@QAE@XZ'
+OWNER='??0ScoreData@th105@@QAE@XZ'
 ARRAY='??_L@YGXPAXIHP6EX0@Z1@Z'
 COMPILER='71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c'
-SOURCES=['src/config/ScoreDataLifetime.cpp','src/config/ScoreDataDefaults.hpp']
+SOURCES=['src/config/ScoreDataLifetime.cpp','src/config/ScoreData.hpp']
 VENDOR={'vector':'883848802b49aa4160509b744f37d18a459d31c2c880ae3de3f113fed850c8e5','xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b','xutility':'104560e2ad5e433eb62c06d70882534306ba345f5f74e6907a6b270df3bd7cea'}
 def source_digest(p):return digest(p.read_text().encode('utf-8'))
 def validate_spec(spec,selected,units,target_sha):

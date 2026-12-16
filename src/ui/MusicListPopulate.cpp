@@ -1,4 +1,3 @@
-#include "config/ScoreMusicLookup.hpp"
 // JP1.06a MusicList population: real CSV/string/deque lifetimes and locked label.
 #include "ui/MenuMusic.hpp"
 #include "assets/CsvReader.hpp"
@@ -26,7 +25,7 @@ void MusicList::populate()
   reader.next_string(&path);
   paths_b4.push_back(path);
   reader.next_string(&title);
-  if(reinterpret_cast<ScoreMusicLookupView *>(get_score_data())->contains_bgm_path(path.c_str()))
+  if(get_score_data()->contains_bgm_path(path.c_str()))
    rows_004.push_back(title);
   else
    rows_004.push_back(std::string("<color 808080>\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48</color>"));

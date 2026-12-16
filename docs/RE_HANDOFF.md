@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 127-source selection and pinned PNG/zlib/Xiph
-providers compile, but LINK ends with 106 unresolved references and produces
+(`--dlltool`). The current 131-source selection and pinned PNG/zlib/Xiph
+providers compile, but LINK ends with 99 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -201,9 +201,18 @@ DirectSound status, play and volume operations through the embedded buffer
 preserved the native pointer checks in all five scheduling/fade comparisons
 (`build/game-link/bgm-service/gpt-web-bgm-service-runtime.final.json`).
 
-Next, wire the service to `load_bgm_source(path)` and `play_bgm(0)`, then
-connect player-slot/bootstrap resources and the local loading scene. The
-end-to-end smoke must reach the title menu and a local match.
+Opening now calls the live BGM service, writes the played track to the real
+score music set and uses the native sine/cosine lookups for easing. A standalone
+Wine build of the production timeline ran all 54.128 seconds against the
+original DATs, drew 107 frames, observed the BGM play cursor advance and
+released all 70 textures (`build/game-link/opening-bgm/smoke-run.log`). This
+does not launch the full game. The score constructor/destructor, CRT entries
+and unwind regions, and the full Opening update switch payload match the
+target (`build/game-link/opening-bgm/owned-extents.log`).
+
+Next, connect player-slot/bootstrap resources and the local loading scene.
+The complete game smoke still needs to reach the title menu, respond to input,
+and enter a local match.
 
 ## Paused: last function match
 

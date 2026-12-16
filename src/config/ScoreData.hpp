@@ -24,6 +24,10 @@ struct ObservedRecordRange16 {
 };
 
 struct ScoreData {
+    ScoreData();
+    bool contains_bgm_path(const char *path);
+    void publish_bgm_path(const char *path);
+
     unsigned char initialized_00;
     unsigned char unknown_01[3];
     unsigned flags_04;
@@ -62,6 +66,7 @@ typedef char ScoreData_records_offset[
 typedef char ScoreData_record_vector_size[
     sizeof(std::vector<ObservedRecord24>) == 0x10 ? 1 : -1];
 
+extern ScoreData g_score_data;
 ScoreData *get_score_data();
 
 } // namespace th105

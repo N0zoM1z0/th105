@@ -71,6 +71,9 @@ config/GameConfig.cpp
 config/GameConfigDefaults.cpp
 config/GameConfigLoad.cpp
 config/GameConfigSave.cpp
+config/ScoreData.cpp
+config/ScoreDataLifetime.cpp
+config/ScoreMusicLookup.cpp
 ui/ReplayHeaderVersion.cpp
 battle/ScriptCommandRegistry.cpp
 battle/ScriptCommandRuntime.cpp
@@ -131,6 +134,7 @@ audio/BgmServiceLoad.cpp
 audio/BgmServiceRuntime.cpp
 audio/BgmLoadingWorker.cpp
 audio/BgmPlaybackWorker.cpp
+audio/BgmPlayback.cpp
 audio/BgmTransition.cpp
 library/AudioListenerListTidy.cpp
 assets/TextureServiceLifetime.cpp
@@ -230,7 +234,7 @@ def main():
         '/nologo', '/c', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
         '/DTH105_DESIGN_LOOKUP_ELSEWHERE', '/DTH105_TEXTURE_LOADER_ELSEWHERE',
-        '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED',
+        '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED', '/DTH105_ARCHIVE_READER_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

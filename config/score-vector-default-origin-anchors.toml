@@ -5,14 +5,14 @@ unit = "exact-first-score-data-lifetime"
 
 [[sources]]
 path = "src/config/ScoreDataLifetime.cpp"
-normalized_sha256 = "a100f6ab148286abe0ed60a64d99ecc366617ae6445f5593db8be434758e1e5d"
+normalized_sha256 = "0c60818fd67f75502845f61d4468e2fbd2b14036e71a748e804e776ae21ea957"
 
 [[sources]]
-path = "src/config/ScoreDataDefaults.hpp"
-normalized_sha256 = "9341ae925e2a91c49263a3817fb5fd77981271d4e431686d43433ba15709c0c0"
+path = "src/config/ScoreData.hpp"
+normalized_sha256 = "ec65f374b4f93394de52d9d041b27b8cf8d0890d6885c29052114a25262e8c36"
 
 [[anchors]]
 address = "0x004460D0"
 size = 14
-symbol = "??0?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAE@XZ"
+symbol = "??0?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE@XZ"
 sha256 = "4a1d018163bfff9ec6fd6634cd8743d9501ae9e10e0583e0d522a82fed53424e"

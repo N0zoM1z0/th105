@@ -4,8 +4,6 @@
 namespace th105 {
 
 extern unsigned char g_player_slot_records[];
-unsigned g_session_setup_option;
-extern CNetworkBase *g_network_session;
 
 PlayerSlotRecord *get_player_slot_record(unsigned slot)
 {
@@ -33,21 +31,6 @@ signed char *get_combined_menu_input_counters()
 signed char get_selected_input_source(unsigned slot)
 {
     return g_selected_input_sources[slot];
-}
-
-unsigned get_session_setup_option()
-{
-    return g_session_setup_option;
-}
-
-void set_session_setup_option(unsigned value)
-{
-    g_session_setup_option = value;
-}
-
-CNetworkBase *get_network_session()
-{
-    return g_network_session;
 }
 
 } // namespace th105

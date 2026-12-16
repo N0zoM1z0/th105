@@ -1,4 +1,5 @@
 #include "SceneRenderClusterRuntime.hpp"
+#include "audio/BgmPlayback.hpp"
 #include <list>
 #include <map>
 #include <set>
@@ -6,8 +7,6 @@
 #include <stddef.h>
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-extern "C" void __cdecl begin_scene_timeline(const char *path);
-extern "C" void __cdecl set_scene_timeline_mode(int mode);
 
 namespace th105 {
 
@@ -46,8 +45,8 @@ bool SceneRenderCluster::update_451400()
     field_8c = 0;
     if (start_tick_04 == 0) {
         elapsed_08 = 0;
-        begin_scene_timeline(path_70.c_str());
-        set_scene_timeline_mode(0);
+        load_bgm_source(path_70.c_str());
+        play_bgm(0);
         start_tick_04 = timeGetTime();
     } else {
         unsigned int delta = timeGetTime() - start_tick_04;

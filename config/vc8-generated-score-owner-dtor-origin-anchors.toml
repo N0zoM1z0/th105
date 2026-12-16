@@ -11,6 +11,6 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x0043DF10"
 size = 393
-symbol = "??1ScoreDataLifetimeView@th105@@QAE@XZ"
+symbol = "??1ScoreData@th105@@QAE@XZ"
 rel32_targets = ["??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?erase@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270", "??3@YAXPAX@Z=0x006898EA", "?erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D100"]
 rel32_site_counts = { "??_M@YGXPAXIHP6EX0@Z@Z" = 2, "??3@YAXPAX@Z" = 7, "?erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z" = 2 }

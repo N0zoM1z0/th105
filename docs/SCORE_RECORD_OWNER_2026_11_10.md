@@ -96,14 +96,13 @@ native callee or independently counted exact root.
 
 ## One music lookup declaration
 
-`ScoreMusicLookup.hpp` now supplies the same class definition to path lookup/
-publication, the music menu, and MusicList population. Previously all three
-translation units independently declared the nominal type, with different
-member names and method lists. The shared declaration retains both real methods
-and checks the set's +0x44 offset. The narrow existing view and its decorated
-ABI names are retained; no unsupported alias to the full score type is added.
+The music menu, MusicList and BGM publication now use the actual
+`ScoreData::music_paths_44` set. The game links the constructor and implicit
+cleanup for the real `g_score_data` at `0x006FCC98`; the former
+`ScoreMusicLookup.hpp` prefix is no longer needed. Target replay verifies
+the constructor, destructor, array callbacks, remote EH and CRT entries
+(`build/game-link/opening-bgm/owned-extents.log`).
 
-All ten configured roots in the three affected units remain exact: CRC 293, lookup 99,
-publication 86, six music-menu roots 442/281/38/185/318/30, and list population 867.
-Every complete COFF section and relocation is byte-for-byte unchanged. The 30-byte
-deleting destructor remains compiler-owned.
+All ten configured roots in the three affected units remain exact: CRC 293,
+lookup 99, publication 86, six music-menu roots 442/281/38/185/318/30, and list
+population 867. The 30-byte deleting destructor remains compiler-owned.
