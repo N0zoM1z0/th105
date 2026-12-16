@@ -67,6 +67,9 @@ battle/ScriptCommandRuntime.cpp
 battle/ScriptCommandLifetime.cpp
 battle/ScriptFileLoading.cpp
 battle/ScriptNextCommand.cpp
+battle/EffectSpriteTransforms.cpp
+battle/SpriteRenderFinalizer.cpp
+battle/SpriteTextureWrapper.cpp
 ui/CNumberNativeProviders.cpp
 ui/DesignBaseRender.cpp
 ui/DesignObjectBinding.cpp

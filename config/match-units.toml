@@ -14231,7 +14231,7 @@ address = "0x0041F780"
 symbol_base = "??0CLogoConstructorView@th105@@QAE@XZ"
 rel32_targets = [
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
-  "?set_texture_options@CSpriteEx@@QAEXUDesignTextureHandle@th105@@HHHHHH@Z=0x00407160",
+  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
 ]
 dir32_targets = [
   "__ehhandler$??0CLogoConstructorView@th105@@QAE@XZ=__ehhandler$??0CLogo@th105@@QAE@XZ",

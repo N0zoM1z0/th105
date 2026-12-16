@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 94-source selection and pinned PNG/zlib providers
-compile, but LINK ends with 175 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 97-source selection and pinned PNG/zlib providers
+compile, but LINK ends with 165 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -134,9 +134,14 @@ actual Opening command set and loaded the installed Opening script twice.
 Each pass produced 270 commands, 70 picture records, one BGM cue and a terminal
 beat of 126 (`build/game-link/script-runtime/smoke-run.log`).
 
-Next, connect the timeline's sprite transforms and the real BGM cue functions,
-then wire menu input and scene transitions. The end-to-end smoke must reach
-the title menu and a local match.
+The Opening timeline now links its native sprite setup, transforms and
+submission functions. A Wine smoke linked the production objects and loaded
+all 70 picture textures into 29 drawables, produced 193 timeline events,
+and released all 70 handles on cleanup (`build/game-link/opening-assets/`).
+It did not run the Opening clock or play the BGM cue.
+
+Next, wire menu input and scene transitions and connect the real BGM cue
+functions. The end-to-end smoke must reach the title menu and a local match.
 
 ## Paused: last function match
 
