@@ -19,6 +19,9 @@ InfoManager *g_info_manager;
 unsigned char g_battle_render_pass;
 signed char g_fighter_phase_order_flag;
 
+int g_match_identifier;
+int g_pair_state;
+unsigned char g_round_counter;
 int g_fighter_state_4b8_default;
 int g_secondary_event_effect_id;
 short g_info_mode_value_6fa88c;

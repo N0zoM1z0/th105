@@ -4,6 +4,8 @@
 #include "EventEffectState.hpp"
 #include "EventEffectStateData.hpp"
 
+extern "C" const char arcade_bgm_path_format[] = "data/bgm/st%02d.ogg";
+
 namespace th105 {
 
 void BattleAudioSetupView::set_stage_music_433860(int stage, int value)

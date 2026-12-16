@@ -79,9 +79,12 @@ with the rebuilt binary separately from exact comparisons.
    The four renderer views and weather cosine reference now resolve in the
    application link. The `0x5B0` phase block now owns the real scenario and
    shares one pointer at `0x006FBCB4`; its lifetime, update and render match,
-   and the render call resolves. The mode dispatcher and teardown still need
-   the Story and Info manager providers. Network replay and Title/Select
-   constructors are also still unresolved.
+   and the render call resolves. Normal and Story match setup and the
+   common fighter-pair initializer now address linked globals instead of
+   reading or writing the original executable's fixed addresses. All four
+   setup and stage-music comparisons pass. The mode dispatcher and teardown
+   still need the Story and Info manager providers; the roster factory,
+   network replay, and Title/Select constructors are also unresolved.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

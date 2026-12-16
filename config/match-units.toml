@@ -920,19 +920,25 @@ notes = "TH105 1.06a pair initialization exact recovery after current-target glo
 address = "0x0046AE70"
 symbol_base = "initialize_battle_fighter_pair_46a490"
 rel32_targets = [
-  "?get_slot_character_463270@FighterPhaseContextPairView@th105@@QAEPAUFighter@2@I@Z=0x00464290",
+  "?get_slot_character@FighterPhaseContext@th105@@QBEPAUFighterPhaseObjectView@2@I@Z=0x00464290",
   "?reset_for_roster_45e040@Fighter@th105@@QAEXPAU12@@Z=0x0045F640",
-  "?finish_slot_464240@FighterPhaseContextPairView@th105@@QAEXH@Z=0x00465100",
+  "?finish_fighter_slot_setup@FighterPhaseContext@th105@@QAEEH@Z=0x00465100",
   "?initialize_pair_metadata@GlobalBattlePairState@th105@@QAEXPAM000@Z=0x00427320",
   "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
   "_memset=0x0068A440",
-  "?reset_pair_state_4694e0@PairPostResetView@th105@@QAEXXZ=0x00469F40",
+  "?reset_runtime_state_469f40@EventEffectStateData@th105@@QAEXXZ=0x00469F40",
   "?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
-  "?reset_pair_input_427150@PairInputStateView@th105@@QAEXXZ=0x00428030",
+  "?reset@PairInputState@th105@@QAEXXZ=0x00428030",
 ]
 dir32_targets = [
   "?g_pair_state@th105@@3HA=?g_pair_state@th105@@3HA",
-  "?g_stage_surface_heights@th105@@3PAMA=?g_stage_surface_heights@th105@@3PAMA",
+  "?stage_surface_heights@@3PAMA=?g_stage_surface_heights@th105@@3PAMA",
+  "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
+  "?g_effect_sink@th105@@3PAUEffectSink@1@A=?g_effect_sink@th105@@3PAUEffectSink@1@A",
+  "?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
+  "?g_event_effect_state@th105@@3PAUEventEffectStateData@1@A=?g_event_effect_state@th105@@3PAUEventEffectStateView@1@A",
+  "?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA",
+  "?g_pair_input_state@th105@@3PAUPairInputState@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
 ]
 
 [units.character-spell-resource-clear]
@@ -1114,6 +1120,12 @@ dir32_targets = [
   "__imp__wsprintfA=__imp__wsprintfA",
   "___security_cookie=___security_cookie",
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
+  "?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
+  "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+  "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
+  "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
+  "_arcade_bgm_path_format=_arcade_bgm_path_format",
+  "?g_round_counter@th105@@3EA=?g_round_counter@th105@@3EA",
 ]
 
 [[units.cross-v106a-battle-controller-setup.functions]]
@@ -1135,7 +1147,11 @@ rel32_targets = [
   "BattleRendererSetupView_refresh_roster_state_471470=0x00471EC0",
   "BattlePhaseBlock_advance_scenario_script_page_458d10=0x0045A2E0",
 ]
-dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A"]
+dir32_targets = [
+  "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
+  "?g_effect_sink@th105@@3PAUEffectSink@1@A=?g_effect_sink@th105@@3PAUEffectSink@1@A",
+  "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
+]
 
 [units.cross-v106a-roster-object-pool-acquire]
 kind = "probe"
@@ -8851,6 +8867,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
+  "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
   "?g_battle_object_manager@th105@@3PAUBattleObjectManagerSetupView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_fighter_phase_context@th105@@3PAUFighterPhaseContextManagerSetupView@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
   "_arcade_bgm_path_format=_arcade_bgm_path_format",
