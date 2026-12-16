@@ -1,4 +1,5 @@
 #include "ui/SelectConstructor.hpp"
+#include "battle/CharacterPolicyMaps.hpp"
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 namespace th105 {
 extern "C" const char select_character_portrait_format[];

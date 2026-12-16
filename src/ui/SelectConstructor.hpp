@@ -31,9 +31,6 @@ extern "C" const char select_ctor_bg_picture_format[],select_ctor_bg_name_format
 extern "C" const char select_ctor_palette_format[],select_ctor_stand_format[];
 struct CNetworkBase;
 CNetworkBase *get_network_session();
-extern "C" void *get_player_slot_record(int);
-extern "C" void *get_score_data();
-extern "C" const char *character_key_to_name(unsigned);
 class CSelect : public CSceneBase {
 public:
  CSelect(); virtual ~CSelect();

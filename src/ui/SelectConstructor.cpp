@@ -1,5 +1,9 @@
 // Complete JP1.06a4231A0 hypothesis, including natural member unwinding.
 #include "SelectConstructor.hpp"
+#include "PlayerSlotRecord.hpp"
+#include "battle/CharacterPolicyMaps.hpp"
+#include "config/ScoreData.hpp"
+#include "input/InputSelection.hpp"
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 void CSpriteEx::set_texture(th105::DesignTextureHandle handle,int x,int y,int width,int height)
 {
@@ -30,9 +34,9 @@ CSelect::CSelect()
   slots_610[0]=network+0x27c;slots_610[1]=network+0x310;
   flags=AT(network,int,0x3b0);locked_093=false;
  } else {
-  slots_610[0]=static_cast<unsigned char *>(get_player_slot_record(0))+4;
-  slots_610[1]=static_cast<unsigned char *>(get_player_slot_record(1))+4;
-  flags=AT(get_score_data(),int,4);locked_093=flags==0;
+  slots_610[0]=&get_player_slot_record(0)->sprite_004;
+  slots_610[1]=&get_player_slot_record(1)->sprite_004;
+  flags=get_score_data()->flags_04;locked_093=flags==0;
  }
  for(int i=0;i<16;++i) { character_design_150.bind_object_alt(&slots_5bc[i],i+100);slots_5bc[i]->enabled=true; }
  if(locked_093) { slots_5bc[13]->enabled=false;slots_5bc[14]->enabled=false; }

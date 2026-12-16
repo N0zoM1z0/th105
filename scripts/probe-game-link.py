@@ -78,6 +78,8 @@ ui/RenderTimelineEntry.cpp
 ui/RenderTimelineEntryLifetime.cpp
 ui/RenderTimelineEntryDestructor.cpp
 battle/GameMode.cpp
+battle/OutcomeRandom.cpp
+ui/ScenarioMatchPreparation.cpp
 battle/CharacterPolicyMaps.cpp
 battle/ScenarioEventNameResolver.cpp
 config/GameConfig.cpp
@@ -107,6 +109,8 @@ ui/DesignObjectLookup.cpp
 ui/DesignRenderNativeProviders.cpp
 ui/ProfileRenderListColorRuntime.cpp
 ui/MenuCursor.cpp
+ui/GuideOverlay.cpp
+ui/GuideOverlayUpdate.cpp
 ui/MenuSceneData.cpp
 ui/Title.cpp
 ui/TitleConstructorRuntime.cpp

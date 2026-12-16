@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 80 unresolved references and produces
+compile, but LINK ends with 69 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -260,8 +260,15 @@ the production owner created 32 ordinary and 32 spatial DirectSound buffers,
 verified silence, applied master gain, and released all buffers and spatial
 interfaces (`build/game-link/wave-pool/`).
 
+Select now uses the native guide renderer, original RNG policy and live
+player-slot, character-name and score accessors. The constructor still
+matches all 4,247 main bytes and its 649-byte EH envelope. A Wine smoke read
+`data/guide/90.bmp` through the original DAT loader, drew 3,791 nonuniform
+pixels, and exercised the strip's scroll, fade and texture teardown
+(`build/game-link/guide-overlay/`). It did not launch Select through the game.
+
 Next, connect indexed effects to the wave service's live handle table and
-archive loader, wire the profile UI, and finish async battle setup. The
+archive loader, wire the profile UI and finish async battle setup. The
 complete Wine smoke must reach the title menu, respond to input, and enter
 a local match.
 

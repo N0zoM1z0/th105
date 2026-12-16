@@ -1,8 +1,10 @@
 #include "ui/SelectConstructor.hpp"
 #include "battle/EffectSprite.hpp"
 #include <stddef.h>
-extern "C" float __cdecl lookup_orientation_cosine(int angle);
 namespace th105 {
+
+float __cdecl lookup_orientation_cosine(int angle);
+
 // Pointer-only callback interface; slot identities other than14 remain unknown.
 struct SelectFlowCallback {
     virtual void slot_00(); virtual void slot_04(); virtual void slot_08();

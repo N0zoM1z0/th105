@@ -6,17 +6,18 @@
 
 extern "C" void __cdecl play_bgm(const char *path);
 extern "C" const char title_bgm_path[];
-extern "C" float __cdecl lookup_orientation_cosine(int angle);
 extern "C" void __cdecl dispatch_indexed_event(unsigned index);
 extern "C" bool __cdecl is_menu_initial_press(
     int primary, int modifier_a, int modifier_b, int modifier_c);
-extern "C" void __cdecl prepare_scenario_match(int player);
 extern "C" void __cdecl start_scene_fade(int duration, int color);
 void __cdecl install_menu_object(void *object);
 extern "C" void __cdecl _invalid_parameter_noinfo();
 extern "C" int g_scene_mode;
 
 namespace th105 {
+
+float __cdecl lookup_orientation_cosine(int angle);
+void __cdecl prepare_scenario_match(int player);
 
 namespace {
 
