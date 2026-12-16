@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 41 unresolved references and produces
+compile, but LINK ends with 40 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -358,7 +358,17 @@ frames) from the installed DATs and released all uploaded textures
 loaded palette and has no texture. The decoder fixture does not run effect
 actors; Select still needs the object-pool and animation virtuals.
 
-Next, connect those Select actors, the shared battle runtime, scene factories
+Title's mode dispatcher at `0x0043B8F0` now links and uses the shared
+input, profile, and replay owners. The complete 286-byte routine still
+matches, including the call that launches async request 2. The network
+branch's input-binding member and 623-byte nameplate renderer also match,
+including the renderer's cleanup. In Wine, a result fixture bound both
+input endpoints, shared the local profile and replay pointers, rendered
+434 and 496 visible texels in its two nameplate rows, then released the
+texture (`build/game-link/title-match-prep/`). It did not open a connection
+or start the game scene worker.
+
+Next, connect the Select actors, shared battle runtime, scene factories
 and async battle setup. The complete Wine smoke must reach the title menu,
 respond to input, and enter a local match.
 

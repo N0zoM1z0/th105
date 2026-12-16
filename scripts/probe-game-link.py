@@ -88,6 +88,9 @@ assets/PatFileReaderOwner.cpp
 battle/OutcomeRandom.cpp
 ui/ScenarioMatchPreparation.cpp
 ui/MatchRuntimeByMode.cpp
+ui/MatchModePreparation.cpp
+network/NetworkResultBinding.cpp
+network/NetworkResultFinalize.cpp
 battle/CharacterPolicyMaps.cpp
 battle/ScenarioEventNameResolver.cpp
 config/GameConfig.cpp
@@ -328,6 +331,7 @@ def main():
         '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED', '/DTH105_ARCHIVE_READER_ELSEWHERE',
         '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL', '/DTH105_DS_BUFFER_ELSEWHERE',
         '/DTH105_BGM_RUNTIME_ELSEWHERE', '/DTH105_PAT_RECORD_LIFETIME_ELSEWHERE',
+        '/DTH105_INPUT_SELECTION_RUNTIME_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

@@ -1,29 +1,14 @@
+#include "NetworkSessionResultView.hpp"
+#include "ui/PlayerSlotRecord.hpp"
+
 namespace th105 {
 
-class NetworkSessionResultView {
-public:
-    virtual void slot_00();
-    virtual void reset_slot_04();
-
-    void bind_result_input(void *input, void *player_records);
-    void finalize_result_binding_44dcb0();
-
-private:
-    template <typename T>
-    __forceinline T &field(unsigned offset)
-    {
-        return *reinterpret_cast<T *>(
-            reinterpret_cast<unsigned char *>(this) + offset);
-    }
-};
-
 void NetworkSessionResultView::bind_result_input(
-    void *input, void *player_records)
+    CInputManager *input, PlayerSlotRecord *player_records)
 {
-    field<void *>(0x204) = input;
-    field<void *>(0x208) = input;
-    field<void *>(0x200) =
-        reinterpret_cast<unsigned char *>(player_records) + 0x138;
+    field<CInputManager *>(0x204) = input;
+    field<CInputManager *>(0x208) = input;
+    field<CInputManagerEx **>(0x200) = &player_records->input_owner_138;
 
     unsigned char one = 1;
     void *primary_input = reinterpret_cast<unsigned char *>(this) + 0xf8;

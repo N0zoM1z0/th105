@@ -12679,7 +12679,7 @@ notes = "Current network result-input binding member. Source-level ownership wri
 
 [[units.gpt-web-network-result-binding.functions]]
 address = "0x0043B410"
-symbol_base = "?bind_result_input@NetworkSessionResultView@th105@@QAEXPAX0@Z"
+symbol_base = "?bind_result_input@NetworkSessionResultView@th105@@QAEXPAVCInputManager@@PAUPlayerSlotRecord@2@@Z"
 rel32_targets = ["?finalize_result_binding_44dcb0@NetworkSessionResultView@th105@@QAEXXZ=0x0044DCB0"]
 
 [units.gpt-web-network-result-finalize]
@@ -12694,14 +12694,14 @@ notes = "Current 623-byte network result text finalizer. Reuses the independentl
 address = "0x0044DCB0"
 symbol_base = "?finalize_result_binding_44dcb0@NetworkSessionResultView@th105@@QAEXXZ"
 rel32_targets = [
-  "??0ResultEffectOwner194@th105@@QAE@XZ=0x00411430",
+  "??0TextFontOwner194@th105@@QAE@XZ=0x00411430",
   "_strcpy_s=0x0068AD95",
-  "?configure@ResultEffectOwner194@th105@@QAEXPBUResultEffectConfig128@2@@Z=0x004115A0",
+  "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
   "operator_delete=0x006898EA",
-  "??1ResultEffectOwner194@th105@@QAE@XZ=0x004114C0",
+  "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -28547,7 +28547,7 @@ symbol_base = "?prepare_title_match_mode@th105@@YAXHH@Z"
 rel32_targets = [
  "?get_active_source@CInputManagerCluster@@QBECXZ=0x0040A4E0",
  "??A?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@QAEAAVCInputManagerEx@@I@Z=0x0043B300",
- "?bind_result_input@NetworkMatchPreparationView@th105@@QAEXPAX0@Z=0x0043B410",
+ "?bind_result_input@NetworkSessionResultView@th105@@QAEXPAVCInputManager@@PAUPlayerSlotRecord@2@@Z=0x0043B410",
  "?start_async_engine_scene_load@th105@@YAEH@Z=0x0043B840",
 ]
 dir32_targets = [
@@ -28558,6 +28558,7 @@ dir32_targets = [
  "?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A",
  "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_result_input_records@th105@@3UResultInputRecordTableView@1@A",
  "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_default_input@th105@@3UPlayerInput@1@A",
+ "?g_replay_storage_lifetime@th105@@3UReplayStorageLifetime@1@A=?g_player2_input_storage@th105@@3PAEA",
 ]
 
 [units.exact-first-group-b-pair-collision]
