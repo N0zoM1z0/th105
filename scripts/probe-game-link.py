@@ -3,9 +3,11 @@
 import argparse
 import os
 from pathlib import Path
+import struct
 import subprocess
 
-from linked_pe import pinned_tools
+import pefile
+from linked_pe import comparator, pinned_tools
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/game-link/application'
@@ -90,6 +92,26 @@ def run(tool, args, name):
     return status
 
 
+def write_game_resources(path):
+    """Write the attested target's icon group and manifest as linker data."""
+    target = comparator()
+    target.verify_target()
+    pe = pefile.PE(str(target.TARGET))
+    blob = bytearray(struct.pack('<IIHHHHIHHII', 0, 32, 0xffff, 0, 0xffff, 0, 0, 0, 0, 0, 0))
+    for kind in pe.DIRECTORY_ENTRY_RESOURCE.entries:
+        for resource in kind.directory.entries:
+            for language in resource.directory.entries:
+                data = language.data.struct
+                payload = pe.get_data(data.OffsetToData, data.Size)
+                if len(payload) != data.Size:
+                    raise ValueError('truncated game resource')
+                blob += struct.pack('<IIHHHHIHHII', len(payload), 32,
+                                    0xffff, kind.id, 0xffff, resource.id,
+                                    0, 0x1030, language.id, 0, 0)
+                blob += payload + b'\0' * (-len(payload) % 4)
+    path.write_bytes(blob)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dx-lib-dir', type=Path, default=Path('/usr/i686-w64-mingw32/lib'),
@@ -107,6 +129,8 @@ def main():
     objects.mkdir(parents=True, exist_ok=True)
     image = OUT / 'th105-game.exe'
     image.unlink(missing_ok=True)
+    resources = OUT / 'th105.res'
+    write_game_resources(resources)
     code = run(msvc / 'bin/cl.exe', [
         '/nologo', '/c', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
@@ -115,10 +139,10 @@ def main():
     if code:
         return code
     return run(msvc / 'bin/link.exe', [
-        '/nologo', '/LTCG', '/SUBSYSTEM:WINDOWS', '/MACHINE:X86', '/BASE:0x400000', '/OPT:REF',
+        '/nologo', '/LTCG', '/SUBSYSTEM:WINDOWS', '/MACHINE:X86', '/BASE:0x400000', '/OPT:REF', '/MANIFEST:NO',
         '/MAP:' + win(image.with_suffix('.map')), '/OUT:' + win(image),
         '/LIBPATH:' + win(msvc / 'lib'), '/LIBPATH:' + win(sdk / 'Lib'),
-        *(win(objects / (p.stem + '.obj')) for p in sources),
+        *(win(objects / (p.stem + '.obj')) for p in sources), win(resources),
         'Kernel32.Lib', 'User32.Lib', 'Gdi32.Lib', 'WinMM.Lib', 'Shell32.Lib', 'Ole32.Lib',
         'OleAut32.Lib', 'Imm32.Lib', 'AdvAPI32.Lib', 'WS2_32.Lib', 'WinINet.Lib',
         *(win(p) for p in dx_libs),

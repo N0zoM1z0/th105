@@ -19,6 +19,12 @@ LINK ends with 252 unresolved references and produces no game EXE. Adding the
 real timeline providers exposed more transitive dependencies. Use
 `build/game-link/application/link.log` as the working list.
 
+Use TH08's native Windows bring-up as the integration model: one real
+source owner per object and a gameplay smoke separate from exact comparison.
+As in TH20, the linker now gets the original icon, icon group and manifest
+from the hash-checked target, as an ignored `.res` file. A VC8 smoke link
+reproduced all three resource payloads (`build/game-link/resources/resource-check.log`).
+
 The window callback now uses `ApplicationState` at `0x00702820` rather than
 its own undefined view. All six comparisons in
 `exact-first-application-window-messages` still match, including the handler's
