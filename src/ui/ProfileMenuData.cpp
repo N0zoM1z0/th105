@@ -4,18 +4,8 @@
 
 #include <string.h>
 
-extern "C" const char profile_name_empty[];
-
 namespace th105 {
 
-
-namespace {
-
-struct StringAssignBytesView {
-    std::string &assign_bytes(const char *source, unsigned int size);
-};
-
-} // namespace
 
 void ProfileMenuBaseData::normalize_profile_name()
 {
@@ -29,50 +19,6 @@ void ProfileMenuBaseData::normalize_profile_name()
         if (position >= 16)
             string_0b4.erase(position, string_0b4.size() - position);
     }
-}
-
-void ProfileMenuBaseData::initialize_defaults()
-{
-    reinterpret_cast<StringAssignBytesView *>(&string_098)
-        ->assign_bytes(profile_name_empty, 0);
-    reinterpret_cast<StringAssignBytesView *>(&string_0b4)
-        ->assign_bytes(profile_name_empty, 0);
-
-    memset(block_140, 0, sizeof(block_140));
-    block_140[0] = 0xff;
-    memset(block_174, 0, sizeof(block_174));
-
-    unsigned int *primary = reinterpret_cast<unsigned int *>(block_140 + 4);
-    primary[0] = 200;
-    primary[1] = 208;
-    primary[2] = 203;
-    primary[3] = 205;
-    primary[4] = 44;
-    primary[5] = 45;
-    primary[6] = 46;
-    primary[7] = 30;
-    primary[8] = 31;
-    primary[9] = 32;
-    primary[10] = 16;
-
-    std::deque<unsigned short> *decks = decks_1ac;
-    block_174[0] = 0;
-    unsigned int *secondary = reinterpret_cast<unsigned int *>(block_174 + 0x14);
-    secondary[0] = 0;
-    secondary[1] = 1;
-    secondary[2] = 2;
-    secondary[3] = 3;
-    secondary[4] = 4;
-    secondary[5] = 5;
-    secondary[6] = 6;
-
-    flag_13c = 0;
-    flag_1a8 = 0xff;
-
-    for (int i = 0; i < 20; ++i)
-        decks[i].clear();
-    for (int i = 0; i < 15; ++i)
-        initialize_default_deck(&decks[i], i);
 }
 
 } // namespace th105
@@ -107,8 +53,8 @@ bool ProfileMenuBaseData::save_to_profile(const char *path)
     if (!writer.is_open())
         return false;
 
-    writer.write(block_140, sizeof(block_140));
-    writer.write(block_174, sizeof(block_174));
+    writer.write(&primary, sizeof(primary));
+    writer.write(&secondary, sizeof(secondary));
     writer.write(&flag_13c, 1);
     writer.write(&flag_1a8, 1);
 

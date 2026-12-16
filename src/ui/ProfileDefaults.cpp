@@ -1,31 +1,16 @@
-#include "../input/InputManager.hpp"
-#include <deque>
-#include <string>
+#include "PlayerSlotRecord.hpp"
 #include <string.h>
-#include <stddef.h>
+
+extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
+
 extern "C" const char profile_name_empty[];
+
 namespace th105 {
-struct StringAssignBytesView { std::string &assign_bytes(const char *, unsigned int); };
-struct ProfileDefaultsView {
- // Texture/sprite prefix is not accessed by this method.
- unsigned char prefix[0x98];
- std::string string_098, string_0b4;
- unsigned char gap[0x6c];
- unsigned char flag_13c;
- InputBindings primary, secondary;
- unsigned char flag_1a8;
- std::deque<unsigned short> decks_1ac[20];
- void initialize_defaults();
- void initialize_default_deck(std::deque<unsigned short> *,int);
-};
-typedef char ProfileDefaultsDeckOffset[
-    offsetof(ProfileDefaultsView, decks_1ac) == 0x1ac ? 1 : -1];
-void ProfileDefaultsView::initialize_defaults()
+
+void PlayerSlotRecord::initialize_defaults()
 {
-    reinterpret_cast<StringAssignBytesView *>(&string_098)
-        ->assign_bytes(profile_name_empty, 0);
-    reinterpret_cast<StringAssignBytesView *>(&string_0b4)
-        ->assign_bytes(profile_name_empty, 0);
+    string_098.assign(profile_name_empty, 0u);
+    string_0b4.assign(profile_name_empty, 0u);
 
     memset(&primary, 0, sizeof(primary));
     primary.source_id = -1;
@@ -59,7 +44,7 @@ void ProfileDefaultsView::initialize_defaults()
     for (int i = 0; i < 20; ++i)
         decks[i].clear();
     for (int i = 0; i < 15; ++i)
-        initialize_default_deck(&decks[i], i);
+        load_default_deck(&decks[i], i);
 }
 
 

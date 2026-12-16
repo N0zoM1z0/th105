@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 131-source selection and pinned PNG/zlib/Xiph
-providers compile, but LINK ends with 94 unresolved references and produces
+(`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
+compile, but LINK ends with 91 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -218,9 +218,19 @@ RTTI graphs, and 240 bytes of constructor/destructor EH matched
 (`build/game-link/loading-scene/`). The loading worker's battle setup still
 needs its providers before this screen can complete a real transition.
 
-Next, connect player-slot and bootstrap resources, then resolve the async
-local battle setup and match scene. The complete game smoke still needs to
-reach the title menu, respond to input, and enter a local match.
+Input lookup, profile menu data, scene shutdown and match setup now use the
+same two `PlayerSlotRecord` objects at `0x006FBF20`. Each owns its input
+manager and 20 card deques. The CRT slot at `0x006C0318` and both array
+callbacks replay exactly, as do the destructor, 296 bytes of lifetime EH,
+and the match-mode switch with all eight destinations. A Wine smoke
+verified independent deck copies, keyboard binding and rejection of a
+missing gamepad on the real CRT-started slots (`build/game-link/player-slots/`).
+It did not load the profile files.
+
+Next, connect the default-deck loader to the live character name map and
+CSV context, then wire profile persistence and text rendering into startup.
+Wave resources and the async battle setup still need providers. The complete
+Wine smoke must reach the title menu, respond to input, and enter a local match.
 
 ## Paused: last function match
 

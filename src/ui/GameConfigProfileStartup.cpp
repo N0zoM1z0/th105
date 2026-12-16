@@ -1,20 +1,8 @@
 #include "config/GameConfig.hpp"
 
+#include "PlayerSlotRecord.hpp"
+
 namespace th105 {
-
-struct PlayerSlotProfileRuntimeView {
-    unsigned char opaque_000[0x33c];
-
-    bool load_profile(const char *path);
-    void initialize_defaults();
-    void save_to_profile(const char *path);
-    void set_profile_color(
-        unsigned char red,
-        unsigned char green,
-        unsigned char blue);
-};
-
-extern PlayerSlotProfileRuntimeView g_player_slot_records[2];
 
 void __cdecl initialize_player_profiles_from_game_config()
 {

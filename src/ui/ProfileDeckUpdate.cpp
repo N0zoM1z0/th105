@@ -1,4 +1,4 @@
-#include "PlayerSlotDeckView.hpp"
+#include "PlayerSlotRecord.hpp"
 #include "ProfileDeckEdit.hpp"
 #include "input/InputManager.hpp"
 #include <map>
@@ -54,7 +54,7 @@ bool CProfileDeckEdit::update()
                 return true;
             }
             export_deck_counts(reinterpret_cast<ProfileDeckKeyDeque *>(
-                reinterpret_cast<PlayerSlotDeckView *>(player_04)->copy_deck(0, character_08)));
+                reinterpret_cast<PlayerSlotRecord *>(player_04)->copy_deck(0, character_08)));
             PLAYER_VIEW->save_to_profile(0);
             return false;
         case 4:

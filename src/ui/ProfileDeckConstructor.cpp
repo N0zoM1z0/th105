@@ -1,4 +1,4 @@
-#include "PlayerSlotDeckView.hpp"
+#include "PlayerSlotRecord.hpp"
 // JP1.06a CProfileDeckEdit constructor, using CSprite/CTile and signed number bindings.
 #include "ui/Menu.hpp"
 #include "ui/Title.hpp"
@@ -156,7 +156,7 @@ ProfileDeckConstructorView::ProfileDeckConstructorView(
     select_filter(0);
     total_3e1 = 0;
     import_counts(*reinterpret_cast<std::deque<short> *>(
-        reinterpret_cast<PlayerSlotDeckView *>(player_04)->copy_deck(0, character_08)));
+        reinterpret_cast<PlayerSlotRecord *>(player_04)->copy_deck(0, character_08)));
     show_record(&filtered_3cc[0]->second);
     CInputManager *input = g_active_menu_input;
     if (input) {

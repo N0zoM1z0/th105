@@ -22,22 +22,22 @@ bool PlayerSlotRecord::load_profile(const char *path)
     if (reinterpret_cast<PlayerSlotProfileReaderHandleView *>(&reader)->file_004 == 0)
         return false;
 
-    reinterpret_cast<ProfileMenuBaseData *>(this)->string_098.assign(path, strlen(path));
-    reinterpret_cast<ProfileMenuBaseData *>(this)->normalize_profile_name();
+    string_098.assign(path, strlen(path));
+    normalize_profile_name();
 
-    reader.read(reinterpret_cast<ProfileMenuBaseData *>(this)->block_140, 0x34);
-    reader.read(reinterpret_cast<ProfileMenuBaseData *>(this)->block_174, 0x34);
-    reader.read(&reinterpret_cast<ProfileMenuBaseData *>(this)->flag_13c, 1);
-    reader.read(&reinterpret_cast<ProfileMenuBaseData *>(this)->flag_1a8, 1);
+    reader.read(&primary, sizeof(primary));
+    reader.read(&secondary, sizeof(secondary));
+    reader.read(&flag_13c, 1);
+    reader.read(&flag_1a8, 1);
 
     for (int deck_index = 0; deck_index < 20; ++deck_index) {
         unsigned char count;
         reader.read(&count, 1);
-        reinterpret_cast<ProfileMenuBaseData *>(this)->decks_1ac[deck_index].clear();
+        decks_1ac[deck_index].clear();
         for (int index = 0; index < count; ++index) {
             unsigned short value = 0;
-            reinterpret_cast<ProfileMenuBaseData *>(this)->decks_1ac[deck_index].push_back(value);
-            reader.read(&reinterpret_cast<ProfileMenuBaseData *>(this)->decks_1ac[deck_index].back(), 2);
+            decks_1ac[deck_index].push_back(value);
+            reader.read(&decks_1ac[deck_index].back(), 2);
         }
     }
 

@@ -3,6 +3,7 @@
 #include <string>
 #include <stddef.h>
 #include "ui/Title.hpp"
+#include "ui/PlayerSlotRecord.hpp"
 #include "ui/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
 #include "D3DBackend.hpp"
@@ -24,19 +25,11 @@ unsigned char __cdecl shutdown_profile_ui();
 void __cdecl shutdown_battle_effect_program();
 struct SceneBootstrapDeckRefresh { void clear_common_resources(); };
 extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
-struct ShutdownProfileView {
-    unsigned char unknown_000[0x98];
-    std::string config_name_098;
-    unsigned char unknown_0b4[0x288];
-    void cleanup();
-};
-extern ShutdownProfileView g_shutdown_profiles[2];
 struct ShutdownWaveView { void release_handle(unsigned); };
 extern ShutdownWaveView g_shutdown_wave;
 extern unsigned g_indexed_event_handles[128];
 extern HWND g_main_window;
 
-typedef char ShutdownProfileSize[sizeof(ShutdownProfileView)==0x33c?1:-1];
 typedef char ShutdownNetworkTexture[offsetof(CNetworkBase,texture_278)==0x278?1:-1];
 typedef char ShutdownNetworkSocket[offsetof(CNetworkBase,socket_3b4)==0x3b4?1:-1];
 void __cdecl shutdown_scene_resources()
@@ -58,15 +51,15 @@ void __cdecl shutdown_scene_resources()
     shutdown_profile_ui();
     g_bootstrap_deck_refresh.clear_common_resources();
     shutdown_battle_effect_program();
-    g_shutdown_profiles[0].cleanup();
-    g_shutdown_profiles[1].cleanup();
+    g_player_slot_records[0].cleanup();
+    g_player_slot_records[1].cleanup();
     for (int i=0;i<128;++i)
         g_shutdown_wave.release_handle(g_indexed_event_handles[i]);
     g_game_config.flag_70 = g_d3d_backend.presentation_158.windowed_20 == 0;
     if (g_game_config.flag_70)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
-    g_game_config.profile_paths_00[0] = g_shutdown_profiles[0].config_name_098;
-    g_game_config.profile_paths_00[1] = g_shutdown_profiles[1].config_name_098;
+    g_game_config.profile_paths_00[0] = g_player_slot_records[0].string_098;
+    g_game_config.profile_paths_00[1] = g_player_slot_records[1].string_098;
     g_game_config.save_427390();
 }
 }

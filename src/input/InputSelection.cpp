@@ -1,14 +1,12 @@
 #include "InputSelection.hpp"
 #include "MenuInputRuntime.hpp"
+#include "ui/PlayerSlotRecord.hpp"
 
 namespace th105 {
 
-extern unsigned char g_player_slot_records[];
-
 PlayerSlotRecord *get_player_slot_record(unsigned slot)
 {
-    return reinterpret_cast<PlayerSlotRecord *>(
-        g_player_slot_records + slot * 0x33c);
+    return &g_player_slot_records[slot];
 }
 
 void invalidate_selected_input(unsigned slot)

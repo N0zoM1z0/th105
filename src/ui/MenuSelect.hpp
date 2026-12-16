@@ -3,6 +3,7 @@
 #include "GuideOverlay.hpp"
 #include "Menu.hpp"
 #include "MenuCursor.hpp"
+#include "PlayerSlotRecord.hpp"
 #include "Title.hpp"
 
 #include <new>
@@ -54,13 +55,6 @@ struct MenuString28 {
         const ProfileStringTemporary &source,
         unsigned int offset = 0,
         unsigned int count = ~0u);
-};
-
-struct PlayerSlotRecord {
-    bool load_profile(const char *path);
-    bool reload_profile();
-    void set_profile_color(
-        unsigned char red, unsigned char green, unsigned char blue);
 };
 
 typedef char MenuString28_size_must_be_0x1c[

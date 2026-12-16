@@ -1,4 +1,4 @@
-#include "ui/PlayerSlotDeckView.hpp"
+#include "ui/PlayerSlotRecord.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
 #include "input/InputSelection.hpp"
 #include "NetworkAckInfoPacket.hpp"
@@ -71,7 +71,7 @@ void ClientImportView::import_snapshot(const NetworkAckInfoPacket40 *packet)
         slots_214[1].tag_005 = packet->status_00a[1];
         slots_214[0].queue_008 = packet->values_00c[0];
         slots_214[0].peer_01c->value_004 = packet->peer_034[0];
-        reinterpret_cast<PlayerSlotDeckView *>(get_player_slot_record(0))->copy_deck(
+        reinterpret_cast<PlayerSlotRecord *>(get_player_slot_record(0))->copy_deck(
             reinterpret_cast<std::deque<unsigned short> *>(&slots_214[1].queue_008), slots_214[1].value_000);
         flag_210 = packet->tail_036;
         flag_211 = packet->tail_037;

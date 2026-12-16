@@ -48,6 +48,11 @@ engine/AngleLookup.cpp
 engine/AngleLookupStartup.cpp
 ui/RenderSceneConsumers.cpp
 ui/ProfileImeWindow.cpp
+ui/PlayerSlotStorage.cpp
+ui/ProfileMenuBaseDataLifetime.cpp
+ui/ProfileMenuCleanup.cpp
+ui/PlayerSlotDeckView.cpp
+ui/PlayerSlotDeckSelection.cpp
 ui/AsyncSceneLoad.cpp
 ui/SceneTransitionState.cpp
 ui/SceneFadeOverlay.cpp
