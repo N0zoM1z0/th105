@@ -15,6 +15,13 @@ private:
     void *data_04;
 };
 
+struct PaletteDecodeMode {
+    bool encoded;
+    bool load_palette(const char *path, PaletteDataView *palette, unsigned char format);
+};
+
+typedef char PaletteDecodeModeSize[sizeof(PaletteDecodeMode) == 1 ? 1 : -1];
+extern PaletteDecodeMode g_bootstrap_mode;
 extern PaletteDataView g_texture_palette;
 
 } // namespace th105

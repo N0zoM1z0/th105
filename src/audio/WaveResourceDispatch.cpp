@@ -5,7 +5,7 @@
 namespace th105 {
 extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *path)
 {
-    if (g_bootstrap_mode) {
+    if (g_bootstrap_mode.encoded) {
         unsigned length = std::strlen(path);
         char filename[260];
         strcpy_s(filename, sizeof(filename), path);

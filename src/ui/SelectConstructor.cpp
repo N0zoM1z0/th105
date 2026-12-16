@@ -1,5 +1,6 @@
 // Complete JP1.06a4231A0 hypothesis, including natural member unwinding.
 #include "SelectConstructor.hpp"
+#include "assets/PaletteData.hpp"
 #include "PlayerSlotRecord.hpp"
 #include "battle/CharacterPolicyMaps.hpp"
 #include "config/ScoreData.hpp"
@@ -83,7 +84,7 @@ CSelect::CSelect()
  else { guides_2d88[0].load(90);guides_2d88[1].load(91); }
  for(int i=0;i<15;++i) {
   wsprintfA(name,select_ctor_palette_format,character_key_to_name(i),0);
-  reinterpret_cast<SelectPaletteCall *>(&g_bootstrap_mode)->load_palette(name,select_palette_6fa258,16);
+  g_bootstrap_mode.load_palette(name,&g_texture_palette,16);
   wsprintfA(name,select_ctor_stand_format,character_key_to_name(i));
   SelectEffectCall *manager=reinterpret_cast<SelectEffectCall *>(&effects_7fc[i][0]);
   manager->load_04(name,0);

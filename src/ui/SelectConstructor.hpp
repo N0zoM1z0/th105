@@ -21,10 +21,7 @@ struct SelectEffectCall {
  virtual void slot00();virtual void load_04(const char *,unsigned);
  virtual void slot08();virtual void *spawn_0c(int,float,float,unsigned char,unsigned char,int);
 };
-struct SelectPaletteCall { void load_palette(const char *,const unsigned char *,int); };
-extern bool g_bootstrap_mode;
 extern "C" const int select_ids_6208[],select_ids_6248[],select_ids_6288[];
-extern "C" const unsigned char select_palette_6fa258[];
 extern "C" const char select_ctor_bg[],select_ctor_names[],select_ctor_rnd_names[],select_ctor_character_design[];
 extern "C" const char select_ctor_cursor_format[],select_ctor_back1[],select_ctor_back2[],select_ctor_bg_design[];
 extern "C" const char select_ctor_bg_picture_format[],select_ctor_bg_name_format[],select_ctor_music[];

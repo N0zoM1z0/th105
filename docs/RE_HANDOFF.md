@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 43 unresolved references and produces
+compile, but LINK ends with 41 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -339,9 +339,19 @@ independent injected inputs through the live virtuals and exited with a
 populated replay slot (`build/game-link/replay-owner/`). Replay menu/file
 loading is not wired yet.
 
-Next, connect the remaining Select resources, shared battle runtime, scene
-factories and async battle setup. The complete Wine smoke must reach the
-title menu, respond to input, and enter a local match.
+Select now dispatches palette loads through the same one-byte archive mode
+used by startup, the bitmap uploader and the text/audio readers. The loader
+at `0x00408F70` writes to the live palette owner at `0x006FA258`. Select's
+4,247-byte constructor and all its unwind records still match. Wine matched
+all 15 character palette payloads to the original DATs and checked the loose
+BMP conversion (`build/game-link/select-palette/`). Select itself still needs
+the standing-effect managers (`CEffectManager<CSelectObject>`): their PAT
+loader at `0x00437EC0` is exact, but the deque/map owner in `EffectManager.hpp`
+does not yet share its native types with `EffectResourceLoading.cpp`.
+
+Next, connect those Select effects, the shared battle runtime, scene factories
+and async battle setup. The complete Wine smoke must reach the title menu,
+respond to input, and enter a local match.
 
 ## Paused: last function match
 

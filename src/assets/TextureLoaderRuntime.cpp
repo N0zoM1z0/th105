@@ -1,6 +1,6 @@
 // Keep bitmap upload and the public texture loader in the same LTCG input.
 #include "assets/CBitmapDataRuntime.cpp"
-#include "assets/PaletteDataRuntime.cpp"
+#include "assets/PaletteFileDispatch.cpp"
 #include "assets/BitmapTextureLoading.cpp"
 #define TH105_ANGLE_LOOKUPS_COFF
 #include "ui/DesignBaseLoadLinked.cpp"

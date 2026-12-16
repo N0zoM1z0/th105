@@ -1,4 +1,5 @@
 #include "platform/SystemUtilities.hpp"
+#include "assets/PaletteData.hpp"
 #include "audio/DirectSound.hpp"
 #include "input/DirectInputDeviceViews.hpp"
 
@@ -60,7 +61,7 @@ extern const Guid sound_listener_id = {
 ModulePathTextView g_module_path_text;
 HWND__ *g_bootstrap_window;
 HINSTANCE__ *g_bootstrap_instance;
-bool g_bootstrap_mode;
+PaletteDecodeMode g_bootstrap_mode;
 ControlMouseState20 g_control_mouse_state;
 
 } // namespace th105

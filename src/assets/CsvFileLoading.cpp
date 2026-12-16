@@ -1,4 +1,5 @@
 #include "assets/FileReaderOperations.hpp"
+#include "assets/PaletteData.hpp"
 #ifndef TH105_USE_SOURCE_PNG_LIBRARIES
 #include "library/ZlibCrcTable.cpp"
 #endif
@@ -12,7 +13,6 @@
 #include <cstdlib>
 #include <new>
 namespace th105 {
-extern bool g_bootstrap_mode;
 class FileBufferContext {
 public:
  unsigned char *data_00;
@@ -59,7 +59,7 @@ bool FileBufferContext::load_encoded(const char *path)
 }
 bool FileBufferContext::load_text(const char *path)
 {
- if(g_bootstrap_mode){
+ if(g_bootstrap_mode.encoded){
   char encoded[260];unsigned length=std::strlen(path);
   strcpy_s(encoded,260,path);std::memcpy(encoded+length-4,".cv0",4);
   return load_encoded(encoded);
@@ -68,7 +68,7 @@ bool FileBufferContext::load_text(const char *path)
 }
 bool FileBufferContext::load_csv(const char *path)
 {
- if(g_bootstrap_mode){
+ if(g_bootstrap_mode.encoded){
   char encoded[260];unsigned length=std::strlen(path);
   strcpy_s(encoded,260,path);std::memcpy(encoded+length-4,".cv1",4);
   return load_encoded(encoded);

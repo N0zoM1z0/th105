@@ -8,6 +8,7 @@
 #include "assets/FileReader.hpp"
 #endif
 #include "audio/WaveDataRuntime.cpp"
+#include "assets/PaletteData.hpp"
 #include "audio/DirectSoundWaveLoad.cpp"
 #include "audio/WaveService.hpp"
 #include <cstring>
@@ -23,12 +24,11 @@ extern template std::list<unsigned>::iterator
 
 namespace th105 {
 
-extern bool g_bootstrap_mode;
 extern const float bgm_minimum_gain;
 
 extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *path)
 {
-    if (g_bootstrap_mode) {
+    if (g_bootstrap_mode.encoded) {
         unsigned length = std::strlen(path);
         char filename[260];
         strcpy_s(filename, sizeof(filename), path);

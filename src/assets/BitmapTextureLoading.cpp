@@ -5,7 +5,6 @@
 namespace th105 {
 extern int g_bitmap_texture_levels;
 extern int g_bitmap_texture_base_level;
-extern bool g_bootstrap_mode;
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 struct TextureFileLoading {
     static void __stdcall upload(const CBitmapData *bitmap, void *bits, unsigned pitch, unsigned char format);
@@ -197,7 +196,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
             if(level==0) strcpy_s(source,261,path);
             else wsprintfA(source,"%s_%d.bmp",base,level);
             bool loaded;
-            if(g_bootstrap_mode) {
+            if(g_bootstrap_mode.encoded) {
                 unsigned length=strlen(source);
                 strcpy_s(encoded,260,source);
                 memcpy(encoded+length-4,".cv2",4);
@@ -217,7 +216,7 @@ long __stdcall TextureFileLoading::load(DdsTexture9 **output,const char *path,un
                 wsprintfA(source,"%s_%d.bmp",base,i+g_bitmap_texture_base_level);
                 mip->format_04=0;
                 bool loaded;
-                if(g_bootstrap_mode) {
+                if(g_bootstrap_mode.encoded) {
                     unsigned length=strlen(source);
                     strcpy_s(encoded,260,source);
                     memcpy(encoded+length-4,".cv2",4);

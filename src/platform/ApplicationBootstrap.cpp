@@ -7,6 +7,7 @@
 #include "engine/SceneManager.hpp"
 #include "ui/Fade.hpp"
 #include "audio/DirectSound.hpp"
+#include "assets/PaletteData.hpp"
 #include <string.h>
 
 // A link with ApplicationLifecycle.cpp uses its real thread-handle methods.
@@ -29,7 +30,6 @@ extern "C" __declspec(dllimport) long __stdcall CoCreateInstance(const Guid &, v
 
 extern HWND__ *g_bootstrap_window;
 extern HINSTANCE__ *g_bootstrap_instance;
-extern bool g_bootstrap_mode;
 extern const char graphics_error_title[], graphics_create_error[];
 extern const char graphics_display_error[], graphics_device_error[];
 extern const char sound_error_title[], sound_create_error[], sound_initialize_error[];
@@ -98,7 +98,7 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
     window_00 = window;
     instance_04 = instance;
     const bool mode = options_08.flag_27 != 0;
-    memcpy(&g_bootstrap_mode, &mode, sizeof(mode));
+    memcpy(&g_bootstrap_mode.encoded, &mode, sizeof(mode));
     manager_074 = static_cast<CSceneManager *>(options_08.application_callbacks_14);
     fade_078 = static_cast<CFade *>(options_08.secondary_callbacks_1c);
     timeBeginPeriod(1);

@@ -2,10 +2,6 @@
 #include <cstring>
 
 namespace th105 {
-struct PaletteDecodeMode {
- bool encoded;
- bool load_palette(const char *path, PaletteDataView *palette, unsigned char format);
-};
 bool PaletteDecodeMode::load_palette(const char *path, PaletteDataView *palette, unsigned char format)
 {
  if(encoded){
