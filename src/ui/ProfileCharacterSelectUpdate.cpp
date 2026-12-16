@@ -1,4 +1,5 @@
 #include "ProfileSubmenus.hpp"
+#include "ProfileDeckEdit.hpp"
 #include "GuideOverlay.hpp"
 #include "MenuCursor.hpp"
 #include "Title.hpp"
@@ -18,14 +19,6 @@ bool __cdecl is_menu_initial_press(
     unsigned char key, bool modifier0, bool modifier1, bool modifier2);
 void __cdecl install_menu_object(void *object);
 
-class ProfileDeckEditLaunchView {
-public:
-    ProfileDeckEditLaunchView(
-        PlayerSlotRecord *player, int character, CSprite *stand);
-private:
-    unsigned char storage_000[0x6b0];
-};
-
 bool CProfileCharacterSelect::update()
 {
     guide_1dc.update();
@@ -34,9 +27,8 @@ bool CProfileCharacterSelect::update()
     if (input->hold.buttons[0] == 1) {
         dispatch_indexed_event(0x28);
         if (row_1c8.selection < item_count_284) {
-            ProfileDeckEditLaunchView *menu =
-                new ProfileDeckEditLaunchView(
-                    player_9c, character_a0, &stand_08);
+            CProfileDeckEdit *menu = new CProfileDeckEdit(
+                player_9c, character_a0, &stand_08);
             install_menu_object(menu);
             return true;
         }
@@ -65,8 +57,5 @@ bool CProfileCharacterSelect::update()
 
     return true;
 }
-
-typedef char ProfileDeckEditLaunchView_size[
-    sizeof(ProfileDeckEditLaunchView) == 0x6b0 ? 1 : -1];
 
 } // namespace th105

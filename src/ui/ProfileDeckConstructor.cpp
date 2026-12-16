@@ -5,7 +5,11 @@
 #include "ui/GuideOverlay.hpp"
 #include "ui/DesignObjects.hpp"
 #include "ui/DesignBaseLifetime.hpp"
+#include "ui/ProfileDeckEdit.hpp"
+#include "ui/ProfileUiFont.hpp"
+#ifndef TH105_DESIGN_LOOKUP_ELSEWHERE
 #include "ui/DesignObjectLookup.cpp"
+#endif
 #include "ui/ProfileDeckResourceLifetime.hpp"
 #include "ui/CommonSpellResources.hpp"
 #include "battle/EffectSprite.hpp"
@@ -17,63 +21,19 @@
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 extern "C" th105::CInputManager *g_active_menu_input;
-extern "C" const char deck_name_path_format[];
-extern "C" const char deck_digit_text_format[];
-extern "C" const char deck_design_path[];
+extern "C" const char deck_name_path_format[] = "data/profile/deck2/name/%s.bmp";
+extern "C" const char deck_digit_text_format[] = "%d  <color FF8080>%d</color>  /%d <color FF8080>/%d</color><br>";
+extern "C" const char deck_design_path[] = "data/profile/deck2/deck2.dat";
 extern "C" const char profile_ui_effect_label[];
-extern "C" const char deck_disabled_text[39];
+extern "C" const char deck_disabled_text[39] =
+    "<color 808080>\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48</color>";
 
 namespace th105 {
 const char *__cdecl character_key_to_name(int);
-extern TextFontOwner194 g_profile_deck_font;
-
-typedef std::map<int, SpellRecordView> DeckSpellMap;
-typedef std::map<unsigned, UiDesignObject *> DeckDesignMap;
-
-
-
-class ProfileDeckConstructorView : public Menu {
-public:
-    ProfileDeckConstructorView(PlayerSlotRecord *player, int character, CSprite *stand);
-    virtual ~ProfileDeckConstructorView();
-    virtual bool update();
-    virtual void render();
-    void select_filter(unsigned char category);
-    void import_counts(const std::deque<short> &source);
-    void show_record(SpellRecordView *record);
-
-    PlayerSlotRecord *player_04;
-    int character_08;
-    CSprite *stand_0c;
-    CDesignBase design_10;
-    UiDesignObject *objects_44[20];
-    DesignTextureHandle texture_94;
-    CSprite sprite_98;
-    unsigned field_12c;
-    CSprite sprite_130, sprite_1c4;
-    DesignTextureHandle texture_258;
-    CTile tile_25c;
-    DesignTextureHandle texture_300;
-    CSprite sprite_304;
-    ProfileDeckResourceGroupNative20 resources_398;
-    SpellTree *local_tree_3b8, *common_tree_3bc;
-    std::map<short, signed char> counts_3c0;
-    std::deque<DeckSpellMap::iterator> filtered_3cc;
-    char color_3e0, total_3e1;
-    MenuCursorState cursor_3e4, cursor_3f8;
-    unsigned char flags_40c[4];
-    GuideOverlay guides_410[4];
-};
-
-typedef char SpriteSize[sizeof(CSprite)==0x94?1:-1];
-typedef char TileSize[sizeof(CTile)==0xa4?1:-1];
-typedef char OwnerSize[sizeof(ProfileDeckConstructorView)==0x6b0?1:-1];
-typedef char ResourceOffset[offsetof(ProfileDeckConstructorView,resources_398)==0x398?1:-1];
-typedef char GuideOffset[offsetof(ProfileDeckConstructorView,guides_410)==0x410?1:-1];
 
 #define FIND_DECK_DESIGN(index,id) design_10.find_object(&objects_44[index],id)
 
-ProfileDeckConstructorView::ProfileDeckConstructorView(
+CProfileDeckEdit::CProfileDeckEdit(
     PlayerSlotRecord *player, int character, CSprite *stand)
     : texture_94(0), field_12c(0), texture_258(0), texture_300(0)
 {
@@ -101,7 +61,7 @@ ProfileDeckConstructorView::ProfileDeckConstructorView(
     config.spacing_y_124 = 2;
     config.outline_111 = 1;
     config.wrap_112 = 1;
-    g_profile_deck_font.configure(&config);
+    profile_editor_records.configure(&config);
 
     std::string digits;
     char text[1024];
@@ -111,7 +71,7 @@ ProfileDeckConstructorView::ProfileDeckConstructorView(
     }
     digits.append(deck_disabled_text, sizeof(deck_disabled_text)-1);
     texture_258 = g_title_resource_manager.create_text_texture(
-        digits.c_str(), &g_profile_deck_font, 256, 256, 0, 0).value;
+        digits.c_str(), &profile_editor_records, 256, 256, 0, 0).value;
     tile_25c.set_texture(texture_258, 0, 0, 21, 16);
 
     design_10.load(deck_design_path);
@@ -140,15 +100,15 @@ ProfileDeckConstructorView::ProfileDeckConstructorView(
     refresh.clear_common_resources();
     refresh.reload_common_resources(96, 96, 255);
     resources_398.load_spell_csv_via_32e20(character_08, 0, 1);
-    local_tree_3b8 = reinterpret_cast<SpellTree *>(&resources_398.tree_14);
-    common_tree_3bc = reinterpret_cast<SpellTree *>(&g_common_spell_tree);
+    local_tree_3b8 = &resources_398.tree_14;
+    common_tree_3bc = reinterpret_cast<SpellRecordMap *>(&g_common_spell_tree);
     flags_40c[1] = 0;
     flags_40c[2] = 0;
     flags_40c[3] = 0;
     flags_40c[0] = 0;
     select_filter(0);
     total_3e1 = 0;
-    import_counts(*reinterpret_cast<std::deque<short> *>(
+    import_deck_counts(*reinterpret_cast<std::deque<short> *>(
         reinterpret_cast<PlayerSlotRecord *>(player_04)->copy_deck(0, character_08)));
     show_record(&filtered_3cc[0]->second);
     CInputManager *input = g_active_menu_input;

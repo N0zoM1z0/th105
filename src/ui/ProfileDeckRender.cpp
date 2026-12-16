@@ -24,7 +24,7 @@ void CProfileDeckEdit::render()
         (cursor_3e4.selection - cursor_3e4.window_start) * 16.0);
     objects_44[18]->enabled = total_3e1 != 20;
     objects_44[19]->enabled = !objects_44[18]->enabled;
-    deck_render_field<UiDesignObject *>(this, 0x0C)->render(-64.0f, 0.0f);
+    stand_0c->render(-64.0f, 0.0f);
     render_cursor(static_cast<float>(objects_44[0]->x + 8.0),
                   static_cast<float>(deck_render_field<float>(objects_44[0], 8) + objects_44[0]->y),
                   384.0f);
@@ -39,7 +39,7 @@ void CProfileDeckEdit::render()
             pending = count->second;
             if (pending != 0) {
                 sprite.set_texture(
-                    reinterpret_cast<ProfileDeckResourceGroupNative20 *>(&resources_398)->find_local_then_common_spell_record(count->first)->card_texture_handle_44,
+                    resources_398.find_local_then_common_spell_record(count->first)->card_texture_handle_44,
                     0, 0, g_spell_texture_load_state, g_spell_texture_upload_state);
                 sprite.scale_x_88 = 0.5f;
                 sprite.scale_y_8c = 0.5f;

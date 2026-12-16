@@ -7819,14 +7819,14 @@ address = "0x0044A950"
 symbol_base = "CProfileDeckEdit_dtor"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "?clear_resources@ProfileDeckResourceGroup20@th105@@QAEXXZ=0x00433A80",
+  "?clear_spell_entries@ProfileDeckResourceGroupNative20@th105@@QAEXXZ=0x00433A80",
   "?clear_common_resources@ProfileDeckRefreshFacade@th105@@QAEXXZ=0x00433990",
   "?reload_common_resources@ProfileDeckRefreshFacade@th105@@QAEEEEE@Z=0x00434AC0",
   "eh_vector_destructor_iterator=0x0068A2A9",
-  "??1ProfileDeckResourceGroup20@th105@@QAE@XZ=0x0042E900",
-  "??1TitleDesignResource@th105@@QAE@XZ=0x00421890",
+  "??1ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E900",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "?_Tidy@?$deque@Viterator@?$_Tree@V?$_Tmap_traits@GCU?$less@G@std@@V?$allocator@U?$pair@$$CBGC@std@@@2@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@GCU?$less@G@std@@V?$allocator@U?$pair@$$CBGC@std@@@2@$0A@@std@@@std@@@3@@std@@IAEXXZ=0x00420A80",
-  "?_Tidy@?$deque@USpellTreeIterator@th105@@V?$allocator@USpellTreeIterator@th105@@@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@std@@V?$allocator@Viterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@std@@@3@@std@@IAEXXZ=0x00420A80",
   "erase=0x0043D100",
   "operator_delete=0x006898EA",
 ]
@@ -16300,7 +16300,7 @@ rel32_targets = [
   "?update@GuideOverlay@th105@@QAEXXZ=0x0043F450",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0ProfileDeckEditLaunchView@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z=0x0044AAC0",
+  "??0CProfileDeckEdit@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z=0x0044AAC0",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
@@ -28170,9 +28170,9 @@ notes = "Complete 2136-byte CProfileDeckEdit constructor and the two signed-char
 
 [[units.exact-first-profile-deck-constructor.functions]]
 address = "0x0044AAC0"
-symbol_base = "ProfileDeckConstructorView_ctor"
+symbol_base = "??0CProfileDeckEdit@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z"
 dir32_targets = [
-  "__ehhandler$??0ProfileDeckConstructorView@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z=__ehhandler$??0ProfileDeckConstructorView@th105@@QAE@PAUPlayerSlotRecord@1@HPAUUiSprite94@1@@Z",
+  "__ehhandler$??0CProfileDeckEdit@th105@@QAE@PAUPlayerSlotRecord@1@HPAVCSprite@@@Z=__ehhandler$??0ProfileDeckConstructorView@th105@@QAE@PAUPlayerSlotRecord@1@HPAUUiSprite94@1@@Z",
 ]
 rel32_targets = [
   "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0",
@@ -28194,10 +28194,10 @@ rel32_targets = [
   "?clear_common_resources@ProfileDeckRefreshFacade@th105@@QAEXXZ=0x00433990",
   "?reload_common_resources@ProfileDeckRefreshFacade@th105@@QAEEEEE@Z=0x00434AC0",
   "?load_spell_csv_via_32e20@ProfileDeckResourceGroupNative20@th105@@QAEEHCE@Z=0x00434A10",
-  "?select_filter@ProfileDeckConstructorView@th105@@QAEXE@Z=0x00449E90",
+  "?select_filter@CProfileDeckEdit@th105@@AAEXC@Z=0x00449E90",
   "?copy_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E50",
-  "?import_counts@ProfileDeckConstructorView@th105@@QAEXABV?$deque@FV?$allocator@F@std@@@std@@@Z=0x00449BE0",
-  "?show_record@ProfileDeckConstructorView@th105@@QAEXPAUSpellRecordView@2@@Z=0x00448B40",
+  "?import_deck_counts@CProfileDeckEdit@th105@@QAEXABV?$deque@FV?$allocator@F@std@@@std@@@Z=0x00449BE0",
+  "?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellRecordView@2@@Z=0x00448B40",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
   "@__security_check_cookie@4=0x00689D25",
 ]

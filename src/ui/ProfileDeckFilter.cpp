@@ -6,7 +6,9 @@
 #include "ui/UiPrimitives.hpp"
 #include "ui/MenuCursor.hpp"
 #include "input/InputManager.hpp"
+#ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/MenuCursorBindings.cpp"
+#endif
 extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
 typedef std::map<int, SpellRecordView> FilterSpellMap;

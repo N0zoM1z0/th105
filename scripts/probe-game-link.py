@@ -368,6 +368,14 @@ config/ScoreStoryProgress.cpp
 config/ScoreDefaults.cpp
 ui/ProfileDeckResourceLifetime.cpp
 ui/ProfileDeckCommonSpellResources.cpp
+ui/ProfileDeckAvailability.cpp
+ui/ProfileDeckConstructor.cpp
+ui/ProfileDeckCounts.cpp
+ui/ProfileDeckDisplay.cpp
+ui/ProfileDeckFilter.cpp
+ui/ProfileDeckLifetime.cpp
+ui/ProfileDeckRender.cpp
+ui/ProfileDeckUpdate.cpp
 ui/Menu.cpp
 ui/UiSelectionState.cpp
 ui/UiSelectionMenuStack.cpp
@@ -1358,6 +1366,24 @@ LINK_ALIASES = (
         '?texture@YukariActionStateView@th105@@QAEXCF@Z',
         '?texture@YuyukoActionStateView@th105@@QAEXCF@Z',
     )),
+    ('?select_filter@CProfileDeckEdit@th105@@AAEXC@Z',
+     '?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z'),  # 0x00449E90
+    ('?select_filter_449e90@DeckUpdateMenuView@th105@@QAEXE@Z',
+     '?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z'),  # 0x00449E90; category is a byte
+    *((view, '?show_record@ProfileDeckDisplayView@th105@@QAEXPAUSpellRecordView@2@@Z') for view in (
+        '?show_record@CProfileDeckEdit@th105@@AAEXPAUSpellRecordView@2@@Z',
+        '?show_record@ProfileDeckFilterView@th105@@QAEXPAUSpellRecordView@2@@Z',
+        '?show_spell_record_448b40@DeckUpdateMenuView@th105@@QAEXPAUSpellRecordView@2@@Z',
+    )),  # 0x00448B40
+    ('?available_count@ProfileDeckFilterView@th105@@QAEHH@Z',
+     '?available_count_for_index_448df0@CProfileDeckEdit@th105@@QAEHH@Z'),  # 0x00448DF0
+    ('?g_profile_deck_font@th105@@3UTextFontOwner194@1@A', '_profile_editor_records'),  # 0x006FD0B8
+    ('?update_confirmation_43f870@DeckUpdateMenuView@th105@@QAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
+    ('?update_message_43f6e0@DeckUpdateMenuView@th105@@QAEHXZ', '_update_profile_message'),  # 0x0043F6E0
+    ('?save_to_profile@DeckUpdatePlayerView@th105@@QAEXPBD@Z',
+     '?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z'),  # 0x004317A0; AL ignored
+    ('?render_profile_menu_footer@DeckFooterView@th105@@QAEXXZ',
+     '?render_profile_menu_footer@Menu@th105@@IAEXXZ'),  # 0x0043F970
     ('_reset_profile_menu_data', '?initialize_default_player_profiles@th105@@YAXXZ'),  # 0x0043AF30
     ('_g_profile_name_list', '?g_profile_ui_files@th105@@3VCProfileList@1@A'),  # 0x006FD2C8
     ('?contains@ProfileNameList@th105@@QBE_NPBUMenuString28@2@@Z',

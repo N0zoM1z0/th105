@@ -8,6 +8,7 @@
 #include "MenuCursor.hpp"
 #include "GuideOverlay.hpp"
 #include "Title.hpp"
+#include "DesignBaseLifetime.hpp"
 #include "Tile.hpp"
 #include "../battle/EffectSprite.hpp"
 #include "../battle/SpellData.hpp"
@@ -16,21 +17,11 @@ namespace th105 {
 
 typedef std::map<short, signed char> ProfileDeckCountMap;
 typedef std::deque<short> ProfileDeckKeyDeque;
-typedef std::deque<SpellTreeIterator> ProfileDeckIteratorDeque;
-
-// Only the first 0x20 bytes of the current resource-owner teardown at
-// 0x00433A80 are touched by CProfileDeckEdit. They are the observed
-// DwordDeque4 + SpellTree pair and end immediately before counts_3c0.
-struct ProfileDeckResourceGroup20 {
-    DwordDeque4 handles_00;
-    SpellTree tree_14;
-
-    ~ProfileDeckResourceGroup20();
-    void clear_resources();
-};
+typedef std::deque<SpellRecordMap::iterator> ProfileDeckIteratorDeque;
 
 class CProfileDeckEdit : public Menu {
 public:
+    CProfileDeckEdit(PlayerSlotRecord *player, int character, CSprite *stand);
     virtual ~CProfileDeckEdit();
     virtual bool update();
     virtual void render();
@@ -40,10 +31,13 @@ public:
     int available_count_for_index_448df0(int index);
 
 private:
+    void select_filter(signed char category);
+    void show_record(SpellRecordView *record);
+
     PlayerSlotRecord *player_04;
     int character_08;
-    int mode_0c;
-    TitleDesignResource design_10;
+    CSprite *stand_0c;
+    CDesignBase design_10;
     UiDesignObject *objects_44[20];
     DesignTextureHandle texture_94;
     CSprite sprite_98;
@@ -54,13 +48,13 @@ private:
     CTile tile_25c;
     DesignTextureHandle texture_300;
     CSprite sprite_304;
-    ProfileDeckResourceGroup20 resources_398;
-    SpellTree *local_tree_3b8;
-    SpellTree *common_tree_3bc;
+    ProfileDeckResourceGroupNative20 resources_398;
+    SpellRecordMap *local_tree_3b8;
+    SpellRecordMap *common_tree_3bc;
     ProfileDeckCountMap counts_3c0;
     ProfileDeckIteratorDeque filtered_3cc;
-    unsigned char color_3e0;
-    unsigned char total_3e1;
+    char color_3e0;
+    char total_3e1;
     MenuCursorState cursor_3e4;
     MenuCursorState cursor_3f8;
     unsigned char flags_40c[4];
@@ -71,8 +65,6 @@ typedef char CSprite_size_must_be_0x94[
     sizeof(CSprite) == 0x94 ? 1 : -1];
 typedef char CTile_size_must_be_0xa4[
     sizeof(CTile) == 0xA4 ? 1 : -1];
-typedef char ProfileDeckResourceGroup20_size_must_be_0x20[
-    sizeof(ProfileDeckResourceGroup20) == 0x20 ? 1 : -1];
 typedef char CProfileDeckEdit_size_must_be_0x6b0[
     sizeof(CProfileDeckEdit) == 0x6B0 ? 1 : -1];
 
