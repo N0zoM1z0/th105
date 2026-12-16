@@ -1840,7 +1840,7 @@ type_name = ".?AVCLogo@@"
 address = "0x0041FA00"
 size = 30
 unit = "gpt-web-scene-lifetime-wave"
-symbol_base = "??_GOpeningLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GOpening@@UAEPAXI@Z"
 sha256 = "3dd581c2e89523d7fc0423c4a10ef50e9e3cb56d93cba44661270d2f7debdd87"
 
 [[anchors.owners]]
@@ -1854,7 +1854,7 @@ type_name = ".?AVOpening@@"
 address = "0x00426B60"
 size = 30
 unit = "gpt-web-scene-lifetime-wave"
-symbol_base = "??_GCLoadingWatchLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GCLoadingWatch@th105@@UAEPAXI@Z"
 sha256 = "6b137bfa21c647cc47d3b302914ee13d2cc7b713293a6f4dbd77e522350902f9"
 
 [[anchors.owners]]

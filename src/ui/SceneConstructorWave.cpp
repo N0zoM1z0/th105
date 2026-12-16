@@ -1,6 +1,7 @@
 #include "engine/SceneBase.hpp"
 #include "ui/Fade.hpp"
 #include "ui/Opening.hpp"
+#include "ui/LoadingWatch.hpp"
 #include "ui/Title.hpp"
 #include "ui/Tile.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -63,18 +64,6 @@ public:
 
 NetworkSessionSceneControl *__cdecl get_network_session();
 
-class CLoadingWatchConstructorView : public IScene {
-public:
-    CLoadingWatchConstructorView();
-    virtual ~CLoadingWatchConstructorView();
-
-    DesignTextureHandle texture_04;
-    CSprite sprite_08;
-    unsigned short timer_9c;
-    unsigned char reserved_9e[2];
-    int state_a0;
-};
-
 EndingConstructorView::EndingConstructorView()
 {
     cluster_04.active_91 = 1;
@@ -83,7 +72,7 @@ EndingConstructorView::EndingConstructorView()
     alpha_97 = 0;
 }
 
-CLoadingWatchConstructorView::CLoadingWatchConstructorView()
+CLoadingWatch::CLoadingWatch()
 {
     unsigned loaded;
     texture_04.value = *g_title_resource_manager.load_texture(
@@ -101,8 +90,6 @@ typedef char SceneRenderClusterOwner93_size[
     sizeof(SceneRenderClusterOwner93) == 0x93 ? 1 : -1];
 typedef char Ending_alpha_offset[
     offsetof(EndingConstructorView, alpha_97) == 0x97 ? 1 : -1];
-typedef char Watch_state_offset[
-    offsetof(CLoadingWatchConstructorView, state_a0) == 0xA0 ? 1 : -1];
 
 } // namespace th105
 

@@ -1,4 +1,4 @@
-#include "BattleScenes.hpp"
+#include "ui/LoadingWatch.hpp"
 
 #include "GameMode.hpp"
 #include "input/Input.hpp"
@@ -41,10 +41,10 @@ int CLoadingWatch::update()
 {
     LoadingNetworkSessionView *session =
         reinterpret_cast<LoadingNetworkSessionView *>(get_network_session());
-    ++timer_9c();
+    ++timer_9c;
     session->pump_watch_44d880();
 
-    int state = state_a0();
+    int state = state_a0;
     if (state == 0) {
         if (session->disconnected() ||
             is_menu_initial_press(1, false, false, false) ||
@@ -58,7 +58,7 @@ int CLoadingWatch::update()
             reinterpret_cast<LoadingPlayer2InputView *>(get_player2_input())
                 ->configure_watch_player_42bc40(0, get_match_setup());
             start_async_engine_scene_load(3);
-            state_a0() = 1;
+            state_a0 = 1;
         }
         return 12;
     }

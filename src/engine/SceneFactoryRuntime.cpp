@@ -3,6 +3,7 @@
 #include "ui/Opening.hpp"
 #include "ui/Logo.hpp"
 #include "ui/LoadingScene.hpp"
+#include "ui/LoadingWatch.hpp"
 #include "ui/SelectNetworkScenes.hpp"
 
 namespace th105 {
@@ -12,7 +13,6 @@ struct CBattle { unsigned char bytes[0x08]; CBattle(); };
 struct Ending { unsigned char bytes[0x98]; Ending(); };
 struct CBattleSV { unsigned char bytes[0x0C]; CBattleSV(); };
 struct CBattleCL { unsigned char bytes[0x0C]; CBattleCL(); };
-struct CLoadingWatch { unsigned char bytes[0x0A4]; CLoadingWatch(); };
 struct CBattleWatch { unsigned char bytes[0x08]; CBattleWatch(); };
 
 } // namespace th105

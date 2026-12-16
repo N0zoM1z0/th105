@@ -14120,19 +14120,20 @@ rel32_targets = [
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x00426880"
-symbol_base = "??1CLoadingWatchLifetimeView@th105@@UAE@XZ"
+symbol_base = "??1CLoadingWatch@th105@@UAE@XZ"
 rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
 dir32_targets = [
-  "??_7CLoadingWatchLifetimeView@th105@@6B@=??_7CLoadingWatch@@6B@",
+  "??_7CLoadingWatch@th105@@6B@=??_7CLoadingWatch@@6B@",
+  "__ehhandler$??1CLoadingWatch@th105@@UAE@XZ=__ehhandler$??1CLoadingWatchLifetimeView@th105@@UAE@XZ",
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
   "_title_color_vtable_anchor=_title_color_vtable_anchor_external",
 ]
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x00426B60"
-symbol_base = "??_GCLoadingWatchLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GCLoadingWatch@th105@@UAEPAXI@Z"
 rel32_targets = [
-  "??1CLoadingWatchLifetimeView@th105@@UAE@XZ=0x00426880",
+  "??1CLoadingWatch@th105@@UAE@XZ=0x00426880",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -14264,14 +14265,14 @@ dir32_targets = [
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
 address = "0x00426AB0"
-symbol_base = "??0CLoadingWatchConstructorView@th105@@QAE@XZ"
+symbol_base = "??0CLoadingWatch@th105@@QAE@XZ"
 rel32_targets = [
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ=0x0043B090",
 ]
 dir32_targets = [
-  "__ehhandler$??0CLoadingWatchConstructorView@th105@@QAE@XZ=__ehhandler$??0CLoadingWatch@th105@@QAE@XZ",
-  "??_7CLoadingWatchConstructorView@th105@@6B@=??_7CLoadingWatch@@6B@",
+  "__ehhandler$??0CLoadingWatch@th105@@QAE@XZ=__ehhandler$??0CLoadingWatch@th105@@QAE@XZ",
+  "??_7CLoadingWatch@th105@@6B@=??_7CLoadingWatch@@6B@",
   "??_7CSprite@@6B@=_select_sprite_vtable_anchor",
 ]
 
@@ -14362,7 +14363,7 @@ notes = "RTTI/vtable-owned CLoadingWatch::render at 0x004269D0. Native phase +0x
 
 [[units.gpt-web-loading-watch-render-runtime.functions]]
 address = "0x004269D0"
-symbol_base = "?render@CLoadingWatchRenderView@th105@@UAE_NXZ"
+symbol_base = "?render@CLoadingWatch@th105@@UAE_NXZ"
 rel32_targets = [
   "?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000",
   "?prepare_frame@RenderModeManager@th105@@QAEXXZ=0x004010C0",

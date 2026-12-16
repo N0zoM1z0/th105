@@ -64,6 +64,10 @@ ui/SceneTransitionState.cpp
 ui/SceneFadeOverlay.cpp
 ui/Logo.cpp
 ui/LoadingScene.cpp
+ui/LoadingWatchRenderRuntime.cpp
+battle/LoadingWatch.cpp
+battle/BattleInputSlotConfig.cpp
+battle/BattleSetupSlots.cpp
 ui/SceneConstructorWave.cpp
 ui/SceneLifetimeWave.cpp
 ui/SceneRenderClusterConstructor.cpp
@@ -248,7 +252,7 @@ assets/PackageArchiveStore.cpp
 
 
 # Each pair is the same target entry point with two comparison source names.
-# Match-unit evidence: scene constructor/lifetime waves and render consumers.
+# Match-unit evidence: scene constructor/lifetime waves, render consumers and Watch update.
 LINK_ALIASES = (
     ('?g_main_window@th105@@3PAUHWND__@@A', '?g_bootstrap_window@th105@@3PAUHWND__@@A'),  # 0x00702A1C
     ('?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ',
@@ -267,6 +271,11 @@ LINK_ALIASES = (
      '?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00452E60
     ('?render@EndingRenderCluster93@th105@@QAEXXZ',
      '?render@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00450FC0
+    ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
+    ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',
+     '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0
+    ('?configure_watch_player_42bc40@LoadingPlayer2InputView@th105@@QAEXCPAUMatchSetup@2@@Z',
+     '?configure_watch_player_42bc40@BattleInputGate@th105@@QAEXCPAUMatchSetup@2@@Z'),  # 0x0042BC40
 )
 
 

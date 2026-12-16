@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 27
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 26
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -22,7 +22,11 @@ add a second copy. Following TH20's link approach, the application binds the
 Ending timeline views to the same native owner as Opening, and the Watch
 constructor's network lookup to the live network session getter. The three
 scene constructor, lifetime and render comparison units still pass. Ending
-itself still needs a unified scene class and Story page owner.
+itself still needs a unified scene class and Story page owner. `CLoadingWatch`
+now uses one `0xA4` class from the factory through construction, input,
+rendering and teardown. Its affected comparisons pass, including all four
+scalar wrappers in the lifetime unit. Its remaining Watch-only link edge
+is the client replay-request pump at `0x0044D880`.
 
 The nearby reference checkouts are `../../th08-reconstruction/th08` (native
 Windows build and `docs/WINDOWS_I386_RUNTIME.md`) and
