@@ -78,6 +78,7 @@ input/DirectInputGamepadBootstrap.cpp
 audio/AudioSchedulerLifecycle.cpp
 audio/AudioSchedulerListeners.cpp
 audio/AudioSchedulerListenerErase.cpp
+audio/DirectSoundDevice.cpp
 library/AudioListenerListTidy.cpp
 assets/PackageArchiveStore.cpp
 assets/PackageArchiveLoader.cpp

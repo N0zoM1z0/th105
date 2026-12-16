@@ -2853,11 +2853,11 @@ rel32_targets = [
 
 [units.cross-v106a-direct-sound-core]
 kind = "probe"
-source = "src/audio/DirectSound.cpp"
+source = "src/audio/DirectSoundDevice.cpp"
 object = "build/match-units/CrossV106a_DirectSoundCore.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "DirectSound shutdown82 and create-buffer110 remain canonical exact. Volume418990 now uses natural float/log/clamp source; old aligned volatile scratch staging was unsupported and its103-byte acceptance withdrawn. Native frame/rounding stores remain unresolved. docs/DIRECT_SOUND_VOLUME_SOURCE_INTEGRITY_2026_10_29.md."
+notes = "The real DirectSound device, primary buffer, and listener share one storage owner. Shutdown (82 bytes) and secondary-buffer creation (110 bytes) match the pinned target."
 
 [[units.cross-v106a-direct-sound-core.functions]]
 address = "0x004188C0"

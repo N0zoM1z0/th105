@@ -14,8 +14,8 @@ scripts/repo-python scripts/probe-game-link.py
 This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It expects the x86 MinGW DirectX import
-libraries (see `--dx-lib-dir`). The current 74-source selection compiles,
-but LINK ends with 249 unresolved references and produces no game EXE. Use
+libraries (see `--dx-lib-dir`). The current 75-source selection compiles,
+but LINK ends with 247 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -67,9 +67,16 @@ and critical-section providers. Its standalone LTCG smoke started via CRT
 initialization, signaled a listener, removed it and exited cleanly
 (`build/game-link/audio-scheduler/smoke-run.log`).
 
-Next, close render and audio playback ownership and the remaining scene
-shells. The end-to-end smoke must run the rebuilt EXE to the title menu
-and into a local match.
+`DirectSoundDevice.cpp` owns the device, primary buffer and listener used
+by startup and shutdown, without pulling in the unfinished Ogg source view.
+The standalone Wine smoke created a primary buffer and played PCM from a
+secondary buffer before clearing the owner (`build/game-link/directsound/smoke-run.log`).
+
+Fix the Direct3D import libraries before attempting a game launch: VC8
+accepted a GNU `dsound` import archive but emitted an empty import table for
+that DLL; the smoke worked after switching to a short COFF import library.
+Render and audio playback ownership and the remaining scene shells still
+need work. The end-to-end smoke must reach the title menu and a local match.
 
 ## Paused: last function match
 
