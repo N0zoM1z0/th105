@@ -24,11 +24,13 @@ scripts/repo-python scripts/compare-csv-range-insert.py --build-merged
 The origin-proof commands regenerate their own `proof.json` files.
 
 Scripts in `build/` are private diagnostics, not prerequisites for configured
-builds. A sweep often overwrites one scratch DLL and map for every trial. Those
-files represent the last trial, not the best result in the log. Keep the recipe,
-useful source change and comparison result; discard superseded DLLs, maps,
-objects and export sidecars together. Keep a separate source tree or image only
-when an open question depends on inputs that are difficult to recreate.
+builds. Sweeps can overwrite the DLL and map on every trial; the final files
+are not necessarily from the best result. Keep the recipe, useful source
+changes and comparison results. Discard superseded binaries, orphan maps and
+unreferenced, byte-identical copies of sweep sources or outputs. Keep a
+separate source tree or image when an open question depends on inputs that
+are difficult to recreate. For the remaining opener, the useful contexts are
+listed in the [package note](PACKAGE_FILE_ENTRY_2026_10_19.md).
 
 Rebuild the named context if a historical note only has a report or a recipe.
 Do not substitute an unrelated image. For the matched Scenario interpreter,
@@ -75,8 +77,10 @@ the affected function.
 - `build/tools/ltcg_trial.sh STEM SRC VARIANT ADDR SIZE SYMBOL` recompiles one
   LTCG unit's IL object with `VARIANT` in place of `SRC`, relinks it through
   `link_trace.py` (optionally with `PROBE=...`) and diffs `SYMBOL` against the
-  target with `linked_sbs.py`. It restores `SRC` and needs a prior full build of
-  the unit; a trial takes a few seconds instead of a full unit build.
+  target with `linked_sbs.py`. It needs a prior build of the unit and
+  temporarily overwrites `SRC` without an interrupt trap. Don't run it against
+  another session's source or in parallel; prefer a scratch-source probe when
+  one is available.
   `local_alloc_probe.py` also accepts a symbol address in `GFORCE`.
 - `build/tools/c2_trace.py SOURCE FUNCTION LOG` compiles one source with the
   pinned `cl` under GDB and logs the `Color` choices for a function. With
