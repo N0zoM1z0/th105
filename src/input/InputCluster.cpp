@@ -25,6 +25,11 @@ void InputStateTableStorage::reset_input_state_table()
     modifier_states[2] = 0;
 }
 
+void InputStateTableStorage::set_input_state_table_entry(unsigned char key, bool state)
+{
+    key_counters[key] = state;
+}
+
 bool InputStateTableStorage::is_initial_press(
     unsigned char key,
     bool require_modifier_0,

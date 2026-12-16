@@ -94,6 +94,14 @@ config/ScoreStoryProgress.cpp
 config/ScoreDefaults.cpp
 ui/ProfileDeckResourceLifetime.cpp
 ui/ProfileDeckCommonSpellResources.cpp
+ui/Menu.cpp
+ui/UiSelectionState.cpp
+ui/UiSelectionMenuStack.cpp
+ui/UiSceneStateFacades.cpp
+ui/ProfileUiTrim.cpp
+ui/ProfileUiPop.cpp
+ui/ProfileUiSelectionUpdate.cpp
+input/GlobalInputStateFacade.cpp
 battle/CommonSpellStorage.cpp
 battle/SpellCardCsvLoad.cpp
 battle/SpellCardParser.cpp

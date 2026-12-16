@@ -377,6 +377,10 @@ symbol_base = "InputStateTableStorage_ctor"
 address = "0x0040A660"
 symbol_base = "is_initial_press"
 
+[[units.cross-v106a-input-cluster.functions]]
+address = "0x0040A6B0"
+symbol_base = "?set_input_state_table_entry@InputStateTableStorage@th105@@QAEXE_N@Z"
+
 [units.cross-v106a-input-manager]
 kind = "probe"
 source = "src/input/InputManager.cpp"
@@ -388,10 +392,6 @@ notes = "TH105 1.06a input runtime family. Existing counter/key helpers plus cur
 [[units.cross-v106a-input-manager.functions]]
 address = "0x00409F40"
 symbol_base = "reset_counters"
-
-[[units.cross-v106a-input-manager.functions]]
-address = "0x0040A6B0"
-symbol_base = "set_input_state_table_entry"
 
 [[units.cross-v106a-input-manager.functions]]
 address = "0x0040D930"
@@ -2724,7 +2724,7 @@ address = "0x00425720"
 symbol_base = "?on_scene_exit@CTitle@th105@@UAEXH@Z"
 rel32_targets = [
   "_has_ui_selection_state_changed=0x0043B6E0",
-  "_set_ui_selection_state_tracking=0x0043B110",
+  "?set_ui_selection_state_tracking_facade@th105@@YAXD@Z=0x0043B110",
 ]
 
 [units.cross-v106a-select-scenario-scene-exit]
@@ -2933,7 +2933,7 @@ symbol_base = "CTitle_on_scene_enter"
 rel32_targets = [
   "_play_bgm=0x0043CF80",
   "_clear_network_session=0x0043B0A0",
-  "_set_ui_selection_state_tracking=0x0043B110",
+  "?set_ui_selection_state_tracking_facade@th105@@YAXD@Z=0x0043B110",
 ]
 dir32_targets = ["_title_bgm_path=_title_bgm_path"]
 
@@ -5063,7 +5063,6 @@ address = "0x0043B6E0"
 symbol_base = "_has_ui_selection_state_changed"
 dir32_targets = [
   "?g_ui_selection_snapshot@th105@@3EA=?g_ui_selection_snapshot@th105@@3EA",
-  "?g_ui_selection_state@th105@@3IA=?g_ui_selection_state@th105@@3IA",
 ]
 
 [[units.cross-v106a-ui-selection-state.functions]]
@@ -5071,10 +5070,9 @@ address = "0x0043FFB0"
 symbol_base = "_set_ui_selection_state_tracking"
 rel32_targets = ["_invalid_parameter_noinfo=0x0068A143"]
 dir32_targets = [
-  "?g_ui_selection_state@th105@@3IA=?g_ui_selection_state@th105@@3IA",
   "?g_ui_selection_snapshot@th105@@3EA=?g_ui_selection_snapshot@th105@@3EA",
   "?g_ui_selection_fade@th105@@3EA=?g_ui_selection_fade@th105@@3EA",
-  "?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A",
+  "?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A",
 ]
 
 
@@ -5108,14 +5106,14 @@ notes = "TH105 1.06a shared input-state facade. Current 0x0043ABD0 forwards four
 [[units.cross-v106a-global-input-state-facade.functions]]
 address = "0x0043ABD0"
 symbol_base = "is_menu_initial_press"
-rel32_targets = ["?is_initial_press@GlobalInputStateFacade@th105@@QBE_NE_N00@Z=0x0040A660"]
-dir32_targets = ["?g_global_input_state@th105@@3UGlobalInputStateFacade@1@A=?g_global_input_state@th105@@3UGlobalInputStateFacade@1@A"]
+rel32_targets = ["?is_initial_press@InputStateTableStorage@th105@@QBE_NE_N00@Z=0x0040A660"]
+dir32_targets = ["?g_frame_input_state@th105@@3UInputStateTableStorage@1@A=?g_global_input_state@th105@@3UGlobalInputStateFacade@1@A"]
 
 [[units.cross-v106a-global-input-state-facade.functions]]
 address = "0x0043ABF0"
 symbol_base = "set_menu_input_state"
-rel32_targets = ["?set_input_state_table_entry@GlobalInputStateFacade@th105@@QAEXE_N@Z=0x0040A6B0"]
-dir32_targets = ["?g_global_input_state@th105@@3UGlobalInputStateFacade@1@A=?g_global_input_state@th105@@3UGlobalInputStateFacade@1@A"]
+rel32_targets = ["?set_input_state_table_entry@InputStateTableStorage@th105@@QAEXE_N@Z=0x0040A6B0"]
+dir32_targets = ["?g_frame_input_state@th105@@3UInputStateTableStorage@1@A=?g_global_input_state@th105@@3UGlobalInputStateFacade@1@A"]
 
 [units.cross-v106a-battle-stage-music]
 kind = "probe"
@@ -7618,21 +7616,20 @@ rel32_targets = [
 dir32_targets = [
   "?g_ui_selection_fade@th105@@3EA=?g_ui_selection_fade@th105@@3EA",
   "?g_ui_selection_snapshot@th105@@3EA=?g_ui_selection_snapshot@th105@@3EA",
-  "?g_ui_selection_state@th105@@3IA=?g_ui_selection_state@th105@@3IA",
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
   "?g_profile_menu_background@th105@@3VCDesignBase@@A=?g_profile_menu_background@th105@@3VCDesignBase@@A",
   "?g_profile_network_pair@th105@@3EA=?g_profile_network_pair@th105@@3EA",
   "?g_profile_player_buttons@th105@@3PAPAUUiDesignObject@1@A=?g_profile_player_buttons@th105@@3PAPAUUiDesignObject@1@A",
   "__real@4024000000000000=__real@4024000000000000",
   "__real@4056000000000000=__real@4056000000000000",
-  "?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A",
+  "?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A",
 ]
 
 [[units.cross-v106a-profile-ui-lifecycle.functions]]
 address = "0x004402E0"
 symbol_base = "shutdown_profile_ui"
 rel32_targets = [
-  "_trim_profile_ui_menu_stack=0x00440010",
+  "?trim_profile_ui_menu_stack@th105@@YAXXZ=0x00440010",
   "?shutdown@ProfileNameListShutdownView@th105@@QAEXXZ=0x0043A0A0",
   "?virtual_cleanup@CDesignBase@@UAEXXZ=0x0040BB40",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
@@ -13132,7 +13129,7 @@ rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
-  "?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A",
+  "?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A",
   "?g_ui_selection_snapshot@th105@@3EA=?g_ui_selection_snapshot@th105@@3EA",
   "?g_ui_selection_fade@th105@@3EA=?g_ui_selection_fade@th105@@3EA",
   "?g_ui_selection_active@th105@@3EA=?g_ui_selection_active@th105@@3EA",
@@ -15791,10 +15788,10 @@ address = "0x0043FF40"
 symbol_base = "?pop_profile_ui_menu_43ff40@th105@@YAXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?erase@?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x0043FC40",
+  "?erase@?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x0043FC40",
 ]
 dir32_targets = [
-  "?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A",
+  "?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A",
 ]
 
 [units.gpt-web-fixed-slot-serialize]
@@ -18161,18 +18158,18 @@ notes = "Three current UI scene-stack facades recovered from exact callers and t
 
 [[units.gpt-web-ui-scene-state-facades.functions]]
 address = "0x0043B0F0"
-symbol_base = "?push_ui_selection_menu_facade@th105@@YAXPAX@Z"
-rel32_targets = ["?push_ui_selection_menu@th105@@YAXPAUUiSelectionMenu@1@@Z=0x004406F0"]
+symbol_base = "?install_menu_object@th105@@YAXPAX@Z"
+rel32_targets = ["?push_ui_selection_menu@th105@@YAXPAVMenu@1@@Z=0x004406F0"]
 
 [[units.gpt-web-ui-scene-state-facades.functions]]
 address = "0x0043B100"
-symbol_base = "?trim_profile_ui_menu_stack_facade@th105@@YAXXZ"
+symbol_base = "_clear_menu_objects"
 rel32_targets = ["?trim_profile_ui_menu_stack@th105@@YAXXZ=0x00440010"]
 
 [[units.gpt-web-ui-scene-state-facades.functions]]
 address = "0x0043B110"
 symbol_base = "?set_ui_selection_state_tracking_facade@th105@@YAXD@Z"
-rel32_targets = ["?set_ui_selection_state_tracking@th105@@YAXD@Z=0x0043FFB0"]
+rel32_targets = ["_set_ui_selection_state_tracking=0x0043FFB0"]
 
 [units.gpt-web-network-small-accessors]
 kind = "probe"
@@ -18256,13 +18253,13 @@ notes = "Current authored UI selection-menu stack insertion @ 0x004406F0. The ca
 
 [[units.gpt-web-ui-selection-menu-stack.functions]]
 address = "0x004406F0"
-symbol_base = "?push_ui_selection_menu@th105@@YAXPAUUiSelectionMenu@1@@Z"
+symbol_base = "?push_ui_selection_menu@th105@@YAXPAVMenu@1@@Z"
 rel32_targets = [
-  "?_Buynode@?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@2@PAU342@0ABQAUUiSelectionMenu@th105@@@Z=0x00421F30",
-  "?_Incsize@?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@IAEXI@Z=0x00440370",
+  "?_Buynode@?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@2@PAU342@0ABQAVMenu@th105@@@Z=0x00421F30",
+  "?_Incsize@?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@IAEXI@Z=0x00440370",
 ]
 dir32_targets = [
-  "?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A",
+  "?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A",
 ]
 
 [units.gpt-web-score-observations]
@@ -25929,7 +25926,7 @@ symbol_base = "?update@CSelectCL@th105@@UAEHXZ"
 rel32_targets = [
  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
- "_is_menu_initial_press=0x0043ABD0",
+ "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
  "?is_raw_key_down@DirectInputBackend@th105@@QBE_NE@Z=0x0040D930",
 ]
 dir32_targets = [
@@ -25941,7 +25938,7 @@ address = "0x004262A0"
 symbol_base = "?update@CSelectSV@th105@@UAEHXZ"
 rel32_targets = [
  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
- "_is_menu_initial_press=0x0043ABD0",
+ "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
 
 [units.exact-first-battle-network-update]
@@ -26063,7 +26060,7 @@ symbol_base = "?update@CSelect@th105@@UAEHXZ"
 rel32_targets = [
  "?_Tidy@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@IAEXXZ=0x00420A80",
  "_has_ui_selection_state_changed=0x0043B6E0",
- "_is_menu_initial_press=0x0043ABD0",
+ "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
  "??2@YAPAXI@Z=0x00689DCB",
  "??0CMenuSelect@th105@@QAE@XZ=0x004482E0",
@@ -32999,7 +32996,7 @@ notes = "Complete active result-menu policy with native checked containers and C
 [[units.exact-first-result-menu-active.functions]]
 address = "0x004472A0"
 symbol_base = "?update_active@CMenuResult@th105@@AAE_NXZ"
-rel32_targets = ["?update@GuideOverlay@th105@@QAEXXZ=0x0043F450", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "_dispatch_indexed_event=0x0043B1A0", "__invalid_parameter_noinfo=0x0068A143", "?refresh_selected_character@CMenuResult@th105@@AAEXXZ=0x00447080", "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140", "_prepare_result_match=0x0043B8F0", "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50", "??A?$deque@HV?$allocator@H@std@@@std@@QAEAAHI@Z=0x0042D1B0", "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90", "_prepare_scenario_match=0x0043AE90", "??2@YAPAXI@Z=0x00689DCB", "??0CProfileMenu@th105@@QAE@XZ=0x0044D4F0", "?push_ui_selection_menu_facade@th105@@YAXPAX@Z=0x0043B0F0", "_is_menu_initial_press=0x0043ABD0"]
+rel32_targets = ["?update@GuideOverlay@th105@@QAEXXZ=0x0043F450", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "_dispatch_indexed_event=0x0043B1A0", "__invalid_parameter_noinfo=0x0068A143", "?refresh_selected_character@CMenuResult@th105@@AAEXXZ=0x00447080", "??A?$deque@FV?$allocator@F@std@@@std@@QAEAAFI@Z=0x0042D140", "_prepare_result_match=0x0043B8F0", "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50", "??A?$deque@HV?$allocator@H@std@@@std@@QAEAAHI@Z=0x0042D1B0", "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80", "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90", "_prepare_scenario_match=0x0043AE90", "??2@YAPAXI@Z=0x00689DCB", "??0CProfileMenu@th105@@QAE@XZ=0x0044D4F0", "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0", "_is_menu_initial_press=0x0043ABD0"]
 
 [units.exact-first-background-set-transition]
 kind = "probe"
@@ -33637,13 +33634,13 @@ address = "0x004400D0"
 symbol_base = "?update_profile_ui_selection@th105@@YAXXZ"
 rel32_targets = [
  "?pop_profile_ui_menu_43ff40@th105@@YAXXZ=0x0043FF40",
- "_is_menu_initial_press=0x0043ABD0",
+ "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
  "__invalid_parameter_noinfo=0x0068A143",
- "?back@?$list@PAUUiSelectionMenuFrameView@th105@@V?$allocator@PAUUiSelectionMenuFrameView@th105@@@std@@@std@@QAEAAPAUUiSelectionMenuFrameView@th105@@XZ=0x004509A0",
+ "?back@?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@QAEAAPAVMenu@th105@@XZ=0x004509A0",
 ]
 dir32_targets = [
- "?g_scene_mode@th105@@3HA=_g_scene_mode",
- "?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenuFrameView@th105@@V?$allocator@PAUUiSelectionMenuFrameView@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAUUiSelectionMenu@th105@@V?$allocator@PAUUiSelectionMenu@th105@@@std@@@std@@A",
+ "_g_scene_mode=_g_scene_mode",
+ "?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A=?g_ui_selection_menu_stack@th105@@3V?$list@PAVMenu@th105@@V?$allocator@PAVMenu@th105@@@std@@@std@@A",
  "_g_active_menu_input=_g_active_menu_input",
 ]
 

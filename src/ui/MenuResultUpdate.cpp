@@ -16,7 +16,7 @@ extern "C" int g_next_scene_mode;
 
 namespace th105 {
 
-void __cdecl push_ui_selection_menu_facade(void *object);
+void __cdecl install_menu_object(void *object);
 
 extern MatchSetup *get_match_setup();
 
@@ -81,7 +81,7 @@ bool CMenuResult::update_active()
         dispatch_indexed_event(0x28);
         CProfileMenu *menu;
         menu = new CProfileMenu;
-        push_ui_selection_menu_facade(menu);
+        install_menu_object(menu);
     } else if (input->buttons[1] == 1 ||
                is_menu_initial_press(1, 0, 0, 0)) {
         dispatch_indexed_event(0x29);

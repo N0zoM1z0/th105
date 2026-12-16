@@ -1,21 +1,18 @@
+#include "ui/UiSelectionState.hpp"
+
 namespace th105 {
 
-struct UiSelectionMenu;
-void push_ui_selection_menu(UiSelectionMenu *menu);
-void trim_profile_ui_menu_stack();
-void set_ui_selection_state_tracking(char enabled);
-
-void push_ui_selection_menu_facade(void *menu)
+void __cdecl install_menu_object(void *menu)
 {
-    push_ui_selection_menu(static_cast<UiSelectionMenu *>(menu));
+    push_ui_selection_menu(static_cast<Menu *>(menu));
 }
 
-void trim_profile_ui_menu_stack_facade()
+extern "C" void __cdecl clear_menu_objects()
 {
     trim_profile_ui_menu_stack();
 }
 
-void set_ui_selection_state_tracking_facade(char enabled)
+void __cdecl set_ui_selection_state_tracking_facade(char enabled)
 {
     set_ui_selection_state_tracking(enabled);
 }

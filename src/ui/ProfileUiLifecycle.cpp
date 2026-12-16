@@ -1,5 +1,6 @@
 #include "engine/Sprite.hpp"
 #include "ProfileUiInfrastructure.hpp"
+#include "ui/UiSelectionState.hpp"
 #include "DesignBaseLifetime.hpp"
 #include "ProfileMenu.hpp"
 #include "Title.hpp"
@@ -12,29 +13,16 @@
 
 namespace th105 {
 
-struct UiSelectionMenu {
-    void **vtable;
-};
-
-typedef void (__thiscall *UiSelectionRenderCallback)(UiSelectionMenu *);
-
 struct CNetworkBase;
 struct ProfileNameListShutdownView {
     void shutdown();
 };
 
-extern "C" CInputManager *g_active_menu_input;
 extern "C" ProfileNameList g_profile_name_list;
 extern CNetworkBase *get_network_session();
 extern PlayerSlotRecord *get_player_slot_record(unsigned slot);
 extern void draw_profile_overlay(unsigned char alpha);
-extern "C" void __cdecl trim_profile_ui_menu_stack();
-
-extern unsigned g_ui_selection_state;
-extern unsigned char g_ui_selection_snapshot;
-extern unsigned char g_ui_selection_fade;
 extern unsigned char g_profile_network_pair;
-extern std::list<UiSelectionMenu *> g_ui_selection_menu_stack;
 extern UiDesignObject *g_profile_player_buttons[2];
 extern DesignTextureHandle g_profile_back_texture;
 extern DesignTextureHandle g_profile_cursor_texture;
@@ -56,7 +44,7 @@ static CSprite *player_profile_sprite(PlayerSlotRecord *player)
 bool __cdecl render_profile_ui_frame()
 {
     if (g_ui_selection_fade &&
-        (g_ui_selection_snapshot < g_ui_selection_state ||
+        (g_ui_selection_snapshot < g_ui_selection_menu_stack.size() ||
          g_ui_selection_snapshot <= 0)) {
         bool result = g_render_mode_manager.begin_frame();
         if (!result)
@@ -91,10 +79,8 @@ bool __cdecl render_profile_ui_frame()
             ++index;
         } while (index < 2);
 
-        if (g_ui_selection_state != 0) {
-            UiSelectionMenu *menu = g_ui_selection_menu_stack.back();
-            reinterpret_cast<UiSelectionRenderCallback>(menu->vtable[3])(menu);
-        }
+        if (g_ui_selection_menu_stack.size() != 0)
+            g_ui_selection_menu_stack.back()->render();
         g_render_mode_manager.finish_frame();
     }
     return true;

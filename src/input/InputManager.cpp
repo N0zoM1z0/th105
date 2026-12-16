@@ -13,11 +13,6 @@ struct RawGamepadStateVectorLayout {
 
 } // namespace
 
-void InputStateTable::set_input_state_table_entry(unsigned char index, bool state)
-{
-    entries[index] = state;
-}
-
 bool DirectInputBackend::is_raw_key_down(unsigned char scan_code) const
 {
     return (raw_keyboard_state[scan_code] & 0x80) != 0;

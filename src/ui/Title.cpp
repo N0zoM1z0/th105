@@ -53,13 +53,13 @@ void CTitle::on_scene_enter(int previous_scene)
         play_bgm(title_bgm_path);
 
     clear_network_session();
-    set_ui_selection_state_tracking(0);
+    set_ui_selection_state_tracking_facade(0);
 }
 
 void CTitle::on_scene_exit(int)
 {
     if (has_ui_selection_state_changed())
-        set_ui_selection_state_tracking(1);
+        set_ui_selection_state_tracking_facade(1);
 }
 
 void CLoadingWatch::on_scene_enter(int previous_scene)

@@ -1,20 +1,7 @@
-#include <list>
+#include "ui/UiSelectionState.hpp"
+#include "ui/Menu.hpp"
 
 namespace th105 {
-
-// Keep the list's source type identical to ProfileUiLifecycle.cpp. This TU
-// additionally needs only the independently observed virtual deleting ABI.
-struct UiSelectionMenu {
-    void **vtable;
-};
-struct UiSelectionMenuDeleteView {
-    virtual ~UiSelectionMenuDeleteView();
-};
-
-extern unsigned char g_ui_selection_snapshot;
-extern unsigned char g_ui_selection_fade;
-extern unsigned char g_ui_selection_active;
-extern std::list<UiSelectionMenu *> g_ui_selection_menu_stack;
 
 void __cdecl trim_profile_ui_menu_stack()
 {
@@ -22,9 +9,9 @@ void __cdecl trim_profile_ui_menu_stack()
         static_cast<unsigned char>(g_ui_selection_menu_stack.size()) -
         g_ui_selection_snapshot);
     while (remove_count != 0) {
-        UiSelectionMenu *menu = g_ui_selection_menu_stack.back();
+        Menu *menu = g_ui_selection_menu_stack.back();
         if (menu != 0)
-            delete reinterpret_cast<UiSelectionMenuDeleteView *>(menu);
+            delete menu;
         g_ui_selection_menu_stack.pop_back();
         --remove_count;
     }

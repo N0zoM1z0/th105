@@ -1,4 +1,5 @@
 #include "ui/TitleScene.hpp"
+#include "ui/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include <new>
@@ -10,12 +11,10 @@ namespace th105 {
 // all six target allocation-cleanup states compiler-generated.
 extern "C" int g_scene_mode;
 extern "C" int g_next_scene_mode;
-extern "C" bool __cdecl has_ui_selection_state_changed();
 
 void *__cdecl get_player2_input();
 void __cdecl prepare_title_match_mode(int game_mode, int setup_option);
 void __cdecl fade_bgm(int duration, int target);
-void __cdecl install_menu_object(void *object);
 
 class CMenuConnect { public: CMenuConnect(); unsigned char storage_00[0x118C]; };
 class CMenuReplay { public: CMenuReplay(); unsigned char storage_00[0x280]; };

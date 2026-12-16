@@ -30,6 +30,7 @@ struct InputStateTableStorage {
     void reset_input_state_table();
     void update_input_state_table();
     void add_tracked_key(unsigned char key);
+    void set_input_state_table_entry(unsigned char key, bool state);
     bool is_initial_press(
         unsigned char key,
         bool require_modifier_0,

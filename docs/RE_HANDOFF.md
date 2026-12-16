@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 57 unresolved references and produces
+compile, but LINK ends with 51 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -298,9 +298,18 @@ the no-file score defaults, saved and reloaded all 1,128 story records, and
 verified release of all eight common texture tokens
 (`build/game-link/common-cards/smoke-run.log`).
 
-Next, connect the shared battle runtime, profile UI and async battle setup.
-The complete Wine smoke must reach the title menu, respond to input, and
-enter a local match.
+Title and Select now share the real checked `std::list<Menu *>` at
+`0x006FD288`; `0x006FD290` is its size field, not a second counter. The
+menu-stack entry points, both Title switch tables, and affected unwind
+regions replay exactly (`build/game-link/menu-stack/owned-extents.log`). In
+Wine, the stack smoke dispatched the update/reset virtuals, honored both a
+held button and a fresh key press, and deleted menus in stack order. The
+three remaining profile UI entry points still need their design, font and
+list providers; the stack smoke did not display an in-game menu.
+
+Next, connect the profile UI resources, shared battle runtime and async
+battle setup. The complete Wine smoke must reach the title menu, respond
+to input, and enter a local match.
 
 ## Paused: last function match
 
