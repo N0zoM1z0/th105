@@ -7695,7 +7695,7 @@ address = "0x00441460"
 symbol_base = "CMenuConfig_dtor"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
-  "??1TitleDesignResource@th105@@QAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "??1GuideOverlay@th105@@QAE@XZ=0x0043F330",
   "@__security_check_cookie@4=0x00689D25",
   "eh_vector_destructor_iterator=0x0068A2A9",
@@ -9558,17 +9558,19 @@ notes = "RTTI-owned CMenuConfig update slot. Ordinary nested C++ preserves the p
 
 [[units.cross-v106a-menu-config-update.functions]]
 address = "0x004411B0"
-symbol_base = "?update@CMenuConfigUpdateView@th105@@QAE_NXZ"
+symbol_base = "?update@CMenuConfig@th105@@UAE_NXZ"
+switch_payload = { size = 688, sha256 = "2804b2eb6b8cee20bfa250a31f61a12895544249f786234dee2b55cdfe8612a4", alignment_hex = "8d4900", table_offset = 668, table_entries = 5, jump_offset = 119 }
 rel32_targets = [
   "?update@GuideOverlay@th105@@QAEXXZ=0x0043F450",
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
-  "_dispatch_indexed_event=0x0043B1A0",
-  "?update_secondary_for_primary@CMenuConfigUpdateView@th105@@QAEXH@Z=0x00440FF0",
+  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
+  "?update_secondary_for_primary@CMenuConfig@th105@@AAEXH@Z=0x00440FF0",
   "?apply_bgm_percent@th105@@YAXH@Z=0x0043B1C0",
   "?apply_se_percent@th105@@YAXH@Z=0x0043B1F0",
   "?close_config_menu@th105@@YAXXZ=0x0043CDD0",
-  "_is_menu_initial_press=0x0043ABD0",
+  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
+dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=d3d_backend_reset_object"]
 
 [units.cross-v106a-config-audio-helpers]
 kind = "probe"
@@ -9599,16 +9601,15 @@ source = "src/ui/ConfigClose.cpp"
 object = "build/match-units/CrossV106a_ConfigClose.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Config close/reload helper. Source objects at 0x006FBFB8/0x006FC2F4 are passed by address to primary/secondary reset receivers before the primary finalize tail, matching current call ABI without pointer-load aliases."
+notes = "Copies the two player-slot profile path strings to the live GameConfig and saves it."
 
 [[units.cross-v106a-config-close.functions]]
 address = "0x0043CDD0"
 symbol_base = "?close_config_menu@th105@@YAXXZ"
 rel32_targets = [
-  "?reset@ConfigResetView@th105@@QAEXPAXHH@Z=0x004020D0",
-  "?finalize@ConfigResetView@th105@@QAEXXZ=0x00427390",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "?save_427390@GameConfig@th105@@QAEXXZ=0x00427390",
 ]
-dir32_targets = ["?g_game_config_reset@th105@@3UConfigResetView@1@A=?g_game_config@th105@@3UGameConfig@1@A"]
 
 [units.cross-v106a-spell-data-input-setup]
 kind = "probe"
@@ -30080,8 +30081,8 @@ notes = "Complete 868-byte CMenuConfig constructor; canonical exact after clampi
 [[units.exact-first-config-menu-constructor.functions]]
 address = "0x00441520"
 symbol_base = "??0CMenuConfig@th105@@QAE@XZ"
-rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??0CDesignBase@@QAE@XZ=0x004217F0", "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10", "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390"]
-dir32_targets = ["__ehhandler$??0CMenuConfig@th105@@QAE@XZ=__ehhandler$??0CMenuConfig@th105@@QAE@XZ", "___security_cookie=___security_cookie", "_g_scene_mode=_g_scene_mode", "??_7CMenuConfig@th105@@6B@=??_7CMenuConfig@th105@@6B@", "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback", "??0CSprite@@QAE@XZ=??0UiSprite94@th105@@QAE@XZ", "??_C@_0BM@NMNIHFEF@data?1menu?1config?1config?4dat?$AA@=_menu_config_design_path", "_g_active_menu_input=_g_active_menu_input", "??_C@_0BL@OCLANECO@data?1menu?1config?1mater?4bmp?$AA@=_menu_config_meter_path", "?g_title_resource_manager_value@th105@@3UTitleResourceManagerValueView@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
+rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "??0CDesignBase@@QAE@XZ=0x004217F0", "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10", "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390"]
+dir32_targets = ["__ehhandler$??0CMenuConfig@th105@@QAE@XZ=__ehhandler$??0CMenuConfig@th105@@QAE@XZ", "___security_cookie=___security_cookie", "_g_scene_mode=_g_scene_mode", "??_7CMenuConfig@th105@@6B@=??_7CMenuConfig@th105@@6B@", "??1CSprite@@UAE@XZ=_ui_sprite_icf_dtor_callback", "??0CSprite@@QAE@XZ=??0UiSprite94@th105@@QAE@XZ", "??_C@_0BM@NMNIHFEF@data?1menu?1config?1config?4dat?$AA@=_menu_config_design_path", "_g_active_menu_input=_g_active_menu_input", "??_C@_0BL@OCLANECO@data?1menu?1config?1mater?4bmp?$AA@=_menu_config_meter_path"]
 
 [units.exact-first-connect-join-state]
 kind = "probe"
@@ -33309,7 +33310,7 @@ notes = "Exact 413-byte CMenuConfig secondary selection callable at 0x00440FF0. 
 
 [[units.gpt-web-menu-config-secondary.functions]]
 address = "0x00440FF0"
-symbol_base = "?update_secondary_for_primary@CMenuConfigUpdateView@th105@@QAEXH@Z"
+symbol_base = "?update_secondary_for_primary@CMenuConfig@th105@@AAEXH@Z"
 rel32_targets = ["?bind_horizontal@MenuCursorState@th105@@QAEXPAVCInputManager@@HH@Z=0x004204E0"]
 dir32_targets = ["_g_active_menu_input=_g_active_menu_input"]
 

@@ -148,6 +148,13 @@ ui/DesignObjectLookup.cpp
 ui/DesignRenderNativeProviders.cpp
 ui/ProfileRenderListColorRuntime.cpp
 ui/MenuCursor.cpp
+ui/MenuCursorBindings.cpp
+ui/MenuRenderCursor.cpp
+ui/MenuConfigConstructor.cpp
+ui/MenuConfigPresentation.cpp
+ui/MenuConfigUpdate.cpp
+ui/MenuConfigSecondary.cpp
+ui/ConfigClose.cpp
 ui/GuideOverlay.cpp
 ui/GuideOverlayUpdate.cpp
 ui/MenuSceneData.cpp
@@ -331,7 +338,7 @@ def main():
         '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED', '/DTH105_ARCHIVE_READER_ELSEWHERE',
         '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL', '/DTH105_DS_BUFFER_ELSEWHERE',
         '/DTH105_BGM_RUNTIME_ELSEWHERE', '/DTH105_PAT_RECORD_LIFETIME_ELSEWHERE',
-        '/DTH105_INPUT_SELECTION_RUNTIME_ELSEWHERE',
+        '/DTH105_INPUT_SELECTION_RUNTIME_ELSEWHERE', '/DTH105_MENU_CURSOR_BINDINGS_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

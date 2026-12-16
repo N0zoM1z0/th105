@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 40 unresolved references and produces
+compile, but LINK ends with 39 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -367,6 +367,16 @@ input endpoints, shared the local profile and replay pointers, rendered
 434 and 496 visible texels in its two nameplate rows, then released the
 texture (`build/game-link/title-match-prep/`). It did not open a connection
 or start the game scene worker.
+
+Title's Config branch now constructs one native `CMenuConfig`. It uses the
+live GameConfig, profile strings, D3D windowed state, and audio gain setters.
+Both switch extents and the constructor/destructor unwind regions match;
+the linked vtable has all four native slots. In Wine, the menu stack drove
+both gain settings from 100 to 95, toggled Continue, drew 19,497 nonuniform
+pixels and saved both profile names. Releasing Cancel popped the menu and
+freed its meter and guide textures (`build/game-link/config-menu/`). This
+fixture opened Config directly through the menu stack, not through a game
+launch.
 
 Next, connect the Select actors, shared battle runtime, scene factories
 and async battle setup. The complete Wine smoke must reach the title menu,

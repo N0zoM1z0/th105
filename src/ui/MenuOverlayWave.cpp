@@ -1,4 +1,5 @@
 #include "Menu.hpp"
+#include "MenuConfigPresentation.cpp"
 #include "MenuCursor.hpp"
 #include "MenuPractice.hpp"
 #include "GuideOverlay.hpp"
@@ -50,54 +51,6 @@ void CMenuBattle::render()
     design_08.render();
     reinterpret_cast<ProfileFooterMemberView *>(this)
         ->render_profile_menu_footer();
-}
-
-class CMenuConfig : public Menu {
-public:
-    virtual ~CMenuConfig();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
-
-private:
-    template <typename T> T &field(unsigned offset)
-    {
-        return *reinterpret_cast<T *>(
-            reinterpret_cast<unsigned char *>(this) + offset);
-    }
-
-    signed char state_04;
-    GuideOverlay guide_08;
-    bool option_b0;
-    DesignTextureHandle texture_b4;
-    CSprite sprites_b8[2];
-    int grid_width_1e0;
-    int grid_height_1e4;
-    TitleDesignResource design_1e8;
-};
-
-typedef char CMenuConfig_prefix_must_end_0x21c[
-    sizeof(CMenuConfig) == 0x21c ? 1 : -1];
-
-CMenuConfig::~CMenuConfig()
-{
-    g_title_resource_manager.release_title_resource_handle(texture_b4);
-    design_1e8.virtual_cleanup();
-}
-
-void CMenuConfig::render()
-{
-    MenuCursorState &cursor = field<MenuCursorState>(0x264);
-    UiDesignObject **items = &field<UiDesignObject *>(0x224);
-    UiDesignObject *selected = items[cursor.selection];
-    render_cursor(selected->x, selected->y + 4.0f, 200.0f);
-    design_1e8.render();
-
-    UiDesignObject *first_anchor = field<UiDesignObject *>(0x24c);
-    sprites_b8[0].render(first_anchor->x + 4.0f, first_anchor->y);
-    UiDesignObject *second_anchor = field<UiDesignObject *>(0x250);
-    sprites_b8[1].render(second_anchor->x + 4.0f, second_anchor->y);
-    guide_08.render();
 }
 
 void CMenuPractice::render()
