@@ -145,6 +145,14 @@ request in EAX and returns with `RET 8`; the named-head/raw-tail loop keeps
 the named opener but leaves its two differing bytes. The only direct call
 in the target is the reader at `0x0040CF87`.
 
+A typed callback as a template argument keeps the opener unexported and
+still yields the exact 213-byte reader with a direct call. Both `RET 12`
+exits, all 16 opener relocations, the exact private find, and the same two
+filename differences survive. A one-word POD handle result has the same
+outcome with or without that callback. Thus neither the export nor the
+scalar handle return is needed to produce the residual. See
+`build/gpt-6.2-sol-package-opener/caller-context/controls.json`.
+
 ### The checked comparison can leave the tail rotation intact
 
 A by-value pair for the checked dereference's two node pointers, with the
