@@ -69,6 +69,15 @@ loses ECX. The useful question is how to keep that real interference until
 coloring while emitting only the original status test. The complete relocation
 replay and phase traces are in `build/gpt-6.2-sol-package-opener/retained-status/`.
 
+The retry can also keep ECX without a second status test. A helper that
+receives a safe filename preview uses the successor pointer as the live
+EAX neighbor instead. This emits 364 bytes: two null tests and two ESI
+copies where the target loads the successor straight into ESI and tests it
+once. In the late compare merger, the second null-test block starts with
+the filename `mov` when the merger inspects it; the comparison is only
+scheduled ahead of that load later. The operand trace and complete
+relocation replay are in `build/gpt-6.2-sol-package-opener/status-edge-flow/`.
+
 Keeping separate head and collision cursors puts the loop filename in ECX
 without touching C2, but promotes the checked iterator's `_Ptr` load into EBX
 before the end comparison. It consequently moves the request path into EDI for
