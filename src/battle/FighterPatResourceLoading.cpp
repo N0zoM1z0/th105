@@ -1,6 +1,8 @@
 #include "battle/Collision.hpp"
 #include "battle/PatResourceContracts.hpp"
 #include "assets/FileReaderOperations.hpp"
+#include "assets/PatFileReaderOwner.hpp"
+#include "assets/PaletteData.hpp"
 #include "ui/Title.hpp"
 #include <deque>
 #include <list>
@@ -9,25 +11,10 @@
 #include "battle/PatGroup.cpp"
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
-extern "C" const unsigned char select_palette_6fa258[];
 
 namespace th105 {
 
 const char *__cdecl character_key_to_name(int character_key);
-
-// Full four-byte owner; each declared operation has a target-observed provider.
-struct PatFileReaderOwner {
-    PatFileReaderOwner();
-    ~PatFileReaderOwner();
-    bool open(const char *path);
-    CFileReader *reader;
-};
-typedef char pat_reader_size[sizeof(PatFileReaderOwner) == 4 ? 1 : -1];
-
-struct PatPaletteService {
-    void load_palette(const char *path, const unsigned char *config, int format);
-};
-extern PatPaletteService g_pat_palette_service;
 
 template<class T> static T &pat_member(void *object, unsigned offset)
 {
@@ -87,7 +74,7 @@ void Fighter::load_pat_data_and_palette_resources()
     pat_member<std::vector<unsigned> *>(this, 0x130)->assign(texture_count, 0u);
     wsprintfA(filename, "data/character/%s/palette%03d.bmp", character,
               static_cast<int>(pat_member<signed char>(this, 0x335)));
-    g_pat_palette_service.load_palette(filename, select_palette_6fa258, 16);
+    g_bootstrap_mode.load_palette(filename, &g_texture_palette, 16);
     for (int index = 0; index < texture_count; ++index) {
         char resource_path[260];
         read_file_buffer(file.reader, filename, 128);
@@ -251,4 +238,6 @@ void Fighter::load_pat_data_and_palette_resources()
 
 // The generated record-vector insertion needs the temporary destructor's
 // definition in this TU for its normal and exceptional cleanup paths.
+#ifndef TH105_PAT_RECORD_LIFETIME_ELSEWHERE
 #include "battle/PatRecordLifetime.cpp"
+#endif

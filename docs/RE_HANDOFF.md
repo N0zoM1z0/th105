@@ -344,12 +344,21 @@ used by startup, the bitmap uploader and the text/audio readers. The loader
 at `0x00408F70` writes to the live palette owner at `0x006FA258`. Select's
 4,247-byte constructor and all its unwind records still match. Wine matched
 all 15 character palette payloads to the original DATs and checked the loose
-BMP conversion (`build/game-link/select-palette/`). Select itself still needs
-the standing-effect managers (`CEffectManager<CSelectObject>`): their PAT
-loader at `0x00437EC0` is exact, but the deque/map owner in `EffectManager.hpp`
-does not yet share its native types with `EffectResourceLoading.cpp`.
+BMP conversion (`build/game-link/select-palette/`).
 
-Next, connect those Select effects, the shared battle runtime, scene factories
+The PAT decoders for effects (`0x00437EC0`) and fighters (`0x00461B70`) now
+build with the application and share the package reader. The fighter uses
+the live palette decoder; effect managers now own the actual pattern deque
+and key-to-pattern map at `+0x74` and `+0x88`. Both decoders, their EH regions,
+all four effect-manager lifetime families and the deque cleanup at `0x00420AF0`
+replay exactly. A Wine decoder fixture loaded Reimu's stand (10 textures and
+10 frames) and the shared battle effect (304 textures, 90 blocks and 453
+frames) from the installed DATs and released all uploaded textures
+(`build/game-link/effect-pat/`). Reimu's unused slot 0 names the separately
+loaded palette and has no texture. The decoder fixture does not run effect
+actors; Select still needs the object-pool and animation virtuals.
+
+Next, connect those Select actors, the shared battle runtime, scene factories
 and async battle setup. The complete Wine smoke must reach the title menu,
 respond to input, and enter a local match.
 

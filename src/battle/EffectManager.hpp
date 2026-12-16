@@ -1,7 +1,9 @@
 #pragma once
 
 #include "characters/TObjectManagerBase.hpp"
+#include "battle/EffectResourceGroup.hpp"
 
+#include <deque>
 #include <map>
 #include <vector>
 
@@ -19,27 +21,12 @@ public:
     // lifetime as a direct IEffectManager-vptr restore.
     virtual ~IEffectManager() {}
 
-    int load_effect_resource(const char *path);
+    void load_effect_resource(const char *path);
 };
 
 
-// Current CEffectManager<T> ctor/dtor code fixes this 0x14-byte owning deque
-// layout.  Construction zeroes +4/+8/+0x0c/+0x10; destruction is the linked
-// 0x00420AF0 owner cleanup that virtual-destroys live entries then frees blocks.
-struct EffectOwnedDeque20 {
-    unsigned proxy_or_base_00;
-    void **map_04;
-    unsigned map_size_08;
-    unsigned offset_0c;
-    unsigned count_10;
-
-    __forceinline EffectOwnedDeque20()
-        : map_04(0), map_size_08(0), offset_0c(0), count_10(0)
-    {
-    }
-
-    ~EffectOwnedDeque20();
-};
+typedef std::deque<th105::EffectResourceGroup> EffectResourceDeque;
+typedef std::map<int, th105::EffectResourceGroup *> EffectResourceMap;
 
 
 template <typename ObjectType>
@@ -67,14 +54,16 @@ public:
 
     // VC8 checked containers observed at +0x64, +0x74, and +0x88.
     std::vector<unsigned> resources_64;
-    EffectOwnedDeque20 owned_74;
-    std::map<unsigned, unsigned> lookup_88;
+    EffectResourceDeque owned_74;
+    EffectResourceMap lookup_88;
 };
 
 
 typedef char IEffectManager_size_must_be_0x04[
     sizeof(IEffectManager) == 0x04 ? 1 : -1];
-typedef char EffectOwnedDeque20_size_must_be_0x14[
-    sizeof(EffectOwnedDeque20) == 0x14 ? 1 : -1];
-typedef char CSelectEffectManager_size_must_be_0x94[
-    sizeof(CEffectManager<CSelectObject>) == 0x94 ? 1 : -1];
+typedef char EffectResourceDequeSize[sizeof(EffectResourceDeque) == 0x14 ? 1 : -1];
+typedef CEffectManager<CSelectObject> SelectEffectManager;
+typedef char SelectEffectResources[offsetof(SelectEffectManager, resources_64) == 0x64 ? 1 : -1];
+typedef char SelectEffectBlocks[offsetof(SelectEffectManager, owned_74) == 0x74 ? 1 : -1];
+typedef char SelectEffectLookup[offsetof(SelectEffectManager, lookup_88) == 0x88 ? 1 : -1];
+typedef char SelectEffectManagerSize[sizeof(SelectEffectManager) == 0x94 ? 1 : -1];

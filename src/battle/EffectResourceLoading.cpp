@@ -1,6 +1,8 @@
-#include "battle/EffectResourceGroup.hpp"
+#include "battle/EffectManager.hpp"
+#include "assets/PatFileReaderOwner.hpp"
+#ifndef TH105_PAT_RECORD_LIFETIME_ELSEWHERE
 #include "battle/PatRecordLifetime.cpp"
-#include "battle/PatResourceContracts.hpp"
+#endif
 #include "assets/FileReaderOperations.hpp"
 #include "ui/Title.hpp"
 #include "platform/SystemUtilities.hpp"
@@ -12,27 +14,23 @@
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *, const char *, ...);
 namespace th105 {
 typedef char effect_frame_size[sizeof(FrameData) == 0x1c ? 1 : -1];
-struct PatFileReaderOwner {
-    PatFileReaderOwner();
-    ~PatFileReaderOwner();
-    bool open(const char *path);
-    CFileReader *reader;
-};
-struct EffectPathService { int split_path(char *, char *, char *); };
-extern EffectPathService g_effect_path_service;
-// Runtime-only receiver; this view is never constructed or embedded.
-struct EffectResourceManagerView { void load_effect_resource(const char *path); };
+} // namespace th105
+
+using namespace th105;
+
+// Each CEffectManager specialization places the same typed resource tail
+// after its object pool. The non-template primary base loads that tail.
 template<class T> static T &effect_member(void *object, unsigned offset)
 {
     return *reinterpret_cast<T *>(static_cast<unsigned char *>(object) + offset);
 }
-void EffectResourceManagerView::load_effect_resource(const char *path)
+void IEffectManager::load_effect_resource(const char *path)
 {
     PatFileReaderOwner file;
     if (!file.open(path))
         return;
     char directory[260];
-    g_effect_path_service.split_path(const_cast<char *>(path), directory, 0);
+    g_module_path_text.split_path_components(const_cast<char *>(path), directory, 0);
     unsigned char version;
     short texture_count;
     read_file_buffer(file.reader, &version, 1);
@@ -141,4 +139,3 @@ void EffectResourceManagerView::load_effect_resource(const char *path)
         alias_targets.pop_back();
     }
 }
-} // namespace th105

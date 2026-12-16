@@ -8,7 +8,7 @@
 
 namespace th105 {
 
-int __stdcall split_path_components(
+int ModulePathTextView::split_path_components(
     char *full_path,
     char *directory,
     char *filename)

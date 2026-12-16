@@ -80,6 +80,11 @@ ui/RenderTimelineEntryDestructor.cpp
 battle/GameMode.cpp
 battle/BattleEffectBootstrap.cpp
 battle/BattleBaseEffectLifetime.cpp
+battle/EffectResourceLoading.cpp
+battle/EffectResourceGroupLifetime.cpp
+battle/FighterPatResourceLoading.cpp
+battle/PatRecordLifetime.cpp
+assets/PatFileReaderOwner.cpp
 battle/OutcomeRandom.cpp
 ui/ScenarioMatchPreparation.cpp
 ui/MatchRuntimeByMode.cpp
@@ -322,7 +327,7 @@ def main():
         '/DTH105_DESIGN_LOOKUP_ELSEWHERE', '/DTH105_TEXTURE_LOADER_ELSEWHERE',
         '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED', '/DTH105_ARCHIVE_READER_ELSEWHERE',
         '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL', '/DTH105_DS_BUFFER_ELSEWHERE',
-        '/DTH105_BGM_RUNTIME_ELSEWHERE',
+        '/DTH105_BGM_RUNTIME_ELSEWHERE', '/DTH105_PAT_RECORD_LIFETIME_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

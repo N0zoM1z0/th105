@@ -6516,9 +6516,9 @@ dir32_targets = [
 address = "0x004230d0"
 symbol_base = "??1?$CEffectManager@VCSelectObject@@@@UAE@XZ"
 rel32_targets = [
-  "?erase@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
+  "?erase@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
   "??3@YAXPAX@Z=0x006898EA",
-  "??1EffectOwnedDeque20@@QAE@XZ=0x00420AF0",
+  "?_Tidy@?$deque@UEffectResourceGroup@th105@@V?$allocator@UEffectResourceGroup@th105@@@std@@@std@@IAEXXZ=0x00420AF0",
   "??1?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@UAE@XZ=0x00421950",
 ]
 dir32_targets = [
@@ -6556,9 +6556,9 @@ dir32_targets = [
 address = "0x00437d20"
 symbol_base = "??1?$CEffectManager@VWeatherEffectObject@@@@UAE@XZ"
 rel32_targets = [
-  "?erase@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
+  "?erase@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
   "??3@YAXPAX@Z=0x006898EA",
-  "??1EffectOwnedDeque20@@QAE@XZ=0x00420AF0",
+  "?_Tidy@?$deque@UEffectResourceGroup@th105@@V?$allocator@UEffectResourceGroup@th105@@@std@@@std@@IAEXXZ=0x00420AF0",
   "??1?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@UAE@XZ=0x00437210",
 ]
 dir32_targets = [
@@ -6596,9 +6596,9 @@ dir32_targets = [
 address = "0x00437df0"
 symbol_base = "??1?$CEffectManager@VEffectObject@@@@UAE@XZ"
 rel32_targets = [
-  "?erase@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
+  "?erase@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
   "??3@YAXPAX@Z=0x006898EA",
-  "??1EffectOwnedDeque20@@QAE@XZ=0x00420AF0",
+  "?_Tidy@?$deque@UEffectResourceGroup@th105@@V?$allocator@UEffectResourceGroup@th105@@@std@@@std@@IAEXXZ=0x00420AF0",
   "??1?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@UAE@XZ=0x004372F0",
 ]
 dir32_targets = [
@@ -6636,9 +6636,9 @@ dir32_targets = [
 address = "0x0046f500"
 symbol_base = "??1?$CEffectManager@VInfoEffectObject@@@@UAE@XZ"
 rel32_targets = [
-  "?erase@?$_Tree@V?$_Tmap_traits@IIU?$less@I@std@@V?$allocator@U?$pair@$$CBII@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
+  "?erase@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
   "??3@YAXPAX@Z=0x006898EA",
-  "??1EffectOwnedDeque20@@QAE@XZ=0x00420AF0",
+  "?_Tidy@?$deque@UEffectResourceGroup@th105@@V?$allocator@UEffectResourceGroup@th105@@@std@@@std@@IAEXXZ=0x00420AF0",
   "??1?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@UAE@XZ=0x0046F020",
 ]
 dir32_targets = [
@@ -8518,7 +8518,7 @@ notes = "Current platform/input utility island recovered entirely from 1.06a cal
 
 [[units.cross-v106a-system-utilities.functions]]
 address = "0x0040D0B0"
-symbol_base = "split_path_components"
+symbol_base = "?split_path_components@ModulePathTextView@th105@@QAEHPAD00@Z"
 rel32_targets = [
   "__splitpath_s=0x0068BE59",
   "_strcat_s=0x0068BDE8",
@@ -17015,7 +17015,7 @@ dir32_targets = [
 address = "0x004245B0"
 symbol_base = "?load_effect_resource_and_preallocate@?$CEffectManager@VCSelectObject@@@@UAEXPBDI@Z"
 rel32_targets = [
-  "?load_effect_resource@IEffectManager@@QAEHPBD@Z=0x00437EC0",
+  "?load_effect_resource@IEffectManager@@QAEXPBD@Z=0x00437EC0",
   "?preallocate_object_pool@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXI@Z=0x00423030",
 ]
 
@@ -17040,7 +17040,7 @@ dir32_targets = [
 address = "0x004389B0"
 symbol_base = "?load_effect_resource_and_preallocate@?$CEffectManager@VWeatherEffectObject@@@@UAEXPBDI@Z"
 rel32_targets = [
-  "?load_effect_resource@IEffectManager@@QAEHPBD@Z=0x00437EC0",
+  "?load_effect_resource@IEffectManager@@QAEXPBD@Z=0x00437EC0",
   "?preallocate_object_pool@?$TObjectManagerBase@VWeatherEffectObject@@VEffectObjectBase@@@@QAEXI@Z=0x00437840",
 ]
 
@@ -17048,7 +17048,7 @@ rel32_targets = [
 address = "0x004389D0"
 symbol_base = "?load_effect_resource_and_preallocate@?$CEffectManager@VEffectObject@@@@UAEXPBDI@Z"
 rel32_targets = [
-  "?load_effect_resource@IEffectManager@@QAEHPBD@Z=0x00437EC0",
+  "?load_effect_resource@IEffectManager@@QAEXPBD@Z=0x00437EC0",
   "?preallocate_object_pool@?$TObjectManagerBase@VEffectObject@@VEffectObjectBase@@@@QAEXI@Z=0x00437C80",
 ]
 
@@ -24317,7 +24317,7 @@ rel32_targets = [
   "??0PatFileReaderOwner@th105@@QAE@XZ=0x0040CF10",
   "??0PatGroup@th105@@QAE@XZ=0x00461520",
   "??0PatRecord88@th105@@QAE@XZ=0x00460F90",
-  "??1PatFileReaderOwner@th105@@QAE@XZ=0x0040CF20",
+  "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20",
   "??1PatGroup@th105@@QAE@XZ=0x00461590",
   "??1PatRecord88@th105@@UAE@XZ=0x0045FFD0",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -24337,13 +24337,14 @@ rel32_targets = [
   "?erase@?$vector@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@VPatRecord88@th105@@V?$allocator@VPatRecord88@th105@@@std@@@2@V32@0@Z=0x00461320",
   "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
   "?insert@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHPAUPatGroup@th105@@@2@@Z=0x004606E0",
-  "?load_palette@PatPaletteService@th105@@QAEXPBDPBEH@Z=0x00408F70",
+  "?load_palette@PaletteDecodeMode@th105@@QAE_NPBDPAVPaletteDataView@2@E@Z=0x00408F70",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
-  "?open@PatFileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
+  "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
   "@__security_check_cookie@4=0x00689D25",
   "__invalid_parameter_noinfo=0x0068A143",
   "_memmove_s=0x00689EB0",
 ]
+dir32_targets = ["?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA"]
 
 [[units.exact-first-fighter-pat-resources.functions]]
 address = "0x00461640"
@@ -24517,13 +24518,13 @@ notes = "Complete authored effect loader437EC0 canonical exact2528. Shared actua
 
 [[units.exact-first-effect-resources.functions]]
 address = "0x00437EC0"
-symbol_base = "?load_effect_resource@EffectResourceManagerView@th105@@QAEXPBD@Z"
+symbol_base = "?load_effect_resource@IEffectManager@@QAEXPBD@Z"
 rel32_targets = [
   "??$_Construct@UEffectResourceGroup@th105@@U12@@std@@YAXPAUEffectResourceGroup@th105@@ABU12@@Z=0x00422E00",
   "??0EffectResourceGroup@th105@@QAE@XZ=0x00422AE0",
   "??0PatFileReaderOwner@th105@@QAE@XZ=0x0040CF10",
   "??1EffectResourceGroup@th105@@UAE@XZ=0x00422660",
-  "??1PatFileReaderOwner@th105@@QAE@XZ=0x0040CF20",
+  "??1FileReaderOwner@th105@@QAE@XZ=0x0040CF20",
   "??2@YAPAXI@Z=0x00689DCB",
   "??3@YAXPAX@Z=0x006898EA",
   "?_Assign_n@?$vector@IV?$allocator@I@std@@@std@@IAEXIABI@Z=0x0040C2E0",
@@ -24537,13 +24538,13 @@ rel32_targets = [
   "?find@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
   "?insert@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HPAUEffectResourceGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUEffectResourceGroup@th105@@@std@@@4@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHPAUEffectResourceGroup@th105@@@2@@Z=0x004606E0",
   "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
-  "?open@PatFileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
-  "?split_path@EffectPathService@th105@@QAEHPAD00@Z=0x0040D0B0",
+  "?open@FileReaderOwner@th105@@QAE_NPBD@Z=0x0040CF40",
+  "?split_path_components@ModulePathTextView@th105@@QAEHPAD00@Z=0x0040D0B0",
   "@__security_check_cookie@4=0x00689D25",
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 dir32_targets = [
-  "?g_effect_path_service@th105@@3UEffectPathService@1@A=?g_module_path_text@th105@@3UModulePathTextView@1@A",
+  "__ehhandler$?load_effect_resource@IEffectManager@@QAEXPBD@Z=__ehhandler$?load_effect_resource@EffectResourceManagerView@th105@@QAEXPBD@Z",
 ]
 
 [units.exact-first-profile-deck-render]
