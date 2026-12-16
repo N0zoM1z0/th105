@@ -1,5 +1,6 @@
 #include "battle/GameMode.hpp"
 #include "battle/BattleManagerArcade.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 
 namespace th105 {
 
@@ -28,12 +29,6 @@ struct InfoManagerStoryBootstrap {
     InfoManagerStoryBootstrap();
 };
 
-struct BattlePhaseBlockBootstrap {
-    unsigned char storage_000[0x5b0];
-    BattlePhaseBlockBootstrap();
-    ~BattlePhaseBlockBootstrap();
-};
-
 struct InfoManagerDeleteView {
     virtual ~InfoManagerDeleteView();
 };
@@ -41,7 +36,6 @@ struct InfoManagerDeleteView {
 extern InfoManagerNormalBootstrap *g_info_manager_normal;
 extern StorySceneManagerBootstrap *g_story_scene_renderer;
 extern InfoManagerStoryBootstrap *g_story_info_manager;
-extern BattlePhaseBlockBootstrap *g_battle_phase_block_bootstrap;
 extern InfoManagerDeleteView *g_info_manager_delete;
 
 void __cdecl initialize_story_managers();
@@ -62,7 +56,7 @@ void __cdecl initialize_story_scene_managers()
 {
     g_story_scene_renderer = new StorySceneManagerBootstrap;
     g_story_info_manager = new InfoManagerStoryBootstrap;
-    g_battle_phase_block_bootstrap = new BattlePhaseBlockBootstrap;
+    g_battle_phase_block = new BattlePhaseBlock;
 }
 
 void __cdecl destroy_scene_managers()
@@ -75,9 +69,9 @@ void __cdecl destroy_scene_managers()
         delete g_info_manager_delete;
         g_info_manager_delete = 0;
     }
-    if (g_battle_phase_block_bootstrap) {
-        delete g_battle_phase_block_bootstrap;
-        g_battle_phase_block_bootstrap = 0;
+    if (g_battle_phase_block) {
+        delete g_battle_phase_block;
+        g_battle_phase_block = 0;
     }
 }
 

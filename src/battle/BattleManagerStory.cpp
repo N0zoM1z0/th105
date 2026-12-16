@@ -1,4 +1,5 @@
 #include "BattleManagerStory.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 #include "BattleManagerBase.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"

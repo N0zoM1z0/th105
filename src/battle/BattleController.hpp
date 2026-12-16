@@ -8,7 +8,6 @@
 namespace th105 {
 
 struct Fighter;
-struct BattlePhaseBlock;
 struct PostSequenceContextView;
 struct MatchSetup;
 struct BattleInputGate;
@@ -127,19 +126,6 @@ struct BattleController {
     void initialize_battle_fighter_pair_46a490();
 
 };
-
-struct BattlePhaseBlock {
-    signed char run_scenario_step();
-    void render_scenario();
-    void advance_scenario_script_page_458d10();
-    void initialize_character_story_script_458f10(
-        int character_key,
-        void *selected_input,
-        int match_identifier);
-    void parse_scenario_event_row_4591d0(void *destination);
-};
-
-extern BattlePhaseBlock *g_battle_phase_block;
 
 typedef char BattleController_observed_prefix_must_be_0xa8[
     sizeof(BattleController) == 0xa8 ? 1 : -1];

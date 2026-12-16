@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 22
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 20
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -77,9 +77,11 @@ with the rebuilt binary separately from exact comparisons.
    Arcade's opponent list at `+0x5B4`. The embedded scenario now owns the font
    it uses at runtime; its lifetime and complete command switch still match.
    The four renderer views and weather cosine reference now resolve in the
-   application link. The mode dispatcher and teardown still need the Story,
-   phase-block, and Info manager providers before they can enter that link.
-   Network replay and Title/Select constructors are also still unresolved.
+   application link. The `0x5B0` phase block now owns the real scenario and
+   shares one pointer at `0x006FBCB4`; its lifetime, update and render match,
+   and the render call resolves. The mode dispatcher and teardown still need
+   the Story and Info manager providers. Network replay and Title/Select
+   constructors are also still unresolved.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

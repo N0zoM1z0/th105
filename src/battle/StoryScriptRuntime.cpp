@@ -1,4 +1,5 @@
 #include "battle/BattleController.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 #include "assets/CsvReader.hpp"
 #include "assets/String28.hpp"
 #include <stddef.h>

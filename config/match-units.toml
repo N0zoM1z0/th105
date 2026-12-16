@@ -13362,7 +13362,7 @@ rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
   "??0BattleManagerBaseStoryDependency@th105@@QAE@XZ=0x0046B200",
   "??0InfoManagerStoryBootstrap@th105@@QAE@XZ=0x00471FF0",
-  "??0BattlePhaseBlockBootstrap@th105@@QAE@XZ=0x00439200",
+  "??0BattlePhaseBlock@th105@@QAE@XZ=0x00439200",
 ]
 dir32_targets = [
   "__ehhandler$?initialize_story_scene_managers@th105@@YAXXZ=__ehhandler$?initialize_story_scene_managers@th105@@YAXXZ",
@@ -13370,20 +13370,20 @@ dir32_targets = [
   "??_7StorySceneManagerBootstrap@th105@@6B@=??_7CBattleManagerStory@@6B@",
   "?g_story_scene_renderer@th105@@3PAUStorySceneManagerBootstrap@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
   "?g_story_info_manager@th105@@3PAUInfoManagerStoryBootstrap@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
-  "?g_battle_phase_block_bootstrap@th105@@3PAUBattlePhaseBlockBootstrap@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
+  "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
 ]
 
 [[units.gpt-web-scene-manager-bootstrap.functions]]
 address = "0x00439480"
 symbol_base = "?destroy_scene_managers@th105@@YAXXZ"
 rel32_targets = [
-  "??1BattlePhaseBlockBootstrap@th105@@QAE@XZ=0x00438E90",
+  "??1BattlePhaseBlock@th105@@QAE@XZ=0x00438E90",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
   "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
   "?g_info_manager_delete@th105@@3PAUInfoManagerDeleteView@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
-  "?g_battle_phase_block_bootstrap@th105@@3PAUBattlePhaseBlockBootstrap@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
+  "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
 ]
 
 [[units.gpt-web-scene-manager-bootstrap.functions]]
@@ -13545,27 +13545,27 @@ notes = "Current 0x5B0 BattlePhaseBlock lifetime. Two checked std::strings occup
 
 [[units.gpt-web-battle-phase-block-lifetime.functions]]
 address = "0x00439200"
-symbol_base = "??0BattlePhaseBlockLifetime@th105@@QAE@XZ"
+symbol_base = "??0BattlePhaseBlock@th105@@QAE@XZ"
 rel32_targets = [
-  "??0StoryScriptSubobjectLifetime@th105@@QAE@XZ=0x00459C90",
+  "??0CScenarioData@th105@@QAE@XZ=0x00459C90",
   "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@XZ=0x00435E50",
 ]
 dir32_targets = [
-  "__ehhandler$??0BattlePhaseBlockLifetime@th105@@QAE@XZ=__ehhandler$??0BattlePhaseBlockLifetime@th105@@QAE@XZ",
+  "__ehhandler$??0BattlePhaseBlock@th105@@QAE@XZ=__ehhandler$??0BattlePhaseBlockLifetime@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
 ]
 
 [[units.gpt-web-battle-phase-block-lifetime.functions]]
 address = "0x00438E90"
-symbol_base = "??1BattlePhaseBlockLifetime@th105@@QAE@XZ"
+symbol_base = "??1BattlePhaseBlock@th105@@QAE@XZ"
 rel32_targets = [
   "?_Tidy@?$list@HV?$allocator@H@std@@@std@@IAEXXZ=0x00435EB0",
-  "??1StoryScriptSubobjectLifetime@th105@@QAE@XZ=0x00438A70",
-  "?clear_rows@CsvReaderLifetime@th105@@QAEXXZ=0x0040FDB0",
+  "??1CScenarioData@th105@@QAE@XZ=0x00438A70",
+  "?clear_rows@CsvReader@th105@@QAEXXZ=0x0040FDB0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
-  "__ehhandler$??1BattlePhaseBlockLifetime@th105@@QAE@XZ=__ehhandler$??1BattlePhaseBlockLifetime@th105@@QAE@XZ",
+  "__ehhandler$??1BattlePhaseBlock@th105@@QAE@XZ=__ehhandler$??1BattlePhaseBlockLifetime@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
 ]
 

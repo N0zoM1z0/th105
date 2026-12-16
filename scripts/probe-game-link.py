@@ -115,6 +115,7 @@ battle/SystemEffectTrackedRelease.cpp
 battle/BattleSetupStateStorage.cpp
 battle/BattleSetupStateHelpers.cpp
 battle/SharedBattlePhase.cpp
+battle/BattlePhaseBlockRuntime.cpp
 battle/FighterPhaseContextLifetime.cpp
 battle/FighterPhaseContextRuntime.cpp
 battle/FighterPhaseRenderState.cpp

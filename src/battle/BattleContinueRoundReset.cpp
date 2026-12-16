@@ -1,4 +1,5 @@
 #include "ui/ContinueOwnerRuntime.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/Collision.hpp"
 #include "battle/ScenarioData.hpp"

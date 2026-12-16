@@ -1,4 +1,5 @@
 #include "Fade.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 #include "Opening.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "battle/BattleController.hpp"

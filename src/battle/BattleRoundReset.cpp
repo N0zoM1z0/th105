@@ -3,6 +3,7 @@
 // migrated or qualified for the pinned target. The current 1.06a round-reset
 // candidate is at 0x00471180; see docs/ORIGIN_RECOVERY_2026_11_03.md.
 #include "battle/BattleController.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 #include "battle/Collision.hpp"
 #include "battle/ScenarioTransition.hpp"
 #include "assets/String28.hpp"

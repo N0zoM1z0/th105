@@ -1,4 +1,5 @@
 #include "assets/String28.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/Collision.hpp"
 #include "battle/ScenarioTransition.hpp"

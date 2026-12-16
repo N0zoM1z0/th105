@@ -1,4 +1,5 @@
 #include "assets/CsvReader.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 #include "assets/String28.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/SpellData.hpp"
