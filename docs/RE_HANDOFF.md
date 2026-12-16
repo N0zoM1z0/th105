@@ -11,18 +11,19 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 20
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 17
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
 add real providers and do not force unresolved symbols. See the README for
 pinned PNG/zlib/Xiph inputs and short COFF Direct3D imports. `TextureLoaderRuntime.cpp`
 already includes `SpriteTextureSetup.cpp` via `DesignBaseLoadLinked.cpp`; do not
-add a second copy. Following TH20's link approach, the application binds the
-Ending timeline views to the same native owner as Opening, and the Watch
-constructor's network lookup to the live network session getter. The three
-scene constructor, lifetime and render comparison units still pass. Ending
-itself still needs a unified scene class and Story page owner. `CLoadingWatch`
+add a second copy. Ending now uses one `0x98` scene class from allocation
+through update, render, and teardown, with the same timeline owner as Opening.
+Its Story page loader resolves through the live phase block. Factory, lifetime,
+scene and page comparisons pass; Ending still needs the result menu at
+`0x00445100`. The Watch constructor uses the live network session getter.
+`CLoadingWatch`
 now uses one `0xA4` class from the factory through construction, input,
 rendering and teardown. Its affected comparisons pass, including all four
 scalar wrappers in the lifetime unit. Its remaining Watch-only link edge

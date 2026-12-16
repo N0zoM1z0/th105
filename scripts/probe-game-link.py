@@ -77,6 +77,14 @@ battle/BattleSceneNetwork.cpp
 battle/BattleNetworkUpdate.cpp
 ui/SceneConstructorWave.cpp
 ui/SceneLifetimeWave.cpp
+ui/EndingUpdateRuntime.cpp
+battle/StoryEndingRuntime.cpp
+battle/StoryPageLoad.cpp
+battle/ScenarioAdvance.cpp
+battle/ScenarioRuntime.cpp
+battle/ScenarioResultRuntime.cpp
+battle/ScenarioTextEntryRelease.cpp
+battle/ScenarioRenderEntryFade.cpp
 ui/SceneRenderClusterConstructor.cpp
 ui/SceneRenderClusterLifetime.cpp
 ui/SceneRenderClusterCleanup.cpp
@@ -334,20 +342,7 @@ LINK_ALIASES = (
     ('?g_main_window@th105@@3PAUHWND__@@A', '?g_bootstrap_window@th105@@3PAUHWND__@@A'),  # 0x00702A1C
     ('?get_network_session@th105@@YAPAVNetworkSessionSceneControl@1@XZ',
      '?get_network_session@th105@@YAPAUCNetworkBase@1@XZ'),  # 0x0043B090
-    ('??0SceneRenderClusterOwner93@th105@@QAE@XZ',
-     '??0SceneRenderCluster@th105@@QAE@XZ'),  # 0x0041F120
-    ('??1SceneRenderClusterOwner93@th105@@QAE@XZ',
-     '??1SceneRenderCluster@th105@@QAE@XZ'),  # 0x0041F1F0
-    ('??1SceneRenderCluster93@th105@@QAE@XZ',
-     '??1SceneRenderCluster@th105@@QAE@XZ'),  # 0x0041F1F0
-    ('?initialize@SceneRenderClusterOwner93@th105@@QAEXXZ',
-     '?register_builtin_commands@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00453BC0
-    ('?load_script@SceneRenderClusterOwner93@th105@@QAEXPBD@Z',
-     '?load_script@SceneRenderCluster@th105@@QAE_NPBD@Z'),  # 0x004540F0; caller discards result
-    ('?cleanup@SceneRenderCluster93@th105@@QAEXXZ',
-     '?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00452E60
-    ('?render@EndingRenderCluster93@th105@@QAEXXZ',
-     '?render@SceneRenderCluster@th105@@QAEXXZ'),  # 0x00450FC0
+
     ('?g_scene_renderer@th105@@3PAUSceneRendererView@1@A',
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_scene_renderer@th105@@3PAUBattleSceneRendererView@1@A',

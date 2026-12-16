@@ -42,6 +42,7 @@ public:
     unsigned char flag_90;
     unsigned char flag_91;
     unsigned char flag_92;
+    unsigned char ending_alpha_93;
 };
 
 typedef char SceneRenderCluster_size[sizeof(SceneRenderCluster) == 0x94 ? 1 : -1];

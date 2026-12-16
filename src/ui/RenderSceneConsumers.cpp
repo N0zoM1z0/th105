@@ -1,6 +1,7 @@
 #include "Fade.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "Opening.hpp"
+#include "Ending.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/BattleScenes.hpp"
@@ -104,44 +105,25 @@ bool CFade::render()
 
 namespace th105 {
 
-struct EndingRenderCluster93 {
-    unsigned char bytes_00[0x93];
-    void render();
-};
-
-struct Ending {
-    virtual void ending_slot_0();
-    virtual void ending_slot_1();
-    virtual unsigned char render();
-
-    EndingRenderCluster93 cluster_04;
-    unsigned char alpha_97;
-};
-
-typedef char Ending_cluster_offset[
-    offsetof(Ending, cluster_04) == 0x04 ? 1 : -1];
-typedef char Ending_alpha_offset[
-    offsetof(Ending, alpha_97) == 0x97 ? 1 : -1];
-
-unsigned char Ending::render()
+bool Ending::render()
 {
-    unsigned char result = g_render_mode_manager.begin_frame();
+    bool result = g_render_mode_manager.begin_frame();
     if (!result)
         return result;
 
     g_render_mode_manager.prepare_frame();
-    if (alpha_97 < 0xff) {
+    if (cluster_04.ending_alpha_93 < 0xff) {
         g_battle_phase_block->render_scenario();
         cluster_04.render();
     }
 
-    if (alpha_97 != 0) {
+    if (cluster_04.ending_alpha_93 != 0) {
         g_render_mode_manager.draw_rect(
             0.0f,
             0.0f,
             640.0f,
             480.0f,
-            static_cast<unsigned>(alpha_97) << 24,
+            static_cast<unsigned>(cluster_04.ending_alpha_93) << 24,
             1);
     }
 

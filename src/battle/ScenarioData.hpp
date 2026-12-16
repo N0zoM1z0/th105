@@ -212,7 +212,7 @@ public:
     int field_51c;
     int field_520;
 
-    int load_story_page_4583e0(const char *path);
+    bool load_story_page_4583e0(const char *path);
     signed char advance_until_ready_454f10();
     void reset_runtime_state();
     unsigned char select_label(std::string label);

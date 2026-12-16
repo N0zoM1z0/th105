@@ -1784,7 +1784,7 @@ type_name = ".?AVCSceneBase@@"
 address = "0x0041F3D0"
 size = 30
 unit = "gpt-web-scene-lifetime-wave"
-symbol_base = "??_GEndingLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GEnding@th105@@UAEPAXI@Z"
 sha256 = "1be11016501dd482df2afd9619de677ea65141c55876448bddfe74df9c289767"
 
 [[anchors.owners]]

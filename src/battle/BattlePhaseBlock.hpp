@@ -16,6 +16,7 @@ struct BattlePhaseBlock {
     void initialize_character_story_script_458f10(
         int character_key, void *selected_input, int match_identifier);
     void parse_scenario_event_row_4591d0(void *destination);
+    void load_story_ending_page();
 
     String28 character_name_000;
     String28 secondary_name_01c;

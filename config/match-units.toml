@@ -7082,12 +7082,12 @@ dir32_targets = [
 
 [[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041E920"
-symbol_base = "?render@Ending@th105@@UAEEXZ"
+symbol_base = "?render@Ending@th105@@UAE_NXZ"
 rel32_targets = [
   "?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000",
   "?prepare_frame@RenderModeManager@th105@@QAEXXZ=0x004010C0",
   "?render_scenario@BattlePhaseBlock@th105@@QAEXXZ=0x0045A2A0",
-  "?render@EndingRenderCluster93@th105@@QAEXXZ=0x00450FC0",
+  "?render@SceneRenderCluster@th105@@QAEXXZ=0x00450FC0",
   "?draw_rect@RenderModeManager@th105@@QAEHMMMMIE@Z=0x004012A0",
   "?finish_frame@RenderModeManager@th105@@QAEXXZ=0x00401040",
 ]
@@ -10621,7 +10621,7 @@ rel32_targets = [
 [[units.cross-v106a-scenario-runtime.functions]]
 address = "0x00454DA0"
 symbol_base = "?render_dynamic@ScenarioTextEntryDC@th105@@QAEXXZ"
-rel32_targets = ["?scenario_text_wave@th105@@YAMH@Z=0x004064B0"]
+rel32_targets = ["?lookup_orientation_cosine@th105@@YAMH@Z=0x004064B0"]
 
 [[units.cross-v106a-scenario-runtime.functions]]
 address = "0x00454E50"
@@ -12189,8 +12189,8 @@ notes = "Current BattlePhaseBlock Story-script runtime. Exact setup callers own 
 address = "0x0045A2E0"
 symbol_base = "?advance_scenario_script_page_458d10@BattlePhaseBlock@th105@@QAEXXZ"
 rel32_targets = [
-  "?load_story_page_4583e0@StoryScriptSubobjectLayout@th105@@QAEXPBD@Z=0x004583E0",
-  "?advance_until_ready_454f10@StoryScriptSubobjectLayout@th105@@QAECXZ=0x00454F10",
+  "?load_story_page_4583e0@CScenarioData@th105@@QAE_NPBD@Z=0x004583E0",
+  "?advance_until_ready_454f10@CScenarioData@th105@@QAECXZ=0x00454F10",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -14104,18 +14104,21 @@ dir32_targets = ["??_7IScene@@6B@=??_7IScene@@6B@"]
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x0041F2F0"
-symbol_base = "??1EndingLifetimeView@th105@@UAE@XZ"
+symbol_base = "??1Ending@th105@@UAE@XZ"
 rel32_targets = [
-  "?cleanup@SceneRenderCluster93@th105@@QAEXXZ=0x00452E60",
-  "??1SceneRenderCluster93@th105@@QAE@XZ=0x0041F1F0",
+  "?cleanup_452e60@SceneRenderCluster@th105@@QAEXXZ=0x00452E60",
+  "??1SceneRenderCluster@th105@@QAE@XZ=0x0041F1F0",
 ]
-dir32_targets = ["??_7EndingLifetimeView@th105@@6B@=??_7Ending@@6B@"]
+dir32_targets = [
+  "??_7Ending@th105@@6B@=??_7Ending@@6B@",
+  "__ehhandler$??1Ending@th105@@UAE@XZ=__ehhandler$??1EndingLifetimeView@th105@@UAE@XZ",
+]
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x0041F3D0"
-symbol_base = "??_GEndingLifetimeView@th105@@UAEPAXI@Z"
+symbol_base = "??_GEnding@th105@@UAEPAXI@Z"
 rel32_targets = [
-  "??1EndingLifetimeView@th105@@UAE@XZ=0x0041F2F0",
+  "??1Ending@th105@@UAE@XZ=0x0041F2F0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -14253,11 +14256,11 @@ notes = "Current RTTI-owned Ending/CLoading/CLogo/Opening/CLoadingWatch construc
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
 address = "0x0041F360"
-symbol_base = "??0EndingConstructorView@th105@@QAE@XZ"
-rel32_targets = ["??0SceneRenderClusterOwner93@th105@@QAE@XZ=0x0041F120"]
+symbol_base = "??0Ending@th105@@QAE@XZ"
+rel32_targets = ["??0SceneRenderCluster@th105@@QAE@XZ=0x0041F120"]
 dir32_targets = [
-  "__ehhandler$??0EndingConstructorView@th105@@QAE@XZ=__ehhandler$??0Ending@th105@@QAE@XZ",
-  "??_7EndingConstructorView@th105@@6B@=??_7Ending@@6B@",
+  "__ehhandler$??0Ending@th105@@QAE@XZ=__ehhandler$??0Ending@th105@@QAE@XZ",
+  "??_7Ending@th105@@6B@=??_7Ending@@6B@",
 ]
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
@@ -14296,14 +14299,14 @@ dir32_targets = [
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
 address = "0x0041E790"
-symbol_base = "?on_scene_enter@EndingConstructorView@th105@@UAEXH@Z"
+symbol_base = "?on_scene_enter@Ending@th105@@UAEXH@Z"
 rel32_targets = [
- "?load_story_ending_page@EndingPageCall@th105@@QAEXXZ=0x0045A3A0",
- "?initialize@SceneRenderClusterOwner93@th105@@QAEXXZ=0x00453BC0",
- "?load_script@SceneRenderClusterOwner93@th105@@QAEXPBD@Z=0x004540F0",
+ "?load_story_ending_page@BattlePhaseBlock@th105@@QAEXXZ=0x0045A3A0",
+ "?register_builtin_commands@SceneRenderCluster@th105@@QAEXXZ=0x00453BC0",
+ "?load_script@SceneRenderCluster@th105@@QAE_NPBD@Z=0x004540F0",
 ]
 dir32_targets = [
- "?g_ending_phase@th105@@3PAUEndingPageCall@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
+ "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
  "_ending_staffroll_path=_ending_staffroll_path",
 ]
 
@@ -14352,23 +14355,23 @@ notes = "RTTI/vtable-owned Ending::update at 0x0041E7C0. The truthful source kee
 
 [[units.gpt-web-ending-update-runtime.functions]]
 address = "0x0041E7C0"
-symbol_base = "?update@EndingUpdateView@th105@@QAEHXZ"
+symbol_base = "?update@Ending@th105@@UAEHXZ"
 rel32_targets = [
   "_has_ui_selection_state_changed=0x0043B6E0",
-  "?status_45a290@BattlePhaseEndingView@th105@@QAECXZ=0x0045A290",
-  "?update_451400@EndingUpdateClusterMethodView@th105@@QAEEXZ=0x00451400",
+  "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
+  "?update_451400@SceneRenderCluster@th105@@QAE_NXZ=0x00451400",
   "_get_combined_menu_input_counters=0x0043B030",
-  "_is_menu_initial_press=0x0043ABD0",
+  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0CMenuEndDispatchView@th105@@QAE@PAX@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
-  "__ehhandler$?update@EndingUpdateView@th105@@QAEHXZ=__ehhandler$?update@EndingUpdateView@th105@@QAEHXZ",
+  "__ehhandler$?update@Ending@th105@@UAEHXZ=__ehhandler$?update@EndingUpdateView@th105@@QAEHXZ",
   "___security_cookie=___security_cookie",
-  "?g_scene_mode@th105@@3HA=_g_scene_mode",
-  "?g_battle_phase_block_ending@th105@@3PAUBattlePhaseEndingView@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
+  "_g_scene_mode=_g_scene_mode",
+  "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
 ]
 
 [units.gpt-web-loading-watch-render-runtime]
@@ -16335,14 +16338,14 @@ notes = "Current BattlePhaseBlock story-ending bootstrap. The exact scenario-nam
 
 [[units.gpt-web-story-ending-runtime.functions]]
 address = "0x0045A3A0"
-symbol_base = "?load_story_ending_page_45a3a0@BattlePhaseEndingView@th105@@QAEXXZ"
+symbol_base = "?load_story_ending_page@BattlePhaseBlock@th105@@QAEXXZ"
 rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?resolve_scenario_event_name@th105@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0043BFD0",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
   "?record_story_event_42e750@ScoreData@th105@@QAEXHH@Z=0x0042E750",
-  "?load_story_page_4583e0@StoryEndingSubobjectView@th105@@QAEXPBD@Z=0x004583E0",
-  "?advance_until_ready_454f10@StoryEndingSubobjectView@th105@@QAECXZ=0x00454F10",
+  "?load_story_page_4583e0@CScenarioData@th105@@QAE_NPBD@Z=0x004583E0",
+  "?advance_until_ready_454f10@CScenarioData@th105@@QAECXZ=0x00454F10",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -16498,12 +16501,12 @@ notes = "Shared CScenarioData story-page load wrapper. The exact-backed 0x524 la
 
 [[units.gpt-web-story-page-load.functions]]
 address = "0x004583E0"
-symbol_base = "?load_story_page_4583e0@CScenarioData@th105@@QAEHPBD@Z"
+symbol_base = "?load_story_page_4583e0@CScenarioData@th105@@QAE_NPBD@Z"
 rel32_targets = [
   "?_Erase@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@2@@Z=0x00436D30",
   "?reset_runtime_state@CScenarioData@th105@@QAEXXZ=0x00457E40",
   "?hide_and_reset@ScenarioResultResource@th105@@QAEXXZ=0x00454780",
-  "?load@ScenarioScriptLoadGate@th105@@QAEHPBDH@Z=0x00405810",
+  "?load@CScript@@QAE_NPBDH@Z=0x00405810",
 ]
 
 [units.gpt-web-profile-editor-constructor]
@@ -25089,7 +25092,7 @@ symbol_base = "?run_transition_phase_5_4724e0@CBattleManager@th105@@QAEXXZ"
 rel32_targets = [
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "_get_combined_menu_input=0x0043B020",
-  "?load_story_page_4583e0@CScenarioData@th105@@QAEHPBD@Z=0x004583E0",
+  "?load_story_page_4583e0@CScenarioData@th105@@QAE_NPBD@Z=0x004583E0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?install_character@CScenarioData@th105@@QAEXV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0HHHEEE@Z=0x00456EB0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
@@ -33065,7 +33068,7 @@ notes = "Complete scenario runtime reset; canonical exact 334 bytes using the ac
 [[units.exact-first-scenario-runtime-reset.functions]]
 address = "0x00457E40"
 symbol_base = "?reset_runtime_state@CScenarioData@th105@@QAEXXZ"
-rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAEXXZ=0x00435C00", "?assign_bytes@ScenarioStringAssignBytesView@th105@@QAEXPBDI@Z=0x004021C0", "?clear@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@QAEXXZ=0x00435FF0", "?release_all_tracked_objects@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEXXZ=0x00436E60"]
+rel32_targets = ["__invalid_parameter_noinfo=0x0068A143", "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@U?$less@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@V?$allocator@U?$pair@$$CBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@UScenarioTextEntryDC@th105@@@std@@@2@$0A@@std@@@std@@QAEXXZ=0x00435C00", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "?clear@?$list@UScenarioRenderEntry9C@th105@@V?$allocator@UScenarioRenderEntry9C@th105@@@std@@@std@@QAEXXZ=0x00435FF0", "?release_all_tracked_objects@?$TObjectManagerBase@VSystemEffectObject@@VSystemEffectObjectBase@@@@QAEXXZ=0x00436E60"]
 
 [units.exact-first-spell-selection-shuffle]
 kind = "probe"

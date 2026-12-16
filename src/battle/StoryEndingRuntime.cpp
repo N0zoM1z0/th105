@@ -1,37 +1,15 @@
-#include "assets/String28.hpp"
+#include "BattlePhaseBlock.hpp"
 #include "config/ScoreData.hpp"
-
-#include <stddef.h>
 
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
+extern "C" const char scenario_ending_path_format[] = "data/scenario/%s/ed.txt";
 
 namespace th105 {
 
 int __cdecl resolve_scenario_event_name(String28 value);
-extern "C" const char scenario_ending_path_format[];
 
-struct StoryEndingSubobjectView {
-    virtual void slot_00();
-    unsigned char reserved_004[0x520];
-    void load_story_page_4583e0(const char *path);
-    signed char advance_until_ready_454f10();
-};
-
-typedef char StoryEndingSubobjectView_size[
-    sizeof(StoryEndingSubobjectView) == 0x524 ? 1 : -1];
-
-struct BattlePhaseEndingView {
-    String28 character_name_000;
-    unsigned char reserved_01c[0x4c];
-    StoryEndingSubobjectView script_068;
-    unsigned char reserved_58c[4];
-    int selected_column_590;
-
-    void load_story_ending_page_45a3a0();
-};
-
-void BattlePhaseEndingView::load_story_ending_page_45a3a0()
+void BattlePhaseBlock::load_story_ending_page()
 {
     get_score_data()->record_story_event_42e750(
         resolve_scenario_event_name(
@@ -43,10 +21,5 @@ void BattlePhaseEndingView::load_story_ending_page_45a3a0()
     script_068.load_story_page_4583e0(path);
     script_068.advance_until_ready_454f10();
 }
-
-typedef char BattlePhaseEndingView_script_offset[
-    offsetof(BattlePhaseEndingView, script_068) == 0x68 ? 1 : -1];
-typedef char BattlePhaseEndingView_column_offset[
-    offsetof(BattlePhaseEndingView, selected_column_590) == 0x590 ? 1 : -1];
 
 } // namespace th105

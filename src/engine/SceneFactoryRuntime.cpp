@@ -2,6 +2,7 @@
 #include "battle/BattleScenes.hpp"
 #include "ui/TitleScene.hpp"
 #include "ui/Opening.hpp"
+#include "ui/Ending.hpp"
 #include "ui/Logo.hpp"
 #include "ui/LoadingScene.hpp"
 #include "ui/LoadingWatch.hpp"
@@ -10,7 +11,6 @@
 namespace th105 {
 
 struct CSelectScenario { unsigned char bytes[0x3EC]; CSelectScenario(); };
-struct Ending { unsigned char bytes[0x98]; Ending(); };
 
 } // namespace th105
 

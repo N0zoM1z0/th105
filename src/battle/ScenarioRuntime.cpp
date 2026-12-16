@@ -1,12 +1,9 @@
 #include "ScenarioFontView.hpp"
 #include "ScenarioData.hpp"
 
-namespace th105 {
+template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
-// The string assignment call remains an unresolved out-of-line boundary.
-struct ScenarioStringAssignBytesView {
-    void assign_bytes(const char *source, unsigned int length);
-};
+namespace th105 {
 
 void CScenarioData::configure(CInputManager *input)
 {
@@ -73,12 +70,9 @@ void CScenarioData::reset_runtime_state()
     state_510 = 0;
     state_511 = 0;
     field_514 = 0;
-    reinterpret_cast<ScenarioStringAssignBytesView *>(&string_4b8)
-        ->assign_bytes("", 0);
-    reinterpret_cast<ScenarioStringAssignBytesView *>(&string_4d4)
-        ->assign_bytes("", 0);
-    reinterpret_cast<ScenarioStringAssignBytesView *>(&string_4f0)
-        ->assign_bytes("", 0);
+    string_4b8.assign("", 0u);
+    string_4d4.assign("", 0u);
+    string_4f0.assign("", 0u);
     field_324 = 0;
     field_518 = 0;
     field_51c = 0;
@@ -93,7 +87,7 @@ void CScenarioData::reset_runtime_state()
 
 namespace th105 {
 
-float __cdecl scenario_text_wave(int value);
+float __cdecl lookup_orientation_cosine(int angle);
 
 void ScenarioTextEntryDC::render_dynamic()
 {
@@ -108,7 +102,7 @@ void ScenarioTextEntryDC::render_dynamic()
     sprite_004.render(
         static_cast<float>(
             static_cast<double>(value_0b8) -
-            ((1.0 - scenario_text_wave(3 * value_0cc)) *
+            ((1.0 - lookup_orientation_cosine(3 * value_0cc)) *
                  value_0c0 + value_0c8) * flag_0d5),
         static_cast<float>(value_0c4 + value_0bc + value_0c8));
 }

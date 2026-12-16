@@ -1,6 +1,8 @@
 #include "engine/SceneBase.hpp"
 #include "ui/Fade.hpp"
 #include "ui/Opening.hpp"
+#include "ui/Ending.hpp"
+#include "battle/BattlePhaseBlock.hpp"
 #include "ui/LoadingWatch.hpp"
 #include "ui/Title.hpp"
 #include "ui/Tile.hpp"
@@ -13,36 +15,11 @@ namespace th105 {
 unsigned char __cdecl start_async_engine_scene_load(int scene);
 int __cdecl get_async_scene_load_request();
 
-struct SceneRenderClusterOwner93 {
-    unsigned char bytes_00[0x90];
-    unsigned char state_90;
-    unsigned char active_91;
-    unsigned char flag_92;
-
-    SceneRenderClusterOwner93();
-    ~SceneRenderClusterOwner93();
-    void initialize();
-    void load_script(const char *path);
-    unsigned char update_451400();
-};
-
-class EndingConstructorView : public IScene {
-public:
-    EndingConstructorView();
-    virtual ~EndingConstructorView();
-    virtual void on_scene_enter(int previous_scene);
-
-    SceneRenderClusterOwner93 cluster_04;
-    unsigned char alpha_97;
-};
-
-struct EndingPageCall { void load_story_ending_page(); };
-extern EndingPageCall *g_ending_phase;
 extern "C" const char ending_staffroll_path[];
-void EndingConstructorView::on_scene_enter(int)
+void Ending::on_scene_enter(int)
 {
-    g_ending_phase->load_story_ending_page();
-    cluster_04.initialize();
+    g_battle_phase_block->load_story_ending_page();
+    cluster_04.register_builtin_commands();
     cluster_04.load_script(ending_staffroll_path);
 }
 
@@ -64,12 +41,12 @@ public:
 
 NetworkSessionSceneControl *__cdecl get_network_session();
 
-EndingConstructorView::EndingConstructorView()
+Ending::Ending()
 {
-    cluster_04.active_91 = 1;
-    cluster_04.state_90 = 0;
+    cluster_04.flag_91 = 1;
+    cluster_04.flag_90 = 0;
     cluster_04.flag_92 = 0;
-    alpha_97 = 0;
+    cluster_04.ending_alpha_93 = 0;
 }
 
 CLoadingWatch::CLoadingWatch()
@@ -86,10 +63,6 @@ typedef char DesignTextureHandle_size[sizeof(DesignTextureHandle) == 4 ? 1 : -1]
 typedef char CSprite_size[sizeof(CSprite) == 0x94 ? 1 : -1];
 typedef char CEffectSprite_size[sizeof(CEffectSprite) == 0xE8 ? 1 : -1];
 typedef char CTile_size[sizeof(CTile) == 0xA4 ? 1 : -1];
-typedef char SceneRenderClusterOwner93_size[
-    sizeof(SceneRenderClusterOwner93) == 0x93 ? 1 : -1];
-typedef char Ending_alpha_offset[
-    offsetof(EndingConstructorView, alpha_97) == 0x97 ? 1 : -1];
 
 } // namespace th105
 
