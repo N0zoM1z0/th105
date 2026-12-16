@@ -1,5 +1,4 @@
-#include "audio/DirectSound.hpp"
-#include "audio/BgmBufferRuntime.hpp"
+#include "audio/WaveService.hpp"
 #include <string.h>
 #include <stddef.h>
 namespace th105 {
@@ -10,22 +9,7 @@ struct WaveFormat18 {
     unsigned short block_align, bits_per_sample, extra_size;
 };
 #pragma pack(pop)
-// The silent buffers are the real sound buffer class. Its load_raw (4183B0)
-// and clear (418610) are defined with the BGM stream runtime; the BGM start
-// is load_raw's third caller, which keeps LTCG from specializing the size.
-class Wave3DBufferView : public BgmBufferRuntime {
-public:
-    UnknownInterface *resource_0c;
-};
-struct WaveServiceInitializeView {
-    unsigned char unknown_000[0xc8];
-    BgmBufferRuntime buffers_c8[32];
-    Wave3DBufferView buffers_248[32];
-    unsigned next_448,next_44c;
-    float gain_450,gain_454;
-    bool initialize();
-};
-bool WaveServiceInitializeView::initialize()
+bool WaveServiceLifetime::initialize()
 {
     unsigned char silence[0x40000];
     memset(silence,0,sizeof(silence));
@@ -37,8 +21,8 @@ bool WaveServiceInitializeView::initialize()
     format.channels=1;
     format.block_align=2;
     format.bytes_per_second=88200;
-    Wave3DBufferView *spatial=buffers_248;
-    BgmBufferRuntime *buffer=buffers_c8;
+    CDS3DBuffer *spatial=spatial_buffers_248;
+    CDSBuffer *buffer=buffers_0c8;
     unsigned remaining=32;
     do {
         buffer->load_raw(silence,sizeof(silence),&format);
@@ -52,7 +36,4 @@ bool WaveServiceInitializeView::initialize()
     return true;
 }
 typedef char FormatSize[sizeof(WaveFormat18)==18?1:-1];
-typedef char BaseSize[sizeof(BgmBufferRuntime)==12?1:-1];
-typedef char DerivedSize[sizeof(Wave3DBufferView)==16?1:-1];
-typedef char ServiceSize[offsetof(WaveServiceInitializeView,gain_450)==0x450?1:-1];
-}
+} // namespace th105

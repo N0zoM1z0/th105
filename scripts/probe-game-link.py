@@ -144,6 +144,11 @@ audio/AudioSchedulerListenerErase.cpp
 audio/DirectSoundDevice.cpp
 audio/BgmStreamRuntime.cpp
 audio/BgmRuntimeData.cpp
+audio/DirectSoundResourceLifetime.cpp
+audio/WaveServiceLifetime.cpp
+audio/WaveBufferInitialize.cpp
+audio/WaveBufferRelease.cpp
+audio/WaveMasterGain.cpp
 audio/BgmService.cpp
 audio/BgmServiceInitialize.cpp
 audio/BgmServiceLeaves.cpp
@@ -253,7 +258,7 @@ def main():
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
         '/DTH105_DESIGN_LOOKUP_ELSEWHERE', '/DTH105_TEXTURE_LOADER_ELSEWHERE',
         '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED', '/DTH105_ARCHIVE_READER_ELSEWHERE',
-        '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL',
+        '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL', '/DTH105_DS_BUFFER_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

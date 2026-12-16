@@ -18,18 +18,18 @@ class Callback:
 
 
 CALLBACKS = (
-    Callback("??0DirectSoundResourceBaseLifetime@th105@@QAE@XZ", 0x418280, 17,
+    Callback("??0CDSBuffer@@QAE@XZ", 0x418280, 17,
              "bff36e59a71d7dd1450cda961ab291c0caffeb89f80260c5a98618d211df5af4"),
-    Callback("??0DirectSoundResourceLifetime@th105@@QAE@XZ", 0x4180B0, 20,
+    Callback("??0CDS3DBuffer@@QAE@XZ", 0x4180B0, 20,
              "ee5e9151bd871bc355eb388a082600b05b8ad6f419d325853d9b05aeb1f45819"),
-    Callback("??1DirectSoundResourceBaseLifetime@th105@@UAE@XZ", 0x4182E0, 33,
+    Callback("??1CDSBuffer@@UAE@XZ", 0x4182E0, 33,
              "41fe59632cf07de55e1779fd0e96001b76e79db8121272f3d6c8397047199eb9"),
-    Callback("??1DirectSoundResourceLifetime@th105@@UAE@XZ", 0x4180F0, 139,
+    Callback("??1CDS3DBuffer@@UAE@XZ", 0x4180F0, 139,
              "8f3d9a872923a79faa1ee3516b93ac370d61e5059a09ca603fc948400ae3a08a",
              ("0x006BD658", "0x006E3C30")),
 )
 TARGETS = {
-    "??1DirectSoundResourceBaseLifetime@th105@@UAE@XZ": 0x4182E0,
+    "??1CDSBuffer@@UAE@XZ": 0x4182E0,
     "@__security_check_cookie@4": 0x689D25,
     "___CxxFrameHandler3": 0x6899E7,
 }

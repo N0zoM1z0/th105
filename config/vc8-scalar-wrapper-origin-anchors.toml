@@ -1952,7 +1952,7 @@ type_name = ".?AVCNetworkBase@@"
 address = "0x004182A0"
 size = 53
 unit = "gpt-web-direct-sound-resource-lifetime"
-symbol_base = "??_GDirectSoundResourceBaseLifetime@th105@@UAEPAXI@Z"
+symbol_base = "??_GCDSBuffer@@UAEPAXI@Z"
 sha256 = "17963ff6a1971613843c863060ca43173752808cd40632d699283a157b43bfc6"
 
 [[anchors.owners]]
@@ -1966,7 +1966,7 @@ type_name = ".?AVCDSBuffer@@"
 address = "0x004180D0"
 size = 30
 unit = "gpt-web-direct-sound-resource-lifetime"
-symbol_base = "??_GDirectSoundResourceLifetime@th105@@UAEPAXI@Z"
+symbol_base = "??_GCDS3DBuffer@@UAEPAXI@Z"
 sha256 = "dcc39ef00950197be9694e47942de529b997514f5c345a1971d97755f41986f7"
 
 [[anchors.owners]]

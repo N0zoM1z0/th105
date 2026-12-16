@@ -3,24 +3,63 @@
 #include "audio/DirectSound.hpp"
 
 namespace th105 {
+struct DirectSound3DBuffer : UnknownInterface {
+    virtual HResult __stdcall get_all_parameters(void *) = 0;
+    virtual HResult __stdcall get_cone_angles(ULong *, ULong *) = 0;
+    virtual HResult __stdcall get_cone_orientation(void *) = 0;
+    virtual HResult __stdcall get_cone_outside_volume(long *) = 0;
+    virtual HResult __stdcall get_max_distance(float *) = 0;
+    virtual HResult __stdcall get_min_distance(float *) = 0;
+    virtual HResult __stdcall get_mode(ULong *) = 0;
+    virtual HResult __stdcall get_position(void *) = 0;
+    virtual HResult __stdcall get_velocity(void *) = 0;
+    virtual HResult __stdcall set_all_parameters(const void *, ULong) = 0;
+    virtual HResult __stdcall set_cone_angles(ULong, ULong, ULong) = 0;
+    virtual HResult __stdcall set_cone_orientation(float, float, float, ULong) = 0;
+    virtual HResult __stdcall set_cone_outside_volume(long, ULong) = 0;
+    virtual HResult __stdcall set_max_distance(float, ULong) = 0;
+    virtual HResult __stdcall set_min_distance(float distance, ULong apply) = 0;
+};
+}
 
-class BgmBufferRuntime {
+class CDSBuffer {
 public:
-    BgmBufferRuntime();
+    CDSBuffer();
     virtual bool initialize(const void *source, unsigned size);
-    virtual ~BgmBufferRuntime();
+    virtual ~CDSBuffer();
 
-public:
+    void release_buffer()
+    {
+        if (resource_04) {
+            resource_04->release();
+            resource_04 = 0;
+        }
+    }
+
     bool load_wave_file(const char *path);
     void clear();
-    HResult stop_if_playing();
+    th105::HResult stop_if_playing();
     void set_volume(long volume);
     void play(bool loop);
-    void set_current_position(ULong position);
-    ULong get_play_position();
+    void set_current_position(th105::ULong position);
+    th105::ULong get_play_position();
     bool load_raw(const void *source, unsigned bytes, const void *format);
-    DirectSoundBuffer8 *resource_04;
+    th105::DirectSoundBuffer8 *resource_04;
     unsigned state_08;
 };
 
-} // namespace th105
+class CDS3DBuffer : public CDSBuffer {
+public:
+    CDS3DBuffer();
+    virtual bool initialize(const void *source, unsigned size);
+    virtual ~CDS3DBuffer();
+
+    th105::DirectSound3DBuffer *resource_0c;
+};
+
+namespace th105 {
+typedef CDSBuffer BgmBufferRuntime;
+}
+
+typedef char CDSBufferSize[sizeof(CDSBuffer) == 0x0c ? 1 : -1];
+typedef char CDS3DBufferSize[sizeof(CDS3DBuffer) == 0x10 ? 1 : -1];

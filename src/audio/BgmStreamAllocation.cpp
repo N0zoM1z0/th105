@@ -55,7 +55,7 @@ struct BgmStreamAllocationView {
  std::string name_00;
  int state_1c;
  bool active_20;
- DirectSoundResourceBaseLifetime buffer_24;
+ CDSBuffer buffer_24;
  BgmOggDataSource source_30;
  unsigned char unknown_1340[0x0c];
  unsigned scheduled_134c,transition_1350;

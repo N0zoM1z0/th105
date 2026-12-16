@@ -31,7 +31,11 @@ extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *
         output->data_size_18);
 }
 
-bool BgmBufferRuntime::load_wave_file(const char *path)
+} // namespace th105
+
+using namespace th105;
+
+bool CDSBuffer::load_wave_file(const char *path)
 {
     if (resource_04 != 0) {
         resource_04->release();
@@ -46,13 +50,15 @@ bool BgmBufferRuntime::load_wave_file(const char *path)
     void *audio1, *audio2;
     ULong bytes1, bytes2;
     if (resource_04->lock(0, state_08, &audio1, &bytes1, &audio2, &bytes2, 2) < 0) {
-        MessageBoxA(0, wave_lock_error, wave_error_title, 0);
+        th105::MessageBoxA(0, wave_lock_error, wave_error_title, 0);
         return false;
     }
     memcpy(audio1, wave.data_14, state_08);
     resource_04->unlock(audio1, bytes1, audio2, bytes2);
     return true;
 }
+namespace th105 {
+
 struct __declspec(align(4)) WaveLoadResult {
  ResourceHandleToken token;
  WaveLoadResult() { memset(&token, 0, sizeof token); }

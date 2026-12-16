@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 83 unresolved references and produces
+compile, but LINK ends with 80 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -252,9 +252,18 @@ Wine, the rebuilt window procedure received text, handled backspace and
 accept, and obtained an IME context; DirectInput filled the mouse state
 (`build/game-link/input-owners/`).
 
-Next, wire the profile UI and wave resources, then the async battle setup.
-The complete Wine smoke must reach the title menu, respond to input, and
-enter a local match.
+The scene manager now initializes and releases the real wave service at
+`0x00702288`. Its ordinary and spatial buffers share the native `CDSBuffer`
+and `CDS3DBuffer` classes with the BGM path. The wave-service CRT lifecycle,
+run-time buffer initialization, and both buffer RTTI graphs match. In Wine,
+the production owner created 32 ordinary and 32 spatial DirectSound buffers,
+verified silence, applied master gain, and released all buffers and spatial
+interfaces (`build/game-link/wave-pool/`).
+
+Next, connect indexed effects to the wave service's live handle table and
+archive loader, wire the profile UI, and finish async battle setup. The
+complete Wine smoke must reach the title menu, respond to input, and enter
+a local match.
 
 ## Paused: last function match
 

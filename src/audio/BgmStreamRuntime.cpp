@@ -66,144 +66,9 @@ int __stdcall linear_gain_to_ds_volume(float gain)
 #pragma fenv_access(off)
 #pragma float_control(pop)
 
-// Observed DirectSound resource interface and initialization.
-#include "audio/DirectSound.hpp"
-#include <string.h>
-
-namespace th105 {
-
-struct DirectSound3DBuffer : UnknownInterface {
-    virtual HResult __stdcall get_all_parameters(void *) = 0;
-    virtual HResult __stdcall get_cone_angles(ULong *, ULong *) = 0;
-    virtual HResult __stdcall get_cone_orientation(void *) = 0;
-    virtual HResult __stdcall get_cone_outside_volume(long *) = 0;
-    virtual HResult __stdcall get_max_distance(float *) = 0;
-    virtual HResult __stdcall get_min_distance(float *) = 0;
-    virtual HResult __stdcall get_mode(ULong *) = 0;
-    virtual HResult __stdcall get_position(void *) = 0;
-    virtual HResult __stdcall get_velocity(void *) = 0;
-    virtual HResult __stdcall set_all_parameters(const void *, ULong) = 0;
-    virtual HResult __stdcall set_cone_angles(ULong, ULong, ULong) = 0;
-    virtual HResult __stdcall set_cone_orientation(float, float, float, ULong) = 0;
-    virtual HResult __stdcall set_cone_outside_volume(long, ULong) = 0;
-    virtual HResult __stdcall set_max_distance(float, ULong) = 0;
-    virtual HResult __stdcall set_min_distance(float distance, ULong apply) = 0;
-};
-
-struct DirectSoundBufferDescription36 {
-    ULong size;
-    ULong flags;
-    ULong buffer_bytes;
-    ULong reserved;
-    const void *format;
-    Guid algorithm;
-};
-
-typedef char DirectSoundBufferDescription36_size[
-    sizeof(DirectSoundBufferDescription36) == 36 ? 1 : -1];
-
-extern "C" __declspec(dllimport) int __stdcall MessageBoxA(
-    void *, const char *, const char *, unsigned);
-extern "C" const char direct_sound_buffer8_acquire_error[];
-extern "C" const char direct_sound_3d_buffer8_acquire_error[];
-extern const Guid iid_direct_sound_3d_buffer;
-
-
-
-class BgmSpatialBufferRuntime : public BgmBufferRuntime {
-public:
-    BgmSpatialBufferRuntime();
-    virtual bool initialize(const void *source, unsigned size);
-    virtual ~BgmSpatialBufferRuntime();
-
-private:
-    DirectSound3DBuffer *resource_0c;
-};
-
-bool BgmBufferRuntime::initialize(
-    const void *format, unsigned buffer_bytes)
-{
-    DirectSoundBufferDescription36 description;
-    memset(&description, 0, sizeof(description));
-    description.size = sizeof(description);
-    description.flags = 0x18088;
-    description.buffer_bytes = buffer_bytes;
-    description.format = format;
-    if (create_secondary_buffer8(
-            reinterpret_cast<const DirectSoundBufferDescription *>(&description),
-            &resource_04) < 0) {
-        MessageBoxA(0, direct_sound_buffer8_acquire_error,
-                    "DSound-Error", 0);
-        return false;
-    }
-    return true;
-}
-
-bool BgmSpatialBufferRuntime::initialize(
-    const void *format, unsigned buffer_bytes)
-{
-    DirectSoundBufferDescription36 description;
-    memset(&description, 0, sizeof(description));
-    description.size = sizeof(description);
-    description.flags = 0x58090;
-    description.buffer_bytes = buffer_bytes;
-    description.format = format;
-    if (create_secondary_buffer8(
-            reinterpret_cast<const DirectSoundBufferDescription *>(&description),
-            &resource_04) < 0) {
-        MessageBoxA(0, direct_sound_buffer8_acquire_error,
-                    "DSound-Error", 0);
-        return false;
-    }
-    if (resource_04->query_interface(
-            &iid_direct_sound_3d_buffer,
-            reinterpret_cast<void **>(&resource_0c)) < 0) {
-        MessageBoxA(0, direct_sound_3d_buffer8_acquire_error,
-                    "DSound-Error", 0);
-        return false;
-    }
-    resource_0c->set_min_distance(3.0f, 1);
-    return true;
-}
-
-BgmBufferRuntime::BgmBufferRuntime()
-{
-    resource_04 = 0;
-    state_08 = 0;
-}
-
-BgmBufferRuntime::~BgmBufferRuntime()
-{
-    if (resource_04 != 0) {
-        resource_04->release();
-        resource_04 = 0;
-    }
-}
-
-BgmSpatialBufferRuntime::BgmSpatialBufferRuntime()
-{
-    resource_04 = 0;
-    resource_0c = 0;
-}
-
-BgmSpatialBufferRuntime::~BgmSpatialBufferRuntime()
-{
-    if (resource_0c != 0) {
-        resource_0c->release();
-        resource_0c = 0;
-    }
-    if (resource_04 != 0) {
-        resource_04->release();
-        resource_04 = 0;
-    }
-}
-
-typedef char BgmBufferRuntime_size[
-    sizeof(BgmBufferRuntime) == 0x0c ? 1 : -1];
-typedef char BgmSpatialBufferRuntime_size[
-    sizeof(BgmSpatialBufferRuntime) == 0x10 ? 1 : -1];
-
-} // namespace th105
+#ifndef TH105_DS_BUFFER_ELSEWHERE
+#include "audio/DirectSoundResourceLifetime.cpp"
+#endif
 
 // Decoder callbacks and opening.
 namespace th105 {
@@ -508,8 +373,11 @@ extern const float bgm_minimum_gain;
 extern "C" const char wave_lock_error[], wave_error_title[];
 extern "C" double __cdecl ov_time_tell(OggVorbisFile *);
 extern "C" int __cdecl ov_time_seek(OggVorbisFile *, double);
+} // namespace th105
 
-void BgmBufferRuntime::clear()
+using namespace th105;
+
+void CDSBuffer::clear()
 {
     if (resource_04) {
         void *data;
@@ -519,7 +387,7 @@ void BgmBufferRuntime::clear()
         resource_04->unlock(data,bytes,0,0);
     }
 }
-HResult BgmBufferRuntime::stop_if_playing()
+th105::HResult CDSBuffer::stop_if_playing()
 {
     if (resource_04) {
         ULong status;
@@ -529,34 +397,32 @@ HResult BgmBufferRuntime::stop_if_playing()
     return 0;
 }
 // The playback-worker comparison keeps this method in its own CIL module.
-} // namespace th105
 #ifndef TH105_BGM_SEPARATE_BUFFER_VOLUME
 #include "audio/BgmBufferVolume.cpp"
 #endif
-namespace th105 {
 
-void BgmBufferRuntime::play(bool loop)
+void CDSBuffer::play(bool loop)
 {
     if (resource_04) resource_04->play(0, 0, loop ? 1 : 0);
 }
-void BgmBufferRuntime::set_current_position(ULong position)
+void CDSBuffer::set_current_position(th105::ULong position)
 {
     if (resource_04) resource_04->set_current_position(position);
 }
-ULong BgmBufferRuntime::get_play_position()
+th105::ULong CDSBuffer::get_play_position()
 {
     ULong play = ~0u, write = ~0u;
     if (resource_04) resource_04->get_current_position(&play, &write);
     return play;
 }
-bool BgmBufferRuntime::load_raw(const void *source,unsigned bytes,const void *format)
+bool CDSBuffer::load_raw(const void *source,unsigned bytes,const void *format)
 {
     if(resource_04){resource_04->release();resource_04=0;}
     if(!initialize(format,bytes)){resource_04=0;return false;}
     if(source){
         void *first,*second; ULong first_size,second_size;
         if(resource_04->lock(0,bytes,&first,&first_size,&second,&second_size,2)<0) {
-            MessageBoxA(0,wave_lock_error,wave_error_title,0);return false;
+            th105::MessageBoxA(0,wave_lock_error,wave_error_title,0);return false;
         }
         memcpy(first,source,first_size);
         memcpy(second,static_cast<const unsigned char *>(source)+first_size,second_size);
@@ -565,6 +431,8 @@ bool BgmBufferRuntime::load_raw(const void *source,unsigned bytes,const void *fo
     state_08=bytes;
     return true;
 }
+
+namespace th105 {
 
 OggStreamSource::OggStreamSource() : stream_size(0)
 {
