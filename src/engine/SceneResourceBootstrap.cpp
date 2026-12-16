@@ -10,7 +10,7 @@
 #include "config/GameConfig.hpp"
 #include "battle/EventEffectRecords.hpp"
 #include "battle/CharacterPolicyMaps.hpp"
-#include "config/ScoreDataDefaults.hpp"
+#include "config/ScoreData.hpp"
 #include "ui/ConfigAudioHelpers.hpp"
 #include "audio/BgmService.hpp"
 
@@ -40,7 +40,6 @@ struct SceneBootstrapDeckRefresh {
                                            unsigned char blue);
 };
 extern SceneBootstrapDeckRefresh g_bootstrap_deck_refresh;
-extern ScoreDataDefaultsView g_bootstrap_score;
 extern HWND g_main_window;
 
 bool __cdecl initialize_profile_ui(void *input);
@@ -175,7 +174,7 @@ void __cdecl initialize_scene_resources_43e2e0()
     initialize_scene_auxiliary_6654a0();
     initialize_player_profiles_from_game_config();
     g_bootstrap_deck_refresh.reload_common_resources(255, 96, 96);
-    g_bootstrap_score.load_42f6f0();
+    g_score_data.load_42f6f0();
     if (g_game_config.flag_70)
         SendMessageA(g_main_window, 0x104, 13, 0);
     const float volume = static_cast<float>(

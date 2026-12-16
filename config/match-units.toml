@@ -16321,8 +16321,8 @@ symbol_base = "?load_story_ending_page_45a3a0@BattlePhaseEndingView@th105@@QAEXX
 rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?resolve_scenario_event_name@th105@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0043BFD0",
-  "?get_score_data_story_progress@th105@@YAPAUScoreDataStoryProgressView@1@XZ=0x0043AF20",
-  "?record_story_event_42e750@ScoreDataStoryProgressView@th105@@QAEXHH@Z=0x0042E750",
+  "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
+  "?record_story_event_42e750@ScoreData@th105@@QAEXHH@Z=0x0042E750",
   "?load_story_page_4583e0@StoryEndingSubobjectView@th105@@QAEXPBD@Z=0x004583E0",
   "?advance_until_ready_454f10@StoryEndingSubobjectView@th105@@QAECXZ=0x00454F10",
   "@__security_check_cookie@4=0x00689D25",
@@ -16542,18 +16542,18 @@ notes = "Current ScoreData story-progress event publication. Exact StoryEnding c
 
 [[units.gpt-web-score-story-progress.functions]]
 address = "0x0042E750"
-symbol_base = "?record_story_event_42e750@ScoreDataStoryProgressView@th105@@QAEXHH@Z"
+symbol_base = "?record_story_event_42e750@ScoreData@th105@@QAEXHH@Z"
 rel32_targets = [
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
-  "?get_network_session@th105@@YAPAXXZ=0x0043B090",
-  "?refresh_story_progress_42e3f0@ScoreDataStoryProgressView@th105@@QAEXXZ=0x0042E3F0",
-  "?persist_story_progress_42d3f0@ScoreDataStoryProgressView@th105@@QAEXXZ=0x0042D3F0",
+  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
+  "?refresh_story_progress_42e3f0@ScoreData@th105@@QAEXXZ=0x0042E3F0",
+  "?persist_42d3f0@ScoreData@th105@@QAEXXZ=0x0042D3F0",
 ]
 
 
 [[units.gpt-web-score-story-progress.functions]]
 address = "0x0042E3F0"
-symbol_base = "?refresh_story_progress_42e3f0@ScoreDataStoryProgressView@th105@@QAEXXZ"
+symbol_base = "?refresh_story_progress_42e3f0@ScoreData@th105@@QAEXXZ"
 rel32_targets = [
   "?insert@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@ABH@Z=0x0040DEE0",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -24245,7 +24245,7 @@ rel32_targets = [
   "?insert@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHE@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@U?$less@H@2@V?$allocator@U?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@Z=0x0043DD10",
-  "?load_42f6f0@ScoreDataDefaultsView@th105@@QAE_NXZ=0x0042F6F0",
+  "?load_42f6f0@ScoreData@th105@@QAE_NXZ=0x0042F6F0",
   "?push_back@?$deque@PAVCInputManager@@V?$allocator@PAVCInputManager@@@std@@@std@@QAEXABQAVCInputManager@@@Z=0x006183F0",
   "?reload_common_resources@SceneBootstrapDeckRefresh@th105@@QAEEEEE@Z=0x00434AC0",
   "?reset_input_state_table@InputStateTableStorage@th105@@QAEXXZ=0x0040A510",
@@ -24256,7 +24256,7 @@ rel32_targets = [
 ]
 dir32_targets = [
   "?g_bgm_service@th105@@3UBgmLoadServiceView@1@A=?g_bgm_service@th105@@3UBgmServiceView@1@A",
-  "?g_bootstrap_score@th105@@3UScoreDataDefaultsView@1@A=?g_score_data@th105@@3UScoreData@1@A",
+  "?g_score_data@th105@@3UScoreData@1@A=?g_score_data@th105@@3UScoreData@1@A",
   "?g_frame_input_state@th105@@3UInputStateTableStorage@1@A=?g_bootstrap_keys@th105@@3USceneBootstrapKeyTable@1@A",
   "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_bootstrap_keyboard@th105@@3USceneBootstrapInputBase@1@A",
   "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_bootstrap_gamepads@th105@@3V?$vector@USceneBootstrapInputEx@th105@@V?$allocator@USceneBootstrapInputEx@th105@@@std@@@std@@A",
@@ -24587,36 +24587,36 @@ notes = "Complete2428-byte ScoreData defaults/reset42ED70. Full first source com
 
 [[units.exact-first-score-defaults.functions]]
 address = "0x0042ED70"
-symbol_base = "?initialize_defaults_42ed70@ScoreDataDefaultsView@th105@@QAEXXZ"
+symbol_base = "?initialize_defaults_42ed70@ScoreData@th105@@QAEXXZ"
 rel32_targets = [
   "??0ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E880",
-  "??0ProfileMenuBaseDataLifetime@th105@@QAE@XZ=0x0042D260",
+  "??0PlayerSlotRecord@th105@@QAE@XZ=0x0042D260",
   "??1ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E900",
-  "??1ProfileMenuBaseDataLifetime@th105@@QAE@XZ=0x0042D320",
+  "??1PlayerSlotRecord@th105@@QAE@XZ=0x0042D320",
   "??3@YAXPAX@Z=0x006898EA",
   "?_Erase@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z=0x0043BC40",
   "?_Erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@@Z=0x0042CE20",
   "?_Inc@const_iterator@?$_Tree@V?$_Tmap_traits@HUSpellRecordView@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHUSpellRecordView@th105@@@std@@@4@$0A@@std@@@std@@QAEXXZ=0x0042CC90",
-  "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
-  "?advance_row@CsvReader@th105@@QAE_NXZ=0x0040F680",
+  "?_Tidy@?$deque@GV?$allocator@G@std@@@std@@IAEXXZ=0x00420A80",
+  "?advance_row@CsvContext@th105@@QAE_NXZ=0x0040F680",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
-  "?clear_rows@CsvReader@th105@@QAEXXZ=0x0040FDB0",
+  "?_Tidy@?$deque@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@V?$allocator@V?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@@2@@std@@IAEXXZ=0x0040FDB0",
   "?clear_spell_entries@SpellDataOwner@th105@@QAEXXZ=0x00433A80",
   "?erase@?$vector@HV?$allocator@H@std@@@std@@QAE?AV?$_Vector_iterator@HV?$allocator@H@std@@@2@V32@0@Z=0x0040DF70",
   "?find@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
-  "?initialize_defaults@ProfileMenuBaseDataLifetime@th105@@QAEXXZ=0x00432050",
+  "?initialize_defaults@PlayerSlotRecord@th105@@QAEXXZ=0x00432050",
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z=0x0042DB20",
-  "?load@CsvReader@th105@@QAE_NPBD@Z=0x0040F150",
-  "?load_character_deck@ProfileMenuBaseDataLifetime@th105@@QAEHPAV?$deque@FV?$allocator@F@std@@@std@@H@Z=0x00431E80",
+  "?load@CsvContext@th105@@QAE_NPBD@Z=0x0040F150",
+  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E80",
   "?load_spell_csv_via_32e20@SpellDataOwner@th105@@QAEEHCE@Z=0x00434A10",
-  "?next_int@CsvReader@th105@@QAEHXZ=0x0040F480",
-  "?next_string@CsvReader@th105@@QAEPAXPAX@Z=0x0040F580",
-  "?push_back@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAEXABUScoreDefaultRecord24@th105@@@Z=0x0042DFC0",
-  "?refresh_story_progress_42e3f0@ScoreDataDefaultsView@th105@@QAEXXZ=0x0042E3F0",
+  "?next_int@CsvContext@th105@@QAEHXZ=0x0040F480",
+  "?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0040F580",
+  "?push_back@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAEXABUObservedRecord24@th105@@@Z=0x0042DFC0",
+  "?refresh_story_progress_42e3f0@ScoreData@th105@@QAEXXZ=0x0042E3F0",
   "?resolve_scenario_event_name@th105@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0043BFD0",
   "@__security_check_cookie@4=0x00689D25",
   "__invalid_parameter_noinfo=0x0068A143",
@@ -24624,17 +24624,17 @@ rel32_targets = [
 
 [[units.exact-first-score-defaults.functions]]
 address = "0x0042D320"
-symbol_base = "??1ProfileMenuBaseDataLifetime@th105@@QAE@XZ"
+symbol_base = "??1PlayerSlotRecord@th105@@QAE@XZ"
 rel32_targets = [
   "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9",
-  "??1ProfileInputManagerLifetime@th105@@UAE@XZ=0x00409D50",
+  "??1CInputManager@@UAE@XZ=0x00409D50",
   "operator_delete=0x006898EA",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
   "??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ=??1?$deque@GV?$allocator@G@std@@@std@@QAE@XZ",
   "??_7IColor@@6B@=??_7IColor@@6B@",
-  "__ehhandler$??1ProfileMenuBaseDataLifetime@th105@@QAE@XZ=__ehhandler$??1ProfileMenuBaseDataLifetime@th105@@QAE@XZ",
+  "__ehhandler$??1PlayerSlotRecord@th105@@QAE@XZ=__ehhandler$??1ProfileMenuBaseDataLifetime@th105@@QAE@XZ",
   "___security_cookie=___security_cookie",
 ]
 
@@ -24648,7 +24648,7 @@ notes = "Exact 1672-byte score loader. Direct count reads and map value_type con
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042F6F0"
-symbol_base = "?load_42f6f0@ScoreDataDefaultsView@th105@@QAE_NXZ"
+symbol_base = "?load_42f6f0@ScoreData@th105@@QAE_NXZ"
 rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
   "??_U@YAPAXI@Z=0x00665B8A",
@@ -24656,48 +24656,48 @@ rel32_targets = [
   "?_Erase@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@2@@Z=0x0043BC40",
   "?_Erase@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@IAEXPAU_Node@?$_Tree_nod@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@2@@Z=0x0042CE20",
   "?decode_score_payload_406890@th105@@YAIPBEIPAEI@Z=0x00406890",
-  "?initialize_defaults_42ed70@ScoreDataDefaultsView@th105@@QAEXXZ=0x0042ED70",
+  "?initialize_defaults_42ed70@ScoreData@th105@@QAEXXZ=0x0042ED70",
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tset_traits@IU?$less@I@std@@V?$allocator@I@2@$0A@@std@@@std@@_N@2@ABI@Z=0x0042DB20",
-  "?push_back@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAEXABUScoreDefaultRecord24@th105@@@Z=0x0042DFC0",
-  "?refresh_story_progress_42e3f0@ScoreDataDefaultsView@th105@@QAEXXZ=0x0042E3F0",
+  "?push_back@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAEXABUObservedRecord24@th105@@@Z=0x0042DFC0",
+  "?refresh_story_progress_42e3f0@ScoreData@th105@@QAEXXZ=0x0042E3F0",
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 dir32_targets = ["??_7PlainFileReader@th105@@6B@=??_7CFileReader@@6B@"]
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042DFC0"
-symbol_base = "?push_back@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAEXABUScoreDefaultRecord24@th105@@@Z"
+symbol_base = "?push_back@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAEXABUObservedRecord24@th105@@@Z"
 rel32_targets = [
-  "??$_Uninit_fill_n@PAUScoreDefaultRecord24@th105@@IU12@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@YAXPAUScoreDefaultRecord24@th105@@IABU12@AAV?$allocator@UScoreDefaultRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CEA0",
+  "??$_Uninit_fill_n@PAUObservedRecord24@th105@@IU12@V?$allocator@UObservedRecord24@th105@@@std@@@std@@YAXPAUObservedRecord24@th105@@IABU12@AAV?$allocator@UObservedRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CEA0",
   "__invalid_parameter_noinfo=0x0068A143",
-  "?insert@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@V32@ABUScoreDefaultRecord24@th105@@@Z=0x0042DF10",
+  "?insert@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@V32@ABUObservedRecord24@th105@@@Z=0x0042DF10",
 ]
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042DF10"
-symbol_base = "?insert@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@V32@ABUScoreDefaultRecord24@th105@@@Z"
+symbol_base = "?insert@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@V32@ABUObservedRecord24@th105@@@Z"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?_Insert_n@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@IABUScoreDefaultRecord24@th105@@@Z=0x0042DBE0",
+  "?_Insert_n@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@IABUObservedRecord24@th105@@@Z=0x0042DBE0",
 ]
 
 [[units.exact-first-score-load.functions]]
 address = "0x0042DBE0"
-symbol_base = "?_Insert_n@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@IABUScoreDefaultRecord24@th105@@@Z"
+symbol_base = "?_Insert_n@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@IABUObservedRecord24@th105@@@Z"
 rel32_targets = [
-  "?_Xlen@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@KAXXZ=0x004298F0",
-  "?size@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QBEIXZ=0x0042C960",
-  "??$_Allocate@UScoreDefaultRecord24@th105@@@std@@YAPAUScoreDefaultRecord24@th105@@IPAU12@@Z=0x0042CAD0",
-  "??$_Uninit_copy@PAUScoreDefaultRecord24@th105@@PAU12@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@YAPAUScoreDefaultRecord24@th105@@PAU12@00AAV?$allocator@UScoreDefaultRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CDD0",
-  "?_Ufill@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEPAUScoreDefaultRecord24@th105@@PAU34@IABU34@@Z=0x0042D220",
+  "?_Xlen@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@KAXXZ=0x004298F0",
+  "?size@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QBEIXZ=0x0042C960",
+  "??$_Allocate@UObservedRecord24@th105@@@std@@YAPAUObservedRecord24@th105@@IPAU12@@Z=0x0042CAD0",
+  "??$_Uninit_copy@PAUObservedRecord24@th105@@PAU12@V?$allocator@UObservedRecord24@th105@@@std@@@std@@YAPAUObservedRecord24@th105@@PAU12@00AAV?$allocator@UObservedRecord24@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@U_Range_checked_iterator_tag@0@@Z=0x0042CDD0",
+  "?_Ufill@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEPAUObservedRecord24@th105@@PAU34@IABU34@@Z=0x0042D220",
   "??3@YAXPAX@Z=0x006898EA",
   "__CxxThrowException@8=0x0068A153",
-  "??$_Umove@PAUScoreDefaultRecord24@th105@@@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEPAUScoreDefaultRecord24@th105@@PAU23@00@Z=0x0042D8F0",
-  "??$_Fill@PAUScoreDefaultRecord24@th105@@U12@@std@@YAXPAUScoreDefaultRecord24@th105@@0ABU12@@Z=0x0042CB30",
-  "??$_Unchecked_move_backward@PAUScoreDefaultRecord24@th105@@PAU12@@stdext@@YAPAUScoreDefaultRecord24@th105@@PAU12@00@Z=0x0042CEF0",
+  "??$_Umove@PAUObservedRecord24@th105@@@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEPAUObservedRecord24@th105@@PAU23@00@Z=0x0042D8F0",
+  "??$_Fill@PAUObservedRecord24@th105@@U12@@std@@YAXPAUObservedRecord24@th105@@0ABU12@@Z=0x0042CB30",
+  "??$_Unchecked_move_backward@PAUObservedRecord24@th105@@PAU12@@stdext@@YAPAUObservedRecord24@th105@@PAU12@00@Z=0x0042CEF0",
 ]
-dir32_targets = ["__ehhandler$?_Insert_n@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@2@IABUScoreDefaultRecord24@th105@@@Z=score_record_vector_insert_handler"]
+dir32_targets = ["__ehhandler$?_Insert_n@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@IAEXV?$_Vector_iterator@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@2@IABUObservedRecord24@th105@@@Z=score_record_vector_insert_handler"]
 
 [units.exact-first-score-persist]
 kind = "probe"
@@ -24714,7 +24714,7 @@ rel32_targets = ["??_V@YAXPAX@Z=0x0068AA26"]
 
 [[units.exact-first-score-persist.functions]]
 address = "0x0042D3F0"
-symbol_base = "?persist_42d3f0@ScoreDataDefaultsView@th105@@QAEXXZ"
+symbol_base = "?persist_42d3f0@ScoreData@th105@@QAEXXZ"
 rel32_targets = [
   "??_U@YAPAXI@Z=0x00665B8A",
   "??_V@YAXPAX@Z=0x0068AA26",
@@ -26430,7 +26430,7 @@ symbol_base = "?shutdown_scene_resources@th105@@YAXXZ"
 rel32_targets = [
  "?set_priority@BattleThreadHandle@th105@@QAEHH@Z=0x00414690",
  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
- "?persist@ScoreData@th105@@QAEXXZ=0x0042D3F0",
+ "?persist_42d3f0@ScoreData@th105@@QAEXXZ=0x0042D3F0",
  "?shutdown@ShutdownSocketView@th105@@QAEXXZ=0x00412FD0",
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?destroy_shared_battle_runtime@th105@@YAXXZ=0x004394E0",

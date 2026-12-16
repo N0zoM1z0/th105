@@ -1,27 +1,9 @@
-#include <vector>
-#include <stddef.h>
+#include "config/ScoreData.hpp"
+#include "input/InputSelection.hpp"
 
 namespace th105 {
 
-unsigned int __cdecl get_session_setup_option();
-void *__cdecl get_network_session();
-
-struct ScoreDataStoryProgressView {
-    unsigned int unknown_00;
-    unsigned int flags_04;
-    unsigned char event_columns_08[20];
-    unsigned char primary_available_1c[20];
-    unsigned char secondary_available_30[20];
-    unsigned char reserved_44[0x18];
-    std::vector<int> primary_indices_5c;
-    std::vector<int> secondary_indices_6c;
-
-    void record_story_event_42e750(int event_id, int selected_column);
-    void refresh_story_progress_42e3f0();
-    void persist_story_progress_42d3f0();
-};
-
-void ScoreDataStoryProgressView::refresh_story_progress_42e3f0()
+void ScoreData::refresh_story_progress_42e3f0()
 {
     int completed = 0;
     for (int i = 0; i < 15; ++i) {
@@ -83,7 +65,7 @@ void ScoreDataStoryProgressView::refresh_story_progress_42e3f0()
     }
 }
 
-void ScoreDataStoryProgressView::record_story_event_42e750(
+void ScoreData::record_story_event_42e750(
     int event_id, int selected_column)
 {
     if (get_session_setup_option() == 2)
@@ -99,12 +81,7 @@ void ScoreDataStoryProgressView::record_story_event_42e750(
     secondary_available_30[13] = 1;
     secondary_available_30[14] = 1;
     refresh_story_progress_42e3f0();
-    persist_story_progress_42d3f0();
+    persist_42d3f0();
 }
-
-typedef char ScoreDataStoryProgress_primary_vector_offset[
-    offsetof(ScoreDataStoryProgressView, primary_indices_5c) == 0x5c ? 1 : -1];
-typedef char ScoreDataStoryProgress_secondary_vector_offset[
-    offsetof(ScoreDataStoryProgressView, secondary_indices_6c) == 0x6c ? 1 : -1];
 
 } // namespace th105

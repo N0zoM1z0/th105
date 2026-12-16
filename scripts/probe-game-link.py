@@ -88,6 +88,12 @@ config/GameConfigLoad.cpp
 config/GameConfigSave.cpp
 config/ScoreData.cpp
 config/ScoreDataLifetime.cpp
+config/ScoreLoad.cpp
+config/ScorePersist.cpp
+config/ScoreStoryProgress.cpp
+config/ScoreDefaults.cpp
+ui/ProfileDeckResourceLifetime.cpp
+assets/ReplayCodec.cpp
 config/ScoreMusicLookup.cpp
 config/DefaultDeckLoader.cpp
 ui/ProfileDefaults.cpp

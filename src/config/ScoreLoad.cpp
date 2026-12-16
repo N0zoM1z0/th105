@@ -1,10 +1,10 @@
-#include "ScoreDataDefaults.hpp"
+#include "ScoreData.hpp"
 #include "ScoreBuffer.hpp"
 #include "assets/PlainFileReader.hpp"
 
 namespace th105 {
 unsigned __cdecl decode_score_payload_406890(const unsigned char *, unsigned, unsigned char *, unsigned);
-bool ScoreDataDefaultsView::load_42f6f0()
+bool ScoreData::load_42f6f0()
 {
     PlainFileReader file("score.dat");
     if (file.handle == 0) {
@@ -60,7 +60,7 @@ bool ScoreDataDefaultsView::load_42f6f0()
         records_198[character].clear();
         decoded.read(&count, sizeof(count));
         for (index = 0; index < count; ++index) {
-            ScoreDefaultRecord24 record;
+            ObservedRecord24 record;
             decoded.read(&record, sizeof(record));
             bool found = false;
             for (unsigned previous = 0; previous < records_198[character].size(); ++previous) {
@@ -80,4 +80,4 @@ bool ScoreDataDefaultsView::load_42f6f0()
 }
 
 typedef char ScoreLoadFile_size[sizeof(th105::PlainFileReader) == 12 ? 1 : -1];
-typedef char ScoreLoadRecord_size[sizeof(th105::ScoreDefaultRecord24) == 24 ? 1 : -1];
+typedef char ScoreLoadRecord_size[sizeof(th105::ObservedRecord24) == 24 ? 1 : -1];

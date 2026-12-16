@@ -277,10 +277,21 @@ four-byte larger stack frame in the service comparison DLL than in the
 original; the standalone callable comparison remains exact. The full
 preload still needs `initialize_shared_battle_runtime` at `0x00438F50`.
 
-Next, wire the remaining startup/shutdown owners, including the shared
-battle runtime and profile UI, then finish async loading and the battle
-providers. The complete Wine smoke must reach the title menu, respond to
-input, and enter a local match.
+Scene startup and shutdown now load and persist the same `ScoreData` at
+`0x006FCC98` that Select and Opening read. The alignment warning is gone.
+Score load, save, defaults, story refresh and scene bootstrap/shutdown
+match in their units; the loader's vector catches and the default profile's
+implicit cleanup also replay (`build/game-link/score-storage/owned-extents.log`).
+In private Wine staging the real story-event routine skipped publication
+in setup mode 2, then wrote a 65-byte `score.dat` in local mode. The 252-byte
+decoded payload matched the expected masks, counts and 24-byte record. This
+exercised save and codec, not load or no-file defaults. The link still has 63
+unresolved symbols: the score defaults now expose the missing common spell
+table and two spell-resource methods.
+
+Next, connect the common spell/card owner and the shared battle runtime,
+then wire the profile UI and async battle setup. The complete Wine smoke
+must reach the title menu, respond to input, and enter a local match.
 
 ## Paused: last function match
 

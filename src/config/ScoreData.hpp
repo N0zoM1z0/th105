@@ -14,6 +14,9 @@ struct ObservedRecord24 {
     int sequence_result_count_0c;
     int update_count_10;
     int maximum_observed_14;
+
+    ObservedRecord24()
+        : sequence_result_count_0c(0), update_count_10(0), maximum_observed_14(0) {}
 };
 
 struct ObservedRecordRange16 {
@@ -27,6 +30,11 @@ struct ScoreData {
     ScoreData();
     bool contains_bgm_path(const char *path);
     void publish_bgm_path(const char *path);
+    bool load_42f6f0();
+    void persist_42d3f0();
+    void initialize_defaults_42ed70();
+    void refresh_story_progress_42e3f0();
+    void record_story_event_42e750(int event_id, int selected_column);
 
     unsigned char initialized_00;
     unsigned char unknown_01[3];

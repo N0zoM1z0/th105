@@ -6,13 +6,12 @@
 #include "ui/PlayerSlotRecord.hpp"
 #include "ui/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
+#include "config/ScoreData.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/WaveService.hpp"
 #include "D3DBackend.hpp"
 
 namespace th105 {
-struct ScoreData { void persist(); };
-extern ScoreData g_score_data;
 struct ShutdownSocketView { void shutdown(); };
 struct CNetworkBase {
     virtual ~CNetworkBase();
@@ -35,7 +34,7 @@ void __cdecl shutdown_scene_resources()
 {
     g_async_scene_thread.set_priority(0);
     g_async_scene_thread.wait_for_exit();
-    g_score_data.persist();
+    g_score_data.persist_42d3f0();
     if (g_network_session) {
         ShutdownSocketView *socket = &g_network_session->socket_3b4;
         CNetworkBase *session = g_network_session;

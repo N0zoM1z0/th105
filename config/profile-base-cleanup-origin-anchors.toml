@@ -4,15 +4,15 @@ compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e86036213
 
 [[sources]]
 path = "src/config/ScoreDefaults.cpp"
-sha256 = "222c22a035fc1abfbaea2de28d2e9cea9d7a6a0cee37950af61bf3c909faa4f5"
+sha256 = "96d72a64c6b994cf3c14cc053077f199e37c2dec9942053a4e7eaaef1620a6e2"
 
 [[sources]]
-path = "src/config/ScoreDataDefaults.hpp"
-sha256 = "9341ae925e2a91c49263a3817fb5fd77981271d4e431686d43433ba15709c0c0"
+path = "src/config/ScoreData.hpp"
+sha256 = "4ed3fbc4caf0661b88aa29b14df5ab04719a3ca14647739ea68f877572387fef"
 
 [[sources]]
-path = "src/ui/ProfileMenuBaseDataLifetime.hpp"
-sha256 = "9aa94662d9ace0b77c983fd05219a50daf11b91dc8c694634126cc71ed48bae9"
+path = "src/ui/PlayerSlotRecord.hpp"
+sha256 = "3b15f1054f1e42744d4ee85635a8e6969cc9570b1aa043fcb197f7abd7543277"
 
 [[sources]]
 path = "src/ui/ProfileDeckResourceLifetime.hpp"
@@ -23,8 +23,8 @@ path = "src/battle/SpellData.hpp"
 sha256 = "e599fb15690e1c40441cb78ede4acc891188b99a582d5ed4cf8d7cc696790441"
 
 [[sources]]
-path = "src/assets/CsvReader.hpp"
-sha256 = "2f2910c48445d0db7171fddd3cb6838235ef34a5d9ab2fc2917d85fd829620b3"
+path = "src/assets/CsvContext.hpp"
+sha256 = "b5570aebd15137eef77cc55cc02105e32a1cc35e4d1303b24e8e3b8b28ae0eee"
 
 [[sources]]
 path = "src/engine/Sprite.hpp"
@@ -43,6 +43,6 @@ address = "0x0042D320"
 size = 205
 sha256 = "8880bb1d3c7e6a2d2a2765acb29fcfef74f36bec02636d1362acc7557b3c19a4"
 unit = "exact-first-score-defaults"
-symbol_base = "??1ProfileMenuBaseDataLifetime@th105@@QAE@XZ"
-emitted_symbol = "??1ProfileMenuBaseDataLifetime@th105@@QAE@XZ"
+symbol_base = "??1PlayerSlotRecord@th105@@QAE@XZ"
+emitted_symbol = "??1PlayerSlotRecord@th105@@QAE@XZ"
 kind = "destructor"

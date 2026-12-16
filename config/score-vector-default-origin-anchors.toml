@@ -9,7 +9,7 @@ normalized_sha256 = "0c60818fd67f75502845f61d4468e2fbd2b14036e71a748e804e776ae21
 
 [[sources]]
 path = "src/config/ScoreData.hpp"
-normalized_sha256 = "ec65f374b4f93394de52d9d041b27b8cf8d0890d6885c29052114a25262e8c36"
+normalized_sha256 = "1e80d95dcc67d3f16331b66363117d5ad656465157fe2192686c696368ceb763"
 
 [[anchors]]
 address = "0x004460D0"

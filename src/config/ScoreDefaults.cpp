@@ -1,20 +1,20 @@
-#include "ui/ProfileMenuBaseDataLifetime.hpp"
+#include "ui/PlayerSlotRecord.hpp"
 #include "ui/ProfileDeckResourceLifetime.hpp"
 #include "battle/SpellData.hpp"
-#include "assets/CsvReader.hpp"
+#include "assets/CsvContext.hpp"
 #include <map>
 #include <set>
 #include <vector>
 #include <cstring>
 #include <stddef.h>
-#include "ScoreDataDefaults.hpp"
+#include "ScoreData.hpp"
 namespace th105 {
 extern SpellTree g_common_spell_tree;
 const char *__cdecl character_key_to_name(int);
 int __cdecl resolve_scenario_event_name(String28);
-void ScoreDataDefaultsView::initialize_defaults_42ed70()
+void ScoreData::initialize_defaults_42ed70()
 {
-    ProfileMenuBaseDataLifetime defaults;
+    PlayerSlotRecord defaults;
     defaults.initialize_defaults();
     std::memset(event_columns_08, 0, sizeof(event_columns_08));
     std::memset(primary_available_1c, 0, sizeof(primary_available_1c));
@@ -34,27 +34,21 @@ void ScoreDataDefaultsView::initialize_defaults_42ed70()
         for (SpellMap::iterator it = resources.tree_14.begin(); it != resources.tree_14.end(); ++it)
             character_counts_a8[character].insert(std::pair<int, int>(it->first, 0));
         reinterpret_cast<SpellDataOwner *>(&resources)->clear_spell_entries();
-        std::deque<short> deck;
-        defaults.load_character_deck(&deck, character);
+        std::deque<unsigned short> deck;
+        defaults.load_default_deck(&deck, character);
         for (unsigned index = 0; index < deck.size(); ++index) {
-            std::map<int, int>::iterator count = character_counts_a8[character].find(deck[index]);
+            std::map<int, int>::iterator count = character_counts_a8[character].find(static_cast<short>(deck[index]));
             if (count != character_counts_a8[character].end()) {
                 ++count->second;
             } else {
-                count = common_counts_9c.find(deck[index]);
+                count = common_counts_9c.find(static_cast<short>(deck[index]));
                 if (count != common_counts_9c.end())
                     count->second = count->second > 4 ? count->second : 4;
             }
         }
         records_198[character].clear();
-        ScoreDefaultRecord24 record;
-        struct OwningCsvReader : CsvReader {
-            OwningCsvReader() {
-                row_map_04 = 0; row_map_capacity_08 = 0; row_start_0c = 0; row_count_10 = 0;
-                outer_iterator_aux_14 = 0; outer_iterator_owner_18 = 0; outer_row_position_1c = 0;
-                inner_iterator_aux_20 = 0; current_row_24 = 0; current_field_position_28 = 0;
-            }
-        } reader;
+        ObservedRecord24 record;
+        CsvContext reader;
         String28 path("data/csv/");
         path.append(character_key_to_name(character));
         path.append("/story.csv", 10);
@@ -64,7 +58,7 @@ void ScoreDataDefaultsView::initialize_defaults_42ed70()
         for (int group = 0; group < groups; ++group) {
             reader.next_int();
             String28 name;
-            reader.next_string(&name);
+            reader.next_string(name);
             record.key_00 = resolve_scenario_event_name(name);
             int rows = reader.next_int();
             reader.advance_row();
@@ -101,10 +95,6 @@ void ScoreDataDefaultsView::initialize_defaults_42ed70()
     refresh_story_progress_42e3f0();
     initialized_00 = 1;
 }
-typedef char ScoreDefaults_profile_size[sizeof(ProfileMenuBaseDataLifetime) == 0x33c ? 1 : -1];
 typedef char ScoreDefaults_resources_size[sizeof(ProfileDeckResourceGroupNative20) == 0x20 ? 1 : -1];
-typedef char ScoreDefaults_record_size[sizeof(ScoreDefaultRecord24) == 0x18 ? 1 : -1];
-typedef char ScoreDefaults_common_offset[offsetof(ScoreDataDefaultsView, common_counts_9c) == 0x9c ? 1 : -1];
-typedef char ScoreDefaults_character_offset[offsetof(ScoreDataDefaultsView, character_counts_a8) == 0xa8 ? 1 : -1];
-typedef char ScoreDefaults_records_offset[offsetof(ScoreDataDefaultsView, records_198) == 0x198 ? 1 : -1];
+typedef char ScoreDefaults_record_size[sizeof(ObservedRecord24) == 0x18 ? 1 : -1];
 }

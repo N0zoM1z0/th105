@@ -11,4 +11,4 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x0042DFC0"
 size = 160
-symbol = "?push_back@?$vector@UScoreDefaultRecord24@th105@@V?$allocator@UScoreDefaultRecord24@th105@@@std@@@std@@QAEXABUScoreDefaultRecord24@th105@@@Z"
+symbol = "?push_back@?$vector@UObservedRecord24@th105@@V?$allocator@UObservedRecord24@th105@@@std@@@std@@QAEXABUObservedRecord24@th105@@@Z"

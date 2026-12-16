@@ -1,11 +1,11 @@
-#include "ScoreDataDefaults.hpp"
+#include "ScoreData.hpp"
 #include "ScoreBuffer.hpp"
 #include "assets/FileReader.hpp"
 
 namespace th105 {
 int __cdecl get_current_replay_header_code();
 unsigned __cdecl encode_score_payload_4067f0(const unsigned char *, unsigned, unsigned char *, unsigned);
-void ScoreDataDefaultsView::persist_42d3f0()
+void ScoreData::persist_42d3f0()
 {
     if (!initialized_00)
         return;
@@ -37,7 +37,7 @@ void ScoreDataDefaultsView::persist_42d3f0()
             serialized.write_u32(it->second);
         }
         serialized.write_u32(records_198[character].size());
-        for (std::vector<ScoreDefaultRecord24>::iterator it = records_198[character].begin();
+        for (std::vector<ObservedRecord24>::iterator it = records_198[character].begin();
              it != records_198[character].end(); ++it)
             serialized.write(&*it, sizeof(*it));
     }

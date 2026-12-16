@@ -1,4 +1,5 @@
 #include "assets/String28.hpp"
+#include "config/ScoreData.hpp"
 
 #include <stddef.h>
 
@@ -9,12 +10,6 @@ namespace th105 {
 
 int __cdecl resolve_scenario_event_name(String28 value);
 extern "C" const char scenario_ending_path_format[];
-
-struct ScoreDataStoryProgressView {
-    void record_story_event_42e750(int event_id, int selected_column);
-};
-
-ScoreDataStoryProgressView *__cdecl get_score_data_story_progress();
 
 struct StoryEndingSubobjectView {
     virtual void slot_00();
@@ -38,7 +33,7 @@ struct BattlePhaseEndingView {
 
 void BattlePhaseEndingView::load_story_ending_page_45a3a0()
 {
-    get_score_data_story_progress()->record_story_event_42e750(
+    get_score_data()->record_story_event_42e750(
         resolve_scenario_event_name(
             String28(character_name_000, 0, static_cast<unsigned int>(-1))),
         selected_column_590);
