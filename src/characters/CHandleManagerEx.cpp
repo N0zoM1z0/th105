@@ -53,7 +53,8 @@ void CHandleManagerEx<ObjectType>::release_handle(unsigned handle_token)
 
 #define TH105_INSTANTIATE_HANDLE_MANAGER(ObjectType) \
     template CHandleManagerEx<ObjectType>::CHandleManagerEx(); \
-    template CHandleManagerEx<ObjectType>::~CHandleManagerEx()
+    template CHandleManagerEx<ObjectType>::~CHandleManagerEx(); \
+    template void CHandleManagerEx<ObjectType>::release_handle(unsigned)
 
 TH105_INSTANTIATE_HANDLE_MANAGER(ReimuObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(MarisaObject);
@@ -75,11 +76,5 @@ TH105_INSTANTIATE_HANDLE_MANAGER(CSelectObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(WeatherEffectObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(EffectObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(SystemEffectObject);
-
-template void CHandleManagerEx<SystemEffectObject>::release_handle(unsigned);
-template void CHandleManagerEx<CSelectObject>::release_handle(unsigned);
-template void CHandleManagerEx<WeatherEffectObject>::release_handle(unsigned);
-template void CHandleManagerEx<EffectObject>::release_handle(unsigned);
-template void CHandleManagerEx<InfoEffectObject>::release_handle(unsigned);
 
 #undef TH105_INSTANTIATE_HANDLE_MANAGER

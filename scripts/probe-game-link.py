@@ -502,6 +502,136 @@ audio/WaveHandlePool.cpp
 audio/WaveServiceLoad.cpp
 audio/WaveResourceRelease.cpp
 audio/WaveHandleGain.cpp
+battle/CollisionDebugGeometry.cpp
+battle/FighterFactory.cpp
+battle/FighterGiantSharedPrimitives.cpp
+battle/SecondaryAnimationRender.cpp
+characters/AliceActionEntry.cpp
+characters/AliceConstructor.cpp
+characters/AliceControlMode.cpp
+characters/AliceCpuPolicy.cpp
+characters/AliceEventBridge.cpp
+characters/AliceFighterActionState.cpp
+characters/AliceInputPolicy.cpp
+characters/AliceObjectActionEntry.cpp
+characters/AliceObjectUpdate.cpp
+characters/AyaActionInitialization.cpp
+characters/AyaActionState.cpp
+characters/AyaControlMode.cpp
+characters/AyaCpuActionPolicy.cpp
+characters/AyaEventBridge.cpp
+characters/AyaInputPolicy.cpp
+characters/AyaObjectActionEntry.cpp
+characters/AyaObjectActionState.cpp
+characters/CharacterObject.cpp
+characters/CharacterObjectExDestructors.cpp
+characters/CharacterObjectManagerCtors.cpp
+characters/CharacterObjectManagerRuntime.cpp
+characters/CharacterRoundResetRuntime.cpp
+characters/CpuActionPolicies.cpp
+characters/FighterMotionReset.cpp
+characters/IkuActionInitialization.cpp
+characters/IkuActionState.cpp
+characters/IkuControlMode.cpp
+characters/IkuEventBridge.cpp
+characters/IkuInputPolicy.cpp
+characters/IkuObjectActionEntry.cpp
+characters/IkuObjectUpdate.cpp
+characters/KomachiActionInitialization.cpp
+characters/KomachiActionState.cpp
+characters/KomachiControlMode.cpp
+characters/KomachiEventBridge.cpp
+characters/KomachiInputPolicy.cpp
+characters/KomachiObjectActionEntry.cpp
+characters/KomachiObjectUpdate.cpp
+characters/MarisaActionInitialization.cpp
+characters/MarisaActionState.cpp
+characters/MarisaControlMode.cpp
+characters/MarisaCpuPolicy.cpp
+characters/MarisaEventBridge.cpp
+characters/MarisaInputPolicy.cpp
+characters/MarisaObjectActionEntry.cpp
+characters/MarisaObjectUpdate.cpp
+characters/PatchouliActionInitialization.cpp
+characters/PatchouliActionState.cpp
+characters/PatchouliControlMode.cpp
+characters/PatchouliEventBridge.cpp
+characters/PatchouliInputPolicy.cpp
+characters/PatchouliObjectActionEntry.cpp
+characters/PatchouliObjectUpdate.cpp
+characters/ReimuActionInitialization.cpp
+characters/ReimuActionStateRoot.cpp
+characters/ReimuControlMode.cpp
+characters/ReimuCpuActionPolicy.cpp
+characters/ReimuEventBridge.cpp
+characters/ReimuInputPolicy.cpp
+characters/ReimuObjectActionEntry.cpp
+characters/ReimuObjectActionStateStaging.cpp
+characters/RemiliaActionInitialization.cpp
+characters/RemiliaActionState.cpp
+characters/RemiliaControlMode.cpp
+characters/RemiliaEventBridge.cpp
+characters/RemiliaInputPolicy.cpp
+characters/RemiliaObjectActionEntry.cpp
+characters/RemiliaObjectActionState.cpp
+characters/RosterCharacterConstructors.cpp
+characters/RosterObjectPools.cpp
+characters/RosterObjectRelease.cpp
+characters/RosterObjectSpawns.cpp
+characters/RosterOwnedObjects.cpp
+characters/SakuyaActionInitialization.cpp
+characters/SakuyaActionState.cpp
+characters/SakuyaControlMode.cpp
+characters/SakuyaEventBridge.cpp
+characters/SakuyaInputPolicy.cpp
+characters/SakuyaObjectActionEntry.cpp
+characters/SakuyaObjectSpawn.cpp
+characters/SakuyaObjectUpdate.cpp
+characters/SakuyaOwnedObjects.cpp
+characters/SuikaActionInitialization.cpp
+characters/SuikaActionState.cpp
+characters/SuikaControlMode.cpp
+characters/SuikaEventBridge.cpp
+characters/SuikaInputPolicy.cpp
+characters/SuikaObjectActionEntry.cpp
+characters/SuikaObjectUpdate.cpp
+characters/TObjectManagerBase.cpp
+characters/TenshiActionInitialization.cpp
+characters/TenshiActionState.cpp
+characters/TenshiControlMode.cpp
+characters/TenshiEventBridge.cpp
+characters/TenshiInputPolicy.cpp
+characters/TenshiObjectActionEntry.cpp
+characters/TenshiObjectUpdate.cpp
+characters/UdongeActionEntry.cpp
+characters/UdongeActionState.cpp
+characters/UdongeControlMode.cpp
+characters/UdongeEventBridge.cpp
+characters/UdongeInputPolicy.cpp
+characters/UdongeObjectActionEntry.cpp
+characters/UdongeObjectUpdate.cpp
+characters/YoumuActionState.cpp
+characters/YoumuConstructor.cpp
+characters/YoumuControlMode.cpp
+characters/YoumuEventBridge.cpp
+characters/YoumuFighterActionInitialization.cpp
+characters/YoumuInputPolicy.cpp
+characters/YoumuObjectActionEntry.cpp
+characters/YoumuObjectActionState.cpp
+characters/YukariActionInitialization.cpp
+characters/YukariActionState.cpp
+characters/YukariControlMode.cpp
+characters/YukariEventBridge.cpp
+characters/YukariInputPolicy.cpp
+characters/YukariObjectActionEntry.cpp
+characters/YukariObjectUpdate.cpp
+characters/YuyukoActionInitialization.cpp
+characters/YuyukoActionState.cpp
+characters/YuyukoControlMode.cpp
+characters/YuyukoEventBridge.cpp
+characters/YuyukoInputPolicy.cpp
+characters/YuyukoObjectActionEntry.cpp
+characters/YuyukoObjectUpdate.cpp
 audio/SoundVolumeService.cpp
 battle/BattleEvents.cpp
 ui/ConfigAudioHelpers.cpp
@@ -765,6 +895,739 @@ LINK_ALIASES = (
     ('?g_shared_event_state_system@th105@@3USharedEventStateSystemView@1@A',
      '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
     ('?g_stage_music_mode@th105@@3EA', '?g_battle_transition_mode@th105@@3EA'),  # 0x006FA88F
+    ('?release_all_tracked_objects@CharacterObjectManagerBaseRuntime@th105@@QAEXXZ',
+     '?release_all_tracked_objects@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXXZ'),  # 0x0056DA90
+    ('?release_handle@CharacterObjectPoolRuntime50@th105@@QAEXI@Z',
+     '?release_handle@?$CHandleManagerEx@VReimuObject@@@@QAEXI@Z'),  # 0x0056D8F0
+    ('?on_character_object_update@CharacterManagerLinkedRuntimeView@th105@@QAEXXZ',
+     '?update_secondary@SecondaryAnimationRenderRuntimeView@th105@@QAEXXZ'),  # 0x004309F0
+    ('?render_group_callback@CharacterManagerObjectRuntimeView@th105@@QAEXC@Z',
+     '?render_group_callback@AnimationRenderObjectView@th105@@QAEXC@Z'),  # 0x00493820
+    ('?render_special@CharacterManagerObjectRuntimeView@th105@@QAEHXZ',
+     '?render_debug_geometry_45e950@CollisionDebugObjectView@th105@@QAEXXZ'),  # 0x0045E950; result unused
+    # Shared helper calls reached from the exact fighter and object roots.
+    # These groups keep the catalogued REL32 destination and call signature.
+    # The no-stack-argument stage query receives the same +0xEC reader in ECX.
+    *((view, '?Fighter_zero_velocity_acceleration@FighterMotionResetView@th105@@QAEXXZ') for view in (  # 0x0045AF40
+        '?zero_motion@AyaActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@AyaActionStateView@th105@@QAEXXZ',
+        '?zero_motion@IkuActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@KomachiActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@KomachiActionStateView@th105@@QAEXXZ',
+        '?zero_motion@MarisaActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@MarisaActionStateView@th105@@QAEXXZ',
+        '?zero_motion@PatchouliActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@PatchouliActionStateView@th105@@QAEXXZ',
+        '?zero_motion@ReimuFinalizationView@th105@@QAEXXZ',
+        '?zero_motion@RemiliaActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@RemiliaActionStateView@th105@@QAEXXZ',
+        '?zero_motion@SakuyaActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@SakuyaActionStateView@th105@@QAEXXZ',
+        '?zero_motion@SuikaActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@SuikaActionStateView@th105@@QAEXXZ',
+        '?zero_motion@TenshiActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@TenshiActionStateView@th105@@QAEXXZ',
+        '?zero_motion@UdongeActionStateView@th105@@QAEXXZ',
+        '?zero_motion@YoumuFighterActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@YukariActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@YukariActionStateView@th105@@QAEXXZ',
+        '?zero_motion@YuyukoActionEntryView@th105@@QAEXXZ',
+        '?zero_motion@YuyukoActionStateView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@AliceActionEntryView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@AliceEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@AliceFighterActionStateView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@AyaEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@IkuActionStateView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@IkuEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@KomachiEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@MarisaEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@PatchouliEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@ReimuActionStatePreludeView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@ReimuEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@RemiliaEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@SakuyaEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@SuikaControlModeView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@SuikaEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@TenshiEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@UdongeActionEntryView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@UdongeEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@YoumuActionStateView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@YoumuEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@YukariEventView@th105@@QAEXXZ',
+        '?zero_velocity_acceleration@YuyukoEventView@th105@@QAEXXZ',
+    )),
+    *((view, '?dispatch_character_wave_handle@AnimationSequenceObjectView@th105@@QAEXI@Z') for view in (  # 0x0045C030
+        '?dispatch_character_wave_handle@AliceFighterActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@AliceObjectEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@AliceUpdateOwnerView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@AyaActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@AyaActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@IkuActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@IkuControlModeView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@IkuUpdateFighterView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@KomachiActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@KomachiUpdateOwnerView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@MarisaActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@MarisaActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@MarisaSpawnOwnerView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@PatchouliActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@PatchouliControlModeView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@PatchouliUpdateFighterView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@ReimuActionStatePreludeView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@RemiliaActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@RemiliaUpdateOwnerView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@SakuyaActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@SakuyaObjectUpdateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@SuikaActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@SuikaActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@SuikaUpdateOwnerView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@TenshiActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@TenshiObjectEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@TenshiUpdateFighterView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@UdongeActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@UdongeActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@UdongeControlModeView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@UdongeObjectEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@UdongeUpdateOwnerView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YoumuActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YoumuUpdateOwnerView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YukariActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YukariActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YukariControlModeView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YukariUpdateOwnerView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YuyukoActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YuyukoActionStateView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YuyukoControlModeView@th105@@QAEXI@Z',
+        '?dispatch_character_wave_handle@YuyukoUpdateOwnerView@th105@@QAEXI@Z',
+    )),
+    *((view, '?stage_surface_height_at_x@th105@@YIMPAUFighter@1@@Z') for view in (  # 0x00435D60
+        '?alice_stage_surface_height_at_x@th105@@YIMPAVAliceFighterActionStateView@1@@Z',
+        '?aya_stage_surface_height_at_x@th105@@YIMPAVAyaObjectActionView@1@@Z',
+        '?aya_surface@th105@@YIMPAVAyaActionStateView@1@@Z',
+        '?komachi_surface@th105@@YIMPAVKomachiActionStateView@1@@Z',
+        '?marisa_surface@th105@@YIMPAVMarisaActionStateView@1@@Z',
+        '?patchouli_surface@th105@@YIMPAVPatchouliActionStateView@1@@Z',
+        '?reimu_stage_surface_height_at_x@th105@@YIMPAVReimuActionStatePreludeView@1@@Z',
+        '?remilia_surface@th105@@YIMPAVRemiliaActionStateView@1@@Z',
+        '?sakuya_surface@th105@@YIMPAVSakuyaActionStateView@1@@Z',
+        '?stage_height@IkuObjectEntryView@th105@@QAEMXZ',
+        '?stage_height@KomachiObjectEntryView@th105@@QAEMXZ',
+        '?stage_height@PatchouliObjectEntryView@th105@@QAEMXZ',
+        '?stage_height@TenshiObjectEntryView@th105@@QAEMXZ',
+        '?stage_height@YukariObjectEntryView@th105@@QAEMXZ',
+        '?stage_surface_height@AliceObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@IkuObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@IkuUpdateFighterView@th105@@QAEMXZ',
+        '?stage_surface_height@KomachiObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@MarisaObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@PatchouliObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@SakuyaObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@SuikaObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@TenshiObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@TenshiUpdateFighterView@th105@@QAEMXZ',
+        '?stage_surface_height@UdongeObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@YukariObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height@YukariUpdateOwnerView@th105@@QAEMXZ',
+        '?stage_surface_height@YuyukoObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height_at_x@RemiliaObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height_at_x@YoumuObjectUpdateView@th105@@QAEMXZ',
+        '?stage_surface_height_at_x@th105@@YIMPAVIkuActionStateView@1@@Z',
+        '?stage_surface_height_at_x@th105@@YIMPAVPatchouliActionEntryView@1@@Z',
+        '?stage_surface_height_at_x@th105@@YIMPAVYoumuActionStateView@1@@Z',
+        '?suika_surface@th105@@YIMPAVSuikaActionStateView@1@@Z',
+        '?tenshi_surface@th105@@YIMPAVTenshiActionStateView@1@@Z',
+        '?udonge_surface@th105@@YIMPAVUdongeActionStateView@1@@Z',
+        '?yukari_surface@th105@@YIMPAVYukariActionStateView@1@@Z',
+        '?yuyuko_surface@th105@@YIMPAVYuyukoActionStateView@1@@Z',
+    )),
+    *((view, '?face_opponent_and_flip_horizontal_velocity@FighterFaceFlipView@th105@@QAEXXZ') for view in (  # 0x00478E60
+        '?face_opponent_and_flip_horizontal_velocity@AliceControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@AliceFighterActionStateView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@AyaControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@IkuActionStateView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@IkuControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@KomachiControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@MarisaActionEntryView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@MarisaControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@PatchouliControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@ReimuActionStatePreludeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@ReimuControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@RemiliaControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@SakuyaControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@SuikaControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@TenshiActionEntryView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@TenshiControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@UdongeControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@YoumuActionStateView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@YoumuControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@YukariControlModeView@th105@@QAEXXZ',
+        '?face_opponent_and_flip_horizontal_velocity@YuyukoControlModeView@th105@@QAEXXZ',
+        '?flip@AyaActionStateView@th105@@QAEXXZ',
+        '?flip@KomachiActionStateView@th105@@QAEXXZ',
+        '?flip@MarisaActionStateView@th105@@QAEXXZ',
+        '?flip@PatchouliActionStateView@th105@@QAEXXZ',
+        '?flip@RemiliaActionStateView@th105@@QAEXXZ',
+        '?flip@SakuyaActionStateView@th105@@QAEXXZ',
+        '?flip@SuikaActionStateView@th105@@QAEXXZ',
+        '?flip@TenshiActionStateView@th105@@QAEXXZ',
+        '?flip@UdongeActionStateView@th105@@QAEXXZ',
+        '?flip@YukariActionStateView@th105@@QAEXXZ',
+        '?flip@YuyukoActionStateView@th105@@QAEXXZ',
+    )),
+    *((view, '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ') for view in (  # 0x004351C0
+        '?advance@AyaActionStateView@th105@@QAEEXZ',
+        '?advance@KomachiActionStateView@th105@@QAEEXZ',
+        '?advance@MarisaActionStateView@th105@@QAEEXZ',
+        '?advance@PatchouliActionStateView@th105@@QAEEXZ',
+        '?advance@RemiliaActionStateView@th105@@QAEEXZ',
+        '?advance@SakuyaActionStateView@th105@@QAEEXZ',
+        '?advance@SuikaActionStateView@th105@@QAEEXZ',
+        '?advance@TenshiActionStateView@th105@@QAEEXZ',
+        '?advance@UdongeActionStateView@th105@@QAEEXZ',
+        '?advance@YukariActionStateView@th105@@QAEEXZ',
+        '?advance@YuyukoActionStateView@th105@@QAEEXZ',
+        '?advance_frame@AliceObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@IkuObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@KomachiObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@MarisaObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@PatchouliObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@RemiliaObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@SuikaObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@TenshiObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@UdongeObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@YoumuObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@YukariObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame@YuyukoObjectUpdateView@th105@@QAEEXZ',
+        '?advance_frame_and_dispatch@AliceFighterActionStateView@th105@@QAEEXZ',
+        '?advance_frame_and_dispatch@AyaActionEntryView@th105@@QAEEXZ',
+        '?advance_frame_and_dispatch@AyaObjectActionView@th105@@QAEEXZ',
+        '?advance_frame_and_dispatch@IkuActionStateView@th105@@QAEEXZ',
+        '?advance_frame_and_dispatch@ReimuActionStatePreludeView@th105@@QAEEXZ',
+        '?advance_frame_and_dispatch@YoumuActionStateView@th105@@QAEEXZ',
+        '?advance_frame_and_dispatch@YukariActionEntryView@th105@@QAEEXZ',
+    )),
+    *((view, '?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z') for view in (  # 0x00435240
+        '?emit_fighter_effect_433cc0@CharacterObjectEffectEmitter@th105@@QAEXHMMHH@Z',
+        '?emit_fighter_effect_433cc0@IkuObjectUpdateView@th105@@QAEXHMMHH@Z',
+        '?emit_fighter_effect_433cc0@YuyukoObjectUpdateView@th105@@QAEXHMMHH@Z',
+    )),
+    *((view, '?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z') for view in (  # 0x00435160
+        '?oriented_components@RemiliaActionScratch@th105@@QAEXMM@Z',
+        '?oriented_components@SuikaActionScratch@th105@@QAEXMM@Z',
+        '?set_components@AliceEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@AliceUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@IkuEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@IkuUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@KomachiEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@KomachiUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@MarisaEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@MarisaUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@PatchouliEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@PatchouliUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@RemiliaEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@RemiliaUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@SuikaEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@SuikaUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@TenshiEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@TenshiUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@UdongeEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@UdongeUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@YoumuUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@YukariEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@YukariUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_components@YuyukoEntryMotionView@th105@@QAEXMM@Z',
+        '?set_components@YuyukoUpdateMotionView@th105@@QAEXMM@Z',
+        '?set_oriented_components@AyaActionScratch@th105@@QAEXMM@Z',
+        '?set_oriented_components@SakuyaActionScratch@th105@@QAEXMM@Z',
+        '?set_oriented_components_f0_f4@FighterActionScratchView@th105@@QAEXMM@Z',
+    )),
+    *((view, '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z') for view in (  # 0x004359F0
+        '?dispatch_event@PatchouliActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_event@ReimuFinalizationView@th105@@QAEXI@Z',
+        '?dispatch_event@YoumuFighterActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_event@YukariActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@AliceActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@AliceFighterActionStateView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@AliceUpdateOwnerView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@IkuActionStateView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@KomachiActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@ReimuActionStatePreludeView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@ReimuObjectOwnerSpawnView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@UdongeActionEntryView@th105@@QAEXI@Z',
+        '?dispatch_indexed_event_member@YoumuActionStateView@th105@@QAEXI@Z',
+        '?event@AyaActionStateView@th105@@QAEXI@Z',
+        '?event@KomachiActionStateView@th105@@QAEXI@Z',
+        '?event@MarisaActionStateView@th105@@QAEXI@Z',
+        '?event@PatchouliActionStateView@th105@@QAEXI@Z',
+        '?event@RemiliaActionStateView@th105@@QAEXI@Z',
+        '?event@SakuyaActionStateView@th105@@QAEXI@Z',
+        '?event@SuikaActionStateView@th105@@QAEXI@Z',
+        '?event@TenshiActionStateView@th105@@QAEXI@Z',
+        '?event@UdongeActionStateView@th105@@QAEXI@Z',
+        '?event@YukariActionStateView@th105@@QAEXI@Z',
+        '?event@YuyukoActionStateView@th105@@QAEXI@Z',
+    )),
+    *((view, '?publish_battle_layout_scalar@FighterLandingTransitionView@th105@@QAEXM@Z') for view in (  # 0x004359D0
+        '?layout@AyaActionStateView@th105@@QAEXM@Z',
+        '?layout@KomachiActionStateView@th105@@QAEXM@Z',
+        '?layout@PatchouliActionStateView@th105@@QAEXM@Z',
+        '?layout@RemiliaActionStateView@th105@@QAEXM@Z',
+        '?layout@SakuyaActionStateView@th105@@QAEXM@Z',
+        '?layout@SuikaActionStateView@th105@@QAEXM@Z',
+        '?layout@TenshiActionStateView@th105@@QAEXM@Z',
+        '?layout@UdongeActionStateView@th105@@QAEXM@Z',
+        '?layout@YukariActionStateView@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@AliceObjectUpdateView@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@KomachiUpdateOwnerView@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@PatchouliObjectUpdateView@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@ReimuActionStatePreludeView@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@ReimuObject@reimu_object_model@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@SuikaObjectUpdateView@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@SuikaUpdateOwnerView@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@UdongeActionEntryView@th105@@QAEXM@Z',
+        '?publish_battle_layout_scalar@YoumuActionStateView@th105@@QAEXM@Z',
+        '?publish_layout_scalar@ReimuFinalizationView@th105@@QAEXM@Z',
+        '?publish_layout_scalar@TenshiObjectUpdateView@th105@@QAEXM@Z',
+        '?publish_layout_scalar@TenshiUpdateFighterView@th105@@QAEXM@Z',
+        '?publish_layout_scalar@YukariActionEntryView@th105@@QAEXM@Z',
+        '?publish_layout_scalar@YukariUpdateOwnerView@th105@@QAEXM@Z',
+    )),
+    *((view, '?reset_fighter_action_scratch@FighterActionScratch@th105@@QAEXXZ') for view in (  # 0x00435110
+        '?reset@AliceFighterScratchView@th105@@QAEXXZ',
+        '?reset@AyaActionScratch@th105@@QAEXXZ',
+        '?reset@AyaEntryScratchView@th105@@QAEXXZ',
+        '?reset@FighterActionScratchView@th105@@QAEXXZ',
+        '?reset@IkuEntryScratchView@th105@@QAEXXZ',
+        '?reset@KomachiActionScratch@th105@@QAEXXZ',
+        '?reset@KomachiEntryScratchView@th105@@QAEXXZ',
+        '?reset@MarisaActionScratch@th105@@QAEXXZ',
+        '?reset@MarisaEntryScratchView@th105@@QAEXXZ',
+        '?reset@PatchouliActionScratch@th105@@QAEXXZ',
+        '?reset@PatchouliEntryScratchView@th105@@QAEXXZ',
+        '?reset@RemiliaActionScratch@th105@@QAEXXZ',
+        '?reset@SakuyaActionScratch@th105@@QAEXXZ',
+        '?reset@SuikaActionScratch@th105@@QAEXXZ',
+        '?reset@TenshiActionScratch@th105@@QAEXXZ',
+        '?reset@UdongeActionScratch@th105@@QAEXXZ',
+        '?reset@YukariActionScratch@th105@@QAEXXZ',
+        '?reset@YukariEntryScratchView@th105@@QAEXXZ',
+        '?reset@YuyukoActionScratch@th105@@QAEXXZ',
+        '?reset_fighter_action_scratch@FighterActionScratchView@th105@@QAEXXZ',
+        '?reset_fighter_action_scratch@IkuActionScratchView@th105@@QAEXXZ',
+        '?reset_fighter_action_scratch@ReimuRecoverySpriteView@th105@@QAEXXZ',
+    )),
+    *((view, '?has_crossed_stage_surface_while_descending@FighterLandingTransitionView@th105@@QAEHXZ') for view in (  # 0x005F9310
+        '?crossed@AyaActionStateView@th105@@QAEHXZ',
+        '?crossed@KomachiActionStateView@th105@@QAEHXZ',
+        '?crossed@MarisaActionStateView@th105@@QAEHXZ',
+        '?crossed@PatchouliActionStateView@th105@@QAEHXZ',
+        '?crossed@RemiliaActionStateView@th105@@QAEHXZ',
+        '?crossed@SakuyaActionStateView@th105@@QAEHXZ',
+        '?crossed@SuikaActionStateView@th105@@QAEHXZ',
+        '?crossed@TenshiActionStateView@th105@@QAEHXZ',
+        '?crossed@UdongeActionStateView@th105@@QAEHXZ',
+        '?crossed@YukariActionStateView@th105@@QAEHXZ',
+        '?crossed@YuyukoActionStateView@th105@@QAEHXZ',
+        '?has_crossed_stage_surface_while_descending@AliceFighterActionStateView@th105@@QAEHXZ',
+        '?has_crossed_stage_surface_while_descending@AyaObjectActionView@th105@@QAEHXZ',
+        '?has_crossed_stage_surface_while_descending@IkuActionStateView@th105@@QAEHXZ',
+        '?has_crossed_stage_surface_while_descending@MarisaActionEntryView@th105@@QAEHXZ',
+        '?has_crossed_stage_surface_while_descending@PatchouliObjectUpdateView@th105@@QAEHXZ',
+        '?has_crossed_stage_surface_while_descending@ReimuActionStatePreludeView@th105@@QAEHXZ',
+        '?has_crossed_stage_surface_while_descending@ReimuObject@reimu_object_model@th105@@QAEHXZ',
+        '?has_crossed_stage_surface_while_descending@YoumuActionStateView@th105@@QAEHXZ',
+    )),
+    *((view, '?copy_action_word_176_to_174@Fighter@th105@@QAEXXZ') for view in (  # 0x0045B250
+        '?copy_action_word@AyaActionStateView@th105@@QAEXXZ',
+        '?copy_action_word@SakuyaActionStateView@th105@@QAEXXZ',
+        '?copy_action_word_176_to_174@AliceFighterActionStateView@th105@@QAEXXZ',
+        '?copy_action_word_176_to_174@IkuActionStateView@th105@@QAEXXZ',
+        '?copy_action_word_176_to_174@PatchouliActionEntryView@th105@@QAEXXZ',
+        '?copy_action_word_176_to_174@ReimuActionStatePreludeView@th105@@QAEXXZ',
+        '?copy_action_word_176_to_174@ReimuFinalizationView@th105@@QAEXXZ',
+        '?copy_action_word_176_to_174@YoumuActionStateView@th105@@QAEXXZ',
+        '?copy_health@KomachiActionStateView@th105@@QAEXXZ',
+        '?copy_health@MarisaActionStateView@th105@@QAEXXZ',
+        '?copy_health@PatchouliActionStateView@th105@@QAEXXZ',
+        '?copy_health@RemiliaActionStateView@th105@@QAEXXZ',
+        '?copy_health@SuikaActionStateView@th105@@QAEXXZ',
+        '?copy_health@TenshiActionStateView@th105@@QAEXXZ',
+        '?copy_health@UdongeActionStateView@th105@@QAEXXZ',
+        '?copy_health@YukariActionStateView@th105@@QAEXXZ',
+        '?copy_health@YuyukoActionStateView@th105@@QAEXXZ',
+    )),
+    *((view, '?finalize_sequence_entry_45bb10@Fighter@th105@@QAEXH@Z') for view in (  # 0x0045D110
+        '?finalize@AyaActionStateView@th105@@QAEXH@Z',
+        '?finalize@KomachiActionStateView@th105@@QAEXH@Z',
+        '?finalize@MarisaActionStateView@th105@@QAEXH@Z',
+        '?finalize@PatchouliActionStateView@th105@@QAEXH@Z',
+        '?finalize@RemiliaActionStateView@th105@@QAEXH@Z',
+        '?finalize@SakuyaActionStateView@th105@@QAEXH@Z',
+        '?finalize@SuikaActionStateView@th105@@QAEXH@Z',
+        '?finalize@TenshiActionStateView@th105@@QAEXH@Z',
+        '?finalize@UdongeActionStateView@th105@@QAEXH@Z',
+        '?finalize@YukariActionStateView@th105@@QAEXH@Z',
+        '?finalize@YuyukoActionStateView@th105@@QAEXH@Z',
+        '?finalize_sequence_entry@AliceFighterActionStateView@th105@@QAEXH@Z',
+        '?finalize_sequence_entry@IkuActionStateView@th105@@QAEXH@Z',
+        '?finalize_sequence_entry@PatchouliActionEntryView@th105@@QAEXH@Z',
+        '?finalize_sequence_entry@ReimuActionStatePreludeView@th105@@QAEXH@Z',
+        '?finalize_sequence_entry@ReimuFinalizationView@th105@@QAEXH@Z',
+        '?finalize_sequence_entry@YoumuActionStateView@th105@@QAEXH@Z',
+    )),
+    *((view, '?publish_texture_state@FighterTextureStateView@th105@@QAEXCF@Z') for view in (  # 0x0045F560
+        '?publish_texture_state@AliceFighterActionStateView@th105@@QAEXCF@Z',
+        '?publish_texture_state@IkuActionStateView@th105@@QAEXCF@Z',
+        '?publish_texture_state@PatchouliActionEntryView@th105@@QAEXCF@Z',
+        '?publish_texture_state@ReimuActionStatePreludeView@th105@@QAEXCF@Z',
+        '?publish_texture_state@ReimuFinalizationView@th105@@QAEXCF@Z',
+        '?publish_texture_state@YoumuActionStateView@th105@@QAEXCF@Z',
+        '?texture@AyaActionStateView@th105@@QAEXCF@Z',
+        '?texture@KomachiActionStateView@th105@@QAEXCF@Z',
+        '?texture@MarisaActionStateView@th105@@QAEXCF@Z',
+        '?texture@PatchouliActionStateView@th105@@QAEXCF@Z',
+        '?texture@RemiliaActionStateView@th105@@QAEXCF@Z',
+        '?texture@SakuyaActionStateView@th105@@QAEXCF@Z',
+        '?texture@SuikaActionStateView@th105@@QAEXCF@Z',
+        '?texture@TenshiActionStateView@th105@@QAEXCF@Z',
+        '?texture@UdongeActionStateView@th105@@QAEXCF@Z',
+        '?texture@YukariActionStateView@th105@@QAEXCF@Z',
+        '?texture@YuyukoActionStateView@th105@@QAEXCF@Z',
+    )),
+    # Concrete fighter and pooled object slots, followed by each manager's
+    # secondary-base preallocation and primary spawn slot. All use ECX
+    # unadjusted relative to the corresponding vtable's subobject.
+    ('?update_slot_28@Alice@@UAEXXZ',
+     '?dispatch_action_state@AliceFighterActionStateView@th105@@QAEXXZ'),  # 0x004E9F50
+    ('?finalize_action@Alice@@UAEXXZ',
+     '?initialize_action_entry@AliceActionEntryView@th105@@QAEXXZ'),  # 0x004F9850
+    ('?initialize_battle_state@Alice@@UAEXXZ',
+     '?reset_character_state@AliceRoundResetView@th105@@QAEHXZ'),  # 0x004F9800
+    ('?dispatch_input@Alice@@UAEXXZ',
+     '?dispatch_input@AliceInputPolicyView@th105@@UAEXXZ'),  # 0x004FACD0
+    ('?update_cpu_action_policy@Alice@@UAEXXZ',
+     '?update_cpu_action_policy@AliceCpuPolicyView@th105@@QAEXXZ'),  # 0x004F4B80
+    ('?update_control_mode@Alice@@UAEXXZ',
+     '?update_control_mode@AliceControlModeView@th105@@QAEXXZ'),  # 0x004F8E00
+    ('?handle_character_event@Alice@@UAEEH@Z',
+     '?handle_event_bridge@AliceEventView@th105@@QAEEH@Z'),  # 0x0050ED00
+    ('?update_slot_28@Aya@@UAEXXZ',
+     '?dispatch_action_state_vslot28@AyaActionStateView@th105@@QAEXXZ'),  # 0x00602250
+    ('?finalize_action@Aya@@UAEXXZ',
+     '?initialize_action_entry@AyaActionEntryView@th105@@UAEXXZ'),  # 0x00617000
+    ('?initialize_battle_state@Aya@@UAEXXZ',
+     '?reset_character_state@RemiliaAyaRoundResetView@th105@@QAEHXZ'),  # 0x00616FE0
+    ('?dispatch_input@Aya@@UAEXXZ',
+     '?dispatch_input@AyaInputPolicyView@th105@@UAEXXZ'),  # 0x00618660
+    ('?update_cpu_action_policy@Aya@@UAEXXZ',
+     '?update_cpu_action_policy@AyaCpuActionPolicyView@th105@@QAEXXZ'),  # 0x006126E0
+    ('?update_control_mode@Aya@@UAEXXZ',
+     '?update_control_mode@AyaControlModeView@th105@@QAEXXZ'),  # 0x00616800
+    ('?handle_character_event@Aya@@UAEEH@Z',
+     '?handle_event_bridge@AyaEventView@th105@@QAEEH@Z'),  # 0x006203B0
+    ('?update_slot_28@Iku@@UAEXXZ',
+     '?dispatch_action_state_vslot28@IkuActionStateView@th105@@QAEXXZ'),  # 0x00620920
+    ('?finalize_action@Iku@@UAEXXZ',
+     '?initialize_action_entry@IkuActionEntryView@th105@@UAEXXZ'),  # 0x0062FFF0
+    ('?initialize_battle_state@Iku@@UAEXXZ',
+     '?reset_character_state@IkuRoundResetView@th105@@QAEHXZ'),  # 0x0062FFC0
+    ('?dispatch_input@Iku@@UAEXXZ',
+     '?dispatch_input@IkuInputPolicyView@th105@@UAEXXZ'),  # 0x00631340
+    ('?update_cpu_action_policy@Iku@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Iku@@UAEXXZ',
+     '?update_control_mode@IkuControlModeView@th105@@QAEXXZ'),  # 0x0062F450
+    ('?handle_character_event@Iku@@UAEEH@Z',
+     '?handle_event_bridge@IkuEventView@th105@@QAEEH@Z'),  # 0x0063CCB0
+    ('?update_slot_28@Komachi@@UAEXXZ',
+     '?dispatch_action_state_vslot28@KomachiActionStateView@th105@@QAEXXZ'),  # 0x005E20E0
+    ('?finalize_action@Komachi@@UAEXXZ',
+     '?initialize_action_entry@KomachiActionEntryView@th105@@UAEXXZ'),  # 0x005F6700
+    ('?initialize_battle_state@Komachi@@UAEXXZ',
+     '?reset_character_state@KomachiRoundResetView@th105@@QAEHXZ'),  # 0x005F66D0
+    ('?dispatch_input@Komachi@@UAEXXZ',
+     '?dispatch_input@KomachiInputPolicyView@th105@@UAEXXZ'),  # 0x005F7AB0
+    ('?update_cpu_action_policy@Komachi@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Komachi@@UAEXXZ',
+     '?update_control_mode@KomachiControlModeView@th105@@QAEXXZ'),  # 0x005F6020
+    ('?handle_character_event@Komachi@@UAEEH@Z',
+     '?handle_event_bridge@KomachiEventView@th105@@QAEEH@Z'),  # 0x00601D20
+    ('?update_slot_28@Marisa@@UAEXXZ',
+     '?dispatch_action_state_vslot28@MarisaActionStateView@th105@@QAEXXZ'),  # 0x004A3710
+    ('?finalize_action@Marisa@@UAEXXZ',
+     '?initialize_action_entry@MarisaActionEntryView@th105@@UAEXXZ'),  # 0x004B89C0
+    ('?initialize_battle_state@Marisa@@UAEXXZ',
+     '?reset_character_state@MarisaRoundResetView@th105@@QAEHXZ'),  # 0x004B8980
+    ('?dispatch_input@Marisa@@UAEXXZ',
+     '?dispatch_input@MarisaInputPolicyView@th105@@UAEXXZ'),  # 0x004B9FA0
+    ('?update_cpu_action_policy@Marisa@@UAEXXZ',
+     '?update_cpu_action_policy@MarisaCpuPolicyView@th105@@QAEXXZ'),  # 0x004B4070
+    ('?update_control_mode@Marisa@@UAEXXZ',
+     '?update_control_mode@MarisaControlModeView@th105@@QAEXXZ'),  # 0x004B8280
+    ('?handle_character_event@Marisa@@UAEEH@Z',
+     '?handle_event_bridge@MarisaEventView@th105@@QAEEH@Z'),  # 0x004CA980
+    ('?update_slot_28@Patchouli@@UAEXXZ',
+     '?dispatch_action_state_vslot28@PatchouliActionStateView@th105@@QAEXXZ'),  # 0x0050F200
+    ('?finalize_action@Patchouli@@UAEXXZ',
+     '?initialize_action_entry@PatchouliActionEntryView@th105@@UAEXXZ'),  # 0x0051D650
+    ('?initialize_battle_state@Patchouli@@UAEXXZ',
+     '?reset_character_state@PatchouliRoundResetView@th105@@QAEHXZ'),  # 0x0051D5F0
+    ('?dispatch_input@Patchouli@@UAEXXZ',
+     '?dispatch_input@PatchouliInputPolicyView@th105@@UAEXXZ'),  # 0x0051EF60
+    ('?update_cpu_action_policy@Patchouli@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Patchouli@@UAEXXZ',
+     '?update_control_mode@PatchouliControlModeView@th105@@QAEXXZ'),  # 0x0051CB40
+    ('?handle_character_event@Patchouli@@UAEEH@Z',
+     '?handle_event_bridge@PatchouliEventView@th105@@QAEEH@Z'),  # 0x0052FDB0
+    ('?update_slot_28@Reimu@@UAEXXZ',
+     '?run_action_dispatch_root@ReimuActionStatePreludeView@th105@@QAEXXZ'),  # 0x00478FA0
+    ('?finalize_action@Reimu@@UAEXXZ',
+     '?initialize_action_entry@ReimuFinalizationView@th105@@UAEXXZ'),  # 0x00491C40
+    ('?initialize_battle_state@Reimu@@UAEXXZ',
+     '?reset_character_state@ReimuRoundResetView@th105@@QAEHXZ'),  # 0x00491BD0
+    ('?dispatch_input@Reimu@@UAEXXZ',
+     '?dispatch_input@ReimuInputPolicyView@th105@@UAEXXZ'),  # 0x00494810
+    ('?update_cpu_action_policy@Reimu@@UAEXXZ',
+     '?update_cpu_action_policy@ReimuCpuActionPolicyView@th105@@QAEXXZ'),  # 0x0048D390
+    ('?update_control_mode@Reimu@@UAEXXZ',
+     '?update_control_mode@ReimuControlModeView@th105@@QAEXXZ'),  # 0x00491450
+    ('?handle_character_event@Reimu@@UAEEH@Z',
+     '?handle_event_bridge@ReimuEventView@th105@@QAEEH@Z'),  # 0x004A3220
+    ('?update_slot_28@Remilia@@UAEXXZ',
+     '?dispatch_action_state_vslot28@RemiliaActionStateView@th105@@QAEXXZ'),  # 0x00545090
+    ('?finalize_action@Remilia@@UAEXXZ',
+     '?initialize_action_entry@RemiliaActionEntryView@th105@@UAEXXZ'),  # 0x00554D50
+    ('?initialize_battle_state@Remilia@@UAEXXZ',
+     '?reset_character_state@RemiliaAyaRoundResetView@th105@@QAEHXZ'),  # 0x00616FE0
+    ('?dispatch_input@Remilia@@UAEXXZ',
+     '?dispatch_input@RemiliaInputPolicyView@th105@@UAEXXZ'),  # 0x00556070
+    ('?update_cpu_action_policy@Remilia@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Remilia@@UAEXXZ',
+     '?update_control_mode@RemiliaControlModeView@th105@@QAEXXZ'),  # 0x005547F0
+    ('?handle_character_event@Remilia@@UAEEH@Z',
+     '?handle_event_bridge@RemiliaEventView@th105@@QAEEH@Z'),  # 0x0055D380
+    ('?update_slot_28@Sakuya@@UAEXXZ',
+     '?dispatch_action_state_vslot28@SakuyaActionStateView@th105@@QAEXXZ'),  # 0x004CADB0
+    ('?finalize_action@Sakuya@@UAEXXZ',
+     '?initialize_action_entry@SakuyaActionEntryView@th105@@UAEXXZ'),  # 0x004DE060
+    ('?initialize_battle_state@Sakuya@@UAEXXZ',
+     '?reset_character_state@SakuyaRoundResetView@th105@@QAEHXZ'),  # 0x004DE030
+    ('?dispatch_input@Sakuya@@UAEXXZ',
+     '?dispatch_input@SakuyaInputPolicyView@th105@@UAEXXZ'),  # 0x004DF4B0
+    ('?update_cpu_action_policy@Sakuya@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Sakuya@@UAEXXZ',
+     '?update_control_mode@SakuyaControlModeView@th105@@QAEXXZ'),  # 0x004DD7E0
+    ('?handle_character_event@Sakuya@@UAEEH@Z',
+     '?handle_event_bridge@SakuyaEventView@th105@@QAEEH@Z'),  # 0x004E9B40
+    ('?update_slot_28@Suika@@UAEXXZ',
+     '?dispatch_action_state_vslot28@SuikaActionStateView@th105@@QAEXXZ'),  # 0x00598990
+    ('?finalize_action@Suika@@UAEXXZ',
+     '?initialize_action_entry@SuikaActionEntryView@th105@@UAEXXZ'),  # 0x005AD4A0
+    ('?initialize_battle_state@Suika@@UAEXXZ',
+     '?reset_character_state@SuikaRoundResetView@th105@@QAEHXZ'),  # 0x005AD470
+    ('?dispatch_input@Suika@@UAEXXZ',
+     '?dispatch_input@SuikaInputPolicyView@th105@@UAEXXZ'),  # 0x005AED00
+    ('?update_cpu_action_policy@Suika@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Suika@@UAEXXZ',
+     '?update_control_mode@SuikaControlModeView@th105@@QAEXXZ'),  # 0x005AC680
+    ('?handle_character_event@Suika@@UAEEH@Z',
+     '?handle_event_bridge@SuikaEventView@th105@@QAEEH@Z'),  # 0x005BF7D0
+    ('?update_slot_28@Tenshi@@UAEXXZ',
+     '?dispatch_action_state_vslot28@TenshiActionStateView@th105@@QAEXXZ'),  # 0x0063D3E0
+    ('?finalize_action@Tenshi@@UAEXXZ',
+     '?initialize_action_entry@TenshiActionEntryView@th105@@UAEXXZ'),  # 0x0064A0A0
+    ('?initialize_battle_state@Tenshi@@UAEXXZ',
+     '?reset_character_state@TenshiRoundResetView@th105@@QAEHXZ'),  # 0x0064A000
+    ('?dispatch_input@Tenshi@@UAEXXZ',
+     '?dispatch_input@TenshiInputPolicyView@th105@@UAEXXZ'),  # 0x0064B7A0
+    ('?update_cpu_action_policy@Tenshi@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Tenshi@@UAEXXZ',
+     '?update_control_mode@TenshiControlModeView@th105@@QAEXXZ'),  # 0x00649330
+    ('?handle_character_event@Tenshi@@UAEEH@Z',
+     '?handle_event_bridge@TenshiEventView@th105@@QAEEH@Z'),  # 0x00659420
+    ('?update_slot_28@Udonge@@UAEXXZ',
+     '?dispatch_action_state_vslot28@UdongeActionStateView@th105@@QAEXXZ'),  # 0x005BFD50
+    ('?finalize_action@Udonge@@UAEXXZ',
+     '?initialize_action_entry@UdongeActionEntryView@th105@@QAEXXZ'),  # 0x005D0E60
+    ('?initialize_battle_state@Udonge@@UAEXXZ',
+     '?reset_character_state@UdongeRoundResetView@th105@@QAEHXZ'),  # 0x005D0E10
+    ('?dispatch_input@Udonge@@UAEXXZ',
+     '?dispatch_input@UdongeInputPolicyView@th105@@UAEXXZ'),  # 0x005D2C70
+    ('?update_cpu_action_policy@Udonge@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Udonge@@UAEXXZ',
+     '?update_control_mode@UdongeControlModeView@th105@@QAEXXZ'),  # 0x005D06F0
+    ('?handle_character_event@Udonge@@UAEEH@Z',
+     '?handle_event_bridge@UdongeEventView@th105@@QAEEH@Z'),  # 0x005E1C50
+    ('?update_slot_28@Youmu@@UAEXXZ',
+     '?dispatch_action_state_vslot28@YoumuActionStateView@th105@@QAEXXZ'),  # 0x00530200
+    ('?finalize_action@Youmu@@UAEXXZ',
+     '?initialize_action_entry@YoumuFighterActionEntryView@th105@@UAEXXZ'),  # 0x0053A1D0
+    ('?initialize_battle_state@Youmu@@UAEXXZ',
+     '?reset_character_state@YoumuRoundResetView@th105@@QAEHXZ'),  # 0x0053A160
+    ('?dispatch_input@Youmu@@UAEXXZ',
+     '?dispatch_input@YoumuInputPolicyView@th105@@UAEXXZ'),  # 0x0053B410
+    ('?update_cpu_action_policy@Youmu@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Youmu@@UAEXXZ',
+     '?update_control_mode@YoumuControlModeView@th105@@QAEXXZ'),  # 0x00539C40
+    ('?handle_character_event@Youmu@@UAEEH@Z',
+     '?handle_event_bridge@YoumuEventView@th105@@QAEEH@Z'),  # 0x00544BF0
+    ('?update_slot_28@Yukari@@UAEXXZ',
+     '?dispatch_action_state_vslot28@YukariActionStateView@th105@@QAEXXZ'),  # 0x0057B030
+    ('?finalize_action@Yukari@@UAEXXZ',
+     '?initialize_action_entry@YukariActionEntryView@th105@@UAEXXZ'),  # 0x0058A4F0
+    ('?initialize_battle_state@Yukari@@UAEXXZ',
+     '?reset_character_state@YukariRoundResetView@th105@@QAEHXZ'),  # 0x0058A470
+    ('?dispatch_input@Yukari@@UAEXXZ',
+     '?dispatch_input@YukariInputPolicyView@th105@@UAEXXZ'),  # 0x0058C2E0
+    ('?update_cpu_action_policy@Yukari@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Yukari@@UAEXXZ',
+     '?update_control_mode@YukariControlModeView@th105@@QAEXXZ'),  # 0x005893C0
+    ('?handle_character_event@Yukari@@UAEEH@Z',
+     '?handle_event_bridge@YukariEventView@th105@@QAEEH@Z'),  # 0x005983B0
+    ('?update_slot_28@Yuyuko@@UAEXXZ',
+     '?dispatch_action_state_vslot28@YuyukoActionStateView@th105@@QAEXXZ'),  # 0x0055D850
+    ('?finalize_action@Yuyuko@@UAEXXZ',
+     '?initialize_action_entry@YuyukoActionEntryView@th105@@UAEXXZ'),  # 0x0056C840
+    ('?initialize_battle_state@Yuyuko@@UAEXXZ',
+     '?reset_character_state@YuyukoRoundResetView@th105@@QAEHXZ'),  # 0x0056C810
+    ('?dispatch_input@Yuyuko@@UAEXXZ',
+     '?dispatch_input@YuyukoInputPolicyView@th105@@UAEXXZ'),  # 0x0056DEB0
+    ('?update_cpu_action_policy@Yuyuko@@UAEXXZ',
+     '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
+    ('?update_control_mode@Yuyuko@@UAEXXZ',
+     '?update_control_mode@YuyukoControlModeView@th105@@QAEXXZ'),  # 0x0056C170
+    ('?handle_character_event@Yuyuko@@UAEEH@Z',
+     '?handle_event_bridge@YuyukoEventView@th105@@QAEEH@Z'),  # 0x0057AB90
+    ('?update_slot_28@AliceObject@@UAEXXZ',
+     '?update_action_state@AliceObjectUpdateView@th105@@UAEXXZ'),  # 0x004FCAB0
+    ('?finalize_action@AliceObject@@UAEXXZ',
+     '?initialize_action_entry@AliceObjectEntryView@th105@@UAEXXZ'),  # 0x0050C1C0
+    ('?update_slot_28@AyaObject@@UAEXXZ',
+     '?update_action_state@AyaObjectActionView@th105@@UAEXXZ'),  # 0x0061A290
+    ('?finalize_action@AyaObject@@UAEXXZ',
+     '?initialize_action_entry@AyaObjectActionView@th105@@UAEXXZ'),  # 0x0061F0B0
+    ('?update_slot_28@IkuObject@@UAEXXZ',
+     '?update_action_state@IkuObjectUpdateView@th105@@UAEXXZ'),  # 0x00632C30
+    ('?finalize_action@IkuObject@@UAEXXZ',
+     '?initialize_action_entry@IkuObjectEntryView@th105@@UAEXXZ'),  # 0x0063B310
+    ('?update_slot_28@KomachiObject@@UAEXXZ',
+     '?update_action_state@KomachiObjectUpdateView@th105@@UAEXXZ'),  # 0x005F9420
+    ('?finalize_action@KomachiObject@@UAEXXZ',
+     '?initialize_action_entry@KomachiObjectEntryView@th105@@UAEXXZ'),  # 0x00600390
+    ('?update_slot_28@MarisaObject@@UAEXXZ',
+     '?update_action_state@MarisaObjectUpdateView@th105@@UAEXXZ'),  # 0x004BBE00
+    ('?finalize_action@MarisaObject@@UAEXXZ',
+     '?initialize_action_entry@MarisaObjectEntryView@th105@@UAEXXZ'),  # 0x004C8050
+    ('?update_slot_28@PatchouliObject@@UAEXXZ',
+     '?update_action_state@PatchouliObjectUpdateView@th105@@UAEXXZ'),  # 0x00520890
+    ('?finalize_action@PatchouliObject@@UAEXXZ',
+     '?initialize_action_entry@PatchouliObjectEntryView@th105@@UAEXXZ'),  # 0x0052D200
+    ('?update_slot_28@ReimuObject@@UAEXXZ',
+     '?dispatch_action_state@ReimuObject@reimu_object_model@th105@@UAEXXZ'),  # 0x00496540
+    ('?finalize_action@ReimuObject@@UAEXXZ',
+     '?initialize_action_entry@ReimuObjectActionEntryView@th105@@UAEXXZ'),  # 0x004A1CE0
+    ('?update_slot_28@RemiliaObject@@UAEXXZ',
+     '?update_action_state@RemiliaObjectUpdateView@th105@@UAEXXZ'),  # 0x00557690
+    ('?finalize_action@RemiliaObject@@UAEXXZ',
+     '?initialize_action_entry@RemiliaObjectEntryView@th105@@UAEXXZ'),  # 0x0055BE70
+    ('?update_slot_28@SakuyaObject@@UAEXXZ',
+     '?update_action_state@SakuyaObjectUpdateView@th105@@UAEXXZ'),  # 0x004E0D30
+    ('?finalize_action@SakuyaObject@@UAEXXZ',
+     '?initialize_action_entry@SakuyaObjectEntryView@th105@@UAEXXZ'),  # 0x004E8060
+    ('?update_slot_28@SuikaObject@@UAEXXZ',
+     '?update_action_state@SuikaObjectUpdateView@th105@@UAEXXZ'),  # 0x005B0460
+    ('?finalize_action@SuikaObject@@UAEXXZ',
+     '?initialize_action_entry@SuikaObjectEntryView@th105@@UAEXXZ'),  # 0x005BD380
+    ('?update_slot_28@TenshiObject@@UAEXXZ',
+     '?update_action_state@TenshiObjectUpdateView@th105@@UAEXXZ'),  # 0x0064CD50
+    ('?finalize_action@TenshiObject@@UAEXXZ',
+     '?initialize_action_entry@TenshiObjectEntryView@th105@@UAEXXZ'),  # 0x00657150
+    ('?update_slot_28@UdongeObject@@UAEXXZ',
+     '?update_action_state@UdongeObjectUpdateView@th105@@UAEXXZ'),  # 0x005D46C0
+    ('?finalize_action@UdongeObject@@UAEXXZ',
+     '?initialize_action_entry@UdongeObjectEntryView@th105@@UAEXXZ'),  # 0x005DF0E0
+    ('?update_slot_28@YoumuObject@@UAEXXZ',
+     '?update_action_state@YoumuObjectUpdateView@th105@@UAEXXZ'),  # 0x0053CEA0
+    ('?finalize_action@YoumuObject@@UAEXXZ',
+     '?initialize_action_entry@YoumuObjectActionEntryView@th105@@UAEXXZ'),  # 0x00543670
+    ('?update_slot_28@YukariObject@@UAEXXZ',
+     '?update_action_state@YukariObjectUpdateView@th105@@UAEXXZ'),  # 0x0058DB80
+    ('?finalize_action@YukariObject@@UAEXXZ',
+     '?initialize_action_entry@YukariObjectEntryView@th105@@UAEXXZ'),  # 0x005964C0
+    ('?update_slot_28@YuyukoObject@@UAEXXZ',
+     '?update_action_state@YuyukoObjectUpdateView@th105@@UAEXXZ'),  # 0x0056F700
+    ('?finalize_action@YuyukoObject@@UAEXXZ',
+     '?initialize_action_entry@YuyukoObjectEntryView@th105@@UAEXXZ'),  # 0x00578000
+    ('?preallocate_object_pool@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@ReimuObjectManagerBase@th105@@QAEXI@Z'),  # 0x004936D0
+    ('?spawn_object@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@ReimuObjectManager@th105@@QAEPAVReimuObject@@PAV3@0HMMCEPBIH@Z'),  # 0x004938D0
+    ('?preallocate_object_pool@?$TObjectManagerBase@VMarisaObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@MarisaObjectManagerBase@th105@@QAEXI@Z'),  # 0x004B9C90
+    ('?spawn_object@?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@MarisaObjectManager@th105@@QAEPAVMarisaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x004B9DB0
+    ('?preallocate_object_pool@?$TObjectManagerBase@VSakuyaObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@SakuyaObjectManagerBase@th105@@QAEXI@Z'),  # 0x004DF1B0
+    ('?spawn_object@?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@SakuyaObjectManager@th105@@QAEPAVSakuyaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x004DF2C0
+    ('?preallocate_object_pool@?$TObjectManagerBase@VAliceObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@AliceObjectManagerBase@th105@@QAEXI@Z'),  # 0x004FA9C0
+    ('?spawn_object@?$CharacterObjectManager@VAlice@@VAliceObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@AliceObjectManager@th105@@QAEPAVAliceObject@@PAV3@0HMMCEPBIH@Z'),  # 0x004FAAD0
+    ('?preallocate_object_pool@?$TObjectManagerBase@VPatchouliObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@PatchouliObjectManagerBase@th105@@QAEXI@Z'),  # 0x0051EC60
+    ('?spawn_object@?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@PatchouliObjectManager@th105@@QAEPAVPatchouliObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0051ED70
+    ('?preallocate_object_pool@?$TObjectManagerBase@VYoumuObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@YoumuObjectManagerBase@th105@@QAEXI@Z'),  # 0x0053B020
+    ('?spawn_object@?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@YoumuObjectManager@th105@@QAEPAVYoumuObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0053B1C0
+    ('?preallocate_object_pool@?$TObjectManagerBase@VRemiliaObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@RemiliaObjectManagerBase@th105@@QAEXI@Z'),  # 0x00555D70
+    ('?spawn_object@?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@RemiliaObjectManager@th105@@QAEPAVRemiliaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x00555E80
+    ('?preallocate_object_pool@?$TObjectManagerBase@VYuyukoObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@YuyukoObjectManagerBase@th105@@QAEXI@Z'),  # 0x0056DBA0
+    ('?spawn_object@?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@YuyukoObjectManager@th105@@QAEPAVYuyukoObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0056DCB0
+    ('?preallocate_object_pool@?$TObjectManagerBase@VYukariObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@YukariObjectManagerBase@th105@@QAEXI@Z'),  # 0x0058BD00
+    ('?spawn_object@?$CharacterObjectManager@VYukari@@VYukariObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@YukariObjectManager@th105@@QAEPAVYukariObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0058BF80
+    ('?preallocate_object_pool@?$TObjectManagerBase@VSuikaObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@SuikaObjectManagerBase@th105@@QAEXI@Z'),  # 0x005AEA00
+    ('?spawn_object@?$CharacterObjectManager@VSuika@@VSuikaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@SuikaObjectManager@th105@@QAEPAVSuikaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x005AEB10
+    ('?preallocate_object_pool@?$TObjectManagerBase@VUdongeObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@UdongeObjectManagerBase@th105@@QAEXI@Z'),  # 0x005D2950
+    ('?spawn_object@?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@UdongeObjectManager@th105@@QAEPAVUdongeObject@@PAV3@0HMMCEPBIH@Z'),  # 0x005D2A80
+    ('?preallocate_object_pool@?$TObjectManagerBase@VKomachiObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@KomachiObjectManagerBase@th105@@QAEXI@Z'),  # 0x005F77B0
+    ('?spawn_object@?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@KomachiObjectManager@th105@@QAEPAVKomachiObject@@PAV3@0HMMCEPBIH@Z'),  # 0x005F78C0
+    ('?preallocate_object_pool@?$TObjectManagerBase@VAyaObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@AyaObjectManagerBase@th105@@QAEXI@Z'),  # 0x00618180
+    ('?spawn_object@?$CharacterObjectManager@VAya@@VAyaObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@AyaObjectManager@th105@@QAEPAVAyaObject@@PAV3@0HMMCEPBIH@Z'),  # 0x00618470
+    ('?preallocate_object_pool@?$TObjectManagerBase@VIkuObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@IkuObjectManagerBase@th105@@QAEXI@Z'),  # 0x00631030
+    ('?spawn_object@?$CharacterObjectManager@VIku@@VIkuObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@IkuObjectManager@th105@@QAEPAVIkuObject@@PAV3@0HMMCEPBIH@Z'),  # 0x00631140
+    ('?preallocate_object_pool@?$TObjectManagerBase@VTenshiObject@@VCharacterObject@@@@QAEXI@Z',
+     '?preallocate_object_pool@TenshiObjectManagerBase@th105@@QAEXI@Z'),  # 0x0064B400
+    ('?spawn_object@?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@UAEPAVCharacterObject@@PAV2@0HMMCEPBIH@Z',
+     '?spawn_object@TenshiObjectManager@th105@@QAEPAVTenshiObject@@PAV3@0HMMCEPBIH@Z'),  # 0x0064B580
     ('?set_action@AnimationObject@@UAEXF@Z',
      '?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z'),  # 0x00435200
     ('?set_action_sequence@AnimationObject@@UAEXFH@Z',
@@ -964,7 +1827,7 @@ def main():
         '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL', '/DTH105_DS_BUFFER_ELSEWHERE',
         '/DTH105_BGM_RUNTIME_ELSEWHERE', '/DTH105_PAT_RECORD_LIFETIME_ELSEWHERE',
         '/DTH105_INPUT_SELECTION_RUNTIME_ELSEWHERE', '/DTH105_MENU_CURSOR_BINDINGS_ELSEWHERE',
-        '/DTH105_SPELL_CARD_CSV_LOAD_ELSEWHERE',
+        '/DTH105_SPELL_CARD_CSV_LOAD_ELSEWHERE', '/DTH105_CHARACTER_EX_LIFETIME_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

@@ -1,7 +1,5 @@
 namespace th105 {
 
-namespace {
-
 // This is intentionally a prefix view rather than a second Fighter layout.
 // The four fields and their offsets are independently observed in the shared
 // position integrator and in the target helper at 0x00459970.
@@ -17,8 +15,6 @@ struct FighterMotionResetView {
 
 typedef char FighterMotionResetView_size_must_be_0x104[
     sizeof(FighterMotionResetView) == 0x104 ? 1 : -1];
-
-} // namespace
 
 void FighterMotionResetView::Fighter_zero_velocity_acceleration()
 {

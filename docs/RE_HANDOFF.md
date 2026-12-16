@@ -11,8 +11,10 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 10
-unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
+The latest VC8 SP1 `/GL` compile succeeded. The factory now resolves in the
+application graph, exposing the roster leaves: LTCG reports `LNK1120: 790
+unresolved externals` and no duplicate definitions. **No rebuilt game EXE exists**.
+The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
 add real providers and do not force unresolved symbols. See the README for
@@ -126,12 +128,22 @@ with the rebuilt binary separately from exact comparisons.
    constructors allocate the matching `0x68` object managers. Pooled objects
    now share the real `CharacterObjectEx` lifetime, including the parent/child
    deque and the manager callback at `+0x40`. Factory, ctor, teardown and pool
-   comparisons pass in `build/game-link/roster-owners/`. The application still
-   needs the concrete fighter and object vtable providers and each manager's
-   spawn/preallocation edges before it can use the factory. Its next call,
-   `Fighter::initialize_fighter_spell_resources` at `0x00463070`, already
-   resolves to the PAT, wave, filtered spell CSV, face and cut-in loaders
-   (`build/game-link/fighter-resources/`).
+   comparisons pass in `build/game-link/roster-owners/`, including all fifteen
+   instantiations of the folded release helper at `0x0056D8F0`. The application
+   roots the concrete fighter and object vtables and the manager spawn and
+   preallocation paths. Its next call, `Fighter::initialize_fighter_spell_resources`
+   at `0x00463070`, resolves to the PAT, wave, filtered spell CSV, face and cut-in
+   loaders (`build/game-link/fighter-resources/`).
+
+   Continue with shared leaves rather than one decoration at a time. The first
+   roster-rooted link reported 1,154 unresolved externals. Binding the same-ABI
+   motion, sequence, stage-height and event helpers brought that down to 790;
+   the private `callee-groups.txt` in `build/game-link/roster-owners/` groups the
+   latest link by each consumer's canonical REL32 destinations. The main open
+   groups include fighter-owned spawns (`0x00465190`), command gates, the checked
+   sequence accessor (`0x004399C0`), and parented/unparented object spawns.
+   Camera operands at `0x006FBCCC..0x006FBCD4` belong to the live battle-pair
+   state, not three independent zero-initialized globals.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the
