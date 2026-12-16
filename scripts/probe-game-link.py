@@ -3,6 +3,7 @@
 import argparse
 import os
 from pathlib import Path
+import shutil
 import struct
 import subprocess
 
@@ -128,12 +129,35 @@ def write_game_resources(path):
     path.write_bytes(blob)
 
 
+def build_dx_imports(dlltool):
+    # GNU long import members can make VC8 emit an empty import table. Use
+    # short COFF members with undecorated DLL exports and stdcall COFF names.
+    imports = {
+        'd3d9': ['Direct3DCreate9@4'],
+        'd3dx9_33': ['D3DXCreateEffect@36', 'D3DXCreateTexture@32',
+                     'D3DXVec2Hermite@24', 'D3DXVec2Normalize@8'],
+    }
+    libraries = []
+    for dll, entries in imports.items():
+        definition = OUT / f'{dll}.def'
+        library = OUT / f'{dll}.lib'
+        definition.write_text(f'LIBRARY {dll}.dll\nEXPORTS\n' + '\n'.join(entries) + '\n', encoding='ascii')
+        subprocess.run([dlltool, '-m', 'i386', '-k', '-d', str(definition), '-l', str(library)],
+                       check=True, timeout=30)
+        libraries.append(library)
+    return libraries
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--dx-lib-dir', type=Path, default=Path('/usr/i686-w64-mingw32/lib'),
-                        help='directory with x86 MinGW DirectX import libraries')
+                        help='directory with x86 MinGW DirectInput data and GUID archives')
+    parser.add_argument('--dlltool', default=shutil.which('llvm-dlltool') or shutil.which('llvm-dlltool-18'),
+                        help='LLVM dlltool used to generate VC8-compatible Direct3D import libraries')
     args = parser.parse_args()
-    dx_libs = [args.dx_lib_dir.resolve() / f'lib{name}.a' for name in ('d3d9', 'd3dx9_33', 'dinput8', 'dxguid', 'dsound')]
+    if not args.dlltool:
+        parser.error('install LLVM dlltool or supply --dlltool')
+    dx_libs = [args.dx_lib_dir.resolve() / f'lib{name}.a' for name in ('dinput8', 'dxguid')]
     for lib in dx_libs:
         if not lib.is_file():
             parser.error(f'missing x86 import library: {lib}')
@@ -145,6 +169,7 @@ def main():
     objects.mkdir(parents=True, exist_ok=True)
     image = OUT / 'th105-game.exe'
     image.unlink(missing_ok=True)
+    dx_libs.extend(build_dx_imports(args.dlltool))
     resources = OUT / 'th105.res'
     write_game_resources(resources)
     code = run(msvc / 'bin/cl.exe', [

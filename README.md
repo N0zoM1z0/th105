@@ -47,10 +47,11 @@ Copyrighted executables and game data are not included.
 ## Experimental game link
 
 `scripts/repo-python scripts/probe-game-link.py` compiles the startup graph and
-attempts a real Windows executable link. It currently stops at unresolved
-providers; the exact-match DLLs are not playable builds. See the
-[current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage) for the link log
-and the original archives needed for a runtime smoke test.
+attempts a real Windows executable link. It requires LLVM dlltool and x86
+MinGW DirectInput data and GUID archives; see `--dlltool` and `--dx-lib-dir`.
+The probe currently stops at unresolved providers, and the exact-match DLLs
+are not playable builds. See the [current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage)
+for the link log and the original archives needed for a runtime smoke test.
 
 ## Workflow status
 

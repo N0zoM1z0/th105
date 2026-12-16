@@ -13,9 +13,10 @@ scripts/repo-python scripts/probe-game-link.py
 
 This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
-forces unresolved references. It expects the x86 MinGW DirectX import
-libraries (see `--dx-lib-dir`). The current 75-source selection compiles,
-but LINK ends with 247 unresolved references and produces no game EXE. Use
+forces unresolved references. It uses x86 MinGW DirectInput data and GUID
+archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
+(`--dlltool`). The current 75-source selection compiles, but LINK ends with
+247 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -72,11 +73,15 @@ by startup and shutdown, without pulling in the unfinished Ogg source view.
 The standalone Wine smoke created a primary buffer and played PCM from a
 secondary buffer before clearing the owner (`build/game-link/directsound/smoke-run.log`).
 
-Fix the Direct3D import libraries before attempting a game launch: VC8
-accepted a GNU `dsound` import archive but emitted an empty import table for
-that DLL; the smoke worked after switching to a short COFF import library.
-Render and audio playback ownership and the remaining scene shells still
-need work. The end-to-end smoke must reach the title menu and a local match.
+VC8 accepted a GNU `dsound` import archive but emitted an empty import table
+for that DLL. The DirectSound smoke worked after switching to short COFF.
+The probe now generates short COFF libraries for `d3d9.dll` and `d3dx9_33.dll`.
+A separate VC8 smoke matched all five target imports by name and called them
+under Wine (`build/game-link/dx-imports/`).
+
+Next, wire the renderer and texture service to real storage and providers.
+Audio playback and the remaining scene shells still need work. The end-to-end
+smoke must reach the title menu and a local match.
 
 ## Paused: last function match
 
