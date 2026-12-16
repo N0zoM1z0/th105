@@ -1,160 +1,23 @@
-// JP1.06a Character constructor-facing source, canonical exact557 bytes.
-// Actual CSprite owns its initializing handle through CSpriteBase.
-// Full roster subtype/opaque cleanup bodies are not claimed.
-#include "battle/AttackObject.hpp"
+#include "Character.hpp"
 #include "battle/CharacterWaveHandle.hpp"
-#include "characters/CharacterSpellResource.hpp"
-#include "battle/GameMode.hpp"
-#include "battle/SpellData.hpp"
-#include "battle/PatResourceContracts.hpp"
-#include "ui/ProfileDeckResourceLifetime.hpp"
-#include "ui/DesignBaseLifetime.hpp"
-
-#include <new>
-#include <stddef.h>
-#include <vector>
-#include <map>
 
 namespace th105 {
 
-struct SequenceController14 {
-    unsigned unknown_00;
-    void **slots_04;
-    unsigned capacity_08;
-    unsigned head_0c;
-    unsigned count_10;
-    SequenceController14() : slots_04(0), capacity_08(0), head_0c(0), count_10(0) {}
-    ~SequenceController14();
-};
-
-struct OwnedDeque65c {
-    unsigned unknown_00;
-    void **blocks_04;
-    unsigned capacity_08;
-    unsigned head_0c;
-    unsigned count_10;
-    OwnedDeque65c() : blocks_04(0), capacity_08(0), head_0c(0), count_10(0) {}
-    ~OwnedDeque65c();
-};
-
-// Actual render-history owner occupies14 bytes;688 belongs to Character.
-struct CharacterPhaseRender14 {
-    CharacterPhaseRender14();
-    ~CharacterPhaseRender14();
-    unsigned char storage_00[0x14];
-};
-
-struct ScalarDeque68c {
-    unsigned unknown_00;
-    void **blocks_04;
-    unsigned capacity_08;
-    unsigned head_0c;
-    unsigned count_10;
-    ScalarDeque68c() : blocks_04(0), capacity_08(0), head_0c(0), count_10(0) {}
-    ~ScalarDeque68c();
-};
-
-struct ShortDeque710 {
-    unsigned unknown_00;
-    short **blocks_04;
-    unsigned capacity_08;
-    unsigned head_0c;
-    unsigned count_10;
-    ShortDeque710() : blocks_04(0), capacity_08(0), head_0c(0), count_10(0) {}
-    ~ShortDeque710();
-};
-
-struct SpriteHandleResource98 {
-    unsigned handle_00;
-    CSprite sprite_04;
-    SpriteHandleResource98() : handle_00(0), sprite_04() {}
-    ~SpriteHandleResource98();
-};
-typedef char SpriteHandleResource98_size[sizeof(SpriteHandleResource98) == 0x98 ? 1 : -1];
-
-typedef std::map<int, PatGroup *> ActionTree0c;
-
-class CharacterConstructorView : public ::AttackObject {
-public:
-    CharacterConstructorView(const MatchSetup::Side *setup);
-    virtual ~CharacterConstructorView() = 0;
-
-public:
-    int character_key_330;
-    unsigned char option_334;
-    unsigned char option_335;
-    unsigned char reserved_336[2];
-    unsigned word_338;
-    CSprite sprite_33c;
-    SpriteHandleResource98 resource_3d0;
-    unsigned char reserved_468[0x88];
-    CharacterSpellResources spell_data_4f0;
-    short counter_558;
-    signed char state_55a;
-    signed char state_55b;
-    SequenceController14 sequence_55c;
-    CSprite sprite_570;
-    unsigned char scalar_table_604[0x20];
-    unsigned char reserved_624[0x28];
-    int statistic_candidate_64c;
-    int post_value_650;
-    unsigned char byte_654;
-    unsigned char byte_655;
-    unsigned char reserved_656[2];
-    void *owned_manager_658;
-    OwnedDeque65c owned_deque_65c;
-    unsigned field_670;
-    CharacterPhaseRender14 subobject_674;
-    unsigned unknown_688;
-    ScalarDeque68c scalar_deque_68c;
-    short word_6a0;
-    unsigned char byte_6a2;
-    unsigned char byte_6a3;
-    float value_6a4;
-    float value_6a8;
-    float value_6ac;
-    void *transition_link_6b0;
-    unsigned char reserved_6b4[0x5c];
-    ShortDeque710 history_710;
-    int field_724;
-    int field_728;
-    signed char state_72c;
-};
-
-typedef char CharacterPhaseSize[sizeof(CharacterPhaseRender14)==0x14?1:-1];
-typedef char CharacterSpellSize[sizeof(CharacterSpellResources)==0x68?1:-1];
-typedef char C0[offsetof(CharacterConstructorView, character_key_330) == 0x330 ? 1 : -1];
-typedef char C1[offsetof(CharacterConstructorView, sprite_33c) == 0x33c ? 1 : -1];
-typedef char C2[offsetof(CharacterConstructorView, resource_3d0) + offsetof(SpriteHandleResource98, sprite_04) == 0x3d4 ? 1 : -1];
-typedef char C3[offsetof(CharacterConstructorView, spell_data_4f0) == 0x4f0 ? 1 : -1];
-typedef char C4[offsetof(CharacterConstructorView, sequence_55c) == 0x55c ? 1 : -1];
-typedef char C5[offsetof(CharacterConstructorView, sprite_570) == 0x570 ? 1 : -1];
-typedef char C6[offsetof(CharacterConstructorView, owned_deque_65c) == 0x65c ? 1 : -1];
-typedef char C7[offsetof(CharacterConstructorView, subobject_674) == 0x674 ? 1 : -1];
-typedef char C8[offsetof(CharacterConstructorView, scalar_deque_68c) == 0x68c ? 1 : -1];
-typedef char C9[offsetof(CharacterConstructorView, history_710) == 0x710 ? 1 : -1];
-typedef char CA[offsetof(CharacterConstructorView, state_72c) == 0x72c ? 1 : -1];
-
-} // namespace th105
-
-
-namespace th105 {
-
-CharacterConstructorView::CharacterConstructorView(const MatchSetup::Side *setup)
-    : word_338(0)
+Character::Character(const MatchSetup::Side *setup)
+    : texture_338(0)
 {
-    // These are Character-owned pointers embedded in AttackObject storage.
-    *reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(this) + 0x16c) = this;
-    *reinterpret_cast<void **>(reinterpret_cast<unsigned char *>(this) + 0x168) = this;
+    // AttackObject exposes these slots through several typed runtime views.
+    state_158.related_014 = this;
+    state_158.owner_010 = this;
 
-    ActionTree0c *tree = new ActionTree0c;
-    *reinterpret_cast<ActionTree0c **>(reinterpret_cast<unsigned char *>(this) + 0x160) = tree;
+    CharacterActionTree *tree = new CharacterActionTree;
+    *reinterpret_cast<CharacterActionTree **>(reinterpret_cast<unsigned char *>(this) + 0x160) = tree;
 
-    std::vector<DesignTextureHandle> *triplet = new std::vector<DesignTextureHandle>;
-    *reinterpret_cast<std::vector<DesignTextureHandle> **>(reinterpret_cast<unsigned char *>(this) + 0x130) = triplet;
+    std::vector<DesignTextureHandle> *textures = new std::vector<DesignTextureHandle>;
+    *reinterpret_cast<std::vector<DesignTextureHandle> **>(reinterpret_cast<unsigned char *>(this) + 0x130) = textures;
 
-    CharacterWaveHandle4 *elements = new CharacterWaveHandle4[64];
-    *reinterpret_cast<CharacterWaveHandle4 **>(reinterpret_cast<unsigned char *>(this) + 0x164) = elements;
+    CharacterWaveHandle4 *waves = new CharacterWaveHandle4[64];
+    *reinterpret_cast<CharacterWaveHandle4 **>(reinterpret_cast<unsigned char *>(this) + 0x164) = waves;
 
     transition_link_6b0 = 0;
 

@@ -108,8 +108,13 @@ with the rebuilt binary separately from exact comparisons.
    stack argument unchanged to `0x00462AB0`, which reads fields from
    `MatchSetup::Side`. All fifteen now declare that pointer type; their constructor
    units and the factory still compare exact (`build/game-link/roster-abi/`). The
-   roster still needs real `Character`/`CharacterEx` lifetimes and virtuals before
-   the factory can use those constructors.
+   `src/characters/Character.hpp` now supplies one abstract `0x730` base for
+   construction and destruction. It owns the spell queues, render history, and
+   cut-in sprite; the destructor releases wave handles through the linked audio
+   owner. Constructor `0x00462AB0`, destructor `0x00462CE0` (including its cold
+   tails), and cut-in teardown `0x00465420` compare exact. The roster allocation
+   paths still need this base's virtual providers, the `0x7A4` `CharacterEx` layer,
+   and each concrete fighter and object-manager lifetime.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

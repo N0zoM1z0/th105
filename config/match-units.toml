@@ -3564,7 +3564,7 @@ notes = "TH105 1.06a Alice lifecycle-root constructor seed. Current IDA proves C
 address = "0x004FAC40"
 symbol_base = "Alice_ctor"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0AliceCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0AliceObjectManager@th105@@QAE@PAVAlice@1@@Z=0x004FAA40",
 ]
@@ -8596,7 +8596,7 @@ notes = "TH105 1.06a roster-character constructor family. Twelve standard 126-by
 address = "0x00493A40"
 symbol_base = "??0Reimu@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0ReimuObjectManager@th105@@QAE@PAVReimu@1@@Z=0x00493750",
 ]
@@ -8610,7 +8610,7 @@ dir32_targets = [
 address = "0x004B9F20"
 symbol_base = "??0Marisa@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0MarisaObjectManager@th105@@QAE@PAVMarisa@1@@Z=0x004B9D10",
 ]
@@ -8624,7 +8624,7 @@ dir32_targets = [
 address = "0x004DF430"
 symbol_base = "??0Sakuya@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0SakuyaObjectManager@th105@@QAE@PAVSakuya@1@@Z=0x004DF230",
 ]
@@ -8638,7 +8638,7 @@ dir32_targets = [
 address = "0x0051EEE0"
 symbol_base = "??0Patchouli@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0PatchouliObjectManager@th105@@QAE@PAVPatchouli@1@@Z=0x0051ECE0",
 ]
@@ -8652,7 +8652,7 @@ dir32_targets = [
 address = "0x00555FF0"
 symbol_base = "??0Remilia@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0RemiliaObjectManager@th105@@QAE@PAVRemilia@1@@Z=0x00555DF0",
 ]
@@ -8666,7 +8666,7 @@ dir32_targets = [
 address = "0x0056DE30"
 symbol_base = "??0Yuyuko@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0YuyukoObjectManager@th105@@QAE@PAVYuyuko@1@@Z=0x0056DC20",
 ]
@@ -8680,7 +8680,7 @@ dir32_targets = [
 address = "0x0058C0F0"
 symbol_base = "??0Yukari@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0YukariObjectManager@th105@@QAE@PAVYukari@1@@Z=0x0058BD80",
 ]
@@ -8694,7 +8694,7 @@ dir32_targets = [
 address = "0x005AEC80"
 symbol_base = "??0Suika@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0SuikaObjectManager@th105@@QAE@PAVSuika@1@@Z=0x005AEA80",
 ]
@@ -8708,7 +8708,7 @@ dir32_targets = [
 address = "0x005D2BF0"
 symbol_base = "??0Udonge@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0UdongeObjectManager@th105@@QAE@PAVUdonge@1@@Z=0x005D29D0",
 ]
@@ -8722,7 +8722,7 @@ dir32_targets = [
 address = "0x005F7A30"
 symbol_base = "??0Komachi@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0KomachiObjectManager@th105@@QAE@PAVKomachi@1@@Z=0x005F7830",
 ]
@@ -8736,7 +8736,7 @@ dir32_targets = [
 address = "0x006185E0"
 symbol_base = "??0Aya@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0AyaObjectManager@th105@@QAE@PAVAya@1@@Z=0x00618200",
 ]
@@ -8750,7 +8750,7 @@ dir32_targets = [
 address = "0x0064B6F0"
 symbol_base = "??0Tenshi@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0TenshiObjectManager@th105@@QAE@PAVTenshi@1@@Z=0x0064B480",
 ]
@@ -8764,7 +8764,7 @@ dir32_targets = [
 address = "0x006312B0"
 symbol_base = "??0Iku@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
-  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0IkuObjectManager@th105@@QAE@PAVIku@1@@Z=0x006310B0",
 ]
@@ -26388,11 +26388,11 @@ enable_gs = true
 notes = "Complete465420 Fighter cutin resource destruction; actual0x94 sprite lifetime plus guarded release and clear."
 [[units.exact-first-fighter-cutin-lifetime.functions]]
 address = "0x00465420"
-symbol_base = "??1FighterCutinLifetime@th105@@QAE@XZ"
+symbol_base = "??1CharacterSpriteResource98@th105@@QAE@XZ"
 rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
 dir32_targets = [
  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
- "__ehhandler$??1FighterCutinLifetime@th105@@QAE@XZ=__ehhandler$??1ScenarioRenderEntry9C@th105@@QAE@XZ",
+ "__ehhandler$??1CharacterSpriteResource98@th105@@QAE@XZ=__ehhandler$??1ScenarioRenderEntry9C@th105@@QAE@XZ",
  "??_7IColor@@6B@=??_7IColor@@6B@",
  "___security_cookie=___security_cookie",
 ]
@@ -28355,11 +28355,11 @@ notes = "Canonical exact557-byte Character base constructor with typed setup, re
 
 [[units.exact-first-character-constructor.functions]]
 address = "0x00462AB0"
-symbol_base = "??0CharacterConstructorView@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z"
 rel32_targets = [
  "??0AttackObject@@QAE@XZ=0x0045FA30",
  "??0ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E880",
- "??0CharacterPhaseRender14@th105@@QAE@XZ=0x0045AC00",
+ "??0FighterPhaseRenderState@th105@@QAE@XZ=0x0045AC00",
  "??2@YAPAXI@Z=0x00689DCB",
  "?_Buynode@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@IAEPAU_Node@?$_Tree_nod@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@2@XZ=0x00420A40",
  "??_U@YAPAXI@Z=0x00665B8A",
@@ -28395,24 +28395,27 @@ notes = "Exact 905-byte Character destructor with the checked-deque tail paths. 
 
 [[units.exact-first-character-destructor.functions]]
 address = "0x00462CE0"
-symbol_base = "??1CharacterDestructionView@th105@@UAE@XZ"
+symbol_base = "??1Character@th105@@UAE@XZ"
 rel32_targets = [
  "__invalid_parameter_noinfo=0x0068A143",
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?_Xran@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@KAXXZ=0x0040C350",
  "?erase@?$vector@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@UDesignTextureHandle@th105@@V?$allocator@UDesignTextureHandle@th105@@@std@@@2@V32@0@Z=0x0040C270",
  "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90",
- "?release_handle@OpaqueWaveHandleService@th105@@QAEEI@Z=0x00401BD0",
+ "?release_handle@WaveServiceLifetime@th105@@QAEEI@Z=0x00401BD0",
  "??_V@YAXPAX@Z=0x0068AA26",
  "??3@YAXPAX@Z=0x006898EA",
  "?erase@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@V312@0@Z=0x0043D270",
  "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
  "?_Tidy@?$deque@UPatGroup@th105@@V?$allocator@UPatGroup@th105@@@std@@@std@@IAEXXZ=0x00461AF0",
- "?_Tidy@?$deque@UCharacterSequenceRecord98@th105@@V?$allocator@UCharacterSequenceRecord98@th105@@@std@@@std@@IAEXXZ=0x0045FC80",
+ "?_Tidy@?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@IAEXXZ=0x0045FC80",
  "?clear_resources@CharacterSpellResources@th105@@QAEXXZ=0x004321A0",
  "??1ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E900",
  "??1CharacterSpriteResource98@th105@@QAE@XZ=0x00465420",
  "?_Xran@?$deque@IV?$allocator@I@std@@@std@@KAXXZ=0x00431610",
+]
+dir32_targets = [
+ "?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=?g_wave_handle_service@th105@@3UOpaqueWaveHandleService@1@A",
 ]
 
 [units.exact-first-network-replay-consumer]

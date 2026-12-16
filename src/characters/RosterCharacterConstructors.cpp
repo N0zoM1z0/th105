@@ -2,10 +2,10 @@
 
 namespace th105 {
 
-class Character {
+class StandardRosterCtorPrefix {
 public:
-    Character(const MatchSetup::Side *setup);
-    virtual ~Character();
+    StandardRosterCtorPrefix(const MatchSetup::Side *setup);
+    virtual ~StandardRosterCtorPrefix();
 protected:
     unsigned char unknown_004[0x134];
     float field_138;
@@ -21,11 +21,11 @@ public:                                                                      \
 private:                                                                     \
     unsigned char storage_00[0x68];                                          \
 };                                                                           \
-class Name : public Character {                                              \
+class Name : public StandardRosterCtorPrefix {                                              \
 public:                                                                      \
     Name(const MatchSetup::Side *setup);                                    \
 };                                                                           \
-Name::Name(const MatchSetup::Side *setup) : Character(setup)                 \
+Name::Name(const MatchSetup::Side *setup) : StandardRosterCtorPrefix(setup)                 \
 {                                                                            \
     owned_manager_658 = new Name##ObjectManager(this);                       \
 }
@@ -50,11 +50,11 @@ public:
 private:
     unsigned char storage_00[0x68];
 };
-class Iku : public Character {
+class Iku : public StandardRosterCtorPrefix {
 public:
     Iku(const MatchSetup::Side *setup);
 };
-Iku::Iku(const MatchSetup::Side *setup) : Character(setup)
+Iku::Iku(const MatchSetup::Side *setup) : StandardRosterCtorPrefix(setup)
 {
     field_138 = -6.0f;
     owned_manager_658 = new IkuObjectManager(this);

@@ -15,10 +15,10 @@ private:
     unsigned char storage_00[0x68];
 };
 
-class Character {
+class AliceCtorPrefix {
 public:
-    Character(const MatchSetup::Side *setup);
-    virtual ~Character();
+    AliceCtorPrefix(const MatchSetup::Side *setup);
+    virtual ~AliceCtorPrefix();
 
 protected:
     unsigned char unknown_004[0x134];
@@ -27,13 +27,13 @@ protected:
     AliceObjectManager *owned_manager_658;
 };
 
-class Alice : public Character {
+class Alice : public AliceCtorPrefix {
 public:
     Alice(const MatchSetup::Side *setup);
 };
 
 Alice::Alice(const MatchSetup::Side *setup)
-    : Character(setup)
+    : AliceCtorPrefix(setup)
 {
     field_138 = -6.0f;
     owned_manager_658 = new AliceObjectManager(this);
