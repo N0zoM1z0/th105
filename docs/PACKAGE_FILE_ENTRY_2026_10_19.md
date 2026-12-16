@@ -169,8 +169,14 @@ traces and selected comparison. Widening the unqualified successor address
 for comparison against zero already produces the memory `cmp` before
 `Color`, so that form does not spend a register. An unsigned sign-bit bias
 keeps a separate EDX load even without `volatile`, but neither it nor the
-subsequent comparison folds after local allocation. The two phase traces
-are under `build/gpt-6.2-sol-package-opener/lookup-lifetimes/`.
+subsequent comparison folds after local allocation. Unsigned negation and byte swapping also spend the
+EDX pick and leave the raw retry and publication exact. The final lowerer
+changes the byte-swap comparison to `test edx,edx`, but neither it nor the
+late SSA pass removes the load or the byte swap. Both controls are 356
+bytes; only the prefix around the first guard and first comparison moves.
+This rules out a late return to the native memory compare for those forms.
+The phase traces and `late-guard-fold-controls.json` are under
+`build/gpt-6.2-sol-package-opener/lookup-lifetimes/`.
 
 ### Allocating the node reload in ESI does not advance the rotation
 
