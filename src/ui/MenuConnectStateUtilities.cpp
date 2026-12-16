@@ -32,7 +32,7 @@ unsigned int CMenuConnectStateRuntimeView::reset_state_4422f0()
     return static_cast<unsigned int>(second.selection);
 }
 
-int CMenuConnectStateRuntimeView::finalize_state_442530()
+bool CMenuConnectStateRuntimeView::finalize_state_442530()
 {
     clear_network_session();
     field<void *>(0x04) = create_connect_session_43ce00();
@@ -46,7 +46,7 @@ int CMenuConnectStateRuntimeView::finalize_state_442530()
             profile_path->c_str(), field<unsigned char>(0x3B9));
 
     ConnectKey16 key = get_connect_key_43aba0();
-    int result =
+    bool result =
         reinterpret_cast<ConnectSessionRuntimeView *>(field<void *>(0x04))
             ->status_3b4.configure_412e10(
                 &key,

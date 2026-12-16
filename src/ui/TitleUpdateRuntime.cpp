@@ -1,5 +1,6 @@
 #include "ui/TitleScene.hpp"
 #include "ui/MenuConfig.hpp"
+#include "ui/MenuConnect.hpp"
 #include "ui/MenuMusic.hpp"
 #include "ui/ProfileMenu.hpp"
 #include "ui/ReplayMenu.hpp"
@@ -22,7 +23,6 @@ extern "C" int g_next_scene_mode;
 void __cdecl prepare_title_match_mode(int game_mode, int setup_option);
 void __cdecl fade_bgm(int duration, int target);
 
-class CMenuConnect { public: CMenuConnect(); unsigned char storage_00[0x118C]; };
 typedef char ConnectSize[sizeof(CMenuConnect) == 0x118C ? 1 : -1];
 typedef char ReplaySize[sizeof(CMenuReplay) == 0x280 ? 1 : -1];
 typedef char ResultSize[sizeof(CMenuResult) == 0x1148 ? 1 : -1];

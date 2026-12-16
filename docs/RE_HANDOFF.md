@@ -12,9 +12,10 @@ scripts/repo-python scripts/probe-game-link.py
 ```
 
 The latest VC8 SP1 `/GL` menu build and application relink reported
-`LNK1120: 1 unresolved external` and no duplicates. The remaining root
-is the Connect menu constructor. **No rebuilt
-game EXE exists**.
+`LNK1120: 25 unresolved externals` and no duplicates. All five title/profile
+menu constructors now resolve. The Connect menu exposes the remaining
+native client/server lifetime, callback vtable, and Winsock thread paths.
+**No rebuilt game EXE exists**.
 The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -49,6 +50,15 @@ providers rather than a second layout or a path-specific link alias.
 Profile Deck (`0x0044AAC0`) now has one `0x6B0` owner from character-picker
 allocation through teardown. The constructor, update, render, and destructor
 compare exact with the real design, spell resources, and checked deque.
+Connect (`0x00444190`) now uses one `0x118C` menu owner for construction,
+rendering and teardown. Its endpoint text/search paths bind the pinned Boost
+1.40 sources. The remaining calls are listed in
+`build/game-link/menu-link/connect-network-link.log`. The server and client
+primary vtables start at `0x006C16EC` and `0x006C1754` respectively, each with
+17 slots. Their six-slot UDP callback tables at `0x006C16CC` and `0x006C1734`
+receive `this` at `+0x6DC`. The constructor-only views currently omit the
+primary methods. Bind both tables on the real session owners before testing
+local play.
 
 ### Next integration slice
 

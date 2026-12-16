@@ -1,0 +1,40 @@
+#include "MenuConnectStateRuntime.hpp"
+
+namespace th105 {
+// The network protocol identifier is copied by the connection setup getter.
+extern const ConnectKey16 g_connect_key = {{
+    0x5ff7108f, 0x45a6cebf, static_cast<int>(0xdc74b791u), static_cast<int>(0x967dfd28u),
+}};
+}
+
+// Japanese 1.06a Connect menu literals; messages use the original Shift-JIS bytes.
+extern "C" const char connect_address_list_path[] =
+    "address.txt";
+extern "C" const char connect_empty_string[] =
+    "";
+extern "C" const char connect_endpoint_edit_prompt[] =
+    "\x90\xda\x91\xb1\x90\xe6\x82\xcc\x83\x41\x83h\x83\x8c\x83X\x82\xf0\x93\xfc\x97\xcd\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2";
+extern "C" const char connect_config_key_port[] =
+    "clientport";
+extern "C" const char connect_endpoint_port_format[] =
+    "%s:%d";
+extern "C" const char connect_waiting_message[] =
+    "\x90\xda\x91\xb1\x8e\xf3\x95t\x92\x86";
+extern "C" const char connect_enable_prompt[] =
+    "\x8a\xcf\x90\xed\x82\xf0\x97L\x8c\xf8\x82\xc9\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81H";
+extern "C" const char connect_address_result[] =
+    "\x8eg\x97p\x82\xb7\x82\xe9\x83|\x81[\x83g\x94\xd4\x8d\x86\x82\xf0\x93\xfc\x97\xcd\x82\xb5\x82\xc4\x82\xad\x82\xbe\x82\xb3\x82\xa2";
+extern "C" const char connect_join_text_6c1cb0[] =
+    "\x8a\xcf\x90\xed\x82\xf0\x8e\xf3\x82\xaf\x95t\x82\xaf\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1";
+extern "C" const char connect_join_text_6c1ccc[] =
+    "\x91\xce\x90\xed\x82\xaa\x8ds\x82\xed\x82\xea\x82\xc4\x82\xa2\x82\xdc\x82\xb9\x82\xf1";
+extern "C" const char connect_join_text_6c1ce4[] =
+    "\x90\xda\x91\xb1\x82\xc9\x8e\xb8\x94s\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern "C" const char connect_join_text_6c1cf8[] =
+    "\x82\xb7\x82\xc5\x82\xc9\x91\xce\x90\xed\x92\x86\x82\xc5\x82\xb7";
+extern "C" const char connect_join_text_6c1d0c[] =
+    "\x82\xb7\x82\xc5\x82\xc9\x91\xce\x90\xed\x92\x86\x82\xc5\x82\xb7 \x8a\xcf\x90\xed\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81H";
+extern "C" const char connect_join_text_6c1d2c[] =
+    "\x90\xda\x91\xb1\x92\x86";
+extern "C" const char connect_join_text_6c1d34[] =
+    "\x91\xce\x90\xed\x82\xf0\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81H";

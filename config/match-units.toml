@@ -14537,7 +14537,7 @@ rel32_targets = [
   "?reset_state_4422f0@CMenuConnectStateRuntimeView@th105@@QAEIXZ=0x004422F0",
   "_update_profile_message=0x0043F6E0",
   "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
-  "?finalize_state_442530@CMenuConnectStateRuntimeView@th105@@QAEHXZ=0x00442530",
+  "?finalize_state_442530@CMenuConnectStateRuntimeView@th105@@QAE_NXZ=0x00442530",
   "?update_address_441bd0@CMenuConnectStateRuntimeView@th105@@AAEHXZ=0x00441BD0",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
 ]
@@ -14593,14 +14593,14 @@ dir32_targets = ["_connect_address_result=_connect_address_result"]
 
 [[units.gpt-web-menu-connect-state-utilities.functions]]
 address = "0x00442530"
-symbol_base = "?finalize_state_442530@CMenuConnectStateRuntimeView@th105@@QAEHXZ"
+symbol_base = "?finalize_state_442530@CMenuConnectStateRuntimeView@th105@@QAE_NXZ"
 rel32_targets = [
   "_clear_network_session=0x0043B0A0",
   "?create_connect_session_43ce00@th105@@YAPAUConnectSessionRuntimeView@1@XZ=0x0043CE00",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "?apply_profile_44d7d0@ConnectSessionRuntimeView@th105@@QAEXPBDE@Z=0x0044D7D0",
   "?get_connect_key_43aba0@th105@@YA?AUConnectKey16@1@XZ=0x0043ABA0",
-  "?configure_412e10@ConnectStatusRuntimeView@th105@@QAEHPBUConnectKey16@2@H@Z=0x00412E10",
+  "?configure_412e10@ConnectStatusRuntimeView@th105@@QAE_NPBUConnectKey16@2@H@Z=0x00412E10",
 ]
 
 [units.gpt-web-menu-connect-finalize-message]
@@ -14620,7 +14620,7 @@ rel32_targets = [
   "?has_file_40f0b0@ConnectConfigIniView@th105@@QAE_NPBD@Z=0x0040F0B0",
   "?read_uint_40f100@ConnectConfigIniView@th105@@QAEIPBD0@Z=0x0040F100",
   "?get_connect_key_43aba0@th105@@YA?AUConnectKey16@1@XZ=0x0043ABA0",
-  "?configure_412e10@ConnectStatusRuntimeView@th105@@QAEHPBUConnectKey16@2@H@Z=0x00412E10",
+  "?configure_412e10@ConnectStatusRuntimeView@th105@@QAE_NPBUConnectKey16@2@H@Z=0x00412E10",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "_strcpy_s=0x0068AD95",
   "?send_415340@ConnectStatusRuntimeView@th105@@QAEDPBDGPBUConnectPacket40@2@G@Z=0x00415340",
@@ -30540,9 +30540,9 @@ notes = "Complete CMenuConnect normal destructor443C30/315 canonical exact with 
 
 [[units.exact-first-connect-menu-lifetime.functions]]
 address = "0x00443C30"
-symbol_base = "??1CMenuConnectLifetime@th105@@UAE@XZ"
+symbol_base = "??1CMenuConnect@th105@@UAE@XZ"
 rel32_targets = ["?shutdown@ConnectProfileListView@th105@@QAEXXZ=0x0043A0A0", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "??1TitleDesignResource@th105@@QAE@XZ=0x00421890", "??3@YAXPAX@Z=0x006898EA", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9", "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90"]
-dir32_targets = ["??_7CMenuConnectLifetime@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_connect_profile_list@th105@@3UConnectProfileListView@1@A=_g_profile_name_list"]
+dir32_targets = ["__ehhandler$??1CMenuConnect@th105@@UAE@XZ=__ehhandler$??1CMenuConnectLifetime@th105@@UAE@XZ", "??_7CMenuConnect@th105@@6B@=??_7CMenuConnect@th105@@6B@", "??_7CNumber@@6B@=??_7CNumber@@6B@", "??_7CNumberColorLifetime@th105@@6B@=??_7IColor@@6B@", "?g_connect_profile_list@th105@@3UConnectProfileListView@1@A=_g_profile_name_list"]
 
 [units.exact-first-wave-service-lifetime]
 kind = "linked_candidate"
@@ -33539,11 +33539,11 @@ notes = "Exact 752-byte Connect menu render callable. The cursor column sum rere
 
 [[units.exact-first-menu-connect-render.functions]]
 address = "0x004418D0"
-symbol_base = "?render@CMenuConnectRenderView@th105@@UAEXXZ"
+symbol_base = "?render@CMenuConnect@th105@@UAEXXZ"
 rel32_targets = [
  "_render_menu_list@4=0x0043FA10",
  "?render_cursor@Menu@th105@@IAEXMMM@Z=0x0043F9D0",
- "?render_footer@CMenuConnectRenderView@th105@@AAEXXZ=0x0043F970",
+ "?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970",
  "?render@CNumber@@QAEXHMMHD@Z=0x00414F10",
  "?render@CTile@@QAEXMMHH@Z=0x004099F0",
  "?render@GuideOverlay@th105@@QAEXXZ=0x0043F4C0",

@@ -2,7 +2,9 @@
 #include "ProfileUiFont.hpp"
 #include "ui/Title.hpp"
 #include "ui/Tile.hpp"
+#ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/MenuCursorBindings.cpp"
+#endif
 #include <deque>
 #include <string>
 

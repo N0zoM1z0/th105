@@ -46,7 +46,7 @@ typedef char ConnectPacket40_size_must_be_0x28[
 
 
 struct ConnectStatusRuntimeView {
-    int configure_412e10(const ConnectKey16 *key, int value);
+    bool configure_412e10(const ConnectKey16 *key, int value);
     char send_415340(
         const char *endpoint,
         unsigned short port,
@@ -78,7 +78,7 @@ public:
 
     bool update_state_one();
     unsigned int reset_state_4422f0();
-    int finalize_state_442530();
+    bool finalize_state_442530();
     char finalize_message_4425d0();
     bool update_state_six();
 

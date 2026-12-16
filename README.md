@@ -54,6 +54,14 @@ from source under `.tools/upstream/` and links the static Ogg/Vorbis 1.0.1
 providers from `.tools/upstream/OggVorbis-win32sdk-1.0.1.zip`. The
 [Xiph fetch script](scripts/fetch-xiph-sdk-object.py) records the archive URL
 and hash; the probe checks both the archive and the three library members.
+The Connect menu uses pinned Boost.Regex 1.40 headers and sources. If they
+are missing, fetch them explicitly before building:
+
+```bash
+scripts/repo-python scripts/upstream_boost.py --fetch --instances
+scripts/repo-python scripts/upstream_boost_sources.py --fetch
+```
+
 The probe currently compiles but fails at link time. It has not produced a
 playable EXE; exact-match DLLs and standalone Wine fixtures are not game
 builds. See the [current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage)

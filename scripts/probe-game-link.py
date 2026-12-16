@@ -11,6 +11,8 @@ import pefile
 from linked_pe import comparator, pinned_tools
 from linked_png_sdk import inputs as png_libraries
 from linked_xiph_sdk import inputs as xiph_libraries
+import upstream_boost
+import upstream_boost_sources
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / 'build/game-link/application'
@@ -347,7 +349,9 @@ network/NetworkResultFinalize.cpp
 network/NetworkSessionClear.cpp
 network/NetworkSession.cpp
 network/NetworkWinsockStorage.cpp
-network/NetworkWinsockProcess.cpp
+network/NetworkWinsockRuntime.cpp
+network/NetworkWinsockConnectionStart.cpp
+network/NetworkDerivedConstructor.cpp
 network/NetworkWinsockShutdown.cpp
 network/NetworkWinsockPeerRemoval.cpp
 network/NetworkPacketLeafRuntime.cpp
@@ -484,6 +488,25 @@ ui/MenuContinueEndRuntime.cpp
 ui/MenuEndInitialization.cpp
 ui/ContinueReplaySave.cpp
 ui/ConnectConfigFile.cpp
+ui/ConnectKey.cpp
+ui/MenuConnectText.cpp
+ui/MenuConnectAddressList.cpp
+ui/MenuConnectConstructorRuntime.cpp
+ui/MenuConnectDigitEditor.cpp
+ui/MenuConnectEndpointActions.cpp
+ui/MenuConnectEndpointRuntime.cpp
+ui/MenuConnectEndpointSelection.cpp
+ui/MenuConnectFinalizeMessage.cpp
+ui/MenuConnectHistoryList.cpp
+ui/MenuConnectHistoryRuntime.cpp
+ui/MenuConnectJoinState.cpp
+ui/MenuConnectLifetime.cpp
+ui/MenuConnectMainState.cpp
+ui/MenuConnectRender.cpp
+ui/MenuConnectStateOne.cpp
+ui/MenuConnectStateSix.cpp
+ui/MenuConnectStateUtilities.cpp
+ui/MenuOverlayWave.cpp
 config/ScoreDisplayName.cpp
 battle/BattleContinueRoundReset.cpp
 battle/SharedEventState.cpp
@@ -1366,6 +1389,65 @@ LINK_ALIASES = (
         '?texture@YukariActionStateView@th105@@QAEXCF@Z',
         '?texture@YuyukoActionStateView@th105@@QAEXCF@Z',
     )),
+    *((view, '?hide_profile_message@th105@@YAXXZ') for view in (
+        '?hide_profile_message_43f8d0@ConnectJoinStateView@th105@@QAEXXZ',
+        '?hide_profile_message_43f8d0@CMenuConnectStateRuntimeView@th105@@AAEXXZ',
+    )),  # 0x0043F8D0; receiver unused
+    ('?read_clipboard@ClipboardModulePathView@th105@@QAEXPADI@Z',
+     '?read_clipboard_ansi@th105@@YGXPADI@Z'),  # 0x0040D160; receiver unused, callee pops both args
+    ('_endpoint_edit_buttons', '_get_combined_menu_input_counters'),  # 0x0043B030
+    ('_connect_history_buttons', '_get_combined_menu_input_counters'),  # 0x0043B030
+    *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z') for view in (
+        '?assign_bytes@EndpointAssignView@th105@@QAEXPBDI@Z',
+        '?assign_bytes@ConnectStringAssignView@th105@@QAEXPBDI@Z',
+    )),  # 0x004021C0
+    *((f'?parse_endpoint@{view}@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z',
+       '?parse_endpoint_442e30@CMenuConnectEndpointParseView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z')
+      for view in ('ConnectMainStateView', 'ConnectEndpointSelectionView')),  # 0x00442E30
+    ('?reset_host_editor@ConnectMainStateView@th105@@QAEIXZ',
+     '?reset_state_4422f0@CMenuConnectStateRuntimeView@th105@@QAEIXZ'),  # 0x004422F0
+    ('?begin_endpoint_edit@ConnectMainStateView@th105@@QAEXXZ',
+     '?begin_endpoint_edit@ConnectEndpointSelectionView@th105@@QAEXXZ'),  # 0x00442390
+    ('?load_address_list@ConnectMainStateView@th105@@QAE_NXZ',
+     '?load_address_list_443130@CMenuConnectAddressListView@th105@@QAE_NXZ'),  # 0x00443130
+    ('?load_history_list@ConnectMainStateView@th105@@QAE_NXZ',
+     '?load_history_list_4434b0@CMenuConnectHistoryListView@th105@@QAE_NXZ'),  # 0x004434B0
+    ('?edit_combined_digits@ConnectEndpointActionView@th105@@QAEHXZ',
+     '?update@ConnectDigitEditorView@th105@@QAEHXZ'),  # 0x00441E10
+    ('?update_address_441bd0@CMenuConnectStateRuntimeView@th105@@AAEHXZ',
+     '?update_port@ConnectDigitEditorView@th105@@QAEHXZ'),  # 0x00441BD0
+    ('?select_history@ConnectEndpointActionView@th105@@QAEHXZ',
+     '?update_history_selection@ConnectEndpointSelectionView@th105@@QAEHXZ'),  # 0x00443030
+    ('?update_endpoint_digits@ConnectJoinStateView@th105@@QAEXXZ',
+     '?update_digits_action@ConnectEndpointActionView@th105@@QAEXXZ'),  # 0x00442CE0
+    ('?update_endpoint_history@ConnectJoinStateView@th105@@QAEXXZ',
+     '?update_history_action@ConnectEndpointActionView@th105@@QAEXXZ'),  # 0x004430D0
+    ('?update_endpoint_clipboard@ConnectJoinStateView@th105@@QAEXXZ',
+     '?update_clipboard_action@ConnectEndpointActionView@th105@@QAEXXZ'),  # 0x004424D0
+    ('?finish_transition@ConnectJoinStateView@th105@@QAEXXZ',
+     '?finish_transition_443d70@CMenuConnectHistoryView@th105@@QAEXXZ'),  # 0x00443D70
+    ('?status@JoinStatusView@th105@@QAEHXZ', '?status@NetworkSendStateView@th105@@QAEHXZ'),  # 0x00415D50
+    ('_close_config_menu', '?close_config_menu@th105@@YAXXZ'),  # 0x0043CDD0
+    ('?configure_412e10@ConnectStatusRuntimeView@th105@@QAE_NPBUConnectKey16@2@H@Z',
+     '?initialize@NetworkUdpInitializeView@th105@@QAE_NPBUNetworkInitializeKey16@2@H@Z'),  # 0x00412E10
+    ('?send_415340@ConnectStatusRuntimeView@th105@@QAEDPBDGPBUConnectPacket40@2@G@Z',
+     '?start_connection@NetworkWinsockReceiveView@th105@@QAEDPBDGPBXG@Z'),  # 0x00415340
+    *((f'?{name}@th105@@YAPAUConnectSessionRuntimeView@1@XZ',
+       f'?{name}@th105@@YAPAVCNetworkBaseCtorDependency@1@XZ')
+      for name in ('create_connect_session_43ce00', 'create_connect_client_43ce80')),  # 0x0043CE00/0x0043CE80
+    ('?hide_profile_message_43f8d0@CMenuConnect@th105@@AAEXXZ',
+     '?hide_profile_message@th105@@YAXXZ'),  # 0x0043F8D0; receiver unused
+    ('?g_connect_profile_list@th105@@3UConnectProfileListView@1@A',
+     '?g_profile_ui_files@th105@@3VCProfileList@1@A'),  # 0x006FD2C8
+    ('?shutdown@ConnectProfileListView@th105@@QAEXXZ', '?shutdown@CFileList@th105@@UAEXXZ'),  # 0x0043A0A0
+    ('?update_state_zero@CMenuConnect@th105@@AAE_NXZ',
+     '?update_main_state@ConnectMainStateView@th105@@QAE_NXZ'),  # 0x00444830
+    ('?update_state_one@CMenuConnect@th105@@AAE_NXZ',
+     '?update_state_one@CMenuConnectStateRuntimeView@th105@@QAE_NXZ'),  # 0x00442790
+    ('?update_state_middle@CMenuConnect@th105@@AAE_NXZ',
+     '?update_join_state@ConnectJoinStateView@th105@@QAE_NXZ'),  # 0x00444490
+    ('?update_state_six@CMenuConnect@th105@@AAE_NXZ',
+     '?update_state_six@CMenuConnectStateRuntimeView@th105@@QAE_NXZ'),  # 0x004428E0
     ('?select_filter@CProfileDeckEdit@th105@@AAEXC@Z',
      '?select_filter@ProfileDeckFilterView@th105@@QAEXC@Z'),  # 0x00449E90
     ('?select_filter_449e90@DeckUpdateMenuView@th105@@QAEXE@Z',
@@ -2592,7 +2674,8 @@ def run(tool, args, name):
     with log.open('wb') as stream:
         status = subprocess.run([str(ROOT / 'scripts/shared_runtime.py'), 'wine', '--',
                                  str(tool), '@' + win(response)], cwd=ROOT, env=env,
-                                stdout=stream, stderr=subprocess.STDOUT, timeout=180).returncode
+                                stdout=stream, stderr=subprocess.STDOUT,
+                                timeout=600 if name == 'compile' else 180).returncode
     print(f'{name}: {status} ({log.relative_to(ROOT)})', flush=True)
     return status
 
@@ -2670,12 +2753,20 @@ def main():
             parser.error(f'missing x86 import library: {lib}')
     msvc, _ = pinned_tools(static=True)
     sdk = msvc / 'PlatformSDK'
+    upstream_boost.verified_sources(ROOT, upstream_boost.load_lock(ROOT))
+    upstream_boost_sources.verified_sources(ROOT)
+    upstream_boost.verified_instance(ROOT)
     sources = [ROOT / 'src' / source for source in SOURCES]
-    includes = [ROOT / 'src', ROOT / 'src/ui', msvc / 'include', sdk / 'Include', ROOT / 'third_party/zlib-1.2.3']
+    sources.extend(ROOT / source for source in upstream_boost_sources.PROBES.values())
+    sources.append(ROOT / upstream_boost.RELEASE_INSTANCE_PROBE)
+    includes = [ROOT / 'src', ROOT / 'src/ui', msvc / 'include', sdk / 'Include',
+                ROOT / 'third_party/zlib-1.2.3', ROOT / upstream_boost.FOLDER,
+                ROOT / upstream_boost_sources.INCLUDE]
     objects = OUT / 'obj'
     objects.mkdir(parents=True, exist_ok=True)
     image = OUT / 'th105-game.exe'
     image.unlink(missing_ok=True)
+    (OUT / 'link.log').unlink(missing_ok=True)
     dx_libs.extend(build_dx_imports(args.dlltool))
     resources = OUT / 'th105.res'
     write_game_resources(resources)
@@ -2691,6 +2782,7 @@ def main():
         '/DTH105_BGM_RUNTIME_ELSEWHERE', '/DTH105_PAT_RECORD_LIFETIME_ELSEWHERE',
         '/DTH105_INPUT_SELECTION_RUNTIME_ELSEWHERE', '/DTH105_MENU_CURSOR_BINDINGS_ELSEWHERE',
         '/DTH105_SPELL_CARD_CSV_LOAD_ELSEWHERE', '/DTH105_CHARACTER_EX_LIFETIME_ELSEWHERE',
+        '/DTH105_MENU_OVERLAY_LEAVES_ELSEWHERE', '/DBOOST_ALL_NO_LIB', '/DBOOST_DISABLE_ASSERTS',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

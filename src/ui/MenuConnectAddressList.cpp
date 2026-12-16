@@ -1,4 +1,7 @@
+#ifndef TH105_ARCHIVE_READER_ELSEWHERE
 #include "assets/FileReader.cpp"
+#endif
+#include "assets/FileReader.hpp"
 #include "ProfileUiFont.hpp"
 #include "ui/Title.hpp"
 #include "ui/Tile.hpp"
