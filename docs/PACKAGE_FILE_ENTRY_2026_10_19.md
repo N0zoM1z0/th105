@@ -213,6 +213,18 @@ outcome with or without that callback. Thus neither the export nor the
 scalar handle return is needed to produce the residual. See
 `build/gpt-6.2-sol-package-opener/caller-context/controls.json`.
 
+The same result holds when both sides pass the real four-byte `PackagePath`
+by value, use a typed byte pointer, or pass the size output by reference.
+Passing both names as `PackagePath` into the inline comparison makes no
+further difference. The 213-byte reader and 117-byte find stay exact,
+including with an unexported `PackagePath` opener called through the
+template callback. Changing the offset pointer to a reference shortens
+the opener to 353 bytes by removing the native seek reload. Passing one
+12-byte request with a volatile offset pointer preserves the opener's
+356-byte body, but outlines `CPackageFileReader`'s constructor; forcing it
+inline produces a 241-byte reader instead. See
+`build/gpt-6.2-sol-package-opener/request-context/controls.json`.
+
 ### The checked comparison can leave the tail rotation intact
 
 A by-value pair for the checked dereference's two node pointers, with the
