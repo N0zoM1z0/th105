@@ -9,7 +9,10 @@ typedef char story_maximum_offset[offsetof(Fighter, max_health_176) == 0x176 ? 1
 typedef char story_secondary_offset[offsetof(Fighter, value_47c) == 0x47c ? 1 : -1];
 typedef char story_timer_offset[offsetof(Fighter, statistic_candidate_64c) == 0x64c ? 1 : -1];
 typedef char story_duration_offset[offsetof(Fighter, post_advance_value_650) == 0x650 ? 1 : -1];
-void BattleInfoRecordF8::update_story_471930()
+// The Story HUD has no extra spell-card render pass (0x0044E8E0).
+void StoryInfoRecord80::render(float) {}
+
+void StoryInfoRecord80::update_story_471930()
 {
     Fighter *fighter=story_fighter_1c;
     if(story_health_08<fighter->health_174){

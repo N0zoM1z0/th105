@@ -23,6 +23,7 @@ struct InfoLongRecord154Runtime {
     unsigned char reserved_14d[3];
     int lifetime_150;
 
+    void bind_432550(void *resource, unsigned char side);
     void render_4325c0();
     void update_4327c0();
 };

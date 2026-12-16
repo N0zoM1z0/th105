@@ -1,4 +1,4 @@
-#include "BattleInfoRecordEffectRuntime.hpp"
+#include "InfoManagerResources.hpp"
 
 #include "ui/UiPrimitives.hpp"
 #include <stddef.h>
@@ -14,7 +14,7 @@ static void read_design_object_position(
     *out_y = object->y;
 }
 
-void BattleInfoRecordEffectRuntimeView::emit_group_effect_46f9f0(
+void BattleInfoRecordF8::emit_group_effect_46f9f0(
     int effect_id,
     int group_index)
 {
@@ -30,8 +30,8 @@ void BattleInfoRecordEffectRuntimeView::emit_group_effect_46f9f0(
 }
 
 typedef char BattleInfoRecordEmitterOffset[
-    offsetof(BattleInfoRecordEffectRuntimeView, effect_manager_14) == 0x14 ? 1 : -1];
+    offsetof(BattleInfoRecordF8, effect_manager_14) == 0x14 ? 1 : -1];
 typedef char BattleInfoRecordGroupsOffset[
-    offsetof(BattleInfoRecordEffectRuntimeView, group_60) == 0x60 ? 1 : -1];
+    offsetof(BattleInfoRecordF8, group_60) == 0x60 ? 1 : -1];
 
 } // namespace th105

@@ -48,8 +48,8 @@ address = "0x0046E950"
 size = 15
 sha256 = "13c246d3bcc6065db09caa3462cda670cb28700f35ea08b13ad1be865e9506e7"
 unit = "cross-v106a-info-manager-base-lifetime"
-symbol_base = "??1InfoRecord154Lifecycle@th105@@QAE@XZ"
-emitted_symbol = "??1InfoRecord154Lifecycle@th105@@QAE@XZ"
+symbol_base = "??1InfoLongRecord154Runtime@th105@@QAE@XZ"
+emitted_symbol = "??1InfoLongRecord154Runtime@th105@@QAE@XZ"
 kind = "destructor"
 
 
@@ -66,6 +66,6 @@ address = "0x0046EF30"
 size = 5
 sha256 = "297637762156706b1a1bdffa4e7de653ba49f562ed33570d30230a43fc3bd09b"
 unit = "cross-v106a-info-manager-base-lifetime"
-symbol_base = "??1ComboResource34Lifecycle@th105@@QAE@XZ"
-emitted_symbol = "??1ComboResource34Lifecycle@th105@@QAE@XZ"
+symbol_base = "??1InfoComboResourceRuntimeView@th105@@QAE@XZ"
+emitted_symbol = "??1InfoComboResourceRuntimeView@th105@@QAE@XZ"
 kind = "destructor"

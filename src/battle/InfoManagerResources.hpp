@@ -20,6 +20,9 @@ struct InfoDesignResourceSubobject {
 };
 
 struct BattleInfoRecordF8 {
+    BattleInfoRecordF8();
+    ~BattleInfoRecordF8();
+
     signed char mode_00;
     unsigned char align_01[3];
     float primary_height_04;
@@ -67,16 +70,10 @@ struct BattleInfoRecordF8 {
         InfoDesignResourceSubobject *upper,
         InfoDesignResourceSubobject *lower,
         InfoEffectManager *effect_manager);
-    void initialize_story_471c10(
-        InfoDesignResourceSubobject *upper,
-        InfoDesignResourceSubobject *lower,
-        InfoEffectManager *context);
-    void attach_story_fighter_471be0(Fighter *fighter);
     void bind_fighter_46fa90(Fighter *fighter);
-    void bind_story_values_471a80();
     void update_runtime_46ff30();
-    void update_story_471930();
     void render_470710(float shift);
+    void emit_group_effect_46f9f0(int effect_id, int group_index);
 };
 
 typedef char BattleInfoRecordF8_size_must_be_0xf8[
@@ -86,7 +83,35 @@ typedef char BattleInfoRecordF8_group_24_offset_must_be_0x24[
 typedef char BattleInfoRecordF8_owned_effect_offset_must_be_0xd8[
     offsetof(BattleInfoRecordF8, owned_effect_d8) == 0xd8 ? 1 : -1];
 
-class InfoComboResourceRuntimeView;
+struct StoryInfoRecord80 {
+    unsigned char reserved_00[8];
+    int story_health_08;
+    int gauge_0c;
+    float story_progress_10;
+    unsigned char fade_alpha_14;
+    unsigned char reserved_15[3];
+    InfoEffectManager *story_context_18;
+    Fighter *story_fighter_1c;
+    UiDesignObject *secondary_20;
+    UiDesignObject *group_24[1];
+    unsigned char reserved_28[0x38];
+    UiDesignObject *group_60[5];
+    UiDesignObject *group_74[3];
+
+    void initialize_story_471c10(InfoDesignResourceSubobject *upper,
+                                InfoDesignResourceSubobject *lower,
+                                InfoEffectManager *context);
+    void attach_story_fighter_471be0(Fighter *fighter);
+    void bind_story_values_471a80();
+    void update_story_471930();
+    void render(float shift);
+};
+
+typedef char StoryInfoRecordSize[sizeof(StoryInfoRecord80) == 0x80 ? 1 : -1];
+typedef char StoryInfoRecordOffsets[
+    offsetof(StoryInfoRecord80, story_fighter_1c) == 0x1c &&
+    offsetof(StoryInfoRecord80, group_60) == 0x60 &&
+    offsetof(StoryInfoRecord80, group_74) == 0x74 ? 1 : -1];
 
 struct InfoManagerResourceView {
     __forceinline InfoEffectManager &effect_manager_04()
@@ -107,25 +132,6 @@ struct InfoManagerResourceView {
             reinterpret_cast<unsigned char *>(this) + 0xcc);
     }
 
-    __forceinline InfoComboResourceRuntimeView &combo_design_100()
-    {
-        return *reinterpret_cast<InfoComboResourceRuntimeView *>(
-            reinterpret_cast<unsigned char *>(this) + 0x100);
-    }
-
-    __forceinline BattleInfoRecordF8 *battle_records_498()
-    {
-        return reinterpret_cast<BattleInfoRecordF8 *>(
-            reinterpret_cast<unsigned char *>(this) + 0x498);
-    }
-
-    void load_info_effect_resources_46e960();
-    void release_info_effect_resources_46e990();
-    void initialize_story_info_resources_471e50();
-    void update_normal_46e5a0();
-    void update_runtime_471c90();
-    void bind_story_values_471d00();
-    void render_runtime_471d10();
 };
 
 } // namespace th105

@@ -1,4 +1,4 @@
-#include "InfoManagerResources.hpp"
+#include "InfoManager.hpp"
 #include "../engine/RenderModeManager.hpp"
 
 namespace th105 {
@@ -6,16 +6,6 @@ namespace th105 {
 float __cdecl lookup_orientation_cosine(int angle);
 extern short g_info_mode_value_6fa88c;
 extern int g_fighter_state_4b8_default;
-
-struct InfoShortRuntimeView {
-    void update_46ac30();
-    void render_46a800();
-};
-
-struct InfoLongRuntimeView {
-    void update_4327c0();
-    void render_4325c0();
-};
 
 struct InfoRuntimeUiGate {
     unsigned char reserved_000[0x14];
@@ -43,32 +33,24 @@ struct Renderable2DView {
     virtual void render(float x, float y);
 };
 
-struct BattleInfoRenderView {
-    void render_470710(float shift);
-};
-
-struct StoryInfoRenderView {
-    void render_470720(float shift);
-};
-
-static __forceinline unsigned char *bytes(InfoManagerResourceView *manager)
+static __forceinline unsigned char *bytes(void *manager)
 {
     return reinterpret_cast<unsigned char *>(manager);
 }
 
 
-void InfoManagerResourceView::update_normal_46e5a0()
+void CInfoManagerNormal::update_info()
 {
-    unsigned char *long_record = bytes(this) + 0x1d4;
-    unsigned char *short_record = bytes(this) + 0x16c;
-    BattleInfoRecordF8 *battle_record = battle_records_498();
+    InfoLongRecord154Runtime *long_record = long_records_1d4;
+    InfoShortRecord34Runtime *short_record = short_records_16c;
+    BattleInfoRecordF8 *battle_record = records_498;
     for (int count = 2; count != 0; --count) {
         battle_record->update_runtime_46ff30();
-        reinterpret_cast<InfoShortRuntimeView *>(short_record)->update_46ac30();
-        reinterpret_cast<InfoLongRuntimeView *>(long_record)->update_4327c0();
-        short_record += 0x34;
-        battle_record += 1;
-        long_record += 0x154;
+        short_record->update_46ac30();
+        long_record->update_4327c0();
+        ++short_record;
+        ++battle_record;
+        ++long_record;
     }
 
     *reinterpret_cast<float *>(bytes(this) + 0x488) =
@@ -83,30 +65,30 @@ void InfoManagerResourceView::update_normal_46e5a0()
     ++*reinterpret_cast<int *>(bytes(this) + 0x484);
 }
 
-void InfoManagerResourceView::update_runtime_471c90()
+void CInfoManagerStory::update_info()
 {
-    battle_records_498()[0].update_runtime_46ff30();
-    battle_records_498()[1].update_story_471930();
+    record_498.update_runtime_46ff30();
+    record_590.update_story_471930();
 
-    unsigned char *long_record = bytes(this) + 0x1d4;
-    unsigned char *short_record = bytes(this) + 0x16c;
+    InfoLongRecord154Runtime *long_record = long_records_1d4;
+    InfoShortRecord34Runtime *short_record = short_records_16c;
     for (int count = 2; count != 0; --count) {
-        reinterpret_cast<InfoShortRuntimeView *>(short_record)->update_46ac30();
-        reinterpret_cast<InfoLongRuntimeView *>(long_record)->update_4327c0();
-        short_record += 0x34;
-        long_record += 0x154;
+        short_record->update_46ac30();
+        long_record->update_4327c0();
+        ++short_record;
+        ++long_record;
     }
 
     reinterpret_cast<InfoEffectRuntimeView *>(bytes(this) + 0x04)->slot_14();
     ++*reinterpret_cast<int *>(bytes(this) + 0x484);
 }
 
-void InfoManagerResourceView::bind_story_values_471d00()
+void CInfoManagerStory::bind_story_values_471d00()
 {
-    battle_records_498()[1].bind_story_values_471a80();
+    record_590.bind_story_values_471a80();
 }
 
-void InfoManagerResourceView::render_runtime_471d10()
+void CInfoManagerStory::render_info()
 {
     g_render_mode_manager.set_state_22(1);
     g_render_mode_manager.set_blend_mode(1);
@@ -128,18 +110,12 @@ void InfoManagerResourceView::render_runtime_471d10()
     InfoEffectRuntimeView *effect =
         reinterpret_cast<InfoEffectRuntimeView *>(bytes(this) + 0x04);
     effect->set_phase(2);
-    reinterpret_cast<InfoShortRuntimeView *>(bytes(this) + 0x16c)
-        ->render_46a800();
-    reinterpret_cast<InfoShortRuntimeView *>(bytes(this) + 0x1a0)
-        ->render_46a800();
-    reinterpret_cast<BattleInfoRenderView *>(bytes(this) + 0x498)
-        ->render_470710(shift);
-    reinterpret_cast<StoryInfoRenderView *>(bytes(this) + 0x590)
-        ->render_470720(shift);
-    reinterpret_cast<InfoLongRuntimeView *>(bytes(this) + 0x1d4)
-        ->render_4325c0();
-    reinterpret_cast<InfoLongRuntimeView *>(bytes(this) + 0x328)
-        ->render_4325c0();
+    short_records_16c[0].render_46a800();
+    short_records_16c[1].render_46a800();
+    record_498.render_470710(shift);
+    record_590.render(shift);
+    long_records_1d4[0].render_4325c0();
+    long_records_1d4[1].render_4325c0();
     effect->set_phase(1);
     effect->set_phase(0);
 }

@@ -1,21 +1,21 @@
-#include "InfoManagerResources.hpp"
-#include "EffectManager.hpp"
-#include "InfoComboRuntime.hpp"
+#include "InfoManager.hpp"
 
 namespace th105 {
 
-void InfoManagerResourceView::load_info_effect_resources_46e960()
+void CInfoManagerBase::load_resources()
 {
-    effect_manager_04().load_effect_resource_and_preallocate("data/infoEffect/effect.pat", 0);
-    combo_design_100().load_combo_46a8c0();
+    reinterpret_cast<InfoManagerResourceView *>(this)->effect_manager_04()
+        .load_effect_resource_and_preallocate("data/infoEffect/effect.pat", 0);
+    combo_100.load_combo_46a8c0();
 }
 
-void InfoManagerResourceView::release_info_effect_resources_46e990()
+void CInfoManagerBase::release_resources()
 {
-    upper_design_98().release_design();
-    lower_design_cc().release_design();
-    combo_design_100().release_combo_46a610();
-    effect_manager_04().clear_effects_and_resources();
+    InfoManagerResourceView *view = reinterpret_cast<InfoManagerResourceView *>(this);
+    view->upper_design_98().release_design();
+    view->lower_design_cc().release_design();
+    combo_100.release_combo_46a610();
+    view->effect_manager_04().clear_effects_and_resources();
 }
 
 } // namespace th105

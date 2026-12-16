@@ -1,14 +1,12 @@
-#include "battle/InfoLongRecordBinding.hpp"
 #include "battle/InfoLongRecordRuntime.hpp"
 #include "ui/Title.hpp"
 
 namespace th105 {
 extern DesignTextureHandle g_common_spell_extra_handle;
 
-void InfoLongRecordBindView::bind_432550(void *resource, unsigned char side)
+void InfoLongRecord154Runtime::bind_432550(void *resource, unsigned char side)
 {
-    InfoLongRecord154Runtime &record =
-        *reinterpret_cast<InfoLongRecord154Runtime *>(this);
+    InfoLongRecord154Runtime &record = *this;
     record.resource_000 = resource;
     record.mirrored_132 = side;
 

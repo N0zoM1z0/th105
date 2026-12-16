@@ -11,4 +11,4 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x0046EA40"
 size = 28
-symbol = "??0InfoRecord154Lifecycle@th105@@QAE@XZ"
+symbol = "??0InfoLongRecord154Runtime@th105@@QAE@XZ"

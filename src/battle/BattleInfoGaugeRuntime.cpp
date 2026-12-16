@@ -138,9 +138,9 @@ typedef char FighterSecondaryValueOffset[
 typedef char TGageValueIntPtrSize[sizeof(TGageValue<int *>) == 0x10 ? 1 : -1];
 typedef char TGageValueShortPtrSize[sizeof(TGageValue<short *>) == 0x10 ? 1 : -1];
 
-void BattleInfoRecordF8::bind_story_values_471a80()
+void StoryInfoRecord80::bind_story_values_471a80()
 {
-    BattleInfoRecordF8 *record=this;
+    StoryInfoRecord80 *record=this;
     FighterGaugeView *values=reinterpret_cast<FighterGaugeView *>(record->story_fighter_1c);
     record->story_health_08=values->primary_value_174;
     record->gauge_0c=values->secondary_value_47c;

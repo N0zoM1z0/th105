@@ -1581,7 +1581,7 @@ type_name = ".?AVCBattleManagerBase@@"
 address = "0x0046F760"
 size = 30
 unit = "cross-v106a-info-manager-base-lifetime"
-symbol_base = "??_GCInfoManagerBaseLifecycle@th105@@UAEPAXI@Z"
+symbol_base = "??_GCInfoManagerBase@th105@@UAEPAXI@Z"
 sha256 = "0ce6a7b323c659ec258fdac1360905e85e27e0bc5382c861cb13599305105a31"
 
 [[anchors.owners]]
@@ -1595,7 +1595,7 @@ type_name = ".?AVCInfoManagerBase@@"
 address = "0x004720F0"
 size = 30
 unit = "cross-v106a-info-manager-story-lifetime"
-symbol_base = "??_GCInfoManagerStoryLifecycle@th105@@UAEPAXI@Z"
+symbol_base = "??_GCInfoManagerStory@th105@@UAEPAXI@Z"
 sha256 = "95c8b611eb1b2f7ae5a22934a933aa7f5e6a82239e44a8eef7771f43e7035d4f"
 
 [[anchors.owners]]
@@ -1609,7 +1609,7 @@ type_name = ".?AVCInfoManagerStory@@"
 address = "0x0046F920"
 size = 30
 unit = "cross-v106a-info-manager-normal-lifetime"
-symbol_base = "??_GCInfoManagerNormalLifecycle@th105@@UAEPAXI@Z"
+symbol_base = "??_GCInfoManagerNormal@th105@@UAEPAXI@Z"
 sha256 = "ff864c5b99606eaf04ee0a3eea6f7933d59263bcaacd2b6df1b32fc0317f5277"
 
 [[anchors.owners]]

@@ -1,6 +1,8 @@
 #include "BattleController.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "FighterPhaseContext.hpp"
+#include "InfoManager.hpp"
+#include "Collision.hpp"
 
 namespace th105 {
 
@@ -51,18 +53,12 @@ struct BattleManagerStoryBootstrap : BattleManagerBaseBootstrap {
     virtual int slot_00();
 };
 
-struct InfoManagerStoryBootstrap {
-    unsigned char storage_000[0x610];
-    InfoManagerStoryBootstrap();
-};
-
 extern BattleManagerStoryBootstrap *g_story_battle_manager;
-extern InfoManagerStoryBootstrap *g_story_info_manager;
 
 void __cdecl initialize_story_managers()
 {
     g_story_battle_manager = new BattleManagerStoryBootstrap;
-    g_story_info_manager = new InfoManagerStoryBootstrap;
+    g_info_manager = reinterpret_cast<InfoManager *>(new CInfoManagerStory);
 }
 
 } // namespace th105

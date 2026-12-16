@@ -85,9 +85,13 @@ with the rebuilt binary separately from exact comparisons.
    reading or writing the original executable's fixed addresses. All four
    setup and stage-music comparisons pass. The fighter context also owns
    synchronous initialization and its native pending and release queues,
-   including the slot swap used between rounds. The mode dispatcher and
-   teardown still need the Story and Info manager providers; the roster factory,
-   network replay, and Title/Select constructors are also unresolved.
+   including the slot swap used between rounds. The Normal and Story HUDs now
+   use real Info manager lifetimes and vtables. The shared `0x498` base owns the
+   combo and effect resources, and Story's second record at `+0x590` is `0x80`
+   bytes, not another Normal record. The HUD providers compile in the application
+   graph and their affected comparisons pass. The mode dispatcher still needs
+   the real Story battle manager. The roster factory, network replay and
+   Title/Select constructors are also unresolved.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

@@ -1,6 +1,6 @@
 #include "InfoManagerResources.hpp"
 #include "Collision.hpp"
-#include "../ui/Title.hpp"
+#include "../ui/DesignBaseLifetime.hpp"
 #include "../ui/UiPrimitives.hpp"
 
 namespace th105 {
@@ -30,10 +30,8 @@ void BattleInfoRecordF8::initialize_46fd20(
     InfoDesignResourceSubobject *lower,
     InfoEffectManager *effect_manager)
 {
-    TitleDesignResource *upper_design =
-        reinterpret_cast<TitleDesignResource *>(upper);
-    TitleDesignResource *lower_design =
-        reinterpret_cast<TitleDesignResource *>(lower);
+    CDesignBase *upper_design = reinterpret_cast<CDesignBase *>(upper);
+    CDesignBase *lower_design = reinterpret_cast<CDesignBase *>(lower);
 
     mode_00 = static_cast<signed char>(index);
     effect_manager_14 = effect_manager;
@@ -75,13 +73,12 @@ void BattleInfoRecordF8::initialize_46fd20(
         static_cast<int>(object_metric_90(group_88[1]))) / primary_height_04;
 }
 
-void BattleInfoRecordF8::initialize_story_471c10(
+void StoryInfoRecord80::initialize_story_471c10(
     InfoDesignResourceSubobject *upper,
     InfoDesignResourceSubobject *,
     InfoEffectManager *context)
 {
-    TitleDesignResource *upper_design =
-        reinterpret_cast<TitleDesignResource *>(upper);
+    CDesignBase *upper_design = reinterpret_cast<CDesignBase *>(upper);
 
     story_context_18 = context;
     upper_design->bind_object_alt(&secondary_20, 11);
@@ -94,7 +91,7 @@ void BattleInfoRecordF8::initialize_story_471c10(
     upper_design->bind_object_alt(&group_74[2], 121);
 }
 
-void BattleInfoRecordF8::attach_story_fighter_471be0(Fighter *fighter)
+void StoryInfoRecord80::attach_story_fighter_471be0(Fighter *fighter)
 {
     story_fighter_1c = fighter;
     bind_story_values_471a80();

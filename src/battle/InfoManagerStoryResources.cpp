@@ -1,20 +1,21 @@
-#include "InfoManagerResources.hpp"
+#include "InfoManager.hpp"
 
 namespace th105 {
 
-void InfoManagerResourceView::initialize_story_info_resources_471e50()
+void CInfoManagerStory::load_resources()
 {
-    load_info_effect_resources_46e960();
+    CInfoManagerBase::load_resources();
+    InfoManagerResourceView *view = reinterpret_cast<InfoManagerResourceView *>(this);
 
-    InfoDesignResourceSubobject *upper = &upper_design_98();
+    InfoDesignResourceSubobject *upper = &view->upper_design_98();
     upper->load_design("data/battle/battleUpperStory.dat");
 
-    InfoDesignResourceSubobject *lower = &lower_design_cc();
+    InfoDesignResourceSubobject *lower = &view->lower_design_cc();
     lower->load_design("data/battle/battleUnderStory.dat");
 
-    InfoEffectManager *effect = &effect_manager_04();
-    battle_records_498()[0].initialize_46fd20(0, upper, lower, effect);
-    battle_records_498()[1].initialize_story_471c10(upper, lower, effect);
+    InfoEffectManager *effect = &effect_004;
+    record_498.initialize_46fd20(0, upper, lower, effect);
+    record_590.initialize_story_471c10(upper, lower, effect);
 }
 
 } // namespace th105

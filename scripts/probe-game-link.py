@@ -156,6 +156,30 @@ battle/EventEffectBackgroundRuntime.cpp
 battle/WeatherEmission.cpp
 battle/EffectGlobalForwarders.cpp
 battle/InfoEffectEmitter.cpp
+battle/InfoManagerBaseLifetime.cpp
+battle/InfoManagerNormalLifetime.cpp
+battle/InfoManagerStoryLifetime.cpp
+battle/InfoManagerResources.cpp
+battle/InfoManagerStoryResources.cpp
+battle/InfoManagerBaseBinding.cpp
+battle/InfoManagerStoryBinding.cpp
+battle/InfoManagerRuntime.cpp
+battle/InfoManagerNormalRender.cpp
+battle/InfoComboResourceLoad.cpp
+battle/InfoComboResourceRelease.cpp
+battle/InfoComboRuntime.cpp
+battle/InfoShortRecordBinding.cpp
+battle/InfoShortRecordRuntime.cpp
+battle/InfoLongRecordBinding.cpp
+battle/InfoLongRecordRuntime.cpp
+battle/BattleInfoRecord.cpp
+battle/BattleInfoRecordF8Lifetime.cpp
+battle/BattleInfoRecordEffectRuntime.cpp
+battle/BattleInfoGaugeRuntime.cpp
+battle/BattleInfoRecordRender.cpp
+battle/BattleInfoRecordUpdate.cpp
+battle/StoryInfoRecordUpdate.cpp
+battle/SequenceAccess.cpp
 battle/FighterLandingTransition.cpp
 battle/FighterGates.cpp
 battle/StageGeometry.cpp
@@ -348,6 +372,10 @@ LINK_ALIASES = (
     ('?g_scene_renderer@th105@@3PAUBattleSceneRendererView@1@A',
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_scene_renderer@th105@@3PAUBattleNetworkUpdateRenderer@1@A',
+     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
+    ('?g_scene_renderer@th105@@3PAUSceneRendererFighterPairView@1@A',
+     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
+    ('?g_scene_renderer@th105@@3PAUNormalSceneRendererProfileView@1@A',
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
     ('?set_action@AnimationObject@@UAEXF@Z',

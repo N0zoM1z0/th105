@@ -47,6 +47,7 @@ struct InfoShortRecord34Runtime {
     unsigned char reserved_1d[3];
     std::deque<InfoComboEntry> entries_20;
 
+    void bind_46a620(InfoComboResourceRuntimeView *combo, Fighter *fighter);
     void update_46ac30();
     void render_46a800();
 };
