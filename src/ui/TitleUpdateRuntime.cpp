@@ -2,6 +2,8 @@
 #include "ui/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
+#include "input/Input.hpp"
+#include "input/ReplayStorage.hpp"
 #include <new>
 
 namespace th105 {
@@ -12,7 +14,6 @@ namespace th105 {
 extern "C" int g_scene_mode;
 extern "C" int g_next_scene_mode;
 
-void *__cdecl get_player2_input();
 void __cdecl prepare_title_match_mode(int game_mode, int setup_option);
 void __cdecl fade_bgm(int duration, int target);
 
@@ -40,7 +41,7 @@ int CTitle::update()
     case 12: prepare_title_match_mode(6, 2); return 12;
     case 6:
         if (g_next_scene_mode != 7) {
-            if (reinterpret_cast<unsigned char *>(get_player2_input())[0xEC] == 0)
+            if (reinterpret_cast<ReplayStorageLifetime *>(get_player2_input())->title_flag_0ec == 0)
                 prepare_title_match_mode(0, 2);
             else
                 prepare_title_match_mode(3, 2);

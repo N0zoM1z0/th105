@@ -3065,12 +3065,12 @@ notes = "TH105 1.06a direct input accessors. Combined-menu base is established b
 [[units.cross-v106a-input-direct-accessors.functions]]
 address = "0x0043B020"
 symbol_base = "get_combined_menu_input"
-dir32_targets = ["?g_combined_menu_input_storage@th105@@3PAEA=?g_combined_menu_input_storage@th105@@3PAEA"]
+dir32_targets = ["?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_combined_menu_input_storage@th105@@3PAEA"]
 
 [[units.cross-v106a-input-direct-accessors.functions]]
 address = "0x0043B060"
 symbol_base = "get_player2_input"
-dir32_targets = ["?g_player2_input_storage@th105@@3PAEA=?g_player2_input_storage@th105@@3PAEA"]
+dir32_targets = ["?g_replay_storage_lifetime@th105@@3UReplayStorageLifetime@1@A=?g_player2_input_storage@th105@@3PAEA"]
 
 [units.cross-v106a-battle-post-update-wrapper]
 kind = "probe"
@@ -14469,7 +14469,7 @@ switch_payload = { size = 940, sha256 = "a7d95c2ba334497a189db033ac0ec536da25ca2
 rel32_targets = [
   "?advance_menu_item_wave@CTitle@th105@@QAEXXZ=0x004258F0",
   "?prepare_title_match_mode@th105@@YAXHH@Z=0x0043B8F0",
-  "?get_player2_input@th105@@YAPAXXZ=0x0043B060",
+  "?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ=0x0043B060",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "_has_ui_selection_state_changed=0x0043B6E0",
   "_get_combined_menu_input_counters=0x0043B030",
@@ -26131,15 +26131,15 @@ rel32_targets = [
 dir32_targets = [
  "__ehhandler$??0ReplayStorageLifetime@th105@@QAE@XZ=_replay_storage_ctor_eh",
  "___security_cookie=___security_cookie",
- "??0ProfileInputManagerExLifetime@th105@@QAE@XZ=??0ReplayInjectedInput@th105@@QAE@XZ",
- "??1ProfileInputManagerExLifetime@th105@@UAE@XZ=??1ReplayInjectedInput@th105@@UAE@XZ",
+ "??0CInputManagerEx@@QAE@XZ=??0ReplayInjectedInput@th105@@QAE@XZ",
+ "??1CInputManagerEx@@UAE@XZ=??1ReplayInjectedInput@th105@@UAE@XZ",
 ]
 
 [[units.exact-first-replay-storage-constructor.functions]]
 address = "0x0042C930"
-symbol_base = "??0ProfileInputManagerExLifetime@th105@@QAE@XZ"
-rel32_targets = ["??0ProfileInputManagerLifetime@th105@@QAE@XZ=0x00409CF0"]
-dir32_targets = ["??_7ProfileInputManagerExLifetime@th105@@6B@=??_7CInputManagerEx@@6B@"]
+symbol_base = "??0CInputManagerEx@@QAE@XZ"
+rel32_targets = ["??0CInputManager@@QAE@XZ=0x00409CF0"]
+dir32_targets = ["??_7CInputManagerEx@@6B@=??_7CInputManagerEx@@6B@"]
 
 [units.exact-first-direct-sound-wave-load]
 kind = "probe"
@@ -31178,7 +31178,7 @@ rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 address = "0x0043F260"
 symbol_base = "??1ReplayStorageLifetime@th105@@QAE@XZ"
 rel32_targets = ["??1CriticalSectionWrapper@th105@@UAE@XZ=0x0040AC10", "??3@YAXPAX@Z=0x006898EA", "??$_Destroy_range@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@YAXPAUReplayStorageSlot@th105@@0AAV?$allocator@UReplayStorageSlot@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z=0x0042B230", "??_M@YGXPAXIHP6EX0@Z@Z=0x0068A2A9"]
-dir32_targets = ["__ehhandler$??1ReplayStorageLifetime@th105@@QAE@XZ=_replay_storage_dtor_eh", "___security_cookie=___security_cookie", "??1ProfileInputManagerExLifetime@th105@@UAE@XZ=??1ReplayInjectedInput@th105@@UAE@XZ"]
+dir32_targets = ["__ehhandler$??1ReplayStorageLifetime@th105@@QAE@XZ=_replay_storage_dtor_eh", "___security_cookie=___security_cookie", "??1CInputManagerEx@@UAE@XZ=??1ReplayInjectedInput@th105@@UAE@XZ"]
 
 [units.vc8-result-input-table-lifetime]
 kind = "probe"
@@ -32567,8 +32567,8 @@ rel32_targets = ["??$_Destroy_range@UReplayStorageSlot@th105@@V?$allocator@URepl
 
 [[units.exact-first-replay-storage-constructor.functions]]
 address = "0x0042C950"
-symbol_base = "??1ProfileInputManagerExLifetime@th105@@UAE@XZ"
-rel32_targets = ["??1ProfileInputManagerLifetime@th105@@UAE@XZ=0x00409D50"]
+symbol_base = "??1CInputManagerEx@@UAE@XZ"
+rel32_targets = ["??1CInputManager@@UAE@XZ=0x00409D50"]
 
 [[units.gpt-web-ui-sprite-lifetime.functions]]
 address = "0x0040AD50"

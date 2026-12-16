@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 44 unresolved references and produces
+compile, but LINK ends with 43 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -331,9 +331,17 @@ branch chose category 3. The smoke fixed the RNG seed after DAT index
 loading, which also uses the game's MT state
 (`build/game-link/match-runtime/smoke-run.log`).
 
-Next, connect the shared battle runtime, the remaining scene factories and
-async battle setup. The complete Wine smoke must reach the title menu,
-respond to input, and enter a local match.
+Title now reads the replay-mode byte at `0x006FBDD0 + 0xEC` from the
+CRT-owned replay storage. Its two embedded `CInputManagerEx` instances use
+the live input implementation. The accessor, replay owner, Title switches,
+CRT callback, and both replay EH regions replay exactly. Wine dispatched
+independent injected inputs through the live virtuals and exited with a
+populated replay slot (`build/game-link/replay-owner/`). Replay menu/file
+loading is not wired yet.
+
+Next, connect the remaining Select resources, shared battle runtime, scene
+factories and async battle setup. The complete Wine smoke must reach the
+title menu, respond to input, and enter a local match.
 
 ## Paused: last function match
 

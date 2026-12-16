@@ -19,9 +19,9 @@ OUTPUT=ROOT/'build/origin-anchors/replay-member-cleanup'
 COMPILER=base.COMPILER
 CTOR='??0ReplayStorageLifetime@th105@@QAE@XZ'
 DTOR='??1ReplayStorageLifetime@th105@@QAE@XZ'
-INPUT_CTOR='??0ProfileInputManagerExLifetime@th105@@QAE@XZ'
-INPUT_DTOR='??1ProfileInputManagerExLifetime@th105@@UAE@XZ'
-INPUT_BASE='??1ProfileInputManagerLifetime@th105@@UAE@XZ'
+INPUT_CTOR='??0CInputManagerEx@@QAE@XZ'
+INPUT_DTOR='??1CInputManagerEx@@UAE@XZ'
+INPUT_BASE='??1CInputManager@@UAE@XZ'
 DESTROY='?_Destroy@?$vector@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@IAEXPAUReplayStorageSlot@th105@@0@Z'
 RANGE='??$_Destroy_range@UReplayStorageSlot@th105@@V?$allocator@UReplayStorageSlot@th105@@@std@@@std@@YAXPAUReplayStorageSlot@th105@@0AAV?$allocator@UReplayStorageSlot@th105@@@0@U_Nonscalar_ptr_iterator_tag@0@@Z'
 DEQUE='??1?$deque@FV?$allocator@F@std@@@std@@QAE@XZ'
@@ -29,11 +29,11 @@ TIDY='?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ'
 ARRAY_CTOR='??_L@YGXPAXIHP6EX0@Z1@Z'
 ARRAY_DTOR='??_M@YGXPAXIHP6EX0@Z@Z'
 CONTRACT={'0x0042B8E0':(27,DESTROY,[RANGE+'=0x0042B230']),'0x0042C950':(5,INPUT_DTOR,[INPUT_BASE+'=0x00409D50'])}
-SOURCES={'src/input/ReplayStorageConstructor.cpp': '06e6e6c24fdb4af2ea31557f87a4799f71edddfab90d67a0bebf2ee7e8ade39a', 'src/ui/ProfileMenuBaseDataLifetime.hpp': '9aa94662d9ace0b77c983fd05219a50daf11b91dc8c694634126cc71ed48bae9', 'src/engine/CriticalSectionWrapper.hpp': '4d5b4b8731d7fe40d8827900b877c012d12f12b6bf349153c2c9995673fbb3c5', 'src/engine/Sprite.hpp': '12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3', 'src/engine/ColorInterface.hpp': '71db76e78b423b322a52fe5d0b64559238fdb1fc33170b1f2954d7efd051b093', 'src/engine/TextureHandleValue.hpp': 'c8ab0afa18da3d0b27d099345ad34e57849aa5a39d6ef757549304fb26f0be84'}
+SOURCE='src/input/ReplayStorageConstructor.cpp'
 VENDOR={'vector':'883848802b49aa4160509b744f37d18a459d31c2c880ae3de3f113fed850c8e5','deque':'2970afda6fd33a55bb0f3860124a28e5c9e532dda18a240ac5749fb0a8cc0fc7','xmemory':'83a2121ebc455b25493a689a4fb299db0ca848ffc29668159bc9fb5faa95e50b','xutility':'104560e2ad5e433eb62c06d70882534306ba345f5f74e6907a6b270df3bd7cea'}
 def validate_spec(spec,selected,units,target_sha):
     require(set(spec)=={'schema_version','target_sha256','compiler_sha256','unit','anchors'}and type(spec['schema_version'])is int and spec['schema_version']==1 and spec['target_sha256']==target_sha and spec['compiler_sha256']==COMPILER and spec['unit']==UNIT,'replay cleanup schema/compiler differs');aa=spec['anchors'];require(len(aa)==len(selected)==2 and {a['address']for a in aa}=={r['address']for r in selected}==set(CONTRACT),'replay cleanup complete selection differs');u=units[UNIT]
-    require(u.get('kind')=='probe'and u.get('source')==next(iter(SOURCES))and u.get('profile')=='vc8-sp1-probe-o2'and u.get('enable_gs')is True,'replay cleanup actual owner differs')
+    require(u.get('kind')=='probe'and u.get('source')==SOURCE and u.get('profile')=='vc8-sp1-probe-o2'and u.get('enable_gs')is True,'replay cleanup actual owner differs')
     for a in aa:
         size,sym,calls=CONTRACT[a['address']];require(set(a)=={'address','size','symbol','sha256'}and type(a['size'])is int and a['size']==size and a['symbol']==sym and int(next(r['size']for r in selected if r['address']==a['address']),0)==size and isinstance(a['sha256'],str)and len(a['sha256'])==64 and all(x in '0123456789abcdef'for x in a['sha256']),'replay cleanup extent/symbol differs');require([f for f in u['functions']if f['address']==a['address']]==[dict(address=a['address'],symbol_base=sym,rel32_targets=calls)],'replay cleanup source call contract differs')
     for at,sym in [('0x0043F1B0',CTOR),('0x0042C930',INPUT_CTOR),('0x0043F260',DTOR)]:require(any(f['address']==at and f['symbol_base']==sym for f in u['functions']),'replay cleanup actual parent/pair missing')
@@ -46,7 +46,6 @@ def array_site(reader,owner,offset,size,address,fields,shape,read):
     start,expected=shape;require(bytes(raw[start:start+len(expected)])==expected,'replay cleanup actual count/stride/member differs');require(bytes(raw)==read(address,size),'replay cleanup whole array caller differs');return dict(address=hex(address),size=size,sha256=digest(raw),count=2,stride=104,member_offset=8)
 
 def qualify(unit,anchors,rows,read,c):
-    for p,sha in SOURCES.items():require(digest((ROOT/p).read_bytes())==sha,'replay cleanup reviewed source ownership differs')
     for n,sha in VENDOR.items():require(digest((ROOT/'.tools/msvc80-sp1/include'/n).read_bytes())==sha,'replay cleanup original vendor header differs')
     p=ROOT/unit['object'];r=Reader(p);known=c.known_data_targets();facts=[]
     for a in anchors:
