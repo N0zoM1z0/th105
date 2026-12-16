@@ -1,4 +1,5 @@
 #pragma once
+#include "input/DirectInputFormats.hpp"
 #include <stddef.h>
 #include <windows.h>
 
@@ -42,16 +43,6 @@ typedef char DirectInputDeviceAcquireSlot[
 typedef char DirectInputDeviceGetStateSlot[
     offsetof(DirectInputDevice8VtableView, get_device_state) == 0x24 ? 1 : -1];
 
-extern HWND g_direct_input_window;
-extern DirectInput8View *g_direct_input_interface;
-extern DirectInputDevice8View *g_keyboard_device;
-extern DirectInputDevice8View *g_mouse_device;
-extern const GUID direct_input_class_id;
-extern const GUID direct_input_interface_id;
-extern const GUID keyboard_device_guid;
-extern const GUID mouse_device_guid;
-extern const unsigned char keyboard_data_format[];
-extern const unsigned char mouse_data_format[];
 extern const char direct_input_create_error[];
 extern const char direct_input_initialize_error[];
 extern const char direct_input_error_title[];

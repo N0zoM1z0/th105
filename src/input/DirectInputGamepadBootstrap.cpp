@@ -1,5 +1,6 @@
 // Current JP1.06a gamepad bootstrap and enumeration source.
 // The included input runtime supplies the actual axis callback and vector types.
+#include "input/DirectInputFormats.hpp"
 #include "input/InputManager.cpp"
 namespace th105 {
 struct EnumDeviceInstance { unsigned size; unsigned char instance_guid[16]; };
@@ -21,7 +22,6 @@ struct EnumGamepadVtable {
  long (__stdcall *set_cooperative)(EnumGamepadDevice *,void *,unsigned);
 };
 struct EnumGamepadDevice { EnumGamepadVtable *vtable; };
-extern const unsigned char gamepad_data_format[];
 int __stdcall enumerate_gamepad_device(const EnumDeviceInstance *instance,void *)
 {
  if(!g_direct_input_backend.direct_input)return 0;
@@ -32,7 +32,7 @@ int __stdcall enumerate_gamepad_device(const EnumDeviceInstance *instance,void *
   g_direct_input_backend.gamepad_devices.pop_back();return 0;
  }
  EnumGamepadDevice *device=static_cast<EnumGamepadDevice *>(g_direct_input_backend.gamepad_devices.back());
- device->vtable->set_format(device,gamepad_data_format);
+ device->vtable->set_format(device,&c_dfDIJoystick);
  device=static_cast<EnumGamepadDevice *>(g_direct_input_backend.gamepad_devices.back());
  device->vtable->set_cooperative(device,g_direct_input_backend.window_handle,5);
  GamepadCaps caps;caps.size=sizeof(caps);

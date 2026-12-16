@@ -1,10 +1,11 @@
 #include "input/DirectInputDeviceViews.hpp"
+#include "input/InputManager.hpp"
 
 namespace th105 {
 
 int report_direct_input_error(const char *message)
 {
-    return MessageBoxA(g_direct_input_window,message,direct_input_error_title,0);
+    return MessageBoxA(static_cast<HWND>(g_direct_input_backend.window_handle),message,direct_input_error_title,0);
 }
 
 struct MouseErrorMessages {
@@ -22,36 +23,36 @@ unsigned char initialize_mouse_device()
         direct_input_create_mouse_error, direct_input_set_format_error,
         direct_input_cooperative_error, direct_input_property_error
     };
-    if (g_mouse_device != 0)
+    if (g_direct_input_backend.mouse_device != 0)
         return 1;
 
-    if (g_direct_input_interface->vtable->create_device(
-            g_direct_input_interface,
-            &mouse_device_guid,
-            &g_mouse_device,
+    if (static_cast<DirectInput8View *>(g_direct_input_backend.direct_input)->vtable->create_device(
+            static_cast<DirectInput8View *>(g_direct_input_backend.direct_input),
+            &GUID_SysMouse,
+            reinterpret_cast<DirectInputDevice8View **>(&g_direct_input_backend.mouse_device),
             0) < 0) {
         MessageBoxA(
-            g_direct_input_window,
+            static_cast<HWND>(g_direct_input_backend.window_handle),
             errors.create,
             direct_input_error_title,
             0);
         return 0;
     }
 
-    if (g_mouse_device->vtable->set_data_format(
-            g_mouse_device, mouse_data_format) < 0) {
+    if (static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device)->vtable->set_data_format(
+            static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device), &c_dfDIMouse2) < 0) {
         MessageBoxA(
-            g_direct_input_window,
+            static_cast<HWND>(g_direct_input_backend.window_handle),
             errors.format,
             direct_input_error_title,
             0);
         return 0;
     }
 
-    if (g_mouse_device->vtable->set_cooperative_level(
-            g_mouse_device, g_direct_input_window, 6) < 0) {
+    if (static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device)->vtable->set_cooperative_level(
+            static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device), static_cast<HWND>(g_direct_input_backend.window_handle), 6) < 0) {
         MessageBoxA(
-            g_direct_input_window,
+            static_cast<HWND>(g_direct_input_backend.window_handle),
             errors.cooperative,
             direct_input_error_title,
             0);
@@ -64,13 +65,13 @@ unsigned char initialize_mouse_device()
     property[2] = 0;
     property[3] = 0;
     property[4] = 1;
-    if (g_mouse_device->vtable->set_property(
-            g_mouse_device, reinterpret_cast<const GUID *>(2), property) < 0) {
+    if (static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device)->vtable->set_property(
+            static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device), reinterpret_cast<const GUID *>(2), property) < 0) {
         report_direct_input_error(errors.property);
         return 0;
     }
 
-    g_mouse_device->vtable->acquire(g_mouse_device);
+    static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device)->vtable->acquire(static_cast<DirectInputDevice8View *>(g_direct_input_backend.mouse_device));
     return 1;
 }
 #pragma inline_depth()

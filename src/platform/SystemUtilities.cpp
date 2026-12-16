@@ -54,28 +54,28 @@ unsigned char ModulePathTextView::extra_bytes(unsigned char value)
 
 unsigned char __stdcall initialize_direct_input(HWND window, HINSTANCE instance)
 {
-    if (g_direct_input_interface != 0)
+    if (g_direct_input_backend.direct_input != 0)
         return 1;
 
-    g_direct_input_window = window;
+    g_direct_input_backend.window_handle = window;
     if (CoCreateInstance(
-            direct_input_class_id,
+            CLSID_DirectInput8,
             0,
             0x17,
-            direct_input_interface_id,
-            reinterpret_cast<void **>(&g_direct_input_interface)) < 0) {
+            IID_IDirectInput8A,
+            &g_direct_input_backend.direct_input) < 0) {
         MessageBoxA(
-            g_direct_input_window,
+            static_cast<HWND>(g_direct_input_backend.window_handle),
             direct_input_create_error,
             direct_input_error_title,
             0);
         return 0;
     }
 
-    if (g_direct_input_interface->vtable->initialize(
-            g_direct_input_interface, instance, 0x800) < 0) {
+    if (static_cast<DirectInput8View *>(g_direct_input_backend.direct_input)->vtable->initialize(
+            static_cast<DirectInput8View *>(g_direct_input_backend.direct_input), instance, 0x800) < 0) {
         MessageBoxA(
-            g_direct_input_window,
+            static_cast<HWND>(g_direct_input_backend.window_handle),
             direct_input_initialize_error,
             direct_input_error_title,
             0);
@@ -86,43 +86,43 @@ unsigned char __stdcall initialize_direct_input(HWND window, HINSTANCE instance)
 
 unsigned char initialize_keyboard_device()
 {
-    if (g_keyboard_device != 0)
+    if (g_direct_input_backend.keyboard_device != 0)
         return 1;
 
-    if (g_direct_input_interface->vtable->create_device(
-            g_direct_input_interface,
-            &keyboard_device_guid,
-            &g_keyboard_device,
+    if (static_cast<DirectInput8View *>(g_direct_input_backend.direct_input)->vtable->create_device(
+            static_cast<DirectInput8View *>(g_direct_input_backend.direct_input),
+            &GUID_SysKeyboard,
+            reinterpret_cast<DirectInputDevice8View **>(&g_direct_input_backend.keyboard_device),
             0) < 0) {
         MessageBoxA(
-            g_direct_input_window,
+            static_cast<HWND>(g_direct_input_backend.window_handle),
             direct_input_create_keyboard_error,
             direct_input_error_title,
             0);
         return 0;
     }
 
-    if (g_keyboard_device->vtable->set_data_format(
-            g_keyboard_device, keyboard_data_format) < 0) {
+    if (static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device)->vtable->set_data_format(
+            static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device), &c_dfDIKeyboard) < 0) {
         MessageBoxA(
-            g_direct_input_window,
+            static_cast<HWND>(g_direct_input_backend.window_handle),
             direct_input_set_format_error,
             direct_input_error_title,
             0);
         return 0;
     }
 
-    if (g_keyboard_device->vtable->set_cooperative_level(
-            g_keyboard_device, g_direct_input_window, 0x16) < 0) {
+    if (static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device)->vtable->set_cooperative_level(
+            static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device), static_cast<HWND>(g_direct_input_backend.window_handle), 0x16) < 0) {
         MessageBoxA(
-            g_direct_input_window,
+            static_cast<HWND>(g_direct_input_backend.window_handle),
             direct_input_cooperative_error,
             direct_input_error_title,
             0);
         return 0;
     }
 
-    g_keyboard_device->vtable->acquire(g_keyboard_device);
+    static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device)->vtable->acquire(static_cast<DirectInputDevice8View *>(g_direct_input_backend.keyboard_device));
     return 1;
 }
 

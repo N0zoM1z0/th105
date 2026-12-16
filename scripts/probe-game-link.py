@@ -72,6 +72,8 @@ ui/SelectRender.cpp
 ui/SelectNetworkRuntime.cpp
 ui/SceneDerivedSelectLoadingCtors.cpp
 input/DirectInputLifetime.cpp
+input/DirectInputShutdown.cpp
+input/DirectInputStartupData.cpp
 input/DirectInputGamepadBootstrap.cpp
 assets/PackageArchiveStore.cpp
 assets/PackageArchiveLoader.cpp
@@ -126,7 +128,7 @@ def main():
     parser.add_argument('--dx-lib-dir', type=Path, default=Path('/usr/i686-w64-mingw32/lib'),
                         help='directory with x86 MinGW DirectX import libraries')
     args = parser.parse_args()
-    dx_libs = [args.dx_lib_dir.resolve() / f'lib{name}.a' for name in ('d3d9', 'd3dx9_33', 'dinput8', 'dsound')]
+    dx_libs = [args.dx_lib_dir.resolve() / f'lib{name}.a' for name in ('d3d9', 'd3dx9_33', 'dinput8', 'dxguid', 'dsound')]
     for lib in dx_libs:
         if not lib.is_file():
             parser.error(f'missing x86 import library: {lib}')
