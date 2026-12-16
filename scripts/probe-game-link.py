@@ -48,6 +48,7 @@ engine/AngleLookup.cpp
 engine/AngleLookupStartup.cpp
 ui/RenderSceneConsumers.cpp
 ui/ProfileImeWindow.cpp
+ui/ProfileMenuControllerState.cpp
 ui/PlayerSlotStorage.cpp
 ui/ProfileMenuBaseDataLifetime.cpp
 ui/ProfileMenuCleanup.cpp

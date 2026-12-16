@@ -4,6 +4,7 @@
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
 #include "ui/Fade.hpp"
+#include "ui/ProfileMenuControllerRuntime.hpp"
 
 struct HWND__;
 namespace th105 {
@@ -11,8 +12,6 @@ extern "C" __declspec(dllimport) int __stdcall SetEvent(void *handle);
 extern "C" __declspec(dllimport) void __stdcall CoUninitialize();
 extern "C" int __stdcall ImmReleaseContext(HWND__ *window, void *context);
 extern HWND__ *g_main_window;
-struct ApplicationImePrefix { void *context_00; };
-extern "C" ApplicationImePrefix g_application_ime_prefix;
 void __cdecl shutdown_direct_sound();
 void __cdecl shutdown_direct_input();
 
@@ -48,7 +47,7 @@ void ApplicationState::shutdown()
         }
     }
     if (options_08.ime_enabled_23)
-        ImmReleaseContext(g_main_window, g_application_ime_prefix.context_00);
+        ImmReleaseContext(g_main_window, g_profile_menu_controller.ime_context_000);
     shutdown_direct_sound();
     shutdown_direct_input();
     remove_reset_listener(&g_render_mode_manager);

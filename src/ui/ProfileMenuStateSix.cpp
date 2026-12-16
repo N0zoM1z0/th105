@@ -1,8 +1,8 @@
 #include "ProfileMenu.hpp"
+#include "ProfileMenuControllerRuntime.hpp"
 
 #include <string.h>
 
-extern "C" th105::ProfileMenuController g_profile_menu_controller;
 extern "C" th105::ProfileNameList g_profile_name_list;
 extern "C" const char profile_name_empty[];
 extern "C" const char profile_file_extension[];

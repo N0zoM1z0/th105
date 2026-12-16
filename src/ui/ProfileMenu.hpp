@@ -46,11 +46,6 @@ struct ProfileEditor168 {
     void render(float x, float y);
 };
 
-struct ProfileMenuController {
-    void set_mode(int mode);
-    void select_profile(const char *profile);
-};
-
 struct ProfileNameList {
     void reset();
     int item_count();

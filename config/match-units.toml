@@ -2313,8 +2313,8 @@ address = "0x0044CF70"
 symbol_base = "CProfileMenu_update_state_six"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z=0x00440410",
-  "?set_mode@ProfileMenuController@th105@@QAEXH@Z=0x0040E7F0",
-  "?select_profile@ProfileMenuController@th105@@QAEXPBD@Z=0x0040EB90",
+  "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
+  "?select_profile@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z=0x0040EB90",
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "_dispatch_indexed_event=0x0043B1A0",
   "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString28@2@@Z=0x0044C0E0",
@@ -16512,7 +16512,7 @@ notes = "Two exact ProfileEditor168 leaves on the exact-backed 0x168 layout: rea
 address = "0x0044C0E0"
 symbol_base = "?read_profile_name@ProfileEditor168@th105@@QAEXPAUMenuString28@2@@Z"
 rel32_targets = [
-  "?take_primary_text@ProfileMenuControllerReadNameView@th105@@QAEPADXZ=0x0040EB60",
+  "?take_primary_text@ProfileMenuControllerRuntime@th105@@QAEPADXZ=0x0040EB60",
   "?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z=0x004021C0",
 ]
 dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
@@ -18759,7 +18759,7 @@ rel32_targets = [
   "_remove_reset_listener@4=0x00414D50",
   "?shutdown_d3d_backend@th105@@YAXXZ=0x00414C50",
 ]
-dir32_targets = ["_g_application_ime_prefix=_g_profile_menu_controller"]
+dir32_targets = ["_g_profile_menu_controller=_g_profile_menu_controller"]
 
 [units.cross-v106a-winmain]
 kind = "probe"
@@ -28061,7 +28061,7 @@ link_data_targets = [
   "?g_d3d_backend@th105@@3UD3DBackend@1@A=d3d_backend_listener_runtime_address",
   "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
   "?g_main_window@th105@@3PAUHWND__@@A=?g_main_window@th105@@3PAUHWND__@@A",
-  "_g_application_ime_prefix=_g_profile_menu_controller",
+  "_g_profile_menu_controller=_g_profile_menu_controller",
   "__imp__CoUninitialize@0=__imp__CoUninitialize@0",
   "__imp__SetEvent@4=__imp__SetEvent@4",
   "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4",
@@ -33102,7 +33102,7 @@ rel32_targets = [
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
   "_dispatch_indexed_event=0x0043B1A0",
   "_is_menu_initial_press=0x0043ABD0",
-  "?set_mode@ProfileMenuController@th105@@QAEXH@Z=0x0040E7F0",
+  "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
 ]
 
 [units.exact-first-profile-menu-state-one]

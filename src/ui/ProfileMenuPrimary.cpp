@@ -1,4 +1,5 @@
 #include "ProfileMenu.hpp"
+#include "ProfileMenuControllerRuntime.hpp"
 
 #include "../input/InputManager.hpp"
 
@@ -6,7 +7,6 @@ extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" void __cdecl dispatch_indexed_event(unsigned index);
 extern "C" bool __cdecl is_menu_initial_press(
     int primary, int modifier_a, int modifier_b, int modifier_c);
-extern "C" th105::ProfileMenuController g_profile_menu_controller;
 
 namespace th105 {
 

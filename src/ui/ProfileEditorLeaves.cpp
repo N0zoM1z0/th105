@@ -1,14 +1,10 @@
 #include "ProfileMenu.hpp"
+#include "ProfileMenuControllerRuntime.hpp"
 #include "Title.hpp"
 
 #include <cstring>
 
 namespace th105 {
-
-struct ProfileMenuControllerReadNameView {
-    char *take_primary_text();
-};
-extern "C" ProfileMenuControllerReadNameView g_profile_menu_controller;
 
 struct ProfileReadStringAssignView {
     void assign_bytes(const char *source, unsigned int size);

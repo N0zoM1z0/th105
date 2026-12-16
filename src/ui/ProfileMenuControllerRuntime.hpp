@@ -32,6 +32,8 @@ struct ProfileMenuControllerRuntime {
 };
 
 extern "C" ProfileMenuControllerRuntime g_profile_menu_controller;
+ProfileMenuControllerRuntime *__cdecl initialize_profile_menu_controller();
+
 typedef char ProfileMenuControllerRuntime_size_must_be_0xa14[
     sizeof(ProfileMenuControllerRuntime) == 0xa14 ? 1 : -1];
 

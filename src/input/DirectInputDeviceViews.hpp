@@ -43,6 +43,14 @@ typedef char DirectInputDeviceAcquireSlot[
 typedef char DirectInputDeviceGetStateSlot[
     offsetof(DirectInputDevice8VtableView, get_device_state) == 0x24 ? 1 : -1];
 
+// DIMOUSESTATE2 returned by the control thread's get_device_state call.
+struct ControlMouseState20 {
+    long x, y, wheel;
+    unsigned char buttons[8];
+};
+extern ControlMouseState20 g_control_mouse_state;
+typedef char ControlMouseStateSize[sizeof(ControlMouseState20) == 20 ? 1 : -1];
+
 extern const char direct_input_create_error[];
 extern const char direct_input_initialize_error[];
 extern const char direct_input_error_title[];

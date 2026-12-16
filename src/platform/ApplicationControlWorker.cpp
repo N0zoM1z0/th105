@@ -33,11 +33,6 @@ int __stdcall wait_audio_scheduler_listener_event(void *);
 int __stdcall remove_audio_scheduler_listener_event(void *);
 extern const char control_fps_format[], control_fps_prefix[];
 
-struct ControlMouseState20 {
-    long x, y, wheel;
-    unsigned char buttons[8];
-};
-extern ControlMouseState20 g_control_mouse_state;
 extern ApplicationState g_application_state;
 
 extern "C" void __cdecl application_control_worker()
@@ -136,7 +131,6 @@ extern "C" void __cdecl application_control_worker()
     _controlfp_s(&fp_state, _CW_DEFAULT, 0xffffffffu);
     remove_audio_scheduler_listener_event(listener);
 }
-typedef char ControlWorkerMouseSize[sizeof(ControlMouseState20) == 20 ? 1 : -1];
 typedef char ControlWorkerTimestampOffset[offsetof(ApplicationState, timestamp_038) == 0x38 ? 1 : -1];
 typedef char ControlWorkerRunningOffset[offsetof(ApplicationState, running_04c) == 0x4c ? 1 : -1];
 typedef char ControlWorkerSceneThreadOffset[offsetof(ApplicationState, scene_creation_064) == 0x64 ? 1 : -1];

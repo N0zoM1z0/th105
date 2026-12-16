@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 86 unresolved references and produces
+compile, but LINK ends with 83 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -245,9 +245,16 @@ name textures were retired and the new ones released at cleanup
 (`build/game-link/profile-startup/`). These tests ran the profile startup
 routine, not the whole application.
 
-Next, connect the application's IME and profile UI state, wave resources,
-and the async battle setup. The complete Wine smoke must reach the title
-menu, respond to input, and enter a local match.
+The window callback, profile editor and shutdown now share the CRT-started
+IME owner at `0x00702B80`; the control thread has its real 20-byte mouse
+state at `0x00702B6C`. The window and profile-menu switch payloads match. In
+Wine, the rebuilt window procedure received text, handled backspace and
+accept, and obtained an IME context; DirectInput filled the mouse state
+(`build/game-link/input-owners/`).
+
+Next, wire the profile UI and wave resources, then the async battle setup.
+The complete Wine smoke must reach the title menu, respond to input, and
+enter a local match.
 
 ## Paused: last function match
 
