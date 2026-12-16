@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Try a WinMain-rooted game link with real providers; not a full source list yet."""
+import argparse
+import os
+from pathlib import Path
+import subprocess
+
+from linked_pe import pinned_tools
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / 'build/game-link/application'
+SOURCES = '''
+platform/WinMain.cpp
+platform/ApplicationStartupData.cpp
+platform/ApplicationLifecycle.cpp
+platform/ApplicationBootstrap.cpp
+platform/ApplicationMessageLoop.cpp
+platform/ApplicationShutdown.cpp
+platform/ApplicationWindowMessages.cpp
+platform/ApplicationThreadEntries.cpp
+platform/ApplicationSceneLifecycle.cpp
+platform/ApplicationControlWorker.cpp
+platform/ApplicationGraphicsWorker.cpp
+platform/SystemUtilities.cpp
+engine/D3DBackend.cpp
+engine/D3DBackendLifetime.cpp
+engine/D3DBackendReset.cpp
+engine/D3DBackendListenerRemoval.cpp
+engine/RenderModeManager.cpp
+engine/RenderModeInitialize.cpp
+engine/RenderStatePolicy.cpp
+engine/RenderPairState.cpp
+engine/RectanglePrimitive.cpp
+engine/SceneBase.cpp
+engine/SceneManagerRuntime.cpp
+engine/SceneFactoryRuntime.cpp
+engine/SceneFrameUpdate.cpp
+engine/SceneResourceBootstrap.cpp
+engine/SceneResourceShutdown.cpp
+engine/FramePresent.cpp
+engine/Mt19937.cpp
+engine/AngleLookup.cpp
+ui/RenderSceneConsumers.cpp
+ui/ProfileImeWindow.cpp
+ui/AsyncSceneLoad.cpp
+ui/SceneConstructorWave.cpp
+ui/TitleConstructorRuntime.cpp
+ui/SelectConstructor.cpp
+ui/SceneDerivedSelectLoadingCtors.cpp
+input/DirectInputLifetime.cpp
+input/DirectInputGamepadBootstrap.cpp
+assets/PackageArchiveStore.cpp
+assets/PackageArchiveLoader.cpp
+assets/PackageFileIndexRuntime.cpp
+assets/PackageFileEntry.cpp
+assets/FileReader.cpp
+assets/CaseInsensitivePathHash.cpp
+library/ZlibCrcTable.cpp
+'''.split()
+
+
+def win(path):
+    return 'Z:' + str(path).replace('/', '\\')
+
+
+def run(tool, args, name):
+    response = OUT / f'{name}.rsp'
+    log = OUT / f'{name}.log'
+    response.write_bytes(('\r\n'.join(subprocess.list2cmdline([a]) for a in args) + '\r\n').encode('ascii'))
+    env = {k: v for k, v in os.environ.items() if k not in (
+        'CL', '_CL_', 'LINK', '_LINK_', 'INCLUDE', 'LIB', 'LIBPATH', 'WINEPREFIX', 'WINEARCH')}
+    with log.open('wb') as stream:
+        status = subprocess.run([str(ROOT / 'scripts/shared_runtime.py'), 'wine', '--',
+                                 str(tool), '@' + win(response)], cwd=ROOT, env=env,
+                                stdout=stream, stderr=subprocess.STDOUT, timeout=180).returncode
+    print(f'{name}: {status} ({log.relative_to(ROOT)})', flush=True)
+    return status
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--dx-lib-dir', type=Path, default=Path('/usr/i686-w64-mingw32/lib'),
+                        help='directory with x86 MinGW DirectX import libraries')
+    args = parser.parse_args()
+    dx_libs = [args.dx_lib_dir.resolve() / f'lib{name}.a' for name in ('d3d9', 'd3dx9_33', 'dinput8', 'dsound')]
+    for lib in dx_libs:
+        if not lib.is_file():
+            parser.error(f'missing x86 import library: {lib}')
+    msvc, _ = pinned_tools(static=True)
+    sdk = msvc / 'PlatformSDK'
+    sources = [ROOT / 'src' / source for source in SOURCES]
+    includes = [ROOT / 'src', ROOT / 'src/ui', msvc / 'include', sdk / 'Include', ROOT / 'third_party/zlib-1.2.3']
+    objects = OUT / 'obj'
+    objects.mkdir(parents=True, exist_ok=True)
+    image = OUT / 'th105-game.exe'
+    image.unlink(missing_ok=True)
+    code = run(msvc / 'bin/cl.exe', [
+        '/nologo', '/c', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
+        '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
+        *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
+    ], 'compile')
+    if code:
+        return code
+    return run(msvc / 'bin/link.exe', [
+        '/nologo', '/LTCG', '/SUBSYSTEM:WINDOWS', '/MACHINE:X86', '/BASE:0x400000', '/OPT:REF',
+        '/MAP:' + win(image.with_suffix('.map')), '/OUT:' + win(image),
+        '/LIBPATH:' + win(msvc / 'lib'), '/LIBPATH:' + win(sdk / 'Lib'),
+        *(win(objects / (p.stem + '.obj')) for p in sources),
+        'Kernel32.Lib', 'User32.Lib', 'Gdi32.Lib', 'WinMM.Lib', 'Shell32.Lib', 'Ole32.Lib',
+        'OleAut32.Lib', 'Imm32.Lib', 'AdvAPI32.Lib', 'WS2_32.Lib', 'WinINet.Lib',
+        *(win(p) for p in dx_libs),
+        # Both names denote the same HWND cell at 0x00702A1C.
+        '/ALTERNATENAME:?g_main_window@th105@@3PAUHWND__@@A=?g_bootstrap_window@th105@@3PAUHWND__@@A',
+    ], 'link')
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

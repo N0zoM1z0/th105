@@ -2,67 +2,51 @@
 
 Work only on the original Japanese TH10.5 v1.06a at `resources/th105.exe`
 (SHA-256 `56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7e`).
-Follow [AGENTS.md](../AGENTS.md) and use commit subjects `gpt-6.2-sol: xxx`.
-The [progress page](PROGRESS.md) counts exact authored functions, not whole-PE
-placement or global-data layout.
+Follow [AGENTS.md](../AGENTS.md). The [progress page](PROGRESS.md) counts exact
+functions, not whole-PE placement, global storage or playable builds.
 
-## Resume here
-
-Only [`open_package_file_entry` (`0x0041BFA0`)](PACKAGE_FILE_ENTRY_2026_10_19.md)
-remains. Its complete 356-byte linked body differs at `0x0041C04C` and
-`0x0041C04E`: the retry filename is loaded and pushed in EAX, not ECX.
-The source is `src/assets/PackageFileEntry.cpp`; the configured root is
-`src/battle/ScriptFileLoading.cpp` in `exact-first-csv-file-loading`.
-The other three functions in the recent batch are already exact:
-
-- [Accent draw `0x00411DF0`](TEXT_FONT_ACCENT_LIFETIMES_2026_10_22.md#exact-read-the-measurement-dc-before-copying-y): 417 bytes.
-- [Rectangle `0x004012A0`](RECTANGLE_PRIMITIVE_2026_10_26.md#exact-pass-the-borrowed-vertex-stream-by-value): 395 bytes.
-- [Bitmap upload `0x0041AE60`](BITMAP_TEXTURE_LOADING_2026_10_30.md#exact-reload-the-rle-8-base-before-advancing-bits): 954 callable bytes, 1,041 with owned dispatch data.
-
-The two closest independent controls are in the [opener note](PACKAGE_FILE_ENTRY_2026_10_19.md):
-
-- A globally colored retry filename takes ECX if the old comparison or
-  successor still occupies EAX, but an extra check survives. One
-  late-merge variant removes the check, yet keeps the filename in EDI
-  across `_stricmp`. The relevant question is whether a real cursor or
-  argument lifetime can give the same late merge without keeping the name
-  across the call.
-- A saved-owner check preserves the native tail with only `0x0041C00F`
-  and `0x0041C013` different. It needs the checked `_Ptr` in ECX **without**
-  spending a local rotation pick. Debugger controls reach 356/356; none is
-  stock source acceptance.
-
-Do not repeat the same naming, wrapper, CRT alias or ABI sweeps. The note
-summarizes the attempts and links the relevant local traces. The ordinary
-COFF control that gets EAX/ECX for the two filenames changes the lookup ABI
-and checked prefix, so use it only as an allocation comparison.
-
-## Verify only the affected work
+## Resume here: game linkage
 
 ```sh
-git status --short --branch
-scripts/repo-python scripts/verify-target.py
-scripts/repo-python scripts/validate-tracking.py --require-target
-scripts/repo-python scripts/report-reconstruction-status.py --category authored --state non-exact --sort size
-
-# Rebuild if inputs changed or the configured image is missing.
-scripts/repo-python scripts/build.py --unit exact-first-csv-file-loading --json
-scripts/repo-python scripts/compare-linked-unit.py exact-first-csv-file-loading \
-  --address 0x0041BFA0 --address 0x0040CF40 --address 0x0041C450 \
-  --address 0x0041BCF0 --address 0x0041AE60 --json
+scripts/repo-python scripts/probe-game-link.py
 ```
 
-Keep VC8 jobs serial with `timeout`, `nice -n 19`, and a small CPU affinity
-where available. Recheck other accepted consumers only when shared inputs
-change. Before recording a match, verify the complete body, relocations
-and any owned extents. Update the ledgers and regenerate progress with
-`scripts/repo-python scripts/progress.py`; run `python3 scripts/ci.py`
-before committing. No full cold replay is needed for the current scope.
+This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
+and tries a Windows executable link. It never uses comparison bindings or
+forces unresolved references. It expects the x86 MinGW DirectX import
+libraries (see `--dx-lib-dir`). The current 46-source selection compiles, but
+LINK reports 241 unresolved externals and produces no game EXE. The next
+linker's `build/game-link/application/link.log` is the working list, not an
+inventory of missing game functions.
 
-Local scratch recipes and selected evidence are under
-`build/gpt-6.2-sol-package-opener/`. Start with `probe.py`, the configured
-replay, and the relevant report named in the opener note. `build/tools/`
-has the C2 tracers. Scratch binaries and duplicate outputs may have been
-removed; rebuild a named context from its recipe rather than using a
-neighboring image. See [local artifacts](ARTIFACTS.md) and
-[build matching](BUILD_MATCHING.md).
+The window callback now uses `ApplicationState` at `0x00702820` rather than
+its own undefined view. All six comparisons in
+`exact-first-application-window-messages` still match, including the handler's
+switch payload (`build/game-link/window-messages-exact.json`).
+`src/platform/ApplicationStartupData.cpp` supplies the startup strings, GUIDs
+and zero-initialized path/window cells missing from the comparison-only graph.
+Its native object matches all 25 constant payloads and four zero-storage
+symbols against the original PE (`build/game-link/startup-data-check.log`).
+
+Start the next ownership pass with scene ID 1: the factory wants `Opening`,
+but the constructor/update, lifetime and render files use separate class
+views. Join the actual constructor, destructor, virtual slots and embedded
+render cluster before binding the other scene shells. Keep using exact
+comparisons for every affected unit; do not fill the runtime link with stubs.
+
+A separate VC8-built package-reader EXE ran under the repository's private
+Wine smoke prefix and passed mount, collision head/retry, decoded reads and
+missing-entry checks on synthetic data (`build/game-link/package-run.log`).
+For a title/menu smoke with the game EXE, stage the original `th105b.dat` and
+`th105a.dat` beside it; `th105c.dat` is optional. No local installation with
+those archives was found. Do not use the target executable in place of the
+rebuilt game or commit any game data.
+
+## Paused: last function match
+
+[`open_package_file_entry` (`0x0041BFA0`)](PACKAGE_FILE_ENTRY_2026_10_19.md)
+is still non-exact. The current strict replay reproduced the two differences
+at `0x0041C04C` and `0x0041C04E` across 356 bytes; its four selected peers
+remain exact (`build/gpt-6.2-sol-package-opener/frontier-lifetime/baseline.json`).
+RTM and a separate real CRC provider did not improve the retry allocation.
+See the opener note for where to resume if per-function matching is reopened.

@@ -44,6 +44,14 @@ scripts/repo-python scripts/verify-target.py
 
 Copyrighted executables and game data are not included.
 
+## Experimental game link
+
+`scripts/repo-python scripts/probe-game-link.py` compiles the startup graph and
+attempts a real Windows executable link. It currently stops at unresolved
+providers; the exact-match DLLs are not playable builds. See the
+[current handoff](docs/RE_HANDOFF.md#resume-here-game-linkage) for the link log
+and the original archives needed for a runtime smoke test.
+
 ## Workflow status
 
 The project tracks provisional function boundaries, code origin, source presence
