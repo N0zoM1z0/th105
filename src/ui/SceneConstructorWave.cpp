@@ -58,18 +58,6 @@ public:
     unsigned short timer_b8;
 };
 
-class CLogoConstructorView : public IScene {
-public:
-    CLogoConstructorView();
-    virtual ~CLogoConstructorView();
-    virtual int update();
-
-    DesignTextureHandle texture_04;
-    CEffectSprite sprite_08;
-    CTile tile_f0;
-    int state_194;
-};
-
 class NetworkSessionSceneControl {
 public:
     virtual void slot_00();
@@ -123,24 +111,6 @@ int CLoadingConstructorView::update()
     return (get_async_scene_load_request() != 0) + 5;
 }
 
-CLogoConstructorView::CLogoConstructorView()
-{
-    unsigned loaded;
-    texture_04.value = *g_title_resource_manager.load_texture(
-        &loaded, "data/scene/logo/0000.bmp", 0, 0);
-    sprite_08.set_texture_options(texture_04.value, 0, 0, 640, 480, 0, 0);
-    state_194 = 0;
-}
-
-int CLogoConstructorView::update()
-{
-    ++state_194;
-    if (get_async_scene_load_request())
-        return 0;
-    get_combined_menu_input_counters();
-    return state_194 >= 180;
-}
-
 CLoadingWatchConstructorView::CLoadingWatchConstructorView()
 {
     unsigned loaded;
@@ -163,8 +133,6 @@ typedef char Loading_queue_offset[
     offsetof(CLoadingConstructorView, queue_a4) == 0xA4 ? 1 : -1];
 typedef char Loading_timer_offset[
     offsetof(CLoadingConstructorView, timer_b8) == 0xB8 ? 1 : -1];
-typedef char Logo_state_offset[
-    offsetof(CLogoConstructorView, state_194) == 0x194 ? 1 : -1];
 typedef char Watch_state_offset[
     offsetof(CLoadingWatchConstructorView, state_a0) == 0xA0 ? 1 : -1];
 

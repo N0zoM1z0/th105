@@ -1763,7 +1763,7 @@ type_name = ".?AVCBattleManagerArcade@@"
 address = "0x0041F8E0"
 size = 31
 unit = "gpt-web-scene-lifetime-wave"
-symbol_base = "??_GIScene@th105@@UAEPAXI@Z"
+symbol_base = "??_GIScene@@UAEPAXI@Z"
 sha256 = "452d285e1ac42c632c7aaaefb5374b544200e59bfd7dca97a795b1d89adb68b6"
 
 [[anchors.owners]]
@@ -1825,8 +1825,8 @@ type_name = ".?AVCLoading@@"
 [[anchors]]
 address = "0x0041F830"
 size = 30
-unit = "gpt-web-scene-lifetime-wave"
-symbol_base = "??_GCLogoLifetimeView@th105@@UAEPAXI@Z"
+unit = "exact-first-logo-owner"
+symbol_base = "??_GCLogo@@UAEPAXI@Z"
 sha256 = "973c6f9e23e30474bba826b731c59af1c6328e379216aca655f9d4b8a107f15a"
 
 [[anchors.owners]]

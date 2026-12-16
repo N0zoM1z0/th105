@@ -395,10 +395,10 @@ address,name,size,status,match_percent,unit,evidence
 0x0041F4F0,CLoading_ctor,177,matching,100.00,gpt-web-scene-constructor-runtime,python3 scripts/build.py --unit gpt-web-scene-constructor-runtime --compare --json reports canonical exact 177/177 against TH105 1.06a
 0x0041F5B0,CLoading_dtor,109,matching,100.00,gpt-web-scene-lifetime-wave,python3 scripts/build.py --unit gpt-web-scene-lifetime-wave --compare --json reports canonical exact 109/109 against TH105 1.06a
 0x0041F640,CSpriteEx_set_texture,37,matching,100.00,gpt-web-sprite-texture-wrapper,python3 scripts/build.py --unit gpt-web-sprite-texture-wrapper --compare --json reports canonical exact 37/37 against TH105 1.06a
-0x0041F670,CLogo_update,45,matching,100.00,gpt-web-scene-constructor-runtime,python3 scripts/build.py --unit gpt-web-scene-constructor-runtime --compare --json reports canonical exact 45/45 against TH105 1.06a
-0x0041F6A0,CLogo_render,62,matching,100.00,cross-v106a-render-scene-consumers,python3 scripts/build.py --unit cross-v106a-render-scene-consumers --compare --json reports canonical exact 62/62 against TH105 1.06a
-0x0041F710,CLogo_dtor,105,matching,100.00,gpt-web-scene-lifetime-wave,python3 scripts/build.py --unit gpt-web-scene-lifetime-wave --compare --json reports canonical exact 105/105 against TH105 1.06a
-0x0041F780,CLogo_ctor,168,matching,100.00,gpt-web-scene-constructor-runtime,python3 scripts/build.py --unit gpt-web-scene-constructor-runtime --compare --json reports canonical exact 168/168 against TH105 1.06a
+0x0041F670,CLogo_update,45,matching,100.00,exact-first-logo-owner,python3 scripts/build.py --unit exact-first-logo-owner --compare --json reports canonical exact 45/45 against TH105 1.06a
+0x0041F6A0,CLogo_render,62,matching,100.00,exact-first-logo-owner,python3 scripts/build.py --unit exact-first-logo-owner --compare --json reports canonical exact 62/62 against TH105 1.06a
+0x0041F710,CLogo_dtor,105,matching,100.00,exact-first-logo-owner,python3 scripts/build.py --unit exact-first-logo-owner --compare --json reports canonical exact 105/105 against TH105 1.06a
+0x0041F780,CLogo_ctor,168,matching,100.00,exact-first-logo-owner,python3 scripts/build.py --unit exact-first-logo-owner --compare --json reports canonical exact 168/168 against TH105 1.06a
 0x0041F850,Opening_update,52,matching,100.00,gpt-web-scene-constructor-runtime,python3 scripts/build.py --unit gpt-web-scene-constructor-runtime --compare --json reports canonical exact 52/52 against TH105 1.06a
 0x0041F890,CEffectManager_on_effect_manager_idle,1,matching,100.00,gpt-web-effect-manager-virtuals,python3 scripts/build.py --unit gpt-web-effect-manager-virtuals --compare --json reports canonical exact 1/1 against TH105 1.06a
 0x0041F8A0,Opening_render,53,matching,100.00,cross-v106a-render-scene-consumers,python3 scripts/build.py --unit cross-v106a-render-scene-consumers --compare --json reports canonical exact 53/53 against TH105 1.06a

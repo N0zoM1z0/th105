@@ -51,6 +51,7 @@ ui/ProfileImeWindow.cpp
 ui/AsyncSceneLoad.cpp
 ui/SceneTransitionState.cpp
 ui/SceneFadeOverlay.cpp
+ui/Logo.cpp
 ui/SceneConstructorWave.cpp
 ui/SceneLifetimeWave.cpp
 ui/SceneRenderClusterConstructor.cpp

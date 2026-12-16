@@ -2921,7 +2921,7 @@ dir32_targets = [
   "___security_cookie=___security_cookie",
   "??_7CTitle@th105@@6B@=??_7CTitle@th105@@6B@",
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
-  "??_7IScene@th105@@6B@=??_7IScene@th105@@6B@",
+  "??_7IScene@@6B@=??_7IScene@@6B@",
 ]
 
 [[units.cross-v106a-title-dtor.functions]]
@@ -3297,7 +3297,7 @@ dir32_targets = [
   "??_7CSelectScenario@th105@@6B@=??_7CSelectScenario@th105@@6B@",
   "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
   "_title_color_vtable_anchor=_title_color_vtable_anchor_external",
-  "??_7IScene@th105@@6B@=??_7IScene@th105@@6B@",
+  "??_7IScene@@6B@=??_7IScene@@6B@",
 ]
 
 [[units.cross-v106a-select-scenario-dtor.functions]]
@@ -6912,6 +6912,64 @@ symbol_base = "?set_mode@RenderModeManager@th105@@QAEXH@Z"
 address = "0x00404730"
 symbol_base = "?set_sampler_state@RenderModeManager@th105@@QAEJIII@Z"
 
+[units.exact-first-logo-owner]
+kind = "probe"
+source = "src/ui/Logo.cpp"
+object = "build/match-units/ExactFirst_LogoOwner.obj"
+profile = "vc8-sp1-probe-o2"
+enable_gs = true
+
+[[units.exact-first-logo-owner.functions]]
+address = "0x0041F6A0"
+symbol_base = "?render@CLogo@@UAE_NXZ"
+rel32_targets = [
+  "?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000",
+  "?prepare_frame@RenderModeManager@th105@@QAEXXZ=0x004010C0",
+  "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
+  "?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0",
+  "?finish_frame@RenderModeManager@th105@@QAEXXZ=0x00401040",
+]
+dir32_targets = ["?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A"]
+
+[[units.exact-first-logo-owner.functions]]
+address = "0x0041F710"
+symbol_base = "??1CLogo@@UAE@XZ"
+rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
+dir32_targets = [
+  "??_7CLogo@@6B@=??_7CLogo@@6B@",
+  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
+]
+
+[[units.exact-first-logo-owner.functions]]
+address = "0x0041F830"
+symbol_base = "??_GCLogo@@UAEPAXI@Z"
+rel32_targets = [
+  "??1CLogo@@UAE@XZ=0x0041F710",
+  "??3@YAXPAX@Z=0x006898EA",
+]
+
+[[units.exact-first-logo-owner.functions]]
+address = "0x0041F670"
+symbol_base = "?update@CLogo@@UAEHXZ"
+rel32_targets = [
+  "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
+  "_get_combined_menu_input_counters=0x0043B030",
+]
+
+[[units.exact-first-logo-owner.functions]]
+address = "0x0041F780"
+symbol_base = "??0CLogo@@QAE@XZ"
+rel32_targets = [
+  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
+  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
+]
+dir32_targets = [
+  "__ehhandler$??0CLogo@@QAE@XZ=__ehhandler$??0CLogo@@QAE@XZ",
+  "??_7CLogo@@6B@=??_7CLogo@@6B@",
+  "??_7CEffectSprite@@6B@=??_7CEffectSprite@@6B@",
+  "??_7CTile@@6B@=??_7CTile@@6B@",
+]
+
 [units.cross-v106a-render-scene-consumers]
 kind = "probe"
 source = "src/ui/RenderSceneConsumers.cpp"
@@ -6973,18 +7031,6 @@ dir32_targets = [
 ]
 
 [[units.cross-v106a-render-scene-consumers.functions]]
-address = "0x0041F6A0"
-symbol_base = "?render@CLogo@th105@@UAE_NXZ"
-rel32_targets = [
-  "?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000",
-  "?prepare_frame@RenderModeManager@th105@@QAEXXZ=0x004010C0",
-  "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
-  "?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0",
-  "?finish_frame@RenderModeManager@th105@@QAEXXZ=0x00401040",
-]
-dir32_targets = ["?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A"]
-
-[[units.cross-v106a-render-scene-consumers.functions]]
 address = "0x0041F8A0"
 symbol_base = "?render@Opening@@UAE_NXZ"
 rel32_targets = [
@@ -7037,7 +7083,7 @@ dir32_targets = [
   "__ehhandler$??1CBattle@th105@@UAE@XZ=__ehhandler$??1CBattle@th105@@UAE@XZ",
   "___security_cookie=___security_cookie",
   "??_7CBattle@th105@@6B@=??_7CBattle@th105@@6B@",
-  "??_7IScene@th105@@6B@=??_7IScene@th105@@6B@",
+  "??_7IScene@@6B@=??_7IScene@@6B@",
 ]
 
 [[units.cross-v106a-battle-scene-lifetime.functions]]
@@ -13996,13 +14042,13 @@ notes = "Current RTTI-owned scene lifetime island. Ending/Opening own one 0x93 r
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x0041DF50"
-symbol_base = "??1IScene@th105@@UAE@XZ"
+symbol_base = "??1IScene@@UAE@XZ"
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x0041F8E0"
-symbol_base = "??_GIScene@th105@@UAEPAXI@Z"
+symbol_base = "??_GIScene@@UAEPAXI@Z"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
-dir32_targets = ["??_7IScene@th105@@6B@=??_7IScene@th105@@6B@"]
+dir32_targets = ["??_7IScene@@6B@=??_7IScene@@6B@"]
 
 [[units.gpt-web-scene-lifetime-wave.functions]]
 address = "0x0041F2F0"
@@ -14039,23 +14085,6 @@ address = "0x0041F620"
 symbol_base = "??_GCLoadingLifetimeView@th105@@UAEPAXI@Z"
 rel32_targets = [
   "??1CLoadingLifetimeView@th105@@UAE@XZ=0x0041F5B0",
-  "??3@YAXPAX@Z=0x006898EA",
-]
-
-[[units.gpt-web-scene-lifetime-wave.functions]]
-address = "0x0041F710"
-symbol_base = "??1CLogoLifetimeView@th105@@UAE@XZ"
-rel32_targets = ["?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70"]
-dir32_targets = [
-  "??_7CLogoLifetimeView@th105@@6B@=??_7CLogo@@6B@",
-  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
-]
-
-[[units.gpt-web-scene-lifetime-wave.functions]]
-address = "0x0041F830"
-symbol_base = "??_GCLogoLifetimeView@th105@@UAEPAXI@Z"
-rel32_targets = [
-  "??1CLogoLifetimeView@th105@@UAE@XZ=0x0041F710",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -14218,28 +14247,6 @@ dir32_targets = [
 ]
 
 [[units.gpt-web-scene-constructor-runtime.functions]]
-address = "0x0041F670"
-symbol_base = "?update@CLogoConstructorView@th105@@UAEHXZ"
-rel32_targets = [
-  "?get_async_scene_load_request@th105@@YAHXZ=0x0043AB90",
-  "_get_combined_menu_input_counters=0x0043B030",
-]
-
-[[units.gpt-web-scene-constructor-runtime.functions]]
-address = "0x0041F780"
-symbol_base = "??0CLogoConstructorView@th105@@QAE@XZ"
-rel32_targets = [
-  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
-  "?set_texture_options@CSpriteEx@@QAEXIHHHHHH@Z=0x00407160",
-]
-dir32_targets = [
-  "__ehhandler$??0CLogoConstructorView@th105@@QAE@XZ=__ehhandler$??0CLogo@th105@@QAE@XZ",
-  "??_7CLogoConstructorView@th105@@6B@=??_7CLogo@@6B@",
-  "??_7CEffectSprite@@6B@=??_7CEffectSprite@@6B@",
-  "??_7CTile@@6B@=??_7CTile@@6B@",
-]
-
-[[units.gpt-web-scene-constructor-runtime.functions]]
 address = "0x0041F850"
 symbol_base = "?update@Opening@@UAEHXZ"
 rel32_targets = [
@@ -14299,7 +14306,7 @@ address = "0x0041E320"
 symbol_base = "?create_scene@CSceneManager@@UAEPAXH@Z"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CLogo@th105@@QAE@XZ=0x0041F780",
+  "??0CLogo@@QAE@XZ=0x0041F780",
   "??0Opening@@QAE@XZ=0x0041F970",
   "??0CLoading@th105@@QAE@XZ=0x0041F4F0",
   "??0CTitle@th105@@QAE@XZ=0x00425DF0",
@@ -19067,16 +19074,16 @@ address = "0x00408080"
 symbol_base = "_application_commit_pending_scene"
 export_name = "application_commit_pending_scene"
 rel32_targets = [
-  "?push_back@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@QAEXABQAVIScene@th105@@@Z=0x004089C0",
+  "?push_back@?$list@PAUIScene@@V?$allocator@PAUIScene@@@std@@@std@@QAEXABQAUIScene@@@Z=0x004089C0",
 ]
 
 [[units.cross-v106a-application-scene-lifecycle.functions]]
 address = "0x004089C0"
-symbol_base = "?push_back@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@QAEXABQAVIScene@th105@@@Z"
+symbol_base = "?push_back@?$list@PAUIScene@@V?$allocator@PAUIScene@@@std@@@std@@QAEXABQAUIScene@@@Z"
 private_from = { caller = "0x00408080", site = "0x004080DF", through_exact_caller = true }
 rel32_targets = [
-  "?_Buynode@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@2@PAU342@0ABQAVIScene@th105@@@Z=0x004129E0",
-  "?_Incsize@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@IAEXI@Z=0x0040C6D0",
+  "?_Buynode@?$list@PAUIScene@@V?$allocator@PAUIScene@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUIScene@@V?$allocator@PAUIScene@@@std@@@2@PAU342@0ABQAUIScene@@@Z=0x004129E0",
+  "?_Incsize@?$list@PAUIScene@@V?$allocator@PAUIScene@@@std@@@std@@IAEXI@Z=0x0040C6D0",
 ]
 
 [[units.cross-v106a-application-scene-lifecycle.functions]]
@@ -33675,7 +33682,7 @@ address = "0x00407CA0"
 symbol_base = "??0ApplicationState@th105@@QAE@XZ"
 private_global = { object = "?g_application_state@th105@@3UApplicationState@1@A", role = "constructor" }
 eh_cleanup = { handler = "0x006BD7EC", info = "0x006E3DC8" }
-rel32_targets = ["??1BattleThreadHandle@th105@@QAE@XZ=0x004145F0", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", "??2@YAPAXI@Z=0x00689DCB", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "_atexit=0x0068AF1E", "?_Buynode@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@2@XZ=0x004040B0", "?_Tidy@?$list@PAVIScene@th105@@V?$allocator@PAVIScene@th105@@@std@@@std@@IAEXXZ=0x00408A00"]
+rel32_targets = ["??1BattleThreadHandle@th105@@QAE@XZ=0x004145F0", "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640", "??_GCriticalSectionWrapper@th105@@UAEPAXI@Z=0x0040ABE0", "??2@YAPAXI@Z=0x00689DCB", "??3@YAXPAX@Z=0x006898EA", "@__security_check_cookie@4=0x00689D25", "___CxxFrameHandler3=0x006899E7", "_atexit=0x0068AF1E", "?_Buynode@?$list@PAUIScene@@V?$allocator@PAUIScene@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUIScene@@V?$allocator@PAUIScene@@@std@@@2@XZ=0x004040B0", "?_Tidy@?$list@PAUIScene@@V?$allocator@PAUIScene@@@std@@@std@@IAEXXZ=0x00408A00"]
 
 [units.exact-first-sprite-ex-finalize-render]
 kind = "probe"

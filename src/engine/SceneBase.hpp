@@ -2,9 +2,7 @@
 
 #include "platform/ApplicationState.hpp"
 
-namespace th105 {
-class IScene {
-public:
+struct IScene {
     virtual ~IScene()
     {
     }
@@ -16,6 +14,7 @@ public:
     virtual void on_scene_exit(int next_scene) {}
 };
 
+namespace th105 {
 class CSceneBase : public IScene {
 public:
     CSceneBase() : fade_04(g_application_state.fade_078) {}

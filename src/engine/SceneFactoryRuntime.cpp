@@ -1,11 +1,11 @@
 #include "SceneManager.hpp"
 #include "ui/TitleScene.hpp"
 #include "ui/Opening.hpp"
+#include "ui/Logo.hpp"
 #include "ui/SelectNetworkScenes.hpp"
 
 namespace th105 {
 
-struct CLogo { unsigned char bytes[0x198]; CLogo(); };
 struct CLoading { unsigned char bytes[0x0BC]; CLoading(); };
 struct CSelectScenario { unsigned char bytes[0x3EC]; CSelectScenario(); };
 struct CBattle { unsigned char bytes[0x08]; CBattle(); };

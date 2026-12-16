@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 111-source selection and pinned PNG/zlib providers
-compile, but LINK ends with 121 unresolved references and produces no game EXE. Use
+(`--dlltool`). The current 112-source selection and pinned PNG/zlib providers
+compile, but LINK ends with 119 unresolved references and produces no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -168,10 +168,18 @@ at `0x0043B300`. All 22 affected comparisons passed. A Wine smoke covered
 keyboard fallback, separate source selection, duplicate rejection and
 reassignment (`build/game-link/input-selection/smoke-run.log`).
 
-Next, wire BGM playback and the local loading scene. The Opening timeline
-calls `load_bgm_source(path)` and `play_bgm(0)`; those call destinations are
-already proven in the timeline comparison. The end-to-end smoke must reach
-the title menu and a local match.
+Scene ID 0 now constructs the real `CLogo` on the native global `IScene`
+interface. The six virtual slots, RTTI, and all 240 bytes of constructor and
+destructor EH agree with the target. In Wine, the standalone logo scene
+loaded `data/scene/logo/0000.bmp` from the original DATs, rendered a frame
+with 304,311 non-uniform pixels, and waited for the async request to clear
+before returning scene 1. It released the texture at teardown. All 75 focused
+comparisons passed (`build/game-link/logo/`).
+
+Next, wire BGM playback and the local loading scene. Opening calls
+`load_bgm_source(path)` and `play_bgm(0)`; those destinations are already
+proven in the timeline comparison. The end-to-end smoke must reach the title
+menu and a local match.
 
 ## Paused: last function match
 

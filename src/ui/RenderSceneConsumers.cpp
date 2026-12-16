@@ -153,30 +153,6 @@ unsigned char Ending::render()
     return 1;
 }
 
-struct CLogo {
-    virtual void logo_slot_0();
-    virtual void logo_slot_1();
-    virtual bool render();
-
-    unsigned unknown_04;
-    CSpriteEx sprite_08;
-};
-
-typedef char CLogo_sprite_offset[
-    offsetof(CLogo, sprite_08) == 0x08 ? 1 : -1];
-
-bool CLogo::render()
-{
-    if (g_render_mode_manager.begin_frame()) {
-        g_render_mode_manager.prepare_frame();
-        sprite_08.reset_transform();
-        sprite_08.finalize_render();
-        g_render_mode_manager.finish_frame();
-        return true;
-    }
-    return false;
-}
-
 } // namespace th105
 
 bool Opening::render()
