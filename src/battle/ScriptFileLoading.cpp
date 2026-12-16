@@ -64,6 +64,7 @@ bool CScript::load(const char *path, int option)
  return true;
 }
 
+#ifndef TH105_TEXTURE_LOADER_ELSEWHERE
 #include "assets/CBitmapDataRuntime.cpp"
 
 #include "assets/PaletteFileDispatch.cpp"
@@ -72,6 +73,7 @@ bool CScript::load(const char *path, int option)
 
 // Loader and texture roots share these real reader/bitmap providers.
 #include "ui/DesignBaseLoadLinked.cpp"
+#endif
 
 // The real loader and opener share the private package-index lookup.
 #include "assets/PackageFileIndexRuntime.cpp"

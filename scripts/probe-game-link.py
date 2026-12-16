@@ -44,7 +44,6 @@ engine/SceneFactoryRuntime.cpp
 engine/SceneFrameUpdate.cpp
 engine/SceneResourceBootstrap.cpp
 engine/SceneResourceShutdown.cpp
-engine/Mt19937.cpp
 engine/AngleLookup.cpp
 engine/AngleLookupStartup.cpp
 ui/RenderSceneConsumers.cpp
@@ -64,6 +63,10 @@ ui/RenderTimelineEntry.cpp
 ui/RenderTimelineEntryLifetime.cpp
 ui/RenderTimelineEntryDestructor.cpp
 battle/ScriptCommandRegistry.cpp
+battle/ScriptCommandRuntime.cpp
+battle/ScriptCommandLifetime.cpp
+battle/ScriptFileLoading.cpp
+battle/ScriptNextCommand.cpp
 ui/CNumberNativeProviders.cpp
 ui/DesignBaseRender.cpp
 ui/DesignObjectBinding.cpp
@@ -99,12 +102,12 @@ library/AudioListenerListTidy.cpp
 assets/TextureServiceLifetime.cpp
 assets/TextureLoaderRuntime.cpp
 library/DesignRectangleVector.cpp
+library/CsvParserContainers.cpp
+library/PackageIndexTreeRotation.cpp
+library/ScriptCommandDeque.cpp
+library/ScriptCommandTree.cpp
+library/ScriptStringAssign.cpp
 assets/PackageArchiveStore.cpp
-assets/PackageArchiveLoader.cpp
-assets/PackageFileIndexRuntime.cpp
-assets/PackageFileEntry.cpp
-assets/FileReader.cpp
-assets/CaseInsensitivePathHash.cpp
 '''.split()
 
 
@@ -192,7 +195,8 @@ def main():
     code = run(msvc / 'bin/cl.exe', [
         '/nologo', '/c', '/O2', '/GL', '/Gy', '/GS', '/GR', '/EHsc', '/MT',
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
-        '/DTH105_DESIGN_LOOKUP_ELSEWHERE',
+        '/DTH105_DESIGN_LOOKUP_ELSEWHERE', '/DTH105_TEXTURE_LOADER_ELSEWHERE',
+        '/DTH105_SCRIPT_LIFETIME_ELSEWHERE',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

@@ -10495,7 +10495,7 @@ symbol_base = "?parse@CComCharacter@@UAEXPAD@Z"
 rel32_targets = [
   "_strtok_s=0x0068B1BC",
   "_atol=0x0068B1B7",
-  "?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
 ]
 
 [units.cross-v106a-scenario-runtime]
@@ -10686,13 +10686,13 @@ rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7"]
 [[units.cross-v106a-script-command-runtime.functions]]
 address = "0x00451750"
 symbol_base = "?parse@?$TCommand1@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@@UAEXPAD@Z"
-rel32_targets = ["_strtok_s=0x0068B1BC","?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0"]
+rel32_targets = ["_strtok_s=0x0068B1BC","?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
 
 [[units.cross-v106a-script-command-runtime.functions]]
 address = "0x004517B0"
 symbol_base = "?parse@?$TCommand5@HV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@UAEXPAD@Z"
-rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0"]
+rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
 
 [[units.cross-v106a-script-command-runtime.functions]]
@@ -10703,37 +10703,37 @@ rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7"]
 [[units.cross-v106a-script-command-runtime.functions]]
 address = "0x004560F0"
 symbol_base = "?parse@?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V12@@@UAEXPAD@Z"
-rel32_targets = ["_strtok_s=0x0068B1BC","?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0"]
+rel32_targets = ["_strtok_s=0x0068B1BC","?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
 
 [[units.cross-v106a-script-command-runtime.functions]]
 address = "0x00456190"
 symbol_base = "?parse@?$TCommand2@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H@@UAEXPAD@Z"
-rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0"]
+rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
 
 [[units.cross-v106a-script-command-runtime.functions]]
 address = "0x00456210"
 symbol_base = "?parse@?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HMM@@UAEXPAD@Z"
-rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","_atof=0x0068B420","?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0"]
+rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","_atof=0x0068B420","?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
 
 [[units.cross-v106a-script-command-runtime.functions]]
 address = "0x004562C0"
 symbol_base = "?parse@?$TCommand3@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@H_N@@UAEXPAD@Z"
-rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0"]
+rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
 
 [[units.cross-v106a-script-command-runtime.functions]]
 address = "0x00456360"
 symbol_base = "?parse@?$TCommand3@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HH@@UAEXPAD@Z"
-rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0"]
+rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
 
 [[units.cross-v106a-script-command-runtime.functions]]
 address = "0x004563F0"
 symbol_base = "?parse@?$TCommand4@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@HHH@@UAEXPAD@Z"
-rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign_bytes@ScriptCommandStringAssignView@@QAEXPBDI@Z=0x004021C0"]
+rel32_targets = ["_strtok_s=0x0068B1BC","_atol=0x0068B1B7","?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0"]
 dir32_targets = ["??_C@_00CNPNBAHC@?$AA@=??_C@_00CNPNBAHC@?$AA@"]
 
 [[units.cross-v106a-script-command-runtime.functions]]

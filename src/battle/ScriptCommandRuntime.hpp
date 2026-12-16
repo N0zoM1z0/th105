@@ -70,7 +70,6 @@ public:
 
 class CComCharacter : public CCommandBase {
 public:
-    virtual ~CComCharacter();
     virtual void parse(char *string);
 
     int command_id_04;

@@ -1,4 +1,8 @@
+#ifndef TH105_SCRIPT_LIFETIME_ELSEWHERE
 #include "ScriptLifecycle.cpp"
+#else
+#include "ScriptCommandRegistry.hpp"
+#endif
 
 #include <stdlib.h>
 #include <string.h>
@@ -8,9 +12,7 @@ extern "C" char *__cdecl strtok_s(
     const char *delimiter,
     char **context);
 
-struct ScriptCommandStringAssignView {
-    void assign_bytes(const char *source, unsigned int length);
-};
+extern template std::string &std::string::assign(const char *, std::size_t);
 
 namespace {
 
@@ -32,8 +34,7 @@ void CComCharacter::parse(char *string)
     char delimiter[2] = ",";
 
     char *token = strtok_s(string, delimiter, &string);
-    reinterpret_cast<ScriptCommandStringAssignView *>(&name_08)
-        ->assign_bytes(token, static_cast<unsigned int>(strlen(token)));
+    name_08.assign(token, strlen(token));
 
     token = strtok_s(0, delimiter, &string);
     value_24 = atol(token);

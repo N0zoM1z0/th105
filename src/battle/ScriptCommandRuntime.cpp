@@ -8,9 +8,8 @@ extern "C" char *__cdecl strtok_s(
     const char *delimiter,
     char **context);
 
-struct ScriptCommandStringAssignView {
-    void assign_bytes(const char *source, unsigned int length);
-};
+// Preserve the VC8 string member call across the command parser boundary.
+extern template std::string &std::string::assign(const char *, std::size_t);
 
 namespace {
 
@@ -36,12 +35,10 @@ inline void assign_command_argument(unsigned char &value, char *token)
 
 inline void assign_command_argument(std::string &value, char *token)
 {
-    ScriptCommandStringAssignView *view =
-        reinterpret_cast<ScriptCommandStringAssignView *>(&value);
     if (token)
-        view->assign_bytes(token, static_cast<unsigned int>(strlen(token)));
+        value.assign(token, strlen(token));
     else
-        view->assign_bytes("", 0);
+        value.assign("", static_cast<std::size_t>(0));
 }
 
 } // namespace
