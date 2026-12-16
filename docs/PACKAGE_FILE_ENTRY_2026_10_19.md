@@ -83,8 +83,20 @@ the successor in EDI and the filename in EDX. Returning the successor from
 the helper instead of updating it there also loses ECX, without removing the
 second null test. Short-circuiting the comparison and successor assignment
 in a single loop condition can preserve the selected 356-byte body, but
-its named filename still gets EAX. The `compare-merge.log` traces and
-canonical controls are under `build/gpt-6.2-sol-package-opener/status-edge-flow/`.
+its named filename still gets EAX.
+
+Caching the last compared name for the absent-successor arm **does** let
+`FgCompareMerge` remove the second null test after register assignment.
+On that arm the cached name is already in the register selected for the
+preview, so the merger reaches another test of ESI with no intervening
+copy. The resulting body is 356 bytes with eight unequal positions: both
+name loads take EDI because the cache lives across `_stricmp`, and the
+archive string address consequently takes ESI. A borrowed optional name
+also recovers the single null test, but VC8 emits a stack reload and puts
+the retry name in EBX. This narrows the remaining question to finding a
+real projection without a live filename cache across the call. See
+`last-name-preview-controls.json`, `last-name-preview.log`, and
+`last-name-compare-merge.log` in `build/gpt-6.2-sol-package-opener/status-edge-flow/`.
 
 Keeping separate head and collision cursors puts the loop filename in ECX
 without touching C2, but promotes the checked iterator's `_Ptr` load into EBX
