@@ -15737,7 +15737,7 @@ notes = "Target-pinned 0x0043B0A0 network-session teardown. It shuts down the +0
 address = "0x0043B0A0"
 symbol_base = "_clear_network_session"
 rel32_targets = [
-  "?shutdown_412fd0@NetworkShutdownStateView@th105@@QAEXXZ=0x00412FD0",
+  "?shutdown_412fd0@NetworkWinsockPeerRemovalView@th105@@QAEXXZ=0x00412FD0",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
 ]
 dir32_targets = [
@@ -19306,7 +19306,7 @@ enable_gs = true
 linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/library/UnsignedIntDeque.cpp"]
 link_import_targets = ["_sendto@24=0x006898CC"]
 link_data_targets = [
-  "_g_winsock_ref_lock=_g_winsock_ref_lock",
+  "_g_winsock_runtime_lock=network_winsock_lock_owner",
   "_g_winsock_refcount=_g_winsock_refcount",
   "_g_winsock_data=_g_winsock_data",
   "_network_udp_socket_error=_network_udp_socket_error",
@@ -19412,12 +19412,15 @@ notes = "Canonical process-wide Winsock acquire, release, error and bind bodies.
 [[units.cross-v106a-network-winsock-runtime.functions]]
 address = "0x0041DDC0"
 symbol_base = "_network_winsock_acquire"
+switch_payload = { size = 251, sha256 = "128128279145ec4ac819ef098d87ad5c480de8da5eec419c5510accf96ae7f8d", alignment_hex = "", table_offset = 148, table_entries = 6, map_offset = 172, map_size = 79, load_offset = 59, jump_offset = 66 }
 rel32_targets = ["?show_winsock_error@th105@@YGXPBD@Z=0x0041DEF0"]
+dir32_targets = ["_g_winsock_runtime_lock=network_winsock_lock_owner"]
 
 [[units.cross-v106a-network-winsock-runtime.functions]]
 address = "0x0041DEC0"
 symbol_base = "_network_winsock_release"
 rel32_targets = []
+dir32_targets = ["_g_winsock_runtime_lock=network_winsock_lock_owner"]
 
 [[units.cross-v106a-network-winsock-runtime.functions]]
 address = "0x0041DEF0"
@@ -19447,7 +19450,7 @@ link_code_targets = [
   "_network_udp_service_thread_416f40@4=0x00416F40",
 ]
 link_data_targets = [
-  "_g_winsock_ref_lock=_g_winsock_ref_lock",
+  "_g_winsock_runtime_lock=network_winsock_lock_owner",
   "_g_winsock_refcount=_g_winsock_refcount",
   "_g_winsock_data=_g_winsock_data",
   "_network_udp_socket_error=_network_udp_socket_error",
@@ -26430,7 +26433,7 @@ rel32_targets = [
  "?set_priority@BattleThreadHandle@th105@@QAEHH@Z=0x00414690",
  "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
  "?persist_42d3f0@ScoreData@th105@@QAEXXZ=0x0042D3F0",
- "?shutdown@ShutdownSocketView@th105@@QAEXXZ=0x00412FD0",
+ "?shutdown_412fd0@NetworkWinsockPeerRemovalView@th105@@QAEXXZ=0x00412FD0",
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?destroy_shared_battle_runtime@th105@@YAXXZ=0x004394E0",
  "?shutdown_profile_ui@th105@@YAEXZ=0x004402E0",
@@ -33972,23 +33975,23 @@ link_data_targets = [
   "__imp__shutdown@8=__imp__shutdown@8",
   "__imp__closesocket@4=__imp__closesocket@4",
   "__imp__WSACleanup@0=__imp__WSACleanup@0",
-  "_g_winsock_ref_lock=_g_winsock_ref_lock",
+  "_g_winsock_runtime_lock=network_winsock_lock_owner",
   "_g_winsock_refcount=_g_winsock_refcount",
 ]
 notes = "UDP shutdown and its private preparation under LTCG. The preparation's eight-byte-aligned packet storage reproduces the native aligned GS frame, which the COFF compile of this helper does not."
 
 [[units.exact-first-network-udp-shutdown-linked.functions]]
 address = "0x00412FD0"
-symbol_base = "?shutdown_412fd0@NetworkWinsockShutdownView@th105@@QAEXXZ"
+symbol_base = "?shutdown_412fd0@NetworkWinsockPeerRemovalView@th105@@QAEXXZ"
 rel32_targets = [
-  "?prepare_udp_shutdown@th105@@YGXPAUNetworkWinsockShutdownView@1@@Z=0x004130D0",
+  "?prepare_udp_shutdown@th105@@YGXPAUNetworkWinsockPeerRemovalView@1@@Z=0x004130D0",
   "?wait_for_exit@BattleThreadHandle@th105@@QAEXXZ=0x00414640",
   "??_V@YAXPAX@Z=0x0068AA26",
 ]
 
 [[units.exact-first-network-udp-shutdown-linked.functions]]
 address = "0x004130D0"
-symbol_base = "?prepare_udp_shutdown@th105@@YGXPAUNetworkWinsockShutdownView@1@@Z"
+symbol_base = "?prepare_udp_shutdown@th105@@YGXPAUNetworkWinsockPeerRemovalView@1@@Z"
 private_from = { caller = "0x00412FD0", site = "0x00412FDE" }
 rel32_targets = [
   "?remove_peer@NetworkWinsockPeerRemovalView@th105@@QAEXI@Z=0x00413170",

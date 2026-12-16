@@ -54,8 +54,9 @@ def build():
           '__imp__SetUnhandledExceptionFilter@4','__imp__IsDebuggerPresent@0','__imp__GetExitCodeThread@8',
           '__imp__WaitForSingleObject@8','__imp__CloseHandle@4','__imp__SetThreadPriority@8',
           '__imp__CreateThread@24','__imp__timeGetTime@0']
-    keys += ['_g_winsock_ref_lock','_g_winsock_refcount','_g_winsock_data','_network_udp_socket_error','_network_udp_bind_error','__imp__CreateEventA@16','__imp__SetEvent@4','__imp__InitializeCriticalSection@4','__imp__DeleteCriticalSection@4','__imp__wsprintfA','__imp__MessageBoxA@16']
-    bindings=core.target_bindings(dict(link_data_targets=[n+'='+n for n in keys]))
+    keys += ['_g_winsock_refcount','_g_winsock_data','_network_udp_socket_error','_network_udp_bind_error','__imp__CreateEventA@16','__imp__SetEvent@4','__imp__InitializeCriticalSection@4','__imp__DeleteCriticalSection@4','__imp__wsprintfA','__imp__MessageBoxA@16']
+    bindings=core.target_bindings(dict(link_data_targets=[n+'='+n for n in keys]+
+                                     ['_g_winsock_runtime_lock=network_winsock_lock_owner']))
     data=OUTPUT/'bindings.obj';data.write_bytes(core.absolute_data_object(bindings))
     env=os.environ.copy();env.update(WINEPREFIX=env.get('TH105_WINEPREFIX',str(ROOT/'.tools/wine-msvc8')),WINEARCH='win32',WINEDEBUG='-all')
     for key in ('CL','_CL_','LINK','_LINK_','INCLUDE','LIB','LIBPATH'):env[key]=''

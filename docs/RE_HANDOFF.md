@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 39 unresolved references and produces
+compile, but LINK ends with 37 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -377,6 +377,15 @@ pixels and saved both profile names. Releasing Cancel popped the menu and
 freed its meter and guide textures (`build/game-link/config-menu/`). This
 fixture opened Config directly through the menu stack, not through a game
 launch.
+
+Title and scene shutdown now share the native session cleanup at
+`0x0043B0A0` and socket shutdown at `0x00412FD0`. The process-wide Winsock
+critical section is the `+4` member of the CRT-owned object at `0x006FA260`.
+Both linked CRT callbacks and the complete startup dispatch match. Wine
+verified the two disconnect datagrams on loopback, removal of the peer,
+joining the event worker, socket closure and reference counts `2 → 1 → 0`
+(`build/game-link/network-shutdown/`). Network menu connection setup is
+still separate from this shutdown proof.
 
 Next, connect the Select actors, shared battle runtime, scene factories
 and async battle setup. The complete Wine smoke must reach the title menu,

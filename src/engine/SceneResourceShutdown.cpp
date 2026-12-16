@@ -12,32 +12,21 @@
 #include "battle/BattleBaseEffectLifetime.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "audio/WaveService.hpp"
+#include "network/NetworkSessionShutdown.hpp"
 #include "D3DBackend.hpp"
 
 namespace th105 {
-struct ShutdownSocketView { void shutdown(); };
-struct CNetworkBase {
-    virtual ~CNetworkBase();
-    unsigned char unknown_004[0x274];
-    DesignTextureHandle texture_278;
-    unsigned char unknown_27c[0x138];
-    ShutdownSocketView socket_3b4;
-};
-extern CNetworkBase *g_network_session;
 void __cdecl destroy_shared_battle_runtime();
 extern HWND g_main_window;
-
-typedef char ShutdownNetworkTexture[offsetof(CNetworkBase,texture_278)==0x278?1:-1];
-typedef char ShutdownNetworkSocket[offsetof(CNetworkBase,socket_3b4)==0x3b4?1:-1];
 void __cdecl shutdown_scene_resources()
 {
     g_async_scene_thread.set_priority(0);
     g_async_scene_thread.wait_for_exit();
     g_score_data.persist_42d3f0();
     if (g_network_session) {
-        ShutdownSocketView *socket = &g_network_session->socket_3b4;
+        NetworkWinsockPeerRemovalView *socket = &g_network_session->socket_3b4;
         CNetworkBase *session = g_network_session;
-        socket->shutdown();
+        socket->shutdown_412fd0();
         g_title_resource_manager.release_title_resource_handle(session->texture_278);
         if (g_network_session) {
             delete g_network_session;

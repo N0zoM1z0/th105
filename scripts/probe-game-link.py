@@ -91,6 +91,11 @@ ui/MatchRuntimeByMode.cpp
 ui/MatchModePreparation.cpp
 network/NetworkResultBinding.cpp
 network/NetworkResultFinalize.cpp
+network/NetworkSessionClear.cpp
+network/NetworkWinsockStorage.cpp
+network/NetworkWinsockProcess.cpp
+network/NetworkWinsockShutdown.cpp
+network/NetworkWinsockPeerRemoval.cpp
 battle/CharacterPolicyMaps.cpp
 battle/ScenarioEventNameResolver.cpp
 config/GameConfig.cpp
