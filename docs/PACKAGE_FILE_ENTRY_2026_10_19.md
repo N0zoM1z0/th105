@@ -79,9 +79,12 @@ variant it encounters the successor load rather than another status test.
 In the null-test variant it encounters the filename load rather than the
 second null test; the scheduler moves that test ahead of the load only
 later. Moving the preview behind the check leaves a single test but puts
-the successor in EDI and the filename in EDX. See the `compare-merge.log`
-traces and `one-test-controls.json` under
-`build/gpt-6.2-sol-package-opener/status-edge-flow/`.
+the successor in EDI and the filename in EDX. Returning the successor from
+the helper instead of updating it there also loses ECX, without removing the
+second null test. Short-circuiting the comparison and successor assignment
+in a single loop condition can preserve the selected 356-byte body, but
+its named filename still gets EAX. The `compare-merge.log` traces and
+canonical controls are under `build/gpt-6.2-sol-package-opener/status-edge-flow/`.
 
 Keeping separate head and collision cursors puts the loop filename in ECX
 without touching C2, but promotes the checked iterator's `_Ptr` load into EBX
