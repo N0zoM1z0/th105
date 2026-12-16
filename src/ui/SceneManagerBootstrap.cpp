@@ -1,26 +1,10 @@
 #include "battle/GameMode.hpp"
 #include "battle/BattleManagerArcade.hpp"
+#include "battle/BattleManagerStory.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "battle/InfoManager.hpp"
 
 namespace th105 {
-
-struct BattleManagerBaseStoryDependency {
-    virtual ~BattleManagerBaseStoryDependency();
-    unsigned char storage_004[0x70];
-    BattleManagerBaseStoryDependency();
-};
-
-struct StorySceneManagerBootstrap : BattleManagerBaseStoryDependency {
-    unsigned char storage_074[0x34];
-    StorySceneManagerBootstrap();
-};
-
-StorySceneManagerBootstrap::StorySceneManagerBootstrap()
-{
-}
-
-extern StorySceneManagerBootstrap *g_story_scene_renderer;
 
 void __cdecl initialize_story_managers();
 
@@ -38,7 +22,7 @@ void __cdecl initialize_arcade_scene_managers()
 
 void __cdecl initialize_story_scene_managers()
 {
-    g_story_scene_renderer = new StorySceneManagerBootstrap;
+    g_scene_renderer = new CBattleManagerStory;
     g_info_manager = reinterpret_cast<InfoManager *>(new CInfoManagerStory);
     g_battle_phase_block = new BattlePhaseBlock;
 }

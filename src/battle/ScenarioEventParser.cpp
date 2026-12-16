@@ -1,56 +1,28 @@
-#include "assets/CsvReader.hpp"
-#include "battle/BattlePhaseBlock.hpp"
-#include "assets/String28.hpp"
-#include "battle/BattleController.hpp"
-#include "battle/SpellData.hpp"
+#include "BattlePhaseBlock.hpp"
+#include "GameMode.hpp"
 
-#include <list>
+// Keep the same checked-deque calls used by the target's Side payload.
+template __declspec(noinline) void std::deque<unsigned short>::clear();
+template __declspec(noinline) void std::deque<unsigned short>::push_back(const unsigned short &);
 
 namespace th105 {
 
 int __cdecl resolve_scenario_event_name(String28 value);
 
-struct ScenarioEventDestinationView {
-    int event_code_00;
-    unsigned unknown_04;
-    ShortDeque8 selected_values_08;
-};
-
-struct ScenarioEventParserView {
-    unsigned char unknown_000[0x38];
-    CsvReader reader_038;
-    unsigned char unknown_068[0x528];
-    int selected_column_590;
-    unsigned unknown_594;
-    std::list<int> source_values_598;
-    std::list<int> destination_values_5a4;
-};
-
-typedef char ScenarioEventParserView_selected_column_offset_must_be_0x590[
-    offsetof(ScenarioEventParserView, selected_column_590) == 0x590 ? 1 : -1];
-typedef char ScenarioEventParserView_source_values_offset_must_be_0x598[
-    offsetof(ScenarioEventParserView, source_values_598) == 0x598 ? 1 : -1];
-typedef char ScenarioEventParserView_destination_values_offset_must_be_0x5a4[
-    offsetof(ScenarioEventParserView, destination_values_5a4) == 0x5a4 ? 1 : -1];
-
 void BattlePhaseBlock::parse_scenario_event_row_4591d0(void *destination)
 {
-    ScenarioEventDestinationView &output = *
-        static_cast<ScenarioEventDestinationView *>(destination);
-    ScenarioEventParserView *state =
-        reinterpret_cast<ScenarioEventParserView *>(this);
-
-    state->reader_038.next_int();
+    MatchSetup::Side &output = *static_cast<MatchSetup::Side *>(destination);
+    reader_038.next_int();
     String28 event_name;
-    state->reader_038.next_string(&event_name);
-    output.event_code_00 = resolve_scenario_event_name(
+    reader_038.next_string(&event_name);
+    output.character_key_00 = resolve_scenario_event_name(
         String28(event_name, 0, static_cast<unsigned int>(-1)));
-    int row_count = state->reader_038.next_int();
-    state->reader_038.advance_row();
+    int row_count = reader_038.next_int();
+    reader_038.advance_row();
 
-    output.selected_values_08.clear_storage();
-    state->destination_values_5a4.clear();
-    state->source_values_598.clear();
+    output.deck_08.clear();
+    destination_values_5a4.clear();
+    source_values_598.clear();
 
     if (row_count > 0) {
         int remaining = row_count;
@@ -58,26 +30,25 @@ void BattlePhaseBlock::parse_scenario_event_row_4591d0(void *destination)
             {
                 int selected = 0;
                 for (int column = 0; column < 4; ++column) {
-                    if (column == state->selected_column_590)
-                        selected = state->reader_038.next_int();
+                    if (column == selected_column_590)
+                        selected = reader_038.next_int();
                     else
-                        state->reader_038.next_int();
+                        reader_038.next_int();
                 }
-                selected = static_cast<unsigned short>(selected);
-                output.selected_values_08.push_back(
-                    reinterpret_cast<const short *>(&selected));
+                const unsigned short value = static_cast<unsigned short>(selected);
+                output.deck_08.push_back(value);
             }
-            int source_value = state->reader_038.next_int();
-            state->source_values_598.push_back(source_value);
-            state->reader_038.advance_row();
+            int source_value = reader_038.next_int();
+            source_values_598.push_back(source_value);
+            reader_038.advance_row();
         } while (--remaining);
     }
 
-    std::list<int> &source = state->source_values_598;
-    if (&state->destination_values_5a4 != &source) {
+    std::list<int> &source = source_values_598;
+    if (&destination_values_5a4 != &source) {
         std::list<int>::iterator first = source.begin();
         std::list<int>::iterator last = source.end();
-        state->destination_values_5a4.assign(first, last);
+        destination_values_5a4.assign(first, last);
     }
 }
 

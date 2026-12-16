@@ -1,27 +1,15 @@
 #include "BattleController.hpp"
-#include "battle/BattlePhaseBlock.hpp"
+#include "BattlePhaseBlock.hpp"
+#include "BattleManagerStory.hpp"
+#include "BattleObjectManagerRuntime.hpp"
 #include "FighterPhaseContext.hpp"
 #include "InfoManager.hpp"
-#include "Collision.hpp"
 
 namespace th105 {
 
-struct StorySceneRendererView {
-    virtual void slot_00();
-    virtual int apply_match_setup(MatchSetup *setup);
-    virtual void finalize_loading();
-};
-
-struct StoryBattleObjectManagerView {
-    void reset_battle_render_state_and_signal_465f70();
-};
-
-extern StorySceneRendererView *g_scene_renderer;
-extern StoryBattleObjectManagerView *g_battle_object_manager;
-
-int __cdecl apply_story_match_setup(MatchSetup *setup)
+void __cdecl apply_story_match_setup(MatchSetup *setup)
 {
-    return g_scene_renderer->apply_match_setup(setup);
+    g_scene_renderer->prepare_battle_setup_472110(setup);
 }
 
 void __cdecl initialize_story_slot_two()
@@ -34,30 +22,14 @@ void __cdecl initialize_story_slot_two()
 
 void __cdecl reset_story_loading_runtime()
 {
-    g_battle_object_manager->reset_battle_render_state_and_signal_465f70();
+    g_battle_object_manager->reset_render_state();
     g_fighter_phase_context->release_slots_and_signal_464f90();
-    g_scene_renderer->finalize_loading();
+    g_scene_renderer->slot_08();
 }
-
-// The target constructs the 0xA8 Story manager inline at its allocation site:
-// the base constructor stays out of line and the implicit derived constructor
-// publishes the Story vtable.  Keep this narrow lifetime view local so the
-// larger battle-manager headers do not acquire speculative trailing layout.
-struct BattleManagerBaseBootstrap {
-    virtual int slot_00();
-    unsigned char storage_004[0xA4];
-    BattleManagerBaseBootstrap();
-};
-
-struct BattleManagerStoryBootstrap : BattleManagerBaseBootstrap {
-    virtual int slot_00();
-};
-
-extern BattleManagerStoryBootstrap *g_story_battle_manager;
 
 void __cdecl initialize_story_managers()
 {
-    g_story_battle_manager = new BattleManagerStoryBootstrap;
+    g_scene_renderer = new CBattleManagerStory;
     g_info_manager = reinterpret_cast<InfoManager *>(new CInfoManagerStory);
 }
 

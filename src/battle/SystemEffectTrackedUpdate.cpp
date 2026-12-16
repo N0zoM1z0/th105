@@ -20,3 +20,18 @@ void TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::update_and_p
         }
     }
 }
+
+namespace th105 {
+
+template <>
+void SystemEffectManager< ::SystemEffectObject>::render_each(void (::SystemEffectObjectBase::*method)())
+{
+    typedef std::list<SystemEffectObjectBase *> ObjectList;
+    typedef EffectManagerTrackedState<SystemEffectObject, SystemEffectObjectBase> ManagerView;
+    ManagerView *manager = reinterpret_cast<ManagerView *>(this);
+    for (ObjectList::iterator it = manager->linked_objects_54.begin();
+         it != manager->linked_objects_54.end(); ++it)
+        ((*it)->*method)();
+}
+
+} // namespace th105

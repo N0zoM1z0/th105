@@ -38,13 +38,13 @@ struct BattlePhaseStoryView {
 
 extern short g_info_mode_value_6fa88c;
 
-void CBattleManagerStory::reset_info_mode_and_present_471580()
+void CBattleManagerStory::update_presentation()
 {
     g_info_mode_value_6fa88c = 0;
-    reinterpret_cast<CBattleManagerBase *>(this)->CBattleManagerBase::update_presentation();
+    CBattleManagerBase::update_presentation();
 }
 
-int CBattleManagerStory::run_scenario_gate_471590()
+int CBattleManagerStory::run_pipeline_and_transition_472d80()
 {
     reset_fighter_fields_6b4_728_view();
     if (!g_battle_phase_block->run_scenario_step())
@@ -55,7 +55,7 @@ int CBattleManagerStory::run_scenario_gate_471590()
     return 0;
 }
 
-int CBattleManagerStory::run_countdown_pipeline_4715d0()
+int CBattleManagerStory::run_reset_pipeline_472dc0()
 {
     if (info_8c->counter_494 != 0)
         --info_8c->counter_494;
@@ -70,7 +70,7 @@ int CBattleManagerStory::run_countdown_pipeline_4715d0()
     return 0;
 }
 
-int CBattleManagerStory::run_threshold_pipeline_471670()
+int CBattleManagerStory::run_120_frame_pipeline_472e10()
 {
     unsigned threshold;
     switch (mode_90) {
@@ -107,7 +107,7 @@ int CBattleManagerStory::run_threshold_pipeline_471670()
     return 0;
 }
 
-int CBattleManagerStory::run_180_300_pipeline_471740()
+int CBattleManagerStory::run_180_frame_pipeline_472ea0()
 {
     unsigned frame = frame_counter_04;
     if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
@@ -142,7 +142,7 @@ int CBattleManagerStory::run_180_300_pipeline_471740()
     return 0;
 }
 
-int CBattleManagerStory::run_story_pipeline_4717e0()
+int CBattleManagerStory::run_info_phase_pipeline_472f10()
 {
     reset_fighter_fields_6b4_728_view();
 

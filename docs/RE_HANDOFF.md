@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 17
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 61
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -60,11 +60,11 @@ with the rebuilt binary separately from exact comparisons.
    state, battle effect pool and `0x30` pair-input settings; the bootstrap
    also owns the 23-entry stage BGM lookup. The fighter context uses the live
    thread handle and typed release queue. Its lifetime, shared bootstrap,
-   teardown and render-phase comparisons pass. The remaining edges here are
-   `destroy_scene_managers` and the actual roster factory at `0x004642F0`.
-   `AsyncSceneLoad.cpp` dispatches real requests: 1 preloads indexed audio and
-   starts shared runtime, 2 prepares the mode's scene managers, and 3–5 need
-   story/battle providers. The application
+   teardown and render-phase comparisons pass. `AsyncSceneLoad.cpp` now
+   reaches the real mode dispatcher: request 1 starts shared runtime,
+   request 2 constructs the mode's battle and Info managers, and requests
+   3–5 call the Story loading providers. Rooting these paths exposed new
+   dependencies rather than closing the whole game link. The application
    includes `BattleObjectManager`'s real render workers, stage backgrounds,
    and event/weather effects. The stage manager embeds the same `BattleBaseEffect`
    type as the sprite service and gets its separate `0x4D0` D3DX program from
@@ -89,9 +89,12 @@ with the rebuilt binary separately from exact comparisons.
    use real Info manager lifetimes and vtables. The shared `0x498` base owns the
    combo and effect resources, and Story's second record at `+0x590` is `0x80`
    bytes, not another Normal record. The HUD providers compile in the application
-   graph and their affected comparisons pass. The mode dispatcher still needs
-   the real Story battle manager. The roster factory, network replay and
-   Title/Select constructors are also unresolved.
+   graph and their affected comparisons pass. The `0xA8` Story manager shares
+   the real battle-manager base. Its two publishers, stage render reset,
+   scenario row parser, and result resource constructor compare exact.
+   The remaining local-battle edges include the roster factory at `0x004642F0`,
+   collision, fighter phase helpers, and battle menus. Network replay and
+   Title/Select constructors also remain unresolved.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

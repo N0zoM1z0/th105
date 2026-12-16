@@ -22,7 +22,10 @@ struct BattleOwnedObject {
 };
 
 struct BattleRenderVertex36 {
-    unsigned char reserved_00[0x10];
+    float screen_x_00;
+    float screen_y_04;
+    float z_08;
+    float reciprocal_w_0c;
     unsigned color_10;
     float x_14;
     float y_18;
@@ -67,6 +70,7 @@ struct BattleObjectManager {
     void phase_4669f0();
     void phase_466a50();
     void update_background_runtime_466f40();
+    void reset_render_state();
     void manager_worker_loop_466c70();
     void render_worker_loop_4677b0();
 

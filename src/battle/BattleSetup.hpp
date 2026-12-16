@@ -14,6 +14,4 @@ struct BattleSlotState {
     int create_fighter_for_slot(int slot, const MatchSetup::Side *setup);
 };
 
-int get_battle_setup_task();
-
 } // namespace th105

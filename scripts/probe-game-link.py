@@ -62,6 +62,7 @@ ui/PlayerSlotDeckSelection.cpp
 ui/AsyncSceneLoad.cpp
 ui/SharedSceneBootstrap.cpp
 ui/SceneManagerStorage.cpp
+ui/SceneManagerBootstrap.cpp
 ui/SharedSceneTeardown.cpp
 ui/SceneTransitionState.cpp
 ui/SceneFadeOverlay.cpp
@@ -83,6 +84,9 @@ battle/StoryPageLoad.cpp
 battle/ScenarioAdvance.cpp
 battle/ScenarioRuntime.cpp
 battle/ScenarioResultRuntime.cpp
+battle/ScenarioResultConstructor.cpp
+battle/ScenarioResultUpdate.cpp
+battle/ScenarioTextEntryLifetime.cpp
 battle/ScenarioTextEntryRelease.cpp
 battle/ScenarioRenderEntryFade.cpp
 ui/SceneRenderClusterConstructor.cpp
@@ -123,7 +127,79 @@ battle/SystemEffectTrackedRelease.cpp
 battle/BattleSetupStateStorage.cpp
 battle/BattleSetupStateHelpers.cpp
 battle/SharedBattlePhase.cpp
+battle/ActionStateLeafSetters.cpp
+battle/SystemEffectManagerSpawn.cpp
+battle/SystemEffectTrackedAcquire.cpp
+battle/SystemEffectTrackedUpdate.cpp
+battle/BattleSetup.cpp
+battle/BattleInputConsume.cpp
+battle/BattleInputControlQueue.cpp
+battle/BattleInputQueue.cpp
+battle/BattleInputReady.cpp
+battle/BattleInputState.cpp
+battle/BattleControlCollect.cpp
 battle/BattlePhaseBlockRuntime.cpp
+battle/BattlePhaseBlockLifetime.cpp
+battle/StoryLoadRuntime.cpp
+battle/StoryScriptRuntime.cpp
+battle/ScenarioEventParser.cpp
+battle/ScenarioDataLifetime.cpp
+battle/ScenarioCommandUpdate.cpp
+battle/ScenarioRender.cpp
+battle/ScenarioResultLifetime.cpp
+battle/ScenarioCharacterInstall.cpp
+battle/ScenarioListFadeUpdate.cpp
+battle/ScenarioLabelSelection.cpp
+battle/BattleManagerBaseLifetime.cpp
+battle/BattleManagerSceneLifetime.cpp
+battle/BattleManagerVirtuals.cpp
+battle/BattleManagerSetup.cpp
+battle/BattleManagerDispatcher.cpp
+battle/BattleManagerTransition.cpp
+battle/BattleManagerPreReset.cpp
+battle/BattleManagerEventTimer.cpp
+battle/BattleManagerArcade.cpp
+battle/BattleManagerArcadeSetup.cpp
+battle/BattleManagerArcadePost.cpp
+battle/BattleManagerArcadeTransition.cpp
+battle/BattleManagerStory.cpp
+battle/BattleControllerRuntime.cpp
+battle/BattleControllerSetup.cpp
+battle/BattleDispatcher.cpp
+battle/BattleRoundResolution.cpp
+battle/BattleRoundTransition.cpp
+battle/BattleRoundInitialization.cpp
+battle/BattlePairInitialization.cpp
+battle/BattleStageMusic.cpp
+battle/BattleObjectManagerReset.cpp
+battle/BattleTransitionPhase5.cpp
+battle/BattlePhaseWrappers.cpp
+battle/BattlePresentationPhase.cpp
+battle/FighterPhases.cpp
+battle/FighterResets.cpp
+battle/FighterRoundTransition.cpp
+battle/FighterScriptedInputRuntime.cpp
+battle/CharacterStageBgmLookup.cpp
+battle/PairEmbeddedMode.cpp
+battle/EventSubobject130.cpp
+battle/PostSequenceTransition.cpp
+battle/SpellRuntime.cpp
+battle/FighterSequenceFinalize.cpp
+battle/ScenarioStringDispatch.cpp
+battle/ScenarioTransitionConsume.cpp
+battle/HitEffects.cpp
+battle/HitCounters.cpp
+battle/BodyCollision.cpp
+battle/Collision.cpp
+battle/CollisionPhase.cpp
+battle/CollisionPreparation.cpp
+battle/Family1Clashes.cpp
+battle/Family2Dispatch.cpp
+battle/CandidateFighterResolver.cpp
+input/LocalPracticeBattleControls.cpp
+input/PracticeBattlePolicy.cpp
+characters/FighterStateHelpers.cpp
+characters/AnimationSequenceDispatch.cpp
 battle/FighterPhaseContextLifetime.cpp
 battle/FighterPhaseInitialization.cpp
 battle/FighterPhaseSlotBegin.cpp
@@ -377,6 +453,87 @@ LINK_ALIASES = (
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
     ('?g_scene_renderer@th105@@3PAUNormalSceneRendererProfileView@1@A',
      '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
+    # The Story vtable shares two Normal slots. The other entries below use
+    # the established Story receiver layout in BattleController.hpp.
+    ('?prepare_battle_setup_472110@CBattleManagerStory@th105@@UAEXPAUMatchSetup@2@@Z',
+     '?initialize_or_transition_46fe80@BattleController@th105@@QAEXPAUMatchSetup@2@@Z'),  # 0x00470880
+    ('?dispatch_battle_state_frame_472b20@CBattleManagerStory@th105@@UAEHXZ',
+     '?dispatch_battle_state_frame_470940@BattleController@th105@@QAEHXZ'),  # 0x00471340
+    ('?run_full_pipeline_471630@CBattleManagerStory@th105@@UAEHXZ',
+     '?run_full_pipeline_471630@CBattleManager@th105@@UAEHXZ'),  # 0x00471630
+    ('?constant_one_471920@CBattleManagerStory@th105@@UAEHXZ',
+     '?constant_one_471920@CBattleManager@th105@@UAEHXZ'),  # 0x00471920
+    ('?mark_terminal_pending_if_state_not_3_472490@CBattleManagerStory@th105@@UAEXPAUFighter@2@@Z',
+     '?publish_fighter_terminal_effect_470300@BattleController@th105@@QAEXPAUFighter@2@@Z'),  # 0x00470D00
+    ('?post_pipeline_slot_30@CBattleManagerStory@th105@@UAEXXZ',
+     '?advance_round_resolution_470360@BattleController@th105@@QAEXXZ'),  # 0x00470D60
+    ('?transition_slot_34@CBattleManagerStory@th105@@UAEXH@Z',
+     '?dispatch_round_phase_34@BattleController@th105@@UAEXH@Z'),  # 0x00470F00
+    ('?pre_reset_slot_40@CBattleManagerStory@th105@@UAEXXZ',
+     '?initialize_round_state_4701c0@BattleController@th105@@QAEXXZ'),  # 0x00470BC0
+    ('?prepare_match_roster_470060@CBattleManagerStory@th105@@QAEXXZ',
+     '?prepare_match_roster_470060@BattleController@th105@@QAEXXZ'),  # 0x00470A60
+    ('?run_global_action_owned_phase_view@CBattleManager@th105@@QAEXXZ',
+     '?run_global_fighter_action_owned_object_phase@th105@@YAXXZ'),  # 0x0046AF90
+    ('?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ',
+     '?run_global_fighter_action_owned_object_phase@th105@@YAXXZ'),  # 0x0046AF90
+    ('?run_global_position_status_timer_phase_view@CBattleManager@th105@@QAEXXZ',
+     '?run_global_fighter_position_status_timer_phase@th105@@YAXXZ'),  # 0x0046AFA0
+    ('?run_global_position_status_timer_phase_view@CBattleManagerStory@th105@@QAEXXZ',
+     '?run_global_fighter_position_status_timer_phase@th105@@YAXXZ'),  # 0x0046AFA0
+    ('?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ',
+     '?run_post_update_callbacks_and_global_state@th105@@YIXPAX@Z'),  # 0x0046AFB0
+    ('?resolve_fighter_body_collision@CBattleManager@th105@@QAEXXZ',
+     '?resolve_fighter_body_collision@CollisionContext@th105@@QAEXXZ'),  # 0x0046CCA0
+    ('?resolve_fighter_body_collision@CBattleManagerStory@th105@@QAEXXZ',
+     '?resolve_fighter_body_collision@CollisionContext@th105@@QAEXXZ'),  # 0x0046CCA0
+    ('?reset_fighter_fields_6bc_728@th105@@YIXPAX@Z',
+     '?reset_fighter_fields_6bc_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046AFF0
+    ('?reset_fighter_fields_6bc_728_view@CBattleManagerStory@th105@@QAEXXZ',
+     '?reset_fighter_fields_6bc_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046AFF0
+    ('?reset_fighter_fields_6b4_728@th105@@YIXPAX@Z',
+     '?reset_fighter_fields_6b4_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046B080
+    ('?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ',
+     '?reset_fighter_fields_6b4_728@th105@@YIXPAUCollisionContext@1@@Z'),  # 0x0046B080
+    ('?refresh_roster_state_471470@BattleRendererSetupView@th105@@QAEXXZ',
+     '?refresh_roster_state_471ec0@CInfoManagerStory@th105@@QAEXXZ'),  # 0x00471EC0
+    ('?update_after_sequence_consume_4712b0@PostSequenceContextView@th105@@QAEXXZ',
+     '?bind_story_values_471d00@CInfoManagerStory@th105@@QAEXXZ'),  # 0x00471D00
+    ('?update_global_battle_setup_state_first@th105@@YIXPAX@Z',
+     '?update_first@GlobalBattlePairState@th105@@QAEXXZ'),  # 0x00426BB0
+    ('?update_global_battle_setup_state_second@th105@@YIXPAX@Z',
+     '?update_second@GlobalBattlePairState@th105@@QAEXXZ'),  # 0x00426DF0
+    ('?g_global_battle_setup_state@th105@@3PAEA',
+     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
+    ('?g_pair_mode_primary@th105@@3HA', '?g_fighter_state_4b8_default@th105@@3HA'),  # 0x006FA880
+    ('?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A',
+     '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
+    ('?g_battle_input_gate@th105@@3PAUPresentationInputView@1@A',
+     '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
+    ('?g_scene_renderer@th105@@3PAULocalPracticeSceneView@1@A',
+     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
+    ('?g_scene_renderer@th105@@3PAUPracticeSceneView@1@A',
+     '?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A'),  # 0x006FBCA4
+    ('?update_428260@PresentationInputView@th105@@QAEXXZ',
+     '?update_428260@PracticeBattlePolicyView@th105@@QAEXXZ'),  # 0x00428260
+    ('?configure_session_input@BattleInputGate@th105@@QAEXCH@Z',
+     '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0; low byte
+    ('?poll_synchronized_input_4708b0@BattleInputGate@th105@@QAEEXZ',
+     '?is_ready_4712b0@BattleInputReadyView@th105@@QAEEXZ'),  # 0x004712B0
+    ('?queue_control_word@BattleInputGate@th105@@QAEXG@Z',
+     '?queue_control_word@BattleInputGateQueueView@th105@@QAEXI@Z'),  # 0x0042B270; low word
+    ('?update_scripted_input_state_462e20@Fighter@th105@@QAEXXZ',
+     '?update@ScriptedInputView@th105@@QAEXXZ'),  # 0x00463E40
+    ('?reset_transition_counters_45e010@FighterTransitionView@th105@@QAEXXZ',
+     '?reset_fighter_round_counters_45f610@th105@@YIXPAUFighter@1@@Z'),  # 0x0045F610
+    ('?add_clamped_counts_4531a0@PhaseTallyView@th105@@QAEXHHH@Z',
+     '?add_nonnegative@ScenarioResultResource@th105@@QAEXHHH@Z'),  # 0x004547E0
+    ('?consume_transition_code_458d90@ScenarioTransitionView@th105@@QAEHXZ',
+     '?consume_transition_code_458d90@ScenarioTransitionConsumeView@th105@@QAEHXZ'),  # 0x0045A360
+    ('?install_menu_object_thunk@th105@@YAXPAX@Z',
+     '?install_menu_object@th105@@YAXPAX@Z'),  # 0x0043B0F0
+    ('?is_menu_initial_press@th105@@YA_NHHHH@Z',
+     '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0; one stack dword per argument
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
     ('?set_action@AnimationObject@@UAEXF@Z',
      '?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z'),  # 0x00435200
@@ -429,6 +586,12 @@ LINK_ALIASES = (
      '?next_int@CsvContext@th105@@QAEHXZ'),  # 0x0040F480
     ('?clear_rows@CsvReaderRuntimeInit@th105@@QAEXXZ',
      '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
+    ('?load@CsvReader@th105@@QAE_NPBD@Z', '?load@CsvContext@th105@@QAE_NPBD@Z'),  # 0x0040F150
+    ('?advance_row@CsvReader@th105@@QAE_NXZ', '?advance_row@CsvContext@th105@@QAE_NXZ'),  # 0x0040F680
+    ('?next_int@CsvReader@th105@@QAEHXZ', '?next_int@CsvContext@th105@@QAEHXZ'),  # 0x0040F480
+    ('?next_string@CsvReader@th105@@QAEPAXPAX@Z',
+     '?next_string@CsvContext@th105@@QAEXAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z'),  # 0x0040F580; return unused
+    ('?clear_rows@CsvReader@th105@@QAEXXZ', '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
     ('?update_background_pattern_660b30@th105@@YAXH@Z',
      '?update_weather_emission_660b30@th105@@YAXH@Z'),  # 0x00660B30
     ('?dispatch_info_state_6609f0@InfoEffectUpdateView@th105@@QAEXH@Z',

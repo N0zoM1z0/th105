@@ -1,19 +1,12 @@
 #include "BattleManagerVirtuals.hpp"
 #include "BattleController.hpp"
+#include "BattleObjectManagerRuntime.hpp"
+#include "BattleStageMusic.hpp"
 #include "GameMode.hpp"
 #include "FighterPhaseContext.hpp"
 
 namespace th105 {
 
-struct BattleObjectManagerSetupView {
-    void reset_battle_render_state_and_signal_465f70();
-};
-
-struct BattleAudioManagerSetupView {
-    void set_stage_music_433860(int stage, int value);
-};
-
-extern BattleObjectManagerSetupView *g_battle_object_manager;
 extern unsigned char g_round_counter;
 extern int g_match_identifier;
 extern "C" const char arcade_bgm_path_format[];
@@ -37,8 +30,8 @@ void CBattleManager::prepare_battle_setup_472110(MatchSetup *setup)
 
     g_match_identifier = setup->match_identifier_00;
     mt19937_seed_u32(setup->seed_48);
-    g_battle_object_manager->reset_battle_render_state_and_signal_465f70();
-    reinterpret_cast<BattleAudioManagerSetupView *>(&frame_counter_04)
+    g_battle_object_manager->reset_render_state();
+    reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)
         ->set_stage_music_433860(setup->stage_04, 0);
     wsprintfA(path, arcade_bgm_path_format, setup->bgm_id_05);
     load_bgm_source(path);

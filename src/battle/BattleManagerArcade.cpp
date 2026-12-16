@@ -2,8 +2,12 @@
 #include "../ui/SceneTransitionState.hpp"
 #include "../audio/BgmTransition.hpp"
 #include "BattleController.hpp"
+#include "BattleObjectManagerRuntime.hpp"
+#include "BattleStageMusic.hpp"
 #include "GameMode.hpp"
 #include "FighterPhaseContext.hpp"
+
+template __declspec(noinline) std::list<int>::iterator std::list<int>::erase(std::list<int>::iterator);
 
 namespace th105 {
 
@@ -12,34 +16,6 @@ void __fastcall run_post_update_callbacks_and_global_state(void *context);
 extern InfoManager *g_info_manager;
 
 
-struct BattleObjectArcadeSetupManagerView {
-    void reset_battle_render_state_and_signal_465f70();
-};
-
-struct BattleAudioArcadeSetupView {
-    void set_stage_music_433860(int stage, int value);
-};
-
-struct ArcadeTransitionListView;
-struct ArcadeTransitionListNode {
-    ArcadeTransitionListNode *next;
-    ArcadeTransitionListNode *prev;
-};
-
-struct ArcadeTransitionIterator {
-    ArcadeTransitionListView *owner;
-    ArcadeTransitionListNode *current;
-};
-
-struct ArcadeTransitionListView {
-    unsigned allocator_state_00;
-    ArcadeTransitionListNode *sentinel_04;
-    unsigned size_08;
-
-    ArcadeTransitionIterator erase(ArcadeTransitionIterator where);
-};
-
-extern BattleObjectArcadeSetupManagerView *g_battle_object_manager;
 extern "C" const char arcade_bgm_path_format[];
 extern "C" void __cdecl load_bgm_source(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
@@ -60,8 +36,8 @@ void CBattleManagerArcade::prepare_arcade_transition_473050()
     char path[260];
     MatchSetup *setup = get_match_setup();
 
-    g_battle_object_manager->reset_battle_render_state_and_signal_465f70();
-    reinterpret_cast<BattleAudioArcadeSetupView *>(&frame_counter_04)
+    g_battle_object_manager->reset_render_state();
+    reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)
         ->set_stage_music_433860(setup->stage_04, 0);
     wsprintfA(path, arcade_bgm_path_format, setup->bgm_id_05);
     load_bgm_source(path);
@@ -75,11 +51,8 @@ void CBattleManagerArcade::prepare_arcade_transition_473050()
     ++*reinterpret_cast<unsigned *>(
         reinterpret_cast<unsigned char *>(this) + 0x5c0);
 
-    ArcadeTransitionListView &list =
-        *reinterpret_cast<ArcadeTransitionListView *>(
-            reinterpret_cast<unsigned char *>(this) + 0x5b4);
-    ArcadeTransitionIterator first = {&list, list.sentinel_04->next};
-    list.erase(first);
+    std::list<int> &list = progress_5b4.opponents_00;
+    list.erase(list.begin());
 }
 
 int CBattleManagerArcade::run_info_phase_pipeline_472f10()

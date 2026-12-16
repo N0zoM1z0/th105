@@ -1,75 +1,52 @@
-#include <list>
-#include <windows.h>
+#include "BattleObjectManagerRuntime.hpp"
 
 namespace th105 {
 
-struct BattleObjectManagerResetView {
-    void reset_battle_render_state_and_signal_465f70();
-
-private:
-    template <typename T>
-    __forceinline T &field(unsigned offset)
-    {
-        return *reinterpret_cast<T *>(
-            reinterpret_cast<unsigned char *>(this) + offset);
-    }
-
-    __forceinline std::list<int> &pending_values_28()
-    {
-        return field<std::list<int> >(0x28);
-    }
-
-    __forceinline std::list<int> &active_values_34()
-    {
-        return field<std::list<int> >(0x34);
-    }
-};
-
-void BattleObjectManagerResetView::reset_battle_render_state_and_signal_465f70()
+void BattleObjectManager::reset_render_state()
 {
-    field<float>(0x48) = -0.5f;
-    field<float>(0x4c) = -0.5f;
-    const bool transfer_pending = !pending_values_28().empty();
-    field<float>(0x6c) = 639.5f;
-    field<int>(0x114) = 0;
-    field<int>(0xc4) = -1;
-    field<float>(0x70) = -0.5f;
-    field<int>(0xa0) = -1;
-    field<float>(0x90) = -0.5f;
-    field<int>(0x7c) = -1;
-    field<int>(0x58) = -1;
-    field<float>(0x94) = 479.5f;
-    field<unsigned char>(0xf8) = 0xff;
-    field<float>(0xb8) = 479.5f;
-    field<int>(0xfc) = 0;
-    field<float>(0xb4) = 639.5f;
-    field<float>(0xbc) = 1.0f;
-    field<float>(0x98) = 1.0f;
-    field<float>(0x74) = 1.0f;
-    field<float>(0x50) = 1.0f;
-    field<float>(0xc0) = 1.0f;
-    field<float>(0x9c) = 1.0f;
-    field<float>(0x78) = 1.0f;
-    field<float>(0x54) = 1.0f;
-    field<float>(0xe8) = 0.0f;
-    field<float>(0xe0) = 0.0f;
-    field<float>(0xec) = 0.30000001f;
-    field<float>(0xe4) = 0.30000001f;
-    field<float>(0x108) = 0.0f;
-    field<float>(0x104) = 0.0f;
-    field<float>(0x100) = 0.0f;
-    field<float>(0x110) = 0.0f;
-    field<float>(0x10c) = 0.0f;
+    vertices_48[0].screen_x_00 = -0.5f;
+    vertices_48[0].screen_y_04 = -0.5f;
+    const bool transfer_pending = !renderers_28.empty();
+    vertices_48[1].screen_x_00 = 639.5f;
+    runtime_tick_114 = 0;
+    vertices_48[3].color_10 = 0xffffffffu;
+    vertices_48[1].screen_y_04 = -0.5f;
+    vertices_48[2].color_10 = 0xffffffffu;
+    vertices_48[2].screen_x_00 = -0.5f;
+    vertices_48[1].color_10 = 0xffffffffu;
+    vertices_48[0].color_10 = 0xffffffffu;
+    vertices_48[2].screen_y_04 = 479.5f;
+    effect_level_f8 = 0xff;
+    vertices_48[3].screen_y_04 = 479.5f;
+    effect_level_delta_fc = 0;
+    vertices_48[3].screen_x_00 = 639.5f;
+    vertices_48[3].z_08 = 1.0f;
+    vertices_48[2].z_08 = 1.0f;
+    vertices_48[1].z_08 = 1.0f;
+    vertices_48[0].z_08 = 1.0f;
+    vertices_48[3].reciprocal_w_0c = 1.0f;
+    vertices_48[2].reciprocal_w_0c = 1.0f;
+    vertices_48[1].reciprocal_w_0c = 1.0f;
+    vertices_48[0].reciprocal_w_0c = 1.0f;
+    drift_e8 = 0.0f;
+    drift_e0 = 0.0f;
+    drift_ec = 0.3f;
+    drift_e4 = 0.3f;
+    background_z_108 = 0.0f;
+    background_y_104 = 0.0f;
+    background_x_100 = 0.0f;
+    background_offset_y_110 = 0.0f;
+    background_offset_x_10c = 0.0f;
 
     if (transfer_pending) {
-        std::list<int> &active = active_values_34();
+        std::list<BackgroundBase *> &active = owned_34;
         do {
-            active.push_back(pending_values_28().front());
-            pending_values_28().pop_front();
-        } while (!pending_values_28().empty());
+            active.push_back(renderers_28.front());
+            renderers_28.pop_front();
+        } while (!renderers_28.empty());
     }
 
-    SetEvent(field<HANDLE>(0x24));
+    SetEvent(event_b_24);
 }
 
 } // namespace th105

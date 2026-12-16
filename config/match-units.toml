@@ -843,7 +843,7 @@ notes = "TH105 1.06a structural-remap active simulation wrapper; shared BattlePh
 
 [[units.cross-v106a-battle-active-simulation.functions]]
 address = "0x00470ED0"
-symbol_base = "?render@CBattleManagerStory@th105@@UAEXXZ"
+symbol_base = "?render_battle@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = [
   "?render_battle@CBattleManagerBase@th105@@UAEXXZ=0x0046BF00",
   "?render_scenario@BattlePhaseBlock@th105@@QAEXXZ=0x0045A2A0",
@@ -1105,7 +1105,7 @@ rel32_targets = [
   "BattleInputGate_configure_session_input=0x0042C4D0",
   "BattleInputGate_save_battle_setup_slot=0x0042B9B0",
   "mt19937_seed_u32=0x00406670",
-  "BattleObjectSetupManagerView_reset_battle_render_state_and_signal_465f70=0x00466DF0",
+  "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
   "?initialize_slot@FighterPhaseContext@th105@@QAEXIPAUSide@MatchSetup@2@_N@Z=0x00465130",
   "BattleController_initialize_battle_fighter_pair_46a490=0x0046AE70",
   "BattlePhaseBlock_advance_scenario_script_page_458d10=0x0045A2E0",
@@ -5469,17 +5469,17 @@ address = "0x00473050"
 symbol_base = "prepare_arcade_transition_473050"
 rel32_targets = [
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
-  "?reset_battle_render_state_and_signal_465f70@BattleObjectArcadeSetupManagerView@th105@@QAEXXZ=0x00466DF0",
-  "?set_stage_music_433860@BattleAudioArcadeSetupView@th105@@QAEXHH@Z=0x00434DE0",
+  "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
+  "?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z=0x00434DE0",
   "_load_bgm_source=0x0043CF00",
   "?begin_slot@FighterPhaseContext@th105@@QAEXI@Z=0x004650B0",
   "?swap_slots_4642b0@FighterPhaseContext@th105@@QAEXII@Z=0x004642B0",
   "?initialize_battle_fighter_pair_46a490@BattleController@th105@@QAEXXZ=0x0046AE70",
-  "?erase@ArcadeTransitionListView@th105@@QAE?AUArcadeTransitionIterator@2@U32@@Z=0x0043FC40",
+  "?erase@?$list@HV?$allocator@H@std@@@std@@QAE?AV?$_Iterator@$00@12@V312@@Z=0x0043FC40",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "?g_battle_object_manager@th105@@3PAUBattleObjectArcadeSetupManagerView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
+  "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
   "_arcade_bgm_path_format=_arcade_bgm_path_format",
   "__imp__wsprintfA=__imp__wsprintfA",
@@ -8858,8 +8858,8 @@ rel32_targets = [
   "?configure_session_input@BattleInputGate@th105@@QAEXCH@Z=0x0042C4D0",
   "?save_battle_setup_slot@BattleInputGate@th105@@QAEXCPAUMatchSetup@2@@Z=0x0042B9B0",
   "?mt19937_seed_u32@th105@@YAXI@Z=0x00406670",
-  "?reset_battle_render_state_and_signal_465f70@BattleObjectManagerSetupView@th105@@QAEXXZ=0x00466DF0",
-  "?set_stage_music_433860@BattleAudioManagerSetupView@th105@@QAEXHH@Z=0x00434DE0",
+  "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
+  "?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z=0x00434DE0",
   "_load_bgm_source=0x0043CF00",
   "?initialize_slot@FighterPhaseContext@th105@@QAEXIPAUSide@MatchSetup@2@_N@Z=0x00465130",
   "?initialize_battle_fighter_pair_46a490@BattleController@th105@@QAEXXZ=0x0046AE70",
@@ -8868,7 +8868,7 @@ rel32_targets = [
 ]
 dir32_targets = [
   "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
-  "?g_battle_object_manager@th105@@3PAUBattleObjectManagerSetupView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
+  "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
   "_arcade_bgm_path_format=_arcade_bgm_path_format",
   "__imp__wsprintfA=__imp__wsprintfA",
@@ -8888,11 +8888,11 @@ notes = "Current BattleObjectManager reset/list-transfer body. Early pending-lis
 
 [[units.cross-v106a-battle-object-manager-reset.functions]]
 address = "0x00466DF0"
-symbol_base = "?reset_battle_render_state_and_signal_465f70@BattleObjectManagerResetView@th105@@QAEXXZ"
+symbol_base = "?reset_render_state@BattleObjectManager@th105@@QAEXXZ"
 rel32_targets = [
   "__invalid_parameter_noinfo=0x0068A143",
-  "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30",
-  "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370",
+  "?_Buynode@?$list@PAUBackgroundBase@th105@@V?$allocator@PAUBackgroundBase@th105@@@std@@@std@@IAEPAU_Node@?$_List_nod@PAUBackgroundBase@th105@@V?$allocator@PAUBackgroundBase@th105@@@std@@@2@PAU342@0ABQAUBackgroundBase@th105@@@Z=0x00421F30",
+  "?_Incsize@?$list@PAUBackgroundBase@th105@@V?$allocator@PAUBackgroundBase@th105@@@std@@@std@@IAEXI@Z=0x00440370",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 dir32_targets = [
@@ -9809,7 +9809,7 @@ notes = "RTTI-owned CBattleManagerStory vtable 0x006C1374 core phase island. Nat
 
 [[units.cross-v106a-battle-manager-story-core.functions]]
 address = "0x00471670"
-symbol_base = "?run_threshold_pipeline_471670@CBattleManagerStory@th105@@UAEHXZ"
+symbol_base = "?run_120_frame_pipeline_472e10@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B080",
   "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
@@ -9821,7 +9821,7 @@ rel32_targets = [
 
 [[units.cross-v106a-battle-manager-story-core.functions]]
 address = "0x00471740"
-symbol_base = "?run_180_300_pipeline_471740@CBattleManagerStory@th105@@UAEHXZ"
+symbol_base = "?run_180_frame_pipeline_472ea0@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B080",
   "?run_global_action_owned_phase_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AF90",
@@ -9838,7 +9838,7 @@ dir32_targets = [
 
 [[units.cross-v106a-battle-manager-story-core.functions]]
 address = "0x004717E0"
-symbol_base = "?run_story_pipeline_4717e0@CBattleManagerStory@th105@@UAEHXZ"
+symbol_base = "?run_info_phase_pipeline_472f10@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B080",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
@@ -9850,7 +9850,7 @@ rel32_targets = [
   "?run_post_update_callbacks_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFB0",
 ]
 dir32_targets = [
-  "__ehhandler$?run_story_pipeline_4717e0@CBattleManagerStory@th105@@UAEHXZ=_cbattle_manager_story_pipeline_eh",
+  "__ehhandler$?run_info_phase_pipeline_472f10@CBattleManagerStory@th105@@UAEHXZ=_cbattle_manager_story_pipeline_eh",
   "___security_cookie=___security_cookie",
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
   "__imp__CreateEventA@16=__imp__CreateEventA@16",
@@ -9860,7 +9860,7 @@ dir32_targets = [
 
 [[units.cross-v106a-battle-manager-story-core.functions]]
 address = "0x00471590"
-symbol_base = "?run_scenario_gate_471590@CBattleManagerStory@th105@@UAEHXZ"
+symbol_base = "?run_pipeline_and_transition_472d80@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?reset_fighter_fields_6b4_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046B080",
   "?run_scenario_step@BattlePhaseBlock@th105@@QAECXZ=0x0045A290",
@@ -9872,7 +9872,7 @@ dir32_targets = ["?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battl
 
 [[units.cross-v106a-battle-manager-story-core.functions]]
 address = "0x004715D0"
-symbol_base = "?run_countdown_pipeline_4715d0@CBattleManagerStory@th105@@UAEHXZ"
+symbol_base = "?run_reset_pipeline_472dc0@CBattleManagerStory@th105@@UAEHXZ"
 rel32_targets = [
   "?reset_fighter_fields_6bc_728_view@CBattleManagerStory@th105@@QAEXXZ=0x0046AFF0",
   "?resolve_fighter_body_collision@CBattleManagerStory@th105@@QAEXXZ=0x0046CCA0",
@@ -9883,7 +9883,7 @@ rel32_targets = [
 
 [[units.cross-v106a-battle-manager-story-core.functions]]
 address = "0x00471580"
-symbol_base = "?reset_info_mode_and_present_471580@CBattleManagerStory@th105@@UAEXXZ"
+symbol_base = "?update_presentation@CBattleManagerStory@th105@@UAEXXZ"
 rel32_targets = ["?update_presentation@CBattleManagerBase@th105@@UAEXXZ=0x0046B160"]
 dir32_targets = ["?g_info_mode_value_6fa88c@th105@@3FA=?g_info_mode_value_6fa88c@th105@@3FA"]
 
@@ -11314,8 +11314,8 @@ notes = "Current Story loading helper island. Three small current-global/virtual
 
 [[units.cross-v106a-story-load-runtime.functions]]
 address = "0x00434CC0"
-symbol_base = "?apply_story_match_setup@th105@@YAHPAUMatchSetup@1@@Z"
-dir32_targets = ["?g_scene_renderer@th105@@3PAUStorySceneRendererView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A"]
+symbol_base = "?apply_story_match_setup@th105@@YAXPAUMatchSetup@1@@Z"
+dir32_targets = ["?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A"]
 
 [[units.cross-v106a-story-load-runtime.functions]]
 address = "0x00434CE0"
@@ -11334,13 +11334,13 @@ dir32_targets = [
 address = "0x00434D10"
 symbol_base = "?reset_story_loading_runtime@th105@@YAXXZ"
 rel32_targets = [
-  "StoryBattleObjectManagerView_reset_battle_render_state_and_signal_465f70=0x00466DF0",
+  "?reset_render_state@BattleObjectManager@th105@@QAEXXZ=0x00466DF0",
   "?release_slots_and_signal_464f90@FighterPhaseContext@th105@@QAEXXZ=0x00464F90",
 ]
 dir32_targets = [
-  "?g_battle_object_manager@th105@@3PAUStoryBattleObjectManagerView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
+  "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
-  "?g_scene_renderer@th105@@3PAUStorySceneRendererView@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
 ]
 
 [[units.cross-v106a-story-load-runtime.functions]]
@@ -11348,14 +11348,14 @@ address = "0x00434D40"
 symbol_base = "?initialize_story_managers@th105@@YAXXZ"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0BattleManagerBaseBootstrap@th105@@QAE@XZ=0x0046B200",
+  "??0CBattleManagerBase@th105@@QAE@XZ=0x0046B200",
   "??0CInfoManagerStory@th105@@QAE@XZ=0x00471FF0",
 ]
 dir32_targets = [
   "__ehhandler$?initialize_story_managers@th105@@YAXXZ=_cbattle_manager_dispatch_eh",
   "___security_cookie=___security_cookie",
-  "??_7BattleManagerStoryBootstrap@th105@@6B@=??_7CBattleManagerStory@@6B@",
-  "?g_story_battle_manager@th105@@3PAUBattleManagerStoryBootstrap@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "??_7CBattleManagerStory@th105@@6B@=??_7CBattleManagerStory@@6B@",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
   "?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
 ]
 
@@ -11821,7 +11821,7 @@ rel32_targets = [
   "?erase@?$deque@HV?$allocator@H@std@@@std@@QAE?AV?$_Deque_iterator@HV?$allocator@H@std@@$00@2@V32@0@Z=0x00473340",
   "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
-  "?configure_character_payload_431e80@PlayerSlotRecordArcadeSetupView@th105@@QAEXPAV?$deque@GV?$allocator@G@std@@@std@@H@Z=0x00431E80",
+  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E80",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?get_stage_for_character@th105@@YAEH@Z=0x0043C0B0",
   "?get_bgm_for_character@th105@@YAEH@Z=0x0043C100",
@@ -11847,7 +11847,7 @@ rel32_targets = [
   "?get_stage_for_character@th105@@YAEH@Z=0x0043C0B0",
   "?get_bgm_for_character@th105@@YAEH@Z=0x0043C100",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
-  "?configure_character_payload_431e80@PlayerSlotRecordArcadeSetupView@th105@@QAEXPAV?$deque@GV?$allocator@G@std@@@std@@H@Z=0x00431E80",
+  "?load_default_deck@PlayerSlotRecord@th105@@QAEPAV?$deque@GV?$allocator@G@std@@@std@@PAV34@H@Z=0x00431E80",
   "?start_async_engine_scene_load@th105@@YAEH@Z=0x0043B840",
 ]
 
@@ -12003,7 +12003,7 @@ rel32_targets = [
   "?set_priority@BattleThreadHandle@th105@@QAEHH@Z=0x00414690",
   "?load_indexed_event_wave_resources@th105@@YAXXZ=0x0043AA50",
   "?prepare_scene_resources_by_mode@th105@@YAXXZ=0x0043AC10",
-  "?apply_story_match_setup@th105@@YAHPAUMatchSetup@1@@Z=0x00434CC0",
+  "?apply_story_match_setup@th105@@YAXPAUMatchSetup@1@@Z=0x00434CC0",
   "?initialize_story_slot_two@th105@@YAXXZ=0x00434CE0",
   "?reset_story_loading_runtime@th105@@YAXXZ=0x00434D10",
 ]
@@ -13377,15 +13377,15 @@ address = "0x004393A0"
 symbol_base = "?initialize_story_scene_managers@th105@@YAXXZ"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0BattleManagerBaseStoryDependency@th105@@QAE@XZ=0x0046B200",
+  "??0CBattleManagerBase@th105@@QAE@XZ=0x0046B200",
   "??0CInfoManagerStory@th105@@QAE@XZ=0x00471FF0",
   "??0BattlePhaseBlock@th105@@QAE@XZ=0x00439200",
 ]
 dir32_targets = [
   "__ehhandler$?initialize_story_scene_managers@th105@@YAXXZ=__ehhandler$?initialize_story_scene_managers@th105@@YAXXZ",
   "___security_cookie=___security_cookie",
-  "??_7StorySceneManagerBootstrap@th105@@6B@=??_7CBattleManagerStory@@6B@",
-  "?g_story_scene_renderer@th105@@3PAUStorySceneManagerBootstrap@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
+  "??_7CBattleManagerStory@th105@@6B@=??_7CBattleManagerStory@@6B@",
+  "?g_scene_renderer@th105@@3PAUCBattleManagerBase@1@A=?g_scene_renderer@th105@@3PAUSceneRendererView@1@A",
   "?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
 ]
@@ -28811,7 +28811,7 @@ notes = "Complete298-byte result resource constructor. Real CDesignBase and four
 
 [[units.exact-first-scenario-result-constructor.functions]]
 address = "0x00454C70"
-symbol_base = "??0ScenarioResultResourceOwner128@th105@@QAE@XZ"
+symbol_base = "??0ScenarioResultResource@th105@@QAE@XZ"
 rel32_targets = [
  "??0CDesignBase@@QAE@XZ=0x004217F0",
  "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
@@ -28819,6 +28819,8 @@ rel32_targets = [
  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
  "?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0",
 ]
+
+dir32_targets = ["__ehhandler$??0ScenarioResultResource@th105@@QAE@XZ=__ehhandler$??0ScenarioResultResourceOwner128@th105@@QAE@XZ"]
 
 [units.exact-first-system-effect-tracked-acquire]
 kind = "probe"
@@ -32926,9 +32928,9 @@ rel32_targets = [
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
  "?resolve_scenario_event_name@th105@@YAHV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0043BFD0",
  "?advance_row@CsvReader@th105@@QAE_NXZ=0x0040F680",
- "?clear_storage@ShortDeque8@th105@@QAEXXZ=0x00420A80",
+ "?clear@?$deque@GV?$allocator@G@std@@@std@@QAEXXZ=0x00420A80",
  "??3@YAXPAX@Z=0x006898EA",
- "?push_back@ShortDeque8@th105@@QAEPAFPBF@Z=0x0042AA90",
+ "?push_back@?$deque@GV?$allocator@G@std@@@std@@QAEXABG@Z=0x0042AA90",
  "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30",
  "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370",
  "??$_Assign@V?$_Iterator@$00@?$list@HV?$allocator@H@std@@@std@@@?$list@HV?$allocator@H@std@@@std@@QAEXV?$_Iterator@$00@01@0Uinput_iterator_tag@1@@Z=0x0045A740",

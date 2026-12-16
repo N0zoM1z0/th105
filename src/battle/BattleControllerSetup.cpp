@@ -17,10 +17,6 @@ struct BattleRendererSetupView {
     void refresh_roster_state_471470();
 };
 
-struct BattleObjectSetupManagerView {
-    void reset_battle_render_state_and_signal_465f70();
-};
-
 void __cdecl mt19937_seed_u32(unsigned seed);
 void __cdecl set_session_setup_option(unsigned option);
 CInputManager *__cdecl get_selected_input(unsigned side);
@@ -38,11 +34,6 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
 inline EffectSink *effect_sink_for_setup()
 {
     return g_effect_sink;
-}
-
-inline BattleObjectSetupManagerView *battle_object_setup_manager()
-{
-    return reinterpret_cast<BattleObjectSetupManagerView *>(g_battle_object_manager);
 }
 
 inline signed char current_phase_setup_slot()
@@ -121,10 +112,9 @@ void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
 
     mt19937_seed_u32(setup->seed_48);
     int match_identifier = setup->match_identifier_00;
-    BattleObjectSetupManagerView *object_manager =
-        battle_object_setup_manager();
+    BattleObjectManager *object_manager = g_battle_object_manager;
     g_match_identifier = match_identifier;
-    object_manager->reset_battle_render_state_and_signal_465f70();
+    object_manager->reset_render_state();
     g_fighter_phase_context->initialize_slot(0, &setup->sides_08[0], false);
     g_fighter_phase_context->initialize_slot(1, &setup->sides_08[1], false);
     initialize_battle_fighter_pair_46a490();
