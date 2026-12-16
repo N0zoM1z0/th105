@@ -58,6 +58,17 @@ positive or negative CreateFile test never beats the selected two bytes. The
 helper-built TH123 form (`while` loop, plain output pointer) is much worse
 here (27 to 93 listing lines).
 
+A retry gated by the preceding `_stricmp` result gives the named filename
+**ECX in an unmodified VC8 link**. `Color` assigns the live status `40/5/10`
+to EAX and excludes EAX from the filename web `20/2/8`. The original prefix,
+argument registers and publication register choices survive. This is a
+360-byte diagnostic: VC8 keeps an extra `test eax,eax; je found` around the
+filename load, even after `FgCompareMerge`. Declaring the known nonzero
+status with `__assume` eliminates the extra test before coloring, which also
+loses ECX. The useful question is how to keep that real interference until
+coloring while emitting only the original status test. The complete relocation
+replay and phase traces are in `build/gpt-6.2-sol-package-opener/retained-status/`.
+
 Keeping separate head and collision cursors puts the loop filename in ECX
 without touching C2, but promotes the checked iterator's `_Ptr` load into EBX
 before the end comparison. It consequently moves the request path into EDI for
@@ -136,7 +147,11 @@ EDX. Removing the preference alone cannot supply the missing rotation.
 The allocator traces and the strict selected comparison are in
 `build/gpt-6.2-sol-package-opener/reload-preference/`. The selected opener
 still differs at `0x0041C04C` and `0x0041C04E`; the registrar, reader,
-checked find and bitmap uploader remain exact.
+checked find and bitmap uploader remain exact. The same checked comparison
+in the exact BGM shutdown at `0x00403612` does take a local ECX pick: a token
+load has just taken EAX, and the following iterator reload takes EDX. Its
+trace in `build/gpt-6.2-sol-package-opener/shutdown-analogue/` shows what the
+ordinary rotating case looks like, not how to color the opener's check.
 
 Removing the export and splitting the opener or reader into a separate CIL
 input does not recover the rotation. The named loop instead passes the
