@@ -1,25 +1,14 @@
-#include "ProfileMenu.hpp"
+#include "Menu.hpp"
+#include "FileList.hpp"
 #include "ProfileUiInfrastructure.hpp"
 #include "ProfileUiFont.hpp"
-
-#include "../input/InputManager.hpp"
-
-extern "C" void __cdecl dispatch_indexed_event(unsigned int index);
-extern "C" bool __cdecl is_menu_initial_press(
-    unsigned char key, bool modifier_a, bool modifier_b, bool modifier_c);
+#include "Title.hpp"
+#include "UiPrimitives.hpp"
+#include "UiSelectionState.hpp"
+#include "audio/IndexedSoundEvents.hpp"
+#include "input/MenuInputRuntime.hpp"
 
 namespace th105 {
-
-extern "C" CInputManager *g_active_menu_input;
-extern "C" ProfileNameList g_profile_name_list;
-extern MenuCursorState g_profile_global_cursor;
-extern MenuCursorState g_profile_message_cursor;
-extern DesignTextureHandle g_profile_message_texture;
-extern UiDesignObject *g_profile_message_main;
-extern UiDesignObject *g_profile_message_choice_a;
-extern UiDesignObject *g_profile_message_choice_b;
-extern UiDesignObject *g_profile_message_choice_c;
-extern UiDesignObject *g_profile_message_choice_d;
 
 void Menu::show_profile_result(const char *message)
 {
@@ -55,7 +44,7 @@ void Menu::show_profile_message(const char *message, bool alternate)
     g_profile_message_cursor.selection = !alternate;
 }
 
-int Menu::select_profile(MenuString28 *selected, MenuString28 *alternate)
+int Menu::select_profile(std::string *selected, std::string *alternate)
 {
     int const horizontal = g_active_menu_input->hold.horizontal;
     if (horizontal == 1) {
@@ -70,11 +59,11 @@ int Menu::select_profile(MenuString28 *selected, MenuString28 *alternate)
 
     if (g_active_menu_input->hold.buttons[0] == 1) {
         dispatch_indexed_event(0x28);
-        MenuString28 *row =
-            g_profile_name_list.row_at(g_profile_global_cursor.selection);
-        MenuString28 &chosen = selected->assign(*row, 0, ~0u);
-        alternate->assign(chosen, 0, ~0u);
-        g_profile_name_list.trim_item_text(alternate);
+        const std::string *row =
+            g_profile_ui_files.row_at(g_profile_global_cursor.selection);
+        std::string &chosen = selected->assign(*row, 0, std::string::npos);
+        alternate->assign(chosen, 0, std::string::npos);
+        g_profile_ui_files.trim_item_text(alternate);
         return 1;
     }
 

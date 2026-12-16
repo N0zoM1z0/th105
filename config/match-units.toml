@@ -2312,7 +2312,7 @@ notes = "Whole-corpus retained-source recovery of ProfileMenu state-six workflow
 address = "0x0044CF70"
 symbol_base = "CProfileMenu_update_state_six"
 rel32_targets = [
-  "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z=0x00440410",
+  "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
   "?select_profile@ProfileMenuControllerRuntime@th105@@QAEXPBD@Z=0x0040EB90",
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
@@ -3292,7 +3292,7 @@ notes = "TH105 1.06a CMenuSelect player-assignment boundary recovery. Historical
 address = "0x00448060"
 symbol_base = "CMenuSelect_update_player_assignment"
 rel32_targets = [
-  "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z=0x00440410",
+  "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "?load_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x00431AC0",
   "?set_profile_color@PlayerSlotRecord@th105@@QAEXEEE@Z=0x00431440",
@@ -7246,7 +7246,7 @@ notes = "TH105 1.06a CProfileMenu state-four/state-five pair. Both natural switc
 address = "0x0044CC50"
 symbol_base = "?update_state_four@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
-  "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z=0x00440410",
+  "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
   "?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
@@ -7265,7 +7265,7 @@ dir32_targets = [
 address = "0x0044CDE0"
 symbol_base = "?update_state_five@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
-  "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z=0x00440410",
+  "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
   "?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z=0x004020D0",
   "??1ProfileStringTemporary@th105@@QAE@XZ=0x00401E00",
@@ -7314,8 +7314,8 @@ notes = "TH105 1.06a profile confirmation helper. Existing g_active_menu_input p
 address = "0x0043F870"
 symbol_base = "_update_profile_confirmation"
 rel32_targets = [
-  "_dispatch_indexed_event=0x0043B1A0",
-  "_is_menu_initial_press=0x0043ABD0",
+  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
+  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
 dir32_targets = [
   "_g_active_menu_input=_g_active_menu_input",
@@ -8810,17 +8810,18 @@ dir32_targets = ["?g_profile_message_sprite@th105@@3VCSprite@@A=?g_profile_messa
 
 [[units.cross-v106a-profile-menu-shared.functions]]
 address = "0x00440410"
-symbol_base = "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z"
+symbol_base = "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z"
 rel32_targets = [
-  "_dispatch_indexed_event=0x0043B1A0",
+  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?move_page_forward@MenuCursorState@th105@@QAEXXZ=0x0043F5D0",
   "?move_page_backward@MenuCursorState@th105@@QAEXXZ=0x0043F560",
   "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
-  "?row_at@ProfileNameList@th105@@QAEPAUMenuString28@2@I@Z=0x004399A0",
-  "?assign@MenuString28@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
-  "?trim_item_text@ProfileNameList@th105@@QAEXPAUMenuString28@2@@Z=0x00439910",
-  "_is_menu_initial_press=0x0043ABD0",
+  "?row_at@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x004399A0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
+  "?trim_item_text@CFileList@th105@@QAEXPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x00439910",
+  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
+dir32_targets = ["?g_profile_ui_files@th105@@3VCProfileList@1@A=_g_profile_name_list"]
 
 [units.cross-v106a-battle-manager-setup]
 kind = "probe"
@@ -9644,7 +9645,7 @@ notes = "Current CProfileMenu state-two/state-three pair from the exact dispatch
 address = "0x0044BEF0"
 symbol_base = "?update_state_two@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
-  "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z=0x00440410",
+  "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?load_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x00431AC0",
   "?set_profile_color@PlayerSlotRecord@th105@@QAEXEEE@Z=0x00431440",
   "??2@YAPAXI@Z=0x00689DCB",
@@ -9660,7 +9661,7 @@ dir32_targets = [
 address = "0x0044BFE0"
 symbol_base = "?update_state_three@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
-  "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z=0x00440410",
+  "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?load_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x00431AC0",
   "_dispatch_indexed_event=0x0043B1A0",
   "?set_profile_color@PlayerSlotRecord@th105@@QAEXEEE@Z=0x00431440",
@@ -14536,7 +14537,7 @@ notes = "Current CMenuConnect private state-six profile selection runtime at 0x0
 address = "0x004428E0"
 symbol_base = "?update_state_six@CMenuConnectStateRuntimeView@th105@@QAE_NXZ"
 rel32_targets = [
-  "?select_profile@Menu@th105@@IAEHPAUMenuString28@2@0@Z=0x00440410",
+  "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
   "?load_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x00431AC0",
   "?set_profile_color@PlayerSlotRecord@th105@@QAEXEEE@Z=0x00431440",
@@ -28450,8 +28451,8 @@ address = "0x0043F6E0"
 symbol_base = "_update_profile_message"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
- "_dispatch_indexed_event=0x0043B1A0",
- "_is_menu_initial_press=0x0043ABD0",
+ "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
+ "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
 ]
 
 [units.exact-first-fighter-render]

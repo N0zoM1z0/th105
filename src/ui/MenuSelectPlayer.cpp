@@ -22,8 +22,8 @@ bool CMenuSelect::update_player_assignment()
         ++item;
     } while (index < 8);
 
-    MenuString28 selected;
-    MenuString28 alternate;
+    std::string selected;
+    std::string alternate;
     switch (select_profile(&selected, &alternate)) {
     case 1: {
         const char *profile = selected.c_str();

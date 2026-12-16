@@ -10,9 +10,7 @@ void __cdecl install_menu_object(void *object);
 bool CProfileMenu::update_state_two()
 {
     guides_5a4[4].visible = true;
-    switch (select_profile(
-        reinterpret_cast<MenuString28 *>(&string_518),
-        reinterpret_cast<MenuString28 *>(&string_534))) {
+    switch (select_profile(&string_518, &string_534)) {
     case 1: {
         const char *profile_path = string_518.c_str();
         PlayerSlotRecord *player =
@@ -36,9 +34,7 @@ bool CProfileMenu::update_state_two()
 bool CProfileMenu::update_state_three()
 {
     guides_5a4[4].visible = true;
-    switch (select_profile(
-        reinterpret_cast<MenuString28 *>(&string_518),
-        reinterpret_cast<MenuString28 *>(&string_534))) {
+    switch (select_profile(&string_518, &string_534)) {
     case 1: {
         const char *profile_path = string_518.c_str();
         PlayerSlotRecord *player =

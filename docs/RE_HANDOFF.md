@@ -387,6 +387,14 @@ joining the event worker, socket closure and reference counts `2 → 1 → 0`
 (`build/game-link/network-shutdown/`). Network menu connection setup is
 still separate from this shutdown proof.
 
+The common profile-menu helpers now use the live `CProfileList` and native
+strings rather than byte-layout string/list views. Profile, player assignment,
+and Connect callers retain their exact switch and unwind regions. A Wine
+fixture selected `Profile2P.dat`, obtained the trimmed display name, accepted
+and dismissed a prompt through the live input state, and rendered 82,088
+nonuniform pixels (`build/game-link/profile-menu-support/`). The full profile
+editor still needs its remaining submenu and file-operation providers.
+
 Next, connect the Select actors, shared battle runtime, scene factories
 and async battle setup. The complete Wine smoke must reach the title menu,
 respond to input, and enter a local match.

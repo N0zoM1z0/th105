@@ -4,8 +4,8 @@ namespace th105 {
 
 bool CMenuConnectStateRuntimeView::update_state_six()
 {
-    MenuString28 selected;
-    MenuString28 alternate;
+    std::string selected;
+    std::string alternate;
     switch (select_profile(&selected, &alternate)) {
     case 1:
         if (get_player_slot_record(0)->load_profile(selected.c_str())) {

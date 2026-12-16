@@ -23,8 +23,7 @@ bool CProfileMenu::update_state_six()
     switch (substate_344) {
     case 0: {
         guides_5a4[4].visible = true;
-        switch (select_profile(reinterpret_cast<MenuString28 *>(&string_518),
-            reinterpret_cast<MenuString28 *>(&string_534))) {
+        switch (select_profile(&string_518, &string_534)) {
         case 1:
             g_profile_menu_controller.set_mode(1);
             g_profile_menu_controller.select_profile(string_534.c_str());

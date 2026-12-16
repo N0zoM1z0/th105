@@ -120,6 +120,10 @@ ui/ProfileUiSelectionUpdate.cpp
 ui/ProfileUiStorage.cpp
 ui/ProfileUiInit.cpp
 ui/ProfileUiLifecycle.cpp
+ui/ProfileUiMenuPresentation.cpp
+ui/ProfileMenuShared.cpp
+ui/ProfileMenuMessage.cpp
+ui/ProfileMessageUpdate.cpp
 ui/FileList.cpp
 ui/FileListFinalize.cpp
 ui/ProfileList.cpp
