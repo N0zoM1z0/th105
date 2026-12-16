@@ -12,6 +12,7 @@
 #include "battle/CharacterPolicyMaps.hpp"
 #include "config/ScoreDataDefaults.hpp"
 #include "ui/ConfigAudioHelpers.hpp"
+#include "audio/BgmService.hpp"
 
 namespace th105 {
 
@@ -180,7 +181,7 @@ void __cdecl initialize_scene_resources_43e2e0()
         SendMessageA(g_main_window, 0x104, 13, 0);
     const float volume = static_cast<float>(
         static_cast<double>(g_game_config.volume_bgm_68) * 0.01f * 0.75);
-    g_bgm_volume_service.set_volume(volume);
+    g_bgm_service.set_master_gain(volume);
     apply_se_percent(g_game_config.volume_se_6c);
 }
 

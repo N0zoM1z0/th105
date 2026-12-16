@@ -1,5 +1,4 @@
-#include "AudioSchedulerRuntime.hpp"
-#include <stddef.h>
+#include "audio/BgmService.hpp"
 namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *,int,int,const char *);
 extern "C" __declspec(dllimport) void *__stdcall CreateThread(void *,unsigned long,
@@ -10,6 +9,7 @@ extern "C" unsigned long __stdcall bgm_thread_two(void *);
 
 // These are the same observed thread methods as BattleThreadHandleRuntime.cpp.
 // Keeping their bodies visible models the native inlined starts, not a new ABI.
+#ifndef TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE
 bool BattleThreadHandle::start(unsigned long (__stdcall *entry)(void *),void *parameter)
 {
     wait_for_exit();
@@ -20,21 +20,13 @@ int BattleThreadHandle::set_priority(int priority)
 {
     return SetThreadPriority(handle_,priority);
 }
-struct BgmServiceInitializeView {
-    BattleThreadHandle workers_00[2];
-    void *events_10[2];
-    bool running_18;
-    unsigned char unknown_19[0x93];
-    float gain_ac;
-    float gain_b0;
-    void initialize();
-};
-typedef char BgmInitializeGain[offsetof(BgmServiceInitializeView,gain_ac)==0xac?1:-1];
-void BgmServiceInitializeView::initialize()
+#endif
+
+void BgmLoadServiceView::initialize()
 {
     running_18 = true;
-    events_10[0] = CreateEventA(0,0,0,0);
-    events_10[1] = CreateEventA(0,0,0,0);
+    playback_event_10 = CreateEventA(0,0,0,0);
+    loading_event_14 = CreateEventA(0,0,0,0);
     workers_00[0].start(bgm_thread_one,0);
     workers_00[0].set_priority(15);
     workers_00[1].start(bgm_thread_two,0);

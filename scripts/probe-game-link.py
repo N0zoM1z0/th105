@@ -124,6 +124,14 @@ audio/AudioSchedulerListenerErase.cpp
 audio/DirectSoundDevice.cpp
 audio/BgmStreamRuntime.cpp
 audio/BgmRuntimeData.cpp
+audio/BgmService.cpp
+audio/BgmServiceInitialize.cpp
+audio/BgmServiceLeaves.cpp
+audio/BgmServiceLoad.cpp
+audio/BgmServiceRuntime.cpp
+audio/BgmLoadingWorker.cpp
+audio/BgmPlaybackWorker.cpp
+audio/BgmTransition.cpp
 library/AudioListenerListTidy.cpp
 assets/TextureServiceLifetime.cpp
 assets/TextureLoaderRuntime.cpp

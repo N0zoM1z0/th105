@@ -15,8 +15,8 @@ This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
-(`--dlltool`). The current 119-source selection and pinned PNG/zlib/Xiph
-providers compile, but LINK ends with 112 unresolved references and produces
+(`--dlltool`). The current 127-source selection and pinned PNG/zlib/Xiph
+providers compile, but LINK ends with 106 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -190,10 +190,18 @@ A separate VC8/Wine executable mounted the installed DATs, decoded
 `data/bgm/op.ogg` to stereo 44.1 kHz PCM, read back 16,357 nonzero samples
 from the DirectSound buffer, and observed its play cursor advance.
 All 23 affected comparisons and eight audio data payloads matched
-(`build/game-link/bgm-stream/`). The smoke drove the stream directly;
-Opening still needs the shared BGM service and its playback/loading workers.
+(`build/game-link/bgm-stream/`).
 
-Next, wire that service to `load_bgm_source(path)` and `play_bgm(0)`, then
+Scene startup, config gain and shutdown now use the same BGM service at
+`0x007026E0` as the two COM worker threads. The Wine service smoke played
+an archive track after its scheduled delay, faded and retired it, reused the
+slot with a new token, and exercised the immediate-play path and thread
+teardown (`build/game-link/bgm-service/smoke-run.log`). Factoring the
+DirectSound status, play and volume operations through the embedded buffer
+preserved the native pointer checks in all five scheduling/fade comparisons
+(`build/game-link/bgm-service/gpt-web-bgm-service-runtime.final.json`).
+
+Next, wire the service to `load_bgm_source(path)` and `play_bgm(0)`, then
 connect player-slot/bootstrap resources and the local loading scene. The
 end-to-end smoke must reach the title menu and a local match.
 

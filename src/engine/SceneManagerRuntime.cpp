@@ -1,20 +1,15 @@
 #include "RenderModeManager.hpp"
 #include "SceneManager.hpp"
 #include "ui/SceneTransitionState.hpp"
+#include "audio/BgmService.hpp"
 
 namespace th105 {
-
-struct BgmBootstrapServiceView {
-    void initialize_403460();
-    void shutdown_4034f0();
-};
 
 struct WaveBootstrapServiceView {
     void initialize_401990();
     void release_buffers();
 };
 
-extern BgmBootstrapServiceView g_bgm_bootstrap_service;
 extern WaveBootstrapServiceView g_wave_bootstrap_service;
 
 void __cdecl initialize_scene_resources_43e2e0();
@@ -39,7 +34,7 @@ void CSceneManager::shutdown()
     using namespace th105;
     shutdown_scene_resources();
     g_wave_bootstrap_service.release_buffers();
-    g_bgm_bootstrap_service.shutdown_4034f0();
+    g_bgm_service.shutdown();
 }
 
 void CSceneManager::initialize()
@@ -55,7 +50,7 @@ void CSceneManager::initialize()
     g_render_mode_manager.set_sampler_state(1, 1, 1);
     g_render_mode_manager.set_sampler_state(1, 2, 1);
 
-    g_bgm_bootstrap_service.initialize_403460();
+    g_bgm_service.initialize();
     g_wave_bootstrap_service.initialize_401990();
     initialize_scene_resources_43e2e0();
     start_async_engine_scene_load(1);

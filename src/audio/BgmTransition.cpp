@@ -1,15 +1,9 @@
 #include "BgmTransition.hpp"
+#include "BgmService.hpp"
 
 namespace th105 {
 
-struct BgmServiceView {
-    void stop(int handle);
-    void fade(int handle, int duration, int target, int enabled);
-    void set_level(int handle, int first, int unused, float value);
-};
-
-extern int g_bgm_handle;
-extern BgmServiceView g_bgm_service;
+int g_bgm_handle;
 
 void stop_bgm()
 {

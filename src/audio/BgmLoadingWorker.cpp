@@ -1,9 +1,14 @@
+#ifdef TH105_WAVE_MERGED
+#include "audio/BgmService.hpp"
+#include "assets/ResourceHandleManager.hpp"
+#include <string.h>
+#else
 #define TH105_BGM_SEPARATE_BUFFER_VOLUME
 #define TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 #include "audio/BgmServiceLoad.cpp"
 #undef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 #undef TH105_BGM_SEPARATE_BUFFER_VOLUME
-
+#endif
 extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
     void *, unsigned long);
 
@@ -23,25 +28,24 @@ void BgmLoadManagerView::release(unsigned handle)
     LeaveCriticalSection(&lock_34.critical_section_04);
 }
 
-extern BgmLoadServiceView g_bgm_loading_worker_service;
 
 void run_bgm_loading_worker()
 {
-    std::list<BgmHandleResult> &retired = g_bgm_loading_worker_service.retired_a0;
-    std::list<BgmHandleResult> &active = g_bgm_loading_worker_service.active_88;
-    std::list<BgmHandleResult> &pending = g_bgm_loading_worker_service.pending_94;
-    while (g_bgm_loading_worker_service.running_18) {
-        WaitForSingleObject(g_bgm_loading_worker_service.loading_event_14, 0xffffffffUL);
+    std::list<BgmHandleResult> &retired = g_bgm_service.retired_a0;
+    std::list<BgmHandleResult> &active = g_bgm_service.active_88;
+    std::list<BgmHandleResult> &pending = g_bgm_service.pending_94;
+    while (g_bgm_service.running_18) {
+        WaitForSingleObject(g_bgm_service.loading_event_14, 0xffffffffUL);
         while (!pending.empty()) {
-            WaitForSingleObject(g_bgm_loading_worker_service.loading_event_14, 1);
-            BgmStreamRuntime *stream = g_bgm_loading_worker_service.manager_38.lookup(
+            WaitForSingleObject(g_bgm_service.loading_event_14, 1);
+            BgmStreamRuntime *stream = g_bgm_service.manager_38.lookup(
                 pending.front().value);
             if (stream) {
                 if (stream->start()) {
-                    EnterCriticalSection(&g_bgm_loading_worker_service.lock_1c.critical_section_04);
+                    EnterCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
                     const BgmHandleResult &token = pending.front();
                     active.push_back(token);
-                    LeaveCriticalSection(&g_bgm_loading_worker_service.lock_1c.critical_section_04);
+                    LeaveCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
                 } else {
                     const BgmHandleResult &token = pending.front();
                     retired.push_back(token);
@@ -50,8 +54,8 @@ void run_bgm_loading_worker()
             pending.pop_front();
         }
         while (!retired.empty()) {
-            WaitForSingleObject(g_bgm_loading_worker_service.loading_event_14, 1);
-            g_bgm_loading_worker_service.manager_38.release(retired.front().value);
+            WaitForSingleObject(g_bgm_service.loading_event_14, 1);
+            g_bgm_service.manager_38.release(retired.front().value);
             retired.pop_front();
         }
     }

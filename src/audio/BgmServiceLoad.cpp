@@ -1,48 +1,13 @@
 // Actual stream providers and checked handle lookup used by service4036E0.
 #include "assets/ResourceHandleManager.hpp"
 #include <string.h>
+#ifndef TH105_WAVE_MERGED
 #include "audio/BgmStreamRuntime.cpp"
-#include "audio/BgmHandleResult.hpp"
-#include "engine/CriticalSectionWrapper.hpp"
-#include <list>
+#endif
+#include "audio/BgmServiceLookup.cpp"
+
 namespace th105 {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
-struct BgmLoadLookupLock {
-    CriticalSectionWrapper *lock;
-    BgmLoadLookupLock(CriticalSectionWrapper *p):lock(p) { EnterCriticalSection(&lock->critical_section_04); }
-    ~BgmLoadLookupLock() { LeaveCriticalSection(&lock->critical_section_04); }
-};
-struct BgmLoadManagerView {
-    unsigned unknown_00;
-    std::vector<BgmStreamRuntime *> streams_04;
-    std::vector<unsigned> generations_14;
-    std::list<unsigned> free_24;
-    unsigned generation_30;
-    CriticalSectionWrapper lock_34;
-    BgmStreamRuntime *lookup(unsigned handle);
-    void release(unsigned handle);
-};
-BgmStreamRuntime *BgmLoadManagerView::lookup(unsigned handle)
-{
-    BgmLoadLookupLock guard(&lock_34);
-    ResourceHandleToken token;
-    memcpy(&token, &handle, sizeof(token));
-    if (generations_14.size() <= token.slot_00 || generations_14[token.slot_00] != token.generation_02) return 0;
-    return streams_04.at(token.slot_00);
-}
-struct BgmLoadServiceView {
-    unsigned char threads_00[0x10];
-    void *playback_event_10, *loading_event_14;
-    bool running_18;
-    CriticalSectionWrapper lock_1c;
-    BgmLoadManagerView manager_38;
-    std::list<BgmHandleResult> active_88, pending_94, retired_a0;
-    float gain_ac, gain_b0;
-    bool play(BgmHandleResult handle, const char *path, bool queued, float gain);
-    void set_master_gain(float gain);
-};
-typedef char LoadManagerSize[sizeof(BgmLoadManagerView)==0x50?1:-1];
-typedef char LoadServiceActive[offsetof(BgmLoadServiceView,active_88)==0x88?1:-1];
 void BgmStreamRuntime::prepare(std::string path, float master, float gain)
 {
     active_20 = false;

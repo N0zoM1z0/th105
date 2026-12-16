@@ -34,7 +34,7 @@ struct BgmStreamRuntime {
     unsigned scheduled_134c, transition_1350;
     int duration_1354;
     float gain_1358,start_135c,target_1360,master_1364;
-    bool flag_1368;
+    unsigned char flag_1368;
     BgmStreamRuntime *next_136c,*previous_1370;
     unsigned unknown_1374;
     BgmStreamRuntime();
@@ -42,6 +42,7 @@ struct BgmStreamRuntime {
     bool start();
     bool update();
     void handoff(BgmStreamRuntime *other);
+    void transition(int delay, float level, int retire, int duration);
     void prepare(std::string path, float master, float gain);
 };
 
