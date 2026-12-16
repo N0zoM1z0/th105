@@ -14,7 +14,7 @@ BattleObjectManager::BattleObjectManager()
       owned_34(),
       effect_40()
 {
-    effect_40.initialize(battle_object_effect_blob_6c2db8, 0x4d0);
+    effect_40.initialize(battle_object_effect_blob_6c2db8, sizeof battle_object_effect_blob_6c2db8);
 
     running_0c = 1;
     event_a_20 = CreateEventA(0, FALSE, FALSE, 0);

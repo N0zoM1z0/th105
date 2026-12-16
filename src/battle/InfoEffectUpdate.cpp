@@ -9,7 +9,7 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
 struct InfoEffectUpdateView : InfoEffectState {
     InfoEffectObject *emit_info_effect_6609c0(int, float, float, int, int);
-    int dispatch_info_state_6609f0(int);
+    void dispatch_info_state_6609f0(int);
     void update_65cb40();
     unsigned char advance_frame_and_dispatch();
     void dispatch_indexed_event_member(unsigned);

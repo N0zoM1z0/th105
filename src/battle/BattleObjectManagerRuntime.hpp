@@ -4,6 +4,7 @@
 #include "engine/TextureHandleValue.hpp"
 
 #include "battle/BattleRenderHelpers.hpp"
+#include "battle/BattleBaseEffectLifetime.hpp"
 
 #include <list>
 #include <windows.h>
@@ -18,16 +19,6 @@ struct BattleRenderRequest {
 
 struct BattleOwnedObject {
     virtual ~BattleOwnedObject();
-};
-
-struct BattleBaseEffect {
-    void *vptr_00;
-    void *effect_04;
-
-    BattleBaseEffect();
-    ~BattleBaseEffect();
-    bool initialize(const void *data, unsigned size);
-    void shutdown();
 };
 
 struct BattleRenderVertex36 {
@@ -113,7 +104,7 @@ typedef char BattleObjectManager_runtime_tick_offset_must_be_0x114[
     offsetof(BattleObjectManager, runtime_tick_114) == 0x114 ? 1 : -1];
 
 extern BattleObjectManager *g_battle_object_manager;
-extern const unsigned char battle_object_effect_blob_6c2db8[];
+extern const unsigned char battle_object_effect_blob_6c2db8[0x4d0];
 
 DWORD WINAPI battle_object_render_worker_proc_4678d0(void *argument);
 DWORD WINAPI battle_object_manager_worker_proc_466cf0(void *argument);

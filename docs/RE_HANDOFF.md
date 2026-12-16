@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 31
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 30
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -58,8 +58,14 @@ with the rebuilt binary separately from exact comparisons.
    the recovered shared startup/shutdown flow but still need live battle
    owners. `AsyncSceneLoad.cpp` dispatches real requests; request 1 preloads
    indexed audio and calls shared startup, request 2 prepares scene managers
-   by mode, and requests 3–5 need story/battle providers. The factory now
-   allocates the real `CBattle` family (`0x08` local/Watch and `0x0C` SV/CL).
+   by mode, and requests 3–5 need story/battle providers. The application
+   includes `BattleObjectManager`'s real render workers, stage backgrounds,
+   and event/weather effects. The stage manager embeds the same `BattleBaseEffect`
+   type as the sprite service and gets its separate `0x4D0` D3DX program from
+   the pinned PE. Its lifetime and render comparisons pass, and the Select
+   fixture separately initialized and released that stage program under Wine.
+   The factory allocates the real `CBattle` family (`0x08` local/Watch and
+   `0x0C` SV/CL).
    Its next dependency is the shared battle-manager pointer at `0x006FBCA4`:
    `SceneManagerBootstrap.cpp` publishes it, and the battle scenes call
    vtable slots `+0x0C` (update) and `+0x38` (render). Unify the manager

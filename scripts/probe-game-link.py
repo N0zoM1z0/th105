@@ -113,6 +113,30 @@ battle/BattleSetupStateStorage.cpp
 battle/BattleSetupStateHelpers.cpp
 battle/BattleRenderHelpers.cpp
 battle/BattleBackgroundLayout.cpp
+battle/BattleObjectManagerRuntime.cpp
+battle/BattleObjectRenderTail.cpp
+battle/BattleObjectDispatch.cpp
+battle/BattleObjectStage.cpp
+battle/BackgroundBaseLifetime.cpp
+battle/BackgroundDerivedRuntime.cpp
+battle/BackgroundInitializeCommon.cpp
+battle/BackgroundTransitionRuntime.cpp
+battle/BackgroundRuntime.cpp
+battle/BG02Constructor.cpp
+battle/BG02Phase10.cpp
+battle/BG04Constructor.cpp
+battle/BG04Phase.cpp
+battle/BG16Constructor.cpp
+battle/BG16Phase08.cpp
+battle/BG16Phase0C.cpp
+battle/EventEffectState.cpp
+battle/EventEffectStateLifetime.cpp
+battle/EventEffectStateRuntime.cpp
+battle/EventEffectRuntimeInitialize.cpp
+battle/EventEffectBackgroundRuntime.cpp
+battle/WeatherEmission.cpp
+battle/EffectGlobalForwarders.cpp
+battle/InfoEffectEmitter.cpp
 battle/FighterLandingTransition.cpp
 battle/FighterGates.cpp
 battle/StageGeometry.cpp
@@ -358,6 +382,27 @@ LINK_ALIASES = (
      '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@EffectObjectUpdateView@th105@@QAEXI@Z',
      '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+    # VC8 returns the texture handle via the same hidden output pointer.
+    ('?load_texture@EventTextureLoadView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
+     '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
+    ('?load@CsvReaderRuntimeInit@th105@@QAE_NPBD@Z',
+     '?load@CsvContext@th105@@QAE_NPBD@Z'),  # 0x0040F150
+    ('?advance_row@CsvReaderRuntimeInit@th105@@QAE_NXZ',
+     '?advance_row@CsvContext@th105@@QAE_NXZ'),  # 0x0040F680
+    ('?next_int@CsvReaderRuntimeInit@th105@@QAEHXZ',
+     '?next_int@CsvContext@th105@@QAEHXZ'),  # 0x0040F480
+    ('?clear_rows@CsvReaderRuntimeInit@th105@@QAEXXZ',
+     '?clear_rows@CsvContext@th105@@QAEXXZ'),  # 0x0040FDB0
+    ('?update_background_pattern_660b30@th105@@YAXH@Z',
+     '?update_weather_emission_660b30@th105@@YAXH@Z'),  # 0x00660B30
+    ('?dispatch_info_state_6609f0@InfoEffectUpdateView@th105@@QAEXH@Z',
+     '?set_scene_state@InfoEffectGlobalCalls@th105@@QAEXH@Z'),  # 0x006609F0
+    ('?emit_info_effect_6609c0@InfoEffectUpdateView@th105@@QAEPAVInfoEffectObject@@HMMHH@Z',
+     '?emit@InfoEffectGlobalCalls@th105@@QAEPAVInfoEffectObject@@HMMHH@Z'),  # 0x006609C0
+    ('?g_effect_scene_state@th105@@3PAUEffectSceneStateView@1@A',
+     '?g_scene_renderer@th105@@3PAUSceneRendererView@1@A'),  # 0x006FBCA4
+    ('?g_info_effect_emitter@th105@@3PAUInfoEffectEmitterView@1@A',
+     '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
     ('?g_info_visual_manager@th105@@3PAUInfoVisualManagerView@1@A',
      '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
     ('?g_battle_background_layout@th105@@3UBattleBackgroundLayoutView@1@A',
@@ -412,18 +457,22 @@ def write_game_resources(path):
 
 
 def write_battle_effect_source(path):
-    # This is the compiled D3DX effect payload, not x86 code. The scene
-    # initializer passes its exact address and size to D3DXCreateEffect.
+    # Both initializers pass compiled D3DX effects (not x86 code) to
+    # D3DXCreateEffect: the shared sprite service and the battle stage owner.
     target = comparator()
     target.verify_target()
-    effect = target.target_bytes(0x006C69C0, 0xAC8)
-    if len(effect) != 0xAC8 or effect[:4] != b'\x01\x09\xff\xfe':
-        raise ValueError('invalid native D3DX effect payload')
-    initializer = ',\n'.join(', '.join(f'0x{b:02x}' for b in effect[i:i + 16])
-                             for i in range(0, len(effect), 16))
-    path.write_text('namespace th105 {\n'
-                    'extern const unsigned char battle_effect_program[0xac8] = {\n' +
-                    initializer + '\n};\n}\n', encoding='ascii')
+    declarations = []
+    for name, address, size in (
+        ('battle_effect_program', 0x006C69C0, 0xAC8),
+        ('battle_object_effect_blob_6c2db8', 0x006C2DB8, 0x4D0),
+    ):
+        effect = target.target_bytes(address, size)
+        if len(effect) != size or effect[:4] != b'\x01\x09\xff\xfe':
+            raise ValueError(f'invalid native D3DX effect payload: {name}')
+        initializer = ',\n'.join(', '.join(f'0x{b:02x}' for b in effect[i:i + 16])
+                                 for i in range(0, len(effect), 16))
+        declarations.append(f'extern const unsigned char {name}[{size:#x}] = {{\n{initializer}\n}};\n')
+    path.write_text('namespace th105 {\n' + ''.join(declarations) + '}\n', encoding='ascii')
 
 
 def build_dx_imports(dlltool):

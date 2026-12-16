@@ -50,7 +50,7 @@ void BattleObjectManager::render_tail_4666a0()
     g_title_resource_manager.bind_texture(textures_d8[1], 1);
 
     float arg0[4] = {0.5f, 0.5f, 1.0f, 1.0f};
-    D3DXEffectInterface *service = static_cast<D3DXEffectInterface *>(effect_40.effect_04);
+    D3DXEffectInterface *service = effect_40.effect();
     float arg1[4];
     int fade = 3 * (255 - static_cast<int>(effect_level_f8));
     fade >>= 2;
