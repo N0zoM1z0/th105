@@ -6,9 +6,9 @@ namespace th105 {
 // Method-facing network prefix. No allocation/full-owner-size claim.
 struct NetworkMatchPreparationView {
  unsigned char prefix[0x1f0];
- PlayerInput *primary_1f0;
+ CInputManager *primary_1f0;
  unsigned unknown_1f4;
- PlayerInput *alternate_1f8;
+ CInputManager *alternate_1f8;
  unsigned char middle_1fc[0x4b8];
  void *local_input_6b4;
  void bind_result_input(void *,void *);

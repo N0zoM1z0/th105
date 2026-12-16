@@ -1,25 +1,10 @@
-#include "InputCluster.hpp"
+#include "MenuInputRuntime.hpp"
 #include "InputSelection.hpp"
 
+extern template __declspec(noinline) std::vector<CInputManagerEx>::reference
+std::vector<CInputManagerEx>::operator[](size_type);
+
 namespace th105 {
-
-struct ResultInputRecord68 {
-    unsigned char bytes_00[0x68];
-};
-
-struct ResultInputRecordTableView {
-    unsigned unknown_00;
-    ResultInputRecord68 *begin_04;
-    ResultInputRecord68 *end_08;
-
-    ResultInputRecord68 *at(unsigned index);
-};
-
-extern PlayerInput *g_selected_inputs[2];
-extern signed char g_selected_input_sources[2];
-extern CInputManagerCluster g_combined_menu_input;
-extern ResultInputRecordTableView g_result_input_records;
-extern PlayerInput g_default_input;
 
 void __cdecl rebind_selected_input_43b640(
     int slot,
@@ -51,10 +36,9 @@ void __cdecl rebind_selected_input_43b640(
 
     signed char source = g_selected_input_sources[slot];
     if (source >= 0) {
-        g_selected_inputs[slot] = reinterpret_cast<PlayerInput *>(
-            g_result_input_records.at(source));
+        g_selected_inputs[slot] = &g_frame_result_inputs[source];
     } else {
-        g_selected_inputs[slot] = &g_default_input;
+        g_selected_inputs[slot] = &g_frame_player_input;
     }
 }
 

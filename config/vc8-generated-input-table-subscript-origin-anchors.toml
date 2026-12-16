@@ -11,5 +11,5 @@ alignment_tail_hex = ""
 [[anchors]]
 address = "0x0043B300"
 size = 59
-symbol = "??A?$vector@USceneBootstrapInputEx@th105@@V?$allocator@USceneBootstrapInputEx@th105@@@std@@@std@@QAEAAUSceneBootstrapInputEx@th105@@I@Z"
+symbol = "??A?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@QAEAAVCInputManagerEx@@I@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]

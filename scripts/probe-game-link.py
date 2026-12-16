@@ -107,7 +107,10 @@ input/InputManagerLifetime.cpp
 input/InputMerge.cpp
 input/InputPipeline.cpp
 input/InputProfileRuntime.cpp
+input/InputSelection.cpp
+input/InputSelectionInitialization.cpp
 input/MenuInputRuntime.cpp
+ui/ResultInputRecordAccess.cpp
 audio/AudioSchedulerLifecycle.cpp
 audio/AudioSchedulerListeners.cpp
 audio/AudioSchedulerListenerErase.cpp

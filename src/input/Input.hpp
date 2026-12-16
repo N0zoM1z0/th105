@@ -1,8 +1,8 @@
 #pragma once
 
-namespace th105 {
+class CInputManager;
 
-struct PlayerInput;
+namespace th105 {
 struct BattleInputGate;
 struct MenuInput;
 

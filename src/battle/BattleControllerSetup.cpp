@@ -1,4 +1,5 @@
 #include "BattleController.hpp"
+#include "input/InputSelection.hpp"
 
 #include "BattleStageMusic.hpp"
 #include "Collision.hpp"
@@ -33,7 +34,7 @@ struct BattleObjectSetupManagerView {
 
 void __cdecl mt19937_seed_u32(unsigned seed);
 void __cdecl set_session_setup_option(unsigned option);
-void *__cdecl get_selected_input(unsigned side);
+CInputManager *__cdecl get_selected_input(unsigned side);
 unsigned char __cdecl get_stage_for_character(int character_key);
 unsigned char __cdecl get_bgm_for_character(int character_key);
 extern "C" void __cdecl play_bgm(const char *path);

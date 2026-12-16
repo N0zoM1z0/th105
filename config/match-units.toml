@@ -3048,19 +3048,19 @@ dir32_targets = ["?g_player_slot_records@th105@@3PAEA=?g_player_slot_records@th1
 address = "0x0043AFF0"
 symbol_base = "invalidate_selected_input"
 dir32_targets = [
-  "?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A",
+  "?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A",
   "?g_selected_input_sources@th105@@3PACA=?g_selected_input_sources@th105@@3PACA",
 ]
 
 [[units.cross-v106a-input-selection-accessors.functions]]
 address = "0x0043B010"
 symbol_base = "get_selected_input"
-dir32_targets = ["?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A"]
+dir32_targets = ["?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A"]
 
 [[units.cross-v106a-input-selection-accessors.functions]]
 address = "0x0043B030"
 symbol_base = "get_combined_menu_input_counters"
-dir32_targets = ["?g_combined_menu_input_storage@th105@@3PAEA=?g_combined_menu_input_storage@th105@@3PAEA"]
+dir32_targets = ["?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_combined_menu_input_storage@th105@@3PAEA"]
 
 [[units.cross-v106a-input-selection-accessors.functions]]
 address = "0x0043B040"
@@ -3070,12 +3070,12 @@ dir32_targets = ["?g_selected_input_sources@th105@@3PACA=?g_selected_input_sourc
 [[units.cross-v106a-input-selection-accessors.functions]]
 address = "0x0043B070"
 symbol_base = "get_session_setup_option"
-dir32_targets = ["?g_session_setup_option@th105@@3IC=?g_session_setup_option@th105@@3IC"]
+dir32_targets = ["?g_session_setup_option@th105@@3IA=?g_session_setup_option@th105@@3IC"]
 
 [[units.cross-v106a-input-selection-accessors.functions]]
 address = "0x0043B080"
 symbol_base = "set_session_setup_option"
-dir32_targets = ["?g_session_setup_option@th105@@3IC=?g_session_setup_option@th105@@3IC"]
+dir32_targets = ["?g_session_setup_option@th105@@3IA=?g_session_setup_option@th105@@3IC"]
 
 [[units.cross-v106a-input-selection-accessors.functions]]
 address = "0x0043B090"
@@ -11809,7 +11809,7 @@ symbol_base = "?on_scene_enter@CSelectScenario@th105@@UAEXH@Z"
 rel32_targets = [
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
   "_play_bgm=0x0043CF80",
-  "?get_selected_input@th105@@YAPAUPlayerInput@1@I@Z=0x0043B010",
+  "?get_selected_input@th105@@YAPAVCInputManager@@I@Z=0x0043B010",
   "__invalid_parameter_noinfo=0x0068A143",
   "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10",
   "?apply_scenario@CSelectScenario@th105@@QAEXH@Z=0x004245D0",
@@ -12588,7 +12588,7 @@ notes = "Compiler-owned checked vector<SceneBootstrapInputEx>::operator[] over t
 
 [[units.gpt-web-result-input-record-access.functions]]
 address = "0x0043B300"
-symbol_base = "??A?$vector@USceneBootstrapInputEx@th105@@V?$allocator@USceneBootstrapInputEx@th105@@@std@@@std@@QAEAAUSceneBootstrapInputEx@th105@@I@Z"
+symbol_base = "??A?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@QAEAAVCInputManagerEx@@I@Z"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-network-result-binding]
@@ -15704,14 +15704,14 @@ address = "0x0043B640"
 symbol_base = "?rebind_selected_input_43b640@th105@@YAXHC@Z"
 rel32_targets = [
   "?get_active_source@CInputManagerCluster@@QBECXZ=0x0040A4E0",
-  "?at@ResultInputRecordTableView@th105@@QAEPAUResultInputRecord68@2@I@Z=0x0043B300",
+  "??A?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@QAEAAVCInputManagerEx@@I@Z=0x0043B300",
 ]
 dir32_targets = [
-  "?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A",
-  "?g_selected_input_sources@th105@@3PADA=?g_selected_input_sources@th105@@3PACA",
+  "?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A",
+  "?g_selected_input_sources@th105@@3PACA=?g_selected_input_sources@th105@@3PACA",
   "?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_combined_menu_input_storage@th105@@3PAEA",
-  "?g_result_input_records@th105@@3UResultInputRecordTableView@1@A=?g_result_input_records@th105@@3UResultInputRecordTableView@1@A",
-  "?g_default_input@th105@@3UPlayerInput@1@A=?g_default_input@th105@@3UPlayerInput@1@A",
+  "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_result_input_records@th105@@3UResultInputRecordTableView@1@A",
+  "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_default_input@th105@@3UPlayerInput@1@A",
 ]
 
 [units.gpt-web-network-session-clear]
@@ -25761,7 +25761,7 @@ rel32_targets = [
  "?is_state_13c_in_96_c7@th105@@YIHPAUFighter@1@@Z=0x0045E100",
  "?select_pair_mode_434780@PairEmbeddedModeView@th105@@QAEXHE@Z=0x00435CE0",
  "?rebind_selected_input_43b640@th105@@YAXHC@Z=0x0043B640",
- "?get_selected_input@th105@@YAPAUPlayerInput@1@I@Z=0x0043B010",
+ "?get_selected_input@th105@@YAPAVCInputManager@@I@Z=0x0043B010",
  "?get_selected_input_source@th105@@YACI@Z=0x0043B040",
  "?get_player_slot_record@th105@@YAPAUPlayerSlotRecord@1@I@Z=0x0043AFE0",
  "?select_deck@PracticePlayerSlotView@th105@@QAEXE@Z=0x004313B0",
@@ -28527,14 +28527,14 @@ source = "src/ui/MatchModePreparation.cpp"
 object = "build/match-units/ExactFirst_MatchModePreparation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
-notes = "Canonical exact 286/286 title/result match-mode setup. Grouping the g_scenario_match_runtime zero/one initializations before publishing g_game_mode and g_session_setup_option matches the native option-then-mode register schedule without volatile or register forcing."
+notes = "Title/result mode dispatch that initializes the live match setup, resets input selection and publishes the async loading request."
 
 [[units.exact-first-match-mode-preparation.functions]]
 address = "0x0043B8F0"
 symbol_base = "?prepare_title_match_mode@th105@@YAXHH@Z"
 rel32_targets = [
  "?get_active_source@CInputManagerCluster@@QBECXZ=0x0040A4E0",
- "?at@ResultInputRecordTableView@th105@@QAEPAUResultInputRecord68@2@I@Z=0x0043B300",
+ "??A?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@QAEAAVCInputManagerEx@@I@Z=0x0043B300",
  "?bind_result_input@NetworkMatchPreparationView@th105@@QAEXPAX0@Z=0x0043B410",
  "?start_async_engine_scene_load@th105@@YAEH@Z=0x0043B840",
 ]
@@ -28543,6 +28543,9 @@ dir32_targets = [
  "?g_session_setup_option@th105@@3IA=?g_session_setup_option@th105@@3IC",
  "?g_game_mode@th105@@3W4GameMode@1@A=?g_game_mode@th105@@3W4GameMode@1@A",
  "?g_match_setup@th105@@3UMatchSetup@1@A=?g_match_setup@th105@@3UMatchSetup@1@A",
+ "?g_selected_inputs@th105@@3PAPAVCInputManager@@A=?g_selected_inputs@th105@@3PAPAUPlayerInput@1@A",
+ "?g_frame_result_inputs@th105@@3V?$vector@VCInputManagerEx@@V?$allocator@VCInputManagerEx@@@std@@@std@@A=?g_result_input_records@th105@@3UResultInputRecordTableView@1@A",
+ "?g_frame_player_input@th105@@3VCInputManagerEx@@A=?g_default_input@th105@@3UPlayerInput@1@A",
 ]
 
 [units.exact-first-group-b-pair-collision]

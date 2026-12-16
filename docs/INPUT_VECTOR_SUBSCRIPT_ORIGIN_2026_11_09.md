@@ -45,7 +45,8 @@ contains no range-exception call.
 The public replay is `scripts/repo-python scripts/build.py --unit
 gpt-web-result-input-record-access --compare --json`.
 
-The two caller declarations still use the legacy `at` facade. Replacing their
-input-owner contracts belongs with the pending input migration; this checkpoint
-does not edit those files or their SHA pins. These are local comparisons and
-an ownership correction, not a new Factory-authoritative accepted claim.
+Both callers now use the real `std::vector<CInputManagerEx>::operator[]`
+and the live keyboard fallback. The 59-byte instantiation, 153-byte rebinder
+and 286-byte mode setup match in full. The Wine smoke exercised fallback,
+binding a separate source, rejecting a duplicate and reassigning an existing
+source. See `build/game-link/input-selection/`.
