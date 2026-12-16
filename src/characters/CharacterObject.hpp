@@ -39,6 +39,7 @@ class CharacterObject : public CObjectBase, public AttackObject {
 public:
     CharacterObject();
     virtual ~CharacterObject();
+    virtual void on_manager_callback(); // +0x40
 
     unsigned field_338;
     unsigned char field_33c;

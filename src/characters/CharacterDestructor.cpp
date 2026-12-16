@@ -4,6 +4,7 @@
 #include "battle/PatResourceContracts.hpp"
 #include "ui/Title.hpp"
 #include "Character.hpp"
+#include "CharacterObjectManager.hpp"
 #include "audio/WaveService.hpp"
 
 namespace th105 {

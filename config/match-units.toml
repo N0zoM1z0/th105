@@ -3564,15 +3564,15 @@ notes = "TH105 1.06a Alice lifecycle-root constructor seed. Current IDA proves C
 address = "0x004FAC40"
 symbol_base = "Alice_ctor"
 rel32_targets = [
-  "??0AliceCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0AliceObjectManager@th105@@QAE@PAVAlice@1@@Z=0x004FAA40",
+  "??0?$CharacterObjectManager@VAlice@@VAliceObject@@@@QAE@PAVAlice@@@Z=0x004FAA40",
 ]
 dir32_targets = [
-  "__ehhandler$??0Alice@th105@@QAE@PBUSide@MatchSetup@1@@Z=__ehhandler$??0Alice@th105@@QAE@PBUSide@MatchSetup@1@@Z",
+  "__ehhandler$??0Alice@@QAE@PBUSide@MatchSetup@th105@@@Z=__ehhandler$??0Alice@@QAE@PBUSide@MatchSetup@th105@@@Z",
   "___security_cookie=___security_cookie",
   "__real@c0c00000=__real@c0c00000",
-  "??_7Alice@th105@@6B@=??_7Alice@th105@@6B@",
+  "??_7Alice@@6B@=??_7Alice@th105@@6B@",
 ]
 
 [units.cross-v106a-character-object-manager-ctors]
@@ -8594,185 +8594,185 @@ notes = "TH105 1.06a roster-character constructor family. Twelve standard 126-by
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x00493A40"
-symbol_base = "??0Reimu@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Reimu@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0ReimuObjectManager@th105@@QAE@PAVReimu@1@@Z=0x00493750",
+  "??0?$CharacterObjectManager@VReimu@@VReimuObject@@@@QAE@PAVReimu@@@Z=0x00493750",
 ]
 dir32_targets = [
-  "__ehhandler$??0Reimu@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Reimu@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Reimu@th105@@6B@=??_7Reimu@th105@@6B@",
+  "??_7Reimu@@6B@=??_7Reimu@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x004B9F20"
-symbol_base = "??0Marisa@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Marisa@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0MarisaObjectManager@th105@@QAE@PAVMarisa@1@@Z=0x004B9D10",
+  "??0?$CharacterObjectManager@VMarisa@@VMarisaObject@@@@QAE@PAVMarisa@@@Z=0x004B9D10",
 ]
 dir32_targets = [
-  "__ehhandler$??0Marisa@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Marisa@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Marisa@th105@@6B@=??_7Marisa@th105@@6B@",
+  "??_7Marisa@@6B@=??_7Marisa@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x004DF430"
-symbol_base = "??0Sakuya@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Sakuya@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0SakuyaObjectManager@th105@@QAE@PAVSakuya@1@@Z=0x004DF230",
+  "??0?$CharacterObjectManager@VSakuya@@VSakuyaObject@@@@QAE@PAVSakuya@@@Z=0x004DF230",
 ]
 dir32_targets = [
-  "__ehhandler$??0Sakuya@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Sakuya@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Sakuya@th105@@6B@=??_7Sakuya@th105@@6B@",
+  "??_7Sakuya@@6B@=??_7Sakuya@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x0051EEE0"
-symbol_base = "??0Patchouli@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Patchouli@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0PatchouliObjectManager@th105@@QAE@PAVPatchouli@1@@Z=0x0051ECE0",
+  "??0?$CharacterObjectManager@VPatchouli@@VPatchouliObject@@@@QAE@PAVPatchouli@@@Z=0x0051ECE0",
 ]
 dir32_targets = [
-  "__ehhandler$??0Patchouli@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Patchouli@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Patchouli@th105@@6B@=??_7Patchouli@th105@@6B@",
+  "??_7Patchouli@@6B@=??_7Patchouli@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x00555FF0"
-symbol_base = "??0Remilia@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Remilia@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0RemiliaObjectManager@th105@@QAE@PAVRemilia@1@@Z=0x00555DF0",
+  "??0?$CharacterObjectManager@VRemilia@@VRemiliaObject@@@@QAE@PAVRemilia@@@Z=0x00555DF0",
 ]
 dir32_targets = [
-  "__ehhandler$??0Remilia@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Remilia@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Remilia@th105@@6B@=??_7Remilia@th105@@6B@",
+  "??_7Remilia@@6B@=??_7Remilia@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x0056DE30"
-symbol_base = "??0Yuyuko@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Yuyuko@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0YuyukoObjectManager@th105@@QAE@PAVYuyuko@1@@Z=0x0056DC20",
+  "??0?$CharacterObjectManager@VYuyuko@@VYuyukoObject@@@@QAE@PAVYuyuko@@@Z=0x0056DC20",
 ]
 dir32_targets = [
-  "__ehhandler$??0Yuyuko@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Yuyuko@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Yuyuko@th105@@6B@=??_7Yuyuko@th105@@6B@",
+  "??_7Yuyuko@@6B@=??_7Yuyuko@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x0058C0F0"
-symbol_base = "??0Yukari@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Yukari@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0YukariObjectManager@th105@@QAE@PAVYukari@1@@Z=0x0058BD80",
+  "??0?$CharacterObjectManager@VYukari@@VYukariObject@@@@QAE@PAVYukari@@@Z=0x0058BD80",
 ]
 dir32_targets = [
-  "__ehhandler$??0Yukari@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Yukari@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Yukari@th105@@6B@=??_7Yukari@th105@@6B@",
+  "??_7Yukari@@6B@=??_7Yukari@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x005AEC80"
-symbol_base = "??0Suika@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Suika@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0SuikaObjectManager@th105@@QAE@PAVSuika@1@@Z=0x005AEA80",
+  "??0?$CharacterObjectManager@VSuika@@VSuikaObject@@@@QAE@PAVSuika@@@Z=0x005AEA80",
 ]
 dir32_targets = [
-  "__ehhandler$??0Suika@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Suika@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Suika@th105@@6B@=??_7Suika@th105@@6B@",
+  "??_7Suika@@6B@=??_7Suika@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x005D2BF0"
-symbol_base = "??0Udonge@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Udonge@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0UdongeObjectManager@th105@@QAE@PAVUdonge@1@@Z=0x005D29D0",
+  "??0?$CharacterObjectManager@VUdonge@@VUdongeObject@@@@QAE@PAVUdonge@@@Z=0x005D29D0",
 ]
 dir32_targets = [
-  "__ehhandler$??0Udonge@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Udonge@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Udonge@th105@@6B@=??_7Udonge@th105@@6B@",
+  "??_7Udonge@@6B@=??_7Udonge@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x005F7A30"
-symbol_base = "??0Komachi@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Komachi@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0KomachiObjectManager@th105@@QAE@PAVKomachi@1@@Z=0x005F7830",
+  "??0?$CharacterObjectManager@VKomachi@@VKomachiObject@@@@QAE@PAVKomachi@@@Z=0x005F7830",
 ]
 dir32_targets = [
-  "__ehhandler$??0Komachi@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Komachi@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Komachi@th105@@6B@=??_7Komachi@th105@@6B@",
+  "??_7Komachi@@6B@=??_7Komachi@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x006185E0"
-symbol_base = "??0Aya@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Aya@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0AyaObjectManager@th105@@QAE@PAVAya@1@@Z=0x00618200",
+  "??0?$CharacterObjectManager@VAya@@VAyaObject@@@@QAE@PAVAya@@@Z=0x00618200",
 ]
 dir32_targets = [
-  "__ehhandler$??0Aya@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Aya@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Aya@th105@@6B@=??_7Aya@th105@@6B@",
+  "??_7Aya@@6B@=??_7Aya@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x0064B6F0"
-symbol_base = "??0Tenshi@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Tenshi@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0TenshiObjectManager@th105@@QAE@PAVTenshi@1@@Z=0x0064B480",
+  "??0?$CharacterObjectManager@VTenshi@@VTenshiObject@@@@QAE@PAVTenshi@@@Z=0x0064B480",
 ]
 dir32_targets = [
-  "__ehhandler$??0Tenshi@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Tenshi@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
-  "??_7Tenshi@th105@@6B@=??_7Tenshi@th105@@6B@",
+  "??_7Tenshi@@6B@=??_7Tenshi@th105@@6B@",
 ]
 
 [[units.cross-v106a-roster-character-constructors.functions]]
 address = "0x006312B0"
-symbol_base = "??0Iku@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Iku@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
-  "??0StandardRosterCtorPrefix@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+  "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0IkuObjectManager@th105@@QAE@PAVIku@1@@Z=0x006310B0",
+  "??0?$CharacterObjectManager@VIku@@VIkuObject@@@@QAE@PAVIku@@@Z=0x006310B0",
 ]
 dir32_targets = [
-  "__ehhandler$??0Iku@th105@@QAE@PBUSide@MatchSetup@1@@Z=_roster_character_ctor_eh",
+  "__ehhandler$??0Iku@@QAE@PBUSide@MatchSetup@th105@@@Z=_roster_character_ctor_eh",
   "___security_cookie=___security_cookie",
   "__real@c0c00000=__real@c0c00000",
-  "??_7Iku@th105@@6B@=??_7Iku@th105@@6B@",
+  "??_7Iku@@6B@=??_7Iku@th105@@6B@",
 ]
 
 [units.cross-v106a-sakuya-object-spawn]
@@ -11777,28 +11777,28 @@ source = "src/battle/FighterFactory.cpp"
 object = "build/match-units/CrossV106a_FighterFactory.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current BattleSlotState fighter factory. Target allocation extents define narrow typed constructor views; ordinary typed new expressions reuse the dead setup argument as VC8 allocation-cleanup storage. Source case order 0/1/2/5/3/4/6/7/8/9/11/10/12/13/14 is independently encoded by target block addresses and EH state order."
+notes = "Current BattleSlotState fighter factory. Native roster subclasses preserve every allocation extent. Ordinary typed new expressions reuse the dead setup argument as VC8 allocation-cleanup storage; target block addresses and EH order fix the case order."
 
 [[units.cross-v106a-fighter-factory.functions]]
 address = "0x004642F0"
 symbol_base = "?create_fighter_for_slot@BattleSlotState@th105@@QAEHHPBUSide@MatchSetup@2@@Z"
 rel32_targets = [
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0ReimuFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x00493A40",
-  "??0MarisaFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x004B9F20",
-  "??0SakuyaFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x004DF430",
-  "??0AliceFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x004FAC40",
-  "??0PatchouliFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x0051EEE0",
-  "??0YoumuFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x0053B330",
-  "??0RemiliaFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x00555FF0",
-  "??0YuyukoFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x0056DE30",
-  "??0YukariFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x0058C0F0",
-  "??0SuikaFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x005AEC80",
-  "??0UdongeFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x005D2BF0",
-  "??0AyaFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x006185E0",
-  "??0KomachiFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x005F7A30",
-  "??0IkuFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x006312B0",
-  "??0TenshiFighterCtorView@?A0x1fe19b06@th105@@QAE@PBUSide@MatchSetup@2@@Z=0x0064B6F0",
+  "??0Reimu@@QAE@PBUSide@MatchSetup@th105@@@Z=0x00493A40",
+  "??0Marisa@@QAE@PBUSide@MatchSetup@th105@@@Z=0x004B9F20",
+  "??0Sakuya@@QAE@PBUSide@MatchSetup@th105@@@Z=0x004DF430",
+  "??0Alice@@QAE@PBUSide@MatchSetup@th105@@@Z=0x004FAC40",
+  "??0Patchouli@@QAE@PBUSide@MatchSetup@th105@@@Z=0x0051EEE0",
+  "??0Youmu@@QAE@PBUSide@MatchSetup@th105@@@Z=0x0053B330",
+  "??0Remilia@@QAE@PBUSide@MatchSetup@th105@@@Z=0x00555FF0",
+  "??0Yuyuko@@QAE@PBUSide@MatchSetup@th105@@@Z=0x0056DE30",
+  "??0Yukari@@QAE@PBUSide@MatchSetup@th105@@@Z=0x0058C0F0",
+  "??0Suika@@QAE@PBUSide@MatchSetup@th105@@@Z=0x005AEC80",
+  "??0Udonge@@QAE@PBUSide@MatchSetup@th105@@@Z=0x005D2BF0",
+  "??0Aya@@QAE@PBUSide@MatchSetup@th105@@@Z=0x006185E0",
+  "??0Komachi@@QAE@PBUSide@MatchSetup@th105@@@Z=0x005F7A30",
+  "??0Iku@@QAE@PBUSide@MatchSetup@th105@@@Z=0x006312B0",
+  "??0Tenshi@@QAE@PBUSide@MatchSetup@th105@@@Z=0x0064B6F0",
   "?initialize_fighter_spell_resources@Fighter@th105@@QAEXXZ=0x00463070",
 ]
 
@@ -26422,27 +26422,27 @@ enable_gs = true
 notes = "Youmu53B330 history deque at7D0 independently recovered by history update and record consumers."
 [[units.exact-first-youmu-constructor.functions]]
 address = "0x0053B330"
-symbol_base = "??0YoumuConstructorView@th105@@QAE@PBUSide@MatchSetup@1@@Z"
+symbol_base = "??0Youmu@@QAE@PBUSide@MatchSetup@th105@@@Z"
 rel32_targets = [
- "??0YoumuCharacterBaseView@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
+ "??0Character@th105@@QAE@PBUSide@MatchSetup@1@@Z=0x00462AB0",
  "??2@YAPAXI@Z=0x00689DCB",
- "??0YoumuCtorObjectManager@th105@@QAE@PAVYoumuConstructorView@1@@Z=0x0053B0A0",
+ "??0?$CharacterObjectManager@VYoumu@@VYoumuObject@@@@QAE@PAVYoumu@@@Z=0x0053B0A0",
 ]
 dir32_targets = [
- "__ehhandler$??0YoumuConstructorView@th105@@QAE@PBUSide@MatchSetup@1@@Z=__ehhandler$??0YoumuConstructorView@th105@@QAE@PBUSide@MatchSetup@1@@Z",
- "??_7YoumuConstructorView@th105@@6B@=??_7Youmu@th105@@6B@",
+ "__ehhandler$??0Youmu@@QAE@PBUSide@MatchSetup@th105@@@Z=__ehhandler$??0Youmu@@QAE@PBUSide@MatchSetup@th105@@@Z",
+ "??_7Youmu@@6B@=??_7Youmu@th105@@6B@",
  "___security_cookie=___security_cookie",
 ]
 
 [[units.exact-first-youmu-constructor.functions]]
 address = "0x0053B3D0"
-symbol_base = "??_GYoumuConstructorView@th105@@UAEPAXI@Z"
+symbol_base = "??_GYoumu@@UAEPAXI@Z"
 rel32_targets = [
  "?_Tidy@?$deque@UYoumuObjectRecord@th105@@V?$allocator@UYoumuObjectRecord@th105@@@std@@@std@@IAEXXZ=0x00420A80",
- "??1YoumuCharacterBaseView@th105@@UAE@XZ=0x00462CE0",
+ "??1Character@th105@@UAE@XZ=0x00462CE0",
  "??3@YAXPAX@Z=0x006898EA",
 ]
-dir32_targets = ["??_7YoumuCharacterExView@th105@@6B@=??_7CharacterEx@th105@@6B@"]
+dir32_targets = ["??_7CharacterEx@th105@@6B@=??_7CharacterEx@th105@@6B@"]
 
 [units.exact-first-scene-resource-shutdown]
 kind = "probe"

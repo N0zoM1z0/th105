@@ -121,11 +121,17 @@ with the rebuilt binary separately from exact comparisons.
    initializer directly. The `CharacterEx` system-command default at
    `0x004775F7` dispatches slot `+0x60`, just past the slots covered by the current
    roster-vtable audit. All fifteen mapped tables have their roster-specific event
-   handler there (Reimu `0x004A3220`). Keep that slot when binding the concrete
-   fighter vtables and their object-manager lifetimes to the factory. Its next
-   call, `Fighter::initialize_fighter_spell_resources` at `0x00463070`, now
-   resolves to the PAT, wave, filtered spell CSV, face and cut-in loaders.
-   Those comparisons pass in `build/game-link/fighter-resources/`.
+   handler there (Reimu `0x004A3220`). The factory now constructs the fifteen
+   native `CharacterEx` subclasses instead of allocation-sized views. Their
+   constructors allocate the matching `0x68` object managers. Pooled objects
+   now share the real `CharacterObjectEx` lifetime, including the parent/child
+   deque and the manager callback at `+0x40`. Factory, ctor, teardown and pool
+   comparisons pass in `build/game-link/roster-owners/`. The application still
+   needs the concrete fighter and object vtable providers and each manager's
+   spawn/preallocation edges before it can use the factory. Its next call,
+   `Fighter::initialize_fighter_spell_resources` at `0x00463070`, already
+   resolves to the PAT, wave, filtered spell CSV, face and cut-in loaders
+   (`build/game-link/fighter-resources/`).
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

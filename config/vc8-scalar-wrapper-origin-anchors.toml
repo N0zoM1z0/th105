@@ -2519,7 +2519,7 @@ type_name = ".?AV?$CEffectManager@VInfoEffectObject@@@@"
 address = "0x0053B3D0"
 size = 49
 unit = "exact-first-youmu-constructor"
-symbol_base = "??_GYoumuConstructorView@th105@@UAEPAXI@Z"
+symbol_base = "??_GYoumu@@UAEPAXI@Z"
 sha256 = "85f6a61bf7d6dd2e0681416059d3132c14ffc497a6006231aa36350ba0b05d88"
 [[anchors.owners]]
 vtable = "0x006C5144"

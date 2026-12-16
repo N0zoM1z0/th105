@@ -10,16 +10,14 @@
 #include <deque>
 #include <map>
 
+class ICharacterObjectManager;
+
 namespace th105 {
 
 struct CharacterSpriteResource98 {
     DesignTextureHandle handle;
     CSprite sprite;
     ~CharacterSpriteResource98();
-};
-
-struct CharacterOwnedManager {
-    virtual ~CharacterOwnedManager();
 };
 
 typedef std::map<int, PatGroup *> CharacterActionTree;
@@ -62,7 +60,7 @@ public:
     unsigned char byte_654;
     unsigned char byte_655;
     unsigned char reserved_656[2];
-    CharacterOwnedManager *owned_manager_658;
+    ICharacterObjectManager *owned_manager_658;
     std::deque<PatGroup> groups_65c;
     unsigned field_670;
     FighterPhaseRenderState phase_674;

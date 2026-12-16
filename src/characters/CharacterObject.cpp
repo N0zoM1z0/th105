@@ -25,3 +25,8 @@ CharacterObject::~CharacterObject()
         field_338 = 0;
     }
 }
+
+// The CharacterObjectEx tables share the RET at 0x0041F890 here.
+void CharacterObject::on_manager_callback()
+{
+}
