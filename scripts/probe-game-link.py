@@ -51,6 +51,11 @@ ui/ProfileImeWindow.cpp
 ui/PlayerSlotStorage.cpp
 ui/ProfileMenuBaseDataLifetime.cpp
 ui/ProfileMenuCleanup.cpp
+ui/ProfileMenuData.cpp
+ui/PlayerSlotProfileLoad.cpp
+ui/PlayerSlotColor.cpp
+ui/GameConfigProfileStartup.cpp
+ui/TextTextureRuntime.cpp
 ui/PlayerSlotDeckView.cpp
 ui/PlayerSlotDeckSelection.cpp
 ui/AsyncSceneLoad.cpp
@@ -149,6 +154,7 @@ audio/BgmPlayback.cpp
 audio/BgmTransition.cpp
 library/AudioListenerListTidy.cpp
 assets/TextureServiceLifetime.cpp
+assets/GlyphTransform.cpp
 assets/TextureLoaderRuntime.cpp
 library/DesignRectangleVector.cpp
 library/CsvParserContainers.cpp
@@ -246,6 +252,7 @@ def main():
         '/DTH105_BATTLE_THREAD_RUNTIME_ELSEWHERE', '/DTH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE',
         '/DTH105_DESIGN_LOOKUP_ELSEWHERE', '/DTH105_TEXTURE_LOADER_ELSEWHERE',
         '/DTH105_SCRIPT_LIFETIME_ELSEWHERE', '/DTH105_WAVE_MERGED', '/DTH105_ARCHIVE_READER_ELSEWHERE',
+        '/DTH105_RESOURCE_TOKEN_MANAGER_EXTERNAL',
         *('/I' + win(p) for p in includes), '/Fo' + win(objects) + '\\', *(win(p) for p in sources),
     ], 'compile')
     if code:

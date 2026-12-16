@@ -1,13 +1,14 @@
-#include "ProfileMenu.hpp"
-#include "../platform/SystemUtilities.hpp"
-#include "../assets/FileReader.hpp"
+#include "PlayerSlotRecord.hpp"
+#include "platform/SystemUtilities.hpp"
+#include "assets/FileReader.hpp"
 
 #include <string.h>
 
+extern "C" const char profile_directory_prefix[];
+
 namespace th105 {
 
-
-void ProfileMenuBaseData::normalize_profile_name()
+void PlayerSlotRecord::normalize_profile_name()
 {
     string_0b4.assign(string_098, 0, ~0u);
     string_0b4.erase(string_098.size() - 4, 4);
@@ -21,16 +22,7 @@ void ProfileMenuBaseData::normalize_profile_name()
     }
 }
 
-} // namespace th105
-
-extern "C" const char profile_directory_prefix[];
-
-namespace th105 {
-
-std::string __cdecl concatenate_profile_data_path(
-    const char *prefix, const std::string &value);
-
-bool ProfileMenuBaseData::save_to_profile(const char *path)
+bool PlayerSlotRecord::save_to_profile(const char *path)
 {
     std::string file_name;
 
@@ -45,7 +37,7 @@ bool ProfileMenuBaseData::save_to_profile(const char *path)
 
     normalize_profile_name();
     file_name.assign(
-        concatenate_profile_data_path(profile_directory_prefix, file_name),
+        profile_directory_prefix + file_name,
         0,
         ~0u);
 

@@ -1,17 +1,14 @@
-#include "ProfileMenu.hpp"
+#include "PlayerSlotRecord.hpp"
 
+#ifdef TH105_ARCHIVE_READER_ELSEWHERE
+#include "assets/FileReader.hpp"
+#else
 #include "assets/FileReader.cpp"
+#endif
 
 #include <string.h>
 
 namespace th105 {
-
-// Only the open-handle test needs a read-only layout view. Construction,
-// reads, normal destruction and exception cleanup use the real CFileReader.
-struct PlayerSlotProfileReaderHandleView {
-    void *vtable_000;
-    FileHandle file_004;
-};
 
 bool PlayerSlotRecord::load_profile(const char *path)
 {
@@ -19,7 +16,7 @@ bool PlayerSlotRecord::load_profile(const char *path)
     profile_path = "profile/" + profile_path;
 
     CFileReader reader(profile_path.c_str());
-    if (reinterpret_cast<PlayerSlotProfileReaderHandleView *>(&reader)->file_004 == 0)
+    if (!reader.is_open())
         return false;
 
     string_098.assign(path, strlen(path));
@@ -46,10 +43,4 @@ bool PlayerSlotRecord::load_profile(const char *path)
 
 typedef char PlayerSlotProfileFileReader_size_must_be_0x0c[
     sizeof(CFileReader) == 0x0C ? 1 : -1];
-typedef char ProfileMenuBaseData_size_must_be_0x33c[
-    sizeof(ProfileMenuBaseData) == 0x33C ? 1 : -1];
-
-typedef char PlayerSlotProfileReaderHandleOffset[
-    offsetof(PlayerSlotProfileReaderHandleView, file_004) == 4 ? 1 : -1];
-
 } // namespace th105

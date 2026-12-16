@@ -1,21 +1,10 @@
 #include "SpellTexturePool.hpp"
 #include "CompositeTextMarkup.hpp"
+#include "GlyphTransform.hpp"
 #include <string>
 #include <string.h>
 
 namespace th105 {
-
-struct Fixed16_16 {
-    unsigned short fractional;
-    short value;
-};
-
-struct GlyphTransform {
-    Fixed16_16 eM11;
-    Fixed16_16 eM12;
-    Fixed16_16 eM21;
-    Fixed16_16 eM22;
-};
 
 struct GlyphMetrics {
     unsigned gmBlackBoxX;
@@ -34,8 +23,6 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetGlyphOutlineA(
     unsigned buffer_size,
     void *buffer,
     const GlyphTransform *transform);
-
-extern GlyphTransform g_text_glyph_transform;
 
 extern "C" void __cdecl _invalid_parameter_noinfo();
 

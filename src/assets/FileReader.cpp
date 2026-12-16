@@ -70,12 +70,6 @@ th105::FileSize CPackageFileReader::size() const
     return entry_size;
 }
 
-inline CFileReader::CFileReader(const char *path)
-{
-    file = CreateFileA(path, 1, 1, 0, 3, 0x80, 0);
-    if (file == reinterpret_cast<th105::FileHandle>(-1))
-        file = 0;
-}
 inline CPackageFileReader::CPackageFileReader(const char *path)
 {
     file = th105::open_package_file_entry(path, &entry_size, &entry_offset);

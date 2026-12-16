@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 87 unresolved references and produces
+compile, but LINK ends with 86 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -236,9 +236,18 @@ from the installed DATs and initialized 300 cards in each CRT-started slot.
 The smoke populated the native name map before running the loader; it did
 not run all of startup (`build/game-link/default-decks/`).
 
-Next, wire profile persistence and text rendering into startup. Wave
-resources and the async battle setup still need providers. The complete Wine
-smoke must reach the title menu, respond to input, and enter a local match.
+Game configuration now initializes both player slots through the native
+profile reader, writer and GDI text-texture path. In a clean private Wine
+staging directory, startup wrote two 726-byte default profiles and the
+Direct3D textures contained 558 nontransparent texels each. A second startup
+loaded the configured custom profile and restored its edited card. The old
+name textures were retired and the new ones released at cleanup
+(`build/game-link/profile-startup/`). These tests ran the profile startup
+routine, not the whole application.
+
+Next, connect the application's IME and profile UI state, wave resources,
+and the async battle setup. The complete Wine smoke must reach the title
+menu, respond to input, and enter a local match.
 
 ## Paused: last function match
 

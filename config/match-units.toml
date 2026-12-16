@@ -11136,12 +11136,12 @@ notes = "Current PlayerSlotRecord profile-color member. Exact callers close the 
 address = "0x00431440"
 symbol_base = "PlayerSlotRecord_set_profile_color"
 rel32_targets = [
-  "??0ProfileSlotEffectOwner194@th105@@QAE@XZ=0x00411430",
+  "??0TextFontOwner194@th105@@QAE@XZ=0x00411430",
   "_strcpy_s=0x0068AD95",
-  "?configure@ProfileSlotEffectOwner194@th105@@QAEXPBUProfileSlotEffectConfig@2@@Z=0x004115A0",
+  "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
-  "??1ProfileSlotEffectOwner194@th105@@QAE@XZ=0x004114C0",
+  "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -28111,7 +28111,7 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?compare@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QBEHIIPBDI@Z=0x00405C00",
   "?normalize_profile_name@PlayerSlotRecord@th105@@AAEXXZ=0x00431690",
-  "?concatenate_profile_data_path@th105@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBDABV23@@Z=0x00429970",
+  "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z=0x00429970",
   "?_Xran@?$deque@GV?$allocator@G@std@@@std@@KAXXZ=0x00431610",
   "??3@YAXPAX@Z=0x006898EA",
   "__invalid_parameter_noinfo=0x0068A143",

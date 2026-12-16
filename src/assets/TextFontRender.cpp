@@ -1,6 +1,7 @@
 // JP1.06a native font rendering and actual file-local providers.
 // Hex, blend and surface helpers are exact; other complete comparisons remain open.
 #include "TextFontRuntime.hpp"
+#include "GlyphTransform.hpp"
 
 #include <new>
 #include <deque>
@@ -79,19 +80,7 @@ static void __stdcall finish_text_render(TextTextureFontView *font)
     font->dc_000 = font->old_font_008 = font->font_004 = 0;
 }
 
-// Native x86 Win32 FIXED/MAT2 and GLYPHMETRICS layouts.
-struct Fixed16_16 {
-    unsigned short fractional;
-    short value;
-};
-
-struct GlyphTransform {
-    Fixed16_16 eM11;
-    Fixed16_16 eM12;
-    Fixed16_16 eM21;
-    Fixed16_16 eM22;
-};
-
+// Native x86 Win32 GLYPHMETRICS layout.
 struct GlyphPoint {
     long x;
     long y;
@@ -106,11 +95,8 @@ struct GlyphMetrics {
 };
 
 typedef char GlyphMetricsSize[sizeof(GlyphMetrics) == 20 ? 1 : -1];
-typedef char GlyphTransformSize[sizeof(GlyphTransform) == 16 ? 1 : -1];
 typedef char GlyphOriginOffset[offsetof(GlyphMetrics, gmptGlyphOrigin) == 8 ? 1 : -1];
 typedef char GlyphAdvanceOffset[offsetof(GlyphMetrics, gmCellIncX) == 16 ? 1 : -1];
-extern GlyphTransform g_text_glyph_transform;
-extern GlyphTransform g_text_accent_transform;
 extern "C" __declspec(dllimport) unsigned long __stdcall GetGlyphOutlineA(
     void *, unsigned, unsigned, GlyphMetrics *, unsigned, void *, const GlyphTransform *);
 

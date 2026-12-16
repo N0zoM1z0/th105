@@ -33,12 +33,20 @@ class FileReaderOwner;
 class CFileReader {
 public:
     CFileReader() : file(0) {}
-    explicit CFileReader(const char *path);
+    explicit CFileReader(const char *path)
+    {
+        file = CreateFileA(path, 1, 1, 0, 3, 0x80, 0);
+        if (file == reinterpret_cast<th105::FileHandle>(-1))
+            file = 0;
+    }
+
     virtual ~CFileReader();
     virtual bool read(void *destination, th105::FileSize size);
     virtual th105::FileSize last_read_size() const;
     virtual long seek(long offset, int origin);
     virtual th105::FileSize size() const;
+
+    bool is_open() const { return file != 0; }
 
 protected:
     friend class th105::FileReaderOwner;
