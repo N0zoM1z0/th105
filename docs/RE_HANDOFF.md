@@ -12,8 +12,8 @@ scripts/repo-python scripts/probe-game-link.py
 ```
 
 The latest VC8 SP1 `/GL` menu build and application relink reported
-`LNK1120: 3 unresolved externals` and no duplicates. The remaining roots
-are the Profile Deck, Profile and Connect menu constructors. **No rebuilt
+`LNK1120: 2 unresolved externals` and no duplicates. The remaining roots
+are the Profile Deck and Connect menu constructors. **No rebuilt
 game EXE exists**.
 The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
@@ -42,7 +42,10 @@ Replay (`0x00446DE0`) and Result (`0x00447690`) now resolve through their
 native menu classes. Result uses the real `CFileList` base and checked deque
 members; its implicit destructor still matches. Replay uses the recording
 loader at `0x0042C5C0` on the existing player-two input owner. The focused
-comparisons and relink log are under `build/game-link/menu-link/`.
+comparisons and relink log are under `build/game-link/menu-link/`. Profile
+(`0x0044D4F0`) now resolves too, with its editor, existing profile list, and
+profile-file operations. Its string helpers share the checked VC8 string
+providers rather than a second layout or a path-specific link alias.
 
 ### Next integration slice
 

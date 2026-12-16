@@ -16,7 +16,7 @@ namespace th105 {
 struct ProfileStringTemporary {
     unsigned int allocator_state;
     union {
-        unsigned int buffer_words[4];
+        char buffer[16];
         char *allocation;
     } storage;
     unsigned int size;

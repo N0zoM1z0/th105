@@ -9,16 +9,19 @@ extern "C" __declspec(dllimport) int __stdcall MoveFileA(
     const char *old_path, const char *new_path);
 
 extern "C" const char profile_directory_prefix[];
-extern "C" const char profile_copy_stem_suffix[];
-extern "C" const char profile_file_extension[];
-extern "C" const char profile_copy_success_text[];
-extern "C" const char profile_copy_failure_text[];
+extern "C" const char profile_copy_stem_suffix[] = "_";
+extern "C" const char profile_file_extension[] = ".dat";
+extern "C" const char profile_copy_success_text[] = "\x83\x52\x83\x73\x81\x5b\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern "C" const char profile_copy_failure_text[] = "\x83\x52\x83\x73\x81\x5b\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 extern "C" const char profile_delete_success_text[];
 extern "C" const char profile_delete_failure_text[];
-extern "C" const char profile_rename_success_text[];
-extern "C" const char profile_rename_failure_text[];
-extern "C" const char profile_commit_failure_suffix[];
-extern "C" const char profile_commit_success_suffix[];
+extern "C" const char profile_rename_success_text[] = "\x96\xbc\x91\x4f\x82\xf0\x95\xcf\x8d\x58\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern "C" const char profile_rename_failure_text[] = "\x96\xbc\x91\x4f\x82\xcc\x95\xcf\x8d\x58\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern "C" const char profile_commit_failure_suffix[] = " \x82\xcc\x8d\xec\x90\xac\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern "C" const char profile_commit_success_suffix[] = " \x82\xf0\x8d\xec\x90\xac\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+
+extern template __declspec(noinline) std::string &std::string::append(const char *, std::size_t);
+extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 
 namespace th105 {
 
@@ -36,23 +39,6 @@ MenuString28 __cdecl concatenate_profile_prefix(
 MenuString28 __cdecl concatenate_profile_commit_string(
     const MenuString28 &value, const char *suffix);
 
-namespace {
-
-struct MenuStringAppendBytesView {
-    MenuString28 &append_bytes(const char *text, unsigned int count);
-};
-
-struct MenuStringAssignBytesView {
-    MenuString28 &assign_bytes(const char *text, unsigned int count);
-};
-
-struct ProfileMenuBaseDataCommitView {
-    void initialize_defaults();
-    bool save_to_profile(const char *path);
-};
-
-} // namespace
-
 bool CProfileMenu::commit_state_one()
 {
     MenuString28 message;
@@ -68,11 +54,9 @@ bool CProfileMenu::commit_state_one()
     }
 
     ProfileMenuBaseData data;
-    reinterpret_cast<ProfileMenuBaseDataCommitView *>(&data)
-        ->initialize_defaults();
+    data.initialize_defaults();
 
-    if (reinterpret_cast<ProfileMenuBaseDataCommitView *>(&data)
-            ->save_to_profile(string_550.c_str())) {
+    if (data.save_to_profile(string_550.c_str())) {
         message.assign(concatenate_profile_commit_string(
             *reinterpret_cast<MenuString28 *>(&string_56c), profile_commit_success_suffix));
         show_profile_result(message.c_str());
@@ -104,20 +88,17 @@ bool CProfileMenu::commit_state_four()
 
     while (!CopyFileA(source_path.c_str(), destination_path.c_str(), 1)) {
         if (destination_path.size >= 0x104) {
-            reinterpret_cast<MenuStringAssignBytesView *>(&string_588)
-                ->assign_bytes(profile_copy_failure_text, 20);
+            string_588.assign(profile_copy_failure_text, 20);
             show_profile_result(string_588.c_str());
             return false;
         }
 
-        reinterpret_cast<MenuStringAppendBytesView *>(&destination_stem)
-            ->append_bytes(profile_copy_stem_suffix, 1);
+        reinterpret_cast<std::string &>(destination_stem).append(profile_copy_stem_suffix, 1);
         destination_path.assign(concatenate_profile_commit_string(
             destination_stem, profile_file_extension));
     }
 
-    reinterpret_cast<MenuStringAssignBytesView *>(&string_588)
-        ->assign_bytes(profile_copy_success_text, 14);
+    string_588.assign(profile_copy_success_text, 14);
     show_profile_result(string_588.c_str());
     initialize_profile_menu();
     return true;
@@ -130,15 +111,13 @@ bool CProfileMenu::commit_state_five()
         profile_directory_prefix, *reinterpret_cast<MenuString28 *>(&string_518)));
 
     if (DeleteFileA(path.c_str())) {
-        reinterpret_cast<MenuStringAssignBytesView *>(&string_588)
-            ->assign_bytes(profile_delete_success_text, 12);
+        string_588.assign(profile_delete_success_text, 12);
         show_profile_result(string_588.c_str());
         initialize_profile_menu();
         return true;
     }
 
-    reinterpret_cast<MenuStringAssignBytesView *>(&string_588)
-        ->assign_bytes(profile_delete_failure_text, 18);
+    string_588.assign(profile_delete_failure_text, 18);
     show_profile_result(string_588.c_str());
     return false;
 }
@@ -149,8 +128,7 @@ signed char CProfileMenu::commit_profile_change()
             reinterpret_cast<const unsigned char *>(string_56c.c_str()), '/') ||
         _mbschr(
             reinterpret_cast<const unsigned char *>(string_56c.c_str()), '\\')) {
-        reinterpret_cast<MenuStringAssignBytesView *>(&string_588)
-            ->assign_bytes(profile_rename_failure_text, 24);
+        string_588.assign(profile_rename_failure_text, 24);
         show_profile_result(string_588.c_str());
         return 0;
     }
@@ -162,15 +140,13 @@ signed char CProfileMenu::commit_profile_change()
 
     DeleteFileA(string_518.c_str());
     if (MoveFileA(old_path.c_str(), new_path.c_str())) {
-        reinterpret_cast<MenuStringAssignBytesView *>(&string_588)
-            ->assign_bytes(profile_rename_success_text, 18);
+        string_588.assign(profile_rename_success_text, 18);
         show_profile_result(string_588.c_str());
         initialize_profile_menu();
         return 1;
     }
 
-    reinterpret_cast<MenuStringAssignBytesView *>(&string_588)
-        ->assign_bytes(profile_rename_failure_text, 24);
+    string_588.assign(profile_rename_failure_text, 24);
     show_profile_result(string_588.c_str());
     return 0;
 }

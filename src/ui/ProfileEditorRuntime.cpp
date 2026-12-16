@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-extern int g_profile_editor_record_limit;
+int g_profile_editor_record_limit;
 
 void ProfileEditor168::initialize(void *records, int record_limit)
 {

@@ -3,7 +3,7 @@
 
 #include "../input/InputManager.hpp"
 
-extern "C" const char profile_menu_design_path[];
+extern "C" const char profile_menu_design_path[] = "data/profile/profile.dat";
 
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" void __cdecl reset_profile_menu_data();

@@ -6,6 +6,15 @@
 
 namespace th105 {
 
+ProfileStringTemporary::~ProfileStringTemporary()
+{
+    if (capacity >= 16)
+        operator delete(storage.allocation);
+    capacity = 15;
+    size = 0;
+    storage.buffer[0] = 0;
+}
+
 struct ProfileReadStringAssignView {
     void assign_bytes(const char *source, unsigned int size);
 };

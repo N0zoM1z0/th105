@@ -51,6 +51,21 @@ ui/ProfileImeWindow.cpp
 ui/ProfileMenuControllerState.cpp
 ui/PlayerSlotStorage.cpp
 ui/ProfileMenuBaseDataLifetime.cpp
+ui/DefaultPlayerProfiles.cpp
+ui/ProfileEditorConstructor.cpp
+ui/ProfileEditorLeaves.cpp
+ui/ProfileEditorRender.cpp
+ui/ProfileEditorRuntime.cpp
+ui/ProfileEditorSelection.cpp
+ui/ProfileMenu.cpp
+ui/ProfileMenuCommit.cpp
+ui/PlayerSlotRecordReload.cpp
+ui/ProfileMenuPrimary.cpp
+ui/ProfileMenuStateOne.cpp
+ui/ProfileMenuStateTwoThree.cpp
+ui/ProfileMenuState45.cpp
+ui/ProfileMenuStateSix.cpp
+ui/ProfileMenuUpdate.cpp
 ui/ProfileMenuCleanup.cpp
 ui/ProfileMenuData.cpp
 ui/PlayerSlotProfileLoad.cpp
@@ -1343,6 +1358,22 @@ LINK_ALIASES = (
         '?texture@YukariActionStateView@th105@@QAEXCF@Z',
         '?texture@YuyukoActionStateView@th105@@QAEXCF@Z',
     )),
+    ('_reset_profile_menu_data', '?initialize_default_player_profiles@th105@@YAXXZ'),  # 0x0043AF30
+    ('_g_profile_name_list', '?g_profile_ui_files@th105@@3VCProfileList@1@A'),  # 0x006FD2C8
+    ('?contains@ProfileNameList@th105@@QBE_NPBUMenuString28@2@@Z',
+     '?contains@CFileList@th105@@QBE_NPBV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z'),  # 0x00439810
+    ('?assign_bytes@ProfileReadStringAssignView@th105@@QAEXPBDI@Z',
+     '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0
+    *((view, '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z') for view in (
+        '?assign@MenuString28@th105@@QAEAAU12@ABU12@II@Z',
+        '?assign@MenuString28@th105@@QAEAAU12@ABUProfileStringTemporary@2@II@Z',
+    )),  # 0x004020D0
+    *((view, '??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z') for view in (
+        '?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z',
+        '?concatenate_profile_commit_string@th105@@YA?AUMenuString28@1@ABU21@PBD@Z',
+    )),  # 0x00408C40; all three return a checked 0x1C string via sret
+    ('?concatenate_profile_prefix@th105@@YA?AUMenuString28@1@PBDABU21@@Z',
+     '??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@PBDABV10@@Z'),  # 0x00429970
     # Replay and result menus use the existing title options and replay input owners.
     ('?get_replay_header_service@th105@@YAPAUReplayHeaderServiceView@1@XZ',
      '?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ'),  # 0x0043B060
