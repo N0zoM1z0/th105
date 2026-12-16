@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 27
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 31
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -36,15 +36,19 @@ with the rebuilt binary separately from exact comparisons.
 
 ### Next integration slice
 
-1. **Select actors.** `CSelect`/SV/CL share one layout and the real PAT loader,
-   but `CEffectManager<CSelectObject>` still lacks its live constructor and
-   destructor in the application link. Its primary vtable at `0x006C08E0`
-   names nine slots; the `CSelectObject` vtable at `0x006C0954` has 16 slots.
-   Start in `src/battle/EffectManager{Lifetime,Virtuals,Spawn}.cpp` and
-   `EffectHandlePoolAcquire.cpp`. Replace mismatched comparison-only views
-   with shared definitions before linking them. The actor vtable's `+0x28`
-   advances frames, `+0x2C` renders, and `+0x34` uses Select's transform.
-   Exercise spawn, animation, render and release through the actual manager.
+1. **Select actors.** The application now resolves the native Select manager's
+   construction and teardown. `EffectObjectHierarchy.hpp` supplies the real
+   `0x170` Select actor: its 16-slot vtable at `0x006C0954` advances frames at
+   `+0x28`, renders at `+0x2C`, uses the Select transform at `+0x34`, and has an
+   empty action-entry slot at `+0x3C`. The previously short `AnimationObject`
+   view could not dispatch those slots. The four effect families now share
+   the PAT sequence, render, pool, and tracked-list implementations. Sprite
+   render effects use the live `BattleBaseEffect` pointer at `0x006FD394 + 4`
+   rather than a separate global. Affected exact comparisons pass (the CSV
+   unit still reports only the existing package-opener residual). The link now
+   reaches the Info and battle effect emitters and the fighter slot-reset
+   provider. Exercise spawn, animation, render, and release in Wine once the
+   runtime graph closes; the separate frame fixture does not exercise the pool.
 2. **Local-match path.** `src/ui/SharedScene{Bootstrap,Teardown}.cpp` preserve
    the recovered shared startup/shutdown flow but still need live battle
    owners. `AsyncSceneLoad.cpp` dispatches real requests; request 1 preloads

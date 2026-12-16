@@ -12,6 +12,12 @@ void EffectObjectBase::update_slot_28()
 }
 
 
+// The Select vtable uses the shared empty action-entry slot at 0x0041F890.
+void CSelectObject::initialize_effect_action()
+{
+}
+
+
 namespace {
 
 struct EffectObjectHandle {

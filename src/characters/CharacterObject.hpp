@@ -39,7 +39,6 @@ class CharacterObject : public CObjectBase, public AttackObject {
 public:
     CharacterObject();
     virtual ~CharacterObject();
-    virtual void unknown_character_object_vslot_04();
 
     unsigned field_338;
     unsigned char field_33c;

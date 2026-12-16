@@ -1,6 +1,8 @@
 #pragma once
 
 #include "characters/CharacterObject.hpp"
+#include "battle/EffectResourceGroup.hpp"
+#include <map>
 
 #include <stddef.h>
 
@@ -13,16 +15,24 @@
 class EffectObjectBase : public CObjectBase, public AnimationObject {
 public:
     EffectObjectBase() {}
-    virtual ~EffectObjectBase();
+    virtual void select_sequence(int sequence);
+    virtual void reset_sequence();
+    virtual unsigned char next_sequence_block();
+    virtual void previous_sequence_block();
+    virtual void set_sequence_frame(short frame);
+    virtual unsigned char next_sequence_frame();
+    virtual void previous_sequence_frame();
     virtual void update_slot_28();
+    virtual void initialize_effect_action() = 0;
 
-    unsigned unknown_160;
+    void apply_sequence_frame();
+
+    std::map<int, th105::EffectResourceGroup *> *sequence_tree_160;
     int context_164;
-    unsigned unknown_168;
+    th105::EffectResourceGroup *sequence_168;
     signed char render_layer_16c;
     unsigned char unknown_16d[3];
 
-    void render_435280();
     void render_if_layer(signed char layer);
     void clear_context_if(int context);
 };
@@ -30,16 +40,33 @@ public:
 class CSelectObject : public EffectObjectBase {
 public:
     CSelectObject() {}
-    virtual ~CSelectObject();
+    virtual void prepare_render_transform();
+    virtual void initialize_effect_action();
 };
 
 class InfoEffectObject : public EffectObjectBase {
 public:
     InfoEffectObject() {}
-    virtual ~InfoEffectObject();
+    virtual void update_slot_28();
+    virtual void prepare_render_transform();
+    virtual void initialize_effect_action();
 
     unsigned unknown_170;
     unsigned unknown_174;
+};
+
+class WeatherEffectObject : public EffectObjectBase {
+public:
+    virtual void update_slot_28();
+    virtual void initialize_effect_action();
+    unsigned char unknown_170[0x10];
+};
+
+class EffectObject : public EffectObjectBase {
+public:
+    virtual void update_slot_28();
+    virtual void initialize_effect_action();
+    unsigned char unknown_170[8];
 };
 
 typedef char EffectObjectBase_size_must_be_0x170[
@@ -48,6 +75,8 @@ typedef char EffectObjectBase_state_offset_must_be_0x158[
     offsetof(EffectObjectBase, state_000) == 0x158 ? 1 : -1];
 typedef char EffectObjectBase_handle_offset_must_be_0x15c[
     offsetof(EffectObjectBase, handle_token_004) == 0x15c ? 1 : -1];
+typedef char EffectObjectBase_tree_offset[offsetof(EffectObjectBase, sequence_tree_160) == 0x160 ? 1 : -1];
+typedef char EffectObjectBase_block_offset[offsetof(EffectObjectBase, sequence_168) == 0x168 ? 1 : -1];
 typedef char EffectObjectBase_context_offset_must_be_0x164[
     offsetof(EffectObjectBase, context_164) == 0x164 ? 1 : -1];
 typedef char EffectObjectBase_layer_offset_must_be_0x16c[
@@ -56,3 +85,5 @@ typedef char CSelectObject_size_must_be_0x170[
     sizeof(CSelectObject) == 0x170 ? 1 : -1];
 typedef char InfoEffectObject_size_must_be_0x178[
     sizeof(InfoEffectObject) == 0x178 ? 1 : -1];
+typedef char WeatherEffectObjectSize[sizeof(WeatherEffectObject) == 0x180 ? 1 : -1];
+typedef char EffectObjectSize[sizeof(EffectObject) == 0x178 ? 1 : -1];

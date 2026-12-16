@@ -22,7 +22,6 @@ struct InfoManagerPhaseView {
     InfoManagerPhaseCallback *vtable_00;
 };
 
-BattleObjectManager *g_battle_object_manager;
 FighterPhaseContext *g_fighter_phase_context;
 EffectSink *g_effect_sink;
 PhaseStaticService g_battle_phase_static_service = {

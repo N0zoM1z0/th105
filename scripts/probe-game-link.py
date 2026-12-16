@@ -90,6 +90,35 @@ battle/BattleEffectBootstrap.cpp
 battle/BattleBaseEffectLifetime.cpp
 battle/EffectResourceLoading.cpp
 battle/EffectResourceGroupLifetime.cpp
+battle/EffectManagerLifetime.cpp
+battle/EffectManagerSpawn.cpp
+battle/EffectManagerVirtuals.cpp
+battle/EffectObjectManagerBase.cpp
+battle/InfoEffectObjectManagerBase.cpp
+battle/EffectObjectManagerTrackedList.cpp
+battle/EffectObjectManagerRelease.cpp
+battle/EffectHandlePoolAcquire.cpp
+battle/WeatherEffectPoolAcquire.cpp
+battle/EffectAnimationSequenceVirtuals.cpp
+battle/InfoEffectManager.cpp
+battle/InfoEffectVisual.cpp
+battle/InfoEffectUpdate.cpp
+battle/WeatherEffectActionEntry.cpp
+battle/WeatherEffectUpdate.cpp
+battle/EffectObjectActionEntry.cpp
+battle/EffectObjectUpdate.cpp
+battle/CollisionList.cpp
+battle/SystemEffectTrackedRelease.cpp
+battle/BattleSetupStateStorage.cpp
+battle/BattleSetupStateHelpers.cpp
+battle/BattleRenderHelpers.cpp
+battle/BattleBackgroundLayout.cpp
+battle/FighterLandingTransition.cpp
+battle/FighterGates.cpp
+battle/StageGeometry.cpp
+characters/CHandleManagerEx.cpp
+characters/AnimationSequenceVirtuals.cpp
+characters/CharacterObjectRuntime.cpp
 battle/FighterPatResourceLoading.cpp
 battle/PatRecordLifetime.cpp
 assets/PatFileReaderOwner.cpp
@@ -159,6 +188,13 @@ battle/ScriptNextCommand.cpp
 battle/EffectSpriteTransforms.cpp
 battle/EffectSpriteScaleXYZ.cpp
 battle/AnimationSpriteFrame.cpp
+battle/AnimationSpriteUv.cpp
+battle/AnimationRenderMain.cpp
+battle/AnimationRenderTransforms.cpp
+battle/AnimationRenderColor.cpp
+battle/AnimationAuxiliaryRender.cpp
+battle/SpriteRenderEffects.cpp
+battle/SpriteRenderLumaAlpha.cpp
 ui/SelectObjectTransform.cpp
 battle/SpriteRenderFinalizer.cpp
 battle/SpriteTextureWrapper.cpp
@@ -282,6 +318,54 @@ LINK_ALIASES = (
     ('?g_scene_renderer@th105@@3PAUBattleNetworkUpdateRenderer@1@A',
      '?g_scene_renderer@th105@@3PAUSceneRendererView@1@A'),  # 0x006FBCA4
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0
+    ('?set_action@AnimationObject@@UAEXF@Z',
+     '?set_action@AnimationSequenceObjectView@th105@@QAEXF@Z'),  # 0x00435200
+    ('?set_action_sequence@AnimationObject@@UAEXFH@Z',
+     '?set_action_sequence@AnimationSequenceObjectView@th105@@QAEXFH@Z'),  # 0x00435220
+    ('?apply_current_frame@AnimationObject@@QAEXXZ',
+     '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
+    ('?apply_current_frame@AnimationSequenceObjectView@th105@@QAEHXZ',
+     '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
+    ('?prepare_render_transform@CSelectObject@@UAEXXZ',
+     '?prepare_select_transform@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x0041FAD0
+    ('?update_slot_28@InfoEffectObject@@UAEXXZ', '?update_65cb40@InfoEffectUpdateView@th105@@QAEXXZ'),
+    ('?prepare_render_transform@InfoEffectObject@@UAEXXZ', '?transform@InfoEffectVisualView@th105@@QAEXXZ'),
+    ('?initialize_effect_action@InfoEffectObject@@UAEXXZ', '?initialize_action@InfoEffectVisualView@th105@@QAEXXZ'),
+    ('?update_slot_28@WeatherEffectObject@@UAEXXZ', '?update_663b70@WeatherEffectUpdateView@th105@@QAEXXZ'),
+    ('?initialize_effect_action@WeatherEffectObject@@UAEXXZ',
+     '?initialize_action_664e10@WeatherEffectEntryView@th105@@QAEXXZ'),
+    ('?update_slot_28@EffectObject@@UAEXXZ', '?update_659aa0@EffectObjectUpdateView@th105@@QAEXXZ'),
+    ('?initialize_effect_action@EffectObject@@UAEXXZ', '?initialize_action_65bf90@EffectObjectEntryView@th105@@QAEXXZ'),
+    ('?prepare_render_transform@InfoEffectVisualView@th105@@QAEXXZ',
+     '?prepare_render_transform@AnimationObject@@UAEXXZ'),  # 0x00435360
+    ('?advance_frame_and_dispatch@WeatherEffectUpdateView@th105@@QAEEXZ',
+     '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
+    ('?advance_frame_and_dispatch@EffectObjectUpdateView@th105@@QAEEXZ',
+     '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
+    ('?advance_frame_and_dispatch@InfoEffectUpdateView@th105@@QAEEXZ',
+     '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
+    ('?set_components@WeatherMotionView@th105@@QAEXMM@Z',
+     '?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z'),  # 0x00435160
+    ('?set_components@EffectObjectMotionView@th105@@QAEXMM@Z',
+     '?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z'),  # 0x00435160
+    ('?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z',
+     '?set_sprite_uv_size@AnimationRenderObjectView@th105@@QAEXMM@Z'),  # 0x00435520
+    ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',
+     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+    ('?dispatch_indexed_event_member@InfoEffectUpdateView@th105@@QAEXI@Z',
+     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+    ('?dispatch_indexed_event_member@EffectObjectEntryView@th105@@QAEXI@Z',
+     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+    ('?dispatch_indexed_event_member@EffectObjectUpdateView@th105@@QAEXI@Z',
+     '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z'),  # 0x004359F0
+    ('?g_info_visual_manager@th105@@3PAUInfoVisualManagerView@1@A',
+     '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
+    ('?g_battle_background_layout@th105@@3UBattleBackgroundLayoutView@1@A',
+     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
+    ('?g_battle_background_layout@th105@@3UBattleBackgroundLayoutRenderView@1@A',
+     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
+    ('?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A',
+     '?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A'),  # 0x006FBCA0
     ('?configure_session_input_slots@LoadingPlayer2InputView@th105@@QAEXCC@Z',
      '?configure_session_input_slots@BattleInputSlotConfigView@th105@@QAEXCC@Z'),  # 0x0042C4D0
     ('?configure_watch_player_42bc40@LoadingPlayer2InputView@th105@@QAEXCPAUMatchSetup@2@@Z',

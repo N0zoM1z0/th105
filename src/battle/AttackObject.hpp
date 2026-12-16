@@ -36,14 +36,37 @@ public:
             pointer_154 = 0;
         }
     }
-    virtual void unknown_vslot_04();
-    virtual void set_action(int action_id);
-    virtual void unknown_vslot_0c();
+    virtual void set_action_sequence(short action, int sequence);
+    virtual void set_action(short action);
+    virtual void select_sequence(int sequence) = 0;
+    virtual void reset_sequence() = 0;
+    virtual unsigned char next_sequence_block() = 0;
+    virtual void previous_sequence_block() = 0;
+    virtual void set_sequence_frame(short frame) = 0;
+    virtual unsigned char next_sequence_frame() = 0;
+    virtual void previous_sequence_frame() = 0;
+    virtual void update_slot_28() = 0;
+    virtual void render_main();
+    virtual void render_to_battle_scene();
+    virtual void prepare_render_transform();
+    virtual void render_color_mode();
+    void apply_current_frame();
 
     unsigned owner_field_000;
     unsigned char flag_004;
     unsigned char flag_005;
-    unsigned char unknown_006[0x1e];
+    unsigned char unknown_006[2];
+    float battle_y_offset_138;
+    short action_id_13c;
+    short sequence_index_13e;
+    short frame_index_140;
+    short frame_timer_142;
+    int time_counter_144;
+    short frame_count_148;
+    short field_14a;
+    short frame_limit_14c;
+    short field_14e;
+    void *frame_150;
     // Owned by replace_auxiliary_sprite45CD70:0x108, with CSpriteEx at zero.
     th105::AuxiliarySpriteRuntimeView *pointer_154;
 };
@@ -116,9 +139,16 @@ class AttackObject : public AnimationObject {
 public:
     AttackObject();
     virtual ~AttackObject() throw();
-    virtual void unknown_vslot_04();
-    virtual void set_action(int action_id);
-    virtual void unknown_vslot_0c();
+    virtual void set_action_sequence(short action, int sequence);
+    virtual void set_action(short action);
+    virtual void select_sequence(int sequence);
+    virtual void reset_sequence();
+    virtual unsigned char next_sequence_block();
+    virtual void previous_sequence_block();
+    virtual void set_sequence_frame(short frame);
+    virtual unsigned char next_sequence_frame();
+    virtual void previous_sequence_frame();
+    virtual int finalize_action() = 0;
 
     AttackObjectState state_158;
 };
@@ -133,6 +163,8 @@ typedef char AnimationObject_effect_offset_must_be_0x04[
     offsetof(AnimationObject, effect_000) == 0x04 ? 1 : -1];
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[
     offsetof(AnimationObject, flag_004) == 0x134 ? 1 : -1];
+typedef char AnimationObject_action_offset[offsetof(AnimationObject, action_id_13c) == 0x13c ? 1 : -1];
+typedef char AnimationObject_frame_offset[offsetof(AnimationObject, frame_150) == 0x150 ? 1 : -1];
 typedef char AnimationObject_pointer_offset_must_be_0x154[
     offsetof(AnimationObject, pointer_154) == 0x154 ? 1 : -1];
 typedef char AnimationObject_size_must_be_0x158[

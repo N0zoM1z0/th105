@@ -5579,10 +5579,10 @@ rel32_targets = [
 
 [[units.cross-v106a-info-effect-manager.functions]]
 address = "0x0046F900"
-symbol_base = "load_effect_resource_and_preallocate_46f900"
+symbol_base = "?load_effect_resource_and_preallocate@?$CEffectManager@VInfoEffectObject@@@@UAEXPBDI@Z"
 rel32_targets = [
-  "?load_effect_resource_437ec0@InfoEffectManagerSpawnView@th105@@QAEHPBD@Z=0x00437EC0",
-  "?preallocate_46f3d0@InfoEffectObjectPoolView@th105@@QAEXI@Z=0x0046F3D0",
+  "?load_effect_resource@IEffectManager@@QAEXPBD@Z=0x00437EC0",
+  "?preallocate_object_pool@?$TObjectManagerBase@VInfoEffectObject@@VEffectObjectBase@@@@QAEXI@Z=0x0046F3D0",
 ]
 
 [units.cross-v106a-info-effect-object-manager-base]
@@ -9419,7 +9419,7 @@ notes = "Exact 439-byte and 456-byte roster render-transform virtuals. Const ref
 
 [[units.gpt-web-animation-render-transforms.functions]]
 address = "0x00435360"
-symbol_base = "?prepare_render_transform@AnimationRenderObjectView@th105@@QAEXXZ"
+symbol_base = "?prepare_render_transform@AnimationObject@@UAEXXZ"
 rel32_targets = [
   "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
   "?scale_x@CSpriteEx@@QAEXM@Z=0x004074A0",
@@ -9435,7 +9435,7 @@ dir32_targets = [
 
 [[units.gpt-web-animation-render-transforms.functions]]
 address = "0x00435740"
-symbol_base = "?render_to_battle_scene@AnimationRenderObjectView@th105@@QAEXXZ"
+symbol_base = "?render_to_battle_scene@AnimationObject@@UAEXXZ"
 rel32_targets = [
   "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
   "?scale_x@CSpriteEx@@QAEXM@Z=0x004074A0",
@@ -9448,7 +9448,7 @@ rel32_targets = [
   "?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0",
 ]
 dir32_targets = [
-  "?g_battle_object_manager@th105@@3PAUBattleObjectManagerRenderView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
+  "?g_battle_object_manager_render@th105@@3PAUBattleObjectManagerRenderView@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_battle_background_layout@th105@@3UBattleBackgroundLayoutRenderView@1@A=?g_global_battle_setup_state@th105@@3PAEA",
 ]
 
@@ -9462,9 +9462,9 @@ notes = "RTTI/vtable-owned AnimationObject shared render orchestrator. Preserves
 
 [[units.cross-v106a-animation-render-main.functions]]
 address = "0x00435280"
-symbol_base = "?render_main@AnimationRenderObjectView@th105@@UAEXXZ"
+symbol_base = "?render_main@AnimationObject@@UAEXXZ"
 rel32_targets = [
-  "?render_auxiliary@AuxiliarySpriteRenderView@th105@@QAEXXZ=0x00434F30",
+  "?render_auxiliary@AuxiliarySpriteRuntimeView@th105@@QAEXXZ=0x00434F30",
   "?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0",
   "?apply_render_mode@RenderModeManager@th105@@QAEHHE@Z=0x00404A90",
 ]
@@ -9483,7 +9483,7 @@ notes = "RTTI/vtable-owned AnimationObject color/effect render switch. Reviewed 
 
 [[units.cross-v106a-animation-render-color.functions]]
 address = "0x00435540"
-symbol_base = "?render_color_mode@AnimationRenderObjectView@th105@@UAEXXZ"
+symbol_base = "?render_color_mode@AnimationObject@@UAEXXZ"
 rel32_targets = [
   "?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0",
   "?render_rgb@SpriteRenderEffectView@th105@@QAEXMMM@Z=0x006654D0",
@@ -9511,7 +9511,7 @@ address = "0x006654D0"
 symbol_base = "?render_rgb@SpriteRenderEffectView@th105@@QAEXMMM@Z"
 rel32_targets = ["?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0"]
 dir32_targets = [
-  "?g_render_effect_service@th105@@3PAUD3DXEffectInterface@1@A=?g_render_effect_service@th105@@3PAURenderEffectService@1@A",
+  "?g_battle_effect@th105@@3VBattleBaseEffect@1@A=?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A",
   "??_C@_06EELLHCJD@v4Arg0?$AA@=??_C@_06EELLHCJD@v4Arg0?$AA@",
 ]
 
@@ -9520,7 +9520,7 @@ address = "0x006655A0"
 symbol_base = "?render_alpha_rgb@SpriteRenderEffectView@th105@@QAEXMMMM@Z"
 rel32_targets = ["?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0"]
 dir32_targets = [
-  "?g_render_effect_service@th105@@3PAUD3DXEffectInterface@1@A=?g_render_effect_service@th105@@3PAURenderEffectService@1@A",
+  "?g_battle_effect@th105@@3VBattleBaseEffect@1@A=?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A",
   "??_C@_06EELLHCJD@v4Arg0?$AA@=??_C@_06EELLHCJD@v4Arg0?$AA@",
 ]
 
@@ -9529,7 +9529,7 @@ address = "0x00665650"
 symbol_base = "?render_luma@SpriteRenderEffectView@th105@@QAEXMMM@Z"
 rel32_targets = ["?finalize_render@CSpriteEx@@QAEXXZ=0x00407AD0"]
 dir32_targets = [
-  "?g_render_effect_service@th105@@3PAUD3DXEffectInterface@1@A=?g_render_effect_service@th105@@3PAURenderEffectService@1@A",
+  "?g_battle_effect@th105@@3VBattleBaseEffect@1@A=?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A",
   "??_C@_06EELLHCJD@v4Arg0?$AA@=??_C@_06EELLHCJD@v4Arg0?$AA@",
 ]
 
@@ -10686,24 +10686,24 @@ notes = "Current CSelectObject, WeatherEffectObject, EffectObject, and InfoEffec
 address = "0x00473950"
 symbol_base = "apply_sequence_frame"
 rel32_targets = [
-  "?apply_current_frame@EffectAnimationSequenceView@th105@@QAEHXZ=0x00436760",
+  "?apply_current_frame@AnimationObject@@QAEXXZ=0x00436760",
   "__invalid_parameter_noinfo=0x0068A143",
 ]
 
 [[units.cross-v106a-effect-animation-sequence-virtuals.functions]]
 address = "0x004739D0"
 symbol_base = "set_sequence_frame"
-rel32_targets = ["?apply_sequence_frame@EffectAnimationSequenceView@th105@@QAEHXZ=0x00473950"]
+rel32_targets = ["?apply_sequence_frame@EffectObjectBase@@QAEXXZ=0x00473950"]
 
 [[units.cross-v106a-effect-animation-sequence-virtuals.functions]]
 address = "0x004739F0"
 symbol_base = "next_sequence_frame"
-rel32_targets = ["?apply_sequence_frame@EffectAnimationSequenceView@th105@@QAEHXZ=0x00473950"]
+rel32_targets = ["?apply_sequence_frame@EffectObjectBase@@QAEXXZ=0x00473950"]
 
 [[units.cross-v106a-effect-animation-sequence-virtuals.functions]]
 address = "0x00473A40"
 symbol_base = "previous_sequence_frame"
-rel32_targets = ["?apply_sequence_frame@EffectAnimationSequenceView@th105@@QAEHXZ=0x00473950"]
+rel32_targets = ["?apply_sequence_frame@EffectObjectBase@@QAEXXZ=0x00473950"]
 
 [[units.cross-v106a-effect-animation-sequence-virtuals.functions]]
 address = "0x00473A70"
@@ -16974,7 +16974,7 @@ symbol_base = "?clear_context_if@EffectObjectBase@@QAEXH@Z"
 address = "0x00421AE0"
 symbol_base = "?render_if_layer@EffectObjectBase@@QAEXC@Z"
 rel32_targets = [
-  "?render_435280@EffectObjectBase@@QAEXXZ=0x00435280",
+  "?render_main@AnimationObject@@UAEXXZ=0x00435280",
 ]
 
 [[units.gpt-web-effect-manager-virtuals.functions]]
@@ -17006,12 +17006,12 @@ symbol_base = "?clear_effects_and_resources@?$CEffectManager@VCSelectObject@@@@U
 rel32_targets = [
   "?release_all_tracked_objects@?$TObjectManagerBase@VCSelectObject@@VEffectObjectBase@@@@QAEXXZ=0x0046EEB0",
   "_invalid_parameter_noinfo=0x0068A143",
-  "?release@EffectResourceManager@th105@@QAEXI@Z=0x00404D70",
+  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?_Xran@?$vector@IV?$allocator@I@std@@@std@@KAXXZ=0x0040C350",
   "?erase_range@EffectResourceVectorEraseView@@QAE?AV?$_Vector_iterator@IV?$allocator@I@std@@@std@@V23@0@Z=0x0040C270",
 ]
 dir32_targets = [
-  "?g_effect_resource_manager@th105@@3VEffectResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
+  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
 ]
 
 [[units.gpt-web-effect-manager-virtuals.functions]]
@@ -20846,7 +20846,7 @@ rel32_targets = [
   "?render_luma@SpriteRenderEffectView@th105@@QAEXMMM@Z=0x00665650",
 ]
 dir32_targets = [
-  "?g_render_effect_service@th105@@3PAUD3DXEffectInterface@1@A=?g_render_effect_service@th105@@3PAURenderEffectService@1@A",
+  "?g_battle_effect@th105@@3VBattleBaseEffect@1@A=?g_battle_effect@th105@@3UBattleEffectBootstrapView@1@A",
   "??_C@_06EELLHCJD@v4Arg0?$AA@=??_C@_06EELLHCJD@v4Arg0?$AA@",
   "??_C@_06FNKAEDNC@v4Arg1?$AA@=??_C@_06FNKAEDNC@v4Arg1?$AA@",
 ]

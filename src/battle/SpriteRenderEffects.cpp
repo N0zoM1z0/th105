@@ -9,7 +9,7 @@ void SpriteRenderEffectView::render_rgb(float red, float green, float blue)
         return;
     }
     float value[4] = {red, green, blue, 0.0f};
-    RenderEffectService *const service = g_render_effect_service;
+    RenderEffectService *const service = g_battle_effect.effect();
     service->SetVector("v4Arg0", reinterpret_cast<const D3DXVECTOR4 *>(value));
     service->CommitChanges();
     service->Begin(0, 0);
@@ -24,7 +24,7 @@ void SpriteRenderEffectView::render_alpha_rgb(
 {
     if (alpha != 0.0f) {
         float value[4] = {red, green, blue, alpha};
-        RenderEffectService *const service = g_render_effect_service;
+        RenderEffectService *const service = g_battle_effect.effect();
         service->SetVector("v4Arg0", reinterpret_cast<const D3DXVECTOR4 *>(value));
         service->CommitChanges();
         service->Begin(0, 0);
@@ -40,7 +40,7 @@ void SpriteRenderEffectView::render_alpha_rgb(
 void SpriteRenderEffectView::render_luma(float red, float green, float blue)
 {
     float value[4] = {red, green, blue, 0.0f};
-    RenderEffectService *const service = g_render_effect_service;
+    RenderEffectService *const service = g_battle_effect.effect();
     service->SetVector("v4Arg0", reinterpret_cast<const D3DXVECTOR4 *>(value));
     service->CommitChanges();
     service->Begin(0, 0);

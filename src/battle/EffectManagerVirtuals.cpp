@@ -1,91 +1,27 @@
 #include "EffectManager.hpp"
-#include "characters/CharacterObject.hpp"
+#include "EffectObjectHierarchy.hpp"
 #include "EffectManagerTrackedState.hpp"
+#include "ui/Title.hpp"
 
 #include <list>
 
-
-// Current RTTI places the polymorphic animation base first and the
-// non-polymorphic CObjectBase handle state at +0x158.  That real secondary
-// base is also why VC8 uses the two-dword {code,this-adjustor} member-pointer
-// representation in the effect-manager iterators.  Its class-typed handle
-// token matters: binding it to a const unsigned reference in update_and_prune
-// gives the target's register order in the inlined list erase.
-class EffectAnimationBase158 {
-public:
-    virtual void slot_00();
-    virtual void slot_04();
-    virtual void slot_08();
-    virtual void slot_0c();
-    virtual void slot_10();
-    virtual void slot_14();
-    virtual void slot_18();
-    virtual void slot_1c();
-    virtual void slot_20();
-    virtual void slot_24();
-    virtual void update_slot_28();
-
-    unsigned char unknown_004[0x154];
-};
-
-
-class EffectObjectBase : public EffectAnimationBase158,
-                         public CObjectBase {
-public:
-    virtual void update_slot_28();
-
-    unsigned unknown_160;
-    int context_164;
-    unsigned unknown_168;
-    signed char render_layer_16c;
-    unsigned char unknown_16d[3];
-
-    void render_435280();
-    void render_if_layer(signed char layer);
-    void clear_context_if(int context);
-};
-
-
-typedef char EffectAnimationBase_size_must_be_0x158[
-    sizeof(EffectAnimationBase158) == 0x158 ? 1 : -1];
-typedef char EffectObjectBase_state_offset_must_be_0x158[
-    offsetof(EffectObjectBase, state_000) == 0x158 ? 1 : -1];
-typedef char EffectObjectBase_handle_offset_must_be_0x15c[
-    offsetof(EffectObjectBase, handle_token_004) == 0x15c ? 1 : -1];
-typedef char EffectObjectBase_context_offset_must_be_0x164[
-    offsetof(EffectObjectBase, context_164) == 0x164 ? 1 : -1];
-typedef char EffectObjectBase_layer_offset_must_be_0x16c[
-    offsetof(EffectObjectBase, render_layer_16c) == 0x16c ? 1 : -1];
-
-
-namespace th105 {
-
-class EffectResourceManager {
-public:
-    void release(unsigned resource_id);
-};
-
-extern EffectResourceManager g_effect_resource_manager;
-
-} // namespace th105
-
-
-// The shipped manager TU keeps checked vector::erase(first,last) out of line.
-// This declaration-only derived view preserves the real VC8 vector iterator
-// ABI while keeping that translation-unit visibility boundary explicit.
+// The shipped manager calls checked vector::erase out of line.
 class EffectResourceVectorEraseView : public std::vector<unsigned> {
 public:
-    iterator erase_range(iterator first, iterator last);
+    __declspec(noinline) iterator erase_range(iterator first, iterator last);
 };
 
-
-
+EffectResourceVectorEraseView::iterator
+EffectResourceVectorEraseView::erase_range(iterator first, iterator last)
+{
+    return erase(first, last);
+}
 
 
 void EffectObjectBase::render_if_layer(signed char layer)
 {
     if (layer == render_layer_16c)
-        render_435280();
+        AnimationObject::render_main();
 }
 
 
@@ -161,7 +97,7 @@ void CEffectManager<ObjectType>::clear_effects_and_resources()
 {
     TObjectManagerBase<ObjectType, EffectObjectBase>::release_all_tracked_objects();
     for (unsigned i = 0; i < resources_64.size(); ++i)
-        th105::g_effect_resource_manager.release(resources_64.at(i));
+        th105::g_title_resource_manager.release_title_resource_handle(resources_64.at(i));
     EffectResourceVectorEraseView &resources =
         reinterpret_cast<EffectResourceVectorEraseView &>(resources_64);
     resources.erase_range(resources.begin(), resources.end());
@@ -216,12 +152,20 @@ TH105_INSTANTIATE_EFFECT_LOAD(EffectObject);
 #undef TH105_INSTANTIATE_EFFECT_LOAD
 
 
-template void CEffectManager<CSelectObject>::clear_effects_and_resources();
-template void CEffectManager<CSelectObject>::release_all_effects();
-template void CEffectManager<CSelectObject>::update_effects();
-template void CEffectManager<CSelectObject>::render_effects_for_layer(signed char);
-template void CEffectManager<CSelectObject>::on_effect_manager_idle();
-template void CEffectManager<CSelectObject>::clear_effect_context(int);
+#define TH105_INSTANTIATE_EFFECT_VIRTUALS(ObjectType) \
+    template void CEffectManager<ObjectType>::clear_effects_and_resources(); \
+    template void CEffectManager<ObjectType>::release_all_effects(); \
+    template void CEffectManager<ObjectType>::update_effects(); \
+    template void CEffectManager<ObjectType>::render_effects_for_layer(signed char); \
+    template void CEffectManager<ObjectType>::on_effect_manager_idle(); \
+    template void CEffectManager<ObjectType>::clear_effect_context(int)
+
+TH105_INSTANTIATE_EFFECT_VIRTUALS(CSelectObject);
+TH105_INSTANTIATE_EFFECT_VIRTUALS(WeatherEffectObject);
+TH105_INSTANTIATE_EFFECT_VIRTUALS(EffectObject);
+TH105_INSTANTIATE_EFFECT_VIRTUALS(InfoEffectObject);
+
+#undef TH105_INSTANTIATE_EFFECT_VIRTUALS
 
 template void TObjectManagerBase<CSelectObject, EffectObjectBase>::update_and_prune(
     void (EffectObjectBase::*)());

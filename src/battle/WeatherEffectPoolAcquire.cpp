@@ -5,19 +5,6 @@
 #include <new>
 #include <string.h>
 
-// Complete allocation extents observed at 437520/4379D0. The inherited
-// hierarchy supplies the native primary vptr and +158/+15C handle state.
-// Unknown tail storage is left uninitialized, as in the target.
-class WeatherEffectObject : public EffectObjectBase {
-public:
-    unsigned char unknown_170[0x10];
-};
-class EffectObject : public EffectObjectBase {
-public:
-    unsigned char unknown_170[8];
-};
-typedef char WeatherSize[sizeof(WeatherEffectObject)==0x180?1:-1];
-typedef char EffectSize[sizeof(EffectObject)==0x178?1:-1];
 namespace {
 class PoolLockGuard {
 public:

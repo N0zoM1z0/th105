@@ -1,13 +1,36 @@
 #include "CollisionList.hpp"
 
+#include <new>
+
 namespace th105 {
 
-void * __cdecl operator_new(unsigned size);
+CollisionListNode *CollisionList::buy_sentinel()
+{
+    CollisionListNode *node = new CollisionListNode;
+    node->next = node;
+    node->previous = node;
+    return node;
+}
+
+CollisionList::~CollisionList() throw()
+{
+    CollisionListNode *node = sentinel->next;
+    sentinel->next = sentinel;
+    sentinel->previous = sentinel;
+    count = 0;
+    while (node != sentinel) {
+        CollisionListNode *next = node->next;
+        delete node;
+        node = next;
+    }
+    delete sentinel;
+    sentinel = 0;
+}
 
 void * __cdecl create_collision_list_sentinel()
 {
     CollisionListNode *node =
-        static_cast<CollisionListNode *>(operator_new(12));
+        static_cast<CollisionListNode *>(::operator new(sizeof(CollisionListNode)));
     if (node != 0) {
         node->next = node;
     }
@@ -23,7 +46,7 @@ CollisionListNode * __stdcall create_collision_list_node(
     void **payload)
 {
     CollisionListNode *node =
-        static_cast<CollisionListNode *>(operator_new(12));
+        static_cast<CollisionListNode *>(::operator new(sizeof(CollisionListNode)));
     if (node != 0) {
         node->next = next;
     }

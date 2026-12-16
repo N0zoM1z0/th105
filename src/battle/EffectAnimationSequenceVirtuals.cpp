@@ -1,24 +1,25 @@
-#include "EffectAnimationSequenceVirtuals.hpp"
+#include "EffectObjectHierarchy.hpp"
 
-namespace th105 {
+using th105::EffectResourceGroup;
+using th105::FrameData;
 
-int EffectAnimationSequenceView::apply_sequence_frame()
+void EffectObjectBase::apply_sequence_frame()
 {
     EffectResourceGroup *const block = sequence_168;
     unsigned int const index = static_cast<unsigned int>(frame_index_140);
     frame_150 = &block->frames_04[index];
     frame_timer_142 = 0;
-    frame_limit_14c = static_cast<short>(frame_150->duration_bits_08);
-    return apply_current_frame();
+    frame_limit_14c = static_cast<short>(static_cast<FrameData *>(frame_150)->duration_bits_08);
+    apply_current_frame();
 }
 
-int EffectAnimationSequenceView::set_sequence_frame(short frame)
+void EffectObjectBase::set_sequence_frame(short frame)
 {
     frame_index_140 = frame;
-    return apply_sequence_frame();
+    apply_sequence_frame();
 }
 
-unsigned char EffectAnimationSequenceView::next_sequence_frame()
+unsigned char EffectObjectBase::next_sequence_frame()
 {
     frame_index_140 = static_cast<short>(
         (frame_index_140 + 1) % frame_count_148);
@@ -26,14 +27,14 @@ unsigned char EffectAnimationSequenceView::next_sequence_frame()
     return frame_index_140 == 0 && sequence_168->suppress_wrap_signal_14 == 0;
 }
 
-int EffectAnimationSequenceView::previous_sequence_frame()
+void EffectObjectBase::previous_sequence_frame()
 {
     frame_index_140 = static_cast<short>(
         (frame_index_140 + frame_count_148 - 1) % frame_count_148);
-    return apply_sequence_frame();
+    apply_sequence_frame();
 }
 
-unsigned char EffectAnimationSequenceView::next_sequence_block()
+unsigned char EffectObjectBase::next_sequence_block()
 {
     EffectResourceGroup *block = sequence_168;
     if (block->next_1c != 0) {
@@ -52,7 +53,7 @@ unsigned char EffectAnimationSequenceView::next_sequence_block()
     return 0;
 }
 
-int EffectAnimationSequenceView::previous_sequence_block()
+void EffectObjectBase::previous_sequence_block()
 {
     EffectResourceGroup *block = sequence_168;
     if (block->previous_18 != 0) {
@@ -62,10 +63,10 @@ int EffectAnimationSequenceView::previous_sequence_block()
     }
     block = sequence_168;
     frame_count_148 = static_cast<short>(block->frames_04.size());
-    return set_sequence_frame(0);
+    set_sequence_frame(0);
 }
 
-int EffectAnimationSequenceView::select_sequence(int sequence)
+void EffectObjectBase::select_sequence(int sequence)
 {
     int const key = action_id_13c;
     sequence_168 = sequence_tree_160->find(key)->second;
@@ -77,10 +78,10 @@ int EffectAnimationSequenceView::select_sequence(int sequence)
     }
     EffectResourceGroup *const block = sequence_168;
     frame_count_148 = static_cast<short>(block->frames_04.size());
-    return set_sequence_frame(0);
+    set_sequence_frame(0);
 }
 
-int EffectAnimationSequenceView::reset_sequence()
+void EffectObjectBase::reset_sequence()
 {
     sequence_index_13e = 0;
     time_counter_144 = 0;
@@ -88,7 +89,5 @@ int EffectAnimationSequenceView::reset_sequence()
     sequence_168 = sequence_tree_160->find(key)->second;
     EffectResourceGroup *const block = sequence_168;
     frame_count_148 = static_cast<short>(block->frames_04.size());
-    return set_sequence_frame(0);
+    set_sequence_frame(0);
 }
-
-} // namespace th105

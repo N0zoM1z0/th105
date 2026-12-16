@@ -1,22 +1,7 @@
 #include "RosterObjectPools.hpp"
 #include "TObjectManagerBase.hpp"
 #include "battle/EffectObjectHierarchy.hpp"
-
-
-class WeatherEffectObject {
-public:
-    virtual ~WeatherEffectObject();
-};
-
-class EffectObject {
-public:
-    virtual ~EffectObject();
-};
-
-class SystemEffectObject {
-public:
-    virtual ~SystemEffectObject();
-};
+#include "battle/SystemEffectObject.hpp"
 
 
 template <typename ObjectType>
@@ -92,5 +77,9 @@ TH105_INSTANTIATE_HANDLE_MANAGER(EffectObject);
 TH105_INSTANTIATE_HANDLE_MANAGER(SystemEffectObject);
 
 template void CHandleManagerEx<SystemEffectObject>::release_handle(unsigned);
+template void CHandleManagerEx<CSelectObject>::release_handle(unsigned);
+template void CHandleManagerEx<WeatherEffectObject>::release_handle(unsigned);
+template void CHandleManagerEx<EffectObject>::release_handle(unsigned);
+template void CHandleManagerEx<InfoEffectObject>::release_handle(unsigned);
 
 #undef TH105_INSTANTIATE_HANDLE_MANAGER
