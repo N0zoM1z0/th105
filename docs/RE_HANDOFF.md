@@ -11,7 +11,7 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 21
+The latest VC8 SP1 `/GL` compile succeeded. LTCG failed with `LNK1120: 13
 unresolved externals`; **no rebuilt game EXE exists**. The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -20,9 +20,9 @@ pinned PNG/zlib/Xiph inputs and short COFF Direct3D imports. `TextureLoaderRunti
 already includes `SpriteTextureSetup.cpp` via `DesignBaseLoadLinked.cpp`; do not
 add a second copy. Ending now uses one `0x98` scene class from allocation
 through update, render, and teardown, with the same timeline owner as Opening.
-Its Story page loader resolves through the live phase block. Factory, lifetime,
-scene and page comparisons pass; Ending still needs the result menu at
-`0x00445100`. The Watch constructor uses the live network session getter.
+Its Story page loader resolves through the live phase block and its result menu
+at `0x00445100` now resolves to the native `CMenuEnd`. The Watch constructor uses
+the live network session getter.
 `CLoadingWatch`
 now uses one `0xA4` class from the factory through construction, input,
 rendering and teardown. Its affected comparisons pass, including all four
@@ -94,9 +94,12 @@ with the rebuilt binary separately from exact comparisons.
    scenario row parser, and result resource constructor compare exact.
    Collision, fighter phase, and SystemEffect providers now resolve. The
    application uses the exact Group A/Group B pair tests; the older duplicate
-   implementations were removed from `GeometryGroups.cpp`. The remaining
-   local-battle edges include the roster factory at `0x004642F0` and battle
-   menus. Network replay and Title/Select constructors also remain unresolved.
+   implementations were removed from `GeometryGroups.cpp`. The pause, practice,
+   continue and end menus now have native owners and linked replay save and
+   score display. The menu, continue reset, replay save, shared-event consumers
+   and profile key-config comparisons passed; see `build/game-link/battle-menus/`.
+   The roster factory at `0x004642F0`, profile character-select virtuals,
+   network replay and Title/Select menu constructors still need providers.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

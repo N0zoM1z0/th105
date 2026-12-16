@@ -29,7 +29,6 @@ class CMenuPractice : public Menu {
 public:
     explicit CMenuPractice(PracticeOwnerView *owner);
     virtual ~CMenuPractice();
-    virtual void unknown_menu_method();
     virtual bool update();
     virtual void render();
 

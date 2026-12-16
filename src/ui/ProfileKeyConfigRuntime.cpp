@@ -10,31 +10,12 @@
 namespace th105 {
 
 signed char __cdecl get_active_input_source_43b050();
-struct TitleResourceManagerValueView {
-    TextureHandleResult load_texture_value(
-        const char *path, unsigned int *width, unsigned int *height);
-};
-extern TitleResourceManagerValueView g_title_resource_manager_value;
-
 extern "C" CInputManager *g_active_menu_input;
 bool __cdecl is_menu_initial_press(
     unsigned char key, bool modifier0, bool modifier1, bool modifier2);
 void __cdecl dispatch_indexed_event(unsigned index);
 
-struct PlayerSlotKeyConfigSaveView {
-    void save_profile(const char *path);
-    void select_deck(unsigned char source);
-};
-
 void __cdecl rebind_selected_input_43b640(int slot, signed char prefer_other);
-
-struct PlayerSlotKeyConfigView {
-    unsigned char reserved_000[0x13c];
-    unsigned char alternate_13c;
-    unsigned char reserved_13d[3];
-    unsigned char keyboard_140[0x34];
-    unsigned char gamepad_174[0x34];
-};
 
 CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     : texture_3c(0), texture_e4(0)
@@ -42,17 +23,15 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     player_04 = player;
     input_slot_32c = input_slot;
     signed char source = get_active_input_source_43b050();
-    PlayerSlotKeyConfigView *slot =
-        reinterpret_cast<PlayerSlotKeyConfigView *>(player_04);
-
+    PlayerSlotRecord *slot = player_04;
     if (source == -1) {
-        memcpy(&character_2ec, slot->keyboard_140, 0x34);
+        memcpy(&character_2ec, &slot->primary, sizeof(slot->primary));
     } else {
-        memcpy(&character_2ec, slot->gamepad_174, 0x34);
+        memcpy(&character_2ec, &slot->secondary, sizeof(slot->secondary));
         character_2ec = source;
     }
 
-    alternate_320 = slot->alternate_13c;
+    alternate_320 = slot->flag_13c;
     state_328 = 1;
     count_324 = 0;
 
@@ -67,10 +46,10 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     objects_18c[2]->enabled = true;
     objects_18c[3]->enabled = true;
 
-    texture_3c = g_title_resource_manager_value.load_texture_value(
+    texture_3c = g_title_resource_manager.load_texture(
         "data/profile/keyconfig/010_KeyConfig_moji1.bmp", 0, 0).value;
     tile_40.set_texture(texture_3c, 0, 0, 64, 16);
-    texture_e4 = g_title_resource_manager_value.load_texture_value(
+    texture_e4 = g_title_resource_manager.load_texture(
         "data/profile/keyconfig/011_KeyConfig_moji2.bmp", 0, 0).value;
     tile_e8.set_texture(texture_e4, 0, 0, 64, 16);
 
@@ -160,24 +139,13 @@ bool CProfileKeyConfig::update()
             dispatch_indexed_event(0x28);
 
             if (character_2ec == -1)
-                memcpy(
-                    reinterpret_cast<PlayerSlotKeyConfigView *>(player_04)
-                        ->keyboard_140,
-                    &character_2ec,
-                    0x34);
+                memcpy(&player_04->primary, &character_2ec, sizeof(player_04->primary));
             else
-                memcpy(
-                    reinterpret_cast<PlayerSlotKeyConfigView *>(player_04)
-                        ->gamepad_174,
-                    &character_2ec,
-                    0x34);
-            reinterpret_cast<PlayerSlotKeyConfigView *>(player_04)
-                ->alternate_13c = alternate_320;
+                memcpy(&player_04->secondary, &character_2ec, sizeof(player_04->secondary));
+            player_04->flag_13c = alternate_320;
 
-            reinterpret_cast<PlayerSlotKeyConfigSaveView *>(player_04)
-                ->select_deck(static_cast<unsigned char>(character_2ec));
-            reinterpret_cast<PlayerSlotKeyConfigSaveView *>(player_04)
-                ->save_profile(0);
+            player_04->select_deck(character_2ec);
+            player_04->save_to_profile(0);
 
             if (input_slot_32c == 0) {
                 invalidate_selected_input(0);

@@ -9,6 +9,8 @@
 #include <cstring>
 #include <list>
 
+extern float stage_surface_heights[1280];
+
 namespace th105 {
 struct RoundFighterVirtual {
     virtual void slot00();
@@ -57,7 +59,6 @@ typedef char RoundPhaseLists_source[offsetof(BattlePhaseBlockRoundView,source_59
 typedef char RoundPhaseLists_dest[offsetof(BattlePhaseBlockRoundView,destination_5a4)==0x5a4?1:-1];
 extern int g_pair_state;
 extern unsigned char g_round_counter;
-extern float g_stage_surface_heights[1280];
 extern unsigned char g_global_battle_setup_state[];
 void __fastcall update_global_battle_setup_state_second(void *);
 void __cdecl set_session_setup_option(unsigned);
@@ -76,7 +77,7 @@ void ContinueOwnerRuntimeView::reset_battle_round_471180()
     frame_04 = 0;
     field_08 = 0;
     g_round_counter = 0;
-    std::memset(g_stage_surface_heights, 0, sizeof(g_stage_surface_heights));
+    std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
     post_8c->reset0c();
     fighter_0c->terminal_delay_4e8 = 3;
     if (reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)

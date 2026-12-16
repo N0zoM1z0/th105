@@ -1,4 +1,5 @@
 #include <string.h>
+#include "ConnectConfigFile.hpp"
 
 namespace th105 {
 
@@ -12,15 +13,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall GetPrivateProfileString
     const char *section, const char *key, const char *default_value,
     char *output, unsigned long output_size, const char *path);
 
-struct ConnectConfigIniView {
-    char path_buffer_000[260];
-
-    bool has_file_40f0b0(const char *path);
-    unsigned int read_uint_40f100(const char *section, const char *key);
-    unsigned long read_string_40f120(
-        const char *section, const char *key, char *output, unsigned long size);
-};
-
+ConnectConfigIniView g_connect_config_ini;
 typedef char ConnectConfigIniView_path_buffer_size[
     sizeof(((ConnectConfigIniView *)0)->path_buffer_000) == 260 ? 1 : -1];
 

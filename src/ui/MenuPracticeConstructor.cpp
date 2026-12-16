@@ -1,15 +1,15 @@
 // JP1.06a practice menu construction; ordinary ownership and temporary result.
 #include "ui/MenuPractice.hpp"
 #include "input/InputManager.hpp"
+#ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/MenuCursorBindings.cpp"
+#endif
+#ifndef TH105_DESIGN_LOOKUP_ELSEWHERE
 #include "ui/DesignObjectLookup.cpp"
+#endif
 namespace th105 {
 extern "C" CInputManager *g_active_menu_input;
 extern PracticeBattleSettingsView *g_practice_settings;
-struct TitleResourceManagerValueView {
- TextureHandleResult load_texture_value(const char *, unsigned *, unsigned *);
-};
-extern TitleResourceManagerValueView g_title_resource_manager_value;
 CMenuPractice::CMenuPractice(PracticeOwnerView *owner) : texture_0b4(0)
 {
     owner_284 = owner;
@@ -28,7 +28,7 @@ CMenuPractice::CMenuPractice(PracticeOwnerView *owner) : texture_0b4(0)
         }
     }
     unsigned width, height;
-    texture_0b4 = g_title_resource_manager_value.load_texture_value(
+    texture_0b4 = g_title_resource_manager.load_texture(
         "data/menu/practice/Weather_list.bmp", &width, &height).value;
     weather_tile_0b8.set_texture(texture_0b4, 0, 0, width, 24);
     guide_008.load(7);

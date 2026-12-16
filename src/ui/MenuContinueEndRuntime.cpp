@@ -1,6 +1,7 @@
 #include "ContinueOwnerRuntime.hpp"
-#include "DesignBaseLifetime.hpp"
-#include "Menu.hpp"
+#include "MenuContinueEnd.hpp"
+#include "SceneTransitionState.hpp"
+#include "config/GameConfig.hpp"
 #include "../input/InputSelection.hpp"
 
 #include <new>
@@ -18,69 +19,8 @@ extern "C" const char continue_count_prompt_format[];
 
 namespace th105 {
 
-struct ContinueGameConfigView {
-    unsigned char unknown_000[0x71];
-    unsigned char continue_flag_71;
-};
-
-struct ProfileFooterMemberView {
-    void render_profile_menu_footer();
-};
-
-ContinueGameConfigView *get_game_config_for_continue();
 void refresh_continue_network_state();
-void start_scene_fade_in(unsigned int color, int duration);
-void start_scene_fade_out(unsigned int color, int duration);
-// This caller consumes only AL. The canonical callee at 0x0043B2C0 keeps its
-// independently exact int return contract in SceneTransitionState.cpp.
-bool is_scene_fade_in_progress();
 void __cdecl install_menu_object(void *object);
-
-// Current call sites allocate 0x44 physical bytes before invoking the exact
-// CMenuEnd constructor at 0x00445100. This is an allocation-extent view only;
-// the named CMenuEnd prefix below remains the independently proved 0x40 bytes.
-struct CMenuEndDispatchView {
-    unsigned char observed_extent_00[0x44];
-    explicit CMenuEndDispatchView(void *owner);
-};
-
-class CMenuContinue : public Menu {
-public:
-    explicit CMenuContinue(void *owner);
-    virtual ~CMenuContinue();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
-
-private:
-    unsigned char state_04;
-    CDesignBase design_08;
-    void *owner_3c;
-};
-
-class CMenuEnd : public Menu {
-public:
-    explicit CMenuEnd(void *owner);
-    virtual ~CMenuEnd();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
-
-private:
-    void initialize_runtime_4404f0();
-    void hide_profile_message_43f8d0();
-
-    unsigned char state_04;
-    CDesignBase design_08;
-    void *owner_3c;
-};
-
-typedef char CMenuContinue_size_must_be_0x40[
-    sizeof(CMenuContinue) == 0x40 ? 1 : -1];
-typedef char CMenuEnd_size_must_be_0x40[
-    sizeof(CMenuEnd) == 0x40 ? 1 : -1];
-typedef char CMenuEndDispatchView_size_must_be_0x44[
-    sizeof(CMenuEndDispatchView) == 0x44 ? 1 : -1];
 
 bool CMenuContinue::update()
 {
@@ -128,7 +68,7 @@ bool CMenuContinue::update()
         case 2:
         case 4:
             set_session_setup_option(0);
-            install_menu_object(new CMenuEndDispatchView(owner));
+            install_menu_object(new CMenuEnd(owner));
             break;
         case 3:
             --owner->remaining_continues_a0;
@@ -142,7 +82,7 @@ bool CMenuContinue::update()
         state_04 = 13;
         break;
     case 13:
-        if (is_scene_fade_in_progress())
+        if (static_cast<unsigned char>(is_scene_fade_in_progress()))
             break;
         owner->reset_battle_round_471180();
         start_scene_fade_out(0xFF000000u, 60);
@@ -154,8 +94,7 @@ bool CMenuContinue::update()
 void CMenuContinue::render()
 {
     design_08.render();
-    reinterpret_cast<ProfileFooterMemberView *>(this)
-        ->render_profile_menu_footer();
+    render_profile_menu_footer();
 }
 
 bool CMenuEnd::update()
@@ -174,7 +113,7 @@ bool CMenuEnd::update()
         dispatch_indexed_event(0x28);
         if (get_session_setup_option() != 1)
             goto complete;
-        if (get_game_config_for_continue()->continue_flag_71 != 0) {
+        if (get_game_config()->continue_flag_71 != 0) {
             refresh_continue_network_state();
             goto complete;
         }
@@ -223,8 +162,7 @@ void CMenuEnd::render()
 {
     design_08.render();
     render_profile_tiles();
-    reinterpret_cast<ProfileFooterMemberView *>(this)
-        ->render_profile_menu_footer();
+    render_profile_menu_footer();
 }
 
 } // namespace th105

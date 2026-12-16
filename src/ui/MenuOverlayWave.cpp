@@ -1,7 +1,7 @@
 #include "Menu.hpp"
 #include "MenuConfigPresentation.cpp"
 #include "MenuCursor.hpp"
-#include "MenuPractice.hpp"
+#include "BattleMenuRender.cpp"
 #include "GuideOverlay.hpp"
 #include "Title.hpp"
 #include "UiPrimitives.hpp"
@@ -12,68 +12,6 @@
 extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
-
-struct BattleController;
-
-struct ProfileFooterMemberView {
-    void render_profile_menu_footer();
-};
-
-class CMenuBattle : public Menu {
-public:
-    explicit CMenuBattle(BattleController *owner);
-    virtual ~CMenuBattle();
-    virtual void unknown_menu_method();
-    virtual bool update();
-    virtual void render();
-
-private:
-    signed char state_04;
-    TitleDesignResource design_08;
-    UiDesignObject *items_3c[5];
-    MenuCursorState cursor_50;
-    std::vector<int> menu_entries_64;
-    BattleController *owner_74;
-};
-
-typedef char CMenuBattle_size_must_be_0x78[
-    sizeof(CMenuBattle) == 0x78 ? 1 : -1];
-
-CMenuBattle::~CMenuBattle()
-{
-    design_08.virtual_cleanup();
-}
-
-void CMenuBattle::render()
-{
-    UiDesignObject *item = items_3c[cursor_50.selection];
-    render_cursor(item->x, item->y + 4.0f + 4.0f, 256.0f);
-    design_08.render();
-    reinterpret_cast<ProfileFooterMemberView *>(this)
-        ->render_profile_menu_footer();
-}
-
-void CMenuPractice::render()
-{
-    MenuCursorState &cursor = field<MenuCursorState>(0x25c);
-    UiDesignObject **items = &field<UiDesignObject *>(0x194);
-    UiDesignObject *selected = items[cursor.selection];
-    render_cursor(selected->x, selected->y + 4.0f, 256.0f);
-
-    field<TitleDesignResource>(0x160).render();
-
-    std::vector<UiDesignObject *> *groups =
-        &field<std::vector<UiDesignObject *> >(0x1bc);
-    UiDesignObject *&y_source = groups[1][0];
-    UiDesignObject *&x_source = groups[1][0];
-    void *owner = field<void *>(0x04);
-    int row = *reinterpret_cast<int *>(
-        reinterpret_cast<unsigned char *>(owner) + 0x10);
-    weather_tile_0b8.render(
-        x_source->x + 18.0f, y_source->y, 0, row);
-
-    field<GuideOverlay>(0x08).render();
-}
 
 class CMenuConnect : public Menu {
 public:

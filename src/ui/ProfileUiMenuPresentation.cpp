@@ -32,7 +32,7 @@ void Menu::initialize_profile_menu()
     g_profile_global_cursor.page_size = 16;
 }
 
-void CProfileMenu::render_profile_menu_footer()
+void Menu::render_profile_menu_footer()
 {
     if (g_profile_message_main->enabled) {
         g_profile_footer_background.CDesignBase::render();
@@ -78,6 +78,27 @@ void Menu::render_profile_player_slot(
     player->sprite_004.render(
             static_cast<float>(anchor->x + 88.0 + x),
             static_cast<float>(anchor->y + 10.0 + y));
+}
+
+extern unsigned char g_round_counter;
+
+void Menu::render_profile_tiles()
+{
+    int i = 0;
+    signed char count = static_cast<signed char>(g_round_counter);
+    if (count <= 0)
+        return;
+    do {
+        if (i >= 32)
+            break;
+        float y = static_cast<float>(
+            static_cast<double>(i % 16) * 16.0 + 125.0);
+        float x = static_cast<float>(
+            static_cast<double>(i / 16) * 260.0 + 60.0);
+        g_profile_tile.render(x, y, 0, i);
+        ++i;
+        count = static_cast<signed char>(g_round_counter);
+    } while (i < count);
 }
 
 } // namespace th105

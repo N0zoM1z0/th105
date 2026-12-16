@@ -23,6 +23,7 @@ protected:
     void render_profile_player_slot(
         PlayerSlotRecord *player, float x, float y);
     void render_profile_tiles();
+    void render_profile_menu_footer();
     void show_profile_message(const char *message, bool alternate);
     void show_profile_result(const char *message);
     int select_profile(std::string *selected, std::string *alternate);

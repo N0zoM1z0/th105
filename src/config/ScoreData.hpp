@@ -4,6 +4,7 @@
 #include <vector>
 #include <map>
 #include <set>
+#include <string>
 
 namespace th105 {
 
@@ -35,6 +36,7 @@ struct ScoreData {
     void initialize_defaults_42ed70();
     void refresh_story_progress_42e3f0();
     void record_story_event_42e750(int event_id, int selected_column);
+    bool select_story_display_name(int character_key, std::string *output);
 
     unsigned char initialized_00;
     unsigned char unknown_01[3];

@@ -1,4 +1,7 @@
+#include "MenuContinueEnd.hpp"
 #include "battle/GameMode.hpp"
+#include "config/ScoreData.hpp"
+#include "ui/ProfileUiFont.hpp"
 #include "ui/Title.hpp"
 #include "ui/ProfileUiInfrastructure.hpp"
 
@@ -6,22 +9,10 @@
 
 namespace th105 {
 
-class CMenuEnd {
-public:
-    void initialize_runtime_4404f0();
-};
-
-struct ScoreDataEndView {
-    bool select_story_display_name(int character_key, std::string *output);
-    void persist_story_progress_42d3f0();
-};
-
-ScoreDataEndView *__cdecl get_score_data_end_view();
 int __cdecl selector_random_roll(int limit);
 
 extern unsigned char g_round_counter;
 extern DesignTextureHandle g_profile_back_texture;
-extern unsigned char g_profile_text_config[];
 
 void CMenuEnd::initialize_runtime_4404f0()
 {
@@ -56,7 +47,7 @@ void CMenuEnd::initialize_runtime_4404f0()
         do {
             if (index >= 32)
                 break;
-            if (get_score_data_end_view()->select_story_display_name(
+            if (get_score_data()->select_story_display_name(
                     character_keys[selector_random_roll(2)], &name)) {
                 text.append(name + "<br>", 0, static_cast<unsigned int>(-1));
             }
@@ -65,10 +56,10 @@ void CMenuEnd::initialize_runtime_4404f0()
     }
 
     unsigned int handle = g_title_resource_manager.create_text_texture(
-        text.c_str(), g_profile_text_config, 512, 512, 0, 0).value;
+        text.c_str(), &profile_editor_records, 512, 512, 0, 0).value;
     g_profile_back_texture = handle;
     g_profile_tile.set_texture(handle, 0, 0, 512, 16);
-    get_score_data_end_view()->persist_story_progress_42d3f0();
+    get_score_data()->persist_42d3f0();
 }
 
 } // namespace th105

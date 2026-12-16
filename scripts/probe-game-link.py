@@ -346,6 +346,7 @@ ui/ProfileList.cpp
 ui/CreateDefaultProfileForList.cpp
 library/UnsignedIntDeque.cpp
 input/GlobalInputStateFacade.cpp
+input/InputActiveSourceFacade.cpp
 battle/CommonSpellStorage.cpp
 battle/SpellCardCsvLoad.cpp
 battle/SpellCardParser.cpp
@@ -389,6 +390,27 @@ ui/MenuConfigConstructor.cpp
 ui/MenuConfigPresentation.cpp
 ui/MenuConfigUpdate.cpp
 ui/MenuConfigSecondary.cpp
+ui/BattleMenuConstructor.cpp
+ui/BattleMenuUpdate.cpp
+ui/BattleMenuRender.cpp
+ui/MenuPracticeConstructor.cpp
+ui/MenuPracticeRuntime.cpp
+ui/MenuPracticeUpdate.cpp
+ui/ProfileKeyConfigRuntime.cpp
+ui/ProfileKeyCapture.cpp
+ui/ProfileSubmenuLifetime.cpp
+ui/MenuContinueEndLifetime.cpp
+ui/MenuContinueEndRuntime.cpp
+ui/MenuEndInitialization.cpp
+ui/ContinueReplaySave.cpp
+ui/ConnectConfigFile.cpp
+config/ScoreDisplayName.cpp
+battle/BattleContinueRoundReset.cpp
+battle/SharedEventState.cpp
+battle/BattleInputRecordingSave.cpp
+battle/FixedSlotEnvelope.cpp
+battle/FixedSlotEnvelopeSerialize.cpp
+battle/ReplayFilename.cpp
 ui/ConfigClose.cpp
 ui/MenuMusicRuntime.cpp
 ui/MusicListLifetime.cpp
@@ -601,6 +623,41 @@ LINK_ALIASES = (
      '?consume_transition_code_458d90@ScenarioTransitionConsumeView@th105@@QAEHXZ'),  # 0x0045A360
     ('?install_menu_object_thunk@th105@@YAXPAX@Z',
      '?install_menu_object@th105@@YAXPAX@Z'),  # 0x0043B0F0
+    ('??0CMenuBattleDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
+     '??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z'),  # 0x00440B50
+    ('??0SceneExitTransition@th105@@QAE@PAUBattleController@1@@Z',
+     '??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z'),  # 0x00440B50
+    ('??0CMenuPracticeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
+     '??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z'),  # 0x00446170
+    ('??0CMenuEndDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
+     '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
+    ('??0CMenuEndArcadeDispatchView@th105@@QAE@PAUCBattleManager@1@@Z',
+     '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
+    ('??0EndMenu@th105@@QAE@PAUBattleController@1@@Z',
+     '??0CMenuEnd@th105@@QAE@PAX@Z'),  # 0x00445100
+    ('??0ContinueMenu@th105@@QAE@PAUBattleController@1@@Z',
+     '??0CMenuContinue@th105@@QAE@PAX@Z'),  # 0x00444E80
+    ('?message_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_message'),  # 0x0043F6E0
+    ('?confirmation_result@CMenuBattle@th105@@AAEHXZ', '_update_profile_confirmation'),  # 0x0043F870
+    ('?hide_profile_message_43f8d0@CMenuEnd@th105@@AAEXXZ',
+     '?hide_profile_message@th105@@YAXXZ'),  # 0x0043F8D0; receiver unused
+    ('?g_practice_settings@th105@@3PAUPracticeBattleSettingsView@1@A',
+     '?g_pair_input_state@th105@@3PAUPairInputState@1@A'),  # 0x006FA888
+    ('?g_player2_input_storage@th105@@3PAEA',
+     '?g_replay_storage_lifetime@th105@@3UReplayStorageLifetime@1@A'),  # 0x006FBDD0
+    ('?g_network_session@th105@@3PAUNetworkReplayNamesView@1@A',
+     '?g_network_session@th105@@3PAUCNetworkBase@1@A'),  # 0x006FBD5C
+    ('?build_replay_filename_42a560@ReplayInputStorageView@th105@@QAEXPADPBD1@Z',
+     '?build_filename_42a560@ReplayFilenameView@th105@@QAEHPADPBD1@Z'),  # 0x0042A560; return unused
+    ('?save_replay_428d90@ReplayInputStorageView@th105@@QAEXPBD@Z',
+     '?save_replay_428d90@ReplayInputStorageSaveView@th105@@QAEXPBD@Z'),  # 0x00428D90
+    ('?serialize_fixed_slot_envelope@ReplayFixedSlotEnvelope@th105@@QAEXPAUReplayFileWriterView@2@@Z',
+     '?serialize_fixed_slot_envelope@FixedSlotEnvelope@th105@@QAEXPAUFileWriter@2@@Z'),  # 0x00428B80
+    ('?select_slot_4284c0@ReplayFilenameSlots@th105@@QAEPAUReplayFilenameSlot@2@H@Z',
+     '?select_slot_4275e0@FixedSlotStoreView@th105@@QAEPAUFixedBattleSetupSlotView@2@H@Z'),  # 0x004284C0
+    ('?g_shared_event_state@th105@@3USharedEventState@1@A',
+     '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
+    ('_dispatch_indexed_event', '?dispatch_indexed_event@th105@@YAXI@Z'),  # 0x0043B1A0
     ('?is_menu_initial_press@th105@@YA_NHHHH@Z',
      '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0; one stack dword per argument
     ('_is_menu_initial_press', '?is_menu_initial_press@th105@@YA_NE_N00@Z'),  # 0x0043ABD0

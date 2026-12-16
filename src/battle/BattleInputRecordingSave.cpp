@@ -48,7 +48,7 @@ struct ReplayInputStorageSaveView {
     void save_replay_428d90(const char *path);
 };
 
-extern "C" int __cdecl get_current_replay_header_code();
+int __cdecl get_current_replay_header_code();
 
 typedef char ReplayFixedSlotEnvelope_size_must_be_0x50[
     sizeof(ReplayFixedSlotEnvelope) == 0x50 ? 1 : -1];

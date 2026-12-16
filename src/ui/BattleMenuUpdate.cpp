@@ -1,5 +1,5 @@
 // JP1.06a 0x4407E0: CMenuBattle update.
-#include "ui/Menu.hpp"
+#include "ui/BattleMenu.hpp"
 #include "ui/MenuCursor.hpp"
 #include "ui/ProfileSubmenus.hpp"
 #include "input/InputManager.hpp"
@@ -21,24 +21,10 @@ struct BattlePauseConfig {
  unsigned char prefix_00[0x71];
  unsigned char auto_save_71;
 };
-class BattleMenuUpdateView : public Menu {
-public:
- virtual ~BattleMenuUpdateView();
- virtual bool update();
- virtual void render();
- signed char state_04;
- TitleDesignResource design_08;
- UiDesignObject *items_3c[5];
- MenuCursorState cursor_50;
- std::vector<int> entries_64;
- BattlePauseOwner *owner_74;
- int message_result();
- int confirmation_result();
-};
-#define ENTRY entries_64[cursor_50.selection]
-bool BattleMenuUpdateView::update()
+#define ENTRY menu_entries_64[cursor_50.selection]
+bool CMenuBattle::update()
 {
- if(owner_74->end_pending_84) return true;
+ if(reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84) return true;
  HoldCounters *input=&g_active_menu_input->hold;
  switch(state_04) {
  case 0:
@@ -58,8 +44,8 @@ bool BattleMenuUpdateView::update()
     if(get_session_setup_option()==1) {
      if(reinterpret_cast<BattlePauseConfig *>(get_game_config())->auto_save_71) {
       refresh_continue_network_state();
-      if(ENTRY==3) owner_74->end_pending_84=1;
-      else owner_74->end_pending_84=2;
+      if(ENTRY==3) reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84=1;
+      else reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84=2;
       return true;
      } else {
       state_04=static_cast<signed char>(ENTRY)*10;
@@ -68,8 +54,8 @@ bool BattleMenuUpdateView::update()
       return true;
      }
     }
-    if(ENTRY==3) owner_74->end_pending_84=1;
-    else owner_74->end_pending_84=2;
+    if(ENTRY==3) reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84=1;
+    else reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84=2;
     return true;
    }
   } else if(input->buttons[1]==1 || is_menu_initial_press(1,false,false,false)) {
@@ -86,8 +72,8 @@ bool BattleMenuUpdateView::update()
    show_profile_result(battle_save_success);
    return true;
   case 4:
-   if(state_04==30) owner_74->end_pending_84=1;
-   else owner_74->end_pending_84=2;
+   if(state_04==30) reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84=1;
+   else reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84=2;
    // Both native result4 branches join the result2 state reset.
   case 2:
    state_04=0;
@@ -97,8 +83,8 @@ bool BattleMenuUpdateView::update()
  case 31:
  case 41:
   if(confirmation_result()) {
-   if(state_04==31) owner_74->end_pending_84=1;
-   else owner_74->end_pending_84=2;
+   if(state_04==31) reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84=1;
+   else reinterpret_cast<BattlePauseOwner *>(owner_74)->end_pending_84=2;
   }
   break;
  }

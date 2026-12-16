@@ -1,8 +1,7 @@
 #include "SharedEventState.hpp"
+#include "GlobalBattlePairState.hpp"
 
 namespace th105 {
-
-int __fastcall update_global_battle_setup_state_first(void *state);
 
 char SharedEventState::set_target_20_enabled_2c(char enabled, float target)
 {
@@ -25,13 +24,14 @@ char SharedEventState::set_target_28_enabled_2e(char enabled, float target)
     return enabled;
 }
 
-int SharedEventState::synchronize_targets()
+void SharedEventState::synchronize_targets()
 {
-    update_global_battle_setup_state_first(this);
+    GlobalBattlePairState *pair = reinterpret_cast<GlobalBattlePairState *>(this);
+    pair->update_first();
     mirrored_18 = source_00;
     mirrored_1c = source_04;
     mirrored_14 = source_08;
-    return update_global_battle_setup_state_first(this);
+    pair->update_first();
 }
 
 } // namespace th105

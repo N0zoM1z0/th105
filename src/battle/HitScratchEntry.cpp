@@ -1,4 +1,7 @@
 #include "Collision.hpp"
+#include "InfoComboRuntime.hpp"
+
+template __declspec(noinline) void std::deque<th105::InfoComboEntry>::clear();
 
 namespace th105 {
 
@@ -8,7 +11,7 @@ void HitExchangeIndexedEntry::reset_info_manager_indexed_entry()
     unknown_18 = 0;
     unknown_10 = 0;
     reset_flag_1c = 0;
-    release_owned_pointer_buffer(owned_tail_20);
+    reinterpret_cast<std::deque<InfoComboEntry> *>(owned_tail_20)->clear();
 }
 
 } // namespace th105

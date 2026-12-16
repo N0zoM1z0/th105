@@ -1,4 +1,4 @@
-#include "ScoreDataDefaults.hpp"
+#include "ScoreData.hpp"
 #include "ui/ProfileDeckResourceLifetime.hpp"
 #include <deque>
 #include <string>
@@ -6,12 +6,7 @@
 namespace th105 {
 int __cdecl selector_random_roll(int limit);
 
-// Bounded existing ScoreData storage view, never instantiated here.
-struct ScoreDisplayView : ScoreDataDefaultsView {
-    bool select_story_display_name(int character_key, std::string *output);
-};
-
-bool ScoreDisplayView::select_story_display_name(int character_key, std::string *output)
+bool ScoreData::select_story_display_name(int character_key, std::string *output)
 {
     unsigned roll = selector_random_roll(10);
     int selected;

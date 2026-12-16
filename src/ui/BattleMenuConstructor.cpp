@@ -1,7 +1,9 @@
 // Original JP1.06a CMenuBattle constructor at 0x00440B50.
-#include "ui/Menu.hpp"
+#include "ui/BattleMenu.hpp"
 #include "ui/MenuCursor.hpp"
+#ifndef TH105_MENU_CURSOR_BINDINGS_ELSEWHERE
 #include "ui/MenuCursorBindings.cpp"
+#endif
 #include "ui/UiPrimitives.hpp"
 #include "ui/DesignBaseLifetime.hpp"
 #include "battle/GameMode.hpp"
@@ -9,23 +11,7 @@
 extern "C" th105::CInputManager *g_active_menu_input;
 extern "C" const char battle_menu_story_path[], battle_menu_normal_path[], battle_menu_practice_path[];
 namespace th105 {
-struct BattleController;
-class BattleMenuConstructorView : public Menu {
-public:
- BattleMenuConstructorView(BattleController *owner);
- virtual ~BattleMenuConstructorView();
- virtual void unknown_menu_method();
- virtual bool update();
- virtual void render();
- signed char state_04;
- CDesignBase design_08;
- UiDesignObject *items_3c[5];
- MenuCursorState cursor_50;
- std::vector<int> menu_entries_64;
- BattleController *owner_74;
-};
-typedef char BattleMenuSize[sizeof(BattleMenuConstructorView)==0x78?1:-1];
-BattleMenuConstructorView::BattleMenuConstructorView(BattleController *owner)
+CMenuBattle::CMenuBattle(CBattleManagerBase *owner)
  : owner_74(owner)
 {
  menu_entries_64.clear();

@@ -436,7 +436,7 @@ symbol_base = "set_target_28_enabled_2e"
 [[units.cross-v106a-shared-event-state.functions]]
 address = "0x004272F0"
 symbol_base = "synchronize_targets"
-rel32_targets = ["?update_global_battle_setup_state_first@th105@@YIHPAX@Z=0x00426BB0"]
+rel32_targets = ["?update_first@GlobalBattlePairState@th105@@QAEXXZ=0x00426BB0"]
 
 [units.cross-v106a-menu-cursor]
 kind = "probe"
@@ -2430,7 +2430,7 @@ rel32_targets = [
   "?render_cursor@Menu@th105@@IAEXMMM@Z=0x0043F9D0",
   "?render@ProfileEditor168@th105@@QAEXMM@Z=0x00427DB0",
   "?render@GuideOverlay@th105@@QAEXXZ=0x0043F4C0",
-  "?render_profile_menu_footer@CProfileMenu@th105@@AAEXXZ=0x0043F970",
+  "?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970",
 ]
 dir32_targets = [
   "__real@43800000=__real@43800000",
@@ -2711,7 +2711,7 @@ notes = "TH105 1.06a InfoManager indexed-entry reset recovered from zero non-rel
 [[units.cross-v106a-hit-scratch-entry-reset.functions]]
 address = "0x0046A8A0"
 symbol_base = "reset_info_manager_indexed_entry"
-rel32_targets = ["?release_owned_pointer_buffer@th105@@YIXPAX@Z=0x00420A80"]
+rel32_targets = ["?clear@?$deque@UInfoComboEntry@th105@@V?$allocator@UInfoComboEntry@th105@@@std@@@std@@QAEXXZ=0x00420A80"]
 
 [units.cross-v106a-collision-list-init]
 kind = "probe"
@@ -4506,7 +4506,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_shared_second_target@AliceEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?zero_velocity_acceleration@AliceEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@AliceEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
@@ -4687,7 +4687,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@SakuyaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@SakuyaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
   "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
@@ -4711,7 +4711,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@ReimuEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@ReimuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
   "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
@@ -4736,7 +4736,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@MarisaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@MarisaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
   "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
@@ -4760,7 +4760,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@PatchouliEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@PatchouliEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
   "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
@@ -4784,7 +4784,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@YuyukoEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@YuyukoEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
   "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
@@ -4808,7 +4808,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_shared_second_target@KomachiEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@KomachiEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@KomachiEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
@@ -4833,7 +4833,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_shared_second_target@RemiliaEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@RemiliaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@RemiliaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
@@ -4858,7 +4858,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@YoumuEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@YoumuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
   "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
@@ -4882,7 +4882,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?zero_velocity_acceleration@UdongeEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@UdongeEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
   "?trigger_global_effect@EventSubobject130@th105@@QAEXH@Z=0x00434E90",
@@ -4906,7 +4906,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_shared_second_target@SuikaEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@SuikaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@SuikaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
@@ -4931,7 +4931,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_shared_second_target@AyaEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@AyaEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@AyaEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
@@ -4956,7 +4956,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_shared_second_target@TenshiEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@TenshiEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@TenshiEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
@@ -4983,7 +4983,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_shared_second_target@IkuEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?zero_velocity_acceleration@IkuEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@IkuEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
@@ -7477,7 +7477,7 @@ dir32_targets = [
 
 [[units.cross-v106a-profile-ui-infrastructure.functions]]
 address = "0x0043F970"
-symbol_base = "CProfileMenu_render_profile_menu_footer"
+symbol_base = "?render_profile_menu_footer@Menu@th105@@IAEXXZ"
 rel32_targets = [
   "?render@CDesignBase@@UAEXXZ=0x0040BC80",
   "?render@CSprite@@UAEXMM@Z=0x00406BE0",
@@ -7676,7 +7676,7 @@ notes = "Current Menu-derived overlay family. RTTI/vtable ownership fixes CMenuB
 address = "0x00440E70"
 symbol_base = "CMenuBattle_dtor"
 rel32_targets = [
-  "??1TitleDesignResource@th105@@QAE@XZ=0x00421890",
+  "??1CDesignBase@@UAE@XZ=0x00421890",
   "operator_delete=0x006898EA",
   "@__security_check_cookie@4=0x00689D25",
 ]
@@ -7699,7 +7699,7 @@ address = "0x00440780"
 symbol_base = "CMenuBattle_render"
 rel32_targets = [
   "?render_cursor@Menu@th105@@IAEXMMM@Z=0x0043F9D0",
-  "?render_profile_menu_footer@ProfileFooterMemberView@th105@@QAEXXZ=0x0043F970",
+  "?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970",
 ]
 dir32_targets = [
   "__real@43800000=__real@43800000",
@@ -8017,7 +8017,7 @@ address = "0x00444E80"
 symbol_base = "CMenuContinue_ctor"
 rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
-  "?get_game_config_for_continue@th105@@YAPAUContinueGameConfigView@1@XZ=0x0043AF10",
+  "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10",
   "?refresh_continue_network_state@th105@@YAXXZ=0x0043BAF0",
 ]
 dir32_targets = [
@@ -8053,14 +8053,14 @@ rel32_targets = [
   "??0CDesignBase@@QAE@XZ=0x004217F0",
   "?initialize_runtime_4404f0@CMenuEnd@th105@@AAEXXZ=0x004404F0",
   "?hide_profile_message_43f8d0@CMenuEnd@th105@@AAEXXZ=0x0043F8D0",
-  "?get_network_session_for_menu_end@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
+  "?get_network_session@th105@@YAPAUCNetworkBase@1@XZ=0x0043B090",
 ]
 dir32_targets = [
   "__ehhandler$??0CMenuEnd@th105@@QAE@PAX@Z=_menu_design_lifetime_dtor_eh",
   "_g_scene_mode=_g_scene_mode",
   "??_7CMenuEnd@th105@@6B@=??_7CMenuEnd@th105@@6B@",
   "_menu_end_design_path=_menu_end_design_path",
-  "?g_menu_end_flag@th105@@3EA=?g_menu_end_flag@th105@@3EA",
+  "?g_profile_network_pair@th105@@3EA=?g_menu_end_flag@th105@@3EA",
 ]
 
 [[units.cross-v106a-menu-continue-end-lifetimes.functions]]
@@ -8070,7 +8070,7 @@ rel32_targets = ["??1CDesignBase@@UAE@XZ=0x00421890"]
 dir32_targets = [
   "__ehhandler$??1CMenuEnd@th105@@UAE@XZ=_menu_design_lifetime_dtor_eh",
   "??_7CMenuEnd@th105@@6B@=??_7CMenuEnd@th105@@6B@",
-  "?g_menu_end_flag@th105@@3EA=?g_menu_end_flag@th105@@3EA",
+  "?g_profile_network_pair@th105@@3EA=?g_menu_end_flag@th105@@3EA",
   "??_7Menu@th105@@6B@=??_7Menu@th105@@6B@",
   "_g_scene_mode=_g_scene_mode",
 ]
@@ -13057,10 +13057,10 @@ rel32_targets = [
   "_update_profile_confirmation=0x0043F870",
   "?set_session_setup_option@th105@@YAXI@Z=0x0043B080",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuEndDispatchView@th105@@QAE@PAX@Z=0x00445100",
+  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
   "?start_scene_fade_in@th105@@YAXIH@Z=0x0043B280",
-  "?is_scene_fade_in_progress@th105@@YA_NXZ=0x0043B2C0",
+  "?is_scene_fade_in_progress@th105@@YAHXZ=0x0043B2C0",
   "?reset_battle_round_471180@ContinueOwnerRuntimeView@th105@@QAEXXZ=0x00471180",
   "?start_scene_fade_out@th105@@YAXIH@Z=0x0043B240",
   "@__security_check_cookie@4=0x00689D25",
@@ -13077,7 +13077,7 @@ dir32_targets = [
 [[units.gpt-web-menu-continue-end-runtime.functions]]
 address = "0x00444E60"
 symbol_base = "?render@CMenuContinue@th105@@UAEXXZ"
-rel32_targets = ["?render_profile_menu_footer@ProfileFooterMemberView@th105@@QAEXXZ=0x0043F970"]
+rel32_targets = ["?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970"]
 
 [[units.gpt-web-menu-continue-end-runtime.functions]]
 address = "0x00444FC0"
@@ -13087,7 +13087,7 @@ rel32_targets = [
   "_is_menu_initial_press=0x0043ABD0",
   "_dispatch_indexed_event=0x0043B1A0",
   "?get_session_setup_option@th105@@YAIXZ=0x0043B070",
-  "?get_game_config_for_continue@th105@@YAPAUContinueGameConfigView@1@XZ=0x0043AF10",
+  "?get_game_config@th105@@YAPAUGameConfig@1@XZ=0x0043AF10",
   "?refresh_continue_network_state@th105@@YAXXZ=0x0043BAF0",
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_message=0x0043F6E0",
@@ -13105,7 +13105,7 @@ address = "0x004450E0"
 symbol_base = "?render@CMenuEnd@th105@@UAEXXZ"
 rel32_targets = [
   "?render_profile_tiles@Menu@th105@@IAEXXZ=0x0043FB60",
-  "?render_profile_menu_footer@ProfileFooterMemberView@th105@@QAEXXZ=0x0043F970",
+  "?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970",
 ]
 
 [units.gpt-web-continue-replay-save]
@@ -13853,7 +13853,7 @@ rel32_targets = [
   "??0GuideOverlay@th105@@QAE@XZ=0x0043F540",
   "?get_active_input_source_43b050@th105@@YACXZ=0x0043B050",
   "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
-  "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
+  "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
   "?set_profile_color@PlayerSlotRecord@th105@@QAEXEEE@Z=0x00431440",
   "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
@@ -13867,7 +13867,7 @@ dir32_targets = [
   "??_C@_0CF@JDGDOFIG@data?1profile?1keyconfig?1keyconfig@=??_C@_0CF@JDGDOFIG@data?1profile?1keyconfig?1keyconfig@",
   "??_C@_0CP@FMECPMDF@data?1profile?1keyconfig?1010_KeyCo@=??_C@_0CP@FMECPMDF@data?1profile?1keyconfig?1010_KeyCo@",
   "??_C@_0CP@MNPOOKFL@data?1profile?1keyconfig?1011_KeyCo@=??_C@_0CP@MNPOOKFL@data?1profile?1keyconfig?1011_KeyCo@",
-  "?g_title_resource_manager_value@th105@@3UTitleResourceManagerValueView@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
+  "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A",
 ]
 
 [[units.gpt-web-profile-key-config-runtime.functions]]
@@ -13894,8 +13894,8 @@ rel32_targets = [
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
   "?capture_key_input@CProfileKeyConfig@th105@@AAE_NXZ=0x0044B540",
-  "?select_deck@PlayerSlotKeyConfigSaveView@th105@@QAEXE@Z=0x004313B0",
-  "?save_profile@PlayerSlotKeyConfigSaveView@th105@@QAEXPBD@Z=0x004317A0",
+  "?select_deck@PlayerSlotRecord@th105@@QAEXC@Z=0x004313B0",
+  "?save_to_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x004317A0",
   "?invalidate_selected_input@th105@@YAXI@Z=0x0043AFF0",
   "?rebind_selected_input_43b640@th105@@YAXHC@Z=0x0043B640",
 ]
@@ -14364,7 +14364,7 @@ rel32_targets = [
   "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
   "?fade_bgm@th105@@YAXHH@Z=0x0043B140",
   "??2@YAPAXI@Z=0x00689DCB",
-  "??0CMenuEndDispatchView@th105@@QAE@PAX@Z=0x00445100",
+  "??0CMenuEnd@th105@@QAE@PAX@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
@@ -16116,7 +16116,7 @@ notes = "Current replay writer using the target-backed +0xE8 ten-byte header, +0
 address = "0x00428D90"
 symbol_base = "?save_replay_428d90@ReplayInputStorageSaveView@th105@@QAEXPBD@Z"
 rel32_targets = [
-  "_get_current_replay_header_code=0x0043AA40",
+  "?get_current_replay_header_code@th105@@YAHXZ=0x0043AA40",
   "__time64=0x0068A981",
   "__localtime64_s=0x0068A6BC",
   "?serialize_fixed_slot_envelope@ReplayFixedSlotEnvelope@th105@@QAEXPAUReplayFileWriterView@2@@Z=0x00428B80",
@@ -16629,28 +16629,28 @@ notes = "Current CMenuEnd result bootstrap. Game-mode switch chooses a two-key M
 
 [[units.gpt-web-menu-end-initialization.functions]]
 address = "0x004404F0"
-symbol_base = "?initialize_runtime_4404f0@CMenuEnd@th105@@QAEXXZ"
+symbol_base = "?initialize_runtime_4404f0@CMenuEnd@th105@@AAEXXZ"
 rel32_targets = [
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
   "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
   "?get_match_setup@th105@@YAPAUMatchSetup@1@XZ=0x0043AC50",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
-  "?get_score_data_end_view@th105@@YAPAUScoreDataEndView@1@XZ=0x0043AF20",
-  "?select_story_display_name@ScoreDataEndView@th105@@QAE_NHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0042E990",
+  "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
+  "?select_story_display_name@ScoreData@th105@@QAE_NHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=0x0042E990",
   "??$?HDU?$char_traits@D@std@@V?$allocator@D@1@@std@@YA?AV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@0@ABV10@PBD@Z=0x00408C40",
   "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x00408B40",
   "??3@YAXPAX@Z=0x006898EA",
   "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00",
   "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0",
-  "?persist_story_progress_42d3f0@ScoreDataEndView@th105@@QAEXXZ=0x0042D3F0",
+  "?persist_42d3f0@ScoreData@th105@@QAEXXZ=0x0042D3F0",
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?initialize_runtime_4404f0@CMenuEnd@th105@@QAEXXZ=__ehhandler$?initialize_runtime_4404f0@CMenuEnd@th105@@QAEXXZ",
+  "__ehhandler$?initialize_runtime_4404f0@CMenuEnd@th105@@AAEXXZ=__ehhandler$?initialize_runtime_4404f0@CMenuEnd@th105@@QAEXXZ",
   "___security_cookie=___security_cookie",
   "?g_round_counter@th105@@3EA=?g_round_counter@th105@@3EA",
   "?g_profile_back_texture@th105@@3UDesignTextureHandle@1@A=?g_profile_back_texture@th105@@3UDesignTextureHandle@1@A",
-  "?g_profile_text_config@th105@@3PAEA=_profile_editor_records",
+  "_profile_editor_records=_profile_editor_records",
   "?g_profile_tile@th105@@3VCTile@@A=?g_profile_tile@th105@@3UProfileTileView@1@A",
   "??_C@_04NKJDMFKO@?$DMbr?$DO?$AA@=_connect_break_markup",
 ]
@@ -18104,7 +18104,7 @@ rel32_targets = [
   "?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z=0x00427290",
   "?set_shared_second_target@YukariEventView@th105@@QAEDDM@Z=0x00476AD0",
   "?set_target_28_enabled_2e@SharedEventState@th105@@QAEDDM@Z=0x004272D0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?set_target_24_enabled_2d@SharedEventState@th105@@QAEDDM@Z=0x004272B0",
   "?zero_velocity_acceleration@YukariEventView@th105@@QAEXXZ=0x0045AF40",
   "?spawn_owned_object_via_manager@YukariEventView@th105@@QAEHHMMHHHH@Z=0x00465190",
@@ -18224,7 +18224,7 @@ notes = "Current combined-menu-input active-source facade @ 0x0043B050. Exact CP
 address = "0x0043B050"
 symbol_base = "?get_active_input_source_43b050@th105@@YACXZ"
 rel32_targets = ["?get_active_source@CInputManagerCluster@@QBECXZ=0x0040A4E0"]
-dir32_targets = ["?g_combined_menu_input_storage@th105@@3PAEA=?g_combined_menu_input_storage@th105@@3PAEA"]
+dir32_targets = ["?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_combined_menu_input_storage@th105@@3PAEA"]
 
 [units.gpt-web-file-list-current-directory]
 kind = "probe"
@@ -24760,7 +24760,7 @@ notes = "Complete990-byte score display-name selection42E990, checked native con
 
 [[units.exact-first-score-display-name.functions]]
 address = "0x0042E990"
-symbol_base = "?select_story_display_name@ScoreDisplayView@th105@@QAE_NHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
+symbol_base = "?select_story_display_name@ScoreData@th105@@QAE_NHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"
 rel32_targets = [
   "??0ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E880",
   "??1ProfileDeckResourceGroupNative20@th105@@QAE@XZ=0x0042E900",
@@ -24778,6 +24778,8 @@ rel32_targets = [
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "__invalid_parameter_noinfo=0x0068A143",
 ]
+
+dir32_targets = ["__ehhandler$?select_story_display_name@ScoreData@th105@@QAE_NHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z=__ehhandler$?select_story_display_name@ScoreDisplayView@th105@@QAE_NHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@Z"]
 
 [units.exact-first-replay-filename]
 kind = "probe"
@@ -28292,7 +28294,7 @@ notes = "Exact 800-byte constructor. Same-TU visibility of the real object binde
 
 [[units.exact-first-battle-menu-constructor.functions]]
 address = "0x00440B50"
-symbol_base = "??0BattleMenuConstructorView@th105@@QAE@PAUBattleController@1@@Z"
+symbol_base = "??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z"
 rel32_targets = [
  "??0CDesignBase@@QAE@XZ=0x004217F0",
  "__invalid_parameter_noinfo=0x0068A143",
@@ -28300,6 +28302,10 @@ rel32_targets = [
  "?get_game_mode@th105@@YA?AW4GameMode@1@XZ=0x0043AC40",
  "?push_back@?$vector@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x0040DCF0",
  "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90",
+]
+
+dir32_targets = [
+ "__ehhandler$??0CMenuBattle@th105@@QAE@PAUCBattleManagerBase@1@@Z=__ehhandler$??0BattleMenuConstructorView@th105@@QAE@PAUBattleController@1@@Z",
 ]
 
 [[units.exact-first-battle-menu-constructor.functions]]
@@ -28316,7 +28322,7 @@ notes = "CMenuBattle update, exact at 797 bytes with both switch tables: the aut
 
 [[units.exact-first-battle-menu-update.functions]]
 address = "0x004407E0"
-symbol_base = "?update@BattleMenuUpdateView@th105@@UAE_NXZ"
+symbol_base = "?update@CMenuBattle@th105@@UAE_NXZ"
 rel32_targets = [
  "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
@@ -28330,9 +28336,13 @@ rel32_targets = [
  "?refresh_continue_network_state@th105@@YAXXZ=0x0043BAF0",
  "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
  "?is_menu_initial_press@th105@@YA_NE_N00@Z=0x0043ABD0",
- "?message_result@BattleMenuUpdateView@th105@@QAEHXZ=0x0043F6E0",
+ "?message_result@CMenuBattle@th105@@AAEHXZ=0x0043F6E0",
  "?show_profile_result@Menu@th105@@IAEXPBD@Z=0x0043F810",
- "?confirmation_result@BattleMenuUpdateView@th105@@QAEHXZ=0x0043F870",
+ "?confirmation_result@CMenuBattle@th105@@AAEHXZ=0x0043F870",
+]
+
+dir32_targets = [
+ "__ehhandler$?update@CMenuBattle@th105@@UAE_NXZ=__ehhandler$?update@BattleMenuUpdateView@th105@@UAE_NXZ",
 ]
 
 [units.exact-first-character-constructor]
@@ -30098,8 +30108,8 @@ notes = "Complete826-byte CMenuPractice constructor with shared real cursor/look
 [[units.exact-first-practice-menu-constructor.functions]]
 address = "0x00446170"
 symbol_base = "??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z"
-dir32_targets = ["__ehhandler$??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z=__ehhandler$??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z", "___security_cookie=___security_cookie", "_g_scene_mode=_g_scene_mode", "??_7CMenuPractice@th105@@6B@=??_7CMenuPractice@th105@@6B@", "_select_tile_vtable_anchor=_select_tile_vtable_anchor", "??1?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ=??1?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ", "??0?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ=??0?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ", "?g_practice_settings@th105@@3PAUPracticeBattleSettingsView@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A", "_g_active_menu_input=_g_active_menu_input", "??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@=??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@", "??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@=??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@", "?g_title_resource_manager_value@th105@@3UTitleResourceManagerValueView@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
-rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??0CDesignBase@@QAE@XZ=0x004217F0", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?insert@?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@2@V32@ABQAUUiDesignObject@th105@@@Z=0x004460E0", "?load_texture_value@TitleResourceManagerValueView@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?configure_subcursor@CMenuPractice@th105@@QAEXH@Z=0x00445C80"]
+dir32_targets = ["__ehhandler$??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z=__ehhandler$??0CMenuPractice@th105@@QAE@PAUPracticeOwnerView@1@@Z", "___security_cookie=___security_cookie", "_g_scene_mode=_g_scene_mode", "??_7CMenuPractice@th105@@6B@=??_7CMenuPractice@th105@@6B@", "_select_tile_vtable_anchor=_select_tile_vtable_anchor", "??1?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ=??1?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ", "??0?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ=??0?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE@XZ", "?g_practice_settings@th105@@3PAUPracticeBattleSettingsView@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A", "_g_active_menu_input=_g_active_menu_input", "??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@=??_C@_0CA@GGKAPHAB@data?1menu?1practice?1practice?4dat?$AA@", "??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@=??_C@_0CE@DEKBADMH@data?1menu?1practice?1Weather_list?4@", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A"]
+rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??0CDesignBase@@QAE@XZ=0x004217F0", "??_L@YGXPAXIHP6EX0@Z1@Z=0x0068A30C", "?bind_object_alt@CDesignBase@@QAEXPAPAUUiDesignObject@th105@@H@Z=0x00420B90", "?find@?$_Tree@V?$_Tmap_traits@IPAVCDesignObjectBase@@U?$less@I@std@@V?$allocator@U?$pair@$$CBIPAVCDesignObjectBase@@@std@@@3@$0A@@std@@@std@@QAE?AViterator@12@ABI@Z=0x0040CDA0", "__invalid_parameter_noinfo=0x0068A143", "?insert@?$vector@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@std@@QAE?AV?$_Vector_iterator@PAUUiDesignObject@th105@@V?$allocator@PAUUiDesignObject@th105@@@std@@@2@V32@ABQAUUiDesignObject@th105@@@Z=0x004460E0", "?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z=0x00404C90", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390", "?configure_subcursor@CMenuPractice@th105@@QAEXH@Z=0x00445C80"]
 
 [units.exact-first-config-menu-constructor]
 kind = "probe"
@@ -33201,7 +33211,7 @@ symbol_base = "?reset_battle_round_471180@ContinueOwnerRuntimeView@th105@@QAEXXZ
 rel32_targets = [
   "?set_session_setup_option@th105@@YAXI@Z=0x0043B080",
   "?update_global_battle_setup_state_second@th105@@YIXPAX@Z=0x00426DF0",
-  "?synchronize_targets@SharedEventState@th105@@QAEHXZ=0x004272F0",
+  "?synchronize_targets@SharedEventState@th105@@QAEXXZ=0x004272F0",
   "?reset_runtime_state@CScenarioData@th105@@QAEXXZ=0x00457E40",
   "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
   "_memset=0x0068A440",
@@ -33213,6 +33223,7 @@ rel32_targets = [
 dir32_targets = [
   "?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_battle_setup_state@th105@@3PAEA",
   "??_C@_08LJHDLOLO@Continue?$AA@=_continue_round_literal",
+  "?stage_surface_heights@@3PAMA=?g_stage_surface_heights@th105@@3PAMA",
 ]
 
 [units.exact-first-script-next-command]

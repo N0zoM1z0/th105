@@ -1,16 +1,11 @@
 #include <windows.h>
+#include "ui/ConnectConfigFile.hpp"
 #include "assets/PlainFileReader.hpp"
 #include <string>
 #include <ctime>
 
 namespace th105 {
-struct ConnectConfigIniView {
-    char path_buffer_000[260];
-    bool has_file_40f0b0(const char *path);
-    unsigned int read_uint_40f100(const char *section, const char *key);
-    unsigned long read_string_40f120(const char *section, const char *key, char *output, unsigned long size);
-};
-extern ConnectConfigIniView g_connect_config_ini;
+
 const char *__cdecl character_key_to_name(int);
 struct ReplayFilenameSlot { signed char character_00[2]; };
 struct ReplayFilenameSlots { ReplayFilenameSlot *select_slot_4284c0(int index); };

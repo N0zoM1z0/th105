@@ -22,7 +22,7 @@ struct SharedEventState {
     char set_target_20_enabled_2c(char enabled, float target);
     char set_target_24_enabled_2d(char enabled, float target);
     char set_target_28_enabled_2e(char enabled, float target);
-    int synchronize_targets();
+    void synchronize_targets();
 };
 
 extern SharedEventState g_shared_event_state;

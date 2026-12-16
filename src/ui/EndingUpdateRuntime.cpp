@@ -1,4 +1,5 @@
 #include "Ending.hpp"
+#include "MenuContinueEnd.hpp"
 #include "audio/BgmTransition.hpp"
 #include "battle/BattlePhaseBlock.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -7,11 +8,6 @@
 namespace th105 {
 
 extern "C" int g_scene_mode;
-
-struct CMenuEndDispatchView {
-    unsigned char storage_00[0x44];
-    explicit CMenuEndDispatchView(void *owner);
-};
 
 int Ending::update()
 {
@@ -41,7 +37,7 @@ int Ending::update()
             cluster_04.flag_92 = 1;
             if (cluster_04.flag_90)
                 fade_bgm(1000, 0);
-            install_menu_object(new CMenuEndDispatchView(0));
+            install_menu_object(new CMenuEnd(0));
         }
     }
     return 20;

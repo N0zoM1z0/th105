@@ -74,7 +74,6 @@ private:
     bool commit_state_four();
     bool commit_state_five();
     signed char commit_profile_change();
-    void render_profile_menu_footer();
 
     ProfileMenuBaseData base_data_004;
     int state_340;
