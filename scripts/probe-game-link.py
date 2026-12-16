@@ -148,6 +148,9 @@ battle/ScriptCommandLifetime.cpp
 battle/ScriptFileLoading.cpp
 battle/ScriptNextCommand.cpp
 battle/EffectSpriteTransforms.cpp
+battle/EffectSpriteScaleXYZ.cpp
+battle/AnimationSpriteFrame.cpp
+ui/SelectObjectTransform.cpp
 battle/SpriteRenderFinalizer.cpp
 battle/SpriteTextureWrapper.cpp
 ui/CNumberNativeProviders.cpp

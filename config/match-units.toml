@@ -26046,7 +26046,7 @@ notes = "Current41FAD0 SelectObject transform: rounded signed frame pivots, rese
 
 [[units.exact-first-select-object-transform.functions]]
 address = "0x0041FAD0"
-symbol_base = "?prepare_transform_41fad0@SelectObjectTransformView@th105@@QAEXXZ"
+symbol_base = "?prepare_select_transform@AnimationSpriteFrameView@th105@@QAEXXZ"
 rel32_targets = [
  "?reset_transform@CSpriteEx@@QAEXXZ=0x004073A0",
  "?translate@CSpriteEx@@QAEXMMM@Z=0x004073E0",
