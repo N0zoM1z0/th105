@@ -1,4 +1,11 @@
 #include "Collision.hpp"
+#include "SpellRuntime.hpp"
+
+#include <deque>
+
+// The fighter input-policy views share this checked VC8 deque accessor.
+template th105::FighterSequenceSlot &
+std::deque<th105::FighterSequenceSlot>::operator[](unsigned);
 
 namespace th105 {
 

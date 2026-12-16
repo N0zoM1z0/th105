@@ -2025,13 +2025,13 @@ notes = "Nine exact command-gate roots. The 950-byte front-card gate at 0x004944
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493AC0"
 symbol_base = "try_dispatch_signed_gate_actions_208_210"
-rel32_targets = ["?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200"]
+rel32_targets = ["?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200"]
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493B40"
 symbol_base = "try_dispatch_flagged_gate_actions_220_224"
 rel32_targets = [
-  "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+  "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
   "?consume_counter_484_steps@Fighter@th105@@QAEXD@Z=0x0045B260",
 ]
 
@@ -2039,21 +2039,21 @@ rel32_targets = [
 address = "0x00493C50"
 symbol_base = "try_dispatch_flagged_gate_actions_225_226"
 rel32_targets = [
-  "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+  "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
   "?consume_counter_484_steps@Fighter@th105@@QAEXD@Z=0x0045B260",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493D00"
 symbol_base = "set_action_and_finalize_command"
-rel32_targets = ["?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200"]
+rel32_targets = ["?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200"]
 
 [[units.cross-v106a-command-gates-family.functions]]
 address = "0x00493D90"
 symbol_base = "try_dispatch_threshold_gated_actions_208_210"
 rel32_targets = [
   "?lookup_command_gate_value@Fighter@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+  "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
@@ -2061,7 +2061,7 @@ address = "0x00493F90"
 symbol_base = "try_dispatch_mirrored_gate_actions_200_201"
 rel32_targets = [
   "?lookup_command_gate_value@Fighter@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+  "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
@@ -2069,7 +2069,7 @@ address = "0x004940E0"
 symbol_base = "try_dispatch_action_202"
 rel32_targets = [
   "?lookup_command_gate_value@Fighter@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+  "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
@@ -2077,7 +2077,7 @@ address = "0x004941D0"
 symbol_base = "try_dispatch_action_203"
 rel32_targets = [
   "?lookup_command_gate_value@Fighter@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+  "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
 ]
 
 [units.cross-v106a-terminal-outcome]
@@ -2368,7 +2368,7 @@ address = "0x004942C0"
 symbol_base = "try_dispatch_action_214_with_direction_angle"
 rel32_targets = [
   "?lookup_command_gate_value@Fighter@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+  "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
 ]
 dir32_targets = [
   "__real@4059000000000000=__real@4059000000000000",
@@ -2850,7 +2850,7 @@ address = "0x0058C170"
 symbol_base = "Yukari_try_dispatch_mirrored_gate_actions_200_201"
 rel32_targets = [
   "?lookup_command_gate_value@Fighter@th105@@QAEFF@Z=0x00493D40",
-  "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+  "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
   "?classify_fighter_x_boundary@Fighter@th105@@QAECXZ=0x00435910",
 ]
 
@@ -31013,7 +31013,7 @@ rel32_targets = [
  "?find@?$_Tree@V?$_Tmap_traits@HPAUPatGroup@th105@@U?$less@H@std@@V?$allocator@U?$pair@$$CBHPAUPatGroup@th105@@@std@@@4@$0A@@std@@@std@@QAE?AViterator@12@ABH@Z=0x0045C320",
  "__invalid_parameter_noinfo=0x0068A143",
  "?entry_at_checked@FighterSequenceController@th105@@QAEPAUFighterSequenceSlot@2@H@Z=0x004399C0",
- "?initialize_fighter_phase_631e0@th105@@YIHPAUFighter@1@@Z=0x00464200",
+ "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
  "?lookup_command_gate_value@Fighter@th105@@QAEFF@Z=0x00493D40",
 ]
 

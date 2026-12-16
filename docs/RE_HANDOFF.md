@@ -11,9 +11,9 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. The factory now resolves in the
-application graph, exposing the roster leaves: LTCG reports `LNK1120: 790
-unresolved externals` and no duplicate definitions. **No rebuilt game EXE exists**.
+The latest VC8 SP1 `/GL` compile succeeded. After binding the shared roster
+leaves, LTCG reports `LNK1120: 52 unresolved externals` and no duplicate
+symbols. **No rebuilt game EXE exists**.
 The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -135,15 +135,15 @@ with the rebuilt binary separately from exact comparisons.
    at `0x00463070`, resolves to the PAT, wave, filtered spell CSV, face and cut-in
    loaders (`build/game-link/fighter-resources/`).
 
-   Continue with shared leaves rather than one decoration at a time. The first
-   roster-rooted link reported 1,154 unresolved externals. Binding the same-ABI
-   motion, sequence, stage-height and event helpers brought that down to 790;
-   the private `callee-groups.txt` in `build/game-link/roster-owners/` groups the
-   latest link by each consumer's canonical REL32 destinations. The main open
-   groups include fighter-owned spawns (`0x00465190`), command gates, the checked
-   sequence accessor (`0x004399C0`), and parented/unparented object spawns.
-   Camera operands at `0x006FBCCC..0x006FBCD4` belong to the live battle-pair
-   state, not three independent zero-initialized globals.
+   The roster now links through the common action and command entries,
+   fighter-owned spawns (`0x00465190`), and parented/unparented object spawns
+   (`0x004FCA60`/`0x0064CCB0`). The real VC8 checked-deque accessor compares
+   94/94 at `0x004399C0`; the void phase-initializer ABI preserves exact command
+   gate bodies, including Yukari's separate `0x0058C170` gate. Focused reports
+   are in `build/game-link/shared-leaves/`. Finish the common action/render
+   helpers and bind the camera/viewport operands to the live battle-pair
+   storage at `0x006FBCC0`. The remaining title menus and network replay/watch
+   entries still need their native owners.
 3. **Full Wine test.** Run `scripts/repo-python scripts/run-game.py --data-dir
    build/game-link/installed-data` once the link succeeds. It stages the EXE,
    DAT links and private saves under `build/game-link/run/` and uses the

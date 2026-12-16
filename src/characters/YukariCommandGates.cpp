@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-int __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
+void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
 
 namespace {
 
@@ -25,9 +25,9 @@ unsigned char Yukari::try_dispatch_mirrored_gate_actions_200_201(
          ((first_flags & 2) != 0 && facing_104 == 0xff) ||
          (static_cast<unsigned>(field_6c8) > 0 && field_6b8 == 0 &&
           field_6b4 * static_cast<signed char>(facing_104) > 0)) &&
-        state_13c != 204 &&
+        action_id_13c != 204 &&
         window_value <= lookup_command_gate_value(200)) {
-        short const state = state_13c;
+        short const state = action_id_13c;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);
@@ -43,7 +43,7 @@ unsigned char Yukari::try_dispatch_mirrored_gate_actions_200_201(
           field_6b4 * static_cast<signed char>(facing_104) < 0)) &&
         (window_value <= lookup_command_gate_value(201) ||
          action_201_override != 0)) {
-        short const state = state_13c;
+        short const state = action_id_13c;
         if ((state > 299 && result_180 != 0 && result_180 != 3) ||
             state < 300) {
             initialize_fighter_phase_631e0(this);

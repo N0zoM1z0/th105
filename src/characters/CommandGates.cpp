@@ -5,7 +5,7 @@
 
 namespace th105 {
 
-int __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
+void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
 
 namespace {
 
@@ -145,7 +145,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
     return 0;
 }
 
-int Fighter::set_action_and_finalize_command(
+void Fighter::set_action_and_finalize_command(
     int action_id,
     int window_value)
 {
@@ -153,10 +153,9 @@ int Fighter::set_action_and_finalize_command(
         flag_491 |= 0x10;
     }
     set_fighter_action(this, action_id);
-    int const result = initialize_fighter_phase_631e0(this);
+    initialize_fighter_phase_631e0(this);
     *reinterpret_cast<float *>(
         reinterpret_cast<unsigned char *>(this) + 0x12c) = 0.0f;
-    return result;
 }
 
 short Fighter::lookup_command_gate_value(short command_key)
