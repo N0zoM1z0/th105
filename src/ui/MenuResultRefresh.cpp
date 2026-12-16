@@ -40,8 +40,8 @@ void CMenuResult::refresh_selected_character()
         list->populate();
     }
 
-    if (results_0c8[selected_character_0c4].entry_count() != 0) {
-        int count = results_0c8[selected_character_0c4].entry_count();
+    if (results_0c8[selected_character_0c4].item_count() != 0) {
+        int count = results_0c8[selected_character_0c4].item_count();
         if (g_active_menu_input != 0)
             result_cursor_108c.input_counter = &g_active_menu_input->hold.vertical;
         else

@@ -29,11 +29,11 @@ sha256 = "fa842b74a8cd4fb70d3b813a63ecdb0e10c3178afe3e7f44f2c19e4a3c25277c"
 
 [[sources]]
 path = "src/ui/ResultList.cpp"
-sha256 = "2b3618e0a36d90b58dc22c25982d74b5e31d6de489d2083e49dd1a37f17cc986"
+sha256 = "78c8c44c749c731df75147f650c4addbf6138dda12a602de685f079ff527228f"
 
 [[sources]]
 path = "src/ui/ResultMenu.hpp"
-sha256 = "99536287cd60076b8f599aac7962d61127609686a97652d2cbd35a5d02fee880"
+sha256 = "4d540e398e4b4027c0effa018644f36fed4f618a2c8fc217462f214258c094b6"
 
 [[sources]]
 path = "src/engine/TextureHandleValue.hpp"

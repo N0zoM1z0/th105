@@ -1,22 +1,14 @@
 #include "FileList.hpp"
 #include "ReplayHeaderService.hpp"
 
+extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
+extern template __declspec(noinline) std::string &std::string::assign(const std::string &, std::size_t, std::size_t);
+
 namespace th105 {
 
-extern const char replay_list_pattern[];
-extern const char replay_extension_pattern[];
-extern const char replay_directory_name[];
-
-struct ReplayListStringAssignBytesView {
-    std::string *assign_bytes(const char *source, unsigned int length);
-};
-
-struct ReplayListStringAssignCopyView {
-    void assign_copy(
-        const std::string &source,
-        unsigned int offset,
-        unsigned int count);
-};
+extern const char replay_list_pattern[] = "Replay/*.rep";
+extern const char replay_extension_pattern[] = "*.rep";
+extern const char replay_directory_name[] = "Replay";
 
 extern int get_current_replay_header_code();
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
@@ -24,15 +16,10 @@ extern "C" __declspec(dllimport) int __cdecl wsprintfA(
 
 CReplayList::CReplayList()
 {
-    reinterpret_cast<ReplayListStringAssignBytesView *>(&path_054)
-        ->assign_bytes(replay_list_pattern, 12);
-    reinterpret_cast<ReplayListStringAssignBytesView *>(&path_054)
-        ->assign_bytes(replay_extension_pattern, 5);
-    std::string *directory =
-        reinterpret_cast<ReplayListStringAssignBytesView *>(&directory_08c)
-            ->assign_bytes(replay_directory_name, 6);
-    reinterpret_cast<ReplayListStringAssignCopyView *>(&filter_070)
-        ->assign_copy(*directory, 0, static_cast<unsigned int>(-1));
+    path_054.assign(replay_list_pattern, 12);
+    path_054.assign(replay_extension_pattern, 5);
+    std::string &directory = directory_08c.assign(replay_directory_name, 6);
+    filter_070.assign(directory, 0, std::string::npos);
     field_a8 = 96;
     field_b0 = 1;
 }

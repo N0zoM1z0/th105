@@ -1,6 +1,8 @@
 #include "ui/TitleScene.hpp"
 #include "ui/MenuConfig.hpp"
 #include "ui/MenuMusic.hpp"
+#include "ui/ReplayMenu.hpp"
+#include "ui/ResultMenu.hpp"
 #include "ui/UiSelectionState.hpp"
 #include "audio/IndexedSoundEvents.hpp"
 #include "input/MenuInputRuntime.hpp"
@@ -20,8 +22,6 @@ void __cdecl prepare_title_match_mode(int game_mode, int setup_option);
 void __cdecl fade_bgm(int duration, int target);
 
 class CMenuConnect { public: CMenuConnect(); unsigned char storage_00[0x118C]; };
-class CMenuReplay { public: CMenuReplay(); unsigned char storage_00[0x280]; };
-class CMenuResult { public: CMenuResult(); unsigned char storage_00[0x1148]; };
 class CProfileMenu { public: CProfileMenu(); unsigned char storage_00[0x8EC]; };
 
 typedef char ConnectSize[sizeof(CMenuConnect) == 0x118C ? 1 : -1];

@@ -8,13 +8,15 @@ extern "C" int __cdecl update_profile_confirmation();
 extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
     char *buffer, const char *format, ...);
-extern "C" const char replay_delete_prompt[];
-extern "C" const char replay_delete_success[];
-extern "C" const char replay_delete_failure[];
+extern "C" const char replay_delete_prompt[] = "\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
+extern "C" const char profile_delete_success_text[] =
+    "\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern "C" const char profile_delete_failure_text[] =
+    "\x8d\xed\x8f\x9c\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
 
 namespace th105 {
 
-unsigned char CMenuReplay::update_delete_state()
+bool CMenuReplay::update_delete_state()
 {
     int *axis = &g_active_menu_input->hold.horizontal;
     switch (state_05) {
@@ -68,10 +70,10 @@ unsigned char CMenuReplay::update_delete_state()
             char path[260];
             wsprintfA(path, "%s/%s", directory, name);
             if (DeleteFileA(path)) {
-                show_profile_result(replay_delete_success);
+                show_profile_result(profile_delete_success_text);
                 refresh_file_list();
             } else {
-                show_profile_result(replay_delete_failure);
+                show_profile_result(profile_delete_failure_text);
             }
             state_05 = 2;
             return 1;

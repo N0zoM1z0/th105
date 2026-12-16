@@ -1,4 +1,6 @@
+#ifndef TH105_ARCHIVE_READER_ELSEWHERE
 #include "assets/FileReader.cpp"
+#endif
 #include "assets/FileReader.hpp"
 #include "assets/String28.hpp"
 

@@ -2,10 +2,6 @@
 
 namespace th105 {
 
-struct ReplayProfileFooterView {
-    void render_profile_menu_footer();
-};
-
 void CMenuReplay::render()
 {
     if (!state_04) {
@@ -39,8 +35,7 @@ void CMenuReplay::render()
     design_bc.render();
     guides_124[0].render();
     guides_124[1].render();
-    reinterpret_cast<ReplayProfileFooterView *>(this)
-        ->render_profile_menu_footer();
+    render_profile_menu_footer();
 }
 
 } // namespace th105

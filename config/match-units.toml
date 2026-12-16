@@ -2595,25 +2595,27 @@ notes = "TH105 1.06a ResultList constructor recovered from relocation-masked who
 [[units.cross-v106a-result-list-ctor.functions]]
 address = "0x004471E0"
 symbol_base = "ResultList_ctor"
-rel32_targets = ["??0ResultListBase@th105@@QAE@XZ=0x00439F40"]
+rel32_targets = ["??0CFileList@th105@@QAE@XZ=0x00439F40"]
 dir32_targets = ["??_7ResultList@th105@@6B@=??_7ResultList@th105@@6B@"]
 
 [[units.cross-v106a-result-list-ctor.functions]]
 address = "0x00447260"
 symbol_base = "ResultList_dtor"
 rel32_targets = [
-  "@release_owned_pointer_buffer@4=0x00420A80",
-  "@destroy_result_index_deque@4=0x0040FF90",
-  "??1ResultListBase@th105@@UAE@XZ=0x00439FC0",
+  "?_Tidy@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
+  "??1CFileList@th105@@UAE@XZ=0x00439FC0",
 ]
 
 [[units.cross-v106a-result-list-ctor.functions]]
 address = "0x00447510"
 symbol_base = "??_GResultList@th105@@UAEPAXI@Z"
 rel32_targets = [
-  "@release_owned_pointer_buffer@4=0x00420A80",
-  "@destroy_result_index_deque@4=0x0040FF90",
-  "??1ResultListBase@th105@@UAE@XZ=0x00439FC0",
+  "?_Tidy@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80",
+  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
+  "??1CFileList@th105@@UAE@XZ=0x00439FC0",
   "??3@YAXPAX@Z=0x006898EA",
 ]
 
@@ -2984,7 +2986,7 @@ notes = "TH105 1.06a CMenuResult update (43/43 exact) and constructor (502/502 e
 address = "0x00447560"
 symbol_base = "CMenuResult_update"
 rel32_targets = [
-  "?entry_count@ResultListBase@th105@@QBEHXZ=0x004395E0",
+  "?item_count@CFileList@th105@@QBEHXZ=0x004395E0",
   "?update_active@CMenuResult@th105@@AAE_NXZ=0x004472A0",
 ]
 
@@ -2997,9 +2999,9 @@ rel32_targets = [
  "??0GuideOverlay@th105@@QAE@XZ=0x0043F540",
  "?bind_object_alt@TitleDesignResource@th105@@QAEXPAPAUUiDesignObject@2@H@Z=0x00420B90",
  "__invalid_parameter_noinfo=0x0068A143",
- "?erase@SelectIntVector16@th105@@QAE?AUSelectIntVectorIterator@2@U32@0@Z=0x00424E20",
+ "?erase@?$vector@JV?$allocator@J@std@@@std@@QAE?AV?$_Vector_iterator@JV?$allocator@J@std@@@2@V32@0@Z=0x00424E20",
  "?get_score_data@th105@@YAPAUScoreData@1@XZ=0x0043AF20",
- "?append@SelectIntVector16@th105@@QAEXABH@Z=0x004251A0",
+ "?push_back@?$vector@JV?$allocator@J@std@@@std@@QAEXABJ@Z=0x004251A0",
  "?load@GuideOverlay@th105@@QAEXH@Z=0x0043F390",
  "?refresh_selected_character@CMenuResult@th105@@AAEXXZ=0x00447080",
 ]
@@ -3230,7 +3232,7 @@ address = "0x00446F70"
 symbol_base = "CMenuResult_render"
 rel32_targets = [
   "?render_cursor@Menu@th105@@IAEXMMM@Z=0x0043F9D0",
-  "?render_row@ResultListBase@th105@@QAEXMMI@Z=0x00439A20",
+  "?render_item@CFileList@th105@@QAEXMMI@Z=0x00439A20",
   "?render@GuideOverlay@th105@@QAEXXZ=0x0043F4C0",
 ]
 dir32_targets = [
@@ -8295,8 +8297,8 @@ address = "0x0042A0A0"
 symbol_base = "CReplayList_ctor"
 rel32_targets = [
   "??0CFileList@th105@@QAE@XZ=0x00439F40",
-  "?assign_bytes@ReplayListStringAssignBytesView@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBDI@Z=0x004021C0",
-  "?assign_copy@ReplayListStringAssignCopyView@th105@@QAEXABV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@II@Z=0x004020D0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@ABV12@II@Z=0x004020D0",
 ]
 dir32_targets = [
   "__ehhandler$??0CReplayList@th105@@QAE@XZ=__ehhandler$??0CReplayList@th105@@QAE@XZ",
@@ -8411,7 +8413,7 @@ rel32_targets = [
   "?item_count@CFileList@th105@@QBEHXZ=0x004395E0",
   "?render_item@CFileList@th105@@QAEXMMI@Z=0x00439A20",
   "?render@GuideOverlay@th105@@QAEXXZ=0x0043F4C0",
-  "?render_profile_menu_footer@ReplayProfileFooterView@th105@@QAEXXZ=0x0043F970",
+  "?render_profile_menu_footer@Menu@th105@@IAEXXZ=0x0043F970",
 ]
 dir32_targets = [
   "__real@43000000=__real@43000000",
@@ -8460,8 +8462,8 @@ dir32_targets = [
   "??_C@_05GFOLEBJA@?$CFs?1?$CFs?$AA@=??_C@_05GFOLEBJA@?$CFs?1?$CFs?$AA@",
   "__imp__wsprintfA=__imp__wsprintfA",
   "__imp__DeleteFileA@4=__imp__DeleteFileA@4",
-  "_replay_delete_success=_profile_delete_success_text",
-  "_replay_delete_failure=_profile_delete_failure_text",
+  "_profile_delete_success_text=_profile_delete_success_text",
+  "_profile_delete_failure_text=_profile_delete_failure_text",
   "_replay_delete_prompt=_replay_delete_prompt",
 ]
 
@@ -13228,9 +13230,9 @@ symbol_base = "?update@CMenuReplay@th105@@UAE_NXZ"
 rel32_targets = [
   "?update@GuideOverlay@th105@@QAEXXZ=0x0043F450",
   "_is_menu_initial_press=0x0043ABD0",
-  "?update_delete_state@ReplayDeleteMemberView@th105@@QAE_NXZ=0x00446A60",
-  "?update_browse_state@ReplayBrowseMemberView@th105@@QAE_NXZ=0x00446860",
-  "?update_mode_state@ReplayModeMemberView@th105@@QAE_NXZ=0x00446590",
+  "?update_delete_state@CMenuReplay@th105@@AAE_NXZ=0x00446A60",
+  "?update_browse_state@CMenuReplay@th105@@AAE_NXZ=0x00446860",
+  "?update_mode_state@CMenuReplay@th105@@AAE_NXZ=0x00446590",
 ]
 
 
@@ -26214,7 +26216,7 @@ rel32_targets = [
  "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
  "?load_texture@ResultTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z=0x00404C90",
  "_get_scenario_name=0x0043BF80",
- "?entry_count@ResultListBase@th105@@QBEHXZ=0x004395E0",
+ "?item_count@CFileList@th105@@QBEHXZ=0x004395E0",
  "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
@@ -28643,7 +28645,10 @@ notes = "Complete1133-byte ResultList population. Native score-record vector and
 
 [[units.exact-first-result-list-populate.functions]]
 address = "0x004478B0"
-symbol_base = "?populate@ResultListPopulateView@th105@@UAEXXZ"
+symbol_base = "?populate@ResultList@th105@@UAEXXZ"
+dir32_targets = [
+ "__ehhandler$?populate@ResultList@th105@@UAEXXZ=__ehhandler$?populate@ResultListPopulateView@th105@@UAEXXZ",
+]
 rel32_targets = [
  "?_Tidy@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXXZ=0x0040FF90",
  "?_Tidy@?$deque@HV?$allocator@H@std@@@std@@IAEXXZ=0x00420A80",
@@ -28653,7 +28658,7 @@ rel32_targets = [
  "__invalid_parameter_noinfo=0x0068A143",
  "?load_spell_csv_via_32e20@ProfileDeckResourceGroupNative20@th105@@QAEEHCE@Z=0x00434A10",
  "?find_local_then_common_spell_record@ProfileDeckResourceGroupNative20@th105@@QAEPAUSpellRecordView@2@H@Z=0x00432D20",
- "__sprintf_s=0x0068B35B",
+ "_sprintf_s=0x0068B35B",
  "?push_back@?$deque@FV?$allocator@F@std@@@std@@QAEXABF@Z=0x0042AA90",
  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
  "?_Growmap@?$deque@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@V?$allocator@V?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@@2@@std@@IAEXI@Z=0x0040FE30",
@@ -30248,8 +30253,8 @@ notes = "Browse policy, exact at 511 bytes: the confirm branch ends with its own
 
 [[units.exact-first-replay-menu-browse.functions]]
 address = "0x00446860"
-symbol_base = "?update_browse_state@ReplayBrowseRuntimeView@th105@@QAEEXZ"
-rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?move_page_forward@MenuCursorState@th105@@QAEXXZ=0x0043F5D0", "?move_page_backward@MenuCursorState@th105@@QAEXXZ=0x0043F560", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?row_is_directory@CFileList@th105@@QAEEI@Z=0x00439A60", "?enter_directory@CFileList@th105@@QAEXI@Z=0x00439A80", "?refresh_file_list@ReplayBrowseRuntimeView@th105@@QAEXXZ=0x00446770", "?row_at@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x004399A0", "?current_directory@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=0x00439570", "?get_replay_header_service@th105@@YAPAUReplayHeaderServiceView@1@XZ=0x0043B060", "?load_recording@ReplayHeaderServiceView@th105@@QAE_NPBD@Z=0x0042C5C0", "?go_parent_directory@CFileList@th105@@QAEEXZ=0x004398B0", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "?push_back@?$list@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x004229A0", "?back@?$list@HV?$allocator@H@std@@@std@@QAEAAHXZ=0x004509A0", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0", "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30", "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0"]
+symbol_base = "?update_browse_state@CMenuReplay@th105@@AAE_NXZ"
+rel32_targets = ["?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0", "?move_page_forward@MenuCursorState@th105@@QAEXXZ=0x0043F5D0", "?move_page_backward@MenuCursorState@th105@@QAEXXZ=0x0043F560", "?update@MenuCursorState@th105@@QAE_NXZ=0x0041FA20", "?row_is_directory@CFileList@th105@@QAEEI@Z=0x00439A60", "?enter_directory@CFileList@th105@@QAEXI@Z=0x00439A80", "?refresh_file_list@CMenuReplay@th105@@AAEXXZ=0x00446770", "?row_at@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@I@Z=0x004399A0", "?current_directory@CFileList@th105@@QAEPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@XZ=0x00439570", "?get_replay_header_service@th105@@YAPAUReplayHeaderServiceView@1@XZ=0x0043B060", "?load_recording@ReplayHeaderServiceView@th105@@QAE_NPBD@Z=0x0042C5C0", "?go_parent_directory@CFileList@th105@@QAEEXZ=0x004398B0", "__invalid_parameter_noinfo=0x0068A143", "@__security_check_cookie@4=0x00689D25", "?push_back@?$list@HV?$allocator@H@std@@@std@@QAEXABH@Z=0x004229A0", "?back@?$list@HV?$allocator@H@std@@@std@@QAEAAHXZ=0x004509A0", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0", "?_Buynode@?$list@HV?$allocator@H@std@@@std@@IAEPAU_Node@?$_List_nod@HV?$allocator@H@std@@@2@PAU342@0ABH@Z=0x00421F30", "?_Incsize@?$list@HV?$allocator@H@std@@@std@@IAEXI@Z=0x00440370", "?pop_back@?$list@HV?$allocator@H@std@@@std@@QAEXXZ=0x004220D0"]
 
 [units.vc8-string-count-append-origin]
 kind = "probe"

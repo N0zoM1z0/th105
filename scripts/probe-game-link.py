@@ -386,6 +386,22 @@ ui/ProfileDefaults.cpp
 assets/CsvReaderRuntime.cpp
 assets/CsvReaderAdvanceRow.cpp
 ui/ReplayHeaderVersion.cpp
+ui/ReplayHeaderRead.cpp
+ui/ReplayList.cpp
+ui/ReplayMenuBrowse.cpp
+ui/ReplayMenuDelete.cpp
+ui/ReplayMenuLifetime.cpp
+ui/ReplayMenuMode.cpp
+ui/ReplayMenuRefresh.cpp
+ui/ReplayMenuRender.cpp
+ui/ReplayMenuUpdate.cpp
+ui/FileListParent.cpp
+ui/FileListCurrentDirectory.cpp
+ui/MenuResult.cpp
+ui/MenuResultRefresh.cpp
+ui/MenuResultUpdate.cpp
+ui/ResultList.cpp
+ui/ResultListPopulate.cpp
 battle/ScriptCommandRegistry.cpp
 battle/ScriptCommandRuntime.cpp
 battle/ScriptCommandLifetime.cpp
@@ -449,6 +465,8 @@ config/ScoreDisplayName.cpp
 battle/BattleContinueRoundReset.cpp
 battle/SharedEventState.cpp
 battle/BattleInputRecordingSave.cpp
+battle/BattleInputRecording.cpp
+battle/FixedSlotEnvelopeDeserialize.cpp
 battle/FixedSlotEnvelope.cpp
 battle/FixedSlotEnvelopeSerialize.cpp
 battle/ReplayFilename.cpp
@@ -1325,6 +1343,20 @@ LINK_ALIASES = (
         '?texture@YukariActionStateView@th105@@QAEXCF@Z',
         '?texture@YuyukoActionStateView@th105@@QAEXCF@Z',
     )),
+    # Replay and result menus use the existing title options and replay input owners.
+    ('?get_replay_header_service@th105@@YAPAUReplayHeaderServiceView@1@XZ',
+     '?get_player2_input@th105@@YAPAUBattleInputGate@1@XZ'),  # 0x0043B060
+    ('?load_recording@ReplayHeaderServiceView@th105@@QAE_NPBD@Z',
+     '?load_battle_input_recording@BattleInputRecordingView@th105@@QAE_NPBD@Z'),  # 0x0042C5C0
+    ('?load_texture@ResultTextureCall@th105@@QAE?AUDesignTextureHandle@2@PBDPAI1@Z',
+     '?load_texture@TitleResourceManager@th105@@QAEPAIPAIPBD00@Z'),  # 0x00404C90
+    ('?assign@String28CallGate@th105@@QAEXPBDI@Z',
+     '?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z'),  # 0x004021C0; same storage, result unused
+    ('?battle_input_recording_format_marker@th105@@YAIXZ',
+     '?get_current_replay_header_code@th105@@YAHXZ'),  # 0x0043AA40
+    ('_prepare_result_match', '?prepare_title_match_mode@th105@@YAXHH@Z'),  # 0x0043B8F0
+    ('_prepare_scenario_match', '?prepare_scenario_match@th105@@YAXH@Z'),  # 0x0043AE90
+    ('_get_scenario_name', '?character_key_to_name@th105@@YAPBDH@Z'),  # 0x0043BF80
     # Client watch and replay use the same packet owner and synchronized input.
     ('?pump_watch_44d880@LoadingNetworkSessionView@th105@@QAEXXZ',
      '?pump_replay_request_44d880@NetworkClientPacketOwnerView@th105@@QAEXXZ'),  # 0x0044D880

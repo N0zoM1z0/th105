@@ -6,7 +6,9 @@
 #include <cstring>
 #include <vector>
 
-extern "C" const char menu_result_design_path[];
+template __declspec(noinline) void std::vector<long>::push_back(const long &);
+
+extern "C" const char menu_result_design_path[] = "data/menu/result/result.dat";
 extern "C" th105::CInputManager *g_active_menu_input;
 
 namespace th105 {
@@ -20,16 +22,15 @@ CMenuResult::CMenuResult()
     selection_1084->enabled = true;
 
     available_characters_09c.clear();
-    long character = 0;
+    int character = 0;
     do {
         if (get_score_data()->primary_available_1c[character] != 0)
-            available_characters_09c.append(character);
+            available_characters_09c.push_back(static_cast<long>(character));
         ++character;
     } while (character < 15);
 
     character_count_0ac = available_characters_09c.size();
-    selected_character_0c4 =
-        (*reinterpret_cast<std::vector<long> *>(&available_characters_09c))[0];
+    selected_character_0c4 = available_characters_09c[0];
 
     int count = character_count_0ac;
     if (g_active_menu_input != 0)
@@ -54,7 +55,7 @@ CMenuResult::~CMenuResult()
     ResultList *list = results_0c8;
     int count = 15;
     do {
-        list->clear_entries();
+        list->shutdown();
         ++list;
         --count;
     } while (count != 0);
@@ -64,7 +65,7 @@ CMenuResult::~CMenuResult()
 
 bool CMenuResult::update()
 {
-    if (results_0c8[selected_character_0c4].entry_count() == 0)
+    if (results_0c8[selected_character_0c4].item_count() == 0)
         return false;
     return update_active();
 }
@@ -86,7 +87,7 @@ void CMenuResult::render()
     unsigned int row = 0;
     do {
         unsigned int index = result_cursor_108c.window_start + row;
-        results_0c8[selected_character_0c4].render_row(
+        results_0c8[selected_character_0c4].render_item(
             x,
             y + static_cast<float>(row) * 16.0f,
             index);

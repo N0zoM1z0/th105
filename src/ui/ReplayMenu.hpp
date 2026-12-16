@@ -20,8 +20,9 @@ public:
 
 private:
     void refresh_file_list();
-    unsigned char update_delete_state();
-    unsigned char update_mode_state();
+    bool update_delete_state();
+    bool update_browse_state();
+    bool update_mode_state();
 
     signed char state_04;
     signed char state_05;

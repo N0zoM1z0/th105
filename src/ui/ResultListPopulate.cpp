@@ -1,29 +1,21 @@
 // Complete JP1.06a ResultList population, with native containers and real
 // per-append string temporaries. This pointer-only view is never allocated.
-#include "ui/FileList.hpp"
+#include "ui/ResultMenu.hpp"
 #include "ui/ProfileDeckResourceLifetime.hpp"
 #include "config/ScoreData.hpp"
 #include <deque>
 #include <string>
 #include <vector>
-#include <stddef.h>
-extern "C" int __cdecl _sprintf_s(char *,unsigned,const char *,...);
-extern "C" const char result_empty_row_format[],result_row_format[];
+#include <stdio.h>
+extern "C" const char result_empty_row_format[] = "<color 808080>"
+    "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48"
+    "\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48\x81\x48</color>";
+extern "C" const char result_row_format[] = "%-38s %s  %03d/%03d  Time %02d.%02d";
+
 namespace th105 {
-class ResultListPopulateView : public CFileList {
-public:
- virtual void populate();
- int character_id_b4;
- std::deque<std::string> indices_b8;
- std::deque<int> labels_cc;
- std::deque<int> values_e0;
- std::deque<short> metadata_f4;
-};
 typedef char ResultRecordSize[sizeof(ObservedRecord24) == 24 ? 1 : -1];
-typedef char ResultListViewSize[sizeof(ResultListPopulateView) == 0x108 ? 1 : -1];
-typedef char ResultListIndexOffset[offsetof(ResultListPopulateView, indices_b8) == 0xb8 ? 1 : -1];
-typedef char ResultListReplayOffset[offsetof(ResultListPopulateView, metadata_f4) == 0xf4 ? 1 : -1];
-void ResultListPopulateView::populate()
+
+void ResultList::populate()
 {
  rows_004.clear();indices_b8.clear();labels_cc.clear();metadata_f4.clear();
  unsigned short languages[4]={'E','N','H','L'};
@@ -39,12 +31,12 @@ void ResultListPopulateView::populate()
   if(spell) {
    char row[1024];
    if(record.sequence_result_count_0c!=0) {
-    _sprintf_s(row,sizeof(row),result_row_format,spell->name_00.c_str(),
+    sprintf_s(row,sizeof(row),result_row_format,spell->name_00.c_str(),
      reinterpret_cast<char *>(languages+record.difficulty_04),record.update_count_10,record.sequence_result_count_0c,
      record.maximum_observed_14/60,record.maximum_observed_14*100/60%100);
     metadata_f4.push_back(static_cast<unsigned short>(record.key_08));
    } else {
-    _sprintf_s(row,sizeof(row),result_empty_row_format);
+    sprintf_s(row,sizeof(row),result_empty_row_format);
     metadata_f4.push_back(-1);
    }
    rows_004.push_back(std::string(row));

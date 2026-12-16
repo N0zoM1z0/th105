@@ -11,10 +11,10 @@ for function counts, not as a measure of whole-game link coverage.
 scripts/repo-python scripts/probe-game-link.py
 ```
 
-The latest VC8 SP1 `/GL` compile succeeded. LTCG reports `LNK1120: 5
-unresolved externals` and no duplicate symbols. The remaining roots are the
-Profile Deck, Profile, Replay, Connect and Result menu constructors. **No
-rebuilt game EXE exists**.
+The latest VC8 SP1 `/GL` menu build and application relink reported
+`LNK1120: 3 unresolved externals` and no duplicates. The remaining roots
+are the Profile Deck, Profile and Connect menu constructors. **No rebuilt
+game EXE exists**.
 The probe regenerates
 `build/game-link/application/{compile,link}.log`; use the fresh link log as the
 working list. This is a WinMain-rooted application link, not a comparison DLL:
@@ -29,14 +29,20 @@ the live network session getter.
 `CLoadingWatch`
 now uses one `0xA4` class from the factory through construction, input,
 rendering and teardown. Its affected comparisons pass, including all four
-scalar wrappers in the lifetime unit. Its remaining Watch-only link edge
-is the client replay-request pump at `0x0044D880`.
+scalar wrappers in the lifetime unit. Its client replay-request pump at
+`0x0044D880` now resolves.
 
 The nearby reference checkouts are `../../th08-reconstruction/th08` (native
 Windows build and `docs/WINDOWS_I386_RUNTIME.md`) and
 `../../th20-reconstruction/th20` (`scripts/build-game.py`, `docs/GAME_LINK.md`).
 Follow their useful split: link the real runtime first, then prove gameplay
 with the rebuilt binary separately from exact comparisons.
+
+Replay (`0x00446DE0`) and Result (`0x00447690`) now resolve through their
+native menu classes. Result uses the real `CFileList` base and checked deque
+members; its implicit destructor still matches. Replay uses the recording
+loader at `0x0042C5C0` on the existing player-two input owner. The focused
+comparisons and relink log are under `build/game-link/menu-link/`.
 
 ### Next integration slice
 

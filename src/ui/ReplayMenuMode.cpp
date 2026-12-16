@@ -6,7 +6,7 @@ extern "C" void __cdecl dispatch_indexed_event(unsigned index);
 
 namespace th105 {
 
-unsigned char CMenuReplay::update_mode_state()
+bool CMenuReplay::update_mode_state()
 {
     int *axis = &g_active_menu_input->hold.horizontal;
     if (mode_cursor_fc.update())
