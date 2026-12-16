@@ -21,7 +21,7 @@ CInputManager *get_selected_input(unsigned slot);
 SelectEntryConfigView *get_game_config();
 extern "C" void __cdecl play_bgm(const char *);
 extern "C" const char title_bgm_path[];
-extern "C" const int select_entry_character_ids[];
+extern "C" const int select_character_ids_61c8[];
 static void bind_cursor(MenuCursorState *cursor,CInputManager *input,int count,bool vertical)
 {
     if(input)cursor->input_counter=&input->counters[vertical?1:0];
@@ -66,7 +66,7 @@ void CSelect::on_scene_enter(int previous_scene)
             setup_00c->sides_08[side].character_key_00=15;
         } else {
             for(int index=0;index<15;++index) {
-                if(setup_00c->sides_08[side].character_key_00==select_entry_character_ids[index]) {
+                if(setup_00c->sides_08[side].character_key_00==select_character_ids_61c8[index]) {
                     cursors[side][0].selection=index%4;
                     cursors[side][1].selection=index/4;
                     break;

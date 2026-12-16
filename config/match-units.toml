@@ -25995,7 +25995,7 @@ rel32_targets = [
 ]
 dir32_targets = [
  "_title_bgm_path=_title_bgm_path",
- "_select_entry_character_ids=_select_entry_character_ids",
+ "_select_character_ids_61c8=_select_character_ids_61c8",
  "_select_ids_6288=_select_ids_6288",
 ]
 
