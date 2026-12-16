@@ -225,6 +225,14 @@ the opener to 353 bytes by removing the native seek reload. Passing one
 inline produces a 241-byte reader instead. See
 `build/gpt-6.2-sol-package-opener/request-context/controls.json`.
 
+Actually sharing one inlined collision walk with the registrar does not
+change the opener's raw EDX/EAX filename rotation. Naming the first
+filename in that helper restores its EAX load, but the raw retry takes
+EDX. A real `_stricmp` function-pointer template, `std::ptr_fun`, and an
+inlineable callback in a separate CIL input all reproduce the selected
+356-byte body when the retry filename is named. See
+`build/gpt-6.2-sol-package-opener/shared-walk/controls.json`.
+
 ### The checked comparison can leave the tail rotation intact
 
 A by-value pair for the checked dereference's two node pointers, with the
