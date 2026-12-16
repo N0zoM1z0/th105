@@ -1,13 +1,6 @@
+#include "ui/SelectNetworkScenes.hpp"
+
 namespace th105 {
-class CSelect {
-public:
-    CSelect();
-    virtual ~CSelect();
-private:
-    unsigned char bytes_004[0x2ED4];
-};
-class CSelectSV : public CSelect { public: CSelectSV(); private: int tail_2ed8; };
-class CSelectCL : public CSelect { public: CSelectCL(); private: int tail_2ed8; };
 class CLoading {
 public:
     CLoading();

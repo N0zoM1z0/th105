@@ -61,6 +61,15 @@ ui/RenderTimelineEntryDestructor.cpp
 battle/ScriptCommandRegistry.cpp
 ui/TitleConstructorRuntime.cpp
 ui/SelectConstructor.cpp
+ui/SelectDestructor.cpp
+ui/SelectSceneEntry.cpp
+ui/SelectSceneUpdate.cpp
+ui/SelectUpdateFlow.cpp
+ui/SelectStageUpdate.cpp
+ui/SelectCharacterUpdate.cpp
+ui/SelectCharacterBinding.cpp
+ui/SelectRender.cpp
+ui/SelectNetworkRuntime.cpp
 ui/SceneDerivedSelectLoadingCtors.cpp
 input/DirectInputLifetime.cpp
 input/DirectInputGamepadBootstrap.cpp

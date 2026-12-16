@@ -31,7 +31,8 @@ extern "C" const char select_ctor_bg[],select_ctor_names[],select_ctor_rnd_names
 extern "C" const char select_ctor_cursor_format[],select_ctor_back1[],select_ctor_back2[],select_ctor_bg_design[];
 extern "C" const char select_ctor_bg_picture_format[],select_ctor_bg_name_format[],select_ctor_music[];
 extern "C" const char select_ctor_palette_format[],select_ctor_stand_format[];
-extern "C" void *get_network_session();
+struct CNetworkBase;
+CNetworkBase *get_network_session();
 extern "C" void *get_player_slot_record(int);
 extern "C" void *get_score_data();
 extern "C" const char *character_key_to_name(unsigned);
@@ -39,7 +40,7 @@ class CSelect : public CSceneBase {
 public:
  CSelect(); virtual ~CSelect();
  void bind_character(int side,int character);
- virtual int update();virtual bool render();virtual void unknown_scene_method();
+ virtual int update();virtual bool render();
  virtual void on_scene_enter(int);virtual void on_scene_exit(int);
  virtual int update_selection();
  int update_characters_41fc90();

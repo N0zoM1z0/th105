@@ -1,6 +1,6 @@
 #include "battle/GameMode.hpp"
 #include "input/InputSelection.hpp"
-#include "input/InputManager.hpp"
+#include "ui/SelectNetworkScenes.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *,int,int,const char *);
@@ -29,26 +29,8 @@ struct SelectNetworkSessionView {
     unsigned char unknown_004[0x200];
     unsigned state_204,state_208;
 };
-struct SelectNetworkInputView {
-    virtual void slot00();
-    virtual void update();
-};
-struct SelectNetworkSceneView {
-    virtual void slot00();
-    virtual int update_client();
-    virtual void slot08(); virtual void slot0c();
-    virtual void on_enter(int previous_scene);
-    virtual void slot14();
-    virtual int update_selection();
-    unsigned char unknown_004[8];
-    MatchSetup *setup_00c;
-    SelectNetworkInputView *first_010,*second_014;
-    unsigned char unknown_018[0x2ec0];
-    unsigned char pending_2ed8;
-    void enter_base_421120(int);
-};
-
-void SelectNetworkSceneView::on_enter(int previous_scene)
+template<class Scene>
+static __forceinline void enter_network_select(Scene &scene, int previous_scene)
 {
     SelectNetworkSessionView *session=reinterpret_cast<SelectNetworkSessionView *>(get_network_session());
     SelectEventWait event;
@@ -57,14 +39,21 @@ void SelectNetworkSceneView::on_enter(int previous_scene)
         event.wait();
     }
     session->state_208=session->state_204;
-    enter_base_421120(previous_scene);
-    pending_2ed8=0;
+    scene.CSelect::on_scene_enter(previous_scene);
+    scene.pending_2ed8=0;
 }
 
-struct SelectServerSceneView : SelectNetworkSceneView {
-    virtual int update_client();
-};
-int SelectServerSceneView::update_client()
+void CSelectSV::on_scene_enter(int previous_scene)
+{
+    enter_network_select(*this, previous_scene);
+}
+
+void CSelectCL::on_scene_enter(int previous_scene)
+{
+    enter_network_select(*this, previous_scene);
+}
+
+int CSelectSV::update()
 {
     SelectNetworkSessionView *session=reinterpret_cast<SelectNetworkSessionView *>(get_network_session());
     if(session->disconnected() || is_menu_initial_press(1,false,false,false))
@@ -72,15 +61,15 @@ int SelectServerSceneView::update_client()
     if(pending_2ed8) {
         if(session->ready()) {
             session->process_ready();
-            if(session->accept_setup(setup_00c))return 10;
+            if(session->accept_setup(reinterpret_cast<MatchSetup *>(setup_00c)))return 10;
         }
     } else {
         session->advance();
         while(session->continue_transition()) {
-            first_010->update();
-            second_014->update();
+            inputs_010[0]->update_player_input_counters_from_raw();
+            inputs_010[1]->update_player_input_counters_from_raw();
             if(update_selection()==6) {
-                session->publish_setup(setup_00c);
+                session->publish_setup(reinterpret_cast<MatchSetup *>(setup_00c));
                 pending_2ed8=1;
                 break;
             }
@@ -89,7 +78,7 @@ int SelectServerSceneView::update_client()
     return 8;
 }
 
-int SelectNetworkSceneView::update_client()
+int CSelectCL::update()
 {
     SelectNetworkSessionView *session=reinterpret_cast<SelectNetworkSessionView *>(get_network_session());
     if(get_game_mode()!=GAME_MODE_NETWORK_WATCH ||
@@ -105,15 +94,15 @@ int SelectNetworkSceneView::update_client()
     if(pending_2ed8) {
         if(session->ready()) {
             session->process_ready();
-            if(session->accept_setup(setup_00c))return 11;
+            if(session->accept_setup(reinterpret_cast<MatchSetup *>(setup_00c)))return 11;
         }
     } else {
         session->advance();
         while(session->continue_transition()) {
-            first_010->update();
-            second_014->update();
+            inputs_010[0]->update_player_input_counters_from_raw();
+            inputs_010[1]->update_player_input_counters_from_raw();
             if(update_selection()==6) {
-                session->publish_setup(setup_00c);
+                session->publish_setup(reinterpret_cast<MatchSetup *>(setup_00c));
                 pending_2ed8=1;
                 break;
             }

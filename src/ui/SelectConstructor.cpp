@@ -29,7 +29,7 @@ CSelect::CSelect()
  random_names_3f8.set_texture(random_names_3f4,0,0,256,64);
  character_design_150.load(select_ctor_character_design);
  int flags;
- unsigned char *network=static_cast<unsigned char *>(get_network_session());
+ unsigned char *network=reinterpret_cast<unsigned char *>(get_network_session());
  if(network) {
   slots_610[0]=network+0x27c;slots_610[1]=network+0x310;
   flags=AT(network,int,0x3b0);locked_093=false;

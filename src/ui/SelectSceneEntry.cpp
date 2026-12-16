@@ -2,7 +2,14 @@
 #include "ui/MenuCursor.hpp"
 #include "battle/GameMode.hpp"
 
+extern "C" void __cdecl clear_menu_objects();
+
 namespace th105 {
+
+void CSelect::on_scene_exit(int)
+{
+    clear_menu_objects();
+}
 
 
 struct SelectEntryUiEnabledView { unsigned char unknown_00[0x14]; unsigned char enabled; };

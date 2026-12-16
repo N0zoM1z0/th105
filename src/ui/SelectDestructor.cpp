@@ -1,7 +1,7 @@
-#include "ui/SelectLifetime.hpp"
+#include "ui/SelectConstructor.hpp"
 
 namespace th105 {
-CSelectLifetime::~CSelectLifetime()
+CSelect::~CSelect()
 {
     for(int i=0;i<15;++i) {
         effects_7fc[i][0].clear_effects_and_resources();

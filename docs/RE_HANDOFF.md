@@ -14,9 +14,9 @@ scripts/repo-python scripts/probe-game-link.py
 This compiles a WinMain-rooted selection of real providers with VC8 SP1 `/GL`
 and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It expects the x86 MinGW DirectX import
-libraries (see `--dx-lib-dir`). The current 59-source selection compiles, but
-LINK ends with 252 unresolved references and produces no game EXE. Adding the
-real timeline providers exposed more transitive dependencies. Use
+libraries (see `--dx-lib-dir`). The 68-source selection compiles, but LINK
+ends with 273 unresolved references and produces no game EXE. Adding Select's
+real callbacks exposed more transitive dependencies. Use
 `build/game-link/application/link.log` as the working list.
 
 Use TH08's native Windows bring-up as the integration model: one real
@@ -50,11 +50,17 @@ privately under `build/game-link/installed-data/`. Use them after the game
 links; do not run the shipped executable in place of the rebuilt game or
 commit the assets.
 
-Next, resolve one startup provider group at a time. The link still has missing
-owners in render/input/audio, and VC8 reports conflicting `CSelect` RTTI from
-the constructor and derived-scene views. Unify that type before treating any
-linked image as runnable. For the first end-to-end smoke, launch the rebuilt
-EXE under Wine, wait for the title menu, and enter one local match.
+`CSelect`, `CSelectSV` and `CSelectCL` now use the same selection layout in
+the factory, constructors, destruction and callbacks; the game probe no
+longer reports the conflicting RTTI definition. The SV/CL virtual updates
+and entry call the real input and base methods. Focused comparisons,
+including the shared menu-clear exit, are in `build/game-link/select-owner/`.
+
+Next, resolve one startup provider group at a time. DirectInput's lifetime
+and pollers already own `g_direct_input_backend`; make startup populate
+that storage and link the actual DirectInput SDK descriptors. Render and
+audio ownership and other scene shells still need work. The end-to-end
+smoke must run the rebuilt EXE to the title menu and into a local match.
 
 ## Paused: last function match
 
