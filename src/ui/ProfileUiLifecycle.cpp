@@ -2,32 +2,29 @@
 #include "ProfileUiInfrastructure.hpp"
 #include "ui/UiSelectionState.hpp"
 #include "DesignBaseLifetime.hpp"
-#include "ProfileMenu.hpp"
+#include "ui/Menu.hpp"
+#include "ui/PlayerSlotRecord.hpp"
+#include "ui/FileList.hpp"
 #include "Title.hpp"
 #include "UiPrimitives.hpp"
 
 #include "../engine/RenderModeManager.hpp"
 #include "../input/InputManager.hpp"
 
-#include <list>
-
 namespace th105 {
 
 struct CNetworkBase;
-struct ProfileNameListShutdownView {
-    void shutdown();
-};
-
-extern "C" ProfileNameList g_profile_name_list;
 extern CNetworkBase *get_network_session();
 extern PlayerSlotRecord *get_player_slot_record(unsigned slot);
-extern void draw_profile_overlay(unsigned char alpha);
-extern unsigned char g_profile_network_pair;
-extern UiDesignObject *g_profile_player_buttons[2];
-extern DesignTextureHandle g_profile_back_texture;
-extern DesignTextureHandle g_profile_cursor_texture;
-extern DesignTextureHandle g_profile_list_seat_texture;
-extern DesignTextureHandle g_profile_message_texture;
+
+void draw_profile_overlay(unsigned char alpha)
+{
+    g_render_mode_manager.draw_rect(0.0f, 0.0f, 640.0f, 480.0f,
+                                    (3 * alpha / 4) << 24, 1);
+    g_profile_overlay_list.CDesignBase::set_color(
+        (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
+    g_profile_overlay_list.CDesignBase::render();
+}
 
 static CSprite *network_profile_sprite(CNetworkBase *session, unsigned offset)
 {
@@ -37,8 +34,7 @@ static CSprite *network_profile_sprite(CNetworkBase *session, unsigned offset)
 
 static CSprite *player_profile_sprite(PlayerSlotRecord *player)
 {
-    return reinterpret_cast<CSprite *>(
-        reinterpret_cast<unsigned char *>(player) + 4);
+    return &player->sprite_004;
 }
 
 bool __cdecl render_profile_ui_frame()
@@ -90,8 +86,7 @@ unsigned char __cdecl shutdown_profile_ui()
 {
     g_ui_selection_snapshot = 0;
     trim_profile_ui_menu_stack();
-    reinterpret_cast<ProfileNameListShutdownView *>(&g_profile_name_list)
-        ->shutdown();
+    g_profile_ui_files.CFileList::shutdown();
     g_profile_overlay_list.CDesignBase::virtual_cleanup();
     g_profile_menu_background.CDesignBase::virtual_cleanup();
     g_profile_player_list.CDesignBase::virtual_cleanup();

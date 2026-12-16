@@ -2,6 +2,7 @@
 #include "ProfileMenu.hpp"
 #include "UiPrimitives.hpp"
 #include "ProfileUiInfrastructure.hpp"
+#include "ui/FileList.hpp"
 #include "DesignBaseLifetime.hpp"
 
 #include "../engine/RenderModeManager.hpp"
@@ -10,7 +11,6 @@
 namespace th105 {
 
 extern "C" CInputManager *g_active_menu_input;
-extern "C" ProfileNameList g_profile_name_list;
 extern unsigned char g_round_counter;
 
 extern UiDesignObject *g_profile_message_main;
@@ -32,8 +32,8 @@ void hide_profile_message()
 
 void Menu::initialize_profile_menu()
 {
-    g_profile_name_list.reset();
-    int item_count = g_profile_name_list.item_count();
+    g_profile_ui_files.CProfileList::populate();
+    int item_count = g_profile_ui_files.item_count();
     if (g_active_menu_input)
         g_profile_global_cursor.input_counter =
             &g_active_menu_input->hold.vertical;
@@ -43,20 +43,6 @@ void Menu::initialize_profile_menu()
     g_profile_global_cursor.window_start = 0;
     g_profile_global_cursor.item_count = item_count;
     g_profile_global_cursor.page_size = 16;
-}
-
-void draw_profile_overlay(unsigned char alpha)
-{
-    g_render_mode_manager.draw_rect(
-        0.0f,
-        0.0f,
-        640.0f,
-        480.0f,
-        (3 * alpha / 4) << 24,
-        1);
-    g_profile_overlay_list.CDesignBase::set_color(
-        (static_cast<unsigned int>(alpha) << 24) | 0x00ffffffu);
-    g_profile_overlay_list.CDesignBase::render();
 }
 
 void CProfileMenu::render_profile_menu_footer()
@@ -89,7 +75,7 @@ extern "C" void __stdcall render_menu_list(bool alternate)
         float row = static_cast<float>(i);
         float y = static_cast<float>(
             static_cast<double>(row) * 16.0 + 128.0);
-        g_profile_name_list.render_item(
+        g_profile_ui_files.render_item(
             392.0f,
             y,
             i + g_profile_global_cursor.window_start);

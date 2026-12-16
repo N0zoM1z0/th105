@@ -2,7 +2,7 @@
 #include "DesignBaseLifetime.hpp"
 #include "ProfileUiFont.hpp"
 #include "assets/TextFontOwner.hpp"
-#include "ProfileMenu.hpp"
+#include "ui/UiSelectionState.hpp"
 #include "Title.hpp"
 #include "UiPrimitives.hpp"
 
@@ -11,19 +11,6 @@
 #include <string.h>
 
 namespace th105 {
-
-extern "C" CInputManager *g_active_menu_input;
-
-extern UiDesignObject *g_profile_player_buttons[2];
-extern UiDesignObject *g_profile_message_main;
-extern UiDesignObject *g_profile_message_choice_a;
-extern UiDesignObject *g_profile_message_choice_b;
-extern UiDesignObject *g_profile_message_choice_c;
-extern UiDesignObject *g_profile_message_choice_d;
-extern UiDesignObject *g_profile_player_anchor;
-extern MenuCursorState g_profile_message_cursor;
-extern DesignTextureHandle g_profile_cursor_texture;
-extern DesignTextureHandle g_profile_list_seat_texture;
 
 extern "C" const char profile_ui_effect_label[];
 extern "C" const char profile_menu_back_path[];
@@ -91,15 +78,5 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
         g_profile_list_seat_texture, 0, 0, width, height);
     return true;
 }
-
-extern "C" {
-TextFontOwner194 profile_editor_records;
-}
-
-// The native CRT table initializes the overlay before the other designs.
-CDesignBase g_profile_overlay_list;
-CDesignBase g_profile_menu_background;
-CDesignBase g_profile_player_list;
-CDesignBase g_profile_footer_background;
 
 } // namespace th105

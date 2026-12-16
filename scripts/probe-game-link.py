@@ -101,6 +101,14 @@ ui/UiSceneStateFacades.cpp
 ui/ProfileUiTrim.cpp
 ui/ProfileUiPop.cpp
 ui/ProfileUiSelectionUpdate.cpp
+ui/ProfileUiStorage.cpp
+ui/ProfileUiInit.cpp
+ui/ProfileUiLifecycle.cpp
+ui/FileList.cpp
+ui/FileListFinalize.cpp
+ui/ProfileList.cpp
+ui/CreateDefaultProfileForList.cpp
+library/UnsignedIntDeque.cpp
 input/GlobalInputStateFacade.cpp
 battle/CommonSpellStorage.cpp
 battle/SpellCardCsvLoad.cpp

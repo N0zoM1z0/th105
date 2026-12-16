@@ -5,6 +5,7 @@
 #include "ui/Title.hpp"
 #include "ui/CommonSpellResources.hpp"
 #include "ui/PlayerSlotRecord.hpp"
+#include "ui/ProfileUiInfrastructure.hpp"
 #include "ui/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
 #include "config/ScoreData.hpp"
@@ -23,7 +24,6 @@ struct CNetworkBase {
 };
 extern CNetworkBase *g_network_session;
 void __cdecl destroy_shared_battle_runtime();
-unsigned char __cdecl shutdown_profile_ui();
 void __cdecl shutdown_battle_effect_program();
 extern HWND g_main_window;
 

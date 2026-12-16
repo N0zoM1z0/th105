@@ -16,7 +16,7 @@ and tries a Windows executable link. It never uses comparison bindings or
 forces unresolved references. It uses x86 MinGW DirectInput data and GUID
 archives (`--dx-lib-dir`) and LLVM dlltool for the Direct3D imports
 (`--dlltool`). The WinMain-rooted sources and pinned PNG/zlib/Xiph providers
-compile, but LINK ends with 51 unresolved references and produces
+compile, but LINK ends with 47 unresolved references and produces
 no game EXE. Use
 `build/game-link/application/link.log` as the working list.
 
@@ -303,13 +303,20 @@ Title and Select now share the real checked `std::list<Menu *>` at
 menu-stack entry points, both Title switch tables, and affected unwind
 regions replay exactly (`build/game-link/menu-stack/owned-extents.log`). In
 Wine, the stack smoke dispatched the update/reset virtuals, honored both a
-held button and a fresh key press, and deleted menus in stack order. The
-three remaining profile UI entry points still need their design, font and
-list providers; the stack smoke did not display an in-game menu.
+held button and a fresh key press, and deleted menus in stack order.
 
-Next, connect the profile UI resources, shared battle runtime and async
-battle setup. The complete Wine smoke must reach the title menu, respond
-to input, and enter a local match.
+Scene startup, frame rendering and shutdown now use the native profile UI
+resources, including the `CProfileList` at `0x006FD2C8`. The vtable,
+resource literals, CRT owners and affected EH regions were checked
+(`build/game-link/profile-ui/owned-extents.log`). In Wine, the profile UI
+smoke loaded ten design objects from the original DATs, created and listed
+two default profiles in private staging, drew 306,803 nonuniform pixels,
+and released all 13 textures. It did not launch the profile editor through
+Title; its older list/string call sites still need the same providers.
+
+Next, connect the shared battle runtime, the remaining scene factories and
+async battle setup. The complete Wine smoke must reach the title menu,
+respond to input, and enter a local match.
 
 ## Paused: last function match
 

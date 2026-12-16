@@ -13,6 +13,7 @@
 #include "config/ScoreData.hpp"
 #include "ui/ConfigAudioHelpers.hpp"
 #include "ui/CommonSpellResources.hpp"
+#include "ui/ProfileUiInfrastructure.hpp"
 #include "audio/BgmService.hpp"
 
 namespace th105 {
@@ -38,7 +39,6 @@ typedef char binding_size[sizeof(SceneBootstrapBindings) == sizeof(InputBindings
 
 extern HWND g_main_window;
 
-bool __cdecl initialize_profile_ui(void *input);
 void __cdecl initialize_scene_auxiliary_6654a0();
 void __cdecl initialize_player_profiles_from_game_config();
 

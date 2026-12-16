@@ -7450,28 +7450,13 @@ dir32_targets = [
 address = "0x0043FBF0"
 symbol_base = "Menu_initialize_profile_menu"
 rel32_targets = [
-  "?reset@ProfileNameList@th105@@QAEXXZ=0x004313F0",
-  "?item_count@ProfileNameList@th105@@QAEHXZ=0x004395E0",
+  "?populate@CProfileList@th105@@UAEXXZ=0x004313F0",
+  "?item_count@CFileList@th105@@QBEHXZ=0x004395E0",
 ]
 dir32_targets = [
-  "_g_profile_name_list=_g_profile_name_list",
+  "?g_profile_ui_files@th105@@3VCProfileList@1@A=_g_profile_name_list",
   "_g_active_menu_input=_g_active_menu_input",
   "?g_profile_global_cursor@th105@@3UMenuCursorState@1@A=?g_profile_global_cursor@th105@@3UMenuCursorState@1@A",
-]
-
-[[units.cross-v106a-profile-ui-infrastructure.functions]]
-address = "0x0043F900"
-symbol_base = "draw_profile_overlay"
-rel32_targets = [
-  "?draw_rect@RenderModeManager@th105@@QAEHMMMMIE@Z=0x004012A0",
-  "?set_color@CDesignBase@@UAEXI@Z=0x0040BFE0",
-  "?render@CDesignBase@@UAEXXZ=0x0040BC80",
-]
-dir32_targets = [
-  "__real@43f00000=__real@43f00000",
-  "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
-  "__real@44200000=__real@44200000",
-  "?g_profile_overlay_list@th105@@3VCDesignBase@@A=?g_profile_overlay_list@th105@@3VCDesignBase@@A",
 ]
 
 [[units.cross-v106a-profile-ui-infrastructure.functions]]
@@ -7494,7 +7479,7 @@ address = "0x0043FA10"
 symbol_base = "_render_menu_list@4"
 rel32_targets = [
   "?render@CSprite@@UAEXMM@Z=0x00406BE0",
-  "?render_item@ProfileNameList@th105@@QAEXMMI@Z=0x00439A20",
+  "?render_item@CFileList@th105@@QAEXMMI@Z=0x00439A20",
 ]
 dir32_targets = [
   "__real@42b00000=__real@42b00000",
@@ -7509,7 +7494,7 @@ dir32_targets = [
   "__real@4060000000000000=__real@4060000000000000",
   "__real@43c20000=__real@43c20000",
   "__real@4f800000=__real@4f800000",
-  "_g_profile_name_list=_g_profile_name_list",
+  "?g_profile_ui_files@th105@@3VCProfileList@1@A=_g_profile_name_list",
   "__real@43c40000=__real@43c40000",
 ]
 
@@ -7600,6 +7585,21 @@ enable_gs = false
 notes = "Current Profile UI frame rendering and shutdown. The frame source uses the established RenderModeManager/Profile UI globals plus checked std::list::back() ownership; shutdown mirrors the exact resource lifetime."
 
 [[units.cross-v106a-profile-ui-lifecycle.functions]]
+address = "0x0043F900"
+symbol_base = "draw_profile_overlay"
+rel32_targets = [
+  "?draw_rect@RenderModeManager@th105@@QAEHMMMMIE@Z=0x004012A0",
+  "?set_color@CDesignBase@@UAEXI@Z=0x0040BFE0",
+  "?render@CDesignBase@@UAEXXZ=0x0040BC80",
+]
+dir32_targets = [
+  "__real@43f00000=__real@43f00000",
+  "?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_render_mode_manager@th105@@3URenderModeManager@1@A",
+  "__real@44200000=__real@44200000",
+  "?g_profile_overlay_list@th105@@3VCDesignBase@@A=?g_profile_overlay_list@th105@@3VCDesignBase@@A",
+]
+
+[[units.cross-v106a-profile-ui-lifecycle.functions]]
 address = "0x00440170"
 symbol_base = "render_profile_ui_frame"
 rel32_targets = [
@@ -7630,13 +7630,13 @@ address = "0x004402E0"
 symbol_base = "shutdown_profile_ui"
 rel32_targets = [
   "?trim_profile_ui_menu_stack@th105@@YAXXZ=0x00440010",
-  "?shutdown@ProfileNameListShutdownView@th105@@QAEXXZ=0x0043A0A0",
+  "?shutdown@CFileList@th105@@UAEXXZ=0x0043A0A0",
   "?virtual_cleanup@CDesignBase@@UAEXXZ=0x0040BB40",
   "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70",
 ]
 dir32_targets = [
   "?g_ui_selection_snapshot@th105@@3EA=?g_ui_selection_snapshot@th105@@3EA",
-  "_g_profile_name_list=_g_profile_name_list",
+  "?g_profile_ui_files@th105@@3VCProfileList@1@A=_g_profile_name_list",
   "?g_profile_overlay_list@th105@@3VCDesignBase@@A=?g_profile_overlay_list@th105@@3VCDesignBase@@A",
   "?g_profile_menu_background@th105@@3VCDesignBase@@A=?g_profile_menu_background@th105@@3VCDesignBase@@A",
   "?g_profile_player_list@th105@@3VCDesignBase@@A=?g_profile_player_list@th105@@3VCDesignBase@@A",
@@ -8257,7 +8257,7 @@ address = "0x00431730"
 symbol_base = "CProfileList_ctor"
 rel32_targets = [
   "??0CFileList@th105@@QAE@XZ=0x00439F40",
-  "?assign_bytes@FileListStringAssignView@th105@@QAEXPBDI@Z=0x004021C0",
+  "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
 ]
 dir32_targets = [
   "??_7CProfileList@th105@@6B@=_cprofile_list_vtable",
@@ -24237,7 +24237,7 @@ rel32_targets = [
   "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0",
   "?assign_profile@CInputManager@@QAEXPBX@Z=0x00409D60",
   "?initialize_player_profiles_from_game_config@th105@@YAXXZ=0x0043BA10",
-  "?initialize_profile_ui@th105@@YA_NPAX@Z=0x0043FCA0",
+  "?initialize_profile_ui@th105@@YA_NPAVCInputManager@@@Z=0x0043FCA0",
   "?initialize_scene_auxiliary_6654a0@th105@@YAXXZ=0x006654A0",
   "?insert@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HEU?$less@H@std@@V?$allocator@U?$pair@$$CBHE@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHE@2@@Z=0x004606E0",
   "?insert@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@QAE?AU?$pair@Viterator@?$_Tree@V?$_Tmap_traits@HHU?$less@H@std@@V?$allocator@U?$pair@$$CBHH@std@@@2@$0A@@std@@@std@@_N@2@ABU?$pair@$$CBHH@2@@Z=0x004606E0",
@@ -31227,7 +31227,7 @@ notes = "TH105 1.06a exact 1106-byte CFileList::finalize; real deque growth (341
 [[units.exact-first-file-list-finalize.functions]]
 address = "0x0043A590"
 symbol_base = "?finalize@CFileList@th105@@UAEXXZ"
-rel32_targets = ["??0TextFontOwner194@th105@@QAE@XZ=0x00411430", "_strcpy_s=0x0068AD95", "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0", "__invalid_parameter_noinfo=0x0068A143", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90", "?_Tidy@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXXZ=0x00420AF0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50", "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00", "?push_back_value@FileListUnsignedDequePushView@th105@@QAEXABI@Z=0x00417240", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?_Growmap@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXI@Z=0x00439D70", "??2@YAPAXI@Z=0x00689DCB", "??0CTile@@QAE@ABV0@@Z=0x004396A0", "?assign_bytes@FileListStringAssignBytesView@th105@@QAEAAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@PBDI@Z=0x004021C0", "??3@YAXPAX@Z=0x006898EA", "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0", "@__security_check_cookie@4=0x00689D25"]
+rel32_targets = ["??0TextFontOwner194@th105@@QAE@XZ=0x00411430", "_strcpy_s=0x0068AD95", "?configure@TextFontOwner194@th105@@QAEXPBUTextFontConfig128@2@@Z=0x004115A0", "__invalid_parameter_noinfo=0x0068A143", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEUDesignTextureHandle@2@@Z=0x00404D70", "?release_title_resource_handle@TitleResourceManager@th105@@QAEEI@Z=0x00404D70", "?_Tidy@?$deque@IV?$allocator@I@std@@@std@@IAEXXZ=0x00413A90", "?_Tidy@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXXZ=0x00420AF0", "?append@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x00408A50", "?create_text_texture@TitleResourceManager@th105@@QAE?AUDesignTextureHandle@2@PBDPBXIIPAI2@Z=0x00404D00", "?push_back@?$deque@IV?$allocator@I@std@@@std@@QAEXABI@Z=0x00417240", "?set_texture@CTile@@QAEXIHHHH@Z=0x004098B0", "?_Growmap@?$deque@VCTile@@V?$allocator@VCTile@@@std@@@std@@IAEXI@Z=0x00439D70", "??2@YAPAXI@Z=0x00689DCB", "??0CTile@@QAE@ABV0@@Z=0x004396A0", "?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@QAEAAV12@PBDI@Z=0x004021C0", "??3@YAXPAX@Z=0x006898EA", "??1TextFontOwner194@th105@@QAE@XZ=0x004114C0", "@__security_check_cookie@4=0x00689D25"]
 
 [[units.exact-first-file-list-finalize.functions]]
 address = "0x00439D70"

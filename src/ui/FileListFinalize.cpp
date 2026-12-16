@@ -6,11 +6,10 @@
 #include "ui/Tile.hpp"
 #include <string.h>
 extern "C" const char profile_ui_effect_label[];
+extern template __declspec(noinline) void std::deque<unsigned>::push_back(const unsigned &);
+extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
+
 namespace th105 {
-// Narrow declarations for the native out-of-line deque push and string assign.
-// Their receiver/argument ABIs are unchanged; no replacement STL body is authored.
-struct FileListUnsignedDequePushView { void push_back_value(const unsigned &); };
-struct FileListStringAssignBytesView { std::string &assign_bytes(const char *,unsigned); };
 void CFileList::finalize()
 {
  TextFontOwner194 owner;
@@ -45,11 +44,11 @@ void CFileList::finalize()
   ++count;
   if(count>=16 || current==rows_004.end()) {
    DesignTextureHandle handle=g_title_resource_manager.create_text_texture(text.c_str(),&owner,max_width*7+4,256,0,0);
-   reinterpret_cast<FileListUnsignedDequePushView *>(&handles_02c)->push_back_value(handle.value);
+   handles_02c.push_back(handle.value);
    CTile tile;
    tile.set_texture(handle.value,0,0,max_width*7+4,16);
    render_items_040.push_back(tile);
-   reinterpret_cast<FileListStringAssignBytesView *>(&text)->assign_bytes("",0);
+   text.assign("",0u);
    count=0;
    max_width=0;
    if(current==rows_004.end())break;

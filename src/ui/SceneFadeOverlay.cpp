@@ -1,9 +1,8 @@
 #include "engine/RenderModeManager.hpp"
 #include "SceneTransitionState.hpp"
+#include "ui/ProfileUiInfrastructure.hpp"
 
 namespace th105 {
-
-bool __cdecl render_profile_ui_frame();
 
 unsigned char __cdecl render_scene_fade_overlay()
 {
