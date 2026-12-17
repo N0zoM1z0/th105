@@ -34,8 +34,9 @@ compile log, and link log in `build/game-link/application/`. See
 ## Where to pick up
 
 - **Runtime:** every mode has been played, including a story ending and
-  spectating. A native-host vs original-client network match with patch data
-  is the strongest gameplay check; desync shows within seconds. Rerun it, and
+  spectating. Playing one replay in both executables, or a native-host vs
+  original-client network match with patch data, is the strongest gameplay
+  check; desync shows within seconds. Rerun it, and
   the vtable audit, after a change to shared battle, input or link code.
   Test the rebuilt EXE, not the original control or a fixture.
 - **Link audit:** a successful link does not prove the right code is bound.

@@ -55,8 +55,21 @@ original shows the same boxes in the same places.
   through the Continue prompt into a continued battle. The session ran about
   25 minutes and exited with status 0. The original
   (`reference-screens/`) matches every compared screen, including the replay
-  save: both report success and write nothing, because the 1.06a name
-  `Replay/replay/<date>_<a>_<b>.rep` needs a `replay` subfolder.
+  save: without `configex.ini` both report success and write nothing, because
+  the default name `Replay/replay/<date>_<a>_<b>.rep` needs a `replay`
+  subfolder. The installation's `configex.ini` names files directly under
+  `Replay/`.
+- **Replays across executables** (`build/game-link/run/rebuilt-install-replays/`):
+  stages built from the whole installation (`th105a/b/c.dat`, `configex.ini`,
+  `config.dat`, `score.dat` and `Profile/`) with automatic replay saving.
+  The rebuild recorded a two-round VS Com match and the original recorded
+  another; each replay was then played in both executables while
+  `launch_hp.py` logged both fighters' health on every change. For both
+  replays every health state the original logged appears in the rebuild's
+  log in the same order (146 of 152 and 81 of 82; the extra states are
+  denser sampling), and the matches end identically (Marisa 719, Reimu 0;
+  Marisa 4658, Youmu 0). A replay holds only inputs, so a one-frame logic
+  difference would diverge.
 - **Network play** (`build/game-link/run/rebuilt-netplay/`): the native host
   accepted a native client and the original client over UDP 10800 through
   character select, stage select and battle. With patch data, a Youmu mirror
