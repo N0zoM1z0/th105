@@ -95,7 +95,7 @@ typedef char CheckKomachiEntry_word_386[offsetof(KomachiObjectEntryView, word_38
 
 int __cdecl selector_random_roll(int limit);
 unsigned __cdecl mt19937_next_u32();
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 } // namespace th105
 

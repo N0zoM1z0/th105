@@ -572,7 +572,7 @@ void MarisaObjectEntryView::initialize_action_entry() {
             field_378 = static_cast<float>(random_float(10) - 5.0);
         }
         if (sequence_id_13e == 12) {
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: word_366 = 240; break;
             case 2: word_366 = 180; break;
             case 0: case 1: word_366 = 120; break;

@@ -6,7 +6,7 @@
 namespace th105 {
 
 
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 class YuyukoUpdateMotionView {
 public:

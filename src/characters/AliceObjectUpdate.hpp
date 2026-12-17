@@ -278,6 +278,6 @@ float __cdecl absolute_scalar_float(float);
 float __cdecl square_float_value(float);
 int __cdecl square_int_value(int);
 float __cdecl sqrt_float_value(float);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 } // namespace th105

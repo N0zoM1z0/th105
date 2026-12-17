@@ -35,6 +35,6 @@ public:
         unsigned char direction, int variant, int params, int count);
 };
 int __cdecl selector_random_roll(int limit);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 }
 #endif

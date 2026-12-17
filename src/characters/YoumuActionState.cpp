@@ -233,7 +233,7 @@ YOUMU_OFFSET(YoumuActionStateView, word_7e8, 0x7e8);
 YOUMU_OFFSET(YoumuActionStateView, word_7ea, 0x7ea);
 YOUMU_OFFSET(YoumuActionStateView, word_7ec, 0x7ec);
 
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 void YoumuActionStateView::dispatch_action_state_vslot28()
 {
@@ -4031,7 +4031,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 spawn_owned_object_via_manager(900,
                     static_cast<float>(140 * facing_104) + x_ec,
                     static_cast<float>(y_f0 + 20.0), facing_104, 1, payload_449, 3);
-                if (g_match_identifier == 3) {
+                if (g_battle_difficulty == 3) {
                     payload_449[0] = -95.0f;
                     payload_449[1] = 0.0f;
                     payload_449[2] = 0.0f;
@@ -4143,7 +4143,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             && (unsigned int)selector_random_roll(0x64u) <= 0x32u )
         {
             // Target physical branch order is 3, 2, 1, 0.
-            switch ( g_match_identifier )
+            switch ( g_battle_difficulty )
             {
             case 3:
                 word_732 = 10;

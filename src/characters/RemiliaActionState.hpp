@@ -4,7 +4,7 @@
 namespace th105 {
 class RemiliaActionStateView;
 int __fastcall initialize_fighter_phase_631e0(RemiliaActionStateView *);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 unsigned __cdecl remilia_random(int);
 unsigned __cdecl remilia_random_u32();
 float __cdecl remilia_atan(float, float);
@@ -386,7 +386,7 @@ public:
     __forceinline void teleport902(float vx, float vy) {
         if (sequence_index_13e == 1 || sequence_index_13e == 2) {
             if (time_counter_144 <= 60) {
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3: if (!(time_counter_144 % 3)) random902(100); break;
                 case 2: if (!(time_counter_144 % 4)) random902(80); break;
                 case 1: if (!(time_counter_144 % 6)) random902(60);
@@ -398,11 +398,11 @@ public:
         if (sequence_index_13e == 3) {
             if (time_counter_144 == 45) {
                 x_ec = fighter_170->x_ec; y_f0 = fighter_170->y_f0; dispatch_character_wave_handle(59);
-                float p[3]; switch (g_match_identifier) { case 3: ring902(p, 20); break; case 2: ring902(p, 15); break; case 1: ring902(p, 10); break; case 0: ring902(p, 10); break; }
+                float p[3]; switch (g_battle_difficulty) { case 3: ring902(p, 20); break; case 2: ring902(p, 15); break; case 1: ring902(p, 10); break; case 0: ring902(p, 10); break; }
             }
             if (time_counter_144 == 85) {
                 dispatch_character_wave_handle(60); float p[3];
-                switch (g_match_identifier) { case 3: burst902(p, 25, 1.0); break; case 2: burst902(p, 18, 2.0); break; case 1: burst902(p, 12, 2.0); break; }
+                switch (g_battle_difficulty) { case 3: burst902(p, 25, 1.0); break; case 2: burst902(p, 18, 2.0); break; case 1: burst902(p, 12, 2.0); break; }
                 p[0] = 0.0f; p[1] = 0.0f; p[2] = 2.0f;
                 spawn_offset(902, 0, 100.0, p, 3); spawn_offset(902, 0, 100.0, p, 3); spawn_offset(902, 0, 100.0, p, 3);
                 p[2] = 4.0f; spawn_offset(902, 0, 100.0, p, 3); p[2] = 3.0f;

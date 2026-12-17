@@ -49,7 +49,7 @@ void IkuControlModeView::update_control_mode()
         if (S(0x76A)==1 && READY) {
             face_opponent_and_flip_horizontal_velocity();
             S(0x76C)=static_cast<short>(selector_random_roll(3));
-            if (g_match_identifier==0 || g_match_identifier==1) S(0x76C)=0;
+            if (g_battle_difficulty==0 || g_battle_difficulty==1) S(0x76C)=0;
             if (S(0x76C)==0) {
                 F(0x780)=2.0-static_cast<float>(R(8));
                 F(0x784)=static_cast<float>(R(4))+8.0;
@@ -98,7 +98,7 @@ void IkuControlModeView::update_control_mode()
         // The native switch supplies these only for identifiers 0..3.
         int period, burst_period;
         float count;
-        switch (g_match_identifier) {
+        switch (g_battle_difficulty) {
         case 3: count=12.0f; burst_period=120; period=240; break;
         case 2: count=12.0f; burst_period=130; period=300; break;
         case 1: count=10.0f; burst_period=140; period=300; break;
@@ -106,7 +106,7 @@ void IkuControlModeView::update_control_mode()
         }
         ++I(0x7A4);
         float params[3];
-        if (I(0x7A4)%period==0 && g_match_identifier!=0) {
+        if (I(0x7A4)%period==0 && g_battle_difficulty!=0) {
             dispatch_character_wave_handle(0);
             float const phase=static_cast<float>(R(30));
             for (float n=0.0f;n<count;n+=1.0) {
@@ -115,7 +115,7 @@ void IkuControlModeView::update_control_mode()
                 spawn_owned_object_via_manager(930,F(0xEC),
                     static_cast<float>(F(0xF0)+100.0),B(0x104),1,reinterpret_cast<int>(params),3);
             }
-            if (g_match_identifier==3) {
+            if (g_battle_difficulty==3) {
                 for (float n=0.0f;n<count;n+=1.0) {
                     params[0]=static_cast<float>(n*(360.0/count)+phase+180.0/count);
                     params[1]=6.0f; params[2]=0.0f;
@@ -132,7 +132,7 @@ void IkuControlModeView::update_control_mode()
         }
         if (I(0x7A8)>0) {
             float limit;
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: limit=8.0f; break;
             case 2: limit=7.0f; break;
             case 1: limit=6.0f; break;

@@ -32,7 +32,7 @@ struct ScriptedInputView {
  void select_scripted();
  void update();
 };
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 int __cdecl selector_random_roll(int);
 typedef char FacingOffset[offsetof(ScriptedInputView,facing_104)==0x104?1:-1];
 typedef char ActionOffset[offsetof(ScriptedInputView,action_13c)==0x13c?1:-1];
@@ -88,7 +88,7 @@ void ScriptedInputView::update()
     case 3: reinterpret_cast<Fighter *>(this)->update_cpu_input_4633e0();break;
     default: cpu_policy();break;
     }
-    switch(g_match_identifier) {
+    switch(g_battle_difficulty) {
     case 0: if (static_cast<unsigned>(selector_random_roll(100)) >= 90) return; break;
     case 1: if (static_cast<unsigned>(selector_random_roll(100)) >= 50) return; break;
     case 2: if (static_cast<unsigned>(selector_random_roll(100)) >= 25) return; break;

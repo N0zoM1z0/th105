@@ -29,7 +29,7 @@ void PatchouliActionStateView::dispatch_action_state_vslot28()
     }
     if(action_id_13c==710 && sequence_index_13e==1) {
         ++word_734;
-        switch(g_match_identifier) {
+        switch(g_battle_difficulty) {
         case 3:
             field_740=static_cast<float>(field_740+static_cast<double>(0.05f));
             if(field_740>=5.0f)field_740=5.0f;
@@ -54,7 +54,7 @@ void PatchouliActionStateView::dispatch_action_state_vslot28()
                 p[0]=static_cast<float>(patchouli_random(360));p[1]=static_cast<float>(static_cast<float>(patchouli_random(4))+8.0);p[2]=4.0f;
                 orbit900(p,field_73c);
             }
-            if(g_match_identifier==3 || g_match_identifier==2) {
+            if(g_battle_difficulty==3 || g_battle_difficulty==2) {
                 float q[3]={static_cast<float>(static_cast<float>(patchouli_random(10))+field_744-5.0),25.0f,2.0f};
                 orbit900(q,field_744);
                 for(int n=2;n;--n) {

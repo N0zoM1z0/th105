@@ -3,7 +3,7 @@
 #include <stddef.h>
 namespace th105 {
 class PatchouliActionStateView;
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 unsigned __cdecl patchouli_random(int);
 unsigned __cdecl patchouli_random_u32();
 float __cdecl patchouli_atan(float,float);

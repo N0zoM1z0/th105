@@ -5,7 +5,7 @@
 
 namespace th105 {
 class YukariActionStateView;
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 unsigned __cdecl yukari_random(int);
 unsigned __cdecl yukari_random_u32();
 float __cdecl yukari_atan(float, float);

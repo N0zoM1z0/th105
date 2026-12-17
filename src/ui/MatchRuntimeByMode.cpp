@@ -120,9 +120,9 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     }
 
     g_match_setup.seed_48 = mt19937_next_u32();
-    // 1.06a reads GameConfig +0x64 (0x006FC5FC) here, the field the scenario
-    // select also reads as the default game type.
-    g_match_setup.match_identifier_00 = g_game_config.default_game_type_64;
+    // The configured difficulty (GameConfig +0x64, 0x006FC5FC) selects the
+    // match difficulty.
+    g_match_setup.difficulty = g_game_config.difficulty;
     return g_match_setup.seed_48;
 }
 

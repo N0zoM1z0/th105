@@ -719,7 +719,7 @@ case 710:
         }
     }
     if(advance())set_action_and_finalize(700);
-    if(entry(1)){switch(g_match_identifier){case 3:case 2:word_736=10;break;case 1:word_736=15;break;case 0:word_736=20;break;}}return;
+    if(entry(1)){switch(g_battle_difficulty){case 3:case 2:word_736=10;break;case 1:word_736=15;break;case 0:word_736=20;break;}}return;
 case 711:
     if(word_730>0)++word_732;if(advance())set_action_and_finalize(700);
     if(!frame_timer_142 && frame_index_140==10){dispatch_character_wave_handle(18);word_730=1;float p[3];ring817_at(p,112);
@@ -735,7 +735,7 @@ case 720:
     }
     if(sequence_index_13e==2 && !frame_timer_142 && frame_index_140==3){
         float p[3];
-        switch(g_match_identifier){
+        switch(g_battle_difficulty){
         case 3:p[0]=0.0f;p[1]=-80.0f;p[2]=13.0f;spawn(901,peer()->x_ec,1000.0f,facing_104,1,p,3);break;
         case 2:p[0]=0.0f;p[1]=-70.0f;p[2]=12.0f;spawn(901,peer()->x_ec,1000.0f,facing_104,1,p,3);break;
         case 1:p[0]=0.0f;p[1]=-60.0f;p[2]=11.0f;spawn(901,peer()->x_ec,1000.0f,facing_104,1,p,3);break;
@@ -755,7 +755,7 @@ case 730:
             static_cast<double>(static_cast<float>(komachi_random(20))) - 10.0);
         float coord;
         float packet[3];
-        switch (g_match_identifier) {
+        switch (g_battle_difficulty) {
         case 3:
             for (float n = 0.0f; n < 8.0f; n = static_cast<float>(n + 1.0)) {
                 coord = static_cast<float>(n * 45.0 + base_angle);

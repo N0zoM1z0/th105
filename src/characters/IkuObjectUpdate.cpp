@@ -2129,7 +2129,7 @@ void IkuObjectUpdateView::update_action_state()
                             PACKET(p132, RND(360), RND(7)+4.0, 3);
                             SPAWN(900, 1, p132);
                         }
-                        if (time_counter_144%10 == 0 && g_match_identifier == 3) {
+                        if (time_counter_144%10 == 0 && g_battle_difficulty == 3) {
                             PACKET(p108, related_34c->rotation_12c+90.0, 0, 7);
                             SPAWN(900, 1, p108);
                         }
@@ -2170,7 +2170,7 @@ void IkuObjectUpdateView::update_action_state()
             break;
         case 2:
             rotation_12c += params_340[0];
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3:
                 scale_x_11c += D(0.05f);
                 if (scale_x_11c >= 7.0) scale_x_11c = 7;
@@ -2305,7 +2305,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             if (params_340[1] == 0.0) {
                 int limit, period;
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     limit = 5;
                     period = 30;
@@ -2335,7 +2335,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             if (params_340[1] == 1.0) {
                 int limit, period;
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     limit = 10;
                     period = 13;
@@ -2365,7 +2365,7 @@ void IkuObjectUpdateView::update_action_state()
             }
             if (params_340[1] == 2.0f) {
                 int limit, period;
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     limit = 8;
                     period = 40;
@@ -2459,7 +2459,7 @@ void IkuObjectUpdateView::update_action_state()
                         SPAWN(910, -1, p580);
                     }
                 }
-                if (g_match_identifier == 3) {
+                if (g_battle_difficulty == 3) {
                     for (int n = 0; n < 7; ++n) {
                         PACKET(p580, -10.0-RND(160), RND(25)+10.0, 7);
                         SPAWN(910, 1, p580);
@@ -2570,7 +2570,7 @@ void IkuObjectUpdateView::update_action_state()
                     byte_184 = 1;
                 }
                 float lifetime;
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     lifetime = 600;
                     break;

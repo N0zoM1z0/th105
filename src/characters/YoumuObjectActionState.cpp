@@ -11,7 +11,7 @@ namespace th105 {
 #define SPAWN_AT(a,x,y,l,c) spawn_unparented(a,x,y,static_cast<unsigned char>(facing_104),l,reinterpret_cast<const unsigned *>(payload),c)
 #define OUTSIDE(xhi,xlo,yhi,ylo) (x_ec>xhi || x_ec<xlo || y_f0>yhi || y_f0<ylo)
 #define random_float(n) static_cast<float>(static_cast<unsigned>(selector_random_roll(n)))
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 #define RADIAL_901(final_kind,hard_only) { \
  if(owner_348->word_174<=0) RETIRE(); \
  if(time_counter_144%2==0 && word_364<8) { \
@@ -33,7 +33,7 @@ extern int g_match_identifier;
   float fragments[3]; \
   for(int n=0;n<6;++n) { fragments[0]=random_float(360); fragments[1]=static_cast<float>(random_float(50)*D(0.1f))+10.0; fragments[2]=1; spawn_unparented(901,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,reinterpret_cast<const unsigned *>(fragments),3); } \
   payload[1]=0.5f; payload[2]=final_kind; SPAWN(901,1,3); payload[2]=1; SPAWN(901,1,3); \
-  if(!(hard_only) || g_match_identifier==3) { \
+  if(!(hard_only) || g_battle_difficulty==3) { \
    for(int n=0;n<4;++n) { fragments[0]=random_float(360); fragments[1]=static_cast<float>(random_float(50)*D(0.1f))+5.0; fragments[2]=7; spawn_unparented(901,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,reinterpret_cast<const unsigned *>(fragments),3); } \
   } \
   owner_348->dispatch_character_wave_handle(4); RETIRE(); \
@@ -553,7 +553,7 @@ void YoumuObjectUpdateView::update_action_state()
    // Neither target switch assigns these locals for unsupported identifiers.
    // The source shape and out-of-range behavior remain under review.
    int period; float count;
-   switch(g_match_identifier) { case 3: period=90; count=20; break; case 2: period=90; count=16; break; case 1: period=120; count=12; break; case 0: period=150; count=8; break; }
+   switch(g_battle_difficulty) { case 3: period=90; count=20; break; case 2: period=90; count=16; break; case 1: period=120; count=12; break; case 0: period=150; count=8; break; }
    if(time_counter_144%period==0) {
     float n=0;
     if(0.0<count) {
@@ -562,7 +562,7 @@ void YoumuObjectUpdateView::update_action_state()
     payload[2]=7; SPAWN(930,1,3); owner_348->dispatch_character_wave_handle(1);
    }
    int period2;
-   switch(g_match_identifier) { case 3: period2=120; break; case 2: period2=120; break; case 1: period2=120; break; case 0: period2=180; break; }
+   switch(g_battle_difficulty) { case 3: period2=120; break; case 2: period2=120; break; case 1: period2=120; break; case 0: period2=180; break; }
    if(time_counter_144%period2==0) {
     payload[0]=random_float(80)-40.0; payload[1]=0; payload[2]=0;
     SPAWN_AT(930,target_170->x_ec,static_cast<float>(target_170->y_f0+100.0),1,3); owner_348->dispatch_character_wave_handle(50);
@@ -600,8 +600,8 @@ void YoumuObjectUpdateView::update_action_state()
      payload[1]=2; payload[2]=1; SPAWN_AT(900,x,y,1,3);
      payload[1]=0.5f; payload[2]=4; SPAWN_AT(900,x,y,1,3);
      payload[1]=0.75f; payload[2]=4; SPAWN_AT(900,x,y,1,3);
-     if(g_match_identifier!=0) {
-      field_374=random_float(9); float count=(g_match_identifier==1)?10.0f:18.0f;
+     if(g_battle_difficulty!=0) {
+      field_374=random_float(9); float count=(g_battle_difficulty==1)?10.0f:18.0f;
       float n=0;
       if(0.0<count) {
        do { payload[0]=static_cast<float>(n*(360.0/count)+field_374); payload[1]=5; payload[2]=2; SPAWN_AT(900,x,y,1,3); n+=1.0; } while(n<count);
@@ -782,7 +782,7 @@ void YoumuObjectUpdateView::update_action_state()
    if(x_ec<-100.0 || x_ec>1380.0f || y_f0<-200.0 || y_f0>1000.0) RETIRE(); STEP(); break;
   case 3:
    if(word_364==0) {
-    if(g_match_identifier!=0 && owner_348->byte_7fc!=0) {
+    if(g_battle_difficulty!=0 && owner_348->byte_7fc!=0) {
      float const dx=x_ec-owner_348->field_7f0,dy=y_f0-owner_348->field_7f4;
      double const yy=square_float_value(dy);
      double const distance=square_float_value(dx)+yy;
@@ -790,7 +790,7 @@ void YoumuObjectUpdateView::update_action_state()
      float const projected=static_cast<float>(lookup_orientation_cosine_quantized_abs(owner_348->field_7f8)*dx+sine_y);
      if(distance-square_float_value(projected)<=2500.0) {
       float count;
-      switch(g_match_identifier) { case 1: count=3; break; case 2: count=5; break; case 3: count=7; break; }
+      switch(g_battle_difficulty) { case 1: count=3; break; case 2: count=5; break; case 3: count=7; break; }
       payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(930,1,3);
       int n=0;
       if(0.0<count) {

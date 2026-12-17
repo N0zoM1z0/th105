@@ -32,6 +32,6 @@ public:
     void face_opponent_and_flip_horizontal_velocity();
 };
 int __cdecl selector_random_roll(int limit);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 }
 #endif

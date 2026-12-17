@@ -2071,7 +2071,7 @@ void YukariObjectUpdateView::update_action_state()
                 velocity_y_f8 = 17.5f;
             }
             if (owner_348->sequence_index_13e == 1 && owner_348->frame_index_140 == 1) {
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 1:
                     if (time_counter_144%6 == 0) {
                         PACKET(p592, -50.0-RND(50), RND(50)*D(0.1f)+5.0, 12);
@@ -2218,7 +2218,7 @@ void YukariObjectUpdateView::update_action_state()
                     PACKET(p156, rotation_12c, scale_x_11c, 3);
                     SPAWN(930, 1, p156);
                 }
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     if (time_counter_144 == 40 || time_counter_144 == 45 || time_counter_144 == 50) {
                         PACKET(p424, RND(360), 80.0-static_cast<float>(time_counter_144), 1);
@@ -2382,7 +2382,7 @@ void YukariObjectUpdateView::update_action_state()
                 int counter = time_counter_144;
                 if (counter >= 30) {
                     int interval;
-                    switch (g_match_identifier) {
+                    switch (g_battle_difficulty) {
                     case 3:
                         interval = 6;
                         break;

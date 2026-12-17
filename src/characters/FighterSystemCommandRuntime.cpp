@@ -8,7 +8,7 @@ struct SharedEventStateSystemView {
     unsigned char set_target_28_enabled_2e(unsigned char enabled, float target);
 };
 extern SharedEventStateSystemView g_shared_event_state_system;
-extern unsigned char g_stage_music_mode;
+extern unsigned char g_battle_stage;
 void __cdecl start_scene_fade_in(unsigned color, int duration);
 void __cdecl start_scene_fade_out(unsigned color, int duration);
 
@@ -102,21 +102,21 @@ unsigned char FighterSystemCommandView::handle_system_command_4773a0(int command
         return 0;
     case 180:
         event_130.set_global_pair(0.0f, 0.0f);
-        if (g_stage_music_mode == 6) {
+        if (g_battle_stage == 6) {
             event_130.set_stage_music(5, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
     case 181:
         event_130.set_global_pair(0.0f, 0.0f);
-        if (g_stage_music_mode == 6) {
+        if (g_battle_stage == 6) {
             event_130.set_stage_music(10, 0);
             play_bgm("data/bgm/st05.ogg");
         }
         return 0;
     case 182:
         event_130.set_global_pair(0.0f, 0.0f);
-        if (g_stage_music_mode == 6) {
+        if (g_battle_stage == 6) {
             event_130.set_stage_music(0, 0);
             play_bgm("data/bgm/st05.ogg");
         }

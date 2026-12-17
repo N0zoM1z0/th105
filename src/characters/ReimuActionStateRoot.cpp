@@ -9394,7 +9394,7 @@ reimu_complete_action0_619:
         if (sequence_13e == 4 && frame_timer_142 == 0) {
             if (frame_index_140 == 1) {
                 dispatch_character_wave_handle(4);
-                const unsigned int mode = static_cast<unsigned int>(g_match_identifier);
+                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
                 float parameters[3];
                 if (710 == 710) {
                     switch (mode) {
@@ -9572,7 +9572,7 @@ reimu_complete_action0_619:
         if (sequence_13e == 4 && frame_timer_142 == 0) {
             if (frame_index_140 == 1) {
                 dispatch_character_wave_handle(4);
-                const unsigned int mode = static_cast<unsigned int>(g_match_identifier);
+                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
                 float parameters[3];
                 if (711 == 710) {
                     switch (mode) {
@@ -9770,7 +9770,7 @@ reimu_complete_action0_619:
         }
         if (frame_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_13e == 3) {
                 dispatch_character_wave_handle(13);
-                const unsigned int mode = static_cast<unsigned int>(g_match_identifier);
+                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
                 float parameters[4];
                 float base;
                 switch (mode) {
@@ -9845,7 +9845,7 @@ reimu_complete_action0_619:
                 float parameters[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(902, x_ec, static_cast<float>(y_f0 + 100.0),
                     1, 1, parameters, 3);
-                if (g_match_identifier == 2 || g_match_identifier == 3) {
+                if (g_battle_difficulty == 2 || g_battle_difficulty == 3) {
                     parameters[0] = 0.0f;
                     parameters[1] = 0.0f;
                     parameters[2] = 1.0f;
@@ -9875,7 +9875,7 @@ reimu_complete_action0_619:
         }
         if (730 == 730) {
             if (sequence_13e == 5) {
-                const unsigned int mode = static_cast<unsigned int>(g_match_identifier);
+                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
                 if (mode > 3)
                     return;
                 float parameters[3];
@@ -9965,7 +9965,7 @@ reimu_complete_action0_619:
             int cadence;
             int limit;
             int duration;
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3:
                 cadence = 5;
                 limit = 14;
@@ -10006,7 +10006,7 @@ reimu_complete_action0_619:
         }
         if (sequence_13e == 6) {
             int cutoff;
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: cutoff = 30; break;
             case 2: cutoff = 50; break;
             case 1: case 0: cutoff = 60; break;
@@ -10040,7 +10040,7 @@ reimu_complete_action0_619:
                 float parameters[3] = {0.0f, 0.0f, 0.0f};
                 spawn_owned_object_via_manager(902, x_ec, static_cast<float>(y_f0 + 100.0),
                     1, 1, parameters, 3);
-                if (g_match_identifier == 2 || g_match_identifier == 3) {
+                if (g_battle_difficulty == 2 || g_battle_difficulty == 3) {
                     parameters[0] = 0.0f;
                     parameters[1] = 0.0f;
                     parameters[2] = 1.0f;
@@ -10070,7 +10070,7 @@ reimu_complete_action0_619:
         }
         if (760 == 730) {
             if (sequence_13e == 5) {
-                const unsigned int mode = static_cast<unsigned int>(g_match_identifier);
+                const unsigned int mode = static_cast<unsigned int>(g_battle_difficulty);
                 if (mode > 3)
                     return;
                 float parameters[3];

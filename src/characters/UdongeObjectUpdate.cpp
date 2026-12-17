@@ -3437,7 +3437,7 @@ void UdongeObjectUpdateView::update_action_state()
                         next_sequence_block();
                         return;
                     }
-                    if (g_match_identifier != 0) {
+                    if (g_battle_difficulty != 0) {
                         motion_004 . set_components(field_374, 3.0f);
                         {
                             x_ec = facing_104*velocity_x_f4+x_ec;
@@ -3666,7 +3666,7 @@ void UdongeObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (g_match_identifier == 3) advance_six(0);
+                if (g_battle_difficulty == 3) advance_six(0);
                 if (field_180 != 0) {
                     for (count = 0; count < 2; ++count) {
                         float packet[3] = {
@@ -3754,7 +3754,7 @@ void UdongeObjectUpdateView::update_action_state()
             }
             if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 13) {
                 field_370 = static_cast<float>(50.0-RF(50));
-                if (g_match_identifier == 2 || g_match_identifier == 3) field_374 = -30.0f;
+                if (g_battle_difficulty == 2 || g_battle_difficulty == 3) field_374 = -30.0f;
                 else field_374 = 0.0f;
             }
             if (time_counter_144 == 0 && frame_timer_142 == 0 && frame_index_140 == 0 && sequence_index_13e == 16) retire();

@@ -27,7 +27,7 @@ struct MatchSetup {
         void *transition_link_1c;
     };
 
-    int match_identifier_00;
+    int difficulty;
     signed char stage_04;
     signed char bgm_id_05;
     unsigned char unknown_06[2];

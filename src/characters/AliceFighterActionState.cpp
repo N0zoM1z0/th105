@@ -129,7 +129,7 @@ public:
 struct AliceFighterScratchView { void reset(); };
 float __fastcall alice_stage_surface_height_at_x(AliceFighterActionStateView *);
 int __fastcall is_y_at_or_below_stage_surface(void *);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 unsigned __cdecl mt19937_next_u32();
 int __cdecl selector_random_roll(int);
 float __cdecl atan2_degrees(float,float);
@@ -2772,7 +2772,7 @@ case 5: RESOLVE();velocity_x_f4=-6.0;break;
   if(sequence_index_13e==1 && time_counter_144>=120) { BLOCK(); return; }
   if(FRAME()) ACTION(700);
   if(sequence_index_13e==0 && frame_timer_142==0 && frame_index_140==2) {
-   switch(g_match_identifier) { case 3: word_730=15; break; case 2: word_730=13; break; case 1: word_730=11; break; case 0: word_730=9; break; }
+   switch(g_battle_difficulty) { case 3: word_730=15; break; case 2: word_730=13; break; case 1: word_730=11; break; case 0: word_730=9; break; }
   }
   return;
  }
@@ -2795,7 +2795,7 @@ case 5: RESOLVE();velocity_x_f4=-6.0;break;
   if(FRAME()) ACTION(0);
   if(time_counter_144==0 && frame_timer_142==0 && frame_index_140==0 && sequence_index_13e==1) {
    velocity_x_f4=-7.5f; velocity_y_f8=16.5f; acceleration_y_100=0.5f;
-   switch(g_match_identifier) { case 3: word_730=15; break; case 2: word_730=13; break; case 1: word_730=11; break; case 0: word_730=9; break; }
+   switch(g_battle_difficulty) { case 3: word_730=15; break; case 2: word_730=13; break; case 1: word_730=11; break; case 0: word_730=9; break; }
   }
   return;
  }
@@ -2804,7 +2804,7 @@ case 5: RESOLVE();velocity_x_f4=-6.0;break;
   if(FRAME()) ACTION(700);
   if(time_counter_144!=0 || frame_timer_142!=0 || frame_index_140!=0 || sequence_index_13e!=1) return;
   field_73c=static_cast<float>(static_cast<unsigned>(selector_random_roll(30)));
-  switch(g_match_identifier) {
+  switch(g_battle_difficulty) {
   case 3:
    for(float n=0;n<12;n+=1.0) {
     float packet[4]; packet[0]=n*30.0+field_73c; packet[1]=15; packet[2]=0; packet[3]=0;
@@ -2835,7 +2835,7 @@ case 5: RESOLVE();velocity_x_f4=-6.0;break;
   RESOLVE(); if(FRAME()) ACTION(700);
   if(frame_timer_142!=0 || frame_index_140!=8) return;
   field_73c=-atan2_degrees(static_cast<float>(related_170->y_f0+100.0-y_f0),static_cast<float>(facing_104*(related_170->x_ec-x_ec)));
-  switch(g_match_identifier) {
+  switch(g_battle_difficulty) {
   case 3:
    for(float n=0;n<4;n+=1.0) {
     double offset=n*10.0;
@@ -2883,7 +2883,7 @@ case 5: RESOLVE();velocity_x_f4=-6.0;break;
   ZERO();
   float const heading=static_cast<float>(static_cast<unsigned>(selector_random_roll(360)));
   WAVE(33);
-  switch(g_match_identifier) {
+  switch(g_battle_difficulty) {
   case 3:
    for(float n=0;n<6;n+=1.0) {
     float packet[3]; packet[0]=n*60.0+heading; packet[1]=20; packet[2]=0;

@@ -51,7 +51,7 @@ void PatchouliControlModeView::update_control_mode()
             if (S(0x7A8)<=0) {
                 dispatch_character_wave_handle(12);
                 float const phase=static_cast<float>(R(360));
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     S(0x7A8)=300;
                     for (float n=0.0f;n<12.0f;n+=1.0) {
@@ -111,7 +111,7 @@ void PatchouliControlModeView::update_control_mode()
             ++S(0x7AA);
             // Native identifiers0..3 supply these; no default initialization.
             float threshold, rings, chance;
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: threshold=120.0f; rings=4.0f; chance=25.0f; break;
             case 2: threshold=120.0f; rings=3.0f; chance=15.0f; break;
             case 1: threshold=120.0f; rings=2.0f; chance=10.0f; break;

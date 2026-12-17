@@ -8,7 +8,7 @@
 namespace th105 {
 
 extern unsigned char g_round_counter;
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 extern "C" const char arcade_bgm_path_format[];
 extern "C" void __cdecl load_bgm_source(const char *path);
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(
@@ -28,7 +28,7 @@ void CBattleManager::prepare_battle_setup_472110(MatchSetup *setup)
         get_player2_input()->save_battle_setup_slot(0, setup);
     }
 
-    g_match_identifier = setup->match_identifier_00;
+    g_battle_difficulty = setup->difficulty;
     mt19937_seed_u32(setup->seed_48);
     g_battle_object_manager->reset_render_state();
     reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)

@@ -91,9 +91,9 @@ void CSelectScenario::on_scene_enter(int previous_scene)
         ++index;
     }
 
-    match_setup_08->match_identifier_00 = get_game_config()->default_game_type_64;
-    design_600[match_setup_08->match_identifier_00]->enabled = true;
-    scenario_cursor_2d0.selection = match_setup_08->match_identifier_00;
+    match_setup_08->difficulty = get_game_config()->difficulty;
+    design_600[match_setup_08->difficulty]->enabled = true;
+    scenario_cursor_2d0.selection = match_setup_08->difficulty;
     apply_scenario(match_setup_08->sides_08[0].character_key_00);
 }
 
@@ -111,11 +111,11 @@ int CSelectScenario::update_selection()
 
     if (scenario_cursor_2d0.update()) {
         dispatch_indexed_event(0x27);
-        match_setup_08->match_identifier_00 = scenario_cursor_2d0.selection;
-        design_600[0]->enabled = match_setup_08->match_identifier_00 == 0;
-        design_600[1]->enabled = match_setup_08->match_identifier_00 == one;
-        design_600[2]->enabled = match_setup_08->match_identifier_00 == 2;
-        design_600[3]->enabled = match_setup_08->match_identifier_00 == 3;
+        match_setup_08->difficulty = scenario_cursor_2d0.selection;
+        design_600[0]->enabled = match_setup_08->difficulty == 0;
+        design_600[1]->enabled = match_setup_08->difficulty == one;
+        design_600[2]->enabled = match_setup_08->difficulty == 2;
+        design_600[3]->enabled = match_setup_08->difficulty == 3;
     }
 
     if (player_cursor_2bc.update()) {

@@ -101,7 +101,7 @@ void YukariControlModeView::update_control_mode()
             if (owner_168->health_174 <= 0)
                 word_7be = 0;
             int period;
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: period = 6; break;
             case 2: period = 8; break;
             case 1: period = 9; break;
@@ -233,7 +233,7 @@ void YukariControlModeView::update_control_mode()
     case 15:
         if (health_174 <= max_health_176 * static_cast<double>(0.33f)) {
             if (word_7c2 <= 0) {
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3: word_7c2 = 60; break;
                 case 2: word_7c2 = 65; break;
                 case 1:
@@ -383,7 +383,7 @@ void YukariControlModeView::update_control_mode()
         if (action_13c == 750 && sequence_13e == 2) {
             if (word_7c8 % 300 == 0) {
                 float count;
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3: count = 10.0f; break;
                 case 2: count = 8.0f; break;
                 case 1: count = 6.0f; break;

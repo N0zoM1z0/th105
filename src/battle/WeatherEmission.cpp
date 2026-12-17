@@ -1,7 +1,7 @@
 #include "battle/EventEffectStateData.hpp"
 class WeatherEffectObject;
 namespace th105 {
-extern unsigned char g_battle_transition_mode;
+extern unsigned char g_battle_stage;
 extern int g_event_runtime_state;
 extern int g_event_runtime_zero;
 int __cdecl selector_random_roll(int);
@@ -17,7 +17,7 @@ void __cdecl update_weather_emission_660b30(int event)
         g_event_runtime_zero = 0;
     }
     short category = 0;
-    switch (static_cast<signed char>(g_battle_transition_mode)) {
+    switch (static_cast<signed char>(g_battle_stage)) {
     case 4: case 6: case 14: case 16: category = 1; break;
     case 5: category = 2; break;
     case 0: category = 0; break;
@@ -136,7 +136,7 @@ void __cdecl update_weather_emission_660b30(int event)
             if (T % 180u == 45) emit_weather_effect_665470(153,static_cast<float>(R(640)+320.0),1980.0f,-1,1);
             if (T % 180u == 90) emit_weather_effect_665470(154,static_cast<float>(R(640)+320.0),1980.0f,1,1);
             if (T % 180u == 135) emit_weather_effect_665470(155,static_cast<float>(R(640)+320.0),1980.0f,-1,1);
-        } else if (category == 0 || g_battle_transition_mode == 16) {
+        } else if (category == 0 || g_battle_stage == 16) {
             g_event_effect_state->runtime_x_dc = 0.05f; g_event_effect_state->runtime_y_e0 = 0.05f; g_event_effect_state->runtime_z_e4 = 0.05f;
             if (T == 0) emit_weather_effect_665470(61,640.0f,-100.0f,1,1);
             if (T % 30u == 0) {

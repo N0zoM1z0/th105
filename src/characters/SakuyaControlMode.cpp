@@ -79,7 +79,7 @@ void SakuyaControlModeView::update_control_mode()
             face_opponent_and_flip_horizontal_velocity(); return;
         }
         if (S(0x76A)==3 && READY) {
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: S(0x768)=10; S(0x76A)=4; break;
             case 2: S(0x768)=15; S(0x76A)=4; break;
             case 1: S(0x768)=20; S(0x76A)=4; break;
@@ -97,7 +97,7 @@ void SakuyaControlModeView::update_control_mode()
             set_action(730); S(0x76A)=2; face_opponent_and_flip_horizontal_velocity(); return;
         }
         if (S(0x76A)==2 && READY) {
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: S(0x768)=10; break;
             case 2: S(0x768)=15; break;
             case 1: S(0x768)=20; break;
@@ -119,7 +119,7 @@ void SakuyaControlModeView::update_control_mode()
             set_action(740); S(0x76A)=2; face_opponent_and_flip_horizontal_velocity(); return;
         }
         if (S(0x76A)==2 && READY) {
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: S(0x768)=10; break;
             case 2: S(0x768)=15; break;
             case 1: S(0x768)=20; break;

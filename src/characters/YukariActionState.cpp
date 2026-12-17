@@ -510,15 +510,15 @@ case 696:
     if(!frame_timer_142 && frame_index_140==3){velocity_x_f4=5.0f;byte_47e=0;}if(!frame_timer_142 && frame_index_140==4){dispatch_character_wave_handle(0);byte_47e=0;}return;
 case 710:
     if(sequence_index_13e>=1 && sequence_index_13e<=3){velocity_x_f4=static_cast<float>(velocity_x_f4*static_cast<double>(0.98f));velocity_y_f8-=acceleration_y_100;if(velocity_y_f8<0.0f && !word_730){velocity_y_f8=0.0f;word_730=1;}}
-    if(sequence_index_13e==3){if(velocity_y_f8<0.0f)velocity_y_f8=0.0f;if(word_730==1){if(word_732>=390){next_sequence_block();acceleration_y_100=0.15f;return;}switch(g_match_identifier){case 3:difficulty900(60,2);break;case 2:difficulty900(72,2);break;case 1:difficulty900(72,3);break;case 0:difficulty900(90,0);break;}++word_732;}}
+    if(sequence_index_13e==3){if(velocity_y_f8<0.0f)velocity_y_f8=0.0f;if(word_730==1){if(word_732>=390){next_sequence_block();acceleration_y_100=0.15f;return;}switch(g_battle_difficulty){case 3:difficulty900(60,2);break;case 2:difficulty900(72,2);break;case 1:difficulty900(72,3);break;case 0:difficulty900(90,0);break;}++word_732;}}
     if(sequence_index_13e==4){velocity_y_f8-=acceleration_y_100;if(static_cast<unsigned char>(crossed())){next_sequence_block();return;}}
     if(advance())set_action_and_finalize(700);if(entry(1)){velocity_x_f4=static_cast<float>(static_cast<float>(yukari_random(10))-5.0);velocity_y_f8=10.0f;acceleration_y_100=0.25f;}return;
 case 720:
     if(sequence_index_13e==3)landing();if(advance())set_action_and_finalize(700);if(entry(1))velocity_x_f4=30.0f;
     if(!sequence_index_13e){if(!frame_timer_142 && frame_index_140==1)opening910();if(!frame_timer_142 && frame_index_140==5){packet910(5.0f);dispatch_character_wave_handle(5);}}
-    if(sequence_index_13e==1){if(!frame_index_140){if(!frame_timer_142){velocity_x_f4=static_cast<float>((fighter_170->x_ec-x_ec)*static_cast<double>(facing_104)/60.0);velocity_y_f8=0.0f;}if(frame_timer_142==60)velocity_x_f4=0.0f;switch(g_match_identifier){case 3:if(time_counter_144>=60){next_sequence_frame();velocity_x_f4=0.0f;}break;case 2:if(time_counter_144>=70){next_sequence_frame();velocity_x_f4=0.0f;}break;case 1:if(time_counter_144>=70){next_sequence_frame();velocity_x_f4=0.0f;}break;case 0:if(time_counter_144>=90){next_sequence_frame();velocity_x_f4=0.0f;}break;}}
+    if(sequence_index_13e==1){if(!frame_index_140){if(!frame_timer_142){velocity_x_f4=static_cast<float>((fighter_170->x_ec-x_ec)*static_cast<double>(facing_104)/60.0);velocity_y_f8=0.0f;}if(frame_timer_142==60)velocity_x_f4=0.0f;switch(g_battle_difficulty){case 3:if(time_counter_144>=60){next_sequence_frame();velocity_x_f4=0.0f;}break;case 2:if(time_counter_144>=70){next_sequence_frame();velocity_x_f4=0.0f;}break;case 1:if(time_counter_144>=70){next_sequence_frame();velocity_x_f4=0.0f;}break;case 0:if(time_counter_144>=90){next_sequence_frame();velocity_x_f4=0.0f;}break;}}
         if(!frame_timer_142 && !frame_index_140)packet910(6.0f);if(!frame_timer_142 && frame_index_140==1)launch910(9.0f);}
-    if(sequence_index_13e==2){if(!word_738){float p[3];switch(g_match_identifier){case 1:burst910(p,13,-60.0,60,70,5.0);break;case 2:burst910(p,18,-50.0,80,80,8.0);break;case 3:burst910(p,23,-40.0,100,100,10.0);break;}}falling826();}return;
+    if(sequence_index_13e==2){if(!word_738){float p[3];switch(g_battle_difficulty){case 1:burst910(p,13,-60.0,60,70,5.0);break;case 2:burst910(p,18,-50.0,80,80,8.0);break;case 3:burst910(p,23,-40.0,100,100,10.0);break;}}falling826();}return;
 case 721:
     if(sequence_index_13e==3)landing();if(advance())set_action_and_finalize(700);
     if(!sequence_index_13e){if(!frame_timer_142 && frame_index_140==1)opening910();if(!frame_timer_142 && frame_index_140==5){packet910(5.0f);dispatch_character_wave_handle(5);}}
@@ -529,11 +529,11 @@ case 730:
     velocity_x_f4=static_cast<float>(velocity_x_f4*static_cast<double>(0.98f));velocity_y_f8=static_cast<float>(static_cast<double>(0.98f)*velocity_y_f8);
     if(sequence_index_13e==1 && time_counter_144>=120){next_sequence_block();return;}
     if(advance()){set_action_and_finalize(704);word_7c0=static_cast<short>(yukari_random(60)+120);return;}
-    if(entry(1)){switch(g_match_identifier){case 3:word_7be=270;break;case 2:word_7be=240;break;case 1:word_7be=210;break;case 0:word_7be=180;break;}}
+    if(entry(1)){switch(g_battle_difficulty){case 3:word_7be=270;break;case 2:word_7be=240;break;case 1:word_7be=210;break;case 0:word_7be=180;break;}}
     if(entry(3)){double y=y_f0;if(yukari_surface(this)>=y){zero_motion();set_action_and_finalize(700);word_7c0=static_cast<short>(yukari_random(60)+120);}}return;
 case 740:
     landing();if(advance())set_action_and_finalize(700);if(entry(1)){set_action_and_finalize(0);return;}
-    if(word_730==1){if(word_732%5==0){int limit;switch(g_match_identifier){case 3:limit=5;break;case 2:limit=4;break;case 1:case 0:limit=3;break;}
+    if(word_730==1){if(word_732%5==0){int limit;switch(g_battle_difficulty){case 3:limit=5;break;case 2:limit=4;break;case 1:case 0:limit=3;break;}
         // Native invalid-difficulty path reads an uninitialized local (588718).
         if(word_734<static_cast<short>(limit)){dispatch_character_wave_handle(21);float p[3]={0.0f,0.0f,0.0f};
             if(!word_734)spawn(930,fighter_170->x_ec,static_cast<float>(fighter_170->y_f0+100.0),facing_104,1,p,3);
@@ -541,7 +541,7 @@ case 740:
     if(!sequence_index_13e && !frame_timer_142 && frame_index_140==5)word_730=1;return;
 case 741:
     landing();if(advance())set_action_and_finalize(700);if(entry(1)){set_action_and_finalize(0);return;}
-    if(!sequence_index_13e && !frame_timer_142 && frame_index_140==6){switch(g_match_identifier){case 3:word_7c4=150;break;case 2:word_7c4=115;break;case 1:word_7c4=80;break;case 0:word_7c4=45;break;}word_7c6=0;}return;
+    if(!sequence_index_13e && !frame_timer_142 && frame_index_140==6){switch(g_battle_difficulty){case 3:word_7c4=150;break;case 2:word_7c4=115;break;case 1:word_7c4=80;break;case 0:word_7c4=45;break;}word_7c6=0;}return;
 case 750:
     x_ec=640.0f;y_f0=200.0f;
     if(!word_730){if(!sequence_index_13e)select_sequence(1);if(++word_732==60)finish_story_state();if(word_732>=60){unsigned char alpha=byte_113;if(alpha<=250)byte_113=static_cast<unsigned char>(alpha+5);else{byte_113=255;word_730=1;word_732=0;}}}

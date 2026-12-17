@@ -2823,7 +2823,7 @@ void SuikaObjectUpdateView::update_action_state()
                                 byte_184 = 1;
                             }
                         } else {
-                            switch (g_match_identifier) {
+                            switch (g_battle_difficulty) {
                             case 3:
                                 if (time_counter_144%2 == 0) {
                                     float packet[3];
@@ -2960,7 +2960,7 @@ void SuikaObjectUpdateView::update_action_state()
                                 byte_184 = 1;
                             }
                         } else {
-                            switch (g_match_identifier) {
+                            switch (g_battle_difficulty) {
                             case 3:
                                 {
                                     float packet[3];
@@ -3137,7 +3137,7 @@ void SuikaObjectUpdateView::update_action_state()
                     packet[1] = 0.0f;
                     packet[2] = 5.0f;
                     spawn_unparented(910, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 3);
-                    if (g_match_identifier == 1 || g_match_identifier == 2 || g_match_identifier == 3) {
+                    if (g_battle_difficulty == 1 || g_battle_difficulty == 2 || g_battle_difficulty == 3) {
                         packet[0] = -50.0f;
                         packet[1] = 12.0f;
                         packet[2] = 6.0f;
@@ -3314,7 +3314,7 @@ void SuikaObjectUpdateView::update_action_state()
                 motion_004 . set_components(0.0f, params_340[1]);
                 if (time_counter_144%20 == 0) {
                     float packet[3];
-                    switch (g_match_identifier) {
+                    switch (g_battle_difficulty) {
                     case 3:
                         packet[0] = static_cast<float>(static_cast<double>(RF(10))-95.0);
                         packet[1] = static_cast<float>(RF(50)*static_cast<double>(0.1f)+25.0);
@@ -3402,7 +3402,7 @@ void SuikaObjectUpdateView::update_action_state()
                 return;
             }
             if (sequence_index_13e == 0) {
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 1:
                     turn_heading(0.0f, 0.3f, 100.0f);
                     break;
@@ -3615,7 +3615,7 @@ void SuikaObjectUpdateView::update_action_state()
                         byte_184 = 0;
                     }
                     ++word_366;
-                    switch (g_match_identifier) {
+                    switch (g_battle_difficulty) {
                     case 3:
                         if (word_366 >= 300) {
                             word_364 = 2;
@@ -3711,7 +3711,7 @@ void SuikaObjectUpdateView::update_action_state()
                                 0.0f, 0.0f, 14.0f, 90.0f
                             }
                             ;
-                            if (g_match_identifier == 1) packet[3] = 150.0f;
+                            if (g_battle_difficulty == 1) packet[3] = 150.0f;
                             spawn_unparented(940, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 4);
                             packet[2] = 15.0f;
                             packet[3] = 1.0f;
@@ -3955,7 +3955,7 @@ void SuikaObjectUpdateView::update_action_state()
                             packet[2] = 10.0f;
                             spawn_parented(940, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 3);
                         }
-                        switch (g_match_identifier) {
+                        switch (g_battle_difficulty) {
                         case 0:
                             if (time_counter_144%4 == 0) {
                                 float packet[3];

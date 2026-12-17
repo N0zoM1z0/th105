@@ -7,7 +7,7 @@ float __cdecl atan2_degrees(float y, float x);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 float __cdecl absolute_scalar_float(float value);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 class IkuActionStateView;
 float __fastcall stage_surface_height_at_x(IkuActionStateView *fighter);
@@ -244,10 +244,10 @@ private:
         } else {
             // Each target mode tests the X upper bound before joining the
             // remaining clamp operations; do not select a pair of limits first.
-            if (g_match_identifier == 3) {
+            if (g_battle_difficulty == 3) {
                 clamp_x(6.0f, -6.0f);
                 clamp_y(6.0f, -6.0f);
-            } else if (g_match_identifier == 0) {
+            } else if (g_battle_difficulty == 0) {
                 clamp_x(4.0f, -4.0f);
                 clamp_y(4.0f, -4.0f);
             } else {
@@ -3143,7 +3143,7 @@ void IkuActionStateView::dispatch_action_state_vslot28()
             spawn_owned_object_via_manager(920, x_ec, static_cast<float>(y_f0 + 100.0), facing_104, -1, payload, 3);
             payload[2] = 2.0f;
             spawn_owned_object_via_manager(920, x_ec, static_cast<float>(y_f0 + 100.0), facing_104, -1, payload, 3);
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 1:
                 emit_920_ring(6.0f, 0.0, payload);
                 break;

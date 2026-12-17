@@ -1103,7 +1103,7 @@ case 708:
     if(entry(1)){velocity_x_f4=-14.0f;velocity_y_f8=4.0f;dash_effects(true,80.0,false);}return;
 case 710:
     if(advance()){set_action_and_finalize(700);return;}
-    if(sequence_index_13e==1){if(time_counter_144%10==0)layout(4.0f);switch(g_match_identifier){
+    if(sequence_index_13e==1){if(time_counter_144%10==0)layout(4.0f);switch(g_battle_difficulty){
         case 3:case 2:if(time_counter_144>=240){next_sequence_block();return;}break;
         case 1:if(time_counter_144>=180){next_sequence_block();return;}break;
         case 0:if(time_counter_144>=120){next_sequence_block();return;}break;
@@ -1111,7 +1111,7 @@ case 710:
     if(entry(1)){dispatch_character_wave_handle(15);float p[3]={0.0f,0.0f,0.0f};spawn_offset(900,0,100.0,p,3,-1);}return;
 case 711:
     if(advance()){set_action_and_finalize(700);return;}
-    if(sequence_index_13e==1){if(time_counter_144%10==0)layout(4.0f);switch(g_match_identifier){
+    if(sequence_index_13e==1){if(time_counter_144%10==0)layout(4.0f);switch(g_battle_difficulty){
         case 3:case 2:if(time_counter_144>=240){next_sequence_block();return;}break;
         case 1:if(time_counter_144>=180){next_sequence_block();return;}break;
         case 0:if(time_counter_144>=120){next_sequence_block();return;}break;
@@ -1120,7 +1120,7 @@ case 711:
 case 720:
     landing();if(advance())set_action_and_finalize(700);if(entry(1)){set_action_and_finalize(0);return;}
     if(!sequence_index_13e && !frame_timer_142 && frame_index_140==7){
-        layout(10.0f);float p[3];switch(g_match_identifier){
+        layout(10.0f);float p[3];switch(g_battle_difficulty){
         case 3:p[0]=200.0f;p[1]=8.0f;p[2]=9.0f;spawn_offset(910,100,0.0,p,3);spawn(910,static_cast<float>(100*facing_104+x_ec),y_f0,static_cast<signed char>(-facing_104),1,p,3);effect(127,x_ec,y_f0,facing_104,-1);break;
         case 2:p[0]=121.0f;p[1]=8.0f;p[2]=9.0f;spawn_offset(910,100,0.0,p,3);spawn(910,static_cast<float>(100*facing_104+x_ec),y_f0,static_cast<signed char>(-facing_104),1,p,3);effect(127,x_ec,y_f0,facing_104,-1);break;
         case 1:p[0]=81.0f;p[1]=8.0f;p[2]=9.0f;spawn_offset(910,100,0.0,p,3);effect(127,x_ec,y_f0,facing_104,-1);break;
@@ -1141,7 +1141,7 @@ case 730:
             if(field_6b8<0){velocity_x_f4=0.0f;velocity_y_f8=0.0f;field_73c=0.0f;if(field_6b4*facing_104>0)field_73c=1.0f;if(field_6b4*facing_104<0)field_73c=-1.0f;select_sequence(3);return;}
         }break;
     case 2:
-        switch(g_match_identifier){case 3:velocity_x_f4=5.0f;break;case 2:velocity_x_f4=4.5f;break;case 1:velocity_x_f4=4.0f;break;case 0:velocity_x_f4=3.0f;break;}
+        switch(g_battle_difficulty){case 3:velocity_x_f4=5.0f;break;case 2:velocity_x_f4=4.5f;break;case 1:velocity_x_f4=4.0f;break;case 0:velocity_x_f4=3.0f;break;}
         if(classify_fighter_x_boundary()==1 && facing_104==-1)facing_104=1;
         if(classify_fighter_x_boundary()==-1 && facing_104==1)facing_104=-1;break;
     case 4:case 5:
@@ -1171,7 +1171,7 @@ case 730:
     if(entry(4)){
         velocity_y_f8=15.0f;acceleration_y_100=0.5f;velocity_x_f4=static_cast<float>(facing_104*(fighter_170->x_ec-x_ec)/60.0);
         if(velocity_x_f4<0.0f)velocity_x_f4=0.0f;
-        switch(g_match_identifier){case 3:if(velocity_x_f4>=12.0f)velocity_x_f4=12.0f;break;case 2:if(velocity_x_f4>=10.0f)velocity_x_f4=10.0f;break;case 1:if(velocity_x_f4>=8.0f)velocity_x_f4=8.0f;break;case 0:if(velocity_x_f4>=6.0f)velocity_x_f4=6.0f;break;}
+        switch(g_battle_difficulty){case 3:if(velocity_x_f4>=12.0f)velocity_x_f4=12.0f;break;case 2:if(velocity_x_f4>=10.0f)velocity_x_f4=10.0f;break;case 1:if(velocity_x_f4>=8.0f)velocity_x_f4=8.0f;break;case 0:if(velocity_x_f4>=6.0f)velocity_x_f4=6.0f;break;}
         float p[3];giant_ring920(920,p,8.0f,45.0,30.0f,0);
     }
     if(entry(7)){select_sequence(1);return;}
@@ -1195,7 +1195,7 @@ case 730:
     case 7:
         if(!frame_timer_142 && frame_index_140==10){
             byte_184=1;field_180=0;dispatch_character_wave_handle(57);layout(10.0f);float p[4];giant_ring920(920,p,8.0f,45.0,30.0f,420);
-            switch(g_match_identifier){
+            switch(g_battle_difficulty){
             case 1:{p[0]=0.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);return;}
             case 2:{
                 p[0]=0.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);int n=10;
@@ -1212,7 +1212,7 @@ case 730:
     case 9:
         if(!frame_timer_142 && frame_index_140==7){
             byte_184=1;field_180=0;dispatch_character_wave_handle(57);layout(10.0f);float p[4];giant_ring920(855,p,8.0f,45.0,30.0f,240);
-            switch(g_match_identifier){
+            switch(g_battle_difficulty){
             case 1:{p[0]=-65.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);return;}
             case 2:{
                 p[0]=-65.0f;p[1]=20.0f;p[2]=0.0f;p[3]=180.0f;spawn_offset(921,420,200.0,p,4);int n=10;
@@ -1242,7 +1242,7 @@ case 740:
                 else field_740=static_cast<float>(field_740+0.25);
                 // No native initialized fallback is established outside difficulty0..3.
                 float turn;int period;
-                switch(g_match_identifier){
+                switch(g_battle_difficulty){
                 case 3:turn=1.5f;period=4;if(field_740>=10.0f)field_740=10.0f;break;
                 case 2:turn=1.25f;period=5;if(field_740>=8.0f)field_740=8.0f;break;
                 case 1:turn=1.0f;period=7;if(field_740>=7.0)field_740=7.0f;break;
@@ -1270,14 +1270,14 @@ case 750:
     if(advance())set_action_and_finalize(700);if(entry(1)){velocity_x_f4=0.0f;velocity_y_f8=15.0f;acceleration_y_100=0.5f;}return;
 case 751:
     if(advance())set_action_and_finalize(700);
-    if(!sequence_index_13e && !frame_timer_142 && frame_index_140==2){float p[3];switch(g_match_identifier){
+    if(!sequence_index_13e && !frame_timer_142 && frame_index_140==2){float p[3];switch(g_battle_difficulty){
         case 3:p[0]=0.0f;p[1]=0.0f;p[2]=9.0f;spawn_offset(940,-10,250.0,p,3);p[2]=3.0f;spawn_offset(940,-10,250.0,p,3);p[2]=18.0f;spawn_offset(940,-10,250.0,p,3,-1);break;
         case 2:p[0]=0.0f;p[1]=0.0f;p[2]=8.0f;spawn_offset(940,-10,250.0,p,3);p[2]=3.0f;spawn_offset(940,-10,250.0,p,3);p[2]=18.0f;spawn_offset(940,-10,250.0,p,3,-1);break;
         case 1:p[0]=0.0f;p[1]=0.0f;p[2]=7.0f;spawn_offset(940,-10,250.0,p,3);p[2]=3.0f;spawn_offset(940,-10,250.0,p,3);p[2]=18.0f;spawn_offset(940,-10,250.0,p,3,-1);break;
         case 0:p[0]=0.0f;p[1]=0.0f;p[2]=7.0f;spawn_offset(940,-10,250.0,p,3);p[2]=3.0f;spawn_offset(940,-10,250.0,p,3);p[2]=18.0f;spawn_offset(940,-10,250.0,p,3,-1);break;
     }}
     if(sequence_index_13e==1){
-        layout(2.0f);field_73c=static_cast<float>(field_73c+static_cast<double>(0.1f));switch(g_match_identifier){
+        layout(2.0f);field_73c=static_cast<float>(field_73c+static_cast<double>(0.1f));switch(g_battle_difficulty){
         case 3:if(field_73c>=6.0f)field_73c=6.0f;break;
         case 2:if(field_73c>=5.0f)field_73c=5.0f;break;
         case 1:if(field_73c>=4.0f)field_73c=4.0f;break;

@@ -3141,7 +3141,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             packet[2] = 4.0f;
                             spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing_104)+x_ec), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+y_f0), static_cast<unsigned char>(facing_104), 1, packet, 3);
                         }
-                        switch (g_match_identifier) {
+                        switch (g_battle_difficulty) {
                         case 3:
                             for (float index = 0.0f;index < 4.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(RF(360));
@@ -3665,7 +3665,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                         int count;
                         float threshold;
-                        switch (g_match_identifier) {
+                        switch (g_battle_difficulty) {
                         case 3:
                             count = 6;
                             threshold = -4000.0f;
@@ -3766,7 +3766,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             packet[2] = 4.0f;
                             spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing_104)+x_ec), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+y_f0), static_cast<unsigned char>(facing_104), 1, packet, 3);
                         }
-                        switch (g_match_identifier) {
+                        switch (g_battle_difficulty) {
                         case 3:
                             for (float index = 0.0f;index < 4.0f;index += 1.0) {
                                 packet[0] = static_cast<float>(RF(360));
@@ -3907,7 +3907,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         ;
                         spawn_unparented(920, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 3);
                         float count, speed;
-                        switch (g_match_identifier) {
+                        switch (g_battle_difficulty) {
                         case 3:
                             count = 4.0f;
                             speed = 15.0f;
@@ -3949,7 +3949,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         ;
                         spawn_unparented(920, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, packet, 3);
                         float count, speed;
-                        switch (g_match_identifier) {
+                        switch (g_battle_difficulty) {
                         case 3:
                             count = 4.0f;
                             speed = 15.0f;

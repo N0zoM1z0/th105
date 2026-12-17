@@ -133,7 +133,7 @@ YUKARI_CTRL_CHECK(YukariControlModeView, word_7c8, 0x7c8);
 #undef YUKARI_CTRL_CHECK
 
 int __cdecl selector_random_roll(int limit);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 } // namespace th105
 

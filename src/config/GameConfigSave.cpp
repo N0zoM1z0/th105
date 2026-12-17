@@ -35,7 +35,7 @@ void GameConfig::save_427390()
     writer.write(&flag_5d,1);
     writer.write(&flag_5e,1);
     writer.write(&mode_60,4);
-    writer.write(&default_game_type_64,4);
+    writer.write(&difficulty,4);
     writer.write(&volume_bgm_68,4);
     writer.write(&volume_se_6c,4);
     writer.write(&flag_70,1);

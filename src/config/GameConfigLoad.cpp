@@ -86,7 +86,7 @@ unsigned char GameConfig::load_config_427800()
     ReadFile(reader.file, &flag_5d, 1, &reader.bytes_read, 0);
     ReadFile(reader.file, &flag_5e, 1, &reader.bytes_read, 0);
     ReadFile(reader.file, &mode_60, 4, &reader.bytes_read, 0);
-    ReadFile(reader.file, &default_game_type_64, 4, &reader.bytes_read, 0);
+    ReadFile(reader.file, &difficulty, 4, &reader.bytes_read, 0);
     ReadFile(reader.file, &volume_bgm_68, 4, &reader.bytes_read, 0);
     ReadFile(reader.file, &volume_se_6c, 4, &reader.bytes_read, 0);
     ReadFile(reader.file, &flag_70, 1, &reader.bytes_read, 0);

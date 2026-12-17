@@ -28,7 +28,7 @@ struct GameConfig {
     unsigned char flag_5d;
     unsigned char flag_5e;
     int mode_60;
-    int default_game_type_64;
+    int difficulty;
     int volume_bgm_68;
     int volume_se_6c;
     unsigned char flag_70;
@@ -47,7 +47,7 @@ typedef char GameConfigLayout[
     offsetof(GameConfig, recent_entries_48) == 0x48 &&
     offsetof(GameConfig, flag_5c) == 0x5c &&
     offsetof(GameConfig, mode_60) == 0x60 &&
-    offsetof(GameConfig, default_game_type_64) == 0x64 &&
+    offsetof(GameConfig, difficulty) == 0x64 &&
     offsetof(GameConfig, volume_bgm_68) == 0x68 &&
     offsetof(GameConfig, flag_70) == 0x70 &&
     sizeof(GameConfig) == 0x74 ? 1 : -1];

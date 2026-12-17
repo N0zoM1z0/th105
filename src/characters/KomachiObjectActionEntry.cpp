@@ -392,7 +392,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             SPAWN(902);
             payload[2] = 3;
             SPAWN(902);
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 2: case 3: word_364 = 480; break;
             case 1: word_364 = 300; break;
             case 0: word_364 = 240; break;

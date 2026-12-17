@@ -1,0 +1,98 @@
+# Semantic reconstruction
+
+Semantic reconstruction replaces layout-shaped source (offset-named members,
+address-named functions and globals, `*View` overlays and link-time
+`/ALTERNATENAME` bindings) with evidence-backed C++, while every exact unit
+stays byte-identical and the native game keeps behaving like the original.
+The method follows TH08's
+[semantic playbook](../../../th08-reconstruction/th08/docs/SEMANTIC_PLAYBOOK.md)
+and TH20's port of it; TH105 names, layouts and protocols come from TH105
+evidence only. Accepted batches are recorded in
+[SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md).
+
+## Select work
+
+    scripts/repo-python scripts/report-semantic-debt.py
+    scripts/repo-python scripts/report-semantic-debt.py --category link-binding --details
+
+The report is a work selector, not a completion metric. Baseline at the
+start of the phase (2026-12-17): 90,567 offset-suffixed and 26,713 anonymous
+member uses, 4,781 `*View` overlay uses (533 types), 1,254 address-named
+uses, 251 raw byte-offset accesses and 1,597 link bindings.
+
+Start each batch from one question about one owner: who owns this storage,
+what state transition a field takes part in, which values form one protocol,
+or whether several names are the same object. Stop and split the batch when
+it reaches another manager. Priorities, in order:
+
+1. **Ownership closure.** A link binding or a second declaration of the same
+   global means the sources do not yet say that two names are one object.
+   Rename the alias onto its owner, or give the view its real owner type.
+2. **Overlay views.** Replace a `*View` by its real owner type once the
+   owner is established. Most views are per-file partial layouts of the
+   fighter object (`Fighter`, `Character`, `CharacterEx` and the roster
+   classes); one canonical declaration is the goal.
+3. **Address-named identifiers.** Rename when producers and consumers support a
+   role; keep the address in a declaration comment.
+4. **Offset-named members.** One owner and field family at a time.
+5. **Protocols.** Inventory action, sequence, weather, scene, sound and
+   effect domains with their owners.
+
+## Evidence
+
+For each name record identity (address, symbol, units, source owner),
+representation (offset, width, signedness), producers, consumers, transitions
+(initial value, domain, reset, lifetime) and unknowns. Name only to the
+strongest supported rung: physical fact, lifecycle fact, structural role,
+behavioral role, presentation identity. A neutral name is a valid result.
+
+Collect producers and consumers from the attested target:
+
+    scripts/repo-python scripts/semantic/target_xrefs.py 0x006FA88F:1 0x006FA894
+
+It disassembles every ledger function in the hash-verified executable and
+prints each read and write of the given range with its width and the ledger
+function. Code in ledger gaps (detached chunks of the large action-state
+functions) is not scanned; use IDA `get_xrefs_to` after
+`scripts/check-ida-mcp.py` attests the database, and compare the counts.
+
+## Source rules
+
+- Preserve the x86 ABI, offsets, widths, signedness, class size, construction
+  order, translation-unit ownership and the expression shapes code generation
+  depends on; pin relied-on layout facts with `offsetof` assertions.
+- Keep wire formats, bytecode and file records byte-oriented where byte
+  addressing is their true representation.
+- Do not trade an exact unit for a nicer spelling; when two spellings emit the
+  same bytes, prefer the one that states the meaning.
+
+## Tools
+
+- `scripts/semantic/rename_words.py OLD=NEW...` renames unique identifiers in
+  `src/`, `config/match-units.toml`, `config/*.csv` and the link bindings.
+  Renaming an alias onto its owner leaves `X=X` bindings;
+  `scripts/semantic/drop_self_aliases.py` removes them. Check
+  `config/reccmp-relocations.csv` for duplicate rows afterwards and keep the
+  one with the owner's real width.
+- `scripts/verify-exact-units.py --units FILE --jobs 12` replays the listed
+  units in parallel; `--all --jobs 12` replays every accepted function in
+  about five minutes.
+
+## Acceptance
+
+| Change | Exact oracle | Whole-game oracle |
+| --- | --- | --- |
+| Private rename in one source | Replay that source's units. | Not needed. |
+| Shared header, layout, global or ledger symbol | `verify-exact-units.py --all --jobs 12`. | Relink; vtable, alias and PI audits. |
+| Storage owner, view or alias removal | The same, plus every renamed manifest relocation. | Relink, audits, and a replay trace (`trace-battle-frames.py`) when behavior can change. |
+
+## Batch record
+
+Append to [SEMANTIC_HISTORY.md](SEMANTIC_HISTORY.md):
+
+    ### Owner / field family — YYYY-MM-DD
+    Question: the one question the batch answers
+    Observed: addresses, widths, producers, consumers, transitions
+    Names: chosen names, the rung each reaches, unknowns kept
+    Layout: assertions added
+    Oracles: replay scope and result; link, audits and traces when applicable

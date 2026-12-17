@@ -45,7 +45,7 @@ void EventEffectStateData::reset_runtime_state_469f40()
     g_event_runtime_state = 16;
     g_event_runtime_zero = 0;
     background_entries_28.clear();
-    publish_stage_state_469d50(g_battle_transition_mode);
+    publish_stage_state_469d50(g_battle_stage);
     runtime_x_dc = 0.0f;
     runtime_y_e0 = 0.0f;
     runtime_z_e4 = 0.0f;

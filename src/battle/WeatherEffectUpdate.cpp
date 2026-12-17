@@ -1,6 +1,6 @@
 #include "WeatherEffectState.hpp"
 namespace th105 {
-extern unsigned char g_battle_transition_mode;
+extern unsigned char g_battle_stage;
 extern int g_event_runtime_state;
 int __cdecl selector_random_roll(int);
 float __cdecl lookup_orientation_sine(int);
@@ -16,7 +16,7 @@ struct WeatherEffectUpdateView : WeatherEffectState {
 void WeatherEffectUpdateView::update_663b70()
 {
     short category = 0;
-    switch (static_cast<signed char>(g_battle_transition_mode)) {
+    switch (static_cast<signed char>(g_battle_stage)) {
     case 4: case 6: case 14: case 16: category = 1; break;
     case 5: category = 2; break;
     case 0: category = 0; break;
@@ -375,8 +375,8 @@ void WeatherEffectUpdateView::update_663b70()
     }
     case 151: {
         if (event_174 != g_event_runtime_state ||
-            (g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
-            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+            (g_event_runtime_state != 14 && g_battle_stage != 5) ||
+            (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
             retiring_170 = 1;
         if (retiring_170 == 1) {
@@ -388,8 +388,8 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 152: {
-        if ((g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
-            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+        if ((g_event_runtime_state != 14 && g_battle_stage != 5) ||
+            (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
             retiring_170 = 1;
         if (retiring_170 == 1) {
@@ -403,8 +403,8 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 153: {
-        if ((g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
-            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+        if ((g_event_runtime_state != 14 && g_battle_stage != 5) ||
+            (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
             retiring_170 = 1;
         if (retiring_170 == 1) {
@@ -418,8 +418,8 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 154: {
-        if ((g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
-            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+        if ((g_event_runtime_state != 14 && g_battle_stage != 5) ||
+            (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
             retiring_170 = 1;
         if (retiring_170 == 1) {
@@ -433,8 +433,8 @@ void WeatherEffectUpdateView::update_663b70()
         return;
     }
     case 155: {
-        if ((g_event_runtime_state != 14 && g_battle_transition_mode != 5) ||
-            (g_event_runtime_state == 16 && g_battle_transition_mode == 5) ||
+        if ((g_event_runtime_state != 14 && g_battle_stage != 5) ||
+            (g_event_runtime_state == 16 && g_battle_stage == 5) ||
             g_event_runtime_state == 15)
             retiring_170 = 1;
         if (retiring_170 == 1) {

@@ -248,7 +248,7 @@ float __cdecl lookup_orientation_ratio_quantized_abs(int angle);
 float __cdecl atan2_degrees(float y, float x);
 float __cdecl absolute_scalar_float(float value);
 
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 } // namespace th105
 

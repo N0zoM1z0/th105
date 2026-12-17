@@ -22,7 +22,7 @@ void __cdecl set_session_setup_option(unsigned option);
 CInputManager *__cdecl get_selected_input(unsigned side);
 unsigned char __cdecl get_stage_for_character(int character_key);
 unsigned char __cdecl get_bgm_for_character(int character_key);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 extern unsigned char g_round_counter;
 extern "C" const char arcade_bgm_path_format[];
 extern "C" void __cdecl play_bgm(const char *path);
@@ -97,7 +97,7 @@ void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
         g_battle_phase_block->initialize_character_story_script_458f10(
             setup->sides_08[0].character_key_00,
             get_selected_input(0),
-            setup->match_identifier_00);
+            setup->difficulty);
         g_battle_phase_block->parse_scenario_event_row_4591d0(
             &setup->sides_08[1]);
     }
@@ -111,9 +111,9 @@ void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
     }
 
     mt19937_seed_u32(setup->seed_48);
-    int match_identifier = setup->match_identifier_00;
+    int match_identifier = setup->difficulty;
     BattleObjectManager *object_manager = g_battle_object_manager;
-    g_match_identifier = match_identifier;
+    g_battle_difficulty = match_identifier;
     object_manager->reset_render_state();
     g_fighter_phase_context->initialize_slot(0, &setup->sides_08[0], false);
     g_fighter_phase_context->initialize_slot(1, &setup->sides_08[1], false);

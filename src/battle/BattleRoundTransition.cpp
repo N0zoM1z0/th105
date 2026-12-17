@@ -23,7 +23,7 @@ struct EndMenu {
     explicit EndMenu(BattleController *controller);
 };
 
-extern unsigned char g_battle_transition_mode;
+extern unsigned char g_battle_stage;
 unsigned char __cdecl start_async_engine_scene_load(int scene);
 void __cdecl install_menu_object_thunk(void *object);
 
@@ -90,7 +90,7 @@ void BattleController::dispatch_round_phase_34(int phase)
         break;
     case 5:
         if (fighter_0c->terminal_finalize_4eb != 0) {
-            if (g_battle_transition_mode == 6) {
+            if (g_battle_stage == 6) {
                 dispatch_round_phase_34(6);
                 break;
             }

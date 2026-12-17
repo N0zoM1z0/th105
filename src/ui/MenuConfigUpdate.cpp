@@ -25,7 +25,7 @@ bool CMenuConfig::update()
         dispatch_indexed_event(0x27);
         switch (primary_264.selection) {
         case 0:
-            config_004->default_game_type_64 = secondary_278.selection;
+            config_004->difficulty = secondary_278.selection;
             break;
         case 1:
             config_004->volume_bgm_68 = 5 * secondary_278.selection;
@@ -70,7 +70,7 @@ bool CMenuConfig::update()
     }
 
     for (int i = 0; i < 4; ++i) {
-        if (config_004->default_game_type_64 == i)
+        if (config_004->difficulty == i)
             option_objects_23c[i]->set_color(0xffffffffu);
         else
             option_objects_23c[i]->set_color(0xff808080u);

@@ -168,5 +168,5 @@ float __cdecl sqrt_float_value(float);
 float __cdecl lookup_orientation_sine_quantized_abs(float);
 float __cdecl lookup_orientation_cosine_quantized_abs(float);
 
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 }

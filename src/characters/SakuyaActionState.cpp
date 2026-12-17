@@ -157,7 +157,7 @@ namespace th105 {
         short word_7a4;
         short word_7a6;
     };
-    extern int g_sakuya_action_match;
+    extern int g_battle_difficulty;
     typedef char check_x_ec[offsetof(SakuyaActionStateView,x_ec)==0xec?1:-1];
     typedef char check_y_f0[offsetof(SakuyaActionStateView,y_f0)==0xf0?1:-1];
     typedef char check_velocity_x_f4[offsetof(SakuyaActionStateView,velocity_x_f4)==0xf4?1:-1];
@@ -3816,7 +3816,7 @@ namespace th105 {
                 ADVANCE_TO(700);
                 if(!FRAME(0,7))return;
                 dispatch_character_wave_handle(15);
-                switch(g_sakuya_action_match) {
+                switch(g_battle_difficulty) {
                     case 3:
                     {
                         for(float i=0.0f;i<30.0;i+=1.0) {
@@ -3903,7 +3903,7 @@ namespace th105 {
                 if(FRAME(3,7)) {
                     acceleration_y_100=0.0;
                     dispatch_character_wave_handle(15);
-                    switch(g_sakuya_action_match) {
+                    switch(g_battle_difficulty) {
                         case 3:
                         {
                             for(float i=0.0f;i<30.0;i+=1.0) {
@@ -3979,7 +3979,7 @@ namespace th105 {
                 request[2]=6.0f;
                 spawn(901,x_ec,y_f0+130.0,static_cast<unsigned char>(facing_104),1,request,3);
                 float angle;
-                switch(g_sakuya_action_match) {
+                switch(g_battle_difficulty) {
                     case 3:
                     {
                         request[1]=15.0f;
@@ -4048,7 +4048,7 @@ namespace th105 {
                 }
                 if(word_730==1&&!(time_counter_144%4)) {
                     float request[3];
-                    switch(g_sakuya_action_match) {
+                    switch(g_battle_difficulty) {
                         case 3:
                         if(field_740<10.0f) {
                             float dx=(related_170->x_ec-x_ec)*facing_104;
@@ -4208,7 +4208,7 @@ namespace th105 {
                 if(!ENTRY(3))return;
                 float request[3];
                 request[0]=0.0f;
-                switch(g_sakuya_action_match) {
+                switch(g_battle_difficulty) {
                     case 3:
                     {
                         request[2]=0.0f;
@@ -4271,7 +4271,7 @@ namespace th105 {
             {
                 landing();
                 if(sequence_index_13e==1) {
-                    switch(g_sakuya_action_match) {
+                    switch(g_battle_difficulty) {
                         case 3:
                         threshold=60;
                         break;
@@ -4301,7 +4301,7 @@ namespace th105 {
                     if(time_counter_144>=60)next_sequence_block();
                     if(!(time_counter_144%2)&&field_73c<20.0f) {
                         float mode;
-                        switch(g_sakuya_action_match) {
+                        switch(g_battle_difficulty) {
                             case 3:
                             mode=0.0f;
                             break;
@@ -4323,7 +4323,7 @@ namespace th105 {
                             spawn(930,sakuya_cosine(180.0-request[0])*350.0*facing_104+related_170->x_ec,sakuya_sine(180.0-request[0])*350.0+related_170->y_f0+100.0,static_cast<unsigned char>(facing_104),1,request,3);
                         }
                         dispatch_character_wave_handle(0);
-                        switch(g_sakuya_action_match) {
+                        switch(g_battle_difficulty) {
                             case 2:
                             case 3:
                             {

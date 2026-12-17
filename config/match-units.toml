@@ -1028,7 +1028,7 @@ dir32_targets = [
   "___security_cookie=___security_cookie",
   "__real@43f00000=__real@43f00000",
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
-  "?g_battle_transition_mode@th105@@3EA=?g_battle_transition_mode@th105@@3EA",
+  "?g_battle_stage@th105@@3EA=?g_battle_stage@th105@@3EA",
   "??_C@_04IJKGBDBE@Lose?$AA@=??_C@_04IJKGBDBE@Lose?$AA@",
   "??_C@_03DEBJKBHO@Win?$AA@=??_C@_03DEBJKBHO@Win?$AA@",
 ]
@@ -1121,7 +1121,7 @@ dir32_targets = [
   "___security_cookie=___security_cookie",
   "?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A=?g_battle_phase_block@th105@@3PAUBattlePhaseBlock@1@A",
   "?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A",
-  "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+  "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
   "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
   "_arcade_bgm_path_format=_arcade_bgm_path_format",
@@ -5165,7 +5165,7 @@ notes = "TH105 1.06a shared event/background state at receiver 0x006FBCAC. Exact
 address = "0x00469DF0"
 symbol_base = "set_event_id"
 rel32_targets = ["?publish_stage_state_469d50@EventEffectStateData@th105@@QAEXC@Z=0x00469D50"]
-dir32_targets = ["?g_battle_transition_mode@th105@@3EA=?g_battle_transition_mode@th105@@3EA"]
+dir32_targets = ["?g_battle_stage@th105@@3EA=?g_battle_stage@th105@@3EA"]
 
 [[units.cross-v106a-event-effect-state.functions]]
 address = "0x004695B0"
@@ -8869,7 +8869,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+  "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
   "?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A=?g_battle_object_manager@th105@@3PAUBattleObjectManager@1@A",
   "?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A=?g_fighter_phase_context@th105@@3PAUFighterPhaseContext@1@A",
   "_arcade_bgm_path_format=_arcade_bgm_path_format",
@@ -12559,7 +12559,7 @@ rel32_targets = [
   "?dispatch_request_467380@BattleObjectManager@th105@@QAEXIM@Z=0x00467380",
 ]
 dir32_targets = [
-  "?g_battle_transition_mode@th105@@3EA=?g_battle_transition_mode@th105@@3EA",
+  "?g_battle_stage@th105@@3EA=?g_battle_stage@th105@@3EA",
   "__imp__SetEvent@4=__imp__SetEvent@4",
 ]
 
@@ -13656,7 +13656,7 @@ rel32_targets = [
 dir32_targets = [
   "?g_event_runtime_state@th105@@3HA=?g_event_runtime_state@th105@@3HA",
   "?g_event_runtime_zero@th105@@3HA=?g_event_runtime_zero@th105@@3HA",
-  "?g_battle_transition_mode@th105@@3EA=?g_battle_transition_mode@th105@@3EA",
+  "?g_battle_stage@th105@@3EA=?g_battle_stage@th105@@3EA",
 ]
 
 [units.gpt-web-fighter-phase-context-lifetime]
@@ -15466,7 +15466,7 @@ rel32_targets = [
 ]
 dir32_targets = [
   "?g_shared_event_state_system@th105@@3USharedEventStateSystemView@1@A=?g_global_battle_setup_state@th105@@3PAEA",
-  "?g_stage_music_mode@th105@@3EA=?g_battle_transition_mode@th105@@3EA",
+  "?g_battle_stage@th105@@3EA=?g_battle_stage@th105@@3EA",
   "__real@44a00000=__real@44a00000",
   "__real@44200000=__real@44200000",
   "??_C@_0BC@JLKFHCCB@data?1bgm?1st05?4ogg?$AA@=??_C@_0BC@JLKFHCCB@data?1bgm?1st05?4ogg?$AA@",
@@ -17493,7 +17493,7 @@ rel32_targets = [
   "?face_opponent_and_flip_horizontal_velocity@SakuyaControlModeView@th105@@QAEXXZ=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
-dir32_targets = ["?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA"]
+dir32_targets = ["?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA"]
 
 [units.gpt-web-aya-control-mode]
 kind = "probe"
@@ -17679,7 +17679,7 @@ rel32_targets = [
   "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
-  "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+  "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
   "__real@0000000000000000=__real@0000000000000000",
   "__real@3ecccccd=__real@3ecccccd",
   "__real@3f000000=__real@3f000000",
@@ -17940,7 +17940,7 @@ rel32_targets = [
   "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
-  "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+  "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
   "__real@3dcccccd=__real@3dcccccd",
   "__real@3e4ccccd=__real@3e4ccccd",
   "__real@3e800000=__real@3e800000",
@@ -19559,7 +19559,7 @@ rel32_targets = [
   "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
-  "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+  "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
   "__real@0000000000000000=__real@0000000000000000",
   "__real@3e4ccccd=__real@3e4ccccd",
   "__real@3e800000=__real@3e800000",
@@ -19998,7 +19998,7 @@ rel32_targets = [
   "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
-  "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+  "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
   "__real@0000000000000000=__real@0000000000000000",
   "__real@3ca3d70a=reimu_object_update_literal_3ca3d70a",
   "__real@3dcccccd=__real@3dcccccd",
@@ -23272,7 +23272,7 @@ rel32_targets = [
     "?stage_surface_height@IkuUpdateFighterView@th105@@QAEMXZ=0x00435D60",
 ]
 dir32_targets = [
-    "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+    "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
     "__real@3c23d70a=_iku_object_update_006c4680",
     "__real@3d4ccccd=_iku_object_update_006c4668",
     "__real@3e800000=_iku_object_update_006c3440",
@@ -23462,7 +23462,7 @@ rel32_targets = [
     "?dispatch_character_wave_handle@YukariUpdateOwnerView@th105@@QAEXI@Z=0x0045C030",
 ]
 dir32_targets = [
-    "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+    "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
     "__real@0000000000000000=_yukari_object_update_006cd148",
     "__real@3ba3d70a=_yukari_object_update_006c56f0",
     "__real@3c23d70a=_yukari_object_update_006c4680",
@@ -23639,7 +23639,7 @@ rel32_targets = [
     "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
-    "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+    "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
     "__real@3ba3d70a=_yuyuko_object_update_006c56f0",
     "__real@3d4ccccd=_yuyuko_object_update_006c4668",
     "__real@3e99999a=_yuyuko_object_update_006c3298",
@@ -23803,8 +23803,8 @@ rel32_targets = [
     "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = [
-    "?g_update_mode@th105@@3EA=_tenshi_object_update_006fa88f",
-    "?g_update_selector@th105@@3HA=_tenshi_object_update_006fa894",
+    "?g_battle_stage@th105@@3EA=?g_battle_stage@th105@@3EA",
+    "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
     "?g_update_weather@th105@@3HA=_tenshi_object_update_006fa890",
     "__real@3c23d70a=_tenshi_object_update_006c4680",
     "__real@3d4ccccd=_tenshi_object_update_006c4668",
@@ -26640,7 +26640,7 @@ dir32_targets = [
     "__real@c069000000000000=_marisa_object_update_006c4260",
     "__real@c1f00000=_marisa_object_update_006c3dd0",
     "__real@c4340000=_marisa_object_update_006c43e8",
-    "?g_match_identifier@th105@@3HA=_marisa_object_update_match_identifier",
+    "?g_battle_difficulty@th105@@3HA=_marisa_object_update_match_identifier",
 ]
 
 [units.exact-first-marisa-object-update.functions.switch_payload]
@@ -26811,7 +26811,7 @@ dir32_targets = [
     "__real@c1f00000=_udonge_object_update_006c3dd0",
     "__real@c3480000=_udonge_object_update_006cd1b8",
     "__real@c3960000=_udonge_object_update_006c4204",
-    "?g_match_identifier@th105@@3HA=_udonge_object_update_match_identifier",
+    "?g_battle_difficulty@th105@@3HA=_udonge_object_update_match_identifier",
 ]
 
 [units.exact-first-udonge-object-update.functions.switch_payload]
@@ -27014,7 +27014,7 @@ dir32_targets = [
     "__real@c4960000=_patchouli_object_update_006c4f54",
     "__real@c52be000=_patchouli_object_update_006c4f58",
     "__real@c57a0000=_patchouli_object_update_006c4f5c",
-    "?g_match_identifier@th105@@3HA=_patchouli_object_update_match_identifier",
+    "?g_battle_difficulty@th105@@3HA=_patchouli_object_update_match_identifier",
 ]
 
 [units.exact-first-patchouli-object-update.functions.switch_payload]
@@ -27222,7 +27222,7 @@ dir32_targets = [
     "__real@c2f00000=_suika_object_update_006c4764",
     "__real@c3020000=_suika_object_update_006c5c6c",
     "__real@c3160000=_suika_object_update_006c4760",
-    "?g_match_identifier@th105@@3HA=_suika_object_update_match_identifier",
+    "?g_battle_difficulty@th105@@3HA=_suika_object_update_match_identifier",
 ]
 
 [units.exact-first-suika-object-update.functions.switch_payload]
@@ -27425,7 +27425,7 @@ dir32_targets = [
     "__real@c3200000=_alice_object_update_006c49d8",
     "__real@c3820000=_alice_object_update_006c49c8",
     "__real@c3960000=_alice_object_update_006c4204",
-    "?g_match_identifier@th105@@3HA=_alice_object_update_match_identifier",
+    "?g_battle_difficulty@th105@@3HA=_alice_object_update_match_identifier",
 ]
 
 [units.exact-first-alice-object-update.functions.switch_payload]
@@ -27704,7 +27704,7 @@ dir32_targets = [
     "__real@c2b40000=_aya_action_state_006c3d88",
     "__real@c2c80000=_aya_action_state_006c354c",
     "__real@c3340000=_aya_action_state_006c41e0",
-    "?g_aya_action_match@th105@@3HA=_aya_action_state_match_identifier",
+    "?g_battle_difficulty@th105@@3HA=_aya_action_state_match_identifier",
 ]
 switch_payload = { size = 66704, sha256 = "42401b4701e475fbaab7d19a542aec6edbe503082a2a0dc2a2e22407e71903a3", alignment_hex = "8d4900", table_offset = 65604, table_entries = 33, map_offset = 65736, map_size = 227, load_offset = 442, jump_offset = 449, additional_tables = [
     { alignment_hex = "90", table_offset = 65964, table_entries = 27, map_offset = 66072, map_size = 118, load_offset = 10910, jump_offset = 10917 },
@@ -27901,7 +27901,7 @@ dir32_targets = [
     "__real@c3160000=_sakuya_action_state_006c4760",
     "__real@c3340000=_sakuya_action_state_006c41e0",
     "__real@c43b8000=_sakuya_action_state_006c4780",
-    "?g_sakuya_action_match@th105@@3HA=_sakuya_action_state_match_identifier",
+    "?g_battle_difficulty@th105@@3HA=_sakuya_action_state_match_identifier",
 ]
 
 [units.exact-first-sakuya-action-state.functions.switch_payload]
@@ -32845,7 +32845,7 @@ rel32_targets = [
 ]
 dir32_targets = [
  "?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A=?g_battle_input_gate@th105@@3PAUBattleInputGate@1@A",
- "?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA",
+ "?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA",
  "__real@0000000000000000=__real@0000000000000000",
 ]
 
@@ -32963,7 +32963,7 @@ rel32_targets = [
  "?update_cpu_input_4633e0@Fighter@th105@@QAEXXZ=0x004633E0",
  "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
-dir32_targets = ["?g_match_identifier@th105@@3HA=?g_match_identifier@th105@@3HA"]
+dir32_targets = ["?g_battle_difficulty@th105@@3HA=?g_battle_difficulty@th105@@3HA"]
 
 [units.exact-first-network-replay-request-dispatch]
 kind = "probe"

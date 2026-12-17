@@ -4,7 +4,7 @@ namespace th105 {
 
 struct BattleInputGate;
 extern BattleInputGate *g_battle_input_gate;
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 int __cdecl selector_random_roll(int limit);
 
@@ -51,7 +51,7 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
                 field_6b4 = 0;
                 ready = reinterpret_cast<int *>(g_battle_input_gate)[3] > 0;
             } else {
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 0:
                     if (static_cast<unsigned>(selector_random_roll(100)) < 70) {
                         ready = true;

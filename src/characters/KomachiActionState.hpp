@@ -4,7 +4,7 @@
 #include "battle/SpellRuntime.hpp"
 namespace th105 {
 class KomachiActionStateView;
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 unsigned __cdecl komachi_random(int);
 unsigned __cdecl komachi_random_u32();

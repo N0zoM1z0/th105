@@ -2,11 +2,11 @@
 
 namespace th105 {
 
-extern unsigned char g_battle_transition_mode;
+extern unsigned char g_battle_stage;
 
 void BattleObjectManager::publish_stage(int stage, int count, bool notify)
 {
-    g_battle_transition_mode = static_cast<unsigned char>(stage);
+    g_battle_stage = static_cast<unsigned char>(stage);
     float scale = count ? 1.0f / static_cast<float>(count) : 0.0f;
 
     if (notify && !renderers_28.empty() && count > 0) {

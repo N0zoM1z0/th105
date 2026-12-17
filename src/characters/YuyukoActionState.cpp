@@ -1307,7 +1307,7 @@ case 709:
 case 710: {
     if(sequence_index_13e==1) {
         float p[3];
-        switch(g_match_identifier) {
+        switch(g_battle_difficulty) {
         case 3:if(!time_counter_144 || time_counter_144==60 || time_counter_144==120)difficulty900(p,false);if(time_counter_144>=180){next_sequence_block();return;}break;
         case 2:if(!time_counter_144 || time_counter_144==60)difficulty900(p,false);if(time_counter_144>=150){next_sequence_block();return;}break;
         case 1:if(!time_counter_144)difficulty900(p,true);if(time_counter_144>=120){next_sequence_block();return;}break;
@@ -1321,7 +1321,7 @@ case 720: {
     if(!sequence_index_13e && frame_index_140==2 && velocity_y_f8>0.0f){velocity_y_f8-=acceleration_y_100;if(velocity_y_f8<1.0f)velocity_y_f8=1.0f;}
     if(sequence_index_13e==1) {
         float p[3];
-        switch(g_match_identifier) {
+        switch(g_battle_difficulty) {
         case 3:difficulty901(p,5,10.0);break;
         case 2:difficulty901(p,10,12.0);break;
         case 1:difficulty901(p,15,15.0);break;

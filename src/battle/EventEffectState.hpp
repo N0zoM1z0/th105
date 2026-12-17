@@ -16,6 +16,6 @@ typedef char BackgroundRenderEntry_size_must_be_8[sizeof(BackgroundRenderEntry) 
 
 struct EventEffectStateData;
 extern EventEffectStateData *g_event_effect_state;
-extern unsigned char g_battle_transition_mode;
+extern unsigned char g_battle_stage;
 
 } // namespace th105

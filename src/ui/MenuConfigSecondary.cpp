@@ -11,7 +11,7 @@ void CMenuConfig::update_secondary_for_primary(int primary)
     switch (primary) {
     case 0: {
         secondary_278.bind_horizontal(g_active_menu_input, 4, 0);
-        secondary_278.selection = TH105_CLAMP(config_004->default_game_type_64, 0, 3);
+        secondary_278.selection = TH105_CLAMP(config_004->difficulty, 0, 3);
         return;
     }
     case 1: {

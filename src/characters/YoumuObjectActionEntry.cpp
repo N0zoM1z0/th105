@@ -11,7 +11,7 @@ namespace th105 {
 
 int __cdecl selector_random_roll(int limit);
 unsigned int __cdecl mt19937_next_u32();
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 typedef AuxiliarySpriteRuntimeView YoumuObjectAuxRendererView;
 
@@ -497,7 +497,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             phase_index_184 = 1;
         }
         if (sequence_index_13e == 6) {
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3:
                 state_366 = 15;
                 state_368 = 12;

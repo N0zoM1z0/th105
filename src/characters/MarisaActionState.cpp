@@ -1,7 +1,7 @@
 #include <stddef.h>
 namespace th105 {
     class MarisaActionStateView;
-    extern int g_match_identifier;
+    extern int g_battle_difficulty;
     unsigned __cdecl marisa_random(int);
     unsigned __cdecl marisa_random_u32();
     float __cdecl marisa_atan(float,float);
@@ -3783,7 +3783,7 @@ namespace th105 {
             }
             if(entry(1)){
                 float p[3];
-                switch(g_match_identifier){
+                switch(g_battle_difficulty){
                 case 3:
                     {
                         for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)){
@@ -3852,7 +3852,7 @@ namespace th105 {
             {
                 landing();
                 if(sequence_index_13e==1){
-                    switch(g_match_identifier){
+                    switch(g_battle_difficulty){
                     case 3:
                         field_73c=static_cast<float>(field_73c+0.5);
                         if(field_73c>8.0f)field_73c=8.0f;
@@ -3921,7 +3921,7 @@ namespace th105 {
             {
                 landing();
                 if(sequence_index_13e==1){
-                    switch(g_match_identifier){
+                    switch(g_battle_difficulty){
                     case 3:
                         field_73c=static_cast<float>(field_73c+0.5);
                         if(field_73c>8.0f)field_73c=8.0f;

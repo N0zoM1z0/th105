@@ -1554,7 +1554,7 @@ case 720:
     if(word_732>=1) {
         // Native difficulty dispatch has no fallback definition. Domain audit pending.
         int budget,spread;
-        switch(g_match_identifier) {
+        switch(g_battle_difficulty) {
         case 3:budget=500;spread=7;break;
         case 2:budget=375;spread=7;break;
         case 1:budget=250;spread=6;break;
@@ -1623,7 +1623,7 @@ case 731:
 case 740:
     y_f0=tenshi_surface(this);
     if(advance()) {
-        if(g_match_identifier!=0)set_action_and_finalize(741);else set_action_and_finalize(700);
+        if(g_battle_difficulty!=0)set_action_and_finalize(741);else set_action_and_finalize(700);
     }
     if(!sequence_index_13e && !frame_timer_142 && frame_index_140==10) {
         dispatch_character_wave_handle(10);
@@ -1635,7 +1635,7 @@ case 740:
         }
         int start_index=static_cast<int>(x_ec/160.0);
         int budget;
-        switch(g_match_identifier){case 3:budget=350;break;case 2:budget=350;break;case 1:budget=350;break;case 0:budget=250;break;}
+        switch(g_battle_difficulty){case 3:budget=350;break;case 2:budget=350;break;case 1:budget=350;break;case 0:budget=250;break;}
         int index=start_index;
         float *height=&samples_7a4[0];
         for(int count=8;count;--count) {
@@ -1645,10 +1645,10 @@ case 740:
             if(*height<0.0f)*height=0.0f;
             ++height;--index;
         }
-        if(g_tenshi_weather_selector!=5 || byte_55a!=2)return;
+        if(g_battle_stage!=5 || byte_55a!=2)return;
         field_740=15.0f;
     }
-    if(g_tenshi_weather_selector==5 && byte_55a==2) {
+    if(g_battle_stage==5 && byte_55a==2) {
         field_828+=field_740;field_740=static_cast<float>(field_740-1.0);
         if(field_740<0.0f)field_740=0.0f;
         if(field_828>=800.0f)field_828=800.0f;
@@ -1659,7 +1659,7 @@ case 741:
     y_f0=tenshi_surface(this);
     if(sequence_index_13e==1) {
         int interval,duration;float speed;
-        switch(g_match_identifier) {
+        switch(g_battle_difficulty) {
         case 3:interval=4;speed=4.5f;duration=120;break;
         case 2:interval=5;speed=4.0f;duration=90;break;
         case 1:interval=7;speed=3.0f;duration=60;break;
@@ -1730,7 +1730,7 @@ case 770:
     if(advance())set_action_and_finalize(700);
     if(sequence_index_13e || frame_timer_142 || frame_index_140!=7)return;
     byte_655=1;finalize(-1);
-    if(g_tenshi_weather_selector==5)event_owner()->trigger(14);else texture(2,-1);
+    if(g_battle_stage==5)event_owner()->trigger(14);else texture(2,-1);
     copy_health();word_76c=0;word_76a=1;
     word_766=0;word_768=0;word_764=0;event(23);
     return;
@@ -1742,7 +1742,7 @@ case 771:
     if(advance())set_action_and_finalize(700);
     if(ENTRY(1)) {
         byte_655=1;finalize(-1);
-        if(g_tenshi_weather_selector==5)event_owner()->trigger(14);
+        if(g_battle_stage==5)event_owner()->trigger(14);
         copy_health();word_76c=0;word_76a=1;word_766=0;word_768=0;word_764=0;event(23);
     }
     return;

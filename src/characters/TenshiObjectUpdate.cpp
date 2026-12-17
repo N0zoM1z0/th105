@@ -1634,7 +1634,7 @@ void TenshiObjectUpdateView::update_action_state()
                 // 653294..6532A7 reloads interval/limit from a scratch home without a source initialization.
                 float burst_count;
                 int interval, max_bursts, lifetime;
-                switch (g_update_selector) {
+                switch (g_battle_difficulty) {
                 case 3:
                     burst_count = 16;
                     interval = 60;
@@ -1657,7 +1657,7 @@ void TenshiObjectUpdateView::update_action_state()
                     lifetime = 60;
                     break;
                 }
-                if (time_counter_144%interval == 0 && g_update_selector != 0 && word_368 < max_bursts) {
+                if (time_counter_144%interval == 0 && g_battle_difficulty != 0 && word_368 < max_bursts) {
                     float n = 0;
                     if (0.0 < burst_count) {
                         do {
@@ -1847,7 +1847,7 @@ void TenshiObjectUpdateView::update_action_state()
                 x_ec = owner_348->x_ec+field_370;
                 y_f0 = owner_348->y_f0+field_374;
                 int interval;
-                switch (g_update_selector) {
+                switch (g_battle_difficulty) {
                 case 3:
                     interval = 1;
                     break;
@@ -1994,7 +1994,7 @@ void TenshiObjectUpdateView::update_action_state()
                 word_364 = 0;
                 field_370 = 0;
                 PACKET(p244, 0, 0, 14);
-                switch (g_update_selector) {
+                switch (g_battle_difficulty) {
                 case 3:
                     p244[3] = 5;
                     break;
@@ -2021,7 +2021,7 @@ void TenshiObjectUpdateView::update_action_state()
                 if (static_cast<unsigned>(selector_random_roll(100)) <= 50) p384[1] = -4;
                 p384[2] = 15;
                 p384[3] = 100;
-                switch (g_update_selector) {
+                switch (g_battle_difficulty) {
                 case 3:
                     p384[4] = 360;
                     break;
@@ -2039,7 +2039,7 @@ void TenshiObjectUpdateView::update_action_state()
                 owner_348->dispatch_character_wave_handle(13);
             }
             if (owner_348->word_738 == 4) {
-                switch (g_update_selector) {
+                switch (g_battle_difficulty) {
                 case 1:
                     turn_heading(0, 0.5f, 100);
                     break;
@@ -2081,7 +2081,7 @@ void TenshiObjectUpdateView::update_action_state()
                     time_counter_144 = 0;
                     PACKET(p520, params_340[0], 0, 13);
                     spawn_parented(940, x_ec, y_f0, static_cast<unsigned char>(facing_104), 1, reinterpret_cast<const unsigned*>(p520), 3);
-                    switch (g_update_selector) {
+                    switch (g_battle_difficulty) {
                     case 2:
                         PACKET(p520, 0, 0, 14);
                         p520[3] = 1;
@@ -2316,7 +2316,7 @@ void TenshiObjectUpdateView::update_action_state()
                 x_ec = related_34c->x_ec;
                 y_f0 = related_34c->y_f0;
                 int interval;
-                switch (g_update_selector) {
+                switch (g_battle_difficulty) {
                 case 3:
                     interval = 4;
                     break;
@@ -2391,7 +2391,7 @@ void TenshiObjectUpdateView::update_action_state()
                         surface_130.fill_stage_surface_range(fill_x, 159.0+fill_x, 0);
                         velocity_y_f8 = y_f0 = 0;
                         if (owner_348->byte_55a == 1) {
-                            if (*owner_348->slots_55c.subscript(0) >= 16 && *owner_348->slots_55c.subscript(0) <= 19 && g_update_mode == 5) {
+                            if (*owner_348->slots_55c.subscript(0) >= 16 && *owner_348->slots_55c.subscript(0) <= 19 && g_battle_stage == 5) {
                                 word_36c = 1;
                                 return;
                             }
@@ -2584,7 +2584,7 @@ void TenshiObjectUpdateView::update_action_state()
         case 5:
         case 6:
         case 7:
-            if (g_update_weather == 14 && g_update_mode != 6) {
+            if (g_update_weather == 14 && g_battle_stage != 6) {
                 if (color_r_112 >= 133) {
                     color_r_112 -= 5;
                     color_g_111 -= 5;

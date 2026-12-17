@@ -78,7 +78,7 @@ void YuyukoControlModeView::update_control_mode()
             --I(0x7A4); --I(0x7A8);
             if (I(0x7A4)<=0) {
                 float count;
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3: count=6.0f; break;
                 case 2: count=4.0f; break;
                 case 1: count=3.0f; break;

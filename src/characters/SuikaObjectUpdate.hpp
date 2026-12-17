@@ -231,7 +231,7 @@ float __cdecl square_float_value(float value);
 float __cdecl atan2_degrees(float y, float x);
 float __cdecl absolute_scalar_float(float value);
 
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 }
 

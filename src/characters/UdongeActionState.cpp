@@ -1254,7 +1254,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140) {
             if (sequence_index_13e != 1) return;
             field_73c = 90.0f;
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: word_730 = 8; break;
             case 2: word_730 = 6; break;
             case 1: word_730 = 4; break;
@@ -1274,7 +1274,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (!time_counter_144 && !frame_timer_142 && !frame_index_140) {
             if (sequence_index_13e != 1) return;
             dispatch_character_wave_handle(8); float p[3];
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: p[0] = 3.0f; p[1] = 360.0f; p[2] = 0.0f; spawn_offset(911, -8, 120.0, p, 3); break;
             case 2: p[0] = 2.75f; p[1] = 300.0f; p[2] = 0.0f; spawn_offset(911, -8, 120.0, p, 3); break;
             case 1: p[0] = 2.5f; p[1] = 240.0f; p[2] = 0.0f; spawn_offset(911, -8, 120.0, p, 3); break;
@@ -1301,7 +1301,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         if (!sequence_index_13e && !frame_timer_142 && frame_index_140 == 8) {
             word_730 = 1; float p[3] = {0.0f, 0.0f, 0.0f}; spawn_offset(912, 50, 110.0, p, 3);
             p[1] = 1.0f; p[2] = 0.0f; spawn_offset(912, 50, 110.0, p, 3); field_7b0 = 0.0f;
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: field_73c = 1.5f; return;
             case 2: field_73c = 1.2f; return;
             case 1: field_73c = 0.8f; return;
@@ -1311,7 +1311,7 @@ void UdongeActionStateView::dispatch_action_state_vslot28() {
         return;
     case 730:
         if (sequence_index_13e == 1) {
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: word_736 = 6; break;
             case 2: word_736 = 5; break;
             case 1: word_736 = 4; break;

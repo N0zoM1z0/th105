@@ -12,7 +12,7 @@ float __fastcall aya_stage_surface_height_at_x(AyaObjectActionStateScaffoldView 
 int __fastcall aya_is_y_at_or_below_stage_surface(AyaObjectActionStateScaffoldView *object);
 int __cdecl selector_random_roll(int limit);
 unsigned int __cdecl mt19937_next_u32(void);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 float __cdecl lookup_orientation_sine(int angle);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
@@ -1506,7 +1506,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             if (sprite_004.object_x_0e8 > 0.0f && sprite_004.object_x_0e8 < 1280.0f && owner_sequence == 2)
                 reinterpret_cast<AyaObjectActionStateScaffoldView *>(owner)->select_sequence(1);
             if (((sprite_004.object_x_0e8 >= 1280.0f && sprite_004.object_facing_100 == 1) || (sprite_004.object_x_0e8 <= 0.0f && sprite_004.object_facing_100 == -1)) && !state_364) {
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 0: {
                 float i = 0.0f; do { float payload[3] = {static_cast<float>(i * 20.0f + 170.0f), 6.0f, 3.0f}; effect_emitter()->spawn_unparented_related_object(900, sprite_004.object_x_0e8, static_cast<float>(sprite_004.object_y_0ec + 100.0), static_cast<unsigned char>(sprite_004.object_facing_100), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 2.0f); break; }
             case 1: {
@@ -1523,7 +1523,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             }
             if (sprite_004.object_x_0e8 < 2000.0f && sprite_004.object_x_0e8 > -720.0f) break;
             short &owner_state_730 = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x730);
-            if (!owner_state_730) { owner_state_730 = 1; if (static_cast<unsigned int>(g_match_identifier) <= 1u) owner_state_730 = 3; }
+            if (!owner_state_730) { owner_state_730 = 1; if (static_cast<unsigned int>(g_battle_difficulty) <= 1u) owner_state_730 = 3; }
             if (owner_state_730 == 2) owner_state_730 = 3;
             expire(); return true;
         }
@@ -1646,7 +1646,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             }
             if (static_cast<signed char>(phase_index_184) <= 0) next_sequence_block();
             short const owner_state = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174);
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 0:
                 if (time_counter_144 > 180 || owner_state <= 0) { phase_index_184 = 0; next_sequence_block(); }
                 break;

@@ -23,10 +23,10 @@ void __cdecl tenshi_bgm_volume(int,int);
 void __cdecl tenshi_fade_in(unsigned,int);
 void __cdecl tenshi_fade_out(unsigned,int);
 void __cdecl tenshi_play_bgm(const char *);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 extern int g_fighter_state_4b8_default;
 extern short g_tenshi_weather_counter;
-extern unsigned char g_tenshi_weather_selector;
+extern unsigned char g_battle_stage;
 struct TenshiEvent130 {
     void trigger(int);
     void *pair(float,float);

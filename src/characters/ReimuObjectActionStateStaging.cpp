@@ -54,7 +54,7 @@ int __cdecl selector_random_roll(int limit);
 unsigned int __cdecl mt19937_next_u32();
 float __fastcall stage_surface_height_at_x(Fighter *fighter);
 float __cdecl atan2_degrees(float y, float x);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 // The already-matched465190 wrapper forwards seven32-bit argument words.
 // Its sixth word carries the copied-parameter pointer to the owned manager.
@@ -2648,7 +2648,7 @@ advance_and_retire_on_completion:
                 completed_sequence_zero[0] = reinterpret_cast<float *>(copied_words_340)[0];
                 completed_sequence_zero[1] = 0.0f;
                 completed_sequence_zero[2] = 3.0f;
-                const int match_identifier = g_match_identifier;
+                const int match_identifier = g_battle_difficulty;
                 if (match_identifier == 3)
                     completed_sequence_zero[3] = 50.0f;
                 else if (match_identifier == 2)
@@ -3087,7 +3087,7 @@ advance_and_retire_on_completion:
                         reinterpret_cast<const unsigned *>(copied), 3);
                 }
             }
-            if ((g_match_identifier == 3 || g_match_identifier == 2) && _root_state.state_364 == 1) {
+            if ((g_battle_difficulty == 3 || g_battle_difficulty == 2) && _root_state.state_364 == 1) {
                 if (effect_000.motion_0f0.velocity_y > 0.0 && effect_000.object_y_0ec > *reinterpret_cast<float *>(_root_state.fighter_owner_348 + 0x7bc)) {
                     effect_000.motion_0f0.velocity_y = -effect_000.motion_0f0.velocity_y;
                     float copied[3] = {0.0f, 0.0f, 3.0f};
@@ -3219,7 +3219,7 @@ advance_and_retire_on_completion:
                     *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x13e) == 6) {
                 const int axis = selector_random_roll(2);
                 const float width = static_cast<float>(static_cast<float>(static_cast<unsigned int>(selector_random_roll(120))) * static_cast<double>(0.1f));
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 1:
                     for (float sector = 0.0f; sector < 2.0f; sector += 1.0f) {
                         if (axis == 0)
@@ -3400,7 +3400,7 @@ advance_and_retire_on_completion:
                 // Four packets remain alive through the shared second spawn/wave.
                 float mode0_packet[3], mode1_packet[3];
                 float mode2_packet[3], mode3_packet[3];
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     if (_root_state.counter_144 % 150 == 0) {
                         mode3_packet[0] = effect_000.reset_zero_128;
@@ -3579,7 +3579,7 @@ advance_and_retire_on_completion:
                 }
             }
             if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) == 1) {
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     if (_root_state.counter_144 % 135 == 0) {
                         float copied[3];
@@ -3785,7 +3785,7 @@ advance_and_retire_on_completion:
                 }
             }
             if (_root_state.state_364 == 1 && *reinterpret_cast<short *>(_root_state.fighter_owner_348 + 0x738) == 2) {
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     if (_root_state.counter_144 % 170 == 0) {
                         const unsigned char *const followed = _root_state.followed_actor_170;
@@ -4041,7 +4041,7 @@ advance_and_retire_on_completion:
                     }
                     _root_state.state_368 = static_cast<short>(_root_state.state_368 - 1);
                 }
-                switch (g_match_identifier) {
+                switch (g_battle_difficulty) {
                 case 3:
                     if (_root_state.counter_144 % 240 == 60 || _root_state.counter_144 % 240 == 80 || _root_state.counter_144 % 240 == 100 || _root_state.counter_144 % 240 == 120) {
                         float copied[3];

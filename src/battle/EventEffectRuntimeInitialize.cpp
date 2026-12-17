@@ -47,7 +47,7 @@ struct EventTextureLoadView {
 
 extern int g_event_runtime_state;
 extern int g_event_runtime_zero;
-extern unsigned char g_battle_transition_mode;
+extern unsigned char g_battle_stage;
 
 void EventEffectStateData::initialize_effect_runtime()
 {
@@ -88,7 +88,7 @@ void EventEffectStateData::initialize_effect_runtime()
     g_event_runtime_state = 16;
     g_event_runtime_zero = 0;
     background_entries_28.clear();
-    publish_stage_state_469d50(g_battle_transition_mode);
+    publish_stage_state_469d50(g_battle_stage);
     runtime_x_dc = 0.0f;
     runtime_y_e0 = 0.0f;
     runtime_z_e4 = 0.0f;

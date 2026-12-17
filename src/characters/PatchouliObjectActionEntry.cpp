@@ -615,7 +615,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             rotation_12c = random_float(360);
             MOVE();
             field_370 = random_float(10) - 5.0;
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: word_36a = 90; break;
             case 2: word_36a = 85; break;
             case 1: word_36a = 75; break;

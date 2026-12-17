@@ -133,7 +133,7 @@ typedef char CheckPatchouliObj_word_386[offsetof(PatchouliObjectEntryView, word_
 int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
 float __cdecl lookup_orientation_sine_quantized_abs(float angle);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 } // namespace th105
 

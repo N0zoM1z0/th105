@@ -22,7 +22,7 @@ GameConfig::GameConfig()
     flag_5d = true;
     flag_5e = true;
     mode_60 = 1;
-    default_game_type_64 = 1;
+    difficulty = 1;
     flag_70 = false;
     continue_flag_71 = false;
 }

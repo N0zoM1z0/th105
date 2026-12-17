@@ -1153,7 +1153,7 @@ void KomachiObjectUpdateView::update_action_state() {
                     pkt[2] = 3;
                     color_a_113 = 255;
                     SPAWN(900, 1, pkt);
-                    if (g_match_identifier == 3) {
+                    if (g_battle_difficulty == 3) {
                         for (float n = 0; n < 4.0f; n += 1.0) {
                             pkt[0] = RND(360);
                             pkt[1] = RND(16) + 6.0;

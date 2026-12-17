@@ -7,7 +7,7 @@ float __fastcall aya_stage_surface_height_at_x(AyaObjectActionView *object);
 int __fastcall aya_is_y_at_or_below_stage_surface(AyaObjectActionView *object);
 int __cdecl selector_random_roll(int limit);
 unsigned int __cdecl mt19937_next_u32(void);
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 float __cdecl lookup_orientation_sine(int angle);
 float __cdecl lookup_orientation_sine_quantized_abs(float phase);
 float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
@@ -1596,7 +1596,7 @@ void AyaObjectActionView::update_action_state()
             if (sprite_004.object_x_0e8 > 0.0f && sprite_004.object_x_0e8 < 1280.0f && *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x13e) == 2)
                 reinterpret_cast<AyaObjectActionView *>(fighter_owner_348)->select_sequence(1);
             if (((sprite_004.object_x_0e8 >= 1280.0f && sprite_004.object_facing_100 == 1) || (sprite_004.object_x_0e8 <= 0.0f && sprite_004.object_facing_100 == -1)) && !state_364) {
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3: {
                 float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 120.0f); payload[1] = 6.0f; payload[2] = 3.0f; effect_emitter()->spawn_unparented_related_object(900, sprite_004.object_x_0e8, static_cast<float>(sprite_004.object_y_0ec + 100.0), static_cast<unsigned char>(sprite_004.object_facing_100), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 6.0f); break; }
             case 2: {
@@ -1615,7 +1615,7 @@ void AyaObjectActionView::update_action_state()
             // 61DC18..61DC64 reloads owner after each state publication.
             if (!*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x730)) {
                 *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x730) = 1;
-                if (g_match_identifier == 0 || g_match_identifier == 1)
+                if (g_battle_difficulty == 0 || g_battle_difficulty == 1)
                     *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x730) = 3;
             }
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x730) == 2)
@@ -1753,7 +1753,7 @@ aya900_advance:
                 phase_state_180 = 0;
                 state_364 = 0;
             }
-            switch (g_match_identifier) {
+            switch (g_battle_difficulty) {
             case 3:
                 if (time_counter_144 > 600 || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(fighter_owner_348) + 0x174) <= 0) { phase_index_184 = 0; next_sequence_block(); }
                 break;

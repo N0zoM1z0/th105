@@ -222,7 +222,7 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float degrees);
 float __cdecl atan2_degrees(float y, float x);
 float __cdecl square_float_value(float value);
 
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 
 }
 

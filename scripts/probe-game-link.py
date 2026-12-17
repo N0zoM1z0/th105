@@ -1029,7 +1029,6 @@ LINK_ALIASES = (
      '?set_stage_music_433860@BattleAudioSetupView@th105@@QAEXHH@Z'),  # 0x00434DE0
     ('?g_shared_event_state_system@th105@@3USharedEventStateSystemView@1@A',
      '?g_global_battle_setup_state@th105@@3UGlobalBattlePairState@1@A'),  # 0x006FBCC0
-    ('?g_stage_music_mode@th105@@3EA', '?g_battle_transition_mode@th105@@3EA'),  # 0x006FA88F
     ('?release_all_tracked_objects@CharacterObjectManagerBaseRuntime@th105@@QAEXXZ',
      '?release_all_tracked_objects@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXXZ'),  # 0x0056DA90
     ('?release_handle@CharacterObjectPoolRuntime50@th105@@QAEXI@Z',
@@ -2381,12 +2380,7 @@ LINK_ALIASES = (
      '?apply_current_frame@AnimationSpriteFrameView@th105@@QAEXXZ'),  # 0x00436760
     ('?g_battle_scene_renderer@th105@@3PAEA',
      '?g_info_manager@th105@@3PAUInfoManager@1@A'),  # 0x006FBCA8
-    ('?g_aya_action_match@th105@@3HA', '?g_match_identifier@th105@@3HA'),  # 0x006FA894
-    ('?g_sakuya_action_match@th105@@3HA', '?g_match_identifier@th105@@3HA'),  # 0x006FA894
-    ('?g_update_selector@th105@@3HA', '?g_match_identifier@th105@@3HA'),  # 0x006FA894
-    ('?g_update_mode@th105@@3EA', '?g_battle_transition_mode@th105@@3EA'),  # 0x006FA88F
     ('?g_update_weather@th105@@3HA', '?g_event_effect_id@th105@@3HA'),  # 0x006FA890
-    ('?g_tenshi_weather_selector@th105@@3EA', '?g_battle_transition_mode@th105@@3EA'),  # 0x006FA88F
     ('?g_tenshi_weather_counter@th105@@3FA', '?g_info_mode_value_6fa88c@th105@@3FA'),  # 0x006FA88C
     # Concrete fighter and pooled object slots, followed by each manager's
     # secondary-base preallocation and primary spawn slot. All use ECX

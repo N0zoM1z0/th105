@@ -2130,7 +2130,7 @@ case 900: {
             WAVE(3);float packet[3]={0.0f,0.0f,12.0f};
             spawn_unparented(900,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,packet,3);packet[2]=13.0f;
             spawn_unparented(900,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,packet,3);
-            switch(g_match_identifier) {
+            switch(g_battle_difficulty) {
             case 1: {float index=0.0f;do {packet[0]=static_cast<float>(index*60.0);packet[1]=6.0f;packet[2]=18.0f;
                 spawn_unparented(900,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,packet,3);index+=1.0;}while(index<6.0f);break;}
             case 2: {float index=0.0f;do {packet[0]=static_cast<float>(index*36.0);packet[1]=6.0f;packet[2]=18.0f;
@@ -2305,13 +2305,13 @@ case 920: {
             float packet[3];packet[0]=RF(360);packet[1]=static_cast<float>(RF(70)*static_cast<double>(0.1f)+10.0);packet[2]=12.0f;
             spawn_unparented(920,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,packet,3);
         }
-        if(g_match_identifier==3 && time_counter_144%3==0) {
+        if(g_battle_difficulty==3 && time_counter_144%3==0) {
             double center=params_340[0]+180.0+60.0;float packet[4];
             packet[0]=static_cast<float>(center-static_cast<double>(RF(120)));packet[1]=static_cast<float>(RF(13)+12.0);packet[2]=RF(4);
             packet[3]=static_cast<float>(RF(60)*static_cast<double>(0.1f)-3.0);
             spawn_unparented(921,x_ec,y_f0,static_cast<unsigned char>(facing_104),1,packet,4);
         }
-        if(g_match_identifier==2 && time_counter_144%5==0) {
+        if(g_battle_difficulty==2 && time_counter_144%5==0) {
             double center=params_340[0]+180.0+40.0;float packet[4];
             packet[0]=static_cast<float>(center-static_cast<double>(RF(80)));packet[1]=static_cast<float>(RF(13)+12.0);packet[2]=RF(4);
             packet[3]=static_cast<float>(RF(60)*static_cast<double>(0.1f)-3.0);
@@ -2360,7 +2360,7 @@ case 920: {
 
             if((owner_348->action_id_13c==731 || owner_348->action_id_13c==733) && owner_348->sequence_index_13e==1) {
                 float packet[3];packet[0]=rotation_12c;
-                switch(g_match_identifier) {
+                switch(g_battle_difficulty) {
                 case 3:select_sequence(5);packet[2]=6.0f;scale_x_11c=4.0f;scale_y_120=2.0f;break;
                 case 2:select_sequence(3);packet[2]=4.0f;scale_x_11c=6.0f;scale_y_120=1.5f;break;
                 case 1:select_sequence(3);packet[2]=2.0f;scale_x_11c=10.0f;scale_y_120=1.0f;break;

@@ -82,7 +82,7 @@ void CSelect::on_scene_enter(int previous_scene)
             variant_cursor_1970.selection=1;
     }
     reinterpret_cast<SelectEntryUiEnabledView *>(slots_2cb8[2])->enabled=extras_0b8[stage_cursor_195c.selection]>=0;
-    setup_00c->match_identifier_00=get_game_config()->default_game_type_64;
+    setup_00c->difficulty=get_game_config()->difficulty;
     bind_character(0,setup_00c->sides_08[0].character_key_00);
     bind_character(1,setup_00c->sides_08[1].character_key_00);
 }

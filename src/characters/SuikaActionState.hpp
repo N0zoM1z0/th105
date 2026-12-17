@@ -3,7 +3,7 @@
 
 namespace th105 {
 class SuikaActionStateView;
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 unsigned __cdecl suika_random(int);
 unsigned __cdecl suika_random_u32();
 float __cdecl suika_atan(float, float);

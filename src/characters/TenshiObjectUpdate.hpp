@@ -290,8 +290,8 @@ float __cdecl atan2_degrees(float y, float x);
 float __cdecl square_float_value(float value);
 
 
-extern int g_update_weather, g_update_selector;
-extern unsigned char g_update_mode;
+extern int g_update_weather, g_battle_difficulty;
+extern unsigned char g_battle_stage;
 
 } // namespace th105
 

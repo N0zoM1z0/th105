@@ -1888,7 +1888,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 params_340[0] -= 2.0;
                 params_340[1] -= 3.0;
                 if (params_340[1] <= 150.0f) {
-                    if (g_match_identifier == 0) {
+                    if (g_battle_difficulty == 0) {
                         select_sequence(2);
                         word_364 = 0;
                         return;

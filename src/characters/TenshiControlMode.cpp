@@ -60,7 +60,7 @@ void TenshiControlModeView::update_control_mode()
         if (S(0x76A)!=1) return;
         // The native switch leaves the period uninitialized outside 0..3.
         int period;
-        switch (g_match_identifier) {
+        switch (g_battle_difficulty) {
         case 3: period=50; break;
         case 2: period=60; break;
         case 1: period=80; break;
@@ -156,7 +156,7 @@ void TenshiControlModeView::update_control_mode()
                 }
             } else if (S(0x768)<=0) {
                 S(0x732)=0; S(0x768)=60;
-                if (g_match_identifier==0) S(0x768)=120;
+                if (g_battle_difficulty==0) S(0x768)=120;
                 S(0x76A)=7; S(0x738)=4; return;
             }
         }

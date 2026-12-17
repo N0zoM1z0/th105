@@ -3,7 +3,7 @@
 #include <stddef.h>
 namespace th105 {
 class YuyukoActionStateView;
-extern int g_match_identifier;
+extern int g_battle_difficulty;
 unsigned __cdecl yuyuko_random(int);
 unsigned __cdecl yuyuko_random_u32();
 float __cdecl yuyuko_atan(float,float);

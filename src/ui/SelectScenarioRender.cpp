@@ -37,7 +37,7 @@ bool CSelectScenario::render()
             0, ids[scenario_index]);
 
         if ((get_score_data()->event_columns_08[ids[scenario_index]] &
-                (1 << match_setup_08->match_identifier_00)) != 0) {
+                (1 << match_setup_08->difficulty)) != 0) {
             color_dc.set_color(color);
             color_dc.render(
                 design_100->x, design_100->y + offset);
