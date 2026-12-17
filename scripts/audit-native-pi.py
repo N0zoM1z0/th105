@@ -189,6 +189,41 @@ def shared_storage(image, retail=None, rows=None) -> list[str]:
     return out
 
 
+def readonly_copies(image, retail=None) -> list[str]:
+    """Read-only data may be duplicated (one string literal emitted by two
+    translation units); every native copy of one target address must hold
+    the same bytes, compared up to the shortest copy and, for text, its NUL."""
+    retail = abi.target_addresses(ROOT) if retail is None else retail
+    image.name(0)
+    copies = defaultdict(set)
+    for name, addresses in retail.items():
+        if name in image.address and image.section.get(name) == 2 and len(addresses) == 1:
+            copies[min(addresses)].add(image.address[name])
+    out, shared = [], 0
+    for target, natives in sorted(copies.items()):
+        if len(natives) < 2:
+            continue
+        shared += 1
+        natives = sorted(natives)
+        size = min(min(image.extent(a), 0x400) for a in natives)
+        blobs = []
+        for address in natives:
+            raw = bytearray(image.pe.get_data(address - image.base, size))
+            for k in range(size - 3):
+                if address + k in image.relocs:
+                    raw[k:k + 4] = image.name(int.from_bytes(raw[k:k + 4], 'little')).encode()[:4].ljust(4)
+            blobs.append(bytes(raw))
+        if b'\0' in blobs[0]:
+            end = blobs[0].index(b'\0') + 1
+            if all(b[:end] == blobs[0][:end] for b in blobs):
+                continue
+        if any(b != blobs[0] for b in blobs[1:]):
+            out.append(f'target {target:#010x} has differing read-only copies at '
+                       + ', '.join(f'{a:#x}' for a in natives))
+    print(f'  read-only copies: {shared} target addresses emitted more than once, {len(out)} differ')
+    return out
+
+
 def reach_check(image, rows=None) -> list[str]:
     out, checked = [], 0
     for row in relocation_rows() if rows is None else rows:
@@ -330,7 +365,7 @@ def main() -> int:
     image = Image(directory)
     print(f'{directory.relative_to(ROOT)}: base {image.base:#x}, {len(image.relocs)} base relocations')
     code, data_owners = absolute_references(image)
-    findings = code + shared_storage(image) + reach_check(image) + bulk_writes(image)
+    findings = code + shared_storage(image) + readonly_copies(image) + reach_check(image) + bulk_writes(image)
     if args.against:
         other = Image(ROOT / 'build/game-link/variants' / args.against)
         moved = sum(1 for n, a in image.address.items() if other.address.get(n, a) != a)

@@ -33,6 +33,8 @@ are addresses. The audit exits 1 on an unexplained finding:
    units and `reccmp-relocations.csv`) keep the target's relative offset when
    one lies inside another's proven extent, the largest relocation addend
    exact code takes from it. No target address may map to two native objects.
+   Read-only symbols that the target places at one address may be emitted
+   more than once; every copy must hold the same bytes.
 3. **Reach.** Every relocation addend stays inside its symbol's native object;
    `REACH_EXCEPTIONS` lists biased indexing whose effective address stays
    inside.
@@ -61,7 +63,12 @@ the game read or wrote the wrong storage:
   profile name ran past the field, where the original and the fixed build
   stop at the same place (`build/game-link/run/pi-name-*`).
 
-Both now name the owning object, the stand-in relocation rows are folded into
+Two source files that cast retail addresses to pointers,
+`src/battle/BattleRoundReset.cpp` and the `CoreContracts` validator, were in
+no unit and not in the game; both were removed. No compiled source converts a
+target address to a pointer.
+
+Both members now name the owning object, the stand-in relocation rows are folded into
 the owners' rows, and the 336 exact units that compile the changed files
 still compare at zero differences, apart from the known `0x0041BFA0` residual.
 
@@ -84,13 +91,48 @@ object; 5,276 initialized objects hold the same bytes and pointer targets in
 both layouts; the 131 unrelocated dwords in the target range (zlib's fixed
 decode table, Shift-JIS text and CRT tables) hold the same values in both.
 
-At run time the `reversed` build played both whole-installation replays from
-`build/game-link/run/rebuilt-install-replays/` and logged the same fighter
-health sequence and outcome as the original executable (146 of 146 and 81 of
-81 original states, in order). The probes located the fighters through the
-variant's own map.
+## Frame-level replay check
+
+`scripts/trace-battle-frames.py` runs a staged executable and, whenever the
+battle frame counter advances, records both fighters' position, velocity,
+acceleration, facing, action, sequence, frame, timer, health and fourteen
+further state fields, plus the Mersenne Twister index and its current word.
+It keeps a snapshot only when three reads 1 ms apart agree; with two reads
+and no gap, about 20 of 11,000 frames were caught mid-update.
+`scripts/compare-battle-frames.py` compares traces by round and frame.
+
+```sh
+scripts/repo-python scripts/trace-battle-frames.py STAGE --original --out original.trace
+scripts/repo-python scripts/trace-battle-frames.py STAGE --map build/game-link/variants/reversed/th105-game.map \
+    --out reversed.trace
+scripts/repo-python scripts/compare-battle-frames.py original.trace reversed.trace
+```
+
+Stage the whole installation (`th105a/b/c.dat`, `configex.ini`, `config.dat`,
+`score.dat`, `Profile/`) with one replay in `Replay/`, then from the title
+press Z, Down six times and Z, Z, Z to play it.
+
+Five replays were traced in the original, the normal native build and the
+`reversed` variant: Reimu vs Marisa (recorded by the native build), and
+Youmu vs Marisa, Remilia vs Sakuya, Suika vs Suika and Komachi vs Alice
+(recorded by the original). A second original run of the first replay
+matched the first on all 10,934 common frames.
+
+| Build | Frames compared | Values | Differing frames |
+| --- | ---: | ---: | ---: |
+| Native | 43,076 | 2,239,952 | 0 |
+| `reversed` | 43,084 | 2,240,368 | 0 |
+
+Traces, replays and the parallel drivers are in
+`build/game-link/run/pi-frame-traces/`.
+
+## Scope
 
 The checks cover the game, linked CRT, Boost, libpng, zlib and Ogg Vorbis
-code in the image. Bulk writes through a computed destination and object
-sizes the map cannot give (only the next symbol bounds an object) are not
-proven by them; the replays exercise those paths.
+code in the image. Two things are not proven statically: bulk writes through
+a computed destination, and object sizes, since the map bounds an object
+only by the next symbol. Seventeen target read-only addresses are emitted
+more than once (string and float literals, and the file-reader vtable shared
+by two view classes); every copy holds the same bytes. The frame traces
+sample battles only; menus, network play and the profile editor were checked
+by playing them.
