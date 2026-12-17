@@ -8,12 +8,10 @@ current counts. A successful game link or playtest does not add exact matches.
 
 ## Current checkpoint
 
-The VC8 SP1 build links a native PE32 game. The rebuilt EXE was tested under
-Wine with both original base DATs: opening, title, character selection, Hakurei
-Shrine stage selection, a live VS Com battle with movement and attacks,
-pause/resume, and a clean exit. A later Youmu vs Marisa match checked her
-linked +0x40 history override. Other modes, online play, and match teardown
-back to selection were not verified by these smokes.
+The VC8 SP1 build links a native PE32 game that plays every offline mode in
+Wine and stays in lockstep with the original executable in network play. The
+vtable and binding audits pass. [Native runtime smoke](NATIVE_RUNTIME.md)
+lists the modes, the evidence directories and the data requirement below.
 
 ```sh
 scripts/repo-python scripts/probe-game-link.py
@@ -21,11 +19,11 @@ scripts/repo-python scripts/run-game.py --data-dir build/game-link/local-data
 ```
 
 Skip the build if the verified EXE is already present. Replace the data path
-with your own local directory if the private copies are not available.
-[Native runtime smoke](NATIVE_RUNTIME.md) has the checkpoint hash, controls,
-and evidence. On WSL, use Linux-local DATs: a run from `/mnt/d` was still
-waiting on file I/O after 28 seconds, not stuck in game logic. Leave
-`--include-c` off for the Japanese baseline.
+with your own local directory if the private copies are not available. On WSL,
+use Linux-local DATs: a run from `/mnt/d` was still waiting on file I/O after
+28 seconds, not stuck in game logic. Stage the patch
+archive `th105c.dat` (the launcher does when present): on 1.00 character data
+both the original and the rebuild crash when Youmu's input checks action 311.
 
 The build uses the [pinned inputs in the README](../README.md#build-and-run-the-native-game)
 and the original executable for game resources. It produces the EXE, map,
@@ -34,10 +32,11 @@ compile log, and link log in `build/game-link/application/`. See
 
 ## Where to pick up
 
-- **Runtime:** try one additional mode, such as Practice, and check that
-  returning from a battle to selection and starting another match works.
-  Reuse the VS Com smoke if a change touches shared startup, loading, input,
-  or rendering. Test the rebuilt EXE, not the original control or a fixture.
+- **Runtime:** a native-host vs original-client network match with patch
+  data is the strongest gameplay check; desync shows within seconds. The
+  untested paths are spectating, Story endings and staff roll, the profile
+  and deck editors, and a Youmu spell 602/605 declaration (the history read).
+  Test the rebuilt EXE, not the original control or a fixture.
 - **Link audit:** a successful link does not prove the right code is bound.
   After `scripts/probe-game-link.py`, run both audits; each exits 1 on a defect:
   - `scripts/repo-python scripts/audit-native-vtables.py` resolves every slot

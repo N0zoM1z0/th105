@@ -20,11 +20,11 @@ PREFIX = ROOT / '.analysis/game-link-smoke-wine'
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--data-dir', type=Path, required=True,
-                        help='directory containing the original th105a.dat and th105b.dat')
+                        help='directory containing th105a.dat, th105b.dat and the patch th105c.dat')
     parser.add_argument('--reference', action='store_true',
                         help='run the hash-verified original as a control instead of the build')
-    parser.add_argument('--include-c', action='store_true',
-                        help='also stage th105c.dat (some installations use it for translations)')
+    parser.add_argument('--base-only', action='store_true',
+                        help='skip th105c.dat; 1.06a code then runs against 1.00 character data')
     parser.add_argument('--seconds', type=int,
                         help='stop after this many seconds; a timeout is not a gameplay result')
     args = parser.parse_args()
@@ -40,11 +40,18 @@ def main():
         if not game.is_file():
             parser.error(f'build missing: {game}; run scripts/probe-game-link.py first')
     archives = []
-    for letter in ('bac' if args.include_c else 'ba'):
+    for letter in 'ba':
         archive = args.data_dir / f'th105{letter}.dat'
         if not archive.is_file():
             parser.error(f'missing or invalid game archive: {archive}')
         archives.append(archive)
+    # The executable mounts th105c.dat, the patch data, when it is present.
+    patch = args.data_dir / 'th105c.dat'
+    if patch.is_file() and not args.base_only:
+        archives.append(patch)
+    elif not args.base_only:
+        print(f'warning: {patch} is missing; 1.06a code will run against 1.00 character data',
+              flush=True)
 
     STAGES.mkdir(parents=True, exist_ok=True)
     stage = Path(tempfile.mkdtemp(prefix='reference-' if args.reference else 'rebuilt-', dir=STAGES))

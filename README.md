@@ -64,8 +64,8 @@ The rebuilt executable has been verified in Wine from the title through
 character and stage selection into interactive VS Com. See the
 [native runtime smoke](docs/NATIVE_RUNTIME.md) for the procedure and evidence.
 
-Run the rebuilt EXE under Wine with your own original
-`th105a.dat` and `th105b.dat`:
+Run the rebuilt EXE under Wine with your own original `th105a.dat`,
+`th105b.dat` and patch archive `th105c.dat`:
 
 ```bash
 scripts/repo-python scripts/run-game.py --data-dir /path/to/game-data
@@ -74,9 +74,12 @@ scripts/repo-python scripts/run-game.py --data-dir /path/to/game-data
 The launcher prints the staged EXE's SHA-256 and uses a fresh directory under
 `build/game-link/run/` for saves and logs. It never falls back to an installed
 EXE. `--reference` explicitly runs the pinned original as a control.
-`--include-c` opts in to a supplemental `th105c.dat`; leave it off for the
-Japanese baseline when that archive contains translated assets. On WSL, use
-DATs on the Linux filesystem to avoid slow `/mnt/d` loading.
+The launcher stages `th105c.dat` whenever the data directory has it, as the
+executable mounts it after the base archives. It carries the patched character
+data the 1.06a code expects: the 1.00 `youmu.pat` in `th105a.dat` has no
+action 311, and a Youmu input check for it crashes both the original and the
+rebuild in `_invalid_parameter_noinfo`. `--base-only` skips the patch archive.
+On WSL, use DATs on the Linux filesystem to avoid slow `/mnt/d` loading.
 
 ## Workflow status
 

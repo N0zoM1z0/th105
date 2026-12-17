@@ -1,68 +1,73 @@
 # Native TH105 runtime smoke
 
-The VC8 SP1 rebuild runs in Wine from the opening and title through character
-and stage selection into interactive VS Com. The smoke used Japanese v1.06a
-base DATs, without `th105c.dat`. It does not cover online play or every match
-mode.
+The VC8 SP1 rebuild plays every offline mode in Wine and keeps lockstep with
+the original executable in network play. The current build is SHA-256
+`5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`.
 
 ## Build and run
 
 ```sh
 scripts/repo-python scripts/probe-game-link.py
-file build/game-link/application/th105-game.exe
-sha256sum build/game-link/application/th105-game.exe
+scripts/repo-python scripts/audit-native-vtables.py
+scripts/repo-python scripts/audit-link-aliases.py
 scripts/repo-python scripts/run-game.py --data-dir /path/to/local/game-data
 ```
 
-The build produces a WinMain-rooted PE32 i386 Windows GUI image. The launcher
-prints the staged EXE's SHA-256, uses this game's private Wine prefix, and
-keeps saves and logs under `build/game-link/run/`. It does not fall back to
-an installed executable. Use `--reference` only for the original control.
+The build produces a WinMain-rooted PE32 i386 Windows GUI image; the two
+audits check that the link bound the right code (see the
+[handoff](RE_HANDOFF.md)). The launcher prints the staged EXE's SHA-256, uses
+this game's private Wine prefix, and keeps saves and logs under
+`build/game-link/run/`. `--reference` runs the pinned original as a control.
 
-On WSL, put `th105a.dat` and `th105b.dat` on the Linux filesystem for this
-smoke. In the earlier build, the loading thread was still servicing 9P calls
-28 seconds after stage confirmation with archives on `/mnt/d`
-(`build/game-link/run/play-diagnostic-hmv7055r/trace.log`). With the same EXE
-and byte-identical Linux-local copies, the match started within seven seconds.
-No game or loader patch was needed.
+Stage `th105c.dat` with the base archives; the launcher does so when the data
+directory has it. Without it the 1.06a code runs against 1.00 character data.
+The base `youmu.pat` lacks action 311, and `YoumuInputPolicyView::dispatch_input`
+looks it up through `Fighter::lookup_command_gate_value` (`0x00493D40`), whose
+checked `map::find(...)->second` then dereferences `end()`. A native-vs-native
+and a native-vs-original network match with base data both crashed on both
+sides at the same frame in `_invalid_parameter_noinfo`; a memory scan of the
+native host's stack found key `0x137` above the caller. The local
+`th105c.dat` (SHA-256 `7755fd9d…f81`) is a translated repack: its text is GBK,
+but its `youmu.pat` has action 311 and 254 actions against the base file's
+251. With it, 20 rounds of the same inputs ran without a crash. An official
+untranslated patch archive was not available to test.
 
-For a headless run, start the launcher under `xvfb-run` with
-`LIBGL_ALWAYS_SOFTWARE=1` and send input to the focused game window on that
-display. Press Z to skip the opening, Down twice and Z for VS Com, confirm the
-fighters with Z, and choose a stage with Down/Z. Hold a direction or press X
-in battle, then verify that the fighters and HUD keep advancing after release.
+On WSL, put the DATs on the Linux filesystem. An earlier build was still
+servicing 9P calls 28 seconds after stage confirmation with archives on
+`/mnt/d` (`build/game-link/run/play-diagnostic-hmv7055r/trace.log`).
 
-## Verified checkpoint
+For a headless run, start the launcher with `DISPLAY` on an Xvfb server and
+`LIBGL_ALWAYS_SOFTWARE=1`, and send keys to the focused game window. Wine
+shows some Shift-JIS glyphs and digits as boxes with its fallback font; the
+original shows the same boxes in the same places.
 
-- The current build (SHA-256
-  `9ccb537db8bb956f621dd2bda8f5ccf1f0199d9ad67d33648a2b029b30037cb5`) links
-  Youmu's own Fighter +0x40 override, `0x00539B70`. Earlier links left that
-  slot on the shared `0x00476D10` update, so her 60-entry history deque at
-  `+0x7D0` stayed empty and the half-phantom's `apply_owner_record(10)` read
-  (`YoumuObjectActionState.cpp`, while `+0x7EA` is positive after spell
-  actions 602/605) would throw `std::out_of_range`. A two-minute Youmu vs
-  Marisa VS Com match at Hakurei Shrine covered movement, combos, a weather
-  change, card draw and pause/resume, then exited with status 0. A memory probe
-  of the live Youmu object found the deque at size 60 from the first battle
-  frame onward while its ring offset kept advancing. Screenshots, `probe.out`
-  and the probe script are in `build/game-link/run/rebuilt-q8ptulvc/`. The
-  smoke did not declare spell 602 or 605, so `+0x7EA` stayed zero and the read
-  path itself has not run.
-- The previous build ran the first VS Com smoke. `scripts/run-game.py` staged
-  SHA-256 `68fd117959a591c835c325d23930771807c42c95214d7899021dfedd4c466302`
-  to `build/game-link/run/rebuilt-tea0gyy7/`. The screenshots show the title,
-  character and Hakurei Shrine stage selections, then movement, an attack,
-  the Escape pause menu and resumed combat. Alt+F4 closed the game with exit
-  status 0. `input.log` records the key sequence and capture order;
-  `build/game-link/network-owners/final-launch.log` records the staged hash.
-  Rebuilding replaced that binary; the run evidence remains.
-- An earlier native build was also traced against its own link map in
-  `build/game-link/run/play-diagnostic-gv_hz0pi/`. The first fighter entered
-  action 400 while X was held. The battle counter advanced from 67 to 1,495,
-  and that fighter's health fell from 10,000 to 6,902 during the match.
-- `build/game-link/network-owners/local-data.log` records the DAT hashes and
-  byte checks against the local installation. Source comparisons and the
-  complete network-base constructor EH replay are in the same evidence directory.
+## Verified behavior
+
+- **Offline modes** (`build/game-link/run/rebuilt-cnizbhll/screens/`, base
+  data): Result menu with paging and detail, Music Room, Practice on Youkai
+  Mountain with a weather change, return to character select from the pause
+  menu and a second match (Suika vs Remilia, Scarlet Devil Mansion), a full
+  VS Com match through the win quote, Result and replay prompt back to
+  character select, the Replay menu, an Arcade loss, and a Story battle loss
+  through the Continue prompt into a continued battle. The session ran about
+  25 minutes and exited with status 0. The original
+  (`reference-screens/`) matches every compared screen, including the replay
+  save: both report success and write nothing, because the 1.06a name
+  `Replay/replay/<date>_<a>_<b>.rep` needs a `replay` subfolder.
+- **Network play** (`build/game-link/run/rebuilt-netplay/`): the native host
+  accepted a native client and the original client over UDP 10800 through
+  character select, stage select and battle. With patch data, a Youmu mirror
+  between the native host and the original client stayed in lockstep for 20
+  rounds of scripted inputs including spell cards: HP, spirit orbs, the hand
+  and positions agree in simultaneous screenshots. The game's single-instance
+  mutex needs a second Wine prefix (`.analysis/game-link-smoke-wine-peer`) and
+  a second Xvfb display for the client; `launch_scan.py` there launches a
+  stage as a child process so its memory can be read after a crash.
+- **Youmu history override** (`build/game-link/run/rebuilt-q8ptulvc/`): the
+  linked +0x40 override keeps her 60-entry history deque full from the first
+  battle frame; the earlier link left it empty.
+- Earlier evidence: the first VS Com smoke (`rebuilt-tea0gyy7/`) and a battle
+  trace against its own link map (`play-diagnostic-gv_hz0pi/`).
 
 The executable, original data, screenshots and traces are local artifacts,
 not repository inputs or exact-match receipts.
