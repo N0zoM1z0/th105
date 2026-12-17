@@ -15,11 +15,13 @@ before comparing or tracing it. `compare-linked-unit.py` reads an existing
 DLL and its map; it does not rebuild them. The linker-generated `.exp` and
 same-stem export `.lib` beside a configured match DLL are not needed for its
 comparison. Keep SDK and third-party import libraries used as link inputs.
-For application fixtures that consume `build/game-link/application/obj/`,
-rerun `scripts/repo-python scripts/probe-game-link.py` to regenerate the
-objects. A link failure can still leave a complete compile; check `compile.log`
-before running an individual fixture. Keep the fixture source, recipe and
-useful runtime log rather than duplicated objects or staging directories.
+The native launcher uses `build/game-link/application/th105-game.exe` without
+reading the `application/obj/` cache. Regenerate that cache with
+`scripts/repo-python scripts/probe-game-link.py` if a fixture needs the objects.
+Keep the production map and logs with the EXE. For runtime evidence, keep the
+launch hash, input log and captures rather than duplicate staged EXEs. Preserve
+original DATs and saves; the Linux-local DATs under `build/game-link/local-data/`
+avoid the WSL archive slowdown described in [Native runtime](NATIVE_RUNTIME.md).
 
 Build the shared CSV image and its range proof with:
 

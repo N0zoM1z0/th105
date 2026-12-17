@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build reproducible focused VC8 match units; full executable linking is pending."""
+"""Build focused VC8 match units; use probe-game-link.py for the native game."""
 
 from __future__ import annotations
 

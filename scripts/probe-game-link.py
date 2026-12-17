@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Try a WinMain-rooted game link with real providers; not a full source list yet."""
+"""Build and link the native TH105 game with VC8 SP1."""
 import argparse
 import os
 from pathlib import Path

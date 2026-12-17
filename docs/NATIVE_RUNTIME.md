@@ -20,10 +20,11 @@ keeps saves and logs under `build/game-link/run/`. It does not fall back to
 an installed executable. Use `--reference` only for the original control.
 
 On WSL, put `th105a.dat` and `th105b.dat` on the Linux filesystem for this
-smoke. The same production EXE spent over 28 seconds in loading request 3
-with archives on `/mnt/d`; its loading thread was still servicing 9P calls.
-Byte-identical Linux-local copies let the match start within seven seconds
-of confirming the stage. No game or loader patch was needed.
+smoke. In the earlier build, the loading thread was still servicing 9P calls
+28 seconds after stage confirmation with archives on `/mnt/d`
+(`build/game-link/run/play-diagnostic-hmv7055r/trace.log`). With the same EXE
+and byte-identical Linux-local copies, the match started within seven seconds.
+No game or loader patch was needed.
 
 For a headless run, start the launcher under `xvfb-run` with
 `LIBGL_ALWAYS_SOFTWARE=1` and send input to the focused game window on that
@@ -38,7 +39,10 @@ in battle, then verify that the fighters and HUD keep advancing after release.
   to `build/game-link/run/rebuilt-tea0gyy7/`. The screenshots show the title,
   character and Hakurei Shrine stage selections, then movement, an attack,
   the Escape pause menu and resumed combat. Alt+F4 closed the game with exit
-  status 0. `input.log` records the key sequence and capture order.
+  status 0. `input.log` records the key sequence and capture order;
+  `build/game-link/network-owners/final-launch.log` records the staged hash.
+  The duplicate staged EXE was removed; the verified binary remains at the
+  application path above.
 - An earlier native build was also traced against its own link map in
   `build/game-link/run/play-diagnostic-gv_hz0pi/`. The first fighter entered
   action 400 while X was held. The battle counter advanced from 67 to 1,495,

@@ -2,7 +2,7 @@
 
 ## Current result and replay
 
-`open_package_file_entry` is the only authored function not accepted as exact.
+`open_package_file_entry` is source-present but not accepted as exact.
 The selected source is [`src/assets/PackageFileEntry.cpp`](../src/assets/PackageFileEntry.cpp),
 included through `src/assets/CsvFileLoading.cpp` by `src/battle/ScriptFileLoading.cpp`.
 The pinned VC8 SP1 link emits the complete 356-byte body with eight REL32 and

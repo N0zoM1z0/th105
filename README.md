@@ -1,7 +1,5 @@
 # 東方緋想天 ～ Scarlet Weather Rhapsody
 
-Agent workflow: follow the highest-priority requirements in [AGENTS.md](AGENTS.md). Use affected exact checks and searchable Markdown knowledge; ordinary notes do not require full CI or replay.
-
 <p align="center">
   <img
     src="resources/title-screen.jpg"
@@ -16,9 +14,9 @@ Agent workflow: follow the highest-priority requirements in [AGENTS.md](AGENTS.m
 This project reconstructs the original Japanese TH10.5 version 1.06a
 executable with reproducible byte comparison as the acceptance criterion.
 
-> [!NOTE]
-> Reconstruction is still in progress. TH105 is a particularly challenging target,
-> and a faithful, byte-exact reconstruction is expected to take considerable time.
+The native rebuild reaches interactive VS Com under Wine. Function-by-function
+exact matching is still in progress. Start with the [handoff](docs/RE_HANDOFF.md)
+and [agent rules](AGENTS.md) if you are continuing the reconstruction.
 
 ## Exact target
 
