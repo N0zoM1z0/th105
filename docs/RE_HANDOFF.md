@@ -34,8 +34,7 @@ compile log, and link log in `build/game-link/application/`. See
 
 - **Runtime:** a native-host vs original-client network match with patch
   data is the strongest gameplay check; desync shows within seconds. The
-  untested paths are spectating, Story endings and staff roll, the profile
-  and deck editors, and a Youmu spell 602/605 declaration (the history read).
+  untested paths are spectating, Story endings and the staff roll.
   Test the rebuilt EXE, not the original control or a fixture.
 - **Link audit:** a successful link does not prove the right code is bound.
   After `scripts/probe-game-link.py`, run both audits; each exits 1 on a defect:

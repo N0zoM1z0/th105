@@ -63,9 +63,17 @@ original shows the same boxes in the same places.
   mutex needs a second Wine prefix (`.analysis/game-link-smoke-wine-peer`) and
   a second Xvfb display for the client; `launch_scan.py` there launches a
   stage as a child process so its memory can be read after a crash.
-- **Youmu history override** (`build/game-link/run/rebuilt-q8ptulvc/`): the
-  linked +0x40 override keeps her 60-entry history deque full from the first
-  battle frame; the earlier link left it empty.
+- **Youmu history override** (`build/game-link/run/rebuilt-youmu-spell/`):
+  with patch data and the installation's full-unlock `score.dat`, the deck
+  editor put four 魂符「幽明の苦輪」 (card 202) into Youmu's deck and saved the
+  profile. In Practice she declared spell 602 twice; `youmu-probe.log` shows
+  `+0x7EA` set to 240 and counting down while she ran actions 400, 208, 306
+  and 301, with the history deque at 60 entries, so the half-phantom read
+  `records_7d0.at(10)` every frame. The game ran on and exited with status 0.
+  The earlier link left the deque empty, and that read would have thrown.
+  Spell declaration is B+C, the D key by default; C alone is a strong shot.
+- **Menus** (`rebuilt-youmu-spell/screens/e*.png`): Config, Profile, deck
+  construction with a save, and key config.
 - Earlier evidence: the first VS Com smoke (`rebuilt-tea0gyy7/`) and a battle
   trace against its own link map (`play-diagnostic-gv_hz0pi/`).
 
