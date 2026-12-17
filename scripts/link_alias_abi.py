@@ -458,6 +458,97 @@ def demangle_all(symbols: list[str], tool: str) -> dict[str, str]:
     return out
 
 
+def _compare_module(root):
+    import importlib.util
+    spec = importlib.util.spec_from_file_location('th105_compare_function_keys',
+                                                  root / 'scripts' / 'compare-function.py')
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def _closure_text(root, sources: list[str], cache: dict) -> str:
+    text, seen, stack = [], set(), [root / s for s in sources]
+    while stack:
+        path = stack.pop().resolve()
+        if path in seen or not path.is_file():
+            continue
+        seen.add(path)
+        if path not in cache:
+            cache[path] = path.read_text(errors='replace')
+        text.append(cache[path])
+        for name in re.findall(r'^\s*#\s*include\s*"([^"]+)"', cache[path], re.M):
+            for base in (path.parent, root / 'src', root / 'src' / 'ui'):
+                if (base / name).is_file():
+                    stack.append(base / name)
+                    break
+    return '\n'.join(text)
+
+
+def unit_relocation_addresses(root, symbols) -> dict[str, dict[int, list[str]]]:
+    """Resolve decorated symbols the way scripts/compare-function.py resolves a
+    unit's REL32 relocations: exact name, then Class_method, then the bare
+    method name. Every exact unit must resolve each of its call targets this
+    way, so a hit gives the target address the unit's code reaches through that
+    symbol. A bare-name hit counts only when the unit's sources name the class.
+    Returns symbol -> address -> units."""
+    compare = _compare_module(root)
+    units = tomllib.loads((root / 'config' / 'match-units.toml').read_text())['units']
+    cache: dict = {}
+    out: dict[str, dict[int, list[str]]] = defaultdict(lambda: defaultdict(list))
+    for name, unit in units.items():
+        targets = {}
+        for function in unit.get('functions', []):
+            for item in function.get('rel32_targets', []):
+                m = re.match(r'^(\S+)=(0x[0-9A-Fa-f]+)$', item)
+                if m:
+                    targets[m.group(1)] = int(m.group(2), 16)
+        if not targets:
+            continue
+        sources = [unit.get('source')] + [s['source'] if isinstance(s, dict) else s
+                                          for k in ('linked_coff_sources', 'linked_cil_sources')
+                                          for s in unit.get(k, [])]
+        text = None
+        for symbol in symbols:
+            if not symbol.startswith('?'):
+                continue
+            key = compare.relocation_target_key(symbol, targets)
+            if key not in targets:
+                continue
+            scope_text, _, decoration = symbol[1:].partition('@@')
+            scope = scope_text.split('@')
+            member = decoration.startswith(('A', 'I', 'Q', 'U')) and len(scope) >= 2
+            if member and key == scope[0]:
+                # A bare method name: accept it only for a unit that names the class.
+                if text is None:
+                    text = _closure_text(root, [s for s in sources if s], cache)
+                if not re.search(r'\b' + re.escape(scope[1]) + r'\b', text):
+                    continue
+            out[symbol][targets[key]].append(name)
+    # A symbol a unit compiles and compares is the function at that address.
+    for name, unit in units.items():
+        sources = [unit.get('source')] + [s['source'] if isinstance(s, dict) else s
+                                          for k in ('linked_coff_sources', 'linked_cil_sources')
+                                          for s in unit.get(k, [])]
+        text = None
+        for function in unit.get('functions', []):
+            base = function.get('symbol_base', '')
+            if not base or base.startswith('?'):
+                continue
+            for symbol in symbols:
+                if not compare.is_function_symbol(symbol, base):
+                    continue
+                scope = symbol[1:].partition('@@')[0].split('@')
+                if symbol.startswith('?') and not symbol.startswith('??') and base == scope[0] \
+                        and len(scope) >= 2 and scope[1] != 'th105':
+                    if text is None:
+                        text = _closure_text(root, [s for s in sources if s], cache)
+                    if not re.search(r'\b' + re.escape(scope[1]) + r'\b', text):
+                        continue
+                out[symbol][int(function['address'], 16)].append(name)
+    return out
+
+
 def target_addresses(root) -> dict[str, set[int]]:
     """Symbol -> canonical addresses from the exact-unit manifests and relocation ledger."""
     found: dict[str, set[int]] = defaultdict(set)

@@ -50,10 +50,15 @@ compile log, and link log in `build/game-link/application/`. See
     the reason recorded in the script.
   - `scripts/repo-python scripts/audit-link-aliases.py` checks the ABI of all
     `/ALTERNATENAME` bindings and `extern "C"` declarations (needs
-    `llvm-undname`). 1,008 bindings also resolve view and owner to the same
-    target address; the other views have no exact caller, so only their ABI
-    is checked. Safe width and layout differences carry their reason in
-    `REVIEWED`.
+    `llvm-undname`). It also resolves both sides of every binding to a
+    target address and fails on a mismatch; all 1,597 agree. A symbol gets
+    its address from a unit's `symbol_base`, from the unit REL32 tables
+    (resolved like `compare-function.py`: decorated name, `Class_method`,
+    then the bare method only for units that name the class), from
+    `reccmp-relocations.csv`, or, for a virtual view, from the matching slot
+    of its class's target vtable (directly or through a register-only
+    adjustor). The vtable step reads the native build. Safe width and layout
+    differences carry their reason in `REVIEWED`.
   - 80 exact functions have no exact-unit source in the game link. The game
     compiles the same text through another file for 67 of them. The rest are
     hand-copied twins that match the exact logic: the BGM service lifetime and

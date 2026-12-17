@@ -71,6 +71,21 @@ class LinkAliasAbiTests(unittest.TestCase):
         self.assertIn("data-type", codes(abi.compare_data(word, dword), "error"))
 
 
+class UnitRelocationAddressTests(unittest.TestCase):
+    ROOT = Path(__file__).resolve().parents[1]
+
+    def test_short_unit_keys_resolve_per_unit(self):
+        # Unit rel32 tables use the Class_method form; compare-function.py
+        # resolves a decorated relocation to it the same way.
+        view = "?pack_input@RemiliaInputPolicyView@th105@@QAEHXZ"
+        hits = abi.unit_relocation_addresses(self.ROOT, {view})
+        self.assertEqual(set(hits[view]), {0x00464200})
+
+    def test_a_bare_method_name_needs_the_class_in_the_unit(self):
+        view = "?pack_input@NoSuchViewClass@th105@@QAEHXZ"
+        self.assertNotIn(view, abi.unit_relocation_addresses(self.ROOT, {view}))
+
+
 @unittest.skipUnless(abi.find_undname(), "llvm-undname is not installed")
 class LinkAliasAuditSmoke(unittest.TestCase):
     def test_a_wrong_binding_fails_the_audit(self):

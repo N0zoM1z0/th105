@@ -34,7 +34,7 @@ def load_link_inputs():
     # in both the pair form `('view', 'owner'),  # 0x...` and the group form
     # `*((view, 'owner') for view in (  # 0x...`.
     owner_note = {}
-    for m in re.finditer(r"'([?_@][^']+)'\)[^\n#]*#[ \t]*(0x[0-9A-Fa-f]{8})\b", path.read_text()):
+    for m in re.finditer(r"'([?_@][^']+)'(?:,\s*\w+)?\)[^\n#]*#[ \t]*(0x[0-9A-Fa-f]{8})\b", path.read_text()):
         owner_note.setdefault(m.group(1), int(m.group(2), 16))
     aliases = list(module.LINK_ALIASES)
     noted = {(v, o): owner_note[o] for v, o in aliases if o in owner_note}
@@ -331,6 +331,54 @@ def pointer_view_form(name: str, texts: list[str]) -> str | None:
     return '/'.join(sorted(forms)) or None
 
 
+def vtable_slot_addresses(symbols) -> dict[str, set[int]]:
+    """Give a virtual view the target pointer of its own class's vtable slot.
+
+    The native vtables pair with the target's by RTTI name (see
+    audit-native-vtables.py). A view method of class C that fills slot i of
+    C's native table stands for the function in slot i of C's target table.
+    Needs the native build; without it no address is added."""
+    image = ROOT / 'build/game-link/application/th105-game.exe'
+    mapfile = image.with_suffix('.map')
+    if not image.is_file() or not mapfile.is_file():
+        return {}
+    import pefile
+    spec = importlib.util.spec_from_file_location('th105_audit_native_vtables',
+                                                  ROOT / 'scripts' / 'audit-native-vtables.py')
+    vt = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vt)
+    by_name, by_address, _ = vt.link_symbols(mapfile)
+    original = vt.vtables(pefile.PE(str(vt.TARGET), fast_load=True), vt.function_starts().__contains__)
+    native = vt.vtables(pefile.PE(str(image), fast_load=True), by_address.__contains__)
+    by_key = {(vt.normalize(key[0]), key[1]): key for key in original}
+    code = vt.Code(pefile.PE(str(image), fast_load=True), by_address, {})
+    out: dict[str, set[int]] = defaultdict(set)
+    wanted = {s for s in symbols if s.startswith('?') and not s.startswith('??')}
+    for (name, offset), (_, slots) in native.items():
+        target_key = by_key.get((vt.normalize(name), offset))
+        if target_key is None:
+            continue
+        cls = vt.normalize(name).split('@')[0]
+        target_slots = original[target_key][1]
+        for index, pointer in enumerate(slots[:len(target_slots)]):
+            for symbol in by_address.get(pointer, ()):
+                if symbol in wanted and symbol[1:].partition('@@')[0].split('@')[1:2] == [cls]:
+                    out[symbol].add(target_slots[index])
+            # A short adjustor or forwarder in the slot stands for the target
+            # slot function through its single call or jump destination.
+            body = code.body(pointer)
+            reached = {int(t.split()[1], 16) for t in body
+                       if t.split()[0] in ('call', 'jmp') and re.fullmatch(r'\w+ 0x[0-9a-f]+', t)}
+            register_only = all(t.split()[0] in ('lea', 'neg', 'sbb', 'and', 'mov', 'add', 'sub', 'jmp',
+                                                 'call', 'ret')
+                                and ('[' not in t or t.startswith('lea ')) for t in body)
+            if register_only and len(reached) == 1:
+                for symbol in by_address.get(next(iter(reached)), ()):
+                    if symbol in wanted:
+                        out[symbol].add(target_slots[index])
+    return out
+
+
 def address_findings(view, owner, noted, addresses) -> list[abi.Finding]:
     view_at = addresses.get(view, set())
     owner_at = set(addresses.get(owner, set()))
@@ -346,6 +394,9 @@ def address_findings(view, owner, noted, addresses) -> list[abi.Finding]:
         out.append(abi.Finding('error', 'address-mismatch',
                                'exact units bind the view to ' + ', '.join(f'{a:#010x}' for a in sorted(view_at))
                                + '; the owner is ' + ', '.join(f'{a:#010x}' for a in sorted(owner_at))))
+    if len(view_at) > 1 and not view_at <= owner_at:
+        out.append(abi.Finding('warn', 'view-ambiguous', 'exact units bind the view to '
+                               + ', '.join(f'{a:#010x}' for a in sorted(view_at))))
     if not view_at:
         out.append(abi.Finding('info', 'view-unmapped', 'no exact unit binds the view to a target address'))
     elif owner_at and view_at & owner_at:
@@ -422,7 +473,14 @@ def main() -> int:
         parser.error('install llvm-undname or pass --undname')
     aliases, sources, noted = load_link_inputs()
     files = include_closure(sources)
-    rows, c_names = audit(aliases, files, args.undname, noted, abi.target_addresses(ROOT))
+    addresses = abi.target_addresses(ROOT)
+    pending = {s for pair in aliases for s in pair if not addresses.get(s)}
+    for symbol, hits in abi.unit_relocation_addresses(ROOT, pending).items():
+        addresses[symbol] = set(hits)
+    pending = {s for pair in aliases for s in pair if not addresses.get(s)}
+    for symbol, hits in vtable_slot_addresses(pending).items():
+        addresses[symbol] = hits
+    rows, c_names = audit(aliases, files, args.undname, noted, addresses)
     limit = SEVERITIES.index(args.show)
     counts = Counter()
     for row in rows:
