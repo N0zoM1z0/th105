@@ -80,11 +80,36 @@ functions) is not scanned; use IDA `get_xrefs_to` after
 
 ## Acceptance
 
-| Change | Exact oracle | Whole-game oracle |
-| --- | --- | --- |
-| Private rename in one source | Replay that source's units. | Not needed. |
-| Shared header, layout, global or ledger symbol | `verify-exact-units.py --all --jobs 12`. | Relink; vtable, alias and PI audits. |
-| Storage owner, view or alias removal | The same, plus every renamed manifest relocation. | Relink, audits, and a replay trace (`trace-battle-frames.py`) when behavior can change. |
+Verification is tiered so that small batches stay cheap.
+
+**Every batch:** replay only the units the working-tree change can reach.
+
+    scripts/repo-python scripts/semantic/replay_changed.py
+
+It selects units whose source closure contains a changed file, whose
+manifest block changed, or whose sources name a changed relocation symbol,
+and replays them with 12 jobs. A private `.cpp` change replays one unit in
+about ten seconds; a widely included header reaches a few hundred units.
+Pass `--list` to see the selection first.
+
+**Checkpoint** (every few batches, and before a push): the whole-game oracle.
+
+    scripts/repo-python scripts/verify-exact-units.py --all --jobs 12
+    scripts/repo-python scripts/probe-game-link.py
+    scripts/repo-python scripts/audit-native-vtables.py
+    scripts/repo-python scripts/audit-link-aliases.py
+    scripts/repo-python scripts/probe-game-link.py --variant reloc --relocatable
+    scripts/repo-python scripts/audit-native-pi.py reloc
+
+The game link is the only build of the sources that are not exact units, so
+a rename that breaks one of them shows up here. Renames, comments and
+retyping that keeps width and signedness emit the same code and need nothing
+more.
+
+**Runtime trace:** only when a batch can change code that no exact unit
+covers, such as a layout, view or storage-owner change in non-exact source.
+Then replay the five recorded battles with `trace-battle-frames.py` and
+compare with `compare-battle-frames.py`.
 
 ## Batch record
 
