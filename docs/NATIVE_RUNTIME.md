@@ -34,15 +34,28 @@ in battle, then verify that the fighters and HUD keep advancing after release.
 
 ## Verified checkpoint
 
-- The final native build and LTCG link both exited zero. `scripts/run-game.py`
-  staged SHA-256 `68fd117959a591c835c325d23930771807c42c95214d7899021dfedd4c466302`
+- The current build (SHA-256
+  `9ccb537db8bb956f621dd2bda8f5ccf1f0199d9ad67d33648a2b029b30037cb5`) links
+  Youmu's own Fighter +0x40 override, `0x00539B70`. Earlier links left that
+  slot on the shared `0x00476D10` update, so her 60-entry history deque at
+  `+0x7D0` stayed empty and the half-phantom's `apply_owner_record(10)` read
+  (`YoumuObjectActionState.cpp`, while `+0x7EA` is positive after spell
+  actions 602/605) would throw `std::out_of_range`. A two-minute Youmu vs
+  Marisa VS Com match at Hakurei Shrine covered movement, combos, a weather
+  change, card draw and pause/resume, then exited with status 0. A memory probe
+  of the live Youmu object found the deque at size 60 from the first battle
+  frame onward while its ring offset kept advancing. Screenshots, `probe.out`
+  and the probe script are in `build/game-link/run/rebuilt-q8ptulvc/`. The
+  smoke did not declare spell 602 or 605, so `+0x7EA` stayed zero and the read
+  path itself has not run.
+- The previous build ran the first VS Com smoke. `scripts/run-game.py` staged
+  SHA-256 `68fd117959a591c835c325d23930771807c42c95214d7899021dfedd4c466302`
   to `build/game-link/run/rebuilt-tea0gyy7/`. The screenshots show the title,
   character and Hakurei Shrine stage selections, then movement, an attack,
   the Escape pause menu and resumed combat. Alt+F4 closed the game with exit
   status 0. `input.log` records the key sequence and capture order;
   `build/game-link/network-owners/final-launch.log` records the staged hash.
-  The duplicate staged EXE was removed; the verified binary remains at the
-  application path above.
+  Rebuilding replaced that binary; the run evidence remains.
 - An earlier native build was also traced against its own link map in
   `build/game-link/run/play-diagnostic-gv_hz0pi/`. The first fighter entered
   action 400 while X was held. The battle counter advanced from 67 to 1,495,

@@ -26,6 +26,7 @@ TH105_DECLARE_ROSTER_FIGHTER(Sakuya,   0x7a8, unsigned char unknown_7a4[4];);
 TH105_DECLARE_ROSTER_FIGHTER(Alice,    0x7d8, unsigned char unknown_7a4[0x34];);
 TH105_DECLARE_ROSTER_FIGHTER(Patchouli,0x7b8, unsigned char unknown_7a4[0x14];);
 TH105_DECLARE_ROSTER_FIGHTER(Youmu,    0x800,
+    virtual void update_shared_state();  /* +0x40 history override, 0x00539B70 */
     th105::YoumuObjectRecord record_7a4;
     std::deque<th105::YoumuObjectRecord> records_7d0;
     unsigned char unknown_7e4[0x1c];);

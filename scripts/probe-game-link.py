@@ -740,6 +740,7 @@ characters/YoumuActionState.cpp
 characters/YoumuConstructor.cpp
 characters/YoumuControlMode.cpp
 characters/YoumuEventBridge.cpp
+characters/YoumuHistoryVirtual.cpp
 characters/YoumuFighterActionInitialization.cpp
 characters/YoumuInputPolicy.cpp
 characters/YoumuObjectActionEntry.cpp
@@ -985,6 +986,10 @@ LINK_ALIASES = (
     ('?update_movement_action_state@Character@th105@@UAEXXZ',
      '?update_movement_action_state@FighterMovementActionStateView@th105@@QAEXXZ'),  # 0x0045AF60
     ('?update_shared_state@CharacterEx@th105@@UAEXXZ',
+     '?update_shared_state_40@FighterSharedUpdate40View@th105@@QAEXXZ'),  # 0x00476D10
+    ('?update_shared_state@Youmu@@UAEXXZ',
+     '?update_history@YoumuHistoryView@th105@@QAEXXZ'),  # 0x00539B70
+    ('?update_common_history@YoumuHistoryBaseView@th105@@QAEXXZ',
      '?update_shared_state_40@FighterSharedUpdate40View@th105@@QAEXXZ'),  # 0x00476D10
     ('?initialize_battle_state@CharacterEx@th105@@UAEXXZ',
      '?reset_sparse_4776d0@FighterSparseResetView@th105@@QAEHXZ'),  # 0x004776D0

@@ -11,8 +11,9 @@ current counts. A successful game link or playtest does not add exact matches.
 The VC8 SP1 build links a native PE32 game. The rebuilt EXE was tested under
 Wine with both original base DATs: opening, title, character selection, Hakurei
 Shrine stage selection, a live VS Com battle with movement and attacks,
-pause/resume, and a clean exit. Other modes, online play, and match teardown
-back to selection were not verified by that smoke.
+pause/resume, and a clean exit. A later Youmu vs Marisa match checked her
+linked +0x40 history override. Other modes, online play, and match teardown
+back to selection were not verified by these smokes.
 
 ```sh
 scripts/repo-python scripts/probe-game-link.py
@@ -37,6 +38,12 @@ compile log, and link log in `build/game-link/application/`. See
   returning from a battle to selection and starting another match works.
   Reuse the VS Com smoke if a change touches shared startup, loading, input,
   or rendering. Test the rebuilt EXE, not the original control or a fixture.
+- **Link audit:** the game link had dropped Youmu's exact `0x00539B70`
+  override from Fighter vtable +0x40, though every link step succeeded. A
+  check of all 316 RTTI vtables against the original found no other slot that
+  changes behavior. The 1,593 `/ALTERNATENAME` bindings in
+  `scripts/probe-game-link.py` are not type-checked by the linker; about 560
+  differ in convention or argument spelling and have not been reviewed.
 - **Exactness:** the [package opener](PACKAGE_FILE_ENTRY_2026_10_19.md)
   `0x0041BFA0` remains non-exact at `0x0041C04C` and `0x0041C04E` in its
   356-byte body. The note has the replay command and compiler controls. The
