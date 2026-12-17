@@ -1,6 +1,7 @@
 #include "PlayerSlotRecord.hpp"
 #include "input/MenuInputRuntime.hpp"
 #include "battle/GameMode.hpp"
+#include "config/GameConfig.hpp"
 
 #include <deque>
 
@@ -119,7 +120,9 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     }
 
     g_match_setup.seed_48 = mt19937_next_u32();
-    g_match_setup.match_identifier_00 = g_match_identifier_source;
+    // 1.06a reads GameConfig +0x64 (0x006FC5FC) here, the field the scenario
+    // select also reads as the default game type.
+    g_match_setup.match_identifier_00 = g_game_config.default_game_type_64;
     return g_match_setup.seed_48;
 }
 

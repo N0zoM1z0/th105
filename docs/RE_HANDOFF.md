@@ -39,6 +39,10 @@ compile log, and link log in `build/game-link/application/`. See
   check; desync shows within seconds. Rerun it, and
   the vtable audit, after a change to shared battle, input or link code.
   Test the rebuilt EXE, not the original control or a fixture.
+- **Position independence:** [the PI notes](POSITION_INDEPENDENCE.md) describe
+  `scripts/audit-native-pi.py` and the reordered, rebased link that plays the
+  recorded replays like the original. Rerun them after changing shared data
+  declarations or `reccmp-relocations.csv`.
 - **Link audit:** a successful link does not prove the right code is bound.
   After `scripts/probe-game-link.py`, run both audits; each exits 1 on a defect:
   - `scripts/repo-python scripts/audit-native-vtables.py` resolves every slot

@@ -2813,9 +2813,9 @@ def win(path):
     return 'Z:' + str(path).replace('/', '\\')
 
 
-def run(tool, args, name):
-    response = OUT / f'{name}.rsp'
-    log = OUT / f'{name}.log'
+def run(tool, args, name, out=OUT):
+    response = out / f'{name}.rsp'
+    log = out / f'{name}.log'
     response.write_bytes(('\r\n'.join(subprocess.list2cmdline([a]) for a in args) + '\r\n').encode('ascii'))
     env = {k: v for k, v in os.environ.items() if k not in (
         'CL', '_CL_', 'LINK', '_LINK_', 'INCLUDE', 'LIB', 'LIBPATH', 'WINEPREFIX', 'WINEARCH')}
@@ -2892,7 +2892,18 @@ def main():
                         help='directory with x86 MinGW DirectInput data and GUID archives')
     parser.add_argument('--dlltool', default=shutil.which('llvm-dlltool') or shutil.which('llvm-dlltool-18'),
                         help='LLVM dlltool used to generate VC8-compatible Direct3D import libraries')
+    variant = parser.add_argument_group(
+        'link-layout variants', 'relink the objects of the last full build under '
+        'build/game-link/variants/NAME/ to check position independence')
+    variant.add_argument('--variant', metavar='NAME', help='link only, into this variant directory')
+    variant.add_argument('--reverse-objects', action='store_true',
+                         help='pass the game objects to the linker in reverse order')
+    variant.add_argument('--relocatable', action='store_true',
+                         help='keep base relocations (/FIXED:NO) so absolute references can be audited')
+    variant.add_argument('--base', default='0x400000', help='image base (default 0x400000)')
     args = parser.parse_args()
+    if not args.variant and (args.reverse_objects or args.relocatable or args.base != '0x400000'):
+        parser.error('layout options need --variant')
     if not args.dlltool:
         parser.error('install LLVM dlltool or supply --dlltool')
     dx_libs = [args.dx_lib_dir.resolve() / f'lib{name}.a' for name in ('dinput8', 'dxguid')]
@@ -2912,13 +2923,31 @@ def main():
                 ROOT / upstream_boost_sources.INCLUDE]
     objects = OUT / 'obj'
     objects.mkdir(parents=True, exist_ok=True)
+    effect_source = OUT / 'battle_effect_program.cpp'
+    resources = OUT / 'th105.res'
+    if args.variant:
+        sources.append(effect_source)
+        missing = [p for p in [resources, *(objects / (q.stem + '.obj') for q in sources)] if not p.is_file()]
+        if missing:
+            parser.error(f'run a full build first; missing {missing[0].relative_to(ROOT)}')
+        out = ROOT / 'build/game-link/variants' / args.variant
+        out.mkdir(parents=True, exist_ok=True)
+        image = out / 'th105-game.exe'
+        image.unlink(missing_ok=True)
+        dx_libs.extend(OUT / f'{dll}.lib' for dll in ('d3d9', 'd3dx9_33'))
+        main_image = OUT / 'th105-game.exe'
+        png = png_libraries({'link_png_sdk': True, 'link_runtime': 'static'}, main_image, generate=True)
+        xiph = xiph_libraries({'link_xiph_sdk': True, 'link_runtime': 'static'}, main_image, generate=True)
+        game_objects = [objects / (p.stem + '.obj') for p in sources]
+        if args.reverse_objects:
+            game_objects.reverse()
+        return link(msvc, sdk, image, game_objects, resources, dx_libs, png + xiph, out, [
+            '/FIXED:NO' if args.relocatable else '/FIXED', f'/BASE:{args.base}'])
     image = OUT / 'th105-game.exe'
     image.unlink(missing_ok=True)
     (OUT / 'link.log').unlink(missing_ok=True)
     dx_libs.extend(build_dx_imports(args.dlltool))
-    resources = OUT / 'th105.res'
     write_game_resources(resources)
-    effect_source = OUT / 'battle_effect_program.cpp'
     write_battle_effect_source(effect_source)
     sources.append(effect_source)
     code = run(msvc / 'bin/cl.exe', [
@@ -2938,16 +2967,21 @@ def main():
         return code
     png = png_libraries({'link_png_sdk': True, 'link_runtime': 'static'}, image, generate=True)
     xiph = xiph_libraries({'link_xiph_sdk': True, 'link_runtime': 'static'}, image, generate=True)
+    return link(msvc, sdk, image, [objects / (p.stem + '.obj') for p in sources], resources,
+                dx_libs, png + xiph, OUT, ['/BASE:0x400000'])
+
+
+def link(msvc, sdk, image, game_objects, resources, dx_libs, sdk_libraries, out, layout):
     return run(msvc / 'bin/link.exe', [
-        '/nologo', '/LTCG', '/SUBSYSTEM:WINDOWS', '/MACHINE:X86', '/BASE:0x400000', '/OPT:REF', '/MANIFEST:NO',
+        '/nologo', '/LTCG', '/SUBSYSTEM:WINDOWS', '/MACHINE:X86', *layout, '/OPT:REF', '/MANIFEST:NO',
         '/MAP:' + win(image.with_suffix('.map')), '/OUT:' + win(image),
         '/LIBPATH:' + win(msvc / 'lib'), '/LIBPATH:' + win(sdk / 'Lib'),
-        *(win(objects / (p.stem + '.obj')) for p in sources), win(resources),
+        *(win(p) for p in game_objects), win(resources),
         'Kernel32.Lib', 'User32.Lib', 'Gdi32.Lib', 'WinMM.Lib', 'Shell32.Lib', 'Ole32.Lib',
         'OleAut32.Lib', 'Imm32.Lib', 'AdvAPI32.Lib', 'WS2_32.Lib', 'WinINet.Lib',
-        *(win(p) for p in dx_libs), *(win(ROOT / entry['path']) for entry in png + xiph),
+        *(win(p) for p in dx_libs), *(win(ROOT / entry['path']) for entry in sdk_libraries),
         *(f'/ALTERNATENAME:{view}={owner}' for view, owner in LINK_ALIASES),
-    ], 'link')
+    ], 'link', out)
 
 
 if __name__ == '__main__':

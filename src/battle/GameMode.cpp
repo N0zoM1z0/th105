@@ -5,7 +5,6 @@ namespace th105 {
 
 GameMode g_game_mode;
 MatchSetup g_match_setup;
-int g_match_identifier_source;
 unsigned g_session_setup_option;
 CNetworkBase *g_network_session;
 

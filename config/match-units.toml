@@ -13258,7 +13258,7 @@ dir32_targets = [
   "?g_player_slot_records@th105@@3PAUPlayerSlotRecord@1@A=?g_player_slot_records@th105@@3PAEA",
   "?g_selected_input_sources@th105@@3PACA=?g_selected_input_sources@th105@@3PACA",
   "?g_network_session@th105@@3PAUCNetworkBase@1@A=?g_network_session@th105@@3PAUCNetworkBase@1@A",
-  "?g_match_identifier_source@th105@@3HA=?g_match_identifier_source@th105@@3HA",
+  "?g_game_config@th105@@3UGameConfig@1@A=?g_game_config@th105@@3UGameConfig@1@A",
   "?g_match_setup@th105@@3UMatchSetup@1@A=?g_match_setup@th105@@3UMatchSetup@1@A",
 ]
 
@@ -13834,7 +13834,7 @@ notes = "Current ProfileEditor168 initialize member. Exact CProfileMenu ctor/sta
 address = "0x00427BD0"
 symbol_base = "?initialize@ProfileEditor168@th105@@QAEXPAXH@Z"
 dir32_targets = [
-  "?g_profile_editor_record_limit@th105@@3HA=?g_profile_editor_record_limit@th105@@3HA",
+  "_g_profile_menu_controller=_g_profile_menu_controller",
 ]
 
 [units.gpt-web-profile-key-config-runtime]

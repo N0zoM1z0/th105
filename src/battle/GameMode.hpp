@@ -47,7 +47,6 @@ typedef char MatchSetup_size_must_be_0x50[
 
 extern GameMode g_game_mode;
 extern MatchSetup g_match_setup;
-extern int g_match_identifier_source;
 
 GameMode get_game_mode();
 MatchSetup *get_match_setup();
