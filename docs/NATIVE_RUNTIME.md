@@ -1,7 +1,8 @@
 # Native TH105 runtime smoke
 
-The VC8 SP1 rebuild plays every offline mode in Wine and keeps lockstep with
-the original executable in network play. The current build is SHA-256
+The VC8 SP1 rebuild plays every offline mode, a full story to its ending and
+staff roll, network play and spectating in Wine, and keeps lockstep with the
+original executable in network play. The current build is SHA-256
 `5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`.
 
 ## Build and run
@@ -62,7 +63,17 @@ original shows the same boxes in the same places.
   and positions agree in simultaneous screenshots. The game's single-instance
   mutex needs a second Wine prefix (`.analysis/game-link-smoke-wine-peer`) and
   a second Xvfb display for the client; `launch_scan.py` there launches a
-  stage as a child process so its memory can be read after a crash.
+  stage as a child process so its memory can be read after a crash. In
+  `spectate/`, a third native instance (prefix
+  `.analysis/game-link-smoke-wine-watch`, display `:94`) declined to fight,
+  joined as a spectator and showed the native host's match into round two
+  with the same HP, hand, orbs and positions, a fraction of a second behind.
+- **Story mode to the end** (`build/game-link/run/rebuilt-story/`): Reimu's
+  story with patch data, through all seven battles (Marisa, Alice, Komachi,
+  Aya, Iku and Tenshi's multi-phase final), the ending, staff roll, END card,
+  story Result and the score save, back to the opening. `launch_story.py`
+  kept Reimu at full health and set each opponent to 1 HP through the
+  fighter health at `+0x174`; nothing else was changed.
 - **Youmu history override** (`build/game-link/run/rebuilt-youmu-spell/`):
   with patch data and the installation's full-unlock `score.dat`, the deck
   editor put four 魂符「幽明の苦輪」 (card 202) into Youmu's deck and saved the

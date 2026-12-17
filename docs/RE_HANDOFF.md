@@ -8,8 +8,9 @@ current counts. A successful game link or playtest does not add exact matches.
 
 ## Current checkpoint
 
-The VC8 SP1 build links a native PE32 game that plays every offline mode in
-Wine and stays in lockstep with the original executable in network play. The
+The VC8 SP1 build links a native PE32 game that plays every mode in Wine,
+including a story ending and spectating, and stays in lockstep with the
+original executable in network play. The
 vtable and binding audits pass. [Native runtime smoke](NATIVE_RUNTIME.md)
 lists the modes, the evidence directories and the data requirement below.
 
@@ -32,9 +33,10 @@ compile log, and link log in `build/game-link/application/`. See
 
 ## Where to pick up
 
-- **Runtime:** a native-host vs original-client network match with patch
-  data is the strongest gameplay check; desync shows within seconds. The
-  untested paths are spectating, Story endings and the staff roll.
+- **Runtime:** every mode has been played, including a story ending and
+  spectating. A native-host vs original-client network match with patch data
+  is the strongest gameplay check; desync shows within seconds. Rerun it, and
+  the vtable audit, after a change to shared battle, input or link code.
   Test the rebuilt EXE, not the original control or a fixture.
 - **Link audit:** a successful link does not prove the right code is bound.
   After `scripts/probe-game-link.py`, run both audits; each exits 1 on a defect:

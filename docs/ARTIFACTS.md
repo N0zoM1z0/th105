@@ -22,8 +22,9 @@ Keep the production map and logs with the EXE. For runtime evidence, keep the
 launch hash, input log and captures rather than duplicate staged EXEs. Preserve
 original DATs and saves; the Linux-local DATs under `build/game-link/local-data/`
 avoid the WSL archive slowdown described in [Native runtime](NATIVE_RUNTIME.md).
-`.analysis/game-link-smoke-wine-peer` is the second Wine prefix for a local
-network client; the shared runtime recreates it on first use.
+`.analysis/game-link-smoke-wine-peer` and `.analysis/game-link-smoke-wine-watch`
+are the Wine prefixes for a local network client and spectator; the shared
+runtime recreates them on first use.
 
 Build the shared CSV image and its range proof with:
 
