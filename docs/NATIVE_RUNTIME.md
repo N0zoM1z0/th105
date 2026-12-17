@@ -2,8 +2,10 @@
 
 The VC8 SP1 rebuild plays every offline mode, a full story to its ending and
 staff roll, network play and spectating in Wine, and keeps lockstep with the
-original executable in network play. The current build is SHA-256
-`5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`.
+original executable in network play. The tested build was SHA-256
+`5813b34987aeac4005952377c36a8ad549b1d94dc65cac12d59556f4882293d8`; a rebuild
+of the same sources differs only in the PE header timestamp at file offset
+`0x108`, so compare builds with those four bytes zeroed.
 
 ## Build and run
 
