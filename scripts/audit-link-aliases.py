@@ -12,13 +12,11 @@ Exit status is 1 when an error-class finding exists. Needs llvm-undname.
 from __future__ import annotations
 
 import argparse
-import csv
 from collections import Counter, defaultdict
 import importlib.util
 import json
 from pathlib import Path
 import re
-import tomllib
 
 import link_alias_abi as abi
 
@@ -79,43 +77,6 @@ REVIEWED = {
         'that every caller declares void; nothing reads it',
 }
 REVIEWED_CODES = {'narrow-arg', 'data-layout', 'void-result-forwarded', 'void-result-uncalled'}
-
-
-def target_addresses() -> dict[str, set[int]]:
-    """Symbol -> canonical addresses from the exact-unit manifests and relocation ledger."""
-    found: dict[str, set[int]] = defaultdict(set)
-    equivalent: list[tuple[str, str]] = []
-    with (ROOT / 'config' / 'reccmp-relocations.csv').open(newline='') as handle:
-        for row in csv.DictReader(handle):
-            if row['coff_symbol'] and row['address']:
-                found[row['coff_symbol']].add(int(row['address'], 16))
-    units = tomllib.loads((ROOT / 'config' / 'match-units.toml').read_text())['units']
-
-    def walk(value):
-        if isinstance(value, dict):
-            if 'symbol_base' in value and 'address' in value:
-                found[value['symbol_base']].add(int(value['address'], 16))
-            for item in value.values():
-                walk(item)
-        elif isinstance(value, list):
-            for item in value:
-                walk(item)
-        elif isinstance(value, str):
-            m = re.match(r'^(\S+)=(0x[0-9A-Fa-f]+)$', value)
-            if m:
-                found[m.group(1)].add(int(m.group(2), 16))
-            elif re.match(r'^[?_@]\S*=[?_@]\S+$', value):
-                equivalent.append(tuple(value.split('=', 1)))
-    walk(units)
-    changed = True
-    while changed:  # a unit symbol takes the address of the canonical symbol it stands for
-        changed = False
-        for unit_symbol, canonical in equivalent:
-            extra = found.get(canonical, set()) - found[unit_symbol]
-            if extra:
-                found[unit_symbol] |= extra
-                changed = True
-    return found
 
 
 def strip_comments(text: str) -> str:
@@ -461,7 +422,7 @@ def main() -> int:
         parser.error('install llvm-undname or pass --undname')
     aliases, sources, noted = load_link_inputs()
     files = include_closure(sources)
-    rows, c_names = audit(aliases, files, args.undname, noted, target_addresses())
+    rows, c_names = audit(aliases, files, args.undname, noted, abi.target_addresses(ROOT))
     limit = SEVERITIES.index(args.show)
     counts = Counter()
     for row in rows:

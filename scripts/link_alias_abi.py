@@ -11,10 +11,13 @@ or from `extern "C"` source text and reports ABI disagreements.
 """
 from __future__ import annotations
 
+from collections import defaultdict
+import csv
 from dataclasses import dataclass, field
 import re
 import shutil
 import subprocess
+import tomllib
 
 CONVENTIONS = ('__cdecl', '__stdcall', '__fastcall', '__thiscall')
 CALLEE_CLEANS = {'__stdcall', '__fastcall', '__thiscall'}
@@ -453,3 +456,40 @@ def demangle_all(symbols: list[str], tool: str) -> dict[str, str]:
             out[name] = result
         i += 2
     return out
+
+
+def target_addresses(root) -> dict[str, set[int]]:
+    """Symbol -> canonical addresses from the exact-unit manifests and relocation ledger."""
+    found: dict[str, set[int]] = defaultdict(set)
+    equivalent: list[tuple[str, str]] = []
+    with (root / 'config' / 'reccmp-relocations.csv').open(newline='') as handle:
+        for row in csv.DictReader(handle):
+            if row['coff_symbol'] and row['address']:
+                found[row['coff_symbol']].add(int(row['address'], 16))
+    units = tomllib.loads((root / 'config' / 'match-units.toml').read_text())['units']
+
+    def walk(value):
+        if isinstance(value, dict):
+            if 'symbol_base' in value and 'address' in value:
+                found[value['symbol_base']].add(int(value['address'], 16))
+            for item in value.values():
+                walk(item)
+        elif isinstance(value, list):
+            for item in value:
+                walk(item)
+        elif isinstance(value, str):
+            m = re.match(r'^(\S+)=(0x[0-9A-Fa-f]+)$', value)
+            if m:
+                found[m.group(1)].add(int(m.group(2), 16))
+            elif re.match(r'^[?_@]\S*=[?_@]\S+$', value):
+                equivalent.append(tuple(value.split('=', 1)))
+    walk(units)
+    changed = True
+    while changed:  # a unit symbol takes the address of the canonical symbol it stands for
+        changed = False
+        for unit_symbol, canonical in equivalent:
+            extra = found.get(canonical, set()) - found[unit_symbol]
+            if extra:
+                found[unit_symbol] |= extra
+                changed = True
+    return found

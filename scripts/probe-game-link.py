@@ -987,6 +987,10 @@ LINK_ALIASES = (
      '?update_movement_action_state@FighterMovementActionStateView@th105@@QAEXXZ'),  # 0x0045AF60
     ('?update_shared_state@CharacterEx@th105@@UAEXXZ',
      '?update_shared_state_40@FighterSharedUpdate40View@th105@@QAEXXZ'),  # 0x00476D10
+    ('?unknown_menu_method@CMenuResult@th105@@UAEXXZ',
+     '?unknown_menu_method@CMenuReplay@th105@@UAEXXZ'),  # 0x00446F60
+    ('?on_scene_exit@Ending@th105@@UAEXH@Z',
+     '?on_scene_exit@CSelectScenario@th105@@UAEXH@Z'),  # 0x0041FB70
     ('?update_shared_state@Youmu@@UAEXXZ',
      '?update_history@YoumuHistoryView@th105@@QAEXXZ'),  # 0x00539B70
     ('?update_common_history@YoumuHistoryBaseView@th105@@QAEXXZ',

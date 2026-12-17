@@ -12,6 +12,8 @@ public:
     virtual int update();
     virtual bool render();
     virtual void on_scene_enter(int previous_scene);
+    // 1.06a shares CSelectScenario's slot +0x14 body at 0x0041FB70.
+    virtual void on_scene_exit(int next_scene);
 
     SceneRenderCluster cluster_04;
 };

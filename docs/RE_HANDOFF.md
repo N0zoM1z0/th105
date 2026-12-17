@@ -38,18 +38,29 @@ compile log, and link log in `build/game-link/application/`. See
   returning from a battle to selection and starting another match works.
   Reuse the VS Com smoke if a change touches shared startup, loading, input,
   or rendering. Test the rebuilt EXE, not the original control or a fixture.
-- **Link audit:** the game link had dropped Youmu's exact `0x00539B70`
-  override from Fighter vtable +0x40, though every link step succeeded. A
-  check of all 316 RTTI vtables against the original found no other slot that
-  changes behavior. The linker does not type-check `/ALTERNATENAME` bindings
-  or C-linkage names, so run `scripts/repo-python scripts/audit-link-aliases.py`
-  after changing `LINK_ALIASES` or an `extern "C"` declaration; it needs
-  `llvm-undname` and exits 1 on an ABI error. All 1,595 bindings and 275
-  C names pass. 1,008 bindings also resolve view and owner to the same target
-  address through `match-units.toml` and `reccmp-relocations.csv`; the other
-  587 views have no exact caller, so only their ABI is checked. Width and
-  layout differences that are safe only because of a downstream truncation are
-  listed with the reason in the script's `REVIEWED` table.
+- **Link audit:** a successful link does not prove the right code is bound.
+  After `scripts/probe-game-link.py`, run both audits; each exits 1 on a defect:
+  - `scripts/repo-python scripts/audit-native-vtables.py` resolves every slot
+    of the 316 target RTTI vtables to the native function built from the exact
+    source for that target address. It found Youmu's +0x40 history override,
+    the Result menu's +0x04 scene-mode reset (`0x00446F60`) and Ending's +0x14
+    menu cleanup (`0x0041FB70`) missing from the game; all three are now bound.
+    ICF-folded bodies, adjustor wrappers and the `CharacterObjectManager<T>`
+    forwarders into `CharacterObjectManagerRuntime` are accepted by code or by
+    the reason recorded in the script.
+  - `scripts/repo-python scripts/audit-link-aliases.py` checks the ABI of all
+    `/ALTERNATENAME` bindings and `extern "C"` declarations (needs
+    `llvm-undname`). 1,008 bindings also resolve view and owner to the same
+    target address; the other views have no exact caller, so only their ABI
+    is checked. Safe width and layout differences carry their reason in
+    `REVIEWED`.
+  - 80 exact functions have no exact-unit source in the game link. The game
+    compiles the same text through another file for 67 of them. The rest are
+    hand-copied twins that match the exact logic: the BGM service lifetime and
+    stream allocator in `BgmService.cpp`, `BgmServiceLookup.cpp`,
+    `BgmLoadingWorker.cpp` and `BgmStreamRuntime.cpp` (`BgmServiceLifetime.cpp`
+    and `BgmStreamAllocation.cpp`), and the four Ogg callbacks in
+    `BgmStreamRuntime.cpp` (`DirectSound.cpp`). Change both copies together.
 - **Exactness:** the [package opener](PACKAGE_FILE_ENTRY_2026_10_19.md)
   `0x0041BFA0` remains non-exact at `0x0041C04C` and `0x0041C04E` in its
   356-byte body. The note has the replay command and compiler controls. The
