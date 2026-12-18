@@ -2,6 +2,10 @@
 
 #include "characters/CharacterEx.hpp"
 
+namespace th105 {
+struct TenshiEvent130;
+}
+
 // The Tenshi fighter (RTTI .?AVTenshi@@); its own state follows CharacterEx at +0x7A4.
 class Tenshi : public th105::CharacterEx {
 public:
@@ -29,6 +33,22 @@ public:
     int field_83c;
     short word_840;
     unsigned char unknown_842[2];
+    __forceinline void aim(float low,float high);
+    __forceinline void burst848(int offset,float mode);
+    __forceinline void burst_payload(float *p,float count,double step,int xoff,double yoff,bool surface,int object);
+    __forceinline short card();
+    __forceinline void dash825();
+    __forceinline void dash_dust(bool reverse);
+    __forceinline void dash_effects(bool reverse,double height,bool ahead);
+    __forceinline void effect127_pair();
+    __forceinline th105::TenshiEvent130 * event_owner();
+    __forceinline void ground_face();
+    __forceinline void idle_motion();
+    __forceinline void pair_821();
+    __forceinline void recover_air_sequence();
+    __forceinline void reset_action_scratch();
+    __forceinline void ring_801(double height);
+    __forceinline void spell_flash(int xoff,double yoff,int outcome);
 };
 
 typedef char TenshiAllocationSize[sizeof(Tenshi) == 0x844 ? 1 : -1];

@@ -1170,3 +1170,15 @@ longer writes a header before its checks pass: a stopped run had already
 moved the header's inline helpers out and lost them.
 
 Oracles: 78 affected units replay exact.
+
+### Tenshi's action state — 2026-12-18
+
+`Tenshi::update_slot_28` is a Tenshi member. Like Iku, she stores a short
+at +0x78C, the union's `word_78c`; the tool had matched the dword
+`expiry_flag` by name. Twelve of the fifteen +0x28 roots are now fighter
+members; Reimu's, Marisa's, Sakuya's and Alice's stay on their views (the
+first three are split over several views, Alice's has the spawn scheduling
+difference noted above), and Aya's and Suika's still declare locals or
+fields the tool cannot map.
+
+Oracles: 79 affected units replay exact.
