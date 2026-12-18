@@ -64,18 +64,39 @@ def main() -> int:
         if not body:
             continue
         checked += 1
-        holes = []
+        # Alignment padding (two or more int3) can separate a named function
+        # from unnamed code the map does not list; compare the pieces apart.
+        pieces, piece, run = [], [], []
         for address, size, mnemonic, operands in md.disasm_lite(body, start):
-            if size >= 5 and (mnemonic == 'call' or mnemonic[0] == 'j') and re.fullmatch(r'0x[0-9a-f]+', operands):
-                if not start <= int(operands, 16) < start + len(body):
-                    holes.append(address - start + size - 4)
-        pattern, last = b'', 0
-        for hole in holes:
-            pattern += re.escape(body[last:hole]) + b'.{4}'
-            last = hole + 4
-        pattern += re.escape(body[last:])
-        if not re.search(pattern, old, re.S):
-            missing.append((names[start], len(body)))
+            if mnemonic == 'int3':
+                run.append((address, size, mnemonic, operands))
+                continue
+            if len(run) >= 2 and piece:
+                pieces.append(piece)
+                piece = []
+            elif run:
+                piece.extend(run)
+            run = []
+            piece.append((address, size, mnemonic, operands))
+        if piece:
+            pieces.append(piece)
+        for piece in pieces:
+            first = piece[0][0]
+            last_end = piece[-1][0] + piece[-1][1]
+            chunk = body[first - start:last_end - start]
+            if last_end - start < len(body) and piece is pieces[-1]:
+                chunk = body[first - start:]   # undecoded tail (data, tables) stays literal
+            pattern, cursor = b'', 0
+            for address, size, mnemonic, operands in piece:
+                if size >= 5 and (mnemonic == 'call' or mnemonic[0] == 'j') and re.fullmatch(r'0x[0-9a-f]+', operands):
+                    if not start <= int(operands, 16) < start + len(body):
+                        hole = address - first + size - 4
+                        pattern += re.escape(chunk[cursor:hole]) + b'.{4}'
+                        cursor = hole + 4
+            pattern += re.escape(chunk[cursor:])
+            if not re.search(pattern, old, re.S):
+                missing.append((names[start], len(body)))
+                break
     for name, size in missing:
         print(f'{size:7} {name}')
     print(f'{checked} functions, {len(missing)} without an identical body in {sys.argv[1]}')

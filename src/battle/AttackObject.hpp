@@ -8,10 +8,49 @@
 
 // Every target construction of the base calls its out-of-line constructor at
 // 0x00421FF0, which constructs the inline animation state.
+// The state below is the layout AnimationSpriteState also describes for
+// views that address it from outside an object.
 class AnimationObjectBase {
 public:
     AnimationObjectBase();
-    AnimationSpriteState sprite_state;
+
+    CEffectSprite sprite;
+    float position_x;
+    float position_y;
+    float velocity_x;
+    float velocity_y;
+    float acceleration_x;
+    float acceleration_y;
+    signed char facing;
+    unsigned char unknown_101[0x03];
+    // Offset of the scale and rotation center from the frame pivot.
+    float center_x;
+    float center_y;
+    union {
+        unsigned int color;
+        struct {
+            unsigned char color_blue;
+            unsigned char color_green;
+            unsigned char color_red;
+            unsigned char color_alpha;
+        };
+    };
+    // 0 plain, 1 grayscale, 3 tint with alpha, 4 tint, 5 grayscale tint.
+    int color_mode;
+    union {
+        unsigned int tint;
+        struct {
+            unsigned char tint_blue;
+            unsigned char tint_green;
+            unsigned char tint_red;
+            unsigned char tint_alpha;
+        };
+    };
+    float scale_x;
+    float scale_y;
+    float rotation_x;
+    float rotation_y;
+    float rotation_z;
 };
 
 
@@ -150,7 +189,7 @@ public:
     virtual void previous_sequence_frame();
     virtual void finalize_action() = 0;
 
-    AttackObjectState state_158;
+    AttackObjectState attack_state;
 };
 
 
@@ -159,8 +198,8 @@ typedef char AnimationObjectBase_size_must_be_0x12c[
 typedef char Environment_empty_base_size[sizeof(Environment) == 1 ? 1 : -1];
 typedef char AnimationObject_owned_state_offset[
     offsetof(AnimationObject, owner_field_000) == 0x130 ? 1 : -1];
-typedef char AnimationObject_effect_offset_must_be_0x04[
-    offsetof(AnimationObject, sprite_state) == 0x04 ? 1 : -1];
+typedef char AnimationObject_position_offset_must_be_0xec[
+    offsetof(AnimationObject, position_x) == 0xec ? 1 : -1];
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[
     offsetof(AnimationObject, flag_004) == 0x134 ? 1 : -1];
 typedef char AnimationObject_action_offset[offsetof(AnimationObject, current_action) == 0x13c ? 1 : -1];
@@ -174,6 +213,6 @@ typedef char AttackObjectState_size_must_be_0x1d8[
 typedef char AttackObjectState_owner_field_offset_must_be_0x08[
     offsetof(AttackObjectState, action_tree) == 0x08 ? 1 : -1];
 typedef char AttackObject_state_offset_must_be_0x158[
-    offsetof(AttackObject, state_158) == 0x158 ? 1 : -1];
+    offsetof(AttackObject, attack_state) == 0x158 ? 1 : -1];
 typedef char AttackObject_size_must_be_0x330[
     sizeof(AttackObject) == 0x330 ? 1 : -1];

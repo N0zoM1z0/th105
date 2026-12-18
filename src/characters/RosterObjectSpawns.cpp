@@ -32,9 +32,9 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
                                                                               \
     void *owner = owner_64;                                                   \
     object->owner_character = owner;                                                \
-    object->state_158.owner_fighter = owner;                                      \
+    object->attack_state.owner_fighter = owner;                                      \
     object->owner_field_000 = owner_field(owner, 0x130);                      \
-    object->state_158.action_tree = owner_field(owner, 0x160);            \
+    object->attack_state.action_tree = owner_field(owner, 0x160);            \
                                                                               \
     if (parent != 0) {                                                        \
         FighterName##Object *original_parent = parent;                        \
@@ -53,11 +53,11 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
         }                                                                     \
     }                                                                         \
                                                                               \
-    object->state_158.related_object = related;                                  \
-    object->state_158.opponent = related->state_158.opponent;           \
-    object->sprite_state.position_x = x;                                      \
-    object->sprite_state.facing = facing;                            \
-    object->sprite_state.position_y = y;                                      \
+    object->attack_state.related_object = related;                                  \
+    object->attack_state.opponent = related->attack_state.opponent;           \
+    object->position_x = x;                                      \
+    object->facing = facing;                            \
+    object->position_y = y;                                      \
                                                                               \
     object->draw_layer = draw_layer;                                            \
     object->set_action(action_id);                                            \

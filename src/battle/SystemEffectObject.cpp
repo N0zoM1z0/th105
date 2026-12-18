@@ -53,7 +53,7 @@ void SystemEffectObject::update_state()
         return;
 
     case 1:
-        sprite_state.position_x += 0.2f;
+        position_x += 0.2f;
         if (timer_140 == 0) {
             if (alpha <= 0xf5) {
                 alpha = static_cast<unsigned char>(alpha + 10);
@@ -98,20 +98,20 @@ void SystemEffectObject::update_state()
 void SystemEffectObjectBase::render_effect()
 {
     th105::g_render_mode_manager.set_mode(2);
-    sprite_state.sprite.reset_transform();
-    sprite_state.sprite.scale_x(sprite_state.scale_x, sprite_state.center_x);
-    sprite_state.sprite.scale_y(sprite_state.scale_y, sprite_state.center_y);
-    sprite_state.sprite.rotate_xyz(
-        sprite_state.rotation_x,
-        sprite_state.rotation_y,
-        sprite_state.rotation_z,
-        sprite_state.center_x,
-        sprite_state.center_y,
+    sprite.reset_transform();
+    sprite.scale_x(scale_x, center_x);
+    sprite.scale_y(scale_y, center_y);
+    sprite.rotate_xyz(
+        rotation_x,
+        rotation_y,
+        rotation_z,
+        center_x,
+        center_y,
         0.0f);
-    sprite_state.sprite.translate(
-        sprite_state.position_x, sprite_state.position_y, 0.0f);
-    IColor *color = &sprite_state.sprite;
-    color->set_color(sprite_state.color);
-    sprite_state.sprite.finalize_render();
+    sprite.translate(
+        position_x, position_y, 0.0f);
+    IColor *color_target = &sprite;
+    color_target->set_color(color);
+    sprite.finalize_render();
     th105::g_render_mode_manager.set_mode(1);
 }

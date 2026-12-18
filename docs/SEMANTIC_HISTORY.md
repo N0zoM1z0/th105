@@ -222,3 +222,27 @@ object views' per-character `motion_004` overlays of it) is now
 `sprite_state.scale_x` and so on. The same name `sprite_004` on menu and
 scenario sprites (a `CSprite`) is untouched. Oracles: every game function
 body is unchanged; the six affected units outside the game link replay exact.
+
+### Flat animation state, named attack state — 2026-12-18
+
+Question: can the animation and attack state be addressed the way the
+views address it, as plain members of the object?
+
+- `AnimationObjectBase` now declares the sprite and its transform fields
+  directly instead of holding an `AnimationSpriteState` member; the layout,
+  the constructor and every function body are unchanged, and code reads
+  `position_x` instead of `sprite_state.position_x`. `AnimationSpriteState`
+  stays as the description of the same layout for views that reach it from
+  outside an object.
+- `AttackObject` keeps `AttackObjectState` as a member, renamed from
+  `state_158` to `attack_state`. Flattening it changes the exact constructor
+  at 0x0045FA30: with the stores in the constructor body (directly
+  or through a forced-inline member function) the compiler sinks the vptr
+  store below them, while the target stores the vptr first, as the member's
+  inlined constructor does. Base-class forms are ruled out because they add
+  an RTTI base the target does not have.
+
+Oracles: every game function body is unchanged; the six affected units
+outside the game link replay exact. `compare_game_code.py` now splits a
+function at alignment padding, because a reordered link can place unnamed
+library code (the head of `_strchr`) after a named function.
