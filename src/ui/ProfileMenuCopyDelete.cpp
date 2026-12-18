@@ -10,7 +10,7 @@ th105::ProfileStringTemporary __cdecl concatenate_profile_string(
 
 namespace th105 {
 
-bool CProfileMenu::update_state_four()
+bool CProfileMenu::update_copy()
 {
     switch (substate) {
     case 0:
@@ -43,7 +43,7 @@ bool CProfileMenu::update_state_four()
             substate = 0;
             break;
         case 3:
-            substate = commit_state_four() ? 1 : 2;
+            substate = commit_copy() ? 1 : 2;
             break;
         default:
             return true;
@@ -53,7 +53,7 @@ bool CProfileMenu::update_state_four()
     return true;
 }
 
-bool CProfileMenu::update_state_five()
+bool CProfileMenu::update_delete()
 {
     switch (substate) {
     case 0:
@@ -86,7 +86,7 @@ bool CProfileMenu::update_state_five()
             substate = 0;
             break;
         case 3:
-            substate = commit_state_five() ? 1 : 2;
+            substate = commit_delete() ? 1 : 2;
             break;
         default:
             return true;

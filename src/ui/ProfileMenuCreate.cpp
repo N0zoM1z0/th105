@@ -10,7 +10,7 @@ extern "C" void __cdecl dispatch_indexed_event(unsigned);
 th105::ProfileStringTemporary __cdecl concatenate_profile_string(
     const th105::MenuString28 &, const char *);
 namespace th105 {
-bool CProfileMenu::update_state_one()
+bool CProfileMenu::update_create()
 {
     switch (substate) {
     case 0: {
@@ -29,7 +29,7 @@ bool CProfileMenu::update_state_one()
                     show_profile_message(string_588.c_str(), 0);
                     substate = 3;
                 } else {
-                    substate = commit_state_one() ? 1 : 2;
+                    substate = commit_create() ? 1 : 2;
                 }
             } else {
                 state_340 = 0;
@@ -56,7 +56,7 @@ bool CProfileMenu::update_state_one()
             state_340 = 0;
             break;
         case 3:
-            substate = commit_state_one() ? 1 : 2;
+            substate = commit_create() ? 1 : 2;
             break;
         }
         break;

@@ -48,7 +48,7 @@ void CBattleManager::transition_slot_34(int phase)
             ->publish_transition_effect(17);
         break;
     case 5:
-        run_transition_phase_5_4724e0();
+        begin_win_quote();
         break;
     case 6:
         install_menu_object(new CMenuEndDispatchView(this));

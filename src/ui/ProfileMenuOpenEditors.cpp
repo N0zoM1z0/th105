@@ -7,7 +7,7 @@ namespace th105 {
 
 void __cdecl install_menu_object(void *object);
 
-bool CProfileMenu::update_state_two()
+bool CProfileMenu::update_deck_edit()
 {
     guides[4].visible = true;
     switch (select_profile(&string_518, &string_534)) {
@@ -31,7 +31,7 @@ bool CProfileMenu::update_state_two()
     }
 }
 
-bool CProfileMenu::update_state_three()
+bool CProfileMenu::update_key_config()
 {
     guides[4].visible = true;
     switch (select_profile(&string_518, &string_534)) {

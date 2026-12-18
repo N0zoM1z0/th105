@@ -64,15 +64,15 @@ public:
 
 private:
     bool update_primary();
-    bool update_state_one();
-    bool update_state_two();
-    bool update_state_three();
-    bool update_state_four();
-    bool update_state_five();
-    bool update_state_six();
-    bool commit_state_one();
-    bool commit_state_four();
-    bool commit_state_five();
+    bool update_create();
+    bool update_deck_edit();
+    bool update_key_config();
+    bool update_copy();
+    bool update_delete();
+    bool update_rename();
+    bool commit_create();
+    bool commit_copy();
+    bool commit_delete();
     signed char commit_profile_change();
 
     ProfileMenuBaseData base_data;

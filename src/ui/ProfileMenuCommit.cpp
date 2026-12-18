@@ -39,7 +39,7 @@ MenuString28 __cdecl concatenate_profile_prefix(
 MenuString28 __cdecl concatenate_profile_commit_string(
     const MenuString28 &value, const char *suffix);
 
-bool CProfileMenu::commit_state_one()
+bool CProfileMenu::commit_create()
 {
     MenuString28 message;
 
@@ -70,7 +70,7 @@ bool CProfileMenu::commit_state_one()
     return false;
 }
 
-bool CProfileMenu::commit_state_four()
+bool CProfileMenu::commit_copy()
 {
     MenuString28 source_path;
     MenuString28 destination_path;
@@ -104,7 +104,7 @@ bool CProfileMenu::commit_state_four()
     return true;
 }
 
-bool CProfileMenu::commit_state_five()
+bool CProfileMenu::commit_delete()
 {
     MenuString28 path;
     path.assign(concatenate_profile_prefix(

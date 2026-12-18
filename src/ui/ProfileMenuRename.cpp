@@ -18,7 +18,7 @@ extern "C" void __cdecl dispatch_indexed_event(unsigned index);
 
 namespace th105 {
 
-bool CProfileMenu::update_state_six()
+bool CProfileMenu::update_rename()
 {
     switch (substate) {
     case 0: {

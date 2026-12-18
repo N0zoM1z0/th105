@@ -2318,7 +2318,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-state-six]
 kind = "probe"
-source = "src/ui/ProfileMenuStateSix.cpp"
+source = "src/ui/ProfileMenuRename.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuStateSix.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -2326,7 +2326,7 @@ notes = "Whole-corpus retained-source recovery of ProfileMenu state-six workflow
 
 [[units.cross-v106a-profile-state-six.functions]]
 address = "0x0044CF70"
-symbol_base = "CProfileMenu_update_state_six"
+symbol_base = "CProfileMenu_update_rename"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?set_mode@ProfileMenuControllerRuntime@th105@@QAEXE@Z=0x0040E7F0",
@@ -2346,7 +2346,7 @@ rel32_targets = [
   "?commit_profile_change@CProfileMenu@th105@@AAECXZ=0x0044C860",
 ]
 dir32_targets = [
-  "__ehhandler$?update_state_six@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_state_six@CProfileMenu@th105@@AAE_NXZ",
+  "__ehhandler$?update_rename@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_rename@CProfileMenu@th105@@AAE_NXZ",
   "___security_cookie=___security_cookie",
   "_g_profile_menu_controller=_g_profile_menu_controller",
   "_g_profile_name_list=_g_profile_name_list",
@@ -7254,7 +7254,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-menu-state-four-five]
 kind = "probe"
-source = "src/ui/ProfileMenuState45.cpp"
+source = "src/ui/ProfileMenuCopyDelete.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuState45.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -7262,7 +7262,7 @@ notes = "TH105 1.06a CProfileMenu state-four/state-five pair. Both natural switc
 
 [[units.cross-v106a-profile-menu-state-four-five.functions]]
 address = "0x0044CC50"
-symbol_base = "?update_state_four@CProfileMenu@th105@@AAE_NXZ"
+symbol_base = "?update_copy@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
@@ -7271,17 +7271,17 @@ rel32_targets = [
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
   "_update_profile_message=0x0043F6E0",
-  "?commit_state_four@CProfileMenu@th105@@AAE_NXZ=0x0044C380",
+  "?commit_copy@CProfileMenu@th105@@AAE_NXZ=0x0044C380",
 ]
 dir32_targets = [
-  "__ehhandler$?update_state_four@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_state_four@CProfileMenu@th105@@AAE_NXZ",
+  "__ehhandler$?update_copy@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_copy@CProfileMenu@th105@@AAE_NXZ",
   "___security_cookie=___security_cookie",
   "_profile_copy_prompt_suffix=_profile_copy_prompt_suffix",
 ]
 
 [[units.cross-v106a-profile-menu-state-four-five.functions]]
 address = "0x0044CDE0"
-symbol_base = "?update_state_five@CProfileMenu@th105@@AAE_NXZ"
+symbol_base = "?update_delete@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?concatenate_profile_string@@YA?AUProfileStringTemporary@th105@@ABUMenuString28@2@PBD@Z=0x00408C40",
@@ -7290,10 +7290,10 @@ rel32_targets = [
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
   "_update_profile_message=0x0043F6E0",
-  "?commit_state_five@CProfileMenu@th105@@AAE_NXZ=0x0044C710",
+  "?commit_delete@CProfileMenu@th105@@AAE_NXZ=0x0044C710",
 ]
 dir32_targets = [
-  "__ehhandler$?update_state_five@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_state_four@CProfileMenu@th105@@AAE_NXZ",
+  "__ehhandler$?update_delete@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_copy@CProfileMenu@th105@@AAE_NXZ",
   "___security_cookie=___security_cookie",
   "_profile_delete_prompt_suffix=_profile_delete_prompt_suffix",
 ]
@@ -7312,12 +7312,12 @@ symbol_base = "?update@CProfileMenu@th105@@UAE_NXZ"
 rel32_targets = [
   "?update@GuideOverlay@th105@@QAEXXZ=0x0043F450",
   "?update_primary@CProfileMenu@th105@@AAE_NXZ=0x0044BCF0",
-  "?update_state_one@CProfileMenu@th105@@AAE_NXZ=0x0044CA80",
-  "?update_state_two@CProfileMenu@th105@@AAE_NXZ=0x0044BEF0",
-  "?update_state_four@CProfileMenu@th105@@AAE_NXZ=0x0044CC50",
-  "?update_state_five@CProfileMenu@th105@@AAE_NXZ=0x0044CDE0",
-  "?update_state_six@CProfileMenu@th105@@AAE_NXZ=0x0044CF70",
-  "?update_state_three@CProfileMenu@th105@@AAE_NXZ=0x0044BFE0",
+  "?update_create@CProfileMenu@th105@@AAE_NXZ=0x0044CA80",
+  "?update_deck_edit@CProfileMenu@th105@@AAE_NXZ=0x0044BEF0",
+  "?update_copy@CProfileMenu@th105@@AAE_NXZ=0x0044CC50",
+  "?update_delete@CProfileMenu@th105@@AAE_NXZ=0x0044CDE0",
+  "?update_rename@CProfileMenu@th105@@AAE_NXZ=0x0044CF70",
+  "?update_key_config@CProfileMenu@th105@@AAE_NXZ=0x0044BFE0",
 ]
 
 [units.cross-v106a-profile-confirmation]
@@ -7350,7 +7350,7 @@ notes = "Current CProfileMenu copy/delete/rename commit helpers. File/string wor
 
 [[units.cross-v106a-profile-menu-file-commits.functions]]
 address = "0x0044C380"
-symbol_base = "commit_state_four"
+symbol_base = "commit_copy"
 rel32_targets = [
   "?concatenate_profile_prefix@th105@@YA?AUMenuString28@1@PBDABU21@@Z=0x00429970",
   "?concatenate_profile_commit_string@th105@@YA?AUMenuString28@1@ABU21@PBD@Z=0x00408C40",
@@ -7363,7 +7363,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?commit_state_four@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?commit_state_four@CProfileMenu@th105@@AAE_NXZ",
+  "__ehhandler$?commit_copy@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?commit_copy@CProfileMenu@th105@@AAE_NXZ",
   "___security_cookie=___security_cookie",
   "_profile_directory_prefix=_profile_directory_prefix",
   "_profile_copy_stem_suffix=_profile_copy_stem_suffix",
@@ -7375,7 +7375,7 @@ dir32_targets = [
 
 [[units.cross-v106a-profile-menu-file-commits.functions]]
 address = "0x0044C710"
-symbol_base = "commit_state_five"
+symbol_base = "commit_delete"
 rel32_targets = [
   "?concatenate_profile_prefix@th105@@YA?AUMenuString28@1@PBDABU21@@Z=0x00429970",
   "?assign@MenuString28@th105@@QAEAAU12@ABU12@II@Z=0x004020D0",
@@ -7386,7 +7386,7 @@ rel32_targets = [
   "@__security_check_cookie@4=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?commit_state_five@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?commit_state_five@CProfileMenu@th105@@AAE_NXZ",
+  "__ehhandler$?commit_delete@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?commit_delete@CProfileMenu@th105@@AAE_NXZ",
   "___security_cookie=___security_cookie",
   "_profile_directory_prefix=_profile_directory_prefix",
   "__imp__DeleteFileA@4=__imp__DeleteFileA@4",
@@ -7418,7 +7418,7 @@ dir32_targets = [
 
 [[units.cross-v106a-profile-menu-file-commits.functions]]
 address = "0x0044C110"
-symbol_base = "commit_state_one"
+symbol_base = "commit_create"
 rel32_targets = [
   "__mbschr=0x0068A6A9",
   "??0PlayerSlotRecord@th105@@QAE@XZ=0x0042D260",
@@ -7435,7 +7435,7 @@ rel32_targets = [
   "__security_check_cookie=0x00689D25",
 ]
 dir32_targets = [
-  "__ehhandler$?commit_state_one@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?commit_state_one@CProfileMenu@th105@@AAE_NXZ",
+  "__ehhandler$?commit_create@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?commit_create@CProfileMenu@th105@@AAE_NXZ",
   "___security_cookie=___security_cookie",
   "_profile_commit_failure_suffix=_profile_commit_failure_suffix",
   "_profile_commit_success_suffix=_profile_commit_success_suffix",
@@ -8997,7 +8997,7 @@ rel32_targets = [
   "?reset_fighter_round_counters@th105@@YIXPAUFighter@1@@Z=0x0045F610",
   "?publish_transition_effect@PostSequenceTransitionView@th105@@QAEHH@Z=0x0046EA10",
   "?publish_transition_effect_at@PostSequenceTransitionView@th105@@QAEXM@Z=0x0046EB00",
-  "?run_transition_phase_5_4724e0@CBattleManager@th105@@QAEXXZ=0x004724E0",
+  "?begin_win_quote@CBattleManager@th105@@QAEXXZ=0x004724E0",
   "??2@YAPAXI@Z=0x00689DCB",
   "??0CMenuEndDispatchView@th105@@QAE@PAUCBattleManager@1@@Z=0x00445100",
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
@@ -9654,7 +9654,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-menu-state-two-three]
 kind = "probe"
-source = "src/ui/ProfileMenuStateTwoThree.cpp"
+source = "src/ui/ProfileMenuOpenEditors.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuStateTwoThree.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -9662,7 +9662,7 @@ notes = "Current CProfileMenu state-two/state-three pair from the exact dispatch
 
 [[units.cross-v106a-profile-menu-state-two-three.functions]]
 address = "0x0044BEF0"
-symbol_base = "?update_state_two@CProfileMenu@th105@@AAE_NXZ"
+symbol_base = "?update_deck_edit@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?load_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x00431AC0",
@@ -9672,13 +9672,13 @@ rel32_targets = [
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
-  "__ehhandler$?update_state_two@CProfileMenu@th105@@AAE_NXZ=_profile_menu_state_two_three_eh",
+  "__ehhandler$?update_deck_edit@CProfileMenu@th105@@AAE_NXZ=_profile_menu_state_two_three_eh",
   "___security_cookie=___security_cookie",
 ]
 
 [[units.cross-v106a-profile-menu-state-two-three.functions]]
 address = "0x0044BFE0"
-symbol_base = "?update_state_three@CProfileMenu@th105@@AAE_NXZ"
+symbol_base = "?update_key_config@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
   "?select_profile@Menu@th105@@IAEHPAV?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2@@std@@0@Z=0x00440410",
   "?load_profile@PlayerSlotRecord@th105@@QAE_NPBD@Z=0x00431AC0",
@@ -9689,7 +9689,7 @@ rel32_targets = [
   "?install_menu_object@th105@@YAXPAX@Z=0x0043B0F0",
 ]
 dir32_targets = [
-  "__ehhandler$?update_state_three@CProfileMenu@th105@@AAE_NXZ=_profile_menu_state_two_three_eh",
+  "__ehhandler$?update_key_config@CProfileMenu@th105@@AAE_NXZ=_profile_menu_state_two_three_eh",
   "___security_cookie=___security_cookie",
 ]
 
@@ -25071,7 +25071,7 @@ additional_tables = [
 
 [units.exact-first-battle-transition-phase5]
 kind = "probe"
-source = "src/battle/BattleTransitionPhase5.cpp"
+source = "src/battle/BattleWinQuote.cpp"
 object = "build/match-units/ExactFirst_BattleTransitionPhase5.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -25079,7 +25079,7 @@ notes = "Complete991-byte battle phase5 scenario setup/weighted label search; na
 
 [[units.exact-first-battle-transition-phase5.functions]]
 address = "0x004724E0"
-symbol_base = "?run_transition_phase_5_4724e0@CBattleManager@th105@@QAEXXZ"
+symbol_base = "?begin_win_quote@CBattleManager@th105@@QAEXXZ"
 rel32_targets = [
   "?character_key_to_name@th105@@YAPBDH@Z=0x0043BF80",
   "_get_combined_menu_input=0x0043B020",
@@ -33144,7 +33144,7 @@ rel32_targets = [
 
 [units.exact-first-profile-menu-state-one]
 kind = "probe"
-source = "src/ui/ProfileMenuStateOne.cpp"
+source = "src/ui/ProfileMenuCreate.cpp"
 object = "build/match-units/ExactFirst_ProfileMenuStateOne.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33152,7 +33152,7 @@ notes = "Profile menu state-one selection and confirmation paths; exact 446/446 
 
 [[units.exact-first-profile-menu-state-one.functions]]
 address = "0x0044CA80"
-symbol_base = "?update_state_one@CProfileMenu@th105@@AAE_NXZ"
+symbol_base = "?update_create@CProfileMenu@th105@@AAE_NXZ"
 rel32_targets = [
   "?update_selection@ProfileEditor168@th105@@QAECXZ=0x00427C60",
   "_dispatch_indexed_event=0x0043B1A0",
@@ -33165,10 +33165,10 @@ rel32_targets = [
   "?show_profile_message@Menu@th105@@IAEXPBD_N@Z=0x0043F640",
   "_update_profile_confirmation=0x0043F870",
   "_update_profile_message=0x0043F6E0",
-  "?commit_state_one@CProfileMenu@th105@@AAE_NXZ=0x0044C110",
+  "?commit_create@CProfileMenu@th105@@AAE_NXZ=0x0044C110",
   "@__security_check_cookie@4=0x00689D25",
 ]
-dir32_targets = ["__ehhandler$?update_state_one@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_state_one@CProfileMenu@th105@@AAE_NXZ"]
+dir32_targets = ["__ehhandler$?update_create@CProfileMenu@th105@@AAE_NXZ=__ehhandler$?update_create@CProfileMenu@th105@@AAE_NXZ"]
 
 [units.exact-first-replay-header-read]
 kind = "probe"

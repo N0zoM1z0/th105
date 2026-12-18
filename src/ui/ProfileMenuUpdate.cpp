@@ -37,17 +37,17 @@ bool CProfileMenu::update()
     case 0:
         return update_primary();
     case 1:
-        return update_state_one();
+        return update_create();
     case 2:
-        return update_state_two();
+        return update_deck_edit();
     case 4:
-        return update_state_four();
+        return update_copy();
     case 5:
-        return update_state_five();
+        return update_delete();
     case 6:
-        return update_state_six();
+        return update_rename();
     case 3:
-        return update_state_three();
+        return update_key_config();
     default:
         return true;
     }

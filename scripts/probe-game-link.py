@@ -63,10 +63,10 @@ ui/ProfileMenu.cpp
 ui/ProfileMenuCommit.cpp
 ui/PlayerSlotRecordReload.cpp
 ui/ProfileMenuPrimary.cpp
-ui/ProfileMenuStateOne.cpp
-ui/ProfileMenuStateTwoThree.cpp
-ui/ProfileMenuState45.cpp
-ui/ProfileMenuStateSix.cpp
+ui/ProfileMenuCreate.cpp
+ui/ProfileMenuOpenEditors.cpp
+ui/ProfileMenuCopyDelete.cpp
+ui/ProfileMenuRename.cpp
 ui/ProfileMenuUpdate.cpp
 ui/ProfileMenuCleanup.cpp
 ui/ProfileMenuData.cpp
@@ -191,7 +191,7 @@ battle/BattleRoundInitialization.cpp
 battle/BattlePairInitialization.cpp
 battle/BattleStageMusic.cpp
 battle/BattleObjectManagerReset.cpp
-battle/BattleTransitionPhase5.cpp
+battle/BattleWinQuote.cpp
 battle/BattlePhaseWrappers.cpp
 battle/BattlePresentationPhase.cpp
 battle/FighterPhases.cpp
