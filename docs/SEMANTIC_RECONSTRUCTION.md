@@ -110,6 +110,16 @@ This covers the sources no exact unit compiles, in a few minutes with the
 parallel compiler (`--jobs`, default 12). Copy the new relink over
 `build/semantic/base.exe` after each accepted batch.
 
+Then replay the units the comparison cannot cover:
+
+    scripts/repo-python scripts/semantic/replay_changed.py --outside-game
+
+That leaves out units whose sources the game compiles, which is right for
+data-member renames only. A batch that renames functions changes the symbol
+names the units expect (including `Class_method` ledger keys and
+C-decorated `_name@N` symbols, which a whole-word rename misses): replay it
+without `--outside-game`.
+
 **Checkpoint** (every few batches, and before a push): the whole-game oracle.
 
     scripts/repo-python scripts/verify-exact-units.py --all --jobs 12
