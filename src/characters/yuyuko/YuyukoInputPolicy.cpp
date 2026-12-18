@@ -9,7 +9,7 @@ namespace th105 {
 #define C(offset) FIELD(signed char, offset)
 #define B(offset) FIELD(unsigned char, offset)
 #define F(offset) FIELD(float, offset)
-#define FRONT (*reinterpret_cast<YuyukoInputSequenceView *>(reinterpret_cast<unsigned char *>(this) + 0x55C)->at(0))
+#define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 #define SURFACE (static_cast<unsigned char>(is_y_at_or_below_stage_surface(this)) != 0)
 #define PERMITTED ((S(0x13C) > 299 && I(0x180) != 0 && I(0x180) != 3) || S(0x13C) < 300)
 #define OVERRIDE(flag) (S(0x13C) >= 500 && S(0x13C) <= 599 && B(flag) == 0)

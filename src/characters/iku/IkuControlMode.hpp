@@ -2,7 +2,6 @@
 #define TH105_IKU_CONTROL_MODE_HPP
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class IkuControlSequenceView { public: short *at(unsigned index); };
 class IkuControlModeView {
 public:
     virtual void slot_00();

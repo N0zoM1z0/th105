@@ -40,10 +40,6 @@ public:
     int finalize_command(int action, int window);
     short command_window(short key);
 };
-class AyaInputSequenceView {
-public:
-    short *at(unsigned index);
-};
 int __fastcall is_y_at_or_below_stage_surface(void *fighter);
 }
 #endif

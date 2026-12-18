@@ -1,10 +1,12 @@
 #include "YukariControlMode.hpp"
+#include "battle/spell/SpellRuntime.hpp"
+#include <deque>
 
 namespace th105 {
 
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action == 700 || current_action == 0)
-#define FRONT (*reinterpret_cast<YukariControlSequenceView *>(hand)->at(0))
+#define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(hand))[0].record_id_00)
 
 void YukariControlModeView::update_control_mode()
 {

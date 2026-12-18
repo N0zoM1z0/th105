@@ -1,9 +1,11 @@
 #include "SuikaControlMode.hpp"
+#include "battle/spell/SpellRuntime.hpp"
+#include <deque>
 #include <stdlib.h>
 namespace th105 {
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (current_action==700 || current_action==0)
-#define FRONT (*reinterpret_cast<SuikaControlSequenceView *>(reinterpret_cast<unsigned char *>(this)+0x55C)->at(0))
+#define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 
 static __forceinline void publish_launch_motion(SuikaControlModeView &fighter, short phase)
 {

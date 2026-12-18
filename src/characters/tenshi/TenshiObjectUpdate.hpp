@@ -2,6 +2,8 @@
 #define TH105_TENSHI_OBJECT_UPDATE_HPP
 
 #include <stddef.h>
+#include <deque>
+#include "battle/spell/SpellRuntime.hpp"
 
 namespace th105 {
 
@@ -23,13 +25,6 @@ struct TenshiAuxView {
     unsigned char pad_000[0xe8];
     float position_x;
     float position_y;
-};
-
-class TenshiSequenceSlotsView {
-public:
-    short *subscript(unsigned index);
-
-    unsigned char opaque_000[0x4];
 };
 
 class TenshiObjectFactoryView {
@@ -65,8 +60,8 @@ struct TenshiUpdateFighterView {
     unsigned char pad_188[0x3d2];
     signed char hand_count;
     unsigned char pad_55b[0x1];
-    TenshiSequenceSlotsView slots_55c;
-    unsigned char pad_560[0xa4];
+    std::deque<FighterSequenceSlot> hand;
+    unsigned char pad_570[0x94];
     signed char skill_level_0;
     signed char skill_level_1;
     signed char skill_level_2;
@@ -229,7 +224,7 @@ TENSHI_UPD_CHECK(TenshiUpdateFighterView, frame_index, 0x140);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, health, 0x174);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, hit_stop, 0x186);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, hand_count, 0x55a);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, slots_55c, 0x55c);
+TENSHI_UPD_CHECK(TenshiUpdateFighterView, hand, 0x55c);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, skill_level_0, 0x604);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, skill_level_2, 0x606);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, factory_658, 0x658);

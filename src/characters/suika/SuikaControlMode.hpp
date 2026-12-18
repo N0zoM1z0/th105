@@ -3,7 +3,6 @@
 #include <stddef.h>
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class SuikaControlSequenceView { public: short *at(unsigned index); };
 struct SuikaControlPeerView {
     unsigned char unknown_000[0xec];
     float position_x;

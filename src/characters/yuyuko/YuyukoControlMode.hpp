@@ -2,7 +2,6 @@
 #define TH105_YUYUKO_CONTROL_MODE_HPP
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class YuyukoControlSequenceView { public: short *at(unsigned index); };
 class YuyukoControlModeView {
 public:
     virtual void slot_00();

@@ -2,7 +2,6 @@
 #define TH105_TENSHI_CONTROL_MODE_HPP
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class TenshiControlSequenceView { public: short *at(unsigned index); };
 class TenshiControlModeView {
 public:
     virtual void slot_00();

@@ -2,7 +2,6 @@
 #define TH105_PATCHOULI_CONTROL_MODE_HPP
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class PatchouliControlSequenceView { public: short *at(unsigned index); };
 class PatchouliControlModeView {
 public:
     virtual void slot_00();

@@ -2,7 +2,6 @@
 #define TH105_AYA_CONTROL_MODE_HPP
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class AyaControlSequenceView { public: short *at(unsigned index); };
 class AyaControlModeView {
 public:
     virtual void slot_00();

@@ -6,10 +6,6 @@
 namespace th105 {
 
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class YukariControlSequenceView {
-public:
-    short *at(unsigned index);
-};
 
 struct YukariControlPeerView {
     unsigned char pad_000[0xec];

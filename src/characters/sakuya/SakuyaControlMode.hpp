@@ -2,7 +2,6 @@
 #define TH105_SAKUYA_CONTROL_MODE_HPP
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class SakuyaControlSequenceView { public: short *at(unsigned index); };
 class SakuyaControlModeView {
 public:
     virtual void slot_00();

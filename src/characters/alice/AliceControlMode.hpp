@@ -2,7 +2,6 @@
 #define TH105_ALICE_CONTROL_MODE_HPP
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class AliceControlSequenceView { public: short *at(unsigned index); };
 class AliceControlModeView {
 public:
     virtual void slot_00();

@@ -1,4 +1,6 @@
 #include "IkuControlMode.hpp"
+#include "battle/spell/SpellRuntime.hpp"
+#include <deque>
 #include <math.h>
 namespace th105 {
 #define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
@@ -10,7 +12,7 @@ namespace th105 {
 #define PEER(o) (*reinterpret_cast<float *>(FIELD(unsigned char *,0x170)+(o)))
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (S(0x13C)==700 || S(0x13C)==0)
-#define FRONT (*reinterpret_cast<IkuControlSequenceView *>(reinterpret_cast<unsigned char *>(this)+0x55C)->at(0))
+#define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 void IkuControlModeView::update_control_mode()
 {
     --S(0x768);

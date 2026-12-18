@@ -641,3 +641,17 @@ handwritten accessor had taken a custom register convention; with every
 caller on the real `operator[]`, 13 callers (control modes, CPU policies,
 info rendering, Reimu's gate) allocate registers differently. The accessor
 body itself is unchanged, and the binding and vtable audits pass.
+
+### Hand views folded into the deque — 2026-12-18
+
+The 25 per-character `*InputSequenceView` / `*ControlSequenceView` classes
+and `TenshiSequenceSlotsView` each declared one method returning a `short *`
+and were bound to 0x004399C0, the hand's `deque::operator[]`. Their `FRONT`
+macros now read `hand[0].record_id_00` from the real
+`std::deque<FighterSequenceSlot>`, the 26 views and their 11 link bindings
+are gone, and the exact units name the `operator[]` symbol. Tenshi's update
+view declares the 0x14-byte deque at +0x55C.
+
+Oracles: the 26 affected units replay exact. The game link reassigns
+registers in the 52 functions that call the accessor, as in the previous
+step; the audits pass with 1,576 bindings.

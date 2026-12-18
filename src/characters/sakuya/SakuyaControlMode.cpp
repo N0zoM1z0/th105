@@ -1,4 +1,6 @@
 #include "SakuyaControlMode.hpp"
+#include "battle/spell/SpellRuntime.hpp"
+#include <deque>
 namespace th105 {
 #define FIELD(t,o) (*reinterpret_cast<t *>(reinterpret_cast<unsigned char *>(this)+(o)))
 #define I(o) FIELD(int,o)
@@ -8,7 +10,7 @@ namespace th105 {
 #define PEER_VALUE (*reinterpret_cast<short *>(FIELD(unsigned char *,0x170)+0x174))
 #define R(n) static_cast<unsigned>(selector_random_roll(n))
 #define READY (S(0x13C)==700 || S(0x13C)==0)
-#define FRONT (*reinterpret_cast<SakuyaControlSequenceView *>(reinterpret_cast<unsigned char *>(this)+0x55C)->at(0))
+#define FRONT ((*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55C))[0].record_id_00)
 void SakuyaControlModeView::update_control_mode()
 {
     --S(0x768);

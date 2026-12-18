@@ -2,7 +2,6 @@
 #define TH105_REIMU_CONTROL_MODE_HPP
 namespace th105 {
 // Pointer-only call surfaces. Never instantiate or embed as complete owners.
-class ReimuControlSequenceView { public: short *at(unsigned index); };
 class ReimuControlModeView {
 public:
     virtual void slot_00();
