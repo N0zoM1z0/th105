@@ -46,11 +46,11 @@ public:
     unsigned char unknown_344[0x04];
     ObjectAction980OwnerView *owner_character;
     unsigned char unknown_34c[0x18];
-    short state_364;
-    short state_366;
+    short work_short_0;
+    short work_short_1;
     unsigned char unknown_368[0x08];
-    float state_370;
-    float state_374;
+    float work_float_0;
+    float work_float_1;
 
     CharacterObjectRuntime *motion_core()
     {
@@ -72,7 +72,7 @@ typedef char ObjectAction980_heading_offset[
 typedef char ObjectAction980_owner_offset[
     offsetof(ObjectAction980View, owner_character) == 0x348 ? 1 : -1];
 typedef char ObjectAction980_state_offset[
-    offsetof(ObjectAction980View, state_370) == 0x370 ? 1 : -1];
+    offsetof(ObjectAction980View, work_float_0) == 0x370 ? 1 : -1];
 
 __forceinline static float unsigned_random_as_float(int limit)
 {
@@ -86,14 +86,14 @@ void ObjectAction980View::continue_action_980()
         select_sequence(static_cast<int>(spawn_params[2]));
 
     if (sequence_index == 0) {
-        state_370 = unsigned_random_as_float(360);
+        work_float_0 = unsigned_random_as_float(360);
         float const scaled_random = unsigned_random_as_float(10) * 0.01f;
-        state_374 = scaled_random + 2.0f;
+        work_float_1 = scaled_random + 2.0f;
 
         ObjectAction980OwnerView *const owner = owner_character;
-        state_364 = static_cast<short>(
+        work_short_0 = static_cast<short>(
             static_cast<int>(sprite_state.position_x - owner->position_x));
-        state_366 = static_cast<short>(
+        work_short_1 = static_cast<short>(
             static_cast<int>(sprite_state.position_y - owner->position_y));
     }
 
@@ -106,7 +106,7 @@ void ObjectAction980View::continue_action_980()
         reinterpret_cast<unsigned char *>(this)[0x113] = 0;
         sprite_state.scale_x = scale;
         sprite_state.scale_y = scale;
-        state_370 = 0.0f;
+        work_float_0 = 0.0f;
     }
 }
 

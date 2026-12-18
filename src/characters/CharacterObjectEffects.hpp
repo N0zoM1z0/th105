@@ -44,10 +44,10 @@ struct CharacterObjectEffectEmitter {
     unsigned char unknown_344[0x04];
     Fighter *owner_character;
     unsigned char unknown_34c[0x18];
-    unsigned short ping_pong_direction_364;
+    unsigned short work_short_0;
     unsigned char unknown_366[0x0a];
-    float spawn_phase_370;
-    float spawn_rate_374;
+    float work_float_0;
+    float work_float_1;
 
     void *spawn_unparented_related_object(
         int action_id,
@@ -105,9 +105,9 @@ typedef char CheckCharacterObjectEffectModeOffset[
 typedef char CheckCharacterObjectEffectLifetimeOffset[
     offsetof(CharacterObjectEffectEmitter, lifetime_330) == 0x330 ? 1 : -1];
 typedef char CheckCharacterObjectEffectDirectionOffset[
-    offsetof(CharacterObjectEffectEmitter, ping_pong_direction_364) == 0x364 ? 1 : -1];
+    offsetof(CharacterObjectEffectEmitter, work_short_0) == 0x364 ? 1 : -1];
 typedef char CheckCharacterObjectEffectSpawnPhaseOffset[
-    offsetof(CharacterObjectEffectEmitter, spawn_phase_370) == 0x370 ? 1 : -1];
+    offsetof(CharacterObjectEffectEmitter, work_float_0) == 0x370 ? 1 : -1];
 typedef char CheckCharacterObjectEffectEmitterSize[
     sizeof(CharacterObjectEffectEmitter) == 0x378 ? 1 : -1];
 

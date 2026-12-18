@@ -32,7 +32,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                     turn_heading(0.0f, 0.5f, 100.0f);
-                    sprite_state . set_components(spawn_params[0], static_cast<float>(word_364*static_cast<double>(0.1f)+spawn_params[1]));
+                    sprite_state . set_components(spawn_params[0], static_cast<float>(work_short_0*static_cast<double>(0.1f)+spawn_params[1]));
                     scale_x = static_cast<float>((sprite_state . selector_random_range(0, 4)-2)*0.05+1.0);
                     scale_y = scale_x;
                     advance_six(3);
@@ -65,7 +65,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                 }
-                word_364 += 2;
+                work_short_0 += 2;
                 MOVE();
                 break;
             case 1:
@@ -92,8 +92,8 @@ void PatchouliObjectUpdateView::update_action_state()
                     spawn_params[1] -= 0.75;
                     if (spawn_params[1] <= 2.0f) spawn_params[1] = 2.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    if (collision_result != 0 && ++word_364 >= 5) {
-                        word_364 = 0;
+                    if (collision_result != 0 && ++work_short_0 >= 5) {
+                        work_short_0 = 0;
                         collision_result = 0;
                     }
                     if (remaining_hits <= 0) {
@@ -161,10 +161,10 @@ void PatchouliObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    field_370 += static_cast<double>(0.3f);
+                    work_float_0 += static_cast<double>(0.3f);
                     turn_heading(0.0f, 2.0f, 100.0f);
                     rotation_z = spawn_params[0];
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]+field_370);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]+work_float_0);
                     advance_six(0);
                     advance_phase(2);
                     if (frame_timer >= 180 || collision_result != 0) {
@@ -180,9 +180,9 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 }
             case 2:
-                scale_x = field_370+scale_x;
+                scale_x = work_float_0+scale_x;
                 scale_y = scale_x;
-                field_370 *= static_cast<double>(0.8f);
+                work_float_0 *= static_cast<double>(0.8f);
                 if (color_alpha >= 15) {
                     color_alpha -= 15;
                     color_green -= 15;
@@ -219,7 +219,7 @@ void PatchouliObjectUpdateView::update_action_state()
             case 5:
                 {
                     rotation_z = spawn_params[0];
-                    sprite_state . set_components(spawn_params[0], spawn_params[1]+field_370);
+                    sprite_state . set_components(spawn_params[0], spawn_params[1]+work_float_0);
                     double nextY;
                     if (collision_result != 0 || (nextY = static_cast<double>(velocity_y)+position_y, stage_surface_height() >= nextY)) {
                         velocity_x = 0.0f;
@@ -282,11 +282,11 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 8:
-                scale_x = field_370+scale_x;
+                scale_x = work_float_0+scale_x;
                 scale_y = scale_x;
                 velocity_y -= static_cast<double>(0.3f);
-                field_370 -= static_cast<double>(0.3f);
-                if (field_370 < 0.05f) field_370 = 0.05f;
+                work_float_0 -= static_cast<double>(0.3f);
+                if (work_float_0 < 0.05f) work_float_0 = 0.05f;
                 if (sequence_time >= 30) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -310,8 +310,8 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (collision_result != 0 && ++word_364 >= 5) {
-                    word_364 = 0;
+                if (collision_result != 0 && ++work_short_0 >= 5) {
+                    work_short_0 = 0;
                     collision_result = 0;
                 }
                 if (sequence_time%2 == 0) {
@@ -324,15 +324,15 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 10:
                 {
-                    rotation_z = field_370+rotation_z;
-                    field_374 += static_cast<double>(0.1f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_1 += static_cast<double>(0.1f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y += field_374;
+                    velocity_y += work_float_1;
                     if (sequence_time >= 10) {
                         if (color_alpha >= 8) {
                             color_alpha -= 8;
@@ -440,8 +440,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
             }
             if (sequence_index == 5) {
-                rotation_z = field_370+rotation_z;
-                field_370 *= static_cast<double>(0.92f);
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= static_cast<double>(0.92f);
                 scale_x += static_cast<double>(0.05f);
                 scale_y = scale_x;
                 if (color_alpha >= 8) {
@@ -542,8 +542,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 if (velocity_x < 1.0f) velocity_x = 1.0f;
                 velocity_y += static_cast<double>(0.2f);
                 if (velocity_y > 4.0f) velocity_y = 4.0f;
-                rotation_z = field_370+rotation_z;
-                field_370 *= static_cast<double>(0.95f);
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= static_cast<double>(0.95f);
                 if (sequence_time < 45 && remaining_hits > 0) {
                     scale_x += static_cast<double>(0.05f);
                     scale_y = scale_x;
@@ -586,8 +586,8 @@ void PatchouliObjectUpdateView::update_action_state()
                     spawn_unparented(815, position_x, stage_surface_height(), static_cast<unsigned char>(facing), -1, packet, 3);
                 }
                 advance_six(0);
-                if (collision_result != 0 && remaining_hits > 0 && ++word_366 > 15) {
-                    word_366 = 0;
+                if (collision_result != 0 && remaining_hits > 0 && ++work_short_1 > 15) {
+                    work_short_1 = 0;
                     collision_result = 0;
                 }
                 if (sequence_time > 10*(owner_character->byte_605+5) || ((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) {
@@ -606,9 +606,9 @@ void PatchouliObjectUpdateView::update_action_state()
             }
             if (sequence_index == 2) {
                 scale_x += static_cast<double>(0.05f);
-                if (field_370 > 0.0f) field_370 -= static_cast<double>(0.1f);
-                if (field_370 <= 0.0f) {
-                    field_370 = 0.0f;
+                if (work_float_0 > 0.0f) work_float_0 -= static_cast<double>(0.1f);
+                if (work_float_0 <= 0.0f) {
+                    work_float_0 = 0.0f;
                     if (color_alpha >= 5) {
                         color_alpha -= 5;
                     } else {
@@ -617,7 +617,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     }
                 }
                 double scale = scale_y;
-                float rounded = static_cast<float>(scale+field_370);
+                float rounded = static_cast<float>(scale+work_float_0);
                 scale_y = static_cast<float>(rounded*static_cast<double>(0.98f));
             }
             if (sequence_index == 3) {
@@ -689,16 +689,16 @@ void PatchouliObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    velocity_x = field_370;
-                    velocity_y = static_cast<float>(lookup_orientation_sine(2*sequence_time)*2.0+field_374);
-                    field_370 *= static_cast<double>(0.98f);
-                    field_374 = static_cast<float>(static_cast<double>(0.98f)*field_374);
+                    velocity_x = work_float_0;
+                    velocity_y = static_cast<float>(lookup_orientation_sine(2*sequence_time)*2.0+work_float_1);
+                    work_float_0 *= static_cast<double>(0.98f);
+                    work_float_1 = static_cast<float>(static_cast<double>(0.98f)*work_float_1);
                     if (frame_index == 0) {
                         scale_x += static_cast<double>(0.1f);
                         if (scale_x > 1.0f) scale_x = 1.0f;
                         scale_y = scale_x;
                     }
-                    if (frame_index == 1 && ++word_36c >= 180) {
+                    if (frame_index == 1 && ++work_short_4 >= 180) {
                         owner_character->dispatch_character_wave_handle(13);
                         float packet[3];
                         for (float index = 0.0f;index < 12.0f;index += 1.0) {
@@ -759,16 +759,16 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 3:
                 {
-                    velocity_x = field_370;
-                    velocity_y = static_cast<float>(lookup_orientation_sine(2*sequence_time)*2.0+field_374);
-                    field_370 *= static_cast<double>(0.98f);
-                    field_374 = static_cast<float>(static_cast<double>(0.98f)*field_374);
+                    velocity_x = work_float_0;
+                    velocity_y = static_cast<float>(lookup_orientation_sine(2*sequence_time)*2.0+work_float_1);
+                    work_float_0 *= static_cast<double>(0.98f);
+                    work_float_1 = static_cast<float>(static_cast<double>(0.98f)*work_float_1);
                     if (frame_index == 0) {
                         scale_x += static_cast<double>(0.1f);
                         if (scale_x > 1.0f) scale_x = 1.0f;
                         scale_y = scale_x;
                     }
-                    if (frame_index == 1 && ++word_36c >= 180) {
+                    if (frame_index == 1 && ++work_short_4 >= 180) {
                         owner_character->dispatch_character_wave_handle(13);
                         float packet[3];
                         for (float index = 0.0f;index < 12.0f;index += 1.0) {
@@ -923,8 +923,8 @@ void PatchouliObjectUpdateView::update_action_state()
             if (sequence_index == 1) {
                 velocity_x = 0.0f;
                 velocity_y = 0.0f;
-                if (field_370 < 0.5f) field_370 = 0.5f;
-                rotation_z = field_370+rotation_z;
+                if (work_float_0 < 0.5f) work_float_0 = 0.5f;
+                rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.03f);
                 scale_y = scale_x;
                 if (color_alpha > 10) {
@@ -1256,21 +1256,21 @@ void PatchouliObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    if (emit_repeated(0, 0, 0)) word_364 = 2;
+                    if (emit_repeated(0, 0, 0)) work_short_0 = 2;
                     short action = owner_character->current_action;
-                    if ((action != 560 && action != 561) || owner_character->work_short_0 == 2) word_364 = 2;
-                    if (word_364 <= 1) {
-                        position_x = owner_character->position_x+field_370;
-                        position_y = owner_character->position_y+field_374;
+                    if ((action != 560 && action != 561) || owner_character->work_short_0 == 2) work_short_0 = 2;
+                    if (work_short_0 <= 1) {
+                        position_x = owner_character->position_x+work_float_0;
+                        position_y = owner_character->position_y+work_float_1;
                     }
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (color_alpha <= 235) color_alpha += 20;
                         else {
                             color_alpha = 255;
-                            word_364 = 1;
+                            work_short_0 = 1;
                         }
                     }
-                    if (word_364 == 1) {
+                    if (work_short_0 == 1) {
                         if (color_alpha >= 5) {
                             color_alpha -= 5;
                         } else {
@@ -1278,7 +1278,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             return;
                         }
                     }
-                    if (word_364 == 2) {
+                    if (work_short_0 == 2) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                         } else {
@@ -1316,16 +1316,16 @@ void PatchouliObjectUpdateView::update_action_state()
                             color_alpha = 255;
                             return;
                         }
-                    } else word_364 = 2;
-                    if (word_364 <= 1) {
-                        position_x = owner_character->position_x+field_370;
-                        position_y = owner_character->position_y+field_374;
+                    } else work_short_0 = 2;
+                    if (work_short_0 <= 1) {
+                        position_x = owner_character->position_x+work_float_0;
+                        position_y = owner_character->position_y+work_float_1;
                     }
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (color_alpha <= 235) color_alpha += 20;
                         else color_alpha = 255;
                     }
-                    if (word_364 == 1) {
+                    if (work_short_0 == 1) {
                         if (color_alpha >= 5) {
                             color_alpha -= 5;
                         } else {
@@ -1333,7 +1333,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             return;
                         }
                     }
-                    if (word_364 == 2) {
+                    if (work_short_0 == 2) {
                         if (color_alpha >= 20) {
                             color_alpha -= 20;
                         } else {
@@ -1368,14 +1368,14 @@ void PatchouliObjectUpdateView::update_action_state()
                         spawn_unparented(825, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
                     }
                     sprite_state . set_components(spawn_params[0], static_cast<float>((lookup_orientation_cosine_quantized_abs(spawn_params[0])*0.5+0.5)*spawn_params[1]));
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (collision_result == 1 || collision_result == 7 || collision_result == 2) {
                             if (owner_character->byte_607 >= 4) {
                                 owner_character->word_7b0 = 2;
-                                word_364 = 1;
+                                work_short_0 = 1;
                             }
                         }
-                        if (word_364 == 0 && owner_character->word_7b0 != 0) {
+                        if (work_short_0 == 0 && owner_character->word_7b0 != 0) {
                             select_sequence(5);
                             remaining_hits = 0;
                             collision_result = 0;
@@ -1400,10 +1400,10 @@ void PatchouliObjectUpdateView::update_action_state()
             case 5:
                 if (frame_index == 0) rotation_z += 35.0;
                 else {
-                    sprite_state . set_components(field_378, field_374);
-                    field_374 += 2.0;
+                    sprite_state . set_components(work_float_2, work_float_1);
+                    work_float_1 += 2.0;
                     float packet[3] = {
-                        field_378, 0.0f, 4.0f
+                        work_float_2, 0.0f, 4.0f
                     }
                     ;
                     spawn_unparented(825, position_x, position_y, static_cast<unsigned char>(facing), -1, packet, 3);
@@ -1421,9 +1421,9 @@ void PatchouliObjectUpdateView::update_action_state()
             }
             if (sequence_index == 5 && frame_timer == 0 && frame_index == 1) {
                 float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
-                field_378 = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
-                rotation_z = field_378;
-                field_374 = 20.0f;
+                work_float_2 = -atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y), dx);
+                rotation_z = work_float_2;
+                work_float_1 = 20.0f;
                 remaining_hits = 1;
                 collision_result = 0;
             }
@@ -1514,9 +1514,9 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                field_370 += 3.0;
-                if (field_370 > 90.0f) field_370 = 90.0f;
-                rotation_z = static_cast<float>(lookup_orientation_cosine_quantized_abs(field_370)*360.0+spawn_params[0]);
+                work_float_0 += 3.0;
+                if (work_float_0 > 90.0f) work_float_0 = 90.0f;
+                rotation_z = static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_0)*360.0+spawn_params[0]);
                 if (sequence_time >= 60) {
                     velocity_y = 0.0f;
                     next_sequence_block();
@@ -1635,7 +1635,7 @@ void PatchouliObjectUpdateView::update_action_state()
             }
             if (sequence_index == 2) {
                 velocity_y -= static_cast<double>(0.85f);
-                rotation_z = field_370+rotation_z;
+                rotation_z = work_float_0+rotation_z;
                 velocity_x *= static_cast<double>(0.95f);
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) || remaining_hits <= 0) {
                     for (float index = 0.0f;index < 4.0f;index += 1.0) {
@@ -1685,7 +1685,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     return;
                 }
                 velocity_y -= 0.5;
-                rotation_z = field_370+rotation_z;
+                rotation_z = work_float_0+rotation_z;
                 if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending())) {
                     retire();
                     return;
@@ -1722,8 +1722,8 @@ void PatchouliObjectUpdateView::update_action_state()
                     advance_six(0);
                     advance_phase(0);
                     if (sequence_time >= 50) {
-                        rotation_z -= field_370;
-                        field_370 += static_cast<double>(0.01f);
+                        rotation_z -= work_float_0;
+                        work_float_0 += static_cast<double>(0.01f);
                         velocity_y -= static_cast<double>(0.05f);
                         if (color_alpha >= 5) {
                             color_alpha -= 5;
@@ -1742,7 +1742,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                     position_y = static_cast<float>(velocity_y*0.25+position_y);
-                    rotation_z = field_370+rotation_z;
+                    rotation_z = work_float_0+rotation_z;
                     scale_x += static_cast<double>(0.02f);
                     scale_y = scale_x;
                     if (sequence_time >= 0) {
@@ -1759,7 +1759,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.995f);
                 MOVE();
-                rotation_z = field_370+rotation_z;
+                rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.001f);
                 scale_y = scale_x;
                 if (sequence_time >= 0) {
@@ -1787,8 +1787,8 @@ void PatchouliObjectUpdateView::update_action_state()
                     advance_six(0);
                     advance_phase(0);
                     if (sequence_time >= 50) {
-                        rotation_z -= field_370;
-                        field_370 += static_cast<double>(0.01f);
+                        rotation_z -= work_float_0;
+                        work_float_0 += static_cast<double>(0.01f);
                         velocity_y -= static_cast<double>(0.05f);
                         if (color_alpha >= 5) {
                             color_alpha -= 5;
@@ -1841,8 +1841,8 @@ void PatchouliObjectUpdateView::update_action_state()
                             return;
                         }
                         owner_character->collision_result = collision;
-                        if (collision_result != 0 && remaining_hits > 0 && ++word_366 >= 8) {
-                            word_366 = 0;
+                        if (collision_result != 0 && remaining_hits > 0 && ++work_short_1 >= 8) {
+                            work_short_1 = 0;
                             collision_result = 0;
                         }
                         scale_x += static_cast<double>(0.1f);
@@ -1851,15 +1851,15 @@ void PatchouliObjectUpdateView::update_action_state()
                         sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         spawn_params[1] -= 3.0;
                         if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
-                        field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
-                        field_374 = velocity_y+field_374;
-                        position_x = owner_character->position_x+field_370;
-                        position_y = owner_character->position_y+field_374;
+                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        work_float_1 = velocity_y+work_float_1;
+                        position_x = owner_character->position_x+work_float_0;
+                        position_y = owner_character->position_y+work_float_1;
                         break;
                     }
                 case 6:
                     {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         short action = owner_character->current_action;
                         if (action == 305 && owner_character->frame_index >= 5 && owner_character->frame_index <= 12) {
                             facing = owner_character->facing;
@@ -1907,10 +1907,10 @@ void PatchouliObjectUpdateView::update_action_state()
                         sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         spawn_params[1] -= 3.0;
                         if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
-                        field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
-                        field_374 = velocity_y+field_374;
-                        position_x = owner_character->position_x+field_370;
-                        position_y = owner_character->position_y+field_374;
+                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        work_float_1 = velocity_y+work_float_1;
+                        position_x = owner_character->position_x+work_float_0;
+                        position_y = owner_character->position_y+work_float_1;
                         if (owner_character->hit_stop > 0) return;
                         break;
                     }
@@ -1976,17 +1976,17 @@ void PatchouliObjectUpdateView::update_action_state()
                             }
                         }
                         sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                        field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
-                        field_374 = velocity_y+field_374;
+                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        work_float_1 = velocity_y+work_float_1;
                         spawn_params[1] *= static_cast<double>(0.6f);
-                        position_relative_to_owner(static_cast<int>(field_370)+34, static_cast<int>(field_374)+122);
+                        position_relative_to_owner(static_cast<int>(work_float_0)+34, static_cast<int>(work_float_1)+122);
                         break;
                     }
                 case 13:
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
-                    if (field_370 < 0.5f) field_370 = 0.5f;
-                    rotation_z = field_370+rotation_z;
+                    if (work_float_0 < 0.5f) work_float_0 = 0.5f;
+                    rotation_z = work_float_0+rotation_z;
                     scale_x += static_cast<double>(0.03f);
                     scale_y = scale_x;
                     if (color_alpha > 10) {
@@ -2001,7 +2001,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (frame_index == 0 && frame_timer == 0 && word_364 == 0) retire();
+                if (frame_index == 0 && frame_timer == 0 && work_short_0 == 0) retire();
                 return;
             }
         }
@@ -2077,9 +2077,9 @@ void PatchouliObjectUpdateView::update_action_state()
                 advance_phase(5);
                 break;
             case 3:
-                scale_x = field_370+scale_x;
+                scale_x = work_float_0+scale_x;
                 scale_y = scale_x;
-                field_370 *= static_cast<double>(0.9f);
+                work_float_0 *= static_cast<double>(0.9f);
                 if (color_alpha >= 8) {
                     color_alpha -= 8;
                     color_green -= 8;
@@ -2090,7 +2090,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 4:
-                if (sequence_time >= word_364) {
+                if (sequence_time >= work_short_0) {
                     if (color_alpha >= 8) {
                         color_alpha -= 8;
                         color_green -= 8;
@@ -2115,8 +2115,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 spawn_params[1] *= static_cast<double>(0.9f);
-                rotation_z = field_370+rotation_z;
-                field_370 *= static_cast<double>(0.97f);
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= static_cast<double>(0.97f);
                 position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
                 position_y = static_cast<float>(velocity_y*static_cast<double>(0.2f)+position_y);
                 break;
@@ -2202,11 +2202,11 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 case 3:
                     {
-                        scale_x = field_370+scale_x;
+                        scale_x = work_float_0+scale_x;
                         scale_y = scale_x;
                         velocity_y -= static_cast<double>(0.3f);
-                        field_370 -= static_cast<double>(0.3f);
-                        if (field_370 < 0.05f) field_370 = 0.05f;
+                        work_float_0 -= static_cast<double>(0.3f);
+                        if (work_float_0 < 0.05f) work_float_0 = 0.05f;
                         if (sequence_time >= 10) {
                             if (color_alpha >= 15) {
                                 color_alpha -= 15;
@@ -2232,16 +2232,16 @@ void PatchouliObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 rotation_z -= 15.0;
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     scale_x += static_cast<double>(0.1f);
                     if (scale_x >= 1.0f) scale_x = 1.0f;
                     scale_y = scale_x;
                     if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y+100.0);
-                    } else word_364 = 1;
+                    } else work_short_0 = 1;
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
                     if (scale_x <= 0.0f) {
@@ -2252,16 +2252,16 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 1:
                 rotation_z += 15.0;
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     scale_x += static_cast<double>(0.1f);
                     if (scale_x >= 1.0f) scale_x = 1.0f;
                     scale_y = scale_x;
                     if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
                         position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time*6.0-spawn_params[0]))*150.0*static_cast<double>(facing)+owner_character->position_x);
                         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*6.0-spawn_params[0]))*150.0+(owner_character->position_y+100.0));
-                    } else word_364 = 1;
+                    } else work_short_0 = 1;
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
                     if (scale_x <= 0.0f) {
@@ -2272,16 +2272,16 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 2:
                 rotation_z -= 20.0;
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     scale_x += static_cast<double>(0.1f);
                     if (scale_x >= 1.0f) scale_x = 1.0f;
                     scale_y = scale_x;
                     if (owner_character->current_action == 602 && owner_character->sequence_index == 1) {
                         position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(-spawn_params[0]-sequence_time*9.0))*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
                         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(-spawn_params[0]-sequence_time*9.0))*spawn_params[1]+(owner_character->position_y+100.0));
-                    } else word_364 = 1;
+                    } else work_short_0 = 1;
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
                     if (scale_x <= 0.0f) {
@@ -2291,8 +2291,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 3:
-                rotation_z -= field_370;
-                field_370 *= static_cast<double>(0.98f);
+                rotation_z -= work_float_0;
+                work_float_0 *= static_cast<double>(0.98f);
                 scale_x += static_cast<double>(0.005f);
                 scale_y = scale_x;
                 if (color_alpha >= 15) {
@@ -2353,10 +2353,10 @@ void PatchouliObjectUpdateView::update_action_state()
                     break;
                 }
             case 1:
-                if (word_364 == 0) {
-                    scale_x = static_cast<float>((1.0-field_370)*25.0+1.0);
+                if (work_short_0 == 0) {
+                    scale_x = static_cast<float>((1.0-work_float_0)*25.0+1.0);
                     scale_y = scale_x;
-                    field_370 *= static_cast<double>(0.95f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     int lower = static_cast<int>(scale_x*-70.0);
                     publish_bounds_descriptor(lower, static_cast<int>(scale_x*70.0), static_cast<int>(scale_x*70.0), lower, 0, 0, 0);
                     advance_six(0);
@@ -2381,8 +2381,8 @@ void PatchouliObjectUpdateView::update_action_state()
                         ;
                         spawn_unparented(853, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    if (collision_result != 0 && ++word_366 >= 3) {
-                        word_366 = 0;
+                    if (collision_result != 0 && ++work_short_1 >= 3) {
+                        work_short_1 = 0;
                         collision_result = 0;
                     }
                     if (color_alpha >= 196) {
@@ -2395,9 +2395,9 @@ void PatchouliObjectUpdateView::update_action_state()
                         color_blue = 196;
                     }
                     if (owner_character->current_action == 603 && owner_character->sequence_index == 1) position_x = static_cast<float>(static_cast<double>(20*owner_character->facing)+owner_character->position_x);
-                    else word_364 = 1;
+                    else work_short_0 = 1;
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     remaining_hits = 0;
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
@@ -2438,19 +2438,19 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 4:
-                rotation_z = field_378+rotation_z;
-                if (word_364 == 0) {
-                    scale_y = static_cast<float>((1.0-field_374)*field_370);
-                    field_374 *= static_cast<double>(0.9f);
-                    if (!parent_object) word_364 = 1;
+                rotation_z = work_float_2+rotation_z;
+                if (work_short_0 == 0) {
+                    scale_y = static_cast<float>((1.0-work_float_1)*work_float_0);
+                    work_float_1 *= static_cast<double>(0.9f);
+                    if (!parent_object) work_short_0 = 1;
                     else {
                         position_x = parent_object->position_x;
                         position_y = parent_object->position_y;
-                        if (parent_object->word_364 == 1) word_364 = 1;
+                        if (parent_object->work_short_0 == 1) work_short_0 = 1;
                     }
                 }
-                if (word_364 == 1) {
-                    field_378 *= static_cast<double>(0.98f);
+                if (work_short_0 == 1) {
+                    work_float_2 *= static_cast<double>(0.98f);
                     scale_y *= static_cast<double>(0.85f);
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
@@ -2485,7 +2485,7 @@ void PatchouliObjectUpdateView::update_action_state()
                     position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(facing)+parent_object->position_x);
                     position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+parent_object->position_y);
                     spawn_params[1] *= static_cast<double>(0.95f);
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (color_alpha <= 235) {
                             color_alpha += 20;
                             color_green += 20;
@@ -2495,9 +2495,9 @@ void PatchouliObjectUpdateView::update_action_state()
                             color_green = 255;
                             color_blue = 255;
                         }
-                        if (sequence_time >= 30) word_364 = 1;
+                        if (sequence_time >= 30) work_short_0 = 1;
                     }
-                    if (word_364 == 1) {
+                    if (work_short_0 == 1) {
                         if (color_alpha >= 5) {
                             color_alpha -= 5;
                             color_green -= 5;
@@ -2533,15 +2533,15 @@ void PatchouliObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 rotation_z -= 1.0;
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (owner_character->current_action != 604 || owner_character->sequence_index >= 3) {
-                        word_364 = 2;
+                        work_short_0 = 2;
                         return;
                     }
-                    scale_x = static_cast<float>((1.0-field_370)*2.0);
+                    scale_x = static_cast<float>((1.0-work_float_0)*2.0);
                     scale_y = scale_x;
-                    field_370 *= static_cast<double>(0.97f);
-                    if (field_370 <= 0.01f) field_370 = 0.0f;
+                    work_float_0 *= static_cast<double>(0.97f);
+                    if (work_float_0 <= 0.01f) work_float_0 = 0.0f;
                     position_relative_to_owner(0, 0);
                     short phase = owner_character->sequence_index;
                     if (phase == 1 || phase == 2) {
@@ -2550,7 +2550,7 @@ void PatchouliObjectUpdateView::update_action_state()
                             packet[0] = RF(360);
                             packet[1] = static_cast<float>(static_cast<double>(RF(250))+50.0);
                             packet[2] = 4.0f;
-                            if (word_366%2 == 0) {
+                            if (work_short_1%2 == 0) {
                                 if (packet[0] <= 180.0f) spawn_parented(854, position_x, position_y, 1, 1, packet, 3);
                                 else spawn_parented(854, position_x, position_y, 1, -1, packet, 3);
                             } else {
@@ -2558,20 +2558,20 @@ void PatchouliObjectUpdateView::update_action_state()
                                 else spawn_parented(854, position_x, position_y, -1, -1, packet, 3);
                             }
                             owner_character->dispatch_character_wave_handle(56);
-                            ++word_366;
+                            ++work_short_1;
                         }
                         if (sequence_time%20 == 0) {
                             float packet[3] = {
                                 RF(360), 0.0f, 3.0f
                             }
                             ;
-                            if (word_368%2 == 0) spawn_parented(854, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
+                            if (work_short_2%2 == 0) spawn_parented(854, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                             else spawn_parented(854, position_x, position_y, static_cast<unsigned char>(-static_cast<unsigned char>(facing)), 1, packet, 3);
-                            ++word_368;
+                            ++work_short_2;
                         }
                     }
                 }
-                if (word_364 == 2) {
+                if (work_short_0 == 2) {
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                         color_green -= 10;
@@ -2589,13 +2589,13 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                     rotation_z = parent_object->rotation_z;
-                    if (parent_object->word_364 == 0) {
+                    if (parent_object->work_short_0 == 0) {
                         scale_x = parent_object->scale_x;
                         scale_y = scale_x;
                         position_relative_to_owner(0, 0);
                         color_alpha = static_cast<unsigned char>(static_cast<int>(127.0-lookup_orientation_cosine_quantized_abs(static_cast<float>(4*sequence_time))*127.0));
                     }
-                    if (parent_object->word_364 == 2) {
+                    if (parent_object->work_short_0 == 2) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                             color_green -= 10;
@@ -2614,12 +2614,12 @@ void PatchouliObjectUpdateView::update_action_state()
                         return;
                     }
                     rotation_z = -parent_object->rotation_z;
-                    if (parent_object->word_364 == 0) {
+                    if (parent_object->work_short_0 == 0) {
                         scale_x = parent_object->scale_x;
                         scale_y = scale_x;
                         position_relative_to_owner(0, 0);
                     }
-                    if (parent_object->word_364 == 2) {
+                    if (parent_object->work_short_0 == 2) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                             color_green -= 10;
@@ -2635,8 +2635,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 if (parent_object) {
                     scale_x = parent_object->scale_x;
                     scale_y = scale_x;
-                    rotation_z = field_370+rotation_z;
-                    if (word_364 == 0) {
+                    rotation_z = work_float_0+rotation_z;
+                    if (work_short_0 == 0) {
                         if (color_alpha <= 235) {
                             color_alpha += 20;
                             color_green += 20;
@@ -2646,12 +2646,12 @@ void PatchouliObjectUpdateView::update_action_state()
                             color_green = 255;
                             color_red = 255;
                             sequence_time = 0;
-                            word_364 = 1;
+                            work_short_0 = 1;
                             return;
                         }
                     }
-                    if (word_364 == 1 && sequence_time >= 40) word_364 = 2;
-                    if (word_364 == 2) {
+                    if (work_short_0 == 1 && sequence_time >= 40) work_short_0 = 2;
+                    if (work_short_0 == 2) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                             color_green -= 10;
@@ -2662,7 +2662,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                     }
                 } else {
-                    rotation_z = field_370+rotation_z;
+                    rotation_z = work_float_0+rotation_z;
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                         color_green -= 10;
@@ -2687,8 +2687,8 @@ void PatchouliObjectUpdateView::update_action_state()
                     draw_layer = (static_cast<int>(spawn_params[0])%360 <= 180) ? 1 : -1;
                     advance_six(0);
                     advance_phase(0);
-                    if (collision_result != 0 && ++word_364 >= 6) {
-                        word_364 = 0;
+                    if (collision_result != 0 && ++work_short_0 >= 6) {
+                        work_short_0 = 0;
                         remaining_hits = 1;
                         collision_result = 0;
                     }
@@ -2827,33 +2827,33 @@ void PatchouliObjectUpdateView::update_action_state()
             case 4:
                 {
                     spawn_params[0] += 2.0;
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (owner_character->word_7a4 <= 0) {
-                            word_364 = 3;
+                            work_short_0 = 3;
                             return;
                         }
                         if (color_alpha < 245) color_alpha += 10;
                         else {
                             color_alpha = 255;
-                            word_364 = 1;
+                            work_short_0 = 1;
                         }
                         if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
                         else draw_layer = 1;
-                        spawn_params[1] = static_cast<float>(150.0-field_378*150.0);
-                        field_378 *= static_cast<double>(0.98f);
+                        spawn_params[1] = static_cast<float>(150.0-work_float_2*150.0);
+                        work_float_2 *= static_cast<double>(0.98f);
                         double orbitX = lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
                         position_x = static_cast<float>(orbitX*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
                         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(0.2f)+(owner_character->position_y+100.0));
                     }
-                    if (word_364 == 1) {
+                    if (work_short_0 == 1) {
                         if (owner_character->word_7a4 <= 0) {
-                            word_364 = 3;
+                            work_short_0 = 3;
                             return;
                         }
                         if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
                         else draw_layer = 1;
-                        spawn_params[1] = static_cast<float>(150.0-field_378*150.0);
-                        field_378 *= static_cast<double>(0.95f);
+                        spawn_params[1] = static_cast<float>(150.0-work_float_2*150.0);
+                        work_float_2 *= static_cast<double>(0.95f);
                         double orbitX = lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
                         position_x = static_cast<float>(orbitX*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
                         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(0.2f)+(owner_character->position_y+100.0));
@@ -2881,17 +2881,17 @@ void PatchouliObjectUpdateView::update_action_state()
                             spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                             owner_character->dispatch_character_wave_handle(60);
                             color_alpha = 0;
-                            word_366 = 0;
-                            word_364 = 2;
+                            work_short_1 = 0;
+                            work_short_0 = 2;
                         }
                     }
-                    if (word_364 == 2) {
+                    if (work_short_0 == 2) {
                         if (owner_character->word_7a4 <= 0) {
-                            word_364 = 3;
+                            work_short_0 = 3;
                             return;
                         }
-                        if (++word_366 >= 210) {
-                            word_366 = 0;
+                        if (++work_short_1 >= 210) {
+                            work_short_1 = 0;
                             float packet[3];
                             for (int count = 0;count < 8;++count) {
                                 packet[0] = RF(360);
@@ -2904,17 +2904,17 @@ void PatchouliObjectUpdateView::update_action_state()
                             packet[2] = static_cast<float>(sequence_index+10.0);
                             spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                             color_alpha = 255;
-                            word_364 = 1;
+                            work_short_0 = 1;
                         }
                         if (lookup_orientation_sine_quantized_abs(-spawn_params[0]) >= 0.0) draw_layer = -1;
                         else draw_layer = 1;
-                        spawn_params[1] = static_cast<float>(100.0-field_378*100.0);
-                        field_378 *= static_cast<double>(0.95f);
+                        spawn_params[1] = static_cast<float>(100.0-work_float_2*100.0);
+                        work_float_2 *= static_cast<double>(0.95f);
                         double orbitX = lookup_orientation_cosine_quantized_abs(-spawn_params[0]);
                         position_x = static_cast<float>(orbitX*spawn_params[1]*static_cast<double>(facing)+owner_character->position_x);
                         position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(0.2f)+(owner_character->position_y+100.0));
                     }
-                    if (word_364 == 3) {
+                    if (work_short_0 == 3) {
                         float packet[3];
                         for (int count = 0;count < 8;++count) {
                             packet[0] = RF(360);
@@ -2973,13 +2973,13 @@ void PatchouliObjectUpdateView::update_action_state()
             case 17:
             case 18:
             case 19:
-                if (owner_character->health <= 0) word_364 = 2;
-                if (word_364 == 0) {
+                if (owner_character->health <= 0) work_short_0 = 2;
+                if (work_short_0 == 0) {
                     spawn_params[1] *= static_cast<double>(0.8f);
                     turn_heading(0.0f, 0.25f, 100.0f);
                     if (spawn_params[1] <= 0.1f) {
                         spawn_params[1] = 0.0f;
-                        word_364 = 1;
+                        work_short_0 = 1;
                         turn_heading(0.0f, 360.0f, 100.0f);
                         if (sequence_index == 15) replace_secondary(994, 10.0f, 15, 1, 2);
                         if (sequence_index == 16) replace_secondary(991, 10.0f, 15, 1, 2);
@@ -2988,17 +2988,17 @@ void PatchouliObjectUpdateView::update_action_state()
                         if (sequence_index == 19) replace_secondary(995, 10.0f, 15, 1, 2);
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     spawn_params[1] += 0.75;
                     if (spawn_params[1] >= 30.0f) spawn_params[1] = 30.0f;
                     turn_heading(0.0f, 0.5f, 100.0f);
-                    if (remaining_hits <= 0) word_364 = 2;
+                    if (remaining_hits <= 0) work_short_0 = 2;
                     if (position_x > 1480.0f || position_x < -200.0 || position_y > 1000.0 || position_y < -300.0) {
                         retire();
                         return;
                     }
                 }
-                if (word_364 == 2) {
+                if (work_short_0 == 2) {
                     float packet[3];
                     for (int count = 0;count < 4;++count) {
                         packet[0] = RF(360);
@@ -3048,17 +3048,17 @@ void PatchouliObjectUpdateView::update_action_state()
                             scale_y = scale_x;
                         }
                         if (frame_index == 1) {
-                            scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0))*field_370+1.0);
-                            scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0+90.0))*field_370+1.0);
+                            scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0))*work_float_0+1.0);
+                            scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0+90.0))*work_float_0+1.0);
                             scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*static_cast<double>(0.1f)+scale_x);
                             scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0+90.0))*static_cast<double>(0.1f)+scale_y);
-                            if (field_370 > 0.0f) {
-                                field_370 -= static_cast<double>(0.025f);
-                                if (field_370 < 0.0f) field_370 = 0.0f;
+                            if (work_float_0 > 0.0f) {
+                                work_float_0 -= static_cast<double>(0.025f);
+                                if (work_float_0 < 0.0f) work_float_0 = 0.0f;
                             }
-                            if (word_366 != health) {
-                                word_366 = health;
-                                field_370 = 0.3f;
+                            if (work_short_1 != health) {
+                                work_short_1 = health;
+                                work_float_0 = 0.3f;
                             }
                             if (static_cast<double>(health) < -3000.0) {
                                 owner_character->dispatch_character_wave_handle(13);
@@ -3111,7 +3111,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 velocity_x *= static_cast<double>(0.98f);
                 break;
             case 3:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     advance_six(0);
                     advance_phase(3);
                     if (scale_x < 1.0f) {
@@ -3123,7 +3123,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         scale_y = scale_x;
                     }
                     if (owner_character->health <= 0 || collision_result != 0) {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         float packet[3];
                         for (float index = 0.0f;index < 4.0f;index += 1.0) {
                             packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
@@ -3133,7 +3133,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                     }
                     if (position_x < 0.0f || position_x > 1280.0 || position_y < 0.0f || position_y > 900.0) {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         float packet[3];
                         for (float index = 0.0f;index < 4.0f;index += 1.0) {
                             packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
@@ -3161,7 +3161,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     scale_x += static_cast<double>(0.2f);
@@ -3175,8 +3175,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 5:
-                if (word_364 == 0 && (owner_character->health <= 0 || collision_result != 0 || sequence_time >= 120)) {
-                    word_364 = 1;
+                if (work_short_0 == 0 && (owner_character->health <= 0 || collision_result != 0 || sequence_time >= 120)) {
+                    work_short_0 = 1;
                     float packet[3];
                     for (float index = 0.0f;index < 3.0f;index += 1.0) {
                         packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
@@ -3185,7 +3185,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     scale_x += static_cast<double>(0.2f);
@@ -3222,15 +3222,15 @@ void PatchouliObjectUpdateView::update_action_state()
             case 0:
             case 1:
                 {
-                    position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(facing)+field_370);
-                    position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*(spawn_params[1]*static_cast<double>(0.15f))+field_374);
+                    position_x = static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*static_cast<double>(facing)+work_float_0);
+                    position_y = static_cast<float>(lookup_orientation_sine_quantized_abs(-spawn_params[0])*(spawn_params[1]*static_cast<double>(0.15f))+work_float_1);
                     double scale = 2.0-lookup_orientation_cosine_quantized_abs(static_cast<float>(6*sequence_time));
                     scale_x = static_cast<float>(scale);
                     scale_y = scale_x;
                     spawn_params[0] -= 3.0;
-                    spawn_params[1] = static_cast<float>(field_378+static_cast<double>(1.7f)+spawn_params[1]);
-                    field_374 += 2.0;
-                    field_378 *= static_cast<double>(0.95f);
+                    spawn_params[1] = static_cast<float>(work_float_2+static_cast<double>(1.7f)+spawn_params[1]);
+                    work_float_1 += 2.0;
+                    work_float_2 *= static_cast<double>(0.95f);
                     int phaseAge = sequence_time%60;
                     if (phaseAge == 30 || phaseAge == 33 || phaseAge == 36 || phaseAge == 39 || phaseAge == 42 || phaseAge == 45) {
                         float packet[3] = {
@@ -3272,9 +3272,9 @@ void PatchouliObjectUpdateView::update_action_state()
                     position_x = parent_object->position_x;
                     position_y = parent_object->position_y;
                 }
-                scale_x = static_cast<float>(2.0-field_370);
+                scale_x = static_cast<float>(2.0-work_float_0);
                 scale_y = scale_x;
-                field_370 *= static_cast<double>(0.98f);
+                work_float_0 *= static_cast<double>(0.98f);
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -3320,9 +3320,9 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 8:
             case 9:
-                scale_x = static_cast<float>(2.5-field_370*1.5);
+                scale_x = static_cast<float>(2.5-work_float_0*1.5);
                 scale_y = scale_x;
-                field_370 *= static_cast<double>(0.94f);
+                work_float_0 *= static_cast<double>(0.94f);
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                 } else {
@@ -3349,32 +3349,32 @@ void PatchouliObjectUpdateView::update_action_state()
     case 860:
         {
             if (sequence_index == 0) {
-                if (word_364 == 0) {
-                    scale_x = static_cast<float>(1.0-field_370*0.75);
-                    field_370 *= static_cast<double>(0.92f);
+                if (work_short_0 == 0) {
+                    scale_x = static_cast<float>(1.0-work_float_0*0.75);
+                    work_float_0 *= static_cast<double>(0.92f);
                     if (color_alpha <= 250) color_alpha += 5;
                     else {
                         color_alpha = 255;
                         scale_x = 1.0f;
-                        word_364 = 1;
+                        work_short_0 = 1;
                     }
                 }
-                if (word_364 == 1) {
-                    field_374 += 1.0;
-                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(field_370)*static_cast<double>(0.1f)+1.0);
-                    ++word_366;
+                if (work_short_0 == 1) {
+                    work_float_1 += 1.0;
+                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_0)*static_cast<double>(0.1f)+1.0);
+                    ++work_short_1;
                     if (opponent->health <= 0) {
-                        word_364 = 2;
+                        work_short_0 = 2;
                         return;
                     }
                     PatchouliUpdateFighterView *owner = owner_character;
-                    if (owner->health <= 0 || word_366 >= 480 || (owner->current_action >= 600 && owner->current_action <= 699 && (owner->current_action != 610 || owner->sequence_index == 0))) {
-                        word_364 = 2;
+                    if (owner->health <= 0 || work_short_1 >= 480 || (owner->current_action >= 600 && owner->current_action <= 699 && (owner->current_action != 610 || owner->sequence_index == 0))) {
+                        work_short_0 = 2;
                         return;
                     }
                     if (absolute_scalar_float(owner->position_x-position_x) <= 100.0f) owner->spirit += 10;
                 }
-                if (word_364 == 2) {
+                if (work_short_0 == 2) {
                     scale_x *= static_cast<double>(0.97f);
                     if (color_alpha >= 5) {
                         color_alpha -= 5;
@@ -3448,25 +3448,25 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     int lower = static_cast<int>(scale_x*-20.0);
                     publish_bounds_descriptor(lower, static_cast<int>(scale_x*20.0), static_cast<int>(scale_x*20.0), lower, 0, 0, 0);
                     if (owner_character->health <= 0) {
-                        word_364 = 2;
+                        work_short_0 = 2;
                         return;
                     }
-                    field_374 += static_cast<double>(0.2f);
-                    if (field_374 > 2.0f) field_374 = 2.0f;
+                    work_float_1 += static_cast<double>(0.2f);
+                    if (work_float_1 > 2.0f) work_float_1 = 2.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y += field_374;
+                    velocity_y += work_float_1;
                     spawn_params[1] *= static_cast<double>(0.98f);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
                     advance_six(0);
                     advance_phase(3);
-                    if (sequence_time >= word_36a || remaining_hits <= 0) {
-                        word_364 = 2;
+                    if (sequence_time >= work_short_3 || remaining_hits <= 0) {
+                        work_short_0 = 2;
                         return;
                     }
                     scale_x += static_cast<double>(0.05f);
@@ -3486,11 +3486,11 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                     }
                 }
-                if (word_364 == 2) {
+                if (work_short_0 == 2) {
                     velocity_x *= static_cast<double>(0.9f);
                     velocity_y = static_cast<float>(static_cast<double>(0.9f)*velocity_y);
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
                     remaining_hits = 0;
                     if (color_green >= 10) {
                         color_green -= 10;
@@ -3508,14 +3508,14 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 1:
                 {
-                    field_374 += static_cast<double>(0.2f);
-                    if (field_374 > 2.0f) field_374 = 2.0f;
+                    work_float_1 += static_cast<double>(0.2f);
+                    if (work_float_1 > 2.0f) work_float_1 = 2.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y += field_374;
+                    velocity_y += work_float_1;
                     spawn_params[1] *= static_cast<double>(0.92f);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                     } else {
@@ -3531,25 +3531,25 @@ void PatchouliObjectUpdateView::update_action_state()
                     retire();
                     return;
                 }
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     int lower = static_cast<int>(scale_x*-20.0);
                     publish_bounds_descriptor(lower, static_cast<int>(scale_x*20.0), static_cast<int>(scale_x*20.0), lower, 0, 0, 0);
                     if (owner_character->health <= 0) {
-                        word_364 = 2;
+                        work_short_0 = 2;
                         return;
                     }
-                    field_374 += static_cast<double>(0.2f);
-                    if (field_374 > 2.0f) field_374 = 2.0f;
+                    work_float_1 += static_cast<double>(0.2f);
+                    if (work_float_1 > 2.0f) work_float_1 = 2.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y += field_374;
+                    velocity_y += work_float_1;
                     spawn_params[1] *= static_cast<double>(0.98f);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
                     advance_six(0);
                     advance_phase(3);
                     if (sequence_time >= 75 || remaining_hits <= 0) {
-                        word_364 = 2;
+                        work_short_0 = 2;
                         return;
                     }
                     scale_x += static_cast<double>(0.05f);
@@ -3569,11 +3569,11 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                     }
                 }
-                if (word_364 == 2) {
+                if (work_short_0 == 2) {
                     velocity_x *= static_cast<double>(0.9f);
                     velocity_y = static_cast<float>(static_cast<double>(0.9f)*velocity_y);
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
                     remaining_hits = 0;
                     if (color_green >= 10) {
                         color_green -= 10;
@@ -3591,14 +3591,14 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 3:
                 {
-                    field_374 += static_cast<double>(0.2f);
-                    if (field_374 > 2.0f) field_374 = 2.0f;
+                    work_float_1 += static_cast<double>(0.2f);
+                    if (work_float_1 > 2.0f) work_float_1 = 2.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y += field_374;
+                    velocity_y += work_float_1;
                     spawn_params[1] *= static_cast<double>(0.92f);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.95f);
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                     } else {
@@ -3613,8 +3613,8 @@ void PatchouliObjectUpdateView::update_action_state()
             case 5:
                 velocity_x *= static_cast<double>(0.95f);
                 velocity_y *= static_cast<double>(0.95f);
-                rotation_z = field_370+rotation_z;
-                field_370 = static_cast<float>(static_cast<double>(0.95f)*field_370);
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 = static_cast<float>(static_cast<double>(0.95f)*work_float_0);
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                 } else {
@@ -3651,17 +3651,17 @@ void PatchouliObjectUpdateView::update_action_state()
                         scale_y = scale_x;
                     }
                     if (frame_index == 1) {
-                        scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0))*field_370+1.0);
-                        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0+90.0))*field_370+1.0);
+                        scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0))*work_float_0+1.0);
+                        scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*12.0+90.0))*work_float_0+1.0);
                         scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0))*static_cast<double>(0.1f)+scale_x);
                         scale_y = static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3.0+90.0))*static_cast<double>(0.1f)+scale_y);
-                        if (field_370 > 0.0f) {
-                            field_370 -= static_cast<double>(0.025f);
-                            if (field_370 < 0.0f) field_370 = 0.0f;
+                        if (work_float_0 > 0.0f) {
+                            work_float_0 -= static_cast<double>(0.025f);
+                            if (work_float_0 < 0.0f) work_float_0 = 0.0f;
                         }
-                        if (word_366 != health) {
-                            word_366 = health;
-                            field_370 = 0.3f;
+                        if (work_short_1 != health) {
+                            work_short_1 = health;
+                            work_float_0 = 0.3f;
                         }
                         int count;
                         float threshold;
@@ -3683,8 +3683,8 @@ void PatchouliObjectUpdateView::update_action_state()
                             threshold = -600.0f;
                             break;
                         }
-                        if (health < -500*word_368) {
-                            ++word_368;
+                        if (health < -500*work_short_2) {
+                            ++work_short_2;
                             for (int i = 0;i < count;++i) {
                                 float packet[3];
                                 packet[0] = RF(360);
@@ -3736,7 +3736,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 velocity_x *= static_cast<double>(0.98f);
                 break;
             case 3:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     advance_six(0);
                     advance_phase(3);
                     if (scale_x < 1.0f) {
@@ -3748,7 +3748,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         scale_y = scale_x;
                     }
                     if (owner_character->health <= 0 || collision_result != 0) {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         float packet[3];
                         for (float index = 0.0f;index < 4.0f;index += 1.0) {
                             packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
@@ -3758,7 +3758,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                     }
                     if (position_x < 0.0f || position_x > 1280.0 || position_y < 0.0f || position_y > 900.0) {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         float packet[3];
                         for (float index = 0.0f;index < 4.0f;index += 1.0) {
                             packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
@@ -3786,7 +3786,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     scale_x += static_cast<double>(0.2f);
@@ -3800,8 +3800,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 5:
-                if (word_364 == 0 && (owner_character->health <= 0 || collision_result != 0 || sequence_time >= 120)) {
-                    word_364 = 1;
+                if (work_short_0 == 0 && (owner_character->health <= 0 || collision_result != 0 || sequence_time >= 120)) {
+                    work_short_0 = 1;
                     float packet[3];
                     for (float index = 0.0f;index < 3.0f;index += 1.0) {
                         packet[0] = static_cast<float>(static_cast<double>(RF(60))+index*90.0);
@@ -3810,7 +3810,7 @@ void PatchouliObjectUpdateView::update_action_state()
                         spawn_unparented(910, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*60.0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*60.0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     scale_x += static_cast<double>(0.2f);
@@ -3845,11 +3845,11 @@ void PatchouliObjectUpdateView::update_action_state()
         {
             switch (sequence_index) {
             case 0:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     rotation_y *= static_cast<double>(0.8f);
                     if (rotation_y <= 1.0f) {
                         rotation_y = 0.0f;
-                        word_364 = 1;
+                        work_short_0 = 1;
                         float packet[3];
                         if (spawn_params[3] == 0.0f) {
                             packet[0] = 0.0f;
@@ -3864,11 +3864,11 @@ void PatchouliObjectUpdateView::update_action_state()
                         }
                     }
                     if (owner_character->health <= 0) {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         return;
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     draw_layer = 1;
                     scale_x += static_cast<double>(0.1f);
                     scale_y = scale_x;
@@ -3881,7 +3881,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 1:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (sequence_time >= 90 || owner_character->health <= 0) {
                         float packet[3] = {
                             0.0f, 0.0f, 3.0f
@@ -3941,7 +3941,7 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
                 break;
             case 2:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (sequence_time >= 90) {
                         float packet[3] = {
                             0.0f, 0.0f, 5.0f
@@ -4024,37 +4024,37 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 7:
             case 8:
-                if (word_364 <= 2) {
+                if (work_short_0 <= 2) {
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (owner_character->health <= 0) {
                         remaining_hits = 0;
                         scale_x *= 3.0;
                         scale_y = static_cast<float>(3.0*scale_y);
-                        word_364 = 3;
+                        work_short_0 = 3;
                         return;
                     }
                 }
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     spawn_params[1] *= static_cast<double>(0.9f);
                     if (spawn_params[1] <= 0.1f) {
                         spawn_params[1] = 0.0f;
-                        word_364 = 1;
+                        work_short_0 = 1;
                         return;
                     }
                 }
-                if (word_364 == 1 && ++word_366 >= 10) {
-                    word_364 = 2;
+                if (work_short_0 == 1 && ++work_short_1 >= 10) {
+                    work_short_0 = 2;
                     remaining_hits = 1;
                     turn_heading(0.0f, 360.0f, 100.0f);
                     spawn_params[0] = static_cast<float>(static_cast<double>(RF(30))-15.0+spawn_params[0]);
                     rotation_z = spawn_params[0];
-                    field_378 = 0.3f;
+                    work_float_2 = 0.3f;
                     return;
                 }
-                if (word_364 == 2) {
+                if (work_short_0 == 2) {
                     spawn_params[1] += 0.75;
-                    scale_x = field_378 + scale_x;
-                    field_378 = static_cast<float>(static_cast<double>(0.9f)*field_378);
+                    scale_x = work_float_2 + scale_x;
+                    work_float_2 = static_cast<float>(static_cast<double>(0.9f)*work_float_2);
                     scale_y *= static_cast<double>(0.95f);
                     if (scale_y < 0.25f) scale_y = 0.25f;
                     advance_six(1);
@@ -4062,11 +4062,11 @@ void PatchouliObjectUpdateView::update_action_state()
                         remaining_hits = 0;
                         scale_x *= 3.0;
                         scale_y = static_cast<float>(3.0*scale_y);
-                        word_364 = 3;
+                        work_short_0 = 3;
                         return;
                     }
                 }
-                if (word_364 == 3) {
+                if (work_short_0 == 3) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     scale_x = static_cast<float>(static_cast<double>(0.9f)*scale_x);
@@ -4088,8 +4088,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 {
                     spawn_params[1] *= static_cast<double>(0.95f);
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= static_cast<double>(0.9f);
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= static_cast<double>(0.9f);
                     scale_x *= static_cast<double>(0.99f);
                     scale_y = scale_x;
                     if (color_alpha >= 10) {

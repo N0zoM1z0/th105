@@ -159,11 +159,11 @@ public:
     SuikaUpdateOwnerView *owner_character;
     SuikaObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
+    short work_short_0;
+    short work_short_1;
     unsigned char pad_368[0x8];
-    float field_370;
-    float field_374;
+    float work_float_0;
+    float work_float_1;
 };
 
 #define SUIKA_UPD_CHECK(T, M, OFF) \
@@ -214,10 +214,10 @@ SUIKA_UPD_CHECK(SuikaObjectUpdateView, spawn_params, 0x340);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_344, 0x344);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, owner_character, 0x348);
 SUIKA_UPD_CHECK(SuikaObjectUpdateView, parent_object, 0x34c);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_364, 0x364);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, word_366, 0x366);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, field_370, 0x370);
-SUIKA_UPD_CHECK(SuikaObjectUpdateView, field_374, 0x374);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, work_short_0, 0x364);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, work_short_1, 0x366);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, work_float_0, 0x370);
+SUIKA_UPD_CHECK(SuikaObjectUpdateView, work_float_1, 0x374);
 
 #undef SUIKA_UPD_CHECK
 

@@ -24,9 +24,9 @@ struct AliceObjectFlightState {
     AliceObjectFlightState *owner_character;
     AliceObjectFlightState *parent_object;
     unsigned char unknown_350[0x20];
-    float x_delta_squared_370;
-    float y_delta_squared_374;
-    float target_distance_378;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
 
     unsigned char update_from_owner_and_target(short expected_state);
 };
@@ -36,6 +36,6 @@ typedef char CheckAliceObjectFlightOwnerOffset[
 typedef char CheckAliceObjectFlightTargetOffset[
     offsetof(AliceObjectFlightState, parent_object) == 0x34c ? 1 : -1];
 typedef char CheckAliceObjectFlightDistanceOffset[
-    offsetof(AliceObjectFlightState, target_distance_378) == 0x378 ? 1 : -1];
+    offsetof(AliceObjectFlightState, work_float_2) == 0x378 ? 1 : -1];
 
 } // namespace th105

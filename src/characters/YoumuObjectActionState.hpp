@@ -143,14 +143,14 @@ public:
     YoumuUpdateOwnerView *owner_character;
     YoumuObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
-    short word_368;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
     unsigned char pad_36a[0x6];
-    float field_370;
-    float field_374;
+    float work_float_0;
+    float work_float_1;
     unsigned char pad_378[0xc];
-    short word_384;
+    short graze_count;
 };
 
 #define YOUMU_UPD_CHECK(T, M, OFF) \
@@ -217,12 +217,12 @@ YOUMU_UPD_CHECK(YoumuObjectUpdateView, spawn_params, 0x340);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, word_344, 0x344);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, owner_character, 0x348);
 YOUMU_UPD_CHECK(YoumuObjectUpdateView, parent_object, 0x34c);
-YOUMU_UPD_CHECK(YoumuObjectUpdateView, word_364, 0x364);
-YOUMU_UPD_CHECK(YoumuObjectUpdateView, word_366, 0x366);
-YOUMU_UPD_CHECK(YoumuObjectUpdateView, word_368, 0x368);
-YOUMU_UPD_CHECK(YoumuObjectUpdateView, field_370, 0x370);
-YOUMU_UPD_CHECK(YoumuObjectUpdateView, field_374, 0x374);
-YOUMU_UPD_CHECK(YoumuObjectUpdateView, word_384, 0x384);
+YOUMU_UPD_CHECK(YoumuObjectUpdateView, work_short_0, 0x364);
+YOUMU_UPD_CHECK(YoumuObjectUpdateView, work_short_1, 0x366);
+YOUMU_UPD_CHECK(YoumuObjectUpdateView, work_short_2, 0x368);
+YOUMU_UPD_CHECK(YoumuObjectUpdateView, work_float_0, 0x370);
+YOUMU_UPD_CHECK(YoumuObjectUpdateView, work_float_1, 0x374);
+YOUMU_UPD_CHECK(YoumuObjectUpdateView, graze_count, 0x384);
 
 #undef YOUMU_UPD_CHECK
 

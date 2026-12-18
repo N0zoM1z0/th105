@@ -202,16 +202,16 @@ public:
     TenshiUpdateFighterView *owner_character;
     TenshiObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
-    short word_368;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
     unsigned char pad_36a[0x2];
-    short word_36c;
+    short work_short_4;
     unsigned char pad_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
 };
 
 #define TENSHI_UPD_CHECK(T, M, OFF) \
@@ -275,11 +275,11 @@ TENSHI_UPD_CHECK(TenshiObjectUpdateView, draw_layer, 0x33c);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, spawn_params, 0x340);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, owner_character, 0x348);
 TENSHI_UPD_CHECK(TenshiObjectUpdateView, parent_object, 0x34c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, word_364, 0x364);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, word_368, 0x368);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, word_36c, 0x36c);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, field_370, 0x370);
-TENSHI_UPD_CHECK(TenshiObjectUpdateView, field_37c, 0x37c);
+TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_short_0, 0x364);
+TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_short_2, 0x368);
+TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_short_4, 0x36c);
+TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_float_0, 0x370);
+TENSHI_UPD_CHECK(TenshiObjectUpdateView, work_float_3, 0x37c);
 
 #undef TENSHI_UPD_CHECK
 

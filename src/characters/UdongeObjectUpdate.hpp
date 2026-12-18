@@ -152,14 +152,14 @@ public:
     UdongeUpdateOwnerView *owner_character;
     UdongeObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
+    short work_short_0;
+    short work_short_1;
     unsigned char pad_368[0x4];
-    short word_36c;
+    short work_short_4;
     unsigned char pad_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
 };
 
 #define UDONGE_UPD_CHECK(T, M, OFF) \
@@ -207,12 +207,12 @@ UDONGE_UPD_CHECK(UdongeObjectUpdateView, lifetime_330, 0x330);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, spawn_params, 0x340);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, owner_character, 0x348);
 UDONGE_UPD_CHECK(UdongeObjectUpdateView, parent_object, 0x34c);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_364, 0x364);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_366, 0x366);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, word_36c, 0x36c);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, field_370, 0x370);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, field_374, 0x374);
-UDONGE_UPD_CHECK(UdongeObjectUpdateView, field_378, 0x378);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, work_short_0, 0x364);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, work_short_1, 0x366);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, work_short_4, 0x36c);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, work_float_0, 0x370);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, work_float_1, 0x374);
+UDONGE_UPD_CHECK(UdongeObjectUpdateView, work_float_2, 0x378);
 
 #undef UDONGE_UPD_CHECK
 

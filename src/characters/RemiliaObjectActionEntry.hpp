@@ -82,19 +82,19 @@ public:
     float *spawn_params;
     short word_344;
     unsigned char unknown_346[0x1e];
-    short word_364;
-    short word_366;
-    short word_368;
-    short word_36a;
-    short word_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
-    float field_380;
-    short word_384;
-    short word_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 };
 
 typedef char CheckRemiliaAux_x_e8[offsetof(RemiliaAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
@@ -110,9 +110,9 @@ typedef char CheckRemiliaObj_action_id_13c[offsetof(RemiliaObjectEntryView, curr
 typedef char CheckRemiliaObj_aux_154[offsetof(RemiliaObjectEntryView, aux_sprite) == 0x154 ? 1 : -1];
 typedef char CheckRemiliaObj_byte_17c[offsetof(RemiliaObjectEntryView, skill_index) == 0x17c ? 1 : -1];
 typedef char CheckRemiliaObj_params_340[offsetof(RemiliaObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
-typedef char CheckRemiliaObj_word_364[offsetof(RemiliaObjectEntryView, word_364) == 0x364 ? 1 : -1];
-typedef char CheckRemiliaObj_field_370[offsetof(RemiliaObjectEntryView, field_370) == 0x370 ? 1 : -1];
-typedef char CheckRemiliaObj_word_386[offsetof(RemiliaObjectEntryView, word_386) == 0x386 ? 1 : -1];
+typedef char CheckRemiliaObj_word_364[offsetof(RemiliaObjectEntryView, work_short_0) == 0x364 ? 1 : -1];
+typedef char CheckRemiliaObj_field_370[offsetof(RemiliaObjectEntryView, work_float_0) == 0x370 ? 1 : -1];
+typedef char CheckRemiliaObj_word_386[offsetof(RemiliaObjectEntryView, work_short_5) == 0x386 ? 1 : -1];
 
 int __cdecl selector_random_roll(int limit);
 

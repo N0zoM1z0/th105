@@ -15,19 +15,19 @@ void UdongeObjectEntryView::initialize_action_entry()
     float input_scale;
     velocity_x = 0;
     velocity_y = 0;
-    field_370 = 0;
-    field_374 = 0;
-    field_378 = 0;
-    field_37c = 0;
-    field_384 = 0;
-    field_380 = 0;
-    field_386 = 0;
+    work_float_0 = 0;
+    work_float_1 = 0;
+    work_float_2 = 0;
+    work_float_3 = 0;
+    graze_count = 0;
+    work_float_4 = 0;
+    work_short_5 = 0;
     remaining_hits = 0;
-    field_364 = 0;
-    field_366 = 0;
-    field_368 = 0;
-    field_36a = 0;
-    field_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800: {
         float payload[3];
@@ -75,7 +75,7 @@ void UdongeObjectEntryView::initialize_action_entry()
         if (sequence_index == 1 || sequence_index == 10 || sequence_index == 12)
             scale_y = scale_x = 0.2f;
         if (sequence_index == 2)
-            field_370 = 0.4f;
+            work_float_0 = 0.4f;
         if (sequence_index == 3) {
             ROUND_SCALE(100, 0.01f, 1.0);
         }
@@ -83,9 +83,9 @@ void UdongeObjectEntryView::initialize_action_entry()
             field_12c = random_float(360);
             rotation_x = 30.0-random_float(60);
             rotation_y = 30.0-random_float(60);
-            field_370 = random_float(8) + 4.0;
+            work_float_0 = random_float(8) + 4.0;
             float const product = random_float(8)*static_cast<double>(0.01f);
-            field_374 = product + static_cast<double>(0.04f);
+            work_float_1 = product + static_cast<double>(0.04f);
             ROUND_SCALE(100, 0.01f, 1.0);
         }
         return;
@@ -122,9 +122,9 @@ void UdongeObjectEntryView::initialize_action_entry()
             field_12c = random_float(360);
             rotation_x = 30.0-random_float(60);
             rotation_y = 30.0-random_float(60);
-            field_370 = random_float(8) + 4.0;
+            work_float_0 = random_float(8) + 4.0;
             float const product = random_float(15)*static_cast<double>(0.01f);
-            field_374 = product + static_cast<double>(0.1f);
+            work_float_1 = product + static_cast<double>(0.1f);
             ROUND_SCALE(100, 0.01f, 1.0);
         }
         return;
@@ -269,7 +269,7 @@ void UdongeObjectEntryView::initialize_action_entry()
         skill_index = 3;
         field_12c = spawn_params[0];
         acceleration_y = 0;
-        field_36c = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607));
+        work_short_4 = (*reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_character) + 0x607));
         SELECT();
         if (sequence_index == 2) {
             velocity_x = -4;
@@ -301,7 +301,7 @@ void UdongeObjectEntryView::initialize_action_entry()
             center_y = 80;
         }
         if (sequence_index == 5)
-            field_370 = 0.71f;
+            work_float_0 = 0.71f;
         field_12c = -spawn_params[0]*static_cast<signed char>(facing);
         return;
 
@@ -403,10 +403,10 @@ void UdongeObjectEntryView::initialize_action_entry()
             UNSPAWN(856, 1, 3);
         }
         if (sequence_index == 2)
-            field_370 = 0.3f;
+            work_float_0 = 0.3f;
         if (sequence_index >= 3 && sequence_index <= 6) {
             field_12c = random_float(360);
-            field_370 = 3.0-random_float(6);
+            work_float_0 = 3.0-random_float(6);
             ROUND_SCALE(10, 0.1f, 0.5);
             MOVE();
         }
@@ -417,9 +417,9 @@ void UdongeObjectEntryView::initialize_action_entry()
             ROUND_SCALE(4, 0.1f, 0.8f);
             field_12c = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         return;
     }
@@ -441,10 +441,10 @@ void UdongeObjectEntryView::initialize_action_entry()
             }
         }
         if (sequence_index == 2)
-            field_370 = 0.4f;
+            work_float_0 = 0.4f;
         if (sequence_index >= 3 && sequence_index <= 6) {
             field_12c = random_float(360);
-            field_370 = 3.0-random_float(6);
+            work_float_0 = 3.0-random_float(6);
             ROUND_SCALE(10, 0.1f, 0.5);
             MOVE();
         }
@@ -455,9 +455,9 @@ void UdongeObjectEntryView::initialize_action_entry()
             ROUND_SCALE(4, 0.1f, 0.8f);
             field_12c = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 9)
             remaining_hits = 1;
@@ -490,7 +490,7 @@ void UdongeObjectEntryView::initialize_action_entry()
         case 2:
             field_12c = random_float(360);
             SCALE(50, 0.01f, 1.0);
-            field_370 = random_float(20)*static_cast<double>(0.1f) - 1.0;
+            work_float_0 = random_float(20)*static_cast<double>(0.1f) - 1.0;
             return;
 
         case 3:
@@ -561,7 +561,7 @@ void UdongeObjectEntryView::initialize_action_entry()
         case 10:
             SCALE(10, 0.1f, 1.0);
             field_12c = random_float(360);
-            field_370 = 20.0-random_float(10);
+            work_float_0 = 20.0-random_float(10);
             return;
         }
         return;
@@ -599,14 +599,14 @@ void UdongeObjectEntryView::initialize_action_entry()
             field_12c = random_float(360);
             rotation_x = 30.0-random_float(60);
             rotation_y = 30.0-random_float(60);
-            field_370 = random_float(8) + 4.0;
+            work_float_0 = random_float(8) + 4.0;
             float const product = random_float(15)*static_cast<double>(0.01f);
-            field_374 = product + static_cast<double>(0.1f);
+            work_float_1 = product + static_cast<double>(0.1f);
             ROUND_SCALE(100, 0.01f, 1.0);
         }
         if (sequence_index == 8) {
             field_12c = random_float(360);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         return;
     }
@@ -647,7 +647,7 @@ void UdongeObjectEntryView::initialize_action_entry()
     case 911:
         SELECT();
         if (sequence_index == 0) {
-            field_374 = -atan2_degrees(static_cast<float>(opponent->position_y + 100.0-position_y), static_cast<float>((opponent->position_x-position_x)*static_cast<signed char>(facing)));
+            work_float_1 = -atan2_degrees(static_cast<float>(opponent->position_y + 100.0-position_y), static_cast<float>((opponent->position_x-position_x)*static_cast<signed char>(facing)));
         }
         if (sequence_index == 3) {
             field_12c = random_float(360);

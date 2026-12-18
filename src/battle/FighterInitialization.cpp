@@ -161,7 +161,7 @@ void Fighter::initialize_fighter_battle_state()
     untech_time = 0;
     value_4a0 = 0;
     limit = 0;
-    field_4a6 = 0;
+    graze_count = 0;
     field_4a4 = 0;
     unknown_490 = 0;
     store_byte(this, 0x47e, 0);

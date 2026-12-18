@@ -55,13 +55,13 @@ namespace th105 {
 #define RETURN_ON_ENTRY_PHASE(p) (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == (p))
 #define CURVED_FADE_VALUES() \
     { \
-        if (sequence_time >= word_364) FADE_GE(10); \
+        if (sequence_time >= work_short_0) FADE_GE(10); \
         SCALE(scale_x * D(0.995f)); \
-        field_370 += 0.25; \
+        work_float_0 += 0.25; \
         spawn_params[0] -= D(0.2f); \
         if (spawn_params[0] < D(0.2f)) spawn_params[0] = 0.2f; \
         MOVE(); \
-        velocity_y = field_370 + velocity_y; \
+        velocity_y = work_float_0 + velocity_y; \
     }
 #define CURVED_FADE() { CURVED_FADE_VALUES(); STEP(); }
 #define ORBIT_WAVE_FACING() \
@@ -69,44 +69,44 @@ namespace th105 {
         SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0); \
         MOVE(); \
         double facing_value = facing; \
-        field_370 = static_cast<float>(field_370 + facing_value * velocity_x); \
-        field_374 = velocity_y + field_374; \
+        work_float_0 = static_cast<float>(work_float_0 + facing_value * velocity_x); \
+        work_float_1 = velocity_y + work_float_1; \
         double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4)); \
         float radius_scale = sequence_time * 0.75; \
-        field_378 = radius_wave * radius_scale; \
-        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * field_378 * facing + field_370; \
-        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * field_378 + field_374; \
+        work_float_2 = radius_wave * radius_scale; \
+        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 * facing + work_float_0; \
+        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 + work_float_1; \
     }
 #define ORBIT_WAVE_CAPTURED() \
     { \
         SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0); \
         MOVE(); \
-        field_370 += facing * velocity_x; \
-        field_374 = velocity_y + field_374; \
+        work_float_0 += facing * velocity_x; \
+        work_float_1 = velocity_y + work_float_1; \
         double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4)); \
         float radius_scale = sequence_time * 0.75; \
-        field_378 = radius_wave * radius_scale; \
+        work_float_2 = radius_wave * radius_scale; \
         double facing_value = facing; \
-        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * field_378 * facing_value + field_370; \
-        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing_value * (-spawn_params[0] - 90.0))) * field_378 + field_374; \
+        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 * facing_value + work_float_0; \
+        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing_value * (-spawn_params[0] - 90.0))) * work_float_2 + work_float_1; \
     }
 #define ORBIT_WAVE_UNCAPTURED() \
     { \
         SCALE(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 3)) * D(0.2f) + 1.0); \
         MOVE(); \
         double facing_value = facing; \
-        field_370 = static_cast<float>(field_370 + facing_value * velocity_x); \
-        field_374 = velocity_y + field_374; \
+        work_float_0 = static_cast<float>(work_float_0 + facing_value * velocity_x); \
+        work_float_1 = velocity_y + work_float_1; \
         double radius_wave = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 4)); \
         float radius_scale = sequence_time * 0.75; \
-        field_378 = radius_wave * radius_scale; \
-        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * field_378 + field_370; \
-        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * field_378 + field_374; \
+        work_float_2 = radius_wave * radius_scale; \
+        position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 + work_float_0; \
+        position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(facing * (-spawn_params[0] - 90.0))) * work_float_2 + work_float_1; \
     }
 #define EXPANDING_TAIL() \
     { \
-        SCALE(field_370 + scale_x); \
-        field_370 *= D(0.85f); \
+        SCALE(work_float_0 + scale_x); \
+        work_float_0 *= D(0.85f); \
         if (sequence_time >= 0) FADE_GT(5); \
     }
 #define RESET_MOTION_RETURN() \
@@ -287,7 +287,7 @@ void KomachiObjectUpdateView::update_action_state() {
         case 3:
             spawn_params[1] *= D(0.9f);
             MOVE();
-            if (sequence_time >= word_364) {
+            if (sequence_time >= work_short_0) {
                 SCALE(scale_x * D(0.98f));
                 FADE_GE(5);
             }
@@ -303,8 +303,8 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             spawn_params[1] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
             MOVE();
-            field_370 *= D(0.98f);
-            velocity_x *= field_370;
+            work_float_0 *= D(0.98f);
+            velocity_x *= work_float_0;
             break;
         case 5:
             if (emit_repeated(0, 1, 2)) RETIRE();
@@ -317,8 +317,8 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             spawn_params[1] = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time * 6)) * 3.0 + 5.0;
             MOVE();
-            field_370 *= D(0.98f);
-            velocity_x *= field_370;
+            work_float_0 *= D(0.98f);
+            velocity_x *= work_float_0;
             break;
         }
         if (OUTSIDE(1680.0, -400.0, 1360.0f, -400.0)) RETIRE();
@@ -359,7 +359,7 @@ void KomachiObjectUpdateView::update_action_state() {
         case 1:
             spawn_params[1] *= D(0.9f);
             MOVE();
-            if (sequence_time >= word_364) {
+            if (sequence_time >= work_short_0) {
                 SCALE(scale_x * D(0.98f));
                 FADE_GE(5);
             }
@@ -377,7 +377,7 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         case 3:
             if (color_alpha >= 6) {
-                velocity_y += field_370;
+                velocity_y += work_float_0;
                 color_alpha -= 6;
             } else {
                 RETIRE();
@@ -434,7 +434,7 @@ void KomachiObjectUpdateView::update_action_state() {
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
-            rotation_z += field_374;
+            rotation_z += work_float_1;
             SCALE(scale_x + D(0.02f));
             if (sequence_time >= 0) FADE_GT(5);
             position_x += facing * velocity_x;
@@ -448,18 +448,18 @@ void KomachiObjectUpdateView::update_action_state() {
         switch (sequence_index) {
         case 0:
             rotation_z += 2.0;
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (color_alpha <= 235) {
                     color_alpha += 20;
                 } else {
                     color_alpha = 255;
-                    word_364 = 1;
+                    work_short_0 = 1;
                 }
             }
-            if (word_364 <= 1) {
+            if (work_short_0 <= 1) {
                 SCALE(scale_x + D(0.005f));
                 if ((owner_character->current_action <= 539 || (owner_character->current_action >= 545 && owner_character->current_action != 731)) || owner_character->work_short_4 == 1) {
-                    word_364 = 2;
+                    work_short_0 = 2;
                     return;
                 }
                 if (spawn_params[1] == 0.0) {
@@ -471,7 +471,7 @@ void KomachiObjectUpdateView::update_action_state() {
                     position_y = opponent->position_y + 100.0;
                 }
             }
-            if (word_364 == 2) {
+            if (work_short_0 == 2) {
                 SCALE(scale_x + D(0.05f));
                 FADE_GE(10);
             }
@@ -549,11 +549,11 @@ void KomachiObjectUpdateView::update_action_state() {
             float pkt[3];
             advance_six(0);
             if (sequence_time >= 4) remaining_hits = 0;
-            if (field_370 != 0.0) {
-                scale_x = (1.0 - field_370) * spawn_params[0];
-                field_370 *= 0.75;
-                if (field_370 <= 0.01f) {
-                    field_370 = 0;
+            if (work_float_0 != 0.0) {
+                scale_x = (1.0 - work_float_0) * spawn_params[0];
+                work_float_0 *= 0.75;
+                if (work_float_0 <= 0.01f) {
+                    work_float_0 = 0;
                     pkt[0] = spawn_params[0];
                     pkt[1] = 0;
                     pkt[2] = 2;
@@ -567,12 +567,12 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         case 2:
-            field_370 += 2.0;
-            field_370 += (spawn_params[0] - scale_x) * 10.0;
-            set_sprite_uv_size(0, field_370);
-            if (word_364 == 0 && (sequence_time >= (owner_character->byte_60a + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
-                word_364 = 1;
-            if (word_364 == 1) {
+            work_float_0 += 2.0;
+            work_float_0 += (spawn_params[0] - scale_x) * 10.0;
+            set_sprite_uv_size(0, work_float_0);
+            if (work_short_0 == 0 && (sequence_time >= (owner_character->byte_60a + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
+                work_short_0 = 1;
+            if (work_short_0 == 1) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
             } else if (fabsf(position_x - opponent->position_x) <= scale_x * 50.0) {
@@ -580,12 +580,12 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             break;
         case 3:
-            field_370 += 8.0;
-            field_370 += (spawn_params[0] - scale_x) * 30.0;
-            set_sprite_uv_size(0, field_370);
-            if (word_364 == 0 && (sequence_time >= (owner_character->byte_60a + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
-                word_364 = 1;
-            if (word_364 == 1) {
+            work_float_0 += 8.0;
+            work_float_0 += (spawn_params[0] - scale_x) * 30.0;
+            set_sprite_uv_size(0, work_float_0);
+            if (work_short_0 == 0 && (sequence_time >= (owner_character->byte_60a + 6) * 30 || (owner_character->sequence_index == 0 && owner_character->frame_index == 0 && (owner_character->current_action == 545 || owner_character->current_action == 546))))
+                work_short_0 = 1;
+            if (work_short_0 == 1) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
             }
@@ -601,18 +601,18 @@ void KomachiObjectUpdateView::update_action_state() {
         if (sequence_index == 0) {
             if (lookup_orientation_sine_quantized_abs(spawn_params[0]) > 0.0) draw_layer = -1;
             else draw_layer = 1;
-            spawn_params[0] += field_370;
+            spawn_params[0] += work_float_0;
             spawn_params[1] *= D(0.95f);
-            field_374 += field_378;
-            field_378 += D(0.1f);
+            work_float_1 += work_float_2;
+            work_float_2 += D(0.1f);
             position_x = lookup_orientation_cosine_quantized_abs(spawn_params[0]) * (spawn_params[1] + 50.0) * facing + owner_character->position_x;
-            position_y = (spawn_params[1] + 50.0) * lookup_orientation_sine_quantized_abs(spawn_params[0]) * 0.25 + owner_character->position_y + field_374;
-            if (word_364 == 0) {
+            position_y = (spawn_params[1] + 50.0) * lookup_orientation_sine_quantized_abs(spawn_params[0]) * 0.25 + owner_character->position_y + work_float_1;
+            if (work_short_0 == 0) {
                 if (color_alpha <= 245) {
                     color_alpha += 10;
                 } else {
                     color_alpha = 255;
-                    word_364 = 1;
+                    work_short_0 = 1;
                 }
             } else {
                 FADE_GE(7);
@@ -737,10 +737,10 @@ void KomachiObjectUpdateView::update_action_state() {
         if (collision_result == 5) RETIRE();
         switch (sequence_index) {
         case 1:
-            SCALE(scale_x + field_370);
+            SCALE(scale_x + work_float_0);
             velocity_y -= D(0.3f);
-            field_370 -= D(0.3f);
-            if (field_370 < D(0.05f)) field_370 = 0.05f;
+            work_float_0 -= D(0.3f);
+            if (work_float_0 < D(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 30) FADE_GE(15);
             STEP();
             break;
@@ -792,10 +792,10 @@ void KomachiObjectUpdateView::update_action_state() {
             velocity_y -= D(0.1f);
             break;
         case 3:
-            SCALE(scale_x + field_370);
+            SCALE(scale_x + work_float_0);
             velocity_y -= D(0.3f);
-            field_370 -= D(0.3f);
-            if (field_370 < D(0.05f)) field_370 = 0.05f;
+            work_float_0 -= D(0.3f);
+            if (work_float_0 < D(0.05f)) work_float_0 = 0.05f;
             if (sequence_time >= 30) FADE_GE(15);
             break;
         }
@@ -808,47 +808,47 @@ void KomachiObjectUpdateView::update_action_state() {
         switch (sequence_index) {
         case 0:
             if (owner_character->current_action != 604) RETIRE();
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 spawn_params[0] += 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + owner_character->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + field_370;
+                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 {
                     float *params = spawn_params;
-                    params[1] += field_374;
+                    params[1] += work_float_1;
                 }
-                field_374 *= D(0.95f);
-                field_370 = velocity_y + field_370;
+                work_float_1 *= D(0.95f);
+                work_float_0 = velocity_y + work_float_0;
                 if (position_y >= 150.0f) {
                     velocity_y -= 0.5;
                     if (velocity_y < 0.0) {
                         velocity_x = 0;
-                        word_364 = 1;
+                        work_short_0 = 1;
                     }
                 }
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 spawn_params[0] += 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + owner_character->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + field_370;
+                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
-                ++word_366;
-                if (word_366 >= 45) {
-                    word_364 = 2;
-                    word_366 = 0;
+                ++work_short_1;
+                if (work_short_1 >= 45) {
+                    work_short_0 = 2;
+                    work_short_1 = 0;
                 }
             }
-            if (word_364 == 2) {
+            if (work_short_0 == 2) {
                 spawn_params[1] -= 10.0;
                 if (spawn_params[1] < 0.0) spawn_params[1] = 0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + owner_character->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + field_370;
+                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 draw_layer = 1;
-                if (spawn_params[1] == 0.0) word_364 = 3;
+                if (spawn_params[1] == 0.0) work_short_0 = 3;
             }
-            if (word_364 == 3) {
+            if (work_short_0 == 3) {
                 float dy = opponent->position_y + 100.0 - position_y;
                 float dx = opponent->position_x - position_x;
                 spawn_params[0] = -atan2_degrees(dy, dx * D(facing));
@@ -864,48 +864,48 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         case 1:
             if (owner_character->current_action != 604) RETIRE();
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 spawn_params[0] -= 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + field_370;
+                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
                 {
                     float *params = spawn_params;
-                    params[1] += field_374;
+                    params[1] += work_float_1;
                 }
-                field_374 *= D(0.95f);
-                field_370 = velocity_y + field_370;
+                work_float_1 *= D(0.95f);
+                work_float_0 = velocity_y + work_float_0;
                 if (position_y >= 150.0f) {
                     velocity_y -= 0.5;
                     if (velocity_y < 0.0) {
                         velocity_x = 0;
-                        word_364 = 1;
+                        work_short_0 = 1;
                     }
                 }
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 spawn_params[0] -= 2.0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + field_370;
+                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
-                ++word_366;
-                if (word_366 >= 45) {
-                    word_364 = 2;
-                    word_366 = 0;
+                ++work_short_1;
+                if (work_short_1 >= 45) {
+                    work_short_0 = 2;
+                    work_short_1 = 0;
                 }
             }
-            if (word_364 == 2) {
+            if (work_short_0 == 2) {
                 spawn_params[1] -= 10.0;
                 if (spawn_params[1] < 0.0) spawn_params[1] = 0;
                 position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + field_370;
+                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + owner_character->position_y) * D(0.2f) + 100.0 + work_float_0;
                 if (lookup_orientation_sine_quantized_abs(spawn_params[0]) >= 0.0) draw_layer = -1;
                 else draw_layer = 1;
-                if (spawn_params[1] == 0.0) word_364 = 3;
+                if (spawn_params[1] == 0.0) work_short_0 = 3;
             }
-            if (word_364 == 3) {
+            if (work_short_0 == 3) {
                 float dy = owner_character->position_y + 100.0 - position_y;
                 float dx = owner_character->position_x - position_x;
                 spawn_params[0] = -atan2_degrees(dy, dx * D(facing));
@@ -1025,7 +1025,7 @@ void KomachiObjectUpdateView::update_action_state() {
         case 1:
             spawn_params[1] *= D(0.95f);
             MOVE();
-            if (sequence_time >= word_364) {
+            if (sequence_time >= work_short_0) {
                 SCALE(scale_x * D(0.98f));
                 FADE_GE(5);
             }
@@ -1038,8 +1038,8 @@ void KomachiObjectUpdateView::update_action_state() {
         case 3:
             spawn_params[1] *= D(0.95f);
             MOVE();
-            rotation_z += field_374;
-            field_374 *= D(0.95f);
+            rotation_z += work_float_1;
+            work_float_1 *= D(0.95f);
             SCALE(scale_x + D(0.005f));
             FADE_GE(5);
             STEP();
@@ -1070,11 +1070,11 @@ void KomachiObjectUpdateView::update_action_state() {
             float pkt[3];
             advance_six(0);
             if (sequence_time >= 4) remaining_hits = 0;
-            if (field_370 != 0.0) {
-                scale_x = 1.0 - field_370;
-                field_370 *= 0.75;
-                if (field_370 <= 0.01f) {
-                    field_370 = 0;
+            if (work_float_0 != 0.0) {
+                scale_x = 1.0 - work_float_0;
+                work_float_0 *= 0.75;
+                if (work_float_0 <= 0.01f) {
+                    work_float_0 = 0;
                     pkt[0] = 0;
                     pkt[1] = 0;
                     pkt[2] = 2;
@@ -1088,11 +1088,11 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         case 2: {
-            field_370 += 2.0;
-            field_370 += (1.0 - scale_x) * 10.0;
-            set_sprite_uv_size(0, field_370);
-            if (sequence_time >= 480 || opponent->health <= 0) word_364 = 1;
-            if (word_364 == 0) {
+            work_float_0 += 2.0;
+            work_float_0 += (1.0 - scale_x) * 10.0;
+            set_sprite_uv_size(0, work_float_0);
+            if (sequence_time >= 480 || opponent->health <= 0) work_short_0 = 1;
+            if (work_short_0 == 0) {
                 if (fabsf(position_x - opponent->position_x) <= 100.0) opponent->field_4dc = 0.1f;
             } else {
                 FADE_GE(5);
@@ -1101,9 +1101,9 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         case 3: {
-            field_370 += 8.0;
-            field_370 += (1.0 - scale_x) * 30.0;
-            set_sprite_uv_size(0, field_370);
+            work_float_0 += 8.0;
+            work_float_0 += (1.0 - scale_x) * 30.0;
+            set_sprite_uv_size(0, work_float_0);
             if (sequence_time >= 180) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
@@ -1134,17 +1134,17 @@ void KomachiObjectUpdateView::update_action_state() {
             }
             if (color_alpha < 245) color_alpha += 10;
             else color_alpha = 255;
-            velocity_y = lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * field_370;
+            velocity_y = lookup_orientation_sine_quantized_abs(sequence_time * 4.0) * work_float_0;
             SCALE(lookup_orientation_sine_quantized_abs(sequence_time * 6.0) * D(0.2f) + 1.0);
             {
                 double facing_value = facing;
                 position_x = static_cast<float>(position_x + facing_value * velocity_x);
                 position_y = velocity_y + position_y;
             }
-            if (owner_character->current_action == 711 && owner_character->work_short_0 == 1) word_364 = 1;
-            if (word_364 == 1) {
-                ++word_366;
-                if (word_366 >= spawn_params[1] * 2.0f) {
+            if (owner_character->current_action == 711 && owner_character->work_short_0 == 1) work_short_0 = 1;
+            if (work_short_0 == 1) {
+                ++work_short_1;
+                if (work_short_1 >= spawn_params[1] * 2.0f) {
                     remaining_hits = 1;
                     select_sequence(2);
                     float pkt[3];
@@ -1187,13 +1187,13 @@ void KomachiObjectUpdateView::update_action_state() {
             FADE_GE(20);
             break;
         case 4:
-            field_370 *= D(0.7f);
-            if (field_370 <= 0.25f) field_370 = 0.25f;
+            work_float_0 *= D(0.7f);
+            if (work_float_0 <= 0.25f) work_float_0 = 0.25f;
             turn_heading(0, 0.5f, 100);
-            sprite_state.set_components(spawn_params[0], spawn_params[1] * field_370);
+            sprite_state.set_components(spawn_params[0], spawn_params[1] * work_float_0);
             advance_six(2);
-            if (remaining_hits <= 0 || owner_character->health <= 0 || sequence_time >= 180) word_364 = 1;
-            if (word_364 == 1) {
+            if (remaining_hits <= 0 || owner_character->health <= 0 || sequence_time >= 180) work_short_0 = 1;
+            if (work_short_0 == 1) {
                 remaining_hits = 0;
                 FADE_GE(10);
             }
@@ -1237,11 +1237,11 @@ void KomachiObjectUpdateView::update_action_state() {
             float pkt[3];
             advance_six(0);
             if (sequence_time >= 4) remaining_hits = 0;
-            if (field_370 != 0.0) {
-                scale_x = (1.0 - field_370) * 2.0;
-                field_370 *= 0.75;
-                if (field_370 <= 0.01f) {
-                    field_370 = 0;
+            if (work_float_0 != 0.0) {
+                scale_x = (1.0 - work_float_0) * 2.0;
+                work_float_0 *= 0.75;
+                if (work_float_0 <= 0.01f) {
+                    work_float_0 = 0;
                     pkt[0] = 0;
                     pkt[1] = 0;
                     pkt[2] = 2;
@@ -1255,11 +1255,11 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         case 2: {
-            field_370 += 2.0;
-            field_370 += (2.0 - scale_x) * 10.0;
-            set_sprite_uv_size(0, field_370);
-            if (owner_character->current_action != 720) word_364 = 1;
-            if (word_364 == 1) {
+            work_float_0 += 2.0;
+            work_float_0 += (2.0 - scale_x) * 10.0;
+            set_sprite_uv_size(0, work_float_0);
+            if (owner_character->current_action != 720) work_short_0 = 1;
+            if (work_short_0 == 1) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
             } else if (fabsf(position_x - opponent->position_x) <= scale_x * 100.0) {
@@ -1268,11 +1268,11 @@ void KomachiObjectUpdateView::update_action_state() {
             break;
         }
         case 3: {
-            field_370 += 8.0;
-            field_370 += (2.0 - scale_x) * 30.0;
-            set_sprite_uv_size(0, field_370);
-            if (owner_character->current_action != 720) word_364 = 1;
-            if (word_364 == 1) {
+            work_float_0 += 8.0;
+            work_float_0 += (2.0 - scale_x) * 30.0;
+            set_sprite_uv_size(0, work_float_0);
+            if (owner_character->current_action != 720) work_short_0 = 1;
+            if (work_short_0 == 1) {
                 FADE_GE(5);
                 scale_x *= D(0.98f);
             }
@@ -1286,8 +1286,8 @@ void KomachiObjectUpdateView::update_action_state() {
         case 6:
             spawn_params[1] *= D(0.95f);
             MOVE();
-            rotation_z += field_374;
-            field_374 *= D(0.95f);
+            rotation_z += work_float_1;
+            work_float_1 *= D(0.95f);
             SCALE(scale_x + D(0.005f));
             FADE_GE(5);
             STEP();
@@ -1295,15 +1295,15 @@ void KomachiObjectUpdateView::update_action_state() {
         case 7:
             spawn_params[1] *= D(0.95f);
             MOVE();
-            if (sequence_time >= word_364) {
+            if (sequence_time >= work_short_0) {
                 SCALE(scale_x * D(0.98f));
                 FADE_GE(5);
             }
             STEP();
             break;
         case 8:
-            SCALE(scale_x + field_370);
-            field_370 *= D(0.85f);
+            SCALE(scale_x + work_float_0);
+            work_float_0 *= D(0.85f);
             if (sequence_time >= 6) FADE_GT(5);
             break;
         case 9:
@@ -1425,7 +1425,7 @@ void KomachiObjectUpdateView::update_action_state() {
         case 0: {
             advance_six(0);
             advance_phase(1);
-            if (remaining_hits <= 0 || owner_character->health <= 0 || sequence_time >= word_364) {
+            if (remaining_hits <= 0 || owner_character->health <= 0 || sequence_time >= work_short_0) {
                 float pkt[3];
                 for (float n = 0; n < 4.0f; n += 1.0) {
                     pkt[0] = n * 90.0 + RND(40);
@@ -1442,7 +1442,7 @@ void KomachiObjectUpdateView::update_action_state() {
         case 1:
             spawn_params[1] *= D(0.9f);
             MOVE();
-            if (sequence_time >= word_364) {
+            if (sequence_time >= work_short_0) {
                 SCALE(scale_x * D(0.98f));
                 FADE_GE(5);
             }
@@ -1464,18 +1464,18 @@ void KomachiObjectUpdateView::update_action_state() {
         switch (sequence_index) {
         case 0:
             rotation_z += 2.0;
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (color_alpha <= 235) {
                     color_alpha += 20;
                 } else {
                     color_alpha = 255;
-                    word_364 = 1;
+                    work_short_0 = 1;
                 }
             }
-            if (word_364 <= 1) {
+            if (work_short_0 <= 1) {
                 SCALE(scale_x + D(0.005f));
                 if (owner_character->current_action != 732 || owner_character->work_short_4 == 1) {
-                    word_364 = 2;
+                    work_short_0 = 2;
                     return;
                 }
                 if (spawn_params[1] == 0.0) {
@@ -1487,7 +1487,7 @@ void KomachiObjectUpdateView::update_action_state() {
                     position_y = opponent->position_y + 100.0;
                 }
             }
-            if (word_364 == 2) {
+            if (work_short_0 == 2) {
                 SCALE(scale_x + D(0.05f));
                 FADE_GE(10);
             }

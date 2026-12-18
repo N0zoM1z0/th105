@@ -93,19 +93,19 @@ public:
     CharacterObjectEffectEmitter *owner_character;
     CharacterObjectEffectEmitter *parent_object;
     unsigned char unknown_350[0x14];
-    short state_364;
-    short state_366;
-    short state_368;
-    short state_36a;
-    short state_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_36e[2];
-    float state_370;
-    float state_374;
-    float state_378;
-    float state_37c;
-    float state_380;
-    short state_six_counter_384;
-    short phase_counter_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 
     CharacterObjectRuntime *motion_core()
     {
@@ -216,7 +216,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (collision_result == 6 && ++state_six_counter_384 < 5) {
+            if (collision_result == 6 && ++graze_count < 5) {
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -267,7 +267,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                 expire();
                 return true;
             }
-            if (collision_result == 6 && ++state_six_counter_384 < 10) {
+            if (collision_result == 6 && ++graze_count < 10) {
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -300,7 +300,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             return true;
         }
         if (sequence_index == 0) {
-            if (collision_result == 6 && ++state_six_counter_384 < 5) {
+            if (collision_result == 6 && ++graze_count < 5) {
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -360,7 +360,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         }
         short const sequence = sequence_index;
         if (sequence == 0 || sequence == 2) {
-            if (collision_result == 6 && ++state_six_counter_384 < 10) {
+            if (collision_result == 6 && ++graze_count < 10) {
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -382,7 +382,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             }
         }
         if (sequence == 1) {
-            if (collision_result == 6 && ++state_six_counter_384 < 20) {
+            if (collision_result == 6 && ++graze_count < 20) {
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -443,7 +443,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (collision_result == 6 && ++state_six_counter_384 < 15) {
+            if (collision_result == 6 && ++graze_count < 15) {
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -516,7 +516,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             sprite_state.position_y = static_cast<float>(
                 sprite_state.position_y + motion_core()->component_f4 * 0.25);
             sprite_state.rotation_z = static_cast<float>(
-                sprite_state.rotation_z + state_374);
+                sprite_state.rotation_z + work_float_1);
             float const scale = static_cast<float>(
                 sprite_state.scale_x + 0.01999999955296516);
             sprite_state.scale_x = scale;
@@ -534,31 +534,31 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                 expire();
                 return true;
             }
-            if (collision_result == 6 && ++state_six_counter_384 < 10) {
+            if (collision_result == 6 && ++graze_count < 10) {
                 ++remaining_hits;
                 collision_result = 0;
             }
-            state_364 += 10;
-            if (state_364 > 90)
-                state_364 = 90;
+            work_short_0 += 10;
+            if (work_short_0 > 90)
+                work_short_0 = 90;
             spawn_params[0] = static_cast<float>(spawn_params[0] + 5.0);
-            float const stage_phase = static_cast<float>(state_364);
-            state_378 = static_cast<float>(
+            float const stage_phase = static_cast<float>(work_short_0);
+            work_float_2 = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(stage_phase) * spawn_params[1]);
             float const oriented_phase = static_cast<float>(
                 static_cast<double>(spawn_params[0])
                 * static_cast<signed char>(sprite_state.facing));
             sprite_state.position_x = static_cast<float>(
-                lookup_orientation_cosine_quantized_abs(oriented_phase) * state_378
-                + state_370);
+                lookup_orientation_cosine_quantized_abs(oriented_phase) * work_float_2
+                + work_float_0);
             sprite_state.position_y = static_cast<float>(
-                lookup_orientation_sine_quantized_abs(oriented_phase) * state_378
-                + state_374);
+                lookup_orientation_sine_quantized_abs(oriented_phase) * work_float_2
+                + work_float_1);
             sprite_state.rotation_z = static_cast<float>(
                 -spawn_params[0]
                 - 90 * static_cast<signed char>(sprite_state.facing));
-            state_370 = static_cast<float>(
-                static_cast<double>(state_370)
+            work_float_0 = static_cast<float>(
+                static_cast<double>(work_float_0)
                 + 8 * static_cast<signed char>(sprite_state.facing));
         }
         if (sprite_state.position_x > 1580.0f
@@ -658,7 +658,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (collision_result == 6 && ++state_six_counter_384 < 10) {
+            if (collision_result == 6 && ++graze_count < 10) {
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -690,8 +690,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             alpha -= 15;
         } else if (sequence_index == 2) {
             sprite_state.rotation_z = static_cast<float>(
-                sprite_state.rotation_z + state_370);
-            state_370 = static_cast<float>(state_370 * 0.949999988079071);
+                sprite_state.rotation_z + work_float_0);
+            work_float_0 = static_cast<float>(work_float_0 * 0.949999988079071);
             float const scale = static_cast<float>(
                 sprite_state.scale_x + 0.1000000014901161);
             sprite_state.scale_x = scale;
@@ -767,11 +767,11 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             sprite_state.rotation_z = static_cast<float>(
                 sprite_state.rotation_z + 30.0);
             float const scale = static_cast<float>(
-                sprite_state.scale_x + state_370);
+                sprite_state.scale_x + work_float_0);
             sprite_state.scale_x = scale;
-            state_370 = static_cast<float>(state_370 - 0.05000000074505806);
-            if (state_370 < 0.0099999998f)
-                state_370 = 0.0099999998f;
+            work_float_0 = static_cast<float>(work_float_0 - 0.05000000074505806);
+            if (work_float_0 < 0.0099999998f)
+                work_float_0 = 0.0099999998f;
             sprite_state.scale_y = sprite_state.scale_x;
             if (alpha <= 15) {
                 expire();
@@ -780,7 +780,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             alpha -= 15;
         }
         if (sequence == 4 || sequence == 6) {
-            if (collision_result == 6 && ++state_six_counter_384 < 20) {
+            if (collision_result == 6 && ++graze_count < 20) {
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -824,10 +824,10 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         unsigned char &alpha = reinterpret_cast<unsigned char *>(this)[0x113];
         short sequence = sequence_index;
         if (sequence == 0) {
-            state_36c += 6;
-            if (state_36c >= 90) state_36c = 90;
-            state_370 = static_cast<float>(state_370 + 0.05000000074505806);
-            float const scale = static_cast<float>(lookup_orientation_sine(state_36c) + 1.0 + state_370);
+            work_short_4 += 6;
+            if (work_short_4 >= 90) work_short_4 = 90;
+            work_float_0 = static_cast<float>(work_float_0 + 0.05000000074505806);
+            float const scale = static_cast<float>(lookup_orientation_sine(work_short_4) + 1.0 + work_float_0);
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
         }
@@ -838,7 +838,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             bool const negative_counter = sequence_time < 0;
             advance_position();
             sprite_state.position_y = static_cast<float>(sprite_state.position_y + motion_core()->component_f4 * 0.25);
-            sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + state_374);
+            sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + work_float_1);
             float const scale = static_cast<float>(sprite_state.scale_x + 0.01999999955296516);
             sprite_state.scale_x = scale; sprite_state.scale_y = scale;
             if (!negative_counter) { if (alpha <= 5) { expire(); return true; } alpha -= 5; }
@@ -855,7 +855,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             motion_core()->component_f0 = static_cast<float>(motion_core()->component_f0 - 0.5);
             if (motion_core()->component_f0 < 10.0f) motion_core()->component_f0 = 10.0f;
             if (collision_result == 5 || sprite_state.position_x > 1480.0f || sprite_state.position_x < -200.0f || effect_emitter()->emit_repeated_effects_for_owner_state(0, 2, 5)) { expire(); return true; }
-            if (collision_result == 6 && ++state_six_counter_384 < 20) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 20) { ++remaining_hits; collision_result = 0; }
             if (collision_result || sequence_time >= 90 || !aya_is_y_at_or_below_stage_surface(this) || aya_stage_surface_height_at_x(this) > sprite_state.position_y) {
                 remaining_hits = 0; next_sequence_block();
             } else { advance_position(); }
@@ -899,7 +899,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                     reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (collision_result == 6) {
-                ++state_six_counter_384;
+                ++graze_count;
                 ++remaining_hits;
                 collision_result = 0;
             }
@@ -935,8 +935,8 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             alpha -= 15;
         } else if (sequence_index == 2) {
             sprite_state.rotation_z = static_cast<float>(
-                sprite_state.rotation_z + state_370);
-            state_370 = static_cast<float>(state_370 * 0.949999988079071);
+                sprite_state.rotation_z + work_float_0);
+            work_float_0 = static_cast<float>(work_float_0 * 0.949999988079071);
             float const scale = static_cast<float>(
                 sprite_state.scale_x + 0.1000000014901161);
             sprite_state.scale_x = scale;
@@ -1037,12 +1037,12 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                     reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (collision_result == 6) {
-                if (++state_six_counter_384 >= 5) { expire(); return true; }
+                if (++graze_count >= 5) { expire(); return true; }
                 ++remaining_hits;
                 collision_result = 0;
             }
             if (collision_result) {
-                if (++state_364 >= 6) { collision_result = 0; state_364 = 0; }
+                if (++work_short_0 >= 6) { collision_result = 0; work_short_0 = 0; }
             }
         }
         if (sequence_index == 1) {
@@ -1050,12 +1050,12 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             sprite_state.position_x = owner->position_x;
             reinterpret_cast<unsigned char *>(this)[0x113] -= 10;
             sprite_state.position_y = static_cast<float>(static_cast<double>(owner->position_y) + 100.0);
-            float const scale = static_cast<float>(sprite_state.scale_x + state_370);
+            float const scale = static_cast<float>(sprite_state.scale_x + work_float_0);
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 20.0);
-            state_370 = static_cast<float>(state_370 - 0.02999999932944775);
-            if (state_370 < 0.0099999998f) state_370 = 0.0099999998f;
+            work_float_0 = static_cast<float>(work_float_0 - 0.02999999932944775);
+            if (work_float_0 < 0.0099999998f) work_float_0 = 0.0099999998f;
         }
         advance_and_expire();
         return true;
@@ -1086,15 +1086,15 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         }
         if (sequence_index == 1) {
             if (collision_result == 6) {
-                ++state_six_counter_384;
+                ++graze_count;
                 ++remaining_hits;
                 collision_result = 0;
             }
             if (collision_result) {
-                if (++state_364 >= 6) {
+                if (++work_short_0 >= 6) {
                     remaining_hits = 1;
                     collision_result = 0;
-                    state_364 = 0;
+                    work_short_0 = 0;
                 }
             }
             if (sequence_time > 90)
@@ -1135,7 +1135,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             return true;
         }
         if (collision_result == 6) {
-            ++state_six_counter_384;
+            ++graze_count;
             ++remaining_hits;
             collision_result = 0;
         }
@@ -1181,15 +1181,15 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                 float const x = sprite_state.facing == 1 ? static_cast<float>(-400 - selector_random_roll(128)) : static_cast<float>(selector_random_roll(128) + 1680);
                 effect_emitter()->spawn_unparented_related_object(852, x, y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (sequence_time >= 240) { state_374 = static_cast<float>(state_374 - 0.5); if (state_374 < 0.0f) state_374 = 0.0f; }
-            else { state_374 = static_cast<float>(state_374 + 0.5); if (state_374 > 7.0f) state_374 = 7.0f; }
+            if (sequence_time >= 240) { work_float_1 = static_cast<float>(work_float_1 - 0.5); if (work_float_1 < 0.0f) work_float_1 = 0.0f; }
+            else { work_float_1 = static_cast<float>(work_float_1 + 0.5); if (work_float_1 > 7.0f) work_float_1 = 7.0f; }
             if (sequence_time == 240) { expire(); return true; }
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(opponent) + 0x174) <= 0) { expire(); return true; }
             CharacterObjectEffectEmitter *const owner = owner_character;
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x174) <= 0) { expire(); return true; }
             CharacterObjectEffectEmitter *const owner_target = owner->opponent;
             signed char const nested_facing = *reinterpret_cast<signed char *>(reinterpret_cast<unsigned char *>(owner_target) + 0x104);
-            float const rate = sprite_state.facing == -1 ? static_cast<float>(-static_cast<double>(nested_facing) * state_374) : static_cast<float>(static_cast<double>(nested_facing) * state_374);
+            float const rate = sprite_state.facing == -1 ? static_cast<float>(-static_cast<double>(nested_facing) * work_float_1) : static_cast<float>(static_cast<double>(nested_facing) * work_float_1);
             *reinterpret_cast<float *>(reinterpret_cast<unsigned char *>(owner) + 0x6ac) = rate;
         }
         if (sequence_index == 1) {
@@ -1198,7 +1198,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             if ((sprite_state.facing == 1 && sprite_state.position_x > 1880.0f) || (sprite_state.facing == -1 && sprite_state.position_x < -600.0f)) { expire(); return true; }
         }
         if (sequence_index == 2 || sequence_index == 3) {
-            sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + state_370);
+            sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + work_float_0);
             if (sequence_time == 120) { expire(); return true; }
         }
         advance_position();
@@ -1231,14 +1231,14 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         }
         if (sequence == 2 || sequence == 3) {
             sprite_state.rotation_z = static_cast<float>(sprite_state.rotation_z + 30.0);
-            sprite_state.scale_x = static_cast<float>(sprite_state.scale_x + state_370);
-            state_370 = static_cast<float>(state_370 - 0.05000000074505806);
-            if (state_370 < 0.0099999998f) state_370 = 0.0099999998f;
+            sprite_state.scale_x = static_cast<float>(sprite_state.scale_x + work_float_0);
+            work_float_0 = static_cast<float>(work_float_0 - 0.05000000074505806);
+            if (work_float_0 < 0.0099999998f) work_float_0 = 0.0099999998f;
             sprite_state.scale_y = sprite_state.scale_x;
             if (alpha <= 15) { expire(); return true; } alpha -= 15;
         }
         if (sequence == 4) {
-            if (collision_result == 6 && ++state_six_counter_384 < 20) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 20) { ++remaining_hits; collision_result = 0; }
             motion_core()->advance_phase_counter_conditional(3);
             if (sequence_time > 60 || collision_result || aya_stage_surface_height_at_x(this) >= sprite_state.position_y) { select_sequence(5); return true; }
             if (sprite_state.position_x > 1380.0f || sprite_state.position_x < -100.0f || sprite_state.position_y > 1000.0f) { expire(); return true; }
@@ -1251,7 +1251,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]); advance_position();
         }
         if (sequence == 6) {
-            if (collision_result == 6 && ++state_six_counter_384 < 5) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 5) { ++remaining_hits; collision_result = 0; }
             if (sequence_time > 60 || collision_result || aya_stage_surface_height_at_x(this) >= sprite_state.position_y) {
                 select_sequence(7);
             } else {
@@ -1332,17 +1332,17 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                     static_cast<unsigned char>(sprite_state.facing), -1);
             }
             if (collision_result == 6) {
-                ++state_six_counter_384;
+                ++graze_count;
                 ++remaining_hits;
                 collision_result = 0;
             }
             if (collision_result) {
-                ++state_364;
+                ++work_short_0;
                 motion_core()->component_f0 = 0.0f;
-                if (state_364 > 3) {
+                if (work_short_0 > 3) {
                     collision_result = 0;
                     motion_core()->component_f0 = 30.0f;
-                    state_364 = 0;
+                    work_short_0 = 0;
                 }
             }
             if (static_cast<signed char>(remaining_hits) <= 0)
@@ -1436,9 +1436,9 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             }
         }
         if (collision_result) {
-            if (++state_364 >= 6) {
+            if (++work_short_0 >= 6) {
                 collision_result = 0;
-                state_364 = 0;
+                work_short_0 = 0;
             }
         }
         if (sequence_index == 1) {
@@ -1448,14 +1448,14 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             sprite_state.position_y = static_cast<float>(
                 static_cast<double>(owner->position_y) + 100.0);
             float const scale = static_cast<float>(
-                sprite_state.scale_x + state_370);
+                sprite_state.scale_x + work_float_0);
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
             sprite_state.rotation_z = static_cast<float>(
                 sprite_state.rotation_z + 20.0);
-            state_370 = static_cast<float>(state_370 - 0.02999999932944775);
-            if (state_370 < 0.0099999998f)
-                state_370 = 0.0099999998f;
+            work_float_0 = static_cast<float>(work_float_0 - 0.02999999932944775);
+            if (work_float_0 < 0.0099999998f)
+                work_float_0 = 0.0099999998f;
         }
         advance_and_expire();
         return true;
@@ -1505,7 +1505,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             owner->position_y = sprite_state.position_y;
             if (sprite_state.position_x > 0.0f && sprite_state.position_x < 1280.0f && owner_sequence == 2)
                 reinterpret_cast<AyaObjectActionStateScaffoldView *>(owner)->select_sequence(1);
-            if (((sprite_state.position_x >= 1280.0f && sprite_state.facing == 1) || (sprite_state.position_x <= 0.0f && sprite_state.facing == -1)) && !state_364) {
+            if (((sprite_state.position_x >= 1280.0f && sprite_state.facing == 1) || (sprite_state.position_x <= 0.0f && sprite_state.facing == -1)) && !work_short_0) {
             switch (g_battle_difficulty) {
             case 0: {
                 float i = 0.0f; do { float payload[3] = {static_cast<float>(i * 20.0f + 170.0f), 6.0f, 3.0f}; effect_emitter()->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 2.0f); break; }
@@ -1519,7 +1519,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             }
                 if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x13e) == 1)
                     reinterpret_cast<AyaObjectActionStateScaffoldView *>(owner)->next_sequence_block();
-                state_364 = 1;
+                work_short_0 = 1;
             }
             if (sprite_state.position_x < 2000.0f && sprite_state.position_x > -720.0f) break;
             short &owner_state_730 = *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner) + 0x730);
@@ -1535,7 +1535,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             break;
         case 3:
             motion_core()->advance_phase_counter_conditional(2);
-            if (collision_result == 6 && ++state_six_counter_384 < 5) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 5) { ++remaining_hits; collision_result = 0; }
             if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { next_sequence_block(); return true; }
             if (sprite_state.position_x > 1380.0f || sprite_state.position_x < -100.0f || sprite_state.position_y > 1000.0f || sprite_state.position_y < -160.0f) { expire(); return true; }
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
@@ -1573,10 +1573,10 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                 float payload[3] = {spawn_params[0], 0.0f, 1.0f};
                 effect_emitter()->spawn_unparented_related_object(901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
-            spawn_params[0] = static_cast<float>(state_370 + state_374 - 90.0);
-            state_374 = static_cast<float>(state_374 - 2.0);
-            if (state_374 < 0.0f) state_374 = 0.0f;
-            if (collision_result == 6 && ++state_six_counter_384 < 5) { ++remaining_hits; collision_result = 0; }
+            spawn_params[0] = static_cast<float>(work_float_0 + work_float_1 - 90.0);
+            work_float_1 = static_cast<float>(work_float_1 - 2.0);
+            if (work_float_1 < 0.0f) work_float_1 = 0.0f;
+            if (collision_result == 6 && ++graze_count < 5) { ++remaining_hits; collision_result = 0; }
             motion_core()->advance_phase_counter_conditional(5);
             if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) next_sequence_block();
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
@@ -1584,7 +1584,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             sprite_state.rotation_z = spawn_params[0];
             advance_position();
-            if (state_374 == 0.0f && ++state_364 >= 300) {
+            if (work_float_1 == 0.0f && ++work_short_0 >= 300) {
                 if (sprite_state.position_x > 1380.0f || sprite_state.position_x < -100.0f || sprite_state.position_y > 1000.0f || sprite_state.position_y < -160.0f) { expire(); return true; }
             }
             break;
@@ -1603,7 +1603,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
                 float payload[3] = {spawn_params[0], 0.0f, 1.0f};
                 effect_emitter()->spawn_unparented_related_object(901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
-            if (collision_result == 6 && ++state_six_counter_384 < 20) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 20) { ++remaining_hits; collision_result = 0; }
             motion_core()->advance_phase_counter_conditional(5);
             if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) next_sequence_block();
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
@@ -1631,17 +1631,17 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
             if (sprite_state.facing == 1 && sprite_state.position_x >= 1240.0f) sprite_state.facing = -1;
             if (sprite_state.facing == -1 && sprite_state.position_x <= 40.0f) sprite_state.facing = 1;
             if (!(sequence_time % 3)) {
-                state_370 = static_cast<float>(state_370 - 16.0);
-                if (state_370 <= -180.0f) state_370 = static_cast<float>(state_370 + 360.0);
-                float payload[3] = {state_370, 15.0f, 1.0f};
-                int const spawn_side = (state_370 < 0.0f || state_370 > 180.0f) ? -1 : 1;
+                work_float_0 = static_cast<float>(work_float_0 - 16.0);
+                if (work_float_0 <= -180.0f) work_float_0 = static_cast<float>(work_float_0 + 360.0);
+                float payload[3] = {work_float_0, 15.0f, 1.0f};
+                int const spawn_side = (work_float_0 < 0.0f || work_float_0 > 180.0f) ? -1 : 1;
                 effect_emitter()->spawn_unparented_related_object(821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), spawn_side, reinterpret_cast<const unsigned *>(payload), 3);
             }
         }
         if (sequence_index == 1) {
-            if (collision_result == 6) { ++state_six_counter_384; ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             if (collision_result) {
-                if (++state_364 > 3) { collision_result = 0; motion_core()->component_f0 = 30.0f; state_364 = 0; }
+                if (++work_short_0 > 3) { collision_result = 0; motion_core()->component_f0 = 30.0f; work_short_0 = 0; }
                 else motion_core()->component_f0 = 0.0f;
             }
             if (static_cast<signed char>(remaining_hits) <= 0) next_sequence_block();
@@ -1679,21 +1679,21 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         case 1:
         case 6:
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { expire(); return true; }
-            if (collision_result == 6) { ++state_six_counter_384; ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
             advance_position();
             if (sequence_time >= 180) { expire(); return true; }
             break;
         case 2: {
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { expire(); return true; }
-            if (collision_result == 6) { ++state_six_counter_384; ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
-            bool const initial_phase = state_364 == 0;
+            bool const initial_phase = work_short_0 == 0;
             advance_position();
             sprite_state.scale_x = static_cast<float>(sprite_state.scale_x + 0.02500000037252903);
             sprite_state.scale_y = static_cast<float>(sprite_state.scale_y * 0.949999988079071);
             if (initial_phase) {
-                if (sequence_time >= 180) state_364 = 1;
+                if (sequence_time >= 180) work_short_0 = 1;
             } else {
                 sprite_state.scale_y = static_cast<float>(sprite_state.scale_y * 0.949999988079071);
                 if (alpha < 20) { expire(); return true; }
@@ -1705,14 +1705,14 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         }
         case 3: {
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { expire(); return true; }
-            if (collision_result == 6) { ++state_six_counter_384; ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
-            bool const initial_phase = state_364 == 0;
+            bool const initial_phase = work_short_0 == 0;
             advance_position();
             sprite_state.scale_x = static_cast<float>(sprite_state.scale_x + 0.05000000074505806);
             sprite_state.scale_y = static_cast<float>(sprite_state.scale_y * 0.9800000190734863);
             if (initial_phase) {
-                if (sequence_time >= 180) state_364 = 1;
+                if (sequence_time >= 180) work_short_0 = 1;
             } else {
                 sprite_state.scale_y = static_cast<float>(sprite_state.scale_y * 0.949999988079071);
                 if (alpha < 20) { expire(); return true; }
@@ -1737,7 +1737,7 @@ bool AyaObjectActionStateScaffoldView::try_dispatch_verified_update_action(int a
         case 7:
             if (collision_result) { next_sequence_block(); return true; }
             motion_core()->component_f4 = static_cast<float>(motion_core()->component_f4 - 0.2000000029802322);
-            if (state_370 > motion_core()->component_f4) motion_core()->component_f4 = state_370;
+            if (work_float_0 > motion_core()->component_f4) motion_core()->component_f4 = work_float_0;
             advance_position();
             if (sprite_state.position_x > 1380.0f || sprite_state.position_x < -100.0f || sprite_state.position_y > 1000.0f || sprite_state.position_y < -160.0f) { expire(); return true; }
             break;

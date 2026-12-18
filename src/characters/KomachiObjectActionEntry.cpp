@@ -15,19 +15,19 @@ __forceinline static float random_float(int n) {
 void KomachiObjectEntryView::initialize_action_entry() {
     velocity_x = 0;
     velocity_y = 0;
-    field_370 = 0;
-    field_374 = 0;
-    field_378 = 0;
-    word_384 = 0;
-    field_37c = 0;
-    word_386 = 0;
-    field_380 = 0;
+    work_float_0 = 0;
+    work_float_1 = 0;
+    work_float_2 = 0;
+    graze_count = 0;
+    work_float_3 = 0;
+    work_short_5 = 0;
+    work_float_4 = 0;
     remaining_hits = 0;
-    word_364 = 0;
-    word_366 = 0;
-    word_368 = 0;
-    word_36a = 0;
-    word_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800:
         remaining_hits = 1;
@@ -38,8 +38,8 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             replace_secondary(991, 20, 30, 2, 2);
-            field_370 = position_x;
-            field_374 = position_y;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
             MOVE();
         }
         if (sequence_index == 1) {
@@ -62,7 +62,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
         if (sequence_index == 1 || sequence_index == 4 || sequence_index == 5) {
             remaining_hits = 1;
-            field_370 = 2;
+            work_float_0 = 2;
         }
         if (sequence_index == 2) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
@@ -72,7 +72,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 3) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            word_364 = static_cast<short>(selector_random_roll(20) + 10);
+            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         return;
@@ -91,7 +91,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            word_364 = static_cast<short>(selector_random_roll(20) + 10);
+            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         if (sequence_index == 2) {
@@ -102,7 +102,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
             rotation_z = random_float(360);
-            field_370 = static_cast<float>(random_float(25) * static_cast<double>(0.01f) + 0.25);
+            work_float_0 = static_cast<float>(random_float(25) * static_cast<double>(0.01f) + 0.25);
         }
         return;
     case 815:
@@ -111,7 +111,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         scale_y = scale_x = static_cast<float>(random_float(40) * static_cast<double>(0.01f) + static_cast<double>(0.8f));
         rotation_z = static_cast<float>(mt19937_next_u32() % 360);
         SELECT();
-        word_364 = 0;
+        work_short_0 = 0;
         if (sequence_index == 0)
             MOVE();
         if (sequence_index == 2) {
@@ -134,9 +134,9 @@ void KomachiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 2) {
             rotation_z = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         return;
     case 820: {
@@ -166,10 +166,10 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 1) {
             remaining_hits = 1;
-            field_370 = 1;
+            work_float_0 = 1;
         }
         if (sequence_index == 4)
-            field_370 = 0.35f;
+            work_float_0 = 0.35f;
         if (sequence_index == 2 || sequence_index == 3)
             scale_x = spawn_params[0];
         return;
@@ -177,7 +177,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         skill_index = 10;
         SELECT();
         if (sequence_index == 0) {
-            field_370 = static_cast<float>(10.0 - random_float(20));
+            work_float_0 = static_cast<float>(10.0 - random_float(20));
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
             color_alpha = 0;
@@ -189,11 +189,11 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             replace_secondary(994, 20, 30, 2, 2);
-            field_370 = position_x;
-            field_374 = position_y;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
             MOVE();
         }
-        word_364 = 0;
+        work_short_0 = 0;
         if (sequence_index == 1) {
             MOVE();
             rotation_z = random_float(360);
@@ -230,7 +230,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 1) {
             rotation_z = random_float(360);
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
             MOVE();
             float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -241,8 +241,8 @@ void KomachiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             replace_secondary(991, 20, 30, 2, 2);
-            field_370 = position_x;
-            field_374 = position_y;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
             MOVE();
         }
         if (sequence_index == 1) {
@@ -263,7 +263,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 3) {
             rotation_z = random_float(360);
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
             MOVE();
             float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -272,12 +272,12 @@ void KomachiObjectEntryView::initialize_action_entry() {
     case 854:
         SELECT();
         if (sequence_index == 0 || sequence_index == 1) {
-            field_374 = 10;
+            work_float_1 = 10;
             velocity_y = 10;
         }
         if (sequence_index == 2 || sequence_index == 3) {
             rotation_z = random_float(360);
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
             MOVE();
             float scale = static_cast<float>(random_float(10) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
@@ -309,37 +309,37 @@ void KomachiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            word_364 = static_cast<short>(selector_random_roll(20) + 10);
+            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         if (sequence_index == 2)
-            field_370 = 1;
+            work_float_0 = 1;
         if (sequence_index == 3) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            word_364 = static_cast<short>(selector_random_roll(20) + 10);
+            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
-            field_374 = static_cast<float>(random_float(8) - 4.0);
+            work_float_1 = static_cast<float>(random_float(8) - 4.0);
         }
         if (sequence_index == 4)
-            field_370 = 0.6f;
+            work_float_0 = 0.6f;
         return;
     case 861:
         SELECT();
         if (sequence_index == 1) {
             remaining_hits = 1;
-            field_370 = 1;
+            work_float_0 = 1;
         }
         if (sequence_index == 4)
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
         return;
     case 900:
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            field_370 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
+            work_float_0 = static_cast<float>(random_float(20) * static_cast<double>(0.1f) + 2.0);
             if (static_cast<unsigned>(selector_random_roll(100)) < 50)
-                field_370 = -field_370;
+                work_float_0 = -work_float_0;
         }
         if (sequence_index == 1)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
@@ -349,7 +349,7 @@ void KomachiObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
         if (sequence_index == 4) {
             remaining_hits = 1;
-            field_370 = 1;
+            work_float_0 = 1;
         }
         if (sequence_index == 5)
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
@@ -357,22 +357,22 @@ void KomachiObjectEntryView::initialize_action_entry() {
     case 901:
         SELECT();
         if (sequence_index == 1)
-            field_370 = 1;
+            work_float_0 = 1;
         if (sequence_index == 2 || sequence_index == 3)
             scale_x = 2;
         if (sequence_index == 4)
-            field_370 = 0.6f;
+            work_float_0 = 0.6f;
         if (sequence_index == 6) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            word_364 = static_cast<short>(selector_random_roll(20) + 10);
+            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
-            field_374 = static_cast<float>(random_float(8) - 4.0);
+            work_float_1 = static_cast<float>(random_float(8) - 4.0);
         }
         if (sequence_index == 7) {
             float scale = static_cast<float>(random_float(25) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            word_364 = static_cast<short>(selector_random_roll(20) + 10);
+            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         if (sequence_index >= 10 && sequence_index <= 13) {
@@ -393,15 +393,15 @@ void KomachiObjectEntryView::initialize_action_entry() {
             payload[2] = 3;
             SPAWN(902);
             switch (g_battle_difficulty) {
-            case 2: case 3: word_364 = 480; break;
-            case 1: word_364 = 300; break;
-            case 0: word_364 = 240; break;
+            case 2: case 3: work_short_0 = 480; break;
+            case 1: work_short_0 = 300; break;
+            case 0: work_short_0 = 240; break;
             }
         }
         if (sequence_index == 1) {
             float scale = static_cast<float>(random_float(15) * static_cast<double>(0.1f));
             scale_y = scale_x = static_cast<float>(scale + 1.0);
-            word_364 = static_cast<short>(selector_random_roll(20) + 10);
+            work_short_0 = static_cast<short>(selector_random_roll(20) + 10);
             rotation_z = random_float(360);
         }
         return;

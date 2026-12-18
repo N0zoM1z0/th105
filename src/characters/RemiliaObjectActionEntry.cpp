@@ -9,19 +9,19 @@ __forceinline static float random_float(int limit) {
 void RemiliaObjectEntryView::initialize_action_entry() {
     velocity_x = 0.0f;
     velocity_y = 0.0f;
-    field_370 = 0.0f;
-    field_374 = 0.0f;
-    field_378 = 0.0f;
-    field_37c = 0.0f;
-    word_384 = 0;
-    field_380 = 0.0f;
-    word_386 = 0;
+    work_float_0 = 0.0f;
+    work_float_1 = 0.0f;
+    work_float_2 = 0.0f;
+    work_float_3 = 0.0f;
+    graze_count = 0;
+    work_float_4 = 0.0f;
+    work_short_5 = 0;
     remaining_hits = 0;
-    word_364 = 0;
-    word_366 = 0;
-    word_368 = 0;
-    word_36a = 0;
-    word_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800:
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -74,10 +74,10 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             rotation_y = 70.0f;
-            field_370 = 1.0f;
-            field_374 = random_float(360) - 180.0f;
-            field_37c = (field_374 < 0.0f) * 2;
-            field_380 = 10.0f;
+            work_float_0 = 1.0f;
+            work_float_1 = random_float(360) - 180.0f;
+            work_float_3 = (work_float_1 < 0.0f) * 2;
+            work_float_4 = 10.0f;
         }
         if (sequence_index == 1) {
             replace_secondary(991, 10.0f, 20, 1, 2);
@@ -87,12 +87,12 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 2) {
             rotation_y = 70.0f;
-            field_370 = 0.15f;
+            work_float_0 = 0.15f;
         }
         if (sequence_index == 3) {
             rotation_y = 70.0f;
-            field_370 = 0.2f;
-            field_374 = 12.0f;
+            work_float_0 = 0.2f;
+            work_float_1 = 12.0f;
         }
         return;
     case 816:
@@ -142,7 +142,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
             return;
         case 1:
             rotation_z = random_float(360);
-            field_374 = random_float(20) * 0.1f - 1.0f;
+            work_float_1 = random_float(20) * 0.1f - 1.0f;
             return;
         case 3:
             rotation_z = random_float(360);
@@ -186,7 +186,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
             rotation_z = static_cast<float>(angle);
         }
         if (sequence_index == 4)
-            field_370 = 0.25f;
+            work_float_0 = 0.25f;
         return;
     case 852:
         word_344 = 1;
@@ -196,8 +196,8 @@ void RemiliaObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
             rotation_y = 45.0f;
             rotation_x = -45 * facing;
-            field_370 = 0.3f;
-            field_374 = 12.0f;
+            work_float_0 = 0.3f;
+            work_float_1 = 12.0f;
         }
         return;
     case 853:
@@ -206,7 +206,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 4)
-            field_370 = 1.0f;
+            work_float_0 = 1.0f;
         if (sequence_index == 6) {
             scale_x = static_cast<float>(random_float(100) * 0.01f) + 0.25f;
             replace_auxiliary(990);
@@ -236,16 +236,16 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 3)
             rotation_z = spawn_params[0];
         if (sequence_index == 4)
-            field_370 = 0.25f;
+            work_float_0 = 0.25f;
         if (sequence_index == 5) {
             rotation_y = 70.0f;
-            field_370 = 0.4f;
-            field_374 = 12.0f;
+            work_float_0 = 0.4f;
+            work_float_1 = 12.0f;
         }
         if (sequence_index == 6)
             rotation_z = spawn_params[0];
         if (sequence_index == 7)
-            field_370 = 0.4f;
+            work_float_0 = 0.4f;
         return;
     case 855:
         if (spawn_params[2] != 0.0f)
@@ -254,12 +254,12 @@ void RemiliaObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
             rotation_y = 60.0f;
             rotation_x = -50 * facing;
-            field_370 = 0.6f;
-            field_374 = 12.0f;
+            work_float_0 = 0.6f;
+            work_float_1 = 12.0f;
         }
         if (sequence_index == 2) {
             rotation_z = -120.0f;
-            field_370 = 1.0f;
+            work_float_0 = 1.0f;
         }
         return;
     case 856:
@@ -269,12 +269,12 @@ void RemiliaObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
             rotation_y = 60.0f;
             rotation_x = 50 * facing;
-            field_370 = 0.6f;
-            field_374 = 12.0f;
+            work_float_0 = 0.6f;
+            work_float_1 = 12.0f;
         }
         if (sequence_index == 2) {
             rotation_z = -60.0f;
-            field_370 = 1.0f;
+            work_float_0 = 1.0f;
         }
         return;
     case 857:
@@ -296,7 +296,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
             return;
         case 1:
             rotation_z = random_float(360);
-            field_374 = random_float(20) * 0.1f - 1.0f;
+            work_float_1 = random_float(20) * 0.1f - 1.0f;
             return;
         case 2:
             rotation_z = spawn_params[0];
@@ -353,7 +353,7 @@ void RemiliaObjectEntryView::initialize_action_entry() {
             sprite_state.set_components(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index == 2) {
-            field_370 = 1.0f;
+            work_float_0 = 1.0f;
             rotation_z = random_float(360);
             rotation_x = random_float(140) - 70.0f;
             rotation_y = random_float(140) - 70.0f;
@@ -377,13 +377,13 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 5)
             scale_y = scale_x = random_float(15) * 0.1f + 0.25f;
         if (sequence_index == 6) {
-            field_370 = 1.0f;
+            work_float_0 = 1.0f;
             rotation_z = random_float(360);
             rotation_x = random_float(140) - 70.0f;
             rotation_y = random_float(140) - 70.0f;
         }
         if (sequence_index == 7) {
-            field_370 = 1.0f;
+            work_float_0 = 1.0f;
             color_alpha = 0;
         }
         return;

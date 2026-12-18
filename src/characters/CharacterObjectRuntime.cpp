@@ -43,8 +43,8 @@ unsigned char CharacterObjectRuntime::advance_state_six_counter_conditional(
     if (collision_result != 6) {
         goto return_zero;
     }
-    ++state_six_counter_384;
-    if (limit <= 0 || state_six_counter_384 < limit) {
+    ++graze_count;
+    if (limit <= 0 || graze_count < limit) {
         ++remaining_hits;
         collision_result = 0;
         goto return_zero;
@@ -58,8 +58,8 @@ return_zero:
 unsigned char CharacterObjectRuntime::advance_phase_counter_conditional(int limit)
 {
     if (collision_result == 4 || collision_result == 8) {
-        ++phase_counter_386;
-        if (limit > 0 && phase_counter_386 >= limit) {
+        ++work_short_5;
+        if (limit > 0 && work_short_5 >= limit) {
             return 1;
         }
         ++remaining_hits;

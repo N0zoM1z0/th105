@@ -66,19 +66,19 @@ public:
     unsigned char pad_185[0x1bb];
     float *spawn_params;
     unsigned char pad_344[0x20];
-    short word_364;
-    short word_366;
-    short word_368;
-    short word_36a;
-    short word_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char pad_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
-    float field_380;
-    short word_384;
-    short word_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 };
 
 typedef char CheckKomachiEntry_x_ec[offsetof(KomachiObjectEntryView, position_x) == 0xec ? 1 : -1];
@@ -89,9 +89,9 @@ typedef char CheckKomachiEntry_action_id_13c[offsetof(KomachiObjectEntryView, cu
 typedef char CheckKomachiEntry_time_counter_144[offsetof(KomachiObjectEntryView, sequence_time) == 0x144 ? 1 : -1];
 typedef char CheckKomachiEntry_byte_184[offsetof(KomachiObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckKomachiEntry_params_340[offsetof(KomachiObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
-typedef char CheckKomachiEntry_word_364[offsetof(KomachiObjectEntryView, word_364) == 0x364 ? 1 : -1];
-typedef char CheckKomachiEntry_field_370[offsetof(KomachiObjectEntryView, field_370) == 0x370 ? 1 : -1];
-typedef char CheckKomachiEntry_word_386[offsetof(KomachiObjectEntryView, word_386) == 0x386 ? 1 : -1];
+typedef char CheckKomachiEntry_word_364[offsetof(KomachiObjectEntryView, work_short_0) == 0x364 ? 1 : -1];
+typedef char CheckKomachiEntry_field_370[offsetof(KomachiObjectEntryView, work_float_0) == 0x370 ? 1 : -1];
+typedef char CheckKomachiEntry_word_386[offsetof(KomachiObjectEntryView, work_short_5) == 0x386 ? 1 : -1];
 
 int __cdecl selector_random_roll(int limit);
 unsigned __cdecl mt19937_next_u32();

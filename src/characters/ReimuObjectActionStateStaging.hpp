@@ -72,19 +72,19 @@ public:
     unsigned char *owner_character;
     ReimuObjectActionStateStagingView *parent_object;
     unsigned char unknown_350[0x14];
-    short state_364;
-    short state_366;
-    short state_368;
-    short state_36a;
-    short state_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_36e[2];
-    float state_370;
-    float state_374;
-    float state_378;
-    float state_37c;
-    float state_380;
-    short state_six_counter_384;
-    short phase_counter_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 };
 
 typedef char ReimuObjectUpdate_x_offset[
@@ -117,13 +117,13 @@ typedef char ReimuObjectUpdate_parameters_offset[
 typedef char ReimuObjectUpdate_owner_offset[
     offsetof(ReimuObjectActionStateStagingView, owner_character) == 0x348 ? 1 : -1];
 typedef char ReimuObjectUpdate_state364_offset[
-    offsetof(ReimuObjectActionStateStagingView, state_364) == 0x364 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, work_short_0) == 0x364 ? 1 : -1];
 typedef char ReimuObjectUpdate_parent_offset[
     offsetof(ReimuObjectActionStateStagingView, parent_object) == 0x34c ? 1 : -1];
 typedef char ReimuObjectUpdate_state36c_offset[
-    offsetof(ReimuObjectActionStateStagingView, state_36c) == 0x36c ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, work_short_4) == 0x36c ? 1 : -1];
 typedef char ReimuObjectUpdate_counter384_offset[
-    offsetof(ReimuObjectActionStateStagingView, state_six_counter_384) == 0x384 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, graze_count) == 0x384 ? 1 : -1];
 typedef char ReimuObjectUpdate_view_size[
     sizeof(ReimuObjectActionStateStagingView) == 0x388 ? 1 : -1];
 

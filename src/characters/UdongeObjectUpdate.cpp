@@ -205,18 +205,18 @@ void UdongeObjectUpdateView::update_action_state()
                             scale_x = 1.0f;
                             scale_y = 1.0f;
                             remaining_hits = 4;
-                            word_366 = 1;
+                            work_short_1 = 1;
                         }
                     }
-                    if (word_366 == 1) {
+                    if (work_short_1 == 1) {
                         float variation = static_cast<float>((sequence_time%2)*static_cast<double>(0.1f));
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
                     advance_six(0);
                     if (collision_result != 0 && remaining_hits > 0) {
-                        if (++word_364 > 5) {
-                            word_364 = 0;
+                        if (++work_short_0 > 5) {
+                            work_short_0 = 0;
                             collision_result = 0;
                         }
                     }
@@ -235,9 +235,9 @@ void UdongeObjectUpdateView::update_action_state()
                 }
             }
             if (sequence_index == 2) {
-                scale_x += field_370;
-                field_370 *= 0.85f;
-                if (field_370 <= 0.02f) field_370 = 0.02f;
+                scale_x += work_float_0;
+                work_float_0 *= 0.85f;
+                if (work_float_0 <= 0.02f) work_float_0 = 0.02f;
                 scale_y = scale_x;
                 if (sequence_time >= 10) {
                     if (color_alpha >= 8) {
@@ -273,11 +273,11 @@ void UdongeObjectUpdateView::update_action_state()
                 }
             }
             if (sequence_index == 5) {
-                rotation_z = field_370+rotation_z;
-                field_370 *= 0.9f;
-                scale_x += field_374;
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= 0.9f;
+                scale_x += work_float_1;
                 scale_y = scale_x;
-                field_374 *= 0.95f;
+                work_float_1 *= 0.95f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -286,11 +286,11 @@ void UdongeObjectUpdateView::update_action_state()
                 }
             }
             if (sequence_index == 6) {
-                rotation_z -= field_370;
-                field_370 = 0.95f*field_370;
-                scale_x += field_374;
+                rotation_z -= work_float_0;
+                work_float_0 = 0.95f*work_float_0;
+                scale_x += work_float_1;
                 scale_y = scale_x;
-                field_374 = 0.85f*field_374;
+                work_float_1 = 0.85f*work_float_1;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -451,10 +451,10 @@ void UdongeObjectUpdateView::update_action_state()
                             scale_x = 1.0f;
                             scale_y = 1.0f;
                             remaining_hits = 4;
-                            word_366 = 1;
+                            work_short_1 = 1;
                         }
                     }
-                    if (word_366 == 1) {
+                    if (work_short_1 == 1) {
                         float variation = static_cast<float>((sequence_time%2)*static_cast<double>(0.1f));
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
@@ -464,8 +464,8 @@ void UdongeObjectUpdateView::update_action_state()
                         ++remaining_hits;
                     }
                     if (collision_result != 0 && remaining_hits > 0) {
-                        if (++word_364 > 5) {
-                            word_364 = 0;
+                        if (++work_short_0 > 5) {
+                            work_short_0 = 0;
                             collision_result = 0;
                         }
                     }
@@ -505,18 +505,18 @@ void UdongeObjectUpdateView::update_action_state()
                             scale_x = 1.0f;
                             scale_y = 1.0f;
                             remaining_hits = 3;
-                            word_366 = 1;
+                            work_short_1 = 1;
                         }
                     }
-                    if (word_366 == 1) {
+                    if (work_short_1 == 1) {
                         float variation = static_cast<float>((sequence_time%2)*static_cast<double>(0.1f));
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
                     advance_six(0);
                     if (collision_result != 0 && remaining_hits > 0) {
-                        if (++word_364 > 5) {
-                            word_364 = 0;
+                        if (++work_short_0 > 5) {
+                            work_short_0 = 0;
                             collision_result = 0;
                         }
                     }
@@ -643,19 +643,19 @@ void UdongeObjectUpdateView::update_action_state()
                             scale_x = 1.0f;
                             scale_y = 1.0f;
                             remaining_hits = 4;
-                            word_366 = 1;
+                            work_short_1 = 1;
                         }
                     }
-                    if (word_366 == 1) {
+                    if (work_short_1 == 1) {
                         float variation = static_cast<float>((sequence_time%2)*static_cast<double>(0.1f));
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
                     advance_six(0);
                     if (collision_result != 0) {
-                        if (collision_result == 4 || collision_result == 8) word_364 = 5;
-                        if (remaining_hits > 0 && ++word_364 > 5) {
-                            word_364 = 0;
+                        if (collision_result == 4 || collision_result == 8) work_short_0 = 5;
+                        if (remaining_hits > 0 && ++work_short_0 > 5) {
+                            work_short_0 = 0;
                             collision_result = 0;
                         }
                     }
@@ -738,11 +738,11 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 6:
-                rotation_z = field_370+rotation_z;
-                field_370 *= 0.9f;
-                scale_x += field_374;
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= 0.9f;
+                scale_x += work_float_1;
                 scale_y = scale_x;
-                field_374 *= 0.95f;
+                work_float_1 *= 0.95f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -751,11 +751,11 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 7:
-                rotation_z -= field_370;
-                field_370 *= 0.95f;
-                scale_x += field_374;
+                rotation_z -= work_float_0;
+                work_float_0 *= 0.95f;
+                scale_x += work_float_1;
                 scale_y = scale_x;
-                field_374 *= 0.85f;
+                work_float_1 *= 0.85f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -948,10 +948,10 @@ void UdongeObjectUpdateView::update_action_state()
                             scale_x = 1.0f;
                             scale_y = 1.0f;
                             remaining_hits = 1;
-                            word_366 = 1;
+                            work_short_1 = 1;
                         }
                     }
-                    if (word_366 == 1) {
+                    if (work_short_1 == 1) {
                         float variation = 0.1f*(sequence_time%2);
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
@@ -1098,8 +1098,8 @@ void UdongeObjectUpdateView::update_action_state()
                         collision_result = 0;
                         ++remaining_hits;
                     }
-                    if (collision_result != 0 && remaining_hits > 0 && ++word_364 > 5) {
-                        word_364 = 0;
+                    if (collision_result != 0 && remaining_hits > 0 && ++work_short_0 > 5) {
+                        work_short_0 = 0;
                         collision_result = 0;
                     }
                 }
@@ -1121,8 +1121,8 @@ void UdongeObjectUpdateView::update_action_state()
                         collision_result = 0;
                         ++remaining_hits;
                     }
-                    if (collision_result != 0 && remaining_hits > 0 && ++word_364 > 5) {
-                        word_364 = 0;
+                    if (collision_result != 0 && remaining_hits > 0 && ++work_short_0 > 5) {
+                        work_short_0 = 0;
                         collision_result = 0;
                     }
                 }
@@ -1229,8 +1229,8 @@ void UdongeObjectUpdateView::update_action_state()
                     collision_result = 0;
                     ++remaining_hits;
                 }
-                if (collision_result != 0 && ++word_364 > 3) {
-                    word_364 = 0;
+                if (collision_result != 0 && ++work_short_0 > 3) {
+                    work_short_0 = 0;
                     collision_result = 0;
                 }
                 if (sequence_time >= 30 || remaining_hits <= 0) {
@@ -1300,8 +1300,8 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                     scale_x = 1.0f;
                     scale_y = 1.0f;
-                    if (collision_result != 0 && ++word_364 >= 3) {
-                        word_364 = 0;
+                    if (collision_result != 0 && ++work_short_0 >= 3) {
+                        work_short_0 = 0;
                         collision_result = 0;
                     }
                     if (sequence_time%5 == 0) {
@@ -1434,8 +1434,8 @@ void UdongeObjectUpdateView::update_action_state()
                         if (remaining_hits <= 0) {
                             next_sequence_frame();
                         } else {
-                            if (++word_364 > 6) {
-                                word_364 = 0;
+                            if (++work_short_0 > 6) {
+                                work_short_0 = 0;
                                 collision_result = 0;
                             }
                         }
@@ -1527,11 +1527,11 @@ void UdongeObjectUpdateView::update_action_state()
                     return;
                 }
                 if (sequence_index == 0) {
-                    field_370 += 5.0;
-                    if (field_370 > 90.0f) field_370 = 90.0f;
-                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(field_370)*spawn_params[0]);
+                    work_float_0 += 5.0;
+                    if (work_float_0 > 90.0f) work_float_0 = 90.0f;
+                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_0)*spawn_params[0]);
                     scale_y = scale_x;
-                    if (field_370 >= 90.0f) {
+                    if (work_float_0 >= 90.0f) {
                         next_sequence_block();
                         return;
                     }
@@ -1588,11 +1588,11 @@ void UdongeObjectUpdateView::update_action_state()
                     return;
                 }
                 if (sequence_index == 0) {
-                    field_370 += 5.0;
-                    if (field_370 > 90.0f) field_370 = 90.0f;
-                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(field_370)*spawn_params[0]);
+                    work_float_0 += 5.0;
+                    if (work_float_0 > 90.0f) work_float_0 = 90.0f;
+                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_0)*spawn_params[0]);
                     scale_y = scale_x;
-                    if (field_370 >= 90.0f) {
+                    if (work_float_0 >= 90.0f) {
                         next_sequence_block();
                         return;
                     }
@@ -1663,8 +1663,8 @@ void UdongeObjectUpdateView::update_action_state()
                     ;
                     spawn_parented(822, position_x, position_y, static_cast<unsigned char>(1-2*(static_cast<unsigned>(selector_random_roll(100)) > 50u)), 1, packet, 3);
                 }
-                if (collision_result != 0 && ++word_364 >= 4) {
-                    word_364 = 0;
+                if (collision_result != 0 && ++work_short_0 >= 4) {
+                    work_short_0 = 0;
                     collision_result = 0;
                 }
             }
@@ -1724,9 +1724,9 @@ void UdongeObjectUpdateView::update_action_state()
             case 1:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) word_364 = 1;
+                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) work_short_0 = 1;
                     }
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (emit_repeated(0, 3, 5)) {
                             retire();
                             return;
@@ -1755,9 +1755,9 @@ void UdongeObjectUpdateView::update_action_state()
             case 3:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) word_364 = 1;
+                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) work_short_0 = 1;
                     }
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (emit_repeated(0, 3, 5)) {
                             retire();
                             return;
@@ -1787,15 +1787,15 @@ void UdongeObjectUpdateView::update_action_state()
             case 5:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) word_364 = 1;
+                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) work_short_0 = 1;
                     }
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (emit_repeated(0, 3, 5)) {
                             retire();
                             return;
                         }
                         if (sequence_index == 5) {
-                            if (word_36c == 3 || (word_36c >= 4 && word_366 >= 1)) word_364 = 1;
+                            if (work_short_4 == 3 || (work_short_4 >= 4 && work_short_1 >= 1)) work_short_0 = 1;
                         }
                         position_x = facing*velocity_x+position_x;
                         position_y = velocity_y+position_y;
@@ -1813,15 +1813,15 @@ void UdongeObjectUpdateView::update_action_state()
             case 7:
                 {
                                         if (owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) word_364 = 1;
+                                                if (owner_character->current_action == 560 || owner_character->current_action == 561) work_short_0 = 1;
                     }
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (emit_repeated(0, 3, 5)) {
                             retire();
                             return;
                         }
                         if (sequence_index == 7) {
-                            if (word_36c == 3 || (word_36c >= 4 && word_366 >= 1)) word_364 = 1;
+                            if (work_short_4 == 3 || (work_short_4 >= 4 && work_short_1 >= 1)) work_short_0 = 1;
                         }
                         velocity_y -= acceleration_y;
                         position_x = facing*velocity_x+position_x;
@@ -1918,17 +1918,17 @@ void UdongeObjectUpdateView::update_action_state()
                             scale_x = 1.0f;
                             scale_y = 1.0f;
                             remaining_hits = 4;
-                            word_366 = 1;
+                            work_short_1 = 1;
                         }
                     }
-                    if (word_366 == 1) {
+                    if (work_short_1 == 1) {
                         float variation = static_cast<float>((sequence_time%2)*static_cast<double>(0.1f));
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
                     advance_six(0);
-                    if (collision_result != 0 && remaining_hits > 0 && ++word_364 > 5) {
-                        word_364 = 0;
+                    if (collision_result != 0 && remaining_hits > 0 && ++work_short_0 > 5) {
+                        work_short_0 = 0;
                         collision_result = 0;
                     }
                     if (remaining_hits == 0 && scale_x >= 1.0f) {
@@ -1950,7 +1950,7 @@ void UdongeObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 && word_36c >= 3) {
+            if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 1 && work_short_4 >= 3) {
                 select_sequence(4);
                 return;
             }
@@ -1962,55 +1962,55 @@ void UdongeObjectUpdateView::update_action_state()
                 velocity_x *= 0.2f;
                 velocity_y = 0.2f*velocity_y;
                 acceleration_y = 0.05f;
-                if (word_36c >= 3) {
+                if (work_short_4 >= 3) {
                     select_sequence(6);
                     return;
                 }
             }
             if (sequence_index == 1 && frame_timer == 0) {
                 if (frame_index == 2 || frame_index == 5 || frame_index == 8 || frame_index == 11 || frame_index == 14 || frame_index == 17) {
-                    field_378 = 0.0f;
-                    field_378 = static_cast<float>(RF(9)-4.0+field_378);
+                    work_float_2 = 0.0f;
+                    work_float_2 = static_cast<float>(RF(9)-4.0+work_float_2);
                     float packet[3] = {
-                        field_378, 25.0f, 8.0f
+                        work_float_2, 25.0f, 8.0f
                     }
                     ;
                     spawn_unparented(825, static_cast<float>(56*facing+position_x), static_cast<float>(position_y+106.0), facing, 1, packet, 3);
                     packet[2] = 1.0f;
                     spawn_unparented(800, static_cast<float>(56*facing+position_x), static_cast<float>(position_y+106.0), facing, 1, packet, 3);
                 }
-                if (word_36c == 0 && frame_timer == 0 && frame_index == 12) {
+                if (work_short_4 == 0 && frame_timer == 0 && frame_index == 12) {
                     select_frame(18);
                     return;
                 }
-                if (word_36c == 1 && frame_timer == 0 && frame_index == 15) {
+                if (work_short_4 == 1 && frame_timer == 0 && frame_index == 15) {
                     select_frame(18);
                     return;
                 }
             }
             if (sequence_index == 3 && frame_timer == 0) {
                 if (frame_index == 4 || frame_index == 7 || frame_index == 10 || frame_index == 13 || frame_index == 16 || frame_index == 19) {
-                    field_378 = 30.0f;
-                    field_378 = static_cast<float>(RF(9)-4.0+field_378);
+                    work_float_2 = 30.0f;
+                    work_float_2 = static_cast<float>(RF(9)-4.0+work_float_2);
                     float packet[3] = {
-                        field_378, 25.0f, 8.0f
+                        work_float_2, 25.0f, 8.0f
                     }
                     ;
                     spawn_unparented(825, static_cast<float>(56*facing+position_x), static_cast<float>(position_y+100.0), facing, 1, packet, 3);
                     packet[2] = 1.0f;
                     spawn_unparented(800, static_cast<float>(56*facing+position_x), static_cast<float>(position_y+100.0), facing, 1, packet, 3);
                 }
-                if ((word_36c == 0 && frame_timer == 0 && frame_index == 14) || (word_36c == 1 && frame_timer == 0 && frame_index == 17)) {
+                if ((work_short_4 == 0 && frame_timer == 0 && frame_index == 14) || (work_short_4 == 1 && frame_timer == 0 && frame_index == 17)) {
                     select_frame(20);
                     return;
                 }
             }
             if (sequence_index == 4 && frame_timer == 0 && frame_index == 4) {
-                                field_378 = -atan2_degrees(opponent->position_y-position_y, static_cast<float>((opponent->position_x-position_x)*facing));
-                if (field_378 < -10.0) field_378 = -10.0f;
-                if (field_378 > 10.0) field_378 = 10.0f;
+                                work_float_2 = -atan2_degrees(opponent->position_y-position_y, static_cast<float>((opponent->position_x-position_x)*facing));
+                if (work_float_2 < -10.0) work_float_2 = -10.0f;
+                if (work_float_2 > 10.0) work_float_2 = 10.0f;
                 float packet[3] = {
-                    field_378, 5.0f, 9.0f
+                    work_float_2, 5.0f, 9.0f
                 }
                 ;
                 spawn_unparented(825, static_cast<float>(72*facing+position_x), static_cast<float>(position_y+95.0), facing, 1, packet, 3);
@@ -2018,17 +2018,17 @@ void UdongeObjectUpdateView::update_action_state()
                 spawn_unparented(801, static_cast<float>(72*facing+position_x), static_cast<float>(position_y+95.0), facing, 1, packet, 3);
                 owner_character->dispatch_character_wave_handle(3);
             }
-            if (sequence_index == 5 && word_36c >= 4 && sequence_time >= 4 && word_366 == 0) {
+            if (sequence_index == 5 && work_short_4 >= 4 && sequence_time >= 4 && work_short_1 == 0) {
                 select_sequence(4);
-                ++word_366;
+                ++work_short_1;
                 return;
             }
             if (sequence_index == 6 && frame_timer == 0 && frame_index == 4) {
-                                field_378 = -atan2_degrees(opponent->position_y-position_y, static_cast<float>((opponent->position_x-position_x)*facing));
-                if (field_378 < 20.0) field_378 = 20.0f;
-                if (field_378 > 50.0) field_378 = 50.0f;
+                                work_float_2 = -atan2_degrees(opponent->position_y-position_y, static_cast<float>((opponent->position_x-position_x)*facing));
+                if (work_float_2 < 20.0) work_float_2 = 20.0f;
+                if (work_float_2 > 50.0) work_float_2 = 50.0f;
                 float packet[3] = {
-                    field_378, 5.0f, 9.0f
+                    work_float_2, 5.0f, 9.0f
                 }
                 ;
                 spawn_unparented(825, static_cast<float>(64*facing+position_x), static_cast<float>(position_y+105.0), facing, 1, packet, 3);
@@ -2036,9 +2036,9 @@ void UdongeObjectUpdateView::update_action_state()
                 spawn_unparented(801, static_cast<float>(64*facing+position_x), static_cast<float>(position_y+105.0), facing, 1, packet, 3);
                 owner_character->dispatch_character_wave_handle(3);
             }
-            if (sequence_index == 7 && word_36c >= 4 && sequence_time >= 4 && word_366 == 0) {
+            if (sequence_index == 7 && work_short_4 >= 4 && sequence_time >= 4 && work_short_1 == 0) {
                 select_sequence(6);
-                ++word_366;
+                ++work_short_1;
             }
             return;
         }
@@ -2068,9 +2068,9 @@ void UdongeObjectUpdateView::update_action_state()
                     }
                 }
                 if (sequence_index == 5) {
-                    field_370 -= 0.1f;
-                    if (field_370 < 0.01f) field_370 = 0.01f;
-                    scale_x += field_370;
+                    work_float_0 -= 0.1f;
+                    if (work_float_0 < 0.01f) work_float_0 = 0.01f;
+                    scale_x += work_float_0;
                     scale_y = scale_x;
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
@@ -2216,9 +2216,9 @@ void UdongeObjectUpdateView::update_action_state()
                         advance_six(0);
                         if (collision_result != 0) {
                             if (remaining_hits > 0) {
-                                if (collision_result == 4 || collision_result == 8) word_364 = 4;
-                                if (++word_364 >= 4) {
-                                    word_364 = 0;
+                                if (collision_result == 4 || collision_result == 8) work_short_0 = 4;
+                                if (++work_short_0 >= 4) {
+                                    work_short_0 = 0;
                                     collision_result = 0;
                                 }
                             } else {
@@ -2344,10 +2344,10 @@ void UdongeObjectUpdateView::update_action_state()
                             scale_x = 1.0f;
                             scale_y = 1.0f;
                             remaining_hits = 1;
-                            word_366 = 1;
+                            work_short_1 = 1;
                         }
                     }
-                    if (word_366 == 1) {
+                    if (work_short_1 == 1) {
                         float variation = 0.1f*(sequence_time%2);
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
@@ -2456,9 +2456,9 @@ void UdongeObjectUpdateView::update_action_state()
                                 next_sequence_frame();
                                 return;
                             }
-                            if (collision_result == 4 || collision_result == 8) word_364 = 4;
-                            if (++word_364 >= 4) {
-                                word_364 = 0;
+                            if (collision_result == 4 || collision_result == 8) work_short_0 = 4;
+                            if (++work_short_0 >= 4) {
+                                work_short_0 = 0;
                                 collision_result = 0;
                             }
                         }
@@ -2556,8 +2556,8 @@ void UdongeObjectUpdateView::update_action_state()
                     collision_result = 0;
                     ++remaining_hits;
                 }
-                if (collision_result == 4 && word_364 < 2) {
-                    ++word_364;
+                if (collision_result == 4 && work_short_0 < 2) {
+                    ++work_short_0;
                     ++remaining_hits;
                     collision_result = 0;
                 }
@@ -2589,10 +2589,10 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 2:
-                scale_x += field_370;
+                scale_x += work_float_0;
                 scale_y = scale_x;
-                field_370 *= 0.85f;
-                if (field_370 <= 0.01f) field_370 = 0.01f;
+                work_float_0 *= 0.85f;
+                if (work_float_0 <= 0.01f) work_float_0 = 0.01f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_green -= 5;
@@ -2606,8 +2606,8 @@ void UdongeObjectUpdateView::update_action_state()
             case 4:
             case 5:
             case 6:
-                rotation_z = field_370+rotation_z;
-                field_370 *= 0.97f;
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= 0.97f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_green -= 5;
@@ -2644,7 +2644,7 @@ void UdongeObjectUpdateView::update_action_state()
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                     position_x = facing*velocity_x+position_x;
                     position_y = static_cast<float>(velocity_y*0.25+position_y);
-                    rotation_z = field_374+rotation_z;
+                    rotation_z = work_float_1+rotation_z;
                     scale_x += 0.02f;
                     scale_y = scale_x;
                     if (sequence_time >= 0) {
@@ -2701,10 +2701,10 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 2:
-                scale_x += field_370;
+                scale_x += work_float_0;
                 scale_y = scale_x;
-                field_370 *= 0.85f;
-                if (field_370 <= 0.01f) field_370 = 0.01f;
+                work_float_0 *= 0.85f;
+                if (work_float_0 <= 0.01f) work_float_0 = 0.01f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_green -= 5;
@@ -2718,8 +2718,8 @@ void UdongeObjectUpdateView::update_action_state()
             case 4:
             case 5:
             case 6:
-                rotation_z = field_370+rotation_z;
-                field_370 *= 0.97f;
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= 0.97f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                     color_green -= 5;
@@ -2756,7 +2756,7 @@ void UdongeObjectUpdateView::update_action_state()
                     if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
                     position_x = facing*velocity_x+position_x;
                     position_y = static_cast<float>(velocity_y*0.25+position_y);
-                    rotation_z = field_374+rotation_z;
+                    rotation_z = work_float_1+rotation_z;
                     scale_x += 0.02f;
                     scale_y = scale_x;
                     if (sequence_time >= 0) {
@@ -2909,7 +2909,7 @@ void UdongeObjectUpdateView::update_action_state()
                 sprite_state . set_components(spawn_params[0], spawn_params[1]);
                 scale_x += 0.1f;
                 scale_y = scale_x;
-                rotation_z = field_370+rotation_z;
+                rotation_z = work_float_0+rotation_z;
                 if (color_alpha >= 10) {
                     color_alpha -= 10;
                 } else {
@@ -2922,15 +2922,15 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 3:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (color_alpha <= 250) color_alpha += 5;
                     else color_alpha = 255;
                                         if (opponent->position_y <= 200.0) {
                         if (opponent->health >= 3) opponent->health -= 2;
                     }
-                    if (opponent->health <= 0 || sequence_time >= 600) word_364 = 1;
+                    if (opponent->health <= 0 || sequence_time >= 600) work_short_0 = 1;
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                     } else {
@@ -3013,8 +3013,8 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 4:
-                position_relative_to_owner(0, static_cast<int>(field_370));
-                field_370 += 8.0;
+                position_relative_to_owner(0, static_cast<int>(work_float_0));
+                work_float_0 += 8.0;
                 if (color_alpha >= 6) {
                     color_alpha -= 6;
                 } else {
@@ -3061,8 +3061,8 @@ void UdongeObjectUpdateView::update_action_state()
             case 10:
                 {
                                         spawn_params[1] *= 0.95f;
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= 0.99f;
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= 0.99f;
                     scale_x += 0.01f;
                     scale_y = scale_x;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
@@ -3154,19 +3154,19 @@ void UdongeObjectUpdateView::update_action_state()
                             scale_x = 1.0f;
                             scale_y = 1.0f;
                             remaining_hits = 4;
-                            word_366 = 1;
+                            work_short_1 = 1;
                         }
                     }
-                    if (word_366 == 1) {
+                    if (work_short_1 == 1) {
                         float variation = static_cast<float>((sequence_time%2)*static_cast<double>(0.1f));
                         scale_x = static_cast<float>(variation+1.0);
                         scale_y = scale_x;
                     }
                     advance_six(0);
                     if (collision_result != 0) {
-                        if (collision_result == 4 || collision_result == 8) word_364 = 5;
-                        if (remaining_hits > 0 && ++word_364 > 5) {
-                            word_364 = 0;
+                        if (collision_result == 4 || collision_result == 8) work_short_0 = 5;
+                        if (remaining_hits > 0 && ++work_short_0 > 5) {
+                            work_short_0 = 0;
                             collision_result = 0;
                         }
                     }
@@ -3249,11 +3249,11 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 6:
-                rotation_z = field_370+rotation_z;
-                field_370 *= 0.9f;
-                scale_x += field_374;
+                rotation_z = work_float_0+rotation_z;
+                work_float_0 *= 0.9f;
+                scale_x += work_float_1;
                 scale_y = scale_x;
-                field_374 *= 0.95f;
+                work_float_1 *= 0.95f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -3262,11 +3262,11 @@ void UdongeObjectUpdateView::update_action_state()
                 }
                 break;
             case 7:
-                rotation_z -= field_370;
-                field_370 *= 0.95f;
-                scale_x += field_374;
+                rotation_z -= work_float_0;
+                work_float_0 *= 0.95f;
+                scale_x += work_float_1;
                 scale_y = scale_x;
-                field_374 *= 0.85f;
+                work_float_1 *= 0.85f;
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -3284,8 +3284,8 @@ void UdongeObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    rotation_z = field_370+rotation_z;
-                    field_370 *= 0.9f;
+                    rotation_z = work_float_0+rotation_z;
+                    work_float_0 *= 0.9f;
                     scale_x += 0.005f;
                     scale_y = scale_x;
                     position_x = facing*velocity_x+position_x;
@@ -3409,11 +3409,11 @@ void UdongeObjectUpdateView::update_action_state()
                     return;
                 }
                 if (sequence_index == 0) {
-                    field_370 += 5.0;
-                    if (field_370 > 90.0f) field_370 = 90.0f;
-                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(field_370)*spawn_params[0]);
+                    work_float_0 += 5.0;
+                    if (work_float_0 > 90.0f) work_float_0 = 90.0f;
+                    scale_x = static_cast<float>(lookup_orientation_sine_quantized_abs(work_float_0)*spawn_params[0]);
                     scale_y = scale_x;
-                    if (field_370 >= 90.0f) {
+                    if (work_float_0 >= 90.0f) {
                         next_sequence_block();
                         return;
                     }
@@ -3438,7 +3438,7 @@ void UdongeObjectUpdateView::update_action_state()
                         return;
                     }
                     if (g_battle_difficulty != 0) {
-                        sprite_state . set_components(field_374, 3.0f);
+                        sprite_state . set_components(work_float_1, 3.0f);
                         {
                             position_x = facing*velocity_x+position_x;
                             position_y = velocity_y+position_y;
@@ -3501,8 +3501,8 @@ void UdongeObjectUpdateView::update_action_state()
                 {
                     scale_x = 1.0f;
                     scale_y = 1.0f;
-                    if (collision_result != 0 && ++word_364 >= 3) {
-                        word_364 = 0;
+                    if (collision_result != 0 && ++work_short_0 >= 3) {
+                        work_short_0 = 0;
                         collision_result = 0;
                     }
                     if (sequence_time%5 == 0) {
@@ -3570,7 +3570,7 @@ void UdongeObjectUpdateView::update_action_state()
             }
             switch (sequence_index) {
             case 1:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     velocity_x -= 0.25;
                     if (velocity_x < 1.0f) velocity_x = 1.0f;
                     velocity_y -= 0.4f;
@@ -3578,7 +3578,7 @@ void UdongeObjectUpdateView::update_action_state()
                         select_sequence(3);
                         return;
                     }
-                    if (owner_character->health <= 0) word_364 = 1;
+                    if (owner_character->health <= 0) work_short_0 = 1;
                 } else {
                     if (color_alpha > 10) {
                         color_alpha -= 10;
@@ -3596,8 +3596,8 @@ void UdongeObjectUpdateView::update_action_state()
                 break;
             case 3:
             case 4:
-                if (owner_character->health <= 0) word_364 = 1;
-                if (word_364 == 1) {
+                if (owner_character->health <= 0) work_short_0 = 1;
+                if (work_short_0 == 1) {
                     if (color_alpha > 10) {
                         color_alpha -= 10;
                     } else {
@@ -3623,17 +3623,17 @@ void UdongeObjectUpdateView::update_action_state()
             case 12:
             case 13:
                 {
-                    if (word_364 == 0) {
-                        if (owner_character->health <= 0) word_364 = 1;
+                    if (work_short_0 == 0) {
+                        if (owner_character->health <= 0) work_short_0 = 1;
                         if (sequence_index == 13) {
                             if (sequence_time%5 == 0) {
                                 float packet[3] = {
-                                    field_374+field_370, 15.0f, 14.0f
+                                    work_float_1+work_float_0, 15.0f, 14.0f
                                 }
                                 ;
                                 spawn_unparented(920, static_cast<float>(58*facing+position_x), static_cast<float>(position_y+110.0), facing, 1, packet, 3);
                             }
-                            field_374 *= 0.95f;
+                            work_float_1 *= 0.95f;
                         }
                     } else {
                         if (color_alpha >= 5) {
@@ -3753,9 +3753,9 @@ void UdongeObjectUpdateView::update_action_state()
                 return;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 13) {
-                field_370 = static_cast<float>(50.0-RF(50));
-                if (g_battle_difficulty == 2 || g_battle_difficulty == 3) field_374 = -30.0f;
-                else field_374 = 0.0f;
+                work_float_0 = static_cast<float>(50.0-RF(50));
+                if (g_battle_difficulty == 2 || g_battle_difficulty == 3) work_float_1 = -30.0f;
+                else work_float_1 = 0.0f;
             }
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 16) retire();
             return;
@@ -3783,13 +3783,13 @@ void UdongeObjectUpdateView::update_action_state()
                 scale_x += 0.4f;
                 if (scale_x > 4.0f) scale_x = 1.0f;
                 scale_y = scale_x;
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                                         if (owner_character->current_action < 150 || owner_character->current_action > 158) {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         if (spawn_params[1] == 0.0f) owner_character->work_flag_1 = 0;
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     if (color_alpha >= 10) {
                         color_alpha -= 10;
                     } else {

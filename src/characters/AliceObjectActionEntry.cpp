@@ -11,28 +11,28 @@ namespace th105 {
 #define UNSPAWN(a,l,c) spawn_unparented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
 #define AIM() { \
  field_12c=-atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y),static_cast<float>(opponent->position_x-position_x)); \
- field_370=(parent_object->position_x-position_x)*(parent_object->position_x-position_x); \
- field_374=(parent_object->position_y-position_y)*(parent_object->position_y-position_y); \
- float const distance=static_cast<float>(sqrt(field_374+field_370)); field_378=distance; scale_x=field_378*0.00390625; \
+ work_float_0=(parent_object->position_x-position_x)*(parent_object->position_x-position_x); \
+ work_float_1=(parent_object->position_y-position_y)*(parent_object->position_y-position_y); \
+ float const distance=static_cast<float>(sqrt(work_float_1+work_float_0)); work_float_2=distance; scale_x=work_float_2*0.00390625; \
 }
 __forceinline static float random_float(int n) { return static_cast<float>(static_cast<unsigned>(selector_random_roll(n))); }
 void AliceObjectEntryView::initialize_action_entry()
 {
     velocity_x = 0;
     velocity_y = 0;
-    field_370 = 0;
-    field_374 = 0;
-    field_378 = 0;
-    field_384 = 0;
-    field_37c = 0;
-    field_386 = 0;
-    field_380 = 0;
+    work_float_0 = 0;
+    work_float_1 = 0;
+    work_float_2 = 0;
+    graze_count = 0;
+    work_float_3 = 0;
+    work_short_5 = 0;
+    work_float_4 = 0;
     remaining_hits = 0;
-    field_364 = 0;
-    field_366 = 0;
-    field_368 = 0;
-    field_36a = 0;
-    field_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800:
         remaining_hits = 1;
@@ -104,7 +104,7 @@ void AliceObjectEntryView::initialize_action_entry()
         remaining_hits = 1;
         SELECT();
         if (sequence_index >= 7) {
-            field_364 = selector_random_roll(15) + 5;
+            work_short_0 = selector_random_roll(15) + 5;
             float product = random_float(15)*static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(product + 0.5);
         }
@@ -138,7 +138,7 @@ void AliceObjectEntryView::initialize_action_entry()
         scale_y = 0.1f;
         field_12c = spawn_params[0];
         SELECT();
-        field_364 = 0;
+        work_short_0 = 0;
         return;
 
     case 810: {
@@ -324,11 +324,11 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 0 || sequence_index == 3 || sequence_index == 5 || sequence_index == 6)
             remaining_hits = 1;
         if (sequence_index == 2 || sequence_index == 4)
-            field_370 = 0.4f;
+            work_float_0 = 0.4f;
         return;
 
     case 830:
-        field_374 = 20;
+        work_float_1 = 20;
         remaining_hits = 1;
         return;
 
@@ -475,12 +475,12 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 851: {
         float payload[4];
-        field_378 = 20;
-        field_37c = 100;
+        work_float_2 = 20;
+        work_float_3 = 100;
         SELECT();
         if (sequence_index == 0) {
-            field_370 = position_x;
-            field_374 = position_y;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
@@ -550,11 +550,11 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 854: {
         float payload[4];
-        field_378 = 30;
+        work_float_2 = 30;
         SELECT();
         if (sequence_index == 0) {
-            field_370 = position_x;
-            field_374 = position_y;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
@@ -606,7 +606,7 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 7 && parent_object)
             AIM();
         if (sequence_index == 8) {
-            field_370 = (static_cast<int>(spawn_params[3])%2) * 4 - 2.0;
+            work_float_0 = (static_cast<int>(spawn_params[3])%2) * 4 - 2.0;
             collision_result = 0;
             remaining_hits = 0;
             scale_x = 4;
@@ -631,7 +631,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(857, -1, 3);
         }
         if (sequence_index == 3) {
-            field_370 = 1;
+            work_float_0 = 1;
             scale_y = scale_x = 0.25f;
         }
         if (sequence_index == 2) {
@@ -736,8 +736,8 @@ void AliceObjectEntryView::initialize_action_entry()
             remaining_hits = 1;
             field_12c = spawn_params[0];
             MOTION->set_components(spawn_params[0], 10);
-            field_370 = position_x;
-            field_374 = position_y;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
         }
         if (sequence_index == 5)
             field_12c = spawn_params[0];

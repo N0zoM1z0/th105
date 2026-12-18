@@ -132,16 +132,16 @@ public:
     IkuUpdateFighterView *owner_character;
     IkuObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
-    short word_368;
-    short word_36a;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
     unsigned char pad_36c[0x4];
-    float field_370;
-    float field_374;
-    float field_378;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
     unsigned char pad_37c[0xa];
-    short word_386;
+    short work_short_5;
 };
 
 #define IKU_UPD_CHECK(T, M, OFF) \
@@ -187,11 +187,11 @@ IKU_UPD_CHECK(IkuObjectUpdateView, lifetime_330, 0x330);
 IKU_UPD_CHECK(IkuObjectUpdateView, spawn_params, 0x340);
 IKU_UPD_CHECK(IkuObjectUpdateView, owner_character, 0x348);
 IKU_UPD_CHECK(IkuObjectUpdateView, parent_object, 0x34c);
-IKU_UPD_CHECK(IkuObjectUpdateView, word_364, 0x364);
-IKU_UPD_CHECK(IkuObjectUpdateView, word_36a, 0x36a);
-IKU_UPD_CHECK(IkuObjectUpdateView, field_370, 0x370);
-IKU_UPD_CHECK(IkuObjectUpdateView, field_378, 0x378);
-IKU_UPD_CHECK(IkuObjectUpdateView, word_386, 0x386);
+IKU_UPD_CHECK(IkuObjectUpdateView, work_short_0, 0x364);
+IKU_UPD_CHECK(IkuObjectUpdateView, work_short_3, 0x36a);
+IKU_UPD_CHECK(IkuObjectUpdateView, work_float_0, 0x370);
+IKU_UPD_CHECK(IkuObjectUpdateView, work_float_2, 0x378);
+IKU_UPD_CHECK(IkuObjectUpdateView, work_short_5, 0x386);
 
 #undef IKU_UPD_CHECK
 

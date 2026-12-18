@@ -18,19 +18,19 @@ __forceinline static float random_float(int n) {
 void PatchouliObjectEntryView::initialize_action_entry() {
     velocity_x = 0;
     velocity_y = 0;
-    field_370 = 0;
-    field_374 = 0;
-    field_378 = 0;
-    word_384 = 0;
-    field_37c = 0;
-    word_386 = 0;
-    field_380 = 0;
+    work_float_0 = 0;
+    work_float_1 = 0;
+    work_float_2 = 0;
+    graze_count = 0;
+    work_float_3 = 0;
+    work_short_5 = 0;
+    work_float_4 = 0;
     remaining_hits = 0;
-    word_364 = 0;
-    word_366 = 0;
-    word_368 = 0;
-    word_36a = 0;
-    word_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800:
         rotation_z = spawn_params[0];
@@ -47,11 +47,11 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 2)
-            field_370 = 0.7f;
+            work_float_0 = 0.7f;
         if (sequence_index == 6)
             MOVE();
         if (sequence_index == 8) {
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
             MOVE();
             ROUND_SCALE(50, 0.01f, 1.0);
         }
@@ -61,7 +61,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 10) {
             ROUND_SCALE(50, 0.01f, 1.0);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 11)
             ROUND_SCALE(50, 0.01f, 1.0);
@@ -82,7 +82,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             MOVE();
         if (sequence_index == 5) {
             SCALE(70, 0.01f, 0.8f);
-            field_370 = 3.0 - random_float(6);
+            work_float_0 = 3.0 - random_float(6);
         }
         return;
     }
@@ -94,11 +94,11 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             rotation_z = random_float(360);
             MOVE();
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         return;
     case 815:
-        field_370 = 0.5f;
+        work_float_0 = 0.5f;
         rotation_z = spawn_params[0];
         skill_index = 1;
         SELECT();
@@ -128,8 +128,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = 0.1f;
             remaining_hits = 1;
             MOVE();
-            field_370 = velocity_x;
-            field_374 = velocity_y;
+            work_float_0 = velocity_x;
+            work_float_1 = velocity_y;
             velocity_x = 0;
             velocity_y = 0;
         }
@@ -145,7 +145,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         return;
     case 820:
-        field_370 = random_float(10) + 5.0;
+        work_float_0 = random_float(10) + 5.0;
         skill_index = 2;
         SELECT();
         if (sequence_index == 1) {
@@ -189,8 +189,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            field_370 = position_x - owner_character->position_x;
-            field_374 = position_y - owner_character->position_y;
+            work_float_0 = position_x - owner_character->position_x;
+            work_float_1 = position_y - owner_character->position_y;
             payload[0] = spawn_params[0];
             payload[1] = 40;
             payload[2] = 2;
@@ -198,8 +198,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 2) {
             color_alpha = 0;
-            field_370 = position_x - owner_character->position_x;
-            field_374 = position_y - owner_character->position_y;
+            work_float_0 = position_x - owner_character->position_x;
+            work_float_1 = position_y - owner_character->position_y;
             remaining_hits = 1;
         }
         return;
@@ -265,7 +265,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             }
         }
         if (sequence_index == 2) {
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
             remaining_hits = 1;
             rotation_z = random_float(360);
             MOVE();
@@ -280,7 +280,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             ROUND_SCALE(10, 0.1f, 0.5);
         }
         if (sequence_index == 5) {
-            field_370 = random_float(14) - 7.0;
+            work_float_0 = random_float(14) - 7.0;
             rotation_z = random_float(360);
             MOVE();
             SCALE(100, 0.01f, 0.5);
@@ -310,12 +310,12 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             ROUND_SCALE(60, 0.01f, 0.7f);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
             ROUND_SCALE(60, 0.01f, 0.7f);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3) {
             remaining_hits = 1;
@@ -351,39 +351,39 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 5) {
             scale_y = scale_x = 0.2f;
-            field_370 = position_x - owner_character->position_x;
-            field_374 = position_y - owner_character->position_y;
+            work_float_0 = position_x - owner_character->position_x;
+            work_float_1 = position_y - owner_character->position_y;
             remaining_hits = 4;
         }
         if (sequence_index == 7 && spawn_params[1] == 1)
             scale_y = scale_x = 1.5f;
         if (sequence_index == 8) {
             scale_y = scale_x = 0.2f;
-            word_366 = 0;
-            field_370 = position_x - owner_character->position_x;
-            field_374 = position_y - owner_character->position_y;
+            work_short_1 = 0;
+            work_float_0 = position_x - owner_character->position_x;
+            work_float_1 = position_y - owner_character->position_y;
             remaining_hits = 0;
         }
         if (sequence_index == 9)
-            word_364 = 1;
+            work_short_0 = 1;
         if (sequence_index == 10) {
-            word_364 = 1;
+            work_short_0 = 1;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 11;
             UNSPAWN(848, 1, 3);
         }
         if (sequence_index == 11) {
-            word_364 = 1;
+            work_short_0 = 1;
             rotation_y = 70;
         }
         if (sequence_index == 12) {
             remaining_hits = 0;
-            word_364 = 1;
+            work_short_0 = 1;
         }
         if (sequence_index == 13) {
-            word_364 = 1;
-            field_370 = random_float(10) + 5.0;
+            work_short_0 = 1;
+            work_float_0 = random_float(10) + 5.0;
             rotation_x = random_float(80) + 50.0;
             rotation_y = random_float(80) - 40.0;
             rotation_z = random_float(360);
@@ -403,14 +403,14 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 3)
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
         if (sequence_index == 4) {
             ROUND_SCALE(10, 0.1f, 0.25);
-            word_364 = selector_random_roll(40);
+            work_short_0 = selector_random_roll(40);
         }
         if (sequence_index == 5) {
             MOVE();
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 6) {
             ROUND_SCALE(10, 0.1f, 0.75);
@@ -424,7 +424,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1)
             MOVE();
         if (sequence_index == 3) {
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
             MOVE();
             ROUND_SCALE(50, 0.01f, 1.0);
         }
@@ -435,7 +435,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 3) {
             ROUND_SCALE(75, 0.01f, 0.75);
             rotation_z = random_float(360);
-            field_370 = random_float(10) + 10.0;
+            work_float_0 = random_float(10) + 10.0;
         }
         return;
     case 853:
@@ -443,20 +443,20 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         word_344 = 1;
         SELECT();
         if (sequence_index == 0)
-            field_370 = 1;
+            work_float_0 = 1;
         if (sequence_index == 4) {
             scale_y = 0;
             if (spawn_params[1] == 0) {
-                field_378 = 2;
+                work_float_2 = 2;
                 float product = random_float(5) * static_cast<double>(0.1f);
-                field_370 = product + 0.5;
-                field_374 = 1;
+                work_float_0 = product + 0.5;
+                work_float_1 = 1;
             }
             if (spawn_params[1] == 1) {
-                field_378 = -4;
+                work_float_2 = -4;
                 float product = random_float(2) * static_cast<double>(0.1f);
-                field_370 = product + static_cast<double>(0.2f);
-                field_374 = 1;
+                work_float_0 = product + static_cast<double>(0.2f);
+                work_float_1 = 1;
             }
         }
         if (sequence_index == 6)
@@ -468,7 +468,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            field_370 = 1;
+            work_float_0 = 1;
             scale_y = scale_x = 0;
             word_344 = 1;
             payload[0] = 0;
@@ -481,26 +481,26 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 1) {
             color_alpha = 0;
-            field_370 = 1;
+            work_float_0 = 1;
             word_344 = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
         }
         if (sequence_index == 2) {
             word_344 = 1;
-            field_370 = 1;
+            work_float_0 = 1;
             scale_y = scale_x = 0;
             rotation_x = 75;
         }
         if (sequence_index == 3) {
             color_alpha = 0;
-            field_370 = 1;
+            work_float_0 = 1;
             color_111 = 0;
             color_112 = 0;
             ROUND_SCALE(20, 0.1f, 1.0);
-            field_370 = random_float(4) + 2.0;
+            work_float_0 = random_float(4) + 2.0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
-                field_370 = field_370 * -1.0;
+                work_float_0 = work_float_0 * -1.0;
             rotation_x = 75;
         }
         if (sequence_index == 4) {
@@ -539,9 +539,9 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     case 855:
         SELECT();
         if (sequence_index <= 4) {
-            field_370 = position_x;
-            field_374 = position_y;
-            field_378 = 1;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
+            work_float_2 = 1;
         }
         if (sequence_index >= 5 && sequence_index <= 9) {
             SCALE(10, 0.1f, 0.5);
@@ -571,19 +571,19 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     case 857:
         SELECT();
         if (sequence_index == 0 || sequence_index == 1) {
-            field_370 = position_x;
-            field_374 = position_y;
-            field_378 = 8;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
+            work_float_2 = 8;
             replace_secondary(static_cast<unsigned short>(992 + (sequence_index == 1)), 20, 20, 1, 2);
         }
         if (sequence_index == 2 || sequence_index == 3)
-            field_370 = 1;
+            work_float_0 = 1;
         if (sequence_index == 4 || sequence_index == 5)
             remaining_hits = 1;
         if (sequence_index == 6 || sequence_index == 7)
             ROUND_SCALE(5, 0.1f, 1.0);
         if (sequence_index == 8 || sequence_index == 9)
-            field_370 = 1;
+            work_float_0 = 1;
         if (sequence_index == 10 || sequence_index == 11)
             ROUND_SCALE(10, 0.1f, 0.5);
         return;
@@ -591,7 +591,7 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            field_370 = 1;
+            work_float_0 = 1;
         }
         return;
     case 861:
@@ -614,24 +614,24 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
             rotation_z = random_float(360);
             MOVE();
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
             switch (g_battle_difficulty) {
-            case 3: word_36a = 90; break;
-            case 2: word_36a = 85; break;
-            case 1: word_36a = 75; break;
-            case 0: word_36a = 60; break;
+            case 3: work_short_3 = 90; break;
+            case 2: work_short_3 = 85; break;
+            case 1: work_short_3 = 75; break;
+            case 0: work_short_3 = 60; break;
             }
         }
         if (sequence_index == 1 || sequence_index == 3) {
             MOVE();
             rotation_z = random_float(360);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
             SCALE(10, 0.1f, 0.75);
         }
         if (sequence_index == 4 || sequence_index == 5) {
             MOVE();
             rotation_z = random_float(360);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
             SCALE(10, 0.1f, 0.5);
         }
         return;

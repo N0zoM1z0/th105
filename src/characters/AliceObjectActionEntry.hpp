@@ -60,19 +60,19 @@ public:
     AliceObjectEntryView *owner_character;
     AliceObjectEntryView *parent_object;
     unsigned char unknown_350[0x14];
-    short field_364;
-    short field_366;
-    short field_368;
-    short field_36a;
-    short field_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
-    float field_380;
-    short field_384;
-    short field_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 };
 
 typedef char CheckAliceObjectEntryView_x_ec[
@@ -118,29 +118,29 @@ typedef char CheckAliceObjectEntryView_owner_348[
 typedef char CheckAliceObjectEntryView_linked_object_34c[
     offsetof(AliceObjectEntryView, parent_object) == 0x34c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_364[
-    offsetof(AliceObjectEntryView, field_364) == 0x364 ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_short_0) == 0x364 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_366[
-    offsetof(AliceObjectEntryView, field_366) == 0x366 ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_short_1) == 0x366 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_368[
-    offsetof(AliceObjectEntryView, field_368) == 0x368 ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_short_2) == 0x368 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_36a[
-    offsetof(AliceObjectEntryView, field_36a) == 0x36a ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_short_3) == 0x36a ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_36c[
-    offsetof(AliceObjectEntryView, field_36c) == 0x36c ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_short_4) == 0x36c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_370[
-    offsetof(AliceObjectEntryView, field_370) == 0x370 ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_float_0) == 0x370 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_374[
-    offsetof(AliceObjectEntryView, field_374) == 0x374 ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_float_1) == 0x374 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_378[
-    offsetof(AliceObjectEntryView, field_378) == 0x378 ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_float_2) == 0x378 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_37c[
-    offsetof(AliceObjectEntryView, field_37c) == 0x37c ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_float_3) == 0x37c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_380[
-    offsetof(AliceObjectEntryView, field_380) == 0x380 ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_float_4) == 0x380 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_384[
-    offsetof(AliceObjectEntryView, field_384) == 0x384 ? 1 : -1];
+    offsetof(AliceObjectEntryView, graze_count) == 0x384 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_386[
-    offsetof(AliceObjectEntryView, field_386) == 0x386 ? 1 : -1];
+    offsetof(AliceObjectEntryView, work_short_5) == 0x386 ? 1 : -1];
 
 class AliceEntryMotionView { public: void set_components(float angle,float magnitude); };
 int __cdecl selector_random_roll(int limit);

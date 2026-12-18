@@ -53,7 +53,7 @@ void YuyukoObjectUpdateView::update_action_state()
         case 5:
         case 6:
         case 7:
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -137,40 +137,40 @@ void YuyukoObjectUpdateView::update_action_state()
         case 2:
             FADE(13, 13);
             MOVE();
-            velocity_y += field_370;
-            field_370 += D(0.2f);
+            velocity_y += work_float_0;
+            work_float_0 += D(0.2f);
             break;
         case 3:
             if (emit_repeated(0, 3, 5)) {
                 retire();
                 return;
             }
-            if (word_364 <= 1) {
+            if (work_short_0 <= 1) {
                 SCALE(lookup_orientation_sine_quantized_abs(sequence_time*10.0)*D(0.1f)+D(0.9f));
-                if (remaining_hits == 0 || sequence_time >= 150 || ((owner_character->current_action == 411 || owner_character->current_action == 415) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) word_364 = 2;
+                if (remaining_hits == 0 || sequence_time >= 150 || ((owner_character->current_action == 411 || owner_character->current_action == 415) && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) work_short_0 = 2;
             }
             advance_six(0);
-            if (collision_result != 0 && ++word_366 >= 4 && remaining_hits > 0) {
-                word_366 = 0;
+            if (collision_result != 0 && ++work_short_1 >= 4 && remaining_hits > 0) {
+                work_short_1 = 0;
                 collision_result = 0;
             }
             if (sequence_time%5 == 0) {
                 PACKET(p120, 0, 0, 4);
                 spawn_unparented(801, (RND(70)-35.0)+position_x, (RND(70)-35.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p120), 3);
             }
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 spawn_params[1] -= 0.5;
                 if (spawn_params[1] <= 0.0) {
                     spawn_params[1] = 0;
-                    word_364 = 1;
+                    work_short_0 = 1;
                 }
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 turn_heading(0, 10, 100);
                 spawn_params[1] += D(0.05f);
                 if (spawn_params[1] >= 3.0f) spawn_params[1] = 3;
             }
-            if (word_364 == 2) {
+            if (work_short_0 == 2) {
                 remaining_hits = 0;
                 velocity_y = velocity_x = 0;
                 SCALE(scale_x*D(0.9f));
@@ -197,8 +197,8 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             spawn_params[1] *= D(0.98f);
             MOVE();
-            field_370 += D(0.1f);
-            velocity_y += field_370;
+            work_float_0 += D(0.1f);
+            velocity_y += work_float_0;
             break;
         }
         if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
@@ -231,7 +231,7 @@ void YuyukoObjectUpdateView::update_action_state()
             rotation_z = spawn_params[0];
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -259,11 +259,11 @@ void YuyukoObjectUpdateView::update_action_state()
             if (position_x >= g_global_battle_setup_state.viewport_right_64 || position_x <= g_global_battle_setup_state.viewport_left_5c || position_y >= g_global_battle_setup_state.viewport_top_60) {
                 retire();
                 owner_character->dispatch_character_wave_handle(11);
-                field_374 = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
+                work_float_1 = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
                 float pattern = RND(4);
                 int offset = 0;
                 do {
-                    PACKET(p408, (static_cast<float>(offset)+field_374)-15.0, 0, pattern);
+                    PACKET(p408, (static_cast<float>(offset)+work_float_1)-15.0, 0, pattern);
                     SPAWN(810, 1, p408);
                     offset += 15;
                 } while (offset < 45);
@@ -297,9 +297,9 @@ void YuyukoObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (position_y <= stage_surface_height()) {
-                    word_364 = 1;
+                    work_short_0 = 1;
                     spawn_params[1] = 0;
                 }
                 if (sequence_time%5 == 0) {
@@ -307,14 +307,14 @@ void YuyukoObjectUpdateView::update_action_state()
                     SPAWN(811, 1, p24);
                 }
                 if (OUTSIDE(1380.0f, -100.0, 1060.0f, -100.0)) {
-                    word_364 = 1;
+                    work_short_0 = 1;
                     spawn_params[1] = 0;
                 }
                 MOVE();
             } else {
-            if (word_366 == 0) {
-                word_366 = 1;
-                ++parent_object->word_366;
+            if (work_short_1 == 0) {
+                work_short_1 = 1;
+                ++parent_object->work_short_1;
                 for (int count = 0; count < 8; ++count) {
                     PACKET(p384, RND(360), RND(50)*D(0.1f)+5.0, static_cast<float>(sequence_index+4));
                     SPAWN(811, 1, p384);
@@ -329,7 +329,7 @@ void YuyukoObjectUpdateView::update_action_state()
         case 5:
         case 6:
         case 7:
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -347,11 +347,11 @@ void YuyukoObjectUpdateView::update_action_state()
             advance_six(20);
             position_x = facing*parent_object->velocity_x+parent_object->position_x;
             position_y = parent_object->velocity_y+parent_object->position_y;
-            scale_x = sqrt_float_value(square_float_value(position_y-field_374)+square_float_value(position_x-field_370))*0.03125;
-            rotation_z = -atan2_degrees(position_y-field_374, facing*(position_x-field_370));
+            scale_x = sqrt_float_value(square_float_value(position_y-work_float_1)+square_float_value(position_x-work_float_0))*0.03125;
+            rotation_z = -atan2_degrees(position_y-work_float_1, facing*(position_x-work_float_0));
             scale_y = 1;
-            if (remaining_hits <= 0) parent_object->word_364 = 1;
-            if (parent_object->word_364 == 1) {
+            if (remaining_hits <= 0) parent_object->work_short_0 = 1;
+            if (parent_object->work_short_0 == 1) {
                 remaining_hits = 0;
                 FADE(10, 10);
             }
@@ -385,11 +385,11 @@ void YuyukoObjectUpdateView::update_action_state()
             velocity_y -= D(0.1f);
             break;
         case 14:
-            if (word_364 == 0 && ((owner_character->current_action >= 50 && owner_character->current_action <= 149) || word_366 >= word_36c)) word_364 = 1;
-            if (word_364 >= 1) {
-                ++word_364;
+            if (work_short_0 == 0 && ((owner_character->current_action >= 50 && owner_character->current_action <= 149) || work_short_1 >= work_short_4)) work_short_0 = 1;
+            if (work_short_0 >= 1) {
+                ++work_short_0;
                 SCALE(scale_x*D(0.98f));
-                if (word_364 >= 15) FADE(10, 10);
+                if (work_short_0 >= 15) FADE(10, 10);
             }
             break;
         }
@@ -436,7 +436,7 @@ void YuyukoObjectUpdateView::update_action_state()
             if (sequence_time >= 10) FADE(6, 6);
             break;
         case 2:
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -480,14 +480,14 @@ void YuyukoObjectUpdateView::update_action_state()
                 return;
             }
             if (owner_character->current_action == 520 || owner_character->current_action == 521 || owner_character->current_action == 522 || owner_character->current_action == 523) {
-                if (owner_character->frame_index >= 1 && owner_character->frame_index <= 16 && word_364 == 0) {
+                if (owner_character->frame_index >= 1 && owner_character->frame_index <= 16 && work_short_0 == 0) {
                     position_x = facing*95+owner_character->position_x;
                     position_y = owner_character->position_y+145.0;
                 } else {
-                    word_364 = 1;
-                    if (word_366 < 10) {
+                    work_short_0 = 1;
+                    if (work_short_1 < 10) {
                         SCALE(scale_x*D(0.9f));
-                        ++word_366;
+                        ++work_short_1;
                     } else {
                         SCALE(scale_x+D(0.01f));
                         if (color_alpha > 15) {
@@ -501,10 +501,10 @@ void YuyukoObjectUpdateView::update_action_state()
                     }
                 }
             } else {
-                word_364 = 1;
-                if (word_366 < 10) {
+                work_short_0 = 1;
+                if (work_short_1 < 10) {
                     SCALE(scale_x*D(0.9f));
-                    ++word_366;
+                    ++work_short_1;
                 } else {
                     SCALE(scale_x+D(0.01f));
                     if (color_alpha > 15) {
@@ -543,19 +543,19 @@ void YuyukoObjectUpdateView::update_action_state()
                     set_sequence_frame(2);
                     return;
                 }
-                field_370 += 3.0;
-                if (field_370 > 90.0f) field_370 = 90;
-                rotation_z = lookup_orientation_sine_quantized_abs(field_370)*spawn_params[0];
+                work_float_0 += 3.0;
+                if (work_float_0 > 90.0f) work_float_0 = 90;
+                rotation_z = lookup_orientation_sine_quantized_abs(work_float_0)*spawn_params[0];
                 if (frame_index >= 1) {
-                    field_374 += 9.0;
-                    if (field_374 > 90.0f) field_374 = 90;
-                    scale_y = lookup_orientation_sine_quantized_abs(field_374)*2.0;
+                    work_float_1 += 9.0;
+                    if (work_float_1 > 90.0f) work_float_1 = 90;
+                    scale_y = lookup_orientation_sine_quantized_abs(work_float_1)*2.0;
                     if (collision_result == 6) {
                         ++remaining_hits;
                         collision_result = 0;
                     }
-                    if (collision_result != 0 && ++word_364 >= 10) {
-                        word_364 = 0;
+                    if (collision_result != 0 && ++work_short_0 >= 10) {
+                        work_short_0 = 0;
                         collision_result = 0;
                     }
                 }
@@ -600,7 +600,7 @@ void YuyukoObjectUpdateView::update_action_state()
         case 5:
         case 6:
         case 7:
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -625,14 +625,14 @@ void YuyukoObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (scale_x >= 6.0f) scale_x += D(0.02f);
                 else scale_x += 0.25;
             } else scale_x *= D(0.92f);
             scale_y = scale_x;
             advance_six(0);
             if (advance_phase(1)) {
-                word_364 = 1;
+                work_short_0 = 1;
                 remaining_hits = 0;
             }
             if (remaining_hits < 0) {
@@ -682,7 +682,7 @@ void YuyukoObjectUpdateView::update_action_state()
             FADE(20, 20);
             break;
         case 16:
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (emit_repeated(0, 0, 2)) {
                     retire();
                     return;
@@ -690,14 +690,14 @@ void YuyukoObjectUpdateView::update_action_state()
                 if (color_alpha <= 235) color_alpha += 20;
                 else {
                     color_alpha = 255;
-                    word_364 = 1;
+                    work_short_0 = 1;
                     remaining_hits = 1;
                 }
             }
-            if (word_364 >= 1) {
-                ++word_364;
+            if (work_short_0 >= 1) {
+                ++work_short_0;
                 spawn_params[1] *= D(0.9f);
-                if (remaining_hits <= 0 || word_364 >= 10) {
+                if (remaining_hits <= 0 || work_short_0 >= 10) {
                     remaining_hits = 0;
                     FADE(10, 10);
                 } else if (emit_repeated(0, 0, 2)) {
@@ -723,10 +723,10 @@ void YuyukoObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            ++word_36c;
+            ++work_short_4;
             spawn_params[1] = 150.0+lookup_orientation_cosine(sequence_time*9)*150.0;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(word_36c*4)+spawn_params[0])*spawn_params[1]*facing+field_370;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(word_36c*4)+spawn_params[0])*spawn_params[1]+field_374;
+            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]+work_float_1;
             if (sequence_time >= 10) {
                 next_sequence_block();
                 return;
@@ -742,19 +742,19 @@ void YuyukoObjectUpdateView::update_action_state()
                     return;
                 }
             }
-            field_378 *= D(0.94f);
-            field_370 += facing*(field_378*7.5);
-            field_374 += field_378*15.0;
-            ++word_36c;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(word_36c*4)+spawn_params[0])*spawn_params[1]*facing+field_370;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(word_36c*4)+spawn_params[0])*spawn_params[1]+field_374;
+            work_float_2 *= D(0.94f);
+            work_float_0 += facing*(work_float_2*7.5);
+            work_float_1 += work_float_2*15.0;
+            ++work_short_4;
+            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]+work_float_1;
             if (sequence_time%3 == 0) {
                 PACKET(p336, 0, 0, 3);
                 spawn_unparented(820, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p336), 3);
             }
             advance_six(0);
-            if (collision_result != 0 && ++word_364 >= 20) {
-                word_364 = 0;
+            if (collision_result != 0 && ++work_short_0 >= 20) {
+                work_short_0 = 0;
                 collision_result = 0;
             }
             if (owner_character->byte_606 >= 4) {
@@ -781,10 +781,10 @@ void YuyukoObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            ++word_36c;
+            ++work_short_4;
             spawn_params[1] = 150.0+lookup_orientation_cosine(sequence_time*9)*150.0;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(word_36c*4)+spawn_params[0])*spawn_params[1]*facing+field_370;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(word_36c*4)+spawn_params[0])*spawn_params[1]+field_374;
+            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]+work_float_1;
             if (sequence_time >= 10) {
                 next_sequence_block();
                 return;
@@ -800,16 +800,16 @@ void YuyukoObjectUpdateView::update_action_state()
                     return;
                 }
             }
-            ++word_36c;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(word_36c*4)+spawn_params[0])*spawn_params[1]*facing+field_370;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(word_36c*4)+spawn_params[0])*spawn_params[1]+field_374;
+            ++work_short_4;
+            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*4)+spawn_params[0])*spawn_params[1]+work_float_1;
             if (sequence_time%3 == 0) {
                 PACKET(p168, 0, 0, 3);
                 spawn_unparented(820, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p168), 3);
             }
             advance_six(0);
-            if (collision_result != 0 && ++word_364 >= 20) {
-                word_364 = 0;
+            if (collision_result != 0 && ++work_short_0 >= 20) {
+                work_short_0 = 0;
                 collision_result = 0;
             }
             if (owner_character->current_action != 540 || owner_character->sequence_index == 0 || owner_character->sequence_index == 3) {
@@ -838,10 +838,10 @@ void YuyukoObjectUpdateView::update_action_state()
                         PACKET(p312, RND(360), RND(125)+50.0, 3);
                         spawn_parented(821, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p312), 3);
                     }
-                    if (sequence_time%6 == 0 && field_370 < 5.0f) {
-                        PACKET(p48, (spawn_params[0]+144.0)-field_370*72.0, 6, 1);
+                    if (sequence_time%6 == 0 && work_float_0 < 5.0f) {
+                        PACKET(p48, (spawn_params[0]+144.0)-work_float_0*72.0, 6, 1);
                         spawn_parented(821, owner_character->facing*55+owner_character->position_x, owner_character->position_y+180.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p48), 3);
-                        field_370 += 1.0;
+                        work_float_0 += 1.0;
                     }
                     if (owner_character->facing*owner_character->input_horizontal > 0) {
                         velocity_x += 0.25;
@@ -879,8 +879,8 @@ void YuyukoObjectUpdateView::update_action_state()
                             if (velocity_y > 0.0) velocity_y = 0;
                         }
                     }
-                } else word_364 = 1;
-                if (word_364 == 0) SCALE(lookup_orientation_sine_quantized_abs(sequence_time*3.0)*D(0.2f)+D(0.8f));
+                } else work_short_0 = 1;
+                if (work_short_0 == 0) SCALE(lookup_orientation_sine_quantized_abs(sequence_time*3.0)*D(0.2f)+D(0.8f));
                 else {
                     SCALE(scale_x*D(0.9f));
                     FADE(25, 25);
@@ -905,9 +905,9 @@ void YuyukoObjectUpdateView::update_action_state()
                     }
                     velocity_x *= D(0.98f);
                     velocity_y *= D(0.98f);
-                    field_370 -= 25.0;
-                    if (field_370 < 0.0) field_370 = 0;
-                    set_secondary_alpha(static_cast<unsigned char>(field_370));
+                    work_float_0 -= 25.0;
+                    if (work_float_0 < 0.0) work_float_0 = 0;
+                    set_secondary_alpha(static_cast<unsigned char>(work_float_0));
                 } else if (parent_object != 0) {
                     if (facing*(position_x-parent_object->position_x) < 0.0) {
                         velocity_x += D(0.2f);
@@ -926,7 +926,7 @@ void YuyukoObjectUpdateView::update_action_state()
                         if (velocity_y > 6.0f) velocity_y = 6;
                     }
                 } else {
-                    if (++word_364 >= 10) remaining_hits = 0;
+                    if (++work_short_0 >= 10) remaining_hits = 0;
                     velocity_x *= D(0.98f);
                     velocity_y *= D(0.98f);
                 }
@@ -951,7 +951,7 @@ void YuyukoObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 1:
             {
-                rotation_z += field_370;
+                rotation_z += work_float_0;
                 velocity_x *= D(0.97f);
                 velocity_y -= D(0.15f);
                 SCALE(scale_x-D(0.01f));
@@ -980,7 +980,7 @@ void YuyukoObjectUpdateView::update_action_state()
         case 3:
         case 4:
             {
-                rotation_z += field_370;
+                rotation_z += work_float_0;
                 velocity_x *= D(0.97f);
                 velocity_y -= D(0.15f);
                 SCALE(scale_x-D(0.01f));
@@ -1098,7 +1098,7 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             break;
         case 10:
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (sequence_time%2 == 0) {
                     PACKET(p480, 0, 0, 11);
                     spawn_unparented(848, (RND(60)+position_x)-30.0, (RND(60)+position_y)-30.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p480), 3);
@@ -1108,14 +1108,14 @@ void YuyukoObjectUpdateView::update_action_state()
                 velocity_y += D(0.2f);
                 if (velocity_x < 0.0) velocity_x = 0;
                 if (velocity_y > 0.0) velocity_y = 0;
-                field_370 += facing*velocity_x;
-                field_374 += velocity_y;
-                position_x = owner_character->position_x+field_370;
-                position_y = owner_character->position_y+field_374;
-                if (owner_character->current_action != 305) word_364 = 1;
+                work_float_0 += facing*velocity_x;
+                work_float_1 += velocity_y;
+                position_x = owner_character->position_x+work_float_0;
+                position_y = owner_character->position_y+work_float_1;
+                if (owner_character->current_action != 305) work_short_0 = 1;
             } else {
                 SCALE(scale_x*D(0.9f));
-                if (++word_364 > 15) {
+                if (++work_short_0 > 15) {
                     retire();
                     return;
                 }
@@ -1164,8 +1164,8 @@ void YuyukoObjectUpdateView::update_action_state()
                 }
                 return;
             }
-            spawn_params[0] += field_370;
-            field_370 *= D(0.99f);
+            spawn_params[0] += work_float_0;
+            work_float_0 *= D(0.99f);
             spawn_params[1] *= D(0.99f);
             MOVE();
             rotation_z = spawn_params[0];
@@ -1174,7 +1174,7 @@ void YuyukoObjectUpdateView::update_action_state()
         case 5:
         case 6:
         case 7:
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -1211,7 +1211,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 }
                 if (remaining_hits > 0) {
                     velocity_x += D(0.05f);
-                    velocity_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3))*D(field_374)+lookup_orientation_sine_quantized_abs(-spawn_params[0])*5.0;
+                    velocity_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3))*D(work_float_1)+lookup_orientation_sine_quantized_abs(-spawn_params[0])*5.0;
                 }
                 advance_six(10);
                 if (remaining_hits <= 0) {
@@ -1228,24 +1228,24 @@ void YuyukoObjectUpdateView::update_action_state()
             {
                 FADE(13, 13);
                 MOVE();
-                velocity_y += field_370;
-                field_370 += D(0.2f);
+                velocity_y += work_float_0;
+                work_float_0 += D(0.2f);
             }
             break;
         case 4:
             {
-                if (word_364 == 0) {
-                    SCALE(1.0-field_370);
-                    field_370 *= D(0.85f);
-                    if (field_370 <= 0.005f) {
-                        field_370 = 0;
-                        word_364 = 1;
+                if (work_short_0 == 0) {
+                    SCALE(1.0-work_float_0);
+                    work_float_0 *= D(0.85f);
+                    if (work_float_0 <= 0.005f) {
+                        work_float_0 = 0;
+                        work_short_0 = 1;
                     }
                 }
-                if (word_364 == 2) SCALE(scale_x*D(0.8f));
-                if (word_364 <= 1) {
+                if (work_short_0 == 2) SCALE(scale_x*D(0.8f));
+                if (work_short_0 <= 1) {
                     if ((owner_character->current_action == 601 || owner_character->current_action == 651) && owner_character->sequence_index == 1) position_relative(105, 146);
-                    else word_364 = 2;
+                    else work_short_0 = 2;
                     if (sequence_time%5 == 0) {
                         PACKET(p264, 30.0-RND(60), static_cast<float>(RND(40)*D(0.1f))+2.0, 1);
                         SPAWN(851, 1, p264);
@@ -1295,29 +1295,29 @@ void YuyukoObjectUpdateView::update_action_state()
         case 1:
             FADE(13, 13);
             MOVE();
-            field_370 += D(0.2f);
-            velocity_y += field_374;
+            work_float_0 += D(0.2f);
+            velocity_y += work_float_1;
             break;
         case 2:
             FADE(13, 13);
             MOVE();
-            velocity_y += field_370;
-            field_370 += D(0.2f);
+            velocity_y += work_float_0;
+            work_float_0 += D(0.2f);
             break;
         case 3:
-            field_370 += field_374;
+            work_float_0 += work_float_1;
             if (parent_object != 0) {
-                position_x = lookup_orientation_cosine_quantized_abs(-field_370)*spawn_params[0]*facing+opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-field_370)*spawn_params[0]*D(0.2f)+opponent->position_y)+spawn_params[1];
-                if (field_370 >= 0.0) {
-                    int angle = static_cast<int>(field_370)%360;
+                position_x = lookup_orientation_cosine_quantized_abs(-work_float_0)*spawn_params[0]*facing+opponent->position_x;
+                position_y = (lookup_orientation_sine_quantized_abs(-work_float_0)*spawn_params[0]*D(0.2f)+opponent->position_y)+spawn_params[1];
+                if (work_float_0 >= 0.0) {
+                    int angle = static_cast<int>(work_float_0)%360;
                     if (angle >= 180) draw_layer = -1;
                     else if (angle >= 0) draw_layer = 1;
                 } else {
-                    int angle = static_cast<int>(field_370)%360;
+                    int angle = static_cast<int>(work_float_0)%360;
                     draw_layer = angle < -180 ? 1 : -1;
                 }
-                if (sequence_time < word_364 && parent_object->word_364 != 1) {
+                if (sequence_time < work_short_0 && parent_object->work_short_0 != 1) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else color_alpha = 255;
                 } else FADE(5, 5);
@@ -1328,19 +1328,19 @@ void YuyukoObjectUpdateView::update_action_state()
             position_y = opponent->position_y+100.0;
             scale_x = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*6))*0.25+1.0;
             scale_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*6+45))*0.25+1.0;
-            if (word_364 == 0) {
-                if (opponent->health <= 0) word_364 = 1;
+            if (work_short_0 == 0) {
+                if (opponent->health <= 0) work_short_0 = 1;
                 if (opponent->health >= 7) opponent->health -= 6;
                 else if (opponent->health > 0)opponent->health = 1;
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;
-                if (opponent->health <= 1 || emit_repeated(0, 0, 0) || sequence_time >= 300 || (owner_character->current_action >= 600 && owner_character->current_action <= 689 && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) word_364 = 1;
+                if (opponent->health <= 1 || emit_repeated(0, 0, 0) || sequence_time >= 300 || (owner_character->current_action >= 600 && owner_character->current_action <= 689 && owner_character->sequence_index == 0 && owner_character->frame_index == 0)) work_short_0 = 1;
                 if (sequence_time%15 == 0) {
                     PACKET(p444, RND(175)+100.0, RND(150)+50.0, 3);
                     spawn_parented(852, position_x, position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p444), 3);
                 }
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 scale_x *= D(0.98f);
                 scale_x = scale_y;
                 FADE(5, 5);
@@ -1375,8 +1375,8 @@ void YuyukoObjectUpdateView::update_action_state()
                     return;
                 }
             } else {
-                spawn_params[0] += field_370;
-                field_370 *= D(0.99f);
+                spawn_params[0] += work_float_0;
+                work_float_0 *= D(0.99f);
                 spawn_params[1] *= D(0.99f);
             }
             MOVE();
@@ -1386,7 +1386,7 @@ void YuyukoObjectUpdateView::update_action_state()
         case 5:
         case 6:
         case 7:
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -1422,22 +1422,22 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             if (remaining_hits > 0) {
                 velocity_y += D(0.05f);
-                velocity_x = facing*(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3))*D(field_374)+lookup_orientation_cosine_quantized_abs(-spawn_params[0])*5.0);
+                velocity_x = facing*(lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*3))*D(work_float_1)+lookup_orientation_cosine_quantized_abs(-spawn_params[0])*5.0);
             }
             advance_six(10);
             break;
         case 2:
             FADE(13, 13);
             MOVE();
-            velocity_y += field_370;
-            field_370 += D(0.2f);
+            velocity_y += work_float_0;
+            work_float_0 += D(0.2f);
             break;
         case 3:
             MOVE();
             spawn_params[1] -= 0.5;
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             velocity_y *= D(0.2f);
-            rotation_z += field_374;
+            rotation_z += work_float_1;
             SCALE(scale_x+D(0.02f));
             if (sequence_time >= 0) {
                 if (color_alpha > 5) color_alpha -= 5;
@@ -1448,21 +1448,21 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             break;
         case 4:
-            if (word_364 == 0) {
-                SCALE(1.0-field_370);
-                field_370 *= D(0.85f);
-                if (field_370 <= 0.005f) {
-                    field_370 = 0;
-                    word_364 = 1;
+            if (work_short_0 == 0) {
+                SCALE(1.0-work_float_0);
+                work_float_0 *= D(0.85f);
+                if (work_float_0 <= 0.005f) {
+                    work_float_0 = 0;
+                    work_short_0 = 1;
                 }
             }
-            if (word_364 == 2) SCALE(scale_x*D(0.8f));
-            if (word_364 <= 1) {
-                if (++word_366 >= 210 || emit_repeated(0, 0, 0)) {
-                    word_364 = 2;
+            if (work_short_0 == 2) SCALE(scale_x*D(0.8f));
+            if (work_short_0 <= 1) {
+                if (++work_short_1 >= 210 || emit_repeated(0, 0, 0)) {
+                    work_short_0 = 2;
                     return;
                 }
-                if (owner_character->health <= 0 || opponent->health <= 0) word_364 = 2;
+                if (owner_character->health <= 0 || opponent->health <= 0) work_short_0 = 2;
                 if (sequence_time%4 == 0 && sequence_time >= 20) {
                     PACKET(p516, -60.0-RND(60), static_cast<float>(RND(120)*D(0.1f))+10.0, 1);
                     spawn_unparented(854, (position_x+100.0)-RND(200), position_y, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p516), 3);
@@ -1524,22 +1524,22 @@ void YuyukoObjectUpdateView::update_action_state()
         case 1:
             FADE(13, 13);
             MOVE();
-            field_370 += D(0.2f);
-            velocity_y += field_374;
+            work_float_0 += D(0.2f);
+            velocity_y += work_float_1;
             break;
         case 2:
             FADE(13, 13);
             MOVE();
-            velocity_y += field_370;
-            field_370 += D(0.2f);
+            velocity_y += work_float_0;
+            work_float_0 += D(0.2f);
             break;
         case 3:
             spawn_params[0] += 2.0;
             if (parent_object != 0) {
-                field_378 *= D(0.95f);
-                field_374 = 200.0-field_378;
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*field_374*facing+opponent->position_x;
-                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0])*field_374*D(0.2f)+opponent->position_y)+100.0;
+                work_float_2 *= D(0.95f);
+                work_float_1 = 200.0-work_float_2;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*work_float_1*facing+opponent->position_x;
+                position_y = (lookup_orientation_sine_quantized_abs(-spawn_params[0])*work_float_1*D(0.2f)+opponent->position_y)+100.0;
                 if (spawn_params[0] >= 0.0) {
                     int angle = static_cast<int>(spawn_params[0])%360;
                     if (angle >= 180) draw_layer = -1;
@@ -1548,7 +1548,7 @@ void YuyukoObjectUpdateView::update_action_state()
                     int angle = static_cast<int>(spawn_params[0])%360;
                     draw_layer = angle < -180 ? 1 : -1;
                 }
-                if (sequence_time >= spawn_params[1] || parent_object->word_364 == 1) {
+                if (sequence_time >= spawn_params[1] || parent_object->work_short_0 == 1) {
                     for (int count = 0; count < 6; ++count) {
                         PACKET(p504, RND(360), RND(50)*D(0.1f)+5.0, 5);
                         SPAWN(855, 1, p504);
@@ -1571,7 +1571,7 @@ void YuyukoObjectUpdateView::update_action_state()
             position_y = opponent->position_y+100.0;
             scale_x = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*6))*0.25+1.0;
             scale_y = lookup_orientation_sine_quantized_abs(static_cast<float>(sequence_time*6+45))*0.25+1.0;
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;
                 if (sequence_time >= 360) {
@@ -1589,17 +1589,17 @@ void YuyukoObjectUpdateView::update_action_state()
                         return;
                     }
                 }
-                if (opponent->health <= 0 || emit_repeated(0, 0, 0)) word_364 = 1;
+                if (opponent->health <= 0 || emit_repeated(0, 0, 0)) work_short_0 = 1;
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 scale_x *= D(0.98f);
                 scale_x = scale_y;
                 FADE(5, 5);
             }
             break;
         case 5:
-            rotation_z += field_370;
-            field_370 *= D(0.95f);
+            rotation_z += work_float_0;
+            work_float_0 *= D(0.95f);
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             if (sequence_time >= 15) FADE(10, 10);
@@ -1622,12 +1622,12 @@ void YuyukoObjectUpdateView::update_action_state()
             FADE(15, 15);
             break;
         case 9:
-            rotation_z += field_370;
-            field_370 *= D(0.95f);
+            rotation_z += work_float_0;
+            work_float_0 *= D(0.95f);
             spawn_params[1] *= D(0.8f);
-            velocity_y += field_374;
+            velocity_y += work_float_1;
             if (sequence_time >= 60) {
-                field_374 -= D(0.01f);
+                work_float_1 -= D(0.01f);
                 FADE(2, 2);
             }
             break;
@@ -1662,7 +1662,7 @@ void YuyukoObjectUpdateView::update_action_state()
             rotation_z = spawn_params[0];
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -1690,11 +1690,11 @@ void YuyukoObjectUpdateView::update_action_state()
             if (position_x >= g_global_battle_setup_state.viewport_right_64 || position_x <= g_global_battle_setup_state.viewport_left_5c || position_y >= g_global_battle_setup_state.viewport_top_60) {
                 retire();
                 owner_character->dispatch_character_wave_handle(11);
-                field_374 = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
+                work_float_1 = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
                 float pattern = RND(4);
                 int n = 0;
                 do {
-                    PACKET(p252, (static_cast<float>(n)+field_374)-15.0, 0, pattern);
+                    PACKET(p252, (static_cast<float>(n)+work_float_1)-15.0, 0, pattern);
                     SPAWN(856, 1, p252);
                     n += 15;
                 } while (n < 45);
@@ -1745,7 +1745,7 @@ void YuyukoObjectUpdateView::update_action_state()
         case 5:
         case 6:
         case 7:
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -1765,10 +1765,10 @@ void YuyukoObjectUpdateView::update_action_state()
             SCALE(lookup_orientation_sine_quantized_abs(sequence_time*6.0)*0.5+1.0);
             break;
         case 12:
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (owner_character->health <= 0) {
                     remaining_hits = 0;
-                    word_364 = 1;
+                    work_short_0 = 1;
                 }
                 scale_x += 0.5;
                 if (scale_x >= 10.0f) scale_x = 10;
@@ -1777,7 +1777,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 advance_phase(3);
                 publish_bounds(0, static_cast<int>(scale_y*5.0), static_cast<int>(scale_x*100.0), static_cast<int>(scale_y*-5.0), static_cast<short>(static_cast<int>(rotation_z)), 0, 0);
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 scale_x *= D(0.98f);
                 scale_y *= D(0.85f);
                 FADE(10, 10);
@@ -1789,20 +1789,20 @@ void YuyukoObjectUpdateView::update_action_state()
             break;
         case 14:
             if ((owner_character->current_action == 607 || owner_character->current_action == 657) && owner_character->sequence_index <= 1) {
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     scale_y += D(0.1f);
                     if (scale_y >= 1.0) {
                         scale_y = 1;
-                        if (sequence_time >= 20) word_364 = 1;
+                        if (sequence_time >= 20) work_short_0 = 1;
                     }
                 }
-                if (word_364 == 1) {
-                    scale_x = (1.0-field_370)*D(0.9f)+D(0.1f);
-                    field_370 *= D(0.9f);
+                if (work_short_0 == 1) {
+                    scale_x = (1.0-work_float_0)*D(0.9f)+D(0.1f);
+                    work_float_0 *= D(0.9f);
                 }
                 position_relative(-20, 0);
-            } else word_364 = 2;
-            if (word_364 == 2) {
+            } else work_short_0 = 2;
+            if (work_short_0 == 2) {
                 scale_x *= D(0.9f);
                 FADE(10, 10);
             }
@@ -1823,12 +1823,12 @@ void YuyukoObjectUpdateView::update_action_state()
         return;
     case 858:
         if (sequence_index == 1) {
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (color_alpha <= 250) color_alpha += 5;
                 else {
                     color_alpha = 255;
                     remaining_hits = 1;
-                    word_364 = 1;
+                    work_short_0 = 1;
                 }
             } else {
                 advance_six(0);
@@ -1836,8 +1836,8 @@ void YuyukoObjectUpdateView::update_action_state()
                     PACKET(p204, 0, 0, 3);
                     spawn_unparented(858, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p204), 3);
                 }
-                if (collision_result != 0 && ++word_366 >= 10) {
-                    word_366 = 0;
+                if (collision_result != 0 && ++work_short_1 >= 10) {
+                    work_short_1 = 0;
                     collision_result = 0;
                     remaining_hits = 1;
                 }
@@ -1847,9 +1847,9 @@ void YuyukoObjectUpdateView::update_action_state()
                 next_sequence_block();
                 return;
             }
-            ++word_36c;
-            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(word_36c*6)+spawn_params[0])*spawn_params[1]*facing+field_370;
-            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(word_36c*6)+spawn_params[0])*spawn_params[1]+field_374;
+            ++work_short_4;
+            position_x = lookup_orientation_cosine_quantized_abs(static_cast<float>(work_short_4*6)+spawn_params[0])*spawn_params[1]*facing+work_float_0;
+            position_y = lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_4*6)+spawn_params[0])*spawn_params[1]+work_float_1;
             if (spawn_params[1] <= 100.0) {
                 next_sequence_block();
                 return;
@@ -1871,11 +1871,11 @@ void YuyukoObjectUpdateView::update_action_state()
         {
             switch (sequence_index) {
             case 0:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else {
                         color_alpha = 255;
-                        word_364 = 1;
+                        work_short_0 = 1;
                         remaining_hits = 1;
                     }
                 }
@@ -1890,17 +1890,17 @@ void YuyukoObjectUpdateView::update_action_state()
                 if (spawn_params[1] <= 150.0f) {
                     if (g_battle_difficulty == 0) {
                         select_sequence(2);
-                        word_364 = 0;
+                        work_short_0 = 0;
                         return;
                     }
                     spawn_params[1] = 150;
                     remaining_hits = 1;
                     next_sequence_block();
-                    field_37c = -atan2_degrees((opponent->position_y+100.0)-field_374, facing*(opponent->position_x-field_370));
+                    work_float_3 = -atan2_degrees((opponent->position_y+100.0)-work_float_1, facing*(opponent->position_x-work_float_0));
                 }
                 {
-                    position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]+field_370;
-                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+field_374;
+                    position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_0;
+                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;
                 }
                 if (sequence_time%6 == 0) {
                     PACKET(p180, 0, 0, 3);
@@ -1910,24 +1910,24 @@ void YuyukoObjectUpdateView::update_action_state()
             case 1:
                 advance_six(0);
                 advance_phase(0);
-                if (collision_result != 0 && ++word_364 >= 10) {
+                if (collision_result != 0 && ++work_short_0 >= 10) {
                     remaining_hits = 1;
-                    word_364 = 0;
+                    work_short_0 = 0;
                     collision_result = 0;
                 }
                 if (owner_character->health <= 0) {
                     select_sequence(2);
                     return;
                 }
-                field_380 += 0.5;
-                if (field_380 >= 5.0f) field_380 = 5;
-                sprite_state . set_components(field_37c, field_380);
-                field_370 += facing*velocity_x;
-                field_374 += velocity_y;
+                work_float_4 += 0.5;
+                if (work_float_4 >= 5.0f) work_float_4 = 5;
+                sprite_state . set_components(work_float_3, work_float_4);
+                work_float_0 += facing*velocity_x;
+                work_float_1 += velocity_y;
                 {
                     spawn_params[0] -= 4.0;
-                    position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]+field_370;
-                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+field_374;
+                    position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_0;
+                    position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;
                 }
                 if (sequence_time >= 300) {
                     select_sequence(2);
@@ -1949,15 +1949,15 @@ void YuyukoObjectUpdateView::update_action_state()
                 velocity_y += D(0.1f);
                 break;
             case 4:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (color_alpha <= 245) color_alpha += 10;
                     else {
                         color_alpha = 255;
-                        word_364 = 1;
+                        work_short_0 = 1;
                     }
                 }
-                if (word_364 == 1 && (owner_character->current_action != 710 || owner_character->sequence_index >= 2)) word_364 = 2;
-                if (word_364 == 2) {
+                if (work_short_0 == 1 && (owner_character->current_action != 710 || owner_character->sequence_index >= 2)) work_short_0 = 2;
+                if (work_short_0 == 2) {
                     SCALE(scale_x*D(0.95f));
                     FADE(13, 13);
                 } else position_relative(50, 170);
@@ -2064,7 +2064,7 @@ void YuyukoObjectUpdateView::update_action_state()
             rotation_z = spawn_params[0];
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
-            rotation_z += field_370;
+            rotation_z += work_float_0;
             velocity_x *= D(0.97f);
             velocity_y -= D(0.15f);
             SCALE(scale_x-D(0.01f));
@@ -2096,8 +2096,8 @@ void YuyukoObjectUpdateView::update_action_state()
                     velocity_y = velocity_x = 0;
                     return;
                 }
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+field_370;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+field_374;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+work_float_0;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;
                 spawn_params[1] -= 3.0;
                 if (spawn_params[1] < 100.0) spawn_params[1] = 100;
                 spawn_params[0] += 4.0;
@@ -2123,8 +2123,8 @@ void YuyukoObjectUpdateView::update_action_state()
                 }
                 advance_six(0);
                 advance_phase(0);
-                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+field_370;
-                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+field_374;
+                position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0])*spawn_params[1]*facing+work_float_0;
+                position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0])*spawn_params[1]+work_float_1;
                 spawn_params[1] -= 3.0;
                 if (spawn_params[1] < 100.0) spawn_params[1] = 100;
                 spawn_params[0] += 4.0;
@@ -2156,15 +2156,15 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
-            if (word_364 == 0) {
-                scale_x = (1.0-field_374)*D(0.95f)+D(0.05f);
-                scale_y = (1.0-field_370)*D(0.95f)+D(0.05f);
-                if (field_370 > 0.0) field_370 *= D(0.9f);
-                if (sequence_time >= 20) field_370 = 0;
-                if (sequence_time >= 30 && field_374 > 0.0) field_374 *= D(0.9f);
+            if (work_short_0 == 0) {
+                scale_x = (1.0-work_float_1)*D(0.95f)+D(0.05f);
+                scale_y = (1.0-work_float_0)*D(0.95f)+D(0.05f);
+                if (work_float_0 > 0.0) work_float_0 *= D(0.9f);
+                if (sequence_time >= 20) work_float_0 = 0;
+                if (sequence_time >= 30 && work_float_1 > 0.0) work_float_1 *= D(0.9f);
             }
             if (sequence_time%120 == 60) {
-                field_374 = 0;
+                work_float_1 = 0;
                 PACKET(p12, 0, 0, 1);
                 SPAWN(922, -1, p12);
             }
@@ -2176,8 +2176,8 @@ void YuyukoObjectUpdateView::update_action_state()
             }
             position_x = owner_character->position_x;
             position_y = owner_character->position_y;
-            SCALE(scale_x+field_370);
-            field_370 *= D(0.95f);
+            SCALE(scale_x+work_float_0);
+            work_float_0 *= D(0.95f);
             FADE(6, 6);
             break;
         case 2:
@@ -2197,8 +2197,8 @@ void YuyukoObjectUpdateView::update_action_state()
             if (sequence_time >= 20) FADE(10, 10);
             break;
         case 4:
-            SCALE(scale_x+field_370);
-            field_370 *= D(0.95f);
+            SCALE(scale_x+work_float_0);
+            work_float_0 *= D(0.95f);
             if (sequence_time >= 20) FADE(10, 10);
             break;
         }

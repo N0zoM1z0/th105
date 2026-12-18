@@ -16,19 +16,19 @@ __forceinline static float random_float(int n) {
 void TenshiObjectEntryView::initialize_action_entry() {
     velocity_x = 0;
     velocity_y = 0;
-    field_370 = 0;
-    field_374 = 0;
-    field_378 = 0;
-    word_384 = 0;
-    field_37c = 0;
-    word_386 = 0;
-    field_380 = 0;
+    work_float_0 = 0;
+    work_float_1 = 0;
+    work_float_2 = 0;
+    graze_count = 0;
+    work_float_3 = 0;
+    work_short_5 = 0;
+    work_float_4 = 0;
     remaining_hits = 0;
-    word_364 = 0;
-    word_366 = 0;
-    word_368 = 0;
-    word_36a = 0;
-    word_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800: {
         float payload[3];
@@ -70,9 +70,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
         }
         if (sequence_index == 4) {
-            field_370 = position_x - owner_character->position_x;
-            field_374 = position_y - owner_character->position_y;
-            word_36c = static_cast<unsigned>(selector_random_roll(100)) <= 50;
+            work_float_0 = position_x - owner_character->position_x;
+            work_float_1 = position_y - owner_character->position_y;
+            work_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         return;
     case 810:
@@ -94,13 +94,13 @@ void TenshiObjectEntryView::initialize_action_entry() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 6)
             remaining_hits = 1;
@@ -113,13 +113,13 @@ void TenshiObjectEntryView::initialize_action_entry() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 6)
             remaining_hits = 1;
@@ -142,13 +142,13 @@ void TenshiObjectEntryView::initialize_action_entry() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 4) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         return;
     case 816:
@@ -156,15 +156,15 @@ void TenshiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            field_370 = 0.25f;
+            work_float_0 = 0.25f;
             remaining_hits = 1;
-            field_374 = 100;
+            work_float_1 = 100;
         }
         if (sequence_index == 3 || sequence_index == 4) {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         return;
     case 820: {
@@ -172,7 +172,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         skill_index = 2;
         SELECT();
         if (sequence_index == 1) {
-            field_37c = 1;
+            work_float_3 = 1;
             scale_x = 32;
             payload[0] = 0;
             payload[1] = 0;
@@ -182,8 +182,8 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = 0;
             if (parent_object) {
                 remaining_hits = 1;
-                field_370 = position_x - parent_object->position_x;
-                field_374 = position_y - parent_object->position_y;
+                work_float_0 = position_x - parent_object->position_x;
+                work_float_1 = position_y - parent_object->position_y;
             }
         }
         if (sequence_index == 2) {
@@ -191,18 +191,18 @@ void TenshiObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
             if (parent_object) {
                 remaining_hits = 1;
-                field_370 = position_x - parent_object->position_x;
-                field_374 = position_y - parent_object->position_y;
+                work_float_0 = position_x - parent_object->position_x;
+                work_float_1 = position_y - parent_object->position_y;
             }
         }
         if (sequence_index == 3) {
-            field_370 = position_x - owner_character->position_x;
-            field_374 = position_y - owner_character->position_y;
-            field_378 = 5;
+            work_float_0 = position_x - owner_character->position_x;
+            work_float_1 = position_y - owner_character->position_y;
+            work_float_2 = 5;
         }
         if (sequence_index == 5) {
             scale_x = 32;
-            field_37c = 2;
+            work_float_3 = 2;
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 4;
@@ -211,8 +211,8 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = 0;
             if (parent_object) {
                 remaining_hits = 1;
-                field_370 = position_x - parent_object->position_x;
-                field_374 = position_y - parent_object->position_y;
+                work_float_0 = position_x - parent_object->position_x;
+                work_float_1 = position_y - parent_object->position_y;
             }
         }
         return;
@@ -222,14 +222,14 @@ void TenshiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 1) {
             remaining_hits = 1;
-            field_374 = 15;
+            work_float_1 = 15;
             color_alpha = 0;
         }
         if (sequence_index == 4 || sequence_index == 5 || sequence_index == 6) {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 7)
             remaining_hits = 1;
@@ -247,23 +247,23 @@ void TenshiObjectEntryView::initialize_action_entry() {
     case 848:
         SELECT();
         if (sequence_index == 0)
-            field_370 = spawn_params[0];
+            work_float_0 = spawn_params[0];
         if (sequence_index == 1) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 2) {
             scale_x = 0;
             scale_y = 0;
-            field_370 = 1;
+            work_float_0 = 1;
         }
         if (sequence_index == 3) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         return;
     case 850:
@@ -284,13 +284,13 @@ void TenshiObjectEntryView::initialize_action_entry() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 6)
             remaining_hits = 1;
@@ -307,14 +307,14 @@ void TenshiObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 1) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 2) {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
             rotation_z = random_float(360);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         return;
     case 853:
@@ -324,13 +324,13 @@ void TenshiObjectEntryView::initialize_action_entry() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 6 || sequence_index == 7)
             remaining_hits = 1;
@@ -342,18 +342,18 @@ void TenshiObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
         }
         if (sequence_index == 1)
-            field_370 = 0.4f;
+            work_float_0 = 0.4f;
         if (sequence_index == 2) {
             float scale = random_float(40) * static_cast<double>(0.01f);
-            field_370 = scale + static_cast<double>(0.2f);
+            work_float_0 = scale + static_cast<double>(0.2f);
         }
         if (sequence_index == 3) {
             word_344 = 1;
             color_alpha = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + owner_character->position_x;
             position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + (owner_character->position_y + 100.0);
         }
@@ -361,9 +361,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 0.5);
         if (sequence_index == 5) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 6) {
             remaining_hits = 10;
@@ -375,9 +375,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 8) {
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         return;
     case 855:
@@ -388,7 +388,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         return;
     case 856:
@@ -398,7 +398,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             float scale = random_float(20) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(scale + 0.75);
             MOVE();
-            field_374 = random_float(20) - 10.0;
+            work_float_1 = random_float(20) - 10.0;
         }
         return;
     case 857: {
@@ -409,9 +409,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 3) {
             rotation_z = spawn_params[0];
@@ -453,8 +453,8 @@ void TenshiObjectEntryView::initialize_action_entry() {
         float payload[3];
         SELECT();
         if (sequence_index == 0) {
-            word_364 = static_cast<short>(static_cast<int>(spawn_params[0]));
-            field_370 = 200;
+            work_short_0 = static_cast<short>(static_cast<int>(spawn_params[0]));
+            work_float_0 = 200;
             remaining_hits = 1;
             replace_auxiliary(990);
             aux_sprite->scale_x_f8 = 4;
@@ -466,7 +466,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             scale_x = 1.5f;
             scale_y = 1.5f;
-            word_364 = static_cast<short>(static_cast<int>(spawn_params[0]));
+            work_short_0 = static_cast<short>(static_cast<int>(spawn_params[0]));
             remaining_hits = 1;
             sprite_state.set_components(-90, spawn_params[1]);
             replace_auxiliary(990);
@@ -486,9 +486,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
         }
         if (sequence_index == 8) {
-            field_370 = position_x - owner_character->position_x;
-            field_374 = position_y - owner_character->position_y;
-            word_36c = static_cast<unsigned>(selector_random_roll(100)) <= 50;
+            work_float_0 = position_x - owner_character->position_x;
+            work_float_1 = position_y - owner_character->position_y;
+            work_short_4 = static_cast<unsigned>(selector_random_roll(100)) <= 50;
         }
         if (sequence_index == 9) {
             MOVE();
@@ -526,9 +526,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
             word_344 = 1;
             color_alpha = 0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
             float scale = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             position_x = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1] * facing + owner_character->position_x;
@@ -550,7 +550,7 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_x = 40;
             rotation_z = spawn_params[0];
             scale_y = 0;
-            field_370 = 1;
+            work_float_0 = 1;
             payload[0] = spawn_params[0];
             payload[1] = 0;
             payload[2] = 6;
@@ -561,9 +561,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 9) {
             rotation_z = spawn_params[0];
@@ -639,9 +639,9 @@ void TenshiObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(scale + 0.5);
             rotation_z = random_float(360);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 4)
             rotation_z = -90;

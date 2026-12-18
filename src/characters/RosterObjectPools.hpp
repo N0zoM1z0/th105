@@ -20,7 +20,20 @@ public:
     void *owner_character;
     ObjectType *parent_object;
     std::deque<ObjectType *> child_objects;
-    unsigned char unknown_364[0x24];
+    // Work slots: each action of the object gives them its own meaning.
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
+    unsigned char unknown_36e[2];
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 };
 
 #define TH105_DEFINE_ROSTER_OBJECT(FighterName, Extra, ObjectSize)             \

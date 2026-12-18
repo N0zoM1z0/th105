@@ -110,14 +110,14 @@ public:
     RemiliaUpdateOwnerView *owner_character;
     RemiliaObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
+    short work_short_0;
     unsigned char pad_366[0xa];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
-    float field_380;
-    short word_384;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
 };
 
 #define REMILIA_UPD_CHECK(T, M, OFF) \
@@ -163,13 +163,13 @@ REMILIA_UPD_CHECK(RemiliaObjectUpdateView, lifetime_330, 0x330);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, spawn_params, 0x340);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, owner_character, 0x348);
 REMILIA_UPD_CHECK(RemiliaObjectUpdateView, parent_object, 0x34c);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, word_364, 0x364);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, field_370, 0x370);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, field_374, 0x374);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, field_378, 0x378);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, field_37c, 0x37c);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, field_380, 0x380);
-REMILIA_UPD_CHECK(RemiliaObjectUpdateView, word_384, 0x384);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, work_short_0, 0x364);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, work_float_0, 0x370);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, work_float_1, 0x374);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, work_float_2, 0x378);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, work_float_3, 0x37c);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, work_float_4, 0x380);
+REMILIA_UPD_CHECK(RemiliaObjectUpdateView, graze_count, 0x384);
 
 #undef REMILIA_UPD_CHECK
 

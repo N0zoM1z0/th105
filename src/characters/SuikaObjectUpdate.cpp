@@ -107,7 +107,7 @@ void SuikaObjectUpdateView::update_action_state()
             if (sequence_index == 5) {
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
-                rotation_z = field_370+rotation_z;
+                rotation_z = work_float_0+rotation_z;
                 spawn_params[1] -= 0.5;
                 if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
                 sprite_state . set_components(spawn_params[0], spawn_params[1]);
@@ -286,8 +286,8 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 3) {
                 spawn_params[1] *= static_cast<double>(0.95f);
-                field_370 *= static_cast<double>(0.995f);
-                rotation_z = field_370+rotation_z;
+                work_float_0 *= static_cast<double>(0.995f);
+                rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -353,8 +353,8 @@ void SuikaObjectUpdateView::update_action_state()
                         collision_result = 0;
                         ++remaining_hits;
                     }
-                    if (collision_result == 4 && word_364 < 5) {
-                        ++word_364;
+                    if (collision_result == 4 && work_short_0 < 5) {
+                        ++work_short_0;
                         collision_result = 0;
                         ++remaining_hits;
                     }
@@ -393,8 +393,8 @@ void SuikaObjectUpdateView::update_action_state()
                         collision_result = 0;
                         ++remaining_hits;
                     }
-                    if (collision_result == 4 && word_364 < 5) {
-                        ++word_364;
+                    if (collision_result == 4 && work_short_0 < 5) {
+                        ++work_short_0;
                         collision_result = 0;
                         ++remaining_hits;
                     }
@@ -411,8 +411,8 @@ void SuikaObjectUpdateView::update_action_state()
                         collision_result = 0;
                         ++remaining_hits;
                     }
-                    if (collision_result == 4 && word_364 < 5) {
-                        ++word_364;
+                    if (collision_result == 4 && work_short_0 < 5) {
+                        ++work_short_0;
                         collision_result = 0;
                         ++remaining_hits;
                     }
@@ -446,9 +446,9 @@ void SuikaObjectUpdateView::update_action_state()
                         retire();
                         return;
                     }
-                    if (velocity_y > 3.0f) field_370 = -0.1f;
-                    if (velocity_y < -3.0f) field_370 = 0.1f;
-                    velocity_y = field_370+velocity_y;
+                    if (velocity_y > 3.0f) work_float_0 = -0.1f;
+                    if (velocity_y < -3.0f) work_float_0 = 0.1f;
+                    velocity_y = work_float_0+velocity_y;
                     if (health < 0 || (collision = collision_result) != 0) {
                         select_sequence(4);
                         velocity_x = -4.0f;
@@ -555,7 +555,7 @@ void SuikaObjectUpdateView::update_action_state()
                 if (sequence_time >= 40) {
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
-                    word_366 = static_cast<short>(20*(owner_character->byte_607+3));
+                    work_short_1 = static_cast<short>(20*(owner_character->byte_607+3));
                     next_sequence_block();
                     owner_character->dispatch_character_wave_handle(15);
                     scale_x = 0.0f;
@@ -565,11 +565,11 @@ void SuikaObjectUpdateView::update_action_state()
             if (sequence_index == 1) {
                 short action = owner_character->current_action;
                 if ((action == 560 || action == 561) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
-                    sequence_time = word_366+1;
+                    sequence_time = work_short_1+1;
                     return;
                 }
                 rotation_z += 40.0;
-                if (sequence_time <= word_366) {
+                if (sequence_time <= work_short_1) {
                     if (scale_x < 1.0f) {
                         scale_x += static_cast<double>(0.1f);
                         scale_y = scale_x;
@@ -581,10 +581,10 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         spawn_unparented(813, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    field_370 += 0.25;
-                    if (field_370 > 7.0f) field_370 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*field_370+owner_character->field_6ac);
-                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*field_370);
+                    work_float_0 += 0.25;
+                    if (work_float_0 > 7.0f) work_float_0 = 7.0f;
+                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
+                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
                 } else {
                     scale_x -= static_cast<double>(0.1f);
                     scale_y = scale_x;
@@ -633,18 +633,18 @@ void SuikaObjectUpdateView::update_action_state()
                         scale_y = scale_x;
                     }
                     if (collision_result == 6) {
-                        if (++word_364 > 4) {
+                        if (++work_short_0 > 4) {
                             collision_result = 0;
                             ++remaining_hits;
-                            word_364 = 0;
+                            work_short_0 = 0;
                         } else if (remaining_hits > 0) {
                             collision_result = 0;
                         }
                     }
                     if (collision_result == 4) collision_result = 0;
-                    if (collision_result != 0 && remaining_hits > 0 && ++word_364 >= 10) {
+                    if (collision_result != 0 && remaining_hits > 0 && ++work_short_0 >= 10) {
                         collision_result = 0;
-                        word_364 = 0;
+                        work_short_0 = 0;
                     }
                     if (sequence_time%10 == 0) {
                         float packet[3] = {
@@ -653,10 +653,10 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         spawn_unparented(813, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    field_370 += 0.25;
-                    if (field_370 > 7.0f) field_370 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*field_370+owner_character->field_6ac);
-                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*field_370);
+                    work_float_0 += 0.25;
+                    if (work_float_0 > 7.0f) work_float_0 = 7.0f;
+                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
+                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
                 }
             }
             if (sequence_index == 5) {
@@ -809,8 +809,8 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 4:
                 spawn_params[1] *= static_cast<double>(0.85f);
-                field_370 *= static_cast<double>(0.995f);
-                rotation_z = field_370+rotation_z;
+                work_float_0 *= static_cast<double>(0.995f);
+                rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -824,8 +824,8 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 5:
                 spawn_params[1] *= static_cast<double>(0.85f);
-                field_370 *= static_cast<double>(0.995f);
-                rotation_z = field_370+rotation_z;
+                work_float_0 *= static_cast<double>(0.995f);
+                rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -1040,10 +1040,10 @@ void SuikaObjectUpdateView::update_action_state()
                         return;
                     }
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
-                    field_374 += velocity_y;
-                    position_x = parent_object->position_x+field_370;
-                    position_y = parent_object->position_y+field_374;
+                    work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                    work_float_1 += velocity_y;
+                    position_x = parent_object->position_x+work_float_0;
+                    position_y = parent_object->position_y+work_float_1;
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     scale_x += static_cast<double>(0.1f);
@@ -1119,9 +1119,9 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 advance_six(5);
                 advance_phase(3);
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (collision_result != 0) {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         scale_x = 3.0f;
                         scale_y = 3.0f;
                         return;
@@ -1134,13 +1134,13 @@ void SuikaObjectUpdateView::update_action_state()
                         spawn_unparented(816, static_cast<float>(static_cast<double>(RF(50))-25.0+position_x), static_cast<float>(static_cast<double>(RF(50))-25.0+position_y), static_cast<unsigned char>(facing), -1, packet, 3);
                     }
                     if (sequence_time >= 90) {
-                        word_364 = 1;
+                        work_short_0 = 1;
                         scale_x = 3.0f;
                         scale_y = 3.0f;
                         return;
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     scale_x *= static_cast<double>(0.9f);
                     scale_y = scale_x;
                     if (color_alpha < 15) {
@@ -1225,15 +1225,15 @@ void SuikaObjectUpdateView::update_action_state()
             case 1:
             case 2:
                 {
-                    rotation_z += field_370;
-                    field_374 += static_cast<double>(0.1f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_1 += static_cast<double>(0.1f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y = field_374+velocity_y;
+                    velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 2) {
                         if (color_alpha < 10) {
                             retire();
@@ -1270,8 +1270,8 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 4:
                 {
-                    rotation_z += field_370;
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
@@ -1289,8 +1289,8 @@ void SuikaObjectUpdateView::update_action_state()
                 }
             case 5:
                 {
-                    rotation_z += field_370;
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
@@ -1336,7 +1336,7 @@ void SuikaObjectUpdateView::update_action_state()
                     velocity_x = 0.0f;
                     velocity_y = 0.0f;
                     next_sequence_block();
-                    word_366 = 60;
+                    work_short_1 = 60;
                     owner_character->dispatch_character_wave_handle(25);
                     scale_x = 0.0f;
                     scale_y = 0.0f;
@@ -1344,7 +1344,7 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 1) {
                 rotation_z += 40.0;
-                int duration = word_366;
+                int duration = work_short_1;
                 if (sequence_time <= duration) {
                     short action = owner_character->current_action;
                     if ((action == 565 || action == 566) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) {
@@ -1438,18 +1438,18 @@ void SuikaObjectUpdateView::update_action_state()
                         scale_y = scale_x;
                     }
                     if (collision_result == 6) {
-                        if (++word_364 > 4) {
+                        if (++work_short_0 > 4) {
                             collision_result = 0;
                             ++remaining_hits;
-                            word_364 = 0;
+                            work_short_0 = 0;
                         } else if (remaining_hits > 0) {
                             collision_result = 0;
                         }
                     }
                     if (collision_result == 4) collision_result = 0;
-                    if (collision_result != 0 && remaining_hits > 0 && ++word_364 >= 10) {
+                    if (collision_result != 0 && remaining_hits > 0 && ++work_short_0 >= 10) {
                         collision_result = 0;
-                        word_364 = 0;
+                        work_short_0 = 0;
                     }
                     if (sequence_time%10 == 0) {
                         float packet[3] = {
@@ -1458,10 +1458,10 @@ void SuikaObjectUpdateView::update_action_state()
                         ;
                         spawn_unparented(818, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                     }
-                    field_370 += 0.25;
-                    if (field_370 > 7.0f) field_370 = 7.0f;
-                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*field_370+owner_character->field_6ac);
-                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*field_370);
+                    work_float_0 += 0.25;
+                    if (work_float_0 > 7.0f) work_float_0 = 7.0f;
+                    if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
+                    else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
                 }
             }
             if (sequence_index == 5) {
@@ -1604,11 +1604,11 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 2:
             case 7:
-                scale_x += field_370;
+                scale_x += work_float_0;
                 scale_y = scale_x;
                 velocity_y -= static_cast<double>(0.1f);
-                field_370 -= static_cast<double>(0.3f);
-                if (field_370 < 0.05f) field_370 = 0.05f;
+                work_float_0 -= static_cast<double>(0.3f);
+                if (work_float_0 < 0.05f) work_float_0 = 0.05f;
                 if (sequence_time >= 30) {
                     if (color_alpha < 15) {
                         retire();
@@ -1620,11 +1620,11 @@ void SuikaObjectUpdateView::update_action_state()
                 position_y += velocity_y;
                 break;
             case 3:
-                scale_x += field_370;
+                scale_x += work_float_0;
                 scale_y = scale_x;
                 velocity_y -= static_cast<double>(0.2f);
-                field_370 -= static_cast<double>(0.3f);
-                if (field_370 < 0.05f) field_370 = 0.05f;
+                work_float_0 -= static_cast<double>(0.3f);
+                if (work_float_0 < 0.05f) work_float_0 = 0.05f;
                 if (sequence_time >= 30) {
                     if (color_alpha < 15) {
                         retire();
@@ -1637,15 +1637,15 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 4:
                 {
-                    rotation_z += field_370;
-                    field_374 += static_cast<double>(0.05f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_1 += static_cast<double>(0.05f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y = field_374+velocity_y;
+                    velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -1659,12 +1659,12 @@ void SuikaObjectUpdateView::update_action_state()
                 }
             case 5:
             case 8:
-                scale_x += field_370;
-                field_370 -= static_cast<double>(0.2f);
-                if (field_370 <= 0.05f) field_370 = 0.05f;
-                scale_y = field_374+scale_y;
-                field_374 -= static_cast<double>(0.1f);
-                if (field_374 <= -0.025f) field_374 = -0.025f;
+                scale_x += work_float_0;
+                work_float_0 -= static_cast<double>(0.2f);
+                if (work_float_0 <= 0.05f) work_float_0 = 0.05f;
+                scale_y = work_float_1+scale_y;
+                work_float_1 -= static_cast<double>(0.1f);
+                if (work_float_1 <= -0.025f) work_float_1 = -0.025f;
                 if (sequence_time >= 10) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -1829,7 +1829,7 @@ void SuikaObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (owner_character->current_action == 600) {
                             if (owner_character->sequence_index == 2) {
                                 if (owner_character->frame_index == 0) {
@@ -1879,7 +1879,7 @@ void SuikaObjectUpdateView::update_action_state()
                                 }
                                 if (owner_character->frame_index == 2) {
                                     word_344 = 0;
-                                    word_364 = 1;
+                                    work_short_0 = 1;
                                     owner_character->dispatch_character_wave_handle(51);
                                     float dx = static_cast<float>((opponent->position_x-static_cast<double>(position_x))*facing);
                                     float angle = -atan2_degrees(static_cast<float>(opponent->position_y-static_cast<double>(position_y)+100.0), dx);
@@ -1890,9 +1890,9 @@ void SuikaObjectUpdateView::update_action_state()
                                     select_frame(1);
                                 }
                             }
-                        } else word_364 = 2;
+                        } else work_short_0 = 2;
                     }
-                    if (word_364 == 1) {
+                    if (work_short_0 == 1) {
                         sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         MOVE();
                         double currentY = position_y;
@@ -1905,7 +1905,7 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                         }
                     }
-                    if (word_364 == 2) {
+                    if (work_short_0 == 2) {
                         retire();
                         return;
                     }
@@ -1919,12 +1919,12 @@ void SuikaObjectUpdateView::update_action_state()
             case 1:
                 {
                     if (parent_object) {
-                        if (word_364 == 0) {
+                        if (work_short_0 == 0) {
                             double dySquared = square_float_value(position_y-parent_object->position_y);
                             if (square_float_value(position_x-parent_object->position_x)+dySquared <= 5625.0) {
-                                field_370 = position_x-parent_object->position_x;
-                                field_374 = position_y-parent_object->position_y;
-                                word_364 = 1;
+                                work_float_0 = position_x-parent_object->position_x;
+                                work_float_1 = position_y-parent_object->position_y;
+                                work_short_0 = 1;
                             }
                             if (sequence_time >= 60) {
                                 if (color_alpha < 10) {
@@ -1935,14 +1935,14 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                             MOVE();
                         }
-                        if (word_364 == 1) {
-                            position_x = parent_object->position_x+field_370;
-                            position_y = parent_object->position_y+field_374;
+                        if (work_short_0 == 1) {
+                            position_x = parent_object->position_x+work_float_0;
+                            position_y = parent_object->position_y+work_float_1;
                         }
                     } else {
                         word_344 = 0;
-                        if (word_366 == 0) {
-                            word_366 = 1;
+                        if (work_short_1 == 0) {
+                            work_short_1 = 1;
                             float speed = static_cast<float>(RF(200)*static_cast<double>(0.1f));
                             velocity_x = static_cast<float>(speed-10.0);
                             velocity_y = static_cast<float>(RF(60)*static_cast<double>(0.1f)+4.0);
@@ -2024,7 +2024,7 @@ void SuikaObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         opponent->word_4a8 = 2;
                         opponent->word_4ac = 2;
                         if (owner_character->current_action == 603) {
@@ -2075,13 +2075,13 @@ void SuikaObjectUpdateView::update_action_state()
                                     position_y = static_cast<float>(owner_character->position_y+89.0);
                                 }
                                 if (owner_character->frame_index == 2) {
-                                    word_364 = 1;
+                                    work_short_0 = 1;
                                     owner_character->dispatch_character_wave_handle(51);
                                 }
                             }
-                        } else word_364 = 2;
+                        } else work_short_0 = 2;
                     }
-                    if (word_364 == 1) {
+                    if (work_short_0 == 1) {
                         opponent->word_4a8 = 2;
                         opponent->word_4ac = 2;
                         position_x = opponent->position_x;
@@ -2099,7 +2099,7 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                         }
                     }
-                    if (word_364 == 2) {
+                    if (work_short_0 == 2) {
                         retire();
                         return;
                     }
@@ -2113,12 +2113,12 @@ void SuikaObjectUpdateView::update_action_state()
             case 1:
                 {
                     if (parent_object) {
-                        if (word_364 == 0) {
+                        if (work_short_0 == 0) {
                             double dySquared = square_float_value(position_y-parent_object->position_y);
                             if (square_float_value(position_x-parent_object->position_x)+dySquared <= 10000.0) {
-                                field_370 = position_x-parent_object->position_x;
-                                field_374 = position_y-parent_object->position_y;
-                                word_364 = 1;
+                                work_float_0 = position_x-parent_object->position_x;
+                                work_float_1 = position_y-parent_object->position_y;
+                                work_short_0 = 1;
                             }
                             if (sequence_time >= 60) {
                                 if (color_alpha < 10) {
@@ -2129,14 +2129,14 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                             MOVE();
                         }
-                        if (word_364 == 1) {
-                            position_x = parent_object->position_x+field_370;
-                            position_y = parent_object->position_y+field_374;
+                        if (work_short_0 == 1) {
+                            position_x = parent_object->position_x+work_float_0;
+                            position_y = parent_object->position_y+work_float_1;
                         }
                     } else {
                         word_344 = 0;
-                        if (word_366 == 0) {
-                            word_366 = 1;
+                        if (work_short_1 == 0) {
+                            work_short_1 = 1;
                             float speed = static_cast<float>(RF(200)*static_cast<double>(0.1f));
                             velocity_x = static_cast<float>(speed-10.0);
                             velocity_y = static_cast<float>(RF(60)*static_cast<double>(0.1f)+4.0);
@@ -2213,12 +2213,12 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 1:
                 velocity_y -= 0.5;
-                rotation_z = field_370+rotation_z;
+                rotation_z = work_float_0+rotation_z;
                 if (velocity_y < 0.0f) {
                     double nextY = static_cast<double>(position_y)+velocity_y;
                     if (stage_surface_height() >= nextY) velocity_y *= -0.75;
                 }
-                if (sequence_time >= word_364) {
+                if (sequence_time >= work_short_0) {
                     if (color_alpha < 10) {
                         retire();
                         return;
@@ -2237,8 +2237,8 @@ void SuikaObjectUpdateView::update_action_state()
                         return;
                     }
                     color_alpha -= 4;
-                    rotation_z += field_370;
-                    field_370 *= static_cast<double>(0.9f);
+                    rotation_z += work_float_0;
+                    work_float_0 *= static_cast<double>(0.9f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
@@ -2260,14 +2260,14 @@ void SuikaObjectUpdateView::update_action_state()
                         packet[0] = static_cast<float>(static_cast<double>(RF(60))+(index*60.0-30.0));
                         packet[1] = 30.0f;
                         packet[2] = 2.0f;
-                        if (packet[0] < 0.0f || packet[0] > 180.0f) word_364 = -1; else word_364 = 1;
-                        spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), static_cast<signed char>(word_364), packet, 3);
+                        if (packet[0] < 0.0f || packet[0] > 180.0f) work_short_0 = -1; else work_short_0 = 1;
+                        spawn_unparented(855, position_x, position_y, static_cast<unsigned char>(facing), static_cast<signed char>(work_short_0), packet, 3);
                     }
                     for (float index = 0.0f;index < 6.0f;index += 1.0) {
                         packet[0] = static_cast<float>(static_cast<double>(RF(60))-120.0);
                         packet[1] = static_cast<float>(static_cast<double>(RF(10))+10.0);
                         packet[2] = 1.0f;
-                        spawn_unparented(855, static_cast<float>(static_cast<double>(RF(300))+(static_cast<double>(position_x)-150.0)), position_y, static_cast<unsigned char>(facing), static_cast<signed char>(word_364), packet, 3);
+                        spawn_unparented(855, static_cast<float>(static_cast<double>(RF(300))+(static_cast<double>(position_x)-150.0)), position_y, static_cast<unsigned char>(facing), static_cast<signed char>(work_short_0), packet, 3);
                     }
                 }
                 if (position_x > 1480.0f || position_x < -200.0) {
@@ -2337,8 +2337,8 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 8:
                 spawn_params[1] *= static_cast<double>(0.95f);
-                field_370 *= static_cast<double>(0.995f);
-                rotation_z = field_370+rotation_z;
+                work_float_0 *= static_cast<double>(0.995f);
+                rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -2389,8 +2389,8 @@ void SuikaObjectUpdateView::update_action_state()
                     float speed = static_cast<float>(RF(60)*static_cast<double>(0.1f));
                     packet[1] = static_cast<float>(speed+0.5);
                     packet[2] = 2.0f;
-                    field_370 = static_cast<float>(static_cast<double>(RF(50))+25.0);
-                    spawn_unparented(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*field_370*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*field_370+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
+                    work_float_0 = static_cast<float>(static_cast<double>(RF(50))+25.0);
+                    spawn_unparented(856, static_cast<float>(lookup_orientation_cosine_quantized_abs(-packet[0])*work_float_0*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(-packet[0])*work_float_0+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                 }
                 MOVE();
                 break;
@@ -2400,14 +2400,14 @@ void SuikaObjectUpdateView::update_action_state()
                     spawn_params[1] -= static_cast<double>(0.1f);
                     if (spawn_params[1] <= 0.0f) spawn_params[1] = 0.0f;
                 }
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (color_alpha <= 126) color_alpha += 2;
                     else {
                         color_alpha = 128;
-                        word_364 = 1;
+                        work_short_0 = 1;
                     }
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     if (color_alpha < 5) {
                         retire();
                         return;
@@ -2523,11 +2523,11 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 2:
             case 7:
-                scale_x += field_370;
+                scale_x += work_float_0;
                 scale_y = scale_x;
                 velocity_y -= static_cast<double>(0.1f);
-                field_370 -= static_cast<double>(0.3f);
-                if (field_370 < 0.05f) field_370 = 0.05f;
+                work_float_0 -= static_cast<double>(0.3f);
+                if (work_float_0 < 0.05f) work_float_0 = 0.05f;
                 if (sequence_time >= 30) {
                     if (color_alpha < 15) {
                         retire();
@@ -2539,11 +2539,11 @@ void SuikaObjectUpdateView::update_action_state()
                 position_y += velocity_y;
                 break;
             case 3:
-                scale_x += field_370;
+                scale_x += work_float_0;
                 scale_y = scale_x;
                 velocity_y -= static_cast<double>(0.2f);
-                field_370 -= static_cast<double>(0.3f);
-                if (field_370 < 0.05f) field_370 = 0.05f;
+                work_float_0 -= static_cast<double>(0.3f);
+                if (work_float_0 < 0.05f) work_float_0 = 0.05f;
                 if (sequence_time >= 30) {
                     if (color_alpha < 15) {
                         retire();
@@ -2556,15 +2556,15 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 4:
                 {
-                    rotation_z += field_370;
-                    field_374 += static_cast<double>(0.05f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_1 += static_cast<double>(0.05f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y = field_374+velocity_y;
+                    velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -2579,12 +2579,12 @@ void SuikaObjectUpdateView::update_action_state()
             case 5:
             case 8:
             case 10:
-                scale_x += field_370;
-                field_370 -= static_cast<double>(0.2f);
-                if (field_370 <= 0.05f) field_370 = 0.05f;
-                scale_y = field_374+scale_y;
-                field_374 -= static_cast<double>(0.1f);
-                if (field_374 <= -0.025f) field_374 = -0.025f;
+                scale_x += work_float_0;
+                work_float_0 -= static_cast<double>(0.2f);
+                if (work_float_0 <= 0.05f) work_float_0 = 0.05f;
+                scale_y = work_float_1+scale_y;
+                work_float_1 -= static_cast<double>(0.1f);
+                if (work_float_1 <= -0.025f) work_float_1 = -0.025f;
                 if (sequence_time >= 10) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -2727,8 +2727,8 @@ void SuikaObjectUpdateView::update_action_state()
             case 0:
                 {
                     spawn_params[1] *= static_cast<double>(0.9f);
-                    rotation_z += field_370;
-                    field_370 *= static_cast<double>(0.98f);
+                    rotation_z += work_float_0;
+                    work_float_0 *= static_cast<double>(0.98f);
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (color_alpha < 5) {
                         retire();
@@ -2810,8 +2810,8 @@ void SuikaObjectUpdateView::update_action_state()
                 switch (static_cast<short>(entryPhase)) {
                 case 0:
                     rotation_z += 40.0;
-                    if (owner_character->health <= 0 || owner_character->current_action != 710 || owner_character->sequence_index >= 2) word_364 = 1;
-                    if (word_364 == 0) {
+                    if (owner_character->health <= 0 || owner_character->current_action != 710 || owner_character->sequence_index >= 2) work_short_0 = 1;
+                    if (work_short_0 == 0) {
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y+100.0);
                         if (scale_x < 1.0f) {
@@ -2863,8 +2863,8 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                         }
                         advance_six(0);
-                        if (collision_result != 0 && ++word_366 >= 15) {
-                            word_366 = 0;
+                        if (collision_result != 0 && ++work_short_1 >= 15) {
+                            work_short_1 = 0;
                             remaining_hits = 1;
                             collision_result = 0;
                         }
@@ -2875,10 +2875,10 @@ void SuikaObjectUpdateView::update_action_state()
                             ;
                             spawn_unparented(900, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                         }
-                        field_370 += static_cast<double>(0.05f);
-                        if (field_370 > 8.0f) field_370 = 8.0f;
-                        if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*field_370+owner_character->field_6ac);
-                        else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*field_370);
+                        work_float_0 += static_cast<double>(0.05f);
+                        if (work_float_0 > 8.0f) work_float_0 = 8.0f;
+                        if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
+                        else owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
                     } else {
                         scale_x -= static_cast<double>(0.1f);
                         scale_y = scale_x;
@@ -2909,9 +2909,9 @@ void SuikaObjectUpdateView::update_action_state()
                         return;
                     }
                     {
-                        if (owner_character->current_action == 710 && owner_character->sequence_index >= 2) word_364 = 1;
+                        if (owner_character->current_action == 710 && owner_character->sequence_index >= 2) work_short_0 = 1;
                     }
-                    if (word_364 == 1) {
+                    if (work_short_0 == 1) {
                         spawn_params[1] *= static_cast<double>(0.98f);
                         sprite_state . set_components(spawn_params[0], spawn_params[1]);
                         if (spawn_params[1] <= 0.1f) {
@@ -2947,8 +2947,8 @@ void SuikaObjectUpdateView::update_action_state()
                 switch (static_cast<short>(entryPhase)) {
                 case 0:
                     rotation_z -= 40.0;
-                    if (owner_character->health <= 0 || owner_character->current_action != 711 || owner_character->sequence_index >= 2) word_364 = 1;
-                    if (word_364 == 0) {
+                    if (owner_character->health <= 0 || owner_character->current_action != 711 || owner_character->sequence_index >= 2) work_short_0 = 1;
+                    if (work_short_0 == 0) {
                         position_x = owner_character->position_x;
                         position_y = static_cast<float>(owner_character->position_y+100.0);
                         if (scale_x < 1.0f) {
@@ -3000,8 +3000,8 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                         }
                         advance_six(0);
-                        if (collision_result != 0 && ++word_366 >= 15) {
-                            word_366 = 0;
+                        if (collision_result != 0 && ++work_short_1 >= 15) {
+                            work_short_1 = 0;
                             remaining_hits = 1;
                             collision_result = 0;
                         }
@@ -3012,10 +3012,10 @@ void SuikaObjectUpdateView::update_action_state()
                             ;
                             spawn_unparented(901, position_x, position_y, static_cast<unsigned char>(facing), 1, packet, 3);
                         }
-                        field_370 += 0.25;
-                        if (field_370 > 5.0f) field_370 = 5.0f;
-                        if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*field_370);
-                        else owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*field_370+owner_character->field_6ac);
+                        work_float_0 += 0.25;
+                        if (work_float_0 > 5.0f) work_float_0 = 5.0f;
+                        if (position_x > opponent->position_x) owner_character->field_6ac = static_cast<float>(owner_character->field_6ac-static_cast<double>(opponent->facing)*work_float_0);
+                        else owner_character->field_6ac = static_cast<float>(static_cast<double>(opponent->facing)*work_float_0+owner_character->field_6ac);
                     } else {
                         scale_x -= static_cast<double>(0.1f);
                         scale_y = scale_x;
@@ -3171,11 +3171,11 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 2:
             case 7:
-                scale_x += field_370;
+                scale_x += work_float_0;
                 scale_y = scale_x;
                 velocity_y -= static_cast<double>(0.1f);
-                field_370 -= static_cast<double>(0.3f);
-                if (field_370 < 0.05f) field_370 = 0.05f;
+                work_float_0 -= static_cast<double>(0.3f);
+                if (work_float_0 < 0.05f) work_float_0 = 0.05f;
                 if (sequence_time >= 30) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -3188,11 +3188,11 @@ void SuikaObjectUpdateView::update_action_state()
                 position_y += velocity_y;
                 break;
             case 3:
-                scale_x += field_370;
+                scale_x += work_float_0;
                 scale_y = scale_x;
                 velocity_y -= static_cast<double>(0.2f);
-                field_370 -= static_cast<double>(0.3f);
-                if (field_370 < 0.05f) field_370 = 0.05f;
+                work_float_0 -= static_cast<double>(0.3f);
+                if (work_float_0 < 0.05f) work_float_0 = 0.05f;
                 if (sequence_time >= 10) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -3206,15 +3206,15 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 4:
                 {
-                    rotation_z += field_370;
-                    field_374 += static_cast<double>(0.05f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_1 += static_cast<double>(0.05f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] -= 0.25;
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y = field_374+velocity_y;
+                    velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 0) {
                         if (color_alpha < 8) {
                             retire();
@@ -3228,12 +3228,12 @@ void SuikaObjectUpdateView::update_action_state()
                 }
             case 5:
             case 8:
-                scale_x += field_370;
-                field_370 -= static_cast<double>(0.2f);
-                if (field_370 <= 0.05f) field_370 = 0.05f;
-                scale_y = field_374+scale_y;
-                field_374 -= static_cast<double>(0.1f);
-                if (field_374 <= -0.025f) field_374 = -0.025f;
+                scale_x += work_float_0;
+                work_float_0 -= static_cast<double>(0.2f);
+                if (work_float_0 <= 0.05f) work_float_0 = 0.05f;
+                scale_y = work_float_1+scale_y;
+                work_float_1 -= static_cast<double>(0.1f);
+                if (work_float_1 <= -0.025f) work_float_1 = -0.025f;
                 if (sequence_time >= 10) {
                     if (color_alpha >= 15) {
                         color_alpha -= 15;
@@ -3380,8 +3380,8 @@ void SuikaObjectUpdateView::update_action_state()
                         return;
                     }
                     color_alpha -= 4;
-                    rotation_z += field_370;
-                    field_370 *= static_cast<double>(0.9f);
+                    rotation_z += work_float_0;
+                    work_float_0 *= static_cast<double>(0.9f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     position_x = static_cast<float>(static_cast<double>(facing)*velocity_x+position_x);
@@ -3455,8 +3455,8 @@ void SuikaObjectUpdateView::update_action_state()
             }
             if (sequence_index == 3) {
                 spawn_params[1] *= static_cast<double>(0.95f);
-                field_370 *= static_cast<double>(0.995f);
-                rotation_z = field_370+rotation_z;
+                work_float_0 *= static_cast<double>(0.995f);
+                rotation_z = work_float_0+rotation_z;
                 scale_x += static_cast<double>(0.01f);
                 scale_y = scale_x;
                 if (color_alpha <= 10) {
@@ -3507,15 +3507,15 @@ void SuikaObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    rotation_z += field_370;
-                    field_374 += static_cast<double>(0.1f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_1 += static_cast<double>(0.1f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y = field_374+velocity_y;
+                    velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
                             retire();
@@ -3528,14 +3528,14 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 }
             case 1:
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     if (color_alpha <= 220) color_alpha += 35;
                     else {
                         color_alpha = 255;
-                        word_364 = 1;
+                        work_short_0 = 1;
                     }
                 }
-                if (word_364 >= 1) {
+                if (work_short_0 >= 1) {
                     if (color_alpha < 4) {
                         retire();
                         return;
@@ -3544,22 +3544,22 @@ void SuikaObjectUpdateView::update_action_state()
                 }
                 scale_x -= static_cast<double>(0.005f);
                 scale_y = scale_x;
-                rotation_z += field_370;
-                field_370 *= static_cast<double>(0.98f);
+                rotation_z += work_float_0;
+                work_float_0 *= static_cast<double>(0.98f);
                 scale_x += static_cast<double>(0.005f);
                 scale_y = scale_x;
                 break;
             case 2:
                 {
-                    rotation_z += field_370;
-                    field_374 += static_cast<double>(0.1f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_1 += static_cast<double>(0.1f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y = field_374+velocity_y;
+                    velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
                             retire();
@@ -3588,61 +3588,61 @@ void SuikaObjectUpdateView::update_action_state()
                 MOVE();
                 break;
             case 4:
-                if (word_364 <= 1 && owner_character->health <= 0) {
+                if (work_short_0 <= 1 && owner_character->health <= 0) {
                     scale_x *= 2.0;
                     scale_y = static_cast<float>(2.0*scale_y);
-                    word_364 = 2;
+                    work_short_0 = 2;
                     color_alpha = 255;
                     remaining_hits = 0;
                 }
-                if (word_364 == 0) {
+                if (work_short_0 == 0) {
                     scale_x -= static_cast<double>(0.02f);
                     scale_y = scale_x;
                     if (color_alpha >= 252) {
                         color_alpha = 255;
-                        word_364 = 1;
+                        work_short_0 = 1;
                         remaining_hits = 1;
                     } else color_alpha += 3;
                 }
-                if (word_364 == 1) {
+                if (work_short_0 == 1) {
                     spawn_params[1] = 0.1f;
                     turn_heading(0.0f, 360.0f, 100.0f);
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
                     if (collision_result != 0) {
                         scale_x *= 2.0;
                         scale_y *= 2.0;
-                        word_364 = 2;
+                        work_short_0 = 2;
                         remaining_hits = 0;
                     }
-                    ++word_366;
+                    ++work_short_1;
                     switch (g_battle_difficulty) {
                     case 3:
-                        if (word_366 >= 300) {
-                            word_364 = 2;
+                        if (work_short_1 >= 300) {
+                            work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
                             remaining_hits = 0;
                         }
                         break;
                     case 2:
-                        if (word_366 >= 240) {
-                            word_364 = 2;
+                        if (work_short_1 >= 240) {
+                            work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
                             remaining_hits = 0;
                         }
                         break;
                     case 1:
-                        if (word_366 >= 180) {
-                            word_364 = 2;
+                        if (work_short_1 >= 180) {
+                            work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
                             remaining_hits = 0;
                         }
                         break;
                     case 0:
-                        if (word_366 >= 120) {
-                            word_364 = 2;
+                        if (work_short_1 >= 120) {
+                            work_short_0 = 2;
                             scale_x *= 2.0;
                             scale_y = static_cast<float>(2.0*scale_y);
                             remaining_hits = 0;
@@ -3650,7 +3650,7 @@ void SuikaObjectUpdateView::update_action_state()
                         break;
                     }
                 }
-                if (word_364 == 2) {
+                if (work_short_0 == 2) {
                     scale_x *= static_cast<double>(0.9f);
                     scale_y = scale_x;
                     if (color_alpha < 10) {
@@ -3684,9 +3684,9 @@ void SuikaObjectUpdateView::update_action_state()
                             return;
                         }
                         rotation_z += 40.0;
-                        if (word_364 == 0) {
+                        if (work_short_0 == 0) {
                             if (owner_character->health <= 0) {
-                                word_364 = 1;
+                                work_short_0 = 1;
                                 return;
                             }
                             if (sequence_time%4 == 0) {
@@ -3698,8 +3698,8 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                             advance_six(0);
                             advance_phase(0);
-                            if (collision_result != 0 && ++word_366 >= 10) {
-                                word_366 = 0;
+                            if (collision_result != 0 && ++work_short_1 >= 10) {
+                                work_short_1 = 0;
                                 remaining_hits = 1;
                                 collision_result = 0;
                             }
@@ -3751,9 +3751,9 @@ void SuikaObjectUpdateView::update_action_state()
                             return;
                         }
                         rotation_z += 40.0;
-                        if (word_364 == 0) {
+                        if (work_short_0 == 0) {
                             if (owner_character->health <= 0) {
-                                word_364 = 1;
+                                work_short_0 = 1;
                                 return;
                             }
                             if (sequence_time%4 == 0) {
@@ -3765,8 +3765,8 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                             advance_six(0);
                             advance_phase(0);
-                            if (collision_result != 0 && ++word_366 >= 10) {
-                                word_366 = 0;
+                            if (collision_result != 0 && ++work_short_1 >= 10) {
+                                work_short_1 = 0;
                                 remaining_hits = 1;
                                 collision_result = 0;
                             }
@@ -3817,9 +3817,9 @@ void SuikaObjectUpdateView::update_action_state()
                             return;
                         }
                         rotation_z += 40.0;
-                        if (word_364 == 0) {
+                        if (work_short_0 == 0) {
                             if (owner_character->health <= 0) {
-                                word_364 = 1;
+                                work_short_0 = 1;
                                 return;
                             }
                             if (sequence_time%4 == 0) {
@@ -3831,8 +3831,8 @@ void SuikaObjectUpdateView::update_action_state()
                             }
                             advance_six(0);
                             advance_phase(0);
-                            if (collision_result != 0 && ++word_366 >= 10) {
-                                word_366 = 0;
+                            if (collision_result != 0 && ++work_short_1 >= 10) {
+                                work_short_1 = 0;
                                 remaining_hits = 1;
                                 collision_result = 0;
                             }
@@ -3889,8 +3889,8 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 case 4:
                     spawn_params[1] *= static_cast<double>(0.85f);
-                    field_370 *= static_cast<double>(0.995f);
-                    rotation_z = field_370+rotation_z;
+                    work_float_0 *= static_cast<double>(0.995f);
+                    rotation_z = work_float_0+rotation_z;
                     scale_x += static_cast<double>(0.01f);
                     scale_y = scale_x;
                     if (color_alpha <= 10) {
@@ -3904,8 +3904,8 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 case 5:
                     spawn_params[1] *= static_cast<double>(0.85f);
-                    field_370 *= static_cast<double>(0.995f);
-                    rotation_z = field_370+rotation_z;
+                    work_float_0 *= static_cast<double>(0.995f);
+                    rotation_z = work_float_0+rotation_z;
                     scale_x += static_cast<double>(0.01f);
                     scale_y = scale_x;
                     if (color_alpha <= 10) {
@@ -3960,24 +3960,24 @@ void SuikaObjectUpdateView::update_action_state()
                             if (sequence_time%4 == 0) {
                                 float packet[3];
                                 for (float index = 0.0f;index < 3.0f;index += 1.0) {
-                                    packet[0] = static_cast<float>(index*120.0+field_370);
+                                    packet[0] = static_cast<float>(index*120.0+work_float_0);
                                     packet[1] = 30.0f;
                                     packet[2] = 17.0f;
                                     spawn_parented(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                                 }
-                                field_370 += 3.0;
+                                work_float_0 += 3.0;
                             }
                             break;
                         case 1:
                             if (sequence_time%4 == 0) {
                                 float packet[3];
                                 for (float index = 0.0f;index < 4.0f;index += 1.0) {
-                                    packet[0] = static_cast<float>(index*90.0+field_370);
+                                    packet[0] = static_cast<float>(index*90.0+work_float_0);
                                     packet[1] = 30.0f;
                                     packet[2] = 17.0f;
                                     spawn_parented(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                                 }
-                                field_370 += 3.0;
+                                work_float_0 += 3.0;
                             }
                             break;
                         }
@@ -4021,12 +4021,12 @@ void SuikaObjectUpdateView::update_action_state()
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             for (float index = 0.0f;index < 5.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(index*72.0+field_370);
+                                packet[0] = static_cast<float>(index*72.0+work_float_0);
                                 packet[1] = 30.0f;
                                 packet[2] = 17.0f;
                                 spawn_parented(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                             }
-                            field_370 += 3.0;
+                            work_float_0 += 3.0;
                         }
                         if (sequence_time%8 == 0) {
                             float packet[3] = {
@@ -4068,12 +4068,12 @@ void SuikaObjectUpdateView::update_action_state()
                         if (sequence_time%4 == 0) {
                             float packet[3];
                             for (float index = 0.0f;index < 6.0f;index += 1.0) {
-                                packet[0] = static_cast<float>(index*60.0+field_370);
+                                packet[0] = static_cast<float>(index*60.0+work_float_0);
                                 packet[1] = 30.0f;
                                 packet[2] = 17.0f;
                                 spawn_parented(940, static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)*static_cast<double>(facing)+position_x), static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(180.0-packet[0]))*(packet[1]*60.0)+position_y), static_cast<unsigned char>(facing), 1, packet, 3);
                             }
-                            field_370 += 3.0;
+                            work_float_0 += 3.0;
                         }
                         if (sequence_time%8 == 0) {
                             float packet[3] = {
@@ -4126,10 +4126,10 @@ void SuikaObjectUpdateView::update_action_state()
                             return;
                         }
                         sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                        field_370 = static_cast<float>(static_cast<double>(facing)*velocity_x+field_370);
-                        field_374 += velocity_y;
-                        position_x = parent_object->position_x+field_370;
-                        position_y = parent_object->position_y+field_374;
+                        work_float_0 = static_cast<float>(static_cast<double>(facing)*velocity_x+work_float_0);
+                        work_float_1 += velocity_y;
+                        position_x = parent_object->position_x+work_float_0;
+                        position_y = parent_object->position_y+work_float_1;
                         velocity_x = 0.0f;
                         velocity_y = 0.0f;
                         scale_x += static_cast<double>(0.1f);
@@ -4179,21 +4179,21 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     break;
                 case 14:
-                    if (owner_character->health <= 0) word_364 = 1;
-                    if (word_364 == 0) {
+                    if (owner_character->health <= 0) work_short_0 = 1;
+                    if (work_short_0 == 0) {
                         if (velocity_y > 0.0f) velocity_y = 0.0f;
-                        scale_x = static_cast<float>(field_370+static_cast<double>(0.005f)+scale_x);
+                        scale_x = static_cast<float>(work_float_0+static_cast<double>(0.005f)+scale_x);
                         scale_y = scale_x;
-                        field_370 *= static_cast<double>(0.85f);
+                        work_float_0 *= static_cast<double>(0.85f);
                         publish_bounds_descriptor(static_cast<int>(-130.0*scale_x), static_cast<int>(130.0*scale_y), static_cast<int>(scale_x*130.0), static_cast<int>(scale_y*-130.0), 0, 0, 0);
                         advance_six(0);
                         advance_phase(0);
-                        if (collision_result != 0 && ++word_366 >= 5) {
-                            word_366 = 0;
+                        if (collision_result != 0 && ++work_short_1 >= 5) {
+                            work_short_1 = 0;
                             collision_result = 0;
                             remaining_hits = 1;
                         }
-                        if (sequence_time >= spawn_params[3]) word_364 = 1;
+                        if (sequence_time >= spawn_params[3]) work_short_0 = 1;
                     } else {
                         remaining_hits = 0;
                         if (color_alpha >= 5) {
@@ -4219,14 +4219,14 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     break;
                 case 16:
-                    if (word_364 == 0) {
-                        scale_x += field_370;
+                    if (work_short_0 == 0) {
+                        scale_x += work_float_0;
                         scale_y = scale_x;
-                        field_370 *= static_cast<double>(0.9f);
+                        work_float_0 *= static_cast<double>(0.9f);
                         if (color_alpha >= 245) color_alpha += 10;
                         else {
                             color_alpha = 255;
-                            word_364 = 1;
+                            work_short_0 = 1;
                         }
                     } else {
                         scale_x += static_cast<double>(0.005f);
@@ -4240,9 +4240,9 @@ void SuikaObjectUpdateView::update_action_state()
                     }
                     break;
                 case 17:
-                    if (word_364 == 0) {
+                    if (work_short_0 == 0) {
                         if (collision != 0 || owner_character->health <= 0 || !parent_object || sequence_time >= 55) {
-                            word_364 = 1;
+                            work_short_0 = 1;
                             scale_x += scale_x;
                             scale_y = scale_x;
                             velocity_x = 0.0f;
@@ -4264,16 +4264,16 @@ void SuikaObjectUpdateView::update_action_state()
                     break;
                 case 18:
                     rotation_z -= 20.0;
-                    if (word_364 == 0) {
-                        if (owner_character->health <= 0 || owner_character->current_action != 751) word_364 = 2;
+                    if (work_short_0 == 0) {
+                        if (owner_character->health <= 0 || owner_character->current_action != 751) work_short_0 = 2;
                         scale_x += static_cast<double>(0.1f);
                         if (scale_x >= 1.0f) scale_x = 1.0f;
                         scale_y = scale_x;
                         position_x = owner_character->position_x-10*owner_character->facing;
                         position_y = static_cast<float>(owner_character->position_y+250.0);
-                        if (owner_character->sequence_index == 2 && owner_character->frame_index >= 1) word_364 = 1;
+                        if (owner_character->sequence_index == 2 && owner_character->frame_index >= 1) work_short_0 = 1;
                     }
-                    if (word_364 == 1) {
+                    if (work_short_0 == 1) {
                         if (color_alpha >= 10) {
                             color_alpha -= 10;
                         } else {
@@ -4281,7 +4281,7 @@ void SuikaObjectUpdateView::update_action_state()
                             return;
                         }
                     }
-                    if (word_364 == 2) {
+                    if (work_short_0 == 2) {
                         scale_x += static_cast<double>(0.1f);
                         scale_y = scale_x;
                         if (color_alpha >= 5) {
@@ -4354,15 +4354,15 @@ void SuikaObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    rotation_z += field_370;
-                    field_374 += static_cast<double>(0.1f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_1 += static_cast<double>(0.1f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y = field_374+velocity_y;
+                    velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 5) {
                         if (color_alpha < 3) {
                             retire();
@@ -4376,15 +4376,15 @@ void SuikaObjectUpdateView::update_action_state()
                 break;
             case 1:
                 {
-                    rotation_z += field_370;
-                    field_374 += static_cast<double>(0.1f);
-                    field_370 *= static_cast<double>(0.95f);
+                    rotation_z += work_float_0;
+                    work_float_1 += static_cast<double>(0.1f);
+                    work_float_0 *= static_cast<double>(0.95f);
                     scale_x += static_cast<double>(0.005f);
                     scale_y = scale_x;
                     spawn_params[1] = static_cast<float>(static_cast<double>(0.95f)*spawn_params[1]);
                     if (spawn_params[1] < 0.0f) spawn_params[1] = 0.0f;
                     sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                    velocity_y = field_374+velocity_y;
+                    velocity_y = work_float_1+velocity_y;
                     if (sequence_time >= 2) {
                         if (color_alpha < 12) {
                             retire();

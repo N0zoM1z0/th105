@@ -9,13 +9,13 @@ namespace th105 {
 
 struct AliceObjectOwnerTrackingView {
     CharacterObjectEffectEmitter object_000;
-    float tracking_angle_378;
+    float work_float_2;
 
     unsigned char update_owner_tracking_and_proximity();
 };
 
 typedef char CheckAliceObjectOwnerTrackingAngleOffset[
-    offsetof(AliceObjectOwnerTrackingView, tracking_angle_378) == 0x378 ? 1 : -1];
+    offsetof(AliceObjectOwnerTrackingView, work_float_2) == 0x378 ? 1 : -1];
 
 unsigned char AliceObjectOwnerTrackingView::update_owner_tracking_and_proximity()
 {
@@ -24,16 +24,16 @@ unsigned char AliceObjectOwnerTrackingView::update_owner_tracking_and_proximity(
             static_cast<double>(object_000.owner_character->position_y)
             + 100.0 - object_000.position_y),
         static_cast<float>(object_000.owner_character->position_x - object_000.position_x)));
-    tracking_angle_378 = heading;
+    work_float_2 = heading;
 
-    float speed = static_cast<float>(object_000.spawn_phase_370 + 2.0);
-    object_000.spawn_phase_370 = speed;
+    float speed = static_cast<float>(object_000.work_float_0 + 2.0);
+    object_000.work_float_0 = speed;
     if (speed > 20.0f)
-        object_000.spawn_phase_370 = 20.0f;
+        object_000.work_float_0 = 20.0f;
 
     reinterpret_cast<CharacterObjectRuntime *>(
         reinterpret_cast<unsigned char *>(this) + 4)
-        ->set_oriented_components_f0_f4(heading, object_000.spawn_phase_370);
+        ->set_oriented_components_f0_f4(heading, object_000.work_float_0);
 
     if (object_000.position_x - object_000.owner_character->position_x > 0.0f)
         object_000.facing = -1;
@@ -73,13 +73,13 @@ unsigned char AliceObjectFlightState::update_from_owner_and_target(
                 parent_object->position_x - position_x) + 180.0);
         }
 
-        x_delta_squared_370 =
+        work_float_0 =
             (parent_object->position_x - position_x) * (parent_object->position_x - position_x);
-        y_delta_squared_374 =
+        work_float_1 =
             (parent_object->position_y - position_y) * (parent_object->position_y - position_y);
-        target_distance_378 = static_cast<float>(
-            sqrt(y_delta_squared_374 + x_delta_squared_370));
-        distance_scale_11c = target_distance_378 * 0.00390625;
+        work_float_2 = static_cast<float>(
+            sqrt(work_float_1 + work_float_0));
+        distance_scale_11c = work_float_2 * 0.00390625;
 
         if (parent_object->state_13e != expected_state) {
             return 0;

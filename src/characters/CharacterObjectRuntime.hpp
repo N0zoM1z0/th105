@@ -20,8 +20,8 @@ struct CharacterObjectRuntime {
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x1ff];
-    short state_six_counter_384;
-    short phase_counter_386;
+    short graze_count;
+    short work_short_5;
 
     void set_oriented_components_f0_f4(float angle, float magnitude);
     unsigned char advance_frame_and_dispatch();
@@ -42,9 +42,9 @@ typedef char CheckCharacterObjectPhaseStateOffset[
 typedef char CheckCharacterObjectPhaseIndexOffset[
     offsetof(CharacterObjectRuntime, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckCharacterObjectStateSixCounterOffset[
-    offsetof(CharacterObjectRuntime, state_six_counter_384) == 0x384 ? 1 : -1];
+    offsetof(CharacterObjectRuntime, graze_count) == 0x384 ? 1 : -1];
 typedef char CheckCharacterObjectPhaseCounterOffset[
-    offsetof(CharacterObjectRuntime, phase_counter_386) == 0x386 ? 1 : -1];
+    offsetof(CharacterObjectRuntime, work_short_5) == 0x386 ? 1 : -1];
 typedef char CheckCharacterObjectRuntimeSize[
     sizeof(CharacterObjectRuntime) == 0x388 ? 1 : -1];
 

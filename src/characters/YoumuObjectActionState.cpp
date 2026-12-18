@@ -14,19 +14,19 @@ namespace th105 {
 extern int g_battle_difficulty;
 #define RADIAL_901(final_kind,hard_only) { \
  if(owner_character->health<=0) RETIRE(); \
- if(sequence_time%2==0 && word_364<8) { \
-  if(word_364==0) field_370=spawn_params[0]+90.0; \
-  if(word_364==1) field_370=spawn_params[0]-90.0; \
-  if(word_364==2) field_370=spawn_params[0]; \
-  if(word_364==3) field_370=spawn_params[0]+180.0; \
-  if(word_364==4) field_370=spawn_params[0]+45.0; \
-  if(word_364==5) field_370=spawn_params[0]+135.0; \
-  if(word_364==6) field_370=spawn_params[0]-45.0; \
-  if(word_364==7) field_370=spawn_params[0]-135.0; \
-  if(word_364%2==0) owner_character->dispatch_character_wave_handle(1); \
-  payload[0]=90.0+field_370; payload[1]=0.5f; payload[2]=2; \
-  SPAWN_AT(901,static_cast<float>(lookup_orientation_cosine_quantized_abs(-field_370)*100.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-field_370)*100.0+position_y),1,3); \
-  ++word_364; \
+ if(sequence_time%2==0 && work_short_0<8) { \
+  if(work_short_0==0) work_float_0=spawn_params[0]+90.0; \
+  if(work_short_0==1) work_float_0=spawn_params[0]-90.0; \
+  if(work_short_0==2) work_float_0=spawn_params[0]; \
+  if(work_short_0==3) work_float_0=spawn_params[0]+180.0; \
+  if(work_short_0==4) work_float_0=spawn_params[0]+45.0; \
+  if(work_short_0==5) work_float_0=spawn_params[0]+135.0; \
+  if(work_short_0==6) work_float_0=spawn_params[0]-45.0; \
+  if(work_short_0==7) work_float_0=spawn_params[0]-135.0; \
+  if(work_short_0%2==0) owner_character->dispatch_character_wave_handle(1); \
+  payload[0]=90.0+work_float_0; payload[1]=0.5f; payload[2]=2; \
+  SPAWN_AT(901,static_cast<float>(lookup_orientation_cosine_quantized_abs(-work_float_0)*100.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-work_float_0)*100.0+position_y),1,3); \
+  ++work_short_0; \
  } \
  if(sequence_time>=spawn_params[1]) { \
   payload[0]=0; payload[1]=0; payload[2]=0; SPAWN(901,1,3); \
@@ -51,9 +51,9 @@ void YoumuObjectUpdateView::update_action_state()
    if(sequence_time%2==0) {
     owner_character->dispatch_character_wave_handle(0);
     payload[0]=0; payload[1]=0; payload[2]=2; payload[3]=0; payload[4]=spawn_params[4];
-    SPAWN(800,1,5); payload[2]=3; SPAWN(800,1,5); ++word_364;
+    SPAWN(800,1,5); payload[2]=3; SPAWN(800,1,5); ++work_short_0;
    }
-   if(word_364>=spawn_params[3]) RETIRE();
+   if(work_short_0>=spawn_params[3]) RETIRE();
   }
   if(sequence_index==1) {
    if(frame_index==0) {
@@ -68,9 +68,9 @@ void YoumuObjectUpdateView::update_action_state()
    }
   }
   if(sequence_index==2) {
-   field_370+=5.0; if(field_370>90.0f) field_370=90;
-   field_374-=D(0.005f);
-   scale_y=scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(field_370)+field_374);
+   work_float_0+=5.0; if(work_float_0>90.0f) work_float_0=90;
+   work_float_1-=D(0.005f);
+   scale_y=scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(work_float_0)+work_float_1);
    if(sequence_time>=18) { if(color_alpha>=15) { color_green-=15; color_alpha-=15; color_red-=15; } else RETIRE(); }
    else { if(emit_repeated(0,0,3)) RETIRE(); }
    if(sequence_time==18) { payload[0]=0; payload[1]=5; payload[2]=1; payload[3]=0; payload[4]=spawn_params[4]; SPAWN(800,1,5); }
@@ -106,25 +106,25 @@ void YoumuObjectUpdateView::update_action_state()
  case 810:
   skill_index=0; if(collision_result==5) RETIRE();
   if(sequence_index==0) {
-   if(collision_result==6) { ++word_384; ++remaining_hits; collision_result=0; }
+   if(collision_result==6) { ++graze_count; ++remaining_hits; collision_result=0; }
    if(frame_index==5) {
-    --word_364;
-    if(remaining_hits==0 || word_364<=0 || ((owner_character->current_action==500 || owner_character->current_action==501) && owner_character->frame_index==0)) { next_sequence_frame(); return; }
+    --work_short_0;
+    if(remaining_hits==0 || work_short_0<=0 || ((owner_character->current_action==500 || owner_character->current_action==501) && owner_character->frame_index==0)) { next_sequence_frame(); return; }
    }
    if(emit_repeated(0,0,0)) RETIRE(); rotation_z+=30.0;
   }
   if(sequence_index==1) {
-   if(collision_result==6) { ++word_384; ++remaining_hits; collision_result=0; }
+   if(collision_result==6) { ++graze_count; ++remaining_hits; collision_result=0; }
    if(frame_index==5) {
-    --word_364;
-    if(collision_result!=0 && ++word_366>=6) { word_366=0; collision_result=0; }
-    if(remaining_hits==0 || word_364<=0 || ((owner_character->current_action==500 || owner_character->current_action==501) && owner_character->frame_index==0)) { set_sequence_frame(7); return; }
+    --work_short_0;
+    if(collision_result!=0 && ++work_short_1>=6) { work_short_1=0; collision_result=0; }
+    if(remaining_hits==0 || work_short_0<=0 || ((owner_character->current_action==500 || owner_character->current_action==501) && owner_character->frame_index==0)) { set_sequence_frame(7); return; }
     if(sequence_time>=15) { next_sequence_frame(); return; }
    }
    if(frame_index==6) {
-    --word_364;
-    if(collision_result!=0 && ++word_366>=6) { word_366=0; collision_result=0; }
-    if(remaining_hits==0 || word_364<=0 || ((owner_character->current_action==500 || owner_character->current_action==501) && owner_character->frame_index==0)) { next_sequence_frame(); return; }
+    --work_short_0;
+    if(collision_result!=0 && ++work_short_1>=6) { work_short_1=0; collision_result=0; }
+    if(remaining_hits==0 || work_short_0<=0 || ((owner_character->current_action==500 || owner_character->current_action==501) && owner_character->frame_index==0)) { next_sequence_frame(); return; }
    }
    if(emit_repeated(0,0,0)) RETIRE(); rotation_z+=30.0;
   }
@@ -179,10 +179,10 @@ void YoumuObjectUpdateView::update_action_state()
   if(sequence_index<=1) {
    if(emit_repeated(0,3,5)) RETIRE();
    if(collision_result==6) {
-    if(++word_384<10) { ++remaining_hits; collision_result=0; }
+    if(++graze_count<10) { ++remaining_hits; collision_result=0; }
     else { remaining_hits=0; select_sequence(2); return; }
    }
-   if(collision_result!=0 && remaining_hits>0 && ++word_364>=7) { word_364=0; collision_result=0; }
+   if(collision_result!=0 && remaining_hits>0 && ++work_short_0>=7) { work_short_0=0; collision_result=0; }
    velocity_x-=0.5; if(velocity_x<5.0f) velocity_x=5;
    if(remaining_hits<=0 || sequence_time>=120) { select_sequence(2); return; }
   }
@@ -190,10 +190,10 @@ void YoumuObjectUpdateView::update_action_state()
   if(sequence_index<=4 && sequence_index>=3) {
    if(emit_repeated(0,3,5)) RETIRE();
    if(collision_result==6) {
-    if(++word_384<10) { ++remaining_hits; collision_result=0; }
+    if(++graze_count<10) { ++remaining_hits; collision_result=0; }
     else { remaining_hits=0; select_sequence(5); return; }
    }
-   if(collision_result!=0 && remaining_hits>0 && ++word_364>=7) { word_364=0; collision_result=0; }
+   if(collision_result!=0 && remaining_hits>0 && ++work_short_0>=7) { work_short_0=0; collision_result=0; }
    velocity_x-=0.5; if(velocity_x<5.0f) velocity_x=5;
    if(remaining_hits<=0 || sequence_time>=120) { select_sequence(5); return; }
   }
@@ -203,8 +203,8 @@ void YoumuObjectUpdateView::update_action_state()
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==3) retire();
   return;
  case 817:
-  if(word_364==0) {
-   if((owner_character->current_action!=545 && owner_character->current_action!=546) || owner_character->frame_index>=7) { word_364=1; velocity_x=owner_character->velocity_x; }
+  if(work_short_0==0) {
+   if((owner_character->current_action!=545 && owner_character->current_action!=546) || owner_character->frame_index>=7) { work_short_0=1; velocity_x=owner_character->velocity_x; }
    position_x=owner_character->position_x; position_y=owner_character->position_y;
   } else {
    if(velocity_x<0.0f) velocity_x=0;
@@ -215,12 +215,12 @@ void YoumuObjectUpdateView::update_action_state()
  case 818:
   switch(sequence_index) {
   case 0:
-   if(collision_result==6) { ++word_384; ++remaining_hits; collision_result=0; }
+   if(collision_result==6) { ++graze_count; ++remaining_hits; collision_result=0; }
    publish_bounds_descriptor(static_cast<int>(scale_x*-80.0),static_cast<int>(scale_y*80.0),static_cast<int>(scale_x*80.0),static_cast<int>(scale_y*-80.0),0,0,0);
    if(color_alpha>=8) color_alpha-=8; else RETIRE(); if(color_alpha<=64) remaining_hits=0;
    scale_x+=spawn_params[1]; spawn_params[1]-=D(0.15f); if(spawn_params[1]<0.02f) spawn_params[1]=0.02f; scale_y=scale_x; break;
   case 1:
-   if(color_alpha>=10) color_alpha-=10; else RETIRE(); rotation_z+=field_370; field_370*=D(0.98f); scale_x+=D(0.1f); scale_y*=D(0.85f); break;
+   if(color_alpha>=10) color_alpha-=10; else RETIRE(); rotation_z+=work_float_0; work_float_0*=D(0.98f); scale_x+=D(0.1f); scale_y*=D(0.85f); break;
   case 2:
    MOVE(); spawn_params[1]*=D(0.9f); scale_y=scale_x=static_cast<float>(scale_x*D(0.98f));
    if(color_alpha>=10) color_alpha-=10; else RETIRE(); break;
@@ -266,8 +266,8 @@ void YoumuObjectUpdateView::update_action_state()
    scale_y=scale_x=static_cast<float>(lookup_orientation_cosine_quantized_abs(static_cast<float>(sequence_time*6.0))*D(0.2f)+D(0.8f));
    MOVE(); STEP(); break;
   case 1:
-   field_370*=D(0.9f); if(field_370<=0.02f) field_370=0.02f;
-   scale_y=scale_x=static_cast<float>(scale_x+field_370);
+   work_float_0*=D(0.9f); if(work_float_0<=0.02f) work_float_0=0.02f;
+   scale_y=scale_x=static_cast<float>(scale_x+work_float_0);
    if(sequence_time>=2) { if(color_alpha>=15) { color_green-=15; color_alpha-=15; color_red-=15; } else RETIRE(); }
    break;
   case 2:
@@ -295,8 +295,8 @@ void YoumuObjectUpdateView::update_action_state()
    scale_y=scale_x=static_cast<float>(scale_x+D(0.4f));
    if(sequence_time>=5) { if(color_alpha>25) color_alpha-=25; else RETIRE(); color_green-=25; color_blue-=25; } break;
   case 1:
-   rotation_z+=field_370; field_370*=D(0.98f); if(field_370<=D(0.1f)) field_370=0.1f;
-   scale_y=scale_x=static_cast<float>(field_374+scale_x); field_374*=D(0.9f);
+   rotation_z+=work_float_0; work_float_0*=D(0.98f); if(work_float_0<=D(0.1f)) work_float_0=0.1f;
+   scale_y=scale_x=static_cast<float>(work_float_1+scale_x); work_float_1*=D(0.9f);
    if(color_alpha>5) color_alpha-=5; else RETIRE(); break;
   }
   FRAME_EXIT();
@@ -327,8 +327,8 @@ void YoumuObjectUpdateView::update_action_state()
    if(sequence_time>=15) { if(color_alpha>20) color_alpha-=20; else RETIRE(); color_green-=20; color_blue-=20; }
    break;
   case 1:
-   rotation_z+=field_370; field_370*=D(0.98f); if(field_370<=D(0.1f)) field_370=0.1f;
-   scale_y=scale_x=static_cast<float>(field_374+scale_x); field_374*=D(0.9f);
+   rotation_z+=work_float_0; work_float_0*=D(0.98f); if(work_float_0<=D(0.1f)) work_float_0=0.1f;
+   scale_y=scale_x=static_cast<float>(work_float_1+scale_x); work_float_1*=D(0.9f);
    if(color_alpha>5) color_alpha-=5; else RETIRE(); break;
   case 2:
    sprite_state.set_components(spawn_params[0],6); scale_x+=D(0.05f); scale_y*=D(0.99f);
@@ -342,11 +342,11 @@ void YoumuObjectUpdateView::update_action_state()
    scale_y=scale_x=static_cast<float>(scale_x+D(0.2f));
    if(frame_index>=1) { if(color_alpha>=15) color_alpha-=15; else RETIRE(); } break;
   case 1:
-   velocity_y-=D(0.2f); velocity_x*=D(0.98f); rotation_z+=field_370; field_370*=D(0.95f);
+   velocity_y-=D(0.2f); velocity_x*=D(0.98f); rotation_z+=work_float_0; work_float_0*=D(0.95f);
    scale_y=scale_x=static_cast<float>(scale_x+D(0.001f));
    if(color_alpha>=5) { STEP(); color_alpha-=5; } else RETIRE(); break;
   case 2:
-   scale_y+=field_370; field_370*=D(0.95f); scale_x*=D(0.9f);
+   scale_y+=work_float_0; work_float_0*=D(0.95f); scale_x*=D(0.9f);
    if(sequence_time>=5) { if(color_alpha>=15) color_alpha-=15; else RETIRE(); } break;
   case 4:
    advance_six(0); scale_y=scale_x=static_cast<float>(scale_x+D(0.2f));
@@ -368,9 +368,9 @@ void YoumuObjectUpdateView::update_action_state()
  case 857:
   switch(sequence_index) {
   case 0: case 1: case 2:
-   if(word_364%20==0 && sequence_index<2) { payload[0]=0; payload[1]=0; payload[2]=3; SPAWN_AT(857,static_cast<float>(facing*110+position_x),position_y,1,3); }
-   ++word_364; advance_six(0); advance_phase(0);
-   if(collision_result!=0 && ++word_366>=5) { word_366=0; remaining_hits=1; collision_result=0; }
+   if(work_short_0%20==0 && sequence_index<2) { payload[0]=0; payload[1]=0; payload[2]=3; SPAWN_AT(857,static_cast<float>(facing*110+position_x),position_y,1,3); }
+   ++work_short_0; advance_six(0); advance_phase(0);
+   if(collision_result!=0 && ++work_short_1>=5) { work_short_1=0; remaining_hits=1; collision_result=0; }
    if(sequence_index<=1) {
     payload[0]=random_float(40)-100.0; payload[1]=random_float(25)+5.0; payload[2]=4;
     SPAWN_AT(857,static_cast<float>(facing*(random_float(150)+25.0)+position_x),static_cast<float>(position_y+50.0),1,3);
@@ -385,7 +385,7 @@ void YoumuObjectUpdateView::update_action_state()
    scale_y=scale_x=static_cast<float>(scale_x+D(0.2f));
    if(color_alpha>=15) color_alpha-=15; else RETIRE(); break;
   case 4:
-   velocity_y-=D(0.4f); velocity_x*=D(0.99f); rotation_z+=field_370; field_370*=D(0.98f);
+   velocity_y-=D(0.4f); velocity_x*=D(0.99f); rotation_z+=work_float_0; work_float_0*=D(0.98f);
    if(sequence_time>=60) { if(color_alpha>=10) color_alpha-=10; else RETIRE(); } STEP(); break;
   }
   if(advance_frame()) retire();
@@ -394,7 +394,7 @@ void YoumuObjectUpdateView::update_action_state()
  case 899:
   opponent=owner_character->opponent;
   if(sequence_index!=1 && sequence_index!=4 && sequence_index!=6 && sequence_index!=7 && (owner_character->current_action==602 || owner_character->current_action==605)) {
-   health=0; owner_character->word_7e6=0; select_sequence(6); word_364=0; word_344=1; return;
+   health=0; owner_character->word_7e6=0; select_sequence(6); work_short_0=0; word_344=1; return;
   }
   switch(sequence_index) {
   case 0:
@@ -411,43 +411,43 @@ void YoumuObjectUpdateView::update_action_state()
     if(facing==-1) velocity_x=(opponent->position_x+100.0-position_x)*D(-0.025f);
     velocity_y=(opponent->position_y+200.0-position_y)*D(0.025f);
    }
-   word_364+=2; if(word_364>=360) word_364-=360;
-   scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(word_364))*D(0.2f)+1.0);
-   if(word_364%10==0) {
+   work_short_0+=2; if(work_short_0>=360) work_short_0-=360;
+   scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_0))*D(0.2f)+1.0);
+   if(work_short_0%10==0) {
     payload[0]=0; payload[1]=0; payload[2]=1;
     SPAWN_AT(899,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
    }
-   if(owner_character->word_7e6==1) { health=0; owner_character->word_7e6=0; select_sequence(2); word_364=0; owner_character->dispatch_character_wave_handle(1); return; }
+   if(owner_character->word_7e6==1) { health=0; owner_character->word_7e6=0; select_sequence(2); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
    if(owner_character->word_7e6==2) {
     health=0; collision_result=0; draw_layer=1; remaining_hits=1;
     spawn_params[0]=-atan2_degrees(static_cast<float>(opponent->position_y-position_y+100.0),static_cast<float>(facing*(opponent->position_x-position_x)));
     if(spawn_params[0]>10.0f) spawn_params[0]=10; if(spawn_params[0]<-10.0f) spawn_params[0]=-10; spawn_params[1]=40;
-    owner_character->word_7e6=0; select_sequence(3); skill_index=-1; word_364=0; owner_character->dispatch_character_wave_handle(2); return;
+    owner_character->word_7e6=0; select_sequence(3); skill_index=-1; work_short_0=0; owner_character->dispatch_character_wave_handle(2); return;
    }
-   if(owner_character->word_7e6==3) { health=0; owner_character->word_7e6=0; select_sequence(5); word_364=0; owner_character->dispatch_character_wave_handle(1); return; }
+   if(owner_character->word_7e6==3) { health=0; owner_character->word_7e6=0; select_sequence(5); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
    if(owner_character->word_7e6==4) {
     health=0; owner_character->word_7e6=0; draw_layer=1; remaining_hits=1; collision_result=0;
     spawn_params[0]=-atan2_degrees(static_cast<float>(opponent->position_y-position_y+100.0),static_cast<float>(facing*(opponent->position_x-position_x)));
     if(spawn_params[0]>10.0f) spawn_params[0]=10; if(spawn_params[0]<-10.0f) spawn_params[0]=-10; spawn_params[1]=40;
-    select_sequence(8); skill_index=3; word_364=0; owner_character->dispatch_character_wave_handle(2); return;
+    select_sequence(8); skill_index=3; work_short_0=0; owner_character->dispatch_character_wave_handle(2); return;
    }
-   if(owner_character->word_7e6==5) { health=0; owner_character->word_7e6=0; select_sequence(9); word_364=0; owner_character->dispatch_character_wave_handle(1); return; }
-   if(owner_character->word_7e6==6) { health=0; owner_character->word_7e6=0; select_sequence(10); field_370=0; word_364=0; owner_character->dispatch_character_wave_handle(1); return; }
-   if(owner_character->word_7e6==10) { select_sequence(11); word_364=0; return; }
+   if(owner_character->word_7e6==5) { health=0; owner_character->word_7e6=0; select_sequence(9); work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
+   if(owner_character->word_7e6==6) { health=0; owner_character->word_7e6=0; select_sequence(10); work_float_0=0; work_short_0=0; owner_character->dispatch_character_wave_handle(1); return; }
+   if(owner_character->word_7e6==10) { select_sequence(11); work_short_0=0; return; }
    break;
   case 1:
    if(color_alpha>=13) color_alpha-=13; else RETIRE(); scale_y=scale_x=static_cast<float>(scale_x*D(0.94f)); velocity_y-=D(0.1f); break;
   case 2:
    owner_character->word_7e6=0; owner_character->byte_7e5=1; velocity_x*=0.5; velocity_y*=0.5;
-   if(sequence_time>=10 && sequence_time%5==0 && word_364<=10) {
+   if(sequence_time>=10 && sequence_time%5==0 && work_short_0<=10) {
     owner_character->dispatch_character_wave_handle(0);
-    payload[0]=static_cast<float>(word_364*20); payload[1]=0; payload[2]=1;
+    payload[0]=static_cast<float>(work_short_0*20); payload[1]=0; payload[2]=1;
     SPAWN_AT(801,static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0])*50.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0])*50.0+position_y),1,3);
-    payload[0]=word_364*20+180.0;
+    payload[0]=work_short_0*20+180.0;
     SPAWN_AT(801,static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0])*50.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0])*50.0+position_y),1,3);
-    ++word_364;
+    ++work_short_0;
    }
-   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=90) { owner_character->byte_7e5=0; select_sequence(0); word_364=0; return; }
+   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=90) { owner_character->byte_7e5=0; select_sequence(0); work_short_0=0; return; }
    break;
   case 3:
    owner_character->word_7e6=0; advance_six(0);
@@ -461,19 +461,19 @@ void YoumuObjectUpdateView::update_action_state()
    if(color_alpha>=20) color_alpha-=20; else RETIRE(); rotation_z+=15.0; scale_y=scale_x=static_cast<float>(scale_x+D(0.05f)); break;
   case 5:
    owner_character->word_7e6=0; owner_character->byte_7e5=1; velocity_x*=0.5; velocity_y*=0.5;
-   if(sequence_time>=30 && sequence_time%5==0 && word_364<=17) {
+   if(sequence_time>=30 && sequence_time%5==0 && work_short_0<=17) {
     owner_character->dispatch_character_wave_handle(0);
-    payload[0]=static_cast<float>(word_364*25); payload[1]=0; payload[2]=1;
+    payload[0]=static_cast<float>(work_short_0*25); payload[1]=0; payload[2]=1;
     SPAWN_AT(801,static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0])*50.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0])*50.0+position_y),1,3);
-    payload[0]=word_364*25+180.0;
+    payload[0]=work_short_0*25+180.0;
     SPAWN_AT(801,static_cast<float>(lookup_orientation_cosine_quantized_abs(-payload[0])*50.0*facing+position_x),static_cast<float>(lookup_orientation_sine_quantized_abs(-payload[0])*50.0+position_y),1,3);
-    ++word_364;
+    ++work_short_0;
    }
-   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=90) { owner_character->byte_7e5=0; select_sequence(0); word_364=0; return; }
+   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=90) { owner_character->byte_7e5=0; select_sequence(0); work_short_0=0; return; }
    break;
   case 6:
    owner_character->word_7e6=0; owner_character->byte_7e5=1; draw_layer=1;
-   if(owner_character->current_action!=602 && owner_character->current_action!=605) { owner_character->byte_7e5=0; color_mode=0; select_sequence(0); draw_layer=-1; word_364=0; return; }
+   if(owner_character->current_action!=602 && owner_character->current_action!=605) { owner_character->byte_7e5=0; color_mode=0; select_sequence(0); draw_layer=-1; work_short_0=0; return; }
    if(owner_character->word_7ea>0) { draw_layer=-1; color_alpha=128; select_sequence(7); return; }
    facing=owner_character->facing;
    if(facing==1) velocity_x=(owner_character->position_x-position_x)*D(0.1f);
@@ -482,7 +482,7 @@ void YoumuObjectUpdateView::update_action_state()
   case 7:
    owner_character->word_7e6=0; owner_character->byte_7e5=1;
    if(owner_character->word_7ea>0) { color_mode=1; apply_owner_record(10); return; }
-   owner_character->byte_7e5=0; word_344=0; color_mode=0; color_alpha=255; select_sequence(0); word_364=0; return;
+   owner_character->byte_7e5=0; word_344=0; color_mode=0; color_alpha=255; select_sequence(0); work_short_0=0; return;
   case 8:
    owner_character->word_7e6=0; advance_six(0);
    if(collision_result==1) owner_character->word_7e8=180;
@@ -499,16 +499,16 @@ void YoumuObjectUpdateView::update_action_state()
    owner_character->word_7e6=0; owner_character->byte_7e5=1; velocity_x*=0.5; velocity_y*=0.5;
    if(sequence_time>=10) {
     velocity_x=0; velocity_y=0;
-    if(word_364<=4) {
+    if(work_short_0<=4) {
      if(sequence_time%7==0) {
-      payload[0]=static_cast<float>(word_364*20); payload[1]=0.5f; if(owner_character->byte_60b>=3) payload[1]=0.6f;
-      payload[2]=0; SPAWN(818,1,3); ++word_364;
+      payload[0]=static_cast<float>(work_short_0*20); payload[1]=0.5f; if(owner_character->byte_60b>=3) payload[1]=0.6f;
+      payload[2]=0; SPAWN(818,1,3); ++work_short_0;
      }
      if(sequence_time%10==0) { payload[0]=random_float(360); payload[1]=0; payload[2]=1; SPAWN(818,1,3); }
      if(sequence_time%2==0) { payload[0]=random_float(360); payload[1]=random_float(60)*D(0.1f)+10.0; payload[2]=2; SPAWN(818,1,3); }
     }
    }
-   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=120) { owner_character->byte_7e5=0; select_sequence(0); word_364=0; return; }
+   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=120) { owner_character->byte_7e5=0; select_sequence(0); work_short_0=0; return; }
    break;
   case 10:
    owner_character->word_7e6=0; owner_character->byte_7e5=1; velocity_x*=0.5; velocity_y*=0.5;
@@ -518,21 +518,21 @@ void YoumuObjectUpdateView::update_action_state()
     if(owner_character->byte_60f<=3) limit=3;
     if(owner_character->byte_60f<=1) limit=2;
     if(owner_character->byte_60f>=4) limit=4;
-    if(word_364<=limit && sequence_time%7==0) {
-     payload[0]=30.0-field_370; payload[1]=15; payload[2]=0; SPAWN(823,1,3);
-     ++word_364; field_370+=10.0; owner_character->dispatch_character_wave_handle(0);
+    if(work_short_0<=limit && sequence_time%7==0) {
+     payload[0]=30.0-work_float_0; payload[1]=15; payload[2]=0; SPAWN(823,1,3);
+     ++work_short_0; work_float_0+=10.0; owner_character->dispatch_character_wave_handle(0);
     }
    }
-   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=150) { owner_character->byte_7e5=0; select_sequence(0); word_364=0; return; }
+   if((owner_character->current_action>49 && owner_character->current_action<150) || sequence_time>=150) { owner_character->byte_7e5=0; select_sequence(0); work_short_0=0; return; }
    break;
   case 11:
    skill_index=-1; owner_character->byte_7e5=0; facing=-1;
    velocity_x=((640.0-position_x)/30.0)*-1.0; velocity_y=(350.0-position_y)/30.0;
    if(velocity_x>30.0) velocity_x=30; if(velocity_x<-30.0) velocity_x=-30;
    if(velocity_y>30.0) velocity_y=30; if(velocity_y<-30.0) velocity_y=-30;
-   word_364+=2; if(word_364>=360) word_364-=360;
-   scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(word_364))*D(0.2f)+1.0);
-   if(word_364%10==0) {
+   work_short_0+=2; if(work_short_0>=360) work_short_0-=360;
+   scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_0))*D(0.2f)+1.0);
+   if(work_short_0%10==0) {
     payload[0]=0; payload[1]=0; payload[2]=1;
     SPAWN_AT(899,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
    }
@@ -540,9 +540,9 @@ void YoumuObjectUpdateView::update_action_state()
    if(owner_character->sequence_index==2) { next_sequence_block(); return; }
    break;
   case 12: {
-   word_364+=2; if(word_364>=360) word_364-=360;
-   scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(word_364))*D(0.2f)+1.0);
-   if(word_364%10==0) {
+   work_short_0+=2; if(work_short_0>=360) work_short_0-=360;
+   scale_y=scale_x=static_cast<float>(lookup_orientation_sine_quantized_abs(static_cast<float>(work_short_0))*D(0.2f)+1.0);
+   if(work_short_0%10==0) {
     payload[0]=0; payload[1]=0; payload[2]=1;
     SPAWN_AT(899,static_cast<float>(random_float(50)-25.0+position_x),static_cast<float>(random_float(50)-25.0+position_y),-1,3);
    }
@@ -583,17 +583,17 @@ void YoumuObjectUpdateView::update_action_state()
   switch(sequence_index) {
   case 0:
    scale_x+=D(0.01f);
-   if(word_364==0) {
-    if(owner_character->health<=0) { word_364=2; return; }
-    scale_y+=D(0.1f); if(scale_y>=1.0f) { scale_y=1; word_364=1; remaining_hits=1; }
+   if(work_short_0==0) {
+    if(owner_character->health<=0) { work_short_0=2; return; }
+    scale_y+=D(0.1f); if(scale_y>=1.0f) { scale_y=1; work_short_0=1; remaining_hits=1; }
    }
-   if(word_364==1) {
-    if(owner_character->health<=0 || sequence_time>=90) { word_364=2; return; }
+   if(work_short_0==1) {
+    if(owner_character->health<=0 || sequence_time>=90) { work_short_0=2; return; }
     publish_bounds_descriptor(0,10,static_cast<int>(scale_x*330.0),-10,static_cast<short>(static_cast<int>(spawn_params[0])),0,0);
     advance_six(0); advance_phase(0);
-    if(collision_result!=0 && ++word_366>=10) { word_366=0; remaining_hits=1; collision_result=0; }
-    if(word_368==0 && owner_character->current_action==710 && owner_character->work_short_0==1) {
-     word_368=1;
+    if(collision_result!=0 && ++work_short_1>=10) { work_short_1=0; remaining_hits=1; collision_result=0; }
+    if(work_short_2==0 && owner_character->current_action==710 && owner_character->work_short_0==1) {
+     work_short_2=1;
      float x=static_cast<float>(lookup_orientation_cosine_quantized_abs(-spawn_params[0])*(scale_x*300.0)*facing+position_x);
      float y=static_cast<float>(scale_x*300.0*lookup_orientation_sine_quantized_abs(-spawn_params[0])+position_y);
      payload[0]=-atan2_degrees(static_cast<float>(opponent->position_y+100.0-y),static_cast<float>(facing*(opponent->position_x-x)));
@@ -601,30 +601,30 @@ void YoumuObjectUpdateView::update_action_state()
      payload[1]=0.5f; payload[2]=4; SPAWN_AT(900,x,y,1,3);
      payload[1]=0.75f; payload[2]=4; SPAWN_AT(900,x,y,1,3);
      if(g_battle_difficulty!=0) {
-      field_374=random_float(9); float count=(g_battle_difficulty==1)?10.0f:18.0f;
+      work_float_1=random_float(9); float count=(g_battle_difficulty==1)?10.0f:18.0f;
       float n=0;
       if(0.0<count) {
-       do { payload[0]=static_cast<float>(n*(360.0/count)+field_374); payload[1]=5; payload[2]=2; SPAWN_AT(900,x,y,1,3); n+=1.0; } while(n<count);
+       do { payload[0]=static_cast<float>(n*(360.0/count)+work_float_1); payload[1]=5; payload[2]=2; SPAWN_AT(900,x,y,1,3); n+=1.0; } while(n<count);
       }
       payload[2]=3; SPAWN_AT(900,x,y,1,3);
      }
     }
    }
-   if(word_364==2) { remaining_hits=0; scale_y*=D(0.98f); if(color_alpha>=15) color_alpha-=15; else RETIRE(); }
+   if(work_short_0==2) { remaining_hits=0; scale_y*=D(0.98f); if(color_alpha>=15) color_alpha-=15; else RETIRE(); }
    break;
   case 1:
    scale_x+=D(0.1f);
-   if(word_364==0) {
-    if(owner_character->health<=0) { word_364=2; return; }
-    scale_y+=D(0.2f); if(scale_y>=1.0f) { scale_y=1; word_364=1; remaining_hits=1; }
+   if(work_short_0==0) {
+    if(owner_character->health<=0) { work_short_0=2; return; }
+    scale_y+=D(0.2f); if(scale_y>=1.0f) { scale_y=1; work_short_0=1; remaining_hits=1; }
    }
-   if(word_364==1) {
-    if(owner_character->health<=0 || sequence_time>=90) { word_364=2; return; }
+   if(work_short_0==1) {
+    if(owner_character->health<=0 || sequence_time>=90) { work_short_0=2; return; }
     publish_bounds_descriptor(0,10,static_cast<int>(scale_x*330.0),-10,static_cast<short>(static_cast<int>(spawn_params[0])),0,0);
     advance_six(0); advance_phase(0);
-    if(collision_result!=0) { word_364=2; remaining_hits=0; }
+    if(collision_result!=0) { work_short_0=2; remaining_hits=0; }
    }
-   if(word_364==2) { remaining_hits=0; scale_y*=D(0.99f); if(color_alpha>=5) color_alpha-=5; else RETIRE(); }
+   if(work_short_0==2) { remaining_hits=0; scale_y*=D(0.99f); if(color_alpha>=5) color_alpha-=5; else RETIRE(); }
    MOVE(); STEP(); break;
   case 2:
    if(frame_index==0) {
@@ -646,7 +646,7 @@ void YoumuObjectUpdateView::update_action_state()
    if(color_alpha>=10) color_alpha-=10; else RETIRE(); color_green-=10; color_red-=10; break;
   case 5:
    MOVE(); spawn_params[1]-=0.5; if(spawn_params[1]<0.5f) spawn_params[1]=0.5f;
-   position_x+=facing*velocity_x; position_y+=velocity_y*0.25; rotation_z=field_374+rotation_z;
+   position_x+=facing*velocity_x; position_y+=velocity_y*0.25; rotation_z=work_float_1+rotation_z;
    scale_y=scale_x=static_cast<float>(scale_x+D(0.02f));
    if(sequence_time>=0) { if(color_alpha>5) color_alpha-=5; else RETIRE(); } break;
   }
@@ -657,7 +657,7 @@ void YoumuObjectUpdateView::update_action_state()
    scale_y=scale_x=static_cast<float>(scale_x+D(0.35f));
    if(color_alpha>=15) color_alpha-=15; else if(color_alpha<15) RETIRE(); break;
   case 1:
-   velocity_y-=D(0.2f); velocity_x*=D(0.98f); rotation_z+=field_370; field_370*=D(0.95f);
+   velocity_y-=D(0.2f); velocity_x*=D(0.98f); rotation_z+=work_float_0; work_float_0*=D(0.95f);
    scale_y=scale_x=static_cast<float>(scale_x+D(0.001f)); if(color_alpha>=5) color_alpha-=5; else RETIRE(); STEP(); break;
   case 2:
    MOVE(); STEP(); scale_x+=D(0.1f); scale_y*=D(0.98f);
@@ -668,9 +668,9 @@ void YoumuObjectUpdateView::update_action_state()
   case 5: RADIAL_901(3,0); break;
   case 6:
    if(owner_character->health<=0) RETIRE();
-   if(sequence_time%word_366==0 && word_364<word_368) {
+   if(sequence_time%work_short_1==0 && work_short_0<work_short_2) {
     payload[0]=random_float(360); payload[1]=20; payload[2]=5; SPAWN(901,1,3);
-    ++word_364; if(word_364>=word_368) RETIRE();
+    ++work_short_0; if(work_short_0>=work_short_2) RETIRE();
    }
    turn_heading(0,360,100); MOVE(); STEP(); break;
   case 7:
@@ -693,11 +693,11 @@ void YoumuObjectUpdateView::update_action_state()
    scale_y=scale_x=static_cast<float>(scale_x+D(0.2f));
    if(frame_index>=1) { if(color_alpha>=15) color_alpha-=15; else RETIRE(); } break;
   case 1:
-   velocity_y-=D(0.1f); velocity_x*=D(0.98f); rotation_z+=field_370; field_370*=D(0.98f);
+   velocity_y-=D(0.1f); velocity_x*=D(0.98f); rotation_z+=work_float_0; work_float_0*=D(0.98f);
    scale_y=scale_x=static_cast<float>(scale_x+D(0.001f));
    if(sequence_time>=120 || remaining_hits<=0) { if(color_alpha>=5) color_alpha-=5; else RETIRE(); } STEP(); break;
   case 2:
-   scale_y+=field_370; field_370*=D(0.95f); scale_x*=D(0.98f);
+   scale_y+=work_float_0; work_float_0*=D(0.95f); scale_x*=D(0.98f);
    if(sequence_time>=5) { if(color_alpha>=5) color_alpha-=5; else RETIRE(); } break;
   case 3:
    scale_x+=spawn_params[1]; spawn_params[1]*=D(0.95f); scale_y*=D(0.99f);
@@ -709,8 +709,8 @@ void YoumuObjectUpdateView::update_action_state()
    if(owner_character->health<=0) RETIRE();
    if(sequence_time%4==0) {
     payload[0]=10.0-random_float(45); payload[1]=0; payload[2]=2;
-    field_370=static_cast<float>(position_y+20.0-random_float(40));
-    SPAWN_AT(902,static_cast<float>(random_float(100)+position_x-50.0),field_370,static_cast<signed char>(2*(field_370<=position_y)-1),3);
+    work_float_0=static_cast<float>(position_y+20.0-random_float(40));
+    SPAWN_AT(902,static_cast<float>(random_float(100)+position_x-50.0),work_float_0,static_cast<signed char>(2*(work_float_0<=position_y)-1),3);
    }
    if(sequence_time%5==0) {
     payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(902,1,3); payload[2]=0;
@@ -722,11 +722,11 @@ void YoumuObjectUpdateView::update_action_state()
    }
    MOVE(); STEP(); if(position_x<-100.0 || position_x>1380.0f) RETIRE(); break;
   case 6: case 7: case 8:
-   if(word_364%20==0 && (sequence_index==6 || sequence_index==7)) {
+   if(work_short_0%20==0 && (sequence_index==6 || sequence_index==7)) {
     payload[0]=0; payload[1]=0; payload[2]=9; SPAWN_AT(902,static_cast<float>(facing*110+position_x),position_y,1,3);
    }
-   ++word_364; advance_six(0); advance_phase(0);
-   if(collision_result!=0 && ++word_366>=15) { word_366=0; remaining_hits=1; collision_result=0; }
+   ++work_short_0; advance_six(0); advance_phase(0);
+   if(collision_result!=0 && ++work_short_1>=15) { work_short_1=0; remaining_hits=1; collision_result=0; }
    if(sequence_index==7) {
     if(sequence_time%5==0) {
      payload[0]=random_float(20)-90.0; payload[1]=random_float(15)+20.0; payload[2]=10;
@@ -741,9 +741,9 @@ void YoumuObjectUpdateView::update_action_state()
   case 10:
    velocity_y-=D(0.4f); if(velocity_y<-3.0f) velocity_y=-3;
    velocity_x*=D(0.99f);
-   if(field_370>0.0f && field_370<0.5f) field_370=0.5f;
-   if(field_370<0.0f && field_370>-0.5f) field_370=-0.5f;
-   rotation_z+=field_370; field_370*=D(0.98f);
+   if(work_float_0>0.0f && work_float_0<0.5f) work_float_0=0.5f;
+   if(work_float_0<0.0f && work_float_0>-0.5f) work_float_0=-0.5f;
+   rotation_z+=work_float_0; work_float_0*=D(0.98f);
    if(sequence_time>=300 || remaining_hits<=0 || owner_character->health<=0) { remaining_hits=0; if(color_alpha>=5) color_alpha-=5; else RETIRE(); } STEP(); break;
   }
   if(advance_frame()) retire();
@@ -755,8 +755,8 @@ void YoumuObjectUpdateView::update_action_state()
  case 930:
   switch(sequence_index) {
   case 0:
-   if(word_364==0) {
-    if(owner_character->health<=0) { word_364=1; return; }
+   if(work_short_0==0) {
+    if(owner_character->health<=0) { work_short_0=1; return; }
     scale_x+=D(0.2f); scale_y+=D(0.005f);
     if(sequence_time>=60) {
      payload[0]=rotation_z; payload[1]=0; payload[2]=6; SPAWN(930,1,3);
@@ -781,7 +781,7 @@ void YoumuObjectUpdateView::update_action_state()
    }
    if(position_x<-100.0 || position_x>1380.0f || position_y<-200.0 || position_y>1000.0) RETIRE(); STEP(); break;
   case 3:
-   if(word_364==0) {
+   if(work_short_0==0) {
     if(g_battle_difficulty!=0 && owner_character->byte_7fc!=0) {
      float const dx=position_x-owner_character->field_7f0,dy=position_y-owner_character->field_7f4;
      double const yy=square_float_value(dy);
@@ -800,7 +800,7 @@ void YoumuObjectUpdateView::update_action_state()
      }
     }
     if(sequence_time>=300 || remaining_hits<=0 || owner_character->health<=0) {
-     payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(930,1,3); scale_x=2; word_364=1; scale_y=2;
+     payload[0]=0; payload[1]=0; payload[2]=4; SPAWN(930,1,3); scale_x=2; work_short_0=1; scale_y=2;
     }
    } else {
     remaining_hits=0; scale_y=scale_x=static_cast<float>(scale_x*D(0.95f)); velocity_x=0; velocity_y=0;
@@ -811,7 +811,7 @@ void YoumuObjectUpdateView::update_action_state()
    scale_y=scale_x=static_cast<float>(scale_x+D(0.2f));
    if(color_alpha>=10) color_alpha-=10; else RETIRE(); break;
   case 6:
-   scale_x+=0.5; scale_y+=field_370; field_370*=D(0.95f);
+   scale_x+=0.5; scale_y+=work_float_0; work_float_0*=D(0.95f);
    if(color_alpha<5 || sequence_time<15) RETIRE(); color_alpha-=5; break;
   case 7:
    scale_y=scale_x=static_cast<float>(scale_x+D(0.2f));

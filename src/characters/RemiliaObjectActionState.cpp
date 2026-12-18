@@ -13,11 +13,11 @@ namespace th105 {
 
 #define ACTIVE_821(period) { \
     if (emit_repeated(0, 3, 5)) { retire(); return; } \
-    if (collision_result == 6) { ++word_384; ++remaining_hits; collision_result = 0; } \
+    if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; } \
     advance_phase(5); \
     int const state = collision_result; \
     if (state == 4 || state == 8) remaining_hits = 0; \
-    if (state != 0 && ++word_364 >= 3 && remaining_hits > 0) { collision_result = 0; word_364 = 0; } \
+    if (state != 0 && ++work_short_0 >= 3 && remaining_hits > 0) { collision_result = 0; work_short_0 = 0; } \
     if (sequence_time % period == 0) { \
         float payload[3]; \
         payload[0] = rotation_z; \
@@ -84,17 +84,17 @@ void RemiliaObjectUpdateView::update_action_state() {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
                 replace_secondary(991, 20, 20, 1, 2);
             }
-            if (collision_result == 6 && ++word_384 < 10) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 10) { ++remaining_hits; collision_result = 0; }
             advance_phase(1);
             int const state = collision_result;
             if (state == 4 || state == 8) remaining_hits = 0;
             if (state != 0) {
                 spawn_params[1] = 2;
-                ++word_364;
-                if (word_364 >= 3) {
+                ++work_short_0;
+                if (work_short_0 >= 3) {
                     if (remaining_hits <= 0) goto burst_801;
                     collision_result = 0;
-                    word_364 = 0;
+                    work_short_0 = 0;
                 }
             }
             if (remaining_hits <= 0) {
@@ -161,12 +161,12 @@ void RemiliaObjectUpdateView::update_action_state() {
         switch (sequence_index) {
         case 0: {
             if (emit_repeated(0, 1, 2)) { retire(); return; }
-            scale_x = 1.0f - field_370;
-            field_370 *= D(0.85f);
+            scale_x = 1.0f - work_float_0;
+            work_float_0 *= D(0.85f);
             scale_y = scale_x;
-            rotation_z = field_378 + field_374;
-            field_374 *= D(0.95f);
-            field_378 = field_37c + field_378;
+            rotation_z = work_float_2 + work_float_1;
+            work_float_1 *= D(0.95f);
+            work_float_2 = work_float_3 + work_float_2;
             if (static_cast<double>(sequence_time) >= spawn_params[3]) {
                 owner_character->dispatch_character_wave_handle(1);
                 float payload[3];
@@ -183,23 +183,23 @@ void RemiliaObjectUpdateView::update_action_state() {
             }
             MOVE();
             spawn_params[1] *= D(0.95f);
-            velocity_x += field_380;
-            field_380 *= D(0.95f);
+            velocity_x += work_float_4;
+            work_float_4 *= D(0.95f);
             position_x += facing * velocity_x * 0.25;
             position_y += velocity_y;
             break;
         }
         case 1:
             if (emit_repeated(0, 1, 2)) { retire(); return; }
-            if (collision_result == 6 && ++word_384 < 10) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 10) { ++remaining_hits; collision_result = 0; }
             advance_phase(3);
             if (collision_result != 0) {
                 spawn_params[1] = 2;
-                ++word_364;
-                if (word_364 >= 3) {
+                ++work_short_0;
+                if (work_short_0 >= 3) {
                     if (remaining_hits <= 0) { retire(); return; }
                     collision_result = 0;
-                    word_364 = 0;
+                    work_short_0 = 0;
                 }
             }
             if (remaining_hits <= 0) { retire(); return; }
@@ -213,18 +213,18 @@ void RemiliaObjectUpdateView::update_action_state() {
             break;
         case 2:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-            field_370 *= D(0.9f);
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            work_float_0 *= D(0.9f);
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
             break;
         case 3:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-            rotation_z -= field_374;
-            field_374 *= D(0.9f);
-            field_370 = D(0.9f) * field_370;
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            rotation_z -= work_float_1;
+            work_float_1 *= D(0.9f);
+            work_float_0 = D(0.9f) * work_float_0;
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
@@ -252,7 +252,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             if (emit_repeated(0, 0, 2)) { retire(); return; }
             if (sequence_time == 1 && (owner_character->current_action == 525 || owner_character->current_action == 526) &&
                 (owner_character->sequence_index == 1 || owner_character->sequence_index == 2)) {
-                field_378 = spawn_params[0];
+                work_float_2 = spawn_params[0];
                 float const wanted = -atan2_degrees(
                     static_cast<float>(opponent->position_y + 100.0 - position_y),
                     static_cast<float>((opponent->position_x - position_x) * facing));
@@ -261,11 +261,11 @@ void RemiliaObjectUpdateView::update_action_state() {
                 if (diff > 180.0f) diff -= 360.0;
                 if (diff < -180.0f) diff = 360.0 + diff;
                 float const magnitude = static_cast<float>(fabs(diff));
-                if (magnitude <= 20.0f) field_378 = wanted;
-                else if (diff < 0.0f) field_378 -= 20.0;
-                else if (diff > 0.0f) field_378 += 20.0;
+                if (magnitude <= 20.0f) work_float_2 = wanted;
+                else if (diff < 0.0f) work_float_2 -= 20.0;
+                else if (diff > 0.0f) work_float_2 += 20.0;
                 float payload[4];
-                payload[0] = field_378;
+                payload[0] = work_float_2;
                 payload[1] = 0;
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {
@@ -429,7 +429,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
-            rotation_z = field_374 + rotation_z;
+            rotation_z = work_float_1 + rotation_z;
             scale_y = scale_x = static_cast<float>(scale_x + D(0.02f));
             if (sequence_time >= 0) {
                 if (color_alpha <= 5) { retire(); return; }
@@ -542,8 +542,8 @@ void RemiliaObjectUpdateView::update_action_state() {
         return;
 
     case 850:
-        if (collision_result == 6) { ++word_384; ++remaining_hits; collision_result = 0; }
-        if (collision_result != 0 && ++word_364 >= 6) { collision_result = 0; remaining_hits = 1; word_364 = 0; }
+        if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
+        if (collision_result != 0 && ++work_short_0 >= 6) { collision_result = 0; remaining_hits = 1; work_short_0 = 0; }
         if (sequence_index <= 1) {
             if (owner_character->current_action != 600 || owner_character->sequence_index >= 4) {
                 select_sequence(2);
@@ -564,7 +564,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             position_relative(0, 0);
             break;
         case 2: {
-            if (collision_result == 6) { ++word_384; ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             MOVE();
             float const angle = spawn_params[0];
             rotation_z = angle;
@@ -589,11 +589,11 @@ void RemiliaObjectUpdateView::update_action_state() {
             break;
         case 4:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(field_370 + scale_x);
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
-            field_370 *= D(0.9f);
+            work_float_0 *= D(0.9f);
             break;
         }
         position_x += facing * velocity_x;
@@ -610,20 +610,20 @@ void RemiliaObjectUpdateView::update_action_state() {
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
-            scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-            rotation_z -= field_374;
-            field_374 *= D(0.9f);
-            field_370 = D(0.9f) * field_370;
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            rotation_z -= work_float_1;
+            work_float_1 *= D(0.9f);
+            work_float_0 = D(0.9f) * work_float_0;
             break;
         case 1:
             if (color_alpha >= 10) {
                 color_alpha -= 10;
                 color_green -= 10;
                 color_blue -= 10;
-                scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-                rotation_z -= field_374;
-                field_374 *= D(0.9f);
-                field_370 = D(0.9f) * field_370;
+                scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+                rotation_z -= work_float_1;
+                work_float_1 *= D(0.9f);
+                work_float_0 = D(0.9f) * work_float_0;
             } else {
                 retire();
                 return;
@@ -634,8 +634,8 @@ void RemiliaObjectUpdateView::update_action_state() {
         return;
 
     case 853:
-        if (collision_result == 6) { ++word_384; ++remaining_hits; collision_result = 0; }
-        if (collision_result != 0 && ++word_364 >= 6) { collision_result = 0; remaining_hits = 1; word_364 = 0; }
+        if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
+        if (collision_result != 0 && ++work_short_0 >= 6) { collision_result = 0; remaining_hits = 1; work_short_0 = 0; }
         if (sequence_index <= 1) {
             if (owner_character->current_action != 603 || owner_character->sequence_index >= 3) {
                 select_sequence(2);
@@ -646,13 +646,13 @@ void RemiliaObjectUpdateView::update_action_state() {
             position_y = stage_surface_height_at_x();
         }
         if (sequence_index == 4) {
-            scale_y = scale_x = static_cast<float>(1.0f - field_370);
-            field_370 *= D(0.85f);
-            if (word_364 == 0) {
+            scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
+            work_float_0 *= D(0.85f);
+            if (work_short_0 == 0) {
                 if (owner_character->current_action == 603 && owner_character->sequence_index < 3) position_x = owner_character->position_x;
-                else word_364 = 1;
+                else work_short_0 = 1;
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 if (color_alpha <= 20) { retire(); return; }
                 color_alpha -= 20;
             }
@@ -685,8 +685,8 @@ void RemiliaObjectUpdateView::update_action_state() {
             position_relative(0, 0);
             break;
         case 2: {
-            if (collision_result == 6) { ++word_384; ++remaining_hits; collision_result = 0; }
-            if (collision_result != 0 && remaining_hits > 0 && ++word_364 >= 2) { word_364 = 0; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
+            if (collision_result != 0 && remaining_hits > 0 && ++work_short_0 >= 2) { work_short_0 = 0; collision_result = 0; }
             MOVE();
             float const angle = spawn_params[0];
             rotation_z = angle;
@@ -724,21 +724,21 @@ void RemiliaObjectUpdateView::update_action_state() {
             break;
         case 4:
             if (color_alpha < 5) { retire(); return; }
-            scale_y = scale_x = static_cast<float>(field_370 + scale_x);
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
-            field_370 *= D(0.9f);
+            work_float_0 *= D(0.9f);
             break;
         case 5:
             if (color_alpha < 5) { retire(); return; }
             color_alpha -= 5;
             color_green -= 5;
             color_blue -= 5;
-            scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-            rotation_z -= field_374;
-            field_374 *= D(0.9f);
-            field_370 = D(0.9f) * field_370;
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            rotation_z -= work_float_1;
+            work_float_1 *= D(0.9f);
+            work_float_0 = D(0.9f) * work_float_0;
             break;
         case 6:
             if (!parent_object) { retire(); return; }
@@ -747,12 +747,12 @@ void RemiliaObjectUpdateView::update_action_state() {
             break;
         case 7:
             if (color_alpha >= 5) {
-                scale_x = field_370 + scale_x;
+                scale_x = work_float_0 + scale_x;
                 scale_y *= D(0.95f);
                 color_alpha -= 5;
                 color_green -= 5;
                 color_blue -= 5;
-                field_370 *= D(0.9f);
+                work_float_0 *= D(0.9f);
             } else {
                 retire();
                 return;
@@ -773,28 +773,28 @@ void RemiliaObjectUpdateView::update_action_state() {
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
-            scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-            rotation_z -= field_374;
-            field_374 *= D(0.9f);
-            field_370 = D(0.9f) * field_370;
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            rotation_z -= work_float_1;
+            work_float_1 *= D(0.9f);
+            work_float_0 = D(0.9f) * work_float_0;
             break;
         case 1:
             if (color_alpha >= 10) {
                 color_alpha -= 10;
                 color_green -= 10;
                 color_blue -= 10;
-                scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-                rotation_z -= field_374;
-                field_374 *= D(0.9f);
-                field_370 = D(0.9f) * field_370;
+                scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+                rotation_z -= work_float_1;
+                work_float_1 *= D(0.9f);
+                work_float_0 = D(0.9f) * work_float_0;
             } else {
                 retire();
                 return;
             }
             break;
         case 2:
-            scale_y = scale_x = static_cast<float>(1.0f - field_370);
-            field_370 *= D(0.9f);
+            scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
+            work_float_0 *= D(0.9f);
             if (owner_character->current_action != 605 || owner_character->sequence_index > 2) { retire(); return; }
             position_relative(90, 125);
             break;
@@ -809,28 +809,28 @@ void RemiliaObjectUpdateView::update_action_state() {
             color_alpha -= 10;
             color_green -= 10;
             color_blue -= 10;
-            scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-            rotation_z -= field_374;
-            field_374 *= D(0.9f);
-            field_370 = D(0.9f) * field_370;
+            scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+            rotation_z -= work_float_1;
+            work_float_1 *= D(0.9f);
+            work_float_0 = D(0.9f) * work_float_0;
             break;
         case 1:
             if (color_alpha >= 10) {
                 color_alpha -= 10;
                 color_green -= 10;
                 color_blue -= 10;
-                scale_y = scale_x = static_cast<float>(field_370 + scale_x);
-                rotation_z -= field_374;
-                field_374 *= D(0.9f);
-                field_370 = D(0.9f) * field_370;
+                scale_y = scale_x = static_cast<float>(work_float_0 + scale_x);
+                rotation_z -= work_float_1;
+                work_float_1 *= D(0.9f);
+                work_float_0 = D(0.9f) * work_float_0;
             } else {
                 retire();
                 return;
             }
             break;
         case 2:
-            scale_y = scale_x = static_cast<float>(1.0f - field_370);
-            field_370 *= D(0.9f);
+            scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
+            work_float_0 *= D(0.9f);
             if (owner_character->current_action != 606 || owner_character->sequence_index != 4) { retire(); return; }
             position_relative(90, 25);
             break;
@@ -853,7 +853,7 @@ void RemiliaObjectUpdateView::update_action_state() {
         case 2: {
             if (owner_character->health <= 0) { retire(); return; }
             if (sequence_time == 1 && owner_character->current_action == 607 && owner_character->sequence_index <= 1 && spawn_params[3] <= 45.0f) {
-                field_378 = spawn_params[0];
+                work_float_2 = spawn_params[0];
                 float const wanted = -atan2_degrees(
                     static_cast<float>(opponent->position_y + 100.0 - position_y),
                     static_cast<float>((opponent->position_x - position_x) * facing));
@@ -862,11 +862,11 @@ void RemiliaObjectUpdateView::update_action_state() {
                 if (diff > 180.0f) diff -= 360.0;
                 if (diff < -180.0f) diff = 360.0 + diff;
                 float const magnitude = static_cast<float>(fabs(diff));
-                if (magnitude <= 7.0) field_378 = wanted;
-                else if (diff < 0.0f) field_378 -= 7.0;
-                else if (diff > 0.0f) field_378 += 7.0;
+                if (magnitude <= 7.0) work_float_2 = wanted;
+                else if (diff < 0.0f) work_float_2 -= 7.0;
+                else if (diff > 0.0f) work_float_2 += 7.0;
                 float payload[4];
-                payload[0] = field_378;
+                payload[0] = work_float_2;
                 payload[1] = 0;
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {
@@ -942,7 +942,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             if (sequence_time == 1 &&
                 ((owner_character->current_action == 710 && owner_character->sequence_index <= 1) ||
                  (owner_character->current_action == 711 && owner_character->sequence_index <= 2))) {
-                field_378 = spawn_params[0];
+                work_float_2 = spawn_params[0];
                 float const wanted = -atan2_degrees(
                     static_cast<float>(opponent->position_y + 100.0 - position_y),
                     static_cast<float>((opponent->position_x - position_x) * facing));
@@ -951,11 +951,11 @@ void RemiliaObjectUpdateView::update_action_state() {
                 if (diff > 180.0f) diff -= 360.0;
                 if (diff < -180.0f) diff = 360.0 + diff;
                 float const magnitude = static_cast<float>(fabs(diff));
-                if (magnitude <= 7.0) field_378 = wanted;
-                else if (diff < 0.0f) field_378 -= 7.0;
-                else if (diff > 0.0f) field_378 += 7.0;
+                if (magnitude <= 7.0) work_float_2 = wanted;
+                else if (diff < 0.0f) work_float_2 -= 7.0;
+                else if (diff > 0.0f) work_float_2 += 7.0;
                 float payload[4];
-                payload[0] = field_378;
+                payload[0] = work_float_2;
                 payload[1] = 0;
                 payload[3] = spawn_params[3] + 1.0;
                 if (sequence_index == 1) {
@@ -1030,7 +1030,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             position_x += facing * velocity_x;
             position_y += velocity_y * 0.25;
-            rotation_z = field_374 + rotation_z;
+            rotation_z = work_float_1 + rotation_z;
             scale_y = scale_x = static_cast<float>(scale_x + D(0.02f));
             if (sequence_time >= 0) {
                 if (color_alpha > 5) color_alpha -= 5;
@@ -1050,8 +1050,8 @@ void RemiliaObjectUpdateView::update_action_state() {
             color_alpha -= 10;
             break;
         case 4: {
-            if (collision_result == 6) { ++word_384; ++remaining_hits; collision_result = 0; }
-            if (collision_result != 0 && ++word_364 >= 5) { word_364 = 0; remaining_hits = 1; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
+            if (collision_result != 0 && ++work_short_0 >= 5) { work_short_0 = 0; remaining_hits = 1; collision_result = 0; }
             double const y = position_y;
             if (y - stage_surface_height_at_x() > 10.0) retire();
             else {
@@ -1085,8 +1085,8 @@ void RemiliaObjectUpdateView::update_action_state() {
             break;
         case 6:
             rotation_z += 3.0;
-            if (owner_character->current_action != 720 || owner_character->sequence_index >= 4) word_364 = 1;
-            if (word_364 == 0) {
+            if (owner_character->current_action != 720 || owner_character->sequence_index >= 4) work_short_0 = 1;
+            if (work_short_0 == 0) {
                 if (color_alpha < 250) color_alpha += 5;
                 else color_alpha = 255;
                 scale_y = scale_x = static_cast<float>(scale_x + D(0.05f));
@@ -1103,7 +1103,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             }
             break;
         case 7:
-            if (collision_result == 6 && ++word_384 < 10) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 10) { ++remaining_hits; collision_result = 0; }
             if (sequence_time % 5 == 0) {
                 float payload[3];
                 payload[0] = rotation_z;
@@ -1153,7 +1153,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
                 replace_secondary(991, 20, 10, 1, 2);
             }
-            if (collision_result == 6) { ++word_384; ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             spawn_params[1] += 0.25;
             MOVE();
             break;
@@ -1167,20 +1167,20 @@ void RemiliaObjectUpdateView::update_action_state() {
                 retire();
                 return;
             }
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 if (color_alpha <= 245) color_alpha += 10;
                 else {
                     color_alpha = 255;
                     remaining_hits = 1;
-                    word_364 = 1;
+                    work_short_0 = 1;
                     replace_secondary(991, 20, 10, 1, 2);
                 }
             }
-            if (collision_result == 6) { ++word_384; ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
             break;
         case 2:
-            scale_y = scale_x = static_cast<float>((1.0f - field_370) * 4.0);
-            field_370 *= D(0.95f);
+            scale_y = scale_x = static_cast<float>((1.0f - work_float_0) * 4.0);
+            work_float_0 *= D(0.95f);
             if (sequence_time >= 15) {
                 if (color_alpha >= 5) color_alpha -= 5;
                 else { retire(); return; }
@@ -1201,7 +1201,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             color_alpha -= 10;
             break;
         case 5:
-            if (collision_result == 6 && ++word_384 < 10) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 10) { ++remaining_hits; collision_result = 0; }
             if (owner_character->health <= 0 || sequence_time >= 240 || remaining_hits <= 0) {
                 float payload[3];
                 payload[0] = 0;
@@ -1225,14 +1225,14 @@ void RemiliaObjectUpdateView::update_action_state() {
         if (collision_result == 5) { retire(); return; }
         switch (sequence_index) {
         case 0:
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 scale_x = static_cast<float>(scale_x + D(0.3f));
                 if (scale_x >= 10.0f) scale_x = 10;
-                scale_y = (1.0f - field_370) * D(0.8f) + D(0.2f);
-                field_370 *= D(0.95f);
-                if (owner_character->health <= 0) word_364 = 1;
+                scale_y = (1.0f - work_float_0) * D(0.8f) + D(0.2f);
+                work_float_0 *= D(0.95f);
+                if (owner_character->health <= 0) work_short_0 = 1;
                 if (owner_character->work_short_0 == 2) {
-                    word_364 = 1;
+                    work_short_0 = 1;
                     float payload[3];
                     payload[0] = spawn_params[0];
                     payload[1] = 40;
@@ -1242,7 +1242,7 @@ void RemiliaObjectUpdateView::update_action_state() {
                 position_x = owner_character->position_x;
                 position_y = owner_character->position_y + 230.0;
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 if (color_alpha < 5) { retire(); return; }
                 color_alpha -= 5;
                 color_blue -= 5;
@@ -1279,7 +1279,7 @@ void RemiliaObjectUpdateView::update_action_state() {
             color_blue -= 15;
             break;
         case 3:
-            if (collision_result == 6 && ++word_384 < 2) { ++remaining_hits; collision_result = 0; }
+            if (collision_result == 6 && ++graze_count < 2) { ++remaining_hits; collision_result = 0; }
             if (owner_character->health <= 0 || sequence_time >= 240 || remaining_hits <= 0) {
                 select_sequence(4);
                 velocity_x = 0;
@@ -1295,13 +1295,13 @@ void RemiliaObjectUpdateView::update_action_state() {
             color_alpha -= 10;
             break;
         case 5:
-            if (word_364 == 0) {
+            if (work_short_0 == 0) {
                 double const horizontal = lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * spawn_params[1];
                 position_x = horizontal * facing + owner_character->position_x;
                 position_y = lookup_orientation_sine_quantized_abs(-spawn_params[0]) * spawn_params[1] + (owner_character->position_y + 230.0);
                 spawn_params[1] *= D(0.9f);
                 scale_y = scale_x = static_cast<float>(scale_x * D(0.99f));
-                if (owner_character->current_action != 741) word_364 = 1;
+                if (owner_character->current_action != 741) work_short_0 = 1;
                 if (sequence_time >= 20) {
                     if (color_alpha < 5) { retire(); return; }
                     color_alpha -= 5;
@@ -1309,7 +1309,7 @@ void RemiliaObjectUpdateView::update_action_state() {
                     color_blue -= 5;
                 }
             }
-            if (word_364 == 1) {
+            if (work_short_0 == 1) {
                 scale_y = scale_x = static_cast<float>(scale_x * D(0.99f));
                 if (color_alpha < 5) { retire(); return; }
                 color_alpha -= 5;
@@ -1318,18 +1318,18 @@ void RemiliaObjectUpdateView::update_action_state() {
             }
             break;
         case 6:
-            scale_y = scale_x = static_cast<float>((1.0f - field_370) * 4.0);
-            field_370 *= D(0.95f);
+            scale_y = scale_x = static_cast<float>((1.0f - work_float_0) * 4.0);
+            work_float_0 *= D(0.95f);
             if (sequence_time >= 15) {
                 if (color_alpha >= 5) color_alpha -= 5;
                 else { retire(); return; }
             }
             break;
         case 7:
-            scale_y = scale_x = static_cast<float>(1.0f - field_370);
-            field_370 *= D(0.95f);
-            if (owner_character->work_short_0 != 1 || owner_character->current_action != 741) word_364 = 1;
-            if (word_364 == 0) {
+            scale_y = scale_x = static_cast<float>(1.0f - work_float_0);
+            work_float_0 *= D(0.95f);
+            if (owner_character->work_short_0 != 1 || owner_character->current_action != 741) work_short_0 = 1;
+            if (work_short_0 == 0) {
                 if (color_alpha <= 235) color_alpha += 20;
                 else color_alpha = 255;
                 position_x = owner_character->position_x;

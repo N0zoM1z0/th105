@@ -148,15 +148,15 @@ public:
     MarisaSpawnOwnerView *owner_character;
     MarisaObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
-    short word_368;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
     unsigned char pad_36a[0x6];
-    float field_370;
-    float field_374;
-    float field_378;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
     unsigned char pad_37c[0x8];
-    short word_384;
+    short graze_count;
 };
 
 #define MARISA_UPD_CHECK(T, M, OFF) \
@@ -220,13 +220,13 @@ MARISA_UPD_CHECK(MarisaObjectUpdateView, lifetime_330, 0x330);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, spawn_params, 0x340);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, owner_character, 0x348);
 MARISA_UPD_CHECK(MarisaObjectUpdateView, parent_object, 0x34c);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, word_364, 0x364);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, word_366, 0x366);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, word_368, 0x368);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, field_370, 0x370);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, field_374, 0x374);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, field_378, 0x378);
-MARISA_UPD_CHECK(MarisaObjectUpdateView, word_384, 0x384);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, work_short_0, 0x364);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, work_short_1, 0x366);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, work_short_2, 0x368);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, work_float_0, 0x370);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, work_float_1, 0x374);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, work_float_2, 0x378);
+MARISA_UPD_CHECK(MarisaObjectUpdateView, graze_count, 0x384);
 
 #undef MARISA_UPD_CHECK
 

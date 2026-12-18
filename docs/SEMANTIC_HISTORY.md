@@ -360,3 +360,22 @@ member names.
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Character object work slots and grazing — 2026-12-18
+
+Observed: `try_candidate_flag_outcome` (`CandidateOutcomes.cpp`) sets
+collision result 6 when a grazeable attack frame (flag 0x400000) meets a
+fighter whose frame allows grazing (0x400), spends 4 spirit when the frame
+asks for it, and increments the fighter's +0x4A6. Bullets that see result 6
+count it in their +0x384 and restore their remaining hit until the count
+reaches their limit. The other object fields from +0x364 (shorts +0x364…
++0x36C and +0x386, floats +0x370…+0x380) are cleared per action and used
+per action.
+
+Names: collision result 6 is a graze; `graze_count` (object +0x384 and
+fighter +0x4A6); `work_short_0`…`5` and `work_float_0`…`4` for the object
+work slots. `CharacterObjectEx` now declares them instead of a 0x24-byte
+block.
+
+Oracles: every game function body is unchanged; no affected unit lies
+outside the game link.

@@ -99,10 +99,10 @@ public:
     void *owner_character;
     ObjectType *parent_object;
     std::deque<ObjectType *> child_objects;
-    short state_364, state_366, state_368, state_36a, state_36c;
-    float state_370, state_374, state_378, state_37c;
+    short work_short_0, work_short_1, work_short_2, work_short_3, work_short_4;
+    float work_float_0, work_float_1, work_float_2, work_float_3;
     unsigned char unknown_380[4];
-    short state_six_counter_384, phase_counter_386;
+    short graze_count, work_short_5;
 };
 
 class ReimuObject : public CharacterObjectExView< ::Reimu, ReimuObject> {
@@ -130,9 +130,9 @@ typedef char AbsoluteVelocityX[offsetof(ReimuObject,sprite_state)+offsetof(Effec
 typedef char AbsoluteVelocityY[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,velocity_y)==0xf8?1:-1];
 typedef char AbsoluteAccelerationY[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,acceleration_y)==0x100?1:-1];
 typedef char AbsoluteFacing[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,facing)==0x104?1:-1];
-typedef char OwnerState[offsetof(ReimuObject,state_364)==0x364?1:-1];
-typedef char OwnerFloat[offsetof(ReimuObject,state_370)==0x370?1:-1];
+typedef char OwnerState[offsetof(ReimuObject,work_short_0)==0x364?1:-1];
+typedef char OwnerFloat[offsetof(ReimuObject,work_float_0)==0x370?1:-1];
 typedef char OwnerUnknown[offsetof(ReimuObject,unknown_380)==0x380?1:-1];
-typedef char OwnerCounter[offsetof(ReimuObject,state_six_counter_384)==0x384?1:-1];
+typedef char OwnerCounter[offsetof(ReimuObject,graze_count)==0x384?1:-1];
 
 } } // namespace th105::reimu_object_model

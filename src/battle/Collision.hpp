@@ -206,7 +206,7 @@ struct Fighter {
     short value_4a0;
     short limit;
     short field_4a4;
-    short field_4a6;
+    short graze_count;
     short gate_4a8;
     short gate_4aa;
     short gate_4ac;

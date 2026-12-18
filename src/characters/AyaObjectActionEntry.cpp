@@ -21,19 +21,19 @@ void AyaObjectActionView::initialize_action_entry()
 {
     velocity_x() = 0.0f;
     velocity_y() = 0.0f;
-    state_370 = 0.0f;
-    state_374 = 0.0f;
-    state_378 = 0.0f;
-    state_six_counter_384 = 0;
-    state_37c = 0.0f;
-    phase_counter_386 = 0;
-    state_380 = 0.0f;
+    work_float_0 = 0.0f;
+    work_float_1 = 0.0f;
+    work_float_2 = 0.0f;
+    graze_count = 0;
+    work_float_3 = 0.0f;
+    work_short_5 = 0;
+    work_float_4 = 0.0f;
     remaining_hits = 0;
-    state_364 = 0;
-    state_366 = 0;
-    state_368 = 0;
-    state_36a = 0;
-    state_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
 
     float shared_scalar;
 
@@ -43,7 +43,7 @@ void AyaObjectActionView::initialize_action_entry()
         sprite_state.scale_x = 2.0f;
         sprite_state.scale_y = 2.0f;
         sprite_state.rotation_z = spawn_params[0];
-        state_364 = 3;
+        work_short_0 = 3;
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
 
@@ -99,8 +99,8 @@ void AyaObjectActionView::initialize_action_entry()
         CharacterObjectEffectEmitter *const owner = owner_character;
         state_17c = 8;
         remaining_hits = 1;
-        state_370 = static_cast<float>(175 * sprite_state.facing) + owner->position_x;
-        state_374 = owner->position_y + 130.0f;
+        work_float_0 = static_cast<float>(175 * sprite_state.facing) + owner->position_x;
+        work_float_1 = owner->position_y + 130.0f;
         select_sequence(static_cast<int>(spawn_params[2]));
         int const sequence = sequence_index;
         switch (sequence) {
@@ -110,7 +110,7 @@ void AyaObjectActionView::initialize_action_entry()
             return;
         case 2:
             sprite_state.rotation_z = unsigned_random_as_float(360);
-            state_374 = unsigned_random_as_float(20) * 0.1f - 1.0f;
+            work_float_1 = unsigned_random_as_float(20) * 0.1f - 1.0f;
             return;
         }
         return;
@@ -137,7 +137,7 @@ void AyaObjectActionView::initialize_action_entry()
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
             sprite_state.rotation_z = unsigned_random_as_float(360);
-            state_370 = unsigned_random_as_float(20) + 10.0f;
+            work_float_0 = unsigned_random_as_float(20) + 10.0f;
             sprite_state.rotation_y = unsigned_random_as_float(25) + 50.0f;
             sprite_state.rotation_x =
                 static_cast<float>(sprite_state.facing) * spawn_params[0];
@@ -163,7 +163,7 @@ void AyaObjectActionView::initialize_action_entry()
     }
 
     case 820: {
-        state_370 = 0.5f;
+        work_float_0 = 0.5f;
         state_17c = 2;
         remaining_hits = 1;
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -194,9 +194,9 @@ void AyaObjectActionView::initialize_action_entry()
         }
         if (sequence_index == 1) {
             if (static_cast<unsigned int>(selector_random_roll(100)) <= 49u)
-                state_374 = 1.0f;
+                work_float_1 = 1.0f;
             else
-                state_374 = -1.0f;
+                work_float_1 = -1.0f;
         }
         if (sequence_index == 3) {
             float *const heading = spawn_params;
@@ -225,7 +225,7 @@ void AyaObjectActionView::initialize_action_entry()
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
             sprite_state.rotation_z = unsigned_random_as_float(360);
-            state_370 = unsigned_random_as_float(20) + 10.0f;
+            work_float_0 = unsigned_random_as_float(20) + 10.0f;
             sprite_state.rotation_y = unsigned_random_as_float(25) + 50.0f;
             sprite_state.rotation_x =
                 static_cast<float>(sprite_state.facing) * spawn_params[0];
@@ -294,14 +294,14 @@ void AyaObjectActionView::initialize_action_entry()
         if (sequence_index > 1)
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
         if (sequence_index == 2)
-            state_370 = unsigned_random_as_float(20) - 10.0f;
+            work_float_0 = unsigned_random_as_float(20) - 10.0f;
         if (sequence_index == 3)
-            state_370 = unsigned_random_as_float(14) - 7.0f;
+            work_float_0 = unsigned_random_as_float(14) - 7.0f;
         return;
     }
 
     case 853: {
-        state_370 = 0.5f;
+        work_float_0 = 0.5f;
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0)
             state_344 = 1;
@@ -371,7 +371,7 @@ void AyaObjectActionView::initialize_action_entry()
     case 861:
         remaining_hits = 10;
     action826_861_shared: {
-        state_370 = 0.3f;
+        work_float_0 = 0.3f;
         sprite_state.scale_x = 0.25f;
         sprite_state.scale_y = 0.25f;
         select_sequence(static_cast<int>(spawn_params[2]));
@@ -427,8 +427,8 @@ void AyaObjectActionView::initialize_action_entry()
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
             sprite_state.rotation_z = spawn_params[0];
-            state_370 = spawn_params[0];
-            state_374 = 270.0f;
+            work_float_0 = spawn_params[0];
+            work_float_1 = 270.0f;
             remaining_hits = 1;
         }
         if (sequence_index == 1)
@@ -468,7 +468,7 @@ void AyaObjectActionView::initialize_action_entry()
         if (sequence_index == 7) {
             remaining_hits = 1;
             motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
-            state_370 = -5.0f - unsigned_random_as_float(50) * 0.1f;
+            work_float_0 = -5.0f - unsigned_random_as_float(50) * 0.1f;
         }
         return;
     }

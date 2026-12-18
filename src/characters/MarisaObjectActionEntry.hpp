@@ -104,19 +104,19 @@ public:
     MarisaOwnerView *owner_character;
     MarisaObjectEntryView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
-    short word_368;
-    short word_36a;
-    short word_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char pad_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
-    float field_380;
-    short word_384;
-    short word_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 };
 
 typedef char CheckMarisaAux_facing_104[offsetof(MarisaAuxiliaryView, facing) == 0x104 ? 1 : -1];
@@ -132,9 +132,9 @@ typedef char CheckMarisaEntry_target_170[offsetof(MarisaObjectEntryView, opponen
 typedef char CheckMarisaEntry_byte_184[offsetof(MarisaObjectEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckMarisaEntry_params_340[offsetof(MarisaObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckMarisaEntry_owner_348[offsetof(MarisaObjectEntryView, owner_character) == 0x348 ? 1 : -1];
-typedef char CheckMarisaEntry_word_364[offsetof(MarisaObjectEntryView, word_364) == 0x364 ? 1 : -1];
-typedef char CheckMarisaEntry_field_370[offsetof(MarisaObjectEntryView, field_370) == 0x370 ? 1 : -1];
-typedef char CheckMarisaEntry_word_386[offsetof(MarisaObjectEntryView, word_386) == 0x386 ? 1 : -1];
+typedef char CheckMarisaEntry_word_364[offsetof(MarisaObjectEntryView, work_short_0) == 0x364 ? 1 : -1];
+typedef char CheckMarisaEntry_field_370[offsetof(MarisaObjectEntryView, work_float_0) == 0x370 ? 1 : -1];
+typedef char CheckMarisaEntry_word_386[offsetof(MarisaObjectEntryView, work_short_5) == 0x386 ? 1 : -1];
 
 int __cdecl selector_random_roll(int limit);
 unsigned __cdecl mt19937_next_u32();

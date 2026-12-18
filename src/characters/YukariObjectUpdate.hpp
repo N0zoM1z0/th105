@@ -171,15 +171,15 @@ public:
     YukariUpdateOwnerView *owner_character;
     YukariObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
+    short work_short_0;
+    short work_short_1;
     unsigned char pad_368[0x2];
-    short word_36a;
-    short word_36c;
+    short work_short_3;
+    short work_short_4;
     unsigned char pad_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
 };
 
 #define YUKARI_UPD_CHECK(T, M, OFF) \
@@ -248,13 +248,13 @@ YUKARI_UPD_CHECK(YukariObjectUpdateView, spawn_params, 0x340);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, word_344, 0x344);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, owner_character, 0x348);
 YUKARI_UPD_CHECK(YukariObjectUpdateView, parent_object, 0x34c);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, word_364, 0x364);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, word_366, 0x366);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, word_36a, 0x36a);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, word_36c, 0x36c);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, field_370, 0x370);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, field_374, 0x374);
-YUKARI_UPD_CHECK(YukariObjectUpdateView, field_378, 0x378);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, work_short_0, 0x364);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, work_short_1, 0x366);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, work_short_3, 0x36a);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, work_short_4, 0x36c);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, work_float_0, 0x370);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, work_float_1, 0x374);
+YUKARI_UPD_CHECK(YukariObjectUpdateView, work_float_2, 0x378);
 
 #undef YUKARI_UPD_CHECK
 

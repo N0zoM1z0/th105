@@ -37,11 +37,11 @@ __forceinline void SakuyaObjectUpdateView::advance_orbit()
 
  double facing_value = facing;
  position_x = static_cast<float>(
-     lookup_orientation_cosine_quantized_abs(spawn_params[0]) * field_370 * facing_value +
+     lookup_orientation_cosine_quantized_abs(spawn_params[0]) * work_float_0 * facing_value +
      (facing_value * owner_character->velocity_x + owner_character->position_x));
 
  position_y = static_cast<float>(
-     lookup_orientation_sine_quantized_abs(spawn_params[0]) * field_370 * 0.25 +
+     lookup_orientation_sine_quantized_abs(spawn_params[0]) * work_float_0 * 0.25 +
      (owner_character->position_y + 125.0 + owner_character->velocity_y));
 
  if (spawn_params[0] >= 0.0f && spawn_params[0] <= 180.0f) {
@@ -69,10 +69,10 @@ static __forceinline void spawn_853_child(
 
 static __forceinline void advance_fade_scale(SakuyaObjectUpdateView &object)
 {
- double const delta = object.field_370;
+ double const delta = object.work_float_0;
  object.scale_x = static_cast<float>(delta + object.scale_x);
- object.field_370 -= static_cast<double>(0.1f);
- if (object.field_370 <= 0.02f) object.field_370 = 0.02f;
+ object.work_float_0 -= static_cast<double>(0.1f);
+ if (object.work_float_0 <= 0.02f) object.work_float_0 = 0.02f;
 }
 
 void SakuyaObjectUpdateView::update_action_state()
@@ -167,10 +167,10 @@ void SakuyaObjectUpdateView::update_action_state()
    if(frame_index==0) {
     if(CONTACT24768) {release_secondary();set_sequence_frame(1);owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}
     if (remaining_hits <= 0) {
-     field_374 -= 20.0;
-     color_alpha = static_cast<unsigned char>(field_374);
-     if (field_374 < 0) RETIRE();
-     set_secondary_alpha(static_cast<unsigned char>(field_374));
+     work_float_1 -= 20.0;
+     color_alpha = static_cast<unsigned char>(work_float_1);
+     if (work_float_1 < 0) RETIRE();
+     set_secondary_alpha(static_cast<unsigned char>(work_float_1));
     }
     else if(sequence_index==0 && velocity_y<0 && position_y<=stage_surface_height()) {owner_character->dispatch_character_wave_handle(3);velocity_y=-velocity_y;collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
    }
@@ -198,10 +198,10 @@ void SakuyaObjectUpdateView::update_action_state()
    if(frame_index==0) {
     if(CONTACT24768) {release_secondary();next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}
     if (remaining_hits <= 0) {
-     field_374 -= 20.0;
-     color_alpha = static_cast<unsigned char>(field_374);
-     if (field_374 < 0) RETIRE();
-     set_secondary_alpha(static_cast<unsigned char>(field_374));
+     work_float_1 -= 20.0;
+     color_alpha = static_cast<unsigned char>(work_float_1);
+     if (work_float_1 < 0) RETIRE();
+     set_secondary_alpha(static_cast<unsigned char>(work_float_1));
     }
     else if(sequence_index==3) {
      if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right_64) {owner_character->dispatch_character_wave_handle(3);velocity_x=-velocity_x;collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
@@ -240,7 +240,7 @@ void SakuyaObjectUpdateView::update_action_state()
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 0) {
    remaining_hits = 1;
-   field_364 = 0;
+   work_short_0 = 0;
   }
 
   if (sequence_index == 0) {
@@ -312,20 +312,20 @@ void SakuyaObjectUpdateView::update_action_state()
   if (sequence_time == 0 && frame_timer == 0 &&
       frame_index == 0 && sequence_index == 0) {
    remaining_hits = 1;
-   field_364 = 25;
-   field_366 = 0;
+   work_short_0 = 25;
+   work_short_1 = 0;
   }
 
   if (sequence_index == 0) {
-   field_366 += field_364;
-   field_364 -= 5;
-   if (field_364 < 0) field_364 = 0;
+   work_short_1 += work_short_0;
+   work_short_0 -= 5;
+   if (work_short_0 < 0) work_short_0 = 0;
 
    SakuyaObjectUpdateView *owner = owner_character;
    double cosine = lookup_orientation_cosine_quantized_abs(spawn_params[0]);
-   position_x = cosine * field_366 * facing + owner->position_x;
+   position_x = cosine * work_short_1 * facing + owner->position_x;
    double owner_y = owner->position_y;
-   position_y = owner_y - lookup_orientation_sine_quantized_abs(spawn_params[0]) * field_366 + 130.0;
+   position_y = owner_y - lookup_orientation_sine_quantized_abs(spawn_params[0]) * work_short_1 + 130.0;
 
    if (owner_character->current_action == 540 && owner_character->sequence_index == 2) {
     next_sequence_block();
@@ -383,10 +383,10 @@ void SakuyaObjectUpdateView::update_action_state()
    else {position_x=facing*owner_character->velocity_x+owner_character->position_x;position_y=owner_character->velocity_y+owner_character->position_y;}
    rotation_z+=10.0;
   }
-  if(sequence_index==2){rotation_z-=40.0;field_370+=15.0;if(field_370>spawn_params[1])field_370=spawn_params[1];
+  if(sequence_index==2){rotation_z-=40.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
    if(owner_character->current_action<500 || owner_character->current_action>503 || owner_character->sequence_index>2){advance_orbit();if(color_alpha<=20)RETIRE();color_alpha-=20;}else {advance_orbit();}
   }
-  if(sequence_index==3){rotation_z-=20.0;field_370+=15.0;if(field_370>spawn_params[1])field_370=spawn_params[1];
+  if(sequence_index==3){rotation_z-=20.0;work_float_0+=15.0;if(work_float_0>spawn_params[1])work_float_0=spawn_params[1];
    if(owner_character->current_action<500 || owner_character->current_action>503 || owner_character->sequence_index>2){advance_orbit();if(color_alpha<=20)RETIRE();color_alpha-=20;}else {advance_orbit();}
   }
   if(CORE->advance_frame_and_dispatch())--lifetime_330;if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--lifetime_330;return;
@@ -396,7 +396,7 @@ void SakuyaObjectUpdateView::update_action_state()
   if(sequence_index==0 || sequence_index==1 || sequence_index==2) {
    if(frame_index==0) {
     if(CONTACT24768){next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.5;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}
-    if(remaining_hits<=0){field_374-=20.0;color_alpha=static_cast<unsigned char>(field_374);if(field_374<0)RETIRE();}
+    if(remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
     else if(sequence_index<2) {
      if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right_64){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
      if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left_5c){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
@@ -420,26 +420,26 @@ void SakuyaObjectUpdateView::update_action_state()
    velocity_y -= D(0.1f);
    position_y += velocity_y;
    position_x += facing * velocity_x;
-   if (field_364 < 5) rotation_z += field_36a;
-   if (field_364 > 4) rotation_z -= field_36a;
-   if (field_366 < 5) rotation_x += field_36c;
-   if (field_366 > 4) rotation_x -= field_36c;
-   if (field_368 < 5) rotation_y += field_36c;
-   if (field_368 > 4) rotation_y -= field_36c;
+   if (work_short_0 < 5) rotation_z += work_short_3;
+   if (work_short_0 > 4) rotation_z -= work_short_3;
+   if (work_short_1 < 5) rotation_x += work_short_4;
+   if (work_short_1 > 4) rotation_x -= work_short_4;
+   if (work_short_2 < 5) rotation_y += work_short_4;
+   if (work_short_2 > 4) rotation_y -= work_short_4;
    if (color_alpha <= 8) RETIRE();
    color_alpha -= 8;
   }
   if(sequence_index==6 || sequence_index==7){velocity_x*=D(0.9f);position_y+=velocity_y;position_x+=facing*velocity_x;if(frame_index>0){if (color_alpha <= 10) RETIRE();color_alpha-=10;}}
-   if (sequence_index == 8) { field_370 -= D(0.2f); if (field_370 < 0.001f) field_370 = 0.01f; double const d = field_370; scale_y = scale_x = static_cast<float>(d + scale_x); if (sequence_time >= 5) { if (color_alpha <= 10) RETIRE(); color_alpha -= 10; } }
+   if (sequence_index == 8) { work_float_0 -= D(0.2f); if (work_float_0 < 0.001f) work_float_0 = 0.01f; double const d = work_float_0; scale_y = scale_x = static_cast<float>(d + scale_x); if (sequence_time >= 5) { if (color_alpha <= 10) RETIRE(); color_alpha -= 10; } }
   if(sequence_index==9 || sequence_index==10){velocity_x*=D(0.9f);position_y+=velocity_y;position_x+=facing*velocity_x;if(color_alpha<=20)RETIRE();color_alpha-=20;}
   FRAME_EXIT();
  case 815:
   switch(sequence_index) {
   case 0:
    if(emit_repeated(0,1,2))RETIRE();rotation_z+=20.0;
-   if (frame_index <= 1){params=spawn_params;field_370+=params[1];params[1]-=0.5;if(params[1]<=D(0.1f))params[1]=0.1f;field_374+=facing*6;
-    position_x=field_364+lookup_orientation_cosine_quantized_abs(field_374+spawn_params[0])*field_370;
-    position_y=field_366+lookup_orientation_sine_quantized_abs(spawn_params[0]+field_374)*field_370;
+   if (frame_index <= 1){params=spawn_params;work_float_0+=params[1];params[1]-=0.5;if(params[1]<=D(0.1f))params[1]=0.1f;work_float_1+=facing*6;
+    position_x=work_short_0+lookup_orientation_cosine_quantized_abs(work_float_1+spawn_params[0])*work_float_0;
+    position_y=work_short_1+lookup_orientation_sine_quantized_abs(spawn_params[0]+work_float_1)*work_float_0;
     if(frame_index==1){if(frame_timer==0){float child[3]={0,0,1};spawn_parented(815,position_x,position_y,static_cast<unsigned char>(facing),1,WORDS(child),3);child[1]=-15;child[2]=4;spawn_unparented(815,position_x,position_y,static_cast<unsigned char>(facing),1,WORDS(child),3);}
      if(CONTACT24768){set_sequence_frame(3);owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=static_cast<float>(static_cast<unsigned>(selector_random_roll(16)-8));velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}
      if(remaining_hits<=0){set_sequence_frame(2);return;}
@@ -447,7 +447,7 @@ void SakuyaObjectUpdateView::update_action_state()
    }
    if(frame_index==2 || frame_index==3){if(frame_timer==0 && frame_index==2){velocity_x=static_cast<float>(static_cast<unsigned>(selector_random_roll(16)-8));velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);}velocity_y-=D(0.35f);rotation_z+=10.0;position_x+=facing*velocity_x;position_y+=velocity_y;if (color_alpha > 10) color_alpha-=10; else RETIRE();}break;
   case 1:
-   rotation_z-=20.0;field_370+=15.0;if(!parent_object)RETIRE();facing=parent_object->facing;position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;if(parent_object->frame_index!=1)RETIRE();break;
+   rotation_z-=20.0;work_float_0+=15.0;if(!parent_object)RETIRE();facing=parent_object->facing;position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;if(parent_object->frame_index!=1)RETIRE();break;
   case 2:
    advance_fade_scale(*this);
    if(sequence_time<=3)scale_y+=0.5;else scale_y*=D(0.9f);
@@ -508,10 +508,10 @@ void SakuyaObjectUpdateView::update_action_state()
     }
 
     if (remaining_hits <= 0 || OUTSIDE(1380.0f, -100.0, 900.0, -200.0)) {
-     field_374 -= 20.0;
-     color_alpha = static_cast<unsigned char>(field_374);
-     if (field_374 < 0) RETIRE();
-     set_secondary_alpha(static_cast<unsigned char>(field_374));
+     work_float_1 -= 20.0;
+     color_alpha = static_cast<unsigned char>(work_float_1);
+     if (work_float_1 < 0) RETIRE();
+     set_secondary_alpha(static_cast<unsigned char>(work_float_1));
     } else if (sequence_index <= 2 && remaining_hits > 1) {
      if (facing * velocity_x > 0 && position_x >= g_global_battle_setup_state.viewport_right_64) {
       owner_character->dispatch_character_wave_handle(3);
@@ -619,7 +619,7 @@ void SakuyaObjectUpdateView::update_action_state()
  case 849:
   switch(sequence_index){case 0:{position_x=owner_character->position_x;position_y=owner_character->position_y;if(owner_character->current_action!=308)RETIRE();}
   break; case 1:{position_x=owner_character->position_x;position_y=owner_character->position_y;if(owner_character->current_action!=304 && owner_character->current_action!=309)RETIRE();}
-  break; case 2:{MOVE();params=spawn_params;params[1]-=0.5;if(params[1]<0.5f)params[1]=0.5f;position_x+=facing*velocity_x;position_y+=velocity_y*0.25;rotation_z+=field_374;scale_y=scale_x=static_cast<float>(scale_x+D(0.02f));if(sequence_time>=0){if(color_alpha<=5)RETIRE();color_alpha-=5;}position_x+=facing*velocity_x;position_y+=velocity_y*0.25;}
+  break; case 2:{MOVE();params=spawn_params;params[1]-=0.5;if(params[1]<0.5f)params[1]=0.5f;position_x+=facing*velocity_x;position_y+=velocity_y*0.25;rotation_z+=work_float_1;scale_y=scale_x=static_cast<float>(scale_x+D(0.02f));if(sequence_time>=0){if(color_alpha<=5)RETIRE();color_alpha-=5;}position_x+=facing*velocity_x;position_y+=velocity_y*0.25;}
   break;}
   if(owner_character->update_delay_186!=0)return;if(CORE->advance_frame_and_dispatch())--lifetime_330;
   if(sequence_time==0 && frame_timer==0 && frame_index==0 && sequence_index==1)--lifetime_330;
@@ -651,8 +651,8 @@ void SakuyaObjectUpdateView::update_action_state()
   if(sequence_index==5){if(!parent_object)RETIRE();position_x=facing*parent_object->velocity_x+parent_object->position_x;position_y=parent_object->velocity_y+parent_object->position_y;rotation_z=parent_object->rotation_z;scale_x+=D(0.1f);scale_y*=D(0.95f);if(parent_object->frame_index>0)RETIRE();}
   STEP();FRAME_EXIT();
  case 851:
-  rotation_z+=0.25;if(AT(owner_character,short,0x7a6)<=0 || field_364!=0)field_364=1;else if(color_alpha<220)color_alpha+=25;else color_alpha=255;
-  if(field_364==1){if(color_alpha>10)color_alpha-=10;else RETIRE();}return;
+  rotation_z+=0.25;if(AT(owner_character,short,0x7a6)<=0 || work_short_0!=0)work_short_0=1;else if(color_alpha<220)color_alpha+=25;else color_alpha=255;
+  if(work_short_0==1){if(color_alpha>10)color_alpha-=10;else RETIRE();}return;
  case 852:
   if(sequence_index==0){scale_x+=D(0.1f);scale_y+=D(0.02f);}
   if(sequence_index==1 && ((owner_character->current_action>49 && owner_character->current_action<150) || owner_character->current_action!=602 || sequence_time>=15))RETIRE();
@@ -745,14 +745,14 @@ void SakuyaObjectUpdateView::update_action_state()
   }
   return;
  case 854:
-  if (AT(owner_character, short, 0x7a4) <= 0 || field_364 != 0) {
-   field_364 = 1;
+  if (AT(owner_character, short, 0x7a4) <= 0 || work_short_0 != 0) {
+   work_short_0 = 1;
   } else if (color_alpha < 220) {
    color_alpha += 25;
   } else {
    color_alpha = 255;
   }
-  if (field_364 == 1) {
+  if (work_short_0 == 1) {
    if (color_alpha > 10) color_alpha -= 10;
    else RETIRE();
   }
@@ -767,7 +767,7 @@ void SakuyaObjectUpdateView::update_action_state()
   if(sequence_index<=2){
    if(frame_index==0){
     if(CONTACT24768){next_sequence_frame();owner_character->dispatch_character_wave_handle(3);sequence_time=0;velocity_x=-velocity_x*0.5;velocity_y=static_cast<float>(random_float(40)*D(0.1f)+6.0);return;}
-    if(remaining_hits<=0){field_374-=20.0;color_alpha=static_cast<unsigned char>(field_374);if(field_374<0)RETIRE();}
+    if(remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
     else if(sequence_index<1){
      if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right_64){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
      if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left_5c){velocity_x=-velocity_x;owner_character->dispatch_character_wave_handle(3);collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
@@ -798,7 +798,7 @@ void SakuyaObjectUpdateView::update_action_state()
     if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right_64 && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented(858,1280.0f,position_y,static_cast<unsigned char>(facing),1,WORDS(child),4);owner_character->dispatch_character_wave_handle(7);velocity_x=-velocity_x;collision_result=0;remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left_5c && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented(858,0,position_y,static_cast<unsigned char>(facing),1,WORDS(child),4);owner_character->dispatch_character_wave_handle(7);velocity_x=-velocity_x;collision_result=0;remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     if(velocity_y>0 && position_y>=g_global_battle_setup_state.viewport_top_60 && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented(858,position_x,position_y,static_cast<unsigned char>(facing),1,WORDS(child),4);owner_character->dispatch_character_wave_handle(7);velocity_y=-velocity_y;collision_result=0;remaining_hits=1;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
-    if(velocity_y<0 && position_y<=0 && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented(858,position_x,position_y,static_cast<unsigned char>(facing),1,WORDS(child),4);owner_character->dispatch_character_wave_handle(7);velocity_y=-velocity_y;collision_result=0;remaining_hits=1;++field_364;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
+    if(velocity_y<0 && position_y<=0 && sequence_time<=150){float child[4]={0,0,2,0};spawn_unparented(858,position_x,position_y,static_cast<unsigned char>(facing),1,WORDS(child),4);owner_character->dispatch_character_wave_handle(7);velocity_y=-velocity_y;collision_result=0;remaining_hits=1;++work_short_0;rotation_z=-atan2_degrees(velocity_y,velocity_x);}
     if(OUTSIDE(1380.0f,-100.0,1000.0,-160.0f))RETIRE();
    }
    if(frame_index==1){rotation_z+=30.0;velocity_y-=0.5;if(position_y+velocity_y<=0 && velocity_y<0)velocity_y=-velocity_y*0.5;if(sequence_time>=30){if(color_alpha<=20)RETIRE();color_alpha-=20;}}
@@ -812,9 +812,9 @@ void SakuyaObjectUpdateView::update_action_state()
   switch(sequence_index){
   case 0:{
    rotation_z+=1.0;
-   if(field_364==0){scale_x+=D(0.05f);if(scale_x>=1.0f){scale_x=1;scale_y=1;field_364=1;}scale_y=scale_x;}
-   if(field_364==1){++field_366;if(field_366>=300)field_364=2;float radius=static_cast<float>(scale_x*90.0);double y_square=square_float_value(static_cast<float>(opponent->position_y+100.0-position_y));if(sqrt_float_value(static_cast<float>(square_float_value(opponent->position_x-position_x)+y_square))<radius)opponent->update_delay_186=2;}
-   if(field_364==2){scale_y=scale_x=static_cast<float>(scale_x-D(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
+   if(work_short_0==0){scale_x+=D(0.05f);if(scale_x>=1.0f){scale_x=1;scale_y=1;work_short_0=1;}scale_y=scale_x;}
+   if(work_short_0==1){++work_short_1;if(work_short_1>=300)work_short_0=2;float radius=static_cast<float>(scale_x*90.0);double y_square=square_float_value(static_cast<float>(opponent->position_y+100.0-position_y));if(sqrt_float_value(static_cast<float>(square_float_value(opponent->position_x-position_x)+y_square))<radius)opponent->update_delay_186=2;}
+   if(work_short_0==2){scale_y=scale_x=static_cast<float>(scale_x-D(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
    MOVE();spawn_params[1]*=D(0.9f);if(spawn_params[1]<1)spawn_params[1]=1;STEP();if(OUTSIDE(1480.0f,-200.0,1000.0,-260.0f))RETIRE();break;
   }
   case 1:rotation_z-=2.0;if(!parent_object)RETIRE();position_x=parent_object->position_x;position_y=parent_object->position_y;scale_x=parent_object->scale_x;scale_y=parent_object->scale_y;color_alpha=parent_object->color_alpha;break;
@@ -875,7 +875,7 @@ void SakuyaObjectUpdateView::update_action_state()
      velocity_y = static_cast<float>(random_float(40) * D(0.1f) + 6.0);
      return;
     }
-    if(remaining_hits<=0){field_374-=20.0;color_alpha=static_cast<unsigned char>(field_374);if(field_374<0)RETIRE();}
+    if(remaining_hits<=0){work_float_1-=20.0;color_alpha=static_cast<unsigned char>(work_float_1);if(work_float_1<0)RETIRE();}
     else if(sequence_index==0 || (sequence_index==1 && (g_battle_difficulty==3 || g_battle_difficulty==2))){
      if(facing*velocity_x>0 && position_x>=g_global_battle_setup_state.viewport_right_64){velocity_x=-velocity_x;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
      if(facing*velocity_x<0 && position_x<=g_global_battle_setup_state.viewport_left_5c){velocity_x=-velocity_x;if(sequence_index==0){velocity_x*=0.5;velocity_y*=0.5;}owner_character->dispatch_character_wave_handle(3);collision_result=0;next_sequence_block();rotation_z=-atan2_degrees(velocity_y,velocity_x);}
@@ -892,9 +892,9 @@ void SakuyaObjectUpdateView::update_action_state()
   switch(sequence_index){
   case 0:{
    rotation_z+=1.0;
-   if(field_364==0){scale_x+=D(0.05f);if(scale_x>=1){scale_x=1;scale_y=1;field_364=1;}scale_y=scale_x;}
-   if(field_364==1){++field_366;if(field_366>=600 || field_368>180)field_364=2;float radius=static_cast<float>(scale_x*90.0);double y_square=square_float_value(static_cast<float>(opponent->position_y+100.0-position_y));if(sqrt_float_value(static_cast<float>(square_float_value(opponent->position_x-position_x)+y_square))<radius){++field_368;opponent->update_delay_186=2;}}
-   if(field_364==2){scale_y=scale_x=static_cast<float>(scale_x-D(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
+   if(work_short_0==0){scale_x+=D(0.05f);if(scale_x>=1){scale_x=1;scale_y=1;work_short_0=1;}scale_y=scale_x;}
+   if(work_short_0==1){++work_short_1;if(work_short_1>=600 || work_short_2>180)work_short_0=2;float radius=static_cast<float>(scale_x*90.0);double y_square=square_float_value(static_cast<float>(opponent->position_y+100.0-position_y));if(sqrt_float_value(static_cast<float>(square_float_value(opponent->position_x-position_x)+y_square))<radius){++work_short_2;opponent->update_delay_186=2;}}
+   if(work_short_0==2){scale_y=scale_x=static_cast<float>(scale_x-D(0.025f));if(color_alpha <= 10)RETIRE();color_alpha-=10;}
    MOVE();spawn_params[1]*=D(0.9f);if(spawn_params[1]<1.5f)spawn_params[1]=1.5f;STEP();if(OUTSIDE(1480.0f,-200.0,1000.0,-260.0f))RETIRE();break;
   }
   case 1:
@@ -997,7 +997,7 @@ void SakuyaObjectUpdateView::update_action_state()
        velocity_x = 0;
        velocity_y = 0;
        if (AT(owner_character, short, 0x7a4) > 30) {
-        rotation_z += field_370;
+        rotation_z += work_float_0;
         remaining_hits = 0;
        }
        if (AT(owner_character, short, 0x7a4) == 30) {
@@ -1011,8 +1011,8 @@ void SakuyaObjectUpdateView::update_action_state()
         return;
        }
       } else {
-       MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1] + field_374);
-       field_374 *= D(0.85f);
+       MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1] + work_float_1);
+       work_float_1 *= D(0.85f);
        rotation_z = spawn_params[0];
       }
      } else {

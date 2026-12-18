@@ -73,19 +73,19 @@ public:
     unsigned char unknown_346[2];
     unsigned char *owner_character;
     unsigned char unknown_34c[0x18];
-    short state_364;
-    short state_366;
-    short state_368;
-    short state_36a;
-    short state_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_36e[2];
-    float state_370;
-    float state_374;
-    float state_378;
-    float state_37c;
-    float state_380;
-    short state_six_counter_384;
-    short phase_counter_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 
     float &velocity_x()
     {
@@ -119,7 +119,7 @@ typedef char ReimuObjectActionEntry_heading_offset[
 typedef char ReimuObjectActionEntry_owner_offset[
     offsetof(ReimuObjectActionEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char ReimuObjectActionEntry_state370_offset[
-    offsetof(ReimuObjectActionEntryView, state_370) == 0x370 ? 1 : -1];
+    offsetof(ReimuObjectActionEntryView, work_float_0) == 0x370 ? 1 : -1];
 typedef char ReimuObjectActionEntry_size[
     sizeof(ReimuObjectActionEntryView) == 0x388 ? 1 : -1];
 
@@ -133,19 +133,19 @@ void ReimuObjectActionEntryView::initialize_action_entry()
 {
     velocity_x() = 0.0f;
     velocity_y() = 0.0f;
-    state_370 = 0.0f;
-    state_374 = 0.0f;
-    state_378 = 0.0f;
-    state_37c = 0.0f;
-    state_six_counter_384 = 0;
-    state_380 = 0.0f;
-    phase_counter_386 = 0;
+    work_float_0 = 0.0f;
+    work_float_1 = 0.0f;
+    work_float_2 = 0.0f;
+    work_float_3 = 0.0f;
+    graze_count = 0;
+    work_float_4 = 0.0f;
+    work_short_5 = 0;
     remaining_hits = 0;
-    state_364 = 0;
-    state_366 = 0;
-    state_368 = 0;
-    state_36a = 0;
-    state_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
 
     float *shared_parameters;
     switch (current_action) {
@@ -226,7 +226,7 @@ zero_scales_angle_and_positive_sequence:
         }
         if (sequence_index == 2) {
             remaining_hits = 1;
-            state_370 = 13.0f;
+            work_float_0 = 13.0f;
         }
         return;
     case 815:
@@ -268,20 +268,20 @@ zero_scales_angle_and_positive_sequence:
                 1, reinterpret_cast<const unsigned *>(payload), 3);
         }
         if (sequence_index == 3)
-            state_370 = 255.0f;
+            work_float_0 = 255.0f;
         if (sequence_index == 4) {
             collision_result = 0;
-            state_370 = 1.0f;
+            work_float_0 = 1.0f;
             remaining_hits = 5;
         }
         if (sequence_index == 8) {
             float const scale = unsigned_random_as_float(5) * 0.1f + 0.5f;
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
-            state_370 = unsigned_random_as_float(10) + 5.0f;
-            state_374 = unsigned_random_as_float(5) + 4.0f;
+            work_float_0 = unsigned_random_as_float(10) + 5.0f;
+            work_float_1 = unsigned_random_as_float(5) + 4.0f;
             if (static_cast<unsigned int>(selector_random_roll(100)) <= 50)
-                state_374 = -state_374;
+                work_float_1 = -work_float_1;
             sprite_state.rotation_z = unsigned_random_as_float(360);
         }
         if (sequence_index == 9) {
@@ -314,7 +314,7 @@ zero_scales_angle_and_positive_sequence:
             float const scale = unsigned_random_as_float(100) * 0.01f + 0.5f;
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
-            state_370 = unsigned_random_as_float(20) - 10.0f;
+            work_float_0 = unsigned_random_as_float(20) - 10.0f;
         }
         if (sequence_index == 5 || sequence_index == 6) {
             float const scaled_y = unsigned_random_as_float(40) * 0.1f;
@@ -338,7 +338,7 @@ zero_scales_angle_and_positive_sequence:
         }
         return;
     case 850:
-        state_364 = 1;
+        work_short_0 = 1;
         remaining_hits = 1;
         sprite_state.scale_x = 0.1f;
         sprite_state.scale_y = 0.1f;
@@ -359,16 +359,16 @@ zero_scales_angle_and_positive_sequence:
         return;
     case 853:
         sprite_state.scale_x = 0.1f;
-        state_364 = 1;
+        work_short_0 = 1;
         sprite_state.scale_y = 0.1f;
-        state_366 = 1500;
+        work_short_1 = 1500;
         remaining_hits = 1;
         if (spawn_params[2] != 0.0f)
             select_sequence(static_cast<int>(spawn_params[2]));
         return;
     case 854:
-        state_366 = 1500;
-        state_364 = 1;
+        work_short_1 = 1500;
+        work_short_0 = 1;
         remaining_hits = 1;
         sprite_state.scale_x = 0.1f;
         sprite_state.scale_y = 0.1f;
@@ -428,9 +428,9 @@ zero_scales_angle_and_positive_sequence:
         state_344 = 1;
         switch (sequence_index) {
         case 0:
-            state_370 = 0.2f;
-            state_374 = 360.0f;
-            state_378 = 10.0f;
+            work_float_0 = 0.2f;
+            work_float_1 = 360.0f;
+            work_float_2 = 10.0f;
             break;
         case 2:
             sprite_state.rotation_z = unsigned_random_as_float(360);
@@ -441,7 +441,7 @@ zero_scales_angle_and_positive_sequence:
             remaining_hits = 1;
             break;
         case 5:
-            state_370 = 10.0f - unsigned_random_as_float(20);
+            work_float_0 = 10.0f - unsigned_random_as_float(20);
             // The target writes +120 twice, with an RNG call between them.
             sprite_state.scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
             sprite_state.scale_y = unsigned_random_as_float(10) * 0.1f + 0.5f;
@@ -469,7 +469,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0:
-            state_370 = 15.0f;
+            work_float_0 = 15.0f;
             break;
         case 1: {
             velocity_y() = 15.0f;
@@ -478,7 +478,7 @@ zero_scales_angle_and_positive_sequence:
                 lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 5.0);
             velocity_y() = static_cast<float>(
                 lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 2.0 + velocity_y());
-            state_370 = unsigned_random_as_float(40) * 0.1f - 2.0f;
+            work_float_0 = unsigned_random_as_float(40) * 0.1f - 2.0f;
             state_174 = static_cast<short>(spawn_params[1]);
             break;
         }
@@ -495,7 +495,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0: case 1:
-            state_370 = 1.0f;
+            work_float_0 = 1.0f;
             break;
         case 2: {
             sprite_state.rotation_z = spawn_params[0];
@@ -551,7 +551,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0:
-            state_370 = 1.0f;
+            work_float_0 = 1.0f;
             break;
         case 2:
             sprite_state.rotation_z = spawn_params[0];
@@ -577,7 +577,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0:
-            state_370 = 1.0f;
+            work_float_0 = 1.0f;
             break;
         case 2:
             sprite_state.rotation_z = spawn_params[0];
@@ -599,7 +599,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0:
-            state_370 = 1.0f;
+            work_float_0 = 1.0f;
             break;
         case 2:
             sprite_state.rotation_z = spawn_params[0];
@@ -619,7 +619,7 @@ zero_scales_angle_and_positive_sequence:
             select_sequence(static_cast<int>(spawn_params[2]));
         switch (sequence_index) {
         case 0:
-            state_370 = 1.0f;
+            work_float_0 = 1.0f;
             break;
         case 2:
             sprite_state.rotation_z = spawn_params[0];

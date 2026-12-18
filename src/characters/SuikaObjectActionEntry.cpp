@@ -15,19 +15,19 @@ __forceinline static float random_float(int n) {
 void SuikaObjectEntryView::initialize_action_entry() {
     velocity_x = 0;
     velocity_y = 0;
-    field_370 = 0;
-    field_374 = 0;
-    field_378 = 0;
-    field_37c = 0;
-    word_384 = 0;
-    field_380 = 0;
-    word_386 = 0;
+    work_float_0 = 0;
+    work_float_1 = 0;
+    work_float_2 = 0;
+    work_float_3 = 0;
+    graze_count = 0;
+    work_float_4 = 0;
+    work_short_5 = 0;
     remaining_hits = 0;
-    word_364 = 0;
-    word_366 = 0;
-    word_368 = 0;
-    word_36a = 0;
-    word_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800:
         remaining_hits = 1;
@@ -41,7 +41,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 5) {
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
             rotation_z = random_float(360);
-            field_370 = random_float(40) * static_cast<double>(0.1f) - 2.0;
+            work_float_0 = random_float(40) * static_cast<double>(0.1f) - 2.0;
         }
         return;
     case 801:
@@ -77,7 +77,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 3) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            field_370 = product - 5.0;
+            work_float_0 = product - 5.0;
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
         }
@@ -90,9 +90,9 @@ void SuikaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             MOVE();
             if (velocity_x > 0)
-                field_370 = -0.15f;
+                work_float_0 = -0.15f;
             else
-                field_370 = 0.15f;
+                work_float_0 = 0.15f;
         }
         if (sequence_index == 1) {
             rotation_z = random_float(360);
@@ -103,16 +103,16 @@ void SuikaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 3) {
             MOVE();
             if (velocity_x > 0)
-                field_370 = -0.15f;
+                work_float_0 = -0.15f;
             else
-                field_370 = 0.15f;
+                work_float_0 = 0.15f;
         }
         if (sequence_index == 4) {
             MOVE();
             if (velocity_x > 0)
-                field_370 = -0.15f;
+                work_float_0 = -0.15f;
             else
-                field_370 = 0.15f;
+                work_float_0 = 0.15f;
         }
         return;
     case 812:
@@ -123,9 +123,9 @@ void SuikaObjectEntryView::initialize_action_entry() {
             velocity_x = spawn_params[0];
             velocity_y = spawn_params[1];
             if (velocity_y > 0)
-                field_370 = -0.1f;
+                work_float_0 = -0.1f;
             else
-                field_370 = 0.1f;
+                work_float_0 = 0.1f;
         }
         if (sequence_index == 2)
             MOVE();
@@ -151,14 +151,14 @@ void SuikaObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = spawn_params[3];
         if (sequence_index == 4) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            field_370 = product - 5.0;
+            work_float_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
         }
         if (sequence_index == 5) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            field_370 = product - 5.0;
+            work_float_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
@@ -180,9 +180,9 @@ void SuikaObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
             MOVE();
             if (velocity_x > 0)
-                field_370 = -0.15f;
+                work_float_0 = -0.15f;
             else
-                field_370 = 0.15f;
+                work_float_0 = 0.15f;
         }
         if (sequence_index == 1)
             velocity_y = 5;
@@ -202,7 +202,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
                 color_alpha = 0;
             float product = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3)
             remaining_hits = 1;
@@ -238,17 +238,17 @@ void SuikaObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = 0.2f;
+            work_float_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[0];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8) {
-            field_370 = 0.2f;
-            field_374 = 0.4f;
+            work_float_0 = 0.2f;
+            work_float_1 = 0.4f;
         }
         if (sequence_index == 6) {
             remaining_hits = 1;
@@ -308,15 +308,15 @@ void SuikaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(15) * static_cast<double>(0.1f) + 1.0);
-            field_370 = random_float(10);
+            work_float_0 = random_float(10);
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
-                field_370 = field_370 * -1.0;
-            word_364 = selector_random_roll(35) + 45;
+                work_float_0 = work_float_0 * -1.0;
+            work_short_0 = selector_random_roll(35) + 45;
             MOVE();
         }
         if (sequence_index == 2) {
             rotation_z = random_float(360);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 3) {
             remaining_hits = 1;
@@ -339,7 +339,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 8) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            field_370 = product - 5.0;
+            work_float_0 = product - 5.0;
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
         }
@@ -379,17 +379,17 @@ void SuikaObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = 0.2f;
+            work_float_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[0];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8 || sequence_index == 10) {
-            field_370 = 0.2f;
-            field_374 = 0.4f;
+            work_float_0 = 0.2f;
+            work_float_1 = 0.4f;
         }
         if (sequence_index == 6) {
             remaining_hits = 1;
@@ -402,7 +402,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(75) * static_cast<double>(0.01f) + 0.75);
-            field_370 = random_float(50) * static_cast<double>(0.1f) - 2.5;
+            work_float_0 = random_float(50) * static_cast<double>(0.1f) - 2.5;
         }
         if (sequence_index == 4)
             rotation_z = spawn_params[0];
@@ -450,17 +450,17 @@ void SuikaObjectEntryView::initialize_action_entry() {
             rotation_z = spawn_params[0];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = 0.2f;
+            work_float_0 = 0.2f;
         }
         if (sequence_index == 4) {
             rotation_z = spawn_params[0];
             float product = random_float(25) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 5 || sequence_index == 8) {
-            field_370 = 0.2f;
-            field_374 = 0.4f;
+            work_float_0 = 0.2f;
+            work_float_1 = 0.4f;
         }
         if (sequence_index == 6) {
             remaining_hits = 1;
@@ -472,7 +472,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 2) {
             rotation_z = random_float(360);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         return;
     case 921: {
@@ -495,7 +495,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 3) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            field_370 = product - 5.0;
+            work_float_0 = product - 5.0;
             rotation_z = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(10) * static_cast<double>(0.1f) + 1.0);
         }
@@ -508,7 +508,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
     case 930:
         SELECT();
         if (sequence_index == 1) {
-            field_370 = random_float(60) * static_cast<double>(0.1f) - 3.0;
+            work_float_0 = random_float(60) * static_cast<double>(0.1f) - 3.0;
             scale_y = scale_x = static_cast<float>(random_float(75) * static_cast<double>(0.01f) + 1.0);
             rotation_z = random_float(360);
         }
@@ -516,7 +516,7 @@ void SuikaObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
             float product = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 4) {
             scale_y = scale_x = 3;
@@ -531,14 +531,14 @@ void SuikaObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
         if (sequence_index == 4) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            field_370 = product - 5.0;
+            work_float_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
         }
         if (sequence_index == 5) {
             float product = random_float(100) * static_cast<double>(0.1f);
-            field_370 = product - 5.0;
+            work_float_0 = product - 5.0;
             rotation_z = random_float(360);
             double const delta = random_float(10) * static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(delta + spawn_params[3]);
@@ -554,13 +554,13 @@ void SuikaObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 14) {
             remaining_hits = 1;
-            field_370 = 0.55f;
+            work_float_0 = 0.55f;
             scale_x = 0.1f;
             scale_y = 0.1f;
         }
         if (sequence_index == 16) {
             color_alpha = 0;
-            field_370 = 0.4f;
+            work_float_0 = 0.4f;
             scale_x = 0.1f;
             scale_y = 0.1f;
         }
@@ -586,13 +586,13 @@ void SuikaObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
             float product = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             float product = random_float(50) * static_cast<double>(0.01f);
             scale_y = scale_x = static_cast<float>(product + 1.0);
-            field_370 = random_float(10) - 5.0;
+            work_float_0 = random_float(10) - 5.0;
         }
         return;
     }

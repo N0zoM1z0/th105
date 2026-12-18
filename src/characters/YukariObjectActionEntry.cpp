@@ -16,19 +16,19 @@ __forceinline static float random_float(int n) {
 void YukariObjectEntryView::initialize_action_entry() {
     velocity_x = 0;
     velocity_y = 0;
-    field_370 = 0;
-    field_374 = 0;
-    field_378 = 0;
-    field_37c = 0;
-    word_384 = 0;
-    field_380 = 0;
-    word_386 = 0;
+    work_float_0 = 0;
+    work_float_1 = 0;
+    work_float_2 = 0;
+    work_float_3 = 0;
+    graze_count = 0;
+    work_float_4 = 0;
+    work_short_5 = 0;
     remaining_hits = 0;
-    word_364 = 0;
-    word_366 = 0;
-    word_368 = 0;
-    word_36a = 0;
-    word_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800:
         remaining_hits = 1;
@@ -50,7 +50,7 @@ void YukariObjectEntryView::initialize_action_entry() {
     case 801:
         remaining_hits = 1;
         rotation_z = spawn_params[0];
-        field_370 = 255;
+        work_float_0 = 255;
         SELECT();
         if (sequence_index == 4)
             scale_y = scale_x = static_cast<float>(sprite_state.random_range(5, 15) * static_cast<double>(0.1f));
@@ -90,7 +90,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
-            field_370 = 1;
+            work_float_0 = 1;
             scale_x = 0;
             scale_y = 0;
             payload[0] = 0;
@@ -99,13 +99,13 @@ void YukariObjectEntryView::initialize_action_entry() {
             UNSPAWN(812, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
-            field_370 = 18;
+            work_float_0 = 18;
         if (sequence_index == 2) {
             remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 4) {
-            field_370 = 1;
+            work_float_0 = 1;
             scale_x = 0;
             scale_y = 0;
             payload[0] = 0;
@@ -156,7 +156,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = static_cast<float>(sprite_state.random_range(5, 15) * static_cast<double>(0.1f));
         }
         if (sequence_index == 6) {
-            field_370 = 0.25f;
+            work_float_0 = 0.25f;
             rotation_z = spawn_params[0];
             scale_x = 0.5f;
             scale_y = 0.5f;
@@ -167,11 +167,11 @@ void YukariObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
-            field_370 = 0.2f;
+            work_float_0 = 0.2f;
         }
         if (sequence_index == 1) {
             scale_x = 0;
-            field_370 = 0.1f;
+            work_float_0 = 0.1f;
             owner_character->replace_auxiliary(993);
             owner_character->aux_sprite->x_e8 = position_x;
             owner_character->aux_sprite->y_ec = position_y;
@@ -202,7 +202,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 4) {
             rotation_x = 85;
             rotation_z = random_float(360);
-            field_370 = random_float(20) - 10.0;
+            work_float_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             replace_auxiliary(992);
@@ -218,7 +218,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
             velocity_x = 6;
             velocity_y = 30;
-            field_370 = -230;
+            work_float_0 = -230;
             replace_auxiliary(992);
             aux_sprite->x_e8 = position_x;
             aux_sprite->y_ec = owner_character->position_y;
@@ -234,7 +234,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             center_x = 0;
             center_y = 135;
             remaining_hits = 1;
-            field_370 = -250;
+            work_float_0 = -250;
             replace_auxiliary(992);
             aux_sprite->x_e8 = position_x;
             aux_sprite->y_ec = owner_character->position_y;
@@ -275,7 +275,7 @@ void YukariObjectEntryView::initialize_action_entry() {
     case 851:
         MAYSELECT();
         if (sequence_index == 0) {
-            field_370 = 1;
+            work_float_0 = 1;
             word_344 = 1;
             scale_x = 0;
             scale_y = 3;
@@ -309,7 +309,7 @@ void YukariObjectEntryView::initialize_action_entry() {
     case 854:
         MAYSELECT();
         if (sequence_index == 0) {
-            field_370 = 1;
+            work_float_0 = 1;
             remaining_hits = 1;
             scale_x = 0;
             word_344 = 1;
@@ -337,9 +337,9 @@ void YukariObjectEntryView::initialize_action_entry() {
             scale_x = 0;
             word_344 = 1;
             scale_y = 0;
-            field_370 = random_float(75) * static_cast<double>(0.01f) + 0.75;
-            field_374 = 1;
-            field_378 = 1;
+            work_float_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
+            work_float_1 = 1;
+            work_float_2 = 1;
         }
         if (sequence_index == 1) {
             sprite_state.set_components(spawn_params[0], spawn_params[1]);
@@ -352,14 +352,14 @@ void YukariObjectEntryView::initialize_action_entry() {
             scale_y = random_float(5) * static_cast<double>(0.1f) + 0.5;
         }
         if (sequence_index == 2)
-            field_370 = 0.4f;
+            work_float_0 = 0.4f;
         return;
     case 857: {
         float payload[3];
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
-            field_370 = 1;
+            work_float_0 = 1;
             scale_x = 0;
             scale_y = 0;
             payload[0] = 0;
@@ -368,13 +368,13 @@ void YukariObjectEntryView::initialize_action_entry() {
             UNSPAWN(857, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
-            field_370 = 18;
+            work_float_0 = 18;
         if (sequence_index == 2) {
             remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 4) {
-            field_370 = 1;
+            work_float_0 = 1;
             scale_x = 0;
             scale_y = 0;
             payload[0] = 0;
@@ -388,7 +388,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         remaining_hits = 1;
         SELECT();
         if (sequence_index == 0)
-            field_370 = 0.3f;
+            work_float_0 = 0.3f;
         if (sequence_index == 1) {
             render_to_battle = 1;
             replace_auxiliary(993);
@@ -403,7 +403,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             scale_x = 0;
-            field_370 = 0.1f;
+            work_float_0 = 0.1f;
             owner_character->replace_auxiliary(993);
             owner_character->aux_sprite->x_e8 = position_x;
             owner_character->aux_sprite->y_ec = position_y;
@@ -414,7 +414,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 4) {
             rotation_x = 85;
             rotation_z = random_float(360);
-            field_370 = random_float(20) - 10.0;
+            work_float_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             replace_auxiliary(992);
@@ -429,15 +429,15 @@ void YukariObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 1;
-            field_378 = 10;
-            field_370 = position_x;
-            field_374 = position_y;
+            work_float_2 = 10;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
         }
         if (sequence_index == 1) {
-            field_378 = 12;
+            work_float_2 = 12;
             remaining_hits = 1;
-            field_370 = position_x;
-            field_374 = position_y;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
         }
         return;
     case 910: {
@@ -454,7 +454,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 4) {
             rotation_x = 85;
             rotation_z = random_float(360);
-            field_370 = random_float(20) - 10.0;
+            work_float_0 = random_float(20) - 10.0;
         }
         if (sequence_index == 5) {
             replace_auxiliary(992);
@@ -470,7 +470,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             center_y = 135;
             velocity_x = 0;
             velocity_y = 20;
-            field_370 = -230;
+            work_float_0 = -230;
             replace_auxiliary(992);
             aux_sprite->x_e8 = position_x;
             aux_sprite->y_ec = owner_character->position_y;
@@ -486,7 +486,7 @@ void YukariObjectEntryView::initialize_action_entry() {
             center_x = 0;
             remaining_hits = 1;
             center_y = 135;
-            field_370 = -250;
+            work_float_0 = -250;
             replace_auxiliary(992);
             aux_sprite->x_e8 = position_x;
             aux_sprite->y_ec = owner_character->position_y;
@@ -521,9 +521,9 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             scale_x = 0;
             scale_y = 0;
-            field_370 = random_float(75) * static_cast<double>(0.01f) + 0.75;
-            field_374 = 1;
-            field_378 = 1;
+            work_float_0 = random_float(75) * static_cast<double>(0.01f) + 0.75;
+            work_float_1 = 1;
+            work_float_2 = 1;
         }
         if (sequence_index == 1) {
             sprite_state.set_components(spawn_params[0], spawn_params[1]);
@@ -536,14 +536,14 @@ void YukariObjectEntryView::initialize_action_entry() {
             scale_y = random_float(5) * static_cast<double>(0.1f) + 0.5;
         }
         if (sequence_index == 2)
-            field_370 = 0.4f;
+            work_float_0 = 0.4f;
         return;
     case 930: {
         float payload[3];
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
-            field_370 = 1;
+            work_float_0 = 1;
             scale_x = 0;
             scale_y = 0;
             payload[0] = 0;
@@ -552,13 +552,13 @@ void YukariObjectEntryView::initialize_action_entry() {
             UNSPAWN(930, position_x, position_y, 1, 3);
         }
         if (sequence_index == 1)
-            field_370 = 18;
+            work_float_0 = 18;
         if (sequence_index == 2) {
             remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 4) {
-            field_370 = 1;
+            work_float_0 = 1;
             scale_x = 0;
             scale_y = 0;
             payload[0] = 0;
@@ -572,8 +572,8 @@ void YukariObjectEntryView::initialize_action_entry() {
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 1) {
-            field_370 = 1;
-            field_374 = 1;
+            work_float_0 = 1;
+            work_float_1 = 1;
             scale_x = 0;
             scale_y = 0.1f;
         }
@@ -590,7 +590,7 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 6) {
             rotation_x = 85;
             rotation_z = random_float(360);
-            field_370 = random_float(20) - 10.0;
+            work_float_0 = random_float(20) - 10.0;
         }
         return;
     case 998:

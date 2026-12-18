@@ -25,7 +25,7 @@ bool CollisionContext::try_candidate_flag_outcome(
     }
     candidate->collision_result = 6;
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
-    ++fighter->field_4a6;
+    ++fighter->graze_count;
     emit_effect_at_collision_center(0x34, fighter->facing);
     reset_collision_extents();
     return true;

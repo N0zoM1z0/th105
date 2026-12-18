@@ -78,14 +78,14 @@ public:
  SakuyaObjectUpdateView *owner_character;
  SakuyaObjectUpdateView *parent_object;
  unsigned char unknown_350[0x14];
- short field_364;
- short field_366;
- short field_368;
- short field_36a;
- short field_36c;
+ short work_short_0;
+ short work_short_1;
+ short work_short_2;
+ short work_short_3;
+ short work_short_4;
  unsigned char unknown_36e[0x2];
- float field_370;
- float field_374;
+ float work_float_0;
+ float work_float_1;
 };
 
 typedef char CheckSakuyaUpdate_gravity_100[
@@ -147,19 +147,19 @@ typedef char CheckSakuyaUpdate_owner_348[
 typedef char CheckSakuyaUpdate_parent_object_34c[
     offsetof(SakuyaObjectUpdateView, parent_object) == 0x34c ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_364[
-    offsetof(SakuyaObjectUpdateView, field_364) == 0x364 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, work_short_0) == 0x364 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_366[
-    offsetof(SakuyaObjectUpdateView, field_366) == 0x366 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, work_short_1) == 0x366 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_368[
-    offsetof(SakuyaObjectUpdateView, field_368) == 0x368 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, work_short_2) == 0x368 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_36a[
-    offsetof(SakuyaObjectUpdateView, field_36a) == 0x36a ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, work_short_3) == 0x36a ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_36c[
-    offsetof(SakuyaObjectUpdateView, field_36c) == 0x36c ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, work_short_4) == 0x36c ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_370[
-    offsetof(SakuyaObjectUpdateView, field_370) == 0x370 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, work_float_0) == 0x370 ? 1 : -1];
 typedef char CheckSakuyaUpdate_field_374[
-    offsetof(SakuyaObjectUpdateView, field_374) == 0x374 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, work_float_1) == 0x374 ? 1 : -1];
 
 int __cdecl selector_random_roll(int);
 float __cdecl atan2_degrees(float,float);

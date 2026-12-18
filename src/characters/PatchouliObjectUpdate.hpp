@@ -167,15 +167,15 @@ public:
     PatchouliUpdateFighterView *owner_character;
     PatchouliObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
-    short word_368;
-    short word_36a;
-    short word_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char pad_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
 };
 
 #define PATCHOULI_UPD_CHECK(T, M, OFF) \
@@ -232,10 +232,10 @@ PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, draw_layer, 0x33c);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, spawn_params, 0x340);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, owner_character, 0x348);
 PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, parent_object, 0x34c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, word_364, 0x364);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, word_36c, 0x36c);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, field_370, 0x370);
-PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, field_378, 0x378);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, work_short_0, 0x364);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, work_short_4, 0x36c);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, work_float_0, 0x370);
+PATCHOULI_UPD_CHECK(PatchouliObjectUpdateView, work_float_2, 0x378);
 
 #undef PATCHOULI_UPD_CHECK
 

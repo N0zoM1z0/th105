@@ -95,19 +95,19 @@ public:
     PatchouliOwnerView *owner_character;
     PatchouliObjectEntryView *parent_object;
     unsigned char unknown_350[0x14];
-    short word_364;
-    short word_366;
-    short word_368;
-    short word_36a;
-    short word_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
-    float field_380;
-    short word_384;
-    short word_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 };
 
 typedef char CheckPatchouliAux_x_e8[offsetof(PatchouliAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
@@ -126,9 +126,9 @@ typedef char CheckPatchouliObj_byte_17c[offsetof(PatchouliObjectEntryView, skill
 typedef char CheckPatchouliObj_layer_33c[offsetof(PatchouliObjectEntryView, draw_layer) == 0x33c ? 1 : -1];
 typedef char CheckPatchouliObj_params_340[offsetof(PatchouliObjectEntryView, spawn_params) == 0x340 ? 1 : -1];
 typedef char CheckPatchouliObj_owner_348[offsetof(PatchouliObjectEntryView, owner_character) == 0x348 ? 1 : -1];
-typedef char CheckPatchouliObj_word_364[offsetof(PatchouliObjectEntryView, word_364) == 0x364 ? 1 : -1];
-typedef char CheckPatchouliObj_field_370[offsetof(PatchouliObjectEntryView, field_370) == 0x370 ? 1 : -1];
-typedef char CheckPatchouliObj_word_386[offsetof(PatchouliObjectEntryView, word_386) == 0x386 ? 1 : -1];
+typedef char CheckPatchouliObj_word_364[offsetof(PatchouliObjectEntryView, work_short_0) == 0x364 ? 1 : -1];
+typedef char CheckPatchouliObj_field_370[offsetof(PatchouliObjectEntryView, work_float_0) == 0x370 ? 1 : -1];
+typedef char CheckPatchouliObj_word_386[offsetof(PatchouliObjectEntryView, work_short_5) == 0x386 ? 1 : -1];
 
 int __cdecl selector_random_roll(int limit);
 float __cdecl lookup_orientation_cosine_quantized_abs(float angle);

@@ -120,12 +120,12 @@ public:
     unsigned char pad_344[0x4];
     KomachiUpdateOwnerView *owner_character;
     unsigned char pad_34c[0x18];
-    short word_364;
-    short word_366;
+    short work_short_0;
+    short work_short_1;
     unsigned char pad_368[0x8];
-    float field_370;
-    float field_374;
-    float field_378;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
 };
 
 #define KOMACHI_UPD_CHECK(T, M, OFF) \
@@ -173,11 +173,11 @@ KOMACHI_UPD_CHECK(KomachiObjectUpdateView, lifetime_330, 0x330);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, draw_layer, 0x33c);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, spawn_params, 0x340);
 KOMACHI_UPD_CHECK(KomachiObjectUpdateView, owner_character, 0x348);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, word_364, 0x364);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, word_366, 0x366);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, field_370, 0x370);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, field_374, 0x374);
-KOMACHI_UPD_CHECK(KomachiObjectUpdateView, field_378, 0x378);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, work_short_0, 0x364);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, work_short_1, 0x366);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, work_float_0, 0x370);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, work_float_1, 0x374);
+KOMACHI_UPD_CHECK(KomachiObjectUpdateView, work_float_2, 0x378);
 
 #undef KOMACHI_UPD_CHECK
 

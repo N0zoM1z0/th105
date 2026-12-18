@@ -202,12 +202,12 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
     switch (static_cast<int>(update_mode_13e)) {
     case 1: {
         float value;
-        if (ping_pong_direction_364 == 0) {
+        if (work_short_0 == 0) {
             if (ping_pong_phase_113 <= 250u) {
                 ping_pong_phase_113 += 5;
             } else {
                 ping_pong_phase_113 = 0xff;
-                ping_pong_direction_364 = 1;
+                work_short_0 = 1;
             }
         } else {
             if (ping_pong_phase_113 >= 4u) {
@@ -227,7 +227,7 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
             velocity_y = 2.0f;
         }
         *spawn_params += 3.0f;
-        spawn_phase_370 += 0.05f;
+        work_float_0 += 0.05f;
         position_x += static_cast<float>(facing) * velocity_x;
         position_y += velocity_y;
         return;
@@ -248,7 +248,7 @@ void CharacterObjectEffectEmitter::update_ping_pong_motion_and_periodic_spawn()
         return;
     }
     if (sequence_time % 2 == 0) {
-        copied_words[0] = time * spawn_rate_374 + spawn_phase_370;
+        copied_words[0] = time * work_float_1 + work_float_0;
         copied_words[1] = 1.0f;
         copied_words[2] = 1.0f;
         spawn_unparented_related_object(

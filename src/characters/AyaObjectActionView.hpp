@@ -96,19 +96,19 @@ public:
     CharacterObjectEffectEmitter *owner_character;
     CharacterObjectEffectEmitter *parent_object;
     unsigned char unknown_350[0x14];
-    short state_364;
-    short state_366;
-    short state_368;
-    short state_36a;
-    short state_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_36e[2];
-    float state_370;
-    float state_374;
-    float state_378;
-    float state_37c;
-    float state_380;
-    short state_six_counter_384;
-    short phase_counter_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 
     float &velocity_x()
     {
@@ -155,13 +155,13 @@ typedef char AyaObjectAction_fighter_owner_348_offset[
 typedef char AyaObjectAction_related_34c_offset[
     offsetof(AyaObjectActionView, parent_object) == 0x34c ? 1 : -1];
 typedef char AyaObjectAction_state_364_offset[
-    offsetof(AyaObjectActionView, state_364) == 0x364 ? 1 : -1];
+    offsetof(AyaObjectActionView, work_short_0) == 0x364 ? 1 : -1];
 typedef char AyaObjectAction_state_370_offset[
-    offsetof(AyaObjectActionView, state_370) == 0x370 ? 1 : -1];
+    offsetof(AyaObjectActionView, work_float_0) == 0x370 ? 1 : -1];
 typedef char AyaObjectAction_state_six_counter_384_offset[
-    offsetof(AyaObjectActionView, state_six_counter_384) == 0x384 ? 1 : -1];
+    offsetof(AyaObjectActionView, graze_count) == 0x384 ? 1 : -1];
 typedef char AyaObjectAction_phase_counter_386_offset[
-    offsetof(AyaObjectActionView, phase_counter_386) == 0x386 ? 1 : -1];
+    offsetof(AyaObjectActionView, work_short_5) == 0x386 ? 1 : -1];
 typedef char AyaObjectAction_prefix_size[
     sizeof(AyaObjectActionView) == 0x388 ? 1 : -1];
 

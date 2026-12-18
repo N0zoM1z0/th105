@@ -12,19 +12,19 @@ void IkuObjectEntryView::initialize_action_entry()
 {
     velocity_x = 0;
     velocity_y = 0;
-    field_370 = 0;
-    field_374 = 0;
-    field_378 = 0;
-    field_37c = 0;
-    field_384 = 0;
-    field_380 = 0;
-    field_386 = 0;
+    work_float_0 = 0;
+    work_float_1 = 0;
+    work_float_2 = 0;
+    work_float_3 = 0;
+    graze_count = 0;
+    work_float_4 = 0;
+    work_short_5 = 0;
     remaining_hits = 0;
-    field_364 = 0;
-    field_366 = 0;
-    field_368 = 0;
-    field_36a = 0;
-    field_36c = 0;
+    work_short_0 = 0;
+    work_short_1 = 0;
+    work_short_2 = 0;
+    work_short_3 = 0;
+    work_short_4 = 0;
     switch (current_action) {
     case 800:
         remaining_hits = 1;
@@ -47,7 +47,7 @@ void IkuObjectEntryView::initialize_action_entry()
             SPAWN(801, position_x, position_y, 1);
         }
         if (sequence_index == 4) {
-            field_364 = 255;
+            work_short_0 = 255;
             replace_secondary(991, 32, 30, 1, 2);
         }
         if (sequence_index == 5) {
@@ -72,9 +72,9 @@ void IkuObjectEntryView::initialize_action_entry()
         if (sequence_index == 2) {
             field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 3) {
             rotation_x = static_cast<signed char>(facing)*spawn_params[0];
@@ -88,9 +88,9 @@ void IkuObjectEntryView::initialize_action_entry()
         if (sequence_index == 5) {
             field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         return;
     }
@@ -113,7 +113,7 @@ void IkuObjectEntryView::initialize_action_entry()
         remaining_hits = 3;
         skill_index = 2;
         SELECT();
-        field_370 = 1000;
+        work_float_0 = 1000;
         if (sequence_index == 2)
             remaining_hits = 1;
         return;
@@ -143,9 +143,9 @@ void IkuObjectEntryView::initialize_action_entry()
         if (sequence_index == 2) {
             field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         return;
 
@@ -163,9 +163,9 @@ void IkuObjectEntryView::initialize_action_entry()
         if (sequence_index == 2) {
             field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         if (sequence_index == 3)
             rotation_y = 70;
@@ -177,9 +177,9 @@ void IkuObjectEntryView::initialize_action_entry()
         if (sequence_index == 5) {
             field_12c = spawn_params[0];
             if (static_cast<unsigned>(selector_random_roll(100)) <= 49)
-                field_374 = 1;
+                work_float_1 = 1;
             else
-                field_374 = -1;
+                work_float_1 = -1;
         }
         return;
     }
@@ -189,13 +189,13 @@ void IkuObjectEntryView::initialize_action_entry()
         skill_index = 6;
         SELECT();
         if (sequence_index == 0)
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
         if (sequence_index == 2) {
             remaining_hits = 1;
             scale_y = 4;
         }
         if (sequence_index == 3)
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
         if (sequence_index == 6) {
             scale_y = 30;
             payload[0] = 0;
@@ -226,7 +226,7 @@ void IkuObjectEntryView::initialize_action_entry()
             UNSPAWN(818);
         }
         if (sequence_index == 1) {
-            field_364 = 255;
+            work_short_0 = 255;
             replace_secondary(990, 15, 30, 1, 2);
         }
         if (sequence_index == 2) {
@@ -241,7 +241,7 @@ void IkuObjectEntryView::initialize_action_entry()
         }
         if (sequence_index == 4) {
             float scale = random_float(10)*static_cast<double>(0.01f);
-            field_370 = scale + 0.25;
+            work_float_0 = scale + 0.25;
             rotation_x = random_float(120) - 60.0;
             rotation_y = random_float(120) - 60.0;
         }
@@ -283,16 +283,16 @@ void IkuObjectEntryView::initialize_action_entry()
         if (sequence_index == 0)
             remaining_hits = 3;
         if (sequence_index == 1) {
-            field_370 = position_x;
-            field_374 = position_y;
-            field_378 = 1;
+            work_float_0 = position_x;
+            work_float_1 = position_y;
+            work_float_2 = 1;
         }
         if (sequence_index == 3) {
             float scale = random_float(10)*static_cast<double>(0.1f);
             scale_y = scale_x = static_cast<float>(scale + 0.5);
         }
         if (sequence_index == 4)
-            field_370 = 1;
+            work_float_0 = 1;
         if (sequence_index == 5) {
             field_12c = random_float(360);
             scale_y = scale_x = static_cast<float>(random_float(60)*static_cast<double>(0.01f) + 1.0);
@@ -308,7 +308,7 @@ void IkuObjectEntryView::initialize_action_entry()
         float payload[3];
         remaining_hits = 1;
         SELECT();
-        field_370 = 1000;
+        work_float_0 = 1000;
         if (sequence_index == 2)
             remaining_hits = 1;
         if (sequence_index == 5) {
@@ -330,7 +330,7 @@ void IkuObjectEntryView::initialize_action_entry()
         if (sequence_index == 1)
             scale_y = 4;
         if (sequence_index == 2) {
-            field_370 = 1;
+            work_float_0 = 1;
             remaining_hits = 99;
         }
         return;
@@ -400,10 +400,10 @@ void IkuObjectEntryView::initialize_action_entry()
         field_12c = spawn_params[0];
         SELECT();
         if (sequence_index == 0) {
-            field_370 = position_x;
-            field_374 = position_y;
-            field_378 = 45;
-            field_37c = spawn_params[0];
+            work_float_0 = position_x;
+            work_float_1 = position_y;
+            work_float_2 = 45;
+            work_float_3 = spawn_params[0];
             MOVE();
         }
         if (sequence_index == 2)
@@ -478,7 +478,7 @@ void IkuObjectEntryView::initialize_action_entry()
             scale_y = 4;
         }
         if (sequence_index == 2)
-            field_370 = 0.5f;
+            work_float_0 = 0.5f;
         if (sequence_index == 4) {
             scale_y = 30;
             payload[0] = 0;

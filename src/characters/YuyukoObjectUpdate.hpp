@@ -139,16 +139,16 @@ public:
     YuyukoUpdateOwnerView *owner_character;
     YuyukoObjectUpdateView *parent_object;
     unsigned char pad_350[0x14];
-    short word_364;
-    short word_366;
+    short work_short_0;
+    short work_short_1;
     unsigned char pad_368[0x4];
-    short word_36c;
+    short work_short_4;
     unsigned char pad_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
-    float field_380;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
 };
 
 #define YUYUKO_UPD_CHECK(T, M, OFF) \
@@ -205,14 +205,14 @@ YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, draw_layer, 0x33c);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, spawn_params, 0x340);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, owner_character, 0x348);
 YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, parent_object, 0x34c);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, word_364, 0x364);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, word_366, 0x366);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, word_36c, 0x36c);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, field_370, 0x370);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, field_374, 0x374);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, field_378, 0x378);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, field_37c, 0x37c);
-YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, field_380, 0x380);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, work_short_0, 0x364);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, work_short_1, 0x366);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, work_short_4, 0x36c);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, work_float_0, 0x370);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, work_float_1, 0x374);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, work_float_2, 0x378);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, work_float_3, 0x37c);
+YUYUKO_UPD_CHECK(YuyukoObjectUpdateView, work_float_4, 0x380);
 
 #undef YUYUKO_UPD_CHECK
 

@@ -56,19 +56,19 @@ public:
     unsigned char unknown_346[0x2];
     unsigned char *owner_character;
     unsigned char unknown_34c[0x18];
-    short field_364;
-    short field_366;
-    short field_368;
-    short field_36a;
-    short field_36c;
+    short work_short_0;
+    short work_short_1;
+    short work_short_2;
+    short work_short_3;
+    short work_short_4;
     unsigned char unknown_36e[0x2];
-    float field_370;
-    float field_374;
-    float field_378;
-    float field_37c;
-    float field_380;
-    short field_384;
-    short field_386;
+    float work_float_0;
+    float work_float_1;
+    float work_float_2;
+    float work_float_3;
+    float work_float_4;
+    short graze_count;
+    short work_short_5;
 };
 
 typedef char CheckSakuyaObject_x_ec[
@@ -110,29 +110,29 @@ typedef char CheckSakuyaObject_field_344[
 typedef char CheckSakuyaObject_owner_348[
     offsetof(SakuyaObjectEntryView, owner_character) == 0x348 ? 1 : -1];
 typedef char CheckSakuyaObject_field_364[
-    offsetof(SakuyaObjectEntryView, field_364) == 0x364 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_short_0) == 0x364 ? 1 : -1];
 typedef char CheckSakuyaObject_field_366[
-    offsetof(SakuyaObjectEntryView, field_366) == 0x366 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_short_1) == 0x366 ? 1 : -1];
 typedef char CheckSakuyaObject_field_368[
-    offsetof(SakuyaObjectEntryView, field_368) == 0x368 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_short_2) == 0x368 ? 1 : -1];
 typedef char CheckSakuyaObject_field_36a[
-    offsetof(SakuyaObjectEntryView, field_36a) == 0x36a ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_short_3) == 0x36a ? 1 : -1];
 typedef char CheckSakuyaObject_field_36c[
-    offsetof(SakuyaObjectEntryView, field_36c) == 0x36c ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_short_4) == 0x36c ? 1 : -1];
 typedef char CheckSakuyaObject_field_370[
-    offsetof(SakuyaObjectEntryView, field_370) == 0x370 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_float_0) == 0x370 ? 1 : -1];
 typedef char CheckSakuyaObject_field_374[
-    offsetof(SakuyaObjectEntryView, field_374) == 0x374 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_float_1) == 0x374 ? 1 : -1];
 typedef char CheckSakuyaObject_field_378[
-    offsetof(SakuyaObjectEntryView, field_378) == 0x378 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_float_2) == 0x378 ? 1 : -1];
 typedef char CheckSakuyaObject_field_37c[
-    offsetof(SakuyaObjectEntryView, field_37c) == 0x37c ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_float_3) == 0x37c ? 1 : -1];
 typedef char CheckSakuyaObject_field_380[
-    offsetof(SakuyaObjectEntryView, field_380) == 0x380 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_float_4) == 0x380 ? 1 : -1];
 typedef char CheckSakuyaObject_field_384[
-    offsetof(SakuyaObjectEntryView, field_384) == 0x384 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, graze_count) == 0x384 ? 1 : -1];
 typedef char CheckSakuyaObject_field_386[
-    offsetof(SakuyaObjectEntryView, field_386) == 0x386 ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, work_short_5) == 0x386 ? 1 : -1];
 
 int __cdecl selector_random_roll(int limit);
 float __cdecl atan2_degrees(float y, float x);
