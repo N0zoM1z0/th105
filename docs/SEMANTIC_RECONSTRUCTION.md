@@ -30,8 +30,7 @@ it reaches another manager. Priorities, in order:
    Rename the alias onto its owner, or give the view its real owner type.
 2. **Overlay views.** Replace a `*View` by its real owner type once the
    owner is established. Most views are per-file partial layouts of the
-   fighter object (`Fighter`, `Character`, `CharacterEx` and the roster
-   classes); one canonical declaration is the goal.
+   fighter object (`Character`, `CharacterEx` and the roster classes).
 3. **Address-named identifiers.** Rename when producers and consumers support a
    role; keep the address in a declaration comment.
 4. **Offset-named members.** One owner and field family at a time.

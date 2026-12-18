@@ -702,3 +702,33 @@ but changed LTCG register allocation in `CProfileDeckEdit::update`.
 
 Oracles: game bodies unchanged; 293 affected units replay exact; the audits
 pass. Fighter and Character now share the layout from +0x158 on.
+
+### Fighter is Character — 2026-12-18
+
+Question: is the `Fighter` overlay a second declaration of `Character`?
+
+Observed: after the previous steps the two agree field for field. The VC8
+layout reports give the same offsets from +0x158 to the end (0x730), and
+below +0x158 `Character`'s bases declare what Fighter left as unknown
+bytes (position, velocity, facing, the `Environment` tag at +0x130, the
+current action). The target's RTTI names the class `Character`.
+
+Change: `struct Fighter` is gone. Its 38 methods are declared on
+`Character`; every source spells the type `Character`, and decorated names
+changed from `PAUFighter@` to `PAVCharacter@` (class, not struct) and from
+`@Fighter@` to `@Character@`, as did the ledger keys. `Collision.hpp`
+includes `Character.hpp`; `FighterPhaseRenderState.hpp` includes
+`engine/Sprite.hpp` so that `Character.hpp` no longer reaches back into
+`Collision.hpp`. Fighter's names that `Character` lacked were taken over
+(`byte_47f`, `byte_480`, `field_644`, `field_648`, `statistic_enable_655`);
+`record_key_330` became `character_key_330`.
+
+Two smaller owners closed on the way:
+- The weather announcements and the shared pair setter belong to the RTTI
+  class `Environment`, the empty base at +0x130. `BattleEnvironment` is
+  now only the views' 12-byte stand-in, derived from `Environment`.
+- `FighterMotionResetView::Fighter_zero_velocity_acceleration` is
+  `Character::zero_velocity_acceleration`.
+
+Oracles: game bodies unchanged; all 810 exact units replay exact; the
+binding and vtable audits pass.

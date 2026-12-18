@@ -3,7 +3,7 @@
 namespace th105 {
 
 // This is intentionally a narrow view.  The target only proves that every
-// Fighter has an owned-object manager pointer at +0x658, and that the
+// Character has an owned-object manager pointer at +0x658, and that the
 // manager's vtable slot +0x04 consumes this exact request shape.
 struct FighterOwnedObjectSpawnView;
 

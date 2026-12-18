@@ -30,8 +30,8 @@ struct InfoDesignNormalRenderView {
 };
 struct NormalSceneRendererProfileView {
     unsigned char reserved_000[0x0c];
-    Fighter *fighter_0c;
-    Fighter *fighter_10;
+    Character *fighter_0c;
+    Character *fighter_10;
 };
 struct NetworkProfileRenderView {
     unsigned char reserved_000[0x24];
@@ -45,7 +45,7 @@ struct PlayerSlotNormalRenderView {
 };
 extern NormalSceneRendererProfileView *g_scene_renderer;
 
-static __forceinline bool hide_profile(Fighter *fighter)
+static __forceinline bool hide_profile(Character *fighter)
 {
     return reinterpret_cast<unsigned char *>(fighter)[0x72c] != 0;
 }

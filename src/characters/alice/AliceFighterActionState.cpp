@@ -194,7 +194,7 @@ typedef char check_field_7b0[offsetof(AliceFighterActionStateView,field_7b0)==0x
 typedef char check_field_7c0[offsetof(AliceFighterActionStateView,field_7c0)==0x7c0?1:-1];
 typedef char check_byte_7d0[offsetof(AliceFighterActionStateView,byte_7d0)==0x7d0?1:-1];
 }
-// JP1.06a Alice Fighter +0x28 root; offsets retain descriptive names where semantics are unknown.
+// JP1.06a Alice Character +0x28 root; offsets retain descriptive names where semantics are unknown.
 // See docs/ALICE_FIGHTER_UPDATE_2026_10_25.md.
 
 namespace th105 {

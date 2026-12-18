@@ -13,7 +13,7 @@ struct FighterActionView {
     virtual void set_action(int action);
 };
 
-typedef void (__thiscall *SetFighterAction)(Fighter *fighter, int action);
+typedef void (__thiscall *SetFighterAction)(Character *fighter, int action);
 
 } // namespace
 
@@ -21,13 +21,13 @@ int __cdecl selector_random_roll(int limit);
 
 bool __fastcall is_state_13c_below_32(void *raw_fighter)
 {
-    Fighter *fighter = static_cast<Fighter *>(raw_fighter);
+    Character *fighter = static_cast<Character *>(raw_fighter);
     return fighter->current_action < 0x32;
 }
 
 void __fastcall update_common_fighter_state_window(void *raw_fighter)
 {
-    Fighter *fighter = static_cast<Fighter *>(raw_fighter);
+    Character *fighter = static_cast<Character *>(raw_fighter);
     if ((fighter->attack_state.collision_frame->flags_4c & 0x100000) != 0 ||
         fighter->limit >= 100 ||
         fighter->attack_state.health <= 0 ||

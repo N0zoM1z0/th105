@@ -1,6 +1,6 @@
 namespace th105 {
 
-// The common Fighter prefix ends at +0x7A4.  Character vtable slot 17 resets
+// The common Character prefix ends at +0x7A4.  Character vtable slot 17 resets
 // the derived tail around the already-exact shared reset at 0x004776D0.
 struct FighterResetBaseView {
     unsigned char unknown_000[0x138];

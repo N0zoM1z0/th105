@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 namespace th105 {
-// Pointer-only call view; never instantiate/embed a recovered full Fighter.
+// Pointer-only call view; never instantiate/embed a recovered full Character.
 class YuyukoActionEntryView {
 public:
     virtual void slot00();

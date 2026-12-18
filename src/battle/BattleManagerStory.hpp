@@ -22,7 +22,7 @@ struct CBattleManagerStory : CBattleManagerBase {
     virtual int run_180_frame_pipeline();
     virtual int run_info_phase_pipeline();
     virtual int constant_one();
-    virtual void mark_terminal_pending_if_state_not_3_472490(Fighter *fighter);
+    virtual void mark_terminal_pending_if_state_not_3_472490(Character *fighter);
     virtual void post_pipeline_slot_30();
     virtual void transition_slot_34(int phase);
     virtual void render_battle();

@@ -3,14 +3,14 @@
 namespace th105 {
 
 namespace {
-short &fighter_short_at(Fighter *fighter, unsigned offset)
+short &fighter_short_at(Character *fighter, unsigned offset)
 {
     return *reinterpret_cast<short *>(
         reinterpret_cast<unsigned char *>(fighter) + offset);
 }
 }
 
-void __fastcall reset_fighter_round_counters(Fighter *fighter)
+void __fastcall reset_fighter_round_counters(Character *fighter)
 {
     fighter->max_spirit = 1000;
     fighter->spirit = 1000;

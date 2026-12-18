@@ -17,7 +17,11 @@ struct BattleObjectManagerPairView {
 
 extern BattleObjectManagerPairView *g_battle_object_manager;
 
-void BattleEnvironment::announce_weather(int value)
+} // namespace th105
+
+using namespace th105;
+
+void Environment::announce_weather(int value)
 {
     g_announced_weather = value;
     g_info_effect_emitter->emit_effect(
@@ -25,7 +29,7 @@ void BattleEnvironment::announce_weather(int value)
     g_event_effect_state->set_event_id(value);
 }
 
-void BattleEnvironment::announce_weather_forecast(int event_id)
+void Environment::announce_weather_forecast(int event_id)
 {
     if (event_id == 16)
         return;
@@ -39,12 +43,10 @@ void BattleEnvironment::announce_weather_forecast(int event_id)
         1);
 }
 
-void *BattleEnvironment::set_global_pair(float first, float second)
+void *Environment::set_global_pair(float first, float second)
 {
     BattleObjectManagerPairView *const result = g_battle_object_manager;
     result->shared_first = first;
     g_battle_object_manager->shared_second = second;
     return result;
 }
-
-} // namespace th105

@@ -27,7 +27,7 @@ void AnimationSequenceObjectView::forward_hit_quantity(
     reinterpret_cast<CollisionContext *>(g_scene_renderer)->
         apply_forwarded_quantity_to_pair(
             reinterpret_cast<AttackCandidate *>(this),
-            reinterpret_cast<Fighter *>(opponent),
+            reinterpret_cast<Character *>(opponent),
             quantity,
             scalar_per_thousand,
             forwarded_counter_delta,

@@ -1,5 +1,5 @@
 #include "characters/udonge/UdongeActionState.hpp"
-// Canonical JP1.06a 0x005BFD50 Udonge Fighter +0x28 action-state root.
+// Canonical JP1.06a 0x005BFD50 Udonge Character +0x28 action-state root.
 // See docs/UDONGE_ACTION_STATE_2026_10_28.md.
 
 namespace th105 {

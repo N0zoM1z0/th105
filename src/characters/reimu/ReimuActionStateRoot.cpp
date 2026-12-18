@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-// Natural C++ reconstruction of the Reimu Fighter +0x28 action-state root (0x00478FA0).
+// Natural C++ reconstruction of the Reimu Character +0x28 action-state root (0x00478FA0).
 // Exact canonical VC8 SP1 replay over the 81,550-byte callable and 82,924-byte switch envelope.
 void ReimuActionStatePreludeView::run_action_dispatch_root()
 {

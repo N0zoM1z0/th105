@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 namespace th105 {
-// Pointer-only views: neither the scratch prefix nor full Fighter is instantiated.
+// Pointer-only views: neither the scratch prefix nor full Character is instantiated.
 // Numeric states and original nominal class/TU details remain provisional.
 struct YukariEntryScratchView { void reset(); };
 class YukariActionEntryView {

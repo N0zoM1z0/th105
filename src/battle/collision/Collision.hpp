@@ -9,10 +9,11 @@
 #include "battle/spell/SpellData.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/animation/AttackObject.hpp"
+#include "characters/Character.hpp"
 
 namespace th105 {
 
-struct Fighter;
+class Character;
 struct ActorPosition;
 struct LocalAabb;
 struct CollisionAabb;
@@ -70,9 +71,9 @@ struct AttackCandidate {
     unsigned char unknown_105[0x53];
     PatRecord88 *collision_frame;
     unsigned char unknown_15c[0x0c];
-    Fighter *owner_fighter;
-    Fighter *related_object;
-    Fighter *related_fighter_170;
+    Character *owner_fighter;
+    Character *related_object;
+    Character *related_fighter_170;
     unsigned char unknown_174[0x08];
     signed char skill_index;
     unsigned char unknown_17d[0x03];
@@ -155,205 +156,18 @@ struct FighterSequenceController {
     void enqueue_record(const FighterSequenceSlot *record);
 };
 
-struct Fighter {
-    unsigned char unknown_000[0xec];
-    float position_x;
-    float position_y;
-    float velocity_x;
-    float velocity_y;
-    float acceleration_x;
-    float acceleration_y;
-    signed char facing;
-    unsigned char unknown_105[0x2b];
-    BattleEnvironment environment;
-    short current_action;
-    unsigned char unknown_13e[0x1a];
-    ::AttackObjectState attack_state;
-    int record_key_330;
-    signed char player_index;
-    unsigned char unknown_335[0x147];
-    short health_bar_target;
-    unsigned char landing_slide;
-    unsigned char byte_47f;
-    unsigned char byte_480;
-    unsigned char unknown_481;
-    short spirit;
-    short max_spirit;
-    short spirit_regen_delay;
-    short accumulated_counter_488;
-    unsigned short pending_time_stop;
-    short time_stop;
-    short guard_disabled_time;
-    unsigned char hit_by_melee;
-    unsigned char combo_modifiers;
-    unsigned char unknown_492[0x02];
-    float combo_rate;
-    short combo_hits;
-    short combo_damage;
-    short combo_limit;
-    short untech_time;
-    short value_4a0;
-    short limit;
-    short field_4a4;
-    short graze_count;
-    short melee_invulnerable_time;
-    short grab_invulnerable_time;
-    short bullet_invulnerable_time;
-    short graze_time;
-    short gate_4b0;
-    short weather_seal_time;
-    short gate_4b4;
-    unsigned char trigger_4b6;
-    unsigned char unknown_4b7;
-    int weather;
-    float attack_multiplier;
-    float damage_taken_multiplier;
-    float threshold_scale_4c4;
-    float source_modifier_4c8;
-    float source_modifier_4cc;
-    float card_gain_multiplier;
-    float factor_4d4;
-    float scale_4d8;
-    float x_scale_4dc;
-    float y_scale_4e0;
-    unsigned char gate_4e4;
-    unsigned char unknown_4e5;
-    unsigned char gate_4e6;
-    unsigned char unknown_4e7;
-    signed char terminal_delay;
-    unsigned char terminal_pending;
-    unsigned char state_4ea;
-    unsigned char terminal_finalize;
-    unsigned char unknown_4ec;
-    unsigned char gate_4ed;
-    unsigned char unknown_4ee[0x02];
-    SpellDeck spell_deck;
-    short card_gauge;
-    signed char hand_count;
-    signed char hand_size;
-    std::deque<FighterSequenceSlot> hand;
-    unsigned char unknown_570[0x94];
-    signed char skill_levels[0x20];
-    signed char skill_card_levels[4][4];
-    unsigned char unknown_634[0x10];
-    int field_644;
-    int field_648;
-    int statistic_candidate;
-    int post_advance_value;
-    unsigned char byte_654;
-    unsigned char statistic_enable_655;
-    unsigned char unknown_656[0x02];
-    void *object_manager;
-    unsigned char groups_65c[0x14];
-    unsigned field_670;
-    unsigned char phase_674[0x14];
-    unsigned char field_688;
-    unsigned char unknown_689[3];
-    unsigned char textures_68c[0x14];
-    short word_6a0;
-    unsigned char byte_6a2;
-    unsigned char byte_6a3;
-    float body_overlap_x;
-    float body_overlap_y;
-    float corner_pushback;
-    void *input_binding;
-    int input_horizontal;
-    int input_vertical;
-    int input_a;
-    int input_b;
-    int input_c;
-    int input_d;
-    int input_ab;
-    int input_bc;
-    FighterInputSnapshotValues previous_input;
-
-    void dispatch_indexed_sequence_window(
-        signed char relative_index,
-        int outcome,
-        int source_token);
-    unsigned char rotate_front_spell_sequence_entry_to_back();
-    int released_a;
-    int released_b;
-    int released_c;
-    int released_d;
-    int released_ab;
-    int released_bc;
-    signed char snapshot_timer_70c;
-    unsigned char unknown_70d[0x17];
-    int primary_command_flags;
-    int secondary_command_flags;
-    signed char fighter_category;
-
-    void consume_spirit(short amount, int floor_value);
-    void add_card_gauge(short amount);
-    void reduce_card_gauge(short amount);
-    void emit_fighter_effect_433cc0(
-        short effect_code,
-        float x,
-        float y,
-        unsigned char direction,
-        int trailing_value);
-    void advance_fighter_sequence_55c();
-    void finalize_sequence_entry_45bb10(int index);
-    void reset_for_roster(Fighter *other);
-    void copy_action_word_176_to_174();
-    void advance_secondary_event_effect_cycle();
-    void update_scripted_input_state();
-    bool is_front_sequence_entry_ready_55a(signed char index);
-    unsigned char consume_spell_sequence_entry();
-    void prepare_next_spell_sequence_entry();
-    void set_pending_gate_48a(short value);
-    void update_cpu_input();
-    int reset_input_snapshot();
-    Fighter *initialize_fighter_base_from_setup(const MatchSetup::Side *setup);
-    void initialize_fighter_battle_state();
-    void load_pat_data_and_palette_resources();
-    void load_indexed_character_wave_resources();
-    void initialize_fighter_spell_resources();
-    void crush_spirit_orbs(char count);
-    unsigned char try_dispatch_signed_gate_actions_208_210();
-    unsigned char try_dispatch_flagged_gate_actions_220_224();
-    unsigned char try_dispatch_flagged_gate_actions_225_226();
-    void set_action_and_finalize_command(int action_id, int window_value);
-    short lookup_command_gate_value(short command_key);
-    unsigned char try_dispatch_threshold_gated_actions_208_210(
-        int window_value,
-        int bypass_window_gate);
-    unsigned char try_dispatch_mirrored_gate_actions_200_201(
-        int window_value,
-        int action_201_override);
-    unsigned char try_dispatch_action_202(
-        int window_value,
-        int bypass_window_gate,
-        int repeat_limit,
-        int same_action_minimum);
-    unsigned char try_dispatch_action_203(
-        int window_value,
-        int bypass_window_gate,
-        int repeat_limit,
-        int same_action_minimum);
-    unsigned char try_dispatch_action_214_with_direction_angle(
-        int window_value,
-        int bypass_window_gate,
-        int maximum_count);
-    unsigned char try_dispatch_front_word_actions_690_696(
-        int window_value);
-    int select_outcome_path_from_frame_flags(unsigned frame_flags);
-    signed char classify_fighter_x_boundary();
-    int test_proposed_x_against_stage_height(float delta_x);
-};
 
 typedef char Fighter_spell_owner_layout[
     sizeof(SpellDeck) == 0x68 &&
-    offsetof(Fighter, spell_deck) == 0x4f0 &&
-    offsetof(Fighter, card_gauge) == 0x558 &&
-    offsetof(Fighter, hand) == 0x55c ? 1 : -1];
+    offsetof(Character, spell_deck) == 0x4f0 &&
+    offsetof(Character, card_gauge) == 0x558 &&
+    offsetof(Character, hand) == 0x55c ? 1 : -1];
 
-bool __fastcall update_fighter_facing_from_other_x(Fighter *fighter);
+bool __fastcall update_fighter_facing_from_other_x(Character *fighter);
 
 struct CollisionContext {
     unsigned char unknown_00[0x0c];
-    Fighter *fighters[2];
+    Character *fighters[2];
     unsigned char unknown_14[0x08];
     // Running intersection bounds in collision coordinates.
     int overlap_left;
@@ -389,10 +203,10 @@ struct CollisionContext {
         const struct ShapeWords *second_descriptor);
     bool try_frame_flag_pair_outcome(
         AttackCandidate *candidate,
-        Fighter *fighter);
+        Character *fighter);
     bool try_candidate_flag_outcome(
         AttackCandidate *candidate,
-        Fighter *fighter);
+        Character *fighter);
     void emit_effect_at_collision_center(short effect_code, unsigned char direction);
     int test_descriptor_point_inside(
         const struct CollisionAabb *aabb,
@@ -426,26 +240,26 @@ struct CollisionContext {
     void resolve_group_b_object_clash(
         CollisionObject *left,
         CollisionObject *right);
-    void reset_hit_exchange_scratch(Fighter *owner, Fighter *fighter);
+    void reset_hit_exchange_scratch(Character *owner, Character *fighter);
     void apply_terminal_outcome(
         AttackCandidate *candidate,
-        Fighter *fighter);
-    bool try_outcome_path_a(AttackCandidate *candidate, Fighter *fighter);
-    bool try_outcome_path_b(AttackCandidate *candidate, Fighter *fighter);
-    bool dispatch_outcome_path(AttackCandidate *candidate, Fighter *fighter);
+        Character *fighter);
+    bool try_outcome_path_a(AttackCandidate *candidate, Character *fighter);
+    bool try_outcome_path_b(AttackCandidate *candidate, Character *fighter);
+    bool dispatch_outcome_path(AttackCandidate *candidate, Character *fighter);
     void resolve_general_attack_hit(
         AttackCandidate *candidate,
-        Fighter *fighter);
+        Character *fighter);
     void apply_forwarded_quantity_to_pair(
         AttackCandidate *candidate,
-        Fighter *fighter,
+        Character *fighter,
         int quantity,
         int scalar_per_thousand,
         short forwarded_counter_delta,
         signed char use_dynamic_scalar);
     void resolve_attack_candidate_against_fighter(
         AttackCandidate *candidate,
-        Fighter *fighter);
+        Character *fighter);
     void resolve_attacks_on_objects();
     void resolve_object_clashes();
     void resolve_fighter_body_collision();
@@ -467,18 +281,18 @@ struct EffectSink {
     virtual void unknown_14();
     virtual void phase_18(int value);
     virtual void unknown_1c();
-    virtual void publish_roster_fighter_20(Fighter *fighter);
+    virtual void publish_roster_fighter_20(Character *fighter);
 };
 
 extern EffectSink *g_effect_sink;
 
 void __fastcall reset_fighter_fields_6bc_728(CollisionContext *context);
 void __fastcall reset_fighter_fields_6b4_728(CollisionContext *context);
-bool __fastcall is_state_13c_in_32_95(Fighter *fighter);
-int __fastcall is_state_13c_in_96_c7(Fighter *fighter);
-int __fastcall is_positive_y_and_state_window(Fighter *fighter);
-float __fastcall stage_surface_height_at_x(Fighter *fighter);
-int __fastcall is_y_at_or_below_stage_surface(Fighter *fighter);
+bool __fastcall is_state_13c_in_32_95(Character *fighter);
+int __fastcall is_state_13c_in_96_c7(Character *fighter);
+int __fastcall is_positive_y_and_state_window(Character *fighter);
+float __fastcall stage_surface_height_at_x(Character *fighter);
+int __fastcall is_y_at_or_below_stage_surface(Character *fighter);
 void dispatch_indexed_event(unsigned index);
 void __fastcall prepare_collision_geometry_from_frame(void *object);
 

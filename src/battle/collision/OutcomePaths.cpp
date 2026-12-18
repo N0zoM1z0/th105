@@ -13,13 +13,13 @@ struct FighterVirtualView {
     virtual void set_action(short action);
 };
 
-void set_fighter_action(Fighter *fighter, short action)
+void set_fighter_action(Character *fighter, short action)
 {
     reinterpret_cast<FighterVirtualView *>(fighter)->set_action(action);
 }
 
 
-__forceinline void reset_fighter_action_scratch_after_outcome(Fighter *fighter)
+__forceinline void reset_fighter_action_scratch_after_outcome(Character *fighter)
 {
     reinterpret_cast<FighterActionScratch *>(
         reinterpret_cast<unsigned char *>(fighter) + 4)
@@ -30,7 +30,7 @@ __forceinline void reset_fighter_action_scratch_after_outcome(Fighter *fighter)
 
 bool CollisionContext::try_outcome_path_a(
     AttackCandidate *candidate,
-    Fighter *fighter)
+    Character *fighter)
 {
     AttackCandidateFrame *frame = candidate->prepared_frame;
     if (is_state_13c_in_32_95(fighter) == 0 && fighter->field_4a4 == 0) {
@@ -92,7 +92,7 @@ bool CollisionContext::try_outcome_path_a(
 
 bool CollisionContext::try_outcome_path_b(
     AttackCandidate *candidate,
-    Fighter *fighter)
+    Character *fighter)
 {
     AttackCandidateFrame *frame = candidate->prepared_frame;
     if (is_state_13c_in_32_95(fighter) == 0 && fighter->field_4a4 == 0) {
@@ -156,7 +156,7 @@ bool CollisionContext::try_outcome_path_b(
 
 bool CollisionContext::dispatch_outcome_path(
     AttackCandidate *candidate,
-    Fighter *fighter)
+    Character *fighter)
 {
     switch (fighter->select_outcome_path_from_frame_flags(
         candidate->prepared_frame->flags_50)) {

@@ -4,10 +4,10 @@
 
 namespace th105 {
 
-struct Fighter;
+class Character;
 
-float __fastcall stage_surface_height_at_x(Fighter *fighter);
-int __fastcall is_y_at_or_below_stage_surface(Fighter *fighter);
+float __fastcall stage_surface_height_at_x(Character *fighter);
+int __fastcall is_y_at_or_below_stage_surface(Character *fighter);
 void dispatch_indexed_event(unsigned index);
 
 class FighterLandingTransitionView {
@@ -57,7 +57,7 @@ typedef char FighterLanding_response_y_offset[
 
 unsigned char FighterLandingTransitionView::resolve_stage_surface_landing_transition()
 {
-    Fighter *const fighter = reinterpret_cast<Fighter *>(this);
+    Character *const fighter = reinterpret_cast<Character *>(this);
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter)))
         return 0;
 
@@ -105,7 +105,7 @@ unsigned char FighterLandingTransitionView::resolve_stage_surface_landing_transi
 
 int FighterLandingTransitionView::has_crossed_stage_surface_while_descending()
 {
-    Fighter *const fighter = reinterpret_cast<Fighter *>(this);
+    Character *const fighter = reinterpret_cast<Character *>(this);
     return static_cast<double>(position_y) <= stage_surface_height_at_x(fighter)
         && velocity_y < 0.0f;
 }

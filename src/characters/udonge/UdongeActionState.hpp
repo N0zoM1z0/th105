@@ -14,7 +14,7 @@ float __fastcall udonge_surface(UdongeActionStateView *);
 unsigned char __fastcall udonge_on_surface(UdongeActionStateView *);
 struct UdongeActionScratch { void reset(); };
 
-// Partial receiver; never instantiate as a recovered complete Fighter.
+// Partial receiver; never instantiate as a recovered complete Character.
 class UdongeActionStateView {
 public:
     virtual void scalar_delete_slot_00();

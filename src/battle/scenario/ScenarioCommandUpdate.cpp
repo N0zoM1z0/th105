@@ -41,7 +41,7 @@ namespace th105 {
 
 extern int g_pair_state;
 
-// The roster's primary animation slots precede these shared Fighter slots.
+// The roster's primary animation slots precede these shared Character slots.
 class ScenarioCharacterView : public AnimationSequenceObjectView {
 public:
     virtual void update_shared_state_slot();
@@ -68,8 +68,8 @@ static __forceinline ScenarioCharacterView *scenario_character(int slot)
 static __forceinline void scenario_prepare_fighter(ScenarioCharacterView *fighter)
 {
     fighter->reset_character_state();
-    reinterpret_cast<Fighter *>(fighter)->reset_for_roster(
-        reinterpret_cast<Fighter *>(scenario_character(0)));
+    reinterpret_cast<Character *>(fighter)->reset_for_roster(
+        reinterpret_cast<Character *>(scenario_character(0)));
 }
 
 // The synchronization state still exposes a layout view of the native deque.

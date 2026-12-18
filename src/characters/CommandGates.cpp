@@ -5,11 +5,11 @@
 
 namespace th105 {
 
-void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
+void __fastcall initialize_fighter_phase_631e0(Character *fighter);
 
 namespace {
 
-typedef void (__thiscall *SetFighterAction)(Fighter *, int);
+typedef void (__thiscall *SetFighterAction)(Character *, int);
 
 struct FighterActionRepeatView {
     virtual void slot_00();
@@ -19,24 +19,24 @@ struct FighterActionRepeatView {
     unsigned char repeat_count;
 };
 
-__forceinline void set_fighter_action(Fighter *fighter, int action)
+__forceinline void set_fighter_action(Character *fighter, int action)
 {
     void **const vtable = *reinterpret_cast<void ***>(fighter);
     reinterpret_cast<SetFighterAction>(vtable[2])(fighter, action);
 }
 
-__forceinline int &field_int(Fighter *fighter, unsigned offset)
+__forceinline int &field_int(Character *fighter, unsigned offset)
 {
     return *reinterpret_cast<int *>(
         reinterpret_cast<unsigned char *>(fighter) + offset);
 }
 
-__forceinline unsigned char &field_byte(Fighter *fighter, unsigned offset)
+__forceinline unsigned char &field_byte(Character *fighter, unsigned offset)
 {
     return *(reinterpret_cast<unsigned char *>(fighter) + offset);
 }
 
-__forceinline float &field_float(Fighter *fighter, unsigned offset)
+__forceinline float &field_float(Character *fighter, unsigned offset)
 {
     return *reinterpret_cast<float *>(
         reinterpret_cast<unsigned char *>(fighter) + offset);
@@ -44,7 +44,7 @@ __forceinline float &field_float(Fighter *fighter, unsigned offset)
 
 } // namespace
 
-unsigned char Fighter::try_dispatch_signed_gate_actions_208_210()
+unsigned char Character::try_dispatch_signed_gate_actions_208_210()
 {
     if (input_vertical < 0) {
         int const product =
@@ -68,7 +68,7 @@ unsigned char Fighter::try_dispatch_signed_gate_actions_208_210()
     return 0;
 }
 
-unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
+unsigned char Character::try_dispatch_flagged_gate_actions_220_224()
 {
     if ((field_int(this, 0x724) & 0x20) == 0 ||
         field_byte(this, 0x75a) != 0 ||
@@ -118,7 +118,7 @@ positive_success:
     return 1;
 }
 
-unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
+unsigned char Character::try_dispatch_flagged_gate_actions_225_226()
 {
     if ((field_int(this, 0x724) & 0x20) != 0 &&
         field_byte(this, 0x75a) == 0 &&
@@ -145,7 +145,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
     return 0;
 }
 
-void Fighter::set_action_and_finalize_command(
+void Character::set_action_and_finalize_command(
     int action_id,
     int window_value)
 {
@@ -158,7 +158,7 @@ void Fighter::set_action_and_finalize_command(
         reinterpret_cast<unsigned char *>(this) + 0x12c) = 0.0f;
 }
 
-short Fighter::lookup_command_gate_value(short command_key)
+short Character::lookup_command_gate_value(short command_key)
 {
     int const signed_command_key = command_key;
     return (*reinterpret_cast<CommandGateMap **>(
@@ -166,7 +166,7 @@ short Fighter::lookup_command_gate_value(short command_key)
             signed_command_key)->second->field_10;
 }
 
-unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
+unsigned char Character::try_dispatch_threshold_gated_actions_208_210(
     int window_value,
     int bypass_window_gate)
 {
@@ -221,7 +221,7 @@ unsigned char Fighter::try_dispatch_threshold_gated_actions_208_210(
     return 0;
 }
 
-unsigned char Fighter::try_dispatch_mirrored_gate_actions_200_201(
+unsigned char Character::try_dispatch_mirrored_gate_actions_200_201(
     int window_value,
     int action_201_override)
 {
@@ -259,7 +259,7 @@ unsigned char Fighter::try_dispatch_mirrored_gate_actions_200_201(
     return 0;
 }
 
-unsigned char Fighter::try_dispatch_action_202(
+unsigned char Character::try_dispatch_action_202(
     int window_value,
     int bypass_window_gate,
     int repeat_limit,
@@ -296,7 +296,7 @@ unsigned char Fighter::try_dispatch_action_202(
     return 1;
 }
 
-unsigned char Fighter::try_dispatch_action_203(
+unsigned char Character::try_dispatch_action_203(
     int window_value,
     int bypass_window_gate,
     int repeat_limit,
@@ -333,7 +333,7 @@ unsigned char Fighter::try_dispatch_action_203(
     return 1;
 }
 
-unsigned char Fighter::try_dispatch_action_214_with_direction_angle(
+unsigned char Character::try_dispatch_action_214_with_direction_angle(
     int window_value,
     int bypass_window_gate,
     int maximum_count)
@@ -399,7 +399,7 @@ unsigned char Fighter::try_dispatch_action_214_with_direction_angle(
     return 1;
 }
 
-unsigned char Fighter::try_dispatch_front_word_actions_690_696(
+unsigned char Character::try_dispatch_front_word_actions_690_696(
     int window_value)
 {
     PatGroup *found =

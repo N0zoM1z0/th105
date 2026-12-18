@@ -16,7 +16,7 @@ float __fastcall suika_surface(SuikaActionStateView *);
 unsigned char __fastcall suika_on_surface(SuikaActionStateView *);
 struct SuikaActionScratch { void reset(); void oriented_components(float, float); };
 
-// Partial receiver; never instantiate as a recovered complete Fighter.
+// Partial receiver; never instantiate as a recovered complete Character.
 class SuikaActionStateView {
 public:
     virtual void scalar_delete_slot_00();

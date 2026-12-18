@@ -29,7 +29,7 @@ typedef char CheckField6b4[(offsetof(FighterMovementActionStateView, input_horiz
 
 void FighterMovementActionStateView::update_movement_action_state()
 {
-    Fighter *fighter = reinterpret_cast<Fighter *>(this);
+    Character *fighter = reinterpret_cast<Character *>(this);
     if (static_cast<unsigned char>(is_y_at_or_below_stage_surface(fighter))) {
         repeat_47f = 0;
         repeat_480 = 0;

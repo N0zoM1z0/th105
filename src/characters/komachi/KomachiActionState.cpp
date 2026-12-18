@@ -1,6 +1,6 @@
 #include "characters/komachi/KomachiActionState.hpp"
 #include "battle/GlobalBattlePairState.hpp"
-// Canonical JP1.06a 0x005E20E0 Komachi Fighter +0x28 action-state root.
+// Canonical JP1.06a 0x005E20E0 Komachi Character +0x28 action-state root.
 // See docs/KOMACHI_ACTION_STATE_2026_10_28.md.
 namespace th105 {
 void KomachiActionStateView::dispatch_action_state_vslot28() {

@@ -2,13 +2,13 @@
 
 namespace th105 {
 
-void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
+void __fastcall initialize_fighter_phase_631e0(Character *fighter);
 
 namespace {
 
-typedef void (__thiscall *SetFighterAction)(Fighter *, int);
+typedef void (__thiscall *SetFighterAction)(Character *, int);
 
-__forceinline void call_fighter_vslot(Fighter *fighter, int slot, int value)
+__forceinline void call_fighter_vslot(Character *fighter, int slot, int value)
 {
     void **const vtable = *reinterpret_cast<void ***>(fighter);
     reinterpret_cast<SetFighterAction>(vtable[slot])(fighter, value);

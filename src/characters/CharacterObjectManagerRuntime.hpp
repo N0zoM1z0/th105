@@ -8,7 +8,7 @@
 namespace th105 {
 
 // Narrow target-backed views for the shared runtime lane behind all fifteen
-// CharacterObjectManager<Fighter,Object> specializations.  The polymorphic
+// CharacterObjectManager<Character,Object> specializations.  The polymorphic
 // animation base is primary at +0x000; the non-polymorphic handle state is
 // consequently placed at +0x330 by VC8 despite being the second declared
 // physical region in the original hierarchy.

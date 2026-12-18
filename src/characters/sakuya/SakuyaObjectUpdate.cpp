@@ -20,14 +20,14 @@ namespace th105 {
 #define PARENTED(a,l,c) spawn_parented(a,position_x,position_y,static_cast<unsigned char>(facing),l,WORDS(payload),c)
 #define random_float(limit) static_cast<float>(static_cast<unsigned>(selector_random_roll(limit)))
 
-typedef char CheckSakuyaOwnerHealth[offsetof(Fighter, attack_state.health) == 0x174 ? 1 : -1];
-typedef char CheckSakuyaOwnerGate[offsetof(Fighter, time_stop) == 0x48c ? 1 : -1];
+typedef char CheckSakuyaOwnerHealth[offsetof(Character, attack_state.health) == 0x174 ? 1 : -1];
+typedef char CheckSakuyaOwnerGate[offsetof(Character, time_stop) == 0x48c ? 1 : -1];
 typedef char CheckSakuyaOwnerScalarModifiers[
-    offsetof(Fighter, skill_levels) == 0x604 ? 1 : -1];
+    offsetof(Character, skill_levels) == 0x604 ? 1 : -1];
 
-static __forceinline const Fighter &fighter_of(const SakuyaObjectUpdateView *owner)
+static __forceinline const Character &fighter_of(const SakuyaObjectUpdateView *owner)
 {
- return *reinterpret_cast<const Fighter *>(owner);
+ return *reinterpret_cast<const Character *>(owner);
 }
 
 __forceinline void SakuyaObjectUpdateView::advance_orbit()

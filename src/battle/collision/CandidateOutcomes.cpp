@@ -4,7 +4,7 @@ namespace th105 {
 
 bool CollisionContext::try_candidate_flag_outcome(
     AttackCandidate *candidate,
-    Fighter *fighter)
+    Character *fighter)
 {
     const unsigned flags = candidate->prepared_frame->flags_50;
     if ((flags & 0x00400000) == 0) {

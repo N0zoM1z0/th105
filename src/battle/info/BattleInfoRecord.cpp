@@ -91,7 +91,7 @@ void StoryInfoRecord80::initialize_story(
     upper_design->bind_object_alt(&group_74[2], 121);
 }
 
-void StoryInfoRecord80::attach_story_fighter(Fighter *fighter)
+void StoryInfoRecord80::attach_story_fighter(Character *fighter)
 {
     story_fighter = fighter;
     bind_story_values_471a80();

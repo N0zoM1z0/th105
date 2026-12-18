@@ -5,7 +5,7 @@ namespace th105 {
 namespace {
 
 // Keeping the recovered prefix as a narrow view preserves the target VC8 load
-// order; compiling this body through the growing Fighter type hoists +0x170.
+// order; compiling this body through the growing Character type hoists +0x170.
 struct FighterFacingView {
     unsigned char unknown_000[0xec];
     float position_x;
@@ -17,7 +17,7 @@ struct FighterFacingView {
 
 } // namespace
 
-bool __fastcall update_fighter_facing_from_other_x(Fighter *fighter)
+bool __fastcall update_fighter_facing_from_other_x(Character *fighter)
 {
     FighterFacingView *view = reinterpret_cast<FighterFacingView *>(fighter);
     const signed char previous_facing = view->facing;

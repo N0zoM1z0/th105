@@ -13,7 +13,7 @@ float __cdecl yuyuko_square(float);
 float __fastcall yuyuko_surface(YuyukoActionStateView *);
 int __fastcall yuyuko_on_surface(YuyukoActionStateView *);
 struct YuyukoActionScratch { void reset(); };
-// Partial receiver; never instantiate as a recovered complete Fighter.
+// Partial receiver; never instantiate as a recovered complete Character.
 class YuyukoActionStateView {
 public:
     virtual void scalar_delete_slot_00();

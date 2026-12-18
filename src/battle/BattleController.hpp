@@ -7,7 +7,7 @@
 
 namespace th105 {
 
-struct Fighter;
+class Character;
 struct PostSequenceContextView;
 struct MatchSetup;
 struct BattleInputGate;
@@ -100,8 +100,8 @@ struct BattleController {
 
     unsigned frame_counter;
     unsigned char unknown_08[0x04];
-    Fighter *fighter_0c;
-    Fighter *fighter_10;
+    Character *fighter_0c;
+    Character *fighter_10;
     unsigned char unknown_14[0x70];
     int result_84;
     int phase_88;
@@ -119,7 +119,7 @@ struct BattleController {
     void initialize_or_transition(MatchSetup *setup);
     void prepare_match_roster();
     void initialize_round_state();
-    void publish_fighter_terminal_effect(Fighter *fighter);
+    void publish_fighter_terminal_effect(Character *fighter);
     void advance_round_resolution();
     int reset_battle_round_470780();
     int dispatch_battle_state_frame_470940();

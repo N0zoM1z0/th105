@@ -11,10 +11,10 @@ struct FighterRosterOwner {
     virtual void unknown_14();
     virtual void unknown_18();
     virtual void unknown_1c();
-    virtual void bind_fighters(Fighter *previous, Fighter *current);
+    virtual void bind_fighters(Character *previous, Character *current);
 };
 
-void Fighter::reset_for_roster(Fighter *other)
+void Character::reset_for_roster(Character *other)
 {
     if (attack_state.opponent) {
         reinterpret_cast<FighterRosterOwner *>(object_manager)
@@ -23,7 +23,7 @@ void Fighter::reset_for_roster(Fighter *other)
     attack_state.opponent = other;
 }
 
-void Fighter::copy_action_word_176_to_174()
+void Character::copy_action_word_176_to_174()
 {
     attack_state.health = attack_state.max_health;
 }

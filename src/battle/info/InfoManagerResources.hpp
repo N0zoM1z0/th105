@@ -5,7 +5,7 @@
 
 namespace th105 {
 
-struct Fighter;
+class Character;
 struct UiDesignObject;
 
 typedef CEffectManager<InfoEffectObject> InfoEffectManager;
@@ -44,11 +44,11 @@ struct PlayerInfoPanel {
     };
     union {
         InfoEffectManager *story_context;
-        Fighter *fighter_18;
+        Character *fighter_18;
     };
     union {
         UiDesignObject *primary_1c;
-        Fighter *story_fighter;
+        Character *story_fighter;
     };
     UiDesignObject *secondary_20;
     UiDesignObject *group_24[5];
@@ -70,7 +70,7 @@ struct PlayerInfoPanel {
         InfoDesignResourceSubobject *upper,
         InfoDesignResourceSubobject *lower,
         InfoEffectManager *effect_manager);
-    void bind_fighter(Fighter *fighter);
+    void bind_fighter(Character *fighter);
     void update_runtime();
     void render_470710(float shift);
     void emit_group_effect(int effect_id, int group_index);
@@ -91,7 +91,7 @@ struct StoryInfoRecord80 {
     unsigned char fade_alpha;
     unsigned char reserved_15[3];
     InfoEffectManager *story_context;
-    Fighter *story_fighter;
+    Character *story_fighter;
     UiDesignObject *secondary_20;
     UiDesignObject *group_24[1];
     unsigned char reserved_28[0x38];
@@ -101,7 +101,7 @@ struct StoryInfoRecord80 {
     void initialize_story(InfoDesignResourceSubobject *upper,
                                 InfoDesignResourceSubobject *lower,
                                 InfoEffectManager *context);
-    void attach_story_fighter(Fighter *fighter);
+    void attach_story_fighter(Character *fighter);
     void bind_story_values_471a80();
     void update_story();
     void render(float shift);

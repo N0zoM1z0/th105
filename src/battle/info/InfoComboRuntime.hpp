@@ -7,7 +7,7 @@
 
 namespace th105 {
 
-struct Fighter;
+class Character;
 
 struct InfoComboEntry {
     float value_00;
@@ -31,13 +31,13 @@ public:
     void render_combo(
         float x,
         float y,
-        Fighter *fighter,
+        Character *fighter,
         std::deque<InfoComboEntry> *entries);
 };
 
 struct InfoShortRecord34Runtime {
     InfoComboResourceRuntimeView *combo_00;
-    Fighter *fighter_04;
+    Character *fighter_04;
     float x_08;
     float y_0c;
     int previous_value;
@@ -47,7 +47,7 @@ struct InfoShortRecord34Runtime {
     unsigned char reserved_1d[3];
     std::deque<InfoComboEntry> entries_20;
 
-    void bind_46a620(InfoComboResourceRuntimeView *combo, Fighter *fighter);
+    void bind_46a620(InfoComboResourceRuntimeView *combo, Character *fighter);
     void update_46ac30();
     void render_46a800();
 };

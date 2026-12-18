@@ -2,11 +2,12 @@
 
 #include "AnimationSpriteState.hpp"
 #include "AnimationAuxiliarySprite.hpp"
+#include "battle/effects/BattleEnvironment.hpp"
 
 #include <stddef.h>
 
 namespace th105 {
-struct Fighter;
+class Character;
 struct FighterFrame;
 }
 
@@ -59,10 +60,6 @@ public:
 };
 
 
-// Shared native RTTI tag. ScenarioData places it at+4 over its first member,
-// while AnimationObject places it at+130 over its own state. It carries no
-// instance storage; the former24-byte field group belongs to AnimationObject.
-class Environment {};
 
 
 class AnimationObject : public AnimationObjectBase, public Environment {
@@ -156,7 +153,7 @@ public:
     unsigned char unknown_00c[0x04];
     void *owner_fighter;
     void *related_object;
-    th105::Fighter *opponent;
+    th105::Character *opponent;
     short health;
     short max_health;
     int round_damage;

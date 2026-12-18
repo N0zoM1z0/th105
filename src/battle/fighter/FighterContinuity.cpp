@@ -29,7 +29,7 @@ struct FighterIndexedEventDispatchView {
 
 namespace {
 
-short &fighter_short(Fighter *fighter, unsigned offset)
+short &fighter_short(Character *fighter, unsigned offset)
 {
     return *reinterpret_cast<short *>(
         reinterpret_cast<unsigned char *>(fighter) + offset);
@@ -37,7 +37,7 @@ short &fighter_short(Fighter *fighter, unsigned offset)
 
 } // namespace
 
-void __fastcall process_fighter_transient_status(Fighter *fighter)
+void __fastcall process_fighter_transient_status(Character *fighter)
 {
     unsigned char *raw = reinterpret_cast<unsigned char *>(fighter);
     if (fighter->time_stop != 0) {
@@ -98,7 +98,7 @@ void __fastcall process_fighter_transient_status(Fighter *fighter)
     }
 }
 
-void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
+void __fastcall update_fighter_counter_thresholds(Character *fighter)
 {
     short const counter = fighter->max_spirit;
     if (counter < 1000) {
@@ -155,7 +155,7 @@ void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
 
 void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
 {
-    Fighter *fighter = static_cast<Fighter *>(raw_fighter);
+    Character *fighter = static_cast<Character *>(raw_fighter);
     if (fighter->attack_state.opponent->time_stop != 0) {
         return;
     }

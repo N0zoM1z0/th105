@@ -4,7 +4,7 @@ namespace th105 {
 
 bool CollisionContext::try_frame_flag_pair_outcome(
     AttackCandidate *candidate,
-    Fighter *fighter)
+    Character *fighter)
 {
     const unsigned candidate_flags = candidate->prepared_frame->flags_50;
 

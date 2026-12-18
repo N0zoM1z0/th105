@@ -3,7 +3,7 @@
 #include "battle/effects/BattleEnvironment.hpp"
 
 // Narrow 1.06a source view for Patchouli's event bridge. Only current-target
-// proven Fighter fields and virtual slots are modeled here.
+// proven Character fields and virtual slots are modeled here.
 
 
 namespace th105 {

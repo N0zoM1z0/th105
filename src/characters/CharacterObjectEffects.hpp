@@ -42,7 +42,7 @@ struct CharacterObjectEffectEmitter {
     unsigned char unknown_33d[0x03];
     float *spawn_params;
     unsigned char unknown_344[0x04];
-    Fighter *owner_character;
+    Character *owner_character;
     unsigned char unknown_34c[0x18];
     unsigned short work_short_0;
     unsigned char unknown_366[0x0a];
@@ -65,7 +65,7 @@ struct CharacterObjectEffectEmitter {
         int draw_layer,
         const unsigned *copied_words,
         int copied_word_count);
-    Fighter *position_relative_to_owner_offsets(int x_offset, int y_offset);
+    Character *position_relative_to_owner_offsets(int x_offset, int y_offset);
     void release_secondary_animation_renderer();
     void set_secondary_animation_alpha(unsigned char alpha);
     void set_secondary_animation_runtime_flags(

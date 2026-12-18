@@ -5,7 +5,7 @@
 namespace th105 {
 
 // Partial receiver layout for the Sakuya action initializer.
-// Other code owns construction and storage for the full Fighter.
+// Other code owns construction and storage for the full Character.
 class SakuyaActionEntryView {
 public:
     virtual void slot00();

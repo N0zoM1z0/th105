@@ -13,7 +13,7 @@ float __cdecl patchouli_square(float);
 float __fastcall patchouli_surface(PatchouliActionStateView *);
 int __fastcall patchouli_on_surface(PatchouliActionStateView *);
 struct PatchouliActionScratch { void reset(); };
-// Pointer-only extension; never instantiate as a recovered complete Fighter.
+// Pointer-only extension; never instantiate as a recovered complete Character.
 class PatchouliActionStateView {
 public:
     virtual void scalar_delete_slot_00();

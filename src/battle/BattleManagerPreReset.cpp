@@ -23,7 +23,7 @@ void CBattleManager::pre_reset_slot_40()
     fighter_0c->update_scripted_input_state();
     fighter_10->update_scripted_input_state();
     if(!get_network_session() && get_session_setup_option()!=2) {
-        Fighter **fighter=&fighter_0c;
+        Character **fighter=&fighter_0c;
         int count=2;
         do {
             PreResetInputLink *link=reinterpret_cast<PreResetInputLink *>((*fighter)->input_binding);

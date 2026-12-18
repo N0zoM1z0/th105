@@ -1,5 +1,5 @@
 #include "characters/yuyuko/YuyukoActionState.hpp"
-// Canonical JP1.06a 0x0055D850 Yuyuko Fighter +0x28 action-state root.
+// Canonical JP1.06a 0x0055D850 Yuyuko Character +0x28 action-state root.
 // See docs/YUYUKO_ACTION_STATE_2026_10_28.md.
 namespace th105 {
 void YuyukoActionStateView::dispatch_action_state_vslot28()

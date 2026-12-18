@@ -2,7 +2,7 @@
 #include <stddef.h>
 
 namespace th105 {
-struct Fighter;
+class Character;
 struct RoundPostVirtual;
 
 // Shared current-target owner prefix used by the continue menu and round reset.
@@ -13,8 +13,8 @@ struct ContinueOwnerRuntimeView {
     virtual void slot30(); virtual void dispatch34(int);
     unsigned frame;
     int field_08;
-    Fighter *fighter_0c;
-    Fighter *fighter_10;
+    Character *fighter_0c;
+    Character *fighter_10;
     unsigned char reserved_14[0x70];
     int end_pending;
     int phase_88;

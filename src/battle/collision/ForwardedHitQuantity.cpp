@@ -3,11 +3,11 @@
 
 namespace th105 {
 
-static void add_fighter_health(Fighter *owner, short amount);
+static void add_fighter_health(Character *owner, short amount);
 
 void CollisionContext::apply_forwarded_quantity_to_pair(
     AttackCandidate *candidate,
-    Fighter *fighter,
+    Character *fighter,
     int quantity,
     int scalar_per_thousand,
     short forwarded_counter_delta,
@@ -35,7 +35,7 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
         static_cast<short>(applied_quantity);
 
     if (candidate->related_object->factor_4d4 > 0.0f) {
-        Fighter *owner = candidate->related_object;
+        Character *owner = candidate->related_object;
         add_fighter_health(
             owner,
             static_cast<short>(owner->factor_4d4 * applied_quantity));
@@ -50,7 +50,7 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
     fighter->attack_state.round_damage += applied_quantity;
 }
 
-static void add_fighter_health(Fighter *owner, short amount)
+static void add_fighter_health(Character *owner, short amount)
 {
     owner->attack_state.health = static_cast<short>(
         owner->attack_state.health + amount >= owner->attack_state.max_health

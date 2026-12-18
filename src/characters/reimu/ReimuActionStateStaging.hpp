@@ -6,9 +6,9 @@
 namespace th105 {
 
 // Typed receiver/peer views and prelude helper shared by the exact Reimu
-// Fighter +0x28 action-state root (0x00478FA0) in ReimuActionStateRoot.cpp.
+// Character +0x28 action-state root (0x00478FA0) in ReimuActionStateRoot.cpp.
 // Numeric field labels preserve unresolved meanings; never instantiate as a
-// recovered complete Fighter layout.
+// recovered complete Character layout.
 struct ReimuPreludePeerView {
     unsigned char reserved_000[0xec];
     float position_x;
@@ -45,7 +45,7 @@ public:
     bool run_checked_low_dispatch();
     // Entry, low table and middle/high actions through798; later actions remain pending.
     bool run_checked_action_dispatch();
-    // Complete void-ABI candidate for the Reimu Fighter +0x28 action-state root.
+    // Complete void-ABI candidate for the Reimu Character +0x28 action-state root.
     void run_action_dispatch_root();
     void update_common_action_state();
     void publish_texture_state(signed char texture_index, short duration);

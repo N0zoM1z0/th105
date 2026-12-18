@@ -8,7 +8,7 @@ const char *__cdecl character_key_to_name(int);
 extern "C" void *__cdecl get_combined_menu_input();
 int __cdecl selector_random_roll(int);
 
-struct WinQuoteOwnerView { void *prefix_00[3]; Fighter *fighters_0c[2]; };
+struct WinQuoteOwnerView { void *prefix_00[3]; Character *fighters_0c[2]; };
 
 
 void CBattleManager::begin_win_quote()
@@ -18,11 +18,11 @@ void CBattleManager::begin_win_quote()
     char formats[4][64];
     int loser_key;
     int i = 0;
-    Fighter **cursor = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c;
+    Character **cursor = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c;
     for (; i < 2; ++i, ++cursor) {
         if ((*cursor)->terminal_finalize != 0) {
-            int winner_key = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->attack_state.opponent->record_key_330;
-            loser_key = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->record_key_330;
+            int winner_key = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->attack_state.opponent->character_key_330;
+            loser_key = reinterpret_cast<WinQuoteOwnerView *>(this)->fighters_0c[i]->character_key_330;
             wsprintfA(path, "data/scenario/%s/win.txt", character_key_to_name(winner_key));
             CScenarioData *scenario = reinterpret_cast<CScenarioData *>(
                 reinterpret_cast<unsigned char *>(this) + 0x8c);

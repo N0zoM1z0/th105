@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void InfoShortRecord34Runtime::bind_46a620(InfoComboResourceRuntimeView *combo, Fighter *fighter)
+void InfoShortRecord34Runtime::bind_46a620(InfoComboResourceRuntimeView *combo, Character *fighter)
 {
     combo_00 = combo;
     fighter_04 = fighter;

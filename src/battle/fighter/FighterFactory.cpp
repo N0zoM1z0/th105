@@ -75,7 +75,7 @@ int BattleSlotState::create_fighter_for_slot(
     }
     }
 
-    reinterpret_cast<Fighter *>(fighter)->initialize_fighter_spell_resources();
+    reinterpret_cast<Character *>(fighter)->initialize_fighter_spell_resources();
     slot_characters[slot] = fighter;
     return slot;
 }

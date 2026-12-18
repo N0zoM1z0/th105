@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 namespace th105 {
-// Pointer-only views; never instantiate/embed complete Fighter owners.
+// Pointer-only views; never instantiate/embed complete Character owners.
 struct AyaEntryScratchView { void reset(); };
 class AyaActionEntryView {
 public:

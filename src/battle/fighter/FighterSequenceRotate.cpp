@@ -19,7 +19,7 @@ typedef char sequence_deque_extent[
 
 // Complete canonical-exact rotation. The genuine VC8 deque and nontrivial temporary
 // reproduce the native checked-front/pop/push and generated cleanup structure.
-unsigned char Fighter::rotate_front_spell_sequence_entry_to_back()
+unsigned char Character::rotate_front_spell_sequence_entry_to_back()
 {
     unsigned count = hand.size();
     if (count > 0) {

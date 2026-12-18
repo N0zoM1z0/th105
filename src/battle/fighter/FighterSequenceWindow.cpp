@@ -19,7 +19,7 @@ typedef char fighter_sequence_deque_size[
 typedef char fighter_sequence_iterator_size[
     sizeof(FighterSequenceDeque::iterator) == 0x0c ? 1 : -1];
 
-void Fighter::dispatch_indexed_sequence_window(
+void Character::dispatch_indexed_sequence_window(
     signed char relative_index,
     int outcome,
     int source_token)

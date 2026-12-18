@@ -30,7 +30,7 @@ void BattleController::initialize_round_state()
     fighter_10->update_scripted_input_state();
 
     if (!get_network_session() && get_session_setup_option() != 2) {
-        Fighter **fighter = &fighter_0c;
+        Character **fighter = &fighter_0c;
         int count = 2;
         do {
             FighterRoundTransitionLink *link =

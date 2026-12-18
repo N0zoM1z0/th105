@@ -13,7 +13,7 @@ int __fastcall is_y_at_or_below_stage_surface(void *fighter);
 
 struct FighterActionScratchView { void reset(); void set_velocity_polar(float, float); };
 
-// Target-pinned Fighter prefix and sequence slots +8/+0C/+14/+1C.
+// Target-pinned Character prefix and sequence slots +8/+0C/+14/+1C.
 // The opponent uses the same accessed layout; offsets below are checked by VC8.
 class YoumuActionStateView {
 public:

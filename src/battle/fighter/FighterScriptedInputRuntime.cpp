@@ -85,7 +85,7 @@ void ScriptedInputView::update()
     }
     switch(fighter_category) {
     case 2: alternate_policy();break;
-    case 3: reinterpret_cast<Fighter *>(this)->update_cpu_input();break;
+    case 3: reinterpret_cast<Character *>(this)->update_cpu_input();break;
     default: cpu_policy();break;
     }
     switch(g_battle_difficulty) {

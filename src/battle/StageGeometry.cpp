@@ -6,7 +6,7 @@ float stage_surface_heights[0x500] = {0.0f};
 
 namespace th105 {
 
-signed char Fighter::classify_fighter_x_boundary()
+signed char Character::classify_fighter_x_boundary()
 {
     if (position_x - 40.0 <= 0.0) {
         return 1;
@@ -17,7 +17,7 @@ signed char Fighter::classify_fighter_x_boundary()
     return 0;
 }
 
-int Fighter::test_proposed_x_against_stage_height(float x_delta)
+int Character::test_proposed_x_against_stage_height(float x_delta)
 {
     x_delta += position_x;
 
@@ -55,7 +55,7 @@ void __stdcall fill_stage_surface_range(
     }
 }
 
-float __fastcall stage_surface_height_at_x(Fighter *fighter)
+float __fastcall stage_surface_height_at_x(Character *fighter)
 {
     float result;
     const float x = fighter->position_x;

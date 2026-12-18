@@ -10,7 +10,7 @@ extern BattleInputGate *g_battle_input_gate;
 
 void CollisionContext::resolve_general_attack_hit(
     AttackCandidate *candidate,
-    Fighter *fighter)
+    Character *fighter)
 {
     AttackCandidateFrame *frame = candidate->prepared_frame;
     bool boosted_path = false;

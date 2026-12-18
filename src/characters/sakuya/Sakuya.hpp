@@ -46,7 +46,7 @@ struct SakuyaObjectManager {
 
 // Partial derived view.  The target establishes only the fields below; the
 // concrete class continues beyond this observed prefix.
-struct Sakuya : Fighter {
+struct Sakuya : Character {
     short work_short_0;
     short work_short_1;
     short work_short_2;

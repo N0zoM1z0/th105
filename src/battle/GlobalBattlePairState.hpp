@@ -3,7 +3,7 @@
 
 namespace th105 {
 
-// Shared camera state retains live Fighter coordinate pointers.
+// Shared camera state retains live Character coordinate pointers.
 struct GlobalBattlePairState {
     GlobalBattlePairState();
 

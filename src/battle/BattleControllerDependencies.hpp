@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-struct Fighter;
+class Character;
 struct FileReader;
 struct std::string;
 
@@ -86,6 +86,6 @@ struct BattlePairContextView {
     int initialize_battle_fighter_pair();
 };
 
-unsigned int __thiscall update_fighter_scripted_input_state(Fighter *fighter);
+unsigned int __thiscall update_fighter_scripted_input_state(Character *fighter);
 
 } // namespace th105

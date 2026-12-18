@@ -8,7 +8,7 @@ extern int g_battle_difficulty;
 
 int __cdecl selector_random_roll(int limit);
 
-int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
+int Character::select_outcome_path_from_frame_flags(unsigned frame_flags)
 {
     if ((frame_flags & 0x10) != 0) {
         return 0;

@@ -26,11 +26,11 @@ struct OpaqueWaveHandleService {
 };
 extern OpaqueWaveHandleService g_wave_handle_service;
 
-void Fighter::load_indexed_character_wave_resources()
+void Character::load_indexed_character_wave_resources()
 {
     unsigned loaded_handle;
     char path[260];
-    const char *const character_name = character_key_to_name(record_key_330);
+    const char *const character_name = character_key_to_name(character_key_330);
 
     for (int index = 0; index < 64; ++index) {
         wsprintfA(
@@ -77,7 +77,7 @@ void FighterCutinResource::load_for_character(
     state_9c = -1;
 }
 
-void Fighter::initialize_fighter_spell_resources()
+void Character::initialize_fighter_spell_resources()
 {
     unsigned first_loader_extent;
     unsigned second_loader_extent;
@@ -88,11 +88,11 @@ void Fighter::initialize_fighter_spell_resources()
     load_indexed_character_wave_resources();
 
     spell_deck.load_spell_data(
-        record_key_330,
+        character_key_330,
         fighter_category == 2,
         0);
 
-    const char *const character_name = character_key_to_name(record_key_330);
+    const char *const character_name = character_key_to_name(character_key_330);
     wsprintfA(
         path,
         "data/character/%s/face/face%03d.bmp",
@@ -141,7 +141,7 @@ void Fighter::initialize_fighter_spell_resources()
 
     reinterpret_cast<FighterCutinResource *>(
         reinterpret_cast<unsigned char *>(this) + 0x3d0)->load_for_character(
-            record_key_330,
+            character_key_330,
             static_cast<signed char>(player_index));
 }
 

@@ -66,7 +66,7 @@ static void release_gauge(GaugeBindingView *object)
         ::operator delete(object->gauge);
 }
 
-void PlayerInfoPanel::bind_fighter(Fighter *fighter)
+void PlayerInfoPanel::bind_fighter(Character *fighter)
 {
     PlayerInfoPanel *record = this;
     FighterGaugeView *values = reinterpret_cast<FighterGaugeView *>(fighter);

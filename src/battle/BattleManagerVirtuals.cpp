@@ -20,9 +20,9 @@ struct InfoManagerPhaseCounter494View {
 
 void CBattleManager::post_pipeline_slot_30()
 {
-    Fighter *first = fighter_0c;
+    Character *first = fighter_0c;
     if (first->terminal_pending != 0) {
-        Fighter *second = fighter_10;
+        Character *second = fighter_10;
         if (second->terminal_pending != 0) {
             ++first->terminal_delay;
             ++fighter_10->terminal_delay;
@@ -74,7 +74,7 @@ int CBattleManager::constant_one()
     return 1;
 }
 
-void CBattleManager::mark_terminal_pending_if_state_not_3_472490(Fighter *fighter)
+void CBattleManager::mark_terminal_pending_if_state_not_3_472490(Character *fighter)
 {
     if (fighter->fighter_category != 3)
         fighter->terminal_pending = 1;

@@ -1,5 +1,5 @@
 #include "characters/suika/SuikaActionState.hpp"
-// Canonical JP1.06a 0x00598990 Suika Fighter +0x28 action-state root.
+// Canonical JP1.06a 0x00598990 Suika Character +0x28 action-state root.
 // See docs/SUIKA_ACTION_STATE_2026_10_28.md.
 
 namespace th105 {

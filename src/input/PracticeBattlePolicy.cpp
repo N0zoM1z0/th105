@@ -7,7 +7,7 @@ namespace th105 {
 bool __fastcall is_state_13c_below_32(void *);
 struct PracticeSceneView {
     unsigned char unknown_00[0x0c];
-    Fighter *fighters_0c[2];
+    Character *fighters_0c[2];
 };
 struct PracticeBattlePolicyView {
     int unknown_00,restore,mode_lock,guard;
@@ -24,7 +24,7 @@ extern int g_weather;
 
 void PracticeBattlePolicyView::update_428260()
 {
-    Fighter *fighters[2] = {
+    Character *fighters[2] = {
         g_scene_renderer->fighters_0c[0],
         g_scene_renderer->fighters_0c[1]
     };
@@ -83,7 +83,7 @@ void PracticeBattlePolicyView::update_428260()
     if(mode_lock!=0)g_weather_timer=999;
     if(restore==1) {
         for(int i=0;i<2;++i) {
-            Fighter *fighter=fighters[i];
+            Character *fighter=fighters[i];
             if(!is_state_13c_in_32_95(fighter))
                 fighter->attack_state.health=fighter->attack_state.max_health;
             if(is_state_13c_below_32(fighter)) {

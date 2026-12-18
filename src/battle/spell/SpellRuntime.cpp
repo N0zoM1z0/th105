@@ -13,13 +13,13 @@ namespace th105 {
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
-static inline std::deque<FighterSequenceSlot> &sequence_queue(Fighter *fighter)
+static inline std::deque<FighterSequenceSlot> &sequence_queue(Character *fighter)
 {
     return reinterpret_cast<std::deque<FighterSequenceSlot> &>(
         fighter->hand);
 }
 
-bool Fighter::is_front_sequence_entry_ready_55a(signed char index)
+bool Character::is_front_sequence_entry_ready_55a(signed char index)
 {
     if (hand_count <= index) {
         return false;
@@ -35,7 +35,7 @@ bool Fighter::is_front_sequence_entry_ready_55a(signed char index)
     return hand_count >= required;
 }
 
-void Fighter::advance_fighter_sequence_55c()
+void Character::advance_fighter_sequence_55c()
 {
     if (sequence_queue(this).size() > 0) {
         std::deque<FighterSequenceSlot> &controller = sequence_queue(this);
@@ -58,7 +58,7 @@ void Fighter::advance_fighter_sequence_55c()
     }
 }
 
-unsigned char Fighter::consume_spell_sequence_entry()
+unsigned char Character::consume_spell_sequence_entry()
 {
     if (fighter_category != 2) {
         return 0;
@@ -78,8 +78,8 @@ unsigned char Fighter::consume_spell_sequence_entry()
     if (statistic_enable_655 != 0 &&
         sequence_queue(this)[0].record_id_00 < 200) {
         get_score_data()->update_observed_record_statistics(
-            attack_state.opponent->record_key_330,
-            record_key_330,
+            attack_state.opponent->character_key_330,
+            character_key_330,
             static_cast<short>(
                 sequence_queue(this)[0].record_id_00),
             statistic_candidate);
@@ -115,7 +115,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
 extern unsigned g_spell_texture_load_state;
 extern unsigned g_spell_texture_upload_state;
 
-void Fighter::prepare_next_spell_sequence_entry()
+void Character::prepare_next_spell_sequence_entry()
 {
     if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&hand)->size()) >= hand_size ||
         spell_deck.selection_ids.size() == 0)

@@ -25,7 +25,7 @@ typedef char FighterGaugeCount_offset[offsetof(FighterGaugeCountView, count_534)
 typedef char NativeSequence_size[sizeof(std::deque<FighterSequenceSlot>) == sizeof(FighterSequenceController) ? 1 : -1];
 void PlayerInfoPanel::update_runtime()
 {
-    Fighter *fighter = fighter_18;
+    Character *fighter = fighter_18;
     const signed char direction = fighter->player_index == 0 ? 1 : -1;
 
     const int upper_target = fighter->attack_state.health;
@@ -75,7 +75,7 @@ void PlayerInfoPanel::update_runtime()
     UPDATE_GAUGE_ROW(4, 1000, 800);
 #undef UPDATE_GAUGE_ROW
 
-    Fighter *status_fighter = fighter_18;
+    Character *status_fighter = fighter_18;
     const int state_index = status_fighter->hand_count;
     const int total = state_index +
         reinterpret_cast<FighterGaugeCountView *>(status_fighter)->count_534;
@@ -105,7 +105,7 @@ void PlayerInfoPanel::update_runtime()
 #undef UPDATE_CURRENT_ROW
 
     int visible_count = 0;
-    Fighter *const sequence_fighter = fighter_18;
+    Character *const sequence_fighter = fighter_18;
     if (sequence_fighter->hand_count != 0) {
         typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
         const NativeSequenceDeque *sequence = reinterpret_cast<const NativeSequenceDeque *>(

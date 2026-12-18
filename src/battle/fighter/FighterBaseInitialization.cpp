@@ -20,22 +20,22 @@ extern void *g_character_vtable;
 extern void *g_sprite_vtable;
 extern void (__cdecl *g_opaque_element_ctor)(void *);
 
-inline unsigned char *bytes(Fighter *fighter)
+inline unsigned char *bytes(Character *fighter)
 {
     return reinterpret_cast<unsigned char *>(fighter);
 }
 
-inline void store_u32(Fighter *fighter, unsigned offset, unsigned value)
+inline void store_u32(Character *fighter, unsigned offset, unsigned value)
 {
     *reinterpret_cast<unsigned *>(bytes(fighter) + offset) = value;
 }
 
-inline void store_ptr(Fighter *fighter, unsigned offset, void *value)
+inline void store_ptr(Character *fighter, unsigned offset, void *value)
 {
     *reinterpret_cast<void **>(bytes(fighter) + offset) = value;
 }
 
-inline void store_byte(Fighter *fighter, unsigned offset, unsigned char value)
+inline void store_byte(Character *fighter, unsigned offset, unsigned char value)
 {
     bytes(fighter)[offset] = value;
 }
@@ -68,7 +68,7 @@ struct OpaqueDwordTriplet {
 
 } // namespace
 
-Fighter *Fighter::initialize_fighter_base_from_setup(
+Character *Character::initialize_fighter_base_from_setup(
     const MatchSetup::Side *setup)
 {
     new (this) AttackObject();

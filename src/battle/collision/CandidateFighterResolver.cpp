@@ -4,7 +4,7 @@ namespace th105 {
 
 void CollisionContext::resolve_attack_candidate_against_fighter(
     AttackCandidate *candidate,
-    Fighter *fighter)
+    Character *fighter)
 {
     if (candidate->owner_fighter->state_4ea != 0) {
         return;

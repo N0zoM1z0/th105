@@ -16,7 +16,7 @@ extern template void std::deque<th105::FighterSequenceSlot>::_Tidy();
 namespace th105 {
 extern int g_weather;
 
-void __fastcall initialize_fighter_phase_631e0(Fighter *fighter);
+void __fastcall initialize_fighter_phase_631e0(Character *fighter);
 
 extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
@@ -26,7 +26,7 @@ typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;
 typedef char FighterSequenceDeque_size[
     sizeof(FighterSequenceDeque) == sizeof(FighterSequenceController) ? 1 : -1];
 typedef char FighterSelectionCount_offset[
-    offsetof(Fighter, spell_deck) + offsetof(SpellDeck, selection_ids) +
+    offsetof(Character, spell_deck) + offsetof(SpellDeck, selection_ids) +
         offsetof(ShortDeque8, live_count) == 0x534 ? 1 : -1];
 
 struct OwnedManagerInitializationView {
@@ -40,7 +40,7 @@ struct FighterPhaseSubobject710 {
 };
 
 typedef char FighterAnimation_action_offset[
-    offsetof(Fighter, current_action) == offsetof(AnimationSequenceObjectView, current_action) ? 1 : -1];
+    offsetof(Character, current_action) == offsetof(AnimationSequenceObjectView, current_action) ? 1 : -1];
 
 __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     FighterSequenceDeque *controller)
@@ -48,21 +48,21 @@ __forceinline FighterSequenceSlot *checked_front_sequence_slot(
     return &controller->begin()[0];
 }
 
-__forceinline void store_word(Fighter *fighter, unsigned offset, short value)
+__forceinline void store_word(Character *fighter, unsigned offset, short value)
 {
     *reinterpret_cast<short *>(
         reinterpret_cast<unsigned char *>(fighter) + offset) = value;
 }
 
 __forceinline void store_byte(
-    Fighter *fighter,
+    Character *fighter,
     unsigned offset,
     unsigned char value)
 {
     *(reinterpret_cast<unsigned char *>(fighter) + offset) = value;
 }
 
-__forceinline void store_int(Fighter *fighter, unsigned offset, int value)
+__forceinline void store_int(Character *fighter, unsigned offset, int value)
 {
     *reinterpret_cast<int *>(
         reinterpret_cast<unsigned char *>(fighter) + offset) = value;
@@ -73,7 +73,7 @@ __forceinline void store_int(Fighter *fighter, unsigned offset, int value)
 // The native deque assign is semantically void.  Linked callers in the target
 // may observe its incidental EAX, so the ledger retains that ABI uncertainty;
 // return types do not participate in the x86 decorated symbol.
-void __fastcall initialize_fighter_phase_631e0(Fighter *fighter)
+void __fastcall initialize_fighter_phase_631e0(Character *fighter)
 {
     unsigned char packed =
         static_cast<unsigned>(fighter->input_d) > 0;
@@ -100,7 +100,7 @@ void __fastcall initialize_fighter_phase_631e0(Fighter *fighter)
             reinterpret_cast<short const &>(packed_input));
 }
 
-void Fighter::initialize_fighter_battle_state()
+void Character::initialize_fighter_battle_state()
 {
     if (input_binding != 0) {
         reinterpret_cast<CInputManager *>(

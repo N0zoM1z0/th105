@@ -12,7 +12,7 @@ extern float stage_surface_heights[0x500];
 
 namespace th105 {
 
-typedef void (__thiscall *FighterVslot44)(Fighter *fighter);
+typedef void (__thiscall *FighterVslot44)(Character *fighter);
 
 struct PairRendererView;
 typedef void (__thiscall *PairRendererCallback)(PairRendererView *renderer);
@@ -29,8 +29,8 @@ void BattleController::initialize_battle_fighter_pair_46a490()
 {
     int zero = 0;
 
-    fighter_0c = reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(zero));
-    fighter_10 = reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(1));
+    fighter_0c = reinterpret_cast<Character *>(g_fighter_phase_context->get_slot_character(zero));
+    fighter_10 = reinterpret_cast<Character *>(g_fighter_phase_context->get_slot_character(1));
 
     fighter_0c->reset_for_roster(fighter_10);
     fighter_10->reset_for_roster(fighter_0c);

@@ -11,7 +11,7 @@ struct CMenuEndDispatchView {
 };
 
 void __cdecl install_menu_object(void *object);
-void __fastcall reset_fighter_round_counters(Fighter *fighter);
+void __fastcall reset_fighter_round_counters(Character *fighter);
 
 void CBattleManager::transition_slot_34(int phase)
 {

@@ -15,7 +15,7 @@ struct PhaseTallyView {
 
 extern unsigned char g_round_counter;
 
-void BattleController::publish_fighter_terminal_effect(Fighter *fighter)
+void BattleController::publish_fighter_terminal_effect(Character *fighter)
 {
     const signed char one = 1;
 

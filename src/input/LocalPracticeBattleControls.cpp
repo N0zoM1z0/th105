@@ -11,7 +11,7 @@ struct LocalPracticeSettingsView {
 };
 struct LocalPracticeSceneView {
     unsigned char unknown_00[0x0c];
-    Fighter *first,*second;
+    Character *first,*second;
 };
 extern LocalPracticeSceneView *g_scene_renderer;
 extern short g_weather_timer;

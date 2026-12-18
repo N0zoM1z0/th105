@@ -15,7 +15,7 @@ struct InfoManagerPhaseView {
     InfoManagerPhaseCallback *vtable;
 };
 
-void Fighter::emit_fighter_effect_433cc0(
+void Character::emit_fighter_effect_433cc0(
     short effect_code,
     float x,
     float y,

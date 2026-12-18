@@ -3,7 +3,7 @@
 #include <stddef.h>
 
 namespace th105 {
-// Pointer-only call view; never instantiate/embed a complete Fighter owner.
+// Pointer-only call view; never instantiate/embed a complete Character owner.
 class YoumuFighterActionEntryView {
 public:
     virtual void slot00();

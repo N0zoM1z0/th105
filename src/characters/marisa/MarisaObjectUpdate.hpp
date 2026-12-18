@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-class Fighter;
+class Character;
 
 class MarisaUpdateMotionView {
 public:
@@ -140,7 +140,7 @@ public:
     void replace_secondary(int, float, int, int, int);
     void turn_heading(float, float, float);
     void update_ping_pong_motion();
-    Fighter *position_relative_to_owner(int, int);
+    Character *position_relative_to_owner(int, int);
 
     unsigned char pad_338[0x8];
     float *spawn_params;

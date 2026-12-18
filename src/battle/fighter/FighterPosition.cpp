@@ -4,7 +4,7 @@ namespace th105 {
 
 void __fastcall integrate_and_clamp_fighter_position(void *raw_fighter)
 {
-    Fighter *fighter = static_cast<Fighter *>(raw_fighter);
+    Character *fighter = static_cast<Character *>(raw_fighter);
     if (fighter->attack_state.hit_stop != 0 ||
         fighter->attack_state.opponent->time_stop != 0) {
         return;

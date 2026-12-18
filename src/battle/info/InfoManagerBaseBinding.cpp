@@ -1,7 +1,7 @@
 #include "battle/info/InfoManager.hpp"
 namespace th105 {
-struct Fighter;
-struct SceneRendererFighterPairView { unsigned char reserved_000[0x0c]; Fighter *fighters_0c[2]; };
+class Character;
+struct SceneRendererFighterPairView { unsigned char reserved_000[0x0c]; Character *fighters_0c[2]; };
 extern SceneRendererFighterPairView *g_scene_renderer;
 void CInfoManagerNormal::bind_fighters()
 {
@@ -10,7 +10,7 @@ void CInfoManagerNormal::bind_fighters()
     *reinterpret_cast<int *>(self + 0x484) = 0;
     reinterpret_cast<TObjectManagerBase<InfoEffectObject, EffectObjectBase> *>(
         self + 0x08)->release_all_tracked_objects();
-    Fighter *fighters[2];
+    Character *fighters[2];
     for (int i = 0; i < 2; ++i) {
         fighters[i] = g_scene_renderer->fighters_0c[i];
         short_records[i].bind_46a620(&combo, fighters[i]);

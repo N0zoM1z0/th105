@@ -52,7 +52,7 @@ float __cdecl lookup_orientation_sine_quantized_abs(float angle);
 float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
 int __cdecl selector_random_roll(int limit);
 unsigned int __cdecl mt19937_next_u32();
-float __fastcall stage_surface_height_at_x(Fighter *fighter);
+float __fastcall stage_surface_height_at_x(Character *fighter);
 float __cdecl atan2_degrees(float y, float x);
 extern int g_battle_difficulty;
 
@@ -2420,7 +2420,7 @@ advance_and_retire_on_completion:
                                     copied[0] = static_cast<float>(beam * 45.0);
                                     copied[1] = 30.0f;
                                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                                        866, sprite_state.position_x, stage_surface_height_at_x(reinterpret_cast<Fighter *>(this)),
+                                        866, sprite_state.position_x, stage_surface_height_at_x(reinterpret_cast<Character *>(this)),
                                         static_cast<unsigned char>(sprite_state.facing), 1,
                                         reinterpret_cast<const unsigned *>(copied), 3);
                                 }
@@ -2861,7 +2861,7 @@ advance_and_retire_on_completion:
                     sprite_state.motion.velocity_y = static_cast<float>(-sprite_state.motion.velocity_y * static_cast<double>(0.95f));
                     float copied[3] = {0.0f, 0.0f, 6.0f};
                     reinterpret_cast<CharacterObjectEffectEmitter *>(this)->spawn_unparented_related_object(
-                        901, sprite_state.position_x, stage_surface_height_at_x(reinterpret_cast<Fighter *>(this)),
+                        901, sprite_state.position_x, stage_surface_height_at_x(reinterpret_cast<Character *>(this)),
                         static_cast<unsigned char>(sprite_state.facing), 1,
                         reinterpret_cast<const unsigned *>(copied), 3);
                 } else {
@@ -4320,7 +4320,7 @@ advance_and_retire_on_completion:
         if (_root_state.sequence_index == 0 || _root_state.sequence_index == 3)
             sprite_state.position_y = *reinterpret_cast<float *>(_root_state.owner_character + 0xf0);
         else
-            sprite_state.position_y = stage_surface_height_at_x(reinterpret_cast<Fighter *>(_root_state.owner_character));
+            sprite_state.position_y = stage_surface_height_at_x(reinterpret_cast<Character *>(_root_state.owner_character));
         sprite_state.position_x = *reinterpret_cast<float *>(_root_state.owner_character + 0xec);
         *reinterpret_cast<short *>(_root_state.owner_character + 0x7a4) = 1;
         const unsigned char *const owner = _root_state.owner_character;
@@ -4430,9 +4430,9 @@ advance_and_retire_on_completion:
         case 4: {
             sprite_state.motion.velocity_y = static_cast<float>(sprite_state.motion.velocity_y - static_cast<double>(0.35f));
             const double projected_y = static_cast<double>(sprite_state.motion.velocity_y) + sprite_state.position_y;
-            if (stage_surface_height_at_x(reinterpret_cast<Fighter *>(this)) >= projected_y) {
+            if (stage_surface_height_at_x(reinterpret_cast<Character *>(this)) >= projected_y) {
                 *reinterpret_cast<short *>(_root_state.owner_character + 0x78c) = 1;
-                sprite_state.position_y = stage_surface_height_at_x(reinterpret_cast<Fighter *>(this));
+                sprite_state.position_y = stage_surface_height_at_x(reinterpret_cast<Character *>(this));
                 sprite_state.motion.velocity_x = 0.0f;
                 sprite_state.motion.velocity_y = 0.0f;
                 sprite_state.motion.acceleration_y = 0.0f;

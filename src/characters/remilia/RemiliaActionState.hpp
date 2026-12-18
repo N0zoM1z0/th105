@@ -14,7 +14,7 @@ float __fastcall remilia_surface(RemiliaActionStateView *);
 unsigned char __fastcall remilia_on_surface(RemiliaActionStateView *);
 struct RemiliaActionScratch { void reset(); void oriented_components(float, float); };
 
-// Partial receiver; never instantiate as a recovered complete Fighter.
+// Partial receiver; never instantiate as a recovered complete Character.
 class RemiliaActionStateView {
 public:
     virtual void scalar_delete_slot_00();

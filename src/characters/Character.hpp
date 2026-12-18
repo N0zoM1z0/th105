@@ -50,7 +50,9 @@ public:
     unsigned char unknown_468[0x14];
     short health_bar_target;
     unsigned char landing_slide;
-    unsigned char unknown_47f[3];
+    unsigned char byte_47f;
+    unsigned char byte_480;
+    unsigned char unknown_481;
     short spirit;
     short max_spirit;
     short spirit_regen_delay;
@@ -109,11 +111,13 @@ public:
     CSprite sprite_570;
     signed char skill_levels[0x20];
     signed char skill_card_levels[4][4];
-    unsigned char unknown_634[0x18];
+    unsigned char unknown_634[0x10];
+    int field_644;
+    int field_648;
     int statistic_candidate;
     int post_advance_value;
     unsigned char byte_654;
-    unsigned char byte_655;
+    unsigned char statistic_enable_655;
     unsigned char reserved_656[2];
     ICharacterObjectManager *object_manager;
     std::deque<PatGroup> groups_65c;
@@ -150,6 +154,70 @@ public:
     int primary_command_flags;
     int secondary_command_flags;
     signed char fighter_category;
+
+    void dispatch_indexed_sequence_window(
+        signed char relative_index,
+        int outcome,
+        int source_token);
+    unsigned char rotate_front_spell_sequence_entry_to_back();
+    void zero_velocity_acceleration();
+    void consume_spirit(short amount, int floor_value);
+    void add_card_gauge(short amount);
+    void reduce_card_gauge(short amount);
+    void emit_fighter_effect_433cc0(
+        short effect_code,
+        float x,
+        float y,
+        unsigned char direction,
+        int trailing_value);
+    void advance_fighter_sequence_55c();
+    void finalize_sequence_entry_45bb10(int index);
+    void reset_for_roster(Character *other);
+    void copy_action_word_176_to_174();
+    void advance_secondary_event_effect_cycle();
+    void update_scripted_input_state();
+    bool is_front_sequence_entry_ready_55a(signed char index);
+    unsigned char consume_spell_sequence_entry();
+    void prepare_next_spell_sequence_entry();
+    void set_pending_gate_48a(short value);
+    void update_cpu_input();
+    int reset_input_snapshot();
+    Character *initialize_fighter_base_from_setup(const MatchSetup::Side *setup);
+    void initialize_fighter_battle_state();
+    void load_pat_data_and_palette_resources();
+    void load_indexed_character_wave_resources();
+    void initialize_fighter_spell_resources();
+    void crush_spirit_orbs(char count);
+    unsigned char try_dispatch_signed_gate_actions_208_210();
+    unsigned char try_dispatch_flagged_gate_actions_220_224();
+    unsigned char try_dispatch_flagged_gate_actions_225_226();
+    void set_action_and_finalize_command(int action_id, int window_value);
+    short lookup_command_gate_value(short command_key);
+    unsigned char try_dispatch_threshold_gated_actions_208_210(
+        int window_value,
+        int bypass_window_gate);
+    unsigned char try_dispatch_mirrored_gate_actions_200_201(
+        int window_value,
+        int action_201_override);
+    unsigned char try_dispatch_action_202(
+        int window_value,
+        int bypass_window_gate,
+        int repeat_limit,
+        int same_action_minimum);
+    unsigned char try_dispatch_action_203(
+        int window_value,
+        int bypass_window_gate,
+        int repeat_limit,
+        int same_action_minimum);
+    unsigned char try_dispatch_action_214_with_direction_angle(
+        int window_value,
+        int bypass_window_gate,
+        int maximum_count);
+    unsigned char try_dispatch_front_word_actions_690_696(
+        int window_value);
+    int select_outcome_path_from_frame_flags(unsigned frame_flags);
+    signed char classify_fighter_x_boundary();
+    int test_proposed_x_against_stage_height(float delta_x);
 };
 
 typedef char CharacterSpriteResourceSize[sizeof(CharacterSpriteResource98) == 0x98 &&

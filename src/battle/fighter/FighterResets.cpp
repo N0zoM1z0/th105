@@ -4,7 +4,7 @@ namespace th105 {
 
 void __fastcall reset_fighter_fields_6bc_728(CollisionContext *context)
 {
-    Fighter *volatile *fighter = context->fighters;
+    Character *volatile *fighter = context->fighters;
     int count = 2;
     do {
         (*fighter)->previous_input.buttons[0] = 0;
@@ -26,7 +26,7 @@ void __fastcall reset_fighter_fields_6bc_728(CollisionContext *context)
 
 void __fastcall reset_fighter_fields_6b4_728(CollisionContext *context)
 {
-    Fighter *volatile *fighter = context->fighters;
+    Character *volatile *fighter = context->fighters;
     int count = 2;
     do {
         (*fighter)->previous_input.horizontal = 0;

@@ -16,7 +16,7 @@ float __cdecl komachi_cosine(float);
 float __fastcall komachi_surface(KomachiActionStateView *);
 unsigned char __fastcall komachi_on_surface(KomachiActionStateView *);
 struct KomachiActionScratch { void reset(); };
-// Partial receiver; never instantiate as a recovered complete Fighter.
+// Partial receiver; never instantiate as a recovered complete Character.
 class KomachiActionStateView {
 public:
     virtual void scalar_delete_slot_00();

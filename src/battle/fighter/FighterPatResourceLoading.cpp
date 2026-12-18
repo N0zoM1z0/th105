@@ -57,9 +57,9 @@ static __forceinline PatGroup &checked_last_pat_group(const PatGroupDequeReadVie
     return *q.blocks[position];
 }
 
-void Fighter::load_pat_data_and_palette_resources()
+void Character::load_pat_data_and_palette_resources()
 {
-    const char *const character = character_key_to_name(record_key_330);
+    const char *const character = character_key_to_name(character_key_330);
     PatFileReaderOwner file;
     char pat_path[260];
     char filename[128];

@@ -34,7 +34,7 @@ struct TenshiEvent130 {
     void pair_mode(int,unsigned char);
 };
 struct TenshiActionScratch { void reset(); };
-// Pointer-only receiver view, not a recovered complete Fighter allocation.
+// Pointer-only receiver view, not a recovered complete Character allocation.
 // Declaration-only helpers describe this caller; no callee implementation credit.
 class TenshiActionStateView {
 public:

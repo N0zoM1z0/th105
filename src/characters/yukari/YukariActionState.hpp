@@ -17,7 +17,7 @@ float __fastcall yukari_surface(YukariActionStateView *);
 unsigned char __fastcall yukari_on_surface(YukariActionStateView *);
 struct YukariActionScratch { void reset(); };
 
-// Partial receiver; never instantiate as a recovered complete Fighter.
+// Partial receiver; never instantiate as a recovered complete Character.
 class YukariActionStateView {
 public:
     virtual void scalar_delete_slot_00();

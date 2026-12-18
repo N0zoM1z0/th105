@@ -6,7 +6,7 @@ namespace th105 {
 void InfoComboResourceRuntimeView::render_combo(
     float x,
     float y,
-    Fighter *fighter,
+    Character *fighter,
     std::deque<InfoComboEntry> *entries)
 {
     value_60 = fighter->combo_damage;

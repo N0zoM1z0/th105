@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void Fighter::consume_spirit(short amount, int floor_value)
+void Character::consume_spirit(short amount, int floor_value)
 {
     spirit -= amount;
     if (spirit < 0) {

@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 namespace th105 {
-// Pointer-only virtual receiver. Never instantiate or embed as a full Fighter.
+// Pointer-only virtual receiver. Never instantiate or embed as a full Character.
 // Original nominal layout/TU and numeric-state meanings remain provisional.
 class SuikaActionEntryView {
 public:

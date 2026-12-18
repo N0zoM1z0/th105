@@ -15,7 +15,7 @@ unsigned frame_flags_50(const CollisionObject *object)
 
 void CollisionContext::resolve_attacks_on_objects()
 {
-    Fighter **fighter = fighters;
+    Character **fighter = fighters;
     struct CheckedEndIterator {
         CollisionList *owner;
         CollisionListNode *node;
@@ -54,7 +54,7 @@ void CollisionContext::resolve_attacks_on_objects()
                 }
                 if (static_cast<CollisionObject *>(
                         source_it->payload)->remaining_hits != 0) {
-                    Fighter *other_fighter = (*fighter)->attack_state.opponent;
+                    Character *other_fighter = (*fighter)->attack_state.opponent;
                     const int other_slot =
                         static_cast<int>(other_fighter->player_index);
                     CollisionList *other_begin_list = &hittable_objects[other_slot];

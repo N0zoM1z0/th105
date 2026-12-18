@@ -5,7 +5,7 @@
 
 namespace th105 {
 
-struct Fighter;
+class Character;
 struct MatchSetup;
 
 // The 17-slot base vtable at 0x006C3624 owns these collision lists. Normal,
@@ -23,7 +23,7 @@ struct CBattleManagerBase {
     virtual int run_180_frame_pipeline() = 0;
     virtual int run_info_phase_pipeline() = 0;
     virtual int constant_one() = 0;
-    virtual void mark_terminal_pending_if_state_not_3_472490(Fighter *fighter) = 0;
+    virtual void mark_terminal_pending_if_state_not_3_472490(Character *fighter) = 0;
     virtual void post_pipeline_slot_30() = 0;
     virtual void transition_slot_34(int value) = 0;
     virtual void render_battle();
@@ -32,8 +32,8 @@ struct CBattleManagerBase {
 
     unsigned frame_counter;
     int pending;
-    Fighter *fighter_0c;
-    Fighter *fighter_10;
+    Character *fighter_0c;
+    Character *fighter_10;
     unsigned char reserved_14[0x18];
     CollisionList group_2c[2];
     CollisionList group_44[2];

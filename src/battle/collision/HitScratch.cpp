@@ -19,8 +19,8 @@ struct InfoManagerCounterView {
 } // namespace
 
 void CollisionContext::reset_hit_exchange_scratch(
-    Fighter *owner,
-    Fighter *target)
+    Character *owner,
+    Character *target)
 {
     target->health_bar_target = target->attack_state.health;
     target->limit = 0;
@@ -34,7 +34,7 @@ void CollisionContext::reset_hit_exchange_scratch(
     ].reset_info_manager_indexed_entry();
 }
 
-void Fighter::crush_spirit_orbs(char count)
+void Character::crush_spirit_orbs(char count)
 {
     int requested_steps = static_cast<int>(count);
     int completed_steps = 0;

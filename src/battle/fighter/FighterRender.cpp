@@ -39,7 +39,7 @@ void FighterRenderView::render()
         static_cast<float>((frame_x+sprite_state.center_x)*sprite_state.facing),
         static_cast<float>(frame_y-sprite_state.center_y),0.0f);
     sprite_state.sprite.translate(static_cast<float>(-sprite_state.facing*frame_x),-frame_y,0.0f);
-    if(hit_stop>0 && is_state_13c_in_32_95(reinterpret_cast<Fighter *>(this)))
+    if(hit_stop>0 && is_state_13c_in_32_95(reinterpret_cast<Character *>(this)))
         sprite_state.sprite.translate(static_cast<float>(sprite_state.position_x+(2-4*(hit_stop%2))),
             -sprite_state.position_y,0.0f);
     else

@@ -184,10 +184,10 @@ void CharacterObjectEffectEmitter::release_secondary_animation_renderer()
     }
 }
 
-Fighter *CharacterObjectEffectEmitter::position_relative_to_owner_offsets(
+Character *CharacterObjectEffectEmitter::position_relative_to_owner_offsets(
     int x_offset, int y_offset)
 {
-    Fighter *const owner = owner_character;
+    Character *const owner = owner_character;
     facing = owner->facing;
     position_x = (velocity_x + x_offset) *
         static_cast<signed char>(owner->facing) + owner->position_x;

@@ -1,6 +1,6 @@
 #pragma once
 
-#include "battle/animation/EffectSprite.hpp"
+#include "engine/Sprite.hpp"
 #include <list>
 #include <stddef.h>
 

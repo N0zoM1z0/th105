@@ -4,7 +4,7 @@ namespace th105 {
 
 void CollisionContext::apply_terminal_outcome(
     AttackCandidate *candidate,
-    Fighter *fighter)
+    Character *fighter)
 {
     AttackCandidateFrame *frame = candidate->prepared_frame;
     fighter->crush_spirit_orbs(1);

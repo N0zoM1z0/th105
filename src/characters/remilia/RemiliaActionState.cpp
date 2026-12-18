@@ -1,5 +1,5 @@
 #include "characters/remilia/RemiliaActionState.hpp"
-// Canonical exact JP 1.06a 0x00545090 Remilia Fighter +0x28 action-state root.
+// Canonical exact JP 1.06a 0x00545090 Remilia Character +0x28 action-state root.
 // See docs/REMILIA_ACTION_STATE_2026_10_28.md.
 namespace th105 {
 void RemiliaActionStateView::dispatch_action_state_vslot28() {

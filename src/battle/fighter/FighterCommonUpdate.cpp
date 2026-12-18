@@ -35,7 +35,7 @@ void __fastcall update_common_fighter_state_window(void *fighter);
 
 void __fastcall run_common_character_update(void *raw_fighter)
 {
-    Fighter *fighter = static_cast<Fighter *>(raw_fighter);
+    Character *fighter = static_cast<Character *>(raw_fighter);
     if (fighter->attack_state.hit_stop == 0 &&
         fighter->attack_state.opponent->time_stop == 0) {
         FighterCommonVirtualView *callbacks =

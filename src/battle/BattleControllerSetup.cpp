@@ -11,7 +11,7 @@
 
 namespace th105 {
 
-typedef void (__thiscall *FighterVslot44)(Fighter *fighter);
+typedef void (__thiscall *FighterVslot44)(Character *fighter);
 
 struct BattleRendererSetupView {
     void refresh_roster_state_471470();
@@ -55,7 +55,7 @@ void BattleController::prepare_match_roster()
     g_fighter_phase_context->begin_slot(1);
     g_fighter_phase_context->swap_slots(1, 2);
     fighter_10 =
-        reinterpret_cast<Fighter *>(g_fighter_phase_context->get_slot_character(1));
+        reinterpret_cast<Character *>(g_fighter_phase_context->get_slot_character(1));
 
     if (!g_fighter_phase_context->is_slot_active(1)) {
         fighter_10->reset_for_roster(fighter_0c);

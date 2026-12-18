@@ -2,7 +2,7 @@
 
 #include <stddef.h>
 namespace th105 {
-// Pointer-only call view; no complete Fighter is instantiated or embedded.
+// Pointer-only call view; no complete Character is instantiated or embedded.
 class TenshiActionEntryView {
 public:
     virtual void slot00();

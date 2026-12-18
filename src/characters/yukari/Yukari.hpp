@@ -4,7 +4,7 @@
 
 namespace th105 {
 
-struct Yukari : Fighter {
+struct Yukari : Character {
     unsigned char try_dispatch_mirrored_gate_actions_200_201(
         int window_value,
         int action_201_override);

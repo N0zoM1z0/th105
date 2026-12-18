@@ -1,5 +1,5 @@
 #include "characters/yukari/YukariActionState.hpp"
-// Canonical exact JP 1.06a 0x0057B030 Yukari Fighter +0x28 action-state root.
+// Canonical exact JP 1.06a 0x0057B030 Yukari Character +0x28 action-state root.
 // See docs/YUKARI_ACTION_STATE_2026_10_28.md.
 namespace th105 {
 void YukariActionStateView::dispatch_action_state_vslot28() {
