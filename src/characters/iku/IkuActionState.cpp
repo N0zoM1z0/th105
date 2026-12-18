@@ -12,7 +12,7 @@ float __cdecl lookup_orientation_cosine_quantized_abs(float phase);
 float __cdecl absolute_scalar_float(float value);
 extern int g_battle_difficulty;
 
-float __fastcall stage_surface_height_at_x(Character *fighter);
+float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(Character *fighter);
 struct IkuEventPairView { void *set_global_pair(float first, float second); };
 struct IkuActionScratchView { void reset_transform(); };

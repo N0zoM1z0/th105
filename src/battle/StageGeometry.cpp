@@ -55,10 +55,10 @@ void __stdcall fill_stage_surface_range(
     }
 }
 
-float __fastcall stage_surface_height_at_x(Character *fighter)
+float __fastcall stage_surface_height_at_x(::AnimationObject *object)
 {
     float result;
-    const float x = fighter->position_x;
+    const float x = object->position_x;
     if (x <= 0.0f) {
         result = stage_surface_heights[0];
     } else {

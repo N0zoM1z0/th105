@@ -6,7 +6,7 @@
 namespace th105 {
 
 
-float __fastcall stage_surface_height_at_x(Character *fighter);
+float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 int __fastcall is_y_at_or_below_stage_surface(Character *fighter);
 void dispatch_indexed_event(unsigned index);
 

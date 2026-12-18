@@ -185,6 +185,9 @@ def body_spans(text: str, view: str):
     """Spans of `RET VIEW::name(...) { ... }` definitions, from signature to closing brace."""
     spans = []
     for m in re.finditer(r'\b%s::(~?\w+)\s*\(' % re.escape(view), text):
+        line_head = text[text.rfind('\n', 0, m.start()) + 1:m.start()]
+        if line_head.lstrip().startswith('#') or '(' in line_head or '=' in line_head:
+            continue    # a qualified call, not a definition
         brace = text.find('{', m.end())
         semi = text.find(';', m.end())
         if brace < 0 or (0 <= semi < brace and text[m.end():semi].count(')') >= 1 and '{' not in text[m.end():semi]):
@@ -241,7 +244,8 @@ def main() -> int:
     else:
         decl = text[span[0]:span[1]]
     bodies = body_spans(text, view)
-    used_text = ''.join(text[s:e] for _, s, e in bodies)
+    used_text = ''.join(text[s:e] for _, s, e in bodies) + ''.join(
+        re.findall(r'^#define (?:[^\n]*\\\n)*[^\n]*', text, re.M))
 
     # Owner arrays of scalars, for view members that name one element.
     sizes = {'char': 1, 'signed char': 1, 'unsigned char': 1, 'short': 2, 'unsigned short': 2,
@@ -285,6 +289,9 @@ def main() -> int:
         if t.endswith('BattleEnvironment'):
             qualifier_drops.add(n)    # the Environment base: call its methods directly
             continue
+        if t.endswith('AnimationSpriteState') and o == 4:
+            qualifier_drops.add(n)    # AnimationObjectBase declares these fields itself
+            continue
         same = [c for c in cands if c[0] == t]
         pick = (same or cands or [None])[0]
         if pick is None:
@@ -309,6 +316,30 @@ def main() -> int:
             renames[n] = pick[1]
         if pick[0] != t:
             problems.append(f'note: {n} at {o:#x}: view {t}, owner {pick[0]}')
+
+    # A helper view at +4 (a member, or a MOTION-style macro casting this+4)
+    # whose methods bind to AnimationObjectBase: call the base's own method.
+    base4 = {}
+    for o, t, n in vmembers:
+        if o == 4 and not t.endswith('AnimationSpriteState'):
+            base4[r'(?<![\w.>])%s\s*\.\s*' % re.escape(n)] = t.split('::')[-1]
+    base4_macros = []
+    for m in re.finditer(r'^#define (\w+)\s+reinterpret_cast<(\w+)\s*\*>\(\s*reinterpret_cast<unsigned char\s*\*>\(this\)\s*\+\s*4\s*\)[ \t]*$',
+                         text, re.M):
+        base4[r'(?<![\w.>])%s\s*->\s*' % m.group(1)] = m.group(2)
+        base4_macros.append(m.group(1))
+    base_calls = []
+    for acc, typ in base4.items():
+        for v, o in aliases():
+            vm = re.match(r'\?(\w+)@%s@(?:th105@)?@' % re.escape(typ), v)
+            om = re.match(r'\?(\w+)@AnimationObjectBase@@', o)
+            if vm and om:
+                base_calls.append((acc + re.escape(vm.group(1)) + r'\s*\(', om.group(1) + '('))
+
+    def apply_base_calls(chunk):
+        for pattern, replacement in base_calls:
+            chunk = re.sub(pattern, replacement, chunk)
+        return chunk
 
     # Members that point at another view of the same object (an opponent
     # view, say): map that view's fields onto the owner's names as well.
@@ -391,6 +422,15 @@ def main() -> int:
     for pointer in self_renames:
         peer_renames[pointer] = dict(renames)
 
+    # Byte members the view read unsigned where the owner declares them
+    # signed: their reads as call arguments keep the zero extension.
+    byte_args = set()
+    for name in re.findall(r'^\s*unsigned char\s+(\w+)\s*;', decl, re.M):
+        final = renames.get(name, name)
+        if re.search(r'^\s*signed char\s+%s\s*;' % re.escape(final.split('.')[-1]), header_text + ''.join(
+                p.read_text() for p in [ROOT / 'src/battle/animation/AttackObject.hpp']), re.M):
+            byte_args.add(final)
+
     # Free functions declared on a view pointer and bound to the same function
     # on Character: call the target by its own name.
     free_renames = {}
@@ -398,7 +438,7 @@ def main() -> int:
     narrow_calls = set()
     for v, o in aliases():
         vm = re.match(r'\?(\w+)@th105@@(Y\w+?)PA[UV]%s@1@@Z$' % re.escape(view), v)
-        om = re.match(r'\?(\w+)@th105@@(Y\w+?)PAVCharacter@1@@Z$', o)
+        om = re.match(r'\?(\w+)@th105@@(Y\w+?)PAV(?:Character@1|AnimationObject@)@@Z$', o)
         if vm and om:
             free_renames[vm.group(1)] = om.group(1)
             free_symbols[v] = o
@@ -428,36 +468,50 @@ def main() -> int:
     for fn, s, e in sorted(bodies, key=lambda b: -b[1]):
         chunk = text[s:e]
         head, brace, body = chunk.partition('{')
+        body = apply_base_calls(body)
         for old, new in renames.items():
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])(?:this->)?%s\b' % re.escape(old), new, body)
         for old in qualifier_drops:
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\.\s*' % re.escape(old), '', body)
         body = fix_spawn_args(body)
+        for name in byte_args:
+            body = re.sub(r'((?:(?<!>)\(|,)\s*)(%s)(\s*[,)])' % re.escape(name),
+                          r'\1static_cast<unsigned char>(\2)\3', body)
         for fn_name in narrow_calls:
             body = wrap_byte_calls(body, fn_name)
-        for old, fn in free_calls.items():
-            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', body)
-            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{fn}(this, ', body)
+        for old, call in free_calls.items():
+            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{call}(this)', body)
+            body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{call}(this, ', body)
         for pointer, pmap in peer_renames.items():
             for old, new in pmap.items():
                 body = re.sub(r'(%s\s*->\s*)%s\b' % (re.escape(pointer), re.escape(old)), r'\g<1>' + new, body)
         head = head.replace(f'{view}::', f'{owner}::')
         if fn in owner_names:
             head = re.sub(r'%s::%s\b' % (owner, fn), f'{owner}::{owner_names[fn]}', head)
+        elif re.fullmatch(r'\w+', renames.get(fn, '')):
+            head = re.sub(r'%s::%s\b' % (owner, fn), f'{owner}::{renames[fn]}', head)
         chunk = head + brace + body
         if owner in ROSTER:
             chunk = '} // namespace th105\n\n' + chunk + '\n\nnamespace th105 {'
         text = text[:s] + chunk + text[e:]
     # Macros written for the view's bodies get the same renames.
     def rename_macro(m):
-        line = m.group(0)
+        line = apply_base_calls(m.group(0))
+        for old in qualifier_drops:
+            line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\.\s*' % re.escape(old), '', line)
         for old, new in renames.items():
             line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\b' % re.escape(old), new, line)
         for old, fn in free_calls.items():
             line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{fn}(this)', line)
             line = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{fn}(this, ', line)
+        for name in byte_args:
+            line = re.sub(r'((?:(?<!>)\(|,)\s*)(%s)(\s*[,)])' % re.escape(name),
+                          r'\1static_cast<unsigned char>(\2)\3', line)
         return fix_spawn_args(line)
-    text = re.sub(r'^#define [^\n]*(?:\\\n[^\n]*)*', rename_macro, text, flags=re.M)
+    text = re.sub(r'^#define (?:[^\n]*\\\n)*[^\n]*', rename_macro, text, flags=re.M)
+    for name in base4_macros:
+        if len(re.findall(r'\b%s\b' % name, text)) == 1:
+            text = re.sub(r'^#define %s\b[^\n]*\n' % name, '', text, flags=re.M)
     def drop_check_macros(t):
         for mm in list(re.finditer(r'^#define (\w+)\(([^)]*)\)[^\n]*(?:\\\n[^\n]*)*', t, re.M)):
             if 'offsetof(' in mm.group(0) and (re.search(r'\b%s\b' % re.escape(view), mm.group(0)) or
@@ -488,12 +542,15 @@ def main() -> int:
         htext = re.sub(r'^\s*//[^\n]*\n(?=\s*(?:int|void|float|unsigned|\}|class|struct))', '', htext, count=1, flags=re.M)
         htext = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % re.escape(view), '', htext, flags=re.S)
         if re.search(r'\b%s\s*\*' % re.escape(view), htext):
-            htext = re.sub(r'\b%s(\s*\*)' % re.escape(view), r'Character\1', htext)
+            htext = re.sub(r'\b%s(\s*\*)' % re.escape(view),
+                           (f'::{owner}' if owner.endswith('Object') and owner in ROSTER else 'Character') + r'\1',
+                           htext)
             htext = htext.replace('namespace th105 {\n', 'namespace th105 {\nclass Character;\n', 1)
         header.write_text(htext)
     text = re.sub(r'typedef char \w+\s*\[[^;]*?\b%s\b[^;]*?\];\n?' % re.escape(view), '', text, flags=re.S)
     text = re.sub(r'^(?:class|struct) %s;\n' % re.escape(view), '', text, flags=re.M)
-    text = re.sub(r'\b%s(\s*\*)' % re.escape(view), r'Character\1', text)
+    pointer_type = f'::{owner}' if owner.endswith('Object') and owner in ROSTER else 'Character'
+    text = re.sub(r'\b%s(\s*\*)' % re.escape(view), pointer_type + r'\1', text)
     text = re.sub(r'\b%s\b' % re.escape(view), owner, text)
     text = re.sub(r'namespace th105 \{\s*\} // namespace th105\n*', '', text)
     # Peer views the folded bodies no longer name.
@@ -511,8 +568,15 @@ def main() -> int:
                     path.write_text(t)
     includes = list(re.finditer(r'^#include [^\n]+\n', text, re.M))
     at = includes[-1].end() if includes else 0
+    roster_header = ('characters/RosterObjectPools.hpp' if owner.endswith('Object')
+                     else 'characters/RosterFighters.hpp')
+    for needed in ([roster_header, 'characters/RosterFighters.hpp'] if owner.endswith('Object')
+                   else [roster_header]):
+        if owner in ROSTER and needed not in text:
+            text = text[:at] + f'#include "{needed}"\n' + text[at:]
+            at = text.index('\n', at) + 1
     if owner in ROSTER and 'using namespace th105;' not in text:
-        text = text[:at] + '#include "characters/RosterFighters.hpp"\n\nusing namespace th105;\n\n' + text[at:]
+        text = text[:at] + '\nusing namespace th105;\n\n' + text[at:]
     elif 'characters/Character' not in text and 'RosterFighters' not in text:
         text = text[:at] + '#include "characters/CharacterEx.hpp"\n\n' + text[at:]
     text = re.sub(r'\n{3,}', '\n\n', text).rstrip('\n') + '\n'

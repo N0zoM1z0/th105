@@ -17,7 +17,7 @@ typedef std::deque<FighterSequenceSlot> CommonNativeSequenceDeque;
 typedef char CommonNativeSequenceDeque_size[(sizeof(CommonNativeSequenceDeque)==0x14)?1:-1];
 
 
-float __fastcall stage_surface_height_at_x(Character *fighter);
+float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 
 void CharacterEx::update_common_action_state()
 {

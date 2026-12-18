@@ -1288,3 +1288,16 @@ source no longer needs a view: it reads `position_x`, `color_alpha`,
 `set_velocity_polar` and `select_sequence`.
 
 Oracles: 19 affected units replay exact.
+
+### Stage surface height of any animation object — 2026-12-18
+
+`stage_surface_height_at_x` (0x00435D60) reads only `position_x` at +0xEC
+and is called for fighters and their objects alike, so it takes an
+`AnimationObject *`. Object views that declared their own copy can now call
+it with `this`. `fold_view.py` also accepts free functions bound to
+`AnimationObject *` targets, rewrites calls through a helper view at +4 (a
+`MOTION` macro or member) into the `AnimationObjectBase` method they bind
+to, renames virtual-slot definitions, and no longer treats a qualified call
+in a macro as a definition.
+
+Oracles: game bodies unchanged; 300 affected units replay exact.

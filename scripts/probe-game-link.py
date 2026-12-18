@@ -1018,7 +1018,7 @@ LINK_ALIASES = (
     ('?emit_effect@FighterSharedUpdateView@th105@@QAEXHMMHH@Z',
      '?emit_effect@AttackObject@@QAEXFMMEH@Z'),  # 0x00435240
     ('?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdateView@1@@Z',
-     '?stage_surface_height_at_x@th105@@YIMPAVCharacter@1@@Z'),  # 0x00435D60
+     '?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z'),  # 0x00435D60
     ('?spawn_owned_object_via_manager@FighterSharedUpdateView@th105@@QAEHHMMHEHH@Z',
      '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z'),  # 0x00465190
     ('?set_target_20_enabled_2c@SharedEventStateSystemView@th105@@QAEEEM@Z',
@@ -1083,7 +1083,7 @@ LINK_ALIASES = (
         '?dispatch_character_wave_handle@YukariUpdateOwnerView@th105@@QAEXI@Z',
         '?dispatch_character_wave_handle@YuyukoUpdateOwnerView@th105@@QAEXI@Z',
     )),
-    *((view, '?stage_surface_height_at_x@th105@@YIMPAVCharacter@1@@Z') for view in (  # 0x00435D60
+    *((view, '?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z') for view in (  # 0x00435D60
         '?alice_stage_surface_height_at_x@th105@@YIMPAVAliceFighterActionStateView@1@@Z',
         '?aya_stage_surface_height_at_x@th105@@YIMPAVAyaObjectActionView@1@@Z',
         '?aya_surface@th105@@YIMPAVAyaActionStateView@1@@Z',

@@ -54,7 +54,7 @@ float __cdecl lookup_orientation_sine_quantized_abs(float angle);
 float __cdecl lookup_orientation_cosine_quantized_abs(float angle);
 int __cdecl selector_random_roll(int limit);
 unsigned int __cdecl mt19937_next_u32();
-float __fastcall stage_surface_height_at_x(Character *fighter);
+float __fastcall stage_surface_height_at_x(::AnimationObject *object);
 float __cdecl atan2_degrees(float y, float x);
 extern int g_battle_difficulty;
 
