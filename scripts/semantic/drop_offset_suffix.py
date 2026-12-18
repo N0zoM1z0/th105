@@ -127,6 +127,9 @@ def main() -> int:
                 del accepted[n]
                 rejected['collision inside a class'] += 1
     print(f'{len(candidates)} candidates, {len(accepted)} accepted, rejected: {dict(rejected)}')
+    if '--dump-rejected' in sys.argv:
+        Path(sys.argv[sys.argv.index('--dump-rejected') + 1]).write_text(
+            ''.join(f'{n} {s}\n' for n, s in sorted(candidates.items()) if n not in accepted))
     if '--apply' not in sys.argv:
         import random
         random.seed(1)
