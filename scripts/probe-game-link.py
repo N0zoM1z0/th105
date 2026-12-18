@@ -1832,7 +1832,7 @@ LINK_ALIASES = (
         '?position_relative_to_owner@SuikaObjectUpdateView@th105@@QAEPAUSuikaUpdateOwnerView@2@HH@Z',
         '?position_relative_to_owner@UdongeObjectUpdateView@th105@@QAEPAVUdongeUpdateOwnerView@2@HH@Z',
     )),
-    *((view, '?publish_bounds_descriptor@CharacterObjectBoundsView@th105@@QAEXHHHHFFF@Z') for view in (  # 0x004FC710
+    *((view, '?publish_bounds_descriptor@AttackObject@@QAEXHHHHFFF@Z') for view in (  # 0x004FC710
         '?publish_bounds@IkuObjectUpdateView@th105@@QAEXHHHHFFF@Z',
         '?publish_bounds@YuyukoObjectUpdateView@th105@@QAEXHHHHFFF@Z',
         '?publish_bounds_descriptor@AliceObjectUpdateView@th105@@QAEXHHHHFFF@Z',
@@ -1854,7 +1854,7 @@ LINK_ALIASES = (
         '?set_secondary_alpha@YukariObjectUpdateView@th105@@QAEXE@Z',
         '?set_secondary_alpha@YuyukoObjectUpdateView@th105@@QAEXE@Z',
     )),
-    *((view, '?replace_auxiliary_sprite@AnimationAuxiliarySpriteOwnerView@th105@@QAEXF@Z') for view in (  # 0x0045CD70
+    *((view, '?replace_auxiliary_sprite@AttackObject@@QAEXF@Z') for view in (  # 0x0045CD70
         '?replace_auxiliary@MarisaObjectEntryView@th105@@QAEXF@Z',
         '?replace_auxiliary@PatchouliObjectEntryView@th105@@QAEXF@Z',
         '?replace_auxiliary@RemiliaObjectEntryView@th105@@QAEXF@Z',
@@ -1879,7 +1879,7 @@ LINK_ALIASES = (
         '?forward_hit_quantity@SuikaActionStateView@th105@@QAEXHHFC@Z',
         '?forward_hit_quantity@SuikaObjectUpdateView@th105@@QAEXHHFC@Z',
     )),
-    *((view, '?release_auxiliary_renderer@CharacterObjectAuxiliaryRendererSlotView@th105@@QAEXXZ') for view in (  # 0x00520860
+    *((view, '?release_auxiliary_renderer@AnimationObject@@QAEXXZ') for view in (  # 0x00520860
         '?release_auxiliary@PatchouliObjectUpdateView@th105@@QAEXXZ',
         '?release_auxiliary@TenshiObjectUpdateView@th105@@QAEXXZ',
         '?release_auxiliary@YukariObjectUpdateView@th105@@QAEXXZ',
@@ -1899,7 +1899,7 @@ LINK_ALIASES = (
         '?pair@TenshiEvent130@th105@@QAEPAXMM@Z',
         '?set_global_pair@IkuEventPairView@th105@@QAEPAXMM@Z',
     )),
-    *((view, '?set_sprite_uv_size@AnimationRenderObjectView@th105@@QAEXMM@Z') for view in (  # 0x00435520
+    *((view, '?set_sprite_uv_size@AnimationObject@@QAEXMM@Z') for view in (  # 0x00435520
         '?set_sprite_uv_size@IkuObjectUpdateView@th105@@QAEXMM@Z',
         '?set_sprite_uv_size@KomachiObjectUpdateView@th105@@QAEXMM@Z',
     )),
@@ -2134,7 +2134,7 @@ LINK_ALIASES = (
     ('?set_components@EffectObjectMotionView@th105@@QAEXMM@Z',
      '?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z'),  # 0x00435160
     ('?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z',
-     '?set_sprite_uv_size@AnimationRenderObjectView@th105@@QAEXMM@Z'),  # 0x00435520
+     '?set_sprite_uv_size@AnimationObject@@QAEXMM@Z'),  # 0x00435520
     ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',
      '?dispatch_indexed_event_member@Character@th105@@QAEXI@Z'),  # 0x004359F0
     ('?dispatch_indexed_event_member@InfoEffectUpdateView@th105@@QAEXI@Z',

@@ -1,19 +1,10 @@
+#include "characters/Character.hpp"
 #include "RosterObjectPools.hpp"
 
 #include <cstring>
 
 
 namespace th105 {
-
-namespace {
-
-__forceinline unsigned &owner_field(void *owner, unsigned offset)
-{
-    return *reinterpret_cast<unsigned *>(
-        reinterpret_cast<unsigned char *>(owner) + offset);
-}
-
-} // namespace
 
 
 #define TH105_DEFINE_ROSTER_OBJECT_SPAWN(FighterName)                         \
@@ -33,8 +24,8 @@ __forceinline unsigned &owner_field(void *owner, unsigned offset)
     Character *owner = owner_64;                                                 \
     object->owner_character = owner;                                                \
     object->attack_state.owner_fighter = owner;                                      \
-    object->owner_field = owner_field(owner, 0x130);                      \
-    object->attack_state.action_tree = owner_field(owner, 0x160);            \
+    object->texture_handles = owner->texture_handles;                      \
+    object->attack_state.action_tree = owner->attack_state.action_tree;            \
                                                                               \
     if (parent != 0) {                                                        \
         FighterName##Object *original_parent = parent;                        \

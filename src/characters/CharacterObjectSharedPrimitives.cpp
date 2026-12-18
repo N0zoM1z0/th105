@@ -1,79 +1,38 @@
+#include "battle/animation/AttackObject.hpp"
 #include "battle/animation/AnimationAuxiliarySprite.hpp"
 
-#include <stddef.h>
-
-namespace th105 {
-
-struct CharacterObjectBoundsDescriptor {
-    int min_x_00;
-    int min_y_04;
-    int max_x_08;
-    int max_y_0c;
-    short metadata_10;
-    short metadata_12;
-    short metadata_14;
-    short reserved_16;
-};
-
-class CharacterObjectBoundsView {
-public:
-    void publish_bounds_descriptor(
-        int x1, int y1, int x2, int y2,
-        short metadata_10, short metadata_12, short metadata_14);
-
-    unsigned char reserved_000[0x194];
-    CharacterObjectBoundsDescriptor *bounds_194;
-};
-
-class CharacterObjectAuxiliaryRendererSlotView {
-public:
-    void release_auxiliary_renderer();
-
-    unsigned char reserved_000[0x154];
-    AuxiliarySpriteRuntimeView *aux_sprite;
-};
-
-typedef char CharacterObjectBoundsDescriptor_size[
-    sizeof(CharacterObjectBoundsDescriptor) == 0x18 ? 1 : -1];
-typedef char CharacterObjectBoundsView_bounds_offset[
-    offsetof(CharacterObjectBoundsView, bounds_194) == 0x194 ? 1 : -1];
-typedef char CharacterObjectAuxiliaryRendererSlotView_renderer_offset[
-    offsetof(CharacterObjectAuxiliaryRendererSlotView, aux_sprite) == 0x154 ? 1 : -1];
-
-void CharacterObjectBoundsView::publish_bounds_descriptor(
+void AttackObject::publish_bounds_descriptor(
     int x1, int y1, int x2, int y2,
     short metadata_10, short metadata_12, short metadata_14)
 {
-    if (!bounds_194)
-        bounds_194 = new CharacterObjectBoundsDescriptor;
+    if (!attack_state.bounds)
+        attack_state.bounds = new th105::AttackBounds;
 
     if (x1 > x2) {
-        bounds_194->min_x_00 = x2;
-        bounds_194->max_x_08 = x1;
+        attack_state.bounds->min_x = x2;
+        attack_state.bounds->max_x = x1;
     } else {
-        bounds_194->min_x_00 = x1;
-        bounds_194->max_x_08 = x2;
+        attack_state.bounds->min_x = x1;
+        attack_state.bounds->max_x = x2;
     }
 
     if (y1 > y2) {
-        bounds_194->min_y_04 = y2;
-        bounds_194->max_y_0c = y1;
+        attack_state.bounds->min_y = y2;
+        attack_state.bounds->max_y = y1;
     } else {
-        bounds_194->min_y_04 = y1;
-        bounds_194->max_y_0c = y2;
+        attack_state.bounds->min_y = y1;
+        attack_state.bounds->max_y = y2;
     }
 
-    bounds_194->metadata_10 = metadata_10;
-    bounds_194->metadata_12 = metadata_12;
-    bounds_194->metadata_14 = metadata_14;
+    attack_state.bounds->metadata_10 = metadata_10;
+    attack_state.bounds->metadata_12 = metadata_12;
+    attack_state.bounds->metadata_14 = metadata_14;
 }
 
-void CharacterObjectAuxiliaryRendererSlotView::release_auxiliary_renderer()
+void AnimationObject::release_auxiliary_renderer()
 {
     if (aux_sprite) {
         delete aux_sprite;
         aux_sprite = 0;
     }
 }
-
-} // namespace th105

@@ -398,7 +398,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_state.scale_x = scaled_x + 0.5f;
             float const scaled_y = unsigned_random_as_float(5) * 0.1f;
             sprite_state.scale_y = scaled_y + 0.1f;
-            reinterpret_cast<AnimationAuxiliarySpriteOwnerView *>(this)->
+            reinterpret_cast<AttackObject *>(this)->
                 replace_auxiliary_sprite(991);
             aux_sprite->scale_x = 10.0f;
             aux_sprite->scale_y = 10.0f;
@@ -547,7 +547,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_state.scale_x = scaled_x + 0.5f;
             float const scaled_y = unsigned_random_as_float(5) * 0.1f;
             sprite_state.scale_y = scaled_y + 0.1f;
-            reinterpret_cast<AnimationAuxiliarySpriteOwnerView *>(this)->
+            reinterpret_cast<AttackObject *>(this)->
                 replace_auxiliary_sprite(991);
             aux_sprite->scale_x = 10.0f;
             aux_sprite->scale_y = 10.0f;

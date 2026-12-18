@@ -1885,12 +1885,12 @@ notes = "Shared roster Object giant-root primitives recovered from raw PE caller
 
 [[units.gpt-web-character-object-shared-primitives.functions]]
 address = "0x004FC710"
-symbol_base = "?publish_bounds_descriptor@CharacterObjectBoundsView@th105@@QAEXHHHHFFF@Z"
+symbol_base = "?publish_bounds_descriptor@AttackObject@@QAEXHHHHFFF@Z"
 rel32_targets = ["??2@YAPAXI@Z=0x00689DCB"]
 
 [[units.gpt-web-character-object-shared-primitives.functions]]
 address = "0x00520860"
-symbol_base = "?release_auxiliary_renderer@CharacterObjectAuxiliaryRendererSlotView@th105@@QAEXXZ"
+symbol_base = "?release_auxiliary_renderer@AnimationObject@@QAEXXZ"
 rel32_targets = ["??3@YAXPAX@Z=0x006898EA"]
 dir32_targets = ["??_7IColor@@6B@=??_7IColor@@6B@"]
 
@@ -11019,7 +11019,7 @@ notes = "Current animation/effect callers use the shared CSpriteEx subobject at 
 
 [[units.cross-v106a-animation-sprite-uv.functions]]
 address = "0x00435520"
-symbol_base = "?set_sprite_uv_size@AnimationRenderObjectView@th105@@QAEXMM@Z"
+symbol_base = "?set_sprite_uv_size@AnimationObject@@QAEXMM@Z"
 rel32_targets = ["?set_uv_size@CSpriteEx@@QAEXMM@Z=0x00407340"]
 
 [units.cross-v106a-animation-render-pass-finalizer]
@@ -17933,7 +17933,7 @@ rel32_targets = [
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
   "?spawn_unparented_related_object@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
-  "?replace_auxiliary_sprite@AnimationAuxiliarySpriteOwnerView@th105@@QAEXF@Z=0x0045CD70",
+  "?replace_auxiliary_sprite@AttackObject@@QAEXF@Z=0x0045CD70",
   # Retain the09dd36f0 ABI alias for the reproducible old851 negative source.
   "?rebuild_aux_renderer_45cd70@YoumuObjectActionEntryView@th105@@QAEXF@Z=0x0045CD70",
   "?continue_action_980_596370@YoumuObjectActionEntryView@th105@@QAEXXZ=0x00596370",
@@ -18535,7 +18535,7 @@ source = "src/battle/effects/EffectHandlePoolAcquire.cpp"
 object = "build/match-units/GptWeb_EffectObjectHierarchyLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
-notes = "Current RTTI PMDs prove CSelectObject/InfoEffectObject share EffectObjectBase with physical AnimationObject +0 and CObjectBase +0x158. The real handle-pool acquire TU instantiates their inline constructors and therefore emits the AnimationObject scalar lifetime COMDAT. AnimationObject +0x154 owns the same non-polymorphic {CEffectSprite} wrapper independently exact-backed by CharacterObject_release_auxiliary_renderer. Scalar lifetime is canonical 73/73 and CSelectObject-owned update slot +0x28 is a natural 5/5 tail-jump facade to exact advance_frame_and_dispatch; both derived ctors are now canonical59/59 with initialization-bearing four-byte handle values. All affected accepted consumers retain their matches."
+notes = "Current RTTI PMDs prove CSelectObject/InfoEffectObject share EffectObjectBase with physical AnimationObject +0 and CObjectBase +0x158. The real handle-pool acquire TU instantiates their inline constructors and therefore emits the AnimationObject scalar lifetime COMDAT. AnimationObject +0x154 owns the same non-polymorphic {CEffectSprite} wrapper independently exact-backed by AnimationObject_release_auxiliary_renderer. Scalar lifetime is canonical 73/73 and CSelectObject-owned update slot +0x28 is a natural 5/5 tail-jump facade to exact advance_frame_and_dispatch; both derived ctors are now canonical59/59 with initialization-bearing four-byte handle values. All affected accepted consumers retain their matches."
 
 [[units.gpt-web-effect-object-hierarchy-lifetime.functions]]
 address = "0x00422180"
@@ -19886,7 +19886,7 @@ notes = "Auxiliary-sprite resource replacement45CD70. Target108h allocation, rea
 
 [[units.cross-v106a-animation-auxiliary-sprite.functions]]
 address = "0x0045CD70"
-symbol_base = "?replace_auxiliary_sprite@AnimationAuxiliarySpriteOwnerView@th105@@QAEXF@Z"
+symbol_base = "?replace_auxiliary_sprite@AttackObject@@QAEXF@Z"
 rel32_targets = [
   "??3@YAXPAX@Z=0x006898EA",
   "??2@YAPAXI@Z=0x00689DCB",

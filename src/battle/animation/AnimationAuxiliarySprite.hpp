@@ -34,7 +34,6 @@ struct AnimationAuxiliarySpriteOwnerView {
     unsigned char unknown_158[8];
     AnimationSequenceMap *action_tree;
 
-    void replace_auxiliary_sprite(short resource_id);
 };
 
 typedef char AuxiliarySpriteRuntimeView_size[

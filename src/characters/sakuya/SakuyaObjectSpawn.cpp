@@ -4,15 +4,6 @@
 
 namespace th105 {
 
-namespace {
-__forceinline unsigned &owner_field(Sakuya *owner, unsigned offset)
-{
-    return *reinterpret_cast<unsigned *>(
-        reinterpret_cast<unsigned char *>(owner) + offset);
-}
-
-} // namespace
-
 SakuyaObject *SakuyaObjectManager::spawn_object(
     SakuyaObject *parent,
     SakuyaObject *related,
@@ -29,8 +20,8 @@ SakuyaObject *SakuyaObjectManager::spawn_object(
     Sakuya *owner = owner_64;
     object->owner_character = owner;
     object->attack_state.owner_fighter = owner;
-    object->owner_field = owner_field(owner, 0x130);
-    object->attack_state.action_tree = owner_field(owner, 0x160);
+    object->texture_handles = owner->texture_handles;
+    object->attack_state.action_tree = owner->attack_state.action_tree;
 
     if (parent != 0) {
         SakuyaObject *original_parent = parent;

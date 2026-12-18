@@ -2,6 +2,6 @@
 
 AttackObject::~AttackObject() throw()
 {
-    if (attack_state.frame_03c != 0)
-        delete static_cast<unsigned char *>(attack_state.frame_03c);
+    if (attack_state.bounds != 0)
+        delete attack_state.bounds;
 }

@@ -1256,3 +1256,24 @@ other shared object helpers; their callers and bindings name each fighter's
 instantiation. `CharacterObjectRuntime` keeps no methods.
 
 Oracles: 23 affected units replay exact.
+
+### Bounds, auxiliary sprite and texture handles on the animation bases — 2026-12-18
+
+Four more object helpers belong to the shared bases:
+
+- `publish_bounds_descriptor` (0x004FC710) allocates and fills the box that
+  `AttackObject`'s destructor frees at `attack_state` +0x3C; the pointer is
+  `attack_state.bounds` (`AttackBounds`), and the helper is an
+  `AttackObject` method.
+- `replace_auxiliary_sprite` reads the action tree in `attack_state` and the
+  texture handles at +0x130, so it is an `AttackObject` method too. That
+  +0x130 word, `AnimationObject::owner_field` until now, is the owning
+  fighter's `std::vector<unsigned> *` of texture handles: object spawns copy
+  it from the fighter, and now say `object->texture_handles =
+  owner->texture_handles` instead of reading the owner at a raw offset (the
+  action tree likewise).
+- `release_auxiliary_renderer` and `set_sprite_uv_size` act on
+  `AnimationObject`'s `aux_sprite` and sprite; the latter's receiver is the
+  object itself, not the sprite base at +4.
+
+Oracles: game bodies unchanged; 352 affected units replay exact.

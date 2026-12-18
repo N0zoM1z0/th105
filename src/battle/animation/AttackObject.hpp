@@ -5,10 +5,23 @@
 #include "battle/effects/BattleEnvironment.hpp"
 
 #include <stddef.h>
+#include <vector>
 
 namespace th105 {
 class Character;
 struct FighterFrame;
+
+// An attack object's bounding box, allocated on first use.
+struct AttackBounds {
+    int min_x;
+    int min_y;
+    int max_x;
+    int max_y;
+    short metadata_10;
+    short metadata_12;
+    short metadata_14;
+    short reserved_16;
+};
 }
 
 
@@ -97,11 +110,14 @@ public:
     virtual void prepare_render_transform();
     virtual void render_color_mode();
     void apply_current_frame();
+    void set_sprite_uv_size(float width, float height);
+    void release_auxiliary_renderer();
     // 0x004351C0: count a frame; at the frame's end step to the next frame
     // and, when the block ends, to the next block.
     unsigned char advance_frame_and_dispatch();
 
-    unsigned owner_field;
+    // The owning fighter's texture handles; objects copy the pointer.
+    std::vector<unsigned int> *texture_handles;
     unsigned char flag_004;
     unsigned char flag_005;
     unsigned char unknown_006[2];
@@ -142,7 +158,7 @@ public:
         hurt_box_count = 0;
         tail_1ac[10] = 0;
         prepared_frame = 0;
-        frame_03c = 0;
+        bounds = 0;
         collision_result = 0;
         remaining_hits = 0;
         hit_stop = 0;
@@ -176,7 +192,7 @@ public:
     unsigned char unknown_032[0x02];
     float hit_velocity_x;
     float hit_velocity_y;
-    void *frame_03c;
+    th105::AttackBounds *bounds;
     short prepared_health;
     unsigned char unknown_042[0x0a];
     void *prepared_frame;
@@ -205,6 +221,9 @@ public:
 
     // Plays the object's sound effect `index` (at most 0x3F).
     void dispatch_character_wave_handle(unsigned index);
+    void publish_bounds_descriptor(int x1, int y1, int x2, int y2,
+                                   short metadata_10, short metadata_12, short metadata_14);
+    void replace_auxiliary_sprite(short resource_id);
     // 0x00435240: emit effect `effect_code` at (x, y) with this object as
     // its context.
     void emit_effect(short effect_code, float x, float y, unsigned char direction,
@@ -221,7 +240,7 @@ typedef char AnimationObjectBase_size_must_be_0x12c[
     sizeof(AnimationObjectBase) == 0x12c ? 1 : -1];
 typedef char Environment_empty_base_size[sizeof(Environment) == 1 ? 1 : -1];
 typedef char AnimationObject_owned_state_offset[
-    offsetof(AnimationObject, owner_field) == 0x130 ? 1 : -1];
+    offsetof(AnimationObject, texture_handles) == 0x130 ? 1 : -1];
 typedef char AnimationObject_position_offset_must_be_0xec[
     offsetof(AnimationObject, position_x) == 0xec ? 1 : -1];
 typedef char AnimationObject_environment_flag_offset_must_be_0x134[

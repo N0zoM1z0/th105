@@ -1,11 +1,17 @@
 #include "AnimationAuxiliarySprite.hpp"
+#include "AttackObject.hpp"
+#include "characters/AnimationSequenceVirtuals.hpp"
 #include "SpriteTextureSetup.hpp"
 
 #include <map>
 
 namespace th105 {
 
-void AnimationAuxiliarySpriteOwnerView::replace_auxiliary_sprite(short resource_id)
+} // namespace th105
+
+using namespace th105;
+
+void AttackObject::replace_auxiliary_sprite(short resource_id)
 {
     if (aux_sprite)
         delete aux_sprite;
@@ -14,7 +20,7 @@ void AnimationAuxiliarySpriteOwnerView::replace_auxiliary_sprite(short resource_
     // The checked iterator remains alive through the frame access. Splitting
     // off a sequence pointer changes its lifetime and the target stack reuse.
     PatRecord88 &frame =
-        action_tree->find(resource_id)->second->records[0];
+        reinterpret_cast<AnimationSequenceMap *>(attack_state.action_tree)->find(resource_id)->second->records[0];
     int const height = static_cast<short>(frame.texture_height_bits);
     int const width = static_cast<short>(frame.texture_width_bits);
     int const y = static_cast<short>(frame.texture_y_bits);
@@ -28,5 +34,3 @@ void AnimationAuxiliarySpriteOwnerView::replace_auxiliary_sprite(short resource_
     aux_sprite->scale_x = 1.0f;
     aux_sprite->rotation = 0.0f;
 }
-
-} // namespace th105

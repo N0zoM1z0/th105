@@ -49,7 +49,6 @@ struct AnimationRenderObjectView {
     virtual void prepare_render_transform();
     virtual void render_color_mode();
 
-    void set_sprite_uv_size(float width, float height);
     void render_group_callback(signed char group);
 
     AnimationSpriteState sprite_state;
