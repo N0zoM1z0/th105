@@ -150,7 +150,7 @@ case 214: {
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>12.0f)work_float_0=12.0f;
         if(!weather)counter(5,1);else counter(10,1);
-        field_12c=-work_float_1;if(velocity_x<0.0f)field_12c=static_cast<float>(180.0-work_float_1);
+        rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-work_float_1);
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
         if(velocity_x>=0.0f && sequence_index==3)select_sequence(1);
         if(velocity_x<0.0f && sequence_index==2)select_sequence(4);
@@ -998,8 +998,8 @@ case 608:
     }
     if(sequence_index==3){
         switch(frame_index){
-        case 0:opponent->field_12c=0.0f;opponent->position_x=static_cast<float>(facing*(velocity_x-25.0)+position_x);opponent->position_y=static_cast<float>(position_y+143.0+velocity_y);opponent->set_action_and_finalize(107);break;
-        case 1:opponent->field_12c=0.0f;opponent->position_x=static_cast<float>(facing*(velocity_x-35.0)+position_x);opponent->position_y=static_cast<float>(position_y+140.0+velocity_y);opponent->set_action_and_finalize(107);break;
+        case 0:opponent->rotation_z=0.0f;opponent->position_x=static_cast<float>(facing*(velocity_x-25.0)+position_x);opponent->position_y=static_cast<float>(position_y+143.0+velocity_y);opponent->set_action_and_finalize(107);break;
+        case 1:opponent->rotation_z=0.0f;opponent->position_x=static_cast<float>(facing*(velocity_x-35.0)+position_x);opponent->position_y=static_cast<float>(position_y+140.0+velocity_y);opponent->set_action_and_finalize(107);break;
         }
     }
     if(sequence_index==4 && !frame_index)moving_grab_vertical();
@@ -1016,8 +1016,8 @@ case 608:
     }
     if(sequence_index==6){
         switch(frame_index){
-        case 0:opponent->field_12c=0.0f;opponent->position_x=static_cast<float>(facing*(velocity_x-25.0)+position_x);opponent->position_y=static_cast<float>(position_y+143.0+velocity_y);opponent->set_action_and_finalize(107);break;
-        case 1:opponent->field_12c=0.0f;opponent->position_x=static_cast<float>(facing*(velocity_x-35.0)+position_x);opponent->position_y=static_cast<float>(position_y+140.0+velocity_y);opponent->set_action_and_finalize(107);break;
+        case 0:opponent->rotation_z=0.0f;opponent->position_x=static_cast<float>(facing*(velocity_x-25.0)+position_x);opponent->position_y=static_cast<float>(position_y+143.0+velocity_y);opponent->set_action_and_finalize(107);break;
+        case 1:opponent->rotation_z=0.0f;opponent->position_x=static_cast<float>(facing*(velocity_x-35.0)+position_x);opponent->position_y=static_cast<float>(position_y+140.0+velocity_y);opponent->set_action_and_finalize(107);break;
         }
     }
     if(sequence_index==7 && !frame_index)moving_grab_vertical();
@@ -1055,7 +1055,7 @@ case 608:
         if(!frame_timer && frame_index==2){
             opponent->facing=-facing;opponent->velocity_x=0.0f;opponent->velocity_y=0.0f;opponent->set_action_and_finalize(89);
             dispatch_character_wave_handle(51);layout(20.0f);dispatch_character_wave_handle(12);opponent->position_x=static_cast<float>(60*facing+position_x);opponent->position_y=suika_surface(opponent);
-            if(!weather_seal_time&&weather==1)forward_hit_quantity(6875,980,1,1);else forward_hit_quantity(5500,980,1,1);grab_impact_effect(4,37);opponent->field_12c=0.0f;opponent->hit_stop=44;
+            if(!weather_seal_time&&weather==1)forward_hit_quantity(6875,980,1,1);else forward_hit_quantity(5500,980,1,1);grab_impact_effect(4,37);opponent->rotation_z=0.0f;opponent->hit_stop=44;
             float p[3];p[2]=0.0f;float n=0.0f;
             do{p[0]=static_cast<float>(n*36.0+static_cast<float>(suika_random(20)));p[1]=static_cast<float>(static_cast<float>(suika_random(8))+45.0);if(p[0]<0.0f || p[0]>180.0f)work_short_0=-1;else work_short_0=1;spawn_offset(858,37,0.0,p,3,static_cast<unsigned char>(work_short_0));n=static_cast<float>(n+1.0);}while(n<10.0f);
             p[2]=3.0f;n=0.0f;

@@ -47,7 +47,7 @@ public:
     float scale_y;
     float rotation_x;
     float rotation_y;
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0x4];
     unsigned char screen_space;
     unsigned char unknown_135[0x7];
@@ -100,7 +100,7 @@ typedef char CheckIkuObjectEntryView_field_124[
 typedef char CheckIkuObjectEntryView_field_128[
     offsetof(IkuObjectEntryView, rotation_y) == 0x128 ? 1 : -1];
 typedef char CheckIkuObjectEntryView_field_12c[
-    offsetof(IkuObjectEntryView, field_12c) == 0x12c ? 1 : -1];
+    offsetof(IkuObjectEntryView, rotation_z) == 0x12c ? 1 : -1];
 typedef char CheckIkuObjectEntryView_field_134[
     offsetof(IkuObjectEntryView, screen_space) == 0x134 ? 1 : -1];
 typedef char CheckIkuObjectEntryView_action_id_13c[

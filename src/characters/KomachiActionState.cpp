@@ -209,7 +209,7 @@ case 214:
         if(position_y>680.0f && velocity_y>0.0f)velocity_y=0.0f;
         work_float_0=static_cast<float>(work_float_0+static_cast<double>(0.3f));if(work_float_0>12.0f)work_float_0=12.0f;
         if(!weather)counter(5,1);else counter(10,1);
-        field_12c=-work_float_1;if(velocity_x<0.0f)field_12c=static_cast<float>(180.0-work_float_1);
+        rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=static_cast<float>(180.0-work_float_1);
         if(velocity_x<0.0f && sequence_index==1)select_sequence(3);
         if(velocity_x>=0.0f && sequence_index==3)select_sequence(1);
         if(velocity_x<0.0f && sequence_index==2)select_sequence(4);

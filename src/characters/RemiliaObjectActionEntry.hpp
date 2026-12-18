@@ -14,11 +14,11 @@ public:
 
 struct RemiliaAuxiliaryView {
     unsigned char unknown_000[0xe8];
-    float x_e8;
-    float y_ec;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f0[0x8];
-    float scale_x_f8;
-    float scale_y_fc;
+    float scale_x;
+    float scale_y;
     unsigned char unknown_100[0x4];
     signed char facing;
 };
@@ -97,8 +97,8 @@ public:
     short work_short_5;
 };
 
-typedef char CheckRemiliaAux_x_e8[offsetof(RemiliaAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
-typedef char CheckRemiliaAux_scale_x_f8[offsetof(RemiliaAuxiliaryView, scale_x_f8) == 0xf8 ? 1 : -1];
+typedef char CheckRemiliaAux_x_e8[offsetof(RemiliaAuxiliaryView, position_x) == 0xe8 ? 1 : -1];
+typedef char CheckRemiliaAux_scale_x_f8[offsetof(RemiliaAuxiliaryView, scale_x) == 0xf8 ? 1 : -1];
 typedef char CheckRemiliaAux_facing_104[offsetof(RemiliaAuxiliaryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckRemiliaObj_motion_004[offsetof(RemiliaObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckRemiliaObj_x_ec[offsetof(RemiliaObjectEntryView, position_x) == 0x0ec ? 1 : -1];

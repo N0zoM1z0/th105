@@ -76,7 +76,7 @@ void AyaObjectActionView::update_action_state()
             if (spawn_params[1] < 1.0f)
                 spawn_params[1] = 1.0f;
         }
-        motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+        motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
         sprite_state.position_x +=
             static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
         sprite_state.position_y += motion_core()->component_f4;
@@ -110,7 +110,7 @@ void AyaObjectActionView::update_action_state()
                 return;
             }
             spawn_params[0] = static_cast<float>(spawn_params[0] + spawn_params[1]);
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], 40.0f);
+            motion_core()->set_velocity_polar(spawn_params[0], 40.0f);
             sprite_state.rotation_z = spawn_params[0];
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
@@ -175,7 +175,7 @@ void AyaObjectActionView::update_action_state()
                 return;
             }
         }
-        motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+        motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
         spawn_params[1] = static_cast<float>(spawn_params[1] - 1.0);
         if (spawn_params[1] < 1.0f)
             spawn_params[1] = 1.0f;
@@ -322,7 +322,7 @@ void AyaObjectActionView::update_action_state()
             if (spawn_params[1] < 1.0f)
                 spawn_params[1] = 1.0f;
         }
-        motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+        motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
         sprite_state.position_x +=
             static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
         sprite_state.position_y += motion_core()->component_f4;
@@ -358,7 +358,7 @@ void AyaObjectActionView::update_action_state()
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 15.0f)
                 spawn_params[1] = 15.0f;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.rotation_z = spawn_params[0];
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
@@ -412,7 +412,7 @@ void AyaObjectActionView::update_action_state()
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
         } break; case 2: {
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 0.5f)
                 spawn_params[1] = 0.5f;
@@ -599,7 +599,7 @@ void AyaObjectActionView::update_action_state()
                 }
                 sprite_state.color_alpha -= 10;
             }
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -721,7 +721,7 @@ void AyaObjectActionView::update_action_state()
                 retire();
                 return;
             }
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -734,7 +734,7 @@ void AyaObjectActionView::update_action_state()
             spawn_params[1] = static_cast<float>(spawn_params[1] - 3.0);
             if (spawn_params[1] < 1.0f)
                 spawn_params[1] = 1.0f;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -759,7 +759,7 @@ void AyaObjectActionView::update_action_state()
             sprite_state.scale_y = scale;
         }
         if (sequence_index == 1) {
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
             bool const negative_counter = sequence_time < 0;
@@ -855,7 +855,7 @@ void AyaObjectActionView::update_action_state()
                 }
                 sprite_state.color_alpha -= 10;
             }
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1187,7 +1187,7 @@ void AyaObjectActionView::update_action_state()
             }
         }
         if (sequence_index == 1) {
-            motion_core()->set_oriented_components_f0_f4(-10.0f, 100.0f);
+            motion_core()->set_velocity_polar(-10.0f, 100.0f);
             sprite_state.rotation_z = -10.0f;
             if ((sprite_state.facing == 1 && sprite_state.position_x > 1880.0f) || (sprite_state.facing == -1 && sprite_state.position_x < -600.0f)) { retire(); return; }
         }
@@ -1258,7 +1258,7 @@ void AyaObjectActionView::update_action_state()
             scale = static_cast<float>(sprite_state.scale_x + 0.05000000074505806);
             sprite_state.scale_x = scale; sprite_state.scale_y = scale;
             spawn_params[1] = static_cast<float>(spawn_params[1] - 3.0); if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1287,7 +1287,7 @@ void AyaObjectActionView::update_action_state()
             scale = static_cast<float>(sprite_state.scale_x + 0.05000000074505806);
             sprite_state.scale_x = scale; sprite_state.scale_y = scale;
             spawn_params[1] = static_cast<float>(spawn_params[1] - 3.0); if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1319,7 +1319,7 @@ void AyaObjectActionView::update_action_state()
             if (collision_result)
                 next_sequence_block();
             spawn_params[0] = static_cast<float>(spawn_params[0] + spawn_params[1]);
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], 40.0f);
+            motion_core()->set_velocity_polar(spawn_params[0], 40.0f);
             sprite_state.rotation_z = spawn_params[0];
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
@@ -1415,7 +1415,7 @@ void AyaObjectActionView::update_action_state()
             break;
 
         case 1:
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             sprite_state.position_x = static_cast<float>(
                 static_cast<double>(sprite_state.facing)
@@ -1432,7 +1432,7 @@ void AyaObjectActionView::update_action_state()
 
         case 2:
         case 3:
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             sprite_state.position_x = static_cast<float>(
                 static_cast<double>(sprite_state.facing)
@@ -1455,7 +1455,7 @@ void AyaObjectActionView::update_action_state()
             break;
 
         case 5: {
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             spawn_params[1] = static_cast<float>(
                 spawn_params[1] * 0.8999999761581421);
@@ -1637,7 +1637,7 @@ aya900_advance:
             if (collision_result == 6 && ++graze_count < 5) { ++remaining_hits; collision_result = 0; }
             if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { next_sequence_block(); return; }
             if (sprite_state.position_x > 1380.0f || sprite_state.position_x < -100.0f || sprite_state.position_y > 1000.0f || sprite_state.position_y < -160.0f) { retire(); return; }
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1647,7 +1647,7 @@ aya900_advance:
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
             spawn_params[1] = static_cast<float>(spawn_params[1] - 1.0); if (spawn_params[1] < 1.0f) spawn_params[1] = 1.0f;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1681,7 +1681,7 @@ aya900_advance:
             if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { next_sequence_block(); return; }
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 5.0f) spawn_params[1] = 5.0f;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.rotation_z = spawn_params[0];
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
@@ -1712,7 +1712,7 @@ aya900_advance:
             if (collision_result || *reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { next_sequence_block(); return; }
             spawn_params[1] = static_cast<float>(spawn_params[1] - 0.5);
             if (spawn_params[1] < 5.0f) spawn_params[1] = 5.0f;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.rotation_z = spawn_params[0];
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
@@ -1788,7 +1788,7 @@ aya900_advance:
         case 1:
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { retire(); return; }
             if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1797,7 +1797,7 @@ aya900_advance:
         case 2: {
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { retire(); return; }
             if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1821,7 +1821,7 @@ aya900_advance:
         case 3: {
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { retire(); return; }
             if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1873,7 +1873,7 @@ aya900_advance:
         case 6:
             if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x174) <= 0) { retire(); return; }
             if (collision_result == 6) { ++graze_count; ++remaining_hits; collision_result = 0; }
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;
@@ -1898,7 +1898,7 @@ aya900_advance:
             break;
         }
         case 9:
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             sprite_state.position_x +=
                 static_cast<float>(sprite_state.facing) * motion_core()->component_f0;
             sprite_state.position_y += motion_core()->component_f4;

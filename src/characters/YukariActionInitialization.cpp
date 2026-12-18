@@ -25,7 +25,7 @@ void YukariActionEntryView::initialize_action_entry()
         if (velocity_x < 0.0f) {
             work_short_0 = -1;
         }
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 71:
@@ -33,14 +33,14 @@ void YukariActionEntryView::initialize_action_entry()
         velocity_y = hit_velocity_y;
         acceleration_y = 0.5f;
         work_short_0 = 7;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 72:
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 1.3f;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 73:
@@ -49,7 +49,7 @@ void YukariActionEntryView::initialize_action_entry()
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
         work_short_0 = 7;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 74:
@@ -57,7 +57,7 @@ void YukariActionEntryView::initialize_action_entry()
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 76:
@@ -78,7 +78,7 @@ void YukariActionEntryView::initialize_action_entry()
         acceleration_y = 0;
         publish_layout_scalar(6.0f);
         dispatch_event(22);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 77:
@@ -89,7 +89,7 @@ void YukariActionEntryView::initialize_action_entry()
         acceleration_y = 0.8f;
         center_x = 0;
         center_y = 85.0f;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 78:
@@ -105,7 +105,7 @@ void YukariActionEntryView::initialize_action_entry()
         dispatch_event(22);
         emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
         emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), static_cast<unsigned char>(facing), 1);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 89:
@@ -118,7 +118,7 @@ void YukariActionEntryView::initialize_action_entry()
             spawn_owned_object(999, position_x, position_y, static_cast<unsigned char>(facing), 1, 0, 0);
         }
         emit_effect(58, position_x, 0, static_cast<unsigned char>(facing), -1);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 145:
@@ -126,7 +126,7 @@ void YukariActionEntryView::initialize_action_entry()
         velocity_y = 14.0f;
         acceleration_y = 0.5f;
         work_short_0 = 7;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 214:

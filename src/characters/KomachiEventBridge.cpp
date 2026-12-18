@@ -40,7 +40,7 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 event_subobject_130;
+    EventSubobject130 environment;
     short current_action;
     unsigned char unknown_13e[0x32];
     KomachiEventView *opponent;
@@ -167,7 +167,7 @@ unsigned char KomachiEventView::handle_event_bridge(int event_code)
         return current_action != 700;
 
     case 103:
-        event_subobject_130.announce_weather(12);
+        environment.announce_weather(12);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -187,7 +187,7 @@ unsigned char KomachiEventView::handle_event_bridge(int event_code)
         goto action_796;
 
     case 113:
-        event_subobject_130.announce_weather(12);
+        environment.announce_weather(12);
         return false;
 
     case 120:

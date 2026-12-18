@@ -27,7 +27,7 @@ public:
     float center_x;
     float center_y;
     unsigned char unknown_110[0x1c];
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0xc];
     short current_action;
     unsigned char unknown_13e[0x42];
@@ -92,7 +92,7 @@ typedef char CheckCommonActionEntryView_field_108[
 typedef char CheckCommonActionEntryView_field_10c[
     offsetof(CommonActionEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_12c[
-    offsetof(CommonActionEntryView, field_12c) == 0x12c ? 1 : -1];
+    offsetof(CommonActionEntryView, rotation_z) == 0x12c ? 1 : -1];
 typedef char CheckCommonActionEntryView_action_id_13c[
     offsetof(CommonActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckCommonActionEntryView_phase_state_180[

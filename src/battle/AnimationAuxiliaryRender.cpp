@@ -19,18 +19,18 @@ void AuxiliarySpriteRuntimeView::render_auxiliary()
     sprite.reset_transform();
     sprite.scale_x(static_cast<float>(facing));
 
-    float const scale_y = field_fc;
-    float const pivot_y = frame_y_f4;
+    float const loaded_scale_y = scale_y;
+    float const loaded_pivot_y = pivot_y;
     sprite.scale_x(
-        field_f8, static_cast<float>(facing) * frame_x_f0);
-    sprite.scale_y(scale_y, pivot_y);
+        scale_x, static_cast<float>(facing) * pivot_x);
+    sprite.scale_y(loaded_scale_y, loaded_pivot_y);
     sprite.scale_z(1.0f, 0.0f);
     sprite.rotate_xyz(
-        0.0f, 0.0f, static_cast<float>(facing) * angle_100,
-        frame_x_f0 * static_cast<float>(facing), frame_y_f4, 0.0f);
+        0.0f, 0.0f, static_cast<float>(facing) * rotation,
+        pivot_x * static_cast<float>(facing), pivot_y, 0.0f);
     sprite.translate(
-        x_e8 - static_cast<float>(facing) * frame_x_f0,
-        -y_ec - frame_y_f4, 0.0f);
+        position_x - static_cast<float>(facing) * pivot_x,
+        -position_y - pivot_y, 0.0f);
 
     g_battle_background_layout.transform_sprite(&sprite);
     sprite.finalize_render();

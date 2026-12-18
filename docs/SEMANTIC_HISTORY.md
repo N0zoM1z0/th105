@@ -398,3 +398,23 @@ recovered sources), `motion_x`, `motion_y`, `policy_x`, `policy_y`,
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Leftover transform names, the auxiliary sprite and the environment — 2026-12-18
+
+- Views that the first pass skipped because a menu class also declares
+  `field_12c`, and object views with `channel_11x`/`color_11x`, now use
+  `rotation_z` and `color_blue/green/red`. `rename_members.py --scoped` applies
+  such a row only in files that do not mention the other declaring classes.
+- The 0x108-byte auxiliary sprite (`AuxiliarySpriteRuntimeView` and the
+  per-character aux views): `render_auxiliary` scales by +0xF8/+0xFC about the
+  pivot +0xF0/+0xF4, rotates by +0x100 times the facing at +0x104 and
+  translates to +0xE8/+0xEC: `position_x/y`, `pivot_x/y`, `scale_x/y`,
+  `rotation`.
+- +0x130 of every animated object is the `Environment` base that RTTI places
+  there; the event and weather calls (`announce_weather`, ...) go through it.
+  The member views call it `environment` instead of `event_subobject_130`.
+- `set_velocity_polar` (formerly `set_oriented_components_f0_f4`) sets the
+  velocity from an angle and a speed.
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.

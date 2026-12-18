@@ -44,8 +44,8 @@ public:
  float acceleration_y;
  signed char facing;
  unsigned char unknown_105[0x0b];
- unsigned char channel_110;
- unsigned char channel_111;
+ unsigned char color_blue;
+ unsigned char color_green;
  unsigned char unknown_112;
  unsigned char color_alpha;
  unsigned char unknown_114[0x8];
@@ -107,9 +107,9 @@ typedef char CheckSakuyaUpdate_velocity_x_f4[
 typedef char CheckSakuyaUpdate_velocity_y_f8[
     offsetof(SakuyaObjectUpdateView, velocity_y) == 0xf8 ? 1 : -1];
 typedef char CheckSakuyaUpdate_channel_110[
-    offsetof(SakuyaObjectUpdateView, channel_110) == 0x110 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, color_blue) == 0x110 ? 1 : -1];
 typedef char CheckSakuyaUpdate_channel_111[
-    offsetof(SakuyaObjectUpdateView, channel_111) == 0x111 ? 1 : -1];
+    offsetof(SakuyaObjectUpdateView, color_green) == 0x111 ? 1 : -1];
 typedef char CheckSakuyaUpdate_alpha_113[
     offsetof(SakuyaObjectUpdateView, color_alpha) == 0x113 ? 1 : -1];
 typedef char CheckSakuyaUpdate_scale_x_11c[

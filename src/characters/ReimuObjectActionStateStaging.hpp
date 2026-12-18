@@ -36,9 +36,9 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char unknown_105[0x0b];
-    unsigned char channel_110;
-    unsigned char channel_111;
-    unsigned char channel_112;
+    unsigned char color_blue;
+    unsigned char color_green;
+    unsigned char color_red;
     unsigned char color_alpha;
     unsigned char unknown_114[8];
     float scale_x;
@@ -92,7 +92,7 @@ typedef char ReimuObjectUpdate_x_offset[
 typedef char ReimuObjectUpdate_alpha_offset[
     offsetof(ReimuObjectActionStateStagingView, color_alpha) == 0x113 ? 1 : -1];
 typedef char ReimuObjectUpdate_channel110_offset[
-    offsetof(ReimuObjectActionStateStagingView, channel_110) == 0x110 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, color_blue) == 0x110 ? 1 : -1];
 
 typedef char ReimuObjectUpdate_followed170_offset[
     offsetof(ReimuObjectActionStateStagingView, opponent) == 0x170 ? 1 : -1];
@@ -101,9 +101,9 @@ typedef char ReimuObjectUpdate_value174_offset[
     offsetof(ReimuObjectActionStateStagingView, health) == 0x174 ? 1 : -1];
 
 typedef char ReimuObjectUpdate_channel111_offset[
-    offsetof(ReimuObjectActionStateStagingView, channel_111) == 0x111 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, color_green) == 0x111 ? 1 : -1];
 typedef char ReimuObjectUpdate_channel112_offset[
-    offsetof(ReimuObjectActionStateStagingView, channel_112) == 0x112 ? 1 : -1];
+    offsetof(ReimuObjectActionStateStagingView, color_red) == 0x112 ? 1 : -1];
 typedef char ReimuObjectUpdate_sequence_offset[
     offsetof(ReimuObjectActionStateStagingView, sequence_index) == 0x13e ? 1 : -1];
 typedef char ReimuObjectUpdate_phase_offset[

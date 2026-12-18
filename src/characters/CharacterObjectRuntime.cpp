@@ -18,7 +18,7 @@ __forceinline unsigned char call_object_phase(
 
 } // namespace
 
-void CharacterObjectRuntime::set_oriented_components_f0_f4(
+void CharacterObjectRuntime::set_velocity_polar(
     float angle,
     float magnitude)
 {

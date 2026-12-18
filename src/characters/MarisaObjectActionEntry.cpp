@@ -344,10 +344,10 @@ void MarisaObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0 || sequence_index == 4) {
             replace_auxiliary(995);
-            aux_sprite->field_f8 = 22;
-            aux_sprite->field_fc = 22;
-            aux_sprite->field_e8 = 640;
-            aux_sprite->field_ec = 0;
+            aux_sprite->scale_x = 22;
+            aux_sprite->scale_y = 22;
+            aux_sprite->position_x = 640;
+            aux_sprite->position_y = 0;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 2)

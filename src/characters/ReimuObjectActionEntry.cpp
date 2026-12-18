@@ -253,7 +253,7 @@ zero_scales_angle_and_positive_sequence:
         }
         if (sequence_index == 4) {
             effect_emitter()->ping_pong_phase_113 = 0;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         return;
     case 817:
@@ -437,7 +437,7 @@ zero_scales_angle_and_positive_sequence:
             break;
         case 3:
             sprite_state.rotation_z = spawn_params[0];
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             break;
         case 5:
@@ -499,7 +499,7 @@ zero_scales_angle_and_positive_sequence:
             break;
         case 2: {
             sprite_state.rotation_z = spawn_params[0];
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             float payload[3] = {0.0f, 0.0f, 3.0f};
             remaining_hits = 1;
             effect_emitter()->spawn_unparented_related_object(
@@ -609,7 +609,7 @@ zero_scales_angle_and_positive_sequence:
             break;
         case 4:
             sprite_state.rotation_z = spawn_params[0];
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             break;
         }

@@ -33,7 +33,7 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 event_subobject_130;
+    EventSubobject130 environment;
     short current_action;
     unsigned char unknown_13e[0x32];
     TenshiEventView *opponent;
@@ -144,7 +144,7 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
     case 138:
         return current_action != 700;
     case 103:
-        event_subobject_130.announce_weather(14);
+        environment.announce_weather(14);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -161,7 +161,7 @@ unsigned char TenshiEventView::handle_event_bridge(int event_code)
         set_action(796);
         return false;
     case 113:
-        event_subobject_130.announce_weather(14);
+        environment.announce_weather(14);
         return false;
     case 130:
         work_short_0 = 180;

@@ -45,7 +45,7 @@ public:
     float scale_y;
     float rotation_x;
     float rotation_y;
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0xc];
     short current_action;
     short sequence_index;
@@ -102,7 +102,7 @@ typedef char CheckUdongeObjectEntryView_field_124[
 typedef char CheckUdongeObjectEntryView_field_128[
     offsetof(UdongeObjectEntryView, rotation_y) == 0x128 ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_field_12c[
-    offsetof(UdongeObjectEntryView, field_12c) == 0x12c ? 1 : -1];
+    offsetof(UdongeObjectEntryView, rotation_z) == 0x12c ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_action_id_13c[
     offsetof(UdongeObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckUdongeObjectEntryView_sequence_id_13e[

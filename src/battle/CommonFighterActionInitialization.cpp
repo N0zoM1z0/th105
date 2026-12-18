@@ -57,7 +57,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 0;
         hit_velocity_x = 0;
         hit_velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 51:
@@ -65,7 +65,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 0;
         hit_velocity_x = 0;
         hit_velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 53:
@@ -78,7 +78,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 0;
         hit_velocity_x = 0;
         hit_velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 54:
@@ -88,7 +88,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 0;
         hit_velocity_x = 0;
         hit_velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 55:
@@ -100,7 +100,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 0;
         hit_velocity_x = 0;
         hit_velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 56:
@@ -109,7 +109,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 0;
         hit_velocity_x = 0;
         hit_velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 59:
@@ -120,7 +120,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 0;
         hit_velocity_x = 0;
         hit_velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 70:
@@ -132,7 +132,7 @@ void CommonActionEntryView::initialize_common_action_entry()
             work_short_0 = 1;
         if (velocity_x < 0)
             work_short_0 = -1;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 71:
@@ -140,14 +140,14 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = hit_velocity_y;
         acceleration_y = 0.5f;
         work_short_0 = 7;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 72:
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 1.3f;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 73:
@@ -156,7 +156,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
         work_short_0 = 7;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 74:
@@ -164,7 +164,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_x = -hit_velocity_x;
         velocity_y = hit_velocity_y;
         acceleration_y = 0.8f;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 76:
@@ -182,7 +182,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         acceleration_y = 0;
         publish_layout_scalar(2.0f);
         dispatch_event(22);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 77:
@@ -191,7 +191,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         acceleration_y = 0.8f;
         center_x = default_center_x;
         center_y = default_center_y;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 78:
@@ -206,7 +206,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         dispatch_event(22);
         emit_effect(38, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
         emit_effect(59, static_cast<float>(position_x-facing * 50), static_cast<float>(position_y + 100.0), DIR, 1);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 89:
@@ -214,7 +214,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         emit_effect(58, position_x, position_y, DIR, -1);
         for (int i = 0; i < 5; ++i)
             emit_effect(201, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 97:
@@ -222,7 +222,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         emit_effect(58, position_x, position_y, DIR, -1);
         for (int i = 0; i < 5; ++i)
             emit_effect(201, position_x, position_y, DIR, 1);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 98:
@@ -250,7 +250,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_x = -11.0f;
         work_short_0 = 0;
         velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 143:
@@ -258,14 +258,14 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_x = -12.0f;
         work_short_0 = 0;
         velocity_y = 0;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 145:
         velocity_x = -10.0f;
         velocity_y = 14.0f;
         acceleration_y = 0.5f;
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 149:
@@ -359,7 +359,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 12.5f;
         acceleration_y = 0.75f;
         emit_effect(61, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 181:
@@ -368,7 +368,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         velocity_y = 12.5f;
         acceleration_y = 0.75f;
         emit_effect(61, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
-        field_12c = 0;
+        rotation_z = 0;
         return;
 
     case 197:

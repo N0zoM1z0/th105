@@ -79,7 +79,7 @@ namespace th105 {
         unsigned char pad_105[0xf];
         int color_mode;
         unsigned char pad_118[0x14];
-        float field_12c;
+        float rotation_z;
         unsigned char pad_130[0xc];
         short current_action;
         short sequence_index;
@@ -165,7 +165,7 @@ namespace th105 {
     typedef char check_acceleration_y_100[offsetof(SakuyaActionStateView,acceleration_y)==0x100?1:-1];
     typedef char check_facing_104[offsetof(SakuyaActionStateView,facing)==0x104?1:-1];
     typedef char check_field_114[offsetof(SakuyaActionStateView,color_mode)==0x114?1:-1];
-    typedef char check_field_12c[offsetof(SakuyaActionStateView,field_12c)==0x12c?1:-1];
+    typedef char check_field_12c[offsetof(SakuyaActionStateView,rotation_z)==0x12c?1:-1];
     typedef char check_action_id_13c[offsetof(SakuyaActionStateView,current_action)==0x13c?1:-1];
     typedef char check_sequence_index_13e[offsetof(SakuyaActionStateView,sequence_index)==0x13e?1:-1];
     typedef char check_frame_index_140[offsetof(SakuyaActionStateView,frame_index)==0x140?1:-1];
@@ -741,8 +741,8 @@ namespace th105 {
                     if (work_float_0 > 12.0f) work_float_0 = 12.0f;
                     if (weather == 0) counter(5, 1);
                     else counter(10, 1);
-                    field_12c = -work_float_1;
-                    if (velocity_x < 0.0) field_12c = 180.0 - work_float_1;
+                    rotation_z = -work_float_1;
+                    if (velocity_x < 0.0) rotation_z = 180.0 - work_float_1;
                     if (velocity_x < 0.0 && sequence_index == 1) select_sequence(3);
                     if (velocity_x >= 0.0 && sequence_index == 3) select_sequence(1);
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);

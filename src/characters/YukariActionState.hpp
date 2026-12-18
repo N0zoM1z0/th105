@@ -68,7 +68,7 @@ public:
     unsigned char pad_114[0x8];
     float scale_x;
     unsigned char pad_120[0xc];
-    float field_12c;
+    float rotation_z;
     unsigned char pad_130[0xc];
     short current_action;
     short sequence_index;
@@ -350,7 +350,7 @@ public:
     }
     __forceinline void hold816(int &control, float angle) {
         landing(); skill_index = 5; if (!control) work_flag_0 = 0;
-        if (sequence_index == 1) { field_12c = static_cast<float>(field_12c - 40.0); if ((work_short_0 >= 15 && !work_flag_0) || work_short_0 >= 120) { next_sequence_block(); field_12c = 0.0f; return; } ++work_short_0; }
+        if (sequence_index == 1) { rotation_z = static_cast<float>(rotation_z - 40.0); if ((work_short_0 >= 15 && !work_flag_0) || work_short_0 >= 120) { next_sequence_block(); rotation_z = 0.0f; return; } ++work_short_0; }
         if (advance()) set_action_and_finalize(0);
         if (entry(1) && !work_short_0) { counter(200, 120); charge_card_gauge(50); float p[3] = {angle, 15.0f, 0.0f}; if (byte_609 >= 4) p[2] = 2.0f; spawn_offset(816, 0, 135.0, p, 3); center_x = 0.0f; center_y = 135.0f; dispatch_character_wave_handle(12); }
         if (sequence_index == 2 && !frame_timer && frame_index == 8) { dispatch_character_wave_handle(18); collision_result = 1; }
@@ -396,7 +396,7 @@ public:
     }
     __forceinline void diving825() {
         if (sequence_index == 2) landing(); skill_index = 3; if (!sequence_index && frame_index >= 5) vanish825();
-        if (sequence_index == 1) { center_x = 0.0f; center_y = 100.0f; field_12c = static_cast<float>(field_12c - 35.0); if (static_cast<unsigned char>(crossed())) { field_12c = 0.0f; position_y = yukari_surface(this); velocity_y = 0.0f; next_sequence_block(); } }
+        if (sequence_index == 1) { center_x = 0.0f; center_y = 100.0f; rotation_z = static_cast<float>(rotation_z - 35.0); if (static_cast<unsigned char>(crossed())) { rotation_z = 0.0f; position_y = yukari_surface(this); velocity_y = 0.0f; next_sequence_block(); } }
         if (sequence_index == 2 && velocity_x != 0.0f) { velocity_x = static_cast<float>(velocity_x * static_cast<double>(0.8f)); if (absolute_scalar_float(velocity_x) < 0.01f) velocity_x = 0.0f; }
         if (advance()) set_action_and_finalize(0);
         if (!sequence_index) {
@@ -426,7 +426,7 @@ public:
         if (collision_result && ++work_short_0 >= 6) { collision_result = 0; work_short_0 = 0; }
     }
     __forceinline void falling826() {
-        velocity_y -= acceleration_y; if (sequence_time % 12 == 0) event(29); field_12c = static_cast<float>(field_12c - 40.0); interval_clear();
+        velocity_y -= acceleration_y; if (sequence_time % 12 == 0) event(29); rotation_z = static_cast<float>(rotation_z - 40.0); interval_clear();
         if (static_cast<unsigned char>(crossed())) { reset_action_scratch(); position_y = yukari_surface(this); zero_motion(); next_sequence_block(); }
     }
     __forceinline void spell_flash(int xoff, double height, int outcome) {
@@ -502,7 +502,7 @@ TH105_YUKARI_CHECK(center_x, 0x108);
 TH105_YUKARI_CHECK(center_y, 0x10c);
 TH105_YUKARI_CHECK(color_alpha, 0x113);
 TH105_YUKARI_CHECK(scale_x, 0x11c);
-TH105_YUKARI_CHECK(field_12c, 0x12c);
+TH105_YUKARI_CHECK(rotation_z, 0x12c);
 TH105_YUKARI_CHECK(current_action, 0x13c);
 TH105_YUKARI_CHECK(sequence_index, 0x13e);
 TH105_YUKARI_CHECK(frame_index, 0x140);

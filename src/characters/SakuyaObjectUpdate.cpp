@@ -8,7 +8,7 @@ namespace th105 {
 #define D(x) static_cast<double>(x)
 #define CORE reinterpret_cast<CharacterObjectRuntime *>(this)
 #define MOTION reinterpret_cast<CharacterObjectRuntime *>(reinterpret_cast<unsigned char *>(this)+4)
-#define MOVE() MOTION->set_oriented_components_f0_f4(spawn_params[0],spawn_params[1])
+#define MOVE() MOTION->set_velocity_polar(spawn_params[0],spawn_params[1])
 #define STEP() { position_x+=facing*velocity_x;position_y+=velocity_y; }
 #define RETIRE() {--lifetime_330;return;}
 #define FRAME_EXIT() {if(CORE->advance_frame_and_dispatch())--lifetime_330;return;}
@@ -147,7 +147,7 @@ void SakuyaObjectUpdateView::update_action_state()
     CORE->advance_state_six_counter_conditional(5);
     if(CONTACT2468) {remaining_hits=0;set_sequence_frame(4);owner_character->dispatch_character_wave_handle(3);release_secondary();velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.05f))+5.0;}
     if(frame_index==0 || frame_index==2)MOVE();
-    if(frame_index==1)MOTION->set_oriented_components_f0_f4(spawn_params[0],static_cast<float>(spawn_params[1]*D(0.05f)));
+    if(frame_index==1)MOTION->set_velocity_polar(spawn_params[0],static_cast<float>(spawn_params[1]*D(0.05f)));
    }
    if(frame_index==4) {rotation_z-=30.0;velocity_y-=0.5;if (color_alpha <= 10) RETIRE();color_alpha-=10;}
   } break; case 3: {
@@ -256,7 +256,7 @@ void SakuyaObjectUpdateView::update_action_state()
     }
     spawn_params[1] += 2.5;
     rotation_z = spawn_params[0];
-    MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+    MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
     if (collision_result == 6) {
      ++remaining_hits;
      collision_result = 0;
@@ -270,7 +270,7 @@ void SakuyaObjectUpdateView::update_action_state()
      }
     }
    }
-   MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
    position_x += facing * velocity_x;
    position_y += velocity_y;
    if (frame_index == 1) {
@@ -283,7 +283,7 @@ void SakuyaObjectUpdateView::update_action_state()
   if (sequence_index == 1) {
    scale_x += D(0.1f);
    scale_y *= D(0.65f);
-   MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
    position_x += facing * velocity_x;
    position_y += velocity_y;
   }
@@ -338,7 +338,7 @@ void SakuyaObjectUpdateView::update_action_state()
   }
 
   if (sequence_index == 1) {
-   MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
    spawn_params[1] += 1.0;
    position_x += facing * velocity_x;
    position_y += velocity_y;
@@ -452,12 +452,12 @@ void SakuyaObjectUpdateView::update_action_state()
    advance_fade_scale(*this);
    if(sequence_time<=3)scale_y+=0.5;else scale_y*=D(0.9f);
    if (sequence_time >= 5) {
-    if (channel_111 >= 10) {
-     channel_111 -= 10;
-     channel_110 -= 10;
+    if (color_green >= 10) {
+     color_green -= 10;
+     color_blue -= 10;
     } else {
-     channel_111 = 0;
-     channel_110 = 0;
+     color_green = 0;
+     color_blue = 0;
      if (color_alpha >= 10) color_alpha -= 10;
      else RETIRE();
     }
@@ -470,12 +470,12 @@ void SakuyaObjectUpdateView::update_action_state()
    rotation_z += spawn_params[1];
    spawn_params[1] *= D(0.95f);
    if (sequence_time >= 5) {
-    if (channel_111 >= 10) {
-     channel_111 -= 10;
-     channel_110 -= 10;
+    if (color_green >= 10) {
+     color_green -= 10;
+     color_blue -= 10;
     } else {
-     channel_111 = 0;
-     channel_110 = 0;
+     color_green = 0;
+     color_blue = 0;
      if (color_alpha >= 10) color_alpha -= 10;
      else RETIRE();
     }
@@ -601,7 +601,7 @@ void SakuyaObjectUpdateView::update_action_state()
      PARENTED(818, -1, 3);
      return;
     }
-    MOTION->set_oriented_components_f0_f4(spawn_params[0], 0);
+    MOTION->set_velocity_polar(spawn_params[0], 0);
    }
    if(frame_index==2){if(CONTACT2468){remaining_hits=0;set_sequence_frame(4);owner_character->dispatch_character_wave_handle(3);release_secondary();velocity_x=-velocity_x*(0.5-random_float(30)*D(0.01f));velocity_y=static_cast<float>(random_float(30)*D(0.05f))+5.0;return;}if(collision_result!=0){next_sequence_frame();release_secondary();return;}MOVE();}
    if(frame_index==3){velocity_x=0;velocity_y=0;if(sequence_time>=20)RETIRE();}
@@ -666,7 +666,7 @@ void SakuyaObjectUpdateView::update_action_state()
    rotation_z += 40.0;
    spawn_params[1] -= 1.0;
    if (spawn_params[1] < 0.5f) spawn_params[1] = 0.5f;
-   MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
    if (sequence_time >= spawn_params[3]) {
     --lifetime_330;
     float child_parameters[4];
@@ -689,7 +689,7 @@ void SakuyaObjectUpdateView::update_action_state()
    }
   }
   if (sequence_index == 1) {
-   MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+   MOTION->set_velocity_polar(spawn_params[0], spawn_params[1]);
    if (sequence_time >= spawn_params[3]) {
     next_sequence_block();
     float *parameters = spawn_params;
@@ -728,15 +728,15 @@ void SakuyaObjectUpdateView::update_action_state()
     return;
    }
    color_alpha -= 20;
-   channel_110 -= 20;
-   channel_111 -= 20;
+   color_blue -= 20;
+   color_green -= 20;
   }
   if (sequence_index == 7) {
    scale_y = scale_x = static_cast<float>(scale_x + D(0.2f));
    if (color_alpha <= 30) RETIRE();
    color_alpha -= 30;
-   channel_110 -= 30;
-   channel_111 -= 30;
+   color_blue -= 30;
+   color_green -= 30;
   }
   STEP();
   if (CORE->advance_frame_and_dispatch()) {
@@ -833,12 +833,12 @@ void SakuyaObjectUpdateView::update_action_state()
    advance_fade_scale(*this);
    if (sequence_time <= 3) scale_y += 0.5; else scale_y *= D(0.9f);
    if (sequence_time >= 5) {
-    if (channel_111 >= 10) {
-     channel_111 -= 10;
-     channel_110 -= 10;
+    if (color_green >= 10) {
+     color_green -= 10;
+     color_blue -= 10;
     } else {
-     channel_111 = 0;
-     channel_110 = 0;
+     color_green = 0;
+     color_blue = 0;
      if (color_alpha >= 10) color_alpha -= 10;
      else RETIRE();
     }
@@ -850,12 +850,12 @@ void SakuyaObjectUpdateView::update_action_state()
    rotation_z += spawn_params[1];
    spawn_params[1] *= D(0.95f);
    if (sequence_time >= 5) {
-    if (channel_111 >= 10) {
-     channel_111 -= 10;
-     channel_110 -= 10;
+    if (color_green >= 10) {
+     color_green -= 10;
+     color_blue -= 10;
     } else {
-     channel_111 = 0;
-     channel_110 = 0;
+     color_green = 0;
+     color_blue = 0;
      if (color_alpha >= 10) color_alpha -= 10;
      else RETIRE();
     }
@@ -913,12 +913,12 @@ void SakuyaObjectUpdateView::update_action_state()
    advance_fade_scale(*this);
    scale_y = sequence_time <= 3 ? scale_y + 0.5 : scale_y * D(0.9f);
    if (sequence_time >= 5) {
-    if (channel_111 >= 10) {
-     channel_111 -= 10;
-     channel_110 -= 10;
+    if (color_green >= 10) {
+     color_green -= 10;
+     color_blue -= 10;
     } else {
-     channel_111 = 0;
-     channel_110 = 0;
+     color_green = 0;
+     color_blue = 0;
      if (color_alpha >= 10) color_alpha -= 10;
      else RETIRE();
     }
@@ -930,12 +930,12 @@ void SakuyaObjectUpdateView::update_action_state()
    rotation_z += spawn_params[1];
    spawn_params[1] *= D(0.95f);
    if (sequence_time >= 5) {
-    if (channel_111 >= 10) {
-     channel_111 -= 10;
-     channel_110 -= 10;
+    if (color_green >= 10) {
+     color_green -= 10;
+     color_blue -= 10;
     } else {
-     channel_111 = 0;
-     channel_110 = 0;
+     color_green = 0;
+     color_blue = 0;
      if (color_alpha >= 10) color_alpha -= 10;
      else RETIRE();
     }
@@ -1011,7 +1011,7 @@ void SakuyaObjectUpdateView::update_action_state()
         return;
        }
       } else {
-       MOTION->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1] + work_float_1);
+       MOTION->set_velocity_polar(spawn_params[0], spawn_params[1] + work_float_1);
        work_float_1 *= D(0.85f);
        rotation_z = spawn_params[0];
       }

@@ -41,7 +41,7 @@ public:
     float scale_y;
     float rotation_x;
     float rotation_y;
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0x5];
     unsigned char render_to_battle;
     unsigned char unknown_136[0x6];
@@ -96,7 +96,7 @@ typedef char CheckAliceObjectEntryView_field_124[
 typedef char CheckAliceObjectEntryView_field_128[
     offsetof(AliceObjectEntryView, rotation_y) == 0x128 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_12c[
-    offsetof(AliceObjectEntryView, field_12c) == 0x12c ? 1 : -1];
+    offsetof(AliceObjectEntryView, rotation_z) == 0x12c ? 1 : -1];
 typedef char CheckAliceObjectEntryView_field_135[
     offsetof(AliceObjectEntryView, render_to_battle) == 0x135 ? 1 : -1];
 typedef char CheckAliceObjectEntryView_action_id_13c[

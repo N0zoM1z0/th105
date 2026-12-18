@@ -15,11 +15,11 @@ public:
 
 struct YukariAuxiliaryView {
     unsigned char unknown_000[0xe8];
-    float x_e8;
-    float y_ec;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f0[0x8];
-    float scale_x_f8;
-    float scale_y_fc;
+    float scale_x;
+    float scale_y;
     unsigned char unknown_100[0x4];
     unsigned char facing;
 };
@@ -109,8 +109,8 @@ public:
     signed char byte_609;
 };
 
-typedef char CheckYukariAux_x_e8[offsetof(YukariAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
-typedef char CheckYukariAux_scale_x_f8[offsetof(YukariAuxiliaryView, scale_x_f8) == 0xf8 ? 1 : -1];
+typedef char CheckYukariAux_x_e8[offsetof(YukariAuxiliaryView, position_x) == 0xe8 ? 1 : -1];
+typedef char CheckYukariAux_scale_x_f8[offsetof(YukariAuxiliaryView, scale_x) == 0xf8 ? 1 : -1];
 typedef char CheckYukariAux_facing_104[offsetof(YukariAuxiliaryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckYukariObj_motion_004[offsetof(YukariObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckYukariObj_x_ec[offsetof(YukariObjectEntryView, position_x) == 0x0ec ? 1 : -1];

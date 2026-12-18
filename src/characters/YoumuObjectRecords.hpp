@@ -39,7 +39,7 @@ struct YoumuObjectRecordState {
     float scale_y;
     float rotation_x;
     float rotation_y;
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0x20];
     unsigned int field_150;
     unsigned char unknown_154[0x04];

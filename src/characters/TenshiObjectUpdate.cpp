@@ -291,8 +291,8 @@ void TenshiObjectUpdateView::update_action_state()
                 break;
             }
         case 1:
-            aux_sprite->field_e8 = position_x;
-            aux_sprite->field_ec = stage_surface_height();
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_surface_height();
             velocity_y -= 3.0;
             velocity_x -= 0.5;
             if (velocity_x < 0.25f) velocity_x = 0.25f;
@@ -385,8 +385,8 @@ void TenshiObjectUpdateView::update_action_state()
         switch (sequence_index) {
         case 0:
             {
-                aux_sprite->field_e8 = position_x;
-                aux_sprite->field_ec = stage_surface_height();
+                aux_sprite->position_x = position_x;
+                aux_sprite->position_y = stage_surface_height();
                 velocity_y -= 0.5;
                 if (position_y <= stage_surface_height()) {
                     position_y = stage_surface_height();
@@ -426,8 +426,8 @@ void TenshiObjectUpdateView::update_action_state()
             break;
         case 5:
         case 6:
-            aux_sprite->field_e8 = position_x;
-            aux_sprite->field_ec = stage_surface_height();
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_surface_height();
             if (((owner_character->current_action == 520 || owner_character->current_action == 521) && owner_character->sequence_index == 0 && owner_character->frame_index == 0) || sequence_time >= owner_character->byte_605*20+90) {
                 select_sequence(7);
                 return;
@@ -435,8 +435,8 @@ void TenshiObjectUpdateView::update_action_state()
             STEP();
             break;
         case 7:
-            aux_sprite->field_e8 = position_x;
-            aux_sprite->field_ec = stage_surface_height();
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_surface_height();
             velocity_y = -1;
             FADE(10, 10);
             STEP();
@@ -988,8 +988,8 @@ void TenshiObjectUpdateView::update_action_state()
                 break;
             }
         case 1:
-            aux_sprite->field_e8 = position_x;
-            aux_sprite->field_ec = stage_surface_height();
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_surface_height();
             velocity_y -= 3.0;
             velocity_x -= 0.5;
             if (velocity_x < 0.25f) velocity_x = 0.25f;
@@ -1877,7 +1877,7 @@ void TenshiObjectUpdateView::update_action_state()
             if (work_short_0 != 2 && owner_character->health <= 0) work_short_0 = 2;
             if (work_short_0 == 0) {
                 velocity_x *= D(0.99f);
-                aux_sprite->field_e8 = position_x;
+                aux_sprite->position_x = position_x;
                 if (velocity_y+position_y <= stage_surface_height()) {
                     owner_character->dispatch_character_wave_handle(2);
                     position_y = stage_surface_height();
@@ -2407,7 +2407,7 @@ void TenshiObjectUpdateView::update_action_state()
                     }
                     owner_character->terrain_y_7a4[sequence_index] = position_y;
                 } else {
-                    aux_sprite->field_ec = -owner_character->field_828;
+                    aux_sprite->position_y = -owner_character->field_828;
                     if (position_y < owner_character->terrain_y_7a4[sequence_index]) {
                         if (work_short_0 == 0) {
                             collision_result = 0;

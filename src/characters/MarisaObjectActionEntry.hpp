@@ -12,11 +12,11 @@ struct MarisaEntryMotionView {
 
 struct MarisaAuxiliaryView {
     unsigned char pad_000[0xe8];
-    float field_e8;
-    float field_ec;
+    float position_x;
+    float position_y;
     unsigned char pad_0f0[0x8];
-    float field_f8;
-    float field_fc;
+    float scale_x;
+    float scale_y;
     unsigned char pad_100[0x4];
     unsigned char facing;
 };

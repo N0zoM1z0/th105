@@ -41,7 +41,7 @@ public:
     float scale_y;
     float rotation_x;
     float rotation_y;
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0xc];
     short current_action;
     short sequence_index;
@@ -92,7 +92,7 @@ typedef char CheckSakuyaObject_field_124[
 typedef char CheckSakuyaObject_field_128[
     offsetof(SakuyaObjectEntryView, rotation_y) == 0x128 ? 1 : -1];
 typedef char CheckSakuyaObject_field_12c[
-    offsetof(SakuyaObjectEntryView, field_12c) == 0x12c ? 1 : -1];
+    offsetof(SakuyaObjectEntryView, rotation_z) == 0x12c ? 1 : -1];
 typedef char CheckSakuyaObject_action_id_13c[
     offsetof(SakuyaObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckSakuyaObject_sequence_id_13e[

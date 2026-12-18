@@ -17,7 +17,7 @@ struct YoumuHistoryBaseView {
     float scale_y;
     float rotation_x;
     float rotation_y;
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0x28];
     unsigned collision_frame;
     unsigned char unknown_15c[0x648];
@@ -51,7 +51,7 @@ void YoumuHistoryView::update_history()
     record_7a4.field_18 = scale_y;
     record_7a4.field_1c = rotation_x;
     record_7a4.field_20 = rotation_y;
-    record_7a4.field_24 = field_12c;
+    record_7a4.field_24 = rotation_z;
     record_7a4.facing_28 = static_cast<unsigned char>(facing);
     records_7d0.push_front(record_7a4);
     if (records_7d0.size() > 60)

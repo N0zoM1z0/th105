@@ -5,6 +5,9 @@ usage: scripts/repo-python scripts/semantic/rename_members.py TSV [--apply]
 
 TSV rows are `old  new  [offset [CLASSES]]` (offset hex or `-`; `#` comments
 allowed). CLASSES is `@file` naming a file with one class name per line.
+With --scoped, a row whose name is also declared by other classes is applied
+only in files that do not mention those classes; a use the scoping gets wrong
+no longer compiles.
 A row is applied only when every class that declares `old` as a data member
 is listed in CLASSES (when given) and places it at `offset` (computed from the class body when the layout is plain,
 otherwise taken from an offset suffix of the name), and when `new` does not
@@ -113,6 +116,8 @@ def main() -> int:
             for name, offset in members:
                 declared.setdefault(name, []).append((cls, path, offset))
     accepted = {}
+    excluded = {}
+    scoped = '--scoped' in sys.argv
     for old, new, want, allowed in rows:
         sites = declared.get(old, [])
         if not sites:
@@ -125,9 +130,15 @@ def main() -> int:
                 offset = int(suffix.group(1), 16) if suffix else None
             if (want is not None and offset != want) or (allowed is not None and cls not in allowed):
                 bad.append(f'{cls}@{offset if offset is None else hex(offset)}')
-        if bad:
+        if bad and not scoped:
             print(f'skip {old}: declared elsewhere at another offset: {" ".join(bad[:6])}')
             continue
+        if bad:
+            others = {b.split('@')[0] for b in bad}
+            if any(allowed is not None and cls in allowed for cls, _, _ in sites if cls in others):
+                print(f'skip {old}: a listed class declares it at another offset')
+                continue
+            excluded[old] = re.compile(r'\b(%s)\b' % '|'.join(map(re.escape, sorted(others))))
         accepted[old] = new
     word = re.compile(r'\b(%s)\b' % '|'.join(map(re.escape, sorted(accepted, key=len, reverse=True)))) if accepted else None
     string = re.compile(r'"(?:\\.|[^"\\\n])*"')
@@ -136,8 +147,14 @@ def main() -> int:
     for path, text in texts.items():
         if not word or not word.search(text):
             continue
+        local = {o: n for o, n in accepted.items() if o not in excluded or not excluded[o].search(text)}
+        if not local:
+            continue
+        word_here = re.compile(r'\b(%s)\b' % '|'.join(map(re.escape, sorted(local, key=len, reverse=True))))
+        if not word_here.search(text):
+            continue
         clashes = {n for n in new_names if re.search(r'\b%s\b' % re.escape(n), text)}
-        used = {m.group(1) for m in word.finditer(text)}
+        used = {m.group(1) for m in word_here.finditer(text)}
         clash = sorted(n for n in clashes if any(accepted[o] == n for o in used))
         if clash:
             print(f'clash {path.relative_to(ROOT)}: {" ".join(clash)} already present')
@@ -148,10 +165,10 @@ def main() -> int:
                 continue
             pieces, last = [], 0
             for m in string.finditer(line):
-                pieces.append(word.sub(lambda w: accepted[w.group(1)], line[last:m.start()]))
+                pieces.append(word_here.sub(lambda w: local[w.group(1)], line[last:m.start()]))
                 pieces.append(m.group(0))
                 last = m.end()
-            pieces.append(word.sub(lambda w: accepted[w.group(1)], line[last:]))
+            pieces.append(word_here.sub(lambda w: local[w.group(1)], line[last:]))
             out.append(''.join(pieces))
         changed[path] = '\n'.join(out)
     print(f'{len(accepted)} of {len(rows)} renames accepted, {len(changed)} files')

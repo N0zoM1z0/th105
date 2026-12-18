@@ -11,7 +11,7 @@ class YoumuActionStateView;
 float __fastcall stage_surface_height_at_x(YoumuActionStateView *fighter);
 int __fastcall is_y_at_or_below_stage_surface(void *fighter);
 
-struct FighterActionScratchView { void reset(); void set_oriented_components_f0_f4(float, float); };
+struct FighterActionScratchView { void reset(); void set_velocity_polar(float, float); };
 
 // Target-pinned Fighter prefix and sequence slots +8/+0C/+14/+1C.
 // The opponent uses the same accessed layout; offsets below are checked by VC8.
@@ -30,7 +30,7 @@ public:
     unsigned char advance_frame_and_dispatch();
     int has_crossed_stage_surface_while_descending();
     void zero_velocity_acceleration();
-    void set_oriented_components_f0_f4(float angle, float magnitude);
+    void set_velocity_polar(float angle, float magnitude);
     void emit_fighter_effect_433cc0(int effect_code, float x, float y, unsigned char direction, int trailing_value);
     void publish_battle_layout_scalar(float value);
     void dispatch_indexed_event_member(unsigned index);
@@ -89,7 +89,7 @@ public:
     float scale_x;
     float scale_y;
     unsigned char pad_124[0x8];
-    float field_12c;
+    float rotation_z;
     unsigned char pad_130[0xc];
     short current_action;
     short sequence_index;
@@ -179,7 +179,7 @@ YOUMU_OFFSET(YoumuActionStateView, center_x, 0x108);
 YOUMU_OFFSET(YoumuActionStateView, center_y, 0x10c);
 YOUMU_OFFSET(YoumuActionStateView, scale_x, 0x11c);
 YOUMU_OFFSET(YoumuActionStateView, scale_y, 0x120);
-YOUMU_OFFSET(YoumuActionStateView, field_12c, 0x12c);
+YOUMU_OFFSET(YoumuActionStateView, rotation_z, 0x12c);
 YOUMU_OFFSET(YoumuActionStateView, current_action, 0x13c);
 YOUMU_OFFSET(YoumuActionStateView, sequence_index, 0x13e);
 YOUMU_OFFSET(YoumuActionStateView, frame_index, 0x140);
@@ -1095,8 +1095,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                 if (weather == 0) consume_spirit(6, 1);
                 else consume_spirit(12, 1);
-                field_12c = -work_float_1;
-                if (velocity_x < 0.0) field_12c = 180.0 - work_float_1;
+                rotation_z = -work_float_1;
+                if (velocity_x < 0.0) rotation_z = 180.0 - work_float_1;
                 if (velocity_x < 0.0 && sequence_index == 1) select_sequence(3);
                 if (velocity_x >= 0.0 && sequence_index == 3) select_sequence(1);
                 if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
@@ -1750,7 +1750,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             {
                 if ( frame_index >= 3 && frame_index <= 5 )
                 {
-                    reinterpret_cast<FighterActionScratchView *>(raw + 4)->set_oriented_components_f0_f4(15.0, work_float_0);
+                    reinterpret_cast<FighterActionScratchView *>(raw + 4)->set_velocity_polar(15.0, work_float_0);
                     work_float_0 = work_float_0 - 2.5;
                     if ( work_float_0 <= 2.0 )
                         work_float_0 = 2.0;

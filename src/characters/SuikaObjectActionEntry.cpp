@@ -277,8 +277,8 @@ void SuikaObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             color_alpha = 0;
-            color_112 = 0;
-            color_111 = 0;
+            color_red = 0;
+            color_green = 0;
         }
         return;
     case 852:

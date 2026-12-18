@@ -46,8 +46,8 @@ public:
     unsigned char unknown_0fc[0x8];
     unsigned char facing;
     unsigned char unknown_105[0xc];
-    unsigned char color_111;
-    unsigned char color_112;
+    unsigned char color_green;
+    unsigned char color_red;
     unsigned char color_alpha;
     unsigned char unknown_114[0x8];
     float scale_x;
@@ -86,7 +86,7 @@ public:
 typedef char CheckSuikaObj_motion_004[offsetof(SuikaObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckSuikaObj_x_ec[offsetof(SuikaObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckSuikaObj_facing_104[offsetof(SuikaObjectEntryView, facing) == 0x104 ? 1 : -1];
-typedef char CheckSuikaObj_color_111[offsetof(SuikaObjectEntryView, color_111) == 0x111 ? 1 : -1];
+typedef char CheckSuikaObj_color_111[offsetof(SuikaObjectEntryView, color_green) == 0x111 ? 1 : -1];
 typedef char CheckSuikaObj_scale_x_11c[offsetof(SuikaObjectEntryView, scale_x) == 0x11c ? 1 : -1];
 typedef char CheckSuikaObj_action_id_13c[offsetof(SuikaObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckSuikaObj_byte_17c[offsetof(SuikaObjectEntryView, skill_index) == 0x17c ? 1 : -1];

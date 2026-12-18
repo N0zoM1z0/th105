@@ -15,8 +15,8 @@ public:
 
 struct PatchouliAuxView {
     unsigned char pad_000[0xe8];
-    float x_e8;
-    float y_ec;
+    float position_x;
+    float position_y;
 };
 
 // Pointer-only fighter view used for both owner_character and opponent.
@@ -181,8 +181,8 @@ public:
 #define PATCHOULI_UPD_CHECK(T, M, OFF) \
     typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-PATCHOULI_UPD_CHECK(PatchouliAuxView, x_e8, 0x0e8);
-PATCHOULI_UPD_CHECK(PatchouliAuxView, y_ec, 0x0ec);
+PATCHOULI_UPD_CHECK(PatchouliAuxView, position_x, 0x0e8);
+PATCHOULI_UPD_CHECK(PatchouliAuxView, position_y, 0x0ec);
 
 PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, position_x, 0x0ec);
 PATCHOULI_UPD_CHECK(PatchouliUpdateFighterView, position_y, 0x0f0);

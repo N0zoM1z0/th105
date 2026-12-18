@@ -45,7 +45,7 @@ public:
     float center_x;
     float center_y;
     unsigned char unknown_110[0x1c];
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0xc];
     short current_action;
     unsigned char unknown_13e[0x2];
@@ -102,7 +102,7 @@ typedef char CheckYukari_field_108[
 typedef char CheckYukari_field_10c[
     offsetof(YukariActionEntryView, center_y) == 0x10c ? 1 : -1];
 typedef char CheckYukari_field_12c[
-    offsetof(YukariActionEntryView, field_12c) == 0x12c ? 1 : -1];
+    offsetof(YukariActionEntryView, rotation_z) == 0x12c ? 1 : -1];
 typedef char CheckYukari_action_id_13c[
     offsetof(YukariActionEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckYukari_frame_index_140[

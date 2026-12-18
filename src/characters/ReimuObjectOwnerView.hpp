@@ -23,7 +23,7 @@ public:
     float position_x, position_y;
     union {
         unsigned char unknown_0f0[0x10];
-        MotionFields motion_0f0;
+        MotionFields motion;
     };
     signed char facing;
     unsigned char unknown_101[3];
@@ -115,7 +115,7 @@ public:
 
 typedef char MotionSize[sizeof(MotionFields)==0x10?1:-1];
 typedef char SpriteSize[sizeof(EffectSpriteView)==0x12c?1:-1];
-typedef char SpriteMotion[offsetof(EffectSpriteView,motion_0f0)==0xf0?1:-1];
+typedef char SpriteMotion[offsetof(EffectSpriteView,motion)==0xf0?1:-1];
 typedef char AnimationSize[sizeof(AnimationObjectView)==0x158?1:-1];
 typedef char SpriteOffset[offsetof(AnimationObjectView,sprite_state)==4?1:-1];
 typedef char AttackSize[sizeof(AttackObjectView)==0x330?1:-1];
@@ -126,9 +126,9 @@ typedef char OwnerParent[offsetof(ReimuObject,parent_object)==0x34c?1:-1];
 typedef char OwnerChildren[offsetof(ReimuObject,child_objects)==0x350?1:-1];
 typedef char AbsoluteX[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,position_x)==0xec?1:-1];
 typedef char AbsoluteY[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,position_y)==0xf0?1:-1];
-typedef char AbsoluteVelocityX[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,velocity_x)==0xf4?1:-1];
-typedef char AbsoluteVelocityY[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,velocity_y)==0xf8?1:-1];
-typedef char AbsoluteAccelerationY[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,motion_0f0)+offsetof(MotionFields,acceleration_y)==0x100?1:-1];
+typedef char AbsoluteVelocityX[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,motion)+offsetof(MotionFields,velocity_x)==0xf4?1:-1];
+typedef char AbsoluteVelocityY[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,motion)+offsetof(MotionFields,velocity_y)==0xf8?1:-1];
+typedef char AbsoluteAccelerationY[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,motion)+offsetof(MotionFields,acceleration_y)==0x100?1:-1];
 typedef char AbsoluteFacing[offsetof(ReimuObject,sprite_state)+offsetof(EffectSpriteView,facing)==0x104?1:-1];
 typedef char OwnerState[offsetof(ReimuObject,work_short_0)==0x364?1:-1];
 typedef char OwnerFloat[offsetof(ReimuObject,work_float_0)==0x370?1:-1];

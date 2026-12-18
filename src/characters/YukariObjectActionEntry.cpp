@@ -36,14 +36,14 @@ void YukariObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 1) {
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = static_cast<float>(stage_height() - 3.0);
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = static_cast<float>(stage_height() - 3.0);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 2) {
             replace_auxiliary(990);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = static_cast<float>(position_y - 10.0);
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = static_cast<float>(position_y - 10.0);
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
@@ -64,8 +64,8 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1 || sequence_index == 2 || sequence_index == 3) {
             velocity_y = -25;
             replace_auxiliary(990);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = position_y;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = position_y;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
@@ -77,10 +77,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             velocity_y = -25;
             replace_auxiliary(993);
-            aux_sprite->x_e8 = static_cast<float>(position_x - (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 100.0 - 105.0) * facing);
-            aux_sprite->y_ec = static_cast<float>(position_y - lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 100.0);
-            aux_sprite->scale_x_f8 = 4;
-            aux_sprite->scale_y_fc = 4;
+            aux_sprite->position_x = static_cast<float>(position_x - (lookup_orientation_cosine_quantized_abs(-spawn_params[0]) * 100.0 - 105.0) * facing);
+            aux_sprite->position_y = static_cast<float>(position_y - lookup_orientation_sine_quantized_abs(-spawn_params[0]) * 100.0);
+            aux_sprite->scale_x = 4;
+            aux_sprite->scale_y = 4;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
@@ -173,18 +173,18 @@ void YukariObjectEntryView::initialize_action_entry() {
             scale_x = 0;
             work_float_0 = 0.1f;
             owner_character->replace_auxiliary(993);
-            owner_character->aux_sprite->x_e8 = position_x;
-            owner_character->aux_sprite->y_ec = position_y;
-            owner_character->aux_sprite->scale_x_f8 = 2;
-            owner_character->aux_sprite->scale_y_fc = 2;
+            owner_character->aux_sprite->position_x = position_x;
+            owner_character->aux_sprite->position_y = position_y;
+            owner_character->aux_sprite->scale_x = 2;
+            owner_character->aux_sprite->scale_y = 2;
             owner_character->aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 2) {
             owner_character->replace_auxiliary(990);
-            owner_character->aux_sprite->x_e8 = position_x;
-            owner_character->aux_sprite->y_ec = position_y;
-            owner_character->aux_sprite->scale_x_f8 = 4;
-            owner_character->aux_sprite->scale_y_fc = 2;
+            owner_character->aux_sprite->position_x = position_x;
+            owner_character->aux_sprite->position_y = position_y;
+            owner_character->aux_sprite->scale_x = 4;
+            owner_character->aux_sprite->scale_y = 2;
             owner_character->aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
@@ -193,10 +193,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = owner_character->position_y;
-            aux_sprite->scale_x_f8 = 10;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = owner_character->position_y;
+            aux_sprite->scale_x = 10;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 4) {
@@ -206,10 +206,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 5) {
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = position_y;
-            aux_sprite->scale_x_f8 = 2;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = position_y;
+            aux_sprite->scale_x = 2;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 9) {
@@ -220,10 +220,10 @@ void YukariObjectEntryView::initialize_action_entry() {
             velocity_y = 30;
             work_float_0 = -230;
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = owner_character->position_y;
-            aux_sprite->scale_x_f8 = 10;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = owner_character->position_y;
+            aux_sprite->scale_x = 10;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             payload[0] = 0;
             payload[1] = 0;
@@ -236,10 +236,10 @@ void YukariObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
             work_float_0 = -250;
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = owner_character->position_y;
-            aux_sprite->scale_x_f8 = 10;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = owner_character->position_y;
+            aux_sprite->scale_x = 10;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             payload[0] = 0;
             payload[1] = 0;
@@ -345,8 +345,8 @@ void YukariObjectEntryView::initialize_action_entry() {
             sprite_state.set_components(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             replace_auxiliary(993);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = position_y;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = position_y;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             scale_x = 1.5f;
             scale_y = random_float(5) * static_cast<double>(0.1f) + 0.5;
@@ -392,10 +392,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             render_to_battle = 1;
             replace_auxiliary(993);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = position_y;
-            aux_sprite->scale_x_f8 = 20;
-            aux_sprite->scale_y_fc = 4;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = position_y;
+            aux_sprite->scale_x = 20;
+            aux_sprite->scale_y = 4;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
@@ -405,10 +405,10 @@ void YukariObjectEntryView::initialize_action_entry() {
             scale_x = 0;
             work_float_0 = 0.1f;
             owner_character->replace_auxiliary(993);
-            owner_character->aux_sprite->x_e8 = position_x;
-            owner_character->aux_sprite->y_ec = position_y;
-            owner_character->aux_sprite->scale_x_f8 = 2;
-            owner_character->aux_sprite->scale_y_fc = 2;
+            owner_character->aux_sprite->position_x = position_x;
+            owner_character->aux_sprite->position_y = position_y;
+            owner_character->aux_sprite->scale_x = 2;
+            owner_character->aux_sprite->scale_y = 2;
             owner_character->aux_sprite->facing = static_cast<unsigned char>(owner_character->facing);
         }
         if (sequence_index == 4) {
@@ -418,10 +418,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 5) {
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = position_y;
-            aux_sprite->scale_x_f8 = 2;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = position_y;
+            aux_sprite->scale_x = 2;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
@@ -445,10 +445,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = owner_character->position_y;
-            aux_sprite->scale_x_f8 = 10;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = owner_character->position_y;
+            aux_sprite->scale_x = 10;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 4) {
@@ -458,10 +458,10 @@ void YukariObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 5) {
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = position_y;
-            aux_sprite->scale_x_f8 = 2;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = position_y;
+            aux_sprite->scale_x = 2;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         if (sequence_index == 9) {
@@ -472,10 +472,10 @@ void YukariObjectEntryView::initialize_action_entry() {
             velocity_y = 20;
             work_float_0 = -230;
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = owner_character->position_y;
-            aux_sprite->scale_x_f8 = 10;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = owner_character->position_y;
+            aux_sprite->scale_x = 10;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             payload[0] = 0;
             payload[1] = 0;
@@ -488,10 +488,10 @@ void YukariObjectEntryView::initialize_action_entry() {
             center_y = 135;
             work_float_0 = -250;
             replace_auxiliary(992);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = owner_character->position_y;
-            aux_sprite->scale_x_f8 = 10;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = owner_character->position_y;
+            aux_sprite->scale_x = 10;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             payload[0] = 0;
             payload[1] = 0;
@@ -529,8 +529,8 @@ void YukariObjectEntryView::initialize_action_entry() {
             sprite_state.set_components(spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
             replace_auxiliary(993);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = position_y;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = position_y;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             scale_x = 1.5f;
             scale_y = random_float(5) * static_cast<double>(0.1f) + 0.5;

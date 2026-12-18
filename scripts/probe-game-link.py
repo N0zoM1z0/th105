@@ -1245,7 +1245,7 @@ LINK_ALIASES = (
         '?emit_fighter_effect_433cc0@IkuObjectUpdateView@th105@@QAEXHMMHH@Z',
         '?emit_fighter_effect_433cc0@YuyukoObjectUpdateView@th105@@QAEXHMMHH@Z',
     )),
-    *((view, '?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z') for view in (  # 0x00435160
+    *((view, '?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z') for view in (  # 0x00435160
         '?oriented_components@RemiliaActionScratch@th105@@QAEXMM@Z',
         '?oriented_components@SuikaActionScratch@th105@@QAEXMM@Z',
         '?set_components@AliceEntryMotionView@th105@@QAEXMM@Z',
@@ -1273,7 +1273,7 @@ LINK_ALIASES = (
         '?set_components@YuyukoUpdateMotionView@th105@@QAEXMM@Z',
         '?set_oriented_components@AyaActionScratch@th105@@QAEXMM@Z',
         '?set_oriented_components@SakuyaActionScratch@th105@@QAEXMM@Z',
-        '?set_oriented_components_f0_f4@FighterActionScratchView@th105@@QAEXMM@Z',
+        '?set_velocity_polar@FighterActionScratchView@th105@@QAEXMM@Z',
     )),
     *((view, '?dispatch_indexed_event_member@FighterLandingTransitionView@th105@@QAEXI@Z') for view in (  # 0x004359F0
         '?dispatch_event@PatchouliActionEntryView@th105@@QAEXI@Z',
@@ -2739,9 +2739,9 @@ LINK_ALIASES = (
     ('?advance_frame_and_dispatch@InfoEffectUpdateView@th105@@QAEEXZ',
      '?advance_frame_and_dispatch@CharacterObjectRuntime@th105@@QAEEXZ'),  # 0x004351C0
     ('?set_components@WeatherMotionView@th105@@QAEXMM@Z',
-     '?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z'),  # 0x00435160
+     '?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z'),  # 0x00435160
     ('?set_components@EffectObjectMotionView@th105@@QAEXMM@Z',
-     '?set_oriented_components_f0_f4@CharacterObjectRuntime@th105@@QAEXMM@Z'),  # 0x00435160
+     '?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z'),  # 0x00435160
     ('?set_sprite_uv_size@WeatherEffectUpdateView@th105@@QAEXMM@Z',
      '?set_sprite_uv_size@AnimationRenderObjectView@th105@@QAEXMM@Z'),  # 0x00435520
     ('?dispatch_indexed_event_member@InfoEffectVisualView@th105@@QAEXI@Z',

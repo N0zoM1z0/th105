@@ -21,8 +21,8 @@ public:
 
 struct TenshiAuxView {
     unsigned char pad_000[0xe8];
-    float field_e8;
-    float field_ec;
+    float position_x;
+    float position_y;
 };
 
 class TenshiSequenceSlotsView {
@@ -217,8 +217,8 @@ public:
 #define TENSHI_UPD_CHECK(T, M, OFF) \
     typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-TENSHI_UPD_CHECK(TenshiAuxView, field_e8, 0x0e8);
-TENSHI_UPD_CHECK(TenshiAuxView, field_ec, 0x0ec);
+TENSHI_UPD_CHECK(TenshiAuxView, position_x, 0x0e8);
+TENSHI_UPD_CHECK(TenshiAuxView, position_y, 0x0ec);
 
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, position_x, 0x0ec);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, position_y, 0x0f0);

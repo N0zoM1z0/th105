@@ -62,7 +62,7 @@ public:
     unsigned char pad_110[0x3];
     unsigned char color_alpha;
     unsigned char pad_114[0x18];
-    float field_12c;
+    float rotation_z;
     unsigned char pad_130[0xc];
     short current_action;
     short sequence_index;
@@ -139,7 +139,7 @@ public:
     __forceinline void reset_action_scratch() {
         reinterpret_cast<RemiliaActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->reset();
     }
-    __forceinline void set_oriented_components_f0_f4(float angle, float speed) {
+    __forceinline void set_velocity_polar(float angle, float speed) {
         reinterpret_cast<RemiliaActionScratch *>(reinterpret_cast<unsigned char *>(this) + 4)->oriented_components(angle, speed);
     }
     __forceinline void dash_dust(bool reverse) {
@@ -435,7 +435,7 @@ TH105_REMILIA_CHECK(facing, 0x104);
 TH105_REMILIA_CHECK(center_x, 0x108);
 TH105_REMILIA_CHECK(center_y, 0x10c);
 TH105_REMILIA_CHECK(color_alpha, 0x113);
-TH105_REMILIA_CHECK(field_12c, 0x12c);
+TH105_REMILIA_CHECK(rotation_z, 0x12c);
 TH105_REMILIA_CHECK(current_action, 0x13c);
 TH105_REMILIA_CHECK(sequence_index, 0x13e);
 TH105_REMILIA_CHECK(frame_index, 0x140);

@@ -14,11 +14,11 @@ public:
 
 struct PatchouliAuxiliaryView {
     unsigned char unknown_000[0xe8];
-    float x_e8;
-    float y_ec;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f0[0x8];
-    float scale_x_f8;
-    float scale_y_fc;
+    float scale_x;
+    float scale_y;
     unsigned char unknown_100[0x4];
     unsigned char facing;
 };
@@ -66,9 +66,9 @@ public:
     unsigned char unknown_0fc[0x8];
     signed char facing;
     unsigned char unknown_105[0xb];
-    unsigned char color_110;
-    unsigned char color_111;
-    unsigned char color_112;
+    unsigned char color_blue;
+    unsigned char color_green;
+    unsigned char color_red;
     unsigned char color_alpha;
     unsigned char unknown_114[0x8];
     float scale_x;
@@ -110,15 +110,15 @@ public:
     short work_short_5;
 };
 
-typedef char CheckPatchouliAux_x_e8[offsetof(PatchouliAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
-typedef char CheckPatchouliAux_scale_x_f8[offsetof(PatchouliAuxiliaryView, scale_x_f8) == 0xf8 ? 1 : -1];
+typedef char CheckPatchouliAux_x_e8[offsetof(PatchouliAuxiliaryView, position_x) == 0xe8 ? 1 : -1];
+typedef char CheckPatchouliAux_scale_x_f8[offsetof(PatchouliAuxiliaryView, scale_x) == 0xf8 ? 1 : -1];
 typedef char CheckPatchouliAux_facing_104[offsetof(PatchouliAuxiliaryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckPatchouliOwner_x_ec[offsetof(PatchouliOwnerView, position_x) == 0xec ? 1 : -1];
 typedef char CheckPatchouliOwner_byte_60c[offsetof(PatchouliOwnerView, byte_60c) == 0x60c ? 1 : -1];
 typedef char CheckPatchouliObj_motion_004[offsetof(PatchouliObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckPatchouliObj_x_ec[offsetof(PatchouliObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckPatchouliObj_facing_104[offsetof(PatchouliObjectEntryView, facing) == 0x104 ? 1 : -1];
-typedef char CheckPatchouliObj_color_110[offsetof(PatchouliObjectEntryView, color_110) == 0x110 ? 1 : -1];
+typedef char CheckPatchouliObj_color_110[offsetof(PatchouliObjectEntryView, color_blue) == 0x110 ? 1 : -1];
 typedef char CheckPatchouliObj_scale_x_11c[offsetof(PatchouliObjectEntryView, scale_x) == 0x11c ? 1 : -1];
 typedef char CheckPatchouliObj_action_id_13c[offsetof(PatchouliObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckPatchouliObj_aux_154[offsetof(PatchouliObjectEntryView, aux_sprite) == 0x154 ? 1 : -1];

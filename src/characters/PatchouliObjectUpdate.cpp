@@ -1525,8 +1525,8 @@ void PatchouliObjectUpdateView::update_action_state()
             }
             if (sequence_index == 1) {
                 sprite_state . set_components(spawn_params[0], spawn_params[1]);
-                aux_sprite->x_e8 = position_x;
-                aux_sprite->y_ec = stage_surface_height();
+                aux_sprite->position_x = position_x;
+                aux_sprite->position_y = stage_surface_height();
                 advance_six(0);
                 double currentY = position_y;
                 if (stage_surface_height() >= currentY) {
@@ -1548,8 +1548,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 }
             }
             if (sequence_index == 2) {
-                aux_sprite->x_e8 = position_x;
-                aux_sprite->y_ec = stage_surface_height();
+                aux_sprite->position_x = position_x;
+                aux_sprite->position_y = stage_surface_height();
                 if (color_alpha >= 5) {
                     color_alpha -= 5;
                 } else {
@@ -1708,8 +1708,8 @@ void PatchouliObjectUpdateView::update_action_state()
             switch (sequence_index) {
             case 0:
                 {
-                    if (position_y >= aux_sprite->y_ec-200.0) spawn_params[1] *= 0.5;
-                    if (position_y >= aux_sprite->y_ec) spawn_params[1] = 0.0f;
+                    if (position_y >= aux_sprite->position_y-200.0) spawn_params[1] *= 0.5;
+                    if (position_y >= aux_sprite->position_y) spawn_params[1] = 0.0f;
                     if (spawn_params[1] <= 10.0f) remaining_hits = 0;
                     else {
                         float packet[3] = {
@@ -1773,8 +1773,8 @@ void PatchouliObjectUpdateView::update_action_state()
                 break;
             case 3:
                 {
-                    if (position_y >= aux_sprite->y_ec-150.0) spawn_params[1] *= 0.5;
-                    if (position_y >= aux_sprite->y_ec) spawn_params[1] = 0.0f;
+                    if (position_y >= aux_sprite->position_y-150.0) spawn_params[1] *= 0.5;
+                    if (position_y >= aux_sprite->position_y) spawn_params[1] = 0.0f;
                     if (spawn_params[1] <= 10.0f) remaining_hits = 0;
                     else {
                         float packet[3] = {

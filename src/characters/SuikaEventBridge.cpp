@@ -40,7 +40,7 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 event_subobject_130;
+    EventSubobject130 environment;
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
@@ -171,7 +171,7 @@ unsigned char SuikaEventView::handle_event_bridge(int event_code)
         return current_action != 798 || sequence_index != 3;
 
     case 103:
-        event_subobject_130.announce_weather(9);
+        environment.announce_weather(9);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -203,7 +203,7 @@ unsigned char SuikaEventView::handle_event_bridge(int event_code)
         return current_action != 700;
 
     case 113:
-        event_subobject_130.announce_weather(9);
+        environment.announce_weather(9);
         return false;
 
     }

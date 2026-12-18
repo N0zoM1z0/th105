@@ -16,13 +16,13 @@ struct AuxiliarySpriteRuntimeView {
     void render_auxiliary();
 
     CSpriteEx sprite;
-    float x_e8;
-    float y_ec;
-    float frame_x_f0;
-    float frame_y_f4;
-    float field_f8;
-    float field_fc;
-    float angle_100;
+    float position_x;
+    float position_y;
+    float pivot_x;
+    float pivot_y;
+    float scale_x;
+    float scale_y;
+    float rotation;
     signed char facing;
 };
 
@@ -40,9 +40,9 @@ struct AnimationAuxiliarySpriteOwnerView {
 typedef char AuxiliarySpriteRuntimeView_size[
     sizeof(AuxiliarySpriteRuntimeView) == 0x108 ? 1 : -1];
 typedef char AuxiliarySpriteRuntimeView_x_offset[
-    offsetof(AuxiliarySpriteRuntimeView, x_e8) == 0xe8 ? 1 : -1];
+    offsetof(AuxiliarySpriteRuntimeView, position_x) == 0xe8 ? 1 : -1];
 typedef char AuxiliarySpriteRuntimeView_frame_x_offset[
-    offsetof(AuxiliarySpriteRuntimeView, frame_x_f0) == 0xf0 ? 1 : -1];
+    offsetof(AuxiliarySpriteRuntimeView, pivot_x) == 0xf0 ? 1 : -1];
 typedef char AuxiliarySpriteRuntimeView_facing_offset[
     offsetof(AuxiliarySpriteRuntimeView, facing) == 0x104 ? 1 : -1];
 typedef char AnimationAuxiliarySpriteOwnerView_textures_offset[

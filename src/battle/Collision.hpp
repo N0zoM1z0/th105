@@ -164,7 +164,7 @@ struct Fighter {
     float acceleration_y;
     unsigned char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 event_subobject_130;
+    EventSubobject130 environment;
     short current_action;
     unsigned char unknown_13e[0x1a];
     FighterFrame *frame_158;

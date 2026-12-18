@@ -98,7 +98,7 @@ void ObjectAction980View::continue_action_980()
     }
 
     if (sequence_index == 1) {
-        motion_core()->set_oriented_components_f0_f4(
+        motion_core()->set_velocity_polar(
             spawn_params[0], spawn_params[1]);
         velocity_y() = 1.0f;
         float const scale =

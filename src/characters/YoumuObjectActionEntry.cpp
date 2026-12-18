@@ -294,7 +294,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         state_17c = 11;
         select_sequence(static_cast<int>(spawn_params[2]));
         if (sequence_index == 0) {
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             float payload[3] = {0.0f, 0.0f, 1.0f};
             remaining_hits = 1;
@@ -386,7 +386,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             float const scale = scaled_random + 0.5f;
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             work_float_0 = 3.0f - unsigned_random_as_float(6);
         }
@@ -399,10 +399,10 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_state.scale_y = scaled_y + 0.1f;
             reinterpret_cast<AnimationAuxiliarySpriteOwnerView *>(this)->
                 replace_auxiliary_sprite(991);
-            aux_renderer_154->field_f8 = 10.0f;
-            aux_renderer_154->field_fc = 10.0f;
-            aux_renderer_154->x_e8 = sprite_state.position_x;
-            aux_renderer_154->y_ec = sprite_state.position_y;
+            aux_renderer_154->scale_x = 10.0f;
+            aux_renderer_154->scale_y = 10.0f;
+            aux_renderer_154->position_x = sprite_state.position_x;
+            aux_renderer_154->position_y = sprite_state.position_y;
             aux_renderer_154->facing = sprite_state.facing;
         }
         if (sequence_index == 4)
@@ -419,7 +419,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             float const scale = scaled_random + 0.5f;
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             work_float_0 = static_cast<float>(
                 5.0 - unsigned_random_as_float(10));
@@ -469,7 +469,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             float const scale = scaled_random + 0.5f;
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             work_float_0 =
                 static_cast<float>(3.0 - unsigned_random_as_float(6));
@@ -532,7 +532,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             float const scale = scaled_random + 0.5f;
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             unsigned int const decay_roll =
                 static_cast<unsigned int>(selector_random_roll(6));
@@ -548,10 +548,10 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             sprite_state.scale_y = scaled_y + 0.1f;
             reinterpret_cast<AnimationAuxiliarySpriteOwnerView *>(this)->
                 replace_auxiliary_sprite(991);
-            aux_renderer_154->field_f8 = 10.0f;
-            aux_renderer_154->field_fc = 10.0f;
-            aux_renderer_154->x_e8 = sprite_state.position_x;
-            aux_renderer_154->y_ec = sprite_state.position_y;
+            aux_renderer_154->scale_x = 10.0f;
+            aux_renderer_154->scale_y = 10.0f;
+            aux_renderer_154->position_x = sprite_state.position_x;
+            aux_renderer_154->position_y = sprite_state.position_y;
             aux_renderer_154->facing = sprite_state.facing;
         }
         if (sequence_index == 4)
@@ -564,7 +564,7 @@ void YoumuObjectActionEntryView::initialize_action_entry()
             float const scale = scaled_random + 0.5f;
             sprite_state.scale_x = scale;
             sprite_state.scale_y = scale;
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             unsigned int const decay_roll =
                 static_cast<unsigned int>(selector_random_roll(10));
@@ -582,13 +582,13 @@ void YoumuObjectActionEntryView::initialize_action_entry()
         }
         if (sequence_index == 2) {
             sprite_state.rotation_z = spawn_params[0];
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
         }
         if (sequence_index == 3) {
             sprite_state.rotation_z = spawn_params[0];
-            motion_core()->set_oriented_components_f0_f4(
+            motion_core()->set_velocity_polar(
                 spawn_params[0], spawn_params[1]);
             remaining_hits = 1;
         }

@@ -25,7 +25,7 @@ unsigned char YoumuObjectRecordState::apply_owner_record(unsigned int index)
     scale_y = record->field_18;
     rotation_x = record->field_1c;
     rotation_y = record->field_20;
-    field_12c = record->field_24;
+    rotation_z = record->field_24;
     facing = record->facing_28;
     return phase;
 }

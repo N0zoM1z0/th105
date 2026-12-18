@@ -70,7 +70,7 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char pad_105[0x27];
-    float field_12c;
+    float rotation_z;
     unsigned char pad_130[0xc];
     short current_action;
     short sequence_index;
@@ -158,7 +158,7 @@ AYA_ASSERT_OFFSET(AyaActionStateView, velocity_x, 0x0f4);
 AYA_ASSERT_OFFSET(AyaActionStateView, velocity_y, 0x0f8);
 AYA_ASSERT_OFFSET(AyaActionStateView, acceleration_y, 0x100);
 AYA_ASSERT_OFFSET(AyaActionStateView, facing, 0x104);
-AYA_ASSERT_OFFSET(AyaActionStateView, field_12c, 0x12c);
+AYA_ASSERT_OFFSET(AyaActionStateView, rotation_z, 0x12c);
 AYA_ASSERT_OFFSET(AyaActionStateView, current_action, 0x13c);
 AYA_ASSERT_OFFSET(AyaActionStateView, sequence_index, 0x13e);
 AYA_ASSERT_OFFSET(AyaActionStateView, frame_index, 0x140);
@@ -410,7 +410,7 @@ case 214:{
   if(position_y>680.0&&velocity_y>0.0)velocity_y=0.0;
   work_float_0+=static_cast<double>(0.3f);if(work_float_0>12.0)work_float_0=12.0;
   if(!weather)counter(5,1);else counter(10,1);
-  field_12c=-work_float_1;if(velocity_x<0.0f)field_12c=180.0-work_float_1;
+  rotation_z=-work_float_1;if(velocity_x<0.0f)rotation_z=180.0-work_float_1;
   if(velocity_x<0.0f&&sequence_index==1)select_sequence(3);
   if(velocity_x>=0.0f&&sequence_index==3)select_sequence(1);
   if(velocity_x<0.0f&&sequence_index==2)select_sequence(4);
@@ -1275,7 +1275,7 @@ default:common_update();return;
 
 typedef char Aya_off_ec[(offsetof(AyaActionStateView, position_x) == 0xec) ? 1 : -1];
 typedef char Aya_off_104[(offsetof(AyaActionStateView, facing) == 0x104) ? 1 : -1];
-typedef char Aya_off_12c[(offsetof(AyaActionStateView, field_12c) == 0x12c) ? 1 : -1];
+typedef char Aya_off_12c[(offsetof(AyaActionStateView, rotation_z) == 0x12c) ? 1 : -1];
 typedef char Aya_off_13c[(offsetof(AyaActionStateView, current_action) == 0x13c) ? 1 : -1];
 typedef char Aya_off_168[(offsetof(AyaActionStateView, owner_fighter) == 0x168) ? 1 : -1];
 typedef char Aya_off_170[(offsetof(AyaActionStateView, opponent) == 0x170) ? 1 : -1];

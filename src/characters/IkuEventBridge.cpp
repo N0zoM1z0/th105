@@ -35,7 +35,7 @@ public:
     unsigned char color_green;
     unsigned char color_red;
     unsigned char unknown_113[0x1d];
-    EventSubobject130 event_subobject_130;
+    EventSubobject130 environment;
     short current_action;
     unsigned char unknown_13e[0x32];
     IkuEventView *opponent;
@@ -160,7 +160,7 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
     case 111:
         return current_action != 700;
     case 103:
-        event_subobject_130.announce_weather(13);
+        environment.announce_weather(13);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
@@ -177,7 +177,7 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         set_action(796);
         return false;
     case 113:
-        event_subobject_130.announce_weather(13);
+        environment.announce_weather(13);
         return false;
     case 130:
         position_x = 800.0f;
@@ -196,7 +196,7 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         work_short_0 = 3;
         return false;
     case 133:
-        event_subobject_130.announce_weather(16);
+        environment.announce_weather(16);
         return false;
     case 134:
         set_action(781);
@@ -224,9 +224,9 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         work_short_0 = 0;
         work_short_4 = 700;
         control_word_2 = 255;
-        event_subobject_130.announce_weather(13);
+        environment.announce_weather(13);
         float_7b4 = 300.0f;
-        event_subobject_130.set_global_pair(0.0f, 300.0f);
+        environment.set_global_pair(0.0f, 300.0f);
         return false;
     case 139:
         position_x = 1280.0f;
@@ -240,9 +240,9 @@ unsigned char IkuEventView::handle_event_bridge(int event_code)
         work_short_0 = 0;
         work_short_4 = 700;
         control_word_2 = 255;
-        event_subobject_130.announce_weather(13);
+        environment.announce_weather(13);
         float_7b4 = 300.0f;
-        event_subobject_130.set_global_pair(0.0f, 300.0f);
+        environment.set_global_pair(0.0f, 300.0f);
         return false;
     }
     return true;

@@ -22,11 +22,11 @@ void AnimationAuxiliarySpriteOwnerView::replace_auxiliary_sprite(short resource_
     unsigned const texture = texture_handles_130->at(static_cast<short>(frame.texture_index_bits_0a));
     aux_renderer_154->sprite.set_texture_options(
             texture, x, y, width, height, 0, 0);
-    aux_renderer_154->frame_x_f0 = static_cast<short>(frame.pivot_x_bits_04);
-    aux_renderer_154->frame_y_f4 = static_cast<short>(frame.pivot_y_bits_06);
-    aux_renderer_154->field_fc = 1.0f;
-    aux_renderer_154->field_f8 = 1.0f;
-    aux_renderer_154->angle_100 = 0.0f;
+    aux_renderer_154->pivot_x = static_cast<short>(frame.pivot_x_bits_04);
+    aux_renderer_154->pivot_y = static_cast<short>(frame.pivot_y_bits_06);
+    aux_renderer_154->scale_y = 1.0f;
+    aux_renderer_154->scale_x = 1.0f;
+    aux_renderer_154->rotation = 0.0f;
 }
 
 } // namespace th105

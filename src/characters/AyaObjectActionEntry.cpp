@@ -74,7 +74,7 @@ void AyaObjectActionView::initialize_action_entry()
         sprite_state.rotation_z = unsigned_mt_mod_as_float(360);
         float *const heading = spawn_params;
         sprite_state.rotation_x = 65.0f;
-        motion_core()->set_oriented_components_f0_f4(heading[0], heading[1]);
+        motion_core()->set_velocity_polar(heading[0], heading[1]);
         select_sequence(static_cast<int>(spawn_params[2]));
         return;
     }
@@ -292,7 +292,7 @@ void AyaObjectActionView::initialize_action_entry()
             sprite_state.scale_y = scale;
         }
         if (sequence_index > 1)
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
         if (sequence_index == 2)
             work_float_0 = unsigned_random_as_float(20) - 10.0f;
         if (sequence_index == 3)
@@ -315,7 +315,7 @@ void AyaObjectActionView::initialize_action_entry()
             sprite_state.rotation_z = unsigned_mt_mod_as_float(360);
         }
         if (sequence_index == 4 || sequence_index == 6)
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
         if (sequence_index == 4 || sequence_index == 5 || sequence_index == 6 || sequence_index == 7) {
             sprite_state.scale_x = unsigned_random_as_float(35) * 0.01f + 0.85f;
             remaining_hits = 1;
@@ -356,14 +356,14 @@ void AyaObjectActionView::initialize_action_entry()
             }
             sprite_state.rotation_z = spawn_params[0];
             remaining_hits = 1;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         if (sequence_index == 4)
             remaining_hits = 1;
         if (sequence_index == 5) {
             sprite_state.scale_y = 30.0f;
             sprite_state.rotation_z = spawn_params[0];
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
         }
         return;
     }
@@ -467,7 +467,7 @@ void AyaObjectActionView::initialize_action_entry()
         }
         if (sequence_index == 7) {
             remaining_hits = 1;
-            motion_core()->set_oriented_components_f0_f4(spawn_params[0], spawn_params[1]);
+            motion_core()->set_velocity_polar(spawn_params[0], spawn_params[1]);
             work_float_0 = -5.0f - unsigned_random_as_float(50) * 0.1f;
         }
         return;

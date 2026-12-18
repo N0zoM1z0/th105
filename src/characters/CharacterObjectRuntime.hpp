@@ -23,7 +23,7 @@ struct CharacterObjectRuntime {
     short graze_count;
     short work_short_5;
 
-    void set_oriented_components_f0_f4(float angle, float magnitude);
+    void set_velocity_polar(float angle, float magnitude);
     unsigned char advance_frame_and_dispatch();
     unsigned char advance_state_six_counter_conditional(int limit);
     unsigned char advance_phase_counter_conditional(int limit);

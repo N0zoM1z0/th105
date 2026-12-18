@@ -35,7 +35,7 @@ public:
     signed char classify_fighter_x_boundary();
     unsigned char advance();
     void zero_motion();
-    void set_oriented_components_f0_f4(float,float);
+    void set_velocity_polar(float,float);
     void event(unsigned);
     void flip();
     unsigned char directional(int);
@@ -374,7 +374,7 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char unknown_105[0x27];
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0xc];
     short current_action;
     short sequence_index;
@@ -478,7 +478,7 @@ typedef char check_komachi_velocity_y_f8[offsetof(KomachiActionStateView,velocit
 typedef char check_komachi_field_fc[offsetof(KomachiActionStateView,field_fc)==0xfc?1:-1];
 typedef char check_komachi_acceleration_y_100[offsetof(KomachiActionStateView,acceleration_y)==0x100?1:-1];
 typedef char check_komachi_facing_104[offsetof(KomachiActionStateView,facing)==0x104?1:-1];
-typedef char check_komachi_field_12c[offsetof(KomachiActionStateView,field_12c)==0x12c?1:-1];
+typedef char check_komachi_field_12c[offsetof(KomachiActionStateView,rotation_z)==0x12c?1:-1];
 typedef char check_komachi_action_id_13c[offsetof(KomachiActionStateView,current_action)==0x13c?1:-1];
 typedef char check_komachi_sequence_index_13e[offsetof(KomachiActionStateView,sequence_index)==0x13e?1:-1];
 typedef char check_komachi_frame_index_140[offsetof(KomachiActionStateView,frame_index)==0x140?1:-1];

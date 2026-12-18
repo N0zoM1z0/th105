@@ -14,11 +14,11 @@ public:
 
 struct TenshiAuxiliaryView {
     unsigned char unknown_000[0xe8];
-    float x_e8;
-    float y_ec;
+    float position_x;
+    float position_y;
     unsigned char unknown_0f0[0x8];
-    float scale_x_f8;
-    float scale_y_fc;
+    float scale_x;
+    float scale_y;
     unsigned char unknown_100[0x4];
     unsigned char facing;
 };
@@ -63,8 +63,8 @@ public:
     unsigned char unknown_0fc[0x8];
     signed char facing;
     unsigned char unknown_105[0xc];
-    unsigned char color_111;
-    unsigned char color_112;
+    unsigned char color_green;
+    unsigned char color_red;
     unsigned char color_alpha;
     unsigned char unknown_114[0x8];
     float scale_x;
@@ -109,13 +109,13 @@ public:
     float field_828;
 };
 
-typedef char CheckTenshiAux_x_e8[offsetof(TenshiAuxiliaryView, x_e8) == 0xe8 ? 1 : -1];
-typedef char CheckTenshiAux_scale_x_f8[offsetof(TenshiAuxiliaryView, scale_x_f8) == 0xf8 ? 1 : -1];
+typedef char CheckTenshiAux_x_e8[offsetof(TenshiAuxiliaryView, position_x) == 0xe8 ? 1 : -1];
+typedef char CheckTenshiAux_scale_x_f8[offsetof(TenshiAuxiliaryView, scale_x) == 0xf8 ? 1 : -1];
 typedef char CheckTenshiAux_facing_104[offsetof(TenshiAuxiliaryView, facing) == 0x104 ? 1 : -1];
 typedef char CheckTenshiObj_motion_004[offsetof(TenshiObjectEntryView, sprite_state) == 0x004 ? 1 : -1];
 typedef char CheckTenshiObj_x_ec[offsetof(TenshiObjectEntryView, position_x) == 0x0ec ? 1 : -1];
 typedef char CheckTenshiObj_facing_104[offsetof(TenshiObjectEntryView, facing) == 0x104 ? 1 : -1];
-typedef char CheckTenshiObj_color_111[offsetof(TenshiObjectEntryView, color_111) == 0x111 ? 1 : -1];
+typedef char CheckTenshiObj_color_111[offsetof(TenshiObjectEntryView, color_green) == 0x111 ? 1 : -1];
 typedef char CheckTenshiObj_scale_x_11c[offsetof(TenshiObjectEntryView, scale_x) == 0x11c ? 1 : -1];
 typedef char CheckTenshiObj_action_id_13c[offsetof(TenshiObjectEntryView, current_action) == 0x13c ? 1 : -1];
 typedef char CheckTenshiObj_int_144[offsetof(TenshiObjectEntryView, int_144) == 0x144 ? 1 : -1];

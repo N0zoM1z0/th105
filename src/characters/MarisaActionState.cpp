@@ -203,7 +203,7 @@ namespace th105 {
         float center_x;
         float center_y;
         unsigned char pad_110[0x1c];
-        float field_12c;
+        float rotation_z;
         unsigned char pad_130[0xc];
         short current_action;
         short sequence_index;
@@ -301,7 +301,7 @@ namespace th105 {
     typedef char check_related_170[offsetof(MarisaActionStateView,opponent)==0x170?1:-1];
     typedef char check_field_108[offsetof(MarisaActionStateView,center_x)==0x108?1:-1];
     typedef char check_field_10c[offsetof(MarisaActionStateView,center_y)==0x10c?1:-1];
-    typedef char check_field_12c[offsetof(MarisaActionStateView,field_12c)==0x12c?1:-1];
+    typedef char check_field_12c[offsetof(MarisaActionStateView,rotation_z)==0x12c?1:-1];
     typedef char check_word_174[offsetof(MarisaActionStateView,health)==0x174?1:-1];
     typedef char check_byte_17c[offsetof(MarisaActionStateView,skill_index)==0x17c?1:-1];
     typedef char check_field_180[offsetof(MarisaActionStateView,collision_result)==0x180?1:-1];
@@ -892,8 +892,8 @@ namespace th105 {
                     if (work_float_0 > 12.0f) work_float_0 = 12.0f;
                     if (weather == 0) counter(5, 1);
                     else counter(10, 1);
-                    field_12c = -work_float_1;
-                    if (velocity_x < 0.0) field_12c = 180.0 - work_float_1;
+                    rotation_z = -work_float_1;
+                    if (velocity_x < 0.0) rotation_z = 180.0 - work_float_1;
                     if (velocity_x < 0.0 && sequence_index == 1) select_sequence(3);
                     if (velocity_x >= 0.0 && sequence_index == 3) select_sequence(1);
                     if (velocity_x < 0.0 && sequence_index == 2) select_sequence(4);
@@ -2035,14 +2035,14 @@ namespace th105 {
                     position_y=marisa_surface(this);
                     zero_motion();
                     select_sequence(4);
-                    field_12c=0.0f;
+                    rotation_z=0.0f;
                 }
                 if(sequence_index==1){
                     work_float_0=static_cast<float>(work_float_0+2.0);
-                    field_12c=static_cast<float>(field_12c-25.0);
-                    if(field_12c<-720.0f){
+                    rotation_z=static_cast<float>(rotation_z-25.0);
+                    if(rotation_z<-720.0f){
                         next_sequence_block();
-                        field_12c=0.0f;
+                        rotation_z=0.0f;
                         return;
                     }
                 }

@@ -27,7 +27,7 @@ public:
     float acceleration_y;
     signed char facing;
     unsigned char unknown_105[0x2b];
-    EventSubobject130 event_subobject_130;
+    EventSubobject130 environment;
     short current_action;
     short sequence_index;
     unsigned char unknown_140[0x30];
@@ -144,13 +144,13 @@ unsigned char YukariEventView::handle_event_bridge(int event_code)
     case 121:
         return current_action != 700;
     case 103:
-        event_subobject_130.announce_weather(8);
+        environment.announce_weather(8);
         seal_aura_active = 1;
         seal_aura_period = 0;
         seal_aura_duration = 180;
         return false;
     case 104:
-        event_subobject_130.announce_weather(0);
+        environment.announce_weather(0);
         return false;
     case 105: {
         YukariEventView *const other = opponent;
@@ -164,7 +164,7 @@ unsigned char YukariEventView::handle_event_bridge(int event_code)
         set_action(796);
         return false;
     case 113:
-        event_subobject_130.announce_weather(8);
+        environment.announce_weather(8);
         return false;
     case 120:
         set_action(796);

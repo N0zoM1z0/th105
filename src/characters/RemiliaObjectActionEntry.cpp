@@ -210,10 +210,10 @@ void RemiliaObjectEntryView::initialize_action_entry() {
         if (sequence_index == 6) {
             scale_x = static_cast<float>(random_float(100) * 0.01f) + 0.25f;
             replace_auxiliary(990);
-            aux_sprite->scale_x_f8 = 10.0f;
-            aux_sprite->scale_y_fc = 10.0f;
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = position_y;
+            aux_sprite->scale_x = 10.0f;
+            aux_sprite->scale_y = 10.0f;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = position_y;
             aux_sprite->facing = facing;
             velocity_y = 30.0f;
         }

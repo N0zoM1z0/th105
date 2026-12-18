@@ -188,7 +188,7 @@ public:
         opponent->position_y = static_cast<float>(position_y + 120.0 + velocity_y);
     }
     __forceinline void pose_grab_peer(float rotation, int xoff, double height) {
-        opponent->field_12c = rotation;
+        opponent->rotation_z = rotation;
         opponent->position_x = xoff < 0 ? static_cast<float>(position_x - (-xoff * facing)) : static_cast<float>(xoff * facing + position_x);
         opponent->position_y = static_cast<float>(position_y + height);
     }
@@ -235,13 +235,13 @@ public:
             facing, 1, p, 3);
     }
     __forceinline void moving_grab_pose(float rotation, double xoff, double height) {
-        opponent->field_12c = rotation;
+        opponent->rotation_z = rotation;
         opponent->position_x = static_cast<float>(facing * (velocity_x + xoff) + position_x);
         if (height == 0.0) opponent->position_y = static_cast<float>(velocity_y + position_y);
         else opponent->position_y = static_cast<float>((position_y + height) + velocity_y);
     }
     __forceinline void moving_grab_vertical() {
-        opponent->field_12c = 0.0f;
+        opponent->rotation_z = 0.0f;
         double offset = velocity_x * (-30.0);
         opponent->position_x = static_cast<float>(offset * facing + position_x);
         opponent->position_y = static_cast<float>(position_y + 110.0 + velocity_y);
@@ -291,7 +291,7 @@ public:
     float scale_x;
     float scale_y;
     unsigned char unknown_124[0x8];
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0xc];
     short current_action;
     short sequence_index;
@@ -396,7 +396,7 @@ typedef char check_suika_field_10c[offsetof(SuikaActionStateView, center_y) == 0
 typedef char check_suika_byte_113[offsetof(SuikaActionStateView, color_alpha) == 0x113 ? 1 : -1];
 typedef char check_suika_scale_x_11c[offsetof(SuikaActionStateView, scale_x) == 0x11c ? 1 : -1];
 typedef char check_suika_scale_y_120[offsetof(SuikaActionStateView, scale_y) == 0x120 ? 1 : -1];
-typedef char check_suika_field_12c[offsetof(SuikaActionStateView, field_12c) == 0x12c ? 1 : -1];
+typedef char check_suika_field_12c[offsetof(SuikaActionStateView, rotation_z) == 0x12c ? 1 : -1];
 typedef char check_suika_action_id_13c[offsetof(SuikaActionStateView, current_action) == 0x13c ? 1 : -1];
 typedef char check_suika_sequence_index_13e[offsetof(SuikaActionStateView, sequence_index) == 0x13e ? 1 : -1];
 typedef char check_suika_frame_index_140[offsetof(SuikaActionStateView, frame_index) == 0x140 ? 1 : -1];

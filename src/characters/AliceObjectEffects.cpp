@@ -33,7 +33,7 @@ unsigned char AliceObjectOwnerTrackingView::update_owner_tracking_and_proximity(
 
     reinterpret_cast<CharacterObjectRuntime *>(
         reinterpret_cast<unsigned char *>(this) + 4)
-        ->set_oriented_components_f0_f4(heading, object_000.work_float_0);
+        ->set_velocity_polar(heading, object_000.work_float_0);
 
     if (object_000.position_x - object_000.owner_character->position_x > 0.0f)
         object_000.facing = -1;

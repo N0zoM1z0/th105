@@ -922,7 +922,7 @@ void YukariObjectUpdateView::update_action_state()
             if (parent_object != 0) {
                 position_x = facing*parent_object->velocity_x+parent_object->position_x;
                 position_y = parent_object->position_y+130.0f+parent_object->velocity_y;
-                aux_sprite->field_ec = stage_surface_height();
+                aux_sprite->position_y = stage_surface_height();
             } else {
                 release_auxiliary();
                 position_x = facing*owner_character->velocity_x+owner_character->position_x;
@@ -979,7 +979,7 @@ void YukariObjectUpdateView::update_action_state()
             position_x = owner_character->position_x;
             velocity_y -= 0.5;
             rotation_z -= 40.0;
-            aux_sprite->field_ec = stage_surface_height();
+            aux_sprite->position_y = stage_surface_height();
             work_float_0 += velocity_y;
             position_y = work_float_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
@@ -996,8 +996,8 @@ void YukariObjectUpdateView::update_action_state()
         case 10:
             position_x = owner_character->position_x;
             position_y = owner_character->position_y+work_float_0;
-            aux_sprite->field_e8 = position_x;
-            aux_sprite->field_ec = stage_surface_height();
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_surface_height();
             work_float_0 += 20.0;
             if (work_float_0 > -115.0) work_float_0 = -115;
             if (owner_character->hit_stop == 0) rotation_z -= 40.0;
@@ -1012,8 +1012,8 @@ void YukariObjectUpdateView::update_action_state()
             break;
         case 11:
             position_x = owner_character->position_x;
-            aux_sprite->field_e8 = position_x;
-            aux_sprite->field_ec = stage_surface_height();
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_surface_height();
             velocity_y -= 0.5;
             rotation_z -= 40.0;
             work_float_0 += velocity_y;
@@ -2038,7 +2038,7 @@ void YukariObjectUpdateView::update_action_state()
             position_x = owner_character->position_x;
             velocity_y -= D(0.3f);
             rotation_z -= 40.0;
-            aux_sprite->field_ec = stage_surface_height();
+            aux_sprite->position_y = stage_surface_height();
             work_float_0 += velocity_y;
             position_y = work_float_0+owner_character->position_y;
             owner_character->rotation_z = rotation_z;
@@ -2057,8 +2057,8 @@ void YukariObjectUpdateView::update_action_state()
         case 10:
             position_x = owner_character->position_x;
             position_y = owner_character->position_y+work_float_0;
-            aux_sprite->field_e8 = position_x;
-            aux_sprite->field_ec = owner_character->position_y;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = owner_character->position_y;
             work_float_0 += 20.0;
             if (work_float_0 > -115.0) work_float_0 = -115;
             if (owner_character->hit_stop == 0) rotation_z -= 40.0;
@@ -2099,7 +2099,7 @@ void YukariObjectUpdateView::update_action_state()
                 return;
             }
             position_x = owner_character->position_x;
-            aux_sprite->field_e8 = position_x;
+            aux_sprite->position_x = position_x;
             velocity_y -= 0.5;
             rotation_z -= 40.0;
             work_float_0 += velocity_y;

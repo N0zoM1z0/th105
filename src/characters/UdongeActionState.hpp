@@ -232,7 +232,7 @@ public:
     unsigned char unknown_105[0xe];
     unsigned char color_alpha;
     unsigned char unknown_114[0x18];
-    float field_12c;
+    float rotation_z;
     unsigned char unknown_130[0xc];
     short current_action;
     short sequence_index;
@@ -318,7 +318,7 @@ typedef char check_udonge_velocity_y_f8[offsetof(UdongeActionStateView, velocity
 typedef char check_udonge_acceleration_y_100[offsetof(UdongeActionStateView, acceleration_y) == 0x100 ? 1 : -1];
 typedef char check_udonge_facing_104[offsetof(UdongeActionStateView, facing) == 0x104 ? 1 : -1];
 typedef char check_udonge_byte_113[offsetof(UdongeActionStateView, color_alpha) == 0x113 ? 1 : -1];
-typedef char check_udonge_field_12c[offsetof(UdongeActionStateView, field_12c) == 0x12c ? 1 : -1];
+typedef char check_udonge_field_12c[offsetof(UdongeActionStateView, rotation_z) == 0x12c ? 1 : -1];
 typedef char check_udonge_action_id_13c[offsetof(UdongeActionStateView, current_action) == 0x13c ? 1 : -1];
 typedef char check_udonge_sequence_index_13e[offsetof(UdongeActionStateView, sequence_index) == 0x13e ? 1 : -1];
 typedef char check_udonge_frame_index_140[offsetof(UdongeActionStateView, frame_index) == 0x140 ? 1 : -1];

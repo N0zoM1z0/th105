@@ -106,8 +106,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             scale_y = 1.75f;
             remaining_hits = 3;
             replace_auxiliary(990);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = stage_height();
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_height();
             aux_sprite->facing = static_cast<unsigned char>(facing);
             velocity_y = 60;
             remaining_hits = 3;
@@ -237,10 +237,10 @@ void PatchouliObjectEntryView::initialize_action_entry() {
             remaining_hits = 1;
             SPAWN(827, 1, 3);
             replace_auxiliary(990);
-            aux_sprite->scale_x_f8 = 3;
-            aux_sprite->scale_y_fc = 2;
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = stage_height();
+            aux_sprite->scale_x = 3;
+            aux_sprite->scale_y = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_height();
             aux_sprite->facing = static_cast<unsigned char>(facing);
         }
         return;
@@ -251,8 +251,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 0) {
             replace_auxiliary(990);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = stage_height();
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = stage_height();
             aux_sprite->facing = static_cast<unsigned char>(facing);
             velocity_y = 60;
             remaining_hits = 1;
@@ -294,10 +294,10 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 0) {
             remaining_hits = 1;
             replace_auxiliary(990);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = static_cast<float>(position_y + 320.0);
-            aux_sprite->scale_x_f8 = 2;
-            aux_sprite->scale_y_fc = 2;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = static_cast<float>(position_y + 320.0);
+            aux_sprite->scale_x = 2;
+            aux_sprite->scale_y = 2;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             velocity_y = 80;
             payload[1] = 15;
@@ -320,10 +320,10 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 3) {
             remaining_hits = 1;
             replace_auxiliary(990);
-            aux_sprite->x_e8 = position_x;
-            aux_sprite->y_ec = static_cast<float>(position_y + 480.0);
-            aux_sprite->scale_x_f8 = 3;
-            aux_sprite->scale_y_fc = 3;
+            aux_sprite->position_x = position_x;
+            aux_sprite->position_y = static_cast<float>(position_y + 480.0);
+            aux_sprite->scale_x = 3;
+            aux_sprite->scale_y = 3;
             aux_sprite->facing = static_cast<unsigned char>(facing);
             velocity_y = 80;
             payload[1] = 15;
@@ -338,8 +338,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
     case 822:
         remaining_hits = 3;
         replace_auxiliary(990);
-        aux_sprite->x_e8 = position_x;
-        aux_sprite->y_ec = 0;
+        aux_sprite->position_x = position_x;
+        aux_sprite->position_y = 0;
         aux_sprite->facing = static_cast<unsigned char>(facing);
         return;
     case 823:
@@ -495,8 +495,8 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         if (sequence_index == 3) {
             color_alpha = 0;
             work_float_0 = 1;
-            color_111 = 0;
-            color_112 = 0;
+            color_green = 0;
+            color_red = 0;
             ROUND_SCALE(20, 0.1f, 1.0);
             work_float_0 = random_float(4) + 2.0;
             if (static_cast<unsigned>(selector_random_roll(100)) <= 50)
@@ -528,9 +528,9 @@ void PatchouliObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 9) {
             color_alpha = static_cast<unsigned char>(spawn_params[1]);
-            color_112 = static_cast<unsigned char>(spawn_params[1]);
-            color_111 = static_cast<unsigned char>(spawn_params[1]);
-            color_110 = static_cast<unsigned char>(spawn_params[1]);
+            color_red = static_cast<unsigned char>(spawn_params[1]);
+            color_green = static_cast<unsigned char>(spawn_params[1]);
+            color_blue = static_cast<unsigned char>(spawn_params[1]);
             scale_y = scale_x = spawn_params[3];
             rotation_x = 75;
         }

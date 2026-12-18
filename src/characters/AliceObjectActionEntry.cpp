@@ -10,7 +10,7 @@ namespace th105 {
 #define SPAWN(a,l,c) spawn_parented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
 #define UNSPAWN(a,l,c) spawn_unparented(a,position_x,position_y,facing,l,reinterpret_cast<const unsigned *>(payload),c)
 #define AIM() { \
- field_12c=-atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y),static_cast<float>(opponent->position_x-position_x)); \
+ rotation_z=-atan2_degrees(static_cast<float>(opponent->position_y+100.0-position_y),static_cast<float>(opponent->position_x-position_x)); \
  work_float_0=(parent_object->position_x-position_x)*(parent_object->position_x-position_x); \
  work_float_1=(parent_object->position_y-position_y)*(parent_object->position_y-position_y); \
  float const distance=static_cast<float>(sqrt(work_float_1+work_float_0)); work_float_2=distance; scale_x=work_float_2*0.00390625; \
@@ -36,7 +36,7 @@ void AliceObjectEntryView::initialize_action_entry()
     switch (current_action) {
     case 800:
         remaining_hits = 1;
-        field_12c = spawn_params[0];
+        rotation_z = spawn_params[0];
         SELECT();
         return;
 
@@ -68,7 +68,7 @@ void AliceObjectEntryView::initialize_action_entry()
             }
         }
         if (sequence_index == 11) {
-            field_12c = spawn_params[1];
+            rotation_z = spawn_params[1];
             scale_x = 1;
             scale_y = 0;
         }
@@ -129,14 +129,14 @@ void AliceObjectEntryView::initialize_action_entry()
 
     case 806:
         remaining_hits = 1;
-        field_12c = spawn_params[0];
+        rotation_z = spawn_params[0];
         SELECT();
         return;
 
     case 807:
         scale_x = 4;
         scale_y = 0.1f;
-        field_12c = spawn_params[0];
+        rotation_z = spawn_params[0];
         SELECT();
         work_short_0 = 0;
         return;
@@ -161,7 +161,7 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 5) {
             scale_y = scale_x = 2.5f;
             rotation_x = random_float(5) + 70.0;
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
             color_alpha = 0;
         }
         return;
@@ -183,7 +183,7 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 3) {
             scale_y = scale_x = 2;
             rotation_x = random_float(5) + 70.0;
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
             color_alpha = 0;
         }
         return;
@@ -205,7 +205,7 @@ void AliceObjectEntryView::initialize_action_entry()
             UNSPAWN(815, 1, 3);
         }
         if (sequence_index == 4)
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
         return;
     }
 
@@ -228,7 +228,7 @@ void AliceObjectEntryView::initialize_action_entry()
             UNSPAWN(816, 1, 3);
         }
         if (sequence_index == 4)
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
         return;
     }
 
@@ -251,7 +251,7 @@ void AliceObjectEntryView::initialize_action_entry()
             UNSPAWN(817, 1, 3);
         }
         if (sequence_index == 4)
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
         return;
     }
 
@@ -312,7 +312,7 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 5) {
             scale_y = scale_x = 2.5f;
             rotation_x = random_float(5) + 70.0;
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
             color_alpha = 0;
         }
         return;
@@ -381,7 +381,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(849, 1, 3);
         }
         if (sequence_index == 5 || sequence_index == 13)
-            field_12c = spawn_params[0];
+            rotation_z = spawn_params[0];
         if (sequence_index == 6) {
             payload[0] = 0;
             payload[1] = 0;
@@ -408,7 +408,7 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(849, 1, 3);
             remaining_hits = 1;
             collision_result = 0;
-            field_12c = spawn_params[0];
+            rotation_z = spawn_params[0];
         }
         if (sequence_index == 14) {
             payload[0] = 0;
@@ -436,7 +436,7 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 22) {
             scale_y = scale_x = 2;
             rotation_x = random_float(5) + 70.0;
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
             color_alpha = 0;
         }
         return;
@@ -469,7 +469,7 @@ void AliceObjectEntryView::initialize_action_entry()
             }
         }
         if (sequence_index == 5)
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
         return;
     }
 
@@ -544,7 +544,7 @@ void AliceObjectEntryView::initialize_action_entry()
             }
         }
         if (sequence_index == 5)
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
         return;
     }
 
@@ -566,12 +566,12 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 5) {
             scale_y = scale_x = 2;
             rotation_x = 70;
-            field_12c = 0;
+            rotation_z = 0;
         }
         if (sequence_index == 6) {
             scale_y = scale_x = 2.5f;
             rotation_x = 70;
-            field_12c = 0;
+            rotation_z = 0;
         }
         return;
     }
@@ -611,7 +611,7 @@ void AliceObjectEntryView::initialize_action_entry()
             remaining_hits = 0;
             scale_x = 4;
             scale_y = 0.1f;
-            field_12c = spawn_params[0];
+            rotation_z = spawn_params[0];
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = 9;
@@ -635,7 +635,7 @@ void AliceObjectEntryView::initialize_action_entry()
             scale_y = scale_x = 0.25f;
         }
         if (sequence_index == 2) {
-            field_12c = spawn_params[0];
+            rotation_z = spawn_params[0];
             scale_y = 0;
             scale_x = 1.5f;
         }
@@ -655,18 +655,18 @@ void AliceObjectEntryView::initialize_action_entry()
             SPAWN(858, -1, 3);
         }
         if (sequence_index == 21 || sequence_index == 22) {
-            field_12c = spawn_params[0];
+            rotation_z = spawn_params[0];
             MOVE();
         }
         if (sequence_index == 23) {
             scale_y = scale_x = 2.5f;
             rotation_x = random_float(5) + 70.0;
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
             color_alpha = 0;
         }
         if (sequence_index >= 26 && sequence_index <= 32) {
             remaining_hits = 1;
-            field_12c = spawn_params[0];
+            rotation_z = spawn_params[0];
         }
         if (sequence_index == 33) {
             payload[0] = 0;
@@ -705,7 +705,7 @@ void AliceObjectEntryView::initialize_action_entry()
             UNSPAWN(900, 1, 3);
         }
         if (sequence_index == 5)
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
         return;
     }
 
@@ -724,7 +724,7 @@ void AliceObjectEntryView::initialize_action_entry()
         if (sequence_index == 3 || sequence_index == 4) {
             scale_y = scale_x = 2;
             rotation_x = random_float(5) + 70.0;
-            field_12c = random_float(360);
+            rotation_z = random_float(360);
             color_alpha = 0;
         }
         return;
@@ -734,19 +734,19 @@ void AliceObjectEntryView::initialize_action_entry()
         SELECT();
         if (sequence_index == 0) {
             remaining_hits = 1;
-            field_12c = spawn_params[0];
+            rotation_z = spawn_params[0];
             MOTION->set_components(spawn_params[0], 10);
             work_float_0 = position_x;
             work_float_1 = position_y;
         }
         if (sequence_index == 5)
-            field_12c = spawn_params[0];
+            rotation_z = spawn_params[0];
         return;
 
     case 903: {
         float payload[3];
         remaining_hits = 1;
-        field_12c = spawn_params[0];
+        rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index <= 6) {
             payload[0] = 0;

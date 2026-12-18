@@ -17,8 +17,8 @@ public:
 
 struct YukariUpdateAuxView {
     unsigned char pad_000[0xe8];
-    float field_e8;
-    float field_ec;
+    float position_x;
+    float position_y;
 };
 
 struct YukariUpdateTargetView {
@@ -185,8 +185,8 @@ public:
 #define YUKARI_UPD_CHECK(T, M, OFF) \
     typedef char Check_##T##_##M[offsetof(T, M) == (OFF) ? 1 : -1]
 
-YUKARI_UPD_CHECK(YukariUpdateAuxView, field_e8, 0x0e8);
-YUKARI_UPD_CHECK(YukariUpdateAuxView, field_ec, 0x0ec);
+YUKARI_UPD_CHECK(YukariUpdateAuxView, position_x, 0x0e8);
+YUKARI_UPD_CHECK(YukariUpdateAuxView, position_y, 0x0ec);
 YUKARI_UPD_CHECK(YukariUpdateTargetView, position_x, 0x0ec);
 YUKARI_UPD_CHECK(YukariUpdateTargetView, facing, 0x104);
 YUKARI_UPD_CHECK(YukariUpdateTargetView, health, 0x174);
