@@ -843,23 +843,23 @@ void YuyukoObjectUpdateView::update_action_state()
                         spawn_parented(821, owner_character->facing*55+owner_character->position_x, owner_character->position_y+180.0, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p48), 3);
                         field_370 += 1.0;
                     }
-                    if (owner_character->facing*owner_character->field_6b4 > 0) {
+                    if (owner_character->facing*owner_character->input_horizontal > 0) {
                         velocity_x += 0.25;
                         if (velocity_x > 10.0f) velocity_x = 10;
                     }
-                    if (owner_character->facing*owner_character->field_6b4 < 0) {
+                    if (owner_character->facing*owner_character->input_horizontal < 0) {
                         velocity_x -= 0.25;
                         if (velocity_x < -10.0f) velocity_x = -10;
                     }
-                    if (owner_character->field_6b8 > 0) {
+                    if (owner_character->input_vertical > 0) {
                         velocity_y -= 0.25;
                         if (velocity_y < -10.0f) velocity_y = -10;
                     }
-                    if (owner_character->field_6b8 < 0) {
+                    if (owner_character->input_vertical < 0) {
                         velocity_y += 0.25;
                         if (velocity_y > 10.0f) velocity_y = 10;
                     }
-                    if (owner_character->field_6b4 == 0) {
+                    if (owner_character->input_horizontal == 0) {
                         if (velocity_x > 0.0) {
                             velocity_x -= 0.25;
                             if (velocity_x < 0.0) velocity_x = 0;
@@ -869,7 +869,7 @@ void YuyukoObjectUpdateView::update_action_state()
                             if (velocity_x > 0.0) velocity_x = 0;
                         }
                     }
-                    if (owner_character->field_6b8 == 0) {
+                    if (owner_character->input_vertical == 0) {
                         if (velocity_y > 0.0) {
                             velocity_y -= 0.25;
                             if (velocity_y < 0.0) velocity_y = 0;

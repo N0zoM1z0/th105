@@ -16,8 +16,8 @@ struct FighterDirectionalActionGateView {
     unsigned char unknown_4b4[0x04];
     int weather;
     unsigned char unknown_4bc[0x1f8];
-    int horizontal_input_6b4;
-    int vertical_input_6b8;
+    int input_horizontal;
+    int input_vertical;
 
     unsigned char try_dispatch_directional_action_208_210(int option);
 };
@@ -31,9 +31,9 @@ typedef char FighterDirectionalActionGate_gate_offset[
 typedef char FighterDirectionalActionGate_state_offset[
     offsetof(FighterDirectionalActionGateView, weather) == 0x4b8 ? 1 : -1];
 typedef char FighterDirectionalActionGate_horizontal_offset[
-    offsetof(FighterDirectionalActionGateView, horizontal_input_6b4) == 0x6b4 ? 1 : -1];
+    offsetof(FighterDirectionalActionGateView, input_horizontal) == 0x6b4 ? 1 : -1];
 typedef char FighterDirectionalActionGate_vertical_offset[
-    offsetof(FighterDirectionalActionGateView, vertical_input_6b8) == 0x6b8 ? 1 : -1];
+    offsetof(FighterDirectionalActionGateView, input_vertical) == 0x6b8 ? 1 : -1];
 
 unsigned char FighterDirectionalActionGateView::try_dispatch_directional_action_208_210(
     int option)
@@ -46,17 +46,17 @@ unsigned char FighterDirectionalActionGateView::try_dispatch_directional_action_
         ((action_mode != 1 && action_mode != 7 && action_mode != 9) || option != 1))
         return 0;
 
-    if (vertical_input_6b8 < 0 &&
-        static_cast<int>(facing) * horizontal_input_6b4 > 0) {
+    if (input_vertical < 0 &&
+        static_cast<int>(facing) * input_horizontal > 0) {
         set_action(209);
         return 1;
     }
-    if (vertical_input_6b8 < 0 &&
-        static_cast<int>(facing) * horizontal_input_6b4 < 0) {
+    if (input_vertical < 0 &&
+        static_cast<int>(facing) * input_horizontal < 0) {
         set_action(210);
         return 1;
     }
-    if (vertical_input_6b8 < 0 && horizontal_input_6b4 == 0) {
+    if (input_vertical < 0 && input_horizontal == 0) {
         set_action(208);
         return 1;
     }

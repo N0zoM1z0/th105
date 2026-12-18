@@ -73,7 +73,7 @@ public:
     unsigned char reserved_148[4];
     short frame_duration;
     unsigned char reserved_14e[0x330];
-    unsigned char byte_47e;
+    unsigned char landing_slide;
     unsigned char reserved_47f[3];
     short spirit;
     short max_spirit;
@@ -97,14 +97,14 @@ public:
     unsigned char reserved_570[0x13c];
     float peer_component_6ac;
     unsigned char reserved_6b0[4];
-    int field_6b4;
-    int field_6b8;
-    int field_6bc;
-    int field_6c0;
-    int field_6c4;
-    int field_6c8;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
     unsigned char reserved_6cc[0x60];
-    unsigned char state_72c;
+    unsigned char fighter_category;
     unsigned char reserved_72d[3];
     short word_730;
     short word_732;
@@ -126,8 +126,8 @@ public:
 
 #define OFFCHECK(field, off) typedef char FighterCommonActionState_##field[(offsetof(CharacterExActionStateView, field)==off)?1:-1]
 OFFCHECK(reserved_004,0x004); OFFCHECK(current_action,0x13c); OFFCHECK(sequence_time,0x144); OFFCHECK(frame_duration,0x14c);
-OFFCHECK(byte_47e,0x47e);
-OFFCHECK(sequence_controller_55c,0x55c); OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(state_72c,0x72c);
+OFFCHECK(landing_slide,0x47e);
+OFFCHECK(sequence_controller_55c,0x55c); OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(fighter_category,0x72c);
 OFFCHECK(word_730,0x730); OFFCHECK(flag_776,0x776); OFFCHECK(word_7a2,0x7a2);
 typedef char FighterCommonActionState_size[(sizeof(CharacterExActionStateView)==0x7a4)?1:-1];
 #undef OFFCHECK
@@ -650,20 +650,20 @@ finish_common_action:
         // comparisons; retain that interpretation independently of storage.
         if ( sequence_index == 3 )
           resolve_stage_surface_landing_transition();
-        v34 = field_6b4 * facing;
+        v34 = input_horizontal * facing;
         if ( v34 > 0
-          && (static_cast<unsigned>(field_6bc) > 0
-            || static_cast<unsigned>(field_6c0) > 0
-            || static_cast<unsigned>(field_6c4) > 0
-            || static_cast<unsigned>(field_6c8) > 0) )
+          && (static_cast<unsigned>(input_a) > 0
+            || static_cast<unsigned>(input_b) > 0
+            || static_cast<unsigned>(input_c) > 0
+            || static_cast<unsigned>(input_d) > 0) )
         {
           word_730 = 1;
         }
         if ( v34 < 0
-          && (static_cast<unsigned>(field_6bc) > 0
-            || static_cast<unsigned>(field_6c0) > 0
-            || static_cast<unsigned>(field_6c4) > 0
-            || static_cast<unsigned>(field_6c8) > 0) )
+          && (static_cast<unsigned>(input_a) > 0
+            || static_cast<unsigned>(input_b) > 0
+            || static_cast<unsigned>(input_c) > 0
+            || static_cast<unsigned>(input_d) > 0) )
         {
           word_730 = 2;
         }
@@ -694,20 +694,20 @@ finish_common_action:
         return;
       case 98:
         resolve_stage_surface_landing_transition();
-        v36 = field_6b4 * facing;
+        v36 = input_horizontal * facing;
         if ( v36 > 0
-          && (static_cast<unsigned>(field_6bc) > 0
-            || static_cast<unsigned>(field_6c0) > 0
-            || static_cast<unsigned>(field_6c4) > 0
-            || static_cast<unsigned>(field_6c8) > 0) )
+          && (static_cast<unsigned>(input_a) > 0
+            || static_cast<unsigned>(input_b) > 0
+            || static_cast<unsigned>(input_c) > 0
+            || static_cast<unsigned>(input_d) > 0) )
         {
           word_730 = 1;
         }
         if ( v36 < 0
-          && (static_cast<unsigned>(field_6bc) > 0
-            || static_cast<unsigned>(field_6c0) > 0
-            || static_cast<unsigned>(field_6c4) > 0
-            || static_cast<unsigned>(field_6c8) > 0) )
+          && (static_cast<unsigned>(input_a) > 0
+            || static_cast<unsigned>(input_b) > 0
+            || static_cast<unsigned>(input_c) > 0
+            || static_cast<unsigned>(input_d) > 0) )
         {
           word_730 = 2;
         }
@@ -739,7 +739,7 @@ finish_common_action:
           && !terminal_finalize_4eb )
         {
           if ( hand_count > 0
-            && state_72c == 2
+            && fighter_category == 2
             && sequence_controller_55c[0].record_id_00 >= 248 )
           {
             copy_action_word_176_to_174();
@@ -1212,8 +1212,8 @@ LABEL_522:
       case 700:
         resolve_stage_surface_landing_transition();
         if (!velocity_x)
-          byte_47e = 0;
-        if (!byte_47e) {
+          landing_slide = 0;
+        if (!landing_slide) {
           zero_velocity_acceleration();
           advance_frame_and_dispatch();
           return;
@@ -1223,7 +1223,7 @@ LABEL_522:
           velocity_x = v117;
           if (v117 < 0.0) {
             zero_velocity_acceleration();
-            byte_47e = 0;
+            landing_slide = 0;
           }
         }
         if (!(velocity_x < 0.0f)
@@ -1234,7 +1234,7 @@ LABEL_522:
           return;
         }
         zero_velocity_acceleration();
-        byte_47e = 0;
+        landing_slide = 0;
         advance_frame_and_dispatch();
         return;
       case 701:
@@ -1363,7 +1363,7 @@ LABEL_522:
         {
           v57 = facing;
           v58 = 800.0 - position_x;
-          byte_47e = 0;
+          landing_slide = 0;
           v119 = v58;
           float_73c = v119;
           velocity_x = v119 / 90.0 * (double)v57;
@@ -1390,7 +1390,7 @@ LABEL_522:
         {
           v62 = facing;
           v63 = 480.0 - position_x;
-          byte_47e = 0;
+          landing_slide = 0;
           v120 = v63;
           float_73c = v120;
           velocity_x = v120 / 90.0 * (double)v62;

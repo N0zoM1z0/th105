@@ -76,21 +76,21 @@ __forceinline void store_int(Fighter *fighter, unsigned offset, int value)
 void __fastcall initialize_fighter_phase_631e0(Fighter *fighter)
 {
     unsigned char packed =
-        static_cast<unsigned>(fighter->field_6c8) > 0;
+        static_cast<unsigned>(fighter->input_d) > 0;
     packed += packed;
-    packed |= static_cast<unsigned>(fighter->field_6c4) > 0;
+    packed |= static_cast<unsigned>(fighter->input_c) > 0;
     packed += packed;
-    packed |= static_cast<unsigned>(fighter->field_6c0) > 0;
+    packed |= static_cast<unsigned>(fighter->input_b) > 0;
     packed += packed;
-    packed |= static_cast<unsigned>(fighter->field_6bc) > 0;
+    packed |= static_cast<unsigned>(fighter->input_a) > 0;
     packed += packed;
-    packed |= fighter->field_6b8 > 0;
+    packed |= fighter->input_vertical > 0;
     packed += packed;
-    packed |= fighter->field_6b8 < 0;
+    packed |= fighter->input_vertical < 0;
     packed += packed;
-    packed |= fighter->field_6b4 > 0;
+    packed |= fighter->input_horizontal > 0;
     packed += packed;
-    packed |= fighter->field_6b4 < 0;
+    packed |= fighter->input_horizontal < 0;
 
     unsigned short packed_input = packed;
     reinterpret_cast<FighterPhaseSubobject710 *>(
@@ -102,27 +102,27 @@ void __fastcall initialize_fighter_phase_631e0(Fighter *fighter)
 
 void Fighter::initialize_fighter_battle_state()
 {
-    if (field_6b0 != 0) {
+    if (input_binding != 0) {
         reinterpret_cast<CInputManager *>(
-            *reinterpret_cast<void **>(field_6b0))->reset_counters();
+            *reinterpret_cast<void **>(input_binding))->reset_counters();
     }
     reinterpret_cast<OwnedManagerInitializationView *>(owned_manager_658)
         ->reset_08();
 
-    field_6b4 = 0;
-    field_6b8 = 0;
-    field_6bc = 0;
-    field_6c0 = 0;
-    field_6c4 = 0;
-    field_6c8 = 0;
-    field_6cc = 0;
-    field_6d0 = 0;
-    field_6f4 = 0;
-    field_6f8 = 0;
-    field_6fc = 0;
-    field_700 = 0;
-    field_704 = 0;
-    field_708 = 0;
+    input_horizontal = 0;
+    input_vertical = 0;
+    input_a = 0;
+    input_b = 0;
+    input_c = 0;
+    input_d = 0;
+    input_ab = 0;
+    input_bc = 0;
+    released_a = 0;
+    released_b = 0;
+    released_c = 0;
+    released_d = 0;
+    released_ab = 0;
+    released_bc = 0;
     reset_input_snapshot_4633a0();
     initialize_fighter_phase_631e0(this);
 
@@ -218,7 +218,7 @@ void Fighter::initialize_fighter_battle_state()
     statistic_enable_655 = 0;
     statistic_candidate_64c = -1;
 
-    if (state_72c == 2) {
+    if (fighter_category == 2) {
         SpellDataOwner *lookup = &spell_lookup_4f0;
         lookup->set_sequence_mode(0);
         hand_size = static_cast<signed char>(

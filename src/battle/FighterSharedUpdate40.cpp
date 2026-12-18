@@ -65,7 +65,7 @@ struct FighterSharedUpdate40View {
     unsigned char unknown_4e8[0x1c4];
     float peer_component_6ac;
     unsigned char unknown_6b0[0x7c];
-    signed char state_72c;
+    signed char fighter_category;
     unsigned char unknown_72d[0x26];
     signed char effect_gate_753;
     signed char state_flags_754[5];
@@ -83,7 +83,7 @@ OFFCHECK(health,0x174); OFFCHECK(state_17c,0x17c); OFFCHECK(player_index,0x334);
 OFFCHECK(time_stop,0x48c); OFFCHECK(limit,0x4a2); OFFCHECK(field_4a4,0x4a4);
 OFFCHECK(gate_4b0,0x4b0); OFFCHECK(gate_4b2,0x4b2); OFFCHECK(gate_4b4,0x4b4);
 OFFCHECK(trigger_4b6,0x4b6); OFFCHECK(weather,0x4b8); OFFCHECK(attack_multiplier,0x4bc);
-OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(state_72c,0x72c);
+OFFCHECK(peer_component_6ac,0x6ac); OFFCHECK(fighter_category,0x72c);
 OFFCHECK(effect_gate_753,0x753); OFFCHECK(active_759,0x759); OFFCHECK(spawn_period_75c,0x75c);
 OFFCHECK(active_duration_760,0x760);
 #undef OFFCHECK
@@ -113,7 +113,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
         gate_4b2 = 0;
     }
 
-    if (current_health <= 0 && state_72c == 2 &&
+    if (current_health <= 0 && fighter_category == 2 &&
         current_action >= 50 && current_action <= 149) {
         finalize_sequence_entry_45bb10(0);
         publish_texture_state(0, 0);

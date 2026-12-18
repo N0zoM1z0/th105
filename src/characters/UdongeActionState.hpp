@@ -68,21 +68,21 @@ public:
             count);
     }
     __forceinline void idle_motion() {
-        if (!byte_47e) {
+        if (!landing_slide) {
             zero_motion();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_motion();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_motion();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
         }
@@ -248,7 +248,7 @@ public:
     unsigned char unknown_185;
     short hit_stop;
     unsigned char unknown_188[0x2f6];
-    signed char byte_47e;
+    signed char landing_slide;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
     short spirit;
@@ -272,14 +272,14 @@ public:
     unsigned char unknown_60c[0x49];
     unsigned char byte_655;
     unsigned char unknown_656[0x5e];
-    int field_6b4;
-    int field_6b8;
-    int field_6bc;
-    int field_6c0;
-    int field_6c4;
-    int field_6c8;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
     unsigned char unknown_6cc[0x60];
-    signed char byte_72c;
+    signed char fighter_category;
     unsigned char unknown_72d[0x3];
     short word_730;
     short word_732;
@@ -329,7 +329,7 @@ typedef char check_udonge_word_174[offsetof(UdongeActionStateView, health) == 0x
 typedef char check_udonge_field_180[offsetof(UdongeActionStateView, collision_result) == 0x180 ? 1 : -1];
 typedef char check_udonge_byte_184[offsetof(UdongeActionStateView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char check_udonge_word_186[offsetof(UdongeActionStateView, hit_stop) == 0x186 ? 1 : -1];
-typedef char check_udonge_byte_47e[offsetof(UdongeActionStateView, byte_47e) == 0x47e ? 1 : -1];
+typedef char check_udonge_byte_47e[offsetof(UdongeActionStateView, landing_slide) == 0x47e ? 1 : -1];
 typedef char check_udonge_byte_47f[offsetof(UdongeActionStateView, byte_47f) == 0x47f ? 1 : -1];
 typedef char check_udonge_word_482[offsetof(UdongeActionStateView, spirit) == 0x482 ? 1 : -1];
 typedef char check_udonge_word_48a[offsetof(UdongeActionStateView, pending_time_stop) == 0x48a ? 1 : -1];
@@ -344,13 +344,13 @@ typedef char check_udonge_byte_606[offsetof(UdongeActionStateView, byte_606) == 
 typedef char check_udonge_byte_60a[offsetof(UdongeActionStateView, byte_60a) == 0x60a ? 1 : -1];
 typedef char check_udonge_byte_60b[offsetof(UdongeActionStateView, byte_60b) == 0x60b ? 1 : -1];
 typedef char check_udonge_byte_655[offsetof(UdongeActionStateView, byte_655) == 0x655 ? 1 : -1];
-typedef char check_udonge_field_6b4[offsetof(UdongeActionStateView, field_6b4) == 0x6b4 ? 1 : -1];
-typedef char check_udonge_field_6b8[offsetof(UdongeActionStateView, field_6b8) == 0x6b8 ? 1 : -1];
-typedef char check_udonge_field_6bc[offsetof(UdongeActionStateView, field_6bc) == 0x6bc ? 1 : -1];
-typedef char check_udonge_field_6c0[offsetof(UdongeActionStateView, field_6c0) == 0x6c0 ? 1 : -1];
-typedef char check_udonge_field_6c4[offsetof(UdongeActionStateView, field_6c4) == 0x6c4 ? 1 : -1];
-typedef char check_udonge_field_6c8[offsetof(UdongeActionStateView, field_6c8) == 0x6c8 ? 1 : -1];
-typedef char check_udonge_byte_72c[offsetof(UdongeActionStateView, byte_72c) == 0x72c ? 1 : -1];
+typedef char check_udonge_field_6b4[offsetof(UdongeActionStateView, input_horizontal) == 0x6b4 ? 1 : -1];
+typedef char check_udonge_field_6b8[offsetof(UdongeActionStateView, input_vertical) == 0x6b8 ? 1 : -1];
+typedef char check_udonge_field_6bc[offsetof(UdongeActionStateView, input_a) == 0x6bc ? 1 : -1];
+typedef char check_udonge_field_6c0[offsetof(UdongeActionStateView, input_b) == 0x6c0 ? 1 : -1];
+typedef char check_udonge_field_6c4[offsetof(UdongeActionStateView, input_c) == 0x6c4 ? 1 : -1];
+typedef char check_udonge_field_6c8[offsetof(UdongeActionStateView, input_d) == 0x6c8 ? 1 : -1];
+typedef char check_udonge_byte_72c[offsetof(UdongeActionStateView, fighter_category) == 0x72c ? 1 : -1];
 typedef char check_udonge_word_730[offsetof(UdongeActionStateView, word_730) == 0x730 ? 1 : -1];
 typedef char check_udonge_word_732[offsetof(UdongeActionStateView, word_732) == 0x732 ? 1 : -1];
 typedef char check_udonge_word_734[offsetof(UdongeActionStateView, word_734) == 0x734 ? 1 : -1];

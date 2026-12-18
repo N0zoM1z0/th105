@@ -31,7 +31,7 @@ void IkuActionEntryView::initialize_action_entry()
     case 303:
     case 321:
     case 322:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -39,17 +39,17 @@ void IkuActionEntryView::initialize_action_entry()
         return;
 
     case 302:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         field_750 = 1;
         return;
 
     case 304:
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         collision_result = 0;
         zero_motion();
@@ -60,7 +60,7 @@ void IkuActionEntryView::initialize_action_entry()
         velocity_y = 0;
         velocity_x = 8.5f;
         acceleration_y = 0;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -94,7 +94,7 @@ void IkuActionEntryView::initialize_action_entry()
         return;
 
     case 320:
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -120,7 +120,7 @@ void IkuActionEntryView::initialize_action_entry()
         velocity_x = 12.5f;
         velocity_y = 0;
         remaining_hits = 1;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         field_730 = 0;
         return;
@@ -128,7 +128,7 @@ void IkuActionEntryView::initialize_action_entry()
     case 409:
         acceleration_y = 0.35f;
         remaining_hits = 1;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         field_730 = 0;
         return;
@@ -206,7 +206,7 @@ void IkuActionEntryView::initialize_action_entry()
         skill_index = 0;
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         remaining_hits = 4;
         return;
@@ -215,7 +215,7 @@ void IkuActionEntryView::initialize_action_entry()
         skill_index = 0;
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         remaining_hits = 6;
         return;
@@ -225,7 +225,7 @@ void IkuActionEntryView::initialize_action_entry()
         skill_index = 4;
         zero_motion();
         remaining_hits = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         collision_result = 1;
         field_750 = 1;
@@ -236,7 +236,7 @@ void IkuActionEntryView::initialize_action_entry()
         skill_index = 1;
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         remaining_hits = 1;
         return;
@@ -247,7 +247,7 @@ void IkuActionEntryView::initialize_action_entry()
         zero_motion();
         remaining_hits = 0;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         return;
 
@@ -339,7 +339,7 @@ void IkuActionEntryView::initialize_action_entry()
     case 601:
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         remaining_hits = 99;
         return;
@@ -360,7 +360,7 @@ void IkuActionEntryView::initialize_action_entry()
 
     case 607:
         zero_motion();
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         return;
 

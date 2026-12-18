@@ -26,7 +26,7 @@ void CBattleManager::pre_reset_slot_40()
         Fighter **fighter=&fighter_0c;
         int count=2;
         do {
-            PreResetInputLink *link=reinterpret_cast<PreResetInputLink *>((*fighter)->field_6b0);
+            PreResetInputLink *link=reinterpret_cast<PreResetInputLink *>((*fighter)->input_binding);
             if(link && link->state_00->state_58==1) {
                 dispatch_indexed_event(0x29);
                 void *menu;

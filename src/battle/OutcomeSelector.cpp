@@ -26,29 +26,29 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
     }
 
     if (static_cast<unsigned char>(is_state_13c_in_96_c7(this)) != 0) {
-        if (field_6b0 == 0) {
-            if (state_72c == 3) {
+        if (input_binding == 0) {
+            if (fighter_category == 3) {
                 if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 2) {
-                    field_6b8 = 0;
+                    input_vertical = 0;
                 } else if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 3) {
-                    field_6b8 = 1;
+                    input_vertical = 1;
                 } else if ((frame_flags & 2) == 0) {
-                    field_6b8 = 1;
+                    input_vertical = 1;
                 } else {
-                    field_6b8 = 0;
+                    input_vertical = 0;
                 }
             } else if ((frame_flags & 2) == 0) {
-                field_6b8 = 1;
+                input_vertical = 1;
             } else {
-                field_6b8 = 0;
+                input_vertical = 0;
             }
         }
     } else {
-        if (field_6b0 == 0) {
+        if (input_binding == 0) {
             bool ready = false;
-            if (state_72c == 3) {
-                field_6b8 = 0;
-                field_6b4 = 0;
+            if (fighter_category == 3) {
+                input_vertical = 0;
+                input_horizontal = 0;
                 ready = reinterpret_cast<int *>(g_battle_input_gate)[3] > 0;
             } else {
                 switch (g_battle_difficulty) {
@@ -70,31 +70,31 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
 
             if (ready) {
                 if (opponent->position_x - position_x > 0.0f) {
-                    field_6b4 = -1;
+                    input_horizontal = -1;
                 } else {
-                    field_6b4 = 1;
+                    input_horizontal = 1;
                 }
-                if (state_72c == 3) {
+                if (fighter_category == 3) {
                     if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 2) {
-                        field_6b8 = 0;
+                        input_vertical = 0;
                     } else if (reinterpret_cast<int *>(g_battle_input_gate)[8] == 3) {
-                        field_6b8 = 1;
+                        input_vertical = 1;
                     } else if ((frame_flags & 2) == 0) {
-                        field_6b8 = 1;
+                        input_vertical = 1;
                     } else {
-                        field_6b8 = 0;
+                        input_vertical = 0;
                     }
                 } else if ((frame_flags & 2) == 0) {
-                    field_6b8 = 1;
+                    input_vertical = 1;
                 } else {
-                    field_6b8 = 0;
+                    input_vertical = 0;
                 }
             }
         }
 
         if (gate_4ed == 0 &&
-            ((opponent->position_x - position_x) * field_6b4 > 0.0f ||
-             field_6b4 == 0)) {
+            ((opponent->position_x - position_x) * input_horizontal > 0.0f ||
+             input_horizontal == 0)) {
             return 0;
         }
     }
@@ -103,7 +103,7 @@ int Fighter::select_outcome_path_from_frame_flags(unsigned frame_flags)
         (frame_158->flags_4c & 4) != 0) {
         return (frame_flags & 8) != 0 ? 5 : 0;
     }
-    if (field_6b8 > 0) {
+    if (input_vertical > 0) {
         if ((frame_flags & 4) != 0) {
             return 3;
         }

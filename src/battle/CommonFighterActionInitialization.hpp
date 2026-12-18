@@ -39,7 +39,7 @@ public:
     float hit_velocity_x;
     float hit_velocity_y;
     unsigned char unknown_194[0x2ea];
-    unsigned char field_47e;
+    unsigned char landing_slide;
     unsigned char field_47f;
     unsigned char unknown_480[0xa];
     short pending_time_stop;
@@ -49,10 +49,10 @@ public:
     // Four card rows share the alternatives in each column.
     signed char skill_levels_624[4][4];
     unsigned char unknown_634[0x80];
-    int field_6b4;
-    int field_6b8;
+    int input_horizontal;
+    int input_vertical;
     unsigned char unknown_6bc[0xc];
-    unsigned field_6c8;
+    unsigned input_d;
     unsigned char unknown_6cc[0x58];
     unsigned char field_724;
     unsigned char unknown_725[0xb];
@@ -106,7 +106,7 @@ typedef char CheckCommonActionEntryView_field_18c[
 typedef char CheckCommonActionEntryView_field_190[
     offsetof(CommonActionEntryView, hit_velocity_y) == 0x190 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_47e[
-    offsetof(CommonActionEntryView, field_47e) == 0x47e ? 1 : -1];
+    offsetof(CommonActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_47f[
     offsetof(CommonActionEntryView, field_47f) == 0x47f ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_48a[
@@ -116,11 +116,11 @@ typedef char CheckCommonActionEntryView_field_55a[
 typedef char CheckCommonActionEntryView_skill_levels_624[
     offsetof(CommonActionEntryView, skill_levels_624) == 0x624 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_6b4[
-    offsetof(CommonActionEntryView, field_6b4) == 0x6b4 ? 1 : -1];
+    offsetof(CommonActionEntryView, input_horizontal) == 0x6b4 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_6b8[
-    offsetof(CommonActionEntryView, field_6b8) == 0x6b8 ? 1 : -1];
+    offsetof(CommonActionEntryView, input_vertical) == 0x6b8 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_6c8[
-    offsetof(CommonActionEntryView, field_6c8) == 0x6c8 ? 1 : -1];
+    offsetof(CommonActionEntryView, input_d) == 0x6c8 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_724[
     offsetof(CommonActionEntryView, field_724) == 0x724 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_730[

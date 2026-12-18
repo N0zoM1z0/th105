@@ -89,7 +89,7 @@ void Fighter::initialize_fighter_spell_resources()
 
     spell_lookup_4f0.load_spell_data(
         record_key_330,
-        state_72c == 2,
+        fighter_category == 2,
         0);
 
     const char *const character_name = character_key_to_name(record_key_330);

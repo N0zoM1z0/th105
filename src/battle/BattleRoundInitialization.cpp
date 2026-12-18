@@ -35,7 +35,7 @@ void BattleController::initialize_round_state_4701c0()
         do {
             FighterRoundTransitionLink *link =
                 reinterpret_cast<FighterRoundTransitionLink *>(
-                    (*fighter)->field_6b0);
+                    (*fighter)->input_binding);
             if (link && link->state_00->state_58 == 1) {
                 dispatch_indexed_event(0x29);
                 SceneExitTransition *transition =

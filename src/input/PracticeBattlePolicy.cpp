@@ -69,15 +69,15 @@ void PracticeBattlePolicyView::update_428260()
         if(mode!=g_weather)
             reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather(mode,1);
         if(input_18==3) {
-            if(fighters[1]->field_6b0==0) {
+            if(fighters[1]->input_binding==0) {
                 rebind_selected_input_43b640(1,1);
                 if(get_selected_input(1)) {
                     reinterpret_cast<PracticePlayerSlotView *>(get_player_slot_record(1))
                         ->select_deck(static_cast<unsigned char>(get_selected_input_source(1)));
-                    fighters[1]->field_6b0=reinterpret_cast<unsigned char *>(get_player_slot_record(1))+0x138;
+                    fighters[1]->input_binding=reinterpret_cast<unsigned char *>(get_player_slot_record(1))+0x138;
                 }
             }
-        } else fighters[1]->field_6b0=0;
+        } else fighters[1]->input_binding=0;
         return;
     }
     if(mode_lock_08!=0)g_weather_timer=999;

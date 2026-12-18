@@ -72,12 +72,12 @@ public:
     float value_6a4;
     float value_6a8;
     float value_6ac;
-    void *transition_link_6b0;
+    void *input_binding;
     unsigned char reserved_6b4[0x5c];
     std::deque<short> history_710;
     int field_724;
     int field_728;
-    signed char state_72c;
+    signed char fighter_category;
 };
 
 typedef char CharacterSpriteResourceSize[sizeof(CharacterSpriteResource98) == 0x98 &&
@@ -98,7 +98,7 @@ TH105_CHARACTER_OFFSET(groups_65c, 0x65c);
 TH105_CHARACTER_OFFSET(phase_674, 0x674);
 TH105_CHARACTER_OFFSET(textures_68c, 0x68c);
 TH105_CHARACTER_OFFSET(history_710, 0x710);
-TH105_CHARACTER_OFFSET(state_72c, 0x72c);
+TH105_CHARACTER_OFFSET(fighter_category, 0x72c);
 #undef TH105_CHARACTER_OFFSET
 
 } // namespace th105

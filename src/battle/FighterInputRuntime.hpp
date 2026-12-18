@@ -21,22 +21,22 @@ struct FighterInputBindingView {
 };
 struct FighterInputRuntimeView {
     unsigned char unknown_000[0x6b0];
-    FighterInputBindingView *binding_6b0;
-    unsigned field_6b4;
-    unsigned field_6b8;
-    unsigned field_6bc;
-    unsigned field_6c0;
-    unsigned field_6c4;
-    unsigned field_6c8;
-    unsigned field_6cc;
-    unsigned field_6d0;
+    FighterInputBindingView *input_binding;
+    unsigned input_horizontal;
+    unsigned input_vertical;
+    unsigned input_a;
+    unsigned input_b;
+    unsigned input_c;
+    unsigned input_d;
+    unsigned input_ab;
+    unsigned input_bc;
     unsigned char unknown_6d4[0x20];
-    unsigned edge_6f4;
-    unsigned edge_6f8;
-    unsigned edge_6fc;
-    unsigned edge_700;
-    unsigned edge_704;
-    unsigned edge_708;
+    unsigned released_a;
+    unsigned released_b;
+    unsigned released_c;
+    unsigned released_d;
+    unsigned released_ab;
+    unsigned released_bc;
     void update_input_4631c0();
 };
 } // namespace th105

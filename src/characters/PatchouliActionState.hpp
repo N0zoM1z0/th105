@@ -46,15 +46,15 @@ public:
     void common_update();
 
     __forceinline void idle_motion() {
-        if(!byte_47e)zero_motion();
+        if(!landing_slide)zero_motion();
         else {
         if(velocity_x>0.0f) {
             velocity_x=static_cast<float>(velocity_x-0.5);
-            if(velocity_x<0.0f){zero_motion();byte_47e=0;}
+            if(velocity_x<0.0f){zero_motion();landing_slide=0;}
         }
         if(velocity_x<0.0f) {
             velocity_x=static_cast<float>(velocity_x+0.5);
-            if(velocity_x>0.0f){zero_motion();byte_47e=0;}
+            if(velocity_x>0.0f){zero_motion();landing_slide=0;}
         }
         }
     }
@@ -142,7 +142,7 @@ public:
     }
     __forceinline void air_fan_motion() {
         if(sequence_index==2)landing();
-        if(!field_6c0)byte_750=0;
+        if(!input_b)byte_750=0;
         if(sequence_index<=1) {
             velocity_y-=acceleration_y;
             if(static_cast<unsigned char>(crossed())) {
@@ -263,7 +263,7 @@ public:
     unsigned char unknown_185[0x1];
     short hit_stop;
     unsigned char unknown_188[0x2f6];
-    unsigned char byte_47e;
+    unsigned char landing_slide;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
     short spirit;
@@ -292,14 +292,14 @@ public:
     unsigned char unknown_656[0x56];
     float field_6ac;
     unsigned char unknown_6b0[0x4];
-    int field_6b4;
-    int field_6b8;
-    unsigned int field_6bc;
-    unsigned int field_6c0;
-    unsigned int field_6c4;
-    int field_6c8;
+    int input_horizontal;
+    int input_vertical;
+    unsigned int input_a;
+    unsigned int input_b;
+    unsigned int input_c;
+    int input_d;
     unsigned char unknown_6cc[0x60];
-    unsigned char byte_72c;
+    unsigned char fighter_category;
     unsigned char unknown_72d[0x3];
     short word_730;
     short word_732;
@@ -347,7 +347,7 @@ typedef char check_byte_17c[offsetof(PatchouliActionStateView,skill_index)==0x17
 typedef char check_field_180[offsetof(PatchouliActionStateView,collision_result)==0x180?1:-1];
 typedef char check_byte_184[offsetof(PatchouliActionStateView,remaining_hits)==0x184?1:-1];
 typedef char check_word_186[offsetof(PatchouliActionStateView,hit_stop)==0x186?1:-1];
-typedef char check_byte_47e[offsetof(PatchouliActionStateView,byte_47e)==0x47e?1:-1];
+typedef char check_byte_47e[offsetof(PatchouliActionStateView,landing_slide)==0x47e?1:-1];
 typedef char check_byte_47f[offsetof(PatchouliActionStateView,byte_47f)==0x47f?1:-1];
 typedef char check_word_482[offsetof(PatchouliActionStateView,spirit)==0x482?1:-1];
 typedef char check_word_48a[offsetof(PatchouliActionStateView,pending_time_stop)==0x48a?1:-1];
@@ -366,13 +366,13 @@ typedef char check_byte_60a[offsetof(PatchouliActionStateView,byte_60a)==0x60a?1
 typedef char check_byte_60d[offsetof(PatchouliActionStateView,byte_60d)==0x60d?1:-1];
 typedef char check_byte_655[offsetof(PatchouliActionStateView,byte_655)==0x655?1:-1];
 typedef char check_field_6ac[offsetof(PatchouliActionStateView,field_6ac)==0x6ac?1:-1];
-typedef char check_field_6b4[offsetof(PatchouliActionStateView,field_6b4)==0x6b4?1:-1];
-typedef char check_field_6b8[offsetof(PatchouliActionStateView,field_6b8)==0x6b8?1:-1];
-typedef char check_field_6bc[offsetof(PatchouliActionStateView,field_6bc)==0x6bc?1:-1];
-typedef char check_field_6c0[offsetof(PatchouliActionStateView,field_6c0)==0x6c0?1:-1];
-typedef char check_field_6c4[offsetof(PatchouliActionStateView,field_6c4)==0x6c4?1:-1];
-typedef char check_field_6c8[offsetof(PatchouliActionStateView,field_6c8)==0x6c8?1:-1];
-typedef char check_byte_72c[offsetof(PatchouliActionStateView,byte_72c)==0x72c?1:-1];
+typedef char check_field_6b4[offsetof(PatchouliActionStateView,input_horizontal)==0x6b4?1:-1];
+typedef char check_field_6b8[offsetof(PatchouliActionStateView,input_vertical)==0x6b8?1:-1];
+typedef char check_field_6bc[offsetof(PatchouliActionStateView,input_a)==0x6bc?1:-1];
+typedef char check_field_6c0[offsetof(PatchouliActionStateView,input_b)==0x6c0?1:-1];
+typedef char check_field_6c4[offsetof(PatchouliActionStateView,input_c)==0x6c4?1:-1];
+typedef char check_field_6c8[offsetof(PatchouliActionStateView,input_d)==0x6c8?1:-1];
+typedef char check_byte_72c[offsetof(PatchouliActionStateView,fighter_category)==0x72c?1:-1];
 typedef char check_word_730[offsetof(PatchouliActionStateView,word_730)==0x730?1:-1];
 typedef char check_word_732[offsetof(PatchouliActionStateView,word_732)==0x732?1:-1];
 typedef char check_word_734[offsetof(PatchouliActionStateView,word_734)==0x734?1:-1];

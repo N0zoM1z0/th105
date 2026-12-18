@@ -44,7 +44,7 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
-    unsigned char field_47e;
+    unsigned char landing_slide;
     unsigned char unknown_47f[0x2b1];
     short field_730;
     short field_732;
@@ -78,7 +78,7 @@ typedef char CheckSakuya_phase_state_180[
 typedef char CheckSakuya_phase_index_184[
     offsetof(SakuyaActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckSakuya_field_47e[
-    offsetof(SakuyaActionEntryView, field_47e) == 0x47e ? 1 : -1];
+    offsetof(SakuyaActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckSakuya_field_730[
     offsetof(SakuyaActionEntryView, field_730) == 0x730 ? 1 : -1];
 typedef char CheckSakuya_field_732[

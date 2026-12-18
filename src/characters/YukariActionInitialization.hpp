@@ -62,7 +62,7 @@ public:
     float hit_velocity_x;
     float hit_velocity_y;
     unsigned char unknown_194[0x2ea];
-    unsigned char field_47e;
+    unsigned char landing_slide;
     unsigned char unknown_47f[0x29];
     short field_4a8;
     unsigned char unknown_4aa[0x15b];
@@ -122,7 +122,7 @@ typedef char CheckYukari_field_18c[
 typedef char CheckYukari_field_190[
     offsetof(YukariActionEntryView, hit_velocity_y) == 0x190 ? 1 : -1];
 typedef char CheckYukari_field_47e[
-    offsetof(YukariActionEntryView, field_47e) == 0x47e ? 1 : -1];
+    offsetof(YukariActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckYukari_field_4a8[
     offsetof(YukariActionEntryView, field_4a8) == 0x4a8 ? 1 : -1];
 typedef char CheckYukari_field_605[

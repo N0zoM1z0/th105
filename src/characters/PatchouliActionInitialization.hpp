@@ -48,7 +48,7 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
-    unsigned char field_47e;
+    unsigned char landing_slide;
     unsigned char unknown_47f[0x1a5];
     signed char field_624;
     signed char field_625;
@@ -109,7 +109,7 @@ typedef char CheckPatchouli_phase_state_180[
 typedef char CheckPatchouli_phase_index_184[
     offsetof(PatchouliActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckPatchouli_field_47e[
-    offsetof(PatchouliActionEntryView, field_47e) == 0x47e ? 1 : -1];
+    offsetof(PatchouliActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckPatchouli_field_624[
     offsetof(PatchouliActionEntryView, field_624) == 0x624 ? 1 : -1];
 typedef char CheckPatchouli_field_625[

@@ -42,7 +42,7 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
-    unsigned char field_47e;
+    unsigned char landing_slide;
     unsigned char unknown_47f[0x2b1];
     short field_730;
     short field_732;
@@ -77,7 +77,7 @@ typedef char CheckKomachi_phase_state_180[
 typedef char CheckKomachi_phase_index_184[
     offsetof(KomachiActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckKomachi_field_47e[
-    offsetof(KomachiActionEntryView, field_47e) == 0x47e ? 1 : -1];
+    offsetof(KomachiActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckKomachi_field_730[
     offsetof(KomachiActionEntryView, field_730) == 0x730 ? 1 : -1];
 typedef char CheckKomachi_field_732[

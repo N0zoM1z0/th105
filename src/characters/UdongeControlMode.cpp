@@ -67,14 +67,14 @@ public:
     signed char hand_size;
     FighterSequenceController sequence_controller_55c;
     unsigned char unknown_570[0x144];
-    int control_6b4;
-    int control_6b8;
-    int control_6bc;
-    int control_6c0;
-    int control_6c4;
-    int control_6c8;
-    int control_6cc;
-    int control_6d0;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
+    int input_ab;
+    int input_bc;
     unsigned char unknown_6d4[0x50];
     int command_flags_724;
     int command_flags_728;
@@ -106,14 +106,14 @@ void UdongeControlModeView::update_control_mode()
     --policy_counter_768;
     command_flags_724 = 0;
     command_flags_728 = 0;
-    control_6b4 = 0;
-    control_6b8 = 0;
-    control_6bc = 0;
-    control_6c0 = 0;
-    control_6c4 = 0;
-    control_6c8 = 0;
-    control_6cc = 0;
-    control_6d0 = 0;
+    input_horizontal = 0;
+    input_vertical = 0;
+    input_a = 0;
+    input_b = 0;
+    input_c = 0;
+    input_d = 0;
+    input_ab = 0;
+    input_bc = 0;
 
     if (current_action > 49 && current_action < 150) {
         policy_counter_76c = 0;

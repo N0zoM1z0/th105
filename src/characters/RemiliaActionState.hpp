@@ -81,7 +81,7 @@ public:
     unsigned char pad_185[0x1];
     short hit_stop;
     unsigned char pad_188[0x2f6];
-    unsigned char byte_47e;
+    unsigned char landing_slide;
     unsigned char byte_47f;
     unsigned char pad_480[0xa];
     short pending_time_stop;
@@ -104,14 +104,14 @@ public:
     unsigned char pad_60e[0x47];
     unsigned char byte_655;
     unsigned char pad_656[0x5e];
-    int field_6b4;
-    int field_6b8;
-    int field_6bc;
-    int field_6c0;
-    int field_6c4;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
     unsigned char pad_6c8[0x60];
     int field_728;
-    unsigned char byte_72c;
+    unsigned char fighter_category;
     unsigned char pad_72d[0x3];
     short word_730;
     short word_732;
@@ -167,14 +167,14 @@ public:
         event(31);
     }
     __forceinline void idle_motion() {
-        if (!byte_47e) { zero_motion(); return; }
+        if (!landing_slide) { zero_motion(); return; }
         if (velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
-            if (velocity_x < 0.0f) { zero_motion(); byte_47e = 0; }
+            if (velocity_x < 0.0f) { zero_motion(); landing_slide = 0; }
         }
         if (velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + 0.5);
-            if (velocity_x > 0.0f) { zero_motion(); byte_47e = 0; }
+            if (velocity_x > 0.0f) { zero_motion(); landing_slide = 0; }
         }
     }
     __forceinline void ground_face() {
@@ -184,7 +184,7 @@ public:
     __forceinline void normal_jump(float vx, float vy) {
         if (!sequence_index) {
             landing();
-            if (!sequence_index && !byte_47e) zero_motion();
+            if (!sequence_index && !landing_slide) zero_motion();
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -193,7 +193,7 @@ public:
             }
         }
         advance();
-        if (entry(1)) { velocity_x = vx; velocity_y = vy; acceleration_y = 0.95f; byte_47e = 0; }
+        if (entry(1)) { velocity_x = vx; velocity_y = vy; acceleration_y = 0.95f; landing_slide = 0; }
     }
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count) {
         spawn(object,
@@ -204,13 +204,13 @@ public:
     __forceinline void recovery_jump(float vx, float vy) {
         if (!sequence_index || sequence_index == 3) landing();
         else { velocity_y -= acceleration_y; if (static_cast<unsigned char>(crossed())) { position_y = remilia_surface(this); zero_motion(); select_sequence(3); return; } }
-        if (advance()) { if (byte_72c == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return; } set_action_and_finalize(0); if (field_6b8 > 0) set_action_and_finalize(1); }
+        if (advance()) { if (fighter_category == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return; } set_action_and_finalize(0); if (input_vertical > 0) set_action_and_finalize(1); }
         if (sequence_index == 3 && frame_index == 2 && !frame_timer) ground_face();
         if (entry(1)) { velocity_y = vy; velocity_x = vx; acceleration_y = 0.75f; }
     }
     __forceinline void decelerate(double amount, bool clear) {
         velocity_x = static_cast<float>(velocity_x - amount);
-        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) byte_47e = 0; }
+        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) landing_slide = 0; }
     }
     __forceinline void packet848(float mode) {
         float p[3] = {0.0f, 0.0f, mode}; spawn(848, position_x, position_y, facing, 1, p, 3);
@@ -240,7 +240,7 @@ public:
     }
     __forceinline void air800(float low, float high, int x, double y) {
         if (sequence_index == 2) landing();
-        if (!field_6c0) byte_750 = 0;
+        if (!input_b) byte_750 = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(crossed()) && sequence_index < 2) { select_sequence(2); byte_47f = 0; position_y = remilia_surface(this); zero_motion(); return; }
         if (advance()) set_action_and_finalize(0);
@@ -447,7 +447,7 @@ TH105_REMILIA_CHECK(skill_index, 0x17c);
 TH105_REMILIA_CHECK(collision_result, 0x180);
 TH105_REMILIA_CHECK(remaining_hits, 0x184);
 TH105_REMILIA_CHECK(hit_stop, 0x186);
-TH105_REMILIA_CHECK(byte_47e, 0x47e);
+TH105_REMILIA_CHECK(landing_slide, 0x47e);
 TH105_REMILIA_CHECK(byte_47f, 0x47f);
 TH105_REMILIA_CHECK(pending_time_stop, 0x48a);
 TH105_REMILIA_CHECK(time_stop, 0x48c);
@@ -461,13 +461,13 @@ TH105_REMILIA_CHECK(byte_60a, 0x60a);
 TH105_REMILIA_CHECK(byte_60b, 0x60b);
 TH105_REMILIA_CHECK(byte_60d, 0x60d);
 TH105_REMILIA_CHECK(byte_655, 0x655);
-TH105_REMILIA_CHECK(field_6b4, 0x6b4);
-TH105_REMILIA_CHECK(field_6b8, 0x6b8);
-TH105_REMILIA_CHECK(field_6bc, 0x6bc);
-TH105_REMILIA_CHECK(field_6c0, 0x6c0);
-TH105_REMILIA_CHECK(field_6c4, 0x6c4);
+TH105_REMILIA_CHECK(input_horizontal, 0x6b4);
+TH105_REMILIA_CHECK(input_vertical, 0x6b8);
+TH105_REMILIA_CHECK(input_a, 0x6bc);
+TH105_REMILIA_CHECK(input_b, 0x6c0);
+TH105_REMILIA_CHECK(input_c, 0x6c4);
 TH105_REMILIA_CHECK(field_728, 0x728);
-TH105_REMILIA_CHECK(byte_72c, 0x72c);
+TH105_REMILIA_CHECK(fighter_category, 0x72c);
 TH105_REMILIA_CHECK(word_730, 0x730);
 TH105_REMILIA_CHECK(word_732, 0x732);
 TH105_REMILIA_CHECK(word_734, 0x734);

@@ -290,3 +290,25 @@ Names: `card_gauge`, `hand_count`, `hand_size`, `card_gain_multiplier`,
 
 Oracles: every game function body is unchanged; the 39 affected units
 outside the game link replay exact.
+
+### Fighter input, landing slide and category — 2026-12-18
+
+Observed: `update_input_4631c0` copies the bound input source's axes into
++0x6B4/+0x6B8 and its four button hold counts into +0x6BC…+0x6C8; +0x6CC is
+the A+B chord (the smaller of the two counts when they differ by less than
+two frames, or a dedicated key) and +0x6D0 the B+C chord. It records, for
+each button, the hold count at the frame it is released in +0x6F4…+0x708.
++0x6D4 holds the previous frame's input record. Moves treat
+`facing * horizontal > 0` as forward and `vertical > 0` as crouch, check the
+D count to keep flying and dashing, and clear their per-action flag when B
+or C is released. Landing actions set +0x47E, and while it is set the
+horizontal speed decays by 0.5 per frame until it reaches zero. The
+constructor copies the setup's fighter category into +0x72C.
+
+Names: `input_binding`, `input_horizontal`, `input_vertical`, `input_a` …
+`input_d`, `input_ab`, `input_bc`, `previous_input`, `released_a` …
+`released_bc`, `landing_slide`, `fighter_category` (the category values are
+not named here).
+
+Oracles: every game function body is unchanged; the affected units outside
+the game link replay exact.

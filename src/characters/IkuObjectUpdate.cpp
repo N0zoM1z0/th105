@@ -932,7 +932,7 @@ void IkuObjectUpdateView::update_action_state()
                 retire();
                 return;
             }
-            if (sequence_time >= owner_character->byte_60a*40+180 || (owner_character->field_6c0 == 0 && spawn_params[1] == 0.0) || (owner_character->field_6c4 == 0 && spawn_params[1] == 1.0)) {
+            if (sequence_time >= owner_character->byte_60a*40+180 || (owner_character->input_b == 0 && spawn_params[1] == 0.0) || (owner_character->input_c == 0 && spawn_params[1] == 1.0)) {
                 PACKET(p444, 0, 0, 6);
                 if (spawn_params[1] == 0.0) {
                     spawn_unparented(817, opponent->position_x, 640, static_cast<unsigned char>(facing), 1, reinterpret_cast<const unsigned*>(p444), 3);

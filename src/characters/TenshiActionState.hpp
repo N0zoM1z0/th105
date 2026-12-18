@@ -50,15 +50,15 @@ public:
     void forward_hit_quantity(int,int,short,signed char);
     void dispatch_action_state_vslot28();
     __forceinline void idle_motion() {
-        if(!byte_47e)zero_motion();
+        if(!landing_slide)zero_motion();
         else {
             if(velocity_x>0.0f) {
                 velocity_x=static_cast<float>(velocity_x-0.5);
-                if(velocity_x<0.0f){zero_motion();byte_47e=0;}
+                if(velocity_x<0.0f){zero_motion();landing_slide=0;}
             }
             if(velocity_x<0.0f) {
                 velocity_x=static_cast<float>(velocity_x+0.5);
-                if(velocity_x>0.0f){zero_motion();byte_47e=0;}
+                if(velocity_x>0.0f){zero_motion();landing_slide=0;}
             }
         }
     }
@@ -239,7 +239,7 @@ public:
     float hit_velocity_x;
     float hit_velocity_y;
     unsigned char unknown_194[0x2ea];
-    unsigned char byte_47e;
+    unsigned char landing_slide;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
     short spirit;
@@ -277,14 +277,14 @@ public:
     unsigned char unknown_60a[0x4b];
     unsigned char byte_655;
     unsigned char unknown_656[0x5e];
-    int field_6b4;
-    int field_6b8;
-    int field_6bc;
-    int field_6c0;
-    int field_6c4;
-    int field_6c8;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
     unsigned char unknown_6cc[0x60];
-    unsigned char byte_72c;
+    unsigned char fighter_category;
     unsigned char unknown_72d[0x3];
     short word_730;
     short word_732;
@@ -349,7 +349,7 @@ typedef char check_byte_184[offsetof(TenshiActionStateView,remaining_hits)==0x18
 typedef char check_word_186[offsetof(TenshiActionStateView,hit_stop)==0x186?1:-1];
 typedef char check_field_18c[offsetof(TenshiActionStateView,hit_velocity_x)==0x18c?1:-1];
 typedef char check_field_190[offsetof(TenshiActionStateView,hit_velocity_y)==0x190?1:-1];
-typedef char check_byte_47e[offsetof(TenshiActionStateView,byte_47e)==0x47e?1:-1];
+typedef char check_byte_47e[offsetof(TenshiActionStateView,landing_slide)==0x47e?1:-1];
 typedef char check_byte_47f[offsetof(TenshiActionStateView,byte_47f)==0x47f?1:-1];
 typedef char check_word_482[offsetof(TenshiActionStateView,spirit)==0x482?1:-1];
 typedef char check_word_48a[offsetof(TenshiActionStateView,pending_time_stop)==0x48a?1:-1];
@@ -371,13 +371,13 @@ typedef char check_byte_605[offsetof(TenshiActionStateView,byte_605)==0x605?1:-1
 typedef char check_byte_607[offsetof(TenshiActionStateView,byte_607)==0x607?1:-1];
 typedef char check_byte_609[offsetof(TenshiActionStateView,byte_609)==0x609?1:-1];
 typedef char check_byte_655[offsetof(TenshiActionStateView,byte_655)==0x655?1:-1];
-typedef char check_field_6b4[offsetof(TenshiActionStateView,field_6b4)==0x6b4?1:-1];
-typedef char check_field_6b8[offsetof(TenshiActionStateView,field_6b8)==0x6b8?1:-1];
-typedef char check_field_6bc[offsetof(TenshiActionStateView,field_6bc)==0x6bc?1:-1];
-typedef char check_field_6c0[offsetof(TenshiActionStateView,field_6c0)==0x6c0?1:-1];
-typedef char check_field_6c4[offsetof(TenshiActionStateView,field_6c4)==0x6c4?1:-1];
-typedef char check_field_6c8[offsetof(TenshiActionStateView,field_6c8)==0x6c8?1:-1];
-typedef char check_byte_72c[offsetof(TenshiActionStateView,byte_72c)==0x72c?1:-1];
+typedef char check_field_6b4[offsetof(TenshiActionStateView,input_horizontal)==0x6b4?1:-1];
+typedef char check_field_6b8[offsetof(TenshiActionStateView,input_vertical)==0x6b8?1:-1];
+typedef char check_field_6bc[offsetof(TenshiActionStateView,input_a)==0x6bc?1:-1];
+typedef char check_field_6c0[offsetof(TenshiActionStateView,input_b)==0x6c0?1:-1];
+typedef char check_field_6c4[offsetof(TenshiActionStateView,input_c)==0x6c4?1:-1];
+typedef char check_field_6c8[offsetof(TenshiActionStateView,input_d)==0x6c8?1:-1];
+typedef char check_byte_72c[offsetof(TenshiActionStateView,fighter_category)==0x72c?1:-1];
 typedef char check_word_730[offsetof(TenshiActionStateView,word_730)==0x730?1:-1];
 typedef char check_word_732[offsetof(TenshiActionStateView,word_732)==0x732?1:-1];
 typedef char check_word_734[offsetof(TenshiActionStateView,word_734)==0x734?1:-1];

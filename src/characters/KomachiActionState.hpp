@@ -79,16 +79,16 @@ public:
     }
 
     __forceinline void idle_motion() {
-        if(!byte_47e){zero_motion();}
+        if(!landing_slide){zero_motion();}
         else{
-            if(velocity_x>0.0f){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<0.0f){zero_motion();byte_47e=0;}}
-            if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>0.0f){zero_motion();byte_47e=0;}}
+            if(velocity_x>0.0f){velocity_x=static_cast<float>(velocity_x-0.5);if(velocity_x<0.0f){zero_motion();landing_slide=0;}}
+            if(velocity_x<0.0f){velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>0.0f){zero_motion();landing_slide=0;}}
         }
     }
     __forceinline void normal_jump(float vx) {
-        if(!sequence_index){landing();if(!sequence_index && !byte_47e)zero_motion();}
+        if(!sequence_index){landing();if(!sequence_index && !landing_slide)zero_motion();}
         if(sequence_index>0){velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){set_action_and_finalize(10);position_y=komachi_surface(this);zero_motion();return;}}
-        advance();if(entry(1)){velocity_x=vx;velocity_y=15.0f;acceleration_y=0.6f;byte_47e=0;}
+        advance();if(entry(1)){velocity_x=vx;velocity_y=15.0f;acceleration_y=0.6f;landing_slide=0;}
     }
     __forceinline void face_peer() {
         if(position_x>static_cast<double>(peer()->position_x))facing=-1;
@@ -109,7 +109,7 @@ public:
     __forceinline void recovery_jump(float vx) {
         if(!sequence_index || sequence_index==3)landing();
         else{velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){position_y=komachi_surface(this);zero_motion();select_sequence(3);return;}}
-        if(advance()){if(byte_72c==2){set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}set_action_and_finalize(0);if(field_6b8>0)set_action_and_finalize(1);}
+        if(advance()){if(fighter_category==2){set_action_and_finalize(700);word_4a8=3;word_4ac=3;return;}set_action_and_finalize(0);if(input_vertical>0)set_action_and_finalize(1);}
         if(sequence_index==3 && frame_index==1 && !frame_timer)face_peer();
         if(entry(1)){velocity_y=6.0f;velocity_x=vx;acceleration_y=0.5f;}
     }
@@ -144,20 +144,20 @@ public:
             velocity_x = vx;
             velocity_y = vy;
             acceleration_y = gravity;
-            byte_47e = 0;
+            landing_slide = 0;
             effect(63, position_x, position_y, ufacing(), 1);
         }
     }
 
     __forceinline void decelerate(double amount,bool clear) {
         velocity_x=static_cast<float>(velocity_x-amount);
-        if(velocity_x<0.0f){velocity_x=0.0f;if(clear)byte_47e=0;}
+        if(velocity_x<0.0f){velocity_x=0.0f;if(clear)landing_slide=0;}
     }
     __forceinline void normal301() {
-        if(byte_47e)decelerate(0.5,true);
+        if(landing_slide)decelerate(0.5,true);
         if(velocity_x>0.0f && frame_index>=7)decelerate(0.5,false);
         if(advance())set_action_and_finalize(0);
-        if(!frame_timer){if(frame_index==4){event(29);byte_47e=0;}
+        if(!frame_timer){if(frame_index==4){event(29);landing_slide=0;}
             if(!frame_timer){if(frame_index==3)velocity_x=10.0f;if(!frame_timer && frame_index==7)velocity_x=static_cast<float>(velocity_x*0.25);}}
     }
     __forceinline void charge(int xoff,double height) {
@@ -196,7 +196,7 @@ public:
         ++word_732;
     }
     __forceinline void ground800(bool reverse,float low,float high) {
-        landing();if(!field_6c0)byte_750=0;
+        landing();if(!input_b)byte_750=0;
         if(word_730==1){if(!sequence_index)stream800(6,15.0,113,128.0,reverse,false);if(sequence_index==1)stream800(10,25.0,113,128.0,reverse,false);}
         if(advance())set_action_and_finalize(0);if(entry(1)){set_action_and_finalize(0);return;}
         if(!sequence_index){
@@ -398,7 +398,7 @@ public:
     float hit_velocity_x;
     float hit_velocity_y;
     unsigned char unknown_194[0x2ea];
-    signed char byte_47e;
+    signed char landing_slide;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
     short spirit;
@@ -436,14 +436,14 @@ public:
     unsigned char unknown_656[0x56];
     float field_6ac;
     unsigned char unknown_6b0[0x4];
-    int field_6b4;
-    int field_6b8;
-    int field_6bc;
-    int field_6c0;
-    int field_6c4;
-    int field_6c8;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
     unsigned char unknown_6cc[0x60];
-    unsigned char byte_72c;
+    unsigned char fighter_category;
     unsigned char unknown_72d[0x3];
     short word_730;
     short word_732;
@@ -494,7 +494,7 @@ typedef char check_komachi_byte_184[offsetof(KomachiActionStateView,remaining_hi
 typedef char check_komachi_word_186[offsetof(KomachiActionStateView,hit_stop)==0x186?1:-1];
 typedef char check_komachi_field_18c[offsetof(KomachiActionStateView,hit_velocity_x)==0x18c?1:-1];
 typedef char check_komachi_field_190[offsetof(KomachiActionStateView,hit_velocity_y)==0x190?1:-1];
-typedef char check_komachi_byte_47e[offsetof(KomachiActionStateView,byte_47e)==0x47e?1:-1];
+typedef char check_komachi_byte_47e[offsetof(KomachiActionStateView,landing_slide)==0x47e?1:-1];
 typedef char check_komachi_byte_47f[offsetof(KomachiActionStateView,byte_47f)==0x47f?1:-1];
 typedef char check_komachi_word_482[offsetof(KomachiActionStateView,spirit)==0x482?1:-1];
 typedef char check_komachi_word_48a[offsetof(KomachiActionStateView,pending_time_stop)==0x48a?1:-1];
@@ -518,13 +518,13 @@ typedef char check_komachi_field_648[offsetof(KomachiActionStateView,field_648)=
 typedef char check_komachi_field_654[offsetof(KomachiActionStateView,field_654)==0x654?1:-1];
 typedef char check_komachi_byte_655[offsetof(KomachiActionStateView,byte_655)==0x655?1:-1];
 typedef char check_komachi_field_6ac[offsetof(KomachiActionStateView,field_6ac)==0x6ac?1:-1];
-typedef char check_komachi_field_6b4[offsetof(KomachiActionStateView,field_6b4)==0x6b4?1:-1];
-typedef char check_komachi_field_6b8[offsetof(KomachiActionStateView,field_6b8)==0x6b8?1:-1];
-typedef char check_komachi_field_6bc[offsetof(KomachiActionStateView,field_6bc)==0x6bc?1:-1];
-typedef char check_komachi_field_6c0[offsetof(KomachiActionStateView,field_6c0)==0x6c0?1:-1];
-typedef char check_komachi_field_6c4[offsetof(KomachiActionStateView,field_6c4)==0x6c4?1:-1];
-typedef char check_komachi_field_6c8[offsetof(KomachiActionStateView,field_6c8)==0x6c8?1:-1];
-typedef char check_komachi_byte_72c[offsetof(KomachiActionStateView,byte_72c)==0x72c?1:-1];
+typedef char check_komachi_field_6b4[offsetof(KomachiActionStateView,input_horizontal)==0x6b4?1:-1];
+typedef char check_komachi_field_6b8[offsetof(KomachiActionStateView,input_vertical)==0x6b8?1:-1];
+typedef char check_komachi_field_6bc[offsetof(KomachiActionStateView,input_a)==0x6bc?1:-1];
+typedef char check_komachi_field_6c0[offsetof(KomachiActionStateView,input_b)==0x6c0?1:-1];
+typedef char check_komachi_field_6c4[offsetof(KomachiActionStateView,input_c)==0x6c4?1:-1];
+typedef char check_komachi_field_6c8[offsetof(KomachiActionStateView,input_d)==0x6c8?1:-1];
+typedef char check_komachi_byte_72c[offsetof(KomachiActionStateView,fighter_category)==0x72c?1:-1];
 typedef char check_komachi_word_730[offsetof(KomachiActionStateView,word_730)==0x730?1:-1];
 typedef char check_komachi_word_732[offsetof(KomachiActionStateView,word_732)==0x732?1:-1];
 typedef char check_komachi_word_734[offsetof(KomachiActionStateView,word_734)==0x734?1:-1];

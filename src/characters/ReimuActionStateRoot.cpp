@@ -62,22 +62,22 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
     case 0: {
         resolve_stage_surface_landing_transition();
         if (!velocity_x)
-            byte_47e = 0;
-        if (!byte_47e) {
+            landing_slide = 0;
+        if (!landing_slide) {
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
         }
@@ -85,21 +85,21 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
     }
         case 1: {
         resolve_stage_surface_landing_transition();
-        if (!byte_47e) {
+        if (!landing_slide) {
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
         }
@@ -110,21 +110,21 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
     }
     case 2: {
         resolve_stage_surface_landing_transition();
-        if (!byte_47e) {
+        if (!landing_slide) {
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
         }
@@ -132,21 +132,21 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
     }
         case 3: {
         resolve_stage_surface_landing_transition();
-        if (!byte_47e) {
+        if (!landing_slide) {
             zero_velocity_acceleration();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
                 if (velocity_x < 0.0f) {
                     zero_velocity_acceleration();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
                 if (velocity_x > 0.0f) {
                     zero_velocity_acceleration();
-                    byte_47e = 0;
+                    landing_slide = 0;
                 }
             }
         }
@@ -166,7 +166,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         case 6:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (sequence_index == 0 && !byte_47e)
+        if (sequence_index == 0 && !landing_slide)
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -183,13 +183,13 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_x = 0.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
-            byte_47e = 0;
+            landing_slide = 0;
         }
         return;
         case 7:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (sequence_index == 0 && !byte_47e)
+        if (sequence_index == 0 && !landing_slide)
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -206,13 +206,13 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_x = 4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
-            byte_47e = 0;
+            landing_slide = 0;
         }
         return;
         case 8:
         if (sequence_index == 0)
             resolve_stage_surface_landing_transition();
-        if (sequence_index == 0 && !byte_47e)
+        if (sequence_index == 0 && !landing_slide)
             zero_velocity_acceleration();
         if (sequence_index > 0) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -229,7 +229,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_x = -4.0f;
             velocity_y = 15.0f;
             acceleration_y = 0.55f;
-            byte_47e = 0;
+            landing_slide = 0;
         }
         return;
         case 9:
@@ -247,7 +247,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         resolve_stage_surface_landing_transition();
         zero_velocity_acceleration();
         if (advance_frame_and_dispatch()) {
-            if (field_6b8 == 0)
+            if (input_vertical == 0)
                 set_action(0);
             else
                 set_action(2);
@@ -1325,14 +1325,14 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             }
         }
         if (advance_frame_and_dispatch()) {
-            if (byte_72c == 2) {
+            if (fighter_category == 2) {
                 set_action(700);
                 word_4a8 = 3;
                 word_4ac = 3;
                 return;
             }
             set_action(0);
-            if (field_6b8 > 0)
+            if (input_vertical > 0)
                 set_action(1);
         }
         if (sequence_index == 2 && frame_index == (197 == 199 ? 2 : 4)
@@ -1365,14 +1365,14 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             }
         }
         if (advance_frame_and_dispatch()) {
-            if (byte_72c == 2) {
+            if (fighter_category == 2) {
                 set_action(700);
                 word_4a8 = 3;
                 word_4ac = 3;
                 return;
             }
             set_action(0);
-            if (field_6b8 > 0)
+            if (input_vertical > 0)
                 set_action(1);
         }
         if (sequence_index == 2 && frame_index == (198 == 199 ? 2 : 4)
@@ -1394,14 +1394,14 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                 || sequence_index == 2)
             resolve_stage_surface_landing_transition();
         if (advance_frame_and_dispatch()) {
-            if (byte_72c == 2) {
+            if (fighter_category == 2) {
                 set_action(700);
                 word_4a8 = 3;
                 word_4ac = 3;
                 return;
             }
             set_action(0);
-            if (field_6b8 > 0)
+            if (input_vertical > 0)
                 set_action(1);
         }
         if (sequence_index == 2 && frame_index == (199 == 199 ? 2 : 4)
@@ -1420,7 +1420,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         return;
         case 200:
         resolve_stage_surface_landing_transition();
-        byte_47e = 1;
+        landing_slide = 1;
         if (velocity_x > 8.0f) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 8.0f)
@@ -1435,9 +1435,9 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                     static_cast<float>(static_cast<float>(mt19937_next_u32() % 200) + position_y),
                     static_cast<unsigned char>(facing), 1);
             }
-            if (field_6b8 < 0) {
+            if (input_vertical < 0) {
                 if (static_cast<int>(static_cast<unsigned int>(facing)
-                        * static_cast<unsigned int>(field_6b4)) > 0) {
+                        * static_cast<unsigned int>(input_horizontal)) > 0) {
                     set_action(212);
                     return;
                 }
@@ -1446,7 +1446,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             }
             word_730 = static_cast<short>(word_730 + 1);
             if ((static_cast<int>(static_cast<unsigned int>(facing)
-                    * static_cast<unsigned int>(field_6b4)) <= 0 && word_730 > 5)
+                    * static_cast<unsigned int>(input_horizontal)) <= 0 && word_730 > 5)
                     || word_730 > 45) {
                 set_action(204);
                 return;
@@ -1576,11 +1576,11 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         velocity_x = static_cast<float>(velocity_x - 0.75);
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
-            byte_47e = 0;
+            landing_slide = 0;
         }
         if (advance_frame_and_dispatch()) {
             set_action(0);
-            byte_47e = 0;
+            landing_slide = 0;
         }
         return;
 
@@ -1622,7 +1622,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 208 == 208 || 208 == 220 ? 20.0f
                 : 208 == 211 || 208 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            byte_47e = 0;
+            landing_slide = 0;
             emit_fighter_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1664,7 +1664,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 209 == 208 || 209 == 220 ? 20.0f
                 : 209 == 211 || 209 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            byte_47e = 0;
+            landing_slide = 0;
             emit_fighter_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1706,7 +1706,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 210 == 208 || 210 == 220 ? 20.0f
                 : 210 == 211 || 210 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            byte_47e = 0;
+            landing_slide = 0;
             emit_fighter_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1747,7 +1747,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 211 == 208 || 211 == 220 ? 20.0f
                 : 211 == 211 || 211 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            byte_47e = 0;
+            landing_slide = 0;
             emit_fighter_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1789,7 +1789,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 212 == 208 || 212 == 220 ? 20.0f
                 : 212 == 211 || 212 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            byte_47e = 0;
+            landing_slide = 0;
             emit_fighter_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -1807,24 +1807,24 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             set_action(9);
             return;
         }
-        if (field_6b8 > 0) {
-            if (field_6b4 * facing > 0)
+        if (input_vertical > 0) {
+            if (input_horizontal * facing > 0)
                 word_732 = -45;
-            else if (field_6b4 * facing < 0)
+            else if (input_horizontal * facing < 0)
                 word_732 = -135;
             else
                 word_732 = -90;
-        } else if (field_6b8 < 0) {
-            if (field_6b4 * facing > 0)
+        } else if (input_vertical < 0) {
+            if (input_horizontal * facing > 0)
                 word_732 = 45;
-            else if (field_6b4 * facing < 0)
+            else if (input_horizontal * facing < 0)
                 word_732 = 135;
             else
                 word_732 = 90;
         } else {
-            if (field_6b4 * facing > 0)
+            if (input_horizontal * facing > 0)
                 word_732 = 0;
-            else if (field_6b4 * facing < 0)
+            else if (input_horizontal * facing < 0)
                 word_732 = 180;
         }
         if (sequence_index == 5 || sequence_index == 6)
@@ -1876,8 +1876,8 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
                     static_cast<float>((lookup_orientation_sine_quantized_abs(field_740) * 100.0 + position_y) + 100.0),
                     static_cast<unsigned char>(facing), 1);
             }
-            if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
-                if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
+            if ((input_d == 0 && word_736 > 10) || spirit <= 0) {
+                if ((input_d == 0 && word_736 > 10) || spirit <= 0) {
                 reinterpret_cast<ReimuRecoverySpriteView *>(
                     reinterpret_cast<unsigned char *>(this) + 4)->reset_fighter_action_scratch();
                 if (sequence_index == 1 || sequence_index == 2) {
@@ -1988,7 +1988,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 220 == 208 || 220 == 220 ? 20.0f
                 : 220 == 211 || 220 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            byte_47e = 0;
+            landing_slide = 0;
             emit_fighter_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -2029,7 +2029,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 221 == 208 || 221 == 220 ? 20.0f
                 : 221 == 211 || 221 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            byte_47e = 0;
+            landing_slide = 0;
             emit_fighter_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
@@ -2070,13 +2070,13 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             velocity_y = 222 == 208 || 222 == 220 ? 20.0f
                 : 222 == 211 || 222 == 212 ? 15.0f : 17.5f;
             acceleration_y = 0.65f;
-            byte_47e = 0;
+            landing_slide = 0;
             emit_fighter_effect(63, position_x, position_y, static_cast<unsigned char>(facing), 1);
         }
         return;
         case 223:
         resolve_stage_surface_landing_transition();
-        byte_47e = 1;
+        landing_slide = 1;
         advance_frame_and_dispatch();
         if (sequence_index == 1) {
             if (sequence_time % 5 == 0) {
@@ -2088,7 +2088,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             }
             word_730 = static_cast<short>(word_730 + 1);
             const int directed_input = static_cast<int>(static_cast<unsigned int>(facing)
-                * static_cast<unsigned int>(field_6b4));
+                * static_cast<unsigned int>(input_horizontal));
             if ((directed_input <= 0 && word_730 > 12) || word_730 > 45) {
                 set_action(204);
                 return;
@@ -2222,18 +2222,18 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
         reimu_directional_result = try_dispatch_directional_action_208_210(0);
         if (reimu_directional_result)
             return;
-        if (byte_47e != reimu_directional_result) {
+        if (landing_slide != reimu_directional_result) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                byte_47e = 0;
+                landing_slide = 0;
             }
         }
         if (advance_frame_and_dispatch()) {
             set_action(0);
             if (frame_timer == 0 && frame_index == 3) {
                 dispatch_indexed_event_member(27);
-                byte_47e = 0;
+                landing_slide = 0;
             }
             return;
         }
@@ -2241,7 +2241,7 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
 reimu_action_300_320_event_gate:
     if (frame_timer == 0 && frame_index == 3) {
         dispatch_indexed_event_member(27);
-        byte_47e = 0;
+        landing_slide = 0;
     }
     return;
 
@@ -2250,11 +2250,11 @@ reimu_action_300_320_event_gate:
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(0))
             return;
-        if (byte_47e != 0) {
+        if (landing_slide != 0) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                byte_47e = 0;
+                landing_slide = 0;
             }
         }
         if (frame_index > 4) {
@@ -2267,14 +2267,14 @@ reimu_action_300_320_event_gate:
         if (frame_timer == 0 && frame_index == 4) {
             dispatch_indexed_event_member(27);
             velocity_x = 5.0f;
-            byte_47e = 0;
+            landing_slide = 0;
         }
         return;
         case 302:
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(1))
             return;
-        if (frame_index < 4 && field_6bc == 0)
+        if (frame_index < 4 && input_a == 0)
             byte_750 = 0;
         if (velocity_x > 0.0f)
             velocity_x = static_cast<float>(velocity_x - 1.5);
@@ -2323,11 +2323,11 @@ reimu_action_300_320_event_gate:
         resolve_stage_surface_landing_transition();
         if (try_dispatch_directional_action_208_210(0))
             return;
-        if (static_cast<signed char>(byte_47e) > 0) {
+        if (static_cast<signed char>(landing_slide) > 0) {
             velocity_x = static_cast<float>(velocity_x - static_cast<double>(0.6f));
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                byte_47e = 0;
+                landing_slide = 0;
             }
         }
         if (advance_frame_and_dispatch())
@@ -2347,7 +2347,7 @@ reimu_action_300_320_event_gate:
         if (sequence_index == 0 || sequence_index == 2
                 || sequence_index == 5 || sequence_index == 6)
             resolve_stage_surface_landing_transition();
-        if (field_6bc == 0)
+        if (input_a == 0)
             byte_750 = 0;
         if (sequence_index == 1) {
             velocity_y = static_cast<float>(velocity_y - acceleration_y);
@@ -2380,7 +2380,7 @@ reimu_action_300_320_event_gate:
             velocity_x = static_cast<float>(velocity_x - 1.0);
             if (velocity_x < 0.0f) {
                 velocity_x = 0.0f;
-                byte_47e = 0;
+                landing_slide = 0;
             }
         }
         if (velocity_x > 14.0f)
@@ -2396,7 +2396,7 @@ reimu_action_300_320_event_gate:
                     static_cast<unsigned char>(facing), 1);
                 return;
             }
-            byte_47e = 0;
+            landing_slide = 0;
             dispatch_indexed_event_member(28);
             velocity_x = 10.0f;
             velocity_y = 12.0f;
@@ -2659,12 +2659,12 @@ reimu_action_300_320_event_gate:
         reimu_directional_result = try_dispatch_directional_action_208_210(0);
         if (reimu_directional_result)
             return;
-        if (byte_47e == reimu_directional_result)
+        if (landing_slide == reimu_directional_result)
             goto reimu_action_320_advance;
         velocity_x = static_cast<float>(velocity_x - 0.5);
         if (velocity_x < 0.0f) {
             velocity_x = 0.0f;
-            byte_47e = 0;
+            landing_slide = 0;
         }
 reimu_action_320_advance:
         if (advance_frame_and_dispatch())
@@ -2685,7 +2685,7 @@ reimu_action_320_advance:
             set_action(0);
         if (frame_timer == 0 && frame_index == 2) {
             dispatch_indexed_event_member(28);
-            byte_47e = 0;
+            landing_slide = 0;
         }
         return;
         case 322:
@@ -2726,7 +2726,7 @@ reimu_action_320_advance:
                 return;
             }
         }
-        if (sequence_index == 0 && field_6c0 == 0)
+        if (sequence_index == 0 && input_b == 0)
             byte_750 = 0;
         if (word_730 > 0) {
             word_730 = static_cast<short>(word_730 + 1);
@@ -2867,7 +2867,7 @@ reimu_action_320_advance:
                 return;
             }
         }
-        if (sequence_index == 0 && field_6c0 == 0)
+        if (sequence_index == 0 && input_b == 0)
             byte_750 = 0;
         if (word_730 > 0) {
             word_730 = static_cast<short>(word_730 + 1);
@@ -3040,7 +3040,7 @@ reimu_action_320_advance:
                 return;
             }
         }
-        if (sequence_index == 0 && field_6c0 == 0)
+        if (sequence_index == 0 && input_b == 0)
             byte_750 = 0;
         if (word_730 > 0) {
             word_730 = static_cast<short>(word_730 + 1);
@@ -3181,7 +3181,7 @@ reimu_action_320_advance:
                 return;
             }
         }
-        if (sequence_index == 0 && field_6c0 == 0)
+        if (sequence_index == 0 && input_b == 0)
             byte_750 = 0;
         if (word_730 > 0) {
             word_730 = static_cast<short>(word_730 + 1);
@@ -3353,7 +3353,7 @@ reimu_action_320_advance:
                 return;
             }
         }
-        if (field_6c4 == 0)
+        if (input_c == 0)
             byte_750 = 0;
         if (advance_frame_and_dispatch())
             set_action(0);
@@ -3449,7 +3449,7 @@ reimu_action410_after_frame_gates:
     }
         case 412:
         resolve_stage_surface_landing_transition();
-        if (field_6c4 == 0)
+        if (input_c == 0)
             byte_750 = 0;
         if (advance_frame_and_dispatch())
             set_action(0);
@@ -3490,7 +3490,7 @@ reimu_action410_after_frame_gates:
                 return;
             }
         }
-        if (field_6c4 == 0)
+        if (input_c == 0)
             byte_750 = 0;
         if (advance_frame_and_dispatch())
             set_action(0);
@@ -3578,7 +3578,7 @@ reimu_action414_set_action9_exit:
         if (sequence_index == 2 && frame_index >= 1)
             goto reimu_action416_gravity;
 reimu_action416_common:
-        if (field_6c4 == 0)
+        if (input_c == 0)
             byte_750 = 0;
         if (advance_frame_and_dispatch())
             set_action(0);
@@ -3689,7 +3689,7 @@ reimu_action416_gravity:
         if (!aerial || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
-        if (sequence_index <= 1 && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= 1 && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < 5) {
             if (sequence_index == 4) {
@@ -3953,7 +3953,7 @@ reimu_action416_gravity:
         if (!aerial || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
-        if (sequence_index <= 1 && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= 1 && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < 5) {
             if (sequence_index == 4) {
@@ -4217,7 +4217,7 @@ reimu_action416_gravity:
         if (!aerial || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
-        if (sequence_index <= 1 && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= 1 && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < 5) {
             if (sequence_index == 4) {
@@ -4481,7 +4481,7 @@ reimu_action416_gravity:
         if (!aerial || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
-        if (sequence_index <= 1 && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= 1 && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < 5) {
             if (sequence_index == 4) {
@@ -4745,7 +4745,7 @@ reimu_action416_gravity:
         if (!aerial || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
-        if (sequence_index <= 1 && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= 1 && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < 5) {
             if (sequence_index == 4) {
@@ -5009,7 +5009,7 @@ reimu_action416_gravity:
         if (!aerial || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
-        if (sequence_index <= 1 && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= 1 && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < 5) {
             if (sequence_index == 4) {
@@ -5275,7 +5275,7 @@ reimu_action416_gravity:
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
         frame_one = 1;
-        if (sequence_index <= frame_one && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= frame_one && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < frame_threshold) {
             if (sequence_index == 4) {
@@ -5541,7 +5541,7 @@ reimu_action416_gravity:
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
         frame_one = 1;
-        if (sequence_index <= frame_one && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= frame_one && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < frame_threshold) {
             if (sequence_index == 4) {
@@ -5805,7 +5805,7 @@ reimu_action416_gravity:
         if (!aerial || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
-        if (sequence_index <= 1 && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= 1 && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < 5) {
             if (sequence_index == 4) {
@@ -6069,7 +6069,7 @@ reimu_action416_gravity:
         if (!aerial || sequence_index == 5)
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
-        if (sequence_index <= 1 && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= 1 && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < 5) {
             if (sequence_index == 4) {
@@ -6335,7 +6335,7 @@ reimu_action416_gravity:
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
         frame_one = 1;
-        if (sequence_index <= frame_one && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= frame_one && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < frame_threshold) {
             if (sequence_index == 4) {
@@ -6601,7 +6601,7 @@ reimu_action416_gravity:
             resolve_stage_surface_landing_transition();
         skill_index = wide ? 8 : alternate ? 4 : 0;
         frame_one = 1;
-        if (sequence_index <= frame_one && (second_input ? field_6c4 : field_6c0) == 0)
+        if (sequence_index <= frame_one && (second_input ? input_c : input_b) == 0)
             byte_750 = 0;
         if (aerial && sequence_index < frame_threshold) {
             if (sequence_index == 4) {
@@ -8228,7 +8228,7 @@ reimu_action416_gravity:
                 || sequence_index == 2 || sequence_index == 3 || sequence_index == 6 || sequence_index == 8)
             resolve_stage_surface_landing_transition();
         skill_index = 7;
-        if ((565 == 565 ? field_6c0 : field_6c4) == 0)
+        if ((565 == 565 ? input_b : input_c) == 0)
             byte_750 = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index < 1) {
@@ -8319,7 +8319,7 @@ reimu_action416_gravity:
                 || sequence_index == 2 || sequence_index == 3 || sequence_index == 6 || sequence_index == 8)
             resolve_stage_surface_landing_transition();
         skill_index = 7;
-        if ((566 == 565 ? field_6c0 : field_6c4) == 0)
+        if ((566 == 565 ? input_b : input_c) == 0)
             byte_750 = 0;
         velocity_y -= acceleration_y;
         if (static_cast<unsigned char>(has_crossed_stage_surface_while_descending()) && sequence_index < 1) {

@@ -41,7 +41,7 @@ public:
     signed char byte_60c;
     signed char byte_60d;
     unsigned char pad_60e[0x11e];
-    unsigned char byte_72c;
+    unsigned char fighter_category;
     unsigned char pad_72d[0x3];
     short word_730;
     unsigned char pad_732[0xa];
@@ -176,7 +176,7 @@ UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_608, 0x608);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_60a, 0x60a);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_60c, 0x60c);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_60d, 0x60d);
-UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_72c, 0x72c);
+UDONGE_UPD_CHECK(UdongeUpdateOwnerView, fighter_category, 0x72c);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, word_730, 0x730);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, field_73c, 0x73c);
 UDONGE_UPD_CHECK(UdongeUpdateOwnerView, byte_751, 0x751);

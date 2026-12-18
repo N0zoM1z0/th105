@@ -252,33 +252,33 @@ struct Fighter {
     float body_overlap_x_6a4;
     float body_overlap_y_6a8;
     float peer_component_6ac;
-    void *field_6b0;
-    int field_6b4;
-    int field_6b8;
-    int field_6bc;
-    int field_6c0;
-    int field_6c4;
-    int field_6c8;
-    int field_6cc;
-    int field_6d0;
-    FighterInputSnapshotValues snapshot_6d4;
+    void *input_binding;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
+    int input_ab;
+    int input_bc;
+    FighterInputSnapshotValues previous_input;
 
     void dispatch_indexed_sequence_window_45c8b0(
         signed char relative_index,
         int outcome,
         int source_token);
     unsigned char rotate_front_spell_sequence_entry_to_back();
-    int field_6f4;
-    int field_6f8;
-    int field_6fc;
-    int field_700;
-    int field_704;
-    int field_708;
+    int released_a;
+    int released_b;
+    int released_c;
+    int released_d;
+    int released_ab;
+    int released_bc;
     signed char snapshot_timer_70c;
     unsigned char unknown_70d[0x17];
     int field_724;
     int field_728;
-    signed char state_72c;
+    signed char fighter_category;
 
     void consume_spirit(short amount, int floor_value);
     void add_card_gauge(short amount);

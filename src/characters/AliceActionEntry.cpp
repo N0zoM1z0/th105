@@ -33,7 +33,7 @@ public:
     int collision_result;
     signed char remaining_hits;
     unsigned char unknown_185[0x2f9];
-    signed char gate_47e;
+    signed char landing_slide;
     unsigned char unknown_47f[0x2b1];
     short state_730;
     short state_732;
@@ -64,7 +64,7 @@ typedef char AliceActionEntry_action_offset[
 typedef char AliceActionEntry_state180_offset[
     offsetof(AliceActionEntryView, collision_result) == 0x180 ? 1 : -1];
 typedef char AliceActionEntry_gate_offset[
-    offsetof(AliceActionEntryView, gate_47e) == 0x47e ? 1 : -1];
+    offsetof(AliceActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char AliceActionEntry_state730_offset[
     offsetof(AliceActionEntryView, state_730) == 0x730 ? 1 : -1];
 typedef char AliceActionEntry_state7d0_offset[
@@ -110,7 +110,7 @@ void AliceActionEntryView::initialize_action_entry()
             case 300:
             case 303:
             case 321:
-            if (!gate_47e)
+            if (!landing_slide)
             zero_velocity_acceleration();
             collision_result = 0;
             remaining_hits = 1;
@@ -118,13 +118,13 @@ void AliceActionEntryView::initialize_action_entry()
 
             case 301:
             case 302:
-            if (!gate_47e)
+            if (!landing_slide)
             zero_velocity_acceleration();
             collision_result = 0;
             return;
 
             case 304:
-            gate_47e = 0;
+            landing_slide = 0;
             remaining_hits = 0;
             collision_result = 0;
             zero_velocity_acceleration();
@@ -138,7 +138,7 @@ void AliceActionEntryView::initialize_action_entry()
             acceleration_y = 0.0f;
             // fall through
             case 320:
-            gate_47e = 0;
+            landing_slide = 0;
             collision_result = 0;
             remaining_hits = 1;
             return;
@@ -183,7 +183,7 @@ void AliceActionEntryView::initialize_action_entry()
 
             case 322:
             zero_velocity_acceleration();
-            gate_47e = 0;
+            landing_slide = 0;
             collision_result = 0;
             remaining_hits = 1;
             state_750 = 1;
@@ -227,13 +227,13 @@ void AliceActionEntryView::initialize_action_entry()
 
             case 408:
             collision_result = 0;
-            gate_47e = 0;
+            landing_slide = 0;
             if (velocity_x < 7.5)
             velocity_x = 7.5f;
             return;
 
             case 409:
-            gate_47e = 0;
+            landing_slide = 0;
             acceleration_y = 0.3499999940395355f;
             state_730 = 0;
             collision_result = 0;
@@ -256,7 +256,7 @@ void AliceActionEntryView::initialize_action_entry()
 
             case 418:
             collision_result = 0;
-            gate_47e = 0;
+            landing_slide = 0;
             if (velocity_x < 10.0f)
             velocity_x = 10.0f;
             return;

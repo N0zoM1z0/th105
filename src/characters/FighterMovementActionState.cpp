@@ -16,8 +16,8 @@ struct FighterMovementActionStateView {
     unsigned char repeat_47f;
     unsigned char repeat_480;
     unsigned char reserved_481[0x233];
-    int field_6b4;
-    int field_6b8;
+    int input_horizontal;
+    int input_vertical;
 
     void update_movement_action_state();
 };
@@ -25,7 +25,7 @@ struct FighterMovementActionStateView {
 typedef char CheckFacing[(offsetof(FighterMovementActionStateView, facing) == 0x104) ? 1 : -1];
 typedef char CheckState[(offsetof(FighterMovementActionStateView, current_action) == 0x13c) ? 1 : -1];
 typedef char CheckRepeat[(offsetof(FighterMovementActionStateView, repeat_47f) == 0x47f) ? 1 : -1];
-typedef char CheckField6b4[(offsetof(FighterMovementActionStateView, field_6b4) == 0x6b4) ? 1 : -1];
+typedef char CheckField6b4[(offsetof(FighterMovementActionStateView, input_horizontal) == 0x6b4) ? 1 : -1];
 
 void FighterMovementActionStateView::update_movement_action_state()
 {
@@ -41,15 +41,15 @@ void FighterMovementActionStateView::update_movement_action_state()
     if (current_action == 6 || current_action == 7 || current_action == 8)
         return;
 
-    if (field_6b8 < 0) {
+    if (input_vertical < 0) {
         update_fighter_facing_from_other_x(fighter);
-        if (field_6b4 == 0) {
+        if (input_horizontal == 0) {
             if (current_action != 6)
                 set_action(6);
             return;
         }
 
-        int const direction = static_cast<signed char>(facing) * field_6b4;
+        int const direction = static_cast<signed char>(facing) * input_horizontal;
         if (direction > 0) {
             if (current_action != 7)
                 set_action(7);
@@ -60,7 +60,7 @@ void FighterMovementActionStateView::update_movement_action_state()
         return;
     }
 
-    if (field_6b8 > 0) {
+    if (input_vertical > 0) {
         if (current_action != 2) {
             if (current_action != 1) {
                 set_action(1);
@@ -73,9 +73,9 @@ void FighterMovementActionStateView::update_movement_action_state()
             update_fighter_facing_from_other_x(fighter);
             return;
         }
-    } else if (field_6b4 != 0) {
+    } else if (input_horizontal != 0) {
         update_fighter_facing_from_other_x(fighter);
-        int const direction = static_cast<signed char>(facing) * field_6b4;
+        int const direction = static_cast<signed char>(facing) * input_horizontal;
         if (direction > 0) {
             if (current_action != 4) {
                 set_action(4);

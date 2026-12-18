@@ -28,20 +28,20 @@ namespace th105 {
         virtual int set_sequence_frame(short);
         void dispatch_character_wave_handle(unsigned);
         __forceinline void idle_motion() {
-            if(!byte_47e)zero_motion();
+            if(!landing_slide)zero_motion();
             else {
                 if(velocity_x>0.0) {
                     velocity_x-=0.5;
                     if(velocity_x<0.0) {
                         zero_motion();
-                        byte_47e=0;
+                        landing_slide=0;
                     }
                 }
                 if(velocity_x<0.0) {
                     velocity_x+=0.5;
                     if(velocity_x>0.0) {
                         zero_motion();
-                        byte_47e=0;
+                        landing_slide=0;
                     }
                 }
             }
@@ -97,7 +97,7 @@ namespace th105 {
         unsigned char pad_185[0x1];
         short hit_stop;
         unsigned char pad_188[0x2f6];
-        unsigned char byte_47e;
+        unsigned char landing_slide;
         unsigned char byte_47f;
         unsigned char pad_480[0x2];
         short spirit;
@@ -120,14 +120,14 @@ namespace th105 {
         unsigned char pad_60b[0x4a];
         unsigned char byte_655;
         unsigned char pad_656[0x5e];
-        int field_6b4;
-        int field_6b8;
-        int field_6bc;
-        int field_6c0;
-        int field_6c4;
-        int field_6c8;
+        int input_horizontal;
+        int input_vertical;
+        int input_a;
+        int input_b;
+        int input_c;
+        int input_d;
         unsigned char pad_6cc[0x60];
-        unsigned char byte_72c;
+        unsigned char fighter_category;
         unsigned char pad_72d[0x3];
         short word_730;
         short word_732;
@@ -177,7 +177,7 @@ namespace th105 {
     typedef char check_field_180[offsetof(SakuyaActionStateView,collision_result)==0x180?1:-1];
     typedef char check_byte_184[offsetof(SakuyaActionStateView,remaining_hits)==0x184?1:-1];
     typedef char check_word_186[offsetof(SakuyaActionStateView,hit_stop)==0x186?1:-1];
-    typedef char check_byte_47e[offsetof(SakuyaActionStateView,byte_47e)==0x47e?1:-1];
+    typedef char check_byte_47e[offsetof(SakuyaActionStateView,landing_slide)==0x47e?1:-1];
     typedef char check_byte_47f[offsetof(SakuyaActionStateView,byte_47f)==0x47f?1:-1];
     typedef char check_word_482[offsetof(SakuyaActionStateView,spirit)==0x482?1:-1];
     typedef char check_word_48a[offsetof(SakuyaActionStateView,pending_time_stop)==0x48a?1:-1];
@@ -191,13 +191,13 @@ namespace th105 {
     typedef char check_byte_607[offsetof(SakuyaActionStateView,byte_607)==0x607?1:-1];
     typedef char check_byte_60a[offsetof(SakuyaActionStateView,byte_60a)==0x60a?1:-1];
     typedef char check_byte_655[offsetof(SakuyaActionStateView,byte_655)==0x655?1:-1];
-    typedef char check_field_6b4[offsetof(SakuyaActionStateView,field_6b4)==0x6b4?1:-1];
-    typedef char check_field_6b8[offsetof(SakuyaActionStateView,field_6b8)==0x6b8?1:-1];
-    typedef char check_field_6bc[offsetof(SakuyaActionStateView,field_6bc)==0x6bc?1:-1];
-    typedef char check_field_6c0[offsetof(SakuyaActionStateView,field_6c0)==0x6c0?1:-1];
-    typedef char check_field_6c4[offsetof(SakuyaActionStateView,field_6c4)==0x6c4?1:-1];
-    typedef char check_field_6c8[offsetof(SakuyaActionStateView,field_6c8)==0x6c8?1:-1];
-    typedef char check_byte_72c[offsetof(SakuyaActionStateView,byte_72c)==0x72c?1:-1];
+    typedef char check_field_6b4[offsetof(SakuyaActionStateView,input_horizontal)==0x6b4?1:-1];
+    typedef char check_field_6b8[offsetof(SakuyaActionStateView,input_vertical)==0x6b8?1:-1];
+    typedef char check_field_6bc[offsetof(SakuyaActionStateView,input_a)==0x6bc?1:-1];
+    typedef char check_field_6c0[offsetof(SakuyaActionStateView,input_b)==0x6c0?1:-1];
+    typedef char check_field_6c4[offsetof(SakuyaActionStateView,input_c)==0x6c4?1:-1];
+    typedef char check_field_6c8[offsetof(SakuyaActionStateView,input_d)==0x6c8?1:-1];
+    typedef char check_byte_72c[offsetof(SakuyaActionStateView,fighter_category)==0x72c?1:-1];
     typedef char check_word_730[offsetof(SakuyaActionStateView,word_730)==0x730?1:-1];
     typedef char check_word_732[offsetof(SakuyaActionStateView,word_732)==0x732?1:-1];
     typedef char check_word_734[offsetof(SakuyaActionStateView,word_734)==0x734?1:-1];
@@ -273,7 +273,7 @@ namespace th105 {
             case 0:
             {
                 landing();
-                if(velocity_x==0.0)byte_47e=0;
+                if(velocity_x==0.0)landing_slide=0;
                 idle_motion();
                 break;
             }
@@ -313,7 +313,7 @@ namespace th105 {
             {
                 if(!sequence_index) {
                     landing();
-                    if(!sequence_index&&!byte_47e)zero_motion();
+                    if(!sequence_index&&!landing_slide)zero_motion();
                 }
                 if(sequence_index>0) {
                     FALL_LAND();
@@ -323,14 +323,14 @@ namespace th105 {
                 velocity_x=0.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                byte_47e=0;
+                landing_slide=0;
                 return;
             }
             case 7:
             {
                 if(!sequence_index) {
                     landing();
-                    if(!sequence_index&&!byte_47e)zero_motion();
+                    if(!sequence_index&&!landing_slide)zero_motion();
                 }
                 if(sequence_index>0) {
                     FALL_LAND();
@@ -340,14 +340,14 @@ namespace th105 {
                 velocity_x=5.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                byte_47e=0;
+                landing_slide=0;
                 return;
             }
             case 8:
             {
                 if(!sequence_index) {
                     landing();
-                    if(!sequence_index&&!byte_47e)zero_motion();
+                    if(!sequence_index&&!landing_slide)zero_motion();
                 }
                 if(sequence_index>0) {
                     FALL_LAND();
@@ -357,7 +357,7 @@ namespace th105 {
                 velocity_x=-5.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                byte_47e=0;
+                landing_slide=0;
                 return;
             }
             case 9:
@@ -371,7 +371,7 @@ namespace th105 {
                 landing();
                 zero_motion();
                 if(advance()) {
-                    if(field_6b8==0)set_action_and_finalize(0);
+                    if(input_vertical==0)set_action_and_finalize(0);
                     else set_action_and_finalize(2);
                 }
                 return;
@@ -389,14 +389,14 @@ namespace th105 {
                     }
                 }
                 if(advance()) {
-                    if(byte_72c==2) {
+                    if(fighter_category==2) {
                         set_action_and_finalize(700);
                         word_4a8=3;
                         word_4ac=3;
                         return;
                     }
                     set_action_and_finalize(0);
-                    if(field_6b8>0)set_action_and_finalize(1);
+                    if(input_vertical>0)set_action_and_finalize(1);
                 }
                 if((sequence_index==2&&frame_index==1&&frame_timer==0)) {
                     if(position_x>opponent->position_x)facing=-1;
@@ -422,14 +422,14 @@ namespace th105 {
                     }
                 }
                 if(advance()) {
-                    if(byte_72c==2) {
+                    if(fighter_category==2) {
                         set_action_and_finalize(700);
                         word_4a8=3;
                         word_4ac=3;
                         return;
                     }
                     set_action_and_finalize(0);
-                    if(field_6b8>0)set_action_and_finalize(1);
+                    if(input_vertical>0)set_action_and_finalize(1);
                 }
                 if((sequence_index==2&&frame_index==3&&frame_timer==0)) {
                     if(position_x>opponent->position_x)facing=-1;
@@ -446,14 +446,14 @@ namespace th105 {
             {
                 landing();
                 if(advance()) {
-                    if(byte_72c==2) {
+                    if(fighter_category==2) {
                         set_action_and_finalize(700);
                         word_4a8=3;
                         word_4ac=3;
                         return;
                     }
                     set_action_and_finalize(0);
-                    if(field_6b8>0)set_action_and_finalize(1);
+                    if(input_vertical>0)set_action_and_finalize(1);
                 }
                 if((sequence_index==0&&frame_index==9&&frame_timer==0)) {
                     if(position_x>opponent->position_x)facing=-1;
@@ -464,7 +464,7 @@ namespace th105 {
             case 200:
             {
                 landing();
-                byte_47e=1;
+                landing_slide=1;
                 if(velocity_x>11.0) {
                     velocity_x-=0.75;
                     if(velocity_x<11.0)velocity_x=11.0;
@@ -474,13 +474,13 @@ namespace th105 {
                     if(!(sequence_time%5)) {
                         SMOKE(static_cast<unsigned char>(facing));
                     }
-                    if(field_6b8<0) {
-                        if(field_6b4*facing>0)set_action_and_finalize(212);
+                    if(input_vertical<0) {
+                        if(input_horizontal*facing>0)set_action_and_finalize(212);
                         else set_action_and_finalize(211);
                         return;
                     }
                     ++word_730;
-                    if((field_6b4*facing<=0&&word_730>5)||word_730>45) {
+                    if((input_horizontal*facing<=0&&word_730>5)||word_730>45) {
                         set_action_and_finalize(204);
                         return;
                     }
@@ -591,11 +591,11 @@ namespace th105 {
                 velocity_x-=0.5;
                 if(velocity_x<0.0) {
                     velocity_x=0.0;
-                    byte_47e=0;
+                    landing_slide=0;
                 }
                 if(advance()) {
                     set_action_and_finalize(0);
-                    byte_47e=0;
+                    landing_slide=0;
                 }
                 return;
             }
@@ -619,7 +619,7 @@ namespace th105 {
                 velocity_x=0.0;
                 velocity_y=20.0;
                 acceleration_y=0.7f;
-                byte_47e=0;
+                landing_slide=0;
                 effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -643,7 +643,7 @@ namespace th105 {
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                byte_47e=0;
+                landing_slide=0;
                 effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -667,7 +667,7 @@ namespace th105 {
                 velocity_x=2.5;
                 velocity_y=20.0;
                 acceleration_y=0.7f;
-                byte_47e=0;
+                landing_slide=0;
                 effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -691,7 +691,7 @@ namespace th105 {
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                byte_47e=0;
+                landing_slide=0;
                 effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -706,19 +706,19 @@ namespace th105 {
                     set_action_and_finalize(9);
                     return;
                 }
-                if (field_6b8 > 0) {
-                    if (facing * field_6b4 > 0) word_732 = -45;
-                    else if (facing * field_6b4 < 0) word_732 = -135;
+                if (input_vertical > 0) {
+                    if (facing * input_horizontal > 0) word_732 = -45;
+                    else if (facing * input_horizontal < 0) word_732 = -135;
                     else word_732 = -90;
                 }
-                else if (field_6b8 < 0) {
-                    if (facing * field_6b4 > 0) word_732 = 45;
-                    else if (facing * field_6b4 < 0) word_732 = 135;
+                else if (input_vertical < 0) {
+                    if (facing * input_horizontal > 0) word_732 = 45;
+                    else if (facing * input_horizontal < 0) word_732 = 135;
                     else word_732 = 90;
                 }
                 else {
-                    if (facing * field_6b4 > 0) word_732 = 0;
-                    else if (facing * field_6b4 < 0) word_732 = 180;
+                    if (facing * input_horizontal > 0) word_732 = 0;
+                    else if (facing * input_horizontal < 0) word_732 = 180;
                 }
                 if (sequence_index == 5 || sequence_index == 6)                 velocity_y -= acceleration_y;
                 if (sequence_index > 0 && sequence_index < 5) {
@@ -750,8 +750,8 @@ namespace th105 {
                     if (sequence_time % 5 == 1) {
                         effect(125,                         sakuya_cosine(field_740) * 100.0 * facing + position_x,                         sakuya_sine(field_740) * 100.0 + position_y + 100.0,                         facing, 1);
                     }
-                    if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
-                        if ((field_6c8 == 0 && word_736 > 10) || spirit <= 0) {
+                    if ((input_d == 0 && word_736 > 10) || spirit <= 0) {
+                        if ((input_d == 0 && word_736 > 10) || spirit <= 0) {
                             MOTION->reset();
                             if (sequence_index == 1 || sequence_index == 2) {
                                 if (facing == 1) {
@@ -841,7 +841,7 @@ namespace th105 {
                     velocity_x=0.0;
                     velocity_y=20.0;
                     acceleration_y=0.7f;
-                    byte_47e=0;
+                    landing_slide=0;
                     effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
                 return;
@@ -866,7 +866,7 @@ namespace th105 {
                 velocity_x=10.0;
                 velocity_y=15.0;
                 acceleration_y=0.7f;
-                byte_47e=0;
+                landing_slide=0;
                 effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 return;
             }
@@ -891,7 +891,7 @@ namespace th105 {
                     velocity_x=-10.0;
                     velocity_y=15.0;
                     acceleration_y=0.7f;
-                    byte_47e=0;
+                    landing_slide=0;
                     effect(63,position_x,position_y,static_cast<unsigned char>(facing),1);
                 }
                 return;
@@ -899,14 +899,14 @@ namespace th105 {
             case 223:
             {
                 landing();
-                byte_47e=1;
+                landing_slide=1;
                 advance();
                 if(sequence_index==1) {
                     if(!(sequence_time%5)) {
                         SMOKE(static_cast<unsigned char>(facing));
                     }
                     ++word_730;
-                    if((field_6b4*facing<=0&&word_730>13)||word_730>45) {
+                    if((input_horizontal*facing<=0&&word_730>13)||word_730>45) {
                         set_action_and_finalize(204);
                         return;
                     }
@@ -1015,17 +1015,17 @@ namespace th105 {
             {
                 landing();
                 if(directional(0))return;
-                if(byte_47e) {
+                if(landing_slide) {
                     velocity_x-=0.5;
                     if(velocity_x<0.0) {
                         velocity_x=0.0;
-                        byte_47e=0;
+                        landing_slide=0;
                     }
                 }
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
                     event(27);
-                    byte_47e=0;
+                    landing_slide=0;
                 }
                 return;
             }
@@ -1065,7 +1065,7 @@ namespace th105 {
                     effect(58,135*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                     return;
                 }
-                if(!field_6bc)byte_750=0;
+                if(!input_a)byte_750=0;
                 ADVANCE_TO(0);
                 if(sequence_time)return;
                 if(!frame_timer&&!frame_index&&sequence_index==3)set_action_and_finalize(0);
@@ -1080,11 +1080,11 @@ namespace th105 {
             {
                 landing();
                 if(directional(0))return;
-                if(static_cast<signed char>(byte_47e)>0) {
+                if(static_cast<signed char>(landing_slide)>0) {
                     velocity_x-=static_cast<double>(0.6f);
                     if(velocity_x<0.0) {
                         velocity_x=0.0;
-                        byte_47e=0;
+                        landing_slide=0;
                     }
                 }
                 ADVANCE_TO(2);
@@ -1116,7 +1116,7 @@ namespace th105 {
                         return;
                     }
                 }
-                if(!field_6bc)byte_750=0;
+                if(!input_a)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     velocity_x=13.5;
@@ -1181,7 +1181,7 @@ namespace th105 {
             }
             case 307:
             {
-                if(!field_6bc)byte_750=0;
+                if(!input_a)byte_750=0;
                 FALL_LAND();
                 ADVANCE_TO(9);
                 if(ENTRY(1)) {
@@ -1193,7 +1193,7 @@ namespace th105 {
             }
             case 308:
             {
-                if(!field_6bc)byte_750=0;
+                if(!input_a)byte_750=0;
                 FALL_LAND();
                 ADVANCE_TO(9);
                 if(ENTRY(1)) {
@@ -1213,7 +1213,7 @@ namespace th105 {
             }
             case 309:
             {
-                if(!field_6bc)byte_750=0;
+                if(!input_a)byte_750=0;
                 FALL_LAND();
                 ADVANCE_TO(9);
                 if(ENTRY(1)) {
@@ -1277,7 +1277,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==2) {
                     event(28);
-                    byte_47e=0;
+                    landing_slide=0;
                 }
                 return;
             }
@@ -1286,11 +1286,11 @@ namespace th105 {
             {
                 landing();
                 if(directional(0))return;
-                if(byte_47e) {
+                if(landing_slide) {
                     velocity_x-=0.5;
                     if(velocity_x<0.0) {
                         velocity_x=0.0;
-                        byte_47e=0;
+                        landing_slide=0;
                     }
                 }
                 if(frame_index>=4) {
@@ -1300,7 +1300,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
                     velocity_x=20.0;
-                    byte_47e=0;
+                    landing_slide=0;
                 }
                 if(!frame_timer&&frame_index==4) {
                     velocity_x=5.0;
@@ -1317,14 +1317,14 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
                     event(29);
-                    byte_47e=0;
+                    landing_slide=0;
                 }
                 return;
             }
             case 400:
             {
                 landing();
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 if(word_730==1) {
                     if(!sequence_index) {
                         if(!(word_732%3)&&word_734<5) {
@@ -1378,7 +1378,7 @@ namespace th105 {
             case 401:
             {
                 landing();
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(0);
@@ -1421,7 +1421,7 @@ namespace th105 {
             case 402:
             {
                 landing();
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 if(word_730==1) {
                     if(!sequence_index) {
                         if(!(word_732%3)&&word_734<5) {
@@ -1467,7 +1467,7 @@ namespace th105 {
             case 404:
             {
                 if(sequence_index==2)landing();
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(crossed())&&sequence_index<2) {
                     select_sequence(2);
@@ -1539,7 +1539,7 @@ namespace th105 {
             case 405:
             {
                 if(sequence_index==2)landing();
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(crossed())&&sequence_index<2) {
                     select_sequence(2);
@@ -1611,7 +1611,7 @@ namespace th105 {
             case 406:
             {
                 if(sequence_index==2)landing();
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(crossed())&&sequence_index<2) {
                     select_sequence(2);
@@ -1711,7 +1711,7 @@ namespace th105 {
             case 410:
             {
                 landing();
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 if(!sequence_index&&word_730>0) {
                     if(word_730%2==1&&word_730<=13) {
                         field_73c+=3.0;
@@ -1754,7 +1754,7 @@ namespace th105 {
             case 411:
             {
                 landing();
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(0);
@@ -1798,7 +1798,7 @@ namespace th105 {
             case 412:
             {
                 landing();
-                if(sequence_index<2&&!field_6c4)word_738=1;
+                if(sequence_index<2&&!input_c)word_738=1;
                 ADVANCE_TO(2);
                 if(ENTRY(1))set_action_and_finalize(2);
                 if(!FRAME(0,5))return;
@@ -1827,7 +1827,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 if(!sequence_index&&word_730>0) {
                     if(word_730%2==1&&word_730<=13) {
                         field_73c+=3.0;
@@ -1879,7 +1879,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(9);
@@ -1940,7 +1940,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(9);
@@ -2000,7 +2000,7 @@ namespace th105 {
                 if(!frame_timer&&frame_index==4) {
                     event(29);
                     velocity_x=20.0;
-                    byte_47e=0;
+                    landing_slide=0;
                 }
                 return;
             }
@@ -2260,7 +2260,7 @@ namespace th105 {
             {
                 landing();
                 skill_index=1;
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 if(word_730==1) {
                     float limit;
                     if(byte_605==0)limit=3.0f;
@@ -2325,7 +2325,7 @@ namespace th105 {
             {
                 landing();
                 skill_index=1;
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 if(word_730==1) {
                     float limit;
                     if(byte_605==0)limit=3.0f;
@@ -2390,7 +2390,7 @@ namespace th105 {
             {
                 landing();
                 skill_index=5;
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(0);
@@ -2427,7 +2427,7 @@ namespace th105 {
             {
                 landing();
                 skill_index=5;
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(0);
@@ -2464,7 +2464,7 @@ namespace th105 {
             {
                 landing();
                 skill_index=2;
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(0);
@@ -2530,7 +2530,7 @@ namespace th105 {
             {
                 landing();
                 skill_index=2;
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(0);
@@ -2603,7 +2603,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(9);
@@ -2674,7 +2674,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(!field_6c4)byte_750=0;
+                if(!input_c)byte_750=0;
                 ADVANCE_TO(0);
                 if(ENTRY(1)) {
                     set_action_and_finalize(9);
@@ -2738,7 +2738,7 @@ namespace th105 {
             {
                 landing();
                 skill_index=6;
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 ADVANCE_TO(0);
                 if(!ENTRY(1))return;
                 charge_card_gauge(50);
@@ -2796,7 +2796,7 @@ namespace th105 {
             {
                 landing();
                 skill_index=6;
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 ADVANCE_TO(0);
                 if(!ENTRY(1))return;
                 charge_card_gauge(50);
@@ -2862,7 +2862,7 @@ namespace th105 {
             {
                 if(sequence_index==4)landing();
                 skill_index=6;
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(crossed())&&sequence_index<4) {
                     byte_47f=0;
@@ -2935,7 +2935,7 @@ namespace th105 {
             {
                 if(sequence_index==4)landing();
                 skill_index=6;
-                if(!field_6c0)byte_750=0;
+                if(!input_b)byte_750=0;
                 velocity_y-=acceleration_y;
                 if(static_cast<unsigned char>(crossed())&&sequence_index<4) {
                     byte_47f=0;
@@ -3147,7 +3147,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(sequence_index<2&&!field_6c4)byte_750=0;
+                if(sequence_index<2&&!input_c)byte_750=0;
                 if(word_730>0&&(sequence_index==2||sequence_index==3)) {
                     if(word_730%4==1) {
                         charge_card_gauge(10);
@@ -3296,7 +3296,7 @@ namespace th105 {
                     zero_motion();
                     return;
                 }
-                if(sequence_index<2&&!field_6c4)byte_750=0;
+                if(sequence_index<2&&!input_c)byte_750=0;
                 if((sequence_index==2&&frame_index==2&&frame_timer==0)) {
                     {
                         float dx=(opponent->position_x-position_x)*facing;
@@ -3610,7 +3610,7 @@ namespace th105 {
                 if(frame_timer||frame_index!=6)return;
                 float request[4];
                 request[0]=2.0f;
-                if(field_6b8)request[0]=88.0f;
+                if(input_vertical)request[0]=88.0f;
                 request[1]=100.0f;
                 request[2]=0.0f;
                 request[3]=14.0f;
@@ -3737,7 +3737,7 @@ namespace th105 {
                 ADVANCE_TO(0);
                 if(!frame_timer&&frame_index==3) {
                     event(29);
-                    byte_47e=0;
+                    landing_slide=0;
                 }
                 return;
             }

@@ -29,7 +29,7 @@ void RemiliaActionEntryView::initialize_action_entry()
     case 301:
     case 303:
     case 322:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -37,17 +37,17 @@ void RemiliaActionEntryView::initialize_action_entry()
         return;
 
     case 302:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         field_750 = 1;
         return;
 
     case 304:
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         collision_result = 0;
         zero_motion();
@@ -56,7 +56,7 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 305:
         velocity_y = 0;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         velocity_x = 17.5f;
         remaining_hits = 1;
@@ -94,13 +94,13 @@ void RemiliaActionEntryView::initialize_action_entry()
         return;
 
     case 320:
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
 
     case 321:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -128,7 +128,7 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 408:
         velocity_x = 17.5f;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         collision_result = 0;
         velocity_y = 0;
@@ -136,7 +136,7 @@ void RemiliaActionEntryView::initialize_action_entry()
         return;
 
     case 409:
-        field_47e = 0;
+        landing_slide = 0;
         acceleration_y = 0.35f;
         field_730 = 0;
         collision_result = 0;
@@ -182,7 +182,7 @@ void RemiliaActionEntryView::initialize_action_entry()
 
     case 418:
         velocity_x = 17.5f;
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -195,7 +195,7 @@ void RemiliaActionEntryView::initialize_action_entry()
         zero_motion();
         remaining_hits = 1;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         return;
 
     case 505:
@@ -205,7 +205,7 @@ void RemiliaActionEntryView::initialize_action_entry()
         short sequence = static_cast<unsigned short>(field_730);
         remaining_hits = 1;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         select_sequence(sequence);
         return;
     }
@@ -216,7 +216,7 @@ void RemiliaActionEntryView::initialize_action_entry()
         field_750 = 1;
         zero_motion();
         collision_result = 1;
-        field_47e = 0;
+        landing_slide = 0;
         return;
 
     case 525:
@@ -225,7 +225,7 @@ void RemiliaActionEntryView::initialize_action_entry()
         field_750 = 1;
         zero_motion();
         collision_result = 1;
-        field_47e = 0;
+        landing_slide = 0;
         return;
 
     case 530:
@@ -233,7 +233,7 @@ void RemiliaActionEntryView::initialize_action_entry()
         skill_index = 9;
         zero_motion();
         remaining_hits = 0;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 1;
         field_750 = 1;
         return;

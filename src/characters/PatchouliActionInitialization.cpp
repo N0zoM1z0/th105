@@ -36,7 +36,7 @@ void PatchouliActionEntryView::initialize_action_entry()
 
     case 300:
     case 301:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -45,11 +45,11 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 302:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         field_750 = 1;
         return;
@@ -57,7 +57,7 @@ void PatchouliActionEntryView::initialize_action_entry()
     case 303:
     case 321:
     case 322:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -65,7 +65,7 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 304:
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         collision_result = 0;
         zero_motion();
@@ -73,7 +73,7 @@ void PatchouliActionEntryView::initialize_action_entry()
         return;
 
     case 305:
-        field_47e = 0;
+        landing_slide = 0;
         velocity_x = 10.0f;
         collision_result = 0;
         remaining_hits = 1;
@@ -118,7 +118,7 @@ void PatchouliActionEntryView::initialize_action_entry()
     case 320:
         field_730 = 0;
         zero_motion();
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         remaining_hits = 3;
         return;
@@ -152,7 +152,7 @@ void PatchouliActionEntryView::initialize_action_entry()
     case 408:
         velocity_y = 0;
         field_730 = 0;
-        field_47e = 0;
+        landing_slide = 0;
         velocity_x = 10.0f;
         collision_result = 0;
         remaining_hits = 3;
@@ -206,7 +206,7 @@ void PatchouliActionEntryView::initialize_action_entry()
 
     case 418:
         velocity_x = 8.5f;
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -220,7 +220,7 @@ void PatchouliActionEntryView::initialize_action_entry()
         field_750 = 1;
         skill_index = 0;
         zero_motion();
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 1;
         return;
 
@@ -229,7 +229,7 @@ void PatchouliActionEntryView::initialize_action_entry()
         skill_index = 5;
         field_750 = 1;
         zero_motion();
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         collision_result = 1;
         return;
@@ -238,7 +238,7 @@ void PatchouliActionEntryView::initialize_action_entry()
     case 521:
         skill_index = 1;
         zero_motion();
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         collision_result = 1;
         return;
@@ -249,7 +249,7 @@ void PatchouliActionEntryView::initialize_action_entry()
         zero_motion();
         remaining_hits = 0;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         return;
 
@@ -361,12 +361,12 @@ void PatchouliActionEntryView::initialize_action_entry()
     case 606:
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         return;
 
     case 607:
         zero_motion();
-        field_47e = 0;
+        landing_slide = 0;
         return;
 
     case 610:
@@ -575,7 +575,7 @@ void PatchouliActionEntryView::initialize_action_entry()
     case 701:
     case 702:
     case 703:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         return;

@@ -24,18 +24,18 @@ struct CpuActionPolicyView {
     signed char hand_count;
     signed char hand_size;
     unsigned char sequence_controller_55c[0x158];
-    int control_6b4;
-    int control_6b8;
-    int control_6bc;
-    int control_6c0;
-    int control_6c4;
-    int control_6c8;
-    int control_6cc;
-    int control_6d0;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
+    int input_ab;
+    int input_bc;
     unsigned char unknown_6d4[0x50];
     int command_flags_724;
     int command_flags_728;
-    signed char control_mode_72c;
+    signed char fighter_category;
     unsigned char unknown_72d[0x37];
     short policy_counter_764;
     short policy_counter_766;
@@ -66,7 +66,7 @@ struct AyaCpuActionPolicyView : CpuActionPolicyView {
 typedef char CpuActionPolicyView_size_must_be_0x770[
     sizeof(CpuActionPolicyView) == 0x770 ? 1 : -1];
 typedef char CpuActionPolicyView_control_offset_must_be_0x6b4[
-    offsetof(CpuActionPolicyView, control_6b4) == 0x6b4 ? 1 : -1];
+    offsetof(CpuActionPolicyView, input_horizontal) == 0x6b4 ? 1 : -1];
 typedef char CpuActionPolicyView_counter_offset_must_be_0x764[
     offsetof(CpuActionPolicyView, policy_counter_764) == 0x764 ? 1 : -1];
 

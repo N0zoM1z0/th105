@@ -87,7 +87,7 @@ public:
     unsigned char pad_185[0x1];
     short hit_stop;
     unsigned char pad_188[0x2f6];
-    unsigned char byte_47e;
+    unsigned char landing_slide;
     unsigned char byte_47f;
     unsigned char pad_480[0x2];
     short spirit;
@@ -116,14 +116,14 @@ public:
     unsigned char pad_656[0x56];
     float field_6ac;
     unsigned char pad_6b0[0x4];
-    int field_6b4;
-    int field_6b8;
-    int field_6bc;
-    int field_6c0;
-    int field_6c4;
-    int field_6c8;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
     unsigned char pad_6cc[0x60];
-    unsigned char byte_72c;
+    unsigned char fighter_category;
     unsigned char pad_72d[0x3];
     short word_730;
     short word_732;
@@ -186,14 +186,14 @@ public:
         event(31);
     }
     __forceinline void idle_motion() {
-        if (!byte_47e) { zero_motion(); return; }
+        if (!landing_slide) { zero_motion(); return; }
         if (velocity_x > 0.0f) {
             velocity_x = static_cast<float>(velocity_x - 0.5);
-            if (velocity_x < 0.0f) { zero_motion(); byte_47e = 0; }
+            if (velocity_x < 0.0f) { zero_motion(); landing_slide = 0; }
         }
         if (velocity_x < 0.0f) {
             velocity_x = static_cast<float>(velocity_x + 0.5);
-            if (velocity_x > 0.0f) { zero_motion(); byte_47e = 0; }
+            if (velocity_x > 0.0f) { zero_motion(); landing_slide = 0; }
         }
     }
     __forceinline void ground_face() {
@@ -203,7 +203,7 @@ public:
     __forceinline void normal_jump(float vx) {
         if (!sequence_index) {
             landing();
-            if (!sequence_index && !byte_47e) zero_motion();
+            if (!sequence_index && !landing_slide) zero_motion();
         }
         if (sequence_index > 0) {
             velocity_y -= acceleration_y;
@@ -212,7 +212,7 @@ public:
             }
         }
         advance();
-        if (entry(1)) { velocity_x = vx; velocity_y = 12.5f; acceleration_y = 0.55f; byte_47e = 0; }
+        if (entry(1)) { velocity_x = vx; velocity_y = 12.5f; acceleration_y = 0.55f; landing_slide = 0; }
     }
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count) {
         spawn(object,
@@ -247,12 +247,12 @@ public:
     }
     __forceinline bool recover_action() {
         if (!advance()) return false;
-        if (byte_72c == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return true; }
-        set_action_and_finalize(0); if (field_6b8 > 0) set_action_and_finalize(1); return false;
+        if (fighter_category == 2) { set_action_and_finalize(700); word_4a8 = 3; word_4ac = 3; return true; }
+        set_action_and_finalize(0); if (input_vertical > 0) set_action_and_finalize(1); return false;
     }
     __forceinline void decelerate(double amount, bool clear) {
         velocity_x = static_cast<float>(velocity_x - amount);
-        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) byte_47e = 0; }
+        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) landing_slide = 0; }
     }
     __forceinline void packet848(float mode, int layer) {
         float p[3] = {0.0f, 0.0f, mode}; spawn(848, position_x, position_y, facing, layer, p, 3);
@@ -284,7 +284,7 @@ public:
         ++word_732;
     }
     __forceinline void ground800() {
-        landing(); if (!field_6c0) byte_750 = 0; fan800(135.0, false);
+        landing(); if (!input_b) byte_750 = 0; fan800(135.0, false);
         if (advance()) set_action_and_finalize(0); if (entry(1)) { set_action_and_finalize(0); return; }
         if (!sequence_index) {
             if (!frame_timer && frame_index == 2 && byte_750) { charge800(); return; }
@@ -382,9 +382,9 @@ public:
             {
                 if (!frame_timer && frame_index == 5) { counter(200, 120); charge_card_gauge(50); }
                 if (!frame_timer && frame_index == 7) {
-                    if (facing * field_6b4 > 0) position_x = static_cast<float>(450 * facing + static_cast<double>(position_x));
-                    if (facing * field_6b4 < 0) position_x = static_cast<float>(position_x - 300 * facing);
-                    if (!field_6b4) position_x = static_cast<float>(250 * facing + static_cast<double>(position_x));
+                    if (facing * input_horizontal > 0) position_x = static_cast<float>(450 * facing + static_cast<double>(position_x));
+                    if (facing * input_horizontal < 0) position_x = static_cast<float>(position_x - 300 * facing);
+                    if (!input_horizontal) position_x = static_cast<float>(250 * facing + static_cast<double>(position_x));
                     if (position_x > 980.0f && facing == 1) position_x = 980.0f;
                     if (position_x < 200.0f && facing == -1) position_x = 200.0f;
                     position_y = yukari_surface(this);
@@ -403,7 +403,7 @@ public:
             if (!frame_timer && frame_index == 2) opening825();
             {
                 if (!frame_timer && frame_index == 5) { counter(200, 120); charge_card_gauge(50); }
-                if (!frame_timer && frame_index == 7) { int input = field_6b4 * facing; if (input > 0) field_740 = 1.0f; else if (input < 0) field_740 = -1.0f; position_y = static_cast<float>(yukari_surface(this) + 600.0); }
+                if (!frame_timer && frame_index == 7) { int input = input_horizontal * facing; if (input > 0) field_740 = 1.0f; else if (input < 0) field_740 = -1.0f; position_y = static_cast<float>(yukari_surface(this) + 600.0); }
             }
         }
         if (sequence_index == 1 && sequence_time == 6) { remaining_hits = 1; ++word_730; }
@@ -514,7 +514,7 @@ TH105_YUKARI_CHECK(skill_index, 0x17c);
 TH105_YUKARI_CHECK(collision_result, 0x180);
 TH105_YUKARI_CHECK(remaining_hits, 0x184);
 TH105_YUKARI_CHECK(hit_stop, 0x186);
-TH105_YUKARI_CHECK(byte_47e, 0x47e);
+TH105_YUKARI_CHECK(landing_slide, 0x47e);
 TH105_YUKARI_CHECK(byte_47f, 0x47f);
 TH105_YUKARI_CHECK(spirit, 0x482);
 TH105_YUKARI_CHECK(pending_time_stop, 0x48a);
@@ -530,13 +530,13 @@ TH105_YUKARI_CHECK(byte_605, 0x605);
 TH105_YUKARI_CHECK(byte_609, 0x609);
 TH105_YUKARI_CHECK(byte_655, 0x655);
 TH105_YUKARI_CHECK(field_6ac, 0x6ac);
-TH105_YUKARI_CHECK(field_6b4, 0x6b4);
-TH105_YUKARI_CHECK(field_6b8, 0x6b8);
-TH105_YUKARI_CHECK(field_6bc, 0x6bc);
-TH105_YUKARI_CHECK(field_6c0, 0x6c0);
-TH105_YUKARI_CHECK(field_6c4, 0x6c4);
-TH105_YUKARI_CHECK(field_6c8, 0x6c8);
-TH105_YUKARI_CHECK(byte_72c, 0x72c);
+TH105_YUKARI_CHECK(input_horizontal, 0x6b4);
+TH105_YUKARI_CHECK(input_vertical, 0x6b8);
+TH105_YUKARI_CHECK(input_a, 0x6bc);
+TH105_YUKARI_CHECK(input_b, 0x6c0);
+TH105_YUKARI_CHECK(input_c, 0x6c4);
+TH105_YUKARI_CHECK(input_d, 0x6c8);
+TH105_YUKARI_CHECK(fighter_category, 0x72c);
 TH105_YUKARI_CHECK(word_730, 0x730);
 TH105_YUKARI_CHECK(word_732, 0x732);
 TH105_YUKARI_CHECK(word_734, 0x734);

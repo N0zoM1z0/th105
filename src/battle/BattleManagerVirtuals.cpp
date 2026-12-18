@@ -76,7 +76,7 @@ int CBattleManager::constant_one_471920()
 
 void CBattleManager::mark_terminal_pending_if_state_not_3_472490(Fighter *fighter)
 {
-    if (fighter->state_72c != 3)
+    if (fighter->fighter_category != 3)
         fighter->terminal_pending_4e9 = 1;
 }
 

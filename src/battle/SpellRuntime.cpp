@@ -60,7 +60,7 @@ void Fighter::advance_fighter_sequence_55c()
 
 unsigned char Fighter::consume_spell_sequence_entry()
 {
-    if (state_72c != 2) {
+    if (fighter_category != 2) {
         return 0;
     }
     if (hand_count <= 0) {

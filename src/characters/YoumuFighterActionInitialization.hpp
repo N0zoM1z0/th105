@@ -44,7 +44,7 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
-    unsigned char field_47e;
+    unsigned char landing_slide;
     unsigned char unknown_47f[0x18a];
     signed char field_609;
     unsigned char unknown_60a[0x126];
@@ -87,7 +87,7 @@ typedef char CheckYoumu_phase_state_180[
 typedef char CheckYoumu_phase_index_184[
     offsetof(YoumuFighterActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckYoumu_field_47e[
-    offsetof(YoumuFighterActionEntryView, field_47e) == 0x47e ? 1 : -1];
+    offsetof(YoumuFighterActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckYoumu_field_609[
     offsetof(YoumuFighterActionEntryView, field_609) == 0x609 ? 1 : -1];
 typedef char CheckYoumu_field_730[

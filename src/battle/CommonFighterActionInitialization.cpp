@@ -11,35 +11,35 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 1:
     case 2:
     case 3:
-        if (field_47e == 0)
+        if (landing_slide == 0)
             zero_motion();
         return;
 
     case 6:
-        if ((field_724&4) || (field_6c8>0 && field_6b8 < 0 && field_6b4 == 0)) {
+        if ((field_724&4) || (input_d>0 && input_vertical < 0 && input_horizontal == 0)) {
             set_action(208);
             return;
         }
-        if (field_47e == 0)
+        if (landing_slide == 0)
             zero_motion();
         acceleration_y = 0;
         return;
 
     case 7:
-        if ((field_724&16) || (field_6c8>0 && field_6b8 < 0 && facing*field_6b4>0))
+        if ((field_724&16) || (input_d>0 && input_vertical < 0 && facing*input_horizontal>0))
             set_action(209);
         else {
-            if (field_47e == 0)
+            if (landing_slide == 0)
                 zero_motion();
             acceleration_y = 0;
         }
         return;
 
     case 8:
-        if ((field_724&8) || (field_6c8>0 && field_6b8 < 0 && facing*field_6b4 < 0))
+        if ((field_724&8) || (input_d>0 && input_vertical < 0 && facing*input_horizontal < 0))
             set_action(210);
         else {
-            if (field_47e == 0)
+            if (landing_slide == 0)
                 zero_motion();
             acceleration_y = 0;
         }
@@ -378,7 +378,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         return;
 
     case 200:
-        field_47e = 1;
+        landing_slide = 1;
         // The target case200 prefix joins the201..203 actual clear/reset tail.
 
     case 201:
@@ -395,7 +395,7 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 210:
     case 211:
     case 212:
-        if (field_47e == 0)
+        if (landing_slide == 0)
             zero_motion();
         acceleration_y = 0;
         return;
@@ -408,7 +408,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         return;
 
     case 223:
-        field_47e = 1;
+        landing_slide = 1;
         zero_motion();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
@@ -652,7 +652,7 @@ void CommonActionEntryView::initialize_common_action_entry()
     case 696:
         remaining_hits = 1;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         zero_motion();
         emit_effect(69, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         pending_time_stop = 15;

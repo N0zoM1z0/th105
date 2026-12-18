@@ -14,7 +14,7 @@ namespace th105 {
 #define PERMITTED ((S(0x13C) > 299 && I(0x180) != 0 && I(0x180) != 3) || S(0x13C) < 300)
 #define OVERRIDE(flag) (S(0x13C) >= 500 && S(0x13C) <= 599 && B(flag) == 0)
 #define COMMAND_OK(key, flag) (window <= command_window(key) || OVERRIDE(flag))
-#define INPUT_SNAPSHOT (reinterpret_cast<Fighter *>(this)->snapshot_6d4)
+#define INPUT_SNAPSHOT (reinterpret_cast<Fighter *>(this)->previous_input)
 #define UP (I(0x6B8) > 0 || INPUT_SNAPSHOT.vertical > 0)
 #define FORWARD (I(0x6B4) * C(0x104) > 0 || INPUT_SNAPSHOT.horizontal * C(0x104) > 0)
 #define BACKWARD (I(0x6B4) * C(0x104) < 0 || INPUT_SNAPSHOT.horizontal * C(0x104) < 0)

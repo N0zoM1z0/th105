@@ -79,7 +79,7 @@ public:
     }
     __forceinline void decelerate(double step, bool clear) {
         velocity_x = static_cast<float>(velocity_x - step);
-        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) byte_47e = 0; }
+        if (velocity_x < 0.0f) { velocity_x = 0.0f; if (clear) landing_slide = 0; }
     }
     __forceinline void spawn_offset(int object, int xoff, double height, float *p, int count, int layer = 1) {
         spawn(object,
@@ -88,16 +88,16 @@ public:
             facing, layer, p, count);
     }
     __forceinline void idle_motion() {
-        if (!byte_47e) {
+        if (!landing_slide) {
             zero_motion();
         } else {
             if (velocity_x > 0.0f) {
                 velocity_x = static_cast<float>(velocity_x - 0.5);
-                if (velocity_x < 0.0f) { zero_motion(); byte_47e = 0; }
+                if (velocity_x < 0.0f) { zero_motion(); landing_slide = 0; }
             }
             if (velocity_x < 0.0f) {
                 velocity_x = static_cast<float>(velocity_x + 0.5);
-                if (velocity_x > 0.0f) { zero_motion(); byte_47e = 0; }
+                if (velocity_x > 0.0f) { zero_motion(); landing_slide = 0; }
             }
         }
     }
@@ -149,8 +149,8 @@ public:
             facing, 1, p, 3);
     }
     __forceinline void steer_cloud(double rate) {
-        velocity_x = static_cast<float>(velocity_x + facing * (field_6b4 * rate));
-        velocity_y = static_cast<float>(velocity_y - field_6b8 * rate);
+        velocity_x = static_cast<float>(velocity_x + facing * (input_horizontal * rate));
+        velocity_y = static_cast<float>(velocity_y - input_vertical * rate);
         if (velocity_x > 10.0f) velocity_x = 10.0f;
         if (velocity_x < -10.0f) velocity_x = -10.0f;
         if (velocity_y > 10.0f) velocity_y = 10.0f;
@@ -314,7 +314,7 @@ public:
     float hit_velocity_x;
     float hit_velocity_y;
     unsigned char unknown_194[0x2ea];
-    signed char byte_47e;
+    signed char landing_slide;
     unsigned char byte_47f;
     unsigned char unknown_480[0x2];
     short spirit;
@@ -343,22 +343,22 @@ public:
     unsigned char unknown_656[0x56];
     float field_6ac;
     unsigned char unknown_6b0[0x4];
-    int field_6b4;
-    int field_6b8;
-    int field_6bc;
-    int field_6c0;
-    int field_6c4;
-    int field_6c8;
+    int input_horizontal;
+    int input_vertical;
+    int input_a;
+    int input_b;
+    int input_c;
+    int input_d;
     unsigned char unknown_6cc[0x10];
     unsigned int uint_6dc;
     unsigned int uint_6e0;
     unsigned int uint_6e4;
     unsigned char unknown_6e8[0xc];
-    unsigned int uint_6f4;
-    unsigned int uint_6f8;
-    unsigned int uint_6fc;
+    unsigned int released_a;
+    unsigned int released_b;
+    unsigned int released_c;
     unsigned char unknown_700[0x2c];
-    unsigned char byte_72c;
+    unsigned char fighter_category;
     unsigned char unknown_72d[0x3];
     short word_730;
     short word_732;
@@ -411,7 +411,7 @@ typedef char check_suika_byte_184[offsetof(SuikaActionStateView, remaining_hits)
 typedef char check_suika_word_186[offsetof(SuikaActionStateView, hit_stop) == 0x186 ? 1 : -1];
 typedef char check_suika_field_18c[offsetof(SuikaActionStateView, hit_velocity_x) == 0x18c ? 1 : -1];
 typedef char check_suika_field_190[offsetof(SuikaActionStateView, hit_velocity_y) == 0x190 ? 1 : -1];
-typedef char check_suika_byte_47e[offsetof(SuikaActionStateView, byte_47e) == 0x47e ? 1 : -1];
+typedef char check_suika_byte_47e[offsetof(SuikaActionStateView, landing_slide) == 0x47e ? 1 : -1];
 typedef char check_suika_byte_47f[offsetof(SuikaActionStateView, byte_47f) == 0x47f ? 1 : -1];
 typedef char check_suika_word_482[offsetof(SuikaActionStateView, spirit) == 0x482 ? 1 : -1];
 typedef char check_suika_word_48c[offsetof(SuikaActionStateView, time_stop) == 0x48c ? 1 : -1];
@@ -427,19 +427,19 @@ typedef char check_suika_byte_609[offsetof(SuikaActionStateView, byte_609) == 0x
 typedef char check_suika_byte_60a[offsetof(SuikaActionStateView, byte_60a) == 0x60a ? 1 : -1];
 typedef char check_suika_byte_655[offsetof(SuikaActionStateView, byte_655) == 0x655 ? 1 : -1];
 typedef char check_suika_field_6ac[offsetof(SuikaActionStateView, field_6ac) == 0x6ac ? 1 : -1];
-typedef char check_suika_field_6b4[offsetof(SuikaActionStateView, field_6b4) == 0x6b4 ? 1 : -1];
-typedef char check_suika_field_6b8[offsetof(SuikaActionStateView, field_6b8) == 0x6b8 ? 1 : -1];
-typedef char check_suika_field_6bc[offsetof(SuikaActionStateView, field_6bc) == 0x6bc ? 1 : -1];
-typedef char check_suika_field_6c0[offsetof(SuikaActionStateView, field_6c0) == 0x6c0 ? 1 : -1];
-typedef char check_suika_field_6c4[offsetof(SuikaActionStateView, field_6c4) == 0x6c4 ? 1 : -1];
-typedef char check_suika_field_6c8[offsetof(SuikaActionStateView, field_6c8) == 0x6c8 ? 1 : -1];
+typedef char check_suika_field_6b4[offsetof(SuikaActionStateView, input_horizontal) == 0x6b4 ? 1 : -1];
+typedef char check_suika_field_6b8[offsetof(SuikaActionStateView, input_vertical) == 0x6b8 ? 1 : -1];
+typedef char check_suika_field_6bc[offsetof(SuikaActionStateView, input_a) == 0x6bc ? 1 : -1];
+typedef char check_suika_field_6c0[offsetof(SuikaActionStateView, input_b) == 0x6c0 ? 1 : -1];
+typedef char check_suika_field_6c4[offsetof(SuikaActionStateView, input_c) == 0x6c4 ? 1 : -1];
+typedef char check_suika_field_6c8[offsetof(SuikaActionStateView, input_d) == 0x6c8 ? 1 : -1];
 typedef char check_suika_uint_6dc[offsetof(SuikaActionStateView, uint_6dc) == 0x6dc ? 1 : -1];
 typedef char check_suika_uint_6e0[offsetof(SuikaActionStateView, uint_6e0) == 0x6e0 ? 1 : -1];
 typedef char check_suika_uint_6e4[offsetof(SuikaActionStateView, uint_6e4) == 0x6e4 ? 1 : -1];
-typedef char check_suika_uint_6f4[offsetof(SuikaActionStateView, uint_6f4) == 0x6f4 ? 1 : -1];
-typedef char check_suika_uint_6f8[offsetof(SuikaActionStateView, uint_6f8) == 0x6f8 ? 1 : -1];
-typedef char check_suika_uint_6fc[offsetof(SuikaActionStateView, uint_6fc) == 0x6fc ? 1 : -1];
-typedef char check_suika_byte_72c[offsetof(SuikaActionStateView, byte_72c) == 0x72c ? 1 : -1];
+typedef char check_suika_uint_6f4[offsetof(SuikaActionStateView, released_a) == 0x6f4 ? 1 : -1];
+typedef char check_suika_uint_6f8[offsetof(SuikaActionStateView, released_b) == 0x6f8 ? 1 : -1];
+typedef char check_suika_uint_6fc[offsetof(SuikaActionStateView, released_c) == 0x6fc ? 1 : -1];
+typedef char check_suika_byte_72c[offsetof(SuikaActionStateView, fighter_category) == 0x72c ? 1 : -1];
 typedef char check_suika_word_730[offsetof(SuikaActionStateView, word_730) == 0x730 ? 1 : -1];
 typedef char check_suika_word_732[offsetof(SuikaActionStateView, word_732) == 0x732 ? 1 : -1];
 typedef char check_suika_word_734[offsetof(SuikaActionStateView, word_734) == 0x734 ? 1 : -1];

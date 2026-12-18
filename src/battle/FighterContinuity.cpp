@@ -226,7 +226,7 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
     signed char threshold_state = 5;
     if (fighter->card_gauge >= 500 &&
         fighter->hand_count < threshold_state &&
-        fighter->state_72c != 2) {
+        fighter->fighter_category != 2) {
         fighter->prepare_next_spell_sequence_entry();
         reinterpret_cast<FighterIndexedEventDispatchView *>(fighter)
             ->dispatch_action_indexed_event(0x24);

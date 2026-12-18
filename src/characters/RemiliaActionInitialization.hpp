@@ -40,7 +40,7 @@ public:
     int collision_result;
     unsigned char remaining_hits;
     unsigned char unknown_185[0x2f9];
-    unsigned char field_47e;
+    unsigned char landing_slide;
     unsigned char unknown_47f[0x2b1];
     short field_730;
     short field_732;
@@ -75,7 +75,7 @@ typedef char CheckRemilia_phase_state_180[
 typedef char CheckRemilia_phase_index_184[
     offsetof(RemiliaActionEntryView, remaining_hits) == 0x184 ? 1 : -1];
 typedef char CheckRemilia_field_47e[
-    offsetof(RemiliaActionEntryView, field_47e) == 0x47e ? 1 : -1];
+    offsetof(RemiliaActionEntryView, landing_slide) == 0x47e ? 1 : -1];
 typedef char CheckRemilia_field_730[
     offsetof(RemiliaActionEntryView, field_730) == 0x730 ? 1 : -1];
 typedef char CheckRemilia_field_732[

@@ -41,7 +41,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     case 321:
     case 322:
     case 323:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -50,7 +50,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         return;
 
     case 302:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -61,7 +61,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         return;
 
     case 304:
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         field_750 = 1;
         remaining_hits = 1;
@@ -103,7 +103,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
         return;
 
     case 320:
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         remaining_hits = 1;
         field_7cd = 1;
@@ -137,7 +137,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 
     case 408:
         velocity_x = 14.0f;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         field_730 = 0;
         velocity_y = 0;
@@ -163,7 +163,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
 
     case 418:
         velocity_x = 14.0f;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         field_730 = 0;
         velocity_y = 0;
@@ -221,7 +221,7 @@ void YoumuFighterActionEntryView::initialize_action_entry()
     }
 
     case 529:
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         field_750 = 1;
         remaining_hits = 1;

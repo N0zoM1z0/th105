@@ -16,8 +16,8 @@ void SuikaControlModeView::update_control_mode()
 {
     --field_768;
     field_724=0; field_728=0;
-    field_6b4=0; field_6b8=0; field_6bc=0; field_6c0=0;
-    field_6c4=0; field_6c8=0; field_6cc=0; field_6d0=0;
+    input_horizontal=0; input_vertical=0; input_a=0; input_b=0;
+    input_c=0; input_d=0; input_ab=0; input_bc=0;
     if (current_action>49 && current_action<150) {
         field_76c=0; field_76a=0; field_766=0; field_768=0; field_764=0;
     }

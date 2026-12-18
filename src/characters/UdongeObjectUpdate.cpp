@@ -2674,7 +2674,7 @@ void UdongeObjectUpdateView::update_action_state()
                     packet[2] = 7.0f;
                     spawn_unparented(856, position_x, position_y, facing, 1, packet, 3);
                 }
-                if ((collision_result == 1 || collision_result == 7) && opponent->byte_72c != 2) opponent->reduce_card_gauge(500);
+                if ((collision_result == 1 || collision_result == 7) && opponent->fighter_category != 2) opponent->reduce_card_gauge(500);
             }
             return;
         }
@@ -2856,7 +2856,7 @@ void UdongeObjectUpdateView::update_action_state()
                     packet[2] = 7.0f;
                     spawn_unparented(856, position_x, position_y, facing, 1, packet, 3);
                 }
-                if ((collision_result == 1 || collision_result == 7) && opponent->byte_72c != 2) {
+                if ((collision_result == 1 || collision_result == 7) && opponent->fighter_category != 2) {
                     opponent->reduce_card_gauge(500);
                     opponent->reduce_card_gauge(500);
                 }

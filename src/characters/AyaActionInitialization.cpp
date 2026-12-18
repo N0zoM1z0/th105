@@ -31,7 +31,7 @@ void AyaActionEntryView::initialize_action_entry()
     case 303:
     case 320:
     case 321:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -39,18 +39,18 @@ void AyaActionEntryView::initialize_action_entry()
         return;
 
     case 302:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         velocity_x = 0;
         remaining_hits = 1;
         field_750 = 1;
         return;
 
     case 304:
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         collision_result = 0;
         zero_motion();
@@ -62,7 +62,7 @@ void AyaActionEntryView::initialize_action_entry()
         velocity_x = 17.5f;
         acceleration_y = 0;
         remaining_hits = 1;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         return;
 
@@ -104,11 +104,11 @@ void AyaActionEntryView::initialize_action_entry()
         return;
 
     case 322:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         velocity_x = 0;
         remaining_hits = 1;
         return;
@@ -149,7 +149,7 @@ void AyaActionEntryView::initialize_action_entry()
     case 408: {
         if (sequence_time == 0 && frame_timer == 0 && frame_index == 0 && sequence_index == 0) {
             velocity_x = 17.5f;
-            field_47e = 0;
+            landing_slide = 0;
             field_730 = 0;
             remaining_hits = 1;
             velocity_y = 0;
@@ -170,7 +170,7 @@ void AyaActionEntryView::initialize_action_entry()
     }
 
     case 409:
-        field_47e = 0;
+        landing_slide = 0;
         acceleration_y = 0.35f;
         field_730 = 0;
         collision_result = 0;
@@ -214,7 +214,7 @@ void AyaActionEntryView::initialize_action_entry()
         acceleration_y = 0;
         field_73c = 25.0f;
         remaining_hits = 1;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         return;
 
@@ -278,7 +278,7 @@ void AyaActionEntryView::initialize_action_entry()
         skill_index = 1;
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         remaining_hits = 1;
         return;
@@ -290,7 +290,7 @@ void AyaActionEntryView::initialize_action_entry()
         skill_index = 255;
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         field_738 = 0;
         remaining_hits = 1;
@@ -300,7 +300,7 @@ void AyaActionEntryView::initialize_action_entry()
         skill_index = 255;
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         return;
 
@@ -311,7 +311,7 @@ void AyaActionEntryView::initialize_action_entry()
         skill_index = 9;
         zero_motion();
         collision_result = 1;
-        field_47e = 0;
+        landing_slide = 0;
         return;
 
     case 540:
@@ -419,7 +419,7 @@ void AyaActionEntryView::initialize_action_entry()
     case 662:
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         remaining_hits = 1;
         return;

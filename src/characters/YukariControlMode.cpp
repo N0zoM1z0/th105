@@ -12,14 +12,14 @@ void YukariControlModeView::update_control_mode()
     --word_768;
     command_724 = 0;
     command_728 = 0;
-    control_6b4 = 0;
-    control_6b8 = 0;
-    control_6bc = 0;
-    control_6c0 = 0;
-    control_6c4 = 0;
-    control_6c8 = 0;
-    control_6cc = 0;
-    control_6d0 = 0;
+    input_horizontal = 0;
+    input_vertical = 0;
+    input_a = 0;
+    input_b = 0;
+    input_c = 0;
+    input_d = 0;
+    input_ab = 0;
+    input_bc = 0;
 
     if (current_action > 49 && current_action < 150) {
         word_76c = 0;

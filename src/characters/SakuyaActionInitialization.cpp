@@ -29,7 +29,7 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 303:
     case 321:
     case 322:
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -39,13 +39,13 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 302:
         zero_motion();
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 1;
         field_750 = 1;
         return;
 
     case 304:
-        field_47e = 0;
+        landing_slide = 0;
         remaining_hits = 2;
         collision_result = 0;
         zero_motion();
@@ -58,7 +58,7 @@ void SakuyaActionEntryView::initialize_action_entry()
             velocity_x = 12.5f;
         }
         acceleration_y = 0;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -95,7 +95,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         return;
 
     case 320:
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 0;
         remaining_hits = 1;
         return;
@@ -126,7 +126,7 @@ void SakuyaActionEntryView::initialize_action_entry()
 
     case 408:
         velocity_x = 12.5f;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         collision_result = 0;
         velocity_y = 0;
@@ -134,7 +134,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         return;
 
     case 409:
-        field_47e = 0;
+        landing_slide = 0;
         acceleration_y = 0.35f;
         field_730 = 0;
         collision_result = 0;
@@ -197,7 +197,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         if (velocity_x < 12.5) {
             velocity_x = 12.5f;
         }
-        if (field_47e == 0) {
+        if (landing_slide == 0) {
             zero_motion();
         }
         collision_result = 0;
@@ -209,7 +209,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         zero_motion();
         remaining_hits = 4;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         return;
 
@@ -218,7 +218,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         zero_motion();
         remaining_hits = 5;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         return;
 
@@ -228,7 +228,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         velocity_y *= 0.25;
         remaining_hits = 4;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         return;
 
@@ -238,7 +238,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         velocity_y *= 0.25;
         remaining_hits = 5;
         collision_result = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         return;
 
@@ -246,7 +246,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         skill_index = 0;
         zero_motion();
         velocity_x = 10.0f;
-        field_47e = 0;
+        landing_slide = 0;
         velocity_y = 10.0f;
         field_730 = 0;
         remaining_hits = 1;
@@ -259,7 +259,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         skill_index = 4;
         zero_motion();
         remaining_hits = 0;
-        field_47e = 0;
+        landing_slide = 0;
         collision_result = 1;
         return;
 
@@ -268,7 +268,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         skill_index = 1;
         zero_motion();
         field_73c = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         field_732 = 0;
         collision_result = 1;
@@ -280,7 +280,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         skill_index = 5;
         zero_motion();
         field_73c = 0;
-        field_47e = 0;
+        landing_slide = 0;
         field_730 = 0;
         field_732 = 0;
         collision_result = 1;
@@ -415,7 +415,7 @@ void SakuyaActionEntryView::initialize_action_entry()
     case 710:
     case 711:
         zero_motion();
-        field_47e = 0;
+        landing_slide = 0;
         return;
 
     case 612:
@@ -447,7 +447,7 @@ void SakuyaActionEntryView::initialize_action_entry()
         field_740 = 0;
         field_730 = 0;
         zero_motion();
-        field_47e = 0;
+        landing_slide = 0;
         return;
 
     case 722:

@@ -41,7 +41,7 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
 
     FighterActionView *action =
         reinterpret_cast<FighterActionView *>(fighter);
-    if (fighter->field_6b0 == 0 && fighter->state_72c == 3) {
+    if (fighter->input_binding == 0 && fighter->fighter_category == 3) {
         switch (*reinterpret_cast<int *>(
             reinterpret_cast<unsigned char *>(g_battle_input_gate) +
             0x28)) {
@@ -69,13 +69,13 @@ void __fastcall update_common_fighter_state_window(void *raw_fighter)
         }
     }
 
-    if (fighter->field_6b4 != 0 &&
-        (fighter->field_6c8 | fighter->field_6c4 |
-         fighter->field_6c0 | fighter->field_6bc) != 0) {
+    if (fighter->input_horizontal != 0 &&
+        (fighter->input_d | fighter->input_c |
+         fighter->input_b | fighter->input_a) != 0) {
         fighter->limit = 0;
         update_fighter_facing_from_other_x(fighter);
         if (static_cast<signed char>(fighter->facing) *
-                fighter->field_6b4 > 0) {
+                fighter->input_horizontal > 0) {
             action->set_action(0xb4);
             return;
         }
