@@ -2,7 +2,7 @@
 #include "battle/GameMode.hpp"
 #include "config/ScoreData.hpp"
 #include "input/InputSelection.hpp"
-#include "ui/PlayerSlotRecord.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 
 #include <deque>
 

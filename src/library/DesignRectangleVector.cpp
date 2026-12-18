@@ -1,5 +1,5 @@
 #include "engine/TextureHandleValue.hpp"
-#include "ui/DesignTextureRectangle.hpp"
+#include "ui/design/DesignTextureRectangle.hpp"
 #include <vector>
 
 // Native COFF providers for the loader's std::vector construction and cleanup.

@@ -1,7 +1,7 @@
 #include "battle/BattleScenes.hpp"
 #include "input/InputSelection.hpp"
 #include "input/InputManager.hpp"
-#include "ui/UiSelectionState.hpp"
+#include "ui/select/UiSelectionState.hpp"
 #include "network/NetworkSession.hpp"
 
 namespace th105 {

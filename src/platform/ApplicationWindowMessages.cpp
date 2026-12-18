@@ -1,6 +1,6 @@
 #include "platform/ApplicationState.hpp"
 #include "engine/D3DBackend.hpp"
-#include "ui/ProfileImeRuntime.cpp"
+#include "ui/profile/ProfileImeRuntime.cpp"
 namespace th105 {
 extern "C" __declspec(dllimport) long __stdcall DefWindowProcA(void *,unsigned,unsigned,long);
 extern "C" __declspec(dllimport) void __stdcall PostQuitMessage(int);

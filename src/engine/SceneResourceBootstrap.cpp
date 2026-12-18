@@ -12,9 +12,9 @@
 #include "battle/BattleBaseEffectLifetime.hpp"
 #include "battle/fighter/CharacterPolicyMaps.hpp"
 #include "config/ScoreData.hpp"
-#include "ui/ConfigAudioHelpers.hpp"
+#include "ui/menu/ConfigAudioHelpers.hpp"
 #include "ui/CommonSpellResources.hpp"
-#include "ui/ProfileUiInfrastructure.hpp"
+#include "ui/profile/ProfileUiInfrastructure.hpp"
 #include "audio/BgmService.hpp"
 
 namespace th105 {

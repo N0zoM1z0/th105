@@ -5,7 +5,7 @@ Original Japanese v1.06a target SHA-256:
 
 ## Source
 
-New ui/Gage.hpp declares actual global CGage deriving from existing CSprite,
+New ui/design/Gage.hpp declares actual global CGage deriving from existing CSprite,
 CSpriteBase and IColor. Its A4 extent, UV spans at 94/98, mode at 9C and owned
 value pointer atA0 are retained. The existing float-returning GageValueView
 interface moves unchanged into this header. Its nominal name remains a view.

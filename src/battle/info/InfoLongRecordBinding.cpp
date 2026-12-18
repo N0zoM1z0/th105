@@ -1,5 +1,5 @@
 #include "battle/info/InfoLongRecordRuntime.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 namespace th105 {
 extern DesignTextureHandle g_common_spell_extra_handle;

@@ -3,7 +3,7 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
 
 [[sources]]
-path = "src/ui/DesignBaseLifetime.hpp"
+path = "src/ui/design/DesignBaseLifetime.hpp"
 sha256 = "9409496b427ab914802807776f82b32c57fa95e447f67c60780a2214c58160d5"
 
 [[sources]]
@@ -11,19 +11,19 @@ path = "src/engine/ColorInterface.hpp"
 sha256 = "71db76e78b423b322a52fe5d0b64559238fdb1fc33170b1f2954d7efd051b093"
 
 [[sources]]
-path = "src/ui/SelectConstructor.cpp"
+path = "src/ui/select/SelectConstructor.cpp"
 sha256 = "4386c73c661ac3d53b25b4a597cfc42ae3768a9e24cf75e9f848de8651832df7"
 
 [[sources]]
-path = "src/ui/SelectConstructor.hpp"
+path = "src/ui/select/SelectConstructor.hpp"
 sha256 = "2a802354bf7163de941d5f1a68951a72cc96889fc27582f03bb999ba22b98062"
 
 [[sources]]
-path = "src/ui/SelectSetupState.hpp"
+path = "src/ui/select/SelectSetupState.hpp"
 sha256 = "7035a226c07ef08fc11342c4dee85aea4ef547b3ee4f00a6869921463053ae6b"
 
 [[sources]]
-path = "src/ui/Tile.hpp"
+path = "src/ui/design/Tile.hpp"
 sha256 = "8539250fb22377018429cbd006dec8f66259ab78b74e9819634a76115fce560f"
 
 [[sources]]
@@ -35,7 +35,7 @@ path = "src/engine/Sprite.hpp"
 sha256 = "12a303e79f588e03be57d8571754ebbfe26c7b7a0217cf2f24d2d17a48cb95c3"
 
 [[sources]]
-path = "src/ui/GuideOverlay.hpp"
+path = "src/ui/design/GuideOverlay.hpp"
 sha256 = "695e3765d66c1de43d8325f6ca4e5c706bb271a759bae4da895059b36b12452b"
 
 [[anchors]]

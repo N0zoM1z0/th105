@@ -5,7 +5,7 @@
 #include "engine/D3DBackend.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
-#include "ui/Fade.hpp"
+#include "ui/scene/Fade.hpp"
 #include "audio/DirectSound.hpp"
 #include "assets/PaletteData.hpp"
 #include <string.h>

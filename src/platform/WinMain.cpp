@@ -1,7 +1,7 @@
 #include <windows.h>
 #include <string.h>
 #include "platform/ApplicationState.hpp"
-#include "ui/Fade.hpp"
+#include "ui/scene/Fade.hpp"
 #include "engine/SceneManager.hpp"
 
 namespace th105 {

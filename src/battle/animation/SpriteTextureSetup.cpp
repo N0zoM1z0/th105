@@ -1,5 +1,5 @@
 #include "SpriteTextureSetup.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 namespace th105 {
 // This helper and every call to it belong to this TU. VC8 privately passes

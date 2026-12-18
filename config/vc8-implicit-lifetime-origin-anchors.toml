@@ -3,11 +3,11 @@ target_sha256 = "56350024879199861579c11b0e1c67b9590e10a8d40cd5996b109deec9afca7
 compiler_sha256 = "71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c"
 
 [[sources]]
-path = "src/ui/FileListFinalize.cpp"
+path = "src/ui/replay/FileListFinalize.cpp"
 sha256 = "5a7d1f41a1359ec13bf8b94557625c8347406c0827fd53c3e3c760691cad3366"
 
 [[sources]]
-path = "src/ui/Tile.hpp"
+path = "src/ui/design/Tile.hpp"
 sha256 = "8539250fb22377018429cbd006dec8f66259ab78b74e9819634a76115fce560f"
 
 [[sources]]
@@ -28,11 +28,11 @@ path = "src/characters/TObjectManagerBase.hpp"
 sha256 = "fa842b74a8cd4fb70d3b813a63ecdb0e10c3178afe3e7f44f2c19e4a3c25277c"
 
 [[sources]]
-path = "src/ui/ResultList.cpp"
+path = "src/ui/menu/ResultList.cpp"
 sha256 = "78c8c44c749c731df75147f650c4addbf6138dda12a602de685f079ff527228f"
 
 [[sources]]
-path = "src/ui/ResultMenu.hpp"
+path = "src/ui/menu/ResultMenu.hpp"
 sha256 = "4d540e398e4b4027c0effa018644f36fed4f618a2c8fc217462f214258c094b6"
 
 [[sources]]

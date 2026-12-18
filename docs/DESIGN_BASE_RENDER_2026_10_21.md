@@ -59,7 +59,7 @@ package-archive lifecycle functions. No unrelated ordinary COFF unit changed.
 
 ## Durable state and remaining unknowns
 
-`src/ui/DesignBaseRender.cpp` and `gpt-web-design-base-render` are selected.
+`src/ui/design/DesignBaseRender.cpp` and `gpt-web-design-base-render` are selected.
 The function, origin, mapping, implementation and exact ledgers record one
 new complete function/135 bytes. All 198 predecessor origin-rule selections
 are unchanged and disjoint; no broad anchor replay or cold aggregate claim is

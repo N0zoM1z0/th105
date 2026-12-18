@@ -1,4 +1,4 @@
-#include "ui/PlayerSlotRecord.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 #include "engine/CriticalSectionWrapper.hpp"
 #include "input/InputSelection.hpp"
 #include "NetworkAckInfoPacket.hpp"

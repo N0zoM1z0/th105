@@ -1,7 +1,7 @@
 #include "InfoManagerResources.hpp"
 #include "battle/collision/Collision.hpp"
-#include "../ui/DesignBaseLifetime.hpp"
-#include "../ui/UiPrimitives.hpp"
+#include "../../ui/design/DesignBaseLifetime.hpp"
+#include "../../ui/design/UiPrimitives.hpp"
 
 namespace th105 {
 

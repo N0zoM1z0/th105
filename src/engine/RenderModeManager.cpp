@@ -1,6 +1,6 @@
 #include "RenderModeManager.hpp"
 
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 #include <string.h>
 

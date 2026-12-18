@@ -1,5 +1,5 @@
 #include "input/MenuInputRuntime.hpp"
-#include "ui/SceneTransitionState.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
 
 namespace th105 {
 void __cdecl update_profile_ui_selection();

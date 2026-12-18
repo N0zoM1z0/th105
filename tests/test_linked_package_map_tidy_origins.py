@@ -33,7 +33,7 @@ class PackageMapTidyContractTests(unittest.TestCase):
                 g.validate_spec(spec, self.rows, self.unit, self.sha)
 
     def test_wrong_build_context_rejected(self):
-        for key, value in [('source', 'src/ui/MenuResult.cpp'), ('enable_gs', False), ('link_runtime', 'import')]:
+        for key, value in [('source', 'src/ui/menu/MenuResult.cpp'), ('enable_gs', False), ('link_runtime', 'import')]:
             unit = copy.deepcopy(self.unit)
             unit[key] = value
             with self.assertRaises(ValueError):

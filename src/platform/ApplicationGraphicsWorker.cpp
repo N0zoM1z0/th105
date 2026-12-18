@@ -3,7 +3,7 @@
 #include "platform/ApplicationState.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "engine/SceneBase.hpp"
-#include "ui/Fade.hpp"
+#include "ui/scene/Fade.hpp"
 
 namespace th105 {
 extern "C" __declspec(dllimport) void *__stdcall CreateEventA(void *, int, int, const char *);

@@ -3,7 +3,7 @@
 #include "assets/FileReaderOperations.hpp"
 #include "assets/PatFileReaderOwner.hpp"
 #include "assets/PaletteData.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 #include <deque>
 #include <list>
 #include <map>

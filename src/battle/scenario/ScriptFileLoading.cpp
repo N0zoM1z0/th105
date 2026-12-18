@@ -72,7 +72,7 @@ bool CScript::load(const char *path, int option)
 #include "assets/BitmapTextureLoading.cpp"
 
 // Loader and texture roots share these real reader/bitmap providers.
-#include "ui/DesignBaseLoadLinked.cpp"
+#include "ui/design/DesignBaseLoadLinked.cpp"
 #endif
 
 // The real loader and opener share the private package-index lookup.

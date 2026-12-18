@@ -1,5 +1,5 @@
 #include "InfoManager.hpp"
-#include "ui/CNumberRuntime.hpp"
+#include "ui/design/CNumberRuntime.hpp"
 
 namespace th105 {
 

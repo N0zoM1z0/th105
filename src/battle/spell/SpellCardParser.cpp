@@ -1,7 +1,7 @@
 #include "battle/spell/SpellData.hpp"
 #include "assets/CsvContext.hpp"
 #include "assets/TextFontOwner.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 extern template __declspec(noinline) std::string &std::string::assign(const char *, std::size_t);
 

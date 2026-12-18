@@ -4,7 +4,7 @@
 #include "battle/animation/PatResourceContracts.hpp"
 #include "battle/spell/SpellData.hpp"
 
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 #include <deque>
 

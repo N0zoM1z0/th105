@@ -2,7 +2,7 @@
 #include "EffectManager.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "EventEffectState.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 #include <deque>
 #include <map>

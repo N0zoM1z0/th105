@@ -56,7 +56,7 @@ exact credit.
 
 ## State and reproduction
 
-`src/ui/DesignBaseCleanup.cpp` and its focused unit are source-present.
+`src/ui/design/DesignBaseCleanup.cpp` and its focused unit are source-present.
 The new positive authored rule pins the complete target body and vtable cell.
 All 198 predecessor origin selectors remain unchanged and disjoint; the new
 bounded witnesses pass. No shared header, existing unit, relocation ledger or

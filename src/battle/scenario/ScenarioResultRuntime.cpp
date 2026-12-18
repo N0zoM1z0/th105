@@ -1,6 +1,6 @@
 #include "ScenarioData.hpp"
-#include "ui/ProfileUiInfrastructure.hpp"
-#include "ui/Title.hpp"
+#include "ui/profile/ProfileUiInfrastructure.hpp"
+#include "ui/scene/Title.hpp"
 
 namespace th105 {
 

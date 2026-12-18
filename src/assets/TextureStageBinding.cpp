@@ -1,7 +1,7 @@
 // JP1.06a texture-stage binder404DF0; canonical equality remains pending.
 // docs/TEXTURE_STAGE_BINDING_2026_10_21.md.
 #include "engine/D3DBackend.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 namespace th105 {
 // Device is the +0x20 member of the exact-backed D3D backend aggregate.

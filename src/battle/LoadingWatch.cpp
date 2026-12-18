@@ -1,9 +1,9 @@
-#include "ui/LoadingWatch.hpp"
+#include "ui/scene/LoadingWatch.hpp"
 
 #include "GameMode.hpp"
 #include "input/Input.hpp"
 #include "input/InputSelection.hpp"
-#include "ui/SceneTransitionState.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
 
 namespace th105 {
 

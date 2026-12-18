@@ -3,8 +3,8 @@
 #include "engine/RenderModeManager.hpp"
 #include "engine/SceneBase.hpp"
 #include "engine/SceneManager.hpp"
-#include "ui/Fade.hpp"
-#include "ui/ProfileMenuControllerRuntime.hpp"
+#include "ui/scene/Fade.hpp"
+#include "ui/profile/ProfileMenuControllerRuntime.hpp"
 
 struct HWND__;
 namespace th105 {

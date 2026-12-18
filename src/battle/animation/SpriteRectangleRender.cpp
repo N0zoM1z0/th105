@@ -1,6 +1,6 @@
 #include "battle/animation/EffectSprite.hpp"
 #include "engine/RenderModeManager.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 using th105::g_title_resource_manager;
 using th105::g_render_mode_manager;
 void CSprite::render_rectangle(float left,float top,float right,float bottom)

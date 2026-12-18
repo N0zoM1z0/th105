@@ -2,8 +2,8 @@
 #include "battle/effects/EffectManager.hpp"
 #include "battle/animation/EffectSprite.hpp"
 #include "battle/effects/EventEffectState.hpp"
-#include "ui/Title.hpp"
-#include "ui/DesignBaseLifetime.hpp"
+#include "ui/scene/Title.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
 #include "battle/animation/SpriteTextureSetup.hpp"
 
 #include <deque>

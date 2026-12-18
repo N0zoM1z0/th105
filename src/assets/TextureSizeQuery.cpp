@@ -1,5 +1,5 @@
 #include "engine/D3DTextureQuery.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 #include "ResourceHandleLookupRuntime.hpp"
 
 namespace th105 {

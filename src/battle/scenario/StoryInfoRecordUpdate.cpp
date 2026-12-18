@@ -1,5 +1,5 @@
 #include "battle/info/InfoManagerResources.hpp"
-#include "ui/UiPrimitives.hpp"
+#include "ui/design/UiPrimitives.hpp"
 #include "battle/collision/Collision.hpp"
 // Exact 323-byte Story HUD update; see docs/STORY_INFO_SOURCE_2026_11_03.md.
 namespace th105 {

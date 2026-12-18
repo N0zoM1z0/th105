@@ -1,5 +1,5 @@
 #include "battle/spell/SpellData.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 namespace th105 {
 

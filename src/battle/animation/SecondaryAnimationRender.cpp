@@ -1,7 +1,7 @@
 #include "SecondaryAnimationRender.hpp"
 #include "battle/GlobalBattlePairState.hpp"
 #include "engine/RenderModeManager.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 #include <stddef.h>
 

@@ -1,7 +1,7 @@
 #include "SystemEffectObject.hpp"
 #include "engine/RenderModeManager.hpp"
 
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 SystemEffectObjectBase::~SystemEffectObjectBase()
 {

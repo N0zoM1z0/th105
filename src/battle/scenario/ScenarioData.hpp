@@ -2,9 +2,9 @@
 
 #include "ScriptCommandRegistry.hpp"
 #include "battle/effects/SystemEffectManager.hpp"
-#include "ui/DesignBaseLifetime.hpp"
-#include "ui/UiPrimitives.hpp"
-#include "ui/Tile.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
+#include "ui/design/UiPrimitives.hpp"
+#include "ui/design/Tile.hpp"
 #include "assets/TextFontOwner.hpp"
 
 #include <list>

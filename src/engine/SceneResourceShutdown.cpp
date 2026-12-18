@@ -2,11 +2,11 @@
 #include <windows.h>
 #include <string>
 #include <stddef.h>
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 #include "ui/CommonSpellResources.hpp"
-#include "ui/PlayerSlotRecord.hpp"
-#include "ui/ProfileUiInfrastructure.hpp"
-#include "ui/SceneTransitionState.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
+#include "ui/profile/ProfileUiInfrastructure.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
 #include "config/GameConfig.hpp"
 #include "config/ScoreData.hpp"
 #include "battle/BattleBaseEffectLifetime.hpp"

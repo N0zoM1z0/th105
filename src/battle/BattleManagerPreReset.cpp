@@ -1,7 +1,7 @@
 #include "battle/BattleManagerVirtuals.hpp"
 #include "battle/BattleController.hpp"
 #include "battle/GameMode.hpp"
-#include "ui/MenuPractice.hpp"
+#include "ui/menu/MenuPractice.hpp"
 #include <new>
 
 namespace th105 {

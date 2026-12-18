@@ -3,7 +3,7 @@
 `CMenuBattle` at `0x00440B50` matches all **800 body bytes**, plus **57 bytes
 of cleanup code and 60 bytes of EH metadata**. Compile the real constructor
 and `CDesignBase::bind_object_alt` together through
-`src/ui/BattleMenuConstructorContext.cpp`. VC8 keeps the call outlined but
+`src/ui/menu/BattleMenuConstructorContext.cpp`. VC8 keeps the call outlined but
 can see the binder does not unwind, so it reuses the saved receiver slot.
 No exception specification was added.
 

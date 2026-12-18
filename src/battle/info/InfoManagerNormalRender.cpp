@@ -3,7 +3,7 @@
 #include "battle/info/InfoManager.hpp"
 #include "engine/RenderModeManager.hpp"
 #include "input/InputSelection.hpp"
-#include "ui/UiPrimitives.hpp"
+#include "ui/design/UiPrimitives.hpp"
 
 #include <string>
 #include <string.h>

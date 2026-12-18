@@ -1,7 +1,7 @@
 #include "battle/background/BackgroundDerived.hpp"
 #include "battle/animation/SpriteTextureSetup.hpp"
-#include "ui/DesignBaseLifetime.hpp"
-#include "ui/Title.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
+#include "ui/scene/Title.hpp"
 extern "C" __declspec(dllimport) int __cdecl wsprintfA(char *,const char *,...);
 namespace th105 {
 BG02::BG02() : BackgroundBase()

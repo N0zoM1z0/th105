@@ -1,5 +1,5 @@
 #include "battle/effects/SystemEffectManager.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 namespace th105 {
 template <>
 SystemEffectObject *SystemEffectManager< ::SystemEffectObject>::spawn(const char *path, short mode, float x, float y)

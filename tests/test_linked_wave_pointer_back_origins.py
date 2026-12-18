@@ -21,7 +21,7 @@ class WavePointerBackTests(unittest.TestCase):
             s=copy.deepcopy(self.spec);s['anchors'][0][k]=v
             with self.assertRaises(ValueError):self.check(spec=s)
     def test_context(self):
-        for k,v in [('source','src/ui/TitleResourceLoad.cpp'),('enable_gs',False),('link_runtime','import'),('link_xiph_sdk',False)]:
+        for k,v in [('source','src/ui/scene/TitleResourceLoad.cpp'),('enable_gs',False),('link_runtime','import'),('link_xiph_sdk',False)]:
             u=copy.deepcopy(self.unit);u[k]=v
             with self.assertRaises(ValueError):self.check(unit=u)
     def test_source_closure(self):

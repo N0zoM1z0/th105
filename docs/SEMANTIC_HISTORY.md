@@ -582,7 +582,10 @@ replay exact.
 The 202 files that belong to one fighter moved to `src/characters/<name>/`
 and 288 battle files to `src/battle/{animation,background,collision,effects,
 fighter,info,input,scenario,spell}/`; the battle flow (`BattleManager*`,
-`BattleController*`, rounds, scenes) stays in `src/battle`.
+`BattleController*`, rounds, scenes) stays in `src/battle`. The UI sources
+moved to `src/ui/{connect,design,menu,profile,replay,scene,select}/`.
+Units do not search `src/ui`, so an include that only resolved through it
+(`"../engine/SceneBase.hpp"` from a moved header) is now spelled from `src`.
 `scripts/semantic/rename_file.py` moves a file with its includes and every
 path in config, docs, scripts and tests.
 

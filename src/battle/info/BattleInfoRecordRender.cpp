@@ -1,8 +1,8 @@
 #include "InfoManagerResources.hpp"
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
-#include "../engine/RenderModeManager.hpp"
-#include "../ui/UiPrimitives.hpp"
+#include "engine/RenderModeManager.hpp"
+#include "../../ui/design/UiPrimitives.hpp"
 
 #include <deque>
 

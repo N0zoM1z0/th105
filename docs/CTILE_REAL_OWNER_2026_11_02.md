@@ -30,7 +30,7 @@ and calling convention.
 
 ## Scope and native identity
 
-`src/ui/Tile.hpp` declares the actual global CTile, directly derived from the
+`src/ui/design/Tile.hpp` declares the actual global CTile, directly derived from the
 existing CSpriteBase and IColor, with nine float fields at 80..A0 and sizeA4.
 Native vtable 6C0718 has exactly four inherited slots: scalar 40AE80,
 set_color40AC50, vertex_colors40AC70 and multiply_color40AC90. The word at

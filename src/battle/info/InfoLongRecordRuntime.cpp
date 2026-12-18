@@ -1,5 +1,5 @@
 #include "InfoLongRecordRuntime.hpp"
-#include "../engine/RenderModeManager.hpp"
+#include "engine/RenderModeManager.hpp"
 
 namespace th105 {
 

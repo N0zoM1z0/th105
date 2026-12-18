@@ -1,7 +1,7 @@
 #pragma once
 
-#include "ui/DesignBaseLifetime.hpp"
-#include "ui/DesignObjects.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
+#include "ui/design/DesignObjects.hpp"
 #include <deque>
 #include <stddef.h>
 

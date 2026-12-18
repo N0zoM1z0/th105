@@ -1,7 +1,7 @@
 #include "InfoManagerResources.hpp"
 
 #include <new>
-#include "../ui/CNumberRuntime.hpp"
+#include "../../ui/design/CNumberRuntime.hpp"
 
 namespace th105 {
 

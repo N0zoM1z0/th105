@@ -11,11 +11,11 @@ path = "src/config/ScoreData.hpp"
 sha256 = "4ed3fbc4caf0661b88aa29b14df5ab04719a3ca14647739ea68f877572387fef"
 
 [[sources]]
-path = "src/ui/PlayerSlotRecord.hpp"
+path = "src/ui/profile/PlayerSlotRecord.hpp"
 sha256 = "3b15f1054f1e42744d4ee85635a8e6969cc9570b1aa043fcb197f7abd7543277"
 
 [[sources]]
-path = "src/ui/ProfileDeckResourceLifetime.hpp"
+path = "src/ui/profile/ProfileDeckResourceLifetime.hpp"
 sha256 = "219a01f5035ba61eb0ed675ac468bebf86bb5561239304299a0ed3d03de8e5a8"
 
 [[sources]]

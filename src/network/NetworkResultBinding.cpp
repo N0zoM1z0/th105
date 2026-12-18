@@ -1,5 +1,5 @@
 #include "NetworkSessionResultView.hpp"
-#include "ui/PlayerSlotRecord.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 
 namespace th105 {
 

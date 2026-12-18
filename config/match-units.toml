@@ -440,7 +440,7 @@ rel32_targets = ["?update_first@GlobalBattlePairState@th105@@QAEXXZ=0x00426BB0"]
 
 [units.cross-v106a-menu-cursor]
 kind = "probe"
-source = "src/ui/MenuCursor.cpp"
+source = "src/ui/menu/MenuCursor.cpp"
 object = "build/match-units/CrossV106a_MenuCursor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2223,7 +2223,7 @@ rel32_targets = [
 
 [units.cross-v106a-menu-select-update]
 kind = "probe"
-source = "src/ui/MenuSelect.cpp"
+source = "src/ui/select/MenuSelect.cpp"
 object = "build/match-units/CrossV106a_MenuSelectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2318,7 +2318,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-state-six]
 kind = "probe"
-source = "src/ui/ProfileMenuRename.cpp"
+source = "src/ui/profile/ProfileMenuRename.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuStateSix.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -2383,7 +2383,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-menu-ctor]
 kind = "probe"
-source = "src/ui/ProfileMenu.cpp"
+source = "src/ui/profile/ProfileMenu.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuCtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -2416,7 +2416,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-menu-render]
 kind = "probe"
-source = "src/ui/ProfileMenu.cpp"
+source = "src/ui/profile/ProfileMenu.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2477,7 +2477,7 @@ dir32_targets = ["?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th1
 
 [units.cross-v106a-guide-overlay]
 kind = "probe"
-source = "src/ui/GuideOverlay.cpp"
+source = "src/ui/design/GuideOverlay.cpp"
 object = "build/match-units/CrossV106a_GuideOverlay.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -2511,7 +2511,7 @@ dir32_targets = [
 
 [units.cross-v106a-menu-select-family]
 kind = "probe"
-source = "src/ui/MenuSelect.cpp"
+source = "src/ui/select/MenuSelect.cpp"
 object = "build/match-units/CrossV106a_MenuSelectFamily.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -2586,7 +2586,7 @@ dir32_targets = [
 
 [units.cross-v106a-result-list-ctor]
 kind = "probe"
-source = "src/ui/ResultList.cpp"
+source = "src/ui/menu/ResultList.cpp"
 object = "build/match-units/CrossV106a_ResultList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2731,7 +2731,7 @@ rel32_targets = ["?create_collision_list_sentinel@th105@@YAPAXXZ=0x00435E50"]
 
 [units.cross-v106a-title-scene-exit]
 kind = "probe"
-source = "src/ui/Title.cpp"
+source = "src/ui/scene/Title.cpp"
 object = "build/match-units/CrossV106a_TitleSceneExit.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2747,7 +2747,7 @@ rel32_targets = [
 
 [units.cross-v106a-select-scenario-scene-exit]
 kind = "probe"
-source = "src/ui/SelectScenarioHooks.cpp"
+source = "src/ui/select/SelectScenarioHooks.cpp"
 object = "build/match-units/CrossV106a_SelectScenarioSceneExit.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2884,7 +2884,7 @@ dir32_targets = [
 
 [units.cross-v106a-select-scenario-apply]
 kind = "probe"
-source = "src/ui/SelectScenarioPreview.cpp"
+source = "src/ui/select/SelectScenarioPreview.cpp"
 object = "build/match-units/CrossV106a_SelectScenarioApply.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -2908,7 +2908,7 @@ dir32_targets = [
 
 [units.cross-v106a-title-dtor]
 kind = "probe"
-source = "src/ui/Title.cpp"
+source = "src/ui/scene/Title.cpp"
 object = "build/match-units/CrossV106a_TitleDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -2939,7 +2939,7 @@ rel32_targets = [
 
 [units.cross-v106a-title-scene-enter]
 kind = "probe"
-source = "src/ui/Title.cpp"
+source = "src/ui/scene/Title.cpp"
 object = "build/match-units/CrossV106a_TitleSceneEnter.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -2976,7 +2976,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.cross-v106a-menu-result-update]
 kind = "probe"
-source = "src/ui/MenuResult.cpp"
+source = "src/ui/menu/MenuResult.cpp"
 object = "build/match-units/CrossV106a_MenuResultUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -3025,7 +3025,7 @@ dir32_targets = [
 
 [units.cross-v106a-collision-list-sentinel]
 kind = "probe"
-source = "src/ui/ReplayMenuLifetime.cpp"
+source = "src/ui/replay/ReplayMenuLifetime.cpp"
 object = "build/match-units/CrossV106a_CollisionListSentinel.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -3221,7 +3221,7 @@ symbol_base = "copy_session_field_6c8_if_unset"
 
 [units.cross-v106a-menu-result-render-dtor]
 kind = "probe"
-source = "src/ui/MenuResult.cpp"
+source = "src/ui/menu/MenuResult.cpp"
 object = "build/match-units/CrossV106a_MenuResultRenderDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -3266,7 +3266,7 @@ dir32_targets = [
 
 [units.cross-v106a-select-scenario-dtor]
 kind = "probe"
-source = "src/ui/SelectScenario.cpp"
+source = "src/ui/select/SelectScenario.cpp"
 object = "build/match-units/CrossV106a_SelectScenarioDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -3300,7 +3300,7 @@ rel32_targets = [
 
 [units.cross-v106a-menu-select-player-assignment]
 kind = "probe"
-source = "src/ui/MenuSelectPlayer.cpp"
+source = "src/ui/select/MenuSelectPlayer.cpp"
 object = "build/match-units/CrossV106a_MenuSelectPlayerAssignment.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -3356,7 +3356,7 @@ dir32_targets = ["?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th1
 
 [units.cross-v106a-title-menu-wave]
 kind = "probe"
-source = "src/ui/Title.cpp"
+source = "src/ui/scene/Title.cpp"
 object = "build/match-units/CrossV106a_TitleMenuWave.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -3392,7 +3392,7 @@ dir32_targets = [
 
 [units.cross-v106a-ui-scalar-deleting-dtors]
 kind = "probe"
-source = "src/ui/MenuResult.cpp"
+source = "src/ui/menu/MenuResult.cpp"
 object = "build/match-units/CrossV106a_MenuResultScalarDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -3408,7 +3408,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-menu-scalar-dtor]
 kind = "probe"
-source = "src/ui/ProfileMenu.cpp"
+source = "src/ui/profile/ProfileMenu.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuScalarDtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -5070,7 +5070,7 @@ dir32_targets = ["?g_shared_event_state@th105@@3USharedEventState@1@A=?g_global_
 
 [units.cross-v106a-ui-selection-state]
 kind = "probe"
-source = "src/ui/UiSelectionState.cpp"
+source = "src/ui/select/UiSelectionState.cpp"
 object = "build/match-units/CrossV106a_UiSelectionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5096,7 +5096,7 @@ dir32_targets = [
 
 [units.cross-v106a-menu-render-cursor]
 kind = "probe"
-source = "src/ui/MenuRenderCursor.cpp"
+source = "src/ui/menu/MenuRenderCursor.cpp"
 object = "build/match-units/CrossV106a_MenuRenderCursor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -5384,7 +5384,7 @@ dir32_targets = [
 
 [units.cross-v106a-scene-transition-state]
 kind = "probe"
-source = "src/ui/SceneTransitionState.cpp"
+source = "src/ui/scene/SceneTransitionState.cpp"
 object = "build/match-units/CrossV106a_SceneTransitionState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -6917,7 +6917,7 @@ symbol_base = "?set_sampler_state@RenderModeManager@th105@@QAEJIII@Z"
 
 [units.exact-first-logo-owner]
 kind = "probe"
-source = "src/ui/Logo.cpp"
+source = "src/ui/scene/Logo.cpp"
 object = "build/match-units/ExactFirst_LogoOwner.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -6975,7 +6975,7 @@ dir32_targets = [
 
 [units.exact-first-loading-scene]
 kind = "probe"
-source = "src/ui/LoadingScene.cpp"
+source = "src/ui/scene/LoadingScene.cpp"
 object = "build/match-units/ExactFirst_LoadingScene.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -7042,7 +7042,7 @@ dir32_targets = [
 
 [units.cross-v106a-render-scene-consumers]
 kind = "probe"
-source = "src/ui/RenderSceneConsumers.cpp"
+source = "src/ui/scene/RenderSceneConsumers.cpp"
 object = "build/match-units/CrossV106a_RenderSceneConsumers.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -7254,7 +7254,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-menu-state-four-five]
 kind = "probe"
-source = "src/ui/ProfileMenuCopyDelete.cpp"
+source = "src/ui/profile/ProfileMenuCopyDelete.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuState45.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -7300,7 +7300,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-menu-dispatch]
 kind = "probe"
-source = "src/ui/ProfileMenuUpdate.cpp"
+source = "src/ui/profile/ProfileMenuUpdate.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuDispatch.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -7322,7 +7322,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-confirmation]
 kind = "probe"
-source = "src/ui/ProfileMenuMessage.cpp"
+source = "src/ui/profile/ProfileMenuMessage.cpp"
 object = "build/match-units/CrossV106a_ProfileConfirmation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -7342,7 +7342,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-menu-file-commits]
 kind = "probe"
-source = "src/ui/ProfileMenuCommit.cpp"
+source = "src/ui/profile/ProfileMenuCommit.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuCommit.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -7443,7 +7443,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-ui-infrastructure]
 kind = "probe"
-source = "src/ui/ProfileUiInfrastructure.cpp"
+source = "src/ui/profile/ProfileUiInfrastructure.cpp"
 object = "build/match-units/CrossV106a_ProfileUiInfrastructure.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -7546,7 +7546,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-ui-init]
 kind = "probe"
-source = "src/ui/ProfileUiInit.cpp"
+source = "src/ui/profile/ProfileUiInit.cpp"
 object = "build/match-units/CrossV106a_ProfileUiInit.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -7596,7 +7596,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-ui-lifecycle]
 kind = "probe"
-source = "src/ui/ProfileUiLifecycle.cpp"
+source = "src/ui/profile/ProfileUiLifecycle.cpp"
 object = "build/match-units/CrossV106a_ProfileUiLifecycle.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -7668,7 +7668,7 @@ dir32_targets = [
 
 [units.cross-v106a-menu-overlay-wave]
 kind = "probe"
-source = "src/ui/MenuOverlayWave.cpp"
+source = "src/ui/menu/MenuOverlayWave.cpp"
 object = "build/match-units/CrossV106a_MenuOverlayWave.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -7780,7 +7780,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-deck-counts]
 kind = "probe"
-source = "src/ui/ProfileDeckCounts.cpp"
+source = "src/ui/profile/ProfileDeckCounts.cpp"
 object = "build/match-units/CrossV106a_ProfileDeckCounts.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -7808,7 +7808,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-deck-lifetime]
 kind = "probe"
-source = "src/ui/ProfileDeckLifetime.cpp"
+source = "src/ui/profile/ProfileDeckLifetime.cpp"
 object = "build/match-units/CrossV106a_ProfileDeckLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -7847,7 +7847,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-submenu-lifetimes]
 kind = "probe"
-source = "src/ui/ProfileSubmenuLifetime.cpp"
+source = "src/ui/profile/ProfileSubmenuLifetime.cpp"
 object = "build/match-units/CrossV106a_ProfileSubmenuLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -7913,7 +7913,7 @@ dir32_targets = [
 
 [units.cross-v106a-design-base-lifetime]
 kind = "probe"
-source = "src/ui/SelectConstructor.cpp"
+source = "src/ui/select/SelectConstructor.cpp"
 object = "build/match-units/CrossV106a_DesignBaseLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8008,7 +8008,7 @@ rel32_targets = [
 
 [units.cross-v106a-menu-continue-end-lifetimes]
 kind = "probe"
-source = "src/ui/MenuContinueEndLifetime.cpp"
+source = "src/ui/menu/MenuContinueEndLifetime.cpp"
 object = "build/match-units/CrossV106a_MenuContinueEndLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8088,7 +8088,7 @@ rel32_targets = [
 
 [units.cross-v106a-cfile-list]
 kind = "probe"
-source = "src/ui/FileList.cpp"
+source = "src/ui/replay/FileList.cpp"
 object = "build/match-units/CrossV106a_CFileList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8256,7 +8256,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-list]
 kind = "probe"
-source = "src/ui/ProfileList.cpp"
+source = "src/ui/profile/ProfileList.cpp"
 object = "build/match-units/CrossV106a_ProfileList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8286,7 +8286,7 @@ dir32_targets = [
 
 [units.cross-v106a-replay-list]
 kind = "probe"
-source = "src/ui/ReplayList.cpp"
+source = "src/ui/replay/ReplayList.cpp"
 object = "build/match-units/CrossV106a_ReplayList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8336,7 +8336,7 @@ dir32_targets = [
 
 [units.cross-v106a-replay-menu-lifetime]
 kind = "probe"
-source = "src/ui/ReplayMenuLifetime.cpp"
+source = "src/ui/replay/ReplayMenuLifetime.cpp"
 object = "build/match-units/CrossV106a_ReplayMenuLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8399,7 +8399,7 @@ dir32_targets = ["_g_scene_mode=_g_scene_mode"]
 
 [units.cross-v106a-replay-menu-render]
 kind = "probe"
-source = "src/ui/ReplayMenuRender.cpp"
+source = "src/ui/replay/ReplayMenuRender.cpp"
 object = "build/match-units/CrossV106a_ReplayMenuRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8427,7 +8427,7 @@ dir32_targets = [
 
 [units.cross-v106a-replay-menu-delete]
 kind = "probe"
-source = "src/ui/ReplayMenuDelete.cpp"
+source = "src/ui/replay/ReplayMenuDelete.cpp"
 object = "build/match-units/CrossV106a_ReplayMenuDelete.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8469,7 +8469,7 @@ dir32_targets = [
 
 [units.cross-v106a-replay-menu-mode]
 kind = "probe"
-source = "src/ui/ReplayMenuMode.cpp"
+source = "src/ui/replay/ReplayMenuMode.cpp"
 object = "build/match-units/CrossV106a_ReplayMenuMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8487,7 +8487,7 @@ dir32_targets = ["_g_active_menu_input=_g_active_menu_input"]
 
 [units.cross-v106a-profile-data-writer]
 kind = "probe"
-source = "src/ui/ProfileMenuData.cpp"
+source = "src/ui/profile/ProfileMenuData.cpp"
 object = "build/match-units/CrossV106a_ProfileDataWriter.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -8798,7 +8798,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-menu-shared]
 kind = "probe"
-source = "src/ui/ProfileMenuShared.cpp"
+source = "src/ui/profile/ProfileMenuShared.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuShared.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9554,7 +9554,7 @@ dir32_targets = [
 
 [units.cross-v106a-menu-cursor-bindings]
 kind = "probe"
-source = "src/ui/MenuCursorBindings.cpp"
+source = "src/ui/menu/MenuCursorBindings.cpp"
 object = "build/match-units/CrossV106a_MenuCursorBindings.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9570,7 +9570,7 @@ symbol_base = "?bind_vertical@MenuCursorState@th105@@QAEXPAVCInputManager@@HH@Z"
 
 [units.cross-v106a-menu-config-update]
 kind = "probe"
-source = "src/ui/MenuConfigUpdate.cpp"
+source = "src/ui/menu/MenuConfigUpdate.cpp"
 object = "build/match-units/CrossV106a_MenuConfigUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9594,7 +9594,7 @@ dir32_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=d3d_backend_reset_objec
 
 [units.cross-v106a-config-audio-helpers]
 kind = "probe"
-source = "src/ui/ConfigAudioHelpers.cpp"
+source = "src/ui/menu/ConfigAudioHelpers.cpp"
 object = "build/match-units/CrossV106a_ConfigAudioHelpers.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9617,7 +9617,7 @@ dir32_targets = ["?g_wave_service_lifetime@th105@@3UWaveServiceLifetime@1@A=wave
 
 [units.cross-v106a-config-close]
 kind = "probe"
-source = "src/ui/ConfigClose.cpp"
+source = "src/ui/menu/ConfigClose.cpp"
 object = "build/match-units/CrossV106a_ConfigClose.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -9654,7 +9654,7 @@ rel32_targets = [
 
 [units.cross-v106a-profile-menu-state-two-three]
 kind = "probe"
-source = "src/ui/ProfileMenuOpenEditors.cpp"
+source = "src/ui/profile/ProfileMenuOpenEditors.cpp"
 object = "build/match-units/CrossV106a_ProfileMenuStateTwoThree.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11144,7 +11144,7 @@ rel32_targets = [
 
 [units.cross-v106a-player-slot-color]
 kind = "probe"
-source = "src/ui/PlayerSlotColor.cpp"
+source = "src/ui/profile/PlayerSlotColor.cpp"
 object = "build/match-units/CrossV106a_PlayerSlotColor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11171,7 +11171,7 @@ dir32_targets = [
 
 [units.cross-v106a-player-slot-profile-reload]
 kind = "probe"
-source = "src/ui/PlayerSlotRecordReload.cpp"
+source = "src/ui/profile/PlayerSlotRecordReload.cpp"
 object = "build/match-units/CrossV106a_PlayerSlotRecordReload.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11193,7 +11193,7 @@ dir32_targets = [
 
 [units.cross-v106a-player-slot-deck-view]
 kind = "probe"
-source = "src/ui/PlayerSlotDeckView.cpp"
+source = "src/ui/profile/PlayerSlotDeckView.cpp"
 object = "build/match-units/CrossV106a_PlayerSlotDeckView.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11244,7 +11244,7 @@ dir32_targets = [
 
 [units.cross-v106a-profile-deck-common-spell-resources]
 kind = "probe"
-source = "src/ui/ProfileDeckCommonSpellResources.cpp"
+source = "src/ui/profile/ProfileDeckCommonSpellResources.cpp"
 object = "build/match-units/CrossV106a_ProfileDeckCommonSpellResources.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11881,7 +11881,7 @@ dir32_targets = [
 
 [units.cross-v106a-select-scenario-flow-core]
 kind = "probe"
-source = "src/ui/SelectScenarioFlow.cpp"
+source = "src/ui/select/SelectScenarioFlow.cpp"
 object = "build/match-units/CrossV106a_SelectScenarioFlowCore.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -11941,7 +11941,7 @@ dir32_targets = ["?g_bootstrap_bgms@th105@@3V?$map@HEU?$less@H@std@@V?$allocator
 
 [units.cross-v106a-scenario-match-preparation]
 kind = "probe"
-source = "src/ui/ScenarioMatchPreparation.cpp"
+source = "src/ui/menu/ScenarioMatchPreparation.cpp"
 object = "build/match-units/CrossV106a_ScenarioMatchPreparation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11963,7 +11963,7 @@ dir32_targets = [
 
 [units.cross-v106a-player-slot-deck-selection]
 kind = "probe"
-source = "src/ui/PlayerSlotDeckSelection.cpp"
+source = "src/ui/profile/PlayerSlotDeckSelection.cpp"
 object = "build/match-units/CrossV106a_PlayerSlotDeckSelection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -11976,7 +11976,7 @@ rel32_targets = ["?assign_profile@CInputManager@@QAEXPBX@Z=0x00409D60"]
 
 [units.cross-v106a-async-scene-load]
 kind = "probe"
-source = "src/ui/AsyncSceneLoad.cpp"
+source = "src/ui/scene/AsyncSceneLoad.cpp"
 object = "build/match-units/CrossV106a_AsyncSceneLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -12135,7 +12135,7 @@ rel32_targets = ["?run_bgm_loading_worker@th105@@YAXXZ=0x00403CE0"]
 
 [units.cross-v106a-render-timeline-entry]
 kind = "probe"
-source = "src/ui/RenderTimelineEntry.cpp"
+source = "src/ui/scene/RenderTimelineEntry.cpp"
 object = "build/match-units/CrossV106a_RenderTimelineEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12161,7 +12161,7 @@ dir32_targets = ["?g_render_mode_manager@th105@@3URenderModeManager@1@A=?g_rende
 
 [units.cross-v106a-render-timeline-list]
 kind = "probe"
-source = "src/ui/RenderTimelineList.cpp"
+source = "src/ui/scene/RenderTimelineList.cpp"
 object = "build/match-units/CrossV106a_RenderTimelineList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12679,7 +12679,7 @@ rel32_targets = [
 
 [units.gpt-web-result-input-record-access]
 kind = "probe"
-source = "src/ui/ResultInputRecordAccess.cpp"
+source = "src/ui/menu/ResultInputRecordAccess.cpp"
 object = "build/match-units/GptWeb_ResultInputRecordAccess.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12918,7 +12918,7 @@ rel32_targets = [
 
 [units.gpt-web-music-list-lifetime]
 kind = "probe"
-source = "src/ui/MusicListLifetime.cpp"
+source = "src/ui/menu/MusicListLifetime.cpp"
 object = "build/match-units/GptWeb_MusicListLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -12941,7 +12941,7 @@ rel32_targets = [
 
 [units.gpt-web-menu-music-runtime]
 kind = "probe"
-source = "src/ui/MenuMusicRuntime.cpp"
+source = "src/ui/menu/MenuMusicRuntime.cpp"
 object = "build/match-units/GptWeb_MenuMusicRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13042,7 +13042,7 @@ rel32_targets = [
 
 [units.gpt-web-menu-continue-end-runtime]
 kind = "probe"
-source = "src/ui/MenuContinueEndRuntime.cpp"
+source = "src/ui/menu/MenuContinueEndRuntime.cpp"
 object = "build/match-units/GptWeb_MenuContinueEndRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13112,7 +13112,7 @@ rel32_targets = [
 
 [units.gpt-web-continue-replay-save]
 kind = "probe"
-source = "src/ui/ContinueReplaySave.cpp"
+source = "src/ui/menu/ContinueReplaySave.cpp"
 object = "build/match-units/GptWeb_ContinueReplaySave.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13136,7 +13136,7 @@ dir32_targets = [
 
 [units.gpt-web-profile-ui-trim]
 kind = "probe"
-source = "src/ui/ProfileUiTrim.cpp"
+source = "src/ui/profile/ProfileUiTrim.cpp"
 object = "build/match-units/GptWeb_ProfileUiTrim.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13159,7 +13159,7 @@ dir32_targets = [
 
 [units.gpt-web-menu-practice-runtime]
 kind = "probe"
-source = "src/ui/MenuPracticeRuntime.cpp"
+source = "src/ui/menu/MenuPracticeRuntime.cpp"
 object = "build/match-units/GptWeb_MenuPracticeRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13200,7 +13200,7 @@ rel32_targets = [
 
 [units.gpt-web-replay-menu-refresh]
 kind = "probe"
-source = "src/ui/ReplayMenuRefresh.cpp"
+source = "src/ui/replay/ReplayMenuRefresh.cpp"
 object = "build/match-units/GptWeb_ReplayMenuRefresh.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13218,7 +13218,7 @@ dir32_targets = ["_g_active_menu_input=_g_active_menu_input"]
 
 [units.gpt-web-replay-menu-update]
 kind = "probe"
-source = "src/ui/ReplayMenuUpdate.cpp"
+source = "src/ui/replay/ReplayMenuUpdate.cpp"
 object = "build/match-units/GptWeb_ReplayMenuUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13238,7 +13238,7 @@ rel32_targets = [
 
 [units.gpt-web-match-runtime-by-mode]
 kind = "probe"
-source = "src/ui/MatchRuntimeByMode.cpp"
+source = "src/ui/menu/MatchRuntimeByMode.cpp"
 object = "build/match-units/GptWeb_MatchRuntimeByMode.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13288,7 +13288,7 @@ dir32_targets = [
 
 [units.gpt-web-scene-fade-overlay]
 kind = "probe"
-source = "src/ui/SceneFadeOverlay.cpp"
+source = "src/ui/scene/SceneFadeOverlay.cpp"
 object = "build/match-units/GptWeb_SceneFadeOverlay.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13313,7 +13313,7 @@ dir32_targets = [
 
 [units.gpt-web-default-player-profiles]
 kind = "probe"
-source = "src/ui/DefaultPlayerProfiles.cpp"
+source = "src/ui/profile/DefaultPlayerProfiles.cpp"
 object = "build/match-units/GptWeb_DefaultPlayerProfiles.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13338,7 +13338,7 @@ dir32_targets = [
 
 [units.gpt-web-scene-manager-bootstrap]
 kind = "probe"
-source = "src/ui/SceneManagerBootstrap.cpp"
+source = "src/ui/scene/SceneManagerBootstrap.cpp"
 object = "build/match-units/GptWeb_SceneManagerBootstrap.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13421,7 +13421,7 @@ dir32_targets = [
 
 [units.gpt-web-shared-scene-bootstrap]
 kind = "probe"
-source = "src/ui/SharedSceneBootstrap.cpp"
+source = "src/ui/scene/SharedSceneBootstrap.cpp"
 object = "build/match-units/GptWeb_SharedSceneBootstrap.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13590,7 +13590,7 @@ dir32_targets = [
 
 [units.gpt-web-shared-scene-teardown]
 kind = "probe"
-source = "src/ui/SharedSceneTeardown.cpp"
+source = "src/ui/scene/SharedSceneTeardown.cpp"
 object = "build/match-units/GptWeb_SharedSceneTeardown.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13799,7 +13799,7 @@ dir32_targets = [
 
 [units.gpt-web-game-config-profile-startup]
 kind = "probe"
-source = "src/ui/GameConfigProfileStartup.cpp"
+source = "src/ui/profile/GameConfigProfileStartup.cpp"
 object = "build/match-units/GptWeb_GameConfigProfileStartup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13824,7 +13824,7 @@ dir32_targets = [
 
 [units.gpt-web-profile-editor-runtime]
 kind = "probe"
-source = "src/ui/ProfileEditorRuntime.cpp"
+source = "src/ui/profile/ProfileEditorRuntime.cpp"
 object = "build/match-units/GptWeb_ProfileEditorRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -13839,7 +13839,7 @@ dir32_targets = [
 
 [units.gpt-web-profile-key-config-runtime]
 kind = "probe"
-source = "src/ui/ProfileKeyConfigRuntime.cpp"
+source = "src/ui/profile/ProfileKeyConfigRuntime.cpp"
 object = "build/match-units/GptWeb_ProfileKeyConfigRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13932,7 +13932,7 @@ dir32_targets = ["__real@42000000=__real@42000000"]
 
 [units.gpt-web-profile-deck-availability]
 kind = "probe"
-source = "src/ui/ProfileDeckAvailability.cpp"
+source = "src/ui/profile/ProfileDeckAvailability.cpp"
 object = "build/match-units/GptWeb_ProfileDeckAvailability.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -13950,7 +13950,7 @@ rel32_targets = [
 
 [units.gpt-web-profile-menu-controller-runtime]
 kind = "probe"
-source = "src/ui/ProfileMenuControllerRuntime.cpp"
+source = "src/ui/profile/ProfileMenuControllerRuntime.cpp"
 object = "build/match-units/GptWeb_ProfileMenuControllerRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14027,7 +14027,7 @@ symbol_base = "?consume_reset@ProfileMenuControllerRuntime@th105@@QAEEXZ"
 
 [units.gpt-web-create-default-profile-for-list]
 kind = "probe"
-source = "src/ui/CreateDefaultProfileForList.cpp"
+source = "src/ui/profile/CreateDefaultProfileForList.cpp"
 object = "build/match-units/GptWeb_CreateDefaultProfileForList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14088,7 +14088,7 @@ rel32_targets = [
 
 [units.gpt-web-scene-lifetime-wave]
 kind = "probe"
-source = "src/ui/SceneLifetimeWave.cpp"
+source = "src/ui/scene/SceneLifetimeWave.cpp"
 object = "build/match-units/GptWeb_SceneLifetimeWave.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14231,7 +14231,7 @@ dir32_targets = ["??_7CInputManager@@6B@=??_7CInputManager@@6B@"]
 
 [units.gpt-web-scene-render-cluster-constructor]
 kind = "probe"
-source = "src/ui/SceneRenderClusterConstructor.cpp"
+source = "src/ui/scene/SceneRenderClusterConstructor.cpp"
 object = "build/match-units/GptWeb_SceneRenderClusterConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14252,7 +14252,7 @@ dir32_targets = [
 
 [units.gpt-web-scene-constructor-runtime]
 kind = "probe"
-source = "src/ui/SceneConstructorWave.cpp"
+source = "src/ui/scene/SceneConstructorWave.cpp"
 object = "build/match-units/GptWeb_SceneConstructorWave.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14351,7 +14351,7 @@ dir32_targets = [
 
 [units.gpt-web-ending-update-runtime]
 kind = "probe"
-source = "src/ui/EndingUpdateRuntime.cpp"
+source = "src/ui/scene/EndingUpdateRuntime.cpp"
 object = "build/match-units/GptWeb_EndingUpdateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14380,7 +14380,7 @@ dir32_targets = [
 
 [units.gpt-web-loading-watch-render-runtime]
 kind = "probe"
-source = "src/ui/LoadingWatchRenderRuntime.cpp"
+source = "src/ui/scene/LoadingWatchRenderRuntime.cpp"
 object = "build/match-units/GptWeb_LoadingWatchRenderRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14409,7 +14409,7 @@ dir32_targets = [
 
 [units.gpt-web-scene-derived-select-loading-ctors]
 kind = "probe"
-source = "src/ui/SceneDerivedSelectLoadingCtors.cpp"
+source = "src/ui/scene/SceneDerivedSelectLoadingCtors.cpp"
 object = "build/match-units/GptWeb_SceneDerivedSelectLoadingCtors.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14451,7 +14451,7 @@ rel32_targets = ["?update@CLoading@@UAEHXZ=0x0041F3F0"]
 
 [units.gpt-web-title-constructor-runtime]
 kind = "probe"
-source = "src/ui/TitleConstructorRuntime.cpp"
+source = "src/ui/scene/TitleConstructorRuntime.cpp"
 object = "build/match-units/GptWeb_TitleConstructorRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14484,7 +14484,7 @@ dir32_targets = [
 
 [units.gpt-web-title-update-runtime]
 kind = "probe"
-source = "src/ui/TitleUpdateRuntime.cpp"
+source = "src/ui/scene/TitleUpdateRuntime.cpp"
 object = "build/match-units/GptWeb_TitleUpdateRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14522,7 +14522,7 @@ dir32_targets = [
 
 [units.gpt-web-menu-connect-state-one]
 kind = "probe"
-source = "src/ui/MenuConnectStateOne.cpp"
+source = "src/ui/connect/MenuConnectStateOne.cpp"
 object = "build/match-units/GptWeb_MenuConnectStateOne.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14553,7 +14553,7 @@ dir32_targets = [
 
 [units.gpt-web-menu-connect-state-six]
 kind = "probe"
-source = "src/ui/MenuConnectStateSix.cpp"
+source = "src/ui/connect/MenuConnectStateSix.cpp"
 object = "build/match-units/GptWeb_MenuConnectStateSix.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14578,7 +14578,7 @@ dir32_targets = [
 
 [units.gpt-web-menu-connect-state-utilities]
 kind = "probe"
-source = "src/ui/MenuConnectStateUtilities.cpp"
+source = "src/ui/connect/MenuConnectStateUtilities.cpp"
 object = "build/match-units/GptWeb_MenuConnectStateUtilities.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14607,7 +14607,7 @@ rel32_targets = [
 
 [units.gpt-web-menu-connect-finalize-message]
 kind = "probe"
-source = "src/ui/MenuConnectFinalizeMessage.cpp"
+source = "src/ui/connect/MenuConnectFinalizeMessage.cpp"
 object = "build/match-units/GptWeb_MenuConnectFinalizeMessage.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14638,7 +14638,7 @@ dir32_targets = [
 
 [units.gpt-web-cnumber-lifetime]
 kind = "probe"
-source = "src/ui/CNumberLifetime.cpp"
+source = "src/ui/design/CNumberLifetime.cpp"
 object = "build/match-units/GptWeb_CNumberLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14685,7 +14685,7 @@ dir32_targets = [
 
 [units.gpt-web-cnumber-runtime]
 kind = "probe"
-source = "src/ui/CNumberRuntime.cpp"
+source = "src/ui/design/CNumberRuntime.cpp"
 object = "build/match-units/GptWeb_CNumberRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -14708,10 +14708,10 @@ link_runtime = "static"
 include_dirs = ["src/ui"]
 linked_cil_sources = [
   { source = "src/library/ScriptCommandTree.cpp", inline_mode = "disabled" },
-  { source = "src/ui/CNumberTileTextureOptions.cpp", inline_mode = "disabled" },
+  { source = "src/ui/design/CNumberTileTextureOptions.cpp", inline_mode = "disabled" },
   { source = "src/library/PackageIndexTreeRotation.cpp", inline_mode = "default" },
 ]
-linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/CNumberIntegerRender.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/DesignRenderNativeProviders.cpp"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/design/CNumberIntegerRender.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/design/DesignRenderNativeProviders.cpp"]
 link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
@@ -14748,7 +14748,7 @@ rel32_targets = ["?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0"]
 
 [units.gpt-web-menu-connect-constructor-runtime]
 kind = "probe"
-source = "src/ui/MenuConnectConstructorRuntime.cpp"
+source = "src/ui/connect/MenuConnectConstructorRuntime.cpp"
 object = "build/match-units/GptWeb_MenuConnectConstructorRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14788,7 +14788,7 @@ symbol_base = "?get_floating@?$TNumberValue@PAH@th105@@UAEMXZ"
 
 [units.gpt-web-menu-connect-history-runtime]
 kind = "probe"
-source = "src/ui/MenuConnectHistoryRuntime.cpp"
+source = "src/ui/connect/MenuConnectHistoryRuntime.cpp"
 object = "build/match-units/GptWeb_MenuConnectHistoryRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -14816,7 +14816,7 @@ dir32_targets = [
 
 [units.gpt-web-menu-connect-endpoint-runtime]
 kind = "probe"
-source = "src/ui/MenuConnectEndpointRuntime.cpp"
+source = "src/ui/connect/MenuConnectEndpointRuntime.cpp"
 object = "build/match-units/GptWeb_MenuConnectEndpointRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -15343,7 +15343,7 @@ rel32_targets = [
 
 [units.gpt-web-scene-interpolation-easing]
 kind = "probe"
-source = "src/ui/SceneInterpolationEasing.cpp"
+source = "src/ui/scene/SceneInterpolationEasing.cpp"
 object = "build/match-units/GptWeb_SceneInterpolationEasing.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15360,7 +15360,7 @@ dir32_targets = ["__real@4056800000000000=__real@4056800000000000"]
 
 [units.gpt-web-scene-render-cluster-runtime]
 kind = "probe"
-source = "src/ui/SceneRenderClusterRuntime.cpp"
+source = "src/ui/scene/SceneRenderClusterRuntime.cpp"
 object = "build/match-units/GptWeb_SceneRenderClusterRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15383,7 +15383,7 @@ dir32_targets = ["__imp__timeGetTime@0=__imp__timeGetTime@0"]
 
 [units.gpt-web-scene-render-cluster-cleanup]
 kind = "probe"
-source = "src/ui/SceneRenderClusterCleanup.cpp"
+source = "src/ui/scene/SceneRenderClusterCleanup.cpp"
 object = "build/match-units/GptWeb_SceneRenderClusterCleanup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15774,7 +15774,7 @@ dir32_targets = [
 
 [units.gpt-web-connect-key]
 kind = "probe"
-source = "src/ui/ConnectKey.cpp"
+source = "src/ui/connect/ConnectKey.cpp"
 object = "build/match-units/GptWeb_ConnectKey.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15805,7 +15805,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.gpt-web-profile-ui-pop]
 kind = "probe"
-source = "src/ui/ProfileUiPop.cpp"
+source = "src/ui/profile/ProfileUiPop.cpp"
 object = "build/match-units/GptWeb_ProfileUiPop.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -15878,7 +15878,7 @@ rel32_targets = [
 
 [units.gpt-web-render-timeline-entry-lifetime]
 kind = "probe"
-source = "src/ui/RenderTimelineEntryLifetime.cpp"
+source = "src/ui/scene/RenderTimelineEntryLifetime.cpp"
 object = "build/match-units/GptWeb_RenderTimelineEntryLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16033,7 +16033,7 @@ symbol_base = "?reset_for_roster@Fighter@th105@@QAEXPAU12@@Z"
 
 [units.gpt-web-ui-tile-texture]
 kind = "probe"
-source = "src/ui/UiTileTexture.cpp"
+source = "src/ui/design/UiTileTexture.cpp"
 object = "build/match-units/GptWeb_UiTileTexture.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16047,7 +16047,7 @@ rel32_targets = ["?set_texture_options@CTile@@QAEXIHHHHHH@Z=0x004098E0"]
 
 [units.gpt-web-select-scenario-ctor]
 kind = "probe"
-source = "src/ui/SelectScenarioCtor.cpp"
+source = "src/ui/select/SelectScenarioCtor.cpp"
 object = "build/match-units/GptWeb_SelectScenarioCtor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16137,7 +16137,7 @@ dir32_targets = [
 
 [units.gpt-web-profile-menu-base-data-lifetime]
 kind = "probe"
-source = "src/ui/ProfileMenuBaseDataLifetime.cpp"
+source = "src/ui/profile/ProfileMenuBaseDataLifetime.cpp"
 object = "build/match-units/GptWeb_ProfileMenuBaseDataLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16163,7 +16163,7 @@ dir32_targets = [
 
 [units.gpt-web-connect-config-file]
 kind = "probe"
-source = "src/ui/ConnectConfigFile.cpp"
+source = "src/ui/connect/ConnectConfigFile.cpp"
 object = "build/match-units/GptWeb_ConnectConfigFile.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16261,7 +16261,7 @@ dir32_targets = [
 
 [units.gpt-web-profile-character-select-constructor]
 kind = "probe"
-source = "src/ui/ProfileCharacterSelectConstructor.cpp"
+source = "src/ui/profile/ProfileCharacterSelectConstructor.cpp"
 object = "build/match-units/GptWeb_ProfileCharacterSelectConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16289,7 +16289,7 @@ dir32_targets = [
 
 [units.gpt-web-profile-character-select-update]
 kind = "probe"
-source = "src/ui/ProfileCharacterSelectUpdate.cpp"
+source = "src/ui/profile/ProfileCharacterSelectUpdate.cpp"
 object = "build/match-units/GptWeb_ProfileCharacterSelectUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16515,7 +16515,7 @@ rel32_targets = [
 
 [units.gpt-web-profile-editor-constructor]
 kind = "probe"
-source = "src/ui/ProfileEditorConstructor.cpp"
+source = "src/ui/profile/ProfileEditorConstructor.cpp"
 object = "build/match-units/GptWeb_ProfileEditorConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16527,7 +16527,7 @@ symbol_base = "??0ProfileEditor168@th105@@QAE@XZ"
 
 [units.gpt-web-profile-editor-leaves]
 kind = "probe"
-source = "src/ui/ProfileEditorLeaves.cpp"
+source = "src/ui/profile/ProfileEditorLeaves.cpp"
 object = "build/match-units/GptWeb_ProfileEditorLeaves.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -16625,7 +16625,7 @@ rel32_targets = ["?lookup_token@?$CHandleManager@PAVCDSBuffer@@@@QAEPAPAVCDSBuff
 
 [units.gpt-web-menu-end-initialization]
 kind = "probe"
-source = "src/ui/MenuEndInitialization.cpp"
+source = "src/ui/menu/MenuEndInitialization.cpp"
 object = "build/match-units/GptWeb_MenuEndInitialization.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16662,7 +16662,7 @@ dir32_targets = [
 
 [units.gpt-web-ctile-copy-lifetime]
 kind = "probe"
-source = "src/ui/FileListFinalize.cpp"
+source = "src/ui/replay/FileListFinalize.cpp"
 object = "build/match-units/GptWeb_CTileCopyLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -16774,7 +16774,7 @@ dir32_targets = ["??_7CDS3DBuffer@@6B@=??_7DirectSoundResourceDerived@th105@@6B@
 
 [units.gpt-web-profile-deck-resource-lifetime]
 kind = "probe"
-source = "src/ui/ProfileDeckResourceLifetime.cpp"
+source = "src/ui/profile/ProfileDeckResourceLifetime.cpp"
 object = "build/match-units/GptWeb_ProfileDeckResourceLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -18151,7 +18151,7 @@ rel32_targets = [
 
 [units.gpt-web-replay-header-version]
 kind = "probe"
-source = "src/ui/ReplayHeaderVersion.cpp"
+source = "src/ui/replay/ReplayHeaderVersion.cpp"
 object = "build/match-units/GptWeb_ReplayHeaderVersion.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18175,7 +18175,7 @@ symbol_base = "?release_combo@InfoComboResourceRuntimeView@th105@@QAEXXZ"
 
 [units.gpt-web-ui-scene-state-facades]
 kind = "probe"
-source = "src/ui/UiSceneStateFacades.cpp"
+source = "src/ui/scene/UiSceneStateFacades.cpp"
 object = "build/match-units/GptWeb_UiSceneStateFacades.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18229,7 +18229,7 @@ dir32_targets = ["?g_combined_menu_input@th105@@3VCInputManagerCluster@@A=?g_com
 
 [units.gpt-web-file-list-current-directory]
 kind = "probe"
-source = "src/ui/FileListCurrentDirectory.cpp"
+source = "src/ui/replay/FileListCurrentDirectory.cpp"
 object = "build/match-units/GptWeb_FileListCurrentDirectory.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18241,7 +18241,7 @@ symbol_base = "?current_directory@CFileList@th105@@QAEPAV?$basic_string@DU?$char
 
 [units.gpt-web-profile-menu-base-cleanup]
 kind = "probe"
-source = "src/ui/ProfileMenuCleanup.cpp"
+source = "src/ui/profile/ProfileMenuCleanup.cpp"
 object = "build/match-units/GptWeb_ProfileMenuCleanup.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18270,7 +18270,7 @@ dir32_targets = ["??_7CInputManager@@6B@=??_7CInputManager@@6B@"]
 
 [units.gpt-web-ui-selection-menu-stack]
 kind = "probe"
-source = "src/ui/UiSelectionMenuStack.cpp"
+source = "src/ui/select/UiSelectionMenuStack.cpp"
 object = "build/match-units/GptWeb_UiSelectionMenuStack.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -18636,7 +18636,7 @@ symbol_base = "?emit_group_effect@PlayerInfoPanel@th105@@QAEXHH@Z"
 
 [units.gpt-web-profile-render-list-color-runtime]
 kind = "linked_candidate"
-source = "src/ui/ProfileRenderListColorRuntime.cpp"
+source = "src/ui/profile/ProfileRenderListColorRuntime.cpp"
 object = "build/match-units/GptWeb_ProfileRenderListColorRuntime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -20157,7 +20157,7 @@ additional_tables = [
 
 [units.gpt-web-gage-lifetime]
 kind = "probe"
-source = "src/ui/GageLifetime.cpp"
+source = "src/ui/design/GageLifetime.cpp"
 object = "build/match-units/GptWeb_GageLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20190,7 +20190,7 @@ symbol_base = "?multiply_color@CDesignGage@@UAEXI@Z"
 
 [units.gpt-web-gage-render]
 kind = "probe"
-source = "src/ui/GageRender.cpp"
+source = "src/ui/design/GageRender.cpp"
 object = "build/match-units/GptWeb_GageRender.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = false
@@ -20210,7 +20210,7 @@ dir32_targets = [
 
 [units.gpt-web-gage-design-render]
 kind = "probe"
-source = "src/ui/GageDesignRender.cpp"
+source = "src/ui/design/GageDesignRender.cpp"
 object = "build/match-units/GptWeb_GageDesignRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20235,7 +20235,7 @@ object = "build/match-units/ExactFirst_TextureStageBindingLinked.dll"
 profile = "vc8-sp1-ltcg-o2"
 link_runtime = "static"
 enable_gs = true
-linked_cil_sources = [{ source = "src/ui/TextureHandleRuntime.cpp", inline_mode = "default" }, { source = "src/engine/LinePrimitive.cpp", inline_mode = "default" }, { source = "src/engine/RectanglePrimitive.cpp", inline_mode = "default" }, { source = "src/battle/scenario/ScenarioRender.cpp", inline_mode = "default" }]
+linked_cil_sources = [{ source = "src/ui/design/TextureHandleRuntime.cpp", inline_mode = "default" }, { source = "src/engine/LinePrimitive.cpp", inline_mode = "default" }, { source = "src/engine/RectanglePrimitive.cpp", inline_mode = "default" }, { source = "src/battle/scenario/ScenarioRender.cpp", inline_mode = "default" }]
 preserve_public_members = ["?render@CScenarioData@th105@@UAEXXZ", "?draw_rect@RenderModeManager@th105@@QAEHMMMMIE@Z", "?draw_line@RenderModeManager@th105@@QAEHMMMMI@Z"]
 link_code_targets = ["?set_blend_mode@RenderModeManager@th105@@QAEXH@Z=0x004047E0", "?render@ScenarioResultResource@th105@@QAEXXZ=0x00454890", "?render_dynamic@ScenarioTextEntryDC@th105@@QAEXXZ=0x00454DA0", "?render_each@?$SystemEffectManager@VSystemEffectObject@@@th105@@QAEXP8SystemEffectObjectBase@@AEXXZ@Z=0x0058BEE0"]
 link_data_targets = [
@@ -20253,13 +20253,13 @@ rel32_targets = ["?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z=0x00417800"]
 
 [units.gpt-web-design-number-render]
 kind = "linked_candidate"
-source = "src/ui/DesignNumberRenderLinked.cpp"
+source = "src/ui/design/DesignNumberRenderLinked.cpp"
 object = "build/match-units/GptWeb_DesignNumberRender.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
 notes = "Exact 756-byte CTile and four design-number bodies. The native integer caller keeps the ECX receiver; native angle lookups prevent their aligned EBP frame from propagating to the tile."
 link_runtime = "static"
-linked_coff_sources = ["src/ui/CNumberIntegerRender.cpp", "src/engine/AngleLookupNative.cpp"]
+linked_coff_sources = ["src/ui/design/CNumberIntegerRender.cpp", "src/engine/AngleLookupNative.cpp"]
 link_numeric_literals = [{ symbol = "__real@3ea8f5c3", target = "__real@3ea8f5c3" }, { symbol = "__real@3f000000", target = "__real@3f000000" }]
 link_data_targets = ["?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base", "?g_d3d_backend@th105@@3UD3DBackend@1@A=?g_d3d_backend@th105@@3UD3DBackend@1@A", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4"]
 preserve_public_members = ["?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z"]
@@ -20293,7 +20293,7 @@ rel32_targets = ["?lookup_token@CHandleManager4@th105@@QAEPAPAXI@Z=0x00417800", 
 
 [units.gpt-web-design-base-render]
 kind = "linked_candidate"
-source = "src/ui/DesignBaseRender.cpp"
+source = "src/ui/design/DesignBaseRender.cpp"
 object = "build/match-units/GptWeb_DesignBaseRender.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -20347,7 +20347,7 @@ export_name = "?render@CDesignBase@@UAEXXZ"
 rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 [units.gpt-web-design-base-load]
 kind = "probe"
-source = "src/ui/DesignBaseLoad.cpp"
+source = "src/ui/design/DesignBaseLoad.cpp"
 object = "build/match-units/GptWeb_DesignBaseLoad.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = true
@@ -20372,7 +20372,7 @@ symbol_base = "?set_color@CDesignObjectBase@@UAEXI@Z"
 
 [units.gpt-web-design-base-cleanup]
 kind = "linked_candidate"
-source = "src/ui/DesignBaseCleanupLinked.cpp"
+source = "src/ui/design/DesignBaseCleanupLinked.cpp"
 object = "build/match-units/GptWeb_DesignBaseCleanup.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -20393,7 +20393,7 @@ site = "0x0040BC25"
 
 [units.gpt-web-design-object-bind-alt]
 kind = "probe"
-source = "src/ui/DesignObjectBinding.cpp"
+source = "src/ui/design/DesignObjectBinding.cpp"
 object = "build/match-units/GptWeb_DesignObjectBinding.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -20409,7 +20409,7 @@ rel32_targets = [
 
 [units.gpt-web-text-texture-runtime]
 kind = "linked_candidate"
-source = "src/ui/TextTextureRuntime.cpp"
+source = "src/ui/design/TextTextureRuntime.cpp"
 object = "build/match-units/GptWeb_TextTextureRuntime.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = true
@@ -22199,7 +22199,7 @@ additional_tables = [
 
 [units.exact-first-select-constructor]
 kind = "probe"
-source = "src/ui/SelectConstructor.cpp"
+source = "src/ui/select/SelectConstructor.cpp"
 object = "build/match-units/ExactFirst_SelectConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24565,7 +24565,7 @@ dir32_targets = [
 
 [units.exact-first-profile-deck-render]
 kind = "probe"
-source = "src/ui/ProfileDeckRender.cpp"
+source = "src/ui/profile/ProfileDeckRender.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24816,7 +24816,7 @@ rel32_targets = [
 
 [units.exact-first-profile-deck-update]
 kind = "probe"
-source = "src/ui/ProfileDeckUpdate.cpp"
+source = "src/ui/profile/ProfileDeckUpdate.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24850,7 +24850,7 @@ rel32_targets = [
 
 [units.exact-first-select-stage-update]
 kind = "probe"
-source = "src/ui/SelectStageUpdate.cpp"
+source = "src/ui/select/SelectStageUpdate.cpp"
 object = "build/match-units/ExactFirst_SelectStageUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -24870,7 +24870,7 @@ rel32_targets = [
 
 [units.exact-first-select-update-flow]
 kind = "probe"
-source = "src/ui/SelectUpdateFlow.cpp"
+source = "src/ui/select/SelectUpdateFlow.cpp"
 object = "build/match-units/ExactFirst_SelectUpdateFlow.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -25918,7 +25918,7 @@ dir32_targets = [
 
 [units.exact-first-select-network-runtime]
 kind = "probe"
-source = "src/ui/SelectNetworkRuntime.cpp"
+source = "src/ui/select/SelectNetworkRuntime.cpp"
 object = "build/match-units/ExactFirst_SelectNetworkRuntime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26000,7 +26000,7 @@ dir32_targets = [
 
 [units.exact-first-select-scene-entry]
 kind = "probe"
-source = "src/ui/SelectSceneEntry.cpp"
+source = "src/ui/select/SelectSceneEntry.cpp"
 object = "build/match-units/ExactFirst_SelectSceneEntry.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26027,7 +26027,7 @@ dir32_targets = [
 
 [units.exact-first-select-character-binding]
 kind = "probe"
-source = "src/ui/SelectCharacterBinding.cpp"
+source = "src/ui/select/SelectCharacterBinding.cpp"
 object = "build/match-units/ExactFirst_SelectCharacterBinding.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26051,7 +26051,7 @@ dir32_targets = [
 
 [units.exact-first-select-object-transform]
 kind = "probe"
-source = "src/ui/SelectObjectTransform.cpp"
+source = "src/ui/select/SelectObjectTransform.cpp"
 object = "build/match-units/ExactFirst_SelectObjectTransform.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26067,7 +26067,7 @@ rel32_targets = [
 
 [units.exact-first-select-scene-update]
 kind = "probe"
-source = "src/ui/SelectSceneUpdate.cpp"
+source = "src/ui/select/SelectSceneUpdate.cpp"
 object = "build/match-units/ExactFirst_SelectSceneUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26120,7 +26120,7 @@ dir32_targets = [
 
 [units.exact-first-select-destructor]
 kind = "probe"
-source = "src/ui/SelectDestructor.cpp"
+source = "src/ui/select/SelectDestructor.cpp"
 object = "build/match-units/ExactFirst_SelectDestructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26185,7 +26185,7 @@ dir32_targets = [
 
 [units.exact-first-profile-character-select-render]
 kind = "probe"
-source = "src/ui/ProfileCharacterSelectRender.cpp"
+source = "src/ui/profile/ProfileCharacterSelectRender.cpp"
 object = "build/match-units/ExactFirst_ProfileCharacterSelectRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26206,7 +26206,7 @@ dir32_targets = [
 
 [units.exact-first-result-character-refresh]
 kind = "probe"
-source = "src/ui/MenuResultRefresh.cpp"
+source = "src/ui/menu/MenuResultRefresh.cpp"
 object = "build/match-units/ExactFirst_ResultCharacterRefresh.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -26231,7 +26231,7 @@ dir32_targets = [
 
 [units.exact-first-connect-digit-editor]
 kind = "probe"
-source = "src/ui/MenuConnectDigitEditor.cpp"
+source = "src/ui/connect/MenuConnectDigitEditor.cpp"
 object = "build/match-units/ExactFirst_ConnectDigitEditor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -26264,7 +26264,7 @@ dir32_targets = [
 
 [units.exact-first-connect-endpoint-selection]
 kind = "probe"
-source = "src/ui/MenuConnectEndpointSelection.cpp"
+source = "src/ui/connect/MenuConnectEndpointSelection.cpp"
 object = "build/match-units/ExactFirst_ConnectEndpointSelection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28164,7 +28164,7 @@ rel32_targets = [
 
 [units.exact-first-profile-deck-constructor]
 kind = "probe"
-source = "src/ui/ProfileDeckConstructor.cpp"
+source = "src/ui/profile/ProfileDeckConstructor.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28219,7 +28219,7 @@ rel32_targets = [
 
 [units.exact-first-profile-deck-filter]
 kind = "probe"
-source = "src/ui/ProfileDeckFilter.cpp"
+source = "src/ui/profile/ProfileDeckFilter.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckFilter.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28244,7 +28244,7 @@ rel32_targets = [
 
 [units.exact-first-profile-deck-display]
 kind = "probe"
-source = "src/ui/ProfileDeckDisplay.cpp"
+source = "src/ui/profile/ProfileDeckDisplay.cpp"
 object = "build/match-units/ExactFirst_ProfileDeckDisplay.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28275,7 +28275,7 @@ rel32_targets = ["?lookup_token@?$CHandleManager@PAVCDSBuffer@@@@QAEPAPAVCDSBuff
 
 [units.exact-first-battle-menu-constructor]
 kind = "probe"
-source = "src/ui/BattleMenuConstructorContext.cpp"
+source = "src/ui/menu/BattleMenuConstructorContext.cpp"
 object = "build/match-units/ExactFirst_BattleMenuConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28303,7 +28303,7 @@ symbol_base = "??1Menu@th105@@UAE@XZ"
 
 [units.exact-first-battle-menu-update]
 kind = "probe"
-source = "src/ui/BattleMenuUpdate.cpp"
+source = "src/ui/menu/BattleMenuUpdate.cpp"
 object = "build/match-units/ExactFirst_BattleMenuUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28446,7 +28446,7 @@ rel32_targets = ["??1CInputManager@@UAE@XZ=0x00409D50", "?_Tidy@?$deque@FV?$allo
 
 [units.exact-first-profile-defaults]
 kind = "probe"
-source = "src/ui/ProfileDefaults.cpp"
+source = "src/ui/profile/ProfileDefaults.cpp"
 object = "build/match-units/ExactFirst_ProfileDefaults.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28464,7 +28464,7 @@ rel32_targets = [
 
 [units.exact-first-profile-message-update]
 kind = "probe"
-source = "src/ui/ProfileMessageUpdate.cpp"
+source = "src/ui/profile/ProfileMessageUpdate.cpp"
 object = "build/match-units/ExactFirst_ProfileMessageUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28506,7 +28506,7 @@ dir32_targets = ["?g_battle_background_layout@th105@@3UBattleBackgroundLayoutRen
 
 [units.exact-first-guide-overlay-update]
 kind = "probe"
-source = "src/ui/GuideOverlayUpdate.cpp"
+source = "src/ui/design/GuideOverlayUpdate.cpp"
 object = "build/match-units/ExactFirst_GuideOverlayUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28518,7 +28518,7 @@ symbol_base = "?update@GuideOverlay@th105@@QAEXXZ"
 
 [units.exact-first-guide-overlay-lifetime]
 kind = "probe"
-source = "src/ui/GuideOverlay.cpp"
+source = "src/ui/design/GuideOverlay.cpp"
 object = "build/match-units/ExactFirst_GuideOverlayLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28564,7 +28564,7 @@ dir32_targets = [
 
 [units.exact-first-match-mode-preparation]
 kind = "probe"
-source = "src/ui/MatchModePreparation.cpp"
+source = "src/ui/menu/MatchModePreparation.cpp"
 object = "build/match-units/ExactFirst_MatchModePreparation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -28609,7 +28609,7 @@ rel32_targets = [
 
 [units.exact-first-music-list-populate]
 kind = "probe"
-source = "src/ui/MusicListPopulate.cpp"
+source = "src/ui/menu/MusicListPopulate.cpp"
 object = "build/match-units/ExactFirst_MusicListPopulate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28639,7 +28639,7 @@ dir32_targets = [
 
 [units.exact-first-result-list-populate]
 kind = "probe"
-source = "src/ui/ResultListPopulate.cpp"
+source = "src/ui/menu/ResultListPopulate.cpp"
 object = "build/match-units/ExactFirst_ResultListPopulate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28883,7 +28883,7 @@ rel32_targets = [
 
 [units.exact-first-render-timeline-entry-destructor]
 kind = "probe"
-source = "src/ui/RenderTimelineEntryDestructor.cpp"
+source = "src/ui/scene/RenderTimelineEntryDestructor.cpp"
 object = "build/match-units/ExactFirst_RenderTimelineEntryDestructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28901,7 +28901,7 @@ rel32_targets = [
 
 [units.exact-first-scene-timeline-loader]
 kind = "probe"
-source = "src/ui/SceneTimelineLoader.cpp"
+source = "src/ui/scene/SceneTimelineLoader.cpp"
 object = "build/match-units/ExactFirst_SceneTimelineLoader.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28934,7 +28934,7 @@ rel32_targets = [
 
 [units.exact-first-scene-render-cluster-lifetime]
 kind = "probe"
-source = "src/ui/SceneRenderClusterLifetime.cpp"
+source = "src/ui/scene/SceneRenderClusterLifetime.cpp"
 object = "build/match-units/ExactFirst_SceneRenderClusterLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -28953,7 +28953,7 @@ rel32_targets = [
 
 [units.exact-first-scene-interpolation]
 kind = "probe"
-source = "src/ui/SceneInterpolationRuntime.cpp"
+source = "src/ui/scene/SceneInterpolationRuntime.cpp"
 object = "build/match-units/ExactFirst_SceneInterpolation.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -29123,7 +29123,7 @@ link_png_sdk = true
 link_png_read_callback = true
 link_named_import_targets = ["_D3DXCreateTexture@32=0x0068989C"]
 link_runtime_data = ["___security_cookie"]
-linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/CNumberNativeProviders.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/DesignRenderNativeProviders.cpp"]
+linked_coff_sources = ["src/library/UnsignedIntList.cpp", "src/battle/background/BackgroundInitializeCommon.cpp", "src/ui/design/CNumberNativeProviders.cpp", "src/battle/scenario/ScenarioResultLifetime.cpp", "src/library/DesignRectangleVector.cpp", "src/library/ScriptStringCompare.cpp", "src/library/CsvParserContainers.cpp", "src/ui/design/DesignRenderNativeProviders.cpp"]
 include_dirs = ["src/ui"]
 notes = "Real reader/bitmap/design context with native background, number, scenario-owner and rectangle allocator/cleanup providers. The rectangle fill is visible to LTCG with a public cdecl entry. The CSV loader witnesses the private parser entry, including its switch payload and cleanup EH. The exact bitmap loader witnesses the private uploader and both of its switch tables and index maps."
 link_data_targets = ["?g_d3d_backend@th105@@3UD3DBackend@1@A=dds_texture_backend_object", "__imp__EnterCriticalSection@4=__imp__EnterCriticalSection@4", "__imp__LeaveCriticalSection@4=__imp__LeaveCriticalSection@4", "__imp__wsprintfA=__imp__wsprintfA", "?g_bitmap_texture_levels@th105@@3HA=?g_bitmap_texture_levels@th105@@3HA", "?g_bitmap_texture_base_level@th105@@3HA=?g_bitmap_texture_base_level@th105@@3HA", "?g_texture_palette@th105@@3VPaletteDataView@1@A=?g_texture_palette@th105@@3VPaletteDataView@1@A", "__imp__CreateFileA@28=__imp__CreateFileA@28", "__imp__SetFilePointer@16=__imp__SetFilePointer@16", "__imp__TerminateProcess@8=__imp__TerminateProcess@8", "__imp__GetCurrentProcess@0=__imp__GetCurrentProcess@0", "__imp__UnhandledExceptionFilter@4=__imp__UnhandledExceptionFilter@4", "__imp__SetUnhandledExceptionFilter@4=__imp__SetUnhandledExceptionFilter@4", "__imp__IsDebuggerPresent@0=__imp__IsDebuggerPresent@0", "?g_bootstrap_mode@th105@@3UPaletteDecodeMode@1@A=?g_bootstrap_mode@th105@@3_NA", "?g_package_archive_store@th105@@3UPackageArchiveStore@1@A=?g_package_archive_store@th105@@3UPackageArchiveStore@1@A", "?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g_title_resource_manager@th105@@3UTitleResourceManager@1@A", "?g_title_texture_cache_host@th105@@3PAXA=?g_title_texture_cache_host@th105@@3PAXA", "?g_render_mode_manager@th105@@3URenderModeManager@1@A=g_render_mode_manager_device_base", "__imp__ReadFile@20=__imp__ReadFile@20", "__imp__CloseHandle@4=__imp__CloseHandle@4"]
@@ -29822,7 +29822,7 @@ rel32_targets = [
 
 [units.exact-first-connect-address-list]
 kind = "probe"
-source = "src/ui/MenuConnectAddressList.cpp"
+source = "src/ui/connect/MenuConnectAddressList.cpp"
 object = "build/match-units/ExactFirst_ConnectAddressList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -29852,7 +29852,7 @@ dir32_targets = ["??_C@_02PCIJFNDE@?$AN?6?$AA@+0x2=connect_crlf_nul_tail"]
 
 [units.exact-first-connect-history-list]
 kind = "probe"
-source = "src/ui/MenuConnectHistoryList.cpp"
+source = "src/ui/connect/MenuConnectHistoryList.cpp"
 object = "build/match-units/ExactFirst_ConnectHistoryList.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -30067,7 +30067,7 @@ private_from = { caller = "0x0040D810", site = "0x0040D90C" }
 
 [units.exact-first-tile-texture-options]
 kind = "linked_candidate"
-source = "src/ui/CNumberTileTextureOptionsUnit.cpp"
+source = "src/ui/design/CNumberTileTextureOptionsUnit.cpp"
 object = "build/match-units/ExactFirst_TileTextureOptions.dll"
 profile = "vc8-sp1-ltcg-o2"
 enable_gs = false
@@ -30094,7 +30094,7 @@ rel32_targets = ["?get_texture_size@TitleResourceManager@th105@@QAEXIPAI0@Z=0x00
 
 [units.exact-first-practice-menu-constructor]
 kind = "probe"
-source = "src/ui/MenuPracticeConstructor.cpp"
+source = "src/ui/menu/MenuPracticeConstructor.cpp"
 object = "build/match-units/ExactFirst_PracticeMenuConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -30108,7 +30108,7 @@ rel32_targets = ["??0GuideOverlay@th105@@QAE@XZ=0x0043F540", "??0CDesignBase@@QA
 
 [units.exact-first-config-menu-constructor]
 kind = "probe"
-source = "src/ui/MenuConfigConstructor.cpp"
+source = "src/ui/menu/MenuConfigConstructor.cpp"
 object = "build/match-units/ExactFirst_ConfigMenuConstructor.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -30122,7 +30122,7 @@ dir32_targets = ["__ehhandler$??0CMenuConfig@th105@@QAE@XZ=__ehhandler$??0CMenuC
 
 [units.exact-first-connect-join-state]
 kind = "probe"
-source = "src/ui/MenuConnectJoinState.cpp"
+source = "src/ui/connect/MenuConnectJoinState.cpp"
 object = "build/match-units/ExactFirst_ConnectJoinState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -30135,7 +30135,7 @@ rel32_targets = ["?update_endpoint_digits@ConnectJoinStateView@th105@@QAEXXZ=0x0
 
 [units.exact-first-connect-endpoint-actions]
 kind = "probe"
-source = "src/ui/MenuConnectEndpointActions.cpp"
+source = "src/ui/connect/MenuConnectEndpointActions.cpp"
 object = "build/match-units/ExactFirst_ConnectEndpointActions.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -30184,7 +30184,7 @@ rel32_targets = ["?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30", "??2@
 
 [units.exact-first-connect-main-state]
 kind = "probe"
-source = "src/ui/MenuConnectMainState.cpp"
+source = "src/ui/connect/MenuConnectMainState.cpp"
 object = "build/match-units/ExactFirst_ConnectMainState.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -30247,7 +30247,7 @@ rel32_targets = ["__invalid_parameter_noinfo=0x0068A143"]
 
 [units.exact-first-replay-menu-browse]
 kind = "probe"
-source = "src/ui/ReplayMenuBrowse.cpp"
+source = "src/ui/replay/ReplayMenuBrowse.cpp"
 object = "build/match-units/ExactFirst_ReplayMenuBrowse.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -30534,7 +30534,7 @@ rel32_targets = ["??1?$CHandleManager@PAVCDSBuffer@@@@UAE@XZ=0x00402020", "??3@Y
 
 [units.exact-first-connect-menu-lifetime]
 kind = "probe"
-source = "src/ui/MenuConnectLifetime.cpp"
+source = "src/ui/connect/MenuConnectLifetime.cpp"
 object = "build/match-units/ExactFirst_ConnectMenuLifetime.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -31257,7 +31257,7 @@ rel32_targets = ["?assign@?$basic_string@DU?$char_traits@D@std@@V?$allocator@D@2
 
 [units.exact-first-file-list-finalize]
 kind = "probe"
-source = "src/ui/FileListFinalize.cpp"
+source = "src/ui/replay/FileListFinalize.cpp"
 object = "build/match-units/ExactFirst_FileListFinalize.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -31293,7 +31293,7 @@ symbol_base = "?route_payload@INetworkUDPEventProc@@UAEHIPAHPBEHPAPAXPAG@Z"
 
 [units.exact-first-file-list-parent]
 kind = "probe"
-source = "src/ui/FileListParent.cpp"
+source = "src/ui/replay/FileListParent.cpp"
 object = "build/match-units/ExactFirst_FileListParent.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -32620,7 +32620,7 @@ rel32_targets = ["?_Tidy@?$deque@FV?$allocator@F@std@@@std@@IAEXXZ=0x00420A80"]
 
 [units.exact-first-sprite-primary-render]
 kind = "probe"
-source = "src/ui/SpriteRender.cpp"
+source = "src/ui/design/SpriteRender.cpp"
 object = "build/match-units/ExactFirst_SpritePrimaryRender.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = false
@@ -32640,7 +32640,7 @@ dir32_targets = ["?g_title_resource_manager@th105@@3UTitleResourceManager@1@A=?g
 
 [units.exact-first-select-render]
 kind = "probe"
-source = "src/ui/SelectRender.cpp"
+source = "src/ui/select/SelectRender.cpp"
 object = "build/match-units/ExactFirst_SelectRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -32653,7 +32653,7 @@ rel32_targets = ["?begin_frame@RenderModeManager@th105@@QAE_NXZ=0x00401000", "?s
 
 [units.exact-first-select-character-update]
 kind = "probe"
-source = "src/ui/SelectCharacterUpdate.cpp"
+source = "src/ui/select/SelectCharacterUpdate.cpp"
 object = "build/match-units/ExactFirst_SelectCharacterUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -32676,7 +32676,7 @@ rel32_targets = ["?enter@CriticalSectionWrapper@th105@@QAEXXZ=0x0040AC30", "?lea
 
 [units.exact-first-profile-character-preview]
 kind = "probe"
-source = "src/ui/ProfileCharacterSelectPreview.cpp"
+source = "src/ui/profile/ProfileCharacterSelectPreview.cpp"
 object = "build/match-units/ExactFirst_ProfileCharacterPreview.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -32695,7 +32695,7 @@ rel32_targets = ["??1CDesignBase@@UAE@XZ=0x00421890"]
 
 [units.exact-first-sprite-texture-options]
 kind = "probe"
-source = "src/ui/SpriteTextureOptions.cpp"
+source = "src/ui/design/SpriteTextureOptions.cpp"
 object = "build/match-units/ExactFirst_SpriteTextureOptions.obj"
 profile = "vc8-sp1-probe-o2-fp-strict"
 enable_gs = false
@@ -33012,7 +33012,7 @@ rel32_targets = ["?reset_counters@CInputManager@@QAEXXZ=0x00409F40", "?reset_inp
 
 [units.exact-first-profile-key-capture]
 kind = "probe"
-source = "src/ui/ProfileKeyCapture.cpp"
+source = "src/ui/profile/ProfileKeyCapture.cpp"
 object = "build/match-units/ExactFirst_ProfileKeyCapture.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33026,7 +33026,7 @@ dir32_targets = ["?g_direct_input_backend@th105@@3UDirectInputBackend@1@A=_direc
 
 [units.exact-first-result-menu-active]
 kind = "probe"
-source = "src/ui/MenuResultUpdate.cpp"
+source = "src/ui/menu/MenuResultUpdate.cpp"
 object = "build/match-units/ExactFirst_ResultMenuActive.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33105,7 +33105,7 @@ rel32_targets = ["?get_texture_size@TitleResourceManager@th105@@QAEXIPAI0@Z=0x00
 
 [units.exact-first-profile-editor-selection]
 kind = "probe"
-source = "src/ui/ProfileEditorSelection.cpp"
+source = "src/ui/profile/ProfileEditorSelection.cpp"
 object = "build/match-units/ExactFirst_ProfileEditorSelection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33126,7 +33126,7 @@ rel32_targets = [
 
 [units.exact-first-profile-menu-primary]
 kind = "probe"
-source = "src/ui/ProfileMenuPrimary.cpp"
+source = "src/ui/profile/ProfileMenuPrimary.cpp"
 object = "build/match-units/ExactFirst_ProfileMenuPrimary.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33144,7 +33144,7 @@ rel32_targets = [
 
 [units.exact-first-profile-menu-state-one]
 kind = "probe"
-source = "src/ui/ProfileMenuCreate.cpp"
+source = "src/ui/profile/ProfileMenuCreate.cpp"
 object = "build/match-units/ExactFirst_ProfileMenuStateOne.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33172,7 +33172,7 @@ dir32_targets = ["__ehhandler$?update_create@CProfileMenu@th105@@AAE_NXZ=__ehhan
 
 [units.exact-first-replay-header-read]
 kind = "probe"
-source = "src/ui/ReplayHeaderRead.cpp"
+source = "src/ui/replay/ReplayHeaderRead.cpp"
 object = "build/match-units/ExactFirst_ReplayHeaderRead.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33339,7 +33339,7 @@ rel32_targets = [
 
 [units.gpt-web-menu-config-secondary]
 kind = "probe"
-source = "src/ui/MenuConfigSecondary.cpp"
+source = "src/ui/menu/MenuConfigSecondary.cpp"
 object = "build/match-units/GptWeb_MenuConfigSecondary.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33366,7 +33366,7 @@ rel32_targets = ["?get_gamepad_state@DirectInputBackend@th105@@QAEPAURawGamepadS
 
 [units.gpt-web-profile-editor-render]
 kind = "probe"
-source = "src/ui/ProfileEditorRender.cpp"
+source = "src/ui/profile/ProfileEditorRender.cpp"
 object = "build/match-units/GptWeb_ProfileEditorRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33460,7 +33460,7 @@ dir32_targets = [
 
 [units.exact-first-menu-select-primary]
 kind = "probe"
-source = "src/ui/MenuSelectPrimary.cpp"
+source = "src/ui/select/MenuSelectPrimary.cpp"
 object = "build/match-units/ExactFirst_MenuSelectPrimary.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33489,7 +33489,7 @@ dir32_targets = [
 
 [units.exact-first-select-scenario-render]
 kind = "probe"
-source = "src/ui/SelectScenarioRender.cpp"
+source = "src/ui/select/SelectScenarioRender.cpp"
 object = "build/match-units/ExactFirst_SelectScenarioRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33511,7 +33511,7 @@ rel32_targets = [
 
 [units.exact-first-select-scenario-selection]
 kind = "probe"
-source = "src/ui/SelectScenarioFlow.cpp"
+source = "src/ui/select/SelectScenarioFlow.cpp"
 object = "build/match-units/ExactFirst_SelectScenarioSelection.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true
@@ -33533,7 +33533,7 @@ rel32_targets = [
 
 [units.exact-first-menu-connect-render]
 kind = "probe"
-source = "src/ui/MenuConnectRender.cpp"
+source = "src/ui/connect/MenuConnectRender.cpp"
 object = "build/match-units/ExactFirst_MenuConnectRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33574,7 +33574,7 @@ dir32_targets = ["_g_network_frame_tick=_g_network_frame_tick"]
 
 [units.exact-first-title-render]
 kind = "probe"
-source = "src/ui/TitleRender.cpp"
+source = "src/ui/scene/TitleRender.cpp"
 object = "build/match-units/ExactFirst_TitleRender.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33617,7 +33617,7 @@ dir32_targets = [
 
 [units.exact-first-menu-practice-update]
 kind = "probe"
-source = "src/ui/MenuPracticeUpdate.cpp"
+source = "src/ui/menu/MenuPracticeUpdate.cpp"
 object = "build/match-units/ExactFirst_MenuPracticeUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33663,7 +33663,7 @@ dir32_targets = [
 
 [units.exact-first-profile-ui-selection-update]
 kind = "probe"
-source = "src/ui/ProfileUiSelectionUpdate.cpp"
+source = "src/ui/profile/ProfileUiSelectionUpdate.cpp"
 object = "build/match-units/ExactFirst_ProfileUiSelectionUpdate.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = false
@@ -33686,7 +33686,7 @@ dir32_targets = [
 
 [units.exact-first-player-slot-profile-load]
 kind = "probe"
-source = "src/ui/PlayerSlotProfileLoad.cpp"
+source = "src/ui/profile/PlayerSlotProfileLoad.cpp"
 object = "build/match-units/ExactFirst_PlayerSlotProfileLoad.obj"
 profile = "vc8-sp1-probe-o2"
 enable_gs = true

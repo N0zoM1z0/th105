@@ -8,7 +8,7 @@
 > The text below is historical context.
 
 The complete 619-byte policy at 0x0041FC90 is now retained in ordinary C++ as
-src/ui/SelectCharacterUpdate.cpp and in a reproducible candidate unit. The
+src/ui/select/SelectCharacterUpdate.cpp and in a reproducible candidate unit. The
 partial-owner view is never constructed or allocated. It uses actual input,
 setup and cursor fields, with offset/extent assertions; no private-register
 calling convention, dummy stack lifetime or copied instruction implementation

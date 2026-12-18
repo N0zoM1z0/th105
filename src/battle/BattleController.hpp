@@ -1,6 +1,6 @@
 #pragma once
 
-#include "ui/UiSelectionState.hpp"
+#include "ui/select/UiSelectionState.hpp"
 
 #include "engine/CriticalSectionWrapper.hpp"
 #include "battle/spell/SpellData.hpp"

@@ -2,7 +2,7 @@
 #include "CharacterSpellResource.hpp"
 #include "battle/animation/AttackObjectLifetime.cpp"
 #include "battle/animation/PatResourceContracts.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 #include "Character.hpp"
 #include "CharacterObjectManager.hpp"
 #include "audio/WaveService.hpp"

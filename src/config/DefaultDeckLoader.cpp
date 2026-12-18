@@ -1,7 +1,7 @@
 // JP1.06a default character deck CSV loader; complete target463-byte body.
 #include "assets/CsvContext.hpp"
 #include "battle/fighter/CharacterPolicyMaps.hpp"
-#include "ui/PlayerSlotRecord.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
 #include <deque>
 #include <string>
 namespace th105 {

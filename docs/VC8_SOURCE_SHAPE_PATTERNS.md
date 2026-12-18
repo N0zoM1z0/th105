@@ -353,7 +353,7 @@ units / 22 functions verified exact). Similarly, adding `DesignTextureHandle`
 overloads on `CSpriteEx::set_texture` and `CSpriteEx::set_texture_options` in
 `src/engine/Sprite.hpp` (mirroring `TitleResourceManager::release_title_resource_handle`
 and `CSprite`, while keeping the `unsigned` overloads for existing callers) with
-same-TU forwarding in `src/ui/SelectConstructor.cpp` closed `CSelect_ctor`
+same-TU forwarding in `src/ui/select/SelectConstructor.cpp` closed `CSelect_ctor`
 `0x004231A0` to canonical exact 4,247/4,247 main + 461 EH code + 188 EH
 metadata (`fb54df86`, all 12 `CSpriteEx` consumer units verified exact).
 

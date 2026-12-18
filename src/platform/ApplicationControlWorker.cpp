@@ -6,7 +6,7 @@
 #include "engine/SceneManager.hpp"
 #include "input/DirectInputDeviceViews.hpp"
 #include "input/InputManager.hpp"
-#include "ui/Fade.hpp"
+#include "ui/scene/Fade.hpp"
 #include <float.h>
 #include <string.h>
 

@@ -3,7 +3,7 @@
 #include "BattleManagerBase.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
-#include "../ui/SceneTransitionState.hpp"
+#include "../ui/scene/SceneTransitionState.hpp"
 
 namespace th105 {
 

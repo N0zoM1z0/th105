@@ -1,12 +1,12 @@
 #include "SceneManager.hpp"
 #include "battle/BattleScenes.hpp"
-#include "ui/TitleScene.hpp"
-#include "ui/Opening.hpp"
-#include "ui/Ending.hpp"
-#include "ui/Logo.hpp"
-#include "ui/LoadingScene.hpp"
-#include "ui/LoadingWatch.hpp"
-#include "ui/SelectNetworkScenes.hpp"
+#include "ui/scene/TitleScene.hpp"
+#include "ui/scene/Opening.hpp"
+#include "ui/scene/Ending.hpp"
+#include "ui/scene/Logo.hpp"
+#include "ui/scene/LoadingScene.hpp"
+#include "ui/scene/LoadingWatch.hpp"
+#include "ui/select/SelectNetworkScenes.hpp"
 
 namespace th105 {
 

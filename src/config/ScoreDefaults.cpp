@@ -1,5 +1,5 @@
-#include "ui/PlayerSlotRecord.hpp"
-#include "ui/ProfileDeckResourceLifetime.hpp"
+#include "ui/profile/PlayerSlotRecord.hpp"
+#include "ui/profile/ProfileDeckResourceLifetime.hpp"
 #include "battle/spell/SpellData.hpp"
 #include "assets/CsvContext.hpp"
 #include <map>

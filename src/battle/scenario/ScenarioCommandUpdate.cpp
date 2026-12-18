@@ -5,7 +5,7 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/fighter/FighterPhaseContext.hpp"
 #include "characters/AnimationSequenceVirtuals.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 #include "input/InputManager.hpp"
 #include "audio/BgmPlayback.hpp"
 #include "audio/BgmTransition.hpp"

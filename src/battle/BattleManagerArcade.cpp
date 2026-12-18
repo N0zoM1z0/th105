@@ -1,5 +1,5 @@
 #include "BattleManagerArcade.hpp"
-#include "../ui/SceneTransitionState.hpp"
+#include "../ui/scene/SceneTransitionState.hpp"
 #include "../audio/BgmTransition.hpp"
 #include "BattleController.hpp"
 #include "BattleObjectManagerRuntime.hpp"

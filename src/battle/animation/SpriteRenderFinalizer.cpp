@@ -1,6 +1,6 @@
 #include "EffectSprite.hpp"
 #include "engine/RenderModeManager.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 #pragma float_control(except, off, push)
 void CSpriteEx::finalize_render()

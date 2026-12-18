@@ -1,5 +1,5 @@
 #include "ScoreData.hpp"
-#include "ui/ProfileDeckResourceLifetime.hpp"
+#include "ui/profile/ProfileDeckResourceLifetime.hpp"
 #include <deque>
 #include <string>
 

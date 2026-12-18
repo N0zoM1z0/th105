@@ -1273,7 +1273,7 @@ class LinkedPeTests(unittest.TestCase):
         from linked_design_vtables import LOADER, validate
 
         unit = dict(source="src/battle/scenario/ScriptFileLoading.cpp", link_runtime="static",
-                    linked_coff_sources=["other.cpp"] * 7 + ["src/ui/DesignRenderNativeProviders.cpp"])
+                    linked_coff_sources=["other.cpp"] * 7 + ["src/ui/design/DesignRenderNativeProviders.cpp"])
         function = dict(symbol_base=LOADER, address="0x0040B000", design_object_vtables=True,
                         eh_cleanup=dict(handler="0x006BE6A6", info="0x006E4E68"), switch_payload={})
         validate(unit, function)

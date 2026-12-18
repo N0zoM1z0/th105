@@ -7,7 +7,7 @@
 #include "battle/effects/SystemEffectManager.hpp"
 #include "assets/TextFontOwner.hpp"
 #include "battle/scenario/ScriptCommandRegistry.hpp"
-#include "ui/UiPrimitives.hpp"
+#include "ui/design/UiPrimitives.hpp"
 #include <list>
 #include <map>
 #include <string>

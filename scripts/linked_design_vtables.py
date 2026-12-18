@@ -62,7 +62,7 @@ def validate(unit, function):
             or function.get("address") != "0x0040B000" or function.get("symbol_base") != LOADER
             or function.get("eh_cleanup") != {"handler": "0x006BE6A6", "info": "0x006E4E68"}
             or "switch_payload" not in function
-            or unit.get("linked_coff_sources", [])[7:8] != ["src/ui/DesignRenderNativeProviders.cpp"]
+            or unit.get("linked_coff_sources", [])[7:8] != ["src/ui/design/DesignRenderNativeProviders.cpp"]
             or any(k in function for k in ("private_from", "vtable_entry", "vptr_seed"))):
         raise ValueError("design vtables need their real loader, switch and cleanup")
 

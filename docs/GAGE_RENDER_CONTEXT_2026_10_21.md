@@ -25,7 +25,7 @@ entries remain exact. The linked Design loader's nonexact payload is unchanged.
 
 ## Preserve the real renderers in the Design loader
 
-The CSV link now takes the renderers from `src/ui/DesignRenderNativeProviders.cpp`.
+The CSV link now takes the renderers from `src/ui/design/DesignRenderNativeProviders.cpp`.
 A local `fenv_access(on)` in this native COFF input preserves the x87
 order and keeps LTCG from specializing the renderer calls. The Design
 vtable comparison checks the full 1,010-byte gauge renderer, the 153-byte

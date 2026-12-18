@@ -81,7 +81,7 @@ MERGED_INPUTS = (
 )
 APPLICATION_STATE = "?g_application_state@th105@@3UApplicationState@1@A"
 SHARED_INPUTS = {
-    "src/ui/TextTextureRuntime.cpp": ("TH105_TEXT_TEXTURE_EXTERNAL_FONT", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
+    "src/ui/design/TextTextureRuntime.cpp": ("TH105_TEXT_TEXTURE_EXTERNAL_FONT", "TH105_RESOURCE_TOKEN_MANAGER_EXTERNAL"),
     "src/platform/ApplicationBootstrapGrowthLinked.cpp": ("TH105_BATTLE_THREAD_RUNTIME_ELSEWHERE",),
     "src/platform/ApplicationLifecycle.cpp": ("TH105_CRITICAL_SECTION_RUNTIME_ELSEWHERE",),
     # The merged wave input supplies the DirectSound gain and volume leaves.
@@ -146,7 +146,7 @@ def merged_link_inputs(unit, work, args, win, contexts, shared_inputs):
     stubs_seen = {}
     # CSV already owns the binder and lookup. Take only the real aligned
     # Scenario/rectangle/line caller graph from the binder's standalone unit.
-    seen.add("src/ui/TextureHandleRuntime.cpp")
+    seen.add("src/ui/design/TextureHandleRuntime.cpp")
     # Use the real CIL owner instead of the renderer unit's COFF copy.
     # The font growth COFF source already includes the shared string operations.
     seen.update((FONT_OWNER_SOURCE, "src/library/FontMarkupStringOperations.cpp"))

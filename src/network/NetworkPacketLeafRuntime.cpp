@@ -1,5 +1,5 @@
 #include "NetworkWinsockSendClient.hpp"
-#include "ui/ConnectConfigFile.hpp"
+#include "ui/connect/ConnectConfigFile.hpp"
 #include "NetworkInputPacket.hpp"
 #include "NetworkReplayRequestPacket.hpp"
 #include "NetworkReplayPacket.hpp"

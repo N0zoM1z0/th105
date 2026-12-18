@@ -1,0 +1,93 @@
+#include "ReplayMenu.hpp"
+#include "input/InputManager.hpp"
+
+extern "C" th105::CInputManager *g_active_menu_input;
+extern "C" void __cdecl dispatch_indexed_event(unsigned index);
+extern "C" int __cdecl update_profile_message();
+extern "C" int __cdecl update_profile_confirmation();
+extern "C" __declspec(dllimport) int __stdcall DeleteFileA(const char *path);
+extern "C" __declspec(dllimport) int __cdecl wsprintfA(
+    char *buffer, const char *format, ...);
+extern "C" const char replay_delete_prompt[] = "\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb7\x82\xa9\x81\x48";
+extern "C" const char profile_delete_success_text[] =
+    "\x8d\xed\x8f\x9c\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+extern "C" const char profile_delete_failure_text[] =
+    "\x8d\xed\x8f\x9c\x82\xc9\x8e\xb8\x94\x73\x82\xb5\x82\xdc\x82\xb5\x82\xbd";
+
+namespace th105 {
+
+bool CMenuReplay::update_delete_state()
+{
+    int *axis = &g_active_menu_input->hold.horizontal;
+    switch (state_05) {
+    case 0:
+        if (axis[0] == 1) {
+            dispatch_indexed_event(0x27);
+            file_cursor.move_page_forward();
+        } else if (axis[0] == -1) {
+            dispatch_indexed_event(0x27);
+            file_cursor.move_page_backward();
+        }
+        if (file_cursor.update())
+            dispatch_indexed_event(0x27);
+        if (axis[2] == 1) {
+            dispatch_indexed_event(0x28);
+            if (replay_list.row_is_directory(file_cursor.selection)) {
+                entries.push_back(file_cursor.selection);
+                replay_list.enter_directory(file_cursor.selection);
+            } else {
+                if (replay_list.row_at(file_cursor.selection)) {
+                    show_profile_message(replay_delete_prompt, 0);
+                    state_05 = 1;
+                }
+                return 1;
+            }
+        } else if (axis[3] == 1) {
+            dispatch_indexed_event(0x29);
+            if (replay_list.go_parent_directory()) {
+                state_04 = 0;
+                items[0]->set_color(0xffffffffu);
+                items[2]->set_color(0xffffffffu);
+                return 1;
+            }
+            file_cursor.selection = entries.back();
+            entries.pop_back();
+        } else {
+            return 1;
+        }
+        refresh_file_list();
+        return 1;
+    case 1:
+        switch (update_profile_message()) {
+        case 2:
+        case 4:
+            state_05 = 0;
+            return 1;
+        case 3: {
+            std::string *row = replay_list.row_at(file_cursor.selection);
+            const char *name = row->c_str();
+            const char *directory = replay_list.current_directory()->c_str();
+            char path[260];
+            wsprintfA(path, "%s/%s", directory, name);
+            if (DeleteFileA(path)) {
+                show_profile_result(profile_delete_success_text);
+                refresh_file_list();
+            } else {
+                show_profile_result(profile_delete_failure_text);
+            }
+            state_05 = 2;
+            return 1;
+        }
+        default:
+            return 1;
+        }
+    case 2:
+        if (update_profile_confirmation())
+            state_05 = 0;
+        return 1;
+    default:
+        return 1;
+    }
+}
+
+} // namespace th105

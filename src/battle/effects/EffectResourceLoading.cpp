@@ -4,7 +4,7 @@
 #include "battle/animation/PatRecordLifetime.cpp"
 #endif
 #include "assets/FileReaderOperations.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 #include "platform/SystemUtilities.hpp"
 #include <deque>
 #include <list>

@@ -1,6 +1,6 @@
 #include "InfoComboRuntime.hpp"
 #include "battle/collision/Collision.hpp"
-#include "../engine/RenderModeManager.hpp"
+#include "engine/RenderModeManager.hpp"
 
 namespace th105 {
 

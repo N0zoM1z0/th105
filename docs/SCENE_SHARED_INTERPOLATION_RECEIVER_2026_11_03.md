@@ -17,7 +17,7 @@ branch but swap ESI and EDI between `entry` and `start`: an in-condition
 
 This change replaces the separate method-only interpolation view with the same
 0x94-byte `SceneRenderClusterUpdateView` already used by the actual scene update.
-The shared declaration lives in `src/ui/SceneRenderClusterRuntime.hpp`; the old
+The shared declaration lives in `src/ui/scene/SceneRenderClusterRuntime.hpp`; the old
 interpolation header forwards to it. The body of each operation is unchanged.
 No layout, field, calling convention, compiler flag, ABI trick or vtable is added.
 This remains a target-backed update view, not a claim to know the complete

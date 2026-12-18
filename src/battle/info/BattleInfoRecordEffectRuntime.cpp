@@ -1,6 +1,6 @@
 #include "InfoManagerResources.hpp"
 
-#include "ui/UiPrimitives.hpp"
+#include "ui/design/UiPrimitives.hpp"
 #include <stddef.h>
 
 namespace th105 {

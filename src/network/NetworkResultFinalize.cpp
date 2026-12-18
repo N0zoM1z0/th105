@@ -1,7 +1,7 @@
 #include "NetworkSessionResultView.hpp"
 #include "assets/TextFontOwner.hpp"
 #include "engine/Sprite.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 #include <string>
 
 extern "C" const char profile_ui_effect_label[];

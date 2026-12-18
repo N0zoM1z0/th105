@@ -1,7 +1,7 @@
 #include "battle/background/BackgroundDerived.hpp"
 #include "battle/animation/SpriteTextureSetup.hpp"
-#include "ui/DesignBaseLifetime.hpp"
-#include "ui/Title.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
+#include "ui/scene/Title.hpp"
 
 namespace th105 {
 static const char bg04_cloud2_path[]="data/background/BG04/cloud2.bmp";

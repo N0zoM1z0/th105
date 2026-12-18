@@ -1,7 +1,7 @@
 #include "battle/background/BackgroundDerived.hpp"
 #include "battle/animation/SpriteTextureSetup.hpp"
-#include "ui/Title.hpp"
-#include "ui/DesignBaseLifetime.hpp"
+#include "ui/scene/Title.hpp"
+#include "ui/design/DesignBaseLifetime.hpp"
 namespace th105 {
 BG16::BG16() : BackgroundBase()
 {

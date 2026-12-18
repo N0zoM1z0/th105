@@ -1,6 +1,6 @@
 #include "RenderModeManager.hpp"
 #include "SceneManager.hpp"
-#include "ui/SceneTransitionState.hpp"
+#include "ui/scene/SceneTransitionState.hpp"
 #include "audio/BgmService.hpp"
 #include "audio/WaveService.hpp"
 

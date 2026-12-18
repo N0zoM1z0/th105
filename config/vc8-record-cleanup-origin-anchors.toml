@@ -11,11 +11,11 @@ path = "src/battle/info/InfoManagerBaseLifetime.cpp"
 sha256 = "62f349c12cd4410b5f710d0004648dc2ff80b470923bebb4b9611773a65cb7b4"
 
 [[sources]]
-path = "src/ui/CNumberLifetime.hpp"
+path = "src/ui/design/CNumberLifetime.hpp"
 sha256 = "6b2829d372c4fb92a9d3a9a375f4242c8da81f223e977c3c3a48f4f0d8ee9051"
 
 [[sources]]
-path = "src/ui/DesignBaseLifetime.hpp"
+path = "src/ui/design/DesignBaseLifetime.hpp"
 sha256 = "637fd6b1614d9b89e7fc3d4e5e2a65f29835f12aa98a05f047d161466fb97c1b"
 
 [[sources]]
@@ -54,11 +54,11 @@ kind = "destructor"
 
 
 [[sources]]
-path = "src/ui/Tile.hpp"
+path = "src/ui/design/Tile.hpp"
 sha256 = "8539250fb22377018429cbd006dec8f66259ab78b74e9819634a76115fce560f"
 
 [[sources]]
-path = "src/ui/CNumberRuntime.hpp"
+path = "src/ui/design/CNumberRuntime.hpp"
 sha256 = "434d5339f8d358d7f0ad1656ee1f113787791f5500d31809dac7b2554ab15e1c"
 
 [[anchors]]

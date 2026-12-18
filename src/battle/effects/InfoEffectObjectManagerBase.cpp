@@ -1,4 +1,4 @@
-#include "../characters/TObjectManagerBase.hpp"
+#include "characters/TObjectManagerBase.hpp"
 
 class InfoEffectObject;
 class EffectObjectBase;

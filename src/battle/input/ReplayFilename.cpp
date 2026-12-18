@@ -1,5 +1,5 @@
 #include <windows.h>
-#include "ui/ConnectConfigFile.hpp"
+#include "ui/connect/ConnectConfigFile.hpp"
 #include "assets/PlainFileReader.hpp"
 #include <string>
 #include <ctime>

@@ -1,7 +1,7 @@
 #include "EffectManager.hpp"
 #include "EffectObjectHierarchy.hpp"
 #include "EffectManagerTrackedState.hpp"
-#include "ui/Title.hpp"
+#include "ui/scene/Title.hpp"
 
 #include <list>
 

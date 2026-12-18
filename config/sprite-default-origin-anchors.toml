@@ -8,11 +8,11 @@ path = "src/battle/animation/EffectSprite.hpp"
 normalized_sha256 = "8a2e746f472f27282fb0c366258a69767d3b2ac3fc48c8f177a3d36f803bd3af"
 
 [[sources]]
-path = "src/ui/SelectConstructor.hpp"
+path = "src/ui/select/SelectConstructor.hpp"
 normalized_sha256 = "39092c6d5adabcde5c1e73e65d712d12a136a0669112ea2a400bd4508afe6eda"
 
 [[sources]]
-path = "src/ui/SelectConstructor.cpp"
+path = "src/ui/select/SelectConstructor.cpp"
 normalized_sha256 = "fe1fc01af5bd40cb041a0a47dcbaa1810ea5eaa479ee519590585ff6c0603645"
 
 [[sources]]
@@ -20,11 +20,11 @@ path = "src/engine/ColorInterface.hpp"
 normalized_sha256 = "197a615d44b5242cba6ee945583797dfecd0b1823f44e1b4dcfc2362d6e08478"
 
 [[sources]]
-path = "src/ui/SelectSetupState.hpp"
+path = "src/ui/select/SelectSetupState.hpp"
 normalized_sha256 = "f2ea05f30cc7182752a5f2439af391b959200c0df7bb7d5dccf7b6999e96d5e6"
 
 [[sources]]
-path = "src/ui/Tile.hpp"
+path = "src/ui/design/Tile.hpp"
 normalized_sha256 = "12cf071e0f1c20b53ab1780d28eb0a1a4fe5025d8748c325a79d17f105eb0d8b"
 
 [[sources]]
@@ -36,7 +36,7 @@ path = "src/engine/Sprite.hpp"
 normalized_sha256 = "c31bfbf3a77a0bc24165ae10ffc0879a45ecd8027bcb47f73b21626665568901"
 
 [[sources]]
-path = "src/ui/GuideOverlay.hpp"
+path = "src/ui/design/GuideOverlay.hpp"
 normalized_sha256 = "413905f6f1216367c6268630dd44924b8bf6b662add5ec7789596f7ef94bdad4"
 
 [[anchors]]

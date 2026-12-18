@@ -1,7 +1,7 @@
 #include "battle/collision/Collision.hpp"
 #include "battle/spell/SpellRuntime.hpp"
 #include "battle/info/InfoManagerResources.hpp"
-#include "ui/UiPrimitives.hpp"
+#include "ui/design/UiPrimitives.hpp"
 #include <deque>
 
 namespace th105 {

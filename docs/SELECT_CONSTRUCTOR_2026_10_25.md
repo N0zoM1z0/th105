@@ -9,7 +9,7 @@
 > forwarding. The note below preserves the earlier nonexact investigation.
 
 `CSelect::CSelect @ 0x004231A0` now has complete reviewed ordinary C++ source
-in `src/ui/SelectConstructor.cpp/.hpp`. The formal and independent fresh builds
+in `src/ui/select/SelectConstructor.cpp/.hpp`. The formal and independent fresh builds
 both produce **4247/4247 main bytes with 13 unmasked differences**. All **461
 remote EH code bytes and 188 EH metadata bytes agree** after relocation replay.
 This is source-present, **not exact**. No matches.csv row or partial exact credit
@@ -146,7 +146,7 @@ Run serially on CPU 0 at nice 10:
 scripts/repo-python scripts/build.py --unit exact-first-select-constructor --compare --json
 scripts/repo-python scripts/audit-select-constructor.py
 TH105_ENABLE_GS=1 TH105_FP_MODE=default TH105_INLINE_MODE=default \
-  scripts/compile-unit.sh src/ui/SelectConstructor.cpp build/select-cold.obj
+  scripts/compile-unit.sh src/ui/select/SelectConstructor.cpp build/select-cold.obj
 scripts/repo-python scripts/audit-select-constructor.py --object build/select-cold.obj
 ```
 

@@ -1,7 +1,7 @@
 #include "BattleManagerVirtuals.hpp"
 #include "BattleController.hpp"
 #include "GameMode.hpp"
-#include "ui/UiSelectionState.hpp"
+#include "ui/select/UiSelectionState.hpp"
 
 #include <new>
 

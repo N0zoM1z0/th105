@@ -63,10 +63,12 @@ def main() -> int:
                 new_target = moves[target]
                 style_path = moves.get(path.resolve(), path.resolve())
                 return m.group(1) + spelled(style_path, new_target, m.group(2)) + m.group(3)
-            if path.resolve() in moves and target is not None and '/' not in m.group(2):
-                # a moved file's short include of a file that stays
+            if path.resolve() in moves and target is not None:
+                # a moved file's include of a file that stays: keep it resolvable
+                # from the new directory or src (units do not search src/ui)
                 new_dir = moves[path.resolve()].parent
-                if target.parent != new_dir:
+                name = m.group(2)
+                if (new_dir / name).resolve() != target and (SRC / name).resolve() != target:
                     return m.group(1) + target.relative_to(SRC).as_posix() + m.group(3)
             return m.group(0)
         new_text = INCLUDE.sub(fix, text)

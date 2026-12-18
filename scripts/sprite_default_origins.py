@@ -18,7 +18,7 @@ CTOR='??0CSpriteEx@@QAE@XZ'
 DTOR='??1CSpriteEx@@UAE@XZ'
 OWNER='??0CSelect@th105@@QAE@XZ'
 ARRAY='??_L@YGXPAXIHP6EX0@Z1@Z'
-SOURCES=['src/battle/animation/EffectSprite.hpp','src/ui/SelectConstructor.hpp','src/ui/SelectConstructor.cpp','src/engine/ColorInterface.hpp','src/ui/SelectSetupState.hpp','src/ui/Tile.hpp','src/engine/TextureHandleValue.hpp','src/engine/Sprite.hpp','src/ui/GuideOverlay.hpp']
+SOURCES=['src/battle/animation/EffectSprite.hpp','src/ui/select/SelectConstructor.hpp','src/ui/select/SelectConstructor.cpp','src/engine/ColorInterface.hpp','src/ui/select/SelectSetupState.hpp','src/ui/design/Tile.hpp','src/engine/TextureHandleValue.hpp','src/engine/Sprite.hpp','src/ui/design/GuideOverlay.hpp']
 COMPILER='71c93ca5bddc9b2816d0e053cac2b952f926f6b9321fab6b1ab6e8603621324c'
 def source_digest(path):return digest(path.read_text().encode('utf-8'))
 def validate_spec(spec,selected,units,target_sha):
@@ -26,7 +26,7 @@ def validate_spec(spec,selected,units,target_sha):
     require([x.get('path')for x in spec['sources']]==SOURCES and all(set(x)=={'path','normalized_sha256'}and x['normalized_sha256']==source_digest(ROOT/x['path'])for x in spec['sources']),'sprite implicit declaration/owner changed; renew ownership review')
     require(len(spec['anchors'])==len(selected)==1,'sprite default selects one complete constructor');a=spec['anchors'][0]
     require(set(a)=={'address','size','symbol','sha256'}and a['address']=='0x0041F6E0'and type(a['size'])is int and a['size']==16 and a['symbol']==CTOR and selected[0]['address']==a['address']and int(selected[0]['size'],0)==16 and isinstance(a['sha256'],str)and len(a['sha256'])==64 and all(c in '0123456789abcdef'for c in a['sha256']),'sprite default complete extent/hash differs')
-    u=units[UNIT];require(u.get('source')=='src/ui/SelectConstructor.cpp'and u.get('kind')=='probe'and u.get('profile')=='vc8-sp1-probe-o2'and u.get('enable_gs')is True,'sprite default actual source owner/profile differs')
+    u=units[UNIT];require(u.get('source')=='src/ui/select/SelectConstructor.cpp'and u.get('kind')=='probe'and u.get('profile')=='vc8-sp1-probe-o2'and u.get('enable_gs')is True,'sprite default actual source owner/profile differs')
     fs=[f for f in u['functions']if f['address']==a['address']];require(fs==[dict(address=a['address'],symbol_base=CTOR)],'sprite default must select actual implicit member')
     require(any(f['address']=='0x004231A0'and f['symbol_base']==OWNER for f in u['functions']),'sprite default actual CSelect owner missing');return a,u
 
