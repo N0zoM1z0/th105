@@ -751,3 +751,20 @@ types as `CharacterObject *`.
 
 Oracles: game bodies unchanged; 240 affected units replay exact; the audits
 pass.
+
+### First roster method: Youmu's control mode — 2026-12-18
+
+`Youmu::update_control_mode` (0x00539C40, the +0x5C slot) was defined on
+`YoumuControlModeView` and bound to the real virtual by a link alias. It is
+defined on `Youmu` now; the view and its two bindings are gone. Its fields
+are `Character`'s and `CharacterEx`'s; the opponent's health is read as
+`attack_state.opponent->attack_state.health`.
+
+The target decrements `control_delay` with a sign-extended byte immediate,
+so `CharacterEx`'s control words are `short`, as all the views already
+declared them.
+
+In the LTCG game link the body loses one `mov ecx, esi` before the call to
+`Character::face_opponent_and_flip_horizontal_velocity` (the register
+already holds `this`); the exact unit is unchanged.
+`scripts/semantic/drop_aliases.py` removes bindings by view symbol.

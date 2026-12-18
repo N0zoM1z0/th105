@@ -1192,7 +1192,6 @@ LINK_ALIASES = (
         '?face_opponent_and_flip_horizontal_velocity@TenshiControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@UdongeControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@YoumuActionStateView@th105@@QAEXXZ',
-        '?face_opponent_and_flip_horizontal_velocity@YoumuControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@YukariControlModeView@th105@@QAEXXZ',
         '?face_opponent_and_flip_horizontal_velocity@YuyukoControlModeView@th105@@QAEXXZ',
         '?flip@AyaActionStateView@th105@@QAEXXZ',
@@ -2544,8 +2543,6 @@ LINK_ALIASES = (
      '?dispatch_input@YoumuInputPolicyView@th105@@UAEXXZ'),  # 0x0053B410
     ('?update_cpu_action_policy@Youmu@@UAEXXZ',
      '?update_default_cpu_action_policy@CpuActionPolicyView@th105@@QAEXXZ'),  # 0x005F1F80
-    ('?update_control_mode@Youmu@@UAEXXZ',
-     '?update_control_mode@YoumuControlModeView@th105@@QAEXXZ'),  # 0x00539C40
     ('?handle_character_event@Youmu@@UAEEH@Z',
      '?handle_event_bridge@YoumuEventView@th105@@QAEEH@Z'),  # 0x00544BF0
     ('?update_slot_28@Yukari@@UAEXXZ',

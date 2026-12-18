@@ -17246,10 +17246,10 @@ notes = "Canonical-exact current Youmu Fighter primary-vtable +0x5C control-mode
 
 [[units.gpt-web-youmu-control-mode.functions]]
 address = "0x00539C40"
-symbol_base = "?update_control_mode@YoumuControlModeView@th105@@QAEXXZ"
+symbol_base = "?update_control_mode@Youmu@@UAEXXZ"
 rel32_targets = [
   "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
-  "?face_opponent_and_flip_horizontal_velocity@YoumuControlModeView@th105@@QAEXXZ=0x00478E60",
+  "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
 ]
 
