@@ -1,13 +1,17 @@
 // JP1.06a 0x00578000: YuyukoObject primary slot +0x3C action entry initializer.
 // See docs/YUYUKO_OBJECT_ENTRY_2026_10_24.md.
 #include "characters/yuyuko/YuyukoObjectActionEntry.hpp"
+#include "characters/RosterObjectPools.hpp"
+#include "characters/RosterFighters.hpp"
+
+using namespace th105;
 
 namespace th105 {
 
 #define SELECT() select_sequence(static_cast<int>(spawn_params[2]))
-#define MOVE() sprite_state.set_components(spawn_params[0], spawn_params[1])
-#define SPAWN(a, l, c) spawn_parented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
-#define UNSPAWN(a, l, c) spawn_unparented(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define MOVE() set_velocity_polar(spawn_params[0], spawn_params[1])
+#define SPAWN(a, l, c) spawn_parented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
+#define UNSPAWN(a, l, c) spawn_unparented_related_object(a, position_x, position_y, static_cast<unsigned char>(facing), l, reinterpret_cast<const unsigned *>(payload), c)
 #define SCALE(n, factor, base) scale_y = scale_x = static_cast<float>(random_float(n) * static_cast<double>(factor) + static_cast<double>(base))
 #define ROUND_SCALE(n, factor, base) { float const product = random_float(n) * static_cast<double>(factor); scale_y = scale_x = static_cast<float>(product + static_cast<double>(base)); }
 #define JITTER() { float const product = random_float(100) * static_cast<double>(0.1f); work_float_0 = product - 5.0; }
@@ -16,7 +20,9 @@ __forceinline static float random_float(int n) {
     return static_cast<float>(static_cast<unsigned>(selector_random_roll(n)));
 }
 
-void YuyukoObjectEntryView::initialize_action_entry() {
+} // namespace th105
+
+void YuyukoObject::finalize_action() {
     velocity_x = 0;
     velocity_y = 0;
     work_float_0 = 0;
@@ -26,7 +32,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     work_float_3 = 0;
     work_short_5 = 0;
     work_float_4 = 0;
-    remaining_hits = 0;
+    attack_state.remaining_hits = 0;
     work_short_0 = 0;
     work_short_1 = 0;
     work_short_2 = 0;
@@ -35,7 +41,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     switch (current_action) {
     case 800: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
@@ -62,26 +68,26 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         SELECT();
         if (sequence_index == 1) {
             MOVE();
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         if (sequence_index == 2) {
             velocity_y = position_y;
             velocity_x = 0;
         }
         if (sequence_index == 3)
-            remaining_hits = 3;
+            attack_state.remaining_hits = 3;
         if (sequence_index == 4)
             velocity_y = 2;
         if (sequence_index == 5) {
             MOVE();
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         }
         return;
     case 810: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
-        skill_index = 0;
+        attack_state.skill_index = 0;
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             payload[0] = 0;
@@ -102,7 +108,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     case 811: {
         float payload[3];
         rotation_z = spawn_params[0];
-        skill_index = 4;
+        attack_state.skill_index = 4;
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             payload[0] = 0;
@@ -117,7 +123,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
             SCALE(10, 0.1f, 0.5);
         }
         if (sequence_index >= 8 && sequence_index <= 11) {
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             work_float_0 = position_x;
             work_float_1 = position_y;
             scale_x = 0;
@@ -126,7 +132,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         if (sequence_index == 13)
             velocity_y = 5;
         if (sequence_index == 14) {
-            if (owner_character->skill_level_4 <= 1) {
+            if (owner_character->skill_levels[4] <= 1) {
                 for (float n = 0; n < 3; n += 1.0) {
                     payload[0] = n * 15.0 - spawn_params[0];
                     payload[1] = 20;
@@ -134,7 +140,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
                     SPAWN(811, 1, 3);
                 }
                 work_short_4 = 3;
-            } else if (owner_character->skill_level_4 <= 3) {
+            } else if (owner_character->skill_levels[4] <= 3) {
                 for (float n = 0; n < 4; n += 1.0) {
                     payload[0] = n * 15.0 - spawn_params[0];
                     payload[1] = 20;
@@ -156,10 +162,10 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     }
     case 812:
         rotation_z = spawn_params[0];
-        skill_index = 8;
+        attack_state.skill_index = 8;
         SELECT();
         if (sequence_index == 1 || sequence_index == 4 || sequence_index == 5)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 2) {
             JITTER();
             MOVE();
@@ -170,8 +176,8 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         }
         return;
     case 815:
-        remaining_hits = 5;
-        skill_index = 1;
+        attack_state.remaining_hits = 5;
+        attack_state.skill_index = 1;
         SELECT();
         if (sequence_index == 1) {
             scale_x = 10;
@@ -180,8 +186,8 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         return;
     case 816: {
         float payload[3];
-        remaining_hits = 1;
-        skill_index = 5;
+        attack_state.remaining_hits = 1;
+        attack_state.skill_index = 5;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
@@ -211,7 +217,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
             scale_y = scale_x = spawn_params[1];
         if (sequence_index == 16) {
             color_alpha = 0;
-            remaining_hits = 0;
+            attack_state.remaining_hits = 0;
             rotation_z = spawn_params[0] + 180.0;
             payload[0] = 0;
             payload[1] = 0;
@@ -221,8 +227,8 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         return;
     }
     case 820:
-        skill_index = 2;
-        remaining_hits = 3;
+        attack_state.skill_index = 2;
+        attack_state.remaining_hits = 3;
         work_float_0 = owner_character->position_x + facing * 50;
         work_float_1 = owner_character->position_y + 170.0;
         work_float_2 = 1;
@@ -231,13 +237,13 @@ void YuyukoObjectEntryView::initialize_action_entry() {
             velocity_y = 5;
         return;
     case 821:
-        skill_index = 6;
+        attack_state.skill_index = 6;
         SELECT();
         if (sequence_index == 0)
             MOVE();
         if (sequence_index == 1) {
             work_float_0 = 255;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             MOVE();
         }
         if (sequence_index == 3) {
@@ -263,7 +269,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     case 826: {
         float payload[3];
         rotation_z = spawn_params[0];
-        skill_index = 7;
+        attack_state.skill_index = 7;
         SELECT();
         if (sequence_index == 0) {
             for (int n = 0; n < 8; ++n) {
@@ -303,7 +309,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         return;
     case 850: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             payload[0] = 0;
@@ -325,10 +331,10 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     case 851:
         SELECT();
         if (sequence_index == 1) {
-            replace_secondary(990, 20, 10, 1, 2);
+            replace_secondary_animation(990, 20, 10, 1, 2);
             velocity_x = spawn_params[1];
-            remaining_hits = 1;
-            int_144 = static_cast<short>(selector_random_roll(360));
+            attack_state.remaining_hits = 1;
+            sequence_time = static_cast<short>(selector_random_roll(360));
             ROUND_SCALE(50, 0.01f, 1.0);
             work_float_1 = random_float(5) + 3.0;
         }
@@ -344,7 +350,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     case 852:
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             ROUND_SCALE(50, 0.01f, 1.0);
@@ -368,7 +374,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         return;
     case 853: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
             payload[0] = 0;
@@ -392,10 +398,10 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         if (sequence_index == 1) {
             float const width = random_float(10) + 10.0;
             int const divisions = selector_random_roll(10) + 5;
-            replace_secondary(990, width, divisions, 1, 2);
+            replace_secondary_animation(990, width, divisions, 1, 2);
             velocity_y = spawn_params[1];
-            remaining_hits = 1;
-            int_144 = static_cast<short>(selector_random_roll(360));
+            attack_state.remaining_hits = 1;
+            sequence_time = static_cast<short>(selector_random_roll(360));
             ROUND_SCALE(100, 0.01f, 1.0);
             work_float_1 = random_float(5) + 3.0;
         }
@@ -430,7 +436,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     case 855:
         SELECT();
         if (sequence_index == 0)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 1) {
             rotation_z = random_float(360);
             ROUND_SCALE(50, 0.01f, 1.0);
@@ -460,7 +466,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
             SCALE(10, 0.1f, 0.5);
         }
         if (sequence_index == 7)
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
         if (sequence_index == 9) {
             JITTER();
             MOVE();
@@ -469,7 +475,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         return;
     case 856: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
@@ -490,7 +496,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
     }
     case 857: {
         float payload[3];
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index >= 0 && sequence_index <= 3) {
@@ -523,7 +529,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         }
         if (sequence_index == 14) {
             scale_y = scale_x = 0.1f;
-            word_344 = 1;
+            field_344 = 1;
             work_float_0 = 1;
             center_y = 200;
         }
@@ -535,7 +541,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
             work_float_2 = 1;
             work_float_0 = position_x;
             work_float_1 = position_y;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             position_x = lookup_orientation_cosine_quantized_abs(spawn_params[0] + work_short_4 * 4) * spawn_params[1] * facing + work_float_0;
             position_y = lookup_orientation_sine_quantized_abs(spawn_params[0] + work_short_4 * 4) * spawn_params[1] + work_float_1;
         }
@@ -560,7 +566,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
             rotation_z = random_float(360);
         return;
     case 901:
-        remaining_hits = 1;
+        attack_state.remaining_hits = 1;
         rotation_z = spawn_params[0];
         SELECT();
         if (sequence_index == 3)
@@ -576,7 +582,7 @@ void YuyukoObjectEntryView::initialize_action_entry() {
             payload[0] = 0;
             payload[1] = 0;
             payload[2] = sequence_index + 8;
-            remaining_hits = 1;
+            attack_state.remaining_hits = 1;
             SPAWN(902, -1, 3);
         }
         if (sequence_index >= 4 && sequence_index <= 7) {
@@ -628,6 +634,8 @@ void YuyukoObjectEntryView::initialize_action_entry() {
         return;
     }
 }
+
+namespace th105 {
 
 #undef JITTER
 #undef ROUND_SCALE

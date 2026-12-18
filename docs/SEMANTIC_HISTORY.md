@@ -1350,3 +1350,31 @@ the owner member actually points to (including array elements such as
 `skill_levels[5]`), rather than onto the owner's own layout.
 
 Oracles: game bodies unchanged; 24 affected units replay exact.
+
+### Object pool counter, hit stop and the Yuyuko object entry — 2026-12-18
+
+`CObjectBase::active` is an `int` (19 of 22 views agree), and objects end
+their life with `CObjectBase::retire()` (`--active`), the inline helper
+every object view had declared for itself. `AttackObjectState::hit_stop`
+is a `short` (16 of 19). Iku's object update proved both: with them it
+compiles exact except for the spawn call below. `YuyukoObject::finalize_action`
+replaces the Yuyuko entry view.
+
+`fold_view.py` now drops view inline methods that a base class already
+provides, picks the union member whose declared type matches the view's
+(`word_78c` over `expiry_flag`), finds peer pointers declared in a view's
+base classes, rewrites method calls through peers, and maps the peer
+views' rel32 targets in the unit.
+
+Open: the facing parameter of the shared spawn helper (0x0064CCB0). Iku's
+object update passes `static_cast<unsigned char>(-facing)` as
+`movzx; neg dl; push edx`, which needs a byte parameter, as Aya's own call
+view and the managers' `spawn_object` declare. With a byte parameter,
+Aya's object update still matches every instruction but swaps the operands
+of one `rotation_z += work_float_0` (an x87 tie-break that no source
+spelling moved), and it matches only while its ten direct calls use the
+`int` signature. The shared helper keeps `int`, and Iku's object update
+stays on its view.
+
+Oracles: 353 affected units replay exact; one LTCG body differs in the
+game link (the new Yuyuko entry).

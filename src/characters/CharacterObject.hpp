@@ -31,7 +31,10 @@ public:
         active = 1;
     }
 
-    unsigned active;
+    // Release the object back to its pool at the end of the frame.
+    void retire() { --active; }
+
+    int active;
     ObjectHandleValue pool_handle;
 };
 

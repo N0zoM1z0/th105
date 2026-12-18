@@ -1543,7 +1543,6 @@ LINK_ALIASES = (
         '?spawn_unparented@YoumuObjectUpdateView@th105@@QAEPAXHMMECPBIH@Z',
         '?spawn_unparented@YukariObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_unparented@YukariObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z',
-        '?spawn_unparented@YuyukoObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_unparented@YuyukoObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_unparented_related_object@AyaObjectSpawnCallView@th105@@QAEPAXHMMCEPBIH@Z',
         '?spawn_unparented_related_object@ReimuObjectActionStateStagingView@th105@@QAEPAXHMMDDPBXH@Z',
@@ -1564,7 +1563,6 @@ LINK_ALIASES = (
         '?spawn_parented@UdongeObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z',
         '?spawn_parented@YukariObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_parented@YukariObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z',
-        '?spawn_parented@YuyukoObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_parented@YuyukoObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z',
     )),
     *((view, '?advance_secondary_event_effect_cycle@Character@th105@@QAEXXZ') for view in (  # 0x00473F90
@@ -1595,7 +1593,6 @@ LINK_ALIASES = (
         '?replace_secondary@SuikaObjectUpdateView@th105@@QAEXHMHHH@Z',
         '?replace_secondary@UdongeObjectUpdateView@th105@@QAEXHMHHH@Z',
         '?replace_secondary@YukariObjectUpdateView@th105@@QAEXHMHHH@Z',
-        '?replace_secondary@YuyukoObjectEntryView@th105@@QAEXFMHHH@Z',
         '?replace_secondary@YuyukoObjectUpdateView@th105@@QAEXHMHHH@Z',
         '?replace_secondary_animation@ReimuObjectActionStateStagingView@th105@@QAEXFMHHH@Z',
     )),
@@ -1658,7 +1655,6 @@ LINK_ALIASES = (
         '?continue_action_980@SakuyaObjectEntryView@th105@@QAEXXZ',
         '?continue_action_980@TenshiObjectEntryView@th105@@QAEXXZ',
         '?continue_action_980@YukariObjectEntryView@th105@@QAEXXZ',
-        '?continue_action_980@YuyukoObjectEntryView@th105@@QAEXXZ',
         '?continue_action_980_596370@AyaObjectActionView@th105@@QAEXXZ',
         '?continue_action_980_596370@ReimuObjectActionEntryView@th105@@QAEXXZ',
         '?continue_action_980_596370@YoumuObjectActionEntryView@th105@@QAEXXZ',
@@ -2018,8 +2014,6 @@ LINK_ALIASES = (
      '?initialize_action_entry@YukariObjectEntryView@th105@@UAEXXZ'),  # 0x005964C0
     ('?update_slot_28@YuyukoObject@@UAEXXZ',
      '?update_action_state@YuyukoObjectUpdateView@th105@@UAEXXZ'),  # 0x0056F700
-    ('?finalize_action@YuyukoObject@@UAEXXZ',
-     '?initialize_action_entry@YuyukoObjectEntryView@th105@@UAEXXZ'),  # 0x00578000
     ('?preallocate_object_pool@?$TObjectManagerBase@VReimuObject@@VCharacterObject@@@@QAEXI@Z',
      '?preallocate_object_pool@ReimuObjectManagerBase@th105@@QAEXI@Z'),  # 0x004936D0
     ('?spawn_object@?$CharacterObjectManager@VReimu@@VReimuObject@@@@UAEPAVCharacterObject@@PAV2@PAVAttackObject@@HMMCEPBIH@Z',

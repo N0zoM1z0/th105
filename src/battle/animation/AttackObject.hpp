@@ -186,7 +186,7 @@ public:
     unsigned collision_result;
     signed char remaining_hits;
     unsigned char unknown_02d;
-    unsigned short hit_stop;
+    short hit_stop;
     unsigned char flag_030;
     unsigned char flag_031;
     unsigned char unknown_032[0x02];

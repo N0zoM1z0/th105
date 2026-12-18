@@ -126,9 +126,10 @@ def owner_header(owner: str) -> Path:
     return ROOT / 'src/battle/animation/AttackObject.hpp'
 
 
-def hoist_inline_methods(text: str, view: str, place: bool = True):
+def hoist_inline_methods(text: str, view: str, place: bool = True, inherited=lambda name, params: False):
     """Turn methods defined inside the view's class body into out-of-class
-    `inline View::name` definitions right after the class."""
+    `inline View::name` definitions right after the class. A method the
+    owner already inherits (same name and parameters) is dropped."""
     span = class_span(text, view)
     if span is None:
         return text if place else (text, [])
@@ -151,6 +152,9 @@ def hoist_inline_methods(text: str, view: str, place: bool = True):
             params = m.group(4)
             const = ' const' if m.group(5) else ''
             body = decl[m.end() - 1:j]
+            if inherited(name, params):
+                i = j
+                continue
             out.append(f'\n    {ret} {name}({params}){const};')
             prefix = '' if re.search(r'\b(?:inline|__forceinline)\b', ret) else 'inline '
             def_params = re.sub(r'\s*=\s*[^,]+', '', params)
@@ -167,6 +171,20 @@ def hoist_inline_methods(text: str, view: str, place: bool = True):
     if not defs:
         return text
     return text[:span[0]] + new_decl + '\n\n' + '\n'.join(defs) + text[span[1]:]
+
+
+def declared_type(cls, member: str, text: str) -> str | None:
+    """The scalar type a member is declared with, inside class cls if given."""
+    if cls:
+        span = class_span(text, cls)
+        if span is None:
+            return None
+        text = text[span[0]:span[1]]
+    m = re.search(r'^\s*((?:signed |unsigned )?(?:char|short|int|long|float|double|unsigned))\s+%s\s*;'
+                  % re.escape(member), text, re.M)
+    if not m:
+        return None
+    return {'signed short': 'short', 'unsigned int': 'unsigned', 'signed int': 'int'}.get(m.group(1), m.group(1))
 
 
 def class_span(text: str, view: str):
@@ -275,13 +293,20 @@ def main() -> int:
     args = [a for a in sys.argv[1:] if not a.startswith('--')]
     dry = '--dry-run' in sys.argv
     source, view, owner = ROOT / args[0], args[1], args[2]
-    text = hoist_inline_methods(source.read_text(), view)
+    base_text = ''.join((ROOT / p).read_text() for p in DECL_HEADERS if (ROOT / p).exists())
+
+    def inherited(name, params):
+        return bool(re.search(r'\b(?:void|int|bool|unsigned char|float)\s+%s\s*\(\s*%s\s*\)\s*(?:const\s*)?[{;]'
+                              % (re.escape(name), re.escape(params.strip())), base_text))
+    text = hoist_inline_methods(source.read_text(), view, inherited=inherited)
     sibling = source.with_suffix('.hpp')
     pending_header = None
     if class_span(text, view) is None and sibling.exists() and not dry:
         # The view lives in the header: its inline helpers move to the source.
         htext0 = sibling.read_text()
-        new_header, defs = hoist_inline_methods(htext0, view, place=False)
+        new_header, defs = hoist_inline_methods(htext0, view, place=False, inherited=inherited)
+        if new_header != htext0 and not defs:
+            pending_header = new_header
         if defs:
             pending_header = new_header
             body_at = re.search(r'^\S[^\n;]*\b%s::\w+\s*\(' % re.escape(view), text, re.M)
@@ -407,8 +432,16 @@ def main() -> int:
     # Members that point at another view of the same object (an opponent
     # view, say): map that view's fields onto the owner's names as well.
     peer_renames: dict[str, dict[str, str]] = {}
+    peer_calls: list[tuple[str, str, str]] = []
+    free_symbols = {}
     self_renames: dict[str, str] = {}
-    for ptype, pname in re.findall(r'^\s*(\w+View)\s*\*\s*(\w+);', decl, re.M):
+    vnames = {n for _, _, n in vmembers}
+    peer_decls = []
+    for ptype, pname in re.findall(r'^\s*(\w+View)\s*\*\s*(\w+);', decl + text + (htext or ''), re.M):
+        if pname in vnames and (ptype, pname) not in peer_decls:
+            peer_decls.append((ptype, pname))
+    peer_types = {ptype for ptype, _ in peer_decls}
+    for ptype, pname in peer_decls:
         if ptype == view:
             # A pointer to another object of the same layout: its members
             # take the same names as this one's.
@@ -429,6 +462,11 @@ def main() -> int:
             if FILLER.match(n) or not re.search(r'%s\s*->\s*%s\b' % (pname, n), used_text):
                 continue
             cands = [c for c in p_by_offset.get(o, []) if not c[1].endswith(('attack_state', 'previous_input'))]
+            if len(cands) > 1:
+                # A union: keep the members declared with the view's type.
+                vtype = declared_type(ptype, n, text + (htext or ''))
+                typed = [c for c in cands if vtype and declared_type(None, c[1].split('.')[-1], base_text) == vtype]
+                cands = typed or cands
             named = [c for c in cands if c[1] == n or c[1].endswith('.' + n)]
             cands = named or cands
             if not cands:
@@ -441,6 +479,23 @@ def main() -> int:
             if cands[0][1] != n:
                 pmap[n] = cands[0][1]
         peer_renames[renames.get(pname, pname)] = pmap
+        # Methods called through the peer: bound to a free function taking the
+        # object (call it with the pointer) or to a method of another name.
+        for v, o in aliases():
+            vm = re.match(r'\?(\w+)@%s@th105@@' % re.escape(ptype), v)
+            if not vm or not re.search(r'%s\s*->\s*%s\s*\(' % (pname, vm.group(1)), used_text):
+                continue
+            fm = re.match(r'\?(\w+)@th105@@YI\w*PAV(?:Character@1|AnimationObject@)@', o)
+            mm = re.match(r'\?(\w+)@(\w+)@', o)
+            if fm:
+                peer_calls.append((renames.get(pname, pname), vm.group(1), fm.group(1)))
+                free_symbols[v] = o
+            elif mm and mm.group(2) in ('Character', 'CharacterEx', 'AttackObject', 'AnimationObject',
+                                        'AnimationObjectBase', pointee or ''):
+                if mm.group(1) != vm.group(1):
+                    pmap[vm.group(1)] = mm.group(1)
+            else:
+                problems.append(f'peer {ptype}.{vm.group(1)} is bound to {o}')
 
 
     for slot, name in vslots.items():
@@ -510,7 +565,6 @@ def main() -> int:
     # Free functions declared on a view pointer and bound to the same function
     # on Character: call the target by its own name.
     free_renames = {}
-    free_symbols = {}
     narrow_calls = set()
     for v, o in aliases():
         vm = re.match(r'\?(\w+)@th105@@(Y\w+?)PA[UV]%s@1@@Z$' % re.escape(view), v)
@@ -558,6 +612,9 @@ def main() -> int:
         for old, call in free_calls.items():
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(\s*\)' % re.escape(old), f'{call}(this)', body)
             body = re.sub(r'(?<!->)(?<!::)(?<![\w.])%s\s*\(' % re.escape(old), f'{call}(this, ', body)
+        for pointer, method, call in peer_calls:
+            body = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(\s*\)' % (re.escape(pointer), method), f'{call}({pointer})', body)
+            body = re.sub(r'(?<![\w.>])%s\s*->\s*%s\s*\(' % (re.escape(pointer), method), f'{call}({pointer}, ', body)
         for pointer, pmap in peer_renames.items():
             for old, new in pmap.items():
                 body = re.sub(r'(%s\s*->\s*)%s\b' % (re.escape(pointer), re.escape(old)), r'\g<1>' + new, body)
@@ -589,7 +646,7 @@ def main() -> int:
         if len(re.findall(r'\b%s\b' % name, text)) == 1:
             text = re.sub(r'^#define %s\b[^\n]*\n' % name, '', text, flags=re.M)
     def drop_check_macros(t):
-        for mm in list(re.finditer(r'^#define (\w+)\(([^)]*)\)[^\n]*(?:\\\n[^\n]*)*', t, re.M)):
+        for mm in list(re.finditer(r'^#define (\w+)\(([^)]*)\)(?:[^\n]*\\\n)*[^\n]*', t, re.M)):
             if 'offsetof(' in mm.group(0) and (re.search(r'\b%s\b' % re.escape(view), mm.group(0)) or
                                                re.search(r'^%s\(\s*%s\b' % (re.escape(mm.group(1)), re.escape(view)), t, re.M)):
                 t = t.replace(mm.group(0) + '\n', '')
@@ -716,6 +773,10 @@ def main() -> int:
             block = block.replace(f'symbol_base = "{name}"', f'symbol_base = "{owner}_{final}"')
         for v_sym, o_sym in list(free_symbols.items()) + list(free_symbols_base.items()):
             block = block.replace(f'"{v_sym}=', f'"{o_sym}=')
+        # Calls through peer views now name the methods those views bind to.
+        for v_sym, o_sym in aliases():
+            if re.match(r'\?\w+@(?:%s)@th105@@' % '|'.join(map(re.escape, peer_types or {'-'})), v_sym):
+                block = block.replace(f'"{v_sym}=', f'"{o_sym}=')
         block = re.sub(r'PA[UV]%s@' % re.escape(view), 'PAVCharacter@', block)
         for old_name, new_name in free_renames.items():
             block = block.replace(f'"?{old_name}@th105@@', f'"?{new_name}@th105@@')
