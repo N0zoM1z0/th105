@@ -17417,7 +17417,7 @@ rel32_targets = [
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
-  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
 ]
 
@@ -18065,7 +18065,7 @@ rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_velocity_polar@CharacterObjectRuntime@th105@@QAEXMM@Z=0x00435160",
-  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+  "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
   "?spawn_unparented_related_object@CharacterObjectEffectEmitter@th105@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
   "?update_ping_pong_motion_and_periodic_spawn@CharacterObjectEffectEmitter@th105@@QAEXXZ=0x0053CBC0",
 ]
@@ -21430,7 +21430,7 @@ rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
     "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
     "lookup_orientation_cosine_quantized_abs=0x004063D0",
 ]
@@ -21450,7 +21450,7 @@ rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
 ]
 dir32_targets = ["__real@41900000=tenshi_control_mode_float18"]
 
@@ -21502,7 +21502,7 @@ rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
     "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
     "lookup_orientation_cosine_quantized_abs=0x004063D0",
     "lookup_orientation_sine_quantized_abs=0x00406360",
@@ -21538,7 +21538,7 @@ rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
     "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
 ]
 dir32_targets = ["__real@3fd51eb860000000=yukari_control_mode_health_ratio_033f_as_double"]
@@ -21600,7 +21600,7 @@ rel32_targets = [
     "selector_random_roll=0x004067D0",
     "??A?$deque@UFighterSequenceSlot@th105@@V?$allocator@UFighterSequenceSlot@th105@@@std@@@std@@QAEAAUFighterSequenceSlot@th105@@I@Z=0x004399C0",
     "?face_opponent_and_flip_horizontal_velocity@Character@th105@@QAEXXZ=0x00478E60",
-    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z=0x00465190",
+    "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
     "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
 ]
 

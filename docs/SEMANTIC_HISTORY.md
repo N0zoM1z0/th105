@@ -842,9 +842,11 @@ Iku, Patchouli, Tenshi, Udonge, Yukari and Yuyuko complete the set: every
 +0x5C control mode is defined on its roster class, and no control-mode view
 or binding remains. Three facts came out on the way:
 
-- The spawn helper's `group` parameter is an `int`. Yukari and Patchouli
-  pass -1 and the target pushes a register holding -1, not `push 0xff`;
-  the helper itself compiles exact either way.
+- The spawn helper's `group` parameter is a `signed char`. Yukari and
+  Patchouli pass -1 and the target pushes a register holding -1, not
+  `push 0xff`; Remilia's and Youmu's views already declared the parameter
+  signed. The helper forwards it to the manager's `unsigned char` and
+  compiles exact, and the binding audit reports no narrow argument.
 - `AttackObjectState::owner_fighter` is a `Character *` (Yukari reads its
   owner's health through it), and the per-roster object managers keep a
   `Character *owner_64`.

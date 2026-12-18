@@ -1012,7 +1012,7 @@ LINK_ALIASES = (
     ('?stage_surface_height_at_x@th105@@YIMPAUFighterSharedUpdateView@1@@Z',
      '?stage_surface_height_at_x@th105@@YIMPAVCharacter@1@@Z'),  # 0x00435D60
     ('?spawn_owned_object_via_manager@FighterSharedUpdateView@th105@@QAEHHMMHEHH@Z',
-     '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z'),  # 0x00465190
+     '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z'),  # 0x00465190
     ('?set_target_20_enabled_2c@SharedEventStateSystemView@th105@@QAEEEM@Z',
      '?set_target_20_enabled_2c@SharedEventState@th105@@QAEDDM@Z'),  # 0x00427290
     ('?set_target_28_enabled_2e@SharedEventStateSystemView@th105@@QAEEEM@Z',
@@ -1675,7 +1675,7 @@ LINK_ALIASES = (
         ('front_ready', 'InputPolicyView', 'QAEEC@Z',
          '?is_front_sequence_entry_ready_55a@Character@th105@@QAE_NC@Z', False),  # 0x0045D1B0
       ) if not (skip_yukari and fighter == 'Yukari')),
-    *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCHPBIH@Z') for view in (  # 0x00465190
+    *((view, '?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z') for view in (  # 0x00465190
         '?spawn@AyaActionStateView@th105@@QAEHHMMCHPBXH@Z',
         '?spawn@KomachiActionStateView@th105@@QAEHHMMCHPBXH@Z',
         '?spawn@MarisaActionStateView@th105@@QAEHHMMCHPBXH@Z',
