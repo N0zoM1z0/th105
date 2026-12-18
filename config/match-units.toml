@@ -290,13 +290,13 @@ rel32_targets = [
 
 [[units.cross-v106a-character-object-effects.functions]]
 address = "0x004FCA60"
-symbol_base = "?spawn_parented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMHHPBIH@Z"
+symbol_base = "?spawn_parented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMEHPBIH@Z"
 
 [[units.cross-v106a-character-object-effects.functions]]
 address = "0x0053CBC0"
 symbol_base = "?update_ping_pong_motion_and_periodic_spawn@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEXXZ"
 rel32_targets = [
-  "?spawn_unparented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+  "?spawn_unparented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
 ]
 
 [[units.cross-v106a-character-object-effects.functions]]
@@ -314,7 +314,7 @@ dir32_targets = ["__real@40000000=__real@40000000"]
 
 [[units.cross-v106a-character-object-effects.functions]]
 address = "0x0064CCB0"
-symbol_base = "?spawn_unparented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMHHPBIH@Z"
+symbol_base = "?spawn_unparented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMEHPBIH@Z"
 
 [units.gpt-web-secondary-animation-replacement]
 kind = "probe"
@@ -17932,7 +17932,7 @@ rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-  "?spawn_unparented_related_object@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+  "?spawn_unparented_related_object@?$CharacterObjectEx@VYoumu@@VYoumuObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
   "?replace_auxiliary_sprite@AttackObject@@QAEXF@Z=0x0045CD70",
   # Retain the09dd36f0 ABI alias for the reproducible old851 negative source.
   "?rebuild_aux_renderer_45cd70@YoumuObjectActionEntryView@th105@@QAEXF@Z=0x0045CD70",
@@ -18020,8 +18020,8 @@ rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-  "?spawn_parented_related_object@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
-  "?spawn_unparented_related_object@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+  "?spawn_parented_related_object@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
+  "?spawn_unparented_related_object@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
   "?continue_action_980_596370@AyaObjectActionView@th105@@QAEXXZ=0x00596370",
   "__ftol2_sse=0x0068A1A0",
 ]
@@ -18067,7 +18067,7 @@ rel32_targets = [
   "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
   "?spawn_owned_object_via_manager@Character@th105@@QAEPAVCharacterObject@@HMMCCPBIH@Z=0x00465190",
-  "?spawn_unparented_related_object@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+  "AyaObjectSpawnWordCallView_spawn_unparented_related_object=0x0064CCB0",
   "?update_ping_pong_motion_and_periodic_spawn@?$CharacterObjectEx@VAya@@VAyaObject@@@@QAEXXZ=0x0053CBC0",
 ]
 
@@ -19731,10 +19731,10 @@ rel32_targets = [
   "?mt19937_next_u32@th105@@YAIXZ=0x004066B0",
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-  "?spawn_unparented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+  "?spawn_unparented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
   "?continue_action_980_596370@ReimuObjectActionEntryView@th105@@QAEXXZ=0x00596370",
   "__ftol2_sse=0x0068A1A0",
-  "?spawn_parented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
+  "?spawn_parented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
   "?replace_secondary_animation@CharacterObject@@QAEXHMHHH@Z=0x00496420",
   "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
   "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
@@ -19991,8 +19991,8 @@ rel32_targets = [
   "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
   "?set_secondary_animation_alpha@CharacterObject@@QAEXE@Z=0x00496370",
   "?spawn_owned_object_via_manager@ReimuObjectOwnerSpawnView@th105@@QAEHHMMHHHH@Z=0x00465190",
-  "?spawn_parented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
-  "?spawn_unparented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+  "?spawn_parented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
+  "?spawn_unparented_related_object@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
   "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
   "?turn_heading_toward_related@CharacterObject@@QAEXMMM@Z=0x004E0BF0",
   "?update_ping_pong_motion_and_periodic_spawn@?$CharacterObjectEx@VReimu@@VReimuObject@@@@QAEXXZ=0x0053CBC0",
@@ -21660,8 +21660,8 @@ rel32_targets = [
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?selector_random_roll@th105@@YAHH@Z=0x004067D0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-    "?spawn_parented_related_object@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
-    "?spawn_unparented_related_object@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?spawn_parented_related_object@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VSakuya@@VSakuyaObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
     "?continue_action_980@SakuyaObjectEntryView@th105@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
@@ -21770,7 +21770,7 @@ rel32_targets = [
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?replace_secondary_animation@CharacterObject@@QAEXHMHHH@Z=0x00496420",
-    "?spawn_unparented_related_object@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
     "?continue_action_980@?$CharacterObjectEx@VKomachi@@VKomachiObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
@@ -21806,8 +21806,8 @@ rel32_targets = [
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?stage_surface_height_at_x@th105@@YIMPAVAnimationObject@@@Z=0x00435D60",
     "?replace_secondary_animation@CharacterObject@@QAEXHMHHH@Z=0x00496420",
-    "?spawn_parented_related_object@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
-    "?spawn_unparented_related_object@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?spawn_parented_related_object@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
     "?continue_action_980@?$CharacterObjectEx@VIku@@VIkuObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
@@ -21877,7 +21877,7 @@ rel32_targets = [
     "?lookup_orientation_sine_quantized_abs@th105@@YAMM@Z=0x00406360",
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
-    "?spawn_unparented_related_object@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
     "?continue_action_980@?$CharacterObjectEx@VSuika@@VSuikaObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
@@ -22028,8 +22028,8 @@ rel32_targets = [
     "?lookup_orientation_cosine_quantized_abs@th105@@YAMM@Z=0x004063D0",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?replace_secondary_animation@CharacterObject@@QAEXHMHHH@Z=0x00496420",
-    "?spawn_parented_related_object@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
-    "?spawn_unparented_related_object@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?spawn_parented_related_object@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
     "?continue_action_980@?$CharacterObjectEx@VYuyuko@@VYuyukoObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]
@@ -22063,8 +22063,8 @@ rel32_targets = [
     "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
     "?set_velocity_polar@AnimationObjectBase@@QAEXMM@Z=0x00435160",
     "?dispatch_character_wave_handle@AttackObject@@QAEXI@Z=0x0045C030",
-    "?spawn_parented_related_object@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEPAXHMMHHPBIH@Z=0x004FCA60",
-    "?spawn_unparented_related_object@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEPAXHMMHHPBIH@Z=0x0064CCB0",
+    "?spawn_parented_related_object@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEPAXHMMEHPBIH@Z=0x004FCA60",
+    "?spawn_unparented_related_object@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEPAXHMMEHPBIH@Z=0x0064CCB0",
     "?continue_action_980@?$CharacterObjectEx@VUdonge@@VUdongeObject@@@@QAEXXZ=0x00596370",
     "__ftol2_sse=0x0068A1A0",
 ]

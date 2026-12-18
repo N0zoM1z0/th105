@@ -25,6 +25,17 @@ public:
         int copied_word_count);
 };
 
+// The same callable with four-byte facing and layer slots. Aya's direct
+// spawns reach 0x0064CCB0 through this signature: with the shared byte
+// signature one x87 operand order in action 817 flips.
+class AyaObjectSpawnWordCallView {
+public:
+    void *spawn_unparented_related_object(
+        int action_id, float x, float y, int facing,
+        int draw_layer, const unsigned *copied_words,
+        int copied_word_count);
+};
+
 class AyaFighterEffectCallView {
 public:
     void emit_effect(
@@ -91,7 +102,7 @@ void AyaObjectActionView::update_action_state()
             }
             if (!(sequence_time % 2)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 2.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     801, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -294,7 +305,7 @@ void AyaObjectActionView::update_action_state()
                 spawn_params[1] = 6.0f;
                 sprite_state.rotation_z = spawn_params[0];
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 3.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     810, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -338,7 +349,7 @@ void AyaObjectActionView::update_action_state()
             }
             if (!(sequence_time % 3)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 2.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     811, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -573,7 +584,7 @@ void AyaObjectActionView::update_action_state()
             }
             if (!(sequence_time % 2)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 2.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     817, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -653,7 +664,7 @@ void AyaObjectActionView::update_action_state()
             sprite_state.position_y = owner->position_y;
             if (!(sequence_time % 5)) {
                 payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = static_cast<float>((mt19937_next_u32() & 1u) + 2.0f);
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     820, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -831,7 +842,7 @@ void AyaObjectActionView::update_action_state()
             }
             if (!(sequence_time % 2)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 2.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     822, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -985,7 +996,7 @@ void AyaObjectActionView::update_action_state()
             payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(100)) - 50.0f);
             payload[2] = 1.0f;
             if (!(sequence_time % 20)) {
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     861, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -1210,7 +1221,7 @@ void AyaObjectActionView::update_action_state()
             sprite_state.position_y = owner->position_y;
             if (!(sequence_time % 5)) {
                 payload[0] = 0.0f; payload[1] = 0.0f; payload[2] = static_cast<float>((mt19937_next_u32() & 1u) + 2.0f);
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(853, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(853, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             CharacterObjectEffectEmitter *const current_owner = owner_character;
             if (*reinterpret_cast<short *>(
@@ -1302,7 +1313,7 @@ void AyaObjectActionView::update_action_state()
         if (sequence_index == 0) {
             if (!(sequence_time % 2)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 2.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     854, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -1511,7 +1522,7 @@ void AyaObjectActionView::update_action_state()
             payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(100)) - 50.0f);
             payload[2] = 1.0f;
             if (!(sequence_time % 15)) {
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(
                     861, sprite_state.position_x, sprite_state.position_y,
                     static_cast<unsigned char>(sprite_state.facing), 1,
                     reinterpret_cast<const unsigned *>(payload), 3);
@@ -1593,13 +1604,13 @@ void AyaObjectActionView::update_action_state()
             if (((sprite_state.position_x >= 1280.0f && sprite_state.facing == 1) || (sprite_state.position_x <= 0.0f && sprite_state.facing == -1)) && !work_short_0) {
             switch (g_battle_difficulty) {
             case 3: {
-                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 120.0f); payload[1] = 6.0f; payload[2] = 3.0f; reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 6.0f); break; }
+                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 120.0f); payload[1] = 6.0f; payload[2] = 3.0f; reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 6.0f); break; }
             case 2: {
-                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 140.0f); payload[1] = 6.0f; payload[2] = 3.0f; reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 5.0f); break; }
+                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 140.0f); payload[1] = 6.0f; payload[2] = 3.0f; reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 5.0f); break; }
             case 1: {
-                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 150.0f); payload[1] = 6.0f; payload[2] = 3.0f; reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 4.0f); break; }
+                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 150.0f); payload[1] = 6.0f; payload[2] = 3.0f; reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 4.0f); break; }
             case 0: {
-                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 170.0f); payload[1] = 6.0f; payload[2] = 3.0f; reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 2.0f); break; }
+                float i = 0.0f; do { payload[0] = static_cast<float>(i * 20.0f + 170.0f); payload[1] = 6.0f; payload[2] = 3.0f; reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(900, sprite_state.position_x, static_cast<float>(sprite_state.position_y + 100.0), static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3); i += 1.0f; } while (i < 2.0f); break; }
             default: break;
             }
                 if (*reinterpret_cast<short *>(reinterpret_cast<unsigned char *>(owner_character) + 0x13e) == 1)
@@ -1666,7 +1677,7 @@ aya900_advance:
         case 0:
             if (!(sequence_time % 10)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 1.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             spawn_params[0] = static_cast<float>(work_float_0 + work_float_1 - 90.0);
             work_float_1 = static_cast<float>(work_float_1 - 2.0);
@@ -1700,7 +1711,7 @@ aya900_advance:
         case 3:
             if (!(sequence_time % 10)) {
                 payload[0] = spawn_params[0]; payload[1] = 0.0f; payload[2] = 1.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(901, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (collision_result == 6 && ++graze_count < 20) { ++remaining_hits; collision_result = 0; }
             advance_phase_counter_conditional(5);
@@ -1733,9 +1744,9 @@ aya900_advance:
                 if (work_float_0 <= -180.0f) work_float_0 = static_cast<float>(work_float_0 + 360.0);
                 payload[0] = work_float_0; payload[1] = 15.0f; payload[2] = 1.0f;
                 if (payload[0] >= 0.0f && payload[0] <= 180.0f)
-                    reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                    reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
                 else
-                    reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
+                    reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(821, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), -1, reinterpret_cast<const unsigned *>(payload), 3);
             }
         } else {
             motion_core()->velocity_x = static_cast<float>(motion_core()->velocity_x - 0.2f);
@@ -1899,7 +1910,7 @@ aya900_advance:
             sprite_state.position_y += motion_core()->velocity_y;
             if (!(sequence_time % 3)) {
                 payload[0] = static_cast<float>(-70.0f - static_cast<unsigned>(selector_random_roll(40))); payload[1] = static_cast<float>(static_cast<unsigned>(selector_random_roll(60)) * 0.1f + 4.0); payload[2] = 7.0f;
-                reinterpret_cast< ::AyaObject *>(this)->spawn_unparented_related_object(903, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
+                reinterpret_cast<AyaObjectSpawnWordCallView *>(this)->spawn_unparented_related_object(903, sprite_state.position_x, sprite_state.position_y, static_cast<unsigned char>(sprite_state.facing), 1, reinterpret_cast<const unsigned *>(payload), 3);
             }
             if (sprite_state.position_x > 1380.0f || sprite_state.position_x < -100.0f || sprite_state.position_y > 1000.0f || sprite_state.position_y < -160.0f || sequence_time >= 60) { retire(); return; }
             break;

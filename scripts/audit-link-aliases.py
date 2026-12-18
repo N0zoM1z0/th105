@@ -47,9 +47,9 @@ REVIEWED = {
     '?emit_effect@AttackObject@@QAEXFMMEH@Z':
         'direction is forwarded to EffectSink::emit_effect as unsigned char; '
         'CEffectManager::spawn_effect reads one byte',
-    **{f'?{helper}@?$CharacterObjectEx@V{fighter}@@V{fighter}Object@@@@QAEPAXHMMHHPBIH@Z':
-       'facing/group dwords are forwarded unchanged to ICharacterObjectManager::spawn_object '
-       '(signed char facing, unsigned char group)'
+    **{f'?{helper}@?$CharacterObjectEx@V{fighter}@@V{fighter}Object@@@@QAEPAXHMMEHPBIH@Z':
+       'the facing byte and group dword are forwarded unchanged to '
+       'ICharacterObjectManager::spawn_object (signed char facing, unsigned char group)'
        for helper in ('spawn_unparented_related_object', 'spawn_parented_related_object')
        for fighter in ('Reimu', 'Marisa', 'Sakuya', 'Alice', 'Patchouli', 'Youmu', 'Remilia', 'Yuyuko',
                        'Yukari', 'Suika', 'Udonge', 'Komachi', 'Aya', 'Iku', 'Tenshi')},

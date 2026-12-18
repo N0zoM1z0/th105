@@ -1389,3 +1389,23 @@ in folded code now pass their word arrays as `const unsigned *`, and
 macros get the same peer rewrites as method bodies.
 
 Oracles: game bodies unchanged; 353 affected units replay exact.
+
+### Object spawns take a facing byte — 2026-12-18
+
+`CharacterObjectEx::spawn_unparented_related_object` and
+`spawn_parented_related_object` (0x0064CCB0, 0x004FCA60) take
+`unsigned char facing` and forward it to the manager unchanged. Iku's object
+update passes `-facing` as `movzx; neg dl; push edx`, and Suika's update
+loads `facing` zero-extended for the call before sign-extending it for a
+multiply; both need a byte parameter. The helpers' own units are exact with
+the byte forwarded.
+
+Aya's object update keeps its direct spawns on a local `int`-slot call view
+(`AyaObjectSpawnWordCallView`, bound to the same address): with the byte
+signature, one x87 operand order in action 817 flips and no source spelling
+moved it. Identical-code folding in the original allows two declarations
+for 0x0064CCB0, so the target is consistent with that, but which wrapper
+Aya's source really used is open.
+
+Oracles: game bodies unchanged except one LTCG difference; 24 affected
+units replay exact.

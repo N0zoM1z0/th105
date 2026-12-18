@@ -1525,7 +1525,7 @@ LINK_ALIASES = (
         '?emit_effect@AliceFighterActionStateView@th105@@QAEXHMMEH@Z',
         '?emit_effect@AyaFighterEffectCallView@th105@@QAEXHMMEH@Z',
     )),
-    *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMHHPBIH@Z', view)) for view in (  # 0x0064CCB0
+    *((view, object_helper('spawn_unparented_related_object', 'QAEPAXHMMEHPBIH@Z', view)) for view in (  # 0x0064CCB0
         '?spawn_unparented@AliceObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_unparented@AliceObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z',
         '?spawn_unparented@IkuObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z',
@@ -1545,9 +1545,10 @@ LINK_ALIASES = (
         '?spawn_unparented@YukariObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_unparented@YuyukoObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_unparented_related_object@AyaObjectSpawnCallView@th105@@QAEPAXHMMCEPBIH@Z',
+        '?spawn_unparented_related_object@AyaObjectSpawnWordCallView@th105@@QAEPAXHMMHHPBIH@Z',
         '?spawn_unparented_related_object@ReimuObjectActionStateStagingView@th105@@QAEPAXHMMDDPBXH@Z',
     )),
-    *((view, object_helper('spawn_parented_related_object', 'QAEPAXHMMHHPBIH@Z', view)) for view in (  # 0x004FCA60
+    *((view, object_helper('spawn_parented_related_object', 'QAEPAXHMMEHPBIH@Z', view)) for view in (  # 0x004FCA60
         '?spawn_parented@AliceObjectEntryView@th105@@QAEPAXHMMEHPBIH@Z',
         '?spawn_parented@AliceObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z',
         '?spawn_parented@IkuObjectUpdateView@th105@@QAEPAXHMMEHPBIH@Z',
