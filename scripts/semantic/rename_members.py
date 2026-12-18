@@ -7,7 +7,8 @@ TSV rows are `old  new  [offset [CLASSES]]` (offset hex or `-`; `#` comments
 allowed). CLASSES is `@file` naming a file with one class name per line.
 With --scoped, a row whose name is also declared by other classes is applied
 only in files that do not mention those classes; a use the scoping gets wrong
-no longer compiles.
+no longer compiles. --trust-suffix takes every offset from the name suffix,
+for base-class subobjects whose own layout starts at zero.
 A row is applied only when every class that declares `old` as a data member
 is listed in CLASSES (when given) and places it at `offset` (computed from the class body when the layout is plain,
 otherwise taken from an offset suffix of the name), and when `new` does not

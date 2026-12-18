@@ -13,9 +13,9 @@ public:
     virtual bool render();
 
 private:
-    th105::DesignTextureHandle texture_04;
+    th105::DesignTextureHandle texture;
     CEffectSprite sprite_08;
-    CTile tile_f0;
+    CTile tile;
     int state_194;
 };
 

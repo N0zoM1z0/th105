@@ -2,47 +2,47 @@
 namespace th105 {
 void __cdecl commit_profile_ime_composition()
 {
-    LONG length = ImmGetCompositionStringA(g_profile_menu_controller.ime_context_000,
-        0x800,g_profile_menu_controller.composition_808,0xff);
-    g_profile_menu_controller.composition_808[length] = 0;
+    LONG length = ImmGetCompositionStringA(g_profile_menu_controller.ime_context,
+        0x800,g_profile_menu_controller.composition,0xff);
+    g_profile_menu_controller.composition[length] = 0;
     char suffix[1024];
-    strcpy_s(suffix,sizeof(suffix),&g_profile_menu_controller.primary_008[g_profile_menu_controller.cursor_a10]);
+    strcpy_s(suffix,sizeof(suffix),&g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10]);
     unsigned count;
-    if ((int)(1024-g_profile_menu_controller.cursor_a10) < (int)strlen(g_profile_menu_controller.composition_808))
+    if ((int)(1024-g_profile_menu_controller.cursor_a10) < (int)strlen(g_profile_menu_controller.composition))
         count = 1024-g_profile_menu_controller.cursor_a10;
-    else count = strlen(g_profile_menu_controller.composition_808);
-    strncpy_s(&g_profile_menu_controller.primary_008[g_profile_menu_controller.cursor_a10],
-        1024-g_profile_menu_controller.cursor_a10,g_profile_menu_controller.composition_808,count);
+    else count = strlen(g_profile_menu_controller.composition);
+    strncpy_s(&g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10],
+        1024-g_profile_menu_controller.cursor_a10,g_profile_menu_controller.composition,count);
     g_profile_menu_controller.cursor_a10 += length;
     if ((int)(1024-g_profile_menu_controller.cursor_a10) < (int)strlen(suffix))
         count = 1024-g_profile_menu_controller.cursor_a10;
     else count = strlen(suffix);
-    strncpy_s(&g_profile_menu_controller.primary_008[g_profile_menu_controller.cursor_a10],
+    strncpy_s(&g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10],
         1024-g_profile_menu_controller.cursor_a10,suffix,count);
-    if (g_profile_menu_controller.cursor_a10 > g_profile_menu_controller.max_length_a08)
+    if (g_profile_menu_controller.cursor_a10 > g_profile_menu_controller.max_length)
         g_profile_menu_controller.cursor_a10 -= length;
-    char *const last = &g_profile_menu_controller.primary_008[g_profile_menu_controller.max_length_a08-1];
+    char *const last = &g_profile_menu_controller.primary[g_profile_menu_controller.max_length-1];
     if (!profile_non_lead(*last)) {
         *last = 0;
-        g_profile_menu_controller.primary_008[g_profile_menu_controller.max_length_a08] = 0;
+        g_profile_menu_controller.primary[g_profile_menu_controller.max_length] = 0;
     } else last[1] = 0;
-    memset(g_profile_menu_controller.composition_808,0,sizeof(g_profile_menu_controller.composition_808));
-    g_profile_menu_controller.primary_pending_a0d = 1;
+    memset(g_profile_menu_controller.composition,0,sizeof(g_profile_menu_controller.composition));
+    g_profile_menu_controller.primary_pending = 1;
 }
 static void __stdcall move_profile_input_cursor(int direction)
 {
     if (direction < 0) {
         if (g_profile_menu_controller.cursor_a10 < 2) g_profile_menu_controller.cursor_a10 = 0;
-        else if (!profile_non_lead(g_profile_menu_controller.primary_008[g_profile_menu_controller.cursor_a10-2]))
+        else if (!profile_non_lead(g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10-2]))
             g_profile_menu_controller.cursor_a10 -= 2;
         else --g_profile_menu_controller.cursor_a10;
-    } else if (direction > 0 && g_profile_menu_controller.primary_008[g_profile_menu_controller.cursor_a10]) {
+    } else if (direction > 0 && g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10]) {
         if (g_profile_menu_controller.cursor_a10 >= 1022) g_profile_menu_controller.cursor_a10 = 1023;
-        if (!profile_non_lead(g_profile_menu_controller.primary_008[g_profile_menu_controller.cursor_a10]))
+        if (!profile_non_lead(g_profile_menu_controller.primary[g_profile_menu_controller.cursor_a10]))
             g_profile_menu_controller.cursor_a10 += 2;
         else ++g_profile_menu_controller.cursor_a10;
-        if (g_profile_menu_controller.cursor_a10 > g_profile_menu_controller.max_length_a08)
-            g_profile_menu_controller.cursor_a10 = g_profile_menu_controller.max_length_a08;
+        if (g_profile_menu_controller.cursor_a10 > g_profile_menu_controller.max_length)
+            g_profile_menu_controller.cursor_a10 = g_profile_menu_controller.max_length;
     }
 }
 extern "C" __declspec(dllimport) int __stdcall ToAscii(unsigned,unsigned,const unsigned char *,unsigned short *,unsigned);

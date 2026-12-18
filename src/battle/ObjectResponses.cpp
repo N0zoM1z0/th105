@@ -15,11 +15,11 @@ bool CollisionContext::try_group_a_vs_group_b_interaction(
 
     source->collision_result = 9;
     source->remaining_hits = source->prepared_remaining_hits - 1;
-    source->hit_stop = source->prepared_frame_1a4->source_hitstop_2a;
+    source->hit_stop = source->prepared_frame_1a4->source_hitstop;
     other->health -= source->prepared_frame_1a4->quantity_1c;
-    dispatch_indexed_event(source->prepared_frame_1a4->indexed_event_44);
+    dispatch_indexed_event(source->prepared_frame_1a4->indexed_event);
     emit_effect_at_collision_center(
-        source->prepared_frame_1a4->effect_46,
+        source->prepared_frame_1a4->effect,
         static_cast<unsigned char>(source->facing));
     reset_collision_extents();
     return true;

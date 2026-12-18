@@ -19,18 +19,18 @@ struct BackgroundBase {
     virtual void slot_10() = 0;
     virtual void render_sprite(CSpriteEx *sprite) = 0;
 
-    std::vector<DesignTextureHandle> handles_a_04;
-    std::vector<CEffectSprite> sprites_a_14;
-    std::vector<DesignTextureHandle> handles_b_24;
-    std::vector<CEffectSprite> sprites_b_34;
+    std::vector<DesignTextureHandle> handles_a;
+    std::vector<CEffectSprite> sprites_a;
+    std::vector<DesignTextureHandle> handles_b;
+    std::vector<CEffectSprite> sprites_b;
     float value_44;
     float value_48;
     float value_4c;
     float value_50;
     float value_54;
     float value_58;
-    int transition_state_5c;
-    float transition_value_60;
+    int transition_state;
+    float transition_value;
 
     BackgroundBase();
     void initialize_common_4664a0(int background_id, int variant);
@@ -53,19 +53,19 @@ struct BackgroundBase {
 };
 
 typedef char BackgroundBase_handles_a_offset_must_be_0x04[
-    offsetof(BackgroundBase, handles_a_04) == 0x04 ? 1 : -1];
+    offsetof(BackgroundBase, handles_a) == 0x04 ? 1 : -1];
 typedef char BackgroundBase_sprites_a_offset_must_be_0x14[
-    offsetof(BackgroundBase, sprites_a_14) == 0x14 ? 1 : -1];
+    offsetof(BackgroundBase, sprites_a) == 0x14 ? 1 : -1];
 typedef char BackgroundBase_handles_b_offset_must_be_0x24[
-    offsetof(BackgroundBase, handles_b_24) == 0x24 ? 1 : -1];
+    offsetof(BackgroundBase, handles_b) == 0x24 ? 1 : -1];
 typedef char BackgroundBase_sprites_b_offset_must_be_0x34[
-    offsetof(BackgroundBase, sprites_b_34) == 0x34 ? 1 : -1];
+    offsetof(BackgroundBase, sprites_b) == 0x34 ? 1 : -1];
 typedef char BackgroundBase_value_44_offset_must_be_0x44[
     offsetof(BackgroundBase, value_44) == 0x44 ? 1 : -1];
 typedef char BackgroundBase_transition_state_offset_must_be_0x5c[
-    offsetof(BackgroundBase, transition_state_5c) == 0x5c ? 1 : -1];
+    offsetof(BackgroundBase, transition_state) == 0x5c ? 1 : -1];
 typedef char BackgroundBase_transition_value_offset_must_be_0x60[
-    offsetof(BackgroundBase, transition_value_60) == 0x60 ? 1 : -1];
+    offsetof(BackgroundBase, transition_value) == 0x60 ? 1 : -1];
 typedef char BackgroundBase_size_must_be_0x64[
     sizeof(BackgroundBase) == 0x64 ? 1 : -1];
 

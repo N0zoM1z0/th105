@@ -53,17 +53,17 @@ public:
     char player0_name_004[0x20];
     char player1_name_024[0x20];
     unsigned char reserved_044[0x98];
-    CriticalSectionWrapper replay_critical_0dc;
+    CriticalSectionWrapper replay_critical;
     unsigned char reserved_0f8[0x2bc];
-    NetworkWinsockSendClientView sender_3b4;
-    unsigned char packet_buffer_5b4[0x100];
-    NetworkInputSinkView *input_sink_6b4;
-    unsigned char expected_tag_6b8;
+    NetworkWinsockSendClientView sender;
+    unsigned char packet_buffer[0x100];
+    NetworkInputSinkView *input_sink;
+    unsigned char expected_tag;
     unsigned char reserved_6b9[3];
-    unsigned int replay_sequence_6bc;
-    unsigned int replay_metadata_6c0;
+    unsigned int replay_sequence;
+    unsigned int replay_metadata;
     unsigned char reserved_6c4[4];
-    std::deque<short> replay_values_6c8;
+    std::deque<short> replay_values;
 };
 
 class ConnectSessionRuntimeView {
@@ -109,9 +109,9 @@ public:
 };
 
 struct ReplayDecoded256 {
-    unsigned int sequence_000;
-    unsigned int metadata_004;
-    unsigned char tag_008;
+    unsigned int sequence;
+    unsigned int metadata;
+    unsigned char tag;
     unsigned char count_009;
     short values_00a[123];
 };
@@ -195,9 +195,9 @@ unsigned int ReplayPacket28::serialize(void *buffer)
     output[0] = 9;
 
     ReplayDecoded256 decoded;
-    decoded.sequence_000 = sequence_008;
-    decoded.metadata_004 = metadata_00c;
-    decoded.tag_008 = tag_010;
+    decoded.sequence = sequence_008;
+    decoded.metadata = metadata;
+    decoded.tag = tag_010;
     const std::deque<short> &values = values_014;
     decoded.count_009 = static_cast<unsigned char>(values.size());
     short *value = decoded.values_00a;
@@ -225,15 +225,15 @@ void ReplayPacket28::parse(const unsigned char *input)
     decompress_network_replay(
         input + 2, input[1], &decoded, sizeof(decoded));
 
-    sequence_008 = decoded.sequence_000;
-    metadata_00c = decoded.metadata_004;
-    tag_010 = decoded.tag_008;
+    sequence_008 = decoded.sequence;
+    metadata = decoded.metadata;
+    tag_010 = decoded.tag;
     unsigned char count = decoded.count_009;
     const short *value = decoded.values_00a;
     values_014.clear();
     if (count > 100) {
         sequence_008 = 0;
-        metadata_00c = 0;
+        metadata = 0;
     } else if (count > 0) {
         int remaining = count;
         do {
@@ -246,19 +246,19 @@ void ReplayPacket28::parse(const unsigned char *input)
 int NetworkClientPacketOwnerView::send_simple_packet(
     PacketSerializeView *packet, int option)
 {
-    return sender_3b4.send_client(
-        packet_buffer_5b4,
-        packet->serialize(packet_buffer_5b4),
+    return sender.send_client(
+        packet_buffer,
+        packet->serialize(packet_buffer),
         option,
         0);
 }
 
 void NetworkClientPacketOwnerView::flush_replay_values_44d800()
 {
-    if (input_sink_6b4 != 0) {
-        CriticalSectionWrapper *lock = &replay_critical_0dc;
+    if (input_sink != 0) {
+        CriticalSectionWrapper *lock = &replay_critical;
         lock->enter();
-        input_sink_6b4->flush_to(&replay_values_6c8);
+        input_sink->flush_to(&replay_values);
         lock->leave();
     }
 }
@@ -267,12 +267,12 @@ void NetworkClientPacketOwnerView::pump_replay_request_44d880()
 {
     if (++g_replay_request_poll_counter % 4 == 0) {
         NetworkRequestReplay10 packet;
-        packet.tag_00c = expected_tag_6b8;
-        packet.value_008 = replay_sequence_6bc;
+        packet.tag_00c = expected_tag;
+        packet.value_008 = replay_sequence;
         NetworkPacketBase8 *request = &packet;
-        sender_3b4.send_client(
-            packet_buffer_5b4,
-            request->serialize(packet_buffer_5b4),
+        sender.send_client(
+            packet_buffer,
+            request->serialize(packet_buffer),
             0x20,
             0);
     }
@@ -284,18 +284,18 @@ void NetworkClientPacketOwnerView::save_replay_if_enabled_44e2c0()
     if (g_connect_config_ini.has_file_40f0b0(connect_config_file) &&
         g_connect_config_ini.read_uint_40f100(
             connect_config_section, network_save_replay_key)) {
-        ScopedNetworkCriticalSection scope(&replay_critical_0dc);
-        input_sink_6b4->reset_locked_44d700();
-        for (std::deque<short>::iterator it = replay_values_6c8.begin();
-             it != replay_values_6c8.end();
+        ScopedNetworkCriticalSection scope(&replay_critical);
+        input_sink->reset_locked_44d700();
+        for (std::deque<short>::iterator it = replay_values.begin();
+             it != replay_values.end();
              ++it) {
-            input_sink_6b4->append_replay_value_42b270(
+            input_sink->append_replay_value_42b270(
                 static_cast<unsigned short>(*it));
         }
-        input_sink_6b4->build_replay_filename_42a560(
+        input_sink->build_replay_filename_42a560(
             path, player0_name_004, player1_name_024);
-        input_sink_6b4->save_replay_428d90(path);
-        input_sink_6b4->reset_locked_44d700();
+        input_sink->save_replay_428d90(path);
+        input_sink->reset_locked_44d700();
     }
 }
 
@@ -321,11 +321,11 @@ typedef char ReplayPacketDequeOwner28_size[
 typedef char ReplayDecoded256_size[
     sizeof(ReplayDecoded256) == 0x100 ? 1 : -1];
 typedef char NetworkClientPacketOwnerView_replay_offset[
-    offsetof(NetworkClientPacketOwnerView, replay_values_6c8) == 0x6c8 ? 1 : -1];
+    offsetof(NetworkClientPacketOwnerView, replay_values) == 0x6c8 ? 1 : -1];
 typedef char NetworkReplayStateView_critical_offset[
     offsetof(NetworkReplayStateView, critical_124) == 0x124 ? 1 : -1];
 
 } // namespace th105
 
-typedef char NetworkClientPacketSenderOffset[offsetof(th105::NetworkClientPacketOwnerView,sender_3b4)==0x3b4?1:-1];
-typedef char NetworkClientPacketBufferOffset[offsetof(th105::NetworkClientPacketOwnerView,packet_buffer_5b4)==0x5b4?1:-1];
+typedef char NetworkClientPacketSenderOffset[offsetof(th105::NetworkClientPacketOwnerView,sender)==0x3b4?1:-1];
+typedef char NetworkClientPacketBufferOffset[offsetof(th105::NetworkClientPacketOwnerView,packet_buffer)==0x5b4?1:-1];

@@ -16,10 +16,10 @@ unsigned *TitleResourceManager::load_texture(unsigned *result,const char *path,
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
-    IDirect3DTexture9 **cell = tokens_00.acquire(token);
+    IDirect3DTexture9 **cell = tokens.acquire(token);
     *cell = 0;
     if (TextureFileLoading::load(reinterpret_cast<DdsTexture9 **>(cell),path,width,height)<0) {
-        tokens_00.release(packed_resource_token(token));
+        tokens.release(packed_resource_token(token));
         *result = 0;
         return result;
     }

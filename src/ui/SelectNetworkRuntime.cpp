@@ -40,7 +40,7 @@ static __forceinline void enter_network_select(Scene &scene, int previous_scene)
     }
     session->state_208=session->state_204;
     scene.CSelect::on_scene_enter(previous_scene);
-    scene.pending_2ed8=0;
+    scene.pending=0;
 }
 
 void CSelectSV::on_scene_enter(int previous_scene)
@@ -58,19 +58,19 @@ int CSelectSV::update()
     SelectNetworkSessionView *session=reinterpret_cast<SelectNetworkSessionView *>(get_network_session());
     if(session->disconnected() || is_menu_initial_press(1,false,false,false))
         return 2;
-    if(pending_2ed8) {
+    if(pending) {
         if(session->ready()) {
             session->process_ready();
-            if(session->accept_setup(reinterpret_cast<MatchSetup *>(setup_00c)))return 10;
+            if(session->accept_setup(reinterpret_cast<MatchSetup *>(setup)))return 10;
         }
     } else {
         session->advance();
         while(session->continue_transition()) {
-            inputs_010[0]->update_player_input_counters_from_raw();
-            inputs_010[1]->update_player_input_counters_from_raw();
+            inputs[0]->update_player_input_counters_from_raw();
+            inputs[1]->update_player_input_counters_from_raw();
             if(update_selection()==6) {
-                session->publish_setup(reinterpret_cast<MatchSetup *>(setup_00c));
-                pending_2ed8=1;
+                session->publish_setup(reinterpret_cast<MatchSetup *>(setup));
+                pending=1;
                 break;
             }
         }
@@ -91,19 +91,19 @@ int CSelectCL::update()
                 session->select_index(i);
         }
     }
-    if(pending_2ed8) {
+    if(pending) {
         if(session->ready()) {
             session->process_ready();
-            if(session->accept_setup(reinterpret_cast<MatchSetup *>(setup_00c)))return 11;
+            if(session->accept_setup(reinterpret_cast<MatchSetup *>(setup)))return 11;
         }
     } else {
         session->advance();
         while(session->continue_transition()) {
-            inputs_010[0]->update_player_input_counters_from_raw();
-            inputs_010[1]->update_player_input_counters_from_raw();
+            inputs[0]->update_player_input_counters_from_raw();
+            inputs[1]->update_player_input_counters_from_raw();
             if(update_selection()==6) {
-                session->publish_setup(reinterpret_cast<MatchSetup *>(setup_00c));
-                pending_2ed8=1;
+                session->publish_setup(reinterpret_cast<MatchSetup *>(setup));
+                pending=1;
                 break;
             }
         }

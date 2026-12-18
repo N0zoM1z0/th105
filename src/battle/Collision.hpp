@@ -21,18 +21,18 @@ void __fastcall release_owned_pointer_buffer(void *buffer);
 struct HitExchangeIndexedEntry {
     unsigned char unknown_00[0x10];
     int unknown_10;
-    int reset_state_14;
+    int reset_state;
     int unknown_18;
-    unsigned char reset_flag_1c;
+    unsigned char reset_flag;
     unsigned char unknown_1d[0x03];
-    unsigned char owned_tail_20[0x14];
+    unsigned char owned_tail[0x14];
 
     void reset_info_manager_indexed_entry();
 };
 
 struct InfoManager {
     unsigned char unknown_000[0x16c];
-    HitExchangeIndexedEntry indexed_entries_16c[2];
+    HitExchangeIndexedEntry indexed_entries[2];
 };
 
 extern InfoManager *g_info_manager;
@@ -59,7 +59,7 @@ struct FighterFrame {
     unsigned char unknown_00[0x4c];
     unsigned flags_4c;
     unsigned char unknown_50[0x04];
-    LocalAabb *body_aabb_54;
+    LocalAabb *body_aabb;
 };
 
 struct AttackCandidate {
@@ -134,8 +134,8 @@ typedef char CollisionObject_prepared_frame_offset[
 
 struct ByteStrideRange {
     unsigned char unknown_00[0x04];
-    unsigned char *begin_04;
-    unsigned char *end_08;
+    unsigned char *begin;
+    unsigned char *end;
 
     int count_0x88_byte_stride_entries();
 };
@@ -145,9 +145,9 @@ struct FighterSequenceSlot;
 struct FighterSequenceController {
     unsigned unknown_00;
     FighterSequenceSlot **slots_04;
-    unsigned slot_capacity_08;
+    unsigned slot_capacity;
     unsigned head_0c;
-    unsigned live_count_10;
+    unsigned live_count;
 
     FighterSequenceSlot *entry_at_checked(int index);
     void grow_storage(unsigned additional_slots);

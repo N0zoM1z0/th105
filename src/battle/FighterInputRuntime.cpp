@@ -29,7 +29,7 @@ void FighterInputRuntimeView::update_input_4631c0()
     input_c = source->counter_48;
     input_d = source->counter_4c;
 
-    if (!input_binding->direct_04) {
+    if (!input_binding->direct) {
         unsigned first = input_a;
         unsigned second = input_b;
         if (abs(static_cast<int>(first - second)) < 2) {

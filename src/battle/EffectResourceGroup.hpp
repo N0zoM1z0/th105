@@ -8,12 +8,12 @@ namespace th105 {
 struct EffectResourceGroup {
     EffectResourceGroup();
     virtual ~EffectResourceGroup();
-    std::vector<FrameData> frames_04;
+    std::vector<FrameData> frames;
     // Nonzero suppresses the frame-wrap signal used for automatic block advance.
     // Frames still wrap, and explicit block selection remains possible.
-    unsigned char suppress_wrap_signal_14;
+    unsigned char suppress_wrap_signal;
     EffectResourceGroup *previous_18;
-    EffectResourceGroup *next_1c;
+    EffectResourceGroup *next;
 };
 typedef char effect_group_size[sizeof(EffectResourceGroup) == 0x20 ? 1 : -1];
 

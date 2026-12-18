@@ -13,7 +13,7 @@ BgmStreamRuntime *BgmLoadManagerView::lookup(unsigned handle)
     BgmLoadLookupLock guard(&lock_34);
     ResourceHandleToken token;
     memcpy(&token, &handle, sizeof(token));
-    if (generations_14.size() <= token.slot_00 || generations_14[token.slot_00] != token.generation_02) return 0;
-    return streams_04.at(token.slot_00);
+    if (generations.size() <= token.slot_00 || generations[token.slot_00] != token.generation_02) return 0;
+    return streams.at(token.slot_00);
 }
 } // namespace th105

@@ -5,7 +5,7 @@ namespace th105 {
 
 ScenarioTextEntryDC::~ScenarioTextEntryDC()
 {
-    g_title_resource_manager.release_title_resource_handle(resource_handle_000);
+    g_title_resource_manager.release_title_resource_handle(resource_handle);
 }
 
 } // namespace th105

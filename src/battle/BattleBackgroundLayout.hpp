@@ -9,13 +9,13 @@ namespace th105 {
 struct BattleBackgroundLayoutView {
     unsigned char reserved_00[0x14];
     float scale_14;
-    float left_18;
-    float top_1c;
+    float left;
+    float top;
     unsigned char reserved_20[0x10];
-    float right_30;
-    float bottom_34;
+    float right;
+    float bottom;
     unsigned char reserved_38[0x08];
-    float runtime_scalar_40;
+    float runtime_scalar;
 
     void place_sprite(CSpriteEx *sprite, float x_scale, float y_scale);
     void set_runtime_scalar(float value);

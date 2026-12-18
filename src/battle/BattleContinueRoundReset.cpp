@@ -40,23 +40,23 @@ struct RoundPostVirtual {
 };
 struct BattlePhaseBlockRoundView {
     unsigned char prefix[0x68];
-    CScenarioData scenario_068;
+    CScenarioData scenario;
     void *selected_input_58c;
     int selected_column_590;
-    signed char page_index_594;
-    signed char story_character_595;
+    signed char page_index;
+    signed char story_character;
     unsigned char reserved_596[2];
-    std::list<int> source_598;
-    std::list<int> destination_5a4;
+    std::list<int> source;
+    std::list<int> destination;
     void restore_round_state()
     {
-        destination_5a4 = source_598;
-        scenario_068.reset_runtime_state();
+        destination = source;
+        scenario.reset_runtime_state();
     }
 };
-typedef char RoundPhaseScenario_offset[offsetof(BattlePhaseBlockRoundView,scenario_068)==0x68?1:-1];
-typedef char RoundPhaseLists_source[offsetof(BattlePhaseBlockRoundView,source_598)==0x598?1:-1];
-typedef char RoundPhaseLists_dest[offsetof(BattlePhaseBlockRoundView,destination_5a4)==0x5a4?1:-1];
+typedef char RoundPhaseScenario_offset[offsetof(BattlePhaseBlockRoundView,scenario)==0x68?1:-1];
+typedef char RoundPhaseLists_source[offsetof(BattlePhaseBlockRoundView,source)==0x598?1:-1];
+typedef char RoundPhaseLists_dest[offsetof(BattlePhaseBlockRoundView,destination)==0x5a4?1:-1];
 extern int g_pair_state;
 extern unsigned char g_round_counter;
 extern unsigned char g_global_battle_setup_state[];
@@ -72,13 +72,13 @@ void ContinueOwnerRuntimeView::reset_battle_round_471180()
     reinterpret_cast<BattlePhaseBlockRoundView *>(g_battle_phase_block)->restore_round_state();
     g_effect_sink->unknown_10();
     reinterpret_cast<CollisionContext *>(this)->reset_collision_extents();
-    end_pending_84 = 0;
+    end_pending = 0;
     g_pair_state = 0;
-    frame_04 = 0;
+    frame = 0;
     field_08 = 0;
     g_round_counter = 0;
     std::memset(stage_surface_heights, 0, sizeof(stage_surface_heights));
-    post_8c->reset0c();
+    post->reset0c();
     fighter_0c->terminal_delay = 3;
     if (reinterpret_cast<ScenarioTransitionView *>(g_battle_phase_block)
             ->dispatch_owned_string_458e80(String28("Continue")))

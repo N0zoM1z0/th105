@@ -24,10 +24,10 @@ void CSpriteEx::set_texture_options(unsigned handle, int x, int y,
     } else {
         texture_width_78 = texture_height_7c = 0.0f;
     }
-    source_quad_080[0].z = source_quad_080[1].z =
-        source_quad_080[2].z = source_quad_080[3].z = 0.0f;
-    vertices_08[0].color = vertices_08[1].color =
-        vertices_08[2].color = vertices_08[3].color = ~0u;
+    source_quad[0].z = source_quad[1].z =
+        source_quad[2].z = source_quad[3].z = 0.0f;
+    vertices[0].color = vertices[1].color =
+        vertices[2].color = vertices[3].color = ~0u;
     th105::initialize_texture_rectangle(this, static_cast<float>(x), static_cast<float>(y),
         static_cast<float>(width), static_cast<float>(height),
         static_cast<float>(pivot_x), static_cast<float>(pivot_y));
@@ -43,32 +43,32 @@ static void __stdcall initialize_texture_rectangle(CSpriteEx *self, float x, flo
         float v = height / self->texture_height_7c;
         self->extra_e4 = v;
         float left = x / self->texture_width_78;
-        self->vertices_08[0].u = left;
+        self->vertices[0].u = left;
         float top = y / self->texture_height_7c;
-        self->vertices_08[0].v = top;
+        self->vertices[0].v = top;
         float right = u + left;
-        self->vertices_08[1].u = right;
-        self->vertices_08[1].v = top;
-        self->vertices_08[2].u = left;
+        self->vertices[1].u = right;
+        self->vertices[1].v = top;
+        self->vertices[2].u = left;
         float bottom = v + top;
-        self->vertices_08[2].v = bottom;
-        self->vertices_08[3].v = bottom;
-        self->vertices_08[3].u = right;
+        self->vertices[2].v = bottom;
+        self->vertices[3].v = bottom;
+        self->vertices[3].u = right;
     } else {
         self->extra_e0 = self->extra_e4 = 0.0f;
     }
     float left = -pivot_x;
-    self->source_quad_080[0].x = left;
+    self->source_quad[0].x = left;
     float top = -pivot_y;
-    self->source_quad_080[0].y = top;
+    self->source_quad[0].y = top;
     float right = width - pivot_x;
-    self->source_quad_080[1].x = right;
-    self->source_quad_080[1].y = top;
-    self->source_quad_080[2].x = left;
+    self->source_quad[1].x = right;
+    self->source_quad[1].y = top;
+    self->source_quad[2].x = left;
     float bottom = height - pivot_y;
-    self->source_quad_080[2].y = bottom;
-    self->source_quad_080[3].y = bottom;
-    self->source_quad_080[3].x = right;
+    self->source_quad[2].y = bottom;
+    self->source_quad[3].y = bottom;
+    self->source_quad[3].x = right;
 }
 }
 #pragma float_control(pop)

@@ -24,35 +24,35 @@ static void __stdcall initialize_design_gage(CGage *gage,
     int mode, DesignTextureHandle handle, int width, int height)
 {
     gage->texture_width_78 = static_cast<float>(width);
-    gage->fill_mode_9c = mode;
+    gage->fill_mode = mode;
     gage->texture_height_7c = static_cast<float>(height);
     gage->pivot_x_80 = 0;
     gage->pivot_y_84 = 0;
     gage->value_04 = handle;
     unsigned int texture_width, texture_height;
     g_title_resource_manager.get_texture_size(handle, &texture_width, &texture_height);
-    gage->u_span_94 = static_cast<float>(width) / texture_width;
-    gage->v_span_98 = static_cast<float>(height) / texture_height;
+    gage->u_span = static_cast<float>(width) / texture_width;
+    gage->v_span = static_cast<float>(height) / texture_height;
     float left = 0.0f / texture_width;
-    gage->vertices_08[0].u = left;
+    gage->vertices[0].u = left;
     float top = 0.0f / texture_height;
-    gage->vertices_08[0].v = top;
+    gage->vertices[0].v = top;
     float right = static_cast<float>(width) / texture_width;
-    gage->vertices_08[1].u = right;
-    gage->vertices_08[1].v = top;
-    gage->vertices_08[2].u = left;
+    gage->vertices[1].u = right;
+    gage->vertices[1].v = top;
+    gage->vertices[2].u = left;
     float bottom = static_cast<float>(height) / texture_height;
-    gage->vertices_08[2].v = bottom;
-    gage->vertices_08[3].v = bottom;
-    gage->vertices_08[3].u = right;
-    gage->vertices_08[0].color = gage->vertices_08[1].color =
-        gage->vertices_08[2].color = gage->vertices_08[3].color = ~0u;
-    gage->vertices_08[0].z = gage->vertices_08[1].z =
-        gage->vertices_08[2].z = gage->vertices_08[3].z = 0.5f;
-    gage->vertices_08[0].rhw = gage->vertices_08[1].rhw =
-        gage->vertices_08[2].rhw = gage->vertices_08[3].rhw = 1;
+    gage->vertices[2].v = bottom;
+    gage->vertices[3].v = bottom;
+    gage->vertices[3].u = right;
+    gage->vertices[0].color = gage->vertices[1].color =
+        gage->vertices[2].color = gage->vertices[3].color = ~0u;
+    gage->vertices[0].z = gage->vertices[1].z =
+        gage->vertices[2].z = gage->vertices[3].z = 0.5f;
+    gage->vertices[0].rhw = gage->vertices[1].rhw =
+        gage->vertices[2].rhw = gage->vertices[3].rhw = 1;
     gage->scale_x_88 = gage->scale_y_8c = 1;
-    gage->angle_90 = 0;
+    gage->angle = 0;
 }
 
 } // namespace th105
@@ -119,7 +119,7 @@ void CDesignBase::load(const char *path)
     reader->read(&signature, 4);
     reader->read(&section_count, 4);
     std::vector<DesignTextureRectangle> rectangles(section_count);
-    texture_handles_04.assign(section_count, 0);
+    texture_handles.assign(section_count, 0);
     for (unsigned int index = 0; index < section_count; ++index) {
         memset(filename, 0, sizeof(filename));
         unsigned int filename_size;
@@ -128,7 +128,7 @@ void CDesignBase::load(const char *path)
         ::wsprintfA(texture_path, "%s%s", directory, filename);
         unsigned int handle;
         g_title_resource_manager.load_texture(&handle, texture_path, 0, 0);
-        texture_handles_04.at(index) = handle;
+        texture_handles.at(index) = handle;
         reader->read(&rectangles.at(index).x, 4);
         reader->read(&rectangles.at(index).y, 4);
         reader->read(&rectangles.at(index).width, 4);
@@ -153,7 +153,7 @@ void CDesignBase::load(const char *path)
             reader->read(&texture, 4);
             CSprite &sprite = object->sprite_18;
             const DesignTextureRectangle &rectangle = rectangles[texture];
-            sprite.set_texture_options(texture_handles_04[texture], rectangle.x, rectangle.y,
+            sprite.set_texture_options(texture_handles[texture], rectangle.x, rectangle.y,
                 rectangle.width, rectangle.height, -rectangle.x, -rectangle.y);
             read_design_position(*reader, *object, coordinate);
             reader->read(&input_sprite_flags, 4);
@@ -163,18 +163,18 @@ void CDesignBase::load(const char *path)
             }
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {
-                object_tree_20.insert(std::make_pair(object_id, entry));
+                object_tree.insert(std::make_pair(object_id, entry));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(entry);
+            objects.push_back(entry);
             break;
         }
         case 1: {
             CDesignObjectBase *object = new CDesignObjectBase;
             read_design_position(*reader, *object, coordinate);
             CDesignObjectBase *const entry = object;
-            publish_design_entry(object_tree_20, object_id, entry);
-            objects_14.push_back(entry);
+            publish_design_entry(object_tree, object_id, entry);
+            objects.push_back(entry);
             break;
         }
         case 2: case 3: case 4: case 5: {
@@ -183,12 +183,12 @@ void CDesignBase::load(const char *path)
             reader->read(&texture, 4);
             const DesignTextureRectangle &rectangle = rectangles[texture];
 #if !_HAS_ITERATOR_DEBUGGING
-            const DesignGaugeHandles &handles = texture_handles_04;
+            const DesignGaugeHandles &handles = texture_handles;
             const unsigned int slot = texture;
             // Check the index before reading the dimensions; fetch the handle at the call.
             _SCL_SECURE_VALIDATE_RANGE(slot < handles.size());
 #else
-            const DesignTextureHandle &handle = texture_handles_04[texture];
+            const DesignTextureHandle &handle = texture_handles[texture];
 #endif
             const int height = rectangle.height;
             int mode = kind;
@@ -204,10 +204,10 @@ void CDesignBase::load(const char *path)
             read_design_gage_flip(*reader, *object, input_gauge_flags);
             CDesignObjectBase *const entry = object;
             if (object_id != 0) {
-                object_tree_20.insert(std::make_pair(object_id, entry));
+                object_tree.insert(std::make_pair(object_id, entry));
                 object->enabled_14 = false;
             }
-            objects_14.push_back(entry);
+            objects.push_back(entry);
             break;
         }
         case 6: {
@@ -223,19 +223,19 @@ void CDesignBase::load(const char *path)
             reader->read(&input_spacing, 4);
             reader->read(&input_integer_digits, 4);
             reader->read(&input_fractional_digits, 4);
-            object->number_18.initialize(texture_handles_04[input_texture], 0, 0,
+            object->number_18.initialize(texture_handles[input_texture], 0, 0,
                 input_width, input_height, input_columns, static_cast<float>(input_spacing),
                 input_integer_digits, input_fractional_digits, 0);
             CDesignObjectBase *const entry = object;
-            publish_design_entry(object_tree_20, object_id, entry);
-            objects_14.push_back(entry);
+            publish_design_entry(object_tree, object_id, entry);
+            objects.push_back(entry);
             break;
         }
         default:
             break;
         }
     } while (++index < section_count);
-    current_2c = objects_14.begin();
+    current_2c = objects.begin();
 }
 
 namespace th105 {

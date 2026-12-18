@@ -74,7 +74,7 @@ struct DirectSoundBufferDescription {
     void *format;
     Guid algorithm;
 };
-struct BootstrapSoundCaps96 { unsigned size; unsigned fields_004[23]; };
+struct BootstrapSoundCaps96 { unsigned size; unsigned fields[23]; };
 struct BootstrapDirectSound8 : DirectSound8 {
     virtual HResult __stdcall get_caps(BootstrapSoundCaps96 *) = 0;
     virtual HResult __stdcall duplicate_buffer(DirectSoundBuffer *, DirectSoundBuffer **) = 0;
@@ -99,25 +99,25 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
     instance_04 = instance;
     const bool mode = options_08.flag_27 != 0;
     memcpy(&g_bootstrap_mode.encoded, &mode, sizeof(mode));
-    manager_074 = static_cast<CSceneManager *>(options_08.application_callbacks_14);
-    fade_078 = static_cast<CFade *>(options_08.secondary_callbacks_1c);
+    manager = static_cast<CSceneManager *>(options_08.application_callbacks);
+    fade = static_cast<CFade *>(options_08.secondary_callbacks);
     timeBeginPeriod(1);
     mt19937_seed_u32(timeGetTime());
     if (CoInitialize(0) < 0)
         return false;
     initialize_window_paths(static_cast<HINSTANCE__ *>(instance_04), static_cast<HWND__ *>(window_00));
-    if (!options_08.cursor_visible_24)
+    if (!options_08.cursor_visible)
         ShowCursor(0);
-    running_04c = true;
-    if (options_08.graphics_enabled_20) {
+    running = true;
+    if (options_08.graphics_enabled) {
         if (!initialize_graphics(static_cast<HWND__ *>(window_00), options_08.graphics_option_08,
-                options_08.graphics_option_0c, options_08.graphics_flag_25))
+                options_08.graphics_option_0c, options_08.graphics_flag))
             return false;
-        graphics_058.start(bootstrap_graphics_thread, 0);
-        graphics_058.set_priority(-15);
+        graphics.start(bootstrap_graphics_thread, 0);
+        graphics.set_priority(-15);
         initialize_render_mode_manager();
     }
-    if (options_08.input_enabled_21) {
+    if (options_08.input_enabled) {
         if (!initialize_direct_input(static_cast<HWND__ *>(window_00), static_cast<HINSTANCE__ *>(instance_04)))
             return false;
         if (!initialize_keyboard_device())
@@ -126,23 +126,23 @@ bool ApplicationState::initialize(const ApplicationStartupOptions *options)
             return false;
         initialize_mouse_device();
     }
-    if (options_08.audio_enabled_22) {
-        if (!initialize_audio(static_cast<HWND__ *>(window_00), options_08.audio_option_10))
+    if (options_08.audio_enabled) {
+        if (!initialize_audio(static_cast<HWND__ *>(window_00), options_08.audio_option))
             return false;
     }
-    if (options_08.ime_enabled_23)
+    if (options_08.ime_enabled)
         initialize_ime_window_state();
-    timestamp_038 = timeGetTime();
-    manager_074->initialize();
-    if (fade_078)
-        fade_078->initialize();
-    requested_state_0b0 = options_08.initial_state_18;
-    previous_scene_07c = pending_scene_080 = 0;
-    active_state_0b4 = -1;
-    pending_scene_080 = static_cast<IScene *>(manager_074->create_scene(requested_state_0b0));
-    scene_disposal_06c.start(bootstrap_scene_thread, 0);
-    scene_disposal_06c.set_priority(-15);
-    control_050.start(bootstrap_control_thread, 0);
+    timestamp = timeGetTime();
+    manager->initialize();
+    if (fade)
+        fade->initialize();
+    requested_state = options_08.initial_state;
+    previous_scene = pending_scene = 0;
+    active_state = -1;
+    pending_scene = static_cast<IScene *>(manager->create_scene(requested_state));
+    scene_disposal.start(bootstrap_scene_thread, 0);
+    scene_disposal.set_priority(-15);
+    control.start(bootstrap_control_thread, 0);
     return true;
 }
 
@@ -161,21 +161,21 @@ static void __stdcall initialize_window_paths(HINSTANCE__ *instance, HWND__ *win
 
 static bool __stdcall initialize_graphics(HWND__ *window, int width, int height, bool synchronized)
 {
-    g_d3d_backend.saved_window_style_1a0 = GetWindowLongA(window, -16);
-    g_d3d_backend.direct3d_01c = Direct3DCreate9(32);
-    if (!g_d3d_backend.direct3d_01c) {
+    g_d3d_backend.saved_window_style = GetWindowLongA(window, -16);
+    g_d3d_backend.direct3d = Direct3DCreate9(32);
+    if (!g_d3d_backend.direct3d) {
         MessageBoxA(0, graphics_create_error, graphics_error_title, 0);
         return false;
     }
-    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d_01c)->GetAdapterDisplayMode(0, &g_d3d_backend.display_mode_190) < 0) {
+    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->GetAdapterDisplayMode(0, &g_d3d_backend.display_mode) < 0) {
         MessageBoxA(0, graphics_display_error, graphics_error_title, 0);
         return false;
     }
-    memset(&g_d3d_backend.presentation_158, 0, sizeof(g_d3d_backend.presentation_158));
-    D3DPresentParameters38 &parameters = g_d3d_backend.presentation_158;
+    memset(&g_d3d_backend.presentation, 0, sizeof(g_d3d_backend.presentation));
+    D3DPresentParameters38 &parameters = g_d3d_backend.presentation;
     int buffer_height;
     if (width > 0 && height > 0) {
-        parameters.back_buffer_width_00 = width;
+        parameters.back_buffer_width = width;
         buffer_height = height;
     } else {
         struct __declspec(align(16)) ClientAreaQuery {
@@ -186,30 +186,30 @@ static bool __stdcall initialize_graphics(HWND__ *window, int width, int height,
         memset(&info, 0, sizeof(info));
         GetWindowInfo(window, &info);
         client.width = info.client.right - info.client.left;
-        parameters.back_buffer_width_00 = client.width;
+        parameters.back_buffer_width = client.width;
         buffer_height = info.client.bottom - info.client.top;
     }
-    parameters.back_buffer_format_08 = g_d3d_backend.display_mode_190.format_0c;
-    parameters.back_buffer_height_04 = buffer_height;
-    parameters.back_buffer_count_0c = 1;
-    parameters.multisample_type_10 = 0;
-    parameters.swap_effect_18 = 1;
-    parameters.device_window_1c = window;
-    parameters.windowed_20 = 1;
-    parameters.enable_auto_depth_stencil_24 = 1;
-    parameters.auto_depth_stencil_format_28 = 75;
+    parameters.back_buffer_format = g_d3d_backend.display_mode.format_0c;
+    parameters.back_buffer_height = buffer_height;
+    parameters.back_buffer_count = 1;
+    parameters.multisample_type = 0;
+    parameters.swap_effect = 1;
+    parameters.device_window = window;
+    parameters.windowed = 1;
+    parameters.enable_auto_depth_stencil = 1;
+    parameters.auto_depth_stencil_format = 75;
     parameters.flags_2c = 2;
-    parameters.fullscreen_refresh_rate_30 = 0;
-    parameters.presentation_interval_34 = synchronized ? 1 : 0x80000000u;
-    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d_01c)->CreateDevice(0, 1, window, 0x44, &parameters, &g_d3d_backend.device_020) < 0
-        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d_01c)->CreateDevice(0, 1, window, 0x24, &parameters, &g_d3d_backend.device_020) < 0
-        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d_01c)->CreateDevice(0, 2, window, 0x24, &parameters, &g_d3d_backend.device_020) < 0) {
+    parameters.fullscreen_refresh_rate = 0;
+    parameters.presentation_interval = synchronized ? 1 : 0x80000000u;
+    if (static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 1, window, 0x44, &parameters, &g_d3d_backend.device_020) < 0
+        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 1, window, 0x24, &parameters, &g_d3d_backend.device_020) < 0
+        && static_cast<BootstrapDirect3D9 *>(g_d3d_backend.direct3d)->CreateDevice(0, 2, window, 0x24, &parameters, &g_d3d_backend.device_020) < 0) {
         MessageBoxA(0, graphics_device_error, graphics_error_title, 0);
         return false;
     }
     memset(&g_d3d_backend.caps_028, 0, sizeof(g_d3d_backend.caps_028));
     g_d3d_backend.device_020->GetDeviceCaps(&g_d3d_backend.caps_028);
-    g_d3d_backend.device_020->GetSwapChain(0, reinterpret_cast<void **>(&g_d3d_backend.swap_chain_024));
+    g_d3d_backend.device_020->GetSwapChain(0, reinterpret_cast<void **>(&g_d3d_backend.swap_chain));
     g_d3d_backend.device_020->Clear(0, 0, 3, 0, 1.0f, 0);
     return true;
 }
@@ -257,7 +257,7 @@ static bool __stdcall initialize_audio(HWND__ *window, BootstrapAudioOptions fla
 typedef char BootstrapWindowInfoSize[sizeof(BootstrapWindowInfo60) == 60 ? 1 : -1];
 typedef char BootstrapSoundCapsSize[sizeof(BootstrapSoundCaps96) == 96 ? 1 : -1];
 typedef char BootstrapSoundDescriptionSize[sizeof(DirectSoundBufferDescription) == 36 ? 1 : -1];
-typedef char BootstrapRunningOffset[offsetof(ApplicationState, running_04c) == 0x4c ? 1 : -1];
-typedef char BootstrapManagerOffset[offsetof(ApplicationState, manager_074) == 0x74 ? 1 : -1];
-typedef char BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_state_0b0) == 0xb0 ? 1 : -1];
+typedef char BootstrapRunningOffset[offsetof(ApplicationState, running) == 0x4c ? 1 : -1];
+typedef char BootstrapManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
+typedef char BootstrapRequestedStateOffset[offsetof(ApplicationState, requested_state) == 0xb0 ? 1 : -1];
 }

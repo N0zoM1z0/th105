@@ -44,7 +44,7 @@ struct FighterPhaseObjectView {
             reinterpret_cast<unsigned char *>(this) + 0x658);
     }
 
-    FighterPhaseRenderState *render_state_674()
+    FighterPhaseRenderState *render_state()
     {
         return reinterpret_cast<FighterPhaseRenderState *>(
             reinterpret_cast<unsigned char *>(this) + 0x674);
@@ -59,49 +59,49 @@ struct FighterPhaseObjectView {
 
 void FighterPhaseContext::phase_463820()
 {
-    if (fighters_038[1]->current_action() >= 300) {
-        if (fighters_038[0]->current_action() < 300)
+    if (fighters[1]->current_action() >= 300) {
+        if (fighters[0]->current_action() < 300)
             g_fighter_phase_order_flag = 1;
     } else {
-        if (fighters_038[0]->current_action() >= 300)
+        if (fighters[0]->current_action() >= 300)
             g_fighter_phase_order_flag = 0;
     }
 
     g_render_mode_manager.set_gate_states(1, 1);
     g_render_mode_manager.set_state_23(8);
 
-    fighters_038[1 - g_fighter_phase_order_flag]->phase_vslot_0b();
-    fighters_038[g_fighter_phase_order_flag]->phase_vslot_0b();
+    fighters[1 - g_fighter_phase_order_flag]->phase_vslot_0b();
+    fighters[g_fighter_phase_order_flag]->phase_vslot_0b();
 
     g_render_mode_manager.set_gate_states(0, 0);
-    for (unsigned i = 2; i < fighters_038.size(); ++i)
-        fighters_038[i]->phase_vslot_0b();
+    for (unsigned i = 2; i < fighters.size(); ++i)
+        fighters[i]->phase_vslot_0b();
 }
 
 void FighterPhaseContext::phase_463970()
 {
-    for (unsigned i = 0; i < fighters_038.size(); ++i)
-        fighters_038[i]->subobject_658()->phase_06();
-    for (unsigned i = 0; i < fighters_038.size(); ++i)
-        fighters_038[i]->phase_vslot_0c();
+    for (unsigned i = 0; i < fighters.size(); ++i)
+        fighters[i]->subobject_658()->phase_06();
+    for (unsigned i = 0; i < fighters.size(); ++i)
+        fighters[i]->phase_vslot_0c();
 }
 
 void FighterPhaseContext::phase_463a00(int value)
 {
-    for (unsigned i = 0; i < fighters_038.size(); ++i)
-        fighters_038[i]->subobject_658()->phase_05(value);
+    for (unsigned i = 0; i < fighters.size(); ++i)
+        fighters[i]->subobject_658()->phase_05(value);
 }
 
 void FighterPhaseContext::phase_463a60()
 {
-    for (unsigned i = 0; i < fighters_038.size(); ++i)
-        fighters_038[i]->render_state_674()->render_45aa00();
+    for (unsigned i = 0; i < fighters.size(); ++i)
+        fighters[i]->render_state()->render_45aa00();
 }
 
 void FighterPhaseContext::phase_463ab0()
 {
-    for (unsigned i = 0; i < fighters_038.size(); ++i)
-        fighters_038[i]->finalize_state_3d0()->phase_4653f0();
+    for (unsigned i = 0; i < fighters.size(); ++i)
+        fighters[i]->finalize_state_3d0()->phase_4653f0();
 }
 
 } // namespace th105

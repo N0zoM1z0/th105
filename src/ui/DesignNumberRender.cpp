@@ -35,11 +35,11 @@ namespace th105 {
 void __stdcall render_bound(CNumber *number, float x, float y)
 {
     if (number->reserved_1c != 0)
-        render_floating(number, number->number_value_24->get_floating(), x, y,
+        render_floating(number, number->number_value->get_floating(), x, y,
             number->reserved_18, number->reserved_1c,
             number->mode_20);
     else
-        number->render(number->number_value_24->get_integer(), x, y,
+        number->render(number->number_value->get_integer(), x, y,
             number->reserved_18, number->mode_20);
 }
 
@@ -58,7 +58,7 @@ void __stdcall render_floating(CNumber *number, float value,
         suffix = sign_mode != 0;
     }
     int integer_part = static_cast<int>(value);
-    float current_x = x - number->scale_0c * number->glyph_width_04;
+    float current_x = x - number->scale * number->glyph_width;
     if (fractional_digits > 0) {
         int multiplier = 1;
         for (int i = 0; i < fractional_digits; ++i)
@@ -70,13 +70,13 @@ void __stdcall render_floating(CNumber *number, float value,
                 glyph % number->columns_14, glyph / number->columns_14);
             fraction /= 10;
             --fractional_digits;
-            current_x -= (number->glyph_width_04 + number->spacing_08) * number->scale_0c;
+            current_x -= (number->glyph_width + number->spacing_08) * number->scale;
         } while (fractional_digits > 0);
         current_x += (1.0f - 0.33f) *
-            ((number->glyph_width_04 + number->spacing_08) * number->scale_0c);
+            ((number->glyph_width + number->spacing_08) * number->scale);
         number->tile_28.render(current_x, y,
             12 % number->columns_14, 12 / number->columns_14);
-        current_x -= (number->glyph_width_04 + number->spacing_08) * number->scale_0c;
+        current_x -= (number->glyph_width + number->spacing_08) * number->scale;
     }
     if (integer_digits > 0) {
         do {
@@ -85,7 +85,7 @@ void __stdcall render_floating(CNumber *number, float value,
                 glyph % number->columns_14, glyph / number->columns_14);
             integer_part /= 10;
             --integer_digits;
-            current_x -= (number->glyph_width_04 + number->spacing_08) * number->scale_0c;
+            current_x -= (number->glyph_width + number->spacing_08) * number->scale;
         } while (integer_digits > 0);
     } else {
         while (integer_part >= 0) {
@@ -96,7 +96,7 @@ void __stdcall render_floating(CNumber *number, float value,
                 integer_part = -1;
             else
                 integer_part /= 10;
-            current_x -= (number->glyph_width_04 + number->spacing_08) * number->scale_0c;
+            current_x -= (number->glyph_width + number->spacing_08) * number->scale;
         }
     }
     if (suffix != 0) {

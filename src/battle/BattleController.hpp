@@ -31,7 +31,7 @@ void __cdecl install_menu_object(void *object);
 
 struct SynchronizedInputState {
     unsigned char unknown_00[0x3c];
-    ShortDeque8 controls_3c;
+    ShortDeque8 controls;
 
     unsigned char is_input_available_427680();
     unsigned short pop_control_word(unsigned short *output);
@@ -39,27 +39,27 @@ struct SynchronizedInputState {
 
 struct FighterControlInput {
     unsigned char unknown_00[0x62];
-    unsigned short control_low_bits_062;
+    unsigned short control_low_bits;
 };
 
 struct BattleInputGate {
-    FighterControlInput *first_control_input_000;
-    FighterControlInput *second_control_input_004;
+    FighterControlInput *first_control_input;
+    FighterControlInput *second_control_input;
     unsigned char unknown_008[0x10];
-    int cpu_vertical_mode_18;
-    int cpu_horizontal_mode_1c;
+    int cpu_vertical_mode;
+    int cpu_horizontal_mode;
     unsigned char unknown_020[0x48];
-    unsigned short first_control_low_bits_068;
+    unsigned short first_control_low_bits;
     unsigned char unknown_06a[0x66];
-    unsigned short second_control_low_bits_0d0;
+    unsigned short second_control_low_bits;
     unsigned char unknown_0d2[0x1e];
-    unsigned char publish_flags_0f0;
+    unsigned char publish_flags;
     unsigned char unknown_0f1[0x13];
     SynchronizedInputState *input_104;
     unsigned char unknown_108[0x1c];
     CriticalSectionWrapper lock_124;
-    unsigned char published_140;
-    unsigned char consumed_141;
+    unsigned char published;
+    unsigned char consumed;
 
     unsigned char poll_synchronized_input_4708b0();
     void update_local_practice_battle_controls_427190();
@@ -78,7 +78,7 @@ typedef char BattleInputGate_input_offset_must_be_0x104[
 typedef char BattleInputGate_lock_offset_must_be_0x124[
     offsetof(BattleInputGate, lock_124) == 0x124 ? 1 : -1];
 typedef char BattleInputGate_consumed_offset_must_be_0x141[
-    offsetof(BattleInputGate, consumed_141) == 0x141 ? 1 : -1];
+    offsetof(BattleInputGate, consumed) == 0x141 ? 1 : -1];
 typedef char FighterControlInput_size_must_be_0x64[
     sizeof(FighterControlInput) == 0x64 ? 1 : -1];
 
@@ -98,22 +98,22 @@ struct BattleController {
     virtual int unused_vslot_30();
     virtual void dispatch_round_phase_34(int phase);
 
-    unsigned frame_counter_04;
+    unsigned frame_counter;
     unsigned char unknown_08[0x04];
     Fighter *fighter_0c;
     Fighter *fighter_10;
     unsigned char unknown_14[0x70];
     int result_84;
     int phase_88;
-    PostSequenceContextView *post_sequence_context_8c;
+    PostSequenceContextView *post_sequence_context;
     unsigned char field_90;
-    unsigned char transition_flag_91;
+    unsigned char transition_flag;
     unsigned char unknown_92[0x02];
-    int outcome_band_94;
-    int tally_second_98;
-    int tally_third_9c;
+    int outcome_band;
+    int tally_second;
+    int tally_third;
     int phase_a0;
-    unsigned char transition_a4;
+    unsigned char transition;
     unsigned char unknown_a5[3];
 
     void initialize_or_transition_46fe80(MatchSetup *setup);

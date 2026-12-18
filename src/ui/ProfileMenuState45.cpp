@@ -12,9 +12,9 @@ namespace th105 {
 
 bool CProfileMenu::update_state_four()
 {
-    switch (substate_344) {
+    switch (substate) {
     case 0:
-        guides_5a4[4].visible = true;
+        guides[4].visible = true;
         switch (select_profile(&string_518, &string_534)) {
         case 1:
             reinterpret_cast<MenuString28 *>(&string_588)->assign(
@@ -22,7 +22,7 @@ bool CProfileMenu::update_state_four()
                     *reinterpret_cast<MenuString28 *>(&string_534),
                     profile_copy_prompt_suffix));
             show_profile_message(string_588.c_str(), 0);
-            substate_344 = 3;
+            substate = 3;
             return true;
         case 2:
             state_340 = 0;
@@ -31,19 +31,19 @@ bool CProfileMenu::update_state_four()
         break;
     case 1:
     case 2:
-        guides_5a4[2].visible = true;
+        guides[2].visible = true;
         if (update_profile_confirmation() != 0)
-            substate_344 = 0;
+            substate = 0;
         break;
     case 3:
-        guides_5a4[3].visible = true;
+        guides[3].visible = true;
         switch (update_profile_message()) {
         case 2:
         case 4:
-            substate_344 = 0;
+            substate = 0;
             break;
         case 3:
-            substate_344 = commit_state_four() ? 1 : 2;
+            substate = commit_state_four() ? 1 : 2;
             break;
         default:
             return true;
@@ -55,9 +55,9 @@ bool CProfileMenu::update_state_four()
 
 bool CProfileMenu::update_state_five()
 {
-    switch (substate_344) {
+    switch (substate) {
     case 0:
-        guides_5a4[4].visible = true;
+        guides[4].visible = true;
         switch (select_profile(&string_518, &string_534)) {
         case 1:
             reinterpret_cast<MenuString28 *>(&string_588)->assign(
@@ -65,7 +65,7 @@ bool CProfileMenu::update_state_five()
                     *reinterpret_cast<MenuString28 *>(&string_534),
                     profile_delete_prompt_suffix));
             show_profile_message(string_588.c_str(), 0);
-            substate_344 = 3;
+            substate = 3;
             return true;
         case 2:
             state_340 = 0;
@@ -74,19 +74,19 @@ bool CProfileMenu::update_state_five()
         break;
     case 1:
     case 2:
-        guides_5a4[2].visible = true;
+        guides[2].visible = true;
         if (update_profile_confirmation() != 0)
-            substate_344 = 0;
+            substate = 0;
         break;
     case 3:
-        guides_5a4[3].visible = true;
+        guides[3].visible = true;
         switch (update_profile_message()) {
         case 2:
         case 4:
-            substate_344 = 0;
+            substate = 0;
             break;
         case 3:
-            substate_344 = commit_state_five() ? 1 : 2;
+            substate = commit_state_five() ? 1 : 2;
             break;
         default:
             return true;

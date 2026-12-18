@@ -26,15 +26,15 @@ void CMenuEnd::initialize_runtime_4404f0()
     case 2:
     case 4:
         character_keys[0] = character_keys[1] =
-            get_match_setup()->sides_08[0].character_key_00;
+            get_match_setup()->sides[0].character_key_00;
         break;
     case 3:
-        character_keys[0] = get_match_setup()->sides_08[0].character_key_00;
-        character_keys[1] = get_match_setup()->sides_08[1].character_key_00;
+        character_keys[0] = get_match_setup()->sides[0].character_key_00;
+        character_keys[1] = get_match_setup()->sides[1].character_key_00;
         break;
     case 5:
         character_keys[0] = character_keys[1] =
-            get_match_setup()->sides_08[1].character_key_00;
+            get_match_setup()->sides[1].character_key_00;
         break;
     default:
         break;

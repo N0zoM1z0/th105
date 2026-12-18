@@ -15,12 +15,12 @@ void NetworkSendStateView::publish_callback(void *callback)
 bool NetworkSendStateView::check(int index)
 {
     EnterCriticalSection(&critical_124);
-    if (records_108[index].state_10 == -1) {
+    if (records[index].state_10 == -1) {
         LeaveCriticalSection(&critical_124);
         return true;
     }
 
-    bool result = records_108[index].age_14 > 10;
+    bool result = records[index].age > 10;
     LeaveCriticalSection(&critical_124);
     return result;
 }

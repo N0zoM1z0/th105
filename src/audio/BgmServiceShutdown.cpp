@@ -9,8 +9,8 @@ struct BgmShutdownHandleManager50 {
 };
 struct BgmShutdownView {
  BattleThreadHandle workers_00[2];
- void *events_10[2];
- bool running_18;
+ void *events[2];
+ bool running;
  unsigned char unknown_19[0x1f];
  BgmShutdownHandleManager50 handles_38;
  std::list<unsigned> handles_88;
@@ -21,12 +21,12 @@ struct BgmShutdownView {
 typedef char BgmShutdownListOffset[offsetof(BgmShutdownView,handles_88)==0x88?1:-1];
 void BgmShutdownView::shutdown()
 {
- running_18=false;
- if(events_10[1]) SetEvent(events_10[1]);
+ running=false;
+ if(events[1]) SetEvent(events[1]);
  workers_00[0].wait_for_exit();
  workers_00[1].wait_for_exit();
- if(events_10[0]) {CloseHandle(events_10[0]);events_10[0]=0;}
- if(events_10[1]) {CloseHandle(events_10[1]);events_10[1]=0;}
+ if(events[0]) {CloseHandle(events[0]);events[0]=0;}
+ if(events[1]) {CloseHandle(events[1]);events[1]=0;}
  for(std::list<unsigned>::iterator it=handles_88.begin();it!=handles_88.end();++it) handles_38.release(*it);
  for(std::list<unsigned>::iterator it=handles_94.begin();it!=handles_94.end();++it) handles_38.release(*it);
  for(std::list<unsigned>::iterator it=handles_a0.begin();it!=handles_a0.end();++it) handles_38.release(*it);

@@ -34,12 +34,12 @@ CScenarioData::CScenarioData()
  script_35c.register_command<CCommand0 >(20, "Result");
  script_35c.register_command<CCommand0 >(21, "StaffRoll");
  script_35c.register_command<CCommand0 >(22, "End");
-    effect_config_1fc.set_face(profile_ui_effect_label);
-    effect_config_1fc.count_108 = 24;
-    effect_config_1fc.set_colors(255, 255, 255, 0, 0, 0);
-    effect_config_1fc.set_origin(0, 8);
-    effect_config_1fc.set_spacing(0, 8);
-    effect_config_1fc.flag_111 = 1;
-    effect_owner_068.configure(scenario_font_config(&effect_config_1fc));
+    effect_config.set_face(profile_ui_effect_label);
+    effect_config.count_108 = 24;
+    effect_config.set_colors(255, 255, 255, 0, 0, 0);
+    effect_config.set_origin(0, 8);
+    effect_config.set_spacing(0, 8);
+    effect_config.flag_111 = 1;
+    effect_owner.configure(scenario_font_config(&effect_config));
 }
 }

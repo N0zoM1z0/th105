@@ -7,11 +7,11 @@ namespace th105 {
 // Direct3D9 surface description; all enum and DWORD fields are 32-bit.
 struct D3DSurfaceDescription32 {
     unsigned format_00;
-    unsigned resource_type_04;
-    unsigned usage_08;
-    unsigned pool_0c;
-    unsigned multisample_type_10;
-    unsigned multisample_quality_14;
+    unsigned resource_type;
+    unsigned usage;
+    unsigned pool;
+    unsigned multisample_type;
+    unsigned multisample_quality;
     unsigned width_18;
     unsigned height_1c;
 };

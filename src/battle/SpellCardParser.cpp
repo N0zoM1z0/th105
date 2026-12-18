@@ -29,9 +29,9 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
         SpellRecordView parsed;
         const int key = reader.next_int();
         reader.next_string(parsed.name_00);
-        parsed.selector_1c = static_cast<signed char>(reader.next_int());
+        parsed.selector = static_cast<signed char>(reader.next_int());
         parsed.value_1e = static_cast<short>(reader.next_int());
-        reader.next_string(parsed.description_20);
+        reader.next_string(parsed.description);
         parsed.value_3c = static_cast<short>(reader.next_int());
         parsed.value_3e = static_cast<short>(reader.next_int());
 
@@ -44,7 +44,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
             handles->push_back(*g_title_resource_manager.load_texture(
                 &card_handle, card_path, &g_spell_texture_load_state,
                 &g_spell_texture_upload_state));
-            parsed.card_texture_handle_44 = handles->back();
+            parsed.card_texture_handle = handles->back();
             composite_paths.append(parsed.name_00 + "<br>");
             parsed.value_48 = 16 * batch_count++;
 
@@ -59,7 +59,7 @@ void SpellCardCsvLoader::parse_spell_csv_and_build_card_resources(
 
                 SpellRecordMap::reverse_iterator current = records->rbegin();
                 for (int index = 0; index < batch_count; ++index)
-                    (current++)->second.batch_texture_handle_40 = composite_handle;
+                    (current++)->second.batch_texture_handle = composite_handle;
 
                 composite_paths.assign("", 0u);
                 batch_count = 0;

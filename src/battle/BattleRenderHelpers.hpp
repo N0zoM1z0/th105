@@ -6,8 +6,8 @@ namespace th105 {
 
 struct BattleBackgroundLayoutRenderView {
     unsigned char unknown_00[0x0c];
-    float offset_x_0c;
-    float offset_y_10;
+    float offset_x;
+    float offset_y;
     float scale_14;
 
     void transform_sprite(CSpriteEx *sprite);

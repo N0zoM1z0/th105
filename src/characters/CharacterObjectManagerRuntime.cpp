@@ -4,7 +4,7 @@ namespace th105 {
 
 void CharacterManagerObjectRuntimeView::update_for_manager()
 {
-    if (related_fighter_16c->time_stop == 0 ||
+    if (related_fighter->time_stop == 0 ||
         active_during_hitstop_344 != 0) {
         if (update_delay_186 != 0) {
             --update_delay_186;
@@ -30,15 +30,15 @@ void CharacterObjectManagerBaseRuntime::update_and_prune(
 {
     typedef std::list<CharacterManagerObjectRuntimeView *> ObjectList;
 
-    for (ObjectList::iterator it = linked_objects_54.begin();
-         it != linked_objects_54.end();) {
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end();) {
         ((*it)->*method)();
         if ((*it)->active != 0) {
             ++it;
         } else {
             const unsigned &token = (*it)->pool_handle;
             pool_04.release_handle(token);
-            it = linked_objects_54.erase(it);
+            it = linked_objects.erase(it);
         }
     }
 }
@@ -48,8 +48,8 @@ void CharacterObjectManagerBaseRuntime::invoke_each(
 {
     typedef std::list<CharacterManagerObjectRuntimeView *> ObjectList;
 
-    for (ObjectList::iterator it = linked_objects_54.begin();
-         it != linked_objects_54.end(); ++it)
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
         ((*it)->*method)();
 }
 
@@ -62,8 +62,8 @@ void CharacterObjectManagerBaseRuntime::invoke_each(
 {
     typedef std::list<CharacterManagerObjectRuntimeView *> ObjectList;
 
-    for (ObjectList::iterator it = linked_objects_54.begin();
-         it != linked_objects_54.end(); ++it)
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
         ((*it)->*method)(old_parent, new_parent);
 }
 
@@ -73,8 +73,8 @@ void CharacterObjectManagerBaseRuntime::invoke_each(
 {
     typedef std::list<CharacterManagerObjectRuntimeView *> ObjectList;
 
-    for (ObjectList::iterator it = linked_objects_54.begin();
-         it != linked_objects_54.end(); ++it)
+    for (ObjectList::iterator it = linked_objects.begin();
+         it != linked_objects.end(); ++it)
         ((*it)->*method)(group);
 }
 
@@ -128,7 +128,7 @@ void CharacterObjectManagerRuntime::replace_parent_each(
 std::list<CharacterManagerObjectRuntimeView *> &
 CharacterObjectManagerRuntime::objects()
 {
-    return linked_objects_54;
+    return linked_objects;
 }
 
 } // namespace th105

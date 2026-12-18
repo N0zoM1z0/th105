@@ -34,10 +34,10 @@ struct FrameGeometry {
     unsigned char unknown_00[0x4c];
     unsigned flags_4c;
     unsigned char unknown_50[4];
-    LocalAabb *primary_54;
-    std::vector<LocalAabb> group_b_58;
-    std::vector<LocalAabb> group_a_68;
-    std::vector<ShapeWords *> group_a_descriptors_78;
+    LocalAabb *primary;
+    std::vector<LocalAabb> group_b;
+    std::vector<LocalAabb> group_a;
+    std::vector<ShapeWords *> group_a_descriptors;
 };
 
 struct CollisionGeometryObject {
@@ -91,11 +91,11 @@ struct CollisionGeometryObject {
 
 typedef char FrameGeometry_size[sizeof(FrameGeometry) == 0x88 ? 1 : -1];
 typedef char FrameGeometry_group_b_offset[
-    offsetof(FrameGeometry, group_b_58) == 0x58 ? 1 : -1];
+    offsetof(FrameGeometry, group_b) == 0x58 ? 1 : -1];
 typedef char FrameGeometry_group_a_offset[
-    offsetof(FrameGeometry, group_a_68) == 0x68 ? 1 : -1];
+    offsetof(FrameGeometry, group_a) == 0x68 ? 1 : -1];
 typedef char FrameGeometry_descriptors_offset[
-    offsetof(FrameGeometry, group_a_descriptors_78) == 0x78 ? 1 : -1];
+    offsetof(FrameGeometry, group_a_descriptors) == 0x78 ? 1 : -1];
 typedef char CollisionGeometryObject_size[
     sizeof(CollisionGeometryObject) == 0x330 ? 1 : -1];
 typedef char CollisionGeometryObject_frame_offset[
@@ -284,12 +284,12 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
     if (self->prepared_frame_1a4 != self->collision_frame) {
         self->prepared_frame_1a4 = self->collision_frame;
         self->attack_box_count =
-            static_cast<signed char>(self->collision_frame->group_a_68.size());
+            static_cast<signed char>(self->collision_frame->group_a.size());
         self->hurt_box_count =
-            static_cast<signed char>(self->collision_frame->group_b_58.size());
+            static_cast<signed char>(self->collision_frame->group_b.size());
 
         for (int i = 0; i < self->attack_box_count; ++i) {
-            if (self->collision_frame->group_a_descriptors_78[i] == 0 &&
+            if (self->collision_frame->group_a_descriptors[i] == 0 &&
                 (self->collision_frame->flags_4c & 0x400000) == 0) {
                 self->prepared_group_a_shape_ptrs_304[i] = 0;
             } else {
@@ -311,29 +311,29 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
     ShapeWords local_shape;
     int index;
     for (index = 0;
-         index < static_cast<int>(self->collision_frame->group_a_68.size());
+         index < static_cast<int>(self->collision_frame->group_a.size());
          ++index) {
-        if (self->collision_frame->group_a_descriptors_78[index] != 0) {
+        if (self->collision_frame->group_a_descriptors[index] != 0) {
             self->transform_box_from_local_frame_flipped_y(
-                &self->collision_frame->group_a_68.at(index),
+                &self->collision_frame->group_a.at(index),
                 &self->prepared_group_a_204[index]);
             if (self->facing > 0) {
                 *self->prepared_group_a_shape_ptrs_304[index] =
-                    *self->collision_frame->group_a_descriptors_78[index];
+                    *self->collision_frame->group_a_descriptors[index];
             } else {
                 self->prepared_group_a_shape_ptrs_304[index]->x0 =
-                    self->collision_frame->group_a_descriptors_78[index]->x1;
+                    self->collision_frame->group_a_descriptors[index]->x1;
                 self->prepared_group_a_shape_ptrs_304[index]->y0 =
-                    -self->collision_frame->group_a_descriptors_78[index]->y1;
+                    -self->collision_frame->group_a_descriptors[index]->y1;
                 self->prepared_group_a_shape_ptrs_304[index]->x1 =
-                    self->collision_frame->group_a_descriptors_78[index]->x0;
+                    self->collision_frame->group_a_descriptors[index]->x0;
                 self->prepared_group_a_shape_ptrs_304[index]->y1 =
-                    -self->collision_frame->group_a_descriptors_78[index]->y0;
+                    -self->collision_frame->group_a_descriptors[index]->y0;
             }
         } else if ((self->collision_frame->flags_4c & 0x400000) != 0) {
             self->build_oriented_box_and_descriptor(
                 reinterpret_cast<int *>(
-                    &self->collision_frame->group_a_68.at(index)),
+                    &self->collision_frame->group_a.at(index)),
                 static_cast<short>(self->rotation_z),
                 static_cast<short>(self->center_x),
                 -static_cast<short>(self->center_y),
@@ -352,18 +352,18 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
             }
         } else {
             self->transform_box_from_local_frame(
-                &self->collision_frame->group_a_68.at(index),
+                &self->collision_frame->group_a.at(index),
                 &self->prepared_group_a_204[index]);
         }
     }
 
     if ((self->collision_frame->flags_4c & 0x800000) != 0) {
         for (index = 0;
-             index < static_cast<int>(self->collision_frame->group_b_58.size());
+             index < static_cast<int>(self->collision_frame->group_b.size());
              ++index) {
             self->build_oriented_box_and_descriptor(
                 reinterpret_cast<int *>(
-                    &self->collision_frame->group_b_58.at(index)),
+                    &self->collision_frame->group_b.at(index)),
                 static_cast<short>(self->rotation_z),
                 static_cast<short>(self->center_x),
                 -static_cast<short>(self->center_y),
@@ -387,17 +387,17 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
         }
     } else {
         for (index = 0;
-             index < static_cast<int>(self->collision_frame->group_b_58.size());
+             index < static_cast<int>(self->collision_frame->group_b.size());
              ++index) {
             self->transform_box_from_local_frame(
-                &self->collision_frame->group_b_58.at(index),
+                &self->collision_frame->group_b.at(index),
                 &self->prepared_group_b_1b4[index]);
         }
     }
 
     if (self->extension_194 != 0) {
         signed char a_count = static_cast<signed char>(
-            self->collision_frame->group_a_68.size());
+            self->collision_frame->group_a.size());
         self->attack_box_count = static_cast<signed char>(a_count + 1);
         if (self->extension_194->angle_10 != 0) {
             self->prepared_group_a_shape_ptrs_304[a_count] =
@@ -427,7 +427,7 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
                 &self->prepared_group_a_204[a_count]);
         }
         if ((self->collision_frame->flags_4c & 0x1000000) != 0) {
-            int b_count = static_cast<int>(self->collision_frame->group_b_58.size());
+            int b_count = static_cast<int>(self->collision_frame->group_b.size());
             self->hurt_box_count = static_cast<signed char>(a_count + 1);
             self->prepared_group_b_1b4[b_count] = self->prepared_group_a_204[a_count];
             self->prepared_group_b_shape_ptrs_318[b_count] =
@@ -435,10 +435,10 @@ void __fastcall prepare_collision_geometry_from_frame(void *raw_object)
         }
     }
 
-    if (self->collision_frame->primary_54 != 0) {
+    if (self->collision_frame->primary != 0) {
         self->prepared_primary_ptr_32c = &self->prepared_primary_2f4;
         self->transform_box_from_local_frame(
-            self->collision_frame->primary_54,
+            self->collision_frame->primary,
             self->prepared_primary_ptr_32c);
     } else {
         self->prepared_primary_ptr_32c = 0;

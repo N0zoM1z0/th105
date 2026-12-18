@@ -72,12 +72,12 @@ void BgmLoadServiceView::schedule_or_start(unsigned handle, int delay)
     if (stream != 0) {
         stream->state_1c = 0;
         if (delay != 0) {
-            stream->scheduled_134c = timeGetTime() + delay;
-        } else if (stream->active_20 != 0) {
-            stream->scheduled_134c = 0;
+            stream->scheduled = timeGetTime() + delay;
+        } else if (stream->active != 0) {
+            stream->scheduled = 0;
             play_looping(stream->buffer_24);
         } else {
-            stream->scheduled_134c = timeGetTime();
+            stream->scheduled = timeGetTime();
         }
     }
     LeaveCriticalSection(&lock_1c.critical_section_04);
@@ -89,7 +89,7 @@ void BgmLoadServiceView::stop(unsigned handle)
     BgmStreamRuntime *stream = manager_38.lookup(handle);
     if (stream != 0) {
         stream->state_1c = 3;
-        if (stream->active_20 != 0 && stream->buffer_24.resource_04 != 0 &&
+        if (stream->active != 0 && stream->buffer_24.resource_04 != 0 &&
             is_playing(stream->buffer_24))
             stop_buffer(stream->buffer_24);
     }

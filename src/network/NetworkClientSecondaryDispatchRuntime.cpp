@@ -55,7 +55,7 @@ public:
     virtual void dispatch_packet(const unsigned char *packet, int unused);
     virtual void handle_request(int, const void *, int);
 
-    int secondary_state_004;
+    int secondary_state;
 
 private:
     NetworkClientPrimarySecondaryDispatchView *owner()

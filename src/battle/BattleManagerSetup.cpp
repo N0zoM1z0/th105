@@ -31,13 +31,13 @@ void CBattleManager::prepare_battle_setup_472110(MatchSetup *setup)
     g_battle_difficulty = setup->difficulty;
     mt19937_seed_u32(setup->seed_48);
     g_battle_object_manager->reset_render_state();
-    reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)
-        ->set_stage_music_433860(setup->stage_04, 0);
-    wsprintfA(path, arcade_bgm_path_format, setup->bgm_id_05);
+    reinterpret_cast<BattleAudioSetupView *>(&frame_counter)
+        ->set_stage_music_433860(setup->stage, 0);
+    wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
     load_bgm_source(path);
 
-    g_fighter_phase_context->initialize_slot(0, &setup->sides_08[0], false);
-    g_fighter_phase_context->initialize_slot(1, &setup->sides_08[1], false);
+    g_fighter_phase_context->initialize_slot(0, &setup->sides[0], false);
+    g_fighter_phase_context->initialize_slot(1, &setup->sides[1], false);
     reinterpret_cast<BattleController *>(this)
         ->initialize_battle_fighter_pair_46a490();
     transition_state_5b0() = 0;

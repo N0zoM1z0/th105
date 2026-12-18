@@ -31,7 +31,7 @@ extern "C" const char deck_disabled_text[39] =
 namespace th105 {
 const char *__cdecl character_key_to_name(int);
 
-#define FIND_DECK_DESIGN(index,id) design_10.find_object(&objects_44[index],id)
+#define FIND_DECK_DESIGN(index,id) design.find_object(&objects_44[index],id)
 
 CProfileDeckEdit::CProfileDeckEdit(
     PlayerSlotRecord *player, int character, CSprite *stand)
@@ -51,16 +51,16 @@ CProfileDeckEdit::CProfileDeckEdit(
     strcpy_s(config.face_000, 256, profile_ui_effect_label);
     config.height_108 = 14;
     config.weight_10c = 300;
-    config.colors_100[0] = 255;
-    config.colors_100[2] = 255;
-    config.colors_100[4] = 255;
-    config.colors_100[1] = 128;
-    config.colors_100[3] = 128;
-    config.colors_100[5] = 255;
-    config.spacing_x_120 = 0;
-    config.spacing_y_124 = 2;
-    config.outline_111 = 1;
-    config.wrap_112 = 1;
+    config.colors[0] = 255;
+    config.colors[2] = 255;
+    config.colors[4] = 255;
+    config.colors[1] = 128;
+    config.colors[3] = 128;
+    config.colors[5] = 255;
+    config.spacing_x = 0;
+    config.spacing_y = 2;
+    config.outline = 1;
+    config.wrap = 1;
     profile_editor_records.configure(&config);
 
     std::string digits;
@@ -72,45 +72,45 @@ CProfileDeckEdit::CProfileDeckEdit(
     digits.append(deck_disabled_text, sizeof(deck_disabled_text)-1);
     texture_258 = g_title_resource_manager.create_text_texture(
         digits.c_str(), &profile_editor_records, 256, 256, 0, 0).value;
-    tile_25c.set_texture(texture_258, 0, 0, 21, 16);
+    tile.set_texture(texture_258, 0, 0, 21, 16);
 
-    design_10.load(deck_design_path);
-    design_10.bind_object_alt(&objects_44[0], 100);
-    design_10.bind_object_alt(&objects_44[1], 106);
-    design_10.bind_object_alt(&objects_44[2], 121);
-    design_10.bind_object_alt(&objects_44[3], 141);
+    design.load(deck_design_path);
+    design.bind_object_alt(&objects_44[0], 100);
+    design.bind_object_alt(&objects_44[1], 106);
+    design.bind_object_alt(&objects_44[2], 121);
+    design.bind_object_alt(&objects_44[3], 141);
     for (int i = 1; i < 4; ++i)
         objects_44[i]->enabled = true;
     FIND_DECK_DESIGN(5, 124);
     FIND_DECK_DESIGN(6, 123);
     for (int i = 0; i < 5; ++i)
-        design_10.bind_object_alt(&objects_44[12+i], 200+i);
+        design.bind_object_alt(&objects_44[12+i], 200+i);
     for (int i = 0; i < 5; ++i)
-        design_10.bind_object_alt(&objects_44[7+i], 101+i);
+        design.bind_object_alt(&objects_44[7+i], 101+i);
     FIND_DECK_DESIGN(17, 130);
     reinterpret_cast<CDesignNumber *>(objects_44[17])->number_18.bind_value(&color_3e0);
     objects_44[17]->enabled = true;
     FIND_DECK_DESIGN(18, 1002);
     objects_44[18]->enabled = true;
-    reinterpret_cast<CDesignNumber *>(objects_44[18])->number_18.bind_value(&total_3e1);
+    reinterpret_cast<CDesignNumber *>(objects_44[18])->number_18.bind_value(&total);
     FIND_DECK_DESIGN(19, 1001);
-    reinterpret_cast<CDesignNumber *>(objects_44[19])->number_18.bind_value(&total_3e1);
+    reinterpret_cast<CDesignNumber *>(objects_44[19])->number_18.bind_value(&total);
 
     ProfileDeckRefreshFacade refresh;
     refresh.clear_common_resources();
     refresh.reload_common_resources(96, 96, 255);
-    resources_398.load_spell_csv_via_32e20(character_08, 0, 1);
-    local_tree_3b8 = &resources_398.tree_14;
-    common_tree_3bc = reinterpret_cast<SpellRecordMap *>(&g_common_spell_tree);
+    resources.load_spell_csv_via_32e20(character_08, 0, 1);
+    local_tree = &resources.tree;
+    common_tree = reinterpret_cast<SpellRecordMap *>(&g_common_spell_tree);
     flags_40c[1] = 0;
     flags_40c[2] = 0;
     flags_40c[3] = 0;
     flags_40c[0] = 0;
     select_filter(0);
-    total_3e1 = 0;
+    total = 0;
     import_deck_counts(*reinterpret_cast<std::deque<short> *>(
         reinterpret_cast<PlayerSlotRecord *>(player_04)->copy_deck(0, character_08)));
-    show_record(&filtered_3cc[0]->second);
+    show_record(&filtered[0]->second);
     CInputManager *input = g_active_menu_input;
     if (input) {
         cursor_3f8.input_counter = &input->hold.horizontal;
@@ -121,9 +121,9 @@ CProfileDeckEdit::CProfileDeckEdit(
     cursor_3f8.window_start = 0;
     cursor_3f8.item_count = 5;
     cursor_3f8.page_size = 0;
-    guides_410[0].load(13);
-    guides_410[1].load(14);
-    guides_410[2].load(2);
-    guides_410[3].load(10);
+    guides[0].load(13);
+    guides[1].load(14);
+    guides[2].load(2);
+    guides[3].load(10);
 }
 }

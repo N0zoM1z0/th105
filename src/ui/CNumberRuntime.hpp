@@ -22,14 +22,14 @@ class CNumber : public IColor {
 public:
     CNumber()
     {
-        typedef char ValueOffset[offsetof(CNumber, number_value_24) == 0x24 ? 1 : -1];
+        typedef char ValueOffset[offsetof(CNumber, number_value) == 0x24 ? 1 : -1];
         typedef char TileOffset[offsetof(CNumber, tile_28) == 0x28 ? 1 : -1];
-        number_value_24 = 0;
+        number_value = 0;
     }
     virtual ~CNumber()
     {
-        if (number_value_24 != 0)
-            operator delete(number_value_24);
+        if (number_value != 0)
+            operator delete(number_value);
     }
     virtual void set_color(unsigned int);
     virtual void set_vertex_colors(const unsigned int *);
@@ -49,16 +49,16 @@ private:
     friend void __stdcall th105::render_floating(CNumber *number, float value,
         float x, float y, int integer_digits, int fractional_digits,
         char sign_mode);
-    float glyph_width_04;
+    float glyph_width;
     float spacing_08;
-    float scale_0c;
-    float secondary_scale_10;
+    float scale;
+    float secondary_scale;
     int columns_14;
     int reserved_18;
     int reserved_1c;
     unsigned char mode_20;
     unsigned char reserved_21[3];
-    th105::INumberValue *number_value_24;
+    th105::INumberValue *number_value;
     CTile tile_28;
 };
 
@@ -90,9 +90,9 @@ typedef char TNumberValue_intptr_size_must_be_0x08[
 template <typename T>
 void CNumber::bind_value(T value)
 {
-    if (number_value_24)
-        operator delete(number_value_24);
-    number_value_24 = new th105::TNumberValue<T>(value);
+    if (number_value)
+        operator delete(number_value);
+    number_value = new th105::TNumberValue<T>(value);
 }
 
 typedef char CNumber_size_must_be_0xcc[

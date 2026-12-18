@@ -43,11 +43,11 @@ extern "C" bool __fastcall dispatch_wave_resource(WaveData *output, const char *
 WaveLoadResult WaveServiceLifetime::load_wave(const char *path)
 {
     WaveLoadResult result;
-    CDSBuffer **slot = sound_handles_064.acquire(result.token);
+    CDSBuffer **slot = sound_handles.acquire(result.token);
     *slot = new CDSBuffer;
     if (!(*slot)->load_wave_file(path)) {
         delete *slot;
-        sound_handles_064.release(result.packed());
+        sound_handles.release(result.packed());
         return WaveLoadResult();
     }
     __declspec(align(8)) const float default_gain = gain_454;

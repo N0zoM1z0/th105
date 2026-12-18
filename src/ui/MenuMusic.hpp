@@ -18,8 +18,8 @@ public:
 
 private:
     friend class CMenuMusic;
-    std::deque<std::string> paths_b4;
-    std::deque<std::string> titles_c8;
+    std::deque<std::string> paths;
+    std::deque<std::string> titles;
 };
 
 class CMenuMusic : public Menu {
@@ -32,12 +32,12 @@ public:
 private:
     bool update_primary();
 
-    MusicList music_list_004;
-    CDesignBase design_0e0;
-    UiDesignObject *row_anchor_114;
+    MusicList music_list;
+    CDesignBase design;
+    UiDesignObject *row_anchor;
     unsigned int reserved_118;
-    MenuCursorState cursors_11c[2];
-    GuideOverlay guide_144;
+    MenuCursorState cursors[2];
+    GuideOverlay guide;
 };
 
 typedef char MusicList_size_must_be_0xdc[

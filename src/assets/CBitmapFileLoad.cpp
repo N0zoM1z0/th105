@@ -14,18 +14,18 @@ bool CBitmapData::load_from_file(const char *path)
     reader->read(&field_08, 4);
     reader->read(&field_0c, 4);
     reader->read(&field_10, 4);
-    reader->read(&explicit_size_14, 4);
+    reader->read(&explicit_size, 4);
 
     // As in the destructor, old storage may hold any trivial pixel-array type.
     unsigned char *old_buffer = buffer_1c;
     int byte_count;
-    if (explicit_size_14 > 0) {
+    if (explicit_size > 0) {
         if (old_buffer != 0) {
             ::operator delete[](old_buffer);
             buffer_1c = 0;
         }
-        buffer_1c = new unsigned char[explicit_size_14];
-        byte_count = explicit_size_14;
+        buffer_1c = new unsigned char[explicit_size];
+        byte_count = explicit_size;
         reader->read(buffer_1c, byte_count);
     } else if (format_04 >= 24) {
         if (old_buffer != 0) {

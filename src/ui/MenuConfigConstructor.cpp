@@ -15,41 +15,41 @@
 
 namespace th105 {
 
-CMenuConfig::CMenuConfig() : texture_b4(0)
+CMenuConfig::CMenuConfig() : texture(0)
 {
     config_004 = get_game_config();
-    design_1e8.load("data/menu/config/config.dat");
+    design.load("data/menu/config/config.dat");
     primary_264.bind_vertical(g_active_menu_input, 6, 0);
     for(int i=0;i<6;++i) {
-        design_1e8.bind_object_alt(&items_224[i],i+100);
-        items_224[i]->enabled=true;
+        design.bind_object_alt(&items[i],i+100);
+        items[i]->enabled=true;
     }
     for(int i=0;i<4;++i) {
-        design_1e8.bind_object_alt(&option_objects_23c[i],i+200);
-        option_objects_23c[i]->enabled=true;
+        design.bind_object_alt(&option_objects[i],i+200);
+        option_objects[i]->enabled=true;
     }
     for(int i=0;i<2;++i) {
-        design_1e8.bind_object_alt(&window_objects_24c[i+2],i+500);
-        window_objects_24c[i+2]->enabled=true;
+        design.bind_object_alt(&window_objects[i+2],i+500);
+        window_objects[i+2]->enabled=true;
     }
     for(int i=0;i<2;++i) {
-        design_1e8.bind_object_alt(&option_toggle_objects_25c[i],i+600);
-        option_toggle_objects_25c[i]->enabled=true;
+        design.bind_object_alt(&option_toggle_objects[i],i+600);
+        option_toggle_objects[i]->enabled=true;
     }
-    design_1e8.find_object(&window_objects_24c[0],300);
-    window_objects_24c[0]->enabled=true;
-    design_1e8.find_object(&window_objects_24c[1],400);
-    window_objects_24c[1]->enabled=true;
-    texture_b4=g_title_resource_manager.load_texture(
-        "data/menu/config/mater.bmp",&grid_width_1e0,&grid_height_1e4).value;
-    sprites_b8[0].set_texture(texture_b4,0,0,
-        grid_width_1e0*config_004->volume_bgm_68/100,grid_height_1e4);
-    sprites_b8[1].set_texture(texture_b4,0,0,
-        grid_width_1e0*config_004->volume_se_6c/100,grid_height_1e4);
-    guide_008.load(20);
-    guide_008.visible=true;
-    option_b0=false;
-    secondary_278.bind_horizontal(g_active_menu_input,4,0);
-    secondary_278.selection=TH105_CLAMP(config_004->difficulty,0,3);
+    design.find_object(&window_objects[0],300);
+    window_objects[0]->enabled=true;
+    design.find_object(&window_objects[1],400);
+    window_objects[1]->enabled=true;
+    texture=g_title_resource_manager.load_texture(
+        "data/menu/config/mater.bmp",&grid_width,&grid_height).value;
+    sprites[0].set_texture(texture,0,0,
+        grid_width*config_004->volume_bgm/100,grid_height);
+    sprites[1].set_texture(texture,0,0,
+        grid_width*config_004->volume_se/100,grid_height);
+    guide.load(20);
+    guide.visible=true;
+    option=false;
+    secondary.bind_horizontal(g_active_menu_input,4,0);
+    secondary.selection=TH105_CLAMP(config_004->difficulty,0,3);
 }
 }

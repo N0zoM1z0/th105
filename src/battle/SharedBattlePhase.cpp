@@ -12,7 +12,7 @@ typedef void (__thiscall *InfoManagerPhaseCallback)(
     InfoManagerPhaseView *manager);
 
 struct InfoManagerPhaseView {
-    InfoManagerPhaseCallback *vtable_00;
+    InfoManagerPhaseCallback *vtable;
 };
 
 void Fighter::emit_fighter_effect_433cc0(
@@ -53,7 +53,7 @@ void CBattleManagerBase::render_battle()
 
     InfoManagerPhaseView *manager =
         reinterpret_cast<InfoManagerPhaseView *>(g_info_manager);
-    manager->vtable_00[5](manager);
+    manager->vtable[5](manager);
 }
 
 } // namespace th105

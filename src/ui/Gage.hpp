@@ -12,8 +12,8 @@ public:
     virtual ~CGage() { if (value_a0 != 0) ::operator delete(value_a0); }
     virtual void render(float x, float y);
     virtual void render_fvf4142(float x, float y);
-    float u_span_94, v_span_98;
-    int fill_mode_9c;
+    float u_span, v_span;
+    int fill_mode;
     th105::GageValueView *value_a0;
 };
 typedef char CGage_size[sizeof(CGage) == 0xA4 ? 1 : -1];

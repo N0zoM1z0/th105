@@ -17,9 +17,9 @@ struct IScene {
 namespace th105 {
 class CSceneBase : public IScene {
 public:
-    CSceneBase() : fade_04(g_application_state.fade_078) {}
+    CSceneBase() : fade(g_application_state.fade) {}
 
-    CFade *fade_04;
+    CFade *fade;
 };
 
 } // namespace th105

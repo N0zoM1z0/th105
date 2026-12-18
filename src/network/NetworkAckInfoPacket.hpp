@@ -19,7 +19,7 @@ public:
     unsigned char tail_036;
     unsigned char tail_037;
     unsigned int tail_038;
-    unsigned char sequence_03c;
+    unsigned char sequence;
     unsigned char reserved_03d[3];
 };
 

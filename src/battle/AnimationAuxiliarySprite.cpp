@@ -15,15 +15,15 @@ void AnimationAuxiliarySpriteOwnerView::replace_auxiliary_sprite(short resource_
     // off a sequence pointer changes its lifetime and the target stack reuse.
     PatRecord88 &frame =
         action_tree->find(resource_id)->second->records_00[0];
-    int const height = static_cast<short>(frame.texture_height_bits_12);
-    int const width = static_cast<short>(frame.texture_width_bits_10);
-    int const y = static_cast<short>(frame.texture_y_bits_0e);
-    int const x = static_cast<short>(frame.texture_x_bits_0c);
-    unsigned const texture = texture_handles_130->at(static_cast<short>(frame.texture_index_bits_0a));
+    int const height = static_cast<short>(frame.texture_height_bits);
+    int const width = static_cast<short>(frame.texture_width_bits);
+    int const y = static_cast<short>(frame.texture_y_bits);
+    int const x = static_cast<short>(frame.texture_x_bits);
+    unsigned const texture = texture_handles->at(static_cast<short>(frame.texture_index_bits));
     aux_renderer_154->sprite.set_texture_options(
             texture, x, y, width, height, 0, 0);
-    aux_renderer_154->pivot_x = static_cast<short>(frame.pivot_x_bits_04);
-    aux_renderer_154->pivot_y = static_cast<short>(frame.pivot_y_bits_06);
+    aux_renderer_154->pivot_x = static_cast<short>(frame.pivot_x_bits);
+    aux_renderer_154->pivot_y = static_cast<short>(frame.pivot_y_bits);
     aux_renderer_154->scale_y = 1.0f;
     aux_renderer_154->scale_x = 1.0f;
     aux_renderer_154->rotation = 0.0f;

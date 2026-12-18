@@ -13,10 +13,10 @@ struct DeviceResetListener {
 };
 
 struct RenderModeState28 {
-    int blend_mode_00;
-    int sampler_mode_04;
-    int state_22_08;
-    int current_mode_0c;
+    int blend_mode;
+    int sampler_mode;
+    int state_22;
+    int current_mode;
     union {
         unsigned packed_10;
         struct {
@@ -26,7 +26,7 @@ struct RenderModeState28 {
             unsigned char unknown_13;
         };
     };
-    unsigned state_23_14;
+    unsigned state_23;
     union {
         unsigned packed_18;
         struct {
@@ -41,14 +41,14 @@ struct RenderModeState28 {
 struct RenderModeManager : DeviceResetListener {
     RenderModeManager();
 
-    D3DDevice9 *device_04;
+    D3DDevice9 *device;
     unsigned unknown_08;
     RenderModeState28 state_0c;
     unsigned char unknown_28[2];
-    unsigned char reset_flag_2a;
+    unsigned char reset_flag;
     unsigned char unknown_2b;
     unsigned state_2c;
-    unsigned clear_color_30;
+    unsigned clear_color;
 
     bool begin_frame();
     void finish_frame();
@@ -102,12 +102,12 @@ typedef char RenderModeState_size_must_be_0x1c[
 typedef char RenderModeManager_size_must_be_0x34[
     sizeof(RenderModeManager) == 0x34 ? 1 : -1];
 typedef char RenderModeManager_device_offset_must_be_0x04[
-    offsetof(RenderModeManager, device_04) == 0x04 ? 1 : -1];
+    offsetof(RenderModeManager, device) == 0x04 ? 1 : -1];
 typedef char RenderModeManager_state_offset_must_be_0x0c[
     offsetof(RenderModeManager, state_0c) == 0x0c ? 1 : -1];
 typedef char RenderModeManager_reset_flag_offset_must_be_0x2a[
-    offsetof(RenderModeManager, reset_flag_2a) == 0x2a ? 1 : -1];
+    offsetof(RenderModeManager, reset_flag) == 0x2a ? 1 : -1];
 typedef char RenderModeManager_clear_color_offset_must_be_0x30[
-    offsetof(RenderModeManager, clear_color_30) == 0x30 ? 1 : -1];
+    offsetof(RenderModeManager, clear_color) == 0x30 ? 1 : -1];
 
 } // namespace th105

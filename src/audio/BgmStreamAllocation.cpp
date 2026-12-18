@@ -54,15 +54,15 @@ typedef char OggLoopOffset[offsetof(BgmOggDataSource,loop_start)==0x12e8?1:-1];
 struct BgmStreamAllocationView {
  std::string name_00;
  int state_1c;
- bool active_20;
+ bool active;
  CDSBuffer buffer_24;
  BgmOggDataSource source_30;
  unsigned char unknown_1340[0x0c];
- unsigned scheduled_134c,transition_1350;
+ unsigned scheduled,transition_1350;
  int duration_1354;
  float gain_1358,start_135c,target_1360,master_1364;
  bool flag_1368;
- BgmStreamAllocationView *next_136c,*previous_1370;
+ BgmStreamAllocationView *next,*previous;
  unsigned unknown_1374;
  BgmStreamAllocationView();
  ~BgmStreamAllocationView();
@@ -71,19 +71,19 @@ BgmStreamAllocationView::BgmStreamAllocationView()
 
 {
  gain_1358=1.0f;
- scheduled_134c=0;duration_1354=0;transition_1350=0;
- active_20=false;flag_1368=false;state_1c=3;
- next_136c=0;previous_1370=0;
+ scheduled=0;duration_1354=0;transition_1350=0;
+ active=false;flag_1368=false;state_1c=3;
+ next=0;previous=0;
 }
 BgmStreamAllocationView::~BgmStreamAllocationView()
 {
- if(next_136c)next_136c->previous_1370=0;
+ if(next)next->previous=0;
  buffer_24.release_buffer();
  source_30.close();
 }
 typedef char StreamSize[sizeof(BgmStreamAllocationView)==0x1378?1:-1];
 typedef char StreamOggOffset[offsetof(BgmStreamAllocationView,source_30)==0x30?1:-1];
-typedef char StreamScheduleOffset[offsetof(BgmStreamAllocationView,scheduled_134c)==0x134c?1:-1];
+typedef char StreamScheduleOffset[offsetof(BgmStreamAllocationView,scheduled)==0x134c?1:-1];
 
 struct BgmAllocationLock {
  CriticalSectionWrapper *lock;
@@ -93,9 +93,9 @@ struct BgmAllocationLock {
 struct BgmAllocationManager50 {
  BgmAllocationManager50();
  virtual ~BgmAllocationManager50();
- std::vector<BgmStreamAllocationView *> streams_04;
- std::vector<unsigned> generations_14;
- std::list<unsigned> free_24;
+ std::vector<BgmStreamAllocationView *> streams;
+ std::vector<unsigned> generations;
+ std::list<unsigned> free;
  unsigned generation_30;
  CriticalSectionWrapper lock_34;
  BgmStreamAllocationView *acquire(BgmHandleResult &result);
@@ -108,25 +108,25 @@ BgmStreamAllocationView *BgmAllocationManager50::acquire(BgmHandleResult &result
  BgmAllocationLock lock(&lock_34);
  ResourceHandleToken &token=*reinterpret_cast<ResourceHandleToken *>(&result.value);
  unsigned slot;
- if(free_24.empty()) {
-  slot=streams_04.size();
+ if(free.empty()) {
+  slot=streams.size();
   if(++generation_30>0xffff)generation_30=1;
   token.slot_00=static_cast<unsigned short>(slot);
   token.generation_02=static_cast<unsigned short>(generation_30);
-  streams_04.push_back(new BgmStreamAllocationView);
-  generations_14.push_back(token.generation_02);
+  streams.push_back(new BgmStreamAllocationView);
+  generations.push_back(token.generation_02);
  } else {
-  slot=free_24.back();
+  slot=free.back();
   if(++generation_30>0xffff)generation_30=1;
   token.slot_00=static_cast<unsigned short>(slot);
   token.generation_02=static_cast<unsigned short>(generation_30);
-  free_24.pop_back();
+  free.pop_back();
   const unsigned generation=token.generation_02;
-  generations_14[slot]=generation;
-  BgmStreamAllocationView *stream=streams_04.at(slot);
+  generations[slot]=generation;
+  BgmStreamAllocationView *stream=streams.at(slot);
   if(stream)new (stream) BgmStreamAllocationView;
  }
- return streams_04.at(slot);
+ return streams.at(slot);
 }
 }
 
@@ -149,8 +149,8 @@ BgmStreamAllocationView *BgmAllocationManager50::lookup(int handle) {
  BgmAllocationLock guard(&lock_34);
  const ResourceHandleToken &token=*reinterpret_cast<const ResourceHandleToken *>(&handle);
  unsigned short slot=token.slot_00;
- if(generations_14.size()<=slot || generations_14[slot]!=token.generation_02)return 0;
- return streams_04.at(slot);
+ if(generations.size()<=slot || generations[slot]!=token.generation_02)return 0;
+ return streams.at(slot);
 }
 }
 
@@ -161,10 +161,10 @@ void BgmAllocationManager50::release(unsigned handle)
  __declspec(align(8)) ResourceHandleToken token;
  memcpy(&token, &handle, sizeof(token));
  unsigned short slot=token.slot_00;
- if(generations_14[slot]==token.generation_02){
-  generations_14[slot]=0;
-  streams_04.at(slot)->~BgmStreamAllocationView();
-  free_24.push_back(slot);
+ if(generations[slot]==token.generation_02){
+  generations[slot]=0;
+  streams.at(slot)->~BgmStreamAllocationView();
+  free.push_back(slot);
  }
  LeaveCriticalSection(&lock_34.critical_section_04);
 }
@@ -173,8 +173,8 @@ void BgmAllocationManager50::release(unsigned handle)
 namespace th105 {
 BgmAllocationManager50::~BgmAllocationManager50()
 {
-    for (unsigned index = 0; index < streams_04.size(); ++index)
-        delete streams_04[index];
+    for (unsigned index = 0; index < streams.size(); ++index)
+        delete streams[index];
 }
 }
 

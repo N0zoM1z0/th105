@@ -37,9 +37,9 @@ void CBattleManagerArcade::prepare_arcade_transition_473050()
     MatchSetup *setup = get_match_setup();
 
     g_battle_object_manager->reset_render_state();
-    reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)
-        ->set_stage_music_433860(setup->stage_04, 0);
-    wsprintfA(path, arcade_bgm_path_format, setup->bgm_id_05);
+    reinterpret_cast<BattleAudioSetupView *>(&frame_counter)
+        ->set_stage_music_433860(setup->stage, 0);
+    wsprintfA(path, arcade_bgm_path_format, setup->bgm_id);
     load_bgm_source(path);
 
     g_fighter_phase_context->begin_slot(1);
@@ -58,7 +58,7 @@ void CBattleManagerArcade::prepare_arcade_transition_473050()
 int CBattleManagerArcade::run_info_phase_pipeline_472f10()
 {
     ArcadeOpponentProgress &progress = opponent_progress_5b4();
-    if (progress.fade_pending_10 != 0) {
+    if (progress.fade_pending != 0) {
         if (static_cast<unsigned char>(is_scene_fade_in_progress()) != 0)
             return 0;
         if (get_async_scene_load_request() != 0)
@@ -66,7 +66,7 @@ int CBattleManagerArcade::run_info_phase_pipeline_472f10()
 
         prepare_arcade_transition_473050();
         start_scene_fade_out(0xff000000u, 60);
-        progress.fade_pending_10 = 0;
+        progress.fade_pending = 0;
         return 0;
     }
 
@@ -79,12 +79,12 @@ int CBattleManagerArcade::run_info_phase_pipeline_472f10()
             ->counter_494 += 1;
     }
 
-    if (phase_object_8c.update() <= 0) {
+    if (phase_object.update() <= 0) {
         if (!progress.opponents_00.empty() &&
             fighter_0c->terminal_finalize == 0) {
             fade_bgm(1000, 0);
             start_scene_fade_in(0xff000000u, 60);
-            progress.fade_pending_10 = 1;
+            progress.fade_pending = 1;
         } else {
             transition_slot_34(6);
         }

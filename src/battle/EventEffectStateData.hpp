@@ -11,17 +11,17 @@ namespace th105 {
 // The resource-owning event/effect state. Construction leaves the coordinates
 // untouched; the runtime reset initializes them after loading resources.
 struct EventEffectStateData {
-    int current_event_id_00;
-    signed char current_stage_04;
+    int current_event_id;
+    signed char current_stage;
     unsigned char reserved_05[3];
     std::vector<unsigned> resources_08;
-    std::vector<CEffectSprite> sprites_18;
-    std::deque<BackgroundRenderEntry> background_entries_28;
-    std::map<signed char, std::vector<unsigned char> > stage_rows_3c;
-    CEffectManager<WeatherEffectObject> emitter_48;
-    float runtime_x_dc;
-    float runtime_y_e0;
-    float runtime_z_e4;
+    std::vector<CEffectSprite> sprites;
+    std::deque<BackgroundRenderEntry> background_entries;
+    std::map<signed char, std::vector<unsigned char> > stage_rows;
+    CEffectManager<WeatherEffectObject> emitter;
+    float runtime_x;
+    float runtime_y;
+    float runtime_z;
 
     EventEffectStateData();
     ~EventEffectStateData();

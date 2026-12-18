@@ -19,10 +19,10 @@ public:
 
 private:
     int character_id_b4;
-    std::deque<std::string> indices_b8;
-    std::deque<int> labels_cc;
-    std::deque<int> values_e0;
-    std::deque<short> metadata_f4;
+    std::deque<std::string> indices;
+    std::deque<int> labels;
+    std::deque<int> values;
+    std::deque<short> metadata;
 };
 
 class CMenuResult : public Menu {
@@ -38,20 +38,20 @@ private:
     void refresh_selected_character();
     bool update_active();
 
-    DesignTextureHandle texture_004;
-    CSprite character_sprite_008;
-    std::vector<long> available_characters_09c;
-    int character_count_0ac;
-    MenuCursorState character_cursor_0b0;
-    int selected_character_0c4;
-    ResultList results_0c8[15];
-    bool initialized_1040[15];
+    DesignTextureHandle texture;
+    CSprite character_sprite;
+    std::vector<long> available_characters;
+    int character_count;
+    MenuCursorState character_cursor;
+    int selected_character;
+    ResultList results[15];
+    bool initialized[15];
     unsigned char reserved_104f;
-    TitleDesignResource design_1050;
-    UiDesignObject *selection_1084;
+    TitleDesignResource design;
+    UiDesignObject *selection;
     int reserved_1088;
-    MenuCursorState result_cursor_108c;
-    GuideOverlay guide_10a0;
+    MenuCursorState result_cursor;
+    GuideOverlay guide;
 };
 
 typedef char ResultList_size_must_be_0x108[

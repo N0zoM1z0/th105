@@ -12,7 +12,7 @@ ScenarioTextEntryDC::ScenarioTextEntryDC() throw()
     flag_0d6 = 0;
     flag_0d7 = 0;
     flag_0d8 = 0;
-    resource_handle_000 = 0;
+    resource_handle = 0;
 }
 
 } // namespace th105

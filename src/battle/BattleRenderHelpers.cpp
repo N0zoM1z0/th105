@@ -7,7 +7,7 @@ namespace th105 {
 
 void BattleBackgroundLayoutRenderView::transform_sprite(CSpriteEx *sprite)
 {
-    sprite->translate(offset_x_0c, offset_y_10, 0.0f);
+    sprite->translate(offset_x, offset_y, 0.0f);
     sprite->scale_x(scale_14);
     sprite->scale_y(scale_14);
 }

@@ -21,30 +21,30 @@ static inline void bind_practice_horizontal_cursor(
 
 void CMenuPractice::configure_subcursor(int category)
 {
-    MenuCursorState &cursor = cursors_25c[1];
+    MenuCursorState &cursor = cursors[1];
     switch (category) {
     default:
-        if (groups_1bc[category].size()) {
+        if (groups[category].size()) {
             bind_practice_horizontal_cursor(
                 &cursor,
                 g_active_menu_input,
-                static_cast<int>(groups_1bc[category].size()));
-            cursor.selection = settings_004->category_value_00c[category];
+                static_cast<int>(groups[category].size()));
+            cursor.selection = settings->category_value[category];
         } else {
             bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 1);
         }
         break;
     case 1:
         bind_practice_horizontal_cursor(&cursor, g_active_menu_input, 15);
-        cursor.selection = settings_004->category_value_00c[1];
+        cursor.selection = settings->category_value[1];
         break;
     }
 }
 
 CMenuPractice::~CMenuPractice()
 {
-    g_title_resource_manager.release_title_resource_handle(texture_0b4);
-    design_160.virtual_cleanup();
+    g_title_resource_manager.release_title_resource_handle(texture);
+    design.virtual_cleanup();
 }
 
 } // namespace th105

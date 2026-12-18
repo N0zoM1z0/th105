@@ -19,7 +19,7 @@ CReplayList::CReplayList()
     path_054.assign(replay_list_pattern, 12);
     path_054.assign(replay_extension_pattern, 5);
     std::string &directory = directory_08c.assign(replay_directory_name, 6);
-    filter_070.assign(directory, 0, std::string::npos);
+    filter.assign(directory, 0, std::string::npos);
     field_a8 = 96;
     field_b0 = 1;
 }
@@ -29,7 +29,7 @@ unsigned int CReplayList::format_item(
     std::deque<std::string>::iterator current)
 {
     std::string value = *current;
-    unsigned int index = current - rows_004.begin();
+    unsigned int index = current - rows.begin();
     if (flags_018[index]) {
         output->append("<color 40FF40>", 14);
         output->append(value, 0, static_cast<unsigned int>(-1));

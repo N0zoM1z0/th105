@@ -11,10 +11,10 @@ public:
     virtual int update();
     virtual bool render();
 
-    th105::SceneRenderCluster cluster_08;
-    unsigned char active_9c;
+    th105::SceneRenderCluster cluster;
+    unsigned char active;
 };
 
-typedef char OpeningClusterOffset[offsetof(Opening, cluster_08) == 0x08 ? 1 : -1];
-typedef char OpeningActiveOffset[offsetof(Opening, active_9c) == 0x9c ? 1 : -1];
+typedef char OpeningClusterOffset[offsetof(Opening, cluster) == 0x08 ? 1 : -1];
+typedef char OpeningActiveOffset[offsetof(Opening, active) == 0x9c ? 1 : -1];
 typedef char OpeningExtent[sizeof(Opening) == 0xa0 ? 1 : -1];

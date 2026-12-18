@@ -8,9 +8,9 @@ extern "C" __declspec(noinline) void __stdcall remove_reset_listener(DeviceReset
     D3DBackendListenerRuntimeView *backend = d3d_backend_listener_runtime();
     backend->critical_section_000.enter();
     std::list<DeviceResetListener *>::iterator found =
-        std::find(backend->reset_listeners_1ac.begin(), backend->reset_listeners_1ac.end(), listener);
-    if (found != backend->reset_listeners_1ac.end())
-        backend->reset_listeners_1ac.erase(found);
+        std::find(backend->reset_listeners.begin(), backend->reset_listeners.end(), listener);
+    if (found != backend->reset_listeners.end())
+        backend->reset_listeners.erase(found);
     backend->critical_section_000.leave();
 }
 }

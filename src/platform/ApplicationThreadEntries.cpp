@@ -31,13 +31,13 @@ extern "C" unsigned long __stdcall bootstrap_scene_creation_thread(void *)
 {
     if (CoInitialize(0) >= 0) {
         ApplicationState &self = g_application_state;
-        self.pending_scene_080 = static_cast<IScene *>(
-            self.manager_074->create_scene(self.requested_state_0b0));
+        self.pending_scene = static_cast<IScene *>(
+            self.manager->create_scene(self.requested_state));
         CoUninitialize();
     }
     return 0;
 }
-typedef char SceneCreationManagerOffset[offsetof(ApplicationState, manager_074) == 0x74 ? 1 : -1];
-typedef char SceneCreationPendingOffset[offsetof(ApplicationState, pending_scene_080) == 0x80 ? 1 : -1];
-typedef char SceneCreationStateOffset[offsetof(ApplicationState, requested_state_0b0) == 0xb0 ? 1 : -1];
+typedef char SceneCreationManagerOffset[offsetof(ApplicationState, manager) == 0x74 ? 1 : -1];
+typedef char SceneCreationPendingOffset[offsetof(ApplicationState, pending_scene) == 0x80 ? 1 : -1];
+typedef char SceneCreationStateOffset[offsetof(ApplicationState, requested_state) == 0xb0 ? 1 : -1];
 } // namespace th105

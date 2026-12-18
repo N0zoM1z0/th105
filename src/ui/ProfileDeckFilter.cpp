@@ -18,11 +18,11 @@ struct ProfileDeckFilterView {
  unsigned char prefix_00[0x44];
  UiDesignObject *objects_44[20];
  unsigned char gap_94[0x3b8-0x94];
- FilterSpellMap *local_tree_3b8;
- FilterSpellMap *common_tree_3bc;
- FilterCountMap counts_3c0;
- std::deque<FilterSpellMap::iterator> filtered_3cc;
- unsigned char color_3e0, total_3e1;
+ FilterSpellMap *local_tree;
+ FilterSpellMap *common_tree;
+ FilterCountMap counts;
+ std::deque<FilterSpellMap::iterator> filtered;
+ unsigned char color_3e0, total;
  MenuCursorState cursor_3e4, cursor_3f8;
  signed char category_40c;
  void select_filter(signed char category);
@@ -31,52 +31,52 @@ struct ProfileDeckFilterView {
 };
 void ProfileDeckFilterView::select_filter(signed char category)
 {
- for (FilterCountMap::iterator it=counts_3c0.begin(); it!=counts_3c0.end();) {
-  if (it->second==0) it=counts_3c0.erase(it);
+ for (FilterCountMap::iterator it=counts.begin(); it!=counts.end();) {
+  if (it->second==0) it=counts.erase(it);
   else ++it;
  }
  if (objects_44[7+category_40c])
   objects_44[7+category_40c]->enabled=false;
  switch(category) {
  case 0:
-  filtered_3cc.clear();
-  for(FilterSpellMap::iterator it=common_tree_3bc->begin();it!=common_tree_3bc->end();++it)
-   filtered_3cc.push_back(it);
-  for(FilterSpellMap::iterator it=local_tree_3b8->begin();it!=local_tree_3b8->end();++it)
-   filtered_3cc.push_back(it);
+  filtered.clear();
+  for(FilterSpellMap::iterator it=common_tree->begin();it!=common_tree->end();++it)
+   filtered.push_back(it);
+  for(FilterSpellMap::iterator it=local_tree->begin();it!=local_tree->end();++it)
+   filtered.push_back(it);
   break;
  case 1:
-  filtered_3cc.clear();
-  for(FilterSpellMap::iterator it=common_tree_3bc->begin();it!=common_tree_3bc->end();++it)
-   filtered_3cc.push_back(it);
+  filtered.clear();
+  for(FilterSpellMap::iterator it=common_tree->begin();it!=common_tree->end();++it)
+   filtered.push_back(it);
   break;
  case 2:
-  filtered_3cc.clear();
-  for(FilterSpellMap::iterator it=local_tree_3b8->begin();it!=local_tree_3b8->end();++it)
-   if(it->second.selector_1c==1) filtered_3cc.push_back(it);
+  filtered.clear();
+  for(FilterSpellMap::iterator it=local_tree->begin();it!=local_tree->end();++it)
+   if(it->second.selector==1) filtered.push_back(it);
   break;
  case 3:
-  filtered_3cc.clear();
-  for(FilterSpellMap::iterator it=local_tree_3b8->begin();it!=local_tree_3b8->end();++it)
-   if(it->second.selector_1c==2) filtered_3cc.push_back(it);
+  filtered.clear();
+  for(FilterSpellMap::iterator it=local_tree->begin();it!=local_tree->end();++it)
+   if(it->second.selector==2) filtered.push_back(it);
   break;
  case 4:
-  if(counts_3c0.empty()) {
+  if(counts.empty()) {
    if(category_40c==0) select_filter(3);
    else select_filter(0);
    return;
   }
-  filtered_3cc.clear();
-  for(FilterSpellMap::iterator it=common_tree_3bc->begin();it!=common_tree_3bc->end();++it)
-   if(counts_3c0.find(static_cast<short>(it->first))!=counts_3c0.end()) filtered_3cc.push_back(it);
-  for(FilterSpellMap::iterator it=local_tree_3b8->begin();it!=local_tree_3b8->end();++it)
-   if(counts_3c0.find(static_cast<short>(it->first))!=counts_3c0.end()) filtered_3cc.push_back(it);
+  filtered.clear();
+  for(FilterSpellMap::iterator it=common_tree->begin();it!=common_tree->end();++it)
+   if(counts.find(static_cast<short>(it->first))!=counts.end()) filtered.push_back(it);
+  for(FilterSpellMap::iterator it=local_tree->begin();it!=local_tree->end();++it)
+   if(counts.find(static_cast<short>(it->first))!=counts.end()) filtered.push_back(it);
   break;
  }
  category_40c=category;
  if(objects_44[7+category_40c]) objects_44[7+category_40c]->enabled=true;
- cursor_3e4.bind_vertical(g_active_menu_input, filtered_3cc.size(), 15);
- if(available_count(cursor_3e4.selection)) show_record(&filtered_3cc[cursor_3e4.selection]->second);
+ cursor_3e4.bind_vertical(g_active_menu_input, filtered.size(), 15);
+ if(available_count(cursor_3e4.selection)) show_record(&filtered[cursor_3e4.selection]->second);
  else {
   objects_44[17]->enabled=false;
   objects_44[5]->enabled=false;

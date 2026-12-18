@@ -10,7 +10,7 @@ namespace th105 {
 extern "C" __declspec(dllimport) int __stdcall SetEvent(void *);
 void BgmStreamRuntime::prepare(std::string path, float master, float gain)
 {
-    active_20 = false;
+    active = false;
     name_00 = path;
     gain_1358 = gain;
     state_1c = 3;
@@ -20,7 +20,7 @@ void BgmStreamRuntime::prepare(std::string path, float master, float gain)
     target_1360 = gain;
     duration_1354 = 0;
     start_135c = gain;
-    next_136c = 0;
+    next = 0;
 }
 #ifdef TH105_BGM_PLAY_LOCAL_OPTIMIZATION
 // Keep the immediate-start caller visible without making start inherit its alignment.
@@ -33,7 +33,7 @@ bool BgmLoadServiceView::play(BgmHandleResult handle, const char *path, bool que
         stream->prepare(path, gain_ac * gain_b0, gain);
         if (queued) {
             pending_94.push_front(handle);
-            SetEvent(loading_event_14);
+            SetEvent(loading_event);
             return true;
         }
         if (stream->start()) {
@@ -43,7 +43,7 @@ bool BgmLoadServiceView::play(BgmHandleResult handle, const char *path, bool que
             return true;
         }
         retired_a0.push_back(handle);
-        SetEvent(loading_event_14);
+        SetEvent(loading_event);
     }
     return true;
 }
@@ -68,7 +68,7 @@ void BgmLoadServiceView::set_master_gain(float requested_gain)
         if (stream) {
             float master = gain_ac * gain_b0;
             stream->master_1364 = master;
-            if (stream->active_20) {
+            if (stream->active) {
                 float effective = master * stream->gain_1358;
                 long volume = effective <= bgm_minimum_gain ? -10000 : linear_gain_to_ds_volume(effective);
                 stream->buffer_24.set_volume(volume);

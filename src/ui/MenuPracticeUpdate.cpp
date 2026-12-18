@@ -6,25 +6,25 @@ extern "C" bool __cdecl is_menu_initial_press(int, int, int, int);
 namespace th105 {
 bool CMenuPractice::update()
 {
-    if (owner_284->menu_state_084)
+    if (owner_284->menu_state)
         return true;
-    guide_008.update();
+    guide.update();
     HoldCounters *input = &g_active_menu_input->hold;
-    if (cursors_25c[0].update()) {
+    if (cursors[0].update()) {
         dispatch_indexed_event(39);
-        configure_subcursor(cursors_25c[0].selection);
-    } else if (cursors_25c[1].update() && !input->vertical) {
+        configure_subcursor(cursors[0].selection);
+    } else if (cursors[1].update() && !input->vertical) {
         dispatch_indexed_event(39);
-        int category = cursors_25c[0].selection;
+        int category = cursors[0].selection;
         if (category >= 1 && category <= 7)
-            settings_004->category_value_00c[category] = cursors_25c[1].selection;
+            settings->category_value[category] = cursors[1].selection;
     } else if (input->buttons[0] == 1) {
         dispatch_indexed_event(40);
-        int category = cursors_25c[0].selection;
+        int category = cursors[0].selection;
         if (category == 8)
-            owner_284->menu_state_084 = 1;
+            owner_284->menu_state = 1;
         else if (category == 9)
-            owner_284->menu_state_084 = 2;
+            owner_284->menu_state = 2;
         else
             return false;
     } else if (input->buttons[1] == 1 || is_menu_initial_press(1, 0, 0, 0)) {
@@ -32,11 +32,11 @@ bool CMenuPractice::update()
         return false;
     }
     for (int category = 2; category < 8; ++category) {
-        for (unsigned int i = 0; i < groups_1bc[category].size(); ++i) {
-            if (i == static_cast<unsigned int>(settings_004->category_value_00c[category]))
-                groups_1bc[category][i]->set_color(0xffffffffu);
+        for (unsigned int i = 0; i < groups[category].size(); ++i) {
+            if (i == static_cast<unsigned int>(settings->category_value[category]))
+                groups[category][i]->set_color(0xffffffffu);
             else
-                groups_1bc[category][i]->set_color(0xff808080u);
+                groups[category][i]->set_color(0xff808080u);
         }
     }
     return true;

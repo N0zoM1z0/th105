@@ -4,9 +4,9 @@ namespace th105 {
 
 short SpellDataOwner::select_spell_record_id()
 {
-    if (!selection_ids_34.empty()) {
-        short result = selection_ids_34.front();
-        selection_ids_34.pop_front();
+    if (!selection_ids.empty()) {
+        short result = selection_ids.front();
+        selection_ids.pop_front();
         return result;
     }
     return -1;

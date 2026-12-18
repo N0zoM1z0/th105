@@ -25,8 +25,8 @@ Character::Character(const MatchSetup::Side *setup)
     option_335 = setup->fighter_option_05;
     player_index = setup->fighter_option_04;
     spell_data_4f0.initialize_side_payload(
-        reinterpret_cast<const ShortDeque8 *>(&setup->deck_08));
-    input_binding = setup->transition_link_1c;
+        reinterpret_cast<const ShortDeque8 *>(&setup->deck));
+    input_binding = setup->transition_link;
     if (input_binding == 0)
         fighter_category = setup->fighter_category_06;
     else

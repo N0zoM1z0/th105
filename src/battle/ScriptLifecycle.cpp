@@ -3,10 +3,10 @@
 extern template void CScript::CommandMap::const_iterator::_Inc();
 
 CScript::CScript()
-    : commands_00(), pending_14(),
+    : commands(), pending_14(),
       current_28()
 {
-    default_factory_0c = 0;
+    default_factory = 0;
 }
 
 CScript::~CScript()
@@ -18,15 +18,15 @@ void CScript::clear_commands()
 {
     clear_pending_commands();
 
-    for (CommandMap::const_iterator it = commands_00.begin();
-         it != commands_00.end(); ++it)
+    for (CommandMap::const_iterator it = commands.begin();
+         it != commands.end(); ++it)
         delete it->second;
 
-    commands_00.clear();
+    commands.clear();
 
-    if (default_factory_0c != 0) {
-        delete default_factory_0c;
-        default_factory_0c = 0;
+    if (default_factory != 0) {
+        delete default_factory;
+        default_factory = 0;
     }
 }
 

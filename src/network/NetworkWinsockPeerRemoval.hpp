@@ -41,7 +41,7 @@ struct NetworkWinsockPeerRemovalView {
     BattleThreadHandle worker_06c;
     unsigned char running_074;
     unsigned char reserved_075[3];
-    unsigned char *heap_buffer_078;
+    unsigned char *heap_buffer;
     unsigned char reserved_07c[4];
     INetworkUDPEventProc *callback_080;
     CriticalSectionWrapper callback_lock_084;
@@ -50,8 +50,8 @@ struct NetworkWinsockPeerRemovalView {
     unsigned char unreviewed_0d0[0x10];
     CriticalSectionWrapper endpoint_lock_0e0;
     NetworkPeerMap peers_0fc;
-    std::vector<NetworkPeerRecord20> records_108;
-    unsigned int active_count_118;
+    std::vector<NetworkPeerRecord20> records;
+    unsigned int active_count;
     unsigned char unreviewed_11c[4];
     CriticalSectionWrapper peer_lock_120;
     BattleThreadHandle worker_13c;

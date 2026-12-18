@@ -19,24 +19,24 @@ class ProfileInputManagerExLifetime : public ProfileInputManagerLifetime {
 public:
     ProfileInputManagerExLifetime() : ProfileInputManagerLifetime()
     {
-        use_injected_input_064 = false;
-        injected_mask_060 = 0;
+        use_injected_input = false;
+        injected_mask = 0;
     }
     // RTTI table6C1154 has two entries: deleting dtor and update409F70.
     virtual void update_player_input_counters_from_raw();
-    unsigned short injected_mask_060;
-    unsigned short resolved_mask_062;
-    bool use_injected_input_064;
+    unsigned short injected_mask;
+    unsigned short resolved_mask;
+    bool use_injected_input;
     unsigned char reserved_065[3];
 };
 
 struct ProfileMenuBaseDataLifetime {
-    unsigned int texture_000;
+    unsigned int texture;
     CSprite sprite_004;
     std::string string_098;
     std::string string_0b4;
     ProfileInputManagerExLifetime input_0d0;
-    ProfileInputManagerExLifetime *input_owner_138;
+    ProfileInputManagerExLifetime *input_owner;
     unsigned char flag_13c;
     unsigned char reserved_13d[3];
     unsigned char block_140[0x34];

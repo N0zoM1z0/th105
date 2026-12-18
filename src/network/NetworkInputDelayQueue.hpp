@@ -11,13 +11,13 @@ struct NetworkInputDelayQueueView {
     void advance_delay_queue();
 
     unsigned char reserved_000[0x60];
-    unsigned short injected_mask_060;
+    unsigned short injected_mask;
     unsigned char reserved_062[0x06];
     ShortDeque8 queue_068;
 };
 
 typedef char NetworkInputDelayMaskOffset[
-    offsetof(NetworkInputDelayQueueView, injected_mask_060) == 0x60 ? 1 : -1];
+    offsetof(NetworkInputDelayQueueView, injected_mask) == 0x60 ? 1 : -1];
 typedef char NetworkInputDelayQueueOffset[
     offsetof(NetworkInputDelayQueueView, queue_068) == 0x68 ? 1 : -1];
 typedef char NetworkInputDelayQueueExtent[

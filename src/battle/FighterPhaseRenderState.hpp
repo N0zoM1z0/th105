@@ -15,10 +15,10 @@ typedef char PhaseRenderEntry_sprite_size[(offsetof(PhaseRenderEntry, blend_mode
 
 struct FighterPhaseRenderState {
     std::list<PhaseRenderEntry> entries;
-    signed char period_0c;
+    signed char period;
     unsigned char reserved_0d;
-    signed short alpha_divisor_0e;
-    unsigned color_mask_10;
+    signed short alpha_divisor;
+    unsigned color_mask;
 
     FighterPhaseRenderState();
     signed char set_period(signed char value);

@@ -24,31 +24,31 @@ struct BattleInfoRecordF8 {
     ~BattleInfoRecordF8();
 
     signed char mode_00;
-    unsigned char align_01[3];
-    float primary_height_04;
+    unsigned char align[3];
+    float primary_height;
     union {
         float height_ratio_08;
-        int story_health_08;
+        int story_health;
     };
     int gauge_0c;
     union {
         int gauge_10;
-        float story_progress_10;
+        float story_progress;
     };
     union {
         InfoEffectManager *effect_manager_14;
         struct {
-            unsigned char fade_alpha_14;
+            unsigned char fade_alpha;
             unsigned char story_state_15[3];
         };
     };
     union {
-        InfoEffectManager *story_context_18;
+        InfoEffectManager *story_context;
         Fighter *fighter_18;
     };
     union {
         UiDesignObject *primary_1c;
-        Fighter *story_fighter_1c;
+        Fighter *story_fighter;
     };
     UiDesignObject *secondary_20;
     UiDesignObject *group_24[5];
@@ -60,7 +60,7 @@ struct BattleInfoRecordF8 {
     UiDesignObject *group_9c[5];
     UiDesignObject *group_b0[5];
     UiDesignObject *group_c4[5];
-    void *owned_effect_d8[5];
+    void *owned_effect[5];
     UiDesignObject *tail_ec;
     UiDesignObject *tail_f0;
     UiDesignObject *tail_f4;
@@ -81,17 +81,17 @@ typedef char BattleInfoRecordF8_size_must_be_0xf8[
 typedef char BattleInfoRecordF8_group_24_offset_must_be_0x24[
     offsetof(BattleInfoRecordF8, group_24) == 0x24 ? 1 : -1];
 typedef char BattleInfoRecordF8_owned_effect_offset_must_be_0xd8[
-    offsetof(BattleInfoRecordF8, owned_effect_d8) == 0xd8 ? 1 : -1];
+    offsetof(BattleInfoRecordF8, owned_effect) == 0xd8 ? 1 : -1];
 
 struct StoryInfoRecord80 {
     unsigned char reserved_00[8];
-    int story_health_08;
+    int story_health;
     int gauge_0c;
-    float story_progress_10;
-    unsigned char fade_alpha_14;
+    float story_progress;
+    unsigned char fade_alpha;
     unsigned char reserved_15[3];
-    InfoEffectManager *story_context_18;
-    Fighter *story_fighter_1c;
+    InfoEffectManager *story_context;
+    Fighter *story_fighter;
     UiDesignObject *secondary_20;
     UiDesignObject *group_24[1];
     unsigned char reserved_28[0x38];
@@ -109,7 +109,7 @@ struct StoryInfoRecord80 {
 
 typedef char StoryInfoRecordSize[sizeof(StoryInfoRecord80) == 0x80 ? 1 : -1];
 typedef char StoryInfoRecordOffsets[
-    offsetof(StoryInfoRecord80, story_fighter_1c) == 0x1c &&
+    offsetof(StoryInfoRecord80, story_fighter) == 0x1c &&
     offsetof(StoryInfoRecord80, group_60) == 0x60 &&
     offsetof(StoryInfoRecord80, group_74) == 0x74 ? 1 : -1];
 

@@ -75,12 +75,12 @@ private:
     signed char state_04;
     unsigned char reserved_05;
     unsigned char reserved_06[2];
-    TitleDesignResource design_08;
-    UiDesignObject *items_3c[8];
-    MenuCursorState cursor_5c;
-    signed char active_player_70;
+    TitleDesignResource design;
+    UiDesignObject *items[8];
+    MenuCursorState cursor;
+    signed char active_player;
     unsigned char reserved_71[3];
-    GuideOverlay guides_74[2];
+    GuideOverlay guides[2];
 };
 
 typedef char CMenuSelect_size_must_be_0x1c4[

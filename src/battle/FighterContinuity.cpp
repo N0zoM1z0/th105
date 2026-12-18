@@ -20,7 +20,7 @@ struct BattleSceneRendererVtable {
 };
 
 struct BattleSceneRendererView {
-    BattleSceneRendererVtable *vtable_00;
+    BattleSceneRendererVtable *vtable;
 };
 
 struct FighterIndexedEventDispatchView {
@@ -127,7 +127,7 @@ void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
             if (fighter->accumulated_counter_488 >= 4800) {
                 BattleSceneRendererView *renderer =
                     reinterpret_cast<BattleSceneRendererView *>(g_info_manager);
-                renderer->vtable_00->notify_counter_threshold(
+                renderer->vtable->notify_counter_threshold(
                     renderer,
                     2,
                     fighter->player_index,

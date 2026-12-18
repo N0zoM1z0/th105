@@ -85,7 +85,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
         group_9c[I]->enabled = true;                                         \
         group_b0[I]->enabled = true;                                         \
         group_c4[I]->enabled = false;                                        \
-        release_effect(owned_effect_d8[I])
+        release_effect(owned_effect[I])
         RESET_ACTIVE_ROW(0);
         RESET_ACTIVE_ROW(1);
         RESET_ACTIVE_ROW(2);
@@ -123,7 +123,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
     group_b0[I]->enabled = visible_count > (I) && total > (I);               \
     group_c4[I]->enabled = visible_count <= (I) && total > (I);              \
     if (visible_count <= (I))                                                \
-        release_effect(owned_effect_d8[I])
+        release_effect(owned_effect[I])
     UPDATE_EFFECT_ROW(0);
     UPDATE_EFFECT_ROW(1);
     UPDATE_EFFECT_ROW(2);
@@ -132,19 +132,19 @@ void BattleInfoRecordF8::update_runtime_46ff30()
 #undef UPDATE_EFFECT_ROW
 
     if (visible_count > fighter_18->hand_count || visible_count <= 0) {
-        release_effect(owned_effect_d8[0]);
-        release_effect(owned_effect_d8[1]);
-        release_effect(owned_effect_d8[2]);
-        release_effect(owned_effect_d8[3]);
-        release_effect(owned_effect_d8[4]);
+        release_effect(owned_effect[0]);
+        release_effect(owned_effect[1]);
+        release_effect(owned_effect[2]);
+        release_effect(owned_effect[3]);
+        release_effect(owned_effect[4]);
         return;
     }
 
     for (int i = 0; i < visible_count; ++i) {
-        if (owned_effect_d8[i] == 0) {
+        if (owned_effect[i] == 0) {
             const unsigned short effect_id = static_cast<unsigned short>(
                 (i > 0) + 32);
-            owned_effect_d8[i] = effect_manager_14->spawn_effect(
+            owned_effect[i] = effect_manager_14->spawn_effect(
                     effect_id,
                     group_88[i]->x,
                     group_88[i]->y,

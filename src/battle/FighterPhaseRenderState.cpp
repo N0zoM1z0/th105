@@ -7,26 +7,26 @@
 
 namespace th105 {
 
-typedef char PhaseRenderState_period_off[(offsetof(FighterPhaseRenderState, period_0c) == 0x0c) ? 1 : -1];
-typedef char PhaseRenderState_divisor_off[(offsetof(FighterPhaseRenderState, alpha_divisor_0e) == 0x0e) ? 1 : -1];
-typedef char PhaseRenderState_mask_off[(offsetof(FighterPhaseRenderState, color_mask_10) == 0x10) ? 1 : -1];
+typedef char PhaseRenderState_period_off[(offsetof(FighterPhaseRenderState, period) == 0x0c) ? 1 : -1];
+typedef char PhaseRenderState_divisor_off[(offsetof(FighterPhaseRenderState, alpha_divisor) == 0x0e) ? 1 : -1];
+typedef char PhaseRenderState_mask_off[(offsetof(FighterPhaseRenderState, color_mask) == 0x10) ? 1 : -1];
 
 FighterPhaseRenderState::FighterPhaseRenderState()
 {
-    alpha_divisor_0e = 15;
-    period_0c = 5;
+    alpha_divisor = 15;
+    period = 5;
     entries.clear();
 }
 
 signed char FighterPhaseRenderState::set_period(signed char value)
 {
-    period_0c = value;
+    period = value;
     return value;
 }
 
 int FighterPhaseRenderState::set_color_mask(int value)
 {
-    color_mask_10 = value;
+    color_mask = value;
     return value;
 }
 
@@ -38,7 +38,7 @@ void FighterPhaseRenderState::pop_front_if_any()
 
 void FighterPhaseRenderState::render_45aa00()
 {
-    if (entries.size() == 0 || period_0c <= 0)
+    if (entries.size() == 0 || period <= 0)
         return;
 
     std::list<PhaseRenderEntry>::iterator end = entries.end();
@@ -46,7 +46,7 @@ void FighterPhaseRenderState::render_45aa00()
     CSpriteEx sprite;
     int index = 0;
     for (; it != end; ++it, ++index) {
-        if (index % period_0c != static_cast<unsigned>(period_0c - 1))
+        if (index % period != static_cast<unsigned>(period - 1))
             continue;
 
         switch (it->blend_mode) {
@@ -61,17 +61,17 @@ void FighterPhaseRenderState::render_45aa00()
             break;
         }
 
-        const unsigned source_color = it->sprite.vertices_08[0].color;
+        const unsigned source_color = it->sprite.vertices[0].color;
         sprite = it->sprite;
 
         const unsigned alpha =
             (static_cast<unsigned>(source_color >> 24) * index) /
-            alpha_divisor_0e;
-        const unsigned color = (source_color & color_mask_10) | (alpha << 24);
-        sprite.vertices_08[3].color = color;
-        sprite.vertices_08[2].color = color;
-        sprite.vertices_08[1].color = color;
-        sprite.vertices_08[0].color = color;
+            alpha_divisor;
+        const unsigned color = (source_color & color_mask) | (alpha << 24);
+        sprite.vertices[3].color = color;
+        sprite.vertices[2].color = color;
+        sprite.vertices[1].color = color;
+        sprite.vertices[0].color = color;
 
         g_battle_background_layout.transform_sprite(&sprite);
         sprite.finalize_render();
@@ -85,7 +85,7 @@ void FighterPhaseRenderState::enqueue_45ad40(
     entries.push_back(entry);
     entries.back().sprite = *source;
     entries.back().blend_mode = blend;
-    if (static_cast<int>(entries.size()) > alpha_divisor_0e)
+    if (static_cast<int>(entries.size()) > alpha_divisor)
         entries.pop_front();
 }
 

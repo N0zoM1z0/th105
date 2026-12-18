@@ -17,7 +17,7 @@ int CSelect::update()
 {
     if(has_ui_selection_state_changed())return g_scene_mode==2?2:3;
     for(int i=0;i<2;++i) {
-        if(inputs_010[i] && inputs_010[i]->counters[4]==1) {
+        if(inputs[i] && inputs[i]->counters[4]==1) {
             dispatch_indexed_event(40);
             install_menu_object(new CMenuSelect);
             return 3;
@@ -25,51 +25,51 @@ int CSelect::update()
     }
     if(is_menu_initial_press(1,false,false,false))return 2;
     if(get_game_mode()!=GAME_MODE_NETWORK_SERVER) {
-        if(fields_7f8[1]==0)inputs_010[0]=get_selected_input(0);
-        else inputs_010[0]=0;
-        if(static_cast<signed char>(fields_7f8[0])>0)inputs_010[1]=get_selected_input(0);
-        else inputs_010[1]=0;
+        if(fields_7f8[1]==0)inputs[0]=get_selected_input(0);
+        else inputs[0]=0;
+        if(static_cast<signed char>(fields_7f8[0])>0)inputs[1]=get_selected_input(0);
+        else inputs[1]=0;
         if(static_cast<signed char>(fields_7f8[0])==0 && fields_7f8[1]==1) {
-            inputs_010[0]=get_selected_input(0);
-            inputs_010[1]=0;
+            inputs[0]=get_selected_input(0);
+            inputs[1]=0;
             fields_7f8[1]=0;
         }
     } else if(fields_090[2]) {
         rebind_selected_input_43b640(1,1);
         CInputManager *second=get_selected_input(1);
         if(second) {
-            inputs_010[0]=get_selected_input(0);
-            inputs_010[1]=second;
+            inputs[0]=get_selected_input(0);
+            inputs[1]=second;
             fields_090[2]=0;
         } else if(get_selected_input_source(0)==-1) {
-            if(fields_7f8[1]==0)inputs_010[0]=get_selected_input(0);
-            else inputs_010[0]=0;
-            if(static_cast<signed char>(fields_7f8[0])>0)inputs_010[1]=get_selected_input(0);
-            else inputs_010[1]=0;
+            if(fields_7f8[1]==0)inputs[0]=get_selected_input(0);
+            else inputs[0]=0;
+            if(static_cast<signed char>(fields_7f8[0])>0)inputs[1]=get_selected_input(0);
+            else inputs[1]=0;
         } else {
-            inputs_010[0]=get_selected_input(0);
-            inputs_010[1]=0;
+            inputs[0]=get_selected_input(0);
+            inputs[1]=0;
         }
     } else {
-        inputs_010[0]=get_selected_input(0);
-        inputs_010[1]=get_selected_input(1);
-        if(!inputs_010[1])fields_090[2]=1;
+        inputs[0]=get_selected_input(0);
+        inputs[1]=get_selected_input(1);
+        if(!inputs[1])fields_090[2]=1;
     }
-    if(inputs_010[0])character_cursors_100[0][0].input_counter=&inputs_010[0]->counters[0];
-    else character_cursors_100[0][0].input_counter=0;
-    if(inputs_010[0])character_cursors_100[0][1].input_counter=&inputs_010[0]->counters[1];
-    else character_cursors_100[0][1].input_counter=0;
-    if(inputs_010[1])character_cursors_100[1][0].input_counter=&inputs_010[1]->counters[0];
-    else character_cursors_100[1][0].input_counter=0;
-    if(inputs_010[1])character_cursors_100[1][1].input_counter=&inputs_010[1]->counters[1];
-    else character_cursors_100[1][1].input_counter=0;
+    if(inputs[0])character_cursors[0][0].input_counter=&inputs[0]->counters[0];
+    else character_cursors[0][0].input_counter=0;
+    if(inputs[0])character_cursors[0][1].input_counter=&inputs[0]->counters[1];
+    else character_cursors[0][1].input_counter=0;
+    if(inputs[1])character_cursors[1][0].input_counter=&inputs[1]->counters[0];
+    else character_cursors[1][0].input_counter=0;
+    if(inputs[1])character_cursors[1][1].input_counter=&inputs[1]->counters[1];
+    else character_cursors[1][1].input_counter=0;
     input_018.sources.clear();
-    if(inputs_010[0]) {
-        CInputManager *input=inputs_010[0];
+    if(inputs[0]) {
+        CInputManager *input=inputs[0];
         input_018.sources.push_back(input);
     }
-    if(inputs_010[1]) {
-        CInputManager *input=inputs_010[1];
+    if(inputs[1]) {
+        CInputManager *input=inputs[1];
         input_018.sources.push_back(input);
     }
     return update_selection();

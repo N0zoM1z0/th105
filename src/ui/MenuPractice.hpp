@@ -14,12 +14,12 @@ namespace th105 {
 
 struct PracticeBattleSettingsView {
     unsigned char unknown_000[0x0c];
-    int category_value_00c[8];
+    int category_value[8];
 };
 
 struct PracticeOwnerView {
     unsigned char unknown_000[0x84];
-    int menu_state_084;
+    int menu_state;
 };
 
 // Current RTTI owns a 0x288 CMenuPractice.  Constructor/destructor xrefs and
@@ -40,17 +40,17 @@ public:
             reinterpret_cast<unsigned char *>(this) + offset);
     }
 
-    PracticeBattleSettingsView *settings_004;
-    GuideOverlay guide_008;
+    PracticeBattleSettingsView *settings;
+    GuideOverlay guide;
     unsigned char field_0b0;
     unsigned char reserved_0b1[3];
-    DesignTextureHandle texture_0b4;
-    CTile weather_tile_0b8;
+    DesignTextureHandle texture;
+    CTile weather_tile;
     unsigned int unknown_15c;
-    CDesignBase design_160;
-    UiDesignObject *category_items_194[10];
-    std::vector<UiDesignObject *> groups_1bc[10];
-    MenuCursorState cursors_25c[2];
+    CDesignBase design;
+    UiDesignObject *category_items[10];
+    std::vector<UiDesignObject *> groups[10];
+    MenuCursorState cursors[2];
     PracticeOwnerView *owner_284;
 };
 

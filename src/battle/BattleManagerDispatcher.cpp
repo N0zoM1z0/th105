@@ -54,7 +54,7 @@ int CBattleManager::dispatch_battle_state_frame_472b20()
             return 2;
     }
 
-    ++frame_counter_04;
+    ++frame_counter;
     switch (phase_88) {
     case 0: return run_pipeline_and_transition_472d80();
     case 1: return run_reset_pipeline_472dc0();

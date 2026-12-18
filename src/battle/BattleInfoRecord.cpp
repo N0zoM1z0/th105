@@ -61,16 +61,16 @@ void BattleInfoRecordF8::initialize_46fd20(
         lower_design->bind_object_alt(&group_b0[i], i + 10 * (mode_00 + 20));
         lower_design->bind_object_alt(&group_c4[i], i + 10 * mode_00 + 205);
         set_enabled(group_b0[i]);
-        if (owned_effect_d8[i] != 0) {
-            release_reference_158(owned_effect_d8[i]);
-            owned_effect_d8[i] = 0;
+        if (owned_effect[i] != 0) {
+            release_reference_158(owned_effect[i]);
+            owned_effect[i] = 0;
         }
     }
 
-    primary_height_04 = static_cast<float>(
+    primary_height = static_cast<float>(
         static_cast<int>(object_metric_90(group_88[0])));
     height_ratio_08 = static_cast<float>(
-        static_cast<int>(object_metric_90(group_88[1]))) / primary_height_04;
+        static_cast<int>(object_metric_90(group_88[1]))) / primary_height;
 }
 
 void StoryInfoRecord80::initialize_story_471c10(
@@ -80,7 +80,7 @@ void StoryInfoRecord80::initialize_story_471c10(
 {
     CDesignBase *upper_design = reinterpret_cast<CDesignBase *>(upper);
 
-    story_context_18 = context;
+    story_context = context;
     upper_design->bind_object_alt(&secondary_20, 11);
     upper_design->bind_object_alt(&group_24[0], 16);
     set_enabled(secondary_20);
@@ -93,10 +93,10 @@ void StoryInfoRecord80::initialize_story_471c10(
 
 void StoryInfoRecord80::attach_story_fighter_471be0(Fighter *fighter)
 {
-    story_fighter_1c = fighter;
+    story_fighter = fighter;
     bind_story_values_471a80();
-    story_progress_10 = 0.0f;
-    fade_alpha_14 = 0;
+    story_progress = 0.0f;
+    fade_alpha = 0;
     group_60[4]->enabled = false;
     group_74[1]->enabled = false;
 }

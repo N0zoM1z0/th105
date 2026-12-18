@@ -29,21 +29,21 @@ void CScenarioData::render()
         render_it->sprite_004.render(0.0f, 0.0f);
 
     std::map<std::string, ScenarioTextEntryDC>::iterator it;
-    for (it = text_entries_32c.begin(); it != text_entries_32c.end(); ++it) {
-        if (it->second.resource_handle_000 != 0) {
+    for (it = text_entries.begin(); it != text_entries.end(); ++it) {
+        if (it->second.resource_handle != 0) {
             if (it->second.flag_0d7 == 0)
                 it->second.render_dynamic();
         }
     }
 
-    for (it = text_entries_32c.begin(); it != text_entries_32c.end(); ++it) {
-        if (it->second.resource_handle_000 != 0) {
+    for (it = text_entries.begin(); it != text_entries.end(); ++it) {
+        if (it->second.resource_handle != 0) {
             if (it->second.flag_0d7 != 0)
                 it->second.render_dynamic();
         }
     }
 
-    system_effects_004.render_each(&SystemEffectObjectBase::render_effect);
+    system_effects.render_each(&SystemEffectObjectBase::render_effect);
     g_render_mode_manager.set_blend_mode(1);
 
     if (field_324 != 0) {
@@ -76,7 +76,7 @@ void CScenarioData::render()
         }
     }
 
-    result_resources_390.render();
+    result_resources.render();
 }
 
 } // namespace th105

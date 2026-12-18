@@ -25,17 +25,17 @@ FileHandle __stdcall open_package_file_entry(
     unsigned int hash = case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(path),
         static_cast<int>(std::strlen(path)));
-    PackageEntryMap::iterator entry = g_package_archive_store.entries_2c.find(hash);
-    if (entry == g_package_archive_store.entries_2c.end())
+    PackageEntryMap::iterator entry = g_package_archive_store.entries.find(hash);
+    if (entry == g_package_archive_store.entries.end())
         return 0;
 
     PackageFileIndexNode *node = &entry->second;
-    if (node->next_10) {
+    if (node->next) {
         for (;;) {
             const char *const name = node->path_00;
             if (_stricmp(name, path) == 0)
                 break;
-            node = node->next_10;
+            node = node->next;
             if (!node)
                 return 0;
         }

@@ -68,21 +68,21 @@ extern "C" int __stdcall WinMain(HINSTANCE instance, HINSTANCE previous,
     th105::ApplicationStartupOptions options;
     options.window_00 = window;
     options.instance_04 = instance;
-    options.application_callbacks_14 = new th105::CSceneManager;
-    options.secondary_callbacks_1c = new th105::CFade;
-    options.graphics_flag_25 = false;
-    options.ime_enabled_23 = true;
+    options.application_callbacks = new th105::CSceneManager;
+    options.secondary_callbacks = new th105::CFade;
+    options.graphics_flag = false;
+    options.ime_enabled = true;
     options.flag_27 = true;
     if (!th105::load_package_archive(th105::startup_package_b)) {
         CloseHandle(mutex);
-        delete static_cast<th105::CSceneManager *>(options.application_callbacks_14);
-        delete static_cast<th105::CFade *>(options.secondary_callbacks_1c);
+        delete static_cast<th105::CSceneManager *>(options.application_callbacks);
+        delete static_cast<th105::CFade *>(options.secondary_callbacks);
         return 0;
     }
     if (!th105::load_package_archive(th105::startup_package_a)) {
         CloseHandle(mutex);
-        delete static_cast<th105::CSceneManager *>(options.application_callbacks_14);
-        delete static_cast<th105::CFade *>(options.secondary_callbacks_1c);
+        delete static_cast<th105::CSceneManager *>(options.application_callbacks);
+        delete static_cast<th105::CFade *>(options.secondary_callbacks);
         return 0;
     }
     th105::load_package_archive(th105::startup_package_c);

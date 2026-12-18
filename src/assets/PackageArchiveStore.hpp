@@ -20,7 +20,7 @@ struct PackageArchiveStore {
 
     CriticalSectionWrapper critical_00;
     PackageArchiveNames names_1c;
-    PackageEntryMap entries_2c;
+    PackageEntryMap entries;
     unsigned int count_38;
 };
 
@@ -30,7 +30,7 @@ typedef char PackageArchiveStoreSize[sizeof(PackageArchiveStore) == 0x3c ? 1 : -
 typedef char PackageArchiveNamesOffset[
     offsetof(PackageArchiveStore, names_1c) == 0x1c ? 1 : -1];
 typedef char PackageArchiveEntriesOffset[
-    offsetof(PackageArchiveStore, entries_2c) == 0x2c ? 1 : -1];
+    offsetof(PackageArchiveStore, entries) == 0x2c ? 1 : -1];
 typedef char PackageArchiveCountOffset[
     offsetof(PackageArchiveStore, count_38) == 0x38 ? 1 : -1];
 

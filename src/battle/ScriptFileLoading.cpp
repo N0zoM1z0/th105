@@ -30,17 +30,17 @@ void __stdcall parse_script_line(CScript *script, char *line)
         char *prefix = new char[length + 1];
         strncpy_s(prefix, length + 1, line, length);
         CScript::CommandMap::iterator found =
-            script->commands_00.find(std::string(prefix));
+            script->commands.find(std::string(prefix));
         delete[] prefix;
-        if (found != script->commands_00.end()) {
+        if (found != script->commands.end()) {
             command = found->second->create();
             command->parse(colon + 1);
             goto append;
         }
     }
-    if (script->default_factory_0c == 0)
+    if (script->default_factory == 0)
         return;
-    command = script->default_factory_0c->create();
+    command = script->default_factory->create();
     command->parse(line);
 
 append:

@@ -18,14 +18,14 @@ extern "C" const char connect_config_section[] = "network";
 
 ConnectConfigIniView g_connect_config_ini;
 typedef char ConnectConfigIniView_path_buffer_size[
-    sizeof(((ConnectConfigIniView *)0)->path_buffer_000) == 260 ? 1 : -1];
+    sizeof(((ConnectConfigIniView *)0)->path_buffer) == 260 ? 1 : -1];
 
 bool ConnectConfigIniView::has_file_40f0b0(const char *path)
 {
-    GetCurrentDirectoryA(260, path_buffer_000);
-    strcat_s(path_buffer_000, 260, "/");
-    strcat_s(path_buffer_000, 260, path);
-    const unsigned long attributes = GetFileAttributesA(path_buffer_000);
+    GetCurrentDirectoryA(260, path_buffer);
+    strcat_s(path_buffer, 260, "/");
+    strcat_s(path_buffer, 260, path);
+    const unsigned long attributes = GetFileAttributesA(path_buffer);
     if (attributes != 0xffffffffu && (attributes & 0x10u) == 0)
         return true;
     return false;
@@ -34,14 +34,14 @@ bool ConnectConfigIniView::has_file_40f0b0(const char *path)
 unsigned int ConnectConfigIniView::read_uint_40f100(
     const char *section, const char *key)
 {
-    return GetPrivateProfileIntA(section, key, -1, path_buffer_000);
+    return GetPrivateProfileIntA(section, key, -1, path_buffer);
 }
 
 unsigned long ConnectConfigIniView::read_string_40f120(
     const char *section, const char *key, char *output, unsigned long size)
 {
     return GetPrivateProfileStringA(
-        section, key, "", output, size, path_buffer_000);
+        section, key, "", output, size, path_buffer);
 }
 
 } // namespace th105

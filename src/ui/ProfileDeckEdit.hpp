@@ -37,7 +37,7 @@ private:
     PlayerSlotRecord *player_04;
     int character_08;
     CSprite *stand_0c;
-    CDesignBase design_10;
+    CDesignBase design;
     UiDesignObject *objects_44[20];
     DesignTextureHandle texture_94;
     CSprite sprite_98;
@@ -45,20 +45,20 @@ private:
     CSprite sprite_130;
     CSprite sprite_1c4;
     DesignTextureHandle texture_258;
-    CTile tile_25c;
+    CTile tile;
     DesignTextureHandle texture_300;
     CSprite sprite_304;
-    ProfileDeckResourceGroupNative20 resources_398;
-    SpellRecordMap *local_tree_3b8;
-    SpellRecordMap *common_tree_3bc;
-    ProfileDeckCountMap counts_3c0;
-    ProfileDeckIteratorDeque filtered_3cc;
+    ProfileDeckResourceGroupNative20 resources;
+    SpellRecordMap *local_tree;
+    SpellRecordMap *common_tree;
+    ProfileDeckCountMap counts;
+    ProfileDeckIteratorDeque filtered;
     char color_3e0;
-    char total_3e1;
+    char total;
     MenuCursorState cursor_3e4;
     MenuCursorState cursor_3f8;
     unsigned char flags_40c[4];
-    GuideOverlay guides_410[4];
+    GuideOverlay guides[4];
 };
 
 typedef char CSprite_size_must_be_0x94[

@@ -12,14 +12,14 @@ th105::ProfileStringTemporary __cdecl concatenate_profile_string(
 namespace th105 {
 bool CProfileMenu::update_state_one()
 {
-    switch (substate_344) {
+    switch (substate) {
     case 0: {
-        guides_5a4[1].visible = true;
-        signed char result = editor_3b0.update_selection();
+        guides[1].visible = true;
+        signed char result = editor.update_selection();
         if (result > 0) {
             dispatch_indexed_event(0x28);
-            label_37c->enabled = false;
-            editor_3b0.read_profile_name(reinterpret_cast<MenuString28 *>(&string_56c));
+            label->enabled = false;
+            editor.read_profile_name(reinterpret_cast<MenuString28 *>(&string_56c));
             if (!(string_56c == profile_name_empty)) {
                 reinterpret_cast<MenuString28 *>(&string_550)->assign(
                     concatenate_profile_string(*reinterpret_cast<MenuString28 *>(&string_56c), profile_file_extension));
@@ -27,9 +27,9 @@ bool CProfileMenu::update_state_one()
                     reinterpret_cast<MenuString28 *>(&string_588)->assign(
                         concatenate_profile_string(*reinterpret_cast<MenuString28 *>(&string_56c), profile_copy_suffix));
                     show_profile_message(string_588.c_str(), 0);
-                    substate_344 = 3;
+                    substate = 3;
                 } else {
-                    substate_344 = commit_state_one() ? 1 : 2;
+                    substate = commit_state_one() ? 1 : 2;
                 }
             } else {
                 state_340 = 0;
@@ -37,7 +37,7 @@ bool CProfileMenu::update_state_one()
             }
         } else if (result < 0) {
             dispatch_indexed_event(0x29);
-            label_37c->enabled = false;
+            label->enabled = false;
             state_340 = 0;
             return true;
         }
@@ -45,18 +45,18 @@ bool CProfileMenu::update_state_one()
     }
     case 1:
     case 2:
-        guides_5a4[2].visible = true;
+        guides[2].visible = true;
         if (update_profile_confirmation() != 0) state_340 = 0;
         break;
     case 3:
-        guides_5a4[3].visible = true;
+        guides[3].visible = true;
         switch (update_profile_message()) {
         case 2:
         case 4:
             state_340 = 0;
             break;
         case 3:
-            substate_344 = commit_state_one() ? 1 : 2;
+            substate = commit_state_one() ? 1 : 2;
             break;
         }
         break;

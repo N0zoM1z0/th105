@@ -9,13 +9,13 @@ bool ScenarioResultResource::update()
     if (active == 0)
         return false;
 
-    const signed char previous_phase = phase_001;
-    switch (phase_001) {
+    const signed char previous_phase = phase;
+    switch (phase) {
     case 0:
         if (counter_004 <= 30) {
             alpha_124 = static_cast<unsigned char>(counter_004 * 255 / 30);
             if (counter_004 == 30)
-                phase_001 = 1;
+                phase = 1;
         }
         break;
     case 1:
@@ -29,7 +29,7 @@ bool ScenarioResultResource::update()
             set_entry_level(i, counter_004 - 15 * i - 15);
         }
         if (counter_004 == 75)
-            phase_001 = 2;
+            phase = 2;
         break;
     case 3:
         if (counter_004 <= 60)
@@ -50,7 +50,7 @@ bool ScenarioResultResource::update()
         return true;
     }
 
-    if (phase_001 == previous_phase)
+    if (phase == previous_phase)
         ++counter_004;
     else
         counter_004 = 0;

@@ -8,12 +8,12 @@ void close_config_menu();
 
 bool CMenuSelect::update_player_assignment()
 {
-    guides_74[1].visible = true;
+    guides[1].visible = true;
 
     int index = 0;
-    UiDesignObject **item = items_3c;
+    UiDesignObject **item = items;
     do {
-        if (cursor_5c.selection == index)
+        if (cursor.selection == index)
             (*item)->set_color(0xFFFFFFFF);
         else
             (*item)->set_color(0xFF808080);
@@ -26,19 +26,19 @@ bool CMenuSelect::update_player_assignment()
     switch (select_profile(&selected, &alternate)) {
     case 1: {
         const char *profile = selected.c_str();
-        if (get_player_slot_record(active_player_70)->load_profile(
+        if (get_player_slot_record(active_player)->load_profile(
                 profile)) {
-            if (active_player_70 == 0)
+            if (active_player == 0)
                 get_player_slot_record(0)->set_profile_color(
                     0xA0, 0xA0, 0xFF);
             else
-                get_player_slot_record(active_player_70)->set_profile_color(
+                get_player_slot_record(active_player)->set_profile_color(
                     0xFF, 0x80, 0x80);
 
-            invalidate_selected_input(active_player_70);
-            if (active_player_70 == 0)
+            invalidate_selected_input(active_player);
+            if (active_player == 0)
                 rebind_selected_input_43b640(0, 0);
-            else if (active_player_70 == 1)
+            else if (active_player == 1)
                 rebind_selected_input_43b640(1, 1);
             close_config_menu();
             state_04 = 0;

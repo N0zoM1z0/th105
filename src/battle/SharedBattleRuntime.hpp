@@ -7,7 +7,7 @@ namespace th105 {
 
 // Shared practice/CPU settings allocated by the 0x00438F50 bootstrap.
 struct PairInputState {
-    unsigned char enabled_00;
+    unsigned char enabled;
     int value_04;
     int value_08;
     int value_0c;

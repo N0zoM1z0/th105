@@ -60,15 +60,15 @@ struct SecondaryAnimationPoint {
 
 struct SecondaryAnimationOwnerRuntimeView {
     unsigned char reserved_000[0xec];
-    float source_x_0ec;
-    float source_y_0f0;
+    float source_x;
+    float source_y;
     unsigned char reserved_0f4[0x3c];
-    std::vector<unsigned int> *texture_handles_130;
+    std::vector<unsigned int> *texture_handles;
 };
 
 struct SecondaryAnimationFrameRuntimeView {
     unsigned char reserved_00[0x0a];
-    short texture_index_0a;
+    short texture_index;
     unsigned char reserved_0c[4];
     short texture_width_10;
     short texture_height_12;
@@ -99,25 +99,25 @@ private:
     SecondaryAnimationOwnerRuntimeView *owner_00;
     int subdivision_count_04;
     int band_count_08;
-    int elapsed_0c;
+    int elapsed;
     float half_width_10;
     int blend_mode_14;
-    float texture_u_extent_18;
-    float texture_v_extent_1c;
-    DesignTextureHandle texture_handle_20;
+    float texture_u_extent;
+    float texture_v_extent;
+    DesignTextureHandle texture_handle;
     unsigned char render_enabled_24;
     unsigned char update_step_25;
     unsigned char reserved_26[2];
-    std::deque<SecondaryAnimationPoint> source_points_28;
-    std::deque<SecondaryAnimationPoint> points_3c;
-    SpriteVertex28 *vertices_50;
+    std::deque<SecondaryAnimationPoint> source_points;
+    std::deque<SecondaryAnimationPoint> points;
+    SpriteVertex28 *vertices;
 };
 
 typedef char SecondaryAnimationRenderRuntimeView_size[
     sizeof(SecondaryAnimationRenderRuntimeView) == 0x54 ? 1 : -1];
 typedef char SecondaryAnimationOwnerRuntimeView_texture_handles_offset[
-    offsetof(SecondaryAnimationOwnerRuntimeView, texture_handles_130) == 0x130 ? 1 : -1];
+    offsetof(SecondaryAnimationOwnerRuntimeView, texture_handles) == 0x130 ? 1 : -1];
 typedef char SecondaryAnimationFrameRuntimeView_texture_index_offset[
-    offsetof(SecondaryAnimationFrameRuntimeView, texture_index_0a) == 0x0a ? 1 : -1];
+    offsetof(SecondaryAnimationFrameRuntimeView, texture_index) == 0x0a ? 1 : -1];
 
 } // namespace th105

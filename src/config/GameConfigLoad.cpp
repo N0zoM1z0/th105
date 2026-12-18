@@ -62,7 +62,7 @@ unsigned char GameConfig::load_config_427800()
 
     ReadFile(reader.file, &timeout_38, 4, &reader.bytes_read, 0);
     for (int i = 0; i < 4; ++i)
-        ReadFile(reader.file, &values_3c[i], 2, &reader.bytes_read, 0);
+        ReadFile(reader.file, &values[i], 2, &reader.bytes_read, 0);
     ReadFile(reader.file, &timeout_44, 4, &reader.bytes_read, 0);
 
     unsigned count;
@@ -78,7 +78,7 @@ unsigned char GameConfig::load_config_427800()
         memset(buffer, 0, sizeof(buffer));
         if (read_length != 0) {
             ReadFile(reader.file, buffer, read_length, &reader.bytes_read, 0);
-            recent_entries_48.push_back(std::string(buffer));
+            recent_entries.push_back(std::string(buffer));
         }
     }
 
@@ -87,10 +87,10 @@ unsigned char GameConfig::load_config_427800()
     ReadFile(reader.file, &flag_5e, 1, &reader.bytes_read, 0);
     ReadFile(reader.file, &mode_60, 4, &reader.bytes_read, 0);
     ReadFile(reader.file, &difficulty, 4, &reader.bytes_read, 0);
-    ReadFile(reader.file, &volume_bgm_68, 4, &reader.bytes_read, 0);
-    ReadFile(reader.file, &volume_se_6c, 4, &reader.bytes_read, 0);
+    ReadFile(reader.file, &volume_bgm, 4, &reader.bytes_read, 0);
+    ReadFile(reader.file, &volume_se, 4, &reader.bytes_read, 0);
     ReadFile(reader.file, &flag_70, 1, &reader.bytes_read, 0);
-    ReadFile(reader.file, &continue_flag_71, 1, &reader.bytes_read, 0);
+    ReadFile(reader.file, &continue_flag, 1, &reader.bytes_read, 0);
     return 1;
 }
 

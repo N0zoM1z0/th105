@@ -27,8 +27,8 @@ TH105_DECLARE_ROSTER_FIGHTER(Alice,    0x7d8, unsigned char unknown_7a4[0x34];);
 TH105_DECLARE_ROSTER_FIGHTER(Patchouli,0x7b8, unsigned char unknown_7a4[0x14];);
 TH105_DECLARE_ROSTER_FIGHTER(Youmu,    0x800,
     virtual void update_shared_state();  /* +0x40 history override, 0x00539B70 */
-    th105::YoumuObjectRecord record_7a4;
-    std::deque<th105::YoumuObjectRecord> records_7d0;
+    th105::YoumuObjectRecord record;
+    std::deque<th105::YoumuObjectRecord> records;
     unsigned char unknown_7e4[0x1c];);
 TH105_DECLARE_ROSTER_FIGHTER(Remilia,  0x7a4, );
 TH105_DECLARE_ROSTER_FIGHTER(Yuyuko,   0x7b4, unsigned char unknown_7a4[0x10];);
@@ -42,5 +42,5 @@ TH105_DECLARE_ROSTER_FIGHTER(Tenshi,   0x844, unsigned char unknown_7a4[0xa0];);
 
 #undef TH105_DECLARE_ROSTER_FIGHTER
 
-typedef char YoumuRecordOffset[offsetof(Youmu, record_7a4) == 0x7a4 ? 1 : -1];
-typedef char YoumuDequeOffset[offsetof(Youmu, records_7d0) == 0x7d0 ? 1 : -1];
+typedef char YoumuRecordOffset[offsetof(Youmu, record) == 0x7a4 ? 1 : -1];
+typedef char YoumuDequeOffset[offsetof(Youmu, records) == 0x7d0 ? 1 : -1];

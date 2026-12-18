@@ -7,7 +7,7 @@
 namespace th105 {
 
 struct TextureLockedRect {
-    int pitch_00;
+    int pitch;
     void *bits_04;
 };
 
@@ -24,13 +24,13 @@ typedef int (__stdcall *TextureUnlockRect)(
     unsigned level);
 
 struct Texture9Vtable {
-    void *unknown_00_48[19];
-    TextureLockRect lock_rect_4c;
-    TextureUnlockRect unlock_rect_50;
+    void *unknown_00[19];
+    TextureLockRect lock_rect;
+    TextureUnlockRect unlock_rect;
 };
 
 struct Texture9 {
-    Texture9Vtable *vtable_00;
+    Texture9Vtable *vtable;
 };
 
 extern "C" __declspec(dllimport) int __stdcall D3DXCreateTexture(
@@ -80,7 +80,7 @@ int __cdecl populate_composite_texture_resource(
         Texture9 *const texture =
             static_cast<Texture9 *>(resource_cell->resource_00);
         TextureLockedRect locked;
-        status = texture->vtable_00->lock_rect_4c(
+        status = texture->vtable->lock_rect(
             texture,
             0,
             &locked,
@@ -88,13 +88,13 @@ int __cdecl populate_composite_texture_resource(
             0);
         if (status == 0) {
             memset(locked.bits_04, 0, 4 * texture_width * texture_height);
-            upload_state->surface_base_140 = locked.bits_04;
-            upload_state->surface_cursor_144 = locked.bits_04;
-            upload_state->surface_pitch_dwords_150 = locked.pitch_00 / 4;
-            upload_state->surface_width_14c = texture_width;
-            upload_state->surface_height_148 = texture_height;
+            upload_state->surface_base = locked.bits_04;
+            upload_state->surface_cursor = locked.bits_04;
+            upload_state->surface_pitch_dwords = locked.pitch / 4;
+            upload_state->surface_width = texture_width;
+            upload_state->surface_height = texture_height;
             upload_state->render_composite_text(path_list);
-            texture->vtable_00->unlock_rect_50(texture, 0);
+            texture->vtable->unlock_rect(texture, 0);
         }
         LeaveCriticalSection(&g_texture_resource_lock);
     }

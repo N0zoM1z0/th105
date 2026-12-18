@@ -22,7 +22,7 @@ template <class A>
 class TCommand1 : public CCommandBase {
 public:
     int command_id_04;
-    A arg0_08;
+    A arg0;
     virtual void parse(char *string);
 };
 
@@ -30,7 +30,7 @@ template <class A, class B>
 class TCommand2 : public CCommandBase {
 public:
     int command_id_04;
-    A arg0_08;
+    A arg0;
     B arg1;
     virtual void parse(char *string);
 };
@@ -39,7 +39,7 @@ template <class A, class B, class C>
 class TCommand3 : public CCommandBase {
 public:
     int command_id_04;
-    A arg0_08;
+    A arg0;
     B arg1;
     C arg2;
     virtual void parse(char *string);
@@ -49,7 +49,7 @@ template <class A, class B, class C, class D>
 class TCommand4 : public CCommandBase {
 public:
     int command_id_04;
-    A arg0_08;
+    A arg0;
     B arg1;
     C arg2;
     D arg3;
@@ -60,7 +60,7 @@ template <class A, class B, class C, class D, class E>
 class TCommand5 : public CCommandBase {
 public:
     int command_id_04;
-    A arg0_08;
+    A arg0;
     B arg1;
     C arg2;
     D arg3;

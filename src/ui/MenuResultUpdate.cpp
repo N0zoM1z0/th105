@@ -24,52 +24,52 @@ extern MatchSetup *get_match_setup();
 // Never constructed; the preceding list and string storage are not accessed.
 struct ResultSelectionView {
     unsigned char prefix_000[0xCC];
-    std::deque<int> labels_cc;
-    std::deque<int> values_e0;
-    std::deque<short> replays_f4;
+    std::deque<int> labels;
+    std::deque<int> values;
+    std::deque<short> replays;
 };
 typedef char ResultSelectionView_size_must_be_0x108[
     sizeof(ResultSelectionView) == sizeof(ResultList) ? 1 : -1];
 
 bool CMenuResult::update_active()
 {
-    guide_10a0.update();
+    guide.update();
     HoldCounters *input = &g_active_menu_input->hold;
 
-    if (character_cursor_0b0.update()) {
+    if (character_cursor.update()) {
         dispatch_indexed_event(0x27);
-        selected_character_0c4 =
-            reinterpret_cast<std::vector<int> &>(available_characters_09c)[
-                character_cursor_0b0.selection];
+        selected_character =
+            reinterpret_cast<std::vector<int> &>(available_characters)[
+                character_cursor.selection];
         refresh_selected_character();
-    } else if (result_cursor_108c.update()) {
+    } else if (result_cursor.update()) {
         dispatch_indexed_event(0x27);
     }
 
     if (input->buttons[0] == 1) {
-        short *replay = &reinterpret_cast<ResultSelectionView *>(results_0c8)[
-            selected_character_0c4].replays_f4[
-            result_cursor_108c.selection];
+        short *replay = &reinterpret_cast<ResultSelectionView *>(results)[
+            selected_character].replays[
+            result_cursor.selection];
         if (*replay >= 0) {
             dispatch_indexed_event(0x28);
             prepare_result_match(7, 0);
             reinterpret_cast<int *>(get_match_setup())[2] =
-                selected_character_0c4;
+                selected_character;
             reinterpret_cast<unsigned int *>(get_match_setup())[0] =
-                reinterpret_cast<ResultSelectionView *>(results_0c8)[
-                    selected_character_0c4].values_e0[
-                    result_cursor_108c.selection];
+                reinterpret_cast<ResultSelectionView *>(results)[
+                    selected_character].values[
+                    result_cursor.selection];
             reinterpret_cast<unsigned int *>(get_match_setup())[10] =
-                reinterpret_cast<ResultSelectionView *>(results_0c8)[
-                    selected_character_0c4].labels_cc[
-                    result_cursor_108c.selection];
+                reinterpret_cast<ResultSelectionView *>(results)[
+                    selected_character].labels[
+                    result_cursor.selection];
 
             reinterpret_cast<std::deque<short> *>(
                 reinterpret_cast<unsigned char *>(get_match_setup()) + 0x30)
                 ->clear();
-            replay = &reinterpret_cast<ResultSelectionView *>(results_0c8)[
-                selected_character_0c4].replays_f4[
-                result_cursor_108c.selection];
+            replay = &reinterpret_cast<ResultSelectionView *>(results)[
+                selected_character].replays[
+                result_cursor.selection];
             reinterpret_cast<std::deque<short> *>(
                 reinterpret_cast<unsigned char *>(get_match_setup()) + 0x30)
                 ->push_back(*replay);

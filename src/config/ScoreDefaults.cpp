@@ -15,37 +15,37 @@ void ScoreData::initialize_defaults_42ed70()
 {
     PlayerSlotRecord defaults;
     defaults.initialize_defaults();
-    std::memset(event_columns_08, 0, sizeof(event_columns_08));
-    std::memset(primary_available_1c, 0, sizeof(primary_available_1c));
-    std::memset(secondary_available_30, 0, sizeof(secondary_available_30));
-    available_items_50.clear();
-    music_paths_44.clear();
+    std::memset(event_columns, 0, sizeof(event_columns));
+    std::memset(primary_available, 0, sizeof(primary_available));
+    std::memset(secondary_available, 0, sizeof(secondary_available));
+    available_items.clear();
+    music_paths.clear();
     auxiliary_indices_7c.erase(auxiliary_indices_7c.begin(), auxiliary_indices_7c.end());
     auxiliary_indices_8c.erase(auxiliary_indices_8c.begin(), auxiliary_indices_8c.end());
     ProfileDeckResourceGroupNative20 resources;
     typedef std::map<int, SpellRecordView> SpellMap;
     SpellMap &common = g_common_spell_tree;
     for (SpellMap::iterator it = common.begin(); it != common.end(); ++it)
-        common_counts_9c.insert(std::pair<int, int>(it->first, 0));
+        common_counts.insert(std::pair<int, int>(it->first, 0));
     for (int character = 0; character < 15; ++character) {
-        character_counts_a8[character].clear();
+        character_counts[character].clear();
         resources.load_spell_csv_via_32e20(character, 0, 0);
-        for (SpellMap::iterator it = resources.tree_14.begin(); it != resources.tree_14.end(); ++it)
-            character_counts_a8[character].insert(std::pair<int, int>(it->first, 0));
+        for (SpellMap::iterator it = resources.tree.begin(); it != resources.tree.end(); ++it)
+            character_counts[character].insert(std::pair<int, int>(it->first, 0));
         resources.clear_spell_entries();
         std::deque<unsigned short> deck;
         defaults.load_default_deck(&deck, character);
         for (unsigned index = 0; index < deck.size(); ++index) {
-            std::map<int, int>::iterator count = character_counts_a8[character].find(static_cast<short>(deck[index]));
-            if (count != character_counts_a8[character].end()) {
+            std::map<int, int>::iterator count = character_counts[character].find(static_cast<short>(deck[index]));
+            if (count != character_counts[character].end()) {
                 ++count->second;
             } else {
-                count = common_counts_9c.find(static_cast<short>(deck[index]));
-                if (count != common_counts_9c.end())
+                count = common_counts.find(static_cast<short>(deck[index]));
+                if (count != common_counts.end())
                     count->second = count->second > 4 ? count->second : 4;
             }
         }
-        records_198[character].clear();
+        records[character].clear();
         ObservedRecord24 record;
         CsvContext reader;
         String28 path("data/csv/");
@@ -68,31 +68,31 @@ void ScoreData::initialize_defaults_42ed70()
                     if (record.key_08 < 200) {
                         bool found = false;
                         unsigned index = 0;
-                        for (; index < records_198[character].size(); ++index) {
-                            if (record.key_00 == records_198[character][index].key_00 &&
-                                record.key_08 == records_198[character][index].key_08)
+                        for (; index < records[character].size(); ++index) {
+                            if (record.key_00 == records[character][index].key_00 &&
+                                record.key_08 == records[character][index].key_08)
                             {
                                 found = true;
                                 break;
                             }
                         }
                         if (!found)
-                            records_198[character].push_back(record);
+                            records[character].push_back(record);
                     }
                 }
                 reader.advance_row();
             }
         }
     }
-    primary_available_1c[0] = 1;
-    primary_available_1c[1] = 1;
-    primary_available_1c[2] = 1;
-    std::memset(secondary_available_30, 1, 13);
-    available_items_50.insert(10);
-    available_items_50.insert(11);
+    primary_available[0] = 1;
+    primary_available[1] = 1;
+    primary_available[2] = 1;
+    std::memset(secondary_available, 1, 13);
+    available_items.insert(10);
+    available_items.insert(11);
     flags_04 = 0;
     refresh_story_progress_42e3f0();
-    initialized_00 = 1;
+    initialized = 1;
 }
 typedef char ScoreDefaults_resources_size[sizeof(ProfileDeckResourceGroupNative20) == 0x20 ? 1 : -1];
 typedef char ScoreDefaults_record_size[sizeof(ObservedRecord24) == 0x18 ? 1 : -1];

@@ -23,7 +23,7 @@ void CharacterSpellResources::initialize_side_payload(
 
 void SpellDataOwner::set_sequence_mode(unsigned char value)
 {
-    selection_ids_34 = loaded_spell_ids_20;
+    selection_ids = loaded_spell_ids;
     if (value != 0)
         shuffle_selection();
 }

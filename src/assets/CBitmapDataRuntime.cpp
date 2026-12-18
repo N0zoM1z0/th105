@@ -27,7 +27,7 @@ CBitmapData::CBitmapData()
     format_04 = 0;
     buffer_1c = 0;
     palette_18 = 0;
-    explicit_size_14 = 0;
+    explicit_size = 0;
 }
 
 CBitmapData::~CBitmapData()
@@ -47,22 +47,22 @@ struct BitmapImageFileHeader14 {
     unsigned int file_size_02;
     unsigned short reserved_06;
     unsigned short reserved_08;
-    unsigned int bits_offset_0a;
+    unsigned int bits_offset;
 };
 #pragma pack(pop)
 
 struct BitmapImageInfoHeader40 {
     unsigned int size_00;
-    int width_04;
-    int height_08;
-    unsigned short planes_0c;
-    unsigned short bit_count_0e;
-    unsigned int compression_10;
-    unsigned int image_size_14;
-    int x_pixels_per_meter_18;
-    int y_pixels_per_meter_1c;
-    unsigned int colors_used_20;
-    unsigned int colors_important_24;
+    int width;
+    int height;
+    unsigned short planes;
+    unsigned short bit_count;
+    unsigned int compression;
+    unsigned int image_size;
+    int x_pixels_per_meter;
+    int y_pixels_per_meter;
+    unsigned int colors_used;
+    unsigned int colors_important;
 };
 
 struct BitmapPaletteColor {
@@ -108,8 +108,8 @@ bool CBitmapData::load_bitmap(const char *path)
         reinterpret_cast<BitmapImageFileHeader14 *>(file_data);
     BitmapImageInfoHeader40 *info = reinterpret_cast<BitmapImageInfoHeader40 *>(
         file_data + sizeof(BitmapImageFileHeader14));
-    unsigned char *source = file_data + file_header->bits_offset_0a;
-    unsigned char source_bpp = static_cast<unsigned char>(info->bit_count_0e);
+    unsigned char *source = file_data + file_header->bits_offset;
+    unsigned char source_bpp = static_cast<unsigned char>(info->bit_count);
 
     if (format_04 == 0) {
         format_04 = source_bpp;
@@ -121,8 +121,8 @@ bool CBitmapData::load_bitmap(const char *path)
     if (format_04 == 8 && palette_18 == 0)
         format_04 = 16;
 
-    field_08 = info->width_04;
-    field_0c = info->height_08;
+    field_08 = info->width;
+    field_0c = info->height;
     field_10 = (field_08 + 3) & ~3;
     int source_stride = (field_08 * source_bpp / 8 + 3) & ~3;
 
@@ -320,12 +320,12 @@ bool CBitmapData::load_png(const char *path)
     png_read_info(png, info);
     png_set_bgr(png);
 
-    field_08 = field_10 = info->width_00;
-    field_0c = info->height_04;
-    format_04 = info->pixel_depth_1e;
-    int row_scale = static_cast<unsigned char>(4 * (info->bit_depth_18 >> 3));
+    field_08 = field_10 = info->width;
+    field_0c = info->height;
+    format_04 = info->pixel_depth;
+    int row_scale = static_cast<unsigned char>(4 * (info->bit_depth >> 3));
 
-    if (info->interlace_type_1c != 0) {
+    if (info->interlace_type != 0) {
         png_destroy_read_struct(&png, &info, 0);
         return false;
     }
@@ -334,11 +334,11 @@ bool CBitmapData::load_png(const char *path)
     switch (format_04) {
     case 24: {
         unsigned char *row =
-            new unsigned char[row_scale * field_08 * info->channels_1d];
+            new unsigned char[row_scale * field_08 * info->channels];
         unsigned char *destination =
             new unsigned char[4 * field_0c * field_10];
         buffer_1c = destination;
-        if (info->height_04 > 0) {
+        if (info->height > 0) {
             do {
                 png_read_row(png, row, 0);
                 int x = 0;
@@ -357,19 +357,19 @@ bool CBitmapData::load_png(const char *path)
                 }
                 destination += 4 * field_10;
                 ++row_index;
-            } while (row_index < info->height_04);
+            } while (row_index < info->height);
         }
     } break;
     case 32: {
         unsigned int offset = 0;
         unsigned char *pixels = new unsigned char[
-            row_scale * field_0c * field_08 * info->channels_1d];
-        if (info->height_04 > 0) {
+            row_scale * field_0c * field_08 * info->channels];
+        if (info->height > 0) {
             do {
                 png_read_row(png, pixels + offset, 0);
                 offset += row_scale * field_08;
                 ++row_index;
-            } while (row_index < info->height_04);
+            } while (row_index < info->height);
         }
         buffer_1c = pixels;
     }
@@ -390,11 +390,11 @@ void CBitmapData::copy_from(const th105::CBitmapSourceView *source)
     field_0c = source->field_04;
     field_10 = source->field_08;
     format_04 = source->format_0c;
-    explicit_size_14 = source->explicit_size_10;
+    explicit_size = source->explicit_size;
 
-    if (explicit_size_14 > 0) {
-        buffer_1c = new unsigned char[explicit_size_14];
-        memcpy(buffer_1c, source->data_14, explicit_size_14);
+    if (explicit_size > 0) {
+        buffer_1c = new unsigned char[explicit_size];
+        memcpy(buffer_1c, source->data_14, explicit_size);
         return;
     }
 

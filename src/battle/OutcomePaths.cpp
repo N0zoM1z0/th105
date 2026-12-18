@@ -170,7 +170,7 @@ bool CollisionContext::dispatch_outcome_path(
         }
         set_fighter_action(
             fighter,
-            static_cast<short>(candidate->prepared_frame_1a4->action_offset_48 + 0x96));
+            static_cast<short>(candidate->prepared_frame_1a4->action_offset + 0x96));
         // The common non-case cleanup is the physical fallthrough here.
     default:
         reset_fighter_action_scratch_after_outcome(fighter);
@@ -181,7 +181,7 @@ bool CollisionContext::dispatch_outcome_path(
         else
             set_fighter_action(
                 fighter,
-                static_cast<short>(candidate->prepared_frame_1a4->action_offset_48 + 0x9a));
+                static_cast<short>(candidate->prepared_frame_1a4->action_offset + 0x9a));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case 5:
@@ -197,7 +197,7 @@ bool CollisionContext::dispatch_outcome_path(
         else
             set_fighter_action(
                 fighter,
-                static_cast<short>(candidate->prepared_frame_1a4->action_offset_48 + 0x9f));
+                static_cast<short>(candidate->prepared_frame_1a4->action_offset + 0x9f));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case 4:
@@ -206,7 +206,7 @@ bool CollisionContext::dispatch_outcome_path(
         else
             set_fighter_action(
                 fighter,
-                static_cast<short>(candidate->prepared_frame_1a4->action_offset_48 + 0xa3));
+                static_cast<short>(candidate->prepared_frame_1a4->action_offset + 0xa3));
         reset_fighter_action_scratch_after_outcome(fighter);
         return true;
     case 6:

@@ -40,15 +40,15 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::update_and_prune(
     typedef std::list<BaseObjectType *> ObjectList;
 
     ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    for (ObjectList::iterator it = manager->linked_objects_54.begin();
-         it != manager->linked_objects_54.end();) {
+    for (ObjectList::iterator it = manager->linked_objects.begin();
+         it != manager->linked_objects.end();) {
         ((*it)->*method)();
         if ((*it)->active != 0) {
             ++it;
         } else {
             const unsigned &token = (*it)->pool_handle;
-            handle_pool_04.release_handle(token);
-            it = manager->linked_objects_54.erase(it);
+            handle_pool.release_handle(token);
+            it = manager->linked_objects.erase(it);
         }
     }
 }
@@ -62,8 +62,8 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
     typedef std::list<BaseObjectType *> ObjectList;
 
     ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    for (ObjectList::iterator it = manager->linked_objects_54.begin();
-         it != manager->linked_objects_54.end(); ++it)
+    for (ObjectList::iterator it = manager->linked_objects.begin();
+         it != manager->linked_objects.end(); ++it)
         ((*it)->*method)(value);
 }
 
@@ -76,8 +76,8 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::invoke_each(
     typedef std::list<BaseObjectType *> ObjectList;
 
     ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    for (ObjectList::iterator it = manager->linked_objects_54.begin();
-         it != manager->linked_objects_54.end(); ++it)
+    for (ObjectList::iterator it = manager->linked_objects.begin();
+         it != manager->linked_objects.end(); ++it)
         ((*it)->*method)(value);
 }
 

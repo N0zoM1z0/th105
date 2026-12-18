@@ -4,7 +4,7 @@ namespace th105 {
 
 bool CProfileMenu::update()
 {
-    UiDesignObject **item = items_380;
+    UiDesignObject **item = items;
     if (state_340 == 0) {
         int count = 7;
         do {
@@ -15,7 +15,7 @@ bool CProfileMenu::update()
     } else {
         int index = 0;
         do {
-            if (cursor_39c.selection == index)
+            if (cursor.selection == index)
                 (*item)->set_color(0xFFFFFFFF);
             else
                 (*item)->set_color(0xFF808080);
@@ -24,7 +24,7 @@ bool CProfileMenu::update()
         } while (index < 7);
     }
 
-    GuideOverlay *guide = guides_5a4;
+    GuideOverlay *guide = guides;
     int guide_count = 5;
     do {
         guide->update();

@@ -15,8 +15,8 @@ void CollisionContext::resolve_fighter_body_collision()
     fighters[0]->body_overlap_x = 0.0f;
     fighters[1]->body_overlap_x = 0.0f;
 
-    if (fighters[0]->frame_158->body_aabb_54 == 0 ||
-        fighters[1]->frame_158->body_aabb_54 == 0) {
+    if (fighters[0]->frame_158->body_aabb == 0 ||
+        fighters[1]->frame_158->body_aabb == 0) {
         return;
     }
 
@@ -75,11 +75,11 @@ void CollisionContext::resolve_fighter_body_collision()
 
     transform_local_aabb_to_world(
         reinterpret_cast<const ActorPosition *>(fighters[0]),
-        fighters[0]->frame_158->body_aabb_54,
+        fighters[0]->frame_158->body_aabb,
         &first_box);
     transform_local_aabb_to_world(
         reinterpret_cast<const ActorPosition *>(fighters[1]),
-        fighters[1]->frame_158->body_aabb_54,
+        fighters[1]->frame_158->body_aabb,
         &second_box);
     if (test_and_accumulate_float_aabb_overlap(&first_box, &second_box) == 0) {
         return;

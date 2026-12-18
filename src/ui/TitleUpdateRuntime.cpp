@@ -38,7 +38,7 @@ int CTitle::update()
     case 12: prepare_title_match_mode(6, 2); return 12;
     case 6:
         if (g_next_scene_mode != 7) {
-            if (reinterpret_cast<ReplayStorageLifetime *>(get_player2_input())->title_flag_0ec == 0)
+            if (reinterpret_cast<ReplayStorageLifetime *>(get_player2_input())->title_flag == 0)
                 prepare_title_match_mode(0, 2);
             else
                 prepare_title_match_mode(3, 2);
@@ -52,12 +52,12 @@ int CTitle::update()
         return 2;
 
     int *input = get_combined_menu_input_counters();
-    if (cursor_210.update())
+    if (cursor.update())
         dispatch_indexed_event(0x27);
 
     if (input[2] == 1) {
         dispatch_indexed_event(0x28);
-        switch (cursor_210.selection) {
+        switch (cursor.selection) {
         case 0: prepare_title_match_mode(0, 1); return 16;
         case 1: prepare_title_match_mode(1, 0); return 3;
         case 2: prepare_title_match_mode(2, 1); return 3;
@@ -76,7 +76,7 @@ int CTitle::update()
 
     if (input[3] == 1) {
         dispatch_indexed_event(0x29);
-        cursor_210.selection = 11;
+        cursor.selection = 11;
     }
     return 2;
 }

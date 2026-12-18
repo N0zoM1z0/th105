@@ -12,7 +12,7 @@ namespace th105 {
 
 CMenuConnect::CMenuConnect()
 {
-    network_004 = get_network_session();
+    network = get_network_session();
 
     texture_060.value = g_title_resource_manager.create_text_texture(
         connect_ctor_initial_text,
@@ -23,16 +23,16 @@ CMenuConnect::CMenuConnect()
         0).value;
     tile_064.set_texture(texture_060, 0, 0, 256, 16);
 
-    number_108.initialize(texture_060, 1, 0, 15, 16, 10, 0.0f, 0, 0, 0);
-    number_108.bind_value(&cursor_3bc.selection);
+    number.initialize(texture_060, 1, 0, 15, 16, 10, 0.0f, 0, 0, 0);
+    number.bind_value(&cursor_3bc.selection);
 
     sprite_1d4.set_texture_options(texture_060, 0, 16, 16, 16, 15, -13);
     sprite_268.set_texture(texture_060, 0, 32, 256, 16);
 
-    design_00c.load(connect_ctor_design_path);
+    design.load(connect_ctor_design_path);
     for (int i = 0; i < 7; ++i) {
-        design_00c.bind_object_alt(&items_040[i], i + 100);
-        items_040[i]->enabled = true;
+        design.bind_object_alt(&items[i], i + 100);
+        items[i]->enabled = true;
     }
 
     if (g_active_menu_input != 0)
@@ -49,14 +49,14 @@ CMenuConnect::CMenuConnect()
     initialize_profile_menu();
 
     config_c48 = get_game_config();
-    guides_c4c[0].load(8);
-    guides_c4c[1].load(11);
-    guides_c4c[2].load(0);
-    guides_c4c[3].load(2);
-    guides_c4c[4].load(1);
-    guides_c4c[5].load(2);
-    guides_c4c[6].load(5);
-    guides_c4c[7].load(10);
+    guides[0].load(8);
+    guides[1].load(11);
+    guides[2].load(0);
+    guides[3].load(2);
+    guides[4].load(1);
+    guides[5].load(2);
+    guides[6].load(5);
+    guides[7].load(10);
     g_scene_mode = 22;
 }
 

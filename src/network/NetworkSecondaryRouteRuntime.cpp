@@ -7,7 +7,7 @@ struct NetworkClientOwnerRouteView {
     unsigned char reserved_000[0x04];
     unsigned char state_blob_004[0x44];
     unsigned char reserved_048[0x360];
-    unsigned char option_flag_3a8;
+    unsigned char option_flag;
     unsigned char reserved_3a9[0x333];
 };
 
@@ -43,10 +43,10 @@ int CNetworkClientSecondaryRouteView::route_payload(
 {
     NetworkClientOwnerRouteView *primary = owner();
     if (packet[0] != 0) {
-        *code = static_cast<unsigned char>(primary->option_flag_3a8);
+        *code = static_cast<unsigned char>(primary->option_flag);
         return 9;
     }
-    if (primary->option_flag_3a8 == 0) {
+    if (primary->option_flag == 0) {
         *code = 0;
         return 9;
     }
@@ -59,14 +59,14 @@ int CNetworkClientSecondaryRouteView::route_payload(
 struct NetworkServerOwnerRouteView {
     unsigned char reserved_000[0x04];
     unsigned char state_blob_004[0x20];
-    char name_024[0x20];
-    int published_044;
+    char name[0x20];
+    int published;
     unsigned char reserved_048[0x35c];
-    unsigned char route_ready_3a4;
+    unsigned char route_ready;
     unsigned char reserved_3a5[3];
-    unsigned char option_flag_3a8;
+    unsigned char option_flag;
     unsigned char reserved_3a9[7];
-    int copied_state_3b0;
+    int copied_state;
     unsigned char reserved_3b4[0x328];
 };
 
@@ -106,33 +106,33 @@ int CNetworkServerSecondaryRouteView::route_payload(
             *code = -1;
             return 9;
         }
-        if (!primary->option_flag_3a8) {
+        if (!primary->option_flag) {
             *code = 0;
             return 9;
         }
-        if (!primary->route_ready_3a4) {
+        if (!primary->route_ready) {
             *code = 1;
             return 9;
         }
         *code = 17;
     } else {
-        if (primary->route_ready_3a4) {
+        if (primary->route_ready) {
             *code = -1;
             return 9;
         }
         if (!packet[0]) {
-            *code = primary->option_flag_3a8 != 0;
+            *code = primary->option_flag != 0;
             return 9;
         }
         signed char count = static_cast<signed char>(packet[1]);
         if (static_cast<unsigned char>(count) < 0x20 && count > 0) {
             strncpy_s(
-                primary->name_024,
+                primary->name,
                 0x20,
                 reinterpret_cast<const char *>(packet + 2),
                 count);
-            const bool option = primary->option_flag_3a8 != 0;
-            primary->route_ready_3a4 = 1;
+            const bool option = primary->option_flag != 0;
+            primary->route_ready = 1;
             *code = option ? 0x10 : 0;
         } else {
             *code = -1;
@@ -140,7 +140,7 @@ int CNetworkServerSecondaryRouteView::route_payload(
         }
     }
 
-    primary->published_044 = primary->copied_state_3b0;
+    primary->published = primary->copied_state;
     *data = primary->state_blob_004;
     *length = 0x44;
     return 0;

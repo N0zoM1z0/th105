@@ -11,7 +11,7 @@ unsigned char TitleResourceManager::release_title_resource_handle(unsigned int h
 {
     if (handle == 0)
         return 0;
-    unsigned int *cached = cached_handles_64;
+    unsigned int *cached = cached_handles;
     for (int stage = 0; stage < 8; ++stage, ++cached) {
         if (*cached == handle) {
             static_cast<D3DDevice9 *>(g_title_texture_cache_host)->SetTexture(stage, 0);

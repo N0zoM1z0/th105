@@ -14,8 +14,8 @@ public:
     void **lookup_token_417800(unsigned int packed_token);
 
     unsigned char reserved_000[0x18];
-    std::vector<void **> stable_resource_slots_018;
-    std::vector<unsigned int> generations_028;
+    std::vector<void **> stable_resource_slots;
+    std::vector<unsigned int> generations;
     unsigned char reserved_038[0x10];
     CriticalSectionWrapper lock_048;
 };

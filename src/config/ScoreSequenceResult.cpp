@@ -12,7 +12,7 @@ typedef char ScoreSequenceRecord_size[sizeof(ObservedRecord24) == 0x18 ? 1 : -1]
 typedef char ScoreSequenceRange_size[
     sizeof(std::vector<ObservedRecord24>) == 0x10 ? 1 : -1];
 typedef char ScoreSequenceCount_offset[
-    offsetof(ObservedRecord24, sequence_result_count_0c) == 0x0c ? 1 : -1];
+    offsetof(ObservedRecord24, sequence_result_count) == 0x0c ? 1 : -1];
 
 void ScoreData::record_sequence_result_42c060(
     int range_selector, int key_00, int key_08)
@@ -21,11 +21,11 @@ void ScoreData::record_sequence_result_42c060(
         return;
 
     for (std::vector<ObservedRecord24>::iterator record =
-             records_198[range_selector].begin();
-         record != records_198[range_selector].end();
+             records[range_selector].begin();
+         record != records[range_selector].end();
          ++record) {
         if (record->key_00 == key_00 && record->key_08 == key_08) {
-            ++record->sequence_result_count_0c;
+            ++record->sequence_result_count;
             return;
         }
     }

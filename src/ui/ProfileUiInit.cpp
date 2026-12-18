@@ -28,15 +28,15 @@ bool __cdecl initialize_profile_ui(CInputManager *input)
     config.set_face(profile_ui_effect_label);
     config.height_108 = 14;
     config.weight_10c = 300;
-    config.colors_100[0] = 0xff;
-    config.colors_100[1] = 0xa0;
-    config.colors_100[2] = 0xff;
-    config.colors_100[3] = 0xa0;
-    config.colors_100[4] = 0xff;
-    config.colors_100[5] = 0xff;
-    config.spacing_x_120 = 0;
-    config.spacing_y_124 = 2;
-    config.outline_111 = 1;
+    config.colors[0] = 0xff;
+    config.colors[1] = 0xa0;
+    config.colors[2] = 0xff;
+    config.colors[3] = 0xa0;
+    config.colors[4] = 0xff;
+    config.colors[5] = 0xff;
+    config.spacing_x = 0;
+    config.spacing_y = 2;
+    config.outline = 1;
     profile_editor_records.configure(&config);
 
     g_profile_overlay_list.CDesignBase::load(profile_menu_back_path);

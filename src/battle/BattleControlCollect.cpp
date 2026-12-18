@@ -30,15 +30,15 @@ void BattleInputGate::collect_battle_control_bits_42a560()
             packed_control_bits |= 0x0400;
     }
 
-    if (first_control_input_000) {
+    if (first_control_input) {
         queue_control_word(
-            (first_control_input_000->control_low_bits_062 & 0x03ff) |
+            (first_control_input->control_low_bits & 0x03ff) |
             packed_control_bits);
     }
 
-    if (second_control_input_004) {
+    if (second_control_input) {
         queue_control_word(
-            second_control_input_004->control_low_bits_062 & 0x03ff);
+            second_control_input->control_low_bits & 0x03ff);
     }
 }
 

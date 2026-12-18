@@ -8,7 +8,7 @@ namespace th105 {
 void CScenarioData::configure(CInputManager *input)
 {
     input_064 = input;
-    ScenarioEffectConfig128 *config = &effect_config_1fc;
+    ScenarioEffectConfig128 *config = &effect_config;
     field_328 = static_cast<int>(0x80000000u);
 
     config->color_100[0] = 0xff;
@@ -18,27 +18,27 @@ void CScenarioData::configure(CInputManager *input)
     config->color_100[3] = 0xc8;
     config->color_100[5] = 0xc8;
 
-    scenario_font_owner(effect_owner_068).configure(scenario_font_config(config));
-    result_resources_390.reset();
+    scenario_font_owner(effect_owner).configure(scenario_font_config(config));
+    result_resources.reset();
 }
 
 void CScenarioData::set_effect_color_bytes(
     unsigned char c1, unsigned char c3, unsigned char c5)
 {
-    ScenarioEffectConfig128 *config = &effect_config_1fc;
+    ScenarioEffectConfig128 *config = &effect_config;
     config->color_100[0] = 0xff;
     config->color_100[2] = 0xff;
     config->color_100[4] = 0xff;
     config->color_100[1] = c1;
     config->color_100[3] = c3;
     config->color_100[5] = c5;
-    scenario_font_owner(effect_owner_068).configure(scenario_font_config(config));
+    scenario_font_owner(effect_owner).configure(scenario_font_config(config));
 }
 
 void CScenarioData::clear_runtime()
 {
-    text_entries_32c.clear();
-    system_effects_004.release_all_tracked_objects();
+    text_entries.clear();
+    system_effects.release_all_tracked_objects();
     script_35c.clear_commands();
 }
 
@@ -49,8 +49,8 @@ namespace th105 {
 void CScenarioData::reset_runtime_state()
 {
     std::map<std::string, ScenarioTextEntryDC>::iterator it =
-        text_entries_32c.begin();
-    while (it != text_entries_32c.end()) {
+        text_entries.begin();
+    while (it != text_entries.end()) {
         ScenarioTextEntryDC &entry = it->second;
         entry.value_0cc = 30;
         entry.value_0c0 = 400;
@@ -80,7 +80,7 @@ void CScenarioData::reset_runtime_state()
     render_entries_338.clear();
     render_entries_344.clear();
     render_entries_350.clear();
-    system_effects_004.release_all_tracked_objects();
+    system_effects.release_all_tracked_objects();
 }
 
 } // namespace th105

@@ -42,7 +42,7 @@ public:
     virtual int callback_slot_40();
 
     unsigned char unknown_004[0x168];
-    CharacterManagerFighterRuntimeView *related_fighter_16c;
+    CharacterManagerFighterRuntimeView *related_fighter;
     CharacterManagerAnimationRuntime330 *parent_170;
     unsigned char unknown_174[0x12];
     unsigned short update_delay_186;
@@ -80,7 +80,7 @@ typedef char CheckCharacterManagerAnimationRuntime330[
 typedef char CheckCharacterManagerObjectRuntime348[
     sizeof(CharacterManagerObjectRuntimeView) == 0x348 ? 1 : -1];
 typedef char CheckCharacterManagerRelatedFighterOffset[
-    offsetof(CharacterManagerObjectRuntimeView, related_fighter_16c) == 0x16c
+    offsetof(CharacterManagerObjectRuntimeView, related_fighter) == 0x16c
         ? 1 : -1];
 typedef char CheckCharacterManagerParentOffset[
     offsetof(CharacterManagerObjectRuntimeView, parent_170) == 0x170 ? 1 : -1];
@@ -122,15 +122,15 @@ public:
         void (CharacterManagerObjectRuntimeView::*method)(signed char),
         signed char group);
 
-    void *manager_vtable_00;
+    void *manager_vtable;
     CharacterObjectPoolRuntime50 pool_04;
-    std::list<CharacterManagerObjectRuntimeView *> linked_objects_54;
+    std::list<CharacterManagerObjectRuntimeView *> linked_objects;
 };
 
 typedef char CheckCharacterObjectManagerBaseRuntime60[
     sizeof(CharacterObjectManagerBaseRuntime) == 0x60 ? 1 : -1];
 typedef char CheckCharacterObjectManagerBaseListOffset[
-    offsetof(CharacterObjectManagerBaseRuntime, linked_objects_54) == 0x54
+    offsetof(CharacterObjectManagerBaseRuntime, linked_objects) == 0x54
         ? 1 : -1];
 
 struct CharacterObjectManagerOwnerRuntimeView {

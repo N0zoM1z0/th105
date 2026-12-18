@@ -7,7 +7,7 @@ void WaveServiceLifetime::dispatch_wave_handle(unsigned handle)
     if (handle == 0)
         return;
 
-    CDSBuffer *record = *sound_handles_064.lookup_token(handle);
+    CDSBuffer *record = *sound_handles.lookup_token(handle);
     if (record->resource_04 == 0)
         return;
 

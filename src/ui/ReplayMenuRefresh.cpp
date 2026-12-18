@@ -24,31 +24,31 @@ static inline void bind_replay_vertical_cursor(
 void CMenuReplay::refresh_file_list()
 {
     unsigned int previous =
-        static_cast<unsigned int>(file_cursor_110.selection);
-    CFileList *const list = &replay_list_08;
+        static_cast<unsigned int>(file_cursor.selection);
+    CFileList *const list = &replay_list;
     list->populate();
 
     if (list->item_count()) {
         int item_count = list->item_count();
         bind_replay_vertical_cursor(
-            &file_cursor_110, g_active_menu_input, item_count);
+            &file_cursor, g_active_menu_input, item_count);
 
         ReplayHeaderServiceView *service = get_replay_header_service();
         const std::string *current = reinterpret_cast<const std::string *>(
             reinterpret_cast<unsigned char *>(service) + 0x108);
         int found = list->find_row(current);
         if (found >= 0) {
-            file_cursor_110.selection = found;
+            file_cursor.selection = found;
             if (found >= 16)
-                file_cursor_110.window_start = found;
+                file_cursor.window_start = found;
         }
     } else {
-        bind_replay_vertical_cursor(&file_cursor_110, g_active_menu_input, 1);
+        bind_replay_vertical_cursor(&file_cursor, g_active_menu_input, 1);
     }
 
     if (previous < static_cast<unsigned int>(list->item_count())) {
-        file_cursor_110.selection = static_cast<int>(previous);
-        file_cursor_110.window_start = static_cast<int>(previous);
+        file_cursor.selection = static_cast<int>(previous);
+        file_cursor.window_start = static_cast<int>(previous);
     }
 }
 

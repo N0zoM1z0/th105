@@ -23,7 +23,7 @@ unsigned char BattleInputGate::poll_synchronized_input_4708b0()
 {
     CriticalSectionScope scope(&lock_124);
     unsigned char available = input_104->is_input_available_427680();
-    return available & (published_140 == consumed_141);
+    return available & (published == consumed);
 }
 
 } // namespace th105

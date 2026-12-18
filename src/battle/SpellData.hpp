@@ -31,13 +31,13 @@ struct SpellRecordCopyShort {
 
 struct SpellRecordView {
     String28 name_00;
-    signed char selector_1c;
+    signed char selector;
     SpellRecordCopyShort value_1e;
-    String28 description_20;
+    String28 description;
     SpellRecordCopyShort value_3c;
     short value_3e;
-    th105::DesignTextureHandle batch_texture_handle_40;
-    th105::DesignTextureHandle card_texture_handle_44;
+    th105::DesignTextureHandle batch_texture_handle;
+    th105::DesignTextureHandle card_texture_handle;
     int value_48;
 
     SpellRecordView() {}
@@ -47,13 +47,13 @@ typedef char SpellRecordView_size_must_be_0x4c[
     sizeof(SpellRecordView) == 0x4c ? 1 : -1];
 
 struct SpellTreeNode {
-    SpellTreeNode *left_00;
-    SpellTreeNode *parent_04;
-    SpellTreeNode *right_08;
+    SpellTreeNode *left;
+    SpellTreeNode *parent;
+    SpellTreeNode *right;
     int key_0c;
     SpellRecordView value_10;
-    unsigned char color_5c;
-    unsigned char is_nil_5d;
+    unsigned char color;
+    unsigned char is_nil;
     unsigned char padding_5e[2];
 };
 
@@ -80,9 +80,9 @@ struct SpellTreeInsertResult {
 };
 
 struct SpellTree {
-    unsigned allocator_state_00;
-    SpellTreeNode *end_node_04;
-    unsigned node_count_08;
+    unsigned allocator_state;
+    SpellTreeNode *end_node;
+    unsigned node_count;
 
     SpellTreeIterator *find_checked(
         SpellTreeIterator *result,
@@ -107,11 +107,11 @@ typedef char SpellTree_size_must_be_0x0c[
     sizeof(SpellTree) == 0x0c ? 1 : -1];
 
 struct DwordDeque4 {
-    unsigned allocator_state_00;
-    unsigned **blocks_04;
-    unsigned block_capacity_08;
+    unsigned allocator_state;
+    unsigned **blocks;
+    unsigned block_capacity;
     unsigned head_0c;
-    unsigned live_count_10;
+    unsigned live_count;
 
     void push_back(const unsigned *value);
     int *entry_at_checked(int index);
@@ -122,12 +122,12 @@ struct DwordDeque4 {
 struct ShortTree;
 
 struct ShortTreeNode {
-    ShortTreeNode *left_00;
-    ShortTreeNode *parent_04;
-    ShortTreeNode *right_08;
+    ShortTreeNode *left;
+    ShortTreeNode *parent;
+    ShortTreeNode *right;
     short key_0c;
-    unsigned char color_0e;
-    unsigned char is_nil_0f;
+    unsigned char color;
+    unsigned char is_nil;
 };
 
 struct ShortTreeIterator {
@@ -143,9 +143,9 @@ struct ShortTreeInsertResult {
 };
 
 struct ShortTree {
-    unsigned allocator_state_00;
-    ShortTreeNode *end_node_04;
-    unsigned node_count_08;
+    unsigned allocator_state;
+    ShortTreeNode *end_node;
+    unsigned node_count;
 
     ShortTreeIterator *find_checked(
         ShortTreeIterator *result,
@@ -166,10 +166,10 @@ typedef char ShortTree_size_must_be_0x0c[
 
 struct ShortDeque8 {
     unsigned unknown_00;
-    short **blocks_04;
-    unsigned block_capacity_08;
+    short **blocks;
+    unsigned block_capacity;
     unsigned head_0c;
-    unsigned live_count_10;
+    unsigned live_count;
 
     short *front_checked();
     short *push_back(const short *value);
@@ -192,8 +192,8 @@ struct SpellCardCsvLoader {
 };
 
 struct ProfileDeckResourceGroupNative20 : SpellCardCsvLoader {
-    SpellTextureHandles handles_00;
-    SpellRecordMap tree_14;
+    SpellTextureHandles handles;
+    SpellRecordMap tree;
 
     ProfileDeckResourceGroupNative20();
     ~ProfileDeckResourceGroupNative20();
@@ -206,12 +206,12 @@ struct ProfileDeckResourceGroupNative20 : SpellCardCsvLoader {
 };
 
 typedef char SpellResourceGroupSize[sizeof(ProfileDeckResourceGroupNative20) == 0x20 ? 1 : -1];
-typedef char SpellResourceGroupMap[offsetof(ProfileDeckResourceGroupNative20, tree_14) == 0x14 ? 1 : -1];
+typedef char SpellResourceGroupMap[offsetof(ProfileDeckResourceGroupNative20, tree) == 0x14 ? 1 : -1];
 
 struct SpellDataOwner : ProfileDeckResourceGroupNative20 {
-    std::deque<short> loaded_spell_ids_20;
-    std::deque<short> selection_ids_34;
-    unsigned char selected_value_by_index_48[0x20];
+    std::deque<short> loaded_spell_ids;
+    std::deque<short> selection_ids;
+    unsigned char selected_value_by_index[0x20];
 
     void parse_spell_csv_via_325b0(
         const char *character_name,
@@ -233,7 +233,7 @@ struct SpellDataOwner : ProfileDeckResourceGroupNative20 {
         std::deque<short> *selected_spell_ids);
 };
 
-typedef char SpellDataOwnerIds[offsetof(SpellDataOwner, loaded_spell_ids_20) == 0x20 ? 1 : -1];
+typedef char SpellDataOwnerIds[offsetof(SpellDataOwner, loaded_spell_ids) == 0x20 ? 1 : -1];
 typedef char SpellDataOwnerSize[sizeof(SpellDataOwner) == 0x68 ? 1 : -1];
 
 extern SpellRecordMap g_common_spell_tree;

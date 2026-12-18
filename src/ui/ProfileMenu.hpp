@@ -26,12 +26,12 @@ struct ProfileStringTemporary {
 };
 
 struct ProfileEditor168 {
-    DesignTextureHandle texture_primary_000;
-    DesignTextureHandle texture_secondary_004;
-    void *source_008;
-    CTile primary_tile_00c;
-    CTile secondary_tile_0b0;
-    int width_154;
+    DesignTextureHandle texture_primary;
+    DesignTextureHandle texture_secondary;
+    void *source;
+    CTile primary_tile;
+    CTile secondary_tile;
+    int width;
     int x_158;
     int y_15c;
     int state_160;
@@ -75,21 +75,21 @@ private:
     bool commit_state_five();
     signed char commit_profile_change();
 
-    ProfileMenuBaseData base_data_004;
+    ProfileMenuBaseData base_data;
     int state_340;
-    signed char substate_344;
+    signed char substate;
     unsigned char reserved_345[3];
-    TitleDesignResource design_348;
-    UiDesignObject *label_37c;
-    UiDesignObject *items_380[7];
-    MenuCursorState cursor_39c;
-    ProfileEditor168 editor_3b0;
+    TitleDesignResource design;
+    UiDesignObject *label;
+    UiDesignObject *items[7];
+    MenuCursorState cursor;
+    ProfileEditor168 editor;
     std::string string_518;
     std::string string_534;
     std::string string_550;
     std::string string_56c;
     std::string string_588;
-    GuideOverlay guides_5a4[5];
+    GuideOverlay guides[5];
 };
 
 typedef char ProfileMenuBaseData_size_must_be_0x33c[
@@ -97,9 +97,9 @@ typedef char ProfileMenuBaseData_size_must_be_0x33c[
 typedef char ProfileEditor168_size_must_be_0x168[
     sizeof(ProfileEditor168) == 0x168 ? 1 : -1];
 typedef char ProfileEditor168_source_offset_must_be_0x08[
-    offsetof(ProfileEditor168, source_008) == 0x08 ? 1 : -1];
+    offsetof(ProfileEditor168, source) == 0x08 ? 1 : -1];
 typedef char ProfileEditor168_width_offset_must_be_0x154[
-    offsetof(ProfileEditor168, width_154) == 0x154 ? 1 : -1];
+    offsetof(ProfileEditor168, width) == 0x154 ? 1 : -1];
 typedef char ProfileEditor168_limit_offset_must_be_0x164[
     offsetof(ProfileEditor168, record_limit_164) == 0x164 ? 1 : -1];
 typedef char ProfileStringTemporary_size_must_be_0x1c[

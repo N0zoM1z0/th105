@@ -11,20 +11,20 @@ struct ContinueOwnerRuntimeView {
     virtual void slot10(); virtual void slot14(); virtual void slot18(); virtual void slot1c();
     virtual void slot20(); virtual void slot24(); virtual void slot28(); virtual void slot2c();
     virtual void slot30(); virtual void dispatch34(int);
-    unsigned frame_04;
+    unsigned frame;
     int field_08;
     Fighter *fighter_0c;
     Fighter *fighter_10;
     unsigned char reserved_14[0x70];
-    int end_pending_84;
+    int end_pending;
     int phase_88;
-    RoundPostVirtual *post_8c;
+    RoundPostVirtual *post;
     unsigned char reserved_90[0x10];
-    int remaining_continues_a0;
-    unsigned char active_a4;
+    int remaining_continues;
+    unsigned char active;
     void reset_battle_round_471180();
 };
-typedef char ContinueOwner_pending_offset[offsetof(ContinueOwnerRuntimeView,end_pending_84)==0x84?1:-1];
-typedef char ContinueOwner_remaining_offset[offsetof(ContinueOwnerRuntimeView,remaining_continues_a0)==0xa0?1:-1];
-typedef char ContinueOwner_active_offset[offsetof(ContinueOwnerRuntimeView,active_a4)==0xa4?1:-1];
+typedef char ContinueOwner_pending_offset[offsetof(ContinueOwnerRuntimeView,end_pending)==0x84?1:-1];
+typedef char ContinueOwner_remaining_offset[offsetof(ContinueOwnerRuntimeView,remaining_continues)==0xa0?1:-1];
+typedef char ContinueOwner_active_offset[offsetof(ContinueOwnerRuntimeView,active)==0xa4?1:-1];
 } // namespace th105

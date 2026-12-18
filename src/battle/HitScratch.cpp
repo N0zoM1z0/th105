@@ -13,7 +13,7 @@ typedef void (__thiscall *CounterStepCallback)(
     int counter_steps);
 
 struct InfoManagerCounterView {
-    CounterStepCallback *vtable_00;
+    CounterStepCallback *vtable;
 };
 
 } // namespace
@@ -29,7 +29,7 @@ void CollisionContext::reset_hit_exchange_scratch(
     owner->combo_damage = 0;
     owner->combo_limit = 0;
     owner->combo_modifiers = 0;
-    g_info_manager->indexed_entries_16c[
+    g_info_manager->indexed_entries[
         owner->player_index
     ].reset_info_manager_indexed_entry();
 }
@@ -55,7 +55,7 @@ void Fighter::crush_spirit_orbs(char count)
 
             InfoManagerCounterView *manager =
                 reinterpret_cast<InfoManagerCounterView *>(g_info_manager);
-            manager->vtable_00[6](
+            manager->vtable[6](
                 manager,
                 1,
                 player_index,

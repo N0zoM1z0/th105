@@ -19,18 +19,18 @@ public:
 
 private:
     void refresh_character_preview();
-    DesignTextureHandle texture_04;
-    CSprite stand_08;
+    DesignTextureHandle texture;
+    CSprite stand;
     PlayerSlotRecord *player_9c;
-    int character_a0;
+    int character;
     unsigned field_a4;
-    CSprite portrait_a8;
-    CDesignBase design_13c;
-    UiDesignObject *items_170[17];
-    MenuCursorState column_1b4;
+    CSprite portrait;
+    CDesignBase design;
+    UiDesignObject *items[17];
+    MenuCursorState column;
     MenuCursorState row_1c8;
-    GuideOverlay guide_1dc;
-    int item_count_284;
+    GuideOverlay guide;
+    int item_count;
 };
 
 class CProfileKeyConfig : public Menu {
@@ -43,17 +43,17 @@ public:
 private:
     bool capture_key_input();
     PlayerSlotRecord *player_04;
-    CDesignBase design_08;
+    CDesignBase design;
     DesignTextureHandle texture_3c;
     CTile tile_40;
     DesignTextureHandle texture_e4;
     CTile tile_e8;
-    UiDesignObject *objects_18c[4];
-    GuideOverlay guides_19c[2];
-    signed char character_2ec;
-    int keys_2f0[11];
+    UiDesignObject *objects[4];
+    GuideOverlay guides[2];
+    signed char character;
+    int keys[11];
     int field_31c;
-    unsigned char alternate_320;
+    unsigned char alternate;
     int count_324;
     int state_328;
     int input_slot_32c;

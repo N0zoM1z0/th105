@@ -27,10 +27,10 @@ void **CHandleManagerLookupView::lookup_token_417800(
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof(token));
 
-    if (generations_028.size() <= token.slot_00
-        || generations_028[token.slot_00] != token.generation_02)
+    if (generations.size() <= token.slot_00
+        || generations[token.slot_00] != token.generation_02)
         return 0;
-    return stable_resource_slots_018.at(token.slot_00);
+    return stable_resource_slots.at(token.slot_00);
 }
 
 } // namespace th105

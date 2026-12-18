@@ -25,9 +25,9 @@ typedef char CheckSubMatchSize[sizeof(RegexSubMatch)==20?1:-1];
 typedef char CheckMatchesSize[sizeof(EndpointMatches)==56?1:-1];
 struct ConnectMainConfig {
     unsigned char unknown_00[0x38];
-    unsigned server_port_38;
-    unsigned short address_3c[4];
-    unsigned remote_port_44;
+    unsigned server_port;
+    unsigned short address[4];
+    unsigned remote_port;
 };
 class ConnectMainStateView : public Menu {
 public:
@@ -48,14 +48,14 @@ bool ConnectMainStateView::update_main_state()
         field<signed char>(9)=0;
         switch(field<MenuCursorState>(0x3bc).selection) {
         case 0:
-            field<unsigned>(0x428)=field<ConnectMainConfig *>(0xc48)->server_port_38;
+            field<unsigned>(0x428)=field<ConnectMainConfig *>(0xc48)->server_port;
             field<signed char>(8)=1;
             reset_host_editor();
             break;
         case 1:
             for(int i=0;i<4;++i)
-                field<unsigned short>(0x420+2*i)=field<ConnectMainConfig *>(0xc48)->address_3c[i];
-            field<unsigned>(0x428)=field<ConnectMainConfig *>(0xc48)->remote_port_44;
+                field<unsigned short>(0x420+2*i)=field<ConnectMainConfig *>(0xc48)->address[i];
+            field<unsigned>(0x428)=field<ConnectMainConfig *>(0xc48)->remote_port;
             field<signed char>(8)=2;
             begin_endpoint_edit();
             break;

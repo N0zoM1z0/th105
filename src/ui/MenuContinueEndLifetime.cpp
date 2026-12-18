@@ -10,17 +10,17 @@ namespace th105 {
 
 struct ContinueOwnerView {
     unsigned char unknown_000[0xa4];
-    unsigned char active_a4;
+    unsigned char active;
 };
 
 void refresh_continue_network_state();
 
 CMenuContinue::CMenuContinue(void *owner) : owner_3c(owner)
 {
-    design_08.load(menu_continue_design_path);
+    design.load(menu_continue_design_path);
     ContinueOwnerView *owner_view = static_cast<ContinueOwnerView *>(owner);
-    if (owner_view->active_a4 == 0) {
-        if (get_game_config()->continue_flag_71 != 0)
+    if (owner_view->active == 0) {
+        if (get_game_config()->continue_flag != 0)
             refresh_continue_network_state();
         else {
             state_04 = 0;
@@ -32,12 +32,12 @@ CMenuContinue::CMenuContinue(void *owner) : owner_3c(owner)
 
 CMenuContinue::~CMenuContinue()
 {
-    design_08.virtual_cleanup();
+    design.virtual_cleanup();
 }
 
 CMenuEnd::CMenuEnd(void *owner) : owner_3c(owner)
 {
-    design_08.load(menu_end_design_path);
+    design.load(menu_end_design_path);
     state_04 = 0;
     initialize_runtime_4404f0();
     hide_profile_message_43f8d0();
@@ -48,7 +48,7 @@ CMenuEnd::CMenuEnd(void *owner) : owner_3c(owner)
 CMenuEnd::~CMenuEnd()
 {
     g_profile_network_pair = 0;
-    design_08.virtual_cleanup();
+    design.virtual_cleanup();
 }
 
 } // namespace th105

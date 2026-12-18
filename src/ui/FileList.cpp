@@ -19,20 +19,20 @@ CFileList::~CFileList()
 
 int CFileList::item_count() const
 {
-    return rows_004.size();
+    return rows.size();
 }
 
 void CFileList::render_item(float x, float y, unsigned int index)
 {
-    if (index >= rows_004.size())
+    if (index >= rows.size())
         return;
-    render_items_040[index >> 4].render(x, y, 0, index & 15);
+    render_items[index >> 4].render(x, y, 0, index & 15);
 }
 
 bool CFileList::contains(const std::string *value) const
 {
-    for (std::deque<std::string>::const_iterator it = rows_004.begin();
-         it != rows_004.end(); ++it) {
+    for (std::deque<std::string>::const_iterator it = rows.begin();
+         it != rows.end(); ++it) {
         if (_stricmp(it->c_str(), value->c_str()) == 0)
             return true;
     }
@@ -41,11 +41,11 @@ bool CFileList::contains(const std::string *value) const
 
 void CFileList::shutdown()
 {
-    for (unsigned int i = 0; i < handles_02c.size(); ++i)
-        g_title_resource_manager.release_title_resource_handle(handles_02c[i]);
-    render_items_040.clear();
-    rows_004.clear();
-    handles_02c.clear();
+    for (unsigned int i = 0; i < handles.size(); ++i)
+        g_title_resource_manager.release_title_resource_handle(handles[i]);
+    render_items.clear();
+    rows.clear();
+    handles.clear();
 }
 
 void CFileList::trim_item_text(std::string *value)
@@ -77,19 +77,19 @@ unsigned int CFileList::format_item(
 
 int CFileList::find_row(const std::string *value) const
 {
-    std::deque<std::string>::const_iterator current = rows_004.begin();
-    for (; current != rows_004.end(); ++current) {
+    std::deque<std::string>::const_iterator current = rows.begin();
+    for (; current != rows.end(); ++current) {
         if (_stricmp(current->c_str(), value->c_str()) == 0)
-            return current - rows_004.begin();
+            return current - rows.begin();
     }
     return -1;
 }
 
 std::string *CFileList::row_at(unsigned int index)
 {
-    if (index >= rows_004.size())
+    if (index >= rows.size())
         return 0;
-    return &rows_004[index];
+    return &rows[index];
 }
 
 unsigned char CFileList::row_is_directory(unsigned int index)
@@ -101,13 +101,13 @@ unsigned char CFileList::row_is_directory(unsigned int index)
 
 void CFileList::enter_directory(unsigned int index)
 {
-    if (index < rows_004.size() && flags_018[index])
-        directory_08c.append("/" + rows_004[index]);
+    if (index < rows.size() && flags_018[index])
+        directory_08c.append("/" + rows[index]);
 }
 
 void CFileList::populate()
 {
-    rows_004.clear();
+    rows.clear();
     flags_018.clear();
 
     WIN32_FIND_DATAA find_data;
@@ -122,7 +122,7 @@ void CFileList::populate()
                     strcmp(find_data.cFileName, "..") != 0) {
                     unsigned char directory = 1;
                     flags_018.push_back(directory);
-                    rows_004.push_back(std::string(find_data.cFileName));
+                    rows.push_back(std::string(find_data.cFileName));
                 }
             } while (FindNextFileA(find, &find_data));
             FindClose(find);
@@ -135,7 +135,7 @@ void CFileList::populate()
                 if ((find_data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0) {
                     unsigned char directory = 0;
                     flags_018.push_back(directory);
-                    rows_004.push_back(std::string(find_data.cFileName));
+                    rows.push_back(std::string(find_data.cFileName));
                 }
             } while (FindNextFileA(find, &find_data));
         }
@@ -147,7 +147,7 @@ void CFileList::populate()
             return;
         do {
             if ((find_data.dwFileAttributes & FILE_ATTRIBUTE_DIRECTORY) == 0)
-                rows_004.push_back(std::string(find_data.cFileName));
+                rows.push_back(std::string(find_data.cFileName));
         } while (FindNextFileA(find, &find_data));
         FindClose(find);
     }

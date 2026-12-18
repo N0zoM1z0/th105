@@ -8,9 +8,9 @@ namespace th105 {
 struct NetworkImportPeer { unsigned char reserved[4]; unsigned char value_004; };
 struct ClientImportSlot {
     unsigned int value_000;
-    unsigned char reserved_004, tag_005, reserved_006[2];
-    std::deque<short> queue_008;
-    NetworkImportPeer *peer_01c;
+    unsigned char reserved_004, tag, reserved_006[2];
+    std::deque<short> queue;
+    NetworkImportPeer *peer;
 };
 class ScopedClientStateLock {
 public:
@@ -49,16 +49,16 @@ void ClientImportView::import_snapshot(const NetworkAckInfoPacket40 *packet)
 {
     ScopedClientStateLock scope(&critical_25c);
     if (mode_6e0 == 1) {
-        if (sequence_6b8 != packet->sequence_03c) {
+        if (sequence_6b8 != packet->sequence) {
             set_state(3);
-            sequence_6b8 = packet->sequence_03c;
+            sequence_6b8 = packet->sequence;
             value_6bc = 0;
             value_6c0 = 0;
             for (int i = 0; i < 2; ++i) {
                 slots_214[i].value_000 = packet->value_008[i];
-                slots_214[i].tag_005 = packet->status_00a[i];
-                slots_214[i].queue_008 = packet->values_00c[i];
-                slots_214[i].peer_01c->value_004 = packet->peer_034[i];
+                slots_214[i].tag = packet->status_00a[i];
+                slots_214[i].queue = packet->values_00c[i];
+                slots_214[i].peer->value_004 = packet->peer_034[i];
             }
             flag_210 = packet->tail_036;
             flag_211 = packet->tail_037;
@@ -66,13 +66,13 @@ void ClientImportView::import_snapshot(const NetworkAckInfoPacket40 *packet)
         }
     } else {
         slots_214[0].value_000 = packet->value_008[0];
-        slots_214[0].tag_005 = packet->status_00a[0];
+        slots_214[0].tag = packet->status_00a[0];
         slots_214[1].value_000 = packet->value_008[1];
-        slots_214[1].tag_005 = packet->status_00a[1];
-        slots_214[0].queue_008 = packet->values_00c[0];
-        slots_214[0].peer_01c->value_004 = packet->peer_034[0];
+        slots_214[1].tag = packet->status_00a[1];
+        slots_214[0].queue = packet->values_00c[0];
+        slots_214[0].peer->value_004 = packet->peer_034[0];
         reinterpret_cast<PlayerSlotRecord *>(get_player_slot_record(0))->copy_deck(
-            reinterpret_cast<std::deque<unsigned short> *>(&slots_214[1].queue_008), slots_214[1].value_000);
+            reinterpret_cast<std::deque<unsigned short> *>(&slots_214[1].queue), slots_214[1].value_000);
         flag_210 = packet->tail_036;
         flag_211 = packet->tail_037;
         value_254 = packet->tail_038;

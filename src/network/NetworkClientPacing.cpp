@@ -54,14 +54,14 @@ bool ClientPacingView::advance_frame()
         if (limit_6c0 > 0) {
             BattleInputGate *peer = input_gate_6b4;
             peer->lock_124.enter();
-            unsigned int remote_count = peer->input_104->controls_3c.live_count_10;
+            unsigned int remote_count = peer->input_104->controls.live_count;
             peer->lock_124.leave();
             if (local_frame - remote_count + 30 >= limit_6c0)
                 set_state(3);
         }
         BattleInputGate *peer = input_gate_6b4;
         peer->lock_124.enter();
-        unsigned int remote_count = peer->input_104->controls_3c.live_count_10;
+        unsigned int remote_count = peer->input_104->controls.live_count;
         peer->lock_124.leave();
         if (remote_count > 2) {
             if (pacing_082) {

@@ -4,12 +4,12 @@ namespace th105 {
 
 signed char BattlePhaseBlock::run_scenario_step()
 {
-    return script_068.update();
+    return script.update();
 }
 
 void BattlePhaseBlock::render_scenario()
 {
-    script_068.render();
+    script.render();
 }
 
 } // namespace th105

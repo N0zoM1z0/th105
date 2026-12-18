@@ -18,7 +18,7 @@ struct PairRendererView;
 typedef void (__thiscall *PairRendererCallback)(PairRendererView *renderer);
 
 struct PairRendererView {
-    PairRendererCallback *vtable_00;
+    PairRendererCallback *vtable;
 };
 
 extern EventEffectStateData *g_event_effect_state;
@@ -54,7 +54,7 @@ void BattleController::initialize_battle_fighter_pair_46a490()
 
     result_84 = zero;
     g_pair_state = zero;
-    frame_counter_04 = zero;
+    frame_counter = zero;
     *reinterpret_cast<int *>(unknown_08) = zero;
     std::memset(
         stage_surface_heights,
@@ -62,12 +62,12 @@ void BattleController::initialize_battle_fighter_pair_46a490()
         sizeof(stage_surface_heights));
 
     PairRendererView *renderer = reinterpret_cast<PairRendererView *>(g_info_manager);
-    renderer->vtable_00[3](renderer);
+    renderer->vtable[3](renderer);
 
     g_event_effect_state->reset_runtime_state_469f40();
 
     g_weather_timer = static_cast<short>(zero);
-    reinterpret_cast<PairEmbeddedModeView *>(&frame_counter_04)
+    reinterpret_cast<PairEmbeddedModeView *>(&frame_counter)
         ->set_weather(16, 1);
 
     g_pair_input_state->reset();

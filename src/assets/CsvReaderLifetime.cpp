@@ -2,18 +2,18 @@ namespace th105 {
 
 struct CsvReaderLifetimeView {
     unsigned unknown_00;
-    void *row_map_04;
-    unsigned row_map_capacity_08;
-    unsigned row_start_0c;
-    unsigned row_count_10;
-    unsigned outer_iterator_aux_14;
-    CsvReaderLifetimeView *outer_iterator_owner_18;
-    unsigned outer_row_position_1c;
-    unsigned inner_iterator_aux_20;
-    void *current_row_24;
-    unsigned current_field_position_28;
-    unsigned char parser_comment_2c;
-    unsigned char parser_quote_2d;
+    void *row_map;
+    unsigned row_map_capacity;
+    unsigned row_start;
+    unsigned row_count;
+    unsigned outer_iterator_aux;
+    CsvReaderLifetimeView *outer_iterator_owner;
+    unsigned outer_row_position;
+    unsigned inner_iterator_aux;
+    void *current_row;
+    unsigned current_field_position;
+    unsigned char parser_comment;
+    unsigned char parser_quote;
     unsigned char reserved_2e[2];
 
     ~CsvReaderLifetimeView() throw();

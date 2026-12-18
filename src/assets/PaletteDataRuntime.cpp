@@ -13,22 +13,22 @@ struct BitmapFileHeader14 {
     unsigned int size_02;
     unsigned short reserved1_06;
     unsigned short reserved2_08;
-    unsigned int bits_offset_0a;
+    unsigned int bits_offset;
 };
 #pragma pack(pop)
 
 struct BitmapInfoHeader40 {
-    unsigned int header_size_00;
-    int width_04;
-    int height_08;
-    unsigned short planes_0c;
-    unsigned short bit_count_0e;
-    unsigned int compression_10;
-    unsigned int image_size_14;
-    int x_pels_18;
-    int y_pels_1c;
-    unsigned int colors_used_20;
-    unsigned int colors_important_24;
+    unsigned int header_size;
+    int width;
+    int height;
+    unsigned short planes;
+    unsigned short bit_count;
+    unsigned int compression;
+    unsigned int image_size;
+    int x_pels;
+    int y_pels;
+    unsigned int colors_used;
+    unsigned int colors_important;
 };
 
 struct PaletteSourceColor {
@@ -63,7 +63,7 @@ bool PaletteDataView::load_bmp_palette(
 
     BitmapInfoHeader40 info;
     reader->read(&info, sizeof(info));
-    if (info.bit_count_0e != 8)
+    if (info.bit_count != 8)
         return false;
 
     PaletteSourceColor source[256];

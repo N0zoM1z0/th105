@@ -35,9 +35,9 @@ public:
     void release_handle(unsigned handle_token);
 
     std::vector<ObjectType *> slots_04;
-    std::vector<unsigned> generations_14;
-    std::list<unsigned> free_slots_24;
-    unsigned generation_counter_30;
+    std::vector<unsigned> generations;
+    std::list<unsigned> free_slots;
+    unsigned generation_counter;
     th105::CriticalSectionWrapper lock_34;
 };
 
@@ -55,15 +55,15 @@ public:
         void (BaseObjectType::*method)(signed char), signed char value);
     void invoke_each(void (BaseObjectType::*method)(int), int value);
 
-    CHandleManagerEx<ObjectType> handle_pool_04;
-    th105::CollisionList linked_objects_54;
+    CHandleManagerEx<ObjectType> handle_pool;
+    th105::CollisionList linked_objects;
 };
 
 
 #ifndef TH105_TOBJECT_MANAGER_BASE_DECLARATIONS_ONLY
 template <typename ObjectType, typename BaseObjectType>
 TObjectManagerBase<ObjectType, BaseObjectType>::TObjectManagerBase()
-    : handle_pool_04(), linked_objects_54()
+    : handle_pool(), linked_objects()
 {
 }
 
@@ -82,6 +82,6 @@ typedef TObjectManagerBase<SakuyaObject, CharacterObject>
 typedef char SakuyaTObjectManagerBase_size_must_be_0x60[
     sizeof(SakuyaTObjectManagerBase) == 0x60 ? 1 : -1];
 typedef char SakuyaTObjectManagerBase_pool_offset_must_be_0x04[
-    offsetof(SakuyaTObjectManagerBase, handle_pool_04) == 0x04 ? 1 : -1];
+    offsetof(SakuyaTObjectManagerBase, handle_pool) == 0x04 ? 1 : -1];
 typedef char SakuyaTObjectManagerBase_list_offset_must_be_0x54[
-    offsetof(SakuyaTObjectManagerBase, linked_objects_54) == 0x54 ? 1 : -1];
+    offsetof(SakuyaTObjectManagerBase, linked_objects) == 0x54 ? 1 : -1];

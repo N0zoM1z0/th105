@@ -24,30 +24,30 @@ struct DeckUpdateMenuView {
 struct DeckUpdatePlayerView {
     void save_to_profile(const char *path);
 };
-#define SPELL_INDEX(index) reinterpret_cast<DeckUpdateIteratorDeque &>(filtered_3cc)[index]
+#define SPELL_INDEX(index) reinterpret_cast<DeckUpdateIteratorDeque &>(filtered)[index]
 #define MENU_VIEW reinterpret_cast<DeckUpdateMenuView *>(this)
 #define PLAYER_VIEW reinterpret_cast<DeckUpdatePlayerView *>(player_04)
 
 bool CProfileDeckEdit::update()
 {
     for (int i = 0; i < 4; ++i) {
-        guides_410[i].update();
-        guides_410[i].visible = false;
+        guides[i].update();
+        guides[i].visible = false;
     }
     if (flags_40c[1]) {
-        guides_410[3].visible = true;
+        guides[3].visible = true;
         if (MENU_VIEW->update_confirmation_43f870())
             flags_40c[1] = 0;
         return true;
     }
     if (flags_40c[2]) {
-        guides_410[2].visible = true;
+        guides[2].visible = true;
         switch (MENU_VIEW->update_message_43f6e0()) {
         case 2:
             flags_40c[2] = 0;
             return true;
         case 3:
-            if (total_3e1 != 20) {
+            if (total != 20) {
                 show_profile_result("\x83\x66\x83\x62\x83\x4c\x82\xaa\x32\x30\x96\x87\x82\xc5\x82\xcd\x82\xa0\x82\xe8\x82\xdc\x82\xb9\x82\xf1");
                 flags_40c[1] = 1;
                 flags_40c[2] = 0;
@@ -63,13 +63,13 @@ bool CProfileDeckEdit::update()
             return true;
         }
     }
-    ProfileDeckCountMap::iterator count = counts_3c0.find(
+    ProfileDeckCountMap::iterator count = counts.find(
         static_cast<short>(static_cast<unsigned short>(SPELL_INDEX(cursor_3e4.selection)->first)));
     if (g_active_menu_input->hold.buttons[0] == 1) {
         if (available_count_for_index_448df0(cursor_3e4.selection)) {
             dispatch_indexed_event(40);
             flags_40c[3] = !flags_40c[3];
-        } else if (count != counts_3c0.end() && count->second) {
+        } else if (count != counts.end() && count->second) {
             dispatch_indexed_event(40);
             flags_40c[3] = !flags_40c[3];
         }
@@ -83,33 +83,33 @@ bool CProfileDeckEdit::update()
         }
     }
     if (flags_40c[3]) {
-        guides_410[1].visible = true;
+        guides[1].visible = true;
         if (g_active_menu_input->hold.horizontal == 1 || g_active_menu_input->hold.vertical == -1) {
             dispatch_indexed_event(39);
-            if (count == counts_3c0.end()) {
-                counts_3c0.insert(std::make_pair(
+            if (count == counts.end()) {
+                counts.insert(std::make_pair(
                     static_cast<short>(SPELL_INDEX(cursor_3e4.selection)->first), static_cast<signed char>(0)));
-                count = counts_3c0.find(static_cast<short>(static_cast<unsigned short>(SPELL_INDEX(cursor_3e4.selection)->first)));
+                count = counts.find(static_cast<short>(static_cast<unsigned short>(SPELL_INDEX(cursor_3e4.selection)->first)));
             }
             if (count->second < available_count_for_index_448df0(cursor_3e4.selection) && count->second < 4) {
                 ++count->second;
-                ++total_3e1;
+                ++total;
             }
         } else if (g_active_menu_input->hold.horizontal == -1 || g_active_menu_input->hold.vertical == 1) {
             dispatch_indexed_event(39);
-            if (count != counts_3c0.end() && count->second > 0) {
+            if (count != counts.end() && count->second > 0) {
                 --count->second;
-                --total_3e1;
+                --total;
             }
         }
     } else {
         if (is_menu_initial_press(59, 0, 0, 0)) {
-            for (ProfileDeckCountMap::iterator item = counts_3c0.begin(); item != counts_3c0.end(); ++item)
+            for (ProfileDeckCountMap::iterator item = counts.begin(); item != counts.end(); ++item)
                 item->second = 0;
-            total_3e1 = 0;
+            total = 0;
             dispatch_indexed_event(41);
         }
-        guides_410[0].visible = true;
+        guides[0].visible = true;
         if (cursor_3e4.update()) {
             if (available_count_for_index_448df0(cursor_3e4.selection))
                 MENU_VIEW->show_spell_record_448b40(&SPELL_INDEX(cursor_3e4.selection)->second);

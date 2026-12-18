@@ -84,7 +84,7 @@ void CBattleManager::render_battle()
 {
     CBattleManagerBase::render_battle();
     if (phase_88 == 5 || phase_88 == 6)
-        phase_object_8c.render();
+        phase_object.render();
 }
 
 int CBattleManager::run_pipeline_and_transition_472d80()
@@ -93,7 +93,7 @@ int CBattleManager::run_pipeline_and_transition_472d80()
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();
     run_post_update_callbacks_and_global_state(this);
-    if (frame_counter_04 > 60) {
+    if (frame_counter > 60) {
         play_bgm(0);
         transition_slot_34(1);
     }
@@ -108,7 +108,7 @@ int CBattleManager::run_reset_pipeline_472dc0()
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();
     run_post_update_callbacks_and_global_state(this);
-    if (pending_08 != 0)
+    if (pending != 0)
         transition_slot_34(2);
     return 0;
 }
@@ -127,10 +127,10 @@ int CBattleManager::run_full_pipeline_471630()
 
 int CBattleManager::run_120_frame_pipeline_472e10()
 {
-    unsigned frame = frame_counter_04;
+    unsigned frame = frame_counter;
     if (frame > 120 || (static_cast<unsigned char>(frame) & 3) == 0) {
         pre_reset_slot_40();
-        if (frame_counter_04 > 120)
+        if (frame_counter > 120)
             reset_fighter_fields_6bc_728(this);
         run_global_action_owned_phase_view();
         if (fighter_0c->unknown_4ec == 0 || fighter_10->unknown_4ec == 0)
@@ -146,10 +146,10 @@ int CBattleManager::run_120_frame_pipeline_472e10()
 
 int CBattleManager::run_180_frame_pipeline_472ea0()
 {
-    unsigned frame = frame_counter_04;
+    unsigned frame = frame_counter;
     if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
         pre_reset_slot_40();
-        if (frame_counter_04 >= 180)
+        if (frame_counter >= 180)
             reset_fighter_fields_6b4_728(this);
         run_global_action_owned_phase_view();
         reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
@@ -157,7 +157,7 @@ int CBattleManager::run_180_frame_pipeline_472ea0()
         run_global_position_status_timer_phase_view();
     }
     run_post_update_callbacks_and_global_state(this);
-    if (frame_counter_04 > 300) {
+    if (frame_counter > 300) {
         unsigned option = get_session_setup_option();
         if (option == 2)
             return option;
@@ -175,7 +175,7 @@ int CBattleManager::run_info_phase_pipeline_472f10()
         reinterpret_cast<InfoManagerPhaseCounter494View *>(g_info_manager)
             ->counter_494 += 1;
     }
-    if (phase_object_8c.update() <= 0)
+    if (phase_object.update() <= 0)
         transition_slot_34(6);
     run_global_action_owned_phase_view();
     resolve_fighter_body_collision();

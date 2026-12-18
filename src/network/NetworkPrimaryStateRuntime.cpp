@@ -35,15 +35,15 @@ public:
     ScenePacket0C packet_064;
     ScenePacket0C packet_070;
     unsigned short current_07c;
-    unsigned short previous_07e;
-    signed char adaptive_080;
+    unsigned short previous;
+    signed char adaptive;
     signed char delay_081;
-    unsigned char phase_082;
-    unsigned char cooldown_083;
-    unsigned int ahead_084;
-    unsigned int behind_088;
-    unsigned int combined_08c;
-    InputPacket24 input_packet_090;
+    unsigned char phase;
+    unsigned char cooldown;
+    unsigned int ahead;
+    unsigned int behind;
+    unsigned int combined;
+    InputPacket24 input_packet;
     unsigned char reserved_0b4[0x28];
     CriticalSectionWrapper critical_0dc;
     unsigned char reserved_0f8[0x78];
@@ -63,9 +63,9 @@ public:
     unsigned char reserved_254[8];
     CriticalSectionWrapper critical_25c;
     unsigned char reserved_278[0x12e];
-    unsigned char pending_3a6;
+    unsigned char pending;
     unsigned char reserved_3a7[0x0d];
-    NetworkWinsockSendClientView send_3b4;
+    NetworkWinsockSendClientView send;
     unsigned char buffer_5b4[0x50];
 };
 
@@ -74,12 +74,12 @@ unsigned char CNetworkClientPrimaryStateView::sync_peer_state(
 {
     CriticalSectionWrapper *lock = &critical_048;
     lock->enter();
-    const bool same = packet_064.payload_008[0] == value;
-    packet_070.payload_008[0] = value;
+    const bool same = packet_064.payload[0] == value;
+    packet_070.payload[0] = value;
     if (!same) {
         ScenePacket0C *packet = &packet_070;
         unsigned char *buffer = buffer_5b4;
-        send_3b4.send_client(
+        send.send_client(
             buffer,
             packet->serialize(buffer),
             0x50,
@@ -88,9 +88,9 @@ unsigned char CNetworkClientPrimaryStateView::sync_peer_state(
         return 0;
     }
 
-    if (input_packet_090.tag_00c != value) {
+    if (input_packet.tag_00c != value) {
         reset_state();
-        input_packet_090.tag_00c = packet_070.payload_008[0];
+        input_packet.tag_00c = packet_070.payload[0];
     }
     lock->leave();
 
@@ -108,17 +108,17 @@ void CNetworkClientPrimaryStateView::publish_input_value()
 {
     CriticalSectionWrapper *lock = &critical_048;
     lock->enter();
-    if (input_packet_090.values_010.size() != 0) {
+    if (input_packet.values_010.size() != 0) {
         unsigned short value = input_208->resolved_mask;
-        input_packet_090.values_010[0] = static_cast<short>(value & 0x3ff);
+        input_packet.values_010[0] = static_cast<short>(value & 0x3ff);
     } else {
         unsigned short value = input_208->resolved_mask;
-        input_packet_090.values_010.push_back(static_cast<short>(value & 0x3ff));
+        input_packet.values_010.push_back(static_cast<short>(value & 0x3ff));
     }
 
-    NetworkPacketBase8 *packet = &input_packet_090;
+    NetworkPacketBase8 *packet = &input_packet;
     unsigned char *buffer = buffer_5b4;
-    send_3b4.send_client(
+    send.send_client(
         buffer,
         packet->serialize(buffer),
         0x50,
@@ -135,22 +135,22 @@ public:
     ScenePacket0C packet_064;
     ScenePacket0C packet_070;
     unsigned short current_07c;
-    unsigned short previous_07e;
-    signed char adaptive_080;
+    unsigned short previous;
+    signed char adaptive;
     signed char delay_081;
-    unsigned char phase_082;
-    unsigned char cooldown_083;
-    unsigned int ahead_084;
-    unsigned int behind_088;
-    unsigned int combined_08c;
-    InputPacket24 input_packet_090;
+    unsigned char phase;
+    unsigned char cooldown;
+    unsigned int ahead;
+    unsigned int behind;
+    unsigned int combined;
+    InputPacket24 input_packet;
     unsigned char reserved_0b4[0x1c];
     unsigned char reserved_0d0[0x0c];
     CriticalSectionWrapper critical_0dc;
     unsigned char reserved_0f8[0x78];
     unsigned int available_170;
     unsigned char reserved_174[0x240];
-    NetworkWinsockSendClientView send_3b4;
+    NetworkWinsockSendClientView send;
     unsigned char buffer_5b4[0x50];
 };
 
@@ -159,12 +159,12 @@ unsigned char CNetworkServerPrimaryStateView::sync_peer_state(
 {
     CriticalSectionWrapper *lock = &critical_048;
     lock->enter();
-    const bool same = value == packet_070.payload_008[0];
-    packet_064.payload_008[0] = value;
+    const bool same = value == packet_070.payload[0];
+    packet_064.payload[0] = value;
     if (!same) {
         ScenePacket0C *packet = &packet_064;
         unsigned char *buffer = buffer_5b4;
-        send_3b4.send_server(
+        send.send_server(
             0,
             buffer,
             packet->serialize(buffer),
@@ -174,16 +174,16 @@ unsigned char CNetworkServerPrimaryStateView::sync_peer_state(
         return 0;
     }
 
-    if (input_packet_090.tag_00c != value) {
+    if (input_packet.tag_00c != value) {
         reset_state();
-        input_packet_090.tag_00c = packet_064.payload_008[0];
+        input_packet.tag_00c = packet_064.payload[0];
     }
     lock->leave();
 
     critical_0dc.enter();
     unsigned int available = available_170;
     critical_0dc.leave();
-    if (available < static_cast<unsigned int>(adaptive_080)) {
+    if (available < static_cast<unsigned int>(adaptive)) {
         slot_07();
         return 0;
     }
@@ -193,14 +193,14 @@ unsigned char CNetworkServerPrimaryStateView::sync_peer_state(
 } // namespace th105
 
 typedef char NetworkResolvedInputMaskOffset[offsetof(th105::CInputManagerEx,resolved_mask)==0x62?1:-1];
-typedef char NetworkClientInputPacketOffset[offsetof(th105::CNetworkClientPrimaryStateView,input_packet_090)==0x90?1:-1];
-typedef char NetworkServerInputPacketOffset[offsetof(th105::CNetworkServerPrimaryStateView,input_packet_090)==0x90?1:-1];
+typedef char NetworkClientInputPacketOffset[offsetof(th105::CNetworkClientPrimaryStateView,input_packet)==0x90?1:-1];
+typedef char NetworkServerInputPacketOffset[offsetof(th105::CNetworkServerPrimaryStateView,input_packet)==0x90?1:-1];
 typedef char NetworkClientPacketFollowingLockOffset[offsetof(th105::CNetworkClientPrimaryStateView,critical_0dc)==0xdc?1:-1];
 typedef char NetworkServerPacketFollowingLockOffset[offsetof(th105::CNetworkServerPrimaryStateView,critical_0dc)==0xdc?1:-1];
 typedef char NetworkClientScenePacketOffset[offsetof(th105::CNetworkClientPrimaryStateView,packet_064)==0x64?1:-1];
 typedef char NetworkServerScenePacketOffset[offsetof(th105::CNetworkServerPrimaryStateView,packet_070)==0x70?1:-1];
 
-typedef char NetworkClientStateSenderOffset[offsetof(th105::CNetworkClientPrimaryStateView,send_3b4)==0x3b4?1:-1];
-typedef char NetworkServerStateSenderOffset[offsetof(th105::CNetworkServerPrimaryStateView,send_3b4)==0x3b4?1:-1];
+typedef char NetworkClientStateSenderOffset[offsetof(th105::CNetworkClientPrimaryStateView,send)==0x3b4?1:-1];
+typedef char NetworkServerStateSenderOffset[offsetof(th105::CNetworkServerPrimaryStateView,send)==0x3b4?1:-1];
 typedef char NetworkClientStateBufferOffset[offsetof(th105::CNetworkClientPrimaryStateView,buffer_5b4)==0x5b4?1:-1];
 typedef char NetworkServerStateBufferOffset[offsetof(th105::CNetworkServerPrimaryStateView,buffer_5b4)==0x5b4?1:-1];

@@ -95,7 +95,7 @@ struct TitleDesignResource {
 
     void **vtable;
     unsigned char reserved_04[0x1C];
-    UiDesignTree object_tree_20;
+    UiDesignTree object_tree;
 
     TitleDesignResource();
     ~TitleDesignResource();
@@ -105,8 +105,8 @@ struct TitleDesignResource {
     __forceinline void find_object_into(UiDesignObject **result, int object_id)
     {
         unsigned int key = object_id;
-        UiDesignTreeIterator found = object_tree_20.find(&key);
-        UiDesignTree &tree = object_tree_20;
+        UiDesignTreeIterator found = object_tree.find(&key);
+        UiDesignTree &tree = object_tree;
         UiDesignTreeNode *head = tree.head;
 
         if (found.owner == 0 || found.owner != &tree)
@@ -126,11 +126,11 @@ struct TitleDesignResource {
     __forceinline UiDesignObject *find_object(int object_id)
     {
         unsigned int key = object_id;
-        UiDesignTreeIterator found = object_tree_20.find(&key);
+        UiDesignTreeIterator found = object_tree.find(&key);
 
-        if (found.owner == 0 || found.owner != &object_tree_20)
+        if (found.owner == 0 || found.owner != &object_tree)
             _invalid_parameter_noinfo();
-        if (found.node == object_tree_20.head)
+        if (found.node == object_tree.head)
             return 0;
         if (found.owner == 0)
             _invalid_parameter_noinfo();

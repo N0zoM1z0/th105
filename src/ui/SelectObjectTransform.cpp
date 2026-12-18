@@ -3,8 +3,8 @@
 namespace th105 {
 void AnimationSpriteFrameView::prepare_select_transform()
 {
-    const float &pivot_x = static_cast<short>(frame_150->pivot_x_bits_04);
-    const float &pivot_y = static_cast<short>(frame_150->pivot_y_bits_06);
+    const float &pivot_x = static_cast<short>(frame_150->pivot_x_bits);
+    const float &pivot_y = static_cast<short>(frame_150->pivot_y_bits);
     sprite_state.sprite.reset_transform();
     sprite_state.sprite.translate(
         static_cast<float>(-sprite_state.facing) * pivot_x, -pivot_y, 0.0f);

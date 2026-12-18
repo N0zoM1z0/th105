@@ -20,10 +20,10 @@ void BgmLoadManagerView::release(unsigned handle)
     __declspec(align(8)) ResourceHandleToken token;
     memcpy(&token, &handle, sizeof(token));
     unsigned short slot = token.slot_00;
-    if (generations_14[slot] == token.generation_02) {
-        generations_14[slot] = 0;
-        streams_04.at(slot)->~BgmStreamRuntime();
-        free_24.push_back(slot);
+    if (generations[slot] == token.generation_02) {
+        generations[slot] = 0;
+        streams.at(slot)->~BgmStreamRuntime();
+        free.push_back(slot);
     }
     LeaveCriticalSection(&lock_34.critical_section_04);
 }
@@ -34,10 +34,10 @@ void run_bgm_loading_worker()
     std::list<BgmHandleResult> &retired = g_bgm_service.retired_a0;
     std::list<BgmHandleResult> &active = g_bgm_service.active_88;
     std::list<BgmHandleResult> &pending = g_bgm_service.pending_94;
-    while (g_bgm_service.running_18) {
-        WaitForSingleObject(g_bgm_service.loading_event_14, 0xffffffffUL);
+    while (g_bgm_service.running) {
+        WaitForSingleObject(g_bgm_service.loading_event, 0xffffffffUL);
         while (!pending.empty()) {
-            WaitForSingleObject(g_bgm_service.loading_event_14, 1);
+            WaitForSingleObject(g_bgm_service.loading_event, 1);
             BgmStreamRuntime *stream = g_bgm_service.manager_38.lookup(
                 pending.front().value);
             if (stream) {
@@ -54,15 +54,15 @@ void run_bgm_loading_worker()
             pending.pop_front();
         }
         while (!retired.empty()) {
-            WaitForSingleObject(g_bgm_service.loading_event_14, 1);
+            WaitForSingleObject(g_bgm_service.loading_event, 1);
             g_bgm_service.manager_38.release(retired.front().value);
             retired.pop_front();
         }
     }
 }
 
-typedef char LoadingWorkerEvent[offsetof(BgmLoadServiceView, loading_event_14)==0x14?1:-1];
-typedef char LoadingWorkerRunning[offsetof(BgmLoadServiceView, running_18)==0x18?1:-1];
+typedef char LoadingWorkerEvent[offsetof(BgmLoadServiceView, loading_event)==0x14?1:-1];
+typedef char LoadingWorkerRunning[offsetof(BgmLoadServiceView, running)==0x18?1:-1];
 typedef char LoadingWorkerLock[offsetof(BgmLoadServiceView, lock_1c) +
     offsetof(CriticalSectionWrapper, critical_section_04)==0x20?1:-1];
 typedef char LoadingWorkerManager[offsetof(BgmLoadServiceView, manager_38)==0x38?1:-1];

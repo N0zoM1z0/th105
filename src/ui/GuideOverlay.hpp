@@ -8,11 +8,11 @@ namespace th105 {
 struct GuideOverlay {
     bool visible;
     unsigned char reserved_01[3];
-    DesignTextureHandle texture_04;
+    DesignTextureHandle texture;
     CSprite sprite_08;
-    float scroll_9c;
-    float wrap_width_a0;
-    unsigned char alpha_a4;
+    float scroll;
+    float wrap_width;
+    unsigned char alpha;
     unsigned char reserved_a5[3];
 
     GuideOverlay();

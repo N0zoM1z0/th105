@@ -10,9 +10,9 @@ unsigned char WaveServiceLifetime::release_handle(unsigned token)
 {
     if (!token)
         return false;
-    if (sound_handles_064.lookup_token(token)) {
-        delete *sound_handles_064.lookup_token(token);
-        sound_handles_064.release(token);
+    if (sound_handles.lookup_token(token)) {
+        delete *sound_handles.lookup_token(token);
+        sound_handles.release(token);
         return true;
     }
     return false;

@@ -34,35 +34,35 @@ private:
         return *reinterpret_cast<T *>(reinterpret_cast<unsigned char *>(this) + offset);
     }
 
-    CNetworkBase *network_004;
+    CNetworkBase *network;
     signed char state_008;
-    unsigned char substate_009;
+    unsigned char substate;
     unsigned char reserved_00a[2];
-    TitleDesignResource design_00c;
-    UiDesignObject *items_040[7];
+    TitleDesignResource design;
+    UiDesignObject *items[7];
     unsigned char reserved_05c[4];
     DesignTextureHandle texture_060;
     CTile tile_064;
-    CNumber number_108;
+    CNumber number;
     CSprite sprite_1d4;
     CSprite sprite_268;
     DesignTextureHandle texture_2fc;
     CTile tile_300;
-    std::deque<std::string> rows_3a4;
+    std::deque<std::string> rows;
     unsigned int reserved_3b8;
     MenuCursorState cursor_3bc;
     unsigned char reserved_3d0[0x20];
-    int list_index_3f0;
+    int list_index;
     unsigned char reserved_3f4[4];
     MenuCursorState cursor_3f8;
     MenuCursorState cursor_40c;
-    unsigned short address_parts_420[4];
-    unsigned int port_428;
-    std::string endpoint_42c;
-    wchar_t endpoint_wide_448[260];
+    unsigned short address_parts[4];
+    unsigned int port;
+    std::string endpoint;
+    wchar_t endpoint_wide[260];
     unsigned char reserved_650[0x5F8];
     GameConfig *config_c48;
-    GuideOverlay guides_c4c[8];
+    GuideOverlay guides[8];
 };
 
 typedef char ConnectDequeString_size_must_be_0x14[

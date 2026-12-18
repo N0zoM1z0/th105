@@ -43,7 +43,7 @@ void GlobalBattlePairState::update_first()
         source_08 = 1.0f;
 
     if (enabled_2c)
-        source_00 = scale_20;
+        source_00 = scale;
     else
         source_00 = static_cast<float>((*first_x_44 + *second_x_48) * 0.5);
     if (source_00 > 960.0)
@@ -73,8 +73,8 @@ void GlobalBattlePairState::update_first()
             source_04 = static_cast<float>(scaled_height * -420.0);
     }
 
-    midpoint_x_54 = static_cast<float>((*first_x_44 + *second_x_48) * 0.5);
-    midpoint_y_58 = 0.5f * (*second_y + *first_y);
+    midpoint_x = static_cast<float>((*first_x_44 + *second_x_48) * 0.5);
+    midpoint_y = 0.5f * (*second_y + *first_y);
 }
 
 void GlobalBattlePairState::update_second()
@@ -174,10 +174,10 @@ void GlobalBattlePairState::update_second()
         320.0 / mirrored_14 - (target_30 + mirrored_18));
     source_10 = static_cast<float>(
         420.0 / mirrored_14 - (target_34 + mirrored_1c));
-    viewport_left_5c = -source_0c;
-    viewport_right_64 = static_cast<float>(640.0 / mirrored_14 - source_0c);
-    viewport_top_60 = source_10;
-    viewport_bottom_68 = static_cast<float>(source_10 - 480.0 / mirrored_14);
+    viewport_left = -source_0c;
+    viewport_right = static_cast<float>(640.0 / mirrored_14 - source_0c);
+    viewport_top = source_10;
+    viewport_bottom = static_cast<float>(source_10 - 480.0 / mirrored_14);
 }
 
 void GlobalBattlePairState::copy_roster_metadata(
@@ -229,7 +229,7 @@ void PairInputState::reset()
     value_0c = 0;
     value_10 = 0;
     value_18 = 0;
-    enabled_00 = 1;
+    enabled = 1;
     value_14 = 5;
     value_1c = 3;
     value_20 = 1;
@@ -239,10 +239,10 @@ void PairInputState::reset()
 
 unsigned char FighterPhaseContext::finish_fighter_slot_setup(int slot)
 {
-    if (active_slots_034[slot])
+    if (active_slots[slot])
         return 1;
-    if (owned_slots_028[slot]) {
-        active_slots_034[slot] = 1;
+    if (owned_slots[slot]) {
+        active_slots[slot] = 1;
         reset_slot_state_465040();
         return 1;
     }

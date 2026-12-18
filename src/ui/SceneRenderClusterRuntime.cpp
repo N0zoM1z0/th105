@@ -43,21 +43,21 @@ typedef char SceneInterpolationEntry24_size[
 bool SceneRenderCluster::update_451400()
 {
     field_8c = 0;
-    if (start_tick_04 == 0) {
+    if (start_tick == 0) {
         elapsed_08 = 0;
         load_bgm_source(path_70.c_str());
         play_bgm(0);
-        start_tick_04 = timeGetTime();
+        start_tick = timeGetTime();
     } else {
-        unsigned int delta = timeGetTime() - start_tick_04;
+        unsigned int delta = timeGetTime() - start_tick;
         unsigned int elapsed = (delta + elapsed_08 + 16) >> 1;
         elapsed_08 = elapsed;
-        if (elapsed >= end_time_0c)
+        if (elapsed >= end_time)
             return false;
     }
 
-    for (SceneTimelineEntries::iterator it = values_64.begin();
-         it != values_64.end();) {
+    for (SceneTimelineEntries::iterator it = values.begin();
+         it != values.end();) {
         if (elapsed_08 < it->start_04)
             break;
 
@@ -66,7 +66,7 @@ bool SceneRenderCluster::update_451400()
         } else {
             SceneAnimatedObjectUpdateView *object =
                 reinterpret_cast<SceneAnimatedObjectUpdateView *>(
-                    objects_4c.find(it->object_id_00)->second);
+                    objects.find(it->object_id)->second);
 
             switch (it->type_14) {
             case 3:
@@ -140,15 +140,15 @@ bool SceneRenderCluster::update_451400()
             }
         }
 
-        if (elapsed_08 >= it->end_08)
-            it = values_64.erase(it);
+        if (elapsed_08 >= it->end)
+            it = values.erase(it);
         else
             ++it;
     }
 
-    for (std::list<RenderTimelineEntry>::iterator it = records_58.begin();
-         it != records_58.end(); ++it)
-        it->frame_74 = elapsed_08 / static_cast<unsigned int>(it->duration_78);
+    for (std::list<RenderTimelineEntry>::iterator it = records.begin();
+         it != records.end(); ++it)
+        it->frame = elapsed_08 / static_cast<unsigned int>(it->duration);
 
     return true;
 }

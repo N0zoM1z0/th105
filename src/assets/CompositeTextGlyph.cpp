@@ -28,19 +28,19 @@ extern "C" void __cdecl _invalid_parameter_noinfo();
 
 void *MarkupTokenRing::checked_at(int relative_index)
 {
-    const unsigned end = logical_begin_0c + size_10;
-    if (logical_begin_0c > end)
+    const unsigned end = logical_begin + size_10;
+    if (logical_begin > end)
         _invalid_parameter_noinfo();
 
-    const unsigned absolute_index = logical_begin_0c + relative_index;
-    if (absolute_index > end || absolute_index < logical_begin_0c)
+    const unsigned absolute_index = logical_begin + relative_index;
+    if (absolute_index > end || absolute_index < logical_begin)
         _invalid_parameter_noinfo();
     if (absolute_index >= end)
         _invalid_parameter_noinfo();
 
-    if (capacity_08 > absolute_index)
+    if (capacity > absolute_index)
         return storage_04[absolute_index];
-    return storage_04[absolute_index - capacity_08];
+    return storage_04[absolute_index - capacity];
 }
 
 void CompositeTextureUploadState::draw_text_accent_dot(
@@ -72,7 +72,7 @@ void CompositeTextureUploadState::draw_text_accent_dot(
         - metrics.gmptGlyphOriginY;
 
     if (destination_y + glyph_height >=
-            static_cast<int>(surface_height_148)
+            static_cast<int>(surface_height)
         || destination_y < 0
         || glyph_size == 0) {
         return;
@@ -89,22 +89,22 @@ void CompositeTextureUploadState::draw_text_accent_dot(
         &g_text_glyph_transform);
 
     unsigned *destination =
-        static_cast<unsigned *>(surface_base_140)
+        static_cast<unsigned *>(surface_base)
         + center_x
-        + surface_pitch_dwords_150 * destination_y
+        + surface_pitch_dwords * destination_y
         - (glyph_width >> 1);
     unsigned char *coverage = glyph;
 
     while (glyph_height-- > 0) {
         for (int x = 0; x < glyph_width; ++x) {
-            const unsigned color = active_color_154 != 0
-                ? *active_color_154
-                : fallback_color_164;
+            const unsigned color = active_color != 0
+                ? *active_color
+                : fallback_color;
             *destination++ =
                 color | ((0x0ff00000u * *coverage++) & 0xff000000u);
         }
         coverage += source_stride - glyph_width;
-        destination += surface_pitch_dwords_150 - glyph_width;
+        destination += surface_pitch_dwords - glyph_width;
     }
 
     delete[] glyph;

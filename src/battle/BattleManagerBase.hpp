@@ -30,8 +30,8 @@ struct CBattleManagerBase {
     virtual void update_presentation();
     virtual void pre_reset_slot_40() = 0;
 
-    unsigned frame_counter_04;
-    int pending_08;
+    unsigned frame_counter;
+    int pending;
     Fighter *fighter_0c;
     Fighter *fighter_10;
     unsigned char reserved_14[0x18];

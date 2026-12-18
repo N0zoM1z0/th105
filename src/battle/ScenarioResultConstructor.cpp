@@ -4,7 +4,7 @@
 namespace th105 {
 
 ScenarioResultResource::ScenarioResultResource()
-    : texture_058(0)
+    : texture(0)
 {
     CDesignBase *design = &design_008;
     design->load("data/infoeffect/result/result.dat");
@@ -18,13 +18,13 @@ ScenarioResultResource::ScenarioResultResource()
     primary_03c[3]->enabled_14 = true;
 
     unsigned int loaded;
-    texture_058 = *g_title_resource_manager.load_texture(
+    texture = *g_title_resource_manager.load_texture(
         &loaded, "data/infoeffect/result/rankFont.bmp", 0, 0);
-    tile_05c.set_texture_options(texture_058, 0, 0, 64, 64, 32, 32);
+    tile_05c.set_texture_options(texture, 0, 0, 64, 64, 32, 32);
 
     for (int i = 0; i < 3; ++i) {
         design->find_object(reinterpret_cast<UiDesignObject **>(&secondary_04c[i]), (i + 1) * 10);
-        values_100[i] = 3;
+        values[i] = 3;
     }
     active = 0;
 }

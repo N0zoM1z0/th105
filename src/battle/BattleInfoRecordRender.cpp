@@ -32,7 +32,7 @@ void BattleInfoRecordF8::render_470710(float shift)
             if (mode_00 == 0)
                 x = group_88[index]->x;
             else
-                x = group_88[index]->x - height_ratio_08 * primary_height_04;
+                x = group_88[index]->x - height_ratio_08 * primary_height;
 
             set_sprite_scale(
                 &fighter_18->sequence_controller_55c
@@ -42,7 +42,7 @@ void BattleInfoRecordF8::render_470710(float shift)
             if (mode_00 == 0)
                 x = group_88[index]->x;
             else
-                x = group_88[index]->x - primary_height_04;
+                x = group_88[index]->x - primary_height;
 
             set_sprite_scale(
                 &fighter_18->sequence_controller_55c

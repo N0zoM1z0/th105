@@ -31,16 +31,16 @@ unsigned char ProfileDeckRefreshFacade::reload_common_resources(
 
     TextFontConfig128 config;
     config.set_face(profile_ui_effect_label);
-    config.colors_100[0] = 255;
-    config.colors_100[2] = 255;
-    config.colors_100[4] = 255;
-    config.colors_100[1] = red;
-    config.colors_100[3] = green;
+    config.colors[0] = 255;
+    config.colors[2] = 255;
+    config.colors[4] = 255;
+    config.colors[1] = red;
+    config.colors[3] = green;
     config.height_108 = 14;
     config.weight_10c = 300;
-    config.colors_100[5] = blue;
+    config.colors[5] = blue;
     config.set_spacing(0, 2);
-    config.outline_111 = 1;
+    config.outline = 1;
 
     g_spell_composite_upload_state.configure(&config);
     parse_spell_csv_and_build_card_resources(common_spell_name, common_spell_csv_path,

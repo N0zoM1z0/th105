@@ -7,13 +7,13 @@ template <class Command>
 void CScript::register_command(int command_id, std::string name)
 {
     if (name.compare("") == 0) {
-        if (default_factory_0c != 0)
-            delete default_factory_0c;
-        default_factory_0c = new CCommandFactory<Command>(command_id);
+        if (default_factory != 0)
+            delete default_factory;
+        default_factory = new CCommandFactory<Command>(command_id);
     } else {
         CCommandFactoryBase *factory =
             new CCommandFactory<Command>(command_id);
-        commands_00.insert(
+        commands.insert(
             std::pair<std::string, CCommandFactoryBase *>(name, factory));
     }
 }

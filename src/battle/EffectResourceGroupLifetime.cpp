@@ -4,12 +4,12 @@ namespace th105 {
 
 EffectResourceGroup::EffectResourceGroup()
 {
-    frames_04.clear();
+    frames.clear();
 }
 
 EffectResourceGroup::~EffectResourceGroup()
 {
-    frames_04.clear();
+    frames.clear();
 }
 
 } // namespace th105

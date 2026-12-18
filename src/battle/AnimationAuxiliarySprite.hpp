@@ -28,7 +28,7 @@ struct AuxiliarySpriteRuntimeView {
 
 struct AnimationAuxiliarySpriteOwnerView {
     unsigned char unknown_000[0x130];
-    std::vector<unsigned int> *texture_handles_130;
+    std::vector<unsigned int> *texture_handles;
     unsigned char unknown_134[0x20];
     AuxiliarySpriteRuntimeView *aux_renderer_154;
     unsigned char unknown_158[8];
@@ -46,7 +46,7 @@ typedef char AuxiliarySpriteRuntimeView_frame_x_offset[
 typedef char AuxiliarySpriteRuntimeView_facing_offset[
     offsetof(AuxiliarySpriteRuntimeView, facing) == 0x104 ? 1 : -1];
 typedef char AnimationAuxiliarySpriteOwnerView_textures_offset[
-    offsetof(AnimationAuxiliarySpriteOwnerView, texture_handles_130) == 0x130 ? 1 : -1];
+    offsetof(AnimationAuxiliarySpriteOwnerView, texture_handles) == 0x130 ? 1 : -1];
 typedef char AnimationAuxiliarySpriteOwnerView_aux_offset[
     offsetof(AnimationAuxiliarySpriteOwnerView, aux_renderer_154) == 0x154 ? 1 : -1];
 typedef char AnimationAuxiliarySpriteOwnerView_sequences_offset[

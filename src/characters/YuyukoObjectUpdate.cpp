@@ -256,7 +256,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 PACKET(p216, 0, 0, 13);
                 spawn_unparented(810, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p216), 3);
             }
-            if (position_x >= g_global_battle_setup_state.viewport_right_64 || position_x <= g_global_battle_setup_state.viewport_left_5c || position_y >= g_global_battle_setup_state.viewport_top_60) {
+            if (position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left || position_y >= g_global_battle_setup_state.viewport_top) {
                 retire();
                 owner_character->dispatch_character_wave_handle(11);
                 work_float_1 = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
@@ -370,7 +370,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 PACKET(p192, 0, 0, 13);
                 spawn_unparented(811, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p192), 3);
             }
-            if (!(position_x >= g_global_battle_setup_state.viewport_right_64 || position_x <= g_global_battle_setup_state.viewport_left_5c || position_y >= g_global_battle_setup_state.viewport_top_60)) {
+            if (!(position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left || position_y >= g_global_battle_setup_state.viewport_top)) {
                 MOVE();
                 break;
             }
@@ -1687,7 +1687,7 @@ void YuyukoObjectUpdateView::update_action_state()
                 PACKET(p276, 0, 0, 13);
                 spawn_unparented(856, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p276), 3);
             }
-            if (position_x >= g_global_battle_setup_state.viewport_right_64 || position_x <= g_global_battle_setup_state.viewport_left_5c || position_y >= g_global_battle_setup_state.viewport_top_60) {
+            if (position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left || position_y >= g_global_battle_setup_state.viewport_top) {
                 retire();
                 owner_character->dispatch_character_wave_handle(11);
                 work_float_1 = -atan2_degrees((opponent->position_y+100.0)-position_y, facing*(opponent->position_x-position_x));
@@ -1988,9 +1988,9 @@ void YuyukoObjectUpdateView::update_action_state()
                 PACKET(p132, 0, 0, 3);
                 spawn_unparented(901, (RND(50)-25.0)+position_x, (RND(50)-25.0)+position_y, static_cast<unsigned char>(facing), -1, reinterpret_cast<const unsigned*>(p132), 3);
             }
-            if (position_x >= g_global_battle_setup_state.viewport_right_64 || position_x <= g_global_battle_setup_state.viewport_left_5c || position_y >= g_global_battle_setup_state.viewport_top_60 || position_y <= 0.0) {
-                if (position_x >= g_global_battle_setup_state.viewport_right_64 || position_x <= g_global_battle_setup_state.viewport_left_5c) velocity_x = -velocity_x;
-                if (position_y >= g_global_battle_setup_state.viewport_top_60 || position_y <= 0.0) velocity_y = -velocity_y;
+            if (position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left || position_y >= g_global_battle_setup_state.viewport_top || position_y <= 0.0) {
+                if (position_x >= g_global_battle_setup_state.viewport_right || position_x <= g_global_battle_setup_state.viewport_left) velocity_x = -velocity_x;
+                if (position_y >= g_global_battle_setup_state.viewport_top || position_y <= 0.0) velocity_y = -velocity_y;
                 spawn_params[0] = -atan2_degrees(velocity_y, velocity_x);
                 owner_character->dispatch_character_wave_handle(11);
                 int n = 0;

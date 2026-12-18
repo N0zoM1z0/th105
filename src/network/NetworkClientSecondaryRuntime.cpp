@@ -10,10 +10,10 @@ struct NetworkClientOwnerSecondaryView {
     unsigned char reserved_000[0x04];
     unsigned char state_blob_004[0x44];
     unsigned char reserved_048[0x360];
-    unsigned char option_flag_3a8;
+    unsigned char option_flag;
     unsigned char reserved_3a9[3];
-    int option_bits_3ac;
-    int copied_state_3b0;
+    int option_bits;
+    int copied_state;
     unsigned char reserved_3b4[0x11c];
     int mode_4d0;
     unsigned char reserved_4d4[0x208];
@@ -23,7 +23,7 @@ struct NetworkClientOwnerSecondaryView {
 struct NetworkInboundReplay6 {
     unsigned char type_000;
     unsigned int value_001;
-    unsigned char tag_005;
+    unsigned char tag;
 };
 #pragma pack(pop)
 
@@ -41,7 +41,7 @@ public:
     virtual void handle_request(
         int context, const NetworkInboundReplay6 *packet, int unused);
 
-    int secondary_state_004;
+    int secondary_state;
 
 private:
     NetworkClientOwnerSecondaryView *owner()
@@ -55,23 +55,23 @@ void CNetworkClientSecondaryView::configure(
     int flags, const void *state_blob, int)
 {
     NetworkClientOwnerSecondaryView *primary = owner();
-    primary->option_bits_3ac = flags;
+    primary->option_bits = flags;
     if ((flags & 1) != 0) {
-        secondary_state_004 = 1;
+        secondary_state = 1;
         primary->mode_4d0 = 4;
     } else {
-        secondary_state_004 = 0;
+        secondary_state = 0;
     }
-    primary->option_flag_3a8 = static_cast<unsigned char>(
+    primary->option_flag = static_cast<unsigned char>(
         (static_cast<unsigned int>(flags) & 0x10u) > 0);
     memcpy(primary->state_blob_004, state_blob, 0x44);
-    primary->copied_state_3b0 =
+    primary->copied_state =
         *reinterpret_cast<const int *>(primary->state_blob_004 + 0x40);
 }
 
 void CNetworkClientSecondaryView::set_option_bits(int value)
 {
-    owner()->option_bits_3ac = value;
+    owner()->option_bits = value;
 }
 
 void CNetworkClientSecondaryView::handle_request(
@@ -80,7 +80,7 @@ void CNetworkClientSecondaryView::handle_request(
     if (packet->type_000 == 11) {
         NetworkRequestReplay10 request;
         request.value_008 = packet->value_001;
-        request.tag_00c = packet->tag_005;
+        request.tag_00c = packet->tag;
         owner()->dispatch_secondary_request(context, &request);
     }
 }

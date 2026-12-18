@@ -18,8 +18,8 @@ void FighterPhaseContext::initialize_slot(
     begin_slot(slot);
     if (asynchronous) {
         FighterPhaseInitRequest request = {slot, side};
-        pending_00.push_back(request);
-        SetEvent(wake_20);
+        pending.push_back(request);
+        SetEvent(wake);
         return;
     }
 

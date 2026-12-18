@@ -22,100 +22,100 @@ void CGage::render(float x, float y)
         return;
     if (fraction >= 1.0f)
         fraction = 1.0f;
-    switch (fill_mode_9c) {
+    switch (fill_mode) {
     case 0: {
         float right = x - pivot_x_80 * scale_x_88 + texture_width_78 * scale_x_88 - 0.5f;
-        vertices_08[1].x = right;
+        vertices[1].x = right;
         float edge = y - pivot_y_84 * scale_y_8c - 0.5f;
-        vertices_08[1].y = edge;
+        vertices[1].y = edge;
         float left = right - texture_width_78 * fraction * scale_x_88;
-        vertices_08[0].x = left;
-        vertices_08[2].x = left;
-        vertices_08[0].y = edge;
+        vertices[0].x = left;
+        vertices[2].x = left;
+        vertices[0].y = edge;
         edge = texture_height_7c * scale_y_8c + edge;
-        vertices_08[2].y = edge;
-        vertices_08[3].y = edge;
-        vertices_08[3].x = right;
-        edge = vertices_08[1].u - fraction * u_span_94;
-        vertices_08[0].u = edge;
-        vertices_08[2].u = edge;
+        vertices[2].y = edge;
+        vertices[3].y = edge;
+        vertices[3].x = right;
+        edge = vertices[1].u - fraction * u_span;
+        vertices[0].u = edge;
+        vertices[2].u = edge;
         break;
     }
     case 1: {
         // Live field binding; docs/GAGE_RENDER_CONTEXT_2026_10_21.md.
         const float &height = texture_height_7c;
         float left = x - pivot_x_80 * scale_x_88 - 0.5f;
-        vertices_08[2].x = left;
+        vertices[2].x = left;
         float bottom = y - pivot_y_84 * scale_y_8c - 0.5f + scale_y_8c * height;
-        vertices_08[2].y = bottom;
+        vertices[2].y = bottom;
         float right = texture_width_78 * scale_x_88 + left;
-        vertices_08[3].x = right;
-        vertices_08[3].y = bottom;
-        vertices_08[0].x = left;
+        vertices[3].x = right;
+        vertices[3].y = bottom;
+        vertices[0].x = left;
         float top = bottom - fraction * height * scale_y_8c;
-        vertices_08[0].y = top;
-        vertices_08[1].y = top;
-        vertices_08[1].x = right;
-        float v = vertices_08[2].v - fraction * v_span_98;
-        vertices_08[0].v = v;
-        vertices_08[1].v = v;
+        vertices[0].y = top;
+        vertices[1].y = top;
+        vertices[1].x = right;
+        float v = vertices[2].v - fraction * v_span;
+        vertices[0].v = v;
+        vertices[1].v = v;
         break;
     }
     case 2: {
         float left = x - pivot_x_80 * scale_x_88 - 0.5f;
-        vertices_08[0].x = left;
+        vertices[0].x = left;
         float top = y - pivot_y_84 * scale_y_8c - 0.5f;
-        vertices_08[0].y = top;
+        vertices[0].y = top;
         float right = texture_width_78 * fraction * scale_x_88 + left;
-        vertices_08[1].x = right;
-        vertices_08[1].y = top;
-        vertices_08[2].x = left;
+        vertices[1].x = right;
+        vertices[1].y = top;
+        vertices[2].x = left;
         float bottom = texture_height_7c * scale_y_8c + top;
-        vertices_08[2].y = bottom;
-        vertices_08[3].y = bottom;
-        vertices_08[3].x = right;
-        float u = vertices_08[1].u - fraction * u_span_94;
-        vertices_08[0].u = u;
-        vertices_08[2].u = u;
+        vertices[2].y = bottom;
+        vertices[3].y = bottom;
+        vertices[3].x = right;
+        float u = vertices[1].u - fraction * u_span;
+        vertices[0].u = u;
+        vertices[2].u = u;
         break;
     }
     }
-    if (angle_90 != 0.0f) {
+    if (angle != 0.0f) {
         float cosine = static_cast<float>(
-            lookup_orientation_cosine_quantized_abs(angle_90));
+            lookup_orientation_cosine_quantized_abs(angle));
         float sine = static_cast<float>(
-            lookup_orientation_sine_quantized_abs(angle_90));
-        float old_x = vertices_08[0].x;
-        float old_y = vertices_08[0].y;
-        vertices_08[0].x = x + (old_x - x) * cosine - (old_y - y) * sine;
-        vertices_08[0].y = y + (old_x - x) * sine + (old_y - y) * cosine;
+            lookup_orientation_sine_quantized_abs(angle));
+        float old_x = vertices[0].x;
+        float old_y = vertices[0].y;
+        vertices[0].x = x + (old_x - x) * cosine - (old_y - y) * sine;
+        vertices[0].y = y + (old_x - x) * sine + (old_y - y) * cosine;
 
-        old_x = vertices_08[1].x;
-        old_y = vertices_08[1].y;
-        vertices_08[1].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[1].y = (old_x - x) * sine + y + (old_y - y) * cosine;
+        old_x = vertices[1].x;
+        old_y = vertices[1].y;
+        vertices[1].x = (old_x - x) * cosine + x - (old_y - y) * sine;
+        vertices[1].y = (old_x - x) * sine + y + (old_y - y) * cosine;
 
-        old_x = vertices_08[2].x;
-        old_y = vertices_08[2].y;
-        vertices_08[2].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[2].y = (old_x - x) * sine + y + (old_y - y) * cosine;
+        old_x = vertices[2].x;
+        old_y = vertices[2].y;
+        vertices[2].x = (old_x - x) * cosine + x - (old_y - y) * sine;
+        vertices[2].y = (old_x - x) * sine + y + (old_y - y) * cosine;
 
-        old_x = vertices_08[3].x;
-        old_y = vertices_08[3].y;
-        vertices_08[3].x = (old_x - x) * cosine + x - (old_y - y) * sine;
-        vertices_08[3].y = y + (old_x - x) * sine + cosine * (old_y - y);
+        old_x = vertices[3].x;
+        old_y = vertices[3].y;
+        vertices[3].x = (old_x - x) * cosine + x - (old_y - y) * sine;
+        vertices[3].y = y + (old_x - x) * sine + cosine * (old_y - y);
     }
 
     g_title_resource_manager.bind_texture(value_04, 0);
-    g_render_mode_manager.device_04->SetFVF(0x144);
-    g_render_mode_manager.device_04->DrawPrimitiveUP(
-        5, 2, vertices_08, sizeof(SpriteVertex28));
+    g_render_mode_manager.device->SetFVF(0x144);
+    g_render_mode_manager.device->DrawPrimitiveUP(
+        5, 2, vertices, sizeof(SpriteVertex28));
 }
 #pragma float_control(pop)
 
 typedef char GageVertexSize[sizeof(SpriteVertex28) == 0x1c ? 1 : -1];
 typedef char GageRenderSize[sizeof(CGage) == 0xa4 ? 1 : -1];
-typedef char GageVerticesOffset[offsetof(CGage, vertices_08) == 0x08 ? 1 : -1];
-typedef char GageUVSpanOffset[offsetof(CGage, u_span_94) == 0x94 ? 1 : -1];
-typedef char GageModeOffset[offsetof(CGage, fill_mode_9c) == 0x9c ? 1 : -1];
+typedef char GageVerticesOffset[offsetof(CGage, vertices) == 0x08 ? 1 : -1];
+typedef char GageUVSpanOffset[offsetof(CGage, u_span) == 0x94 ? 1 : -1];
+typedef char GageModeOffset[offsetof(CGage, fill_mode) == 0x9c ? 1 : -1];
 typedef char GageValueOffset[offsetof(CGage, value_a0) == 0xa0 ? 1 : -1];

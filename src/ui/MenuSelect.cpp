@@ -9,22 +9,22 @@ namespace th105 {
 CMenuSelect::CMenuSelect()
 {
     g_scene_mode = 3;
-    design_08.load(menu_select_design_path);
+    design.load(menu_select_design_path);
 
     if (g_active_menu_input != 0)
-        cursor_5c.input_counter =
+        cursor.input_counter =
             reinterpret_cast<int *>(g_active_menu_input + 0x3C);
     else
-        cursor_5c.input_counter = 0;
-    cursor_5c.selection = 0;
-    cursor_5c.window_start = 0;
-    cursor_5c.page_size = 0;
-    cursor_5c.item_count = 8;
+        cursor.input_counter = 0;
+    cursor.selection = 0;
+    cursor.window_start = 0;
+    cursor.page_size = 0;
+    cursor.item_count = 8;
 
     int object_id = 100;
-    UiDesignObject **item = items_3c;
+    UiDesignObject **item = items;
     do {
-        design_08.bind_object_alt(item, object_id);
+        design.bind_object_alt(item, object_id);
         (*item)->enabled = true;
         object_id += 10;
         ++item;
@@ -32,19 +32,19 @@ CMenuSelect::CMenuSelect()
 
     initialize_profile_menu();
     state_04 = 0;
-    guides_74[0].load(5);
-    guides_74[1].load(11);
+    guides[0].load(5);
+    guides[1].load(11);
     g_scene_mode = 22;
 }
 
 CMenuSelect::~CMenuSelect()
 {
-    design_08.virtual_cleanup();
+    design.virtual_cleanup();
 }
 
 bool CMenuSelect::update()
 {
-    GuideOverlay *guide = guides_74;
+    GuideOverlay *guide = guides;
     int count = 2;
     do {
         guide->update();
@@ -69,13 +69,13 @@ void CMenuSelect::render()
         render_menu_list(true);
     } else {
         render_menu_list(false);
-        UiDesignObject *item = items_3c[cursor_5c.selection];
+        UiDesignObject *item = items[cursor.selection];
         render_cursor(item->x, item->y + 8.0f, 256.0f);
     }
 
-    design_08.render();
-    guides_74[0].render();
-    guides_74[1].render();
+    design.render();
+    guides[0].render();
+    guides[1].render();
 }
 
 } // namespace th105

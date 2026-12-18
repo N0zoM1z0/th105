@@ -8,7 +8,7 @@ struct CBitmapSourceView {
     int field_08;
     unsigned char format_0c;
     unsigned char reserved_0d[3];
-    unsigned int explicit_size_10;
+    unsigned int explicit_size;
     const unsigned char *data_14;
 };
 
@@ -34,7 +34,7 @@ private:
     int field_08;
     int field_0c;
     int field_10;
-    unsigned int explicit_size_14;
+    unsigned int explicit_size;
     const unsigned short *palette_18;
     unsigned char *buffer_1c;
 };

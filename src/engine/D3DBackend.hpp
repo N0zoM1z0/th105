@@ -138,27 +138,27 @@ struct D3DDevice9 : D3DUnknown {
 };
 
 struct D3DDisplayMode16 {
-    unsigned width_00;
-    unsigned height_04;
-    unsigned refresh_rate_08;
+    unsigned width;
+    unsigned height;
+    unsigned refresh_rate;
     unsigned format_0c;
 };
 
 struct D3DPresentParameters38 {
-    unsigned back_buffer_width_00;
-    unsigned back_buffer_height_04;
-    unsigned back_buffer_format_08;
-    unsigned back_buffer_count_0c;
-    unsigned multisample_type_10;
-    unsigned multisample_quality_14;
-    unsigned swap_effect_18;
-    D3DWindowHandle device_window_1c;
-    int windowed_20;
-    int enable_auto_depth_stencil_24;
-    unsigned auto_depth_stencil_format_28;
+    unsigned back_buffer_width;
+    unsigned back_buffer_height;
+    unsigned back_buffer_format;
+    unsigned back_buffer_count;
+    unsigned multisample_type;
+    unsigned multisample_quality;
+    unsigned swap_effect;
+    D3DWindowHandle device_window;
+    int windowed;
+    int enable_auto_depth_stencil;
+    unsigned auto_depth_stencil_format;
     unsigned flags_2c;
-    unsigned fullscreen_refresh_rate_30;
-    unsigned presentation_interval_34;
+    unsigned fullscreen_refresh_rate;
+    unsigned presentation_interval;
 };
 
 struct D3DCaps130 {
@@ -172,16 +172,16 @@ struct D3DBackend {
     ~D3DBackend();
 
     CriticalSectionWrapper critical_section_000;
-    D3DUnknown *direct3d_01c;
+    D3DUnknown *direct3d;
     D3DDevice9 *device_020;
-    D3DSwapChain9 *swap_chain_024;
+    D3DSwapChain9 *swap_chain;
     D3DCaps130 caps_028;
-    D3DPresentParameters38 presentation_158;
-    D3DDisplayMode16 display_mode_190;
-    long saved_window_style_1a0;
-    D3DHResult cooperative_result_1a4;
+    D3DPresentParameters38 presentation;
+    D3DDisplayMode16 display_mode;
+    long saved_window_style;
+    D3DHResult cooperative_result;
     unsigned unknown_1a8;
-    std::list<DeviceResetListener *> reset_listeners_1ac;
+    std::list<DeviceResetListener *> reset_listeners;
 };
 
 extern D3DBackend g_d3d_backend;
@@ -198,20 +198,20 @@ typedef char D3DDisplayMode_size_must_be_0x10[
 typedef char D3DCaps_size_must_be_0x130[
     sizeof(D3DCaps130) == 0x130 ? 1 : -1];
 typedef char D3DBackend_direct3d_offset_must_be_0x1c[
-    offsetof(D3DBackend, direct3d_01c) == 0x1c ? 1 : -1];
+    offsetof(D3DBackend, direct3d) == 0x1c ? 1 : -1];
 typedef char D3DBackend_device_offset_must_be_0x20[
     offsetof(D3DBackend, device_020) == 0x20 ? 1 : -1];
 typedef char D3DBackend_swap_chain_offset_must_be_0x24[
-    offsetof(D3DBackend, swap_chain_024) == 0x24 ? 1 : -1];
+    offsetof(D3DBackend, swap_chain) == 0x24 ? 1 : -1];
 typedef char D3DBackend_caps_offset_must_be_0x28[
     offsetof(D3DBackend, caps_028) == 0x28 ? 1 : -1];
 typedef char D3DBackend_presentation_offset_must_be_0x158[
-    offsetof(D3DBackend, presentation_158) == 0x158 ? 1 : -1];
+    offsetof(D3DBackend, presentation) == 0x158 ? 1 : -1];
 typedef char D3DBackend_display_mode_offset_must_be_0x190[
-    offsetof(D3DBackend, display_mode_190) == 0x190 ? 1 : -1];
+    offsetof(D3DBackend, display_mode) == 0x190 ? 1 : -1];
 typedef char D3DBackend_cooperative_offset_must_be_0x1a4[
-    offsetof(D3DBackend, cooperative_result_1a4) == 0x1a4 ? 1 : -1];
+    offsetof(D3DBackend, cooperative_result) == 0x1a4 ? 1 : -1];
 typedef char D3DBackend_listener_list_offset_must_be_0x1ac[
-    offsetof(D3DBackend, reset_listeners_1ac) == 0x1ac ? 1 : -1];
+    offsetof(D3DBackend, reset_listeners) == 0x1ac ? 1 : -1];
 
 } // namespace th105

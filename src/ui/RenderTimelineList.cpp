@@ -8,8 +8,8 @@ void SceneRenderCluster::render()
     g_render_mode_manager.set_mode(2);
     g_render_mode_manager.set_blend_mode(1);
 
-    for (std::list<RenderTimelineEntry>::iterator it = records_58.begin();
-         it != records_58.end(); ++it) {
+    for (std::list<RenderTimelineEntry>::iterator it = records.begin();
+         it != records.end(); ++it) {
         it->render();
     }
 

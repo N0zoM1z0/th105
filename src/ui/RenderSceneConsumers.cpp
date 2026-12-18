@@ -53,7 +53,7 @@ using th105::g_render_mode_manager;
 bool CFade::initialize()
 {
     timer_08 = 0;
-    color_04 = 0;
+    color = 0;
     return true;
 }
 
@@ -61,7 +61,7 @@ bool CFade::update_fade()
 {
     if (timer_08 == 120) {
         timer_08 = 0;
-        color_04 = 0;
+        color = 0;
     }
     if (timer_08 != 0)
         ++timer_08;
@@ -95,7 +95,7 @@ bool CFade::render()
             0.0f,
             640.0f,
             480.0f,
-            color_04 | ((alpha_source / 60) << 24),
+            color | ((alpha_source / 60) << 24),
             1);
         g_render_mode_manager.finish_frame();
         return true;
@@ -112,18 +112,18 @@ bool Ending::render()
         return result;
 
     g_render_mode_manager.prepare_frame();
-    if (cluster_04.ending_alpha_93 < 0xff) {
+    if (cluster.ending_alpha < 0xff) {
         g_battle_phase_block->render_scenario();
-        cluster_04.render();
+        cluster.render();
     }
 
-    if (cluster_04.ending_alpha_93 != 0) {
+    if (cluster.ending_alpha != 0) {
         g_render_mode_manager.draw_rect(
             0.0f,
             0.0f,
             640.0f,
             480.0f,
-            static_cast<unsigned>(cluster_04.ending_alpha_93) << 24,
+            static_cast<unsigned>(cluster.ending_alpha) << 24,
             1);
     }
 
@@ -137,7 +137,7 @@ bool Opening::render()
 {
     if (g_render_mode_manager.begin_frame()) {
         g_render_mode_manager.prepare_frame();
-        cluster_08.render();
+        cluster.render();
         g_render_mode_manager.finish_frame();
         return true;
     }

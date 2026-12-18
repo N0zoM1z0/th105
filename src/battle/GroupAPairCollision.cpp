@@ -8,7 +8,7 @@ namespace {
 struct PreparedPairView {
  unsigned char prefix[0x1af];
  signed char count_a, count_b;
- unsigned char alignment_1b1[3];
+ unsigned char alignment[3];
  CollisionAabb boxes_b[5];
  CollisionAabb boxes_a[5];
  ShapeWords shapes_a[5];

@@ -23,58 +23,58 @@ bool ScoreData::load_42f6f0()
     }
     decoded.position = 4;
     decoded.read(&flags_04, sizeof(flags_04));
-    decoded.read(event_columns_08, sizeof(event_columns_08));
-    decoded.read(primary_available_1c, sizeof(primary_available_1c));
-    decoded.read(secondary_available_30, sizeof(secondary_available_30));
-    music_paths_44.clear();
+    decoded.read(event_columns, sizeof(event_columns));
+    decoded.read(primary_available, sizeof(primary_available));
+    decoded.read(secondary_available, sizeof(secondary_available));
+    music_paths.clear();
     decoded.read(&count, sizeof(count));
     for (unsigned index = 0; index < count; ++index) {
         unsigned key;
         decoded.read(&key, sizeof(key));
-        music_paths_44.insert(key);
+        music_paths.insert(key);
     }
-    available_items_50.clear();
+    available_items.clear();
     decoded.read(&count, sizeof(count));
     for (unsigned index = 0; index < count; ++index) {
         unsigned key;
         decoded.read(&key, sizeof(key));
-        available_items_50.insert(key);
+        available_items.insert(key);
     }
-    common_counts_9c.clear();
+    common_counts.clear();
     decoded.read(&count, sizeof(count));
     for (unsigned index = 0; index < count; ++index) {
         int key = static_cast<int>(decoded.read_u32());
         int value = static_cast<int>(decoded.read_u32());
-        common_counts_9c.insert(std::map<int, int>::value_type(key, value));
+        common_counts.insert(std::map<int, int>::value_type(key, value));
     }
     unsigned characters = decoded.read_u32();
     for (unsigned character = 0; character < characters; ++character) {
-        character_counts_a8[character].clear();
+        character_counts[character].clear();
         decoded.read(&count, sizeof(count));
         unsigned index;
         for (index = 0; index < count; ++index) {
             int key = static_cast<int>(decoded.read_u32());
             int value = static_cast<int>(decoded.read_u32());
-            character_counts_a8[character].insert(std::map<int, int>::value_type(key, value));
+            character_counts[character].insert(std::map<int, int>::value_type(key, value));
         }
-        records_198[character].clear();
+        records[character].clear();
         decoded.read(&count, sizeof(count));
         for (index = 0; index < count; ++index) {
             ObservedRecord24 record;
             decoded.read(&record, sizeof(record));
             bool found = false;
-            for (unsigned previous = 0; previous < records_198[character].size(); ++previous) {
-                if (record.key_00 == records_198[character][previous].key_00 &&
-                    record.key_08 == records_198[character][previous].key_08) {
+            for (unsigned previous = 0; previous < records[character].size(); ++previous) {
+                if (record.key_00 == records[character][previous].key_00 &&
+                    record.key_08 == records[character][previous].key_08) {
                     found = true;
                     break;
                 }
             }
-            if (!found) records_198[character].push_back(record);
+            if (!found) records[character].push_back(record);
         }
     }
     refresh_story_progress_42e3f0();
-    initialized_00 = 1;
+    initialized = 1;
     return true;
 }
 }

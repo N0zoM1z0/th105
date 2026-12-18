@@ -6,8 +6,8 @@ extern "C" void __cdecl _invalid_parameter_noinfo(void);
 
 struct FighterSequenceIterator {
     unsigned unknown_00;
-    FighterSequenceController *owner_04;
-    unsigned absolute_position_08;
+    FighterSequenceController *owner;
+    unsigned absolute_position;
 
     FighterSequenceSlot *dereference_checked();
 };
@@ -17,20 +17,20 @@ typedef char FighterSequenceIterator_size_must_be_0x0c[
 
 FighterSequenceSlot *FighterSequenceIterator::dereference_checked()
 {
-    const unsigned position = absolute_position_08;
+    const unsigned position = absolute_position;
 
-    if (owner_04 == 0) {
+    if (owner == 0) {
         _invalid_parameter_noinfo();
     }
 
-    if (absolute_position_08 >= owner_04->head_0c + owner_04->live_count_10) {
+    if (absolute_position >= owner->head_0c + owner->live_count) {
         _invalid_parameter_noinfo();
     }
 
-    if (owner_04->slot_capacity_08 > position) {
-        return owner_04->slots_04[position];
+    if (owner->slot_capacity > position) {
+        return owner->slots_04[position];
     }
-    return owner_04->slots_04[position - owner_04->slot_capacity_08];
+    return owner->slots_04[position - owner->slot_capacity];
 }
 
 } // namespace th105

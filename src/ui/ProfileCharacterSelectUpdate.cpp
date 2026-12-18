@@ -21,14 +21,14 @@ void __cdecl install_menu_object(void *object);
 
 bool CProfileCharacterSelect::update()
 {
-    guide_1dc.update();
+    guide.update();
 
     CInputManager *input = g_active_menu_input;
     if (input->hold.buttons[0] == 1) {
         dispatch_indexed_event(0x28);
-        if (row_1c8.selection < item_count_284) {
+        if (row_1c8.selection < item_count) {
             CProfileDeckEdit *menu = new CProfileDeckEdit(
-                player_9c, character_a0, &stand_08);
+                player_9c, character, &stand);
             install_menu_object(menu);
             return true;
         }
@@ -40,18 +40,18 @@ bool CProfileCharacterSelect::update()
         return false;
     }
 
-    MenuCursorState *cursor = &column_1b4;
+    MenuCursorState *cursor = &column;
     unsigned char changed = static_cast<unsigned char>(2 * cursor[1].update());
     changed = static_cast<unsigned char>(changed | cursor[0].update());
     if (changed != 0) {
         dispatch_indexed_event(0x27);
-        int const count = item_count_284;
+        int const count = item_count;
         int const row = row_1c8.selection;
         if (row >= count - 1)
-            column_1b4.selection = 0;
-        character_a0 = column_1b4.selection + 2 * row;
+            column.selection = 0;
+        character = column.selection + 2 * row;
         if (row == count)
-            character_a0 = -1;
+            character = -1;
         refresh_character_preview();
     }
 

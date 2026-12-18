@@ -32,15 +32,15 @@ struct CBattleManagerStory : CBattleManagerBase {
     unsigned char reserved_74[0x10];
     int result_84;
     int phase_88;
-    StoryInfoPhaseCounterView *info_8c;
+    StoryInfoPhaseCounterView *info;
     signed char mode_90;
-    unsigned char transition_flag_91;
+    unsigned char transition_flag;
     unsigned char reserved_92[2];
-    int outcome_band_94;
-    int tally_second_98;
-    int tally_third_9c;
+    int outcome_band;
+    int tally_second;
+    int tally_third;
     int phase_a0;
-    unsigned char transition_a4;
+    unsigned char transition;
 
     void reset_fighter_fields_6b4_728_view();
     void reset_fighter_fields_6bc_728_view();
@@ -54,8 +54,8 @@ struct CBattleManagerStory : CBattleManagerBase {
 typedef char BattleManagerStorySize[sizeof(CBattleManagerStory) == 0xa8 ? 1 : -1];
 typedef char BattleManagerStoryOffsets[
     offsetof(CBattleManagerStory, phase_88) == 0x88 &&
-    offsetof(CBattleManagerStory, info_8c) == 0x8c &&
+    offsetof(CBattleManagerStory, info) == 0x8c &&
     offsetof(CBattleManagerStory, mode_90) == 0x90 &&
-    offsetof(CBattleManagerStory, transition_a4) == 0xa4 ? 1 : -1];
+    offsetof(CBattleManagerStory, transition) == 0xa4 ? 1 : -1];
 
 } // namespace th105

@@ -24,7 +24,7 @@ struct NetworkThreadHandleCtorView {
     void wait_for_exit();
 
     void *handle_00;
-    unsigned long thread_id_04;
+    unsigned long thread_id;
 };
 
 typedef NetworkUdpPacketCriticalSectionView NetworkCriticalSectionCtorView;
@@ -46,23 +46,23 @@ public:
     NetworkThreadHandleCtorView worker_06c;
     unsigned char running_074;
     unsigned char reserved_075[3];
-    unsigned char *heap_buffer_078;
-    unsigned short port_07c;
+    unsigned char *heap_buffer;
+    unsigned short port;
     unsigned char reserved_07e[2];
     void *callback_080;
     NetworkCriticalSectionCtorView critical_084;
     unsigned char reserved_0a0[0x40];
     NetworkCriticalSectionCtorView critical_0e0;
-    NetworkPeerIndex0C peer_index_0fc;
-    std::vector<NetworkSendRecord20CtorView> records_108;
+    NetworkPeerIndex0C peer_index;
+    std::vector<NetworkSendRecord20CtorView> records;
     unsigned char reserved_118[8];
     NetworkCriticalSectionCtorView critical_120;
     NetworkThreadHandleCtorView worker_13c;
     unsigned char reserved_144[8];
     std::vector<NetworkReceiveAddress16> endpoints_14c;
-    NetworkPendingTree0C pending_15c;
-    std::deque<unsigned int> pending_tokens_168;
-    NetworkUdpPacketHandleManager64 send_pool_17c;
+    NetworkPendingTree0C pending;
+    std::deque<unsigned int> pending_tokens;
+    NetworkUdpPacketHandleManager64 send_pool;
     void *event_1e0;
     NetworkCriticalSectionCtorView critical_1e4;
     unsigned char reserved_200[0x114];

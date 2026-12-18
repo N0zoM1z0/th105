@@ -35,7 +35,7 @@ unsigned int NetworkAckInfoPacket40::serialize(void *buffer)
     *output++ = tail_037;
     memcpy(output, &tail_038, sizeof(tail_038));
     output += 4;
-    *output++ = sequence_03c;
+    *output++ = sequence;
     return static_cast<unsigned int>(output - static_cast<unsigned char *>(buffer));
 }
 
@@ -67,7 +67,7 @@ void NetworkAckInfoPacket40::parse(const unsigned char *input)
     tail_037 = *source++;
     memcpy(&tail_038, source, sizeof(tail_038));
     source += 4;
-    sequence_03c = *source;
+    sequence = *source;
 }
 
 } // namespace th105

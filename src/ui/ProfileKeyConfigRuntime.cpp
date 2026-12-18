@@ -25,26 +25,26 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
     signed char source = get_active_input_source_43b050();
     PlayerSlotRecord *slot = player_04;
     if (source == -1) {
-        memcpy(&character_2ec, &slot->primary, sizeof(slot->primary));
+        memcpy(&character, &slot->primary, sizeof(slot->primary));
     } else {
-        memcpy(&character_2ec, &slot->secondary, sizeof(slot->secondary));
-        character_2ec = source;
+        memcpy(&character, &slot->secondary, sizeof(slot->secondary));
+        character = source;
     }
 
-    alternate_320 = slot->flag_13c;
+    alternate = slot->flag_13c;
     state_328 = 1;
     count_324 = 0;
 
-    design_08.load(
+    design.load(
         "data/profile/keyconfig/keyconfig.dat");
-    design_08.bind_object_alt(&objects_18c[0], 100);
-    design_08.bind_object_alt(&objects_18c[1], 103);
-    objects_18c[0]->enabled = true;
-    objects_18c[1]->enabled = true;
-    design_08.bind_object_alt(&objects_18c[2], 120);
-    design_08.bind_object_alt(&objects_18c[3], 121);
-    objects_18c[2]->enabled = true;
-    objects_18c[3]->enabled = true;
+    design.bind_object_alt(&objects[0], 100);
+    design.bind_object_alt(&objects[1], 103);
+    objects[0]->enabled = true;
+    objects[1]->enabled = true;
+    design.bind_object_alt(&objects[2], 120);
+    design.bind_object_alt(&objects[3], 121);
+    objects[2]->enabled = true;
+    objects[3]->enabled = true;
 
     texture_3c = g_title_resource_manager.load_texture(
         "data/profile/keyconfig/010_KeyConfig_moji1.bmp", 0, 0).value;
@@ -53,52 +53,52 @@ CProfileKeyConfig::CProfileKeyConfig(PlayerSlotRecord *player, int input_slot)
         "data/profile/keyconfig/011_KeyConfig_moji2.bmp", 0, 0).value;
     tile_e8.set_texture(texture_e4, 0, 0, 64, 16);
 
-    if (alternate_320) {
-        objects_18c[2]->set_color(0xff808080u);
-        objects_18c[3]->set_color(0xffffffffu);
+    if (alternate) {
+        objects[2]->set_color(0xff808080u);
+        objects[3]->set_color(0xffffffffu);
     } else {
-        objects_18c[2]->set_color(0xffffffffu);
-        objects_18c[3]->set_color(0xff808080u);
+        objects[2]->set_color(0xffffffffu);
+        objects[3]->set_color(0xff808080u);
     }
 
     player_04->set_profile_color(160, 160, 255);
-    guides_19c[0].load(16);
-    guides_19c[1].load(17);
-    guides_19c[0].visible = true;
+    guides[0].load(16);
+    guides[1].load(17);
+    guides[0].visible = true;
 }
 
 void CProfileKeyConfig::render()
 {
     float cursor_index = static_cast<float>(count_324);
     float cursor_y = static_cast<float>(
-        objects_18c[1]->y + static_cast<double>(cursor_index) * 20.0);
+        objects[1]->y + static_cast<double>(cursor_index) * 20.0);
     float cursor_x = static_cast<float>(
-        objects_18c[1]->x + static_cast<double>(cursor_index) * 16.0);
+        objects[1]->x + static_cast<double>(cursor_index) * 16.0);
     render_cursor(cursor_x, cursor_y, 512.0f);
 
-    design_08.render();
+    design.render();
 
-    float x = static_cast<float>(objects_18c[1]->x + 176.0);
-    float y = objects_18c[1]->y;
-    if (character_2ec == -1) {
+    float x = static_cast<float>(objects[1]->x + 176.0);
+    float y = objects[1]->y;
+    if (character == -1) {
         for (int i = 0; i < 11; ++i) {
-            if (keys_2f0[i] >= 0) {
+            if (keys[i] >= 0) {
                 tile_40.render(
-                    x, y, keys_2f0[i] % 8, keys_2f0[i] / 8);
+                    x, y, keys[i] % 8, keys[i] / 8);
             }
             x = static_cast<float>(x + 16.0);
             y = static_cast<float>(y + 20.0);
         }
-    } else if (character_2ec >= 0) {
+    } else if (character >= 0) {
         for (int i = 0; i < 4; ++i) {
             tile_e8.render(x, y, i, 0);
             x = static_cast<float>(x + 16.0);
             y = static_cast<float>(y + 20.0);
         }
         for (int i = 4; i < 11; ++i) {
-            if (keys_2f0[i] >= 0) {
+            if (keys[i] >= 0) {
                 tile_e8.render(
-                    x, y, keys_2f0[i] % 4, keys_2f0[i] / 4 + 1);
+                    x, y, keys[i] % 4, keys[i] / 4 + 1);
             }
             x = static_cast<float>(x + 16.0);
             y = static_cast<float>(y + 20.0);
@@ -106,14 +106,14 @@ void CProfileKeyConfig::render()
     }
 
     render_profile_player_slot(player_04, 0.0f, 0.0f);
-    guides_19c[0].render();
-    guides_19c[1].render();
+    guides[0].render();
+    guides[1].render();
 }
 
 bool CProfileKeyConfig::update()
 {
-    guides_19c[0].update();
-    guides_19c[1].update();
+    guides[0].update();
+    guides[1].update();
 
     if (is_menu_initial_press(1, false, false, false)) {
         dispatch_indexed_event(0x29);
@@ -123,28 +123,28 @@ bool CProfileKeyConfig::update()
     if (!capture_key_input()) {
         if (std::abs(g_active_menu_input->hold.horizontal) == 1) {
             dispatch_indexed_event(0x27);
-            alternate_320 = 1 - alternate_320;
-            if (alternate_320) {
-                objects_18c[2]->set_color(0xff808080u);
-                objects_18c[3]->set_color(0xffffffffu);
+            alternate = 1 - alternate;
+            if (alternate) {
+                objects[2]->set_color(0xff808080u);
+                objects[3]->set_color(0xffffffffu);
             } else {
-                objects_18c[2]->set_color(0xffffffffu);
-                objects_18c[3]->set_color(0xff808080u);
+                objects[2]->set_color(0xffffffffu);
+                objects[3]->set_color(0xff808080u);
             }
         }
 
         if (g_active_menu_input->hold.buttons[0] == 1) {
-            guides_19c[0].visible = false;
-            guides_19c[1].visible = true;
+            guides[0].visible = false;
+            guides[1].visible = true;
             dispatch_indexed_event(0x28);
 
-            if (character_2ec == -1)
-                memcpy(&player_04->primary, &character_2ec, sizeof(player_04->primary));
+            if (character == -1)
+                memcpy(&player_04->primary, &character, sizeof(player_04->primary));
             else
-                memcpy(&player_04->secondary, &character_2ec, sizeof(player_04->secondary));
-            player_04->flag_13c = alternate_320;
+                memcpy(&player_04->secondary, &character, sizeof(player_04->secondary));
+            player_04->flag_13c = alternate;
 
-            player_04->select_deck(character_2ec);
+            player_04->select_deck(character);
             player_04->save_to_profile(0);
 
             if (input_slot_32c == 0) {

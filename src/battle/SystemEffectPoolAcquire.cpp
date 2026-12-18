@@ -34,26 +34,26 @@ SystemEffectObject *CHandleManagerEx<SystemEffectObject>::acquire(unsigned *hand
     SystemEffectHandle *handle = reinterpret_cast<SystemEffectHandle *>(handle_token);
     unsigned slot;
 
-    if (free_slots_24.empty()) {
+    if (free_slots.empty()) {
         slot = slots_04.size();
-        if (++generation_counter_30 > 0xffff)
-            generation_counter_30 = 1;
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
         handle->slot = static_cast<unsigned short>(slot);
-        handle->generation = static_cast<unsigned short>(generation_counter_30);
+        handle->generation = static_cast<unsigned short>(generation_counter);
 
         SystemEffectObject *object = new SystemEffectObject;
         slots_04.push_back(object);
-        generations_14.push_back(handle->generation);
+        generations.push_back(handle->generation);
     } else {
-        slot = free_slots_24.back();
-        if (++generation_counter_30 > 0xffff)
-            generation_counter_30 = 1;
+        slot = free_slots.back();
+        if (++generation_counter > 0xffff)
+            generation_counter = 1;
         handle->slot = static_cast<unsigned short>(slot);
-        handle->generation = static_cast<unsigned short>(generation_counter_30);
+        handle->generation = static_cast<unsigned short>(generation_counter);
 
-        free_slots_24.erase(--free_slots_24.end());
+        free_slots.erase(--free_slots.end());
         unsigned generation = handle->generation;
-        generations_14[slot] = generation;
+        generations[slot] = generation;
         new (slots_04.at(slot)) SystemEffectObject;
     }
 

@@ -9,7 +9,7 @@ namespace th105 {
 struct NetworkSendRecord20 {
     unsigned char reserved_00[0x10];
     int state_10;
-    unsigned int age_14;
+    unsigned int age;
     unsigned char reserved_18[8];
 };
 
@@ -23,7 +23,7 @@ struct NetworkSendStateView {
     unsigned char reserved_084[0x04];
     RawCriticalSection18 critical_088;
     unsigned char reserved_0a0[0x68];
-    std::vector<NetworkSendRecord20> records_108;
+    std::vector<NetworkSendRecord20> records;
     unsigned char reserved_118[0x0c];
     RawCriticalSection18 critical_124;
     unsigned char reserved_13c[8];
@@ -41,7 +41,7 @@ typedef char NetworkSendState_callback_offset[
 typedef char NetworkSendState_critical_088_offset[
     offsetof(NetworkSendStateView, critical_088) == 0x088 ? 1 : -1];
 typedef char NetworkSendState_records_offset[
-    offsetof(NetworkSendStateView, records_108) == 0x108 ? 1 : -1];
+    offsetof(NetworkSendStateView, records) == 0x108 ? 1 : -1];
 typedef char NetworkSendState_critical_offset[
     offsetof(NetworkSendStateView, critical_124) == 0x124 ? 1 : -1];
 

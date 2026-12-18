@@ -7,12 +7,12 @@
 namespace th105 {
 
 const char *__cdecl character_key_to_name(int);
-struct ReplayFilenameSlot { signed char character_00[2]; };
+struct ReplayFilenameSlot { signed char character[2]; };
 struct ReplayFilenameSlots { ReplayFilenameSlot *select_slot_4284c0(int index); };
 // Only the flag and slot-store receiver are accessed; never instantiate this view.
 struct ReplayFilenameView {
     unsigned char unknown_000[0xec];
-    unsigned char versus_ec;
+    unsigned char versus;
     void expand_pattern_429b70(std::string *out, const char *key, const char *first, const char *second);
     int build_filename_42a560(char *out, const char *first, const char *second);
 };
@@ -25,7 +25,7 @@ int ReplayFilenameView::build_filename_42a560(char *out, const char *first, cons
     bool use_default = true;
     char buffer[260];
     if (g_connect_config_ini.has_file_40f0b0("configex.ini")) {
-        if (!versus_ec)
+        if (!versus)
             expand_pattern_429b70(&name, "file_story", first, second);
         else
             expand_pattern_429b70(&name, "file_vs", first, second);
@@ -43,16 +43,16 @@ int ReplayFilenameView::build_filename_42a560(char *out, const char *first, cons
         struct tm local;
         _time64(&now);
         _localtime64_s(&local, &now);
-        if (!versus_ec) {
+        if (!versus) {
             wsprintfA(buffer, "replay/%02d%02d%02d_%02d%02d_%s_story", local.tm_year % 100,
                 local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
-                character_key_to_name(reinterpret_cast<ReplayFilenameSlots *>(reinterpret_cast<unsigned char *>(this) + 0xf4)->select_slot_4284c0(0)->character_00[0]));
+                character_key_to_name(reinterpret_cast<ReplayFilenameSlots *>(reinterpret_cast<unsigned char *>(this) + 0xf4)->select_slot_4284c0(0)->character[0]));
         } else {
             ReplayFilenameSlot *slot = reinterpret_cast<ReplayFilenameSlots *>(reinterpret_cast<unsigned char *>(this) + 0xf4)->select_slot_4284c0(0);
-            const char *other = character_key_to_name(reinterpret_cast<ReplayFilenameSlots *>(reinterpret_cast<unsigned char *>(this) + 0xf4)->select_slot_4284c0(0)->character_00[1]);
+            const char *other = character_key_to_name(reinterpret_cast<ReplayFilenameSlots *>(reinterpret_cast<unsigned char *>(this) + 0xf4)->select_slot_4284c0(0)->character[1]);
             wsprintfA(buffer, "replay/%02d%02d%02d_%02d%02d_%s_%s", local.tm_year % 100,
                 local.tm_mon + 1, local.tm_mday, local.tm_hour, local.tm_min,
-                character_key_to_name(slot->character_00[0]), other);
+                character_key_to_name(slot->character[0]), other);
         }
         name = buffer;
     }
@@ -76,7 +76,7 @@ namespace th105 {
 // Read-only slot envelope view: 0x50 stride is independently established by
 // the current fixed-slot selector. No object of this partial record is created.
 struct ReplayPatternRecord80 {
-    signed char character_00[2];
+    signed char character[2];
     unsigned char unknown_02[0x4e];
 };
 #define REPLAY_PATTERN_SLOT0 (*reinterpret_cast<std::vector<ReplayPatternRecord80> *>(reinterpret_cast<unsigned char *>(this) + 0xf4))[0]
@@ -116,21 +116,21 @@ void ReplayFilenameView::expand_pattern_429b70(
         while ((pos = out->find("%p1", 0, 3)) != std::string::npos)
             out->replace(pos, 3, first);
     }
-    if (second && versus_ec) {
+    if (second && versus) {
         while ((pos = out->find("%p2", 0, 3)) != std::string::npos)
             out->replace(pos, 3, second);
     }
     while ((pos = out->find("%c1", 0, 3)) != std::string::npos) {
-        if (!versus_ec) {
-            wsprintfA(buffer, "%s_story", character_key_to_name(REPLAY_PATTERN_SLOT0.character_00[0]));
+        if (!versus) {
+            wsprintfA(buffer, "%s_story", character_key_to_name(REPLAY_PATTERN_SLOT0.character[0]));
             out->replace(pos, 3, buffer);
         } else {
-            out->replace(pos, 3, character_key_to_name(REPLAY_PATTERN_SLOT0.character_00[0]));
+            out->replace(pos, 3, character_key_to_name(REPLAY_PATTERN_SLOT0.character[0]));
         }
     }
-    if (versus_ec) {
+    if (versus) {
         while ((pos = out->find("%c2", 0, 3)) != std::string::npos)
-            out->replace(pos, 3, character_key_to_name(REPLAY_PATTERN_SLOT0.character_00[1]));
+            out->replace(pos, 3, character_key_to_name(REPLAY_PATTERN_SLOT0.character[1]));
     }
 }
 #undef REPLAY_PATTERN_SLOT0

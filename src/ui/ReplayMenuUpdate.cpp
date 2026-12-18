@@ -6,14 +6,14 @@ extern "C" bool __cdecl is_menu_initial_press(int, int, int, int);
 
 bool CMenuReplay::update()
 {
-    guides_124[0].update();
-    guides_124[1].update();
+    guides[0].update();
+    guides[1].update();
     if (!state_04) {
-        guides_124[0].visible = true;
-        guides_124[1].visible = false;
+        guides[0].visible = true;
+        guides[1].visible = false;
     } else {
-        guides_124[0].visible = false;
-        guides_124[1].visible = true;
+        guides[0].visible = false;
+        guides[1].visible = true;
     }
 
     if (is_menu_initial_press(1, 0, 0, 0))

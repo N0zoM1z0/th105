@@ -19,10 +19,10 @@ unsigned char ProfileDeckResourceGroupNative20::load_spell_csv_via_32e20(
     }
     if (use_owner) {
         parse_spell_csv_and_build_card_resources(
-            character_key_to_name(character_key), path, &handles_00, &tree_14);
+            character_key_to_name(character_key), path, &handles, &tree);
     } else {
         parse_spell_csv_and_build_card_resources(
-            character_key_to_name(character_key), path, 0, &tree_14);
+            character_key_to_name(character_key), path, 0, &tree);
     }
     return 1;
 }

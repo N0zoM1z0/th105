@@ -25,7 +25,7 @@ void CollisionContext::resolve_general_attack_hit(
         double increment;
         unsigned current_flags;
         if ((candidate->prepared_frame_1a4->flags_50 & 0x20) != 0) {
-            increment = static_cast<float>(frame->threshold_increment_26);
+            increment = static_cast<float>(frame->threshold_increment);
         } else {
             current_flags = fighter->frame_158->flags_4c;
             if ((current_flags & 0x80) != 0) {
@@ -33,11 +33,11 @@ void CollisionContext::resolve_general_attack_hit(
             }
             if ((current_flags & 0x100) != 0) {
                 increment = static_cast<float>(
-                    frame->threshold_increment_26) *
+                    frame->threshold_increment) *
                     fighter->threshold_scale_4c4 * 0.5;
                 goto apply_threshold_increment;
             }
-            increment = static_cast<float>(frame->threshold_increment_26);
+            increment = static_cast<float>(frame->threshold_increment);
         }
         increment *= fighter->threshold_scale_4c4;
 apply_threshold_increment:
@@ -46,11 +46,11 @@ apply_threshold_increment:
 threshold_done:
 
     int selected_action = -1;
-    signed char action_bias = frame->action_offset_48;
+    signed char action_bias = frame->action_offset;
     if (fighter->value_4a0 >= 100) {
         candidate->collision_result = 1;
         fighter->value_4a0 = 0;
-        fighter->limit += frame->result_accumulator_increment_28;
+        fighter->limit += frame->result_accumulator_increment;
         fighter->field_4a4 = 0;
         candidate->owner_16c->combo_limit = fighter->limit;
         reinterpret_cast<FighterActionScratch *>(
@@ -75,11 +75,11 @@ threshold_done:
         }
 
         if (fighter->health <= 0 || fighter->limit >= 100) {
-            unsigned short action = frame->action_code_36;
+            unsigned short action = frame->action_code;
             selected_action = action == 0x46 ? 0x47 : action;
         } else if (static_cast<signed char>(is_y_at_or_below_stage_surface(fighter)) != 0 &&
                    (fighter->frame_158->flags_4c & 4) == 0) {
-            unsigned short action = frame->alternate_action_code_38;
+            unsigned short action = frame->alternate_action_code;
             if (action != 0) {
                 if (boosted_path) {
                     if (action == 0x47) selected_action = 0x4a;
@@ -98,7 +98,7 @@ threshold_done:
                 selected_action = static_cast<unsigned short>(action_bias + 0x3e);
             }
         } else {
-            unsigned short action = frame->action_code_36;
+            unsigned short action = frame->action_code;
             if (action != 0) {
                 if (boosted_path) {
                     if (action == 0x47) selected_action = 0x4a;
@@ -109,7 +109,7 @@ threshold_done:
         }
     } else {
         candidate->collision_result = 7;
-        fighter->limit += frame->result_accumulator_increment_28;
+        fighter->limit += frame->result_accumulator_increment;
         candidate->owner_16c->combo_limit = fighter->limit;
         fighter->field_4a4 = 0x14;
     }
@@ -126,8 +126,8 @@ action_decided:
     }
 
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
-    candidate->hit_stop = frame->source_hitstop_2a;
-    fighter->hit_stop = frame->target_hitstop_2c;
+    candidate->hit_stop = frame->source_hitstop;
+    fighter->hit_stop = frame->target_hitstop;
 
     short hit_quantity;
     if (boosted_path) {
@@ -135,7 +135,7 @@ action_decided:
         fighter->hit_velocity_x = frame->response_3c * 1.5;
         fighter->hit_velocity_y = frame->response_40 * 1.5;
         fighter->untech_time = static_cast<short>(
-            ((frame->boosted_response_quantity_24 * 3) / 2) *
+            ((frame->boosted_response_quantity * 3) / 2) *
             candidate->owner_16c->combo_rate);
         hit_quantity = static_cast<short>(
             (static_cast<short>(candidate->calculate_descriptor_scaled_quantity_1c()) * 4) / 3);
@@ -144,7 +144,7 @@ action_decided:
         fighter->hit_velocity_x = frame->response_3c;
         fighter->hit_velocity_y = frame->response_40;
         fighter->untech_time = static_cast<short>(
-            frame->boosted_response_quantity_24 *
+            frame->boosted_response_quantity *
             candidate->owner_16c->combo_rate);
         hit_quantity = static_cast<short>(
             candidate->calculate_descriptor_scaled_quantity_1c());
@@ -153,7 +153,7 @@ action_decided:
     // Native low-16-bit resource quantity is distinct from hit_quantity.
     short resource_amount = static_cast<short>(
         candidate->owner_16c->card_gain_multiplier *
-            frame->owner_capped_counter_quantity_32);
+            frame->owner_capped_counter_quantity);
     candidate->owner_16c->add_card_gauge(static_cast<unsigned short>(resource_amount));
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
         float resource_quantity = static_cast<float>(resource_amount);
@@ -165,8 +165,8 @@ action_decided:
 
     ++candidate->owner_16c->combo_hits;
     candidate->owner_16c->combo_rate *=
-        static_cast<float>(frame->owner_multiplier_per_1000_1e) / 1000.0;
-    candidate->owner_16c->combo_modifiers |= frame->owner_flag_bits_49;
+        static_cast<float>(frame->owner_multiplier_per_1000) / 1000.0;
+    candidate->owner_16c->combo_modifiers |= frame->owner_flag_bits;
     candidate->owner_16c->combo_damage += hit_quantity;
     if (candidate->owner_16c->factor_4d4 > 0.0f) {
         deferred_74[candidate->owner_16c->player_index] +=
@@ -181,8 +181,8 @@ action_decided:
             fighter->health = 0;
             reinterpret_cast<CBattleManager *>(this)
                 ->mark_terminal_pending_if_state_not_3_472490(fighter);
-            selected_action = frame->action_code_36 == 0x46 ? 0x47 :
-                frame->action_code_36;
+            selected_action = frame->action_code == 0x46 ? 0x47 :
+                frame->action_code;
         }
     }
 
@@ -194,9 +194,9 @@ action_decided:
             ->set_action_and_finalize(static_cast<short>(selected_action));
     }
     emit_effect_at_collision_center(
-        frame->effect_46, candidate->facing);
+        frame->effect, candidate->facing);
     reset_collision_extents();
-    dispatch_indexed_event(frame->indexed_event_44);
+    dispatch_indexed_event(frame->indexed_event);
 }
 
 } // namespace th105

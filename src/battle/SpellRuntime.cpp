@@ -50,7 +50,7 @@ void Fighter::advance_fighter_sequence_55c()
         SpellDataOwner *lookup = &spell_lookup_4f0;
         const SpellRecordView *record =
             lookup->find_local_then_common_spell_record(record_id);
-        if (static_cast<unsigned char>(record->selector_1c) == 0xff) {
+        if (static_cast<unsigned char>(record->selector) == 0xff) {
             record_id = controller[0].record_id_00;
             max_health = lookup->find_local_then_common_spell_record(record_id)
                 ->value_1e.value;
@@ -118,7 +118,7 @@ extern unsigned g_spell_texture_upload_state;
 void Fighter::prepare_next_spell_sequence_entry()
 {
     if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&sequence_controller_55c)->size()) >= hand_size ||
-        spell_lookup_4f0.selection_ids_34.size() == 0)
+        spell_lookup_4f0.selection_ids.size() == 0)
         return;
     card_gauge=0;
     FighterSequenceSlot sequence_record;
@@ -127,10 +127,10 @@ void Fighter::prepare_next_spell_sequence_entry()
     SpellRecordView *record=lookup->find_local_then_common_spell_record(sequence_record.record_id_00);
     if (!record)return;
     sequence_record.field_02=record->value_1e.value;
-    if(record->selector_1c==1)sequence_record.field_02=1;
-    if(record->card_texture_handle_44)
+    if(record->selector==1)sequence_record.field_02=1;
+    if(record->card_texture_handle)
         sequence_record.sprite_04.set_texture(
-            record->card_texture_handle_44,0,0,
+            record->card_texture_handle,0,0,
             g_spell_texture_load_state,g_spell_texture_upload_state);
     reinterpret_cast<std::deque<FighterSequenceSlot> *>(
         &sequence_controller_55c)->push_back(sequence_record);

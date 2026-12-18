@@ -8,7 +8,7 @@ struct NetworkAcceptAddress16 {
 #pragma pack(push, 1)
 struct NetworkAcceptPacketHeader0C {
     unsigned int unreviewed_00;
-    unsigned int code_04;
+    unsigned int code;
     unsigned short size_08;
     unsigned short unreviewed_0a;
 };
@@ -20,7 +20,7 @@ struct NetworkUdpAcceptView {
     unsigned char unreviewed_0a0[0x20];
     NetworkAcceptAddress16 endpoint_0c0;
     unsigned char unreviewed_0d0[4];
-    unsigned int probe_count_0d4;
+    unsigned int probe_count;
     unsigned char unreviewed_0d8[8];
     CriticalSectionWrapper endpoint_lock_0e0;
     unsigned char unreviewed_0fc[0x48];
@@ -34,10 +34,10 @@ void __stdcall network_udp_accept(NetworkUdpAcceptView *owner,
     if (owner->state_144 == 3) {
         NetworkReceiveLock endpoint_lock(&owner->endpoint_lock_0e0);
         owner->endpoint_0c0 = *sender;
-        owner->probe_count_0d4 = 0;
+        owner->probe_count = 0;
         NetworkReceiveLock callback_lock(&owner->callback_lock_084);
         if (owner->callback_080)
-            owner->callback_080->on_accepted(packet->code_04, packet + 1, packet->size_08);
+            owner->callback_080->on_accepted(packet->code, packet + 1, packet->size_08);
         owner->state_144 = 0;
     }
 }
@@ -46,7 +46,7 @@ typedef char AcceptHeaderSize[sizeof(NetworkAcceptPacketHeader0C) == 12 ? 1 : -1
 typedef char AcceptCallbackOffset[offsetof(NetworkUdpAcceptView, callback_080) == 0x80 ? 1 : -1];
 typedef char AcceptCallbackLockOffset[offsetof(NetworkUdpAcceptView, callback_lock_084) == 0x84 ? 1 : -1];
 typedef char AcceptEndpointOffset[offsetof(NetworkUdpAcceptView, endpoint_0c0) == 0xc0 ? 1 : -1];
-typedef char AcceptProbeOffset[offsetof(NetworkUdpAcceptView, probe_count_0d4) == 0xd4 ? 1 : -1];
+typedef char AcceptProbeOffset[offsetof(NetworkUdpAcceptView, probe_count) == 0xd4 ? 1 : -1];
 typedef char AcceptEndpointLockOffset[offsetof(NetworkUdpAcceptView, endpoint_lock_0e0) == 0xe0 ? 1 : -1];
 typedef char AcceptStateOffset[offsetof(NetworkUdpAcceptView, state_144) == 0x144 ? 1 : -1];
 } // namespace th105

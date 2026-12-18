@@ -22,7 +22,7 @@ struct YoumuObjectRecord {
 
 struct YoumuRecordOwner {
     unsigned char unknown_000[0x7d0];
-    std::deque<YoumuObjectRecord> records_7d0;
+    std::deque<YoumuObjectRecord> records;
 };
 
 struct YoumuObjectRecordState {
@@ -67,5 +67,5 @@ typedef char CheckYoumuObjectRecordOwnerOffset[
 
 namespace th105 {
 typedef char CheckYoumuRecordSize[sizeof(YoumuObjectRecord) == 0x2c ? 1 : -1];
-typedef char CheckYoumuHistoryOffset[offsetof(YoumuRecordOwner, records_7d0) == 0x7d0 ? 1 : -1];
+typedef char CheckYoumuHistoryOffset[offsetof(YoumuRecordOwner, records) == 0x7d0 ? 1 : -1];
 }

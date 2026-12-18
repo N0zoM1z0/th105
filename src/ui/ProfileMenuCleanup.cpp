@@ -4,8 +4,8 @@ namespace th105 {
 
 void ProfileMenuBaseData::cleanup()
 {
-    if (texture_000 != 0)
-        g_title_resource_manager.release_texture(texture_000);
+    if (texture != 0)
+        g_title_resource_manager.release_texture(texture);
 }
 
 } // namespace th105

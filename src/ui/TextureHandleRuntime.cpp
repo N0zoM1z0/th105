@@ -13,9 +13,9 @@ unsigned char TitleResourceManager::release_title_resource_handle(DesignTextureH
     if (handle == 0)
         return 0;
     for (int stage = 0; stage < 8; ++stage) {
-        if (cached_handles_64[stage] == handle) {
+        if (cached_handles[stage] == handle) {
             g_d3d_backend.device_020->SetTexture(stage, 0);
-            cached_handles_64[stage] = 0;
+            cached_handles[stage] = 0;
         }
     }
     void **texture = lookup_token(handle);
@@ -23,7 +23,7 @@ unsigned char TitleResourceManager::release_title_resource_handle(DesignTextureH
         static_cast<D3DUnknown *>(*texture)->Release();
         *texture = 0;
     }
-    tokens_00.release(handle);
+    tokens.release(handle);
     return 1;
 }
 
@@ -34,12 +34,12 @@ unsigned char TitleResourceManager::release_title_resource_handle(unsigned int h
 
 void **CHandleManager4::lookup_token(unsigned int packed_token)
 {
-    ScopedTextureManagerLock scope(&tokens_00.critical_48);
+    ScopedTextureManagerLock scope(&tokens.critical_48);
     ResourceHandleToken token;
     memcpy(&token, &packed_token, sizeof token);
-    if (tokens_00.generations_28.size() <= token.slot_00
-        || tokens_00.generations_28[token.slot_00] != token.generation_02)
+    if (tokens.generations.size() <= token.slot_00
+        || tokens.generations[token.slot_00] != token.generation_02)
         return 0;
-    return reinterpret_cast<void **>(tokens_00.slots_18.at(token.slot_00));
+    return reinterpret_cast<void **>(tokens.slots.at(token.slot_00));
 }
 } // namespace th105

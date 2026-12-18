@@ -19,9 +19,9 @@ struct CNetworkClientReplayView {
     unsigned char reserved_000[0x48];
     CriticalSectionWrapper critical_048;
     unsigned char reserved_064[0x14];
-    unsigned char tag_078;
+    unsigned char tag;
     unsigned char reserved_079[0x1f];
-    unsigned int sequence_098;
+    unsigned int sequence;
     unsigned char reserved_09c[0x04];
     std::deque<short> queue_0a0;
     unsigned char reserved_0b4[0x28];
@@ -37,11 +37,11 @@ void CNetworkClientReplayView::consume_sequence(
 {
     critical_048.enter();
     const unsigned int incoming = record->sequence_008;
-    const unsigned int previous = sequence_098;
-    if (incoming > previous && record->tag_00c == tag_078) {
+    const unsigned int previous = sequence;
+    if (incoming > previous && record->tag_00c == tag) {
         unsigned int remaining = 2 * (incoming - previous);
         if (remaining <= record->values_010.size()) {
-            sequence_098 = incoming;
+            sequence = incoming;
             if (remaining != 0) {
                 do {
                     critical_0dc.enter();

@@ -8,7 +8,7 @@ void NetworkSessionResultView::bind_result_input(
 {
     field<CInputManager *>(0x204) = input;
     field<CInputManager *>(0x208) = input;
-    field<CInputManagerEx **>(0x200) = &player_records->input_owner_138;
+    field<CInputManagerEx **>(0x200) = &player_records->input_owner;
 
     unsigned char one = 1;
     void *primary_input = reinterpret_cast<unsigned char *>(this) + 0xf8;

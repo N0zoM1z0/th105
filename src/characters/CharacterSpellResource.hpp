@@ -8,7 +8,7 @@ namespace th105 {
 struct CharacterSpellResources {
     ProfileDeckResourceGroupNative20 core;
     std::deque<short> loaded, selection;
-    unsigned char values_48[0x20];
+    unsigned char values[0x20];
     void initialize_side_payload(const ShortDeque8 *payload);
     void clear_resources();
     ~CharacterSpellResources() { clear_resources(); }

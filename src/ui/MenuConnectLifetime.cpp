@@ -17,6 +17,6 @@ CMenuConnect::~CMenuConnect()
     g_connect_profile_list.shutdown();
     g_title_resource_manager.release_title_resource_handle(texture_060);
     g_title_resource_manager.release_title_resource_handle(texture_2fc);
-    design_00c.virtual_cleanup();
+    design.virtual_cleanup();
 }
 }

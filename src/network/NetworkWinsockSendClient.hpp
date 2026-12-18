@@ -27,14 +27,14 @@ public:
     unsigned char unreviewed_0d0[0x10];
     NetworkUdpPacketCriticalSectionView endpoint_lock_0e0;
     unsigned char unreviewed_0fc[0x0c];
-    std::vector<NetworkSendPeerRecord20> records_108;
+    std::vector<NetworkSendPeerRecord20> records;
     unsigned char unreviewed_118[8];
     NetworkUdpPacketCriticalSectionView peer_lock_120;
     unsigned char unreviewed_13c[0x2c];
-    std::deque<unsigned int> pending_tokens_168;
-    NetworkUdpPacketHandleManager64 packet_pool_17c;
+    std::deque<unsigned int> pending_tokens;
+    NetworkUdpPacketHandleManager64 packet_pool;
     void *event_1e0;
-    NetworkUdpPacketCriticalSectionView queue_lock_1e4;
+    NetworkUdpPacketCriticalSectionView queue_lock;
 };
 
 typedef char NetworkWinsockSendClientSize[

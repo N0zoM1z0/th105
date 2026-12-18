@@ -19,15 +19,15 @@ extern "C" __declspec(dllimport) unsigned long __stdcall WaitForSingleObject(
 struct NetworkConnectionProbe25 {
     unsigned char opcode_00;
     NetworkReceiveAddress16 first_01;
-    NetworkReceiveAddress16 second_11;
+    NetworkReceiveAddress16 second;
     unsigned short port_21;
     unsigned char unreviewed_23[2];
 };
 struct NetworkConnectionRequestHeader19 {
     unsigned char opcode_00;
-    unsigned char key_01[16];
+    unsigned char key[16];
     unsigned short word_11;
-    unsigned char peer_limit_13;
+    unsigned char peer_limit;
     unsigned char unreviewed_14;
     unsigned short size_15;
     unsigned char unreviewed_17[2];
@@ -39,7 +39,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     NetworkConnectionHandoff10 *handoff =
         static_cast<NetworkConnectionHandoff10 *>(parameter);
     NetworkWinsockReceiveView *owner = handoff->owner_00;
-    void *pacing_handle = owner->connection_worker_13c.handle_00;
+    void *pacing_handle = owner->connection_worker.handle_00;
     // Keep the packet owners separate; the linked starter provides stack alignment.
     NetworkUdpPacketBuffer41C probe_storage;
     NetworkConnectionProbe25 &probe =
@@ -50,9 +50,9 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     NetworkConnectionRequestHeader19 &request =
         *reinterpret_cast<NetworkConnectionRequestHeader19 *>(request_bytes);
     request.opcode_00 = 5;
-    memcpy(request.key_01, owner->key_004, 16);
+    memcpy(request.key, owner->key_004, 16);
     request.word_11 = owner->word_024;
-    request.peer_limit_13 = static_cast<unsigned char>(owner->peer_limit_11c);
+    request.peer_limit = static_cast<unsigned char>(owner->peer_limit);
     const unsigned short &supplied_size = handoff->size_04;
     request.size_15 = supplied_size;
     unsigned short payload_size = request.size_15;
@@ -62,7 +62,7 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
     }
     unsigned int request_size = payload_size + 25;
     int probe_count = 0;
-    handoff->copied_0c = 1;
+    handoff->copied = 1;
     int request_count = 0;
 
     NetworkReceiveAddress16 local = {};
@@ -78,16 +78,16 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
             closesocket(auxiliary);
     }
 
-    owner->marker_148 = 0;
+    owner->marker = 0;
     bool running = true;
     if (owner->endpoints_14c.size() != 0) {
         const NetworkReceiveAddress16 &first = owner->endpoints_14c[0];
-        NetworkReceiveAddress16 &published = owner->published_endpoint_03c;
+        NetworkReceiveAddress16 &published = owner->published_endpoint;
         published = first;
         do {
             EnterCriticalSection(&owner->endpoint_lock_0e0.critical_section_04);
             if (owner->state_144 == 2) {
-                probe.second_11 = published;
+                probe.second = published;
                 probe.first_01 = published;
                 probe.port_21 = 0;
                 sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
@@ -95,24 +95,24 @@ extern "C" unsigned long __stdcall network_winsock_connection_thread(void *param
                 if (auxiliary_bound)
                     sendto(auxiliary, reinterpret_cast<const char *>(&probe),
                         37, 0, &published, 16);
-                probe.first_01 = owner->previous_endpoint_04c;
+                probe.first_01 = owner->previous_endpoint;
                 probe.port_21 = static_cast<unsigned short>(probe_count);
                 sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
-                    37, 0, &owner->previous_endpoint_04c, 16);
+                    37, 0, &owner->previous_endpoint, 16);
                 probe.port_21 = owner->word_024 + probe_count;
                 sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
-                    37, 0, &owner->previous_endpoint_04c, 16);
+                    37, 0, &owner->previous_endpoint, 16);
                 if (auxiliary_bound) {
                     probe.port_21 = ntohs(local.port_02) + probe_count;
                     sendto(owner->socket_028, reinterpret_cast<const char *>(&probe),
-                        37, 0, &owner->previous_endpoint_04c, 16);
+                        37, 0, &owner->previous_endpoint, 16);
                 }
                 if (probe_count++ > 32) {
-                    ++owner->marker_148;
-                    if (owner->marker_148 >= owner->endpoints_14c.size())
+                    ++owner->marker;
+                    if (owner->marker >= owner->endpoints_14c.size())
                         owner->state_144 = 6;
                     else {
-                        const NetworkReceiveAddress16 &next = owner->endpoints_14c[owner->marker_148];
+                        const NetworkReceiveAddress16 &next = owner->endpoints_14c[owner->marker];
                         probe_count = 0;
                         published = next;
                     }

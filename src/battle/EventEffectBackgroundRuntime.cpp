@@ -5,19 +5,19 @@ namespace th105 {
 void EventEffectStateData::update_background_entries_469b70()
 {
     std::deque<BackgroundRenderEntry>::iterator entry =
-        background_entries_28.begin();
+        background_entries.begin();
     ++entry;
 
-    while (entry != background_entries_28.end()) {
+    while (entry != background_entries.end()) {
         if (entry->alpha != 0) {
             entry->alpha -= 15;
             ++entry;
         } else {
-            entry = background_entries_28.erase(entry);
+            entry = background_entries.erase(entry);
         }
     }
 
-    emitter_48.update_effects();
+    emitter.update_effects();
 }
 
 } // namespace th105

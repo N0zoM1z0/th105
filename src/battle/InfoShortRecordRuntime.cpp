@@ -8,7 +8,7 @@ float __cdecl lookup_orientation_cosine(int angle);
 
 void InfoShortRecord34Runtime::render_46a800()
 {
-    if (progress_18 == 0)
+    if (progress == 0)
         return;
 
     float render_x = fighter_04->player_index == 0
@@ -17,11 +17,11 @@ void InfoShortRecord34Runtime::render_46a800()
     y_0c = 0.0f;
 
     unsigned char alpha = 0xff;
-    if (progress_18 < 30)
-        alpha = static_cast<unsigned char>(progress_18 * 255 / 30);
+    if (progress < 30)
+        alpha = static_cast<unsigned char>(progress * 255 / 30);
 
     g_render_mode_manager.set_blend_mode(1);
-    combo_00->design_00.set_color(
+    combo_00->design.set_color(
         (static_cast<unsigned>(alpha) << 24) | 0x00ffffff);
     combo_00->render_combo_46a660(render_x, y_0c, fighter_04, &entries_20);
 }
@@ -29,29 +29,29 @@ void InfoShortRecord34Runtime::render_46a800()
 void InfoShortRecord34Runtime::update_46ac30()
 {
     int current = fighter_04->combo_hits;
-    if (current != previous_value_10) {
-        previous_value_10 = current;
+    if (current != previous_value) {
+        previous_value = current;
         if (current >= 2)
-            progress_18 = 180;
+            progress = 180;
 
-        if (fighter_04->combo_modifiers > active_mask_1c) {
+        if (fighter_04->combo_modifiers > active_mask) {
             for (int i = 0; i < 6; ++i) {
-                if (((fighter_04->combo_modifiers - active_mask_1c) & (1 << i)) != 0) {
+                if (((fighter_04->combo_modifiers - active_mask) & (1 << i)) != 0) {
                     InfoComboEntry entry;
                     entry.value_00 = 0.0f;
                     entry.timer_04 = 10;
-                    entry.item_index_08 = static_cast<unsigned char>(i);
+                    entry.item_index = static_cast<unsigned char>(i);
                     entries_20.push_back(entry);
                 }
             }
-            active_mask_1c = fighter_04->combo_modifiers;
+            active_mask = fighter_04->combo_modifiers;
         }
     }
 
-    if (progress_18 == 0)
+    if (progress == 0)
         return;
 
-    --progress_18;
+    --progress;
     if (timer_14 != 0) {
         x_08 =
             (1.0f - lookup_orientation_cosine(timer_14 * 9)) * 300.0f;

@@ -8,7 +8,7 @@ void InfoLongRecord154Runtime::bind_432550(void *resource, unsigned char side)
 {
     InfoLongRecord154Runtime &record = *this;
     record.resource_000 = resource;
-    record.mirrored_132 = side;
+    record.mirrored = side;
 
     unsigned width, height;
     g_title_resource_manager.get_texture_size(
@@ -16,9 +16,9 @@ void InfoLongRecord154Runtime::bind_432550(void *resource, unsigned char side)
     record.primary_004.set_texture(
         g_common_spell_extra_handle, 0, 0, width, height);
 
-    record.active_14c = 0;
-    record.alpha_primary_130 = 0;
-    record.alpha_secondary_131 = 0;
+    record.active = 0;
+    record.alpha_primary = 0;
+    record.alpha_secondary = 0;
     record.timer_12c = 0;
 }
 }

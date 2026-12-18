@@ -17,7 +17,7 @@ struct FighterInputStateView {
 };
 struct FighterInputBindingView {
     FighterInputStateView *source_00;
-    unsigned char direct_04;
+    unsigned char direct;
 };
 struct FighterInputRuntimeView {
     unsigned char unknown_000[0x6b0];

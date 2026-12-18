@@ -21,8 +21,8 @@ bool WaveServiceLifetime::initialize()
     format.channels=1;
     format.block_align=2;
     format.bytes_per_second=88200;
-    CDS3DBuffer *spatial=spatial_buffers_248;
-    CDSBuffer *buffer=buffers_0c8;
+    CDS3DBuffer *spatial=spatial_buffers;
+    CDSBuffer *buffer=buffers;
     unsigned remaining=32;
     do {
         buffer->load_raw(silence,sizeof(silence),&format);

@@ -17,9 +17,9 @@ struct SakuyaObjectPool {
 };
 
 struct SakuyaObjectManagerBase {
-    void *manager_vtable_00;
+    void *manager_vtable;
     SakuyaObjectPool pool_04;
-    CollisionList linked_objects_54;
+    CollisionList linked_objects;
 
     SakuyaObject *acquire_and_link_object();
     void preallocate_object_pool(unsigned target_count);
@@ -27,7 +27,7 @@ struct SakuyaObjectManagerBase {
 };
 
 struct SakuyaObjectManager {
-    void *interface_vtable_00;
+    void *interface_vtable;
     SakuyaObjectManagerBase base_04;
     Sakuya *owner_64;
 
@@ -88,6 +88,6 @@ typedef char CheckSakuyaObjectChildRefsOffset[
 typedef char CheckSakuyaObjectManagerBaseSize[
     sizeof(SakuyaObjectManagerBase) == 0x60 ? 1 : -1];
 typedef char CheckSakuyaObjectManagerBaseListOffset[
-    offsetof(SakuyaObjectManagerBase, linked_objects_54) == 0x54 ? 1 : -1];
+    offsetof(SakuyaObjectManagerBase, linked_objects) == 0x54 ? 1 : -1];
 
 } // namespace th105

@@ -16,39 +16,39 @@ unsigned long __stdcall AudioScheduler_thread_main(void *)
  float correction=0.0f;
  float previous=0.0f;
  float fraction=0.0f;
- int limit=1000-g_audio_scheduler_state.tick_interval_24*60;
+ int limit=1000-g_audio_scheduler_state.tick_interval*60;
  int count=0;
  bool adjusted=false;
  unsigned long start=timeGetTime();
- while(g_audio_scheduler_state.running_38) {
+ while(g_audio_scheduler_state.running) {
   int elapsed=(int)(timeGetTime()-start-1000);
   if(elapsed>=0) {
    if(adjusted) adjusted=false;
    else {
     // Round each comparison to float and re-evaluate the selected drift.
     float high;
-    if (previous > static_cast<float>(count - g_audio_scheduler_state.tick_interval_24 * 60.0f - elapsed))
+    if (previous > static_cast<float>(count - g_audio_scheduler_state.tick_interval * 60.0f - elapsed))
      high = previous;
     else
-     high = count - g_audio_scheduler_state.tick_interval_24 * 60.0f - elapsed;
+     high = count - g_audio_scheduler_state.tick_interval * 60.0f - elapsed;
     if (limit < high)
      previous = static_cast<float>(limit);
-    else if (!(previous > static_cast<float>(count - g_audio_scheduler_state.tick_interval_24 * 60.0f - elapsed)))
-     previous = count - g_audio_scheduler_state.tick_interval_24 * 60.0f - elapsed;
+    else if (!(previous > static_cast<float>(count - g_audio_scheduler_state.tick_interval * 60.0f - elapsed)))
+     previous = count - g_audio_scheduler_state.tick_interval * 60.0f - elapsed;
     correction=previous/60.0f;
    }
    count=0;
    start+=1000;
   }
   fraction+=correction;
-  count+=g_audio_scheduler_state.tick_interval_24;
+  count+=g_audio_scheduler_state.tick_interval;
   int extra=0;
   if(fraction>=1.0f) {fraction-=1.0f;extra=1;count+=extra;}
-  if(g_audio_scheduler_state.wait_adjustment_28) {
-   WaitForSingleObject(event,g_audio_scheduler_state.wait_adjustment_28+g_audio_scheduler_state.tick_interval_24+extra);
-   g_audio_scheduler_state.wait_adjustment_28=0;
+  if(g_audio_scheduler_state.wait_adjustment) {
+   WaitForSingleObject(event,g_audio_scheduler_state.wait_adjustment+g_audio_scheduler_state.tick_interval+extra);
+   g_audio_scheduler_state.wait_adjustment=0;
    adjusted=true;
-  } else WaitForSingleObject(event,g_audio_scheduler_state.tick_interval_24+extra);
+  } else WaitForSingleObject(event,g_audio_scheduler_state.tick_interval+extra);
   EnterCriticalSection(&g_audio_scheduler_state.critical_section_00.critical_section_04);
   std::list<void *>::const_iterator it=g_audio_scheduler_state.listeners_2c.begin();
   std::list<void *>::const_iterator end=g_audio_scheduler_state.listeners_2c.end();

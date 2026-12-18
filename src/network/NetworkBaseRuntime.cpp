@@ -16,7 +16,7 @@ struct CNetworkBaseResetView {
     unsigned char reserved_000[0x48];
     CriticalSectionWrapper critical_048;
     unsigned char reserved_064[0x08];
-    unsigned char peer_byte_06c;
+    unsigned char peer_byte;
     unsigned char reserved_06d[0x0f];
     unsigned short state_07c;
     unsigned short state_07e;
@@ -32,12 +32,12 @@ struct CNetworkBaseResetView {
     std::deque<short> queue_0a0;
     unsigned char reserved_0b4[0x28];
     CriticalSectionWrapper critical_0dc;
-    NetworkInputEndpoint7C inputs_0f8[2];
+    NetworkInputEndpoint7C inputs[2];
     unsigned char reserved_1f0[0x18];
     CInputManager *input_208;
     unsigned char reserved_20c[0x199];
-    unsigned char export_pending_3a5;
-    unsigned char ack_pending_3a6;
+    unsigned char export_pending;
+    unsigned char ack_pending;
     unsigned char state_3a7;
 };
 
@@ -47,10 +47,10 @@ void CNetworkBaseResetView::reset_runtime()
     critical_0dc.enter();
     input_208->reset_counters();
 
-    NetworkInputEndpoint7C *endpoint = &inputs_0f8[0];
+    NetworkInputEndpoint7C *endpoint = &inputs[0];
     endpoint->queue_068.clear();
     endpoint->input_000.reset_counters();
-    endpoint = &inputs_0f8[1];
+    endpoint = &inputs[1];
     endpoint->queue_068.clear();
     endpoint->input_000.reset_counters();
 
@@ -63,8 +63,8 @@ void CNetworkBaseResetView::reset_runtime()
     state_07e = 0;
     state_098 = 0;
     queue_0a0.clear();
-    export_pending_3a5 = 0;
-    ack_pending_3a6 = 0;
+    export_pending = 0;
+    ack_pending = 0;
     state_3a7 = 0;
     critical_0dc.leave();
     critical_048.leave();
@@ -75,10 +75,10 @@ typedef char NetworkInputEndpoint7C_size_must_be_0x7c[
 typedef char NetworkQueueSlot20_size_must_be_0x20[
     sizeof(NetworkQueueSlot20) == 0x20 ? 1 : -1];
 typedef char CNetworkBaseResetView_input_offset_must_be_0xf8[
-    offsetof(CNetworkBaseResetView, inputs_0f8) == 0xf8 ? 1 : -1];
+    offsetof(CNetworkBaseResetView, inputs) == 0xf8 ? 1 : -1];
 typedef char CNetworkBaseResetView_input_pointer_offset_must_be_0x208[
     offsetof(CNetworkBaseResetView, input_208) == 0x208 ? 1 : -1];
 typedef char CNetworkBaseResetView_flags_offset_must_be_0x3a5[
-    offsetof(CNetworkBaseResetView, export_pending_3a5) == 0x3a5 ? 1 : -1];
+    offsetof(CNetworkBaseResetView, export_pending) == 0x3a5 ? 1 : -1];
 
 } // namespace th105

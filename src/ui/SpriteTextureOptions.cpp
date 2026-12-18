@@ -17,24 +17,24 @@ void CSprite::set_texture_options(th105::DesignTextureHandle handle, int x, int 
         handle, &texture_width, &texture_height);
 
     float left = static_cast<float>(x) / texture_width;
-    vertices_08[0].u = left;
+    vertices[0].u = left;
     float top = static_cast<float>(y) / texture_height;
-    vertices_08[0].v = top;
+    vertices[0].v = top;
     float right = static_cast<float>(x + width) / texture_width;
-    vertices_08[1].u = right;
-    vertices_08[1].v = top;
-    vertices_08[2].u = left;
+    vertices[1].u = right;
+    vertices[1].v = top;
+    vertices[2].u = left;
     float bottom = static_cast<float>(y + height) / texture_height;
 
-    vertices_08[0].color = vertices_08[1].color =
-        vertices_08[2].color = vertices_08[3].color = ~0u;
-    vertices_08[2].v = bottom;
-    vertices_08[3].v = bottom;
-    vertices_08[3].u = right;
-    vertices_08[0].z = vertices_08[1].z =
-        vertices_08[2].z = vertices_08[3].z = 0.5f;
-    scale_x_88 = scale_y_8c = vertices_08[0].rhw = vertices_08[1].rhw =
-        vertices_08[2].rhw = vertices_08[3].rhw = 1.0f;
-    angle_90 = 0.0f;
+    vertices[0].color = vertices[1].color =
+        vertices[2].color = vertices[3].color = ~0u;
+    vertices[2].v = bottom;
+    vertices[3].v = bottom;
+    vertices[3].u = right;
+    vertices[0].z = vertices[1].z =
+        vertices[2].z = vertices[3].z = 0.5f;
+    scale_x_88 = scale_y_8c = vertices[0].rhw = vertices[1].rhw =
+        vertices[2].rhw = vertices[3].rhw = 1.0f;
+    angle = 0.0f;
 }
 #pragma float_control(pop)

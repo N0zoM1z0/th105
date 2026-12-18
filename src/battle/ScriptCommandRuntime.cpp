@@ -52,7 +52,7 @@ void TCommand1<A>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
-    assign_command_argument(arg0_08, token);
+    assign_command_argument(arg0, token);
 }
 
 template <class A, class B>
@@ -60,7 +60,7 @@ void TCommand2<A, B>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
-    assign_command_argument(arg0_08, token);
+    assign_command_argument(arg0, token);
     token = strtok_s(0, delimiter, &string);
     assign_command_argument(arg1, token);
 }
@@ -70,7 +70,7 @@ void TCommand3<A, B, C>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
-    assign_command_argument(arg0_08, token);
+    assign_command_argument(arg0, token);
     token = strtok_s(0, delimiter, &string);
     assign_command_argument(arg1, token);
     token = strtok_s(0, delimiter, &string);
@@ -82,7 +82,7 @@ void TCommand4<A, B, C, D>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
-    assign_command_argument(arg0_08, token);
+    assign_command_argument(arg0, token);
     token = strtok_s(0, delimiter, &string);
     assign_command_argument(arg1, token);
     token = strtok_s(0, delimiter, &string);
@@ -96,7 +96,7 @@ void TCommand5<A, B, C, D, E>::parse(char *string)
 {
     char delimiter[2] = ",";
     char *token = strtok_s(string, delimiter, &string);
-    assign_command_argument(arg0_08, token);
+    assign_command_argument(arg0, token);
     token = strtok_s(0, delimiter, &string);
     assign_command_argument(arg1, token);
     token = strtok_s(0, delimiter, &string);

@@ -8,7 +8,7 @@ struct FighterPhaseRenderStateConfigView {
 struct FighterRenderHistoryConfigView {
     unsigned char reserved_000[0x670];
     int countdown_670;
-    FighterPhaseRenderStateConfigView render_state_674;
+    FighterPhaseRenderStateConfigView render_state;
 
     int configure_render_history(
         int countdown,
@@ -22,8 +22,8 @@ int FighterRenderHistoryConfigView::configure_render_history(
     int color_mask)
 {
     countdown_670 = countdown;
-    render_state_674.set_period(period);
-    return render_state_674.set_color_mask(color_mask);
+    render_state.set_period(period);
+    return render_state.set_color_mask(color_mask);
 }
 
 } // namespace th105

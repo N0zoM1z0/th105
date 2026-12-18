@@ -25,17 +25,17 @@ struct CNetworkClientPrimaryProtocolView {
     unsigned char reserved_080;
     unsigned char delay_081;
     unsigned char reserved_082[0x0e];
-    InputPacket24 input_packet_090;
+    InputPacket24 input_packet;
     unsigned char reserved_0b4[0x2f3];
     unsigned char pending_3a7;
     unsigned char reserved_3a8[0x0c];
-    NetworkWinsockSendClientView send_3b4;
+    NetworkWinsockSendClientView send;
     unsigned char buffer_5b4[0x50];
 };
 
 unsigned char CNetworkClientPrimaryProtocolView::send_state_ready()
 {
-    int state = reinterpret_cast<NetworkSendStateView *>(&send_3b4)->status();
+    int state = reinterpret_cast<NetworkSendStateView *>(&send)->status();
     if (state == 0)
         return false;
     if (state == 2)
@@ -53,9 +53,9 @@ bool CNetworkClientPrimaryProtocolView::send_if_needed()
         return true;
 
     critical->enter();
-    NetworkPacketBase8 *packet = &input_packet_090;
+    NetworkPacketBase8 *packet = &input_packet;
     unsigned char *buffer = buffer_5b4;
-    send_3b4.send_client(
+    send.send_client(
         buffer, packet->serialize(buffer), 0x50, &packet->result_004.value);
     critical->leave();
     return false;
@@ -66,22 +66,22 @@ int CNetworkClientPrimaryProtocolView::send_delay(unsigned char value)
     delay_081 = value;
     NetworkDelayPacket12 packet;
     NetworkDelayPacket12 *request = &packet;
-    request->delay_008 = value;
-    return send_3b4.send_client(
+    request->delay = value;
+    return send.send_client(
         buffer_5b4, request->serialize(buffer_5b4), 0, 0);
 }
 
 void NetworkInputDelayQueueView::advance_delay_queue()
 {
-    if (queue_068.live_count_10 != 0) {
+    if (queue_068.live_count != 0) {
         ShortDeque8 *queue = &queue_068;
-        injected_mask_060 = *queue->front_checked();
-        if (queue->live_count_10 != 0) {
+        injected_mask = *queue->front_checked();
+        if (queue->live_count != 0) {
             ++queue->head_0c;
-            if (queue->block_capacity_08 * 8 <= queue->head_0c)
+            if (queue->block_capacity * 8 <= queue->head_0c)
                 queue->head_0c = 0;
-            --queue->live_count_10;
-            if (queue->live_count_10 == 0)
+            --queue->live_count;
+            if (queue->live_count == 0)
                 queue->head_0c = 0;
         }
     }
@@ -93,7 +93,7 @@ typedef char ClientCriticalOff[
 typedef char ClientDelayOff[
     offsetof(CNetworkClientPrimaryProtocolView, delay_081) == 0x81 ? 1 : -1];
 typedef char ClientSendOff[
-    offsetof(CNetworkClientPrimaryProtocolView, send_3b4) == 0x3b4 ? 1 : -1];
+    offsetof(CNetworkClientPrimaryProtocolView, send) == 0x3b4 ? 1 : -1];
 typedef char ClientBufferOff[
     offsetof(CNetworkClientPrimaryProtocolView, buffer_5b4) == 0x5b4 ? 1 : -1];
 

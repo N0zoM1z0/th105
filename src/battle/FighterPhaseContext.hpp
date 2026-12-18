@@ -14,16 +14,16 @@ struct FighterPhaseObjectView;
 // The loader and release workers share this 0x54-byte context with the
 // checked fighter vector consumed by the render and simulation phases.
 struct FighterPhaseContext {
-    std::list<FighterPhaseInitRequest> pending_00;
-    unsigned char running_0c;
-    BattleThreadHandle worker0_10;
-    BattleThreadHandle worker1_18;
-    void *wake_20;
-    void *done_24;
-    FighterPhaseObjectView *owned_slots_028[3];
-    unsigned char active_slots_034[3];
-    std::vector<FighterPhaseObjectView *> fighters_038;
-    std::list<FighterPhaseObjectView *> released_48;
+    std::list<FighterPhaseInitRequest> pending;
+    unsigned char running;
+    BattleThreadHandle worker0;
+    BattleThreadHandle worker1;
+    void *wake;
+    void *done;
+    FighterPhaseObjectView *owned_slots[3];
+    unsigned char active_slots[3];
+    std::vector<FighterPhaseObjectView *> fighters;
+    std::list<FighterPhaseObjectView *> released;
 
     FighterPhaseContext();
     ~FighterPhaseContext();
@@ -47,12 +47,12 @@ struct FighterPhaseContext {
 
 typedef char FighterPhaseContext_size[sizeof(FighterPhaseContext) == 0x54 ? 1 : -1];
 typedef char FighterPhaseContext_slot_layout[
-    offsetof(FighterPhaseContext, worker0_10) == 0x10 &&
-    offsetof(FighterPhaseContext, wake_20) == 0x20 &&
-    offsetof(FighterPhaseContext, owned_slots_028) == 0x28 &&
-    offsetof(FighterPhaseContext, active_slots_034) == 0x34 &&
-    offsetof(FighterPhaseContext, fighters_038) == 0x38 &&
-    offsetof(FighterPhaseContext, released_48) == 0x48 ? 1 : -1];
+    offsetof(FighterPhaseContext, worker0) == 0x10 &&
+    offsetof(FighterPhaseContext, wake) == 0x20 &&
+    offsetof(FighterPhaseContext, owned_slots) == 0x28 &&
+    offsetof(FighterPhaseContext, active_slots) == 0x34 &&
+    offsetof(FighterPhaseContext, fighters) == 0x38 &&
+    offsetof(FighterPhaseContext, released) == 0x48 ? 1 : -1];
 
 extern FighterPhaseContext *g_fighter_phase_context;
 

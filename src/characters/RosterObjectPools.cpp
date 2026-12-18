@@ -41,30 +41,30 @@ private:
         reinterpret_cast<RosterObjectHandle *>(handle_token);                 \
     unsigned slot;                                                            \
                                                                               \
-    if (storage.free_slots_24.empty()) {                                      \
+    if (storage.free_slots.empty()) {                                      \
         slot = storage.slots_04.size();                                       \
-        if (++storage.generation_counter_30 > 0xffff) {                       \
-            storage.generation_counter_30 = 1;                               \
+        if (++storage.generation_counter > 0xffff) {                       \
+            storage.generation_counter = 1;                               \
         }                                                                     \
         handle->slot = static_cast<unsigned short>(slot);                     \
         handle->generation =                                                  \
-            static_cast<unsigned short>(storage.generation_counter_30);       \
+            static_cast<unsigned short>(storage.generation_counter);       \
                                                                               \
         FighterName##Object *object = new FighterName##Object;                \
         storage.slots_04.push_back(object);                                   \
-        storage.generations_14.push_back(handle->generation);                 \
+        storage.generations.push_back(handle->generation);                 \
     } else {                                                                  \
-        slot = storage.free_slots_24.back();                                  \
-        if (++storage.generation_counter_30 > 0xffff) {                       \
-            storage.generation_counter_30 = 1;                               \
+        slot = storage.free_slots.back();                                  \
+        if (++storage.generation_counter > 0xffff) {                       \
+            storage.generation_counter = 1;                               \
         }                                                                     \
         handle->slot = static_cast<unsigned short>(slot);                     \
         handle->generation =                                                  \
-            static_cast<unsigned short>(storage.generation_counter_30);       \
+            static_cast<unsigned short>(storage.generation_counter);       \
                                                                               \
-        storage.free_slots_24.erase(--storage.free_slots_24.end());           \
+        storage.free_slots.erase(--storage.free_slots.end());           \
         unsigned generation = handle->generation;                             \
-        storage.generations_14[slot] = generation;                            \
+        storage.generations[slot] = generation;                            \
         new (storage.slots_04.at(slot)) FighterName##Object;                  \
     }                                                                         \
                                                                               \

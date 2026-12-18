@@ -441,22 +441,22 @@ OggStreamSource::OggStreamSource() : stream_size(0)
 BgmStreamRuntime::BgmStreamRuntime()
 {
     gain_1358 = 1.0f;
-    scheduled_134c = 0;
+    scheduled = 0;
     duration_1354 = 0;
     transition_1350 = 0;
-    active_20 = false;
+    active = false;
     flag_1368 = false;
     state_1c = 3;
-    next_136c = 0;
-    previous_1370 = 0;
+    next = 0;
+    previous = 0;
 }
 
 OggStreamSource::~OggStreamSource() {}
 
 BgmStreamRuntime::~BgmStreamRuntime()
 {
-    if (next_136c)
-        next_136c->previous_1370 = 0;
+    if (next)
+        next->previous = 0;
     if (buffer_24.resource_04) {
         buffer_24.resource_04->release();
         buffer_24.resource_04 = 0;
@@ -472,7 +472,7 @@ BgmStreamRuntime::~BgmStreamRuntime()
 
 typedef char StreamSize[sizeof(BgmStreamRuntime)==0x1378?1:-1];
 typedef char StreamSource[offsetof(BgmStreamRuntime,source_30)==0x30?1:-1];
-typedef char StreamCursor[offsetof(BgmStreamRuntime,cursor_1340)==0x1340?1:-1];
+typedef char StreamCursor[offsetof(BgmStreamRuntime,cursor)==0x1340?1:-1];
 typedef char StreamGain[offsetof(BgmStreamRuntime,gain_1358)==0x1358?1:-1];
 
 #ifdef TH105_BGM_START_LOCAL_OPTIMIZATION
@@ -491,15 +491,15 @@ bool BgmStreamRuntime::start()
         buffer.resource_04->set_volume(volume);
         buffer.set_current_position(0);
     }
-    previous_cursor_1344=0;
-    cursor_1340=0;
-    eof_cursor_1348=~0u;
+    previous_cursor=0;
+    cursor=0;
+    eof_cursor=~0u;
     if(duration_1354) transition_1350=timeGetTime();
-    active_20=true;
+    active=true;
     if(state_1c==0) {
-        if(scheduled_134c==0 || timeGetTime()>scheduled_134c) {
-            scheduled_134c=0;
-            if(next_136c) {handoff(next_136c);return true;}
+        if(scheduled==0 || timeGetTime()>scheduled) {
+            scheduled=0;
+            if(next) {handoff(next);return true;}
             update();
             buffer_24.play(true);
         }
@@ -516,43 +516,43 @@ bool BgmStreamRuntime::start()
 bool BgmStreamRuntime::update()
 {
     unsigned char samples[0x8000];
-    if(!active_20) return false;
+    if(!active) return false;
     ULong play,write;
     buffer_24.resource_04->get_current_position(&play,&write);
-    if(eof_cursor_1348!=~0u) {
-        if(play>eof_cursor_1348 &&
-           play<cursor_1340+(static_cast<unsigned>(cursor_1340<previous_cursor_1344)<<20)) {
+    if(eof_cursor!=~0u) {
+        if(play>eof_cursor &&
+           play<cursor+(static_cast<unsigned>(cursor<previous_cursor)<<20)) {
             buffer_24.stop_if_playing();
-            if (previous_1370 != 0)
+            if (previous != 0)
                 return false;
             return true;
         }
     } else {
-        if(write>=previous_cursor_1344 &&
-           write<cursor_1340+(static_cast<unsigned>(previous_cursor_1344>=cursor_1340)<<20)) {
+        if(write>=previous_cursor &&
+           write<cursor+(static_cast<unsigned>(previous_cursor>=cursor)<<20)) {
             unsigned bytes=fill_ogg_pcm_block(&source_30,samples);
-            if(bytes<0x8000) eof_cursor_1348=(bytes+previous_cursor_1344)&0xfffff;
+            if(bytes<0x8000) eof_cursor=(bytes+previous_cursor)&0xfffff;
             void *first,*second;
             ULong first_size,second_size;
-            buffer_24.resource_04->lock(cursor_1340,0x8000,&first,&first_size,&second,&second_size,0);
+            buffer_24.resource_04->lock(cursor,0x8000,&first,&first_size,&second,&second_size,0);
             memcpy(first,samples,first_size);
             if(second) memcpy(second,samples+first_size,second_size);
             buffer_24.resource_04->unlock(first,first_size,second,second_size);
-            previous_cursor_1344=cursor_1340;
-            cursor_1340=(cursor_1340+0x8000)&0xfffff;
+            previous_cursor=cursor;
+            cursor=(cursor+0x8000)&0xfffff;
         }
     }
-    if(scheduled_134c) {
+    if(scheduled) {
         unsigned now=timeGetTime();
-        if(now>scheduled_134c) {
+        if(now>scheduled) {
             ULong status;
             buffer_24.resource_04->get_status(&status);
             if(!(status&1)) {
                 buffer_24.play(true);
             }
-            scheduled_134c=0;
+            scheduled=0;
             if(transition_1350<now) transition_1350=now;
-        } else if(flag_1368 && previous_1370==0) {
+        } else if(flag_1368 && previous==0) {
             return true;
         }
         return false;
@@ -567,7 +567,7 @@ bool BgmStreamRuntime::update()
         float effective=level*master_1364;
         buffer_24.set_volume(effective<=bgm_minimum_gain?-10000:linear_gain_to_ds_volume(effective));
         if (flag_1368) {
-            if (previous_1370 != 0)
+            if (previous != 0)
                 return false;
             return true;
         }
@@ -590,47 +590,47 @@ void BgmStreamRuntime::handoff(BgmStreamRuntime *other)
 {
     unsigned char samples[0x8000];
     state_1c=0;
-    if(!active_20) {
-        next_136c=other;
-        other->previous_1370=this;
+    if(!active) {
+        next=other;
+        other->previous=this;
         return;
     }
     buffer_24.stop_if_playing();
     buffer_24.clear();
-    if(!other->active_20) return;
+    if(!other->active) return;
     ULong play=other->buffer_24.get_play_position();
     double time=ov_time_tell(&other->source_30.vorbis_file);
-    previous_cursor_1344=other->previous_cursor_1344;
-    cursor_1340=other->cursor_1340;
-    eof_cursor_1348=other->eof_cursor_1348;
+    previous_cursor=other->previous_cursor;
+    cursor=other->cursor;
+    eof_cursor=other->eof_cursor;
     int blocks=0;
-    if(previous_cursor_1344<play) previous_cursor_1344+=0x100000;
-    if(cursor_1340<play) cursor_1340+=0x100000;
-    while(cursor_1340>play) {
-        previous_cursor_1344-=0x8000;
-        cursor_1340-=0x8000;
+    if(previous_cursor<play) previous_cursor+=0x100000;
+    if(cursor<play) cursor+=0x100000;
+    while(cursor>play) {
+        previous_cursor-=0x8000;
+        cursor-=0x8000;
         ++blocks;
         time-=32768.0/static_cast<double>(source_30.wave_format.average_bytes_per_second);
         if(time<=0.0) break;
     }
-    if(previous_cursor_1344>0x100000) previous_cursor_1344+=0x100000;
-    if(cursor_1340>0x100000) cursor_1340+=0x100000;
+    if(previous_cursor>0x100000) previous_cursor+=0x100000;
+    if(cursor>0x100000) cursor+=0x100000;
     ov_time_seek(&source_30.vorbis_file,time);
     while(blocks) {
         unsigned bytes=fill_ogg_pcm_block(&source_30,samples);
-        if(bytes<0x8000) eof_cursor_1348=(bytes+previous_cursor_1344)&0xfffff;
+        if(bytes<0x8000) eof_cursor=(bytes+previous_cursor)&0xfffff;
         void *first,*second; ULong first_size,second_size;
-        buffer_24.resource_04->lock(cursor_1340,0x8000,&first,&first_size,&second,&second_size,0);
+        buffer_24.resource_04->lock(cursor,0x8000,&first,&first_size,&second,&second_size,0);
         memcpy(first,samples,first_size);
         if(second) memcpy(second,samples+first_size,second_size);
         buffer_24.resource_04->unlock(first,first_size,second,second_size);
-        previous_cursor_1344=cursor_1340;
-        cursor_1340=(cursor_1340+0x8000)&0xfffff;
+        previous_cursor=cursor;
+        cursor=(cursor+0x8000)&0xfffff;
         --blocks;
     }
     buffer_24.play(true);
     buffer_24.set_current_position(other->buffer_24.get_play_position());
-    other->previous_1370=0;
+    other->previous=0;
 }
 #pragma fenv_access(off)
 #pragma float_control(pop)

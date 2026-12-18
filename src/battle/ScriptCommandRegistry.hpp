@@ -48,9 +48,9 @@ public:
     template <class Command>
     void register_command(int command_id, std::string name);
 
-    CommandMap commands_00;
-    CCommandFactoryBase *default_factory_0c;
-    void *runtime_10;
+    CommandMap commands;
+    CCommandFactoryBase *default_factory;
+    void *runtime;
     typedef std::deque<CCommandBase *> PendingCommands;
     PendingCommands pending_14;
     PendingCommands::iterator current_28;
@@ -71,12 +71,12 @@ namespace th105 {
 // command registry.  Current 0x004540F0 independently proves CScript begins at
 // +0x18; later timeline fields remain outside this observed prefix.
 struct SceneTimelineRegistry {
-    int bpm_00;
+    int bpm;
     int field_04;
     int field_08;
-    int notify_time_0c;
-    int previous_tick_10;
-    int accumulated_time_14;
+    int notify_time;
+    int previous_tick;
+    int accumulated_time;
     CScript script_18;
 
     void register_builtin_commands();

@@ -17,9 +17,9 @@ struct SecondaryAnimationRenderView {
 
 struct AnimationRenderFrameView {
     unsigned char unknown_00[0x14];
-    signed char render_mode_14;
+    signed char render_mode;
     unsigned char unknown_15[3];
-    unsigned *mode_values_18;
+    unsigned *mode_values;
     unsigned char unknown_1c[0x6c];
 };
 

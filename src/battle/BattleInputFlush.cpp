@@ -30,10 +30,10 @@ void NetworkInputSinkView::flush_to(std::deque<short> *destination)
 
     unsigned int index = destination->size();
     while (index < reinterpret_cast<std::deque<short> *>(
-                       &input_104->controls_3c)->size()) {
+                       &input_104->controls)->size()) {
         destination->push_back(
             (*reinterpret_cast<std::deque<short> *>(
-                &input_104->controls_3c))[index]);
+                &input_104->controls))[index]);
         ++index;
     }
 }

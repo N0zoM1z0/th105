@@ -54,8 +54,8 @@ public:
 
     // VC8 checked containers observed at +0x64, +0x74, and +0x88.
     std::vector<unsigned> resources_64;
-    EffectResourceDeque owned_74;
-    EffectResourceMap lookup_88;
+    EffectResourceDeque owned;
+    EffectResourceMap lookup;
 };
 
 
@@ -64,6 +64,6 @@ typedef char IEffectManager_size_must_be_0x04[
 typedef char EffectResourceDequeSize[sizeof(EffectResourceDeque) == 0x14 ? 1 : -1];
 typedef CEffectManager<CSelectObject> SelectEffectManager;
 typedef char SelectEffectResources[offsetof(SelectEffectManager, resources_64) == 0x64 ? 1 : -1];
-typedef char SelectEffectBlocks[offsetof(SelectEffectManager, owned_74) == 0x74 ? 1 : -1];
-typedef char SelectEffectLookup[offsetof(SelectEffectManager, lookup_88) == 0x88 ? 1 : -1];
+typedef char SelectEffectBlocks[offsetof(SelectEffectManager, owned) == 0x74 ? 1 : -1];
+typedef char SelectEffectLookup[offsetof(SelectEffectManager, lookup) == 0x88 ? 1 : -1];
 typedef char SelectEffectManagerSize[sizeof(SelectEffectManager) == 0x94 ? 1 : -1];

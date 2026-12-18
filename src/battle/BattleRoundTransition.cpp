@@ -32,10 +32,10 @@ void BattleController::dispatch_round_phase_34(int phase)
     phase_88 = phase;
     switch (phase) {
     case 0:
-        outcome_band_94 = 0;
-        tally_second_98 = 0;
-        tally_third_9c = 0;
-        transition_flag_91 = 0;
+        outcome_band = 0;
+        tally_second = 0;
+        tally_third = 0;
+        transition_flag = 0;
         fighter_0c->round_damage = 0;
         break;
     case 1:
@@ -43,9 +43,9 @@ void BattleController::dispatch_round_phase_34(int phase)
             ->reset_transition_counters_45e010();
         reinterpret_cast<FighterTransitionView *>(fighter_10)
             ->reset_transition_counters_45e010();
-        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
+        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context)
             ->publish_transition_effect_46e040(13);
-        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
+        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context)
             ->publish_transition_effect_at_46e130(480.0f);
         break;
     case 2:
@@ -62,19 +62,19 @@ void BattleController::dispatch_round_phase_34(int phase)
             switch (static_cast<signed char>(field_90)) {
             case 0:
                 reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context_8c)->publish_transition_effect_46e040(22);
+                    post_sequence_context)->publish_transition_effect_46e040(22);
                 break;
             case 1:
                 reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context_8c)->publish_transition_effect_46e040(18);
+                    post_sequence_context)->publish_transition_effect_46e040(18);
                 break;
             case 2:
                 reinterpret_cast<PostSequenceTransitionView *>(
-                    post_sequence_context_8c)->publish_transition_effect_46e040(17);
+                    post_sequence_context)->publish_transition_effect_46e040(17);
                 break;
             }
         } else if (fighter_0c->terminal_pending != 0) {
-            reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
+            reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context)
                 ->publish_transition_effect_46e040(22);
         }
         break;
@@ -85,7 +85,7 @@ void BattleController::dispatch_round_phase_34(int phase)
                 *(reinterpret_cast<signed char *>(g_battle_phase_block) + 0x595)) {
             start_async_engine_scene_load(4);
         }
-        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context_8c)
+        reinterpret_cast<PostSequenceTransitionView *>(post_sequence_context)
             ->publish_transition_effect_46e040(17);
         break;
     case 5:
@@ -109,7 +109,7 @@ void BattleController::dispatch_round_phase_34(int phase)
         }
         break;
     }
-    frame_counter_04 = 0;
+    frame_counter = 0;
 }
 
 } // namespace th105

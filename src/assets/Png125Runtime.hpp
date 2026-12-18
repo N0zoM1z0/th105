@@ -5,20 +5,20 @@ namespace th105 {
 struct PngStruct;
 
 struct PngInfo125 {
-    unsigned long width_00;
-    unsigned long height_04;
-    unsigned long valid_08;
-    unsigned long rowbytes_0c;
-    void *palette_10;
-    unsigned short num_palette_14;
-    unsigned short num_trans_16;
-    unsigned char bit_depth_18;
-    unsigned char color_type_19;
-    unsigned char compression_type_1a;
-    unsigned char filter_type_1b;
-    unsigned char interlace_type_1c;
-    unsigned char channels_1d;
-    unsigned char pixel_depth_1e;
+    unsigned long width;
+    unsigned long height;
+    unsigned long valid;
+    unsigned long rowbytes;
+    void *palette;
+    unsigned short num_palette;
+    unsigned short num_trans;
+    unsigned char bit_depth;
+    unsigned char color_type;
+    unsigned char compression_type;
+    unsigned char filter_type;
+    unsigned char interlace_type;
+    unsigned char channels;
+    unsigned char pixel_depth;
     unsigned char spare_1f;
 };
 

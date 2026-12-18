@@ -17,16 +17,16 @@ struct ApplicationStartupOptions {
     void *instance_04;
     unsigned graphics_option_08;
     unsigned graphics_option_0c;
-    BootstrapAudioOptions audio_option_10;
-    void *application_callbacks_14;
-    unsigned initial_state_18;
-    void *secondary_callbacks_1c;
-    bool graphics_enabled_20;
-    bool input_enabled_21;
-    bool audio_enabled_22;
-    bool ime_enabled_23;
-    bool cursor_visible_24;
-    bool graphics_flag_25;
+    BootstrapAudioOptions audio_option;
+    void *application_callbacks;
+    unsigned initial_state;
+    void *secondary_callbacks;
+    bool graphics_enabled;
+    bool input_enabled;
+    bool audio_enabled;
+    bool ime_enabled;
+    bool cursor_visible;
+    bool graphics_flag;
     bool flag_26;
     bool flag_27;
 };
@@ -34,7 +34,7 @@ struct ApplicationStartupOptions {
 typedef char ApplicationStartupOptionsSize[
     sizeof(ApplicationStartupOptions) == 0x28 ? 1 : -1];
 typedef char ApplicationStartupOptionsAudio[
-    offsetof(ApplicationStartupOptions, audio_option_10) == 0x10 ? 1 : -1];
+    offsetof(ApplicationStartupOptions, audio_option) == 0x10 ? 1 : -1];
 typedef char ApplicationStartupOptionsFlags[
-    offsetof(ApplicationStartupOptions, graphics_enabled_20) == 0x20 ? 1 : -1];
+    offsetof(ApplicationStartupOptions, graphics_enabled) == 0x20 ? 1 : -1];
 } // namespace th105

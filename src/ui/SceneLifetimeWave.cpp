@@ -9,15 +9,15 @@
 
 namespace th105 {
 
-Ending::~Ending() { cluster_04.cleanup_452e60(); }
+Ending::~Ending() { cluster.cleanup_452e60(); }
 CLoadingWatch::~CLoadingWatch()
 {
-    g_title_resource_manager.release_title_resource_handle(texture_04.value);
+    g_title_resource_manager.release_title_resource_handle(texture.value);
 }
 
 } // namespace th105
 
 Opening::~Opening()
 {
-    cluster_08.cleanup_452e60();
+    cluster.cleanup_452e60();
 }

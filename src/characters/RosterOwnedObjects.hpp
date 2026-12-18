@@ -48,11 +48,11 @@ typedef std::list<unsigned> CheckedUnsignedList12;
 
 template <typename ObjectType>
 struct CharacterObjectPoolStorageT {
-    unsigned proxy_or_base_00;
+    unsigned proxy_or_base;
     std::vector<ObjectType *> slots_04;
-    CheckedUnsignedVector16 generations_14;
-    CheckedUnsignedList12 free_slots_24;
-    unsigned generation_counter_30;
+    CheckedUnsignedVector16 generations;
+    CheckedUnsignedList12 free_slots;
+    unsigned generation_counter;
     CriticalSectionWrapper lock_34;
 
     void release_handle(unsigned handle_token);
@@ -66,14 +66,14 @@ typedef CharacterObjectPoolStorageT< ::SakuyaObject>
 typedef char CheckCharacterObjectPoolStorageSize[
     sizeof(CharacterObjectPoolStorage) == 0x50 ? 1 : -1];
 typedef char CheckCharacterObjectPoolGenerationCounterOffset[
-    offsetof(CharacterObjectPoolStorage, generation_counter_30) == 0x30 ? 1 : -1];
+    offsetof(CharacterObjectPoolStorage, generation_counter) == 0x30 ? 1 : -1];
 typedef char CheckCharacterObjectPoolLockOffset[
     offsetof(CharacterObjectPoolStorage, lock_34) == 0x34 ? 1 : -1];
 
 struct RosterObjectManagerBase {
-    void *manager_vtable_00;
+    void *manager_vtable;
     CharacterObjectPoolStorage pool_04;
-    std::list<CharacterObject *> linked_objects_54;
+    std::list<CharacterObject *> linked_objects;
 };
 
 typedef char CheckRosterObjectManagerBaseSize[
@@ -87,14 +87,14 @@ typedef char CheckRosterObjectManagerBaseSize[
         ::FighterName##Object *acquire(unsigned *handle_token);                \
     };                                                                        \
     struct FighterName##ObjectManagerBase {                                   \
-        void *manager_vtable_00;                                              \
+        void *manager_vtable;                                              \
         FighterName##ObjectPool pool_04;                                      \
-        CollisionList linked_objects_54;                                     \
+        CollisionList linked_objects;                                     \
         ::FighterName##Object *acquire_and_link_object();                     \
         void preallocate_object_pool(unsigned target_count);                 \
     };                                                                        \
     struct FighterName##ObjectManager {                                       \
-        void *interface_vtable_00;                                            \
+        void *interface_vtable;                                            \
         FighterName##ObjectManagerBase base_04;                               \
         void *owner_64;                                                       \
         ::FighterName##Object *spawn_object(                                  \

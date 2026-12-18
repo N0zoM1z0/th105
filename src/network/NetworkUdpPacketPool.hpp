@@ -14,7 +14,7 @@ struct ResourceHandleToken;
 // zeroes0x41C bytes; send paths write the opcode at+1C and payload at+1D.
 struct NetworkUdpPacketBuffer41C {
     unsigned char endpoint_00[16];
-    unsigned int timestamp_10;
+    unsigned int timestamp;
     unsigned int timeout_ms_14; // Zero disables expiry; otherwise compare unsigned packet age.
     unsigned int size_18;
     unsigned char payload_1c[1024];
@@ -53,9 +53,9 @@ public:
     void release(unsigned int packed_token);
 
     std::deque<NetworkUdpPacketBuffer41C> packets_04;
-    std::vector<NetworkUdpPacketBuffer41C *> slots_18;
-    std::vector<unsigned int> generations_28;
-    std::list<unsigned int> free_slots_38;
+    std::vector<NetworkUdpPacketBuffer41C *> slots;
+    std::vector<unsigned int> generations;
+    std::list<unsigned int> free_slots;
     unsigned int generation_44;
     NetworkUdpPacketCriticalSectionView critical_48;
 };
@@ -67,11 +67,11 @@ typedef char NetworkUdpPacketPayloadOffset[
 typedef char NetworkUdpPacketPoolSize[
     sizeof(NetworkUdpPacketHandleManager64) == 0x64 ? 1 : -1];
 typedef char NetworkUdpPacketPoolSlotsOffset[
-    offsetof(NetworkUdpPacketHandleManager64, slots_18) == 0x18 ? 1 : -1];
+    offsetof(NetworkUdpPacketHandleManager64, slots) == 0x18 ? 1 : -1];
 typedef char NetworkUdpPacketPoolGenerationOffset[
-    offsetof(NetworkUdpPacketHandleManager64, generations_28) == 0x28 ? 1 : -1];
+    offsetof(NetworkUdpPacketHandleManager64, generations) == 0x28 ? 1 : -1];
 typedef char NetworkUdpPacketPoolFreeSlotsOffset[
-    offsetof(NetworkUdpPacketHandleManager64, free_slots_38) == 0x38 ? 1 : -1];
+    offsetof(NetworkUdpPacketHandleManager64, free_slots) == 0x38 ? 1 : -1];
 typedef char NetworkUdpPacketPoolLockOffset[
     offsetof(NetworkUdpPacketHandleManager64, critical_48) == 0x48 ? 1 : -1];
 

@@ -9,9 +9,9 @@ typedef std::deque<short> NativeShortDeque;
 
 void SpellDataOwner::shuffle_selection()
 {
-    const unsigned count = selection_ids_34.size();
+    const unsigned count = selection_ids.size();
     if (count != 0) {
-        NativeShortDeque &selection = selection_ids_34;
+        NativeShortDeque &selection = selection_ids;
         int remaining = 100;
         do {
             NativeShortDeque::iterator it = selection.begin();

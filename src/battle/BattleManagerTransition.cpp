@@ -6,7 +6,7 @@
 namespace th105 {
 
 struct CMenuEndDispatchView {
-    unsigned char observed_extent_00[0x44];
+    unsigned char observed_extent[0x44];
     explicit CMenuEndDispatchView(CBattleManager *owner);
 };
 
@@ -55,7 +55,7 @@ void CBattleManager::transition_slot_34(int phase)
         break;
     }
 
-    frame_counter_04 = 0;
+    frame_counter = 0;
 }
 
 } // namespace th105

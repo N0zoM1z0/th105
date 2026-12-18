@@ -27,13 +27,13 @@ private:
     signed char state_04;
     signed char state_05;
     unsigned char reserved_06[2];
-    CReplayList replay_list_08;
-    TitleDesignResource design_bc;
-    UiDesignObject *items_f0[3];
-    MenuCursorState mode_cursor_fc;
-    MenuCursorState file_cursor_110;
-    GuideOverlay guides_124[2];
-    std::list<int> entries_274;
+    CReplayList replay_list;
+    TitleDesignResource design;
+    UiDesignObject *items[3];
+    MenuCursorState mode_cursor;
+    MenuCursorState file_cursor;
+    GuideOverlay guides[2];
+    std::list<int> entries;
 };
 
 typedef char CMenuReplay_size_must_be_0x280[

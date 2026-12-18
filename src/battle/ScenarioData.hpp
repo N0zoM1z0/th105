@@ -25,12 +25,12 @@ struct ScenarioEffectConfig128 {
     unsigned char color_100[6];
     unsigned char reserved_106[2];
     int count_108;
-    int duration_10c;
+    int duration;
     unsigned char flag_110;
     unsigned char flag_111;
     unsigned char flag_112;
     unsigned char reserved_113;
-    int interval_114;
+    int interval;
     int mode_118;
     int state_11c;
     int option_120;
@@ -38,7 +38,7 @@ struct ScenarioEffectConfig128 {
 
     ScenarioEffectConfig128()
     {
-        duration_10c = 400;
+        duration = 400;
         flag_110 = 0;
         flag_111 = 0;
         flag_112 = 0;
@@ -46,7 +46,7 @@ struct ScenarioEffectConfig128 {
         option_124 = 0;
         mode_118 = 0;
         state_11c = 0;
-        interval_114 = 100000;
+        interval = 100000;
     }
 
     void set_face(const char *face)
@@ -94,7 +94,7 @@ struct ScenarioResultPositionObject {
 };
 
 struct ScenarioResultSecondaryObject {
-    void *vtable_00;
+    void *vtable;
     unsigned char reserved_04[8];
     float x_0c;
     float y_10;
@@ -102,17 +102,17 @@ struct ScenarioResultSecondaryObject {
 
 struct ScenarioResultResource {
     unsigned char active;
-    signed char phase_001;
+    signed char phase;
     unsigned char reserved_002[2];
     int counter_004;
     CDesignBase design_008;
     ScenarioResultPositionObject *primary_03c[4];
     ScenarioResultSecondaryObject *secondary_04c[3];
-    DesignTextureHandle texture_058;
+    DesignTextureHandle texture;
     CTile tile_05c;
-    int values_100[3];
-    unsigned int colors_10c[3];
-    float scales_118[3];
+    int values[3];
+    unsigned int colors[3];
+    float scales[3];
     unsigned char alpha_124;
     unsigned char reserved_125[3];
 
@@ -135,21 +135,21 @@ typedef char ScenarioResultResource_design_offset_must_be_0x08[
 typedef char ScenarioResultResource_tile_offset_must_be_0x5c[
     offsetof(ScenarioResultResource, tile_05c) == 0x5c ? 1 : -1];
 typedef char ScenarioResultResource_values_offset_must_be_0x100[
-    offsetof(ScenarioResultResource, values_100) == 0x100 ? 1 : -1];
+    offsetof(ScenarioResultResource, values) == 0x100 ? 1 : -1];
 typedef char ScenarioResultResource_alpha_offset_must_be_0x124[
     offsetof(ScenarioResultResource, alpha_124) == 0x124 ? 1 : -1];
 
 struct ScenarioRenderEntry9C {
-    DesignTextureHandle resource_handle_000;
+    DesignTextureHandle resource_handle;
     CSprite sprite_004;
-    unsigned char alpha_098;
-    signed char delta_099;
+    unsigned char alpha;
+    signed char delta;
 
     __forceinline ScenarioRenderEntry9C()
     {
-        alpha_098 = 0;
-        delta_099 = 5;
-        resource_handle_000 = 0;
+        alpha = 0;
+        delta = 5;
+        resource_handle = 0;
     }
 
     ~ScenarioRenderEntry9C();
@@ -159,7 +159,7 @@ typedef char ScenarioRenderEntry9C_size_must_be_0x9c[
     sizeof(ScenarioRenderEntry9C) == 0x9c ? 1 : -1];
 
 struct ScenarioTextEntryDC {
-    DesignTextureHandle resource_handle_000;
+    DesignTextureHandle resource_handle;
     CSprite sprite_004;
     std::string text_098;
     unsigned char flag_0b4, flag_0b5, flag_0b6, flag_0b7;
@@ -185,18 +185,18 @@ public:
     virtual signed char update();
     virtual void render();
 
-    SystemEffectManager< ::SystemEffectObject> system_effects_004;
+    SystemEffectManager< ::SystemEffectObject> system_effects;
     CInputManager *input_064;
-    TextFontOwner194 effect_owner_068;
-    ScenarioEffectConfig128 effect_config_1fc;
+    TextFontOwner194 effect_owner;
+    ScenarioEffectConfig128 effect_config;
     int field_324;
     int field_328;
-    std::map<std::string, ScenarioTextEntryDC> text_entries_32c;
+    std::map<std::string, ScenarioTextEntryDC> text_entries;
     std::list<ScenarioRenderEntry9C> render_entries_338;
     std::list<ScenarioRenderEntry9C> render_entries_344;
     std::list<ScenarioRenderEntry9C> render_entries_350;
     CScript script_35c;
-    ScenarioResultResource result_resources_390;
+    ScenarioResultResource result_resources;
     std::string string_4b8;
     std::string string_4d4;
     std::string string_4f0;
@@ -227,10 +227,10 @@ public:
 typedef char CScenarioData_size_must_be_0x524[
     sizeof(CScenarioData) == 0x524 ? 1 : -1];
 typedef char CScenarioData_map_offset_must_be_0x32c[
-    offsetof(CScenarioData, text_entries_32c) == 0x32c ? 1 : -1];
+    offsetof(CScenarioData, text_entries) == 0x32c ? 1 : -1];
 typedef char CScenarioData_script_offset_must_be_0x35c[
     offsetof(CScenarioData, script_35c) == 0x35c ? 1 : -1];
 typedef char CScenarioData_result_offset_must_be_0x390[
-    offsetof(CScenarioData, result_resources_390) == 0x390 ? 1 : -1];
+    offsetof(CScenarioData, result_resources) == 0x390 ? 1 : -1];
 
 } // namespace th105

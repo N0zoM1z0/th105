@@ -7,7 +7,7 @@ void TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::update_and_p
 {
     typedef std::list<SystemEffectObjectBase *> ObjectList;
     typedef EffectManagerTrackedState<SystemEffectObject, SystemEffectObjectBase> ManagerView;
-    ObjectList &objects = reinterpret_cast<ManagerView *>(this)->linked_objects_54;
+    ObjectList &objects = reinterpret_cast<ManagerView *>(this)->linked_objects;
     ObjectList::iterator it = objects.begin();
     while (it != objects.end()) {
         ((*it)->*method)();
@@ -15,7 +15,7 @@ void TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::update_and_p
             ++it;
         } else {
             const unsigned &token = (*it)->pool_handle;
-            handle_pool_04.release_handle(token);
+            handle_pool.release_handle(token);
             it = objects.erase(it);
         }
     }
@@ -29,8 +29,8 @@ void SystemEffectManager< ::SystemEffectObject>::render_each(void (::SystemEffec
     typedef std::list<SystemEffectObjectBase *> ObjectList;
     typedef EffectManagerTrackedState<SystemEffectObject, SystemEffectObjectBase> ManagerView;
     ManagerView *manager = reinterpret_cast<ManagerView *>(this);
-    for (ObjectList::iterator it = manager->linked_objects_54.begin();
-         it != manager->linked_objects_54.end(); ++it)
+    for (ObjectList::iterator it = manager->linked_objects.begin();
+         it != manager->linked_objects.end(); ++it)
         ((*it)->*method)();
 }
 

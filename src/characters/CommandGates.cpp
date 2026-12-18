@@ -16,7 +16,7 @@ struct FighterActionRepeatView {
     virtual void slot_04();
     virtual void set_action(int action);
     unsigned char unknown_004[0x47b];
-    unsigned char repeat_count_47f;
+    unsigned char repeat_count;
 };
 
 __forceinline void set_fighter_action(Fighter *fighter, int action)
@@ -291,7 +291,7 @@ unsigned char Fighter::try_dispatch_action_202(
     initialize_fighter_phase_631e0(this);
     FighterActionRepeatView *const action_view =
         reinterpret_cast<FighterActionRepeatView *>(this);
-    ++action_view->repeat_count_47f;
+    ++action_view->repeat_count;
     action_view->set_action(202);
     return 1;
 }
@@ -328,7 +328,7 @@ unsigned char Fighter::try_dispatch_action_203(
     initialize_fighter_phase_631e0(this);
     FighterActionRepeatView *const action_view =
         reinterpret_cast<FighterActionRepeatView *>(this);
-    ++action_view->repeat_count_47f;
+    ++action_view->repeat_count;
     action_view->set_action(203);
     return 1;
 }

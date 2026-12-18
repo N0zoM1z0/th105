@@ -31,20 +31,20 @@ CTitle::CTitle()
             texture_a0, 0, 16, width, 24, width >> 1, 0);
     }
 
-    design_1dc.load(title_design_path);
+    design.load(title_design_path);
 
     CInputManagerCluster *input = get_combined_menu_input();
     if (input)
-        cursor_210.input_counter = &input->hold.vertical;
+        cursor.input_counter = &input->hold.vertical;
     else
-        cursor_210.input_counter = 0;
-    cursor_210.selection = 0;
-    cursor_210.window_start = 0;
-    cursor_210.page_size = 0;
-    cursor_210.item_count = 12;
+        cursor.input_counter = 0;
+    cursor.selection = 0;
+    cursor.window_start = 0;
+    cursor.page_size = 0;
+    cursor.item_count = 12;
 
     for (int i = 0; i < 12; ++i) {
-        design_1dc.find_object(&menu_items_224[i], i + 100);
+        design.find_object(&menu_items[i], i + 100);
         menu_item_wave_offsets[i] = 0.0f;
     }
 
@@ -52,18 +52,18 @@ CTitle::CTitle()
     menu_item_wave_counter = 0;
 
     if (get_session_setup_option() == 2 && get_game_mode() != 6) {
-        cursor_210.selection = 6;
+        cursor.selection = 6;
     } else {
         switch (get_game_mode()) {
-        case 0: cursor_210.selection = 0; break;
-        case 1: cursor_210.selection = 1; break;
-        case 2: cursor_210.selection = 2; break;
-        case 3: cursor_210.selection = 3; break;
+        case 0: cursor.selection = 0; break;
+        case 1: cursor.selection = 1; break;
+        case 2: cursor.selection = 2; break;
+        case 3: cursor.selection = 3; break;
         case 4:
         case 5:
-        case 6: cursor_210.selection = 4; break;
-        case 8: cursor_210.selection = 5; break;
-        case 7: cursor_210.selection = 8; break;
+        case 6: cursor.selection = 4; break;
+        case 8: cursor.selection = 5; break;
+        case 7: cursor.selection = 8; break;
         default: break;
         }
     }

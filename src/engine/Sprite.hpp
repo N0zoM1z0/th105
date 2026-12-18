@@ -24,7 +24,7 @@ public:
     virtual void set_color(unsigned int color);
     virtual void set_vertex_colors(const unsigned int *colors);
     virtual void multiply_color(unsigned int color);
-    SpriteVertex28 vertices_08[4];
+    SpriteVertex28 vertices[4];
     float texture_width_78;
     float texture_height_7c;
 };
@@ -48,7 +48,7 @@ public:
     float pivot_y_84;
     float scale_x_88;
     float scale_y_8c;
-    float angle_90;
+    float angle;
 };
 
 struct SpritePoint3 {
@@ -87,8 +87,8 @@ public:
     void set_texture(
         th105::DesignTextureHandle handle, int x, int y, int width, int height);
 
-    SpritePoint3 source_quad_080[4];
-    SpritePoint3 working_quad_0b0[4];
+    SpritePoint3 source_quad[4];
+    SpritePoint3 working_quad[4];
     float extra_e0;
     float extra_e4;
 };
@@ -103,16 +103,16 @@ public:
 typedef char IColor_size_must_be_0x04[sizeof(IColor) == 0x04 ? 1 : -1];
 typedef char SpriteVertex28_size_must_be_0x1c[sizeof(SpriteVertex28) == 0x1c ? 1 : -1];
 typedef char CSpriteBase_size_must_be_0x80[sizeof(CSpriteBase) == 0x80 ? 1 : -1];
-typedef char CSpriteBase_first_color_offset_must_be_0x18[offsetof(CSpriteBase, vertices_08) + offsetof(SpriteVertex28, color) == 0x18 ? 1 : -1];
+typedef char CSpriteBase_first_color_offset_must_be_0x18[offsetof(CSpriteBase, vertices) + offsetof(SpriteVertex28, color) == 0x18 ? 1 : -1];
 typedef char CSprite_size_must_be_0x94[sizeof(CSprite) == 0x94 ? 1 : -1];
 // Fields are read/written by the complete native texture and rendering methods.
 typedef char CSprite_pivot_x_offset[offsetof(CSprite, pivot_x_80) == 0x80 ? 1 : -1];
 typedef char CSprite_pivot_y_offset[offsetof(CSprite, pivot_y_84) == 0x84 ? 1 : -1];
 typedef char CSprite_scale_x_offset[offsetof(CSprite, scale_x_88) == 0x88 ? 1 : -1];
 typedef char CSprite_scale_y_offset[offsetof(CSprite, scale_y_8c) == 0x8c ? 1 : -1];
-typedef char CSprite_angle_offset[offsetof(CSprite, angle_90) == 0x90 ? 1 : -1];
+typedef char CSprite_angle_offset[offsetof(CSprite, angle) == 0x90 ? 1 : -1];
 typedef char SpritePoint3_size_must_be_0x0c[sizeof(SpritePoint3) == 0x0c ? 1 : -1];
 typedef char CSpriteEx_size_must_be_0xe8[sizeof(CSpriteEx) == 0xe8 ? 1 : -1];
-typedef char CSpriteEx_source_quad_offset_must_be_0x80[offsetof(CSpriteEx, source_quad_080) == 0x80 ? 1 : -1];
-typedef char CSpriteEx_working_quad_offset_must_be_0xb0[offsetof(CSpriteEx, working_quad_0b0) == 0xb0 ? 1 : -1];
+typedef char CSpriteEx_source_quad_offset_must_be_0x80[offsetof(CSpriteEx, source_quad) == 0x80 ? 1 : -1];
+typedef char CSpriteEx_working_quad_offset_must_be_0xb0[offsetof(CSpriteEx, working_quad) == 0xb0 ? 1 : -1];
 typedef char CEffectSprite_size_must_be_0xe8[sizeof(CEffectSprite) == 0xe8 ? 1 : -1];

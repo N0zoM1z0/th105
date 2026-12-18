@@ -70,10 +70,10 @@ void BattleController::prepare_match_roster_470060()
         &fighter_0c->position_y,
         &fighter_10->position_x,
         &fighter_10->position_y);
-    frame_counter_04 = 0;
+    frame_counter = 0;
     *reinterpret_cast<int *>(unknown_08) = 0;
     fighter_0c->health = fighter_0c->max_health;
-    reinterpret_cast<BattleRendererSetupView *>(post_sequence_context_8c)
+    reinterpret_cast<BattleRendererSetupView *>(post_sequence_context)
         ->refresh_roster_state_471470();
     g_battle_phase_block->advance_scenario_script_page_458d10();
     dispatch_round_phase_34(0);
@@ -92,14 +92,14 @@ void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
         get_player2_input()->load_battle_setup_slot(0, setup);
     }
 
-    post_sequence_context_8c = reinterpret_cast<PostSequenceContextView *>(g_info_manager);
+    post_sequence_context = reinterpret_cast<PostSequenceContextView *>(g_info_manager);
     if (g_battle_phase_block != 0) {
         g_battle_phase_block->initialize_character_story_script_458f10(
-            setup->sides_08[0].character_key_00,
+            setup->sides[0].character_key_00,
             get_selected_input(0),
             setup->difficulty);
         g_battle_phase_block->parse_scenario_event_row_4591d0(
-            &setup->sides_08[1]);
+            &setup->sides[1]);
     }
 
     if (get_session_setup_option() == 1) {
@@ -115,34 +115,34 @@ void BattleController::initialize_or_transition_46fe80(MatchSetup *setup)
     BattleObjectManager *object_manager = g_battle_object_manager;
     g_battle_difficulty = match_identifier;
     object_manager->reset_render_state();
-    g_fighter_phase_context->initialize_slot(0, &setup->sides_08[0], false);
-    g_fighter_phase_context->initialize_slot(1, &setup->sides_08[1], false);
+    g_fighter_phase_context->initialize_slot(0, &setup->sides[0], false);
+    g_fighter_phase_context->initialize_slot(1, &setup->sides[1], false);
     initialize_battle_fighter_pair_46a490();
 
     if (g_battle_phase_block != 0) {
         g_battle_phase_block->advance_scenario_script_page_458d10();
     } else {
-        if (setup->sides_08[0].character_key_00 == 6) {
-            setup->stage_04 = 16;
+        if (setup->sides[0].character_key_00 == 6) {
+            setup->stage = 16;
         } else {
-            setup->stage_04 = get_stage_for_character(
-                setup->sides_08[1].character_key_00);
+            setup->stage = get_stage_for_character(
+                setup->sides[1].character_key_00);
         }
-        setup->bgm_id_05 = get_bgm_for_character(
-            setup->sides_08[1].character_key_00);
-        reinterpret_cast<BattleAudioSetupView *>(&frame_counter_04)
-            ->set_stage_music_433860(setup->stage_04, 0);
+        setup->bgm_id = get_bgm_for_character(
+            setup->sides[1].character_key_00);
+        reinterpret_cast<BattleAudioSetupView *>(&frame_counter)
+            ->set_stage_music_433860(setup->stage, 0);
         wsprintfA(
             path,
             arcade_bgm_path_format,
-            setup->bgm_id_05);
+            setup->bgm_id);
         play_bgm(path);
         dispatch_round_phase_34(1);
     }
 
     g_round_counter = 0;
     phase_a0 = 3;
-    transition_a4 = 0;
+    transition = 0;
     fighter_0c->terminal_delay = 3;
     g_global_battle_setup_state.update_second();
 }

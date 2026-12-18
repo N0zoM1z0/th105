@@ -8,24 +8,24 @@ void CScenarioData::update_list(std::list<ScenarioRenderEntry9C> *entries)
 {
     std::list<ScenarioRenderEntry9C>::iterator it=entries->begin();
     while(it!=entries->end()) {
-        if(it->delta_099>0) {
-            if(it->alpha_098<255) {
-                if(it->delta_099>255-it->alpha_098) it->alpha_098=255;
-                else it->alpha_098+=it->delta_099;
+        if(it->delta>0) {
+            if(it->alpha<255) {
+                if(it->delta>255-it->alpha) it->alpha=255;
+                else it->alpha+=it->delta;
             }
-            if(it->resource_handle_000!=0)
-                it->sprite_004.set_color((static_cast<unsigned>(it->alpha_098)<<24)|0x00ffffffu);
+            if(it->resource_handle!=0)
+                it->sprite_004.set_color((static_cast<unsigned>(it->alpha)<<24)|0x00ffffffu);
             else
-                it->sprite_004.set_color(static_cast<unsigned>(it->alpha_098)<<24);
+                it->sprite_004.set_color(static_cast<unsigned>(it->alpha)<<24);
             ++it;
-        } else if(it->alpha_098 < -it->delta_099) {
+        } else if(it->alpha < -it->delta) {
             it=entries->erase(it);
         } else {
-            it->alpha_098+=it->delta_099;
-            if(it->resource_handle_000!=0)
-                it->sprite_004.set_color((static_cast<unsigned>(it->alpha_098)<<24)|0x00ffffffu);
+            it->alpha+=it->delta;
+            if(it->resource_handle!=0)
+                it->sprite_004.set_color((static_cast<unsigned>(it->alpha)<<24)|0x00ffffffu);
             else
-                it->sprite_004.set_color(static_cast<unsigned>(it->alpha_098)<<24);
+                it->sprite_004.set_color(static_cast<unsigned>(it->alpha)<<24);
             ++it;
         }
     }

@@ -69,7 +69,7 @@ int CSelectScenario::update()
 
 void CSelectScenario::on_scene_enter(int previous_scene)
 {
-    match_setup_08 = get_match_setup();
+    match_setup = get_match_setup();
     if (previous_scene != 2)
         play_bgm(title_bgm_path);
 
@@ -77,61 +77,61 @@ void CSelectScenario::on_scene_enter(int previous_scene)
         reinterpret_cast<CInputManager *>(get_selected_input(0));
     input_0c = player_input;
     bind_scenario_cursor_vertical(
-        player_cursor_2bc, player_input, scenario_count_3c, 0);
+        player_cursor, player_input, scenario_count, 0);
     bind_scenario_cursor_horizontal(
-        scenario_cursor_2d0, input_0c, 4, 0);
+        scenario_cursor, input_0c, 4, 0);
 
     int index = 0;
-    while (index < scenario_count_3c) {
-        if (match_setup_08->sides_08[0].character_key_00 ==
-            scenario_ids_2c[index]) {
-            player_cursor_2bc.selection = index;
+    while (index < scenario_count) {
+        if (match_setup->sides[0].character_key_00 ==
+            scenario_ids[index]) {
+            player_cursor.selection = index;
             break;
         }
         ++index;
     }
 
-    match_setup_08->difficulty = get_game_config()->difficulty;
-    design_600[match_setup_08->difficulty]->enabled = true;
-    scenario_cursor_2d0.selection = match_setup_08->difficulty;
-    apply_scenario(match_setup_08->sides_08[0].character_key_00);
+    match_setup->difficulty = get_game_config()->difficulty;
+    design_600[match_setup->difficulty]->enabled = true;
+    scenario_cursor.selection = match_setup->difficulty;
+    apply_scenario(match_setup->sides[0].character_key_00);
 }
 
 int CSelectScenario::update_selection()
 {
     int one = 1;
-    guide_344.update();
+    guide.update();
 
     if (timer_338 != 0) {
         --timer_338;
-        transition_33c = static_cast<float>(
+        transition = static_cast<float>(
             (1.0 - lookup_orientation_cosine(timer_338 * 18)) *
-            0.5 * preview_alpha_340);
+            0.5 * preview_alpha);
     }
 
-    if (scenario_cursor_2d0.update()) {
+    if (scenario_cursor.update()) {
         dispatch_indexed_event(0x27);
-        match_setup_08->difficulty = scenario_cursor_2d0.selection;
-        design_600[0]->enabled = match_setup_08->difficulty == 0;
-        design_600[1]->enabled = match_setup_08->difficulty == one;
-        design_600[2]->enabled = match_setup_08->difficulty == 2;
-        design_600[3]->enabled = match_setup_08->difficulty == 3;
+        match_setup->difficulty = scenario_cursor.selection;
+        design_600[0]->enabled = match_setup->difficulty == 0;
+        design_600[1]->enabled = match_setup->difficulty == one;
+        design_600[2]->enabled = match_setup->difficulty == 2;
+        design_600[3]->enabled = match_setup->difficulty == 3;
     }
 
-    if (player_cursor_2bc.update()) {
+    if (player_cursor.update()) {
         dispatch_indexed_event(0x27);
-        unsigned int index = player_cursor_2bc.selection;
-        match_setup_08->sides_08[0].character_key_00 =
-            scenario_ids_2c[index];
-        apply_scenario(match_setup_08->sides_08[0].character_key_00);
+        unsigned int index = player_cursor.selection;
+        match_setup->sides[0].character_key_00 =
+            scenario_ids[index];
+        apply_scenario(match_setup->sides[0].character_key_00);
         if (input_0c->hold.vertical > 0) {
             timer_338 = 10;
-            transition_33c = static_cast<float>(transition_33c + 1.0);
-            preview_alpha_340 = transition_33c;
+            transition = static_cast<float>(transition + 1.0);
+            preview_alpha = transition;
         } else {
             timer_338 = 10;
-            transition_33c = static_cast<float>(transition_33c - 1.0);
-            preview_alpha_340 = transition_33c;
+            transition = static_cast<float>(transition - 1.0);
+            preview_alpha = transition;
         }
     } else if (input_0c->hold.buttons[0] == one) {
         dispatch_indexed_event(0x28);

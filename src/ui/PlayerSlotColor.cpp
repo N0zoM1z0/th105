@@ -18,13 +18,13 @@ void PlayerSlotRecord::set_profile_color(
     config.weight_10c = 300;
     config.set_colors(255, 255, 255, red, green, blue);
     config.set_spacing(0, 2);
-    config.outline_111 = 1;
+    config.outline = 1;
     text_owner.configure(&config);
 
-    g_title_resource_manager.release_title_resource_handle(texture_000);
-    texture_000 = g_title_resource_manager.create_text_texture(
+    g_title_resource_manager.release_title_resource_handle(texture);
+    texture = g_title_resource_manager.create_text_texture(
         string_0b4.c_str(), &text_owner, 256, 64, 0, 0).value;
-    sprite_004.set_texture(texture_000, 0, 0, 256, 32);
+    sprite_004.set_texture(texture, 0, 0, 256, 32);
 }
 
 } // namespace th105

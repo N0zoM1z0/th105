@@ -23,16 +23,16 @@ struct NetworkReceiveForwardReply17 {
     unsigned char opcode_00;
     NetworkReceiveAddress16 sender_01;
 };
-struct NetworkReceiveProbe4 { unsigned int reported_value_00; };
-struct NetworkReceiveReject4 { unsigned int code_00; };
+struct NetworkReceiveProbe4 { unsigned int reported_value; };
+struct NetworkReceiveReject4 { unsigned int code; };
 struct NetworkReceiveRoute24 {
     NetworkReceiveAddress16 first_00;
-    NetworkReceiveAddress16 second_10;
+    NetworkReceiveAddress16 second;
     unsigned int port_20;
 };
 struct NetworkReceiveEndpointList44 {
     int count_00;
-    NetworkReceiveAddress16 endpoints_04[4];
+    NetworkReceiveAddress16 endpoints[4];
 };
 struct NetworkReceiveRequest18 {
     unsigned char key_00[16];
@@ -48,9 +48,9 @@ struct NetworkReceiveAccept0C {
 #pragma pack(pop)
 
 typedef char ReceiveOwnerSize[sizeof(NetworkWinsockReceiveView) == 0x15c ? 1 : -1];
-typedef char ReceiveRequestOffset[offsetof(NetworkWinsockReceiveView, request_data_078) == 0x78 ? 1 : -1];
-typedef char ReceiveConnectionOffset[offsetof(NetworkWinsockReceiveView, connection_endpoint_0a0) == 0xa0 ? 1 : -1];
-typedef char ReceiveWorkerOffset[offsetof(NetworkWinsockReceiveView, connection_worker_13c) == 0x13c ? 1 : -1];
+typedef char ReceiveRequestOffset[offsetof(NetworkWinsockReceiveView, request_data) == 0x78 ? 1 : -1];
+typedef char ReceiveConnectionOffset[offsetof(NetworkWinsockReceiveView, connection_endpoint) == 0xa0 ? 1 : -1];
+typedef char ReceiveWorkerOffset[offsetof(NetworkWinsockReceiveView, connection_worker) == 0x13c ? 1 : -1];
 
 struct NetworkAcceptAddress16;
 struct NetworkUdpAcceptView;
@@ -93,18 +93,18 @@ struct NetworkRequestAcceptHeader0D {
     unsigned char slot_01;
     unsigned char unreviewed_02;
     unsigned short word_03;
-    unsigned int code_05;
+    unsigned int code;
     unsigned short size_09;
     unsigned char unreviewed_0b[2];
 };
 struct NetworkRequestRedirect45 {
     unsigned char opcode_00;
     unsigned int count_01;
-    NetworkReceiveAddress16 endpoints_05[4];
+    NetworkReceiveAddress16 endpoints[4];
 };
 struct NetworkRequestReject05 {
     unsigned char opcode_00;
-    unsigned int code_01;
+    unsigned int code;
 };
 // Both canonical secondary route implementations return 0x44 bytes on
 // success. These views describe the written fields in the packet payload.
@@ -176,7 +176,7 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
     const NetworkReceiveAddress16 *sender, const NetworkReceiveRequest18 *packet)
 {
     NetworkWinsockReceiveView &state = *owner;
-    if (!state.running_074 || state.peer_limit_11c == 0)
+    if (!state.running_074 || state.peer_limit == 0)
         return;
     if (!request_key_matches(state.key_004, packet->key_00)
         && !request_key_matches(state.key_014, packet->key_00))
@@ -192,14 +192,14 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
     NetworkRequestReply51 &reply =
         *reinterpret_cast<NetworkRequestReply51 *>(outgoing.payload_1c);
     if (it == state.peers_0fc.end()) {
-        if (state.active_count_118 >= state.peer_limit_11c) {
+        if (state.active_count >= state.peer_limit) {
             unsigned int best = 0xffffffffU;
             unsigned int selected;
-            for (unsigned int index = 0; index < state.peer_records_108.size(); ++index) {
-                if (state.peer_records_108[index].slot_10 != -1
-                    && state.peer_records_108[index].reported_value_1c < best
-                    && request_peer(state.peer_records_108, index).reported_value_1c > 0) {
-                    best = request_peer(state.peer_records_108, index).reported_value_1c;
+            for (unsigned int index = 0; index < state.peer_records.size(); ++index) {
+                if (state.peer_records[index].slot_10 != -1
+                    && state.peer_records[index].reported_value < best
+                    && request_peer(state.peer_records, index).reported_value > 0) {
+                    best = request_peer(state.peer_records, index).reported_value;
                     selected = index;
                 }
             }
@@ -208,13 +208,13 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
             reply.redirect.opcode_00 = 8;
             unsigned int count = 0;
             unsigned int offset = 0;
-            NetworkReceiveAddress16 *next = reply.redirect.endpoints_05;
-            for (; offset < state.peer_records_108.size() && offset < 4; ++offset) {
-                unsigned int index = (selected + offset) % state.peer_records_108.size();
-                if (state.peer_records_108[index].slot_10 != -1
-                    && state.peer_records_108[index].reported_value_1c > 0) {
+            NetworkReceiveAddress16 *next = reply.redirect.endpoints;
+            for (; offset < state.peer_records.size() && offset < 4; ++offset) {
+                unsigned int index = (selected + offset) % state.peer_records.size();
+                if (state.peer_records[index].slot_10 != -1
+                    && state.peer_records[index].reported_value > 0) {
                     const NetworkReceiveAddress16 &address =
-                        request_redirect_endpoint(state.peer_records_108, index);
+                        request_redirect_endpoint(state.peer_records, index);
                     ++count;
                     *next++ = address;
                 }
@@ -223,8 +223,8 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
             sendto(state.socket_028, reinterpret_cast<const char *>(&reply), 69, 0, sender, 16);
             return;
         }
-        for (unsigned int slot = 0; slot < state.peer_records_108.size(); ++slot) {
-            if (request_slot_is_occupied(state.peer_records_108, slot))
+        for (unsigned int slot = 0; slot < state.peer_records.size(); ++slot) {
+            if (request_slot_is_occupied(state.peer_records, slot))
                 continue;
             NetworkReceiveLock callback_lock(&state.callback_lock_084);
             if (state.callback_080) {
@@ -234,23 +234,23 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
                     reinterpret_cast<const unsigned char *>(packet + 1), payload_size,
                     &reply_data, &reply_size);
                 if (result == 0) {
-                    request_peer(state.peer_records_108, slot).endpoint_00 = *sender;
-                    request_peer(state.peer_records_108, slot).slot_10 = slot;
-                    request_peer(state.peer_records_108, slot).probe_count_14 = 0;
-                    request_peer(state.peer_records_108, slot).response_code_18 = response_code;
+                    request_peer(state.peer_records, slot).endpoint_00 = *sender;
+                    request_peer(state.peer_records, slot).slot_10 = slot;
+                    request_peer(state.peer_records, slot).probe_count = 0;
+                    request_peer(state.peer_records, slot).response_code_18 = response_code;
                     // The target consumes .first from the native tree
                     // insertion result (iterator plus success byte).
                     ReceiveAdmissionValue *const value = new (admission.value_words)
-                        ReceiveAdmissionValue(sender->address_04, &request_peer(state.peer_records_108, slot));
+                        ReceiveAdmissionValue(sender->address_04, &request_peer(state.peer_records, slot));
                     it = state.peers_0fc.insert(*value);
                     value->~ReceiveAdmissionValue();
-                    peer = &request_peer(state.peer_records_108, slot);
-                    ++state.active_count_118;
+                    peer = &request_peer(state.peer_records, slot);
+                    ++state.active_count;
                     break;
                 }
                 if (result == 9) {
                     reply.rejected.opcode_00 = 7;
-                    reply.rejected.code_01 = response_code;
+                    reply.rejected.code = response_code;
                     sendto(state.socket_028, reinterpret_cast<const char *>(&reply), 5, 0, sender, 16);
                     return;
                 }
@@ -267,7 +267,7 @@ void __stdcall network_udp_receive_request(NetworkWinsockReceiveView *owner,
     admission.packet_size = reply_size + sizeof(NetworkRequestAcceptHeader0D);
     reply.accepted.header_00.slot_01 = static_cast<unsigned char>((*it).second->slot_10);
     reply.accepted.header_00.word_03 = state.word_024;
-    reply.accepted.header_00.code_05 = (*it).second->response_code_18;
+    reply.accepted.header_00.code = (*it).second->response_code_18;
     reply.accepted.header_00.size_09 = reply_size;
     if (reply_data != 0)
         memcpy(reply.accepted.payload_0d, reply_data, reply_size);
@@ -285,7 +285,7 @@ void __stdcall receive_rejection(NetworkWinsockReceiveView *owner,
 {
     NetworkReceiveLock lock(&owner->callback_lock_084);
     if (owner->callback_080)
-        owner->callback_080->on_rejected(packet->code_00);
+        owner->callback_080->on_rejected(packet->code);
     owner->state_144 = 9;
 }
 
@@ -297,17 +297,17 @@ void __stdcall receive_endpoint_list(NetworkWinsockReceiveView *owner,
     NetworkReceiveLock lock(&owner->endpoint_lock_0e0);
     int count = packet->count_00 > 4 ? 4 : packet->count_00;
     for (int index = 0; index < count; ++index) {
-        if (owner->published_endpoint_03c.address_04 == packet->endpoints_04[index].address_04
-            && owner->published_endpoint_03c.port_02 == packet->endpoints_04[index].port_02)
+        if (owner->published_endpoint.address_04 == packet->endpoints[index].address_04
+            && owner->published_endpoint.port_02 == packet->endpoints[index].port_02)
             return;
     }
-    owner->previous_endpoint_04c = owner->published_endpoint_03c;
-    owner->published_endpoint_03c = packet->endpoints_04[0];
-    owner->marker_148 = 0xffffffffU;
+    owner->previous_endpoint = owner->published_endpoint;
+    owner->published_endpoint = packet->endpoints[0];
+    owner->marker = 0xffffffffU;
     // Native 415D06 uses the iterator-range erase, including iterator checks.
     owner->endpoints_14c.erase(owner->endpoints_14c.begin(), owner->endpoints_14c.end());
     for (int index = 0; index < count; ++index)
-        owner->endpoints_14c.push_back(packet->endpoints_04[index]);
+        owner->endpoints_14c.push_back(packet->endpoints[index]);
     owner->state_144 = 2;
 }
 
@@ -335,16 +335,16 @@ void NetworkWinsockReceiveView::receive_loop()
                 EnterCriticalSection(&peer_lock_120.critical_section_04);
                 NetworkReceivePeerMap::iterator it = find_receive_peer(this, sender);
                 if (it != peers_0fc.end()) {
-                    it->second->reported_value_1c = probe->reported_value_00;
-                    it->second->probe_count_14 = 0;
+                    it->second->reported_value = probe->reported_value;
+                    it->second->probe_count = 0;
                     LeaveCriticalSection(&peer_lock_120.critical_section_04);
                 } else {
                     LeaveCriticalSection(&peer_lock_120.critical_section_04);
                     NetworkReceiveLock endpoint_lock(endpoint_lock_0e0);
-                    if (primary_endpoint_0c0.address_04 == sender.address_04
-                        && primary_endpoint_0c0.port_02 == sender.port_02) {
-                        reported_value_0dc = probe->reported_value_00;
-                        probe_count_0d4 = 0;
+                    if (primary_endpoint.address_04 == sender.address_04
+                        && primary_endpoint.port_02 == sender.port_02) {
+                        reported_value = probe->reported_value;
+                        probe_count = 0;
                     }
                 }
             }
@@ -353,8 +353,8 @@ void NetworkWinsockReceiveView::receive_loop()
             if (size == 36) {
                 const NetworkReceiveRoute24 *route =
                     reinterpret_cast<const NetworkReceiveRoute24 *>(payload);
-                if (route->second_10.address_04 == route->first_00.address_04
-                    && route->second_10.port_02 == route->first_00.port_02) {
+                if (route->second.address_04 == route->first_00.address_04
+                    && route->second.port_02 == route->first_00.port_02) {
                     reply[0] = 3;
                     sendto(socket_028, reinterpret_cast<const char *>(reply), 1, 0, &sender, 16);
                 } else {
@@ -370,7 +370,7 @@ void NetworkWinsockReceiveView::receive_loop()
                         forward.sender_01.port_02 = htons(static_cast<unsigned short>(port));
                     }
                     sendto(socket_028, reinterpret_cast<const char *>(reply), 21, 0,
-                           &route->second_10, 16);
+                           &route->second, 16);
                 }
             }
             break;
@@ -382,7 +382,7 @@ void NetworkWinsockReceiveView::receive_loop()
             break;
         case 3:
             EnterCriticalSection(&endpoint_lock_0e0.critical_section_04);
-            published_endpoint_03c = sender;
+            published_endpoint = sender;
             if (state_144 == 2)
                 state_144 = 3;
             LeaveCriticalSection(&endpoint_lock_0e0.critical_section_04);
@@ -421,19 +421,19 @@ void NetworkWinsockReceiveView::receive_loop()
                 }
             }
             NetworkReceiveLock endpoint_lock(&endpoint_lock_0e0);
-            if (primary_endpoint_0c0.address_04 == sender.address_04
-                && primary_endpoint_0c0.port_02 == sender.port_02)
+            if (primary_endpoint.address_04 == sender.address_04
+                && primary_endpoint.port_02 == sender.port_02)
                 start_connection(0, 0, 0, 0xffff);
             break;
         }
         case 13:
             EnterCriticalSection(&endpoint_lock_0e0.critical_section_04);
-            if (primary_endpoint_0c0.address_04 != sender.address_04
-                || primary_endpoint_0c0.port_02 != sender.port_02) {
+            if (primary_endpoint.address_04 != sender.address_04
+                || primary_endpoint.port_02 != sender.port_02) {
                 LeaveCriticalSection(&endpoint_lock_0e0.critical_section_04);
                 break;
             }
-            probe_count_0d4 = 0;
+            probe_count = 0;
             LeaveCriticalSection(&endpoint_lock_0e0.critical_section_04);
             {
                 NetworkReceiveLock callback_lock(&callback_lock_084);
@@ -449,7 +449,7 @@ void NetworkWinsockReceiveView::receive_loop()
                 LeaveCriticalSection(&peer_lock_120.critical_section_04);
                 break;
             }
-            it->second->probe_count_14 = 0;
+            it->second->probe_count = 0;
             unsigned int slot = it->second->slot_10;
             LeaveCriticalSection(&peer_lock_120.critical_section_04);
             NetworkReceiveLock callback_lock(&callback_lock_084);
@@ -475,12 +475,12 @@ typedef char ReceiveRouteSize[sizeof(NetworkReceiveRoute24) == 36 ? 1 : -1];
 typedef char ReceiveListSize[sizeof(NetworkReceiveEndpointList44) == 68 ? 1 : -1];
 typedef char ReceiveMapSize[sizeof(NetworkReceivePeerMap) == 12 ? 1 : -1];
 typedef char ReceiveSocketOffset[offsetof(NetworkWinsockReceiveView, socket_028) == 0x28 ? 1 : -1];
-typedef char ReceivePublishedOffset[offsetof(NetworkWinsockReceiveView, published_endpoint_03c) == 0x3c ? 1 : -1];
+typedef char ReceivePublishedOffset[offsetof(NetworkWinsockReceiveView, published_endpoint) == 0x3c ? 1 : -1];
 typedef char ReceiveRunningOffset[offsetof(NetworkWinsockReceiveView, running_074) == 0x74 ? 1 : -1];
 typedef char ReceiveCallbackOffset[offsetof(NetworkWinsockReceiveView, callback_080) == 0x80 ? 1 : -1];
-typedef char ReceiveEndpointOffset[offsetof(NetworkWinsockReceiveView, primary_endpoint_0c0) == 0xc0 ? 1 : -1];
+typedef char ReceiveEndpointOffset[offsetof(NetworkWinsockReceiveView, primary_endpoint) == 0xc0 ? 1 : -1];
 typedef char ReceiveMapOffset[offsetof(NetworkWinsockReceiveView, peers_0fc) == 0xfc ? 1 : -1];
-typedef char ReceiveVectorOffset[offsetof(NetworkWinsockReceiveView, peer_records_108) == 0x108 ? 1 : -1];
+typedef char ReceiveVectorOffset[offsetof(NetworkWinsockReceiveView, peer_records) == 0x108 ? 1 : -1];
 typedef char ReceivePeerLockOffset[offsetof(NetworkWinsockReceiveView, peer_lock_120) == 0x120 ? 1 : -1];
 typedef char ReceiveStateOffset[offsetof(NetworkWinsockReceiveView, state_144) == 0x144 ? 1 : -1];
 typedef char ReceiveListOffset[offsetof(NetworkWinsockReceiveView, endpoints_14c) == 0x14c ? 1 : -1];

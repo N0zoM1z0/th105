@@ -20,7 +20,7 @@ CTitle::~CTitle()
 {
     g_title_resource_manager.release_title_resource_handle(texture_08.value);
     g_title_resource_manager.release_title_resource_handle(texture_a0.value);
-    design_1dc.virtual_cleanup();
+    design.virtual_cleanup();
 }
 
 void CTitle::advance_menu_item_wave()

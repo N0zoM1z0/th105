@@ -12,7 +12,7 @@ typedef char TextFontHeightOffset[
 typedef char TextFontAccentOffset[
     offsetof(TextFontOwner194, accent_16c) == 0x16c ? 1 : -1];
 typedef char TextFontSurfaceOffset[
-    offsetof(TextFontOwner194, surface_base_140) == 0x140 ? 1 : -1];
+    offsetof(TextFontOwner194, surface_base) == 0x140 ? 1 : -1];
 typedef char TextFontPitchOffset[
-    offsetof(TextFontOwner194, surface_pitch_dwords_150) == 0x150 ? 1 : -1];
+    offsetof(TextFontOwner194, surface_pitch_dwords) == 0x150 ? 1 : -1];
 }

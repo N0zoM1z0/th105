@@ -22,13 +22,13 @@ void SecondaryAnimationRenderRuntimeView::set_vertex_color(unsigned int color)
 {
     int count = 2 * subdivision_count_04 * band_count_08 + 2;
     for (int index = 0; index < count; ++index)
-        vertices_50[index].color = color;
+        vertices[index].color = color;
 }
 
 void SecondaryAnimationRenderRuntimeView::update_secondary()
 {
     int expired_segments;
-    if (source_points_28.size() > static_cast<unsigned int>(subdivision_count_04)) {
+    if (source_points.size() > static_cast<unsigned int>(subdivision_count_04)) {
         if (static_cast<signed char>(update_step_25) < 1)
             expired_segments = 1;
         else
@@ -38,23 +38,23 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
     }
 
     if (expired_segments != 0) {
-        if (static_cast<int>(source_points_28.size()) > expired_segments) {
-            source_points_28.pop_back();
-            points_3c.erase(
-                points_3c.end() - 2 * band_count_08 * expired_segments,
-                points_3c.end());
+        if (static_cast<int>(source_points.size()) > expired_segments) {
+            source_points.pop_back();
+            points.erase(
+                points.end() - 2 * band_count_08 * expired_segments,
+                points.end());
         } else {
-            source_points_28.clear();
-            points_3c.clear();
+            source_points.clear();
+            points.clear();
         }
     }
 
     if (render_enabled_24 == 0)
         return;
 
-    source_points_28.push_back(SecondaryAnimationPoint(
-        owner_00->source_x_0ec,
-        owner_00->source_y_0f0));
+    source_points.push_back(SecondaryAnimationPoint(
+        owner_00->source_x,
+        owner_00->source_y));
 
     SecondaryAnimationPoint zero(0.0f, 0.0f);
     SecondaryAnimationPoint normal;
@@ -65,27 +65,27 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
     SecondaryAnimationPoint shared_tangent_b;
     SecondaryAnimationPoint *shared_point1;
     SecondaryAnimationPoint *point0;
-    switch (source_points_28.size()) {
+    switch (source_points.size()) {
     case 0:
         return;
 
     case 1:
-        points_3c.clear();
-        points_3c.push_back(source_points_28.front());
-        points_3c.push_back(source_points_28.front());
+        points.clear();
+        points.push_back(source_points.front());
+        points.push_back(source_points.front());
         return;
 
     case 2: {
-        point0 = &source_points_28[0];
-        SecondaryAnimationPoint *point1 = &source_points_28[1];
-        float normal_source_x = source_points_28[0].y - source_points_28[1].y;
-        float normal_source_y = source_points_28[1].x - source_points_28[0].x;
+        point0 = &source_points[0];
+        SecondaryAnimationPoint *point1 = &source_points[1];
+        float normal_source_x = source_points[0].y - source_points[1].y;
+        float normal_source_y = source_points[1].x - source_points[0].x;
         normalize_source0.x = normal_source_x;
         normalize_source0.y = normal_source_y;
         D3DXVec2Normalize(&normal, &normalize_source0);
 
-        points_3c[0] += normal * half_width_10;
-        points_3c[1] -= normal * half_width_10;
+        points[0] += normal * half_width_10;
+        points[1] -= normal * half_width_10;
 
         shared_previous.x = 0.0f;
         shared_previous.y = 0.0f;
@@ -103,26 +103,26 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 shared_previous.y - shared_center.y, shared_center.x - shared_previous.x));
             normal *= half_width_10;
-            points_3c.push_back(shared_center + normal);
-            points_3c.push_back(shared_center - normal);
+            points.push_back(shared_center + normal);
+            points.push_back(shared_center - normal);
             shared_previous = shared_center;
         }
         return;
     }
 
     case 3: {
-        point0 = &source_points_28[0];
-        shared_point1 = &source_points_28[1];
-        SecondaryAnimationPoint *point2 = &source_points_28[2];
-        shared_tangent_a = source_points_28[2] - source_points_28[0];
+        point0 = &source_points[0];
+        shared_point1 = &source_points[1];
+        SecondaryAnimationPoint *point2 = &source_points[2];
+        shared_tangent_a = source_points[2] - source_points[0];
 
         shared_previous.x = 0.0f;
         shared_previous.y = 0.0f;
         shared_tangent_b = shared_previous;
 
-        points_3c.erase(
-            points_3c.begin(),
-            points_3c.begin() + 2 * band_count_08);
+        points.erase(
+            points.begin(),
+            points.begin() + 2 * band_count_08);
 
         shared_previous = *point2;
         for (int index = band_count_08 - 1; index >= 0; --index) {
@@ -137,8 +137,8 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 shared_previous.y - shared_center.y, shared_center.x - shared_previous.x));
             normal *= half_width_10;
-            points_3c.push_back(shared_center + normal);
-            points_3c.push_back(shared_center - normal);
+            points.push_back(shared_center + normal);
+            points.push_back(shared_center - normal);
             shared_previous = shared_center;
         }
 
@@ -154,23 +154,23 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 shared_previous.y - shared_center.y, shared_center.x - shared_previous.x));
             normal *= half_width_10;
-            points_3c.push_back(shared_center + normal);
-            points_3c.push_back(shared_center - normal);
+            points.push_back(shared_center + normal);
+            points.push_back(shared_center - normal);
             shared_previous = shared_center;
         }
         return;
     }
 
     default: {
-        point0 = &source_points_28[0];
-        shared_point1 = &source_points_28[1];
-        SecondaryAnimationPoint *point2 = &source_points_28[2];
-        shared_tangent_a = source_points_28[2] - source_points_28[0];
-        shared_tangent_b = source_points_28[3] - source_points_28[1];
+        point0 = &source_points[0];
+        shared_point1 = &source_points[1];
+        SecondaryAnimationPoint *point2 = &source_points[2];
+        shared_tangent_a = source_points[2] - source_points[0];
+        shared_tangent_b = source_points[3] - source_points[1];
 
-        points_3c.erase(
-            points_3c.begin(),
-            points_3c.begin() + 2 * band_count_08);
+        points.erase(
+            points.begin(),
+            points.begin() + 2 * band_count_08);
 
         shared_previous = *point2;
         for (int index = band_count_08 - 1; index >= 0; --index) {
@@ -185,8 +185,8 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 shared_previous.y - shared_center.y, shared_center.x - shared_previous.x));
             normal *= half_width_10;
-            points_3c.push_back(shared_center + normal);
-            points_3c.push_back(shared_center - normal);
+            points.push_back(shared_center + normal);
+            points.push_back(shared_center - normal);
             shared_previous = shared_center;
         }
 
@@ -202,8 +202,8 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
             D3DXVec2Normalize(&normal, &SecondaryAnimationPoint(
                 shared_previous.y - shared_center.y, shared_center.x - shared_previous.x));
             normal *= half_width_10;
-            points_3c.push_back(shared_center + normal);
-            points_3c.push_back(shared_center - normal);
+            points.push_back(shared_center + normal);
+            points.push_back(shared_center - normal);
             shared_previous = shared_center;
         }
         return;
@@ -212,15 +212,15 @@ void SecondaryAnimationRenderRuntimeView::update_secondary()
 }
 
 SecondaryAnimationRenderRuntimeView::SecondaryAnimationRenderRuntimeView()
-    : texture_handle_20(0), vertices_50(0)
+    : texture_handle(0), vertices(0)
 {
 }
 
 SecondaryAnimationRenderRuntimeView::~SecondaryAnimationRenderRuntimeView()
 {
-    if (vertices_50 != 0) {
-        delete[] vertices_50;
-        vertices_50 = 0;
+    if (vertices != 0) {
+        delete[] vertices;
+        vertices = 0;
     }
 }
 
@@ -238,39 +238,39 @@ void SecondaryAnimationRenderRuntimeView::initialize(
     band_count_08 = band_count;
     blend_mode_14 = blend_mode;
 
-    source_points_28.clear();
-    points_3c.clear();
+    source_points.clear();
+    points.clear();
 
     SecondaryAnimationPoint source;
-    source.x = owner_00->source_x_0ec;
-    source.y = owner_00->source_y_0f0;
-    source_points_28.push_back(source);
-    points_3c.push_back(source_points_28.front());
-    points_3c.push_back(source_points_28.front());
+    source.x = owner_00->source_x;
+    source.y = owner_00->source_y;
+    source_points.push_back(source);
+    points.push_back(source_points.front());
+    points.push_back(source_points.front());
 
-    elapsed_0c = -1;
-    texture_handle_20 =
-        owner_00->texture_handles_130->at(frame->texture_index_0a);
+    elapsed = -1;
+    texture_handle =
+        owner_00->texture_handles->at(frame->texture_index);
     unsigned int texture_width;
     unsigned int texture_height;
     g_title_resource_manager.get_texture_size(
-        texture_handle_20, &texture_width, &texture_height);
-    texture_u_extent_18 =
+        texture_handle, &texture_width, &texture_height);
+    texture_u_extent =
         static_cast<float>(frame->texture_width_10) / texture_width;
-    texture_v_extent_1c =
+    texture_v_extent =
         static_cast<float>(frame->texture_height_12) / texture_height;
 
     int vertex_count =
         2 * subdivision_count_04 * band_count_08 + 2;
-    vertices_50 = new SpriteVertex28[vertex_count];
+    vertices = new SpriteVertex28[vertex_count];
     for (int i = 0; i < vertex_count; ++i) {
-        vertices_50[i].z = 0.0f;
-        vertices_50[i].rhw = 1.0f;
-        vertices_50[i].color = ~0u;
+        vertices[i].z = 0.0f;
+        vertices[i].rhw = 1.0f;
+        vertices[i].color = ~0u;
     }
     for (int i = 0; i < vertex_count; i += 2) {
-        vertices_50[i].u = 0.0f;
-        vertices_50[i + 1].u = texture_u_extent_18;
+        vertices[i].u = 0.0f;
+        vertices[i + 1].u = texture_u_extent;
     }
 
     render_enabled_24 = 1;
@@ -286,16 +286,16 @@ struct SecondaryAnimationRenderLayoutChecks {
     unsigned char reserved_00[0x14];
     int blend_mode_14;
     unsigned int reserved_18;
-    float texture_v_extent_1c;
-    unsigned int texture_handle_20;
+    float texture_v_extent;
+    unsigned int texture_handle;
     unsigned char reserved_24[0x18];
-    std::deque<SecondaryAnimationPoint> points_3c;
-    SpriteVertex28 *vertices_50;
+    std::deque<SecondaryAnimationPoint> points;
+    SpriteVertex28 *vertices;
 };
 
 void SecondaryAnimationRenderRuntimeView::render_secondary()
 {
-    unsigned int point_count = points_3c.size();
+    unsigned int point_count = points.size();
     if (point_count <= 2)
         return;
 
@@ -303,24 +303,24 @@ void SecondaryAnimationRenderRuntimeView::render_secondary()
     float y_origin = g_global_battle_setup_state.source_10;
     float scale = g_global_battle_setup_state.mirrored_14;
     for (unsigned int i = 0; i < point_count; ++i) {
-        vertices_50[i].x = (points_3c[i].x + x_offset) * scale;
-        vertices_50[i].y = (y_origin - points_3c[i].y) * scale;
+        vertices[i].x = (points[i].x + x_offset) * scale;
+        vertices[i].y = (y_origin - points[i].y) * scale;
     }
 
     for (unsigned int i = 0; i < point_count; i += 2) {
         float v = static_cast<float>(i) /
-            static_cast<float>(point_count) * texture_v_extent_1c;
-        vertices_50[i + 1].v = v;
-        vertices_50[i].v = vertices_50[i + 1].v;
+            static_cast<float>(point_count) * texture_v_extent;
+        vertices[i + 1].v = v;
+        vertices[i].v = vertices[i + 1].v;
     }
 
     g_render_mode_manager.set_blend_mode(blend_mode_14);
     g_render_mode_manager.set_mode(2);
     g_render_mode_manager.submit_textured_primitive(
-        texture_handle_20,
+        texture_handle,
         5,
         point_count - 2,
-        vertices_50,
+        vertices,
         sizeof(SpriteVertex28),
         0x144);
     g_render_mode_manager.set_mode(1);
@@ -333,8 +333,8 @@ typedef char SecondaryAnimationPoint_size[
 typedef char SecondaryAnimationRenderRuntimeView_size[
     sizeof(SecondaryAnimationRenderRuntimeView) == 0x54 ? 1 : -1];
 typedef char SecondaryAnimationRenderRuntimeView_points_offset[
-    offsetof(SecondaryAnimationRenderLayoutChecks, points_3c) == 0x3c ? 1 : -1];
+    offsetof(SecondaryAnimationRenderLayoutChecks, points) == 0x3c ? 1 : -1];
 typedef char SecondaryAnimationRenderRuntimeView_vertices_offset[
-    offsetof(SecondaryAnimationRenderLayoutChecks, vertices_50) == 0x50 ? 1 : -1];
+    offsetof(SecondaryAnimationRenderLayoutChecks, vertices) == 0x50 ? 1 : -1];
 
 } // namespace th105

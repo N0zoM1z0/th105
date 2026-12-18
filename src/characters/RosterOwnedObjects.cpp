@@ -46,7 +46,7 @@ TH105_DEFINE_ACQUIRE_FOR_TRACKED_LIST(Tenshi)
             reinterpret_cast<RosterObjectManagerBase *>(this);                \
         ::FighterName##Object *object =                                       \
             acquire_##FighterName##_for_tracked_object(&pool_04);             \
-        manager->linked_objects_54.push_back(                                 \
+        manager->linked_objects.push_back(                                 \
             reinterpret_cast<CharacterObject *>(object));                     \
         return object;                                                        \
     }
@@ -74,11 +74,11 @@ TH105_DEFINE_ACQUIRE_AND_LINK(Tenshi)
     {                                                                         \
         RosterObjectManagerBase *const manager =                              \
             reinterpret_cast<RosterObjectManagerBase *>(this);                \
-        if (manager->linked_objects_54.size() < target_count) {               \
+        if (manager->linked_objects.size() < target_count) {               \
             do {                                                              \
-                manager->linked_objects_54.push_back(                         \
+                manager->linked_objects.push_back(                         \
                     acquire_##FighterName##_for_tracked_list(&pool_04));      \
-            } while (manager->linked_objects_54.size() < target_count);       \
+            } while (manager->linked_objects.size() < target_count);       \
         }                                                                     \
         typedef TObjectManagerBase< ::FighterName##Object,                   \
                                     ::CharacterObject> ManagerOwner;         \

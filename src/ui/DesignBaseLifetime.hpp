@@ -42,9 +42,9 @@ public:
     void find_object(th105::UiDesignObject **object, int object_id);
     void bind_object_alt(th105::UiDesignObject **object, int object_id);
 
-    std::vector<th105::DesignTextureHandle> texture_handles_04;
-    std::list< ::CDesignObjectBase *> objects_14;
-    std::map<unsigned int, ::CDesignObjectBase *> object_tree_20;
+    std::vector<th105::DesignTextureHandle> texture_handles;
+    std::list< ::CDesignObjectBase *> objects;
+    std::map<unsigned int, ::CDesignObjectBase *> object_tree;
     std::list< ::CDesignObjectBase *>::iterator current_2c;
 };
 
@@ -62,11 +62,11 @@ typedef char DesignTextureHandle_value_offset_must_be_0x00[
 typedef char CDesignBase_size_must_be_0x34[
     sizeof(CDesignBase) == 0x34 ? 1 : -1];
 typedef char CDesignBase_handle_vector_offset_must_be_0x04[
-    offsetof(CDesignBase, texture_handles_04) == 0x04 ? 1 : -1];
+    offsetof(CDesignBase, texture_handles) == 0x04 ? 1 : -1];
 typedef char CDesignBase_object_list_offset_must_be_0x14[
-    offsetof(CDesignBase, objects_14) == 0x14 ? 1 : -1];
+    offsetof(CDesignBase, objects) == 0x14 ? 1 : -1];
 typedef char CDesignBase_object_tree_offset_must_be_0x20[
-    offsetof(CDesignBase, object_tree_20) == 0x20 ? 1 : -1];
+    offsetof(CDesignBase, object_tree) == 0x20 ? 1 : -1];
 typedef char CDesignBase_current_offset_must_be_0x2c[
     offsetof(CDesignBase, current_2c) == 0x2c ? 1 : -1];
 

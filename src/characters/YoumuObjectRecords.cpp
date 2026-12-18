@@ -5,7 +5,7 @@ namespace th105 {
 unsigned char YoumuObjectRecordState::apply_owner_record(unsigned int index)
 {
     YoumuObjectRecord *record =
-        &owner_character->records_7d0.at(index);
+        &owner_character->records.at(index);
     if (record->identifier_00 != collision_frame) {
         field_150 = collision_frame = record->identifier_00;
         reset_for_new_record();

@@ -8,7 +8,7 @@ namespace {
 struct PreparedGroupBView {
  unsigned char prefix[0x1b0];
  signed char count;
- unsigned char alignment_1b1[3];
+ unsigned char alignment[3];
  CollisionAabb boxes[5];
  unsigned char gap_204[0x114];
  ShapeWords *descriptors[5];

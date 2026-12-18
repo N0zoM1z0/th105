@@ -3,7 +3,7 @@
 namespace th105 {
 struct InfoVisualManagerView {
     unsigned char prefix_000[0x494];
-    int transition_494;
+    int transition;
 };
 extern InfoVisualManagerView *g_info_visual_manager;
 float __cdecl lookup_orientation_cosine(int);
@@ -28,7 +28,7 @@ typedef char InfoVisual_factor_offset[offsetof(InfoEffectVisualView,slide_factor
 void InfoEffectVisualView::transform()
 {
     prepare_render_transform();
-    float shift = static_cast<float>((1.0-lookup_orientation_cosine(3*g_info_visual_manager->transition_494))*200.0*slide_factor);
+    float shift = static_cast<float>((1.0-lookup_orientation_cosine(3*g_info_visual_manager->transition))*200.0*slide_factor);
     sprite_state.sprite.translate(0.0f, shift, 0.0f);
 }
 void InfoEffectVisualView::initialize_action()

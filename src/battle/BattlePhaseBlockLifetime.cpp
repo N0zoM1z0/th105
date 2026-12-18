@@ -6,7 +6,7 @@ BattlePhaseBlock::BattlePhaseBlock() {}
 
 BattlePhaseBlock::~BattlePhaseBlock()
 {
-    script_068.clear_runtime();
+    script.clear_runtime();
 }
 
 } // namespace th105

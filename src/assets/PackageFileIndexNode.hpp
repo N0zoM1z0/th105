@@ -16,7 +16,7 @@ struct PackageFileIndexNode {
     unsigned int archive_index_04;
     unsigned int size_08;
     PackageByteOffset offset_0c;
-    PackageFileIndexNode *next_10;
+    PackageFileIndexNode *next;
 
     PackageFileIndexNode(PackagePath source, unsigned int archive_index,
                          unsigned int size, unsigned int offset);

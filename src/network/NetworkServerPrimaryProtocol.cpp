@@ -26,17 +26,17 @@ struct CNetworkServerPrimaryProtocolView {
     unsigned char reserved_000[0x48];
     CriticalSectionWrapper critical_048;
     unsigned char reserved_064[0x2c];
-    InputPacket24 input_packet_090;
+    InputPacket24 input_packet;
     unsigned char reserved_0b4[0x300];
-    NetworkWinsockSendClientView send_3b4;
+    NetworkWinsockSendClientView send;
     unsigned char buffer_5b4[0x134];
-    unsigned int last_sequence_6e8;
+    unsigned int last_sequence;
 };
 
 bool CNetworkServerPrimaryProtocolView::flush_send_state()
 {
-    if (reinterpret_cast<NetworkSendStateView *>(&send_3b4)->check(0)) {
-        reinterpret_cast<NetworkWinsockPeerRemovalView *>(&send_3b4)->remove_peer(0);
+    if (reinterpret_cast<NetworkSendStateView *>(&send)->check(0)) {
+        reinterpret_cast<NetworkWinsockPeerRemovalView *>(&send)->remove_peer(0);
         return true;
     }
     return false;
@@ -47,7 +47,7 @@ void CNetworkServerPrimaryProtocolView::send_packet(
     NetworkGenericPacket8 *packet,
     int option)
 {
-    send_3b4.send_server(
+    send.send_server(
         channel,
         buffer_5b4,
         packet->serialize(buffer_5b4),
@@ -60,9 +60,9 @@ unsigned char CNetworkServerPrimaryProtocolView::send_state_or_terminate()
     CriticalSectionWrapper *critical = &critical_048;
     critical->enter();
     unsigned char *buffer = buffer_5b4;
-    if (input_packet_090.sequence_008 != last_sequence_6e8) {
-        NetworkPacketBase8 *packet = &input_packet_090;
-        send_3b4.send_server(
+    if (input_packet.sequence_008 != last_sequence) {
+        NetworkPacketBase8 *packet = &input_packet;
+        send.send_server(
             0,
             buffer,
             packet->serialize(buffer),
@@ -74,7 +74,7 @@ unsigned char CNetworkServerPrimaryProtocolView::send_state_or_terminate()
 
     NetworkTerminatePacket8 packet;
     NetworkTerminatePacket8 *request = &packet;
-    send_3b4.send_server(
+    send.send_server(
         0,
         buffer,
         request->serialize(buffer),
@@ -91,12 +91,12 @@ typedef char NetworkTerminatePacket8_size[
 typedef char ServerCriticalOff[
     offsetof(CNetworkServerPrimaryProtocolView, critical_048) == 0x48 ? 1 : -1];
 typedef char ServerPacketOff[
-    offsetof(CNetworkServerPrimaryProtocolView, input_packet_090) == 0x90 ? 1 : -1];
+    offsetof(CNetworkServerPrimaryProtocolView, input_packet) == 0x90 ? 1 : -1];
 typedef char ServerSendOff[
-    offsetof(CNetworkServerPrimaryProtocolView, send_3b4) == 0x3b4 ? 1 : -1];
+    offsetof(CNetworkServerPrimaryProtocolView, send) == 0x3b4 ? 1 : -1];
 typedef char ServerBufferOff[
     offsetof(CNetworkServerPrimaryProtocolView, buffer_5b4) == 0x5b4 ? 1 : -1];
 typedef char ServerLastOff[
-    offsetof(CNetworkServerPrimaryProtocolView, last_sequence_6e8) == 0x6e8 ? 1 : -1];
+    offsetof(CNetworkServerPrimaryProtocolView, last_sequence) == 0x6e8 ? 1 : -1];
 
 } // namespace th105

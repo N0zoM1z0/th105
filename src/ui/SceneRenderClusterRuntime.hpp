@@ -30,26 +30,26 @@ public:
         float *output, float *current,
         const SceneInterpolationEntry24 *entry, unsigned int elapsed);
 
-    int bpm_00;
-    unsigned start_tick_04, elapsed_08, end_time_0c;
-    unsigned previous_tick_10, accumulated_time_14;
+    int bpm;
+    unsigned start_tick, elapsed_08, end_time;
+    unsigned previous_tick, accumulated_time;
     CScript script_18;
-    std::map<int, RenderTimelineEntry *> objects_4c;
-    std::list<RenderTimelineEntry> records_58;
-    SceneTimelineEntries values_64;
+    std::map<int, RenderTimelineEntry *> objects;
+    std::list<RenderTimelineEntry> records;
+    SceneTimelineEntries values;
     std::string path_70;
     unsigned int field_8c;
     unsigned char flag_90;
     unsigned char flag_91;
     unsigned char flag_92;
-    unsigned char ending_alpha_93;
+    unsigned char ending_alpha;
 };
 
 typedef char SceneRenderCluster_size[sizeof(SceneRenderCluster) == 0x94 ? 1 : -1];
 typedef char SceneRenderCluster_script[offsetof(SceneRenderCluster, script_18) == 0x18 ? 1 : -1];
-typedef char SceneRenderCluster_objects[offsetof(SceneRenderCluster, objects_4c) == 0x4c ? 1 : -1];
-typedef char SceneRenderCluster_records[offsetof(SceneRenderCluster, records_58) == 0x58 ? 1 : -1];
-typedef char SceneRenderCluster_values[offsetof(SceneRenderCluster, values_64) == 0x64 ? 1 : -1];
+typedef char SceneRenderCluster_objects[offsetof(SceneRenderCluster, objects) == 0x4c ? 1 : -1];
+typedef char SceneRenderCluster_records[offsetof(SceneRenderCluster, records) == 0x58 ? 1 : -1];
+typedef char SceneRenderCluster_values[offsetof(SceneRenderCluster, values) == 0x64 ? 1 : -1];
 typedef char SceneRenderCluster_path[offsetof(SceneRenderCluster, path_70) == 0x70 ? 1 : -1];
 typedef char SceneRenderCluster_flag[offsetof(SceneRenderCluster, flag_92) == 0x92 ? 1 : -1];
 

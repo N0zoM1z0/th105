@@ -14,9 +14,9 @@ struct BgmLoadManagerView {
     BgmLoadManagerView();
     virtual ~BgmLoadManagerView();
 
-    std::vector<BgmStreamRuntime *> streams_04;
-    std::vector<unsigned> generations_14;
-    std::list<unsigned> free_24;
+    std::vector<BgmStreamRuntime *> streams;
+    std::vector<unsigned> generations;
+    std::list<unsigned> free;
     unsigned generation_30;
     CriticalSectionWrapper lock_34;
 
@@ -41,9 +41,9 @@ struct BgmLoadServiceView {
     void set_master_gain(float gain);
 
     BattleThreadHandle workers_00[2];
-    void *playback_event_10;
-    void *loading_event_14;
-    bool running_18;
+    void *playback_event;
+    void *loading_event;
+    bool running;
     CriticalSectionWrapper lock_1c;
     BgmLoadManagerView manager_38;
     std::list<BgmHandleResult> active_88, pending_94, retired_a0;

@@ -27,7 +27,7 @@ void __cdecl shutdown_scene_resources()
         NetworkWinsockState314CtorView *socket = &g_network_session->socket_3b4;
         CNetworkBase *session = g_network_session;
         socket->shutdown_412fd0();
-        g_title_resource_manager.release_title_resource_handle(session->texture_278);
+        g_title_resource_manager.release_title_resource_handle(session->texture);
         if (g_network_session) {
             delete g_network_session;
             g_network_session = 0;
@@ -41,7 +41,7 @@ void __cdecl shutdown_scene_resources()
     g_player_slot_records[1].cleanup();
     for (int i=0;i<128;++i)
         g_wave_service_lifetime.release_handle(g_indexed_event_handles[i]);
-    g_game_config.flag_70 = g_d3d_backend.presentation_158.windowed_20 == 0;
+    g_game_config.flag_70 = g_d3d_backend.presentation.windowed == 0;
     if (g_game_config.flag_70)
         SendMessageA(g_main_window, WM_SYSKEYDOWN, VK_RETURN, 0);
     g_game_config.profile_paths_00[0] = g_player_slot_records[0].string_098;

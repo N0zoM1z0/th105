@@ -41,8 +41,8 @@ inline void store_byte(Fighter *fighter, unsigned offset, unsigned char value)
 }
 
 struct ShortTreeHeader {
-    void *allocator_00;
-    void *sentinel_04;
+    void *allocator;
+    void *sentinel;
     unsigned count_08;
 };
 
@@ -125,12 +125,12 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     store_ptr(this, 0x16c, this);
     ShortTreeHeader *tree = static_cast<ShortTreeHeader *>(operator new(0x0c));
     if (tree) {
-        tree->sentinel_04 =
+        tree->sentinel =
             reinterpret_cast<ShortTreeAllocationView *>(tree)->allocate_nil_43a830();
-        reinterpret_cast<unsigned char *>(tree->sentinel_04)[0x15] = 1;
-        *reinterpret_cast<void **>(static_cast<unsigned char *>(tree->sentinel_04) + 0x04) = tree->sentinel_04;
-        *reinterpret_cast<void **>(tree->sentinel_04) = tree->sentinel_04;
-        *reinterpret_cast<void **>(static_cast<unsigned char *>(tree->sentinel_04) + 0x08) = tree->sentinel_04;
+        reinterpret_cast<unsigned char *>(tree->sentinel)[0x15] = 1;
+        *reinterpret_cast<void **>(static_cast<unsigned char *>(tree->sentinel) + 0x04) = tree->sentinel;
+        *reinterpret_cast<void **>(tree->sentinel) = tree->sentinel;
+        *reinterpret_cast<void **>(static_cast<unsigned char *>(tree->sentinel) + 0x08) = tree->sentinel;
         tree->count_08 = 0;
     }
     store_ptr(this, 0x160, tree);
@@ -157,12 +157,12 @@ Fighter *Fighter::initialize_fighter_base_from_setup(
     store_byte(this, 0x335, setup->fighter_option_05);
     store_byte(this, 0x334, setup->fighter_option_04);
     reinterpret_cast<SpellDataOwnerInitializationView *>(spell_data)
-        ->initialize_input_430f70(&setup->deck_08);
-    store_ptr(this, 0x6b0, setup->transition_link_1c);
+        ->initialize_input_430f70(&setup->deck);
+    store_ptr(this, 0x6b0, setup->transition_link);
     store_byte(
         this,
         0x72c,
-        setup->transition_link_1c == 0 ? setup->fighter_category_06 : 0);
+        setup->transition_link == 0 ? setup->fighter_category_06 : 0);
     return this;
 }
 

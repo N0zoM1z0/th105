@@ -35,10 +35,10 @@ struct NormalSceneRendererProfileView {
 };
 struct NetworkProfileRenderView {
     unsigned char reserved_000[0x24];
-    char profile_name_024[1];
+    char profile_name[1];
 };
 struct PlayerSlotNormalRenderView {
-    unsigned texture_000;
+    unsigned texture;
     CSprite sprite_004;
     std::string string_098;
     std::string string_0b4;
@@ -81,7 +81,7 @@ void CInfoManagerNormal::render_info()
         if (get_network_session() != 0) {
             unsigned name_length = strlen(
                 reinterpret_cast<NetworkProfileRenderView *>(
-                    get_network_session())->profile_name_024);
+                    get_network_session())->profile_name);
             network_profile_sprite(
                 reinterpret_cast<NetworkProfileRenderView *>(
                     get_network_session()), 0x27c)
@@ -118,12 +118,12 @@ void CInfoManagerNormal::render_info()
         reinterpret_cast<InfoEffectNormalRenderView *>(self + 0x04);
     effect->set_phase(2);
     g_render_mode_manager.set_blend_mode(1);
-    short_records_16c[0].render_46a800();
-    short_records_16c[1].render_46a800();
-    records_498[0].render_470710(shift);
-    records_498[1].render_470710(shift);
-    long_records_1d4[0].render_4325c0();
-    long_records_1d4[1].render_4325c0();
+    short_records[0].render_46a800();
+    short_records[1].render_46a800();
+    records[0].render_470710(shift);
+    records[1].render_470710(shift);
+    long_records[0].render_4325c0();
+    long_records[1].render_4325c0();
     effect->set_phase(1);
     g_render_mode_manager.set_blend_mode(1);
     reinterpret_cast<InfoDesignNormalRenderView *>(self + 0x98)

@@ -29,8 +29,8 @@ unsigned char SpellDataOwner::load_spell_csv_via_325b0(
     parse_spell_csv_via_325b0(
         character_key_to_name(character_key),
         path,
-        reinterpret_cast<DwordDeque4 *>(&handles_00),
-        reinterpret_cast<SpellTree *>(&tree_14),
+        reinterpret_cast<DwordDeque4 *>(&handles),
+        reinterpret_cast<SpellTree *>(&tree),
         selected_spell_ids);
     return 1;
 }

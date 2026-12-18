@@ -28,8 +28,8 @@ void ProfileEditor168::read_profile_name(MenuString28 *output)
 
 void ProfileEditor168::shutdown()
 {
-    g_title_resource_manager.release_title_resource_handle(texture_primary_000);
-    g_title_resource_manager.release_title_resource_handle(texture_secondary_004);
+    g_title_resource_manager.release_title_resource_handle(texture_primary);
+    g_title_resource_manager.release_title_resource_handle(texture_secondary);
 }
 
 } // namespace th105

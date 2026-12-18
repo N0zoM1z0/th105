@@ -19,8 +19,8 @@ extern "C" __declspec(dllimport) int __stdcall CloseHandle(void *handle);
 
 AudioSchedulerState::~AudioSchedulerState()
 {
-    running_38 = 0;
-    thread_1c.wait_for_exit();
+    running = 0;
+    thread.wait_for_exit();
     EnterCriticalSection(
         &critical_section_00.critical_section_04);
 

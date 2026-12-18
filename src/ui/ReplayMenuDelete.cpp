@@ -23,20 +23,20 @@ bool CMenuReplay::update_delete_state()
     case 0:
         if (axis[0] == 1) {
             dispatch_indexed_event(0x27);
-            file_cursor_110.move_page_forward();
+            file_cursor.move_page_forward();
         } else if (axis[0] == -1) {
             dispatch_indexed_event(0x27);
-            file_cursor_110.move_page_backward();
+            file_cursor.move_page_backward();
         }
-        if (file_cursor_110.update())
+        if (file_cursor.update())
             dispatch_indexed_event(0x27);
         if (axis[2] == 1) {
             dispatch_indexed_event(0x28);
-            if (replay_list_08.row_is_directory(file_cursor_110.selection)) {
-                entries_274.push_back(file_cursor_110.selection);
-                replay_list_08.enter_directory(file_cursor_110.selection);
+            if (replay_list.row_is_directory(file_cursor.selection)) {
+                entries.push_back(file_cursor.selection);
+                replay_list.enter_directory(file_cursor.selection);
             } else {
-                if (replay_list_08.row_at(file_cursor_110.selection)) {
+                if (replay_list.row_at(file_cursor.selection)) {
                     show_profile_message(replay_delete_prompt, 0);
                     state_05 = 1;
                 }
@@ -44,14 +44,14 @@ bool CMenuReplay::update_delete_state()
             }
         } else if (axis[3] == 1) {
             dispatch_indexed_event(0x29);
-            if (replay_list_08.go_parent_directory()) {
+            if (replay_list.go_parent_directory()) {
                 state_04 = 0;
-                items_f0[0]->set_color(0xffffffffu);
-                items_f0[2]->set_color(0xffffffffu);
+                items[0]->set_color(0xffffffffu);
+                items[2]->set_color(0xffffffffu);
                 return 1;
             }
-            file_cursor_110.selection = entries_274.back();
-            entries_274.pop_back();
+            file_cursor.selection = entries.back();
+            entries.pop_back();
         } else {
             return 1;
         }
@@ -64,9 +64,9 @@ bool CMenuReplay::update_delete_state()
             state_05 = 0;
             return 1;
         case 3: {
-            std::string *row = replay_list_08.row_at(file_cursor_110.selection);
+            std::string *row = replay_list.row_at(file_cursor.selection);
             const char *name = row->c_str();
-            const char *directory = replay_list_08.current_directory()->c_str();
+            const char *directory = replay_list.current_directory()->c_str();
             char path[260];
             wsprintfA(path, "%s/%s", directory, name);
             if (DeleteFileA(path)) {

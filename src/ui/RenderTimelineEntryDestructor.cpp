@@ -4,9 +4,9 @@
 namespace th105 {
 RenderTimelineEntry::~RenderTimelineEntry()
 {
-    while (texture_handles_00.size() != 0) {
-        g_title_resource_manager.release_title_resource_handle(texture_handles_00.front());
-        texture_handles_00.pop_front();
+    while (texture_handles.size() != 0) {
+        g_title_resource_manager.release_title_resource_handle(texture_handles.front());
+        texture_handles.pop_front();
     }
 }
 }

@@ -47,7 +47,7 @@ struct FighterPhaseContextView {
     // _Myfirst, so the object begins at +0x38 while its pointer triplet is
     // observed at +0x3c/+0x40/+0x44.
     unsigned char unknown_00[0x38];
-    std::vector<CharacterExPhaseView *> fighters_3c;
+    std::vector<CharacterExPhaseView *> fighters;
 };
 
 } // namespace
@@ -59,20 +59,20 @@ void __fastcall run_active_character_and_owned_object_callbacks(
         static_cast<FighterPhaseContextView *>(raw_context);
 
     unsigned index;
-    for (index = 0; index < context->fighters_3c.size(); ++index) {
-        context->fighters_3c[index]->slot_40();
+    for (index = 0; index < context->fighters.size(); ++index) {
+        context->fighters[index]->slot_40();
     }
-    for (index = 0; index < context->fighters_3c.size(); ++index) {
-        context->fighters_3c[index]->owned_manager_658->slot_0c();
+    for (index = 0; index < context->fighters.size(); ++index) {
+        context->fighters[index]->owned_manager_658->slot_0c();
     }
-    for (index = 0; index < context->fighters_3c.size(); ++index) {
-        context->fighters_3c[index]->dispatch_action_state();
+    for (index = 0; index < context->fighters.size(); ++index) {
+        context->fighters[index]->dispatch_action_state();
     }
-    for (index = 0; index < context->fighters_3c.size(); ++index) {
-        run_common_character_update(context->fighters_3c[index]);
+    for (index = 0; index < context->fighters.size(); ++index) {
+        run_common_character_update(context->fighters[index]);
     }
-    for (index = 0; index < context->fighters_3c.size(); ++index) {
-        context->fighters_3c[index]->owned_manager_658->slot_10();
+    for (index = 0; index < context->fighters.size(); ++index) {
+        context->fighters[index]->owned_manager_658->slot_10();
     }
 }
 
@@ -82,14 +82,14 @@ void __fastcall commit_fighter_physics_status_timers(void *raw_context)
         static_cast<FighterPhaseContextView *>(raw_context);
 
     unsigned index;
-    for (index = 0; index < context->fighters_3c.size(); ++index) {
-        integrate_and_clamp_fighter_position(context->fighters_3c[index]);
+    for (index = 0; index < context->fighters.size(); ++index) {
+        integrate_and_clamp_fighter_position(context->fighters[index]);
     }
-    for (index = 0; index < context->fighters_3c.size(); ++index) {
-        process_fighter_transient_status(context->fighters_3c[index]);
+    for (index = 0; index < context->fighters.size(); ++index) {
+        process_fighter_transient_status(context->fighters[index]);
     }
-    for (index = 0; index < context->fighters_3c.size(); ++index) {
-        decrement_fighter_timers_and_cleanup(context->fighters_3c[index]);
+    for (index = 0; index < context->fighters.size(); ++index) {
+        decrement_fighter_timers_and_cleanup(context->fighters[index]);
     }
 }
 

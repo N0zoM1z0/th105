@@ -7,7 +7,7 @@ static inline void truncate_at_last(std::string &path, char separator)
 
 unsigned char CFileList::go_parent_directory()
 {
-    if (directory_08c == filter_070)
+    if (directory_08c == filter)
         return true;
     truncate_at_last(directory_08c, '/');
     return false;

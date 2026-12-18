@@ -18,7 +18,7 @@ bool ScoreData::contains_bgm_path(const char *path)
     unsigned key = case_insensitive_crc32(
         reinterpret_cast<const unsigned char *>(path),
         static_cast<int>(std::strlen(path)));
-    return music_paths_44.find(key) != music_paths_44.end();
+    return music_paths.find(key) != music_paths.end();
 }
 
 void ScoreData::publish_bgm_path(const char *path)
@@ -27,7 +27,7 @@ void ScoreData::publish_bgm_path(const char *path)
         unsigned key = case_insensitive_crc32(
             reinterpret_cast<const unsigned char *>(path),
             static_cast<int>(std::strlen(path)));
-        music_paths_44.insert(key);
+        music_paths.insert(key);
     }
 }
 

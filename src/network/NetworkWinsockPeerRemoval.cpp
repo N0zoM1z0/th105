@@ -27,19 +27,19 @@ NetworkPeerMap::iterator NetworkWinsockPeerRemovalView::find_peer(
 void NetworkWinsockPeerRemovalView::remove_peer(unsigned int slot)
 {
     NetworkReceiveLock peer_lock(&peer_lock_120);
-    if (records_108[slot].slot_10 != -1) {
+    if (records[slot].slot_10 != -1) {
         NetworkUdpPacketStorage storage;
         storage.packet.payload_1c[0] = 11;
         sendto(socket_028, reinterpret_cast<const char *>(storage.packet.payload_1c), 1, 0,
-               &records_108[slot].endpoint_00, sizeof(NetworkPeerAddress16));
-        peers_0fc.erase(find_peer(records_108[slot].endpoint_00));
-        records_108[slot].counter_14 = 10;
-        records_108[slot].slot_10 = -1;
+               &records[slot].endpoint_00, sizeof(NetworkPeerAddress16));
+        peers_0fc.erase(find_peer(records[slot].endpoint_00));
+        records[slot].counter_14 = 10;
+        records[slot].slot_10 = -1;
 
         NetworkReceiveLock callback_lock(&callback_lock_084);
         if (callback_080)
             callback_080->on_peer_removed(slot);
-        --active_count_118;
+        --active_count;
     }
 }
 
@@ -51,9 +51,9 @@ typedef char NetworkPeerVectorSize[
 typedef char NetworkPeerMapOffset[
     offsetof(NetworkWinsockPeerRemovalView, peers_0fc) == 0xfc ? 1 : -1];
 typedef char NetworkPeerRecordsOffset[
-    offsetof(NetworkWinsockPeerRemovalView, records_108) == 0x108 ? 1 : -1];
+    offsetof(NetworkWinsockPeerRemovalView, records) == 0x108 ? 1 : -1];
 typedef char NetworkPeerCountOffset[
-    offsetof(NetworkWinsockPeerRemovalView, active_count_118) == 0x118 ? 1 : -1];
+    offsetof(NetworkWinsockPeerRemovalView, active_count) == 0x118 ? 1 : -1];
 typedef char NetworkPeerLockOffset[
     offsetof(NetworkWinsockPeerRemovalView, peer_lock_120) == 0x120 ? 1 : -1];
 

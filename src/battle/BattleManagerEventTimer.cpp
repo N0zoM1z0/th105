@@ -16,17 +16,17 @@ void CBattleManager::update_presentation()
             g_weather_timer -= (g_pair_state & 1);
             if (g_weather_timer <= 0) {
                 g_weather_timer = 0;
-                reinterpret_cast<PairEmbeddedModeView *>(&frame_counter_04)
+                reinterpret_cast<PairEmbeddedModeView *>(&frame_counter)
                     ->set_weather(16, 1);
             }
         } else {
             ++g_weather_timer;
             if (g_weather_forecast == 16 && g_weather_timer >= 499) {
-                reinterpret_cast<EventSubobject130 *>(&frame_counter_04)
+                reinterpret_cast<EventSubobject130 *>(&frame_counter)
                     ->announce_weather_forecast(selector_random_roll(15));
             } else if (g_weather_timer >= 999) {
                 g_weather_timer = 999;
-                reinterpret_cast<PairEmbeddedModeView *>(&frame_counter_04)
+                reinterpret_cast<PairEmbeddedModeView *>(&frame_counter)
                     ->set_weather(g_weather_forecast, 1);
             }
         }

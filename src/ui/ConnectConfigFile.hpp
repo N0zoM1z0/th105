@@ -3,7 +3,7 @@
 namespace th105 {
 
 struct ConnectConfigIniView {
-    char path_buffer_000[260];
+    char path_buffer[260];
 
     bool has_file_40f0b0(const char *path);
     unsigned int read_uint_40f100(const char *section, const char *key);

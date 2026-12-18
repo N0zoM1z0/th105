@@ -18,13 +18,13 @@ void ScoreData::update_observed_record_statistics(
     }
 
     for (std::vector<ObservedRecord24>::iterator record =
-             records_198[range_selector].begin();
-         record != records_198[range_selector].end();
+             records[range_selector].begin();
+         record != records[range_selector].end();
          ++record) {
         if (record->key_00 == key_00 && record->key_08 == key_08) {
-            ++record->update_count_10;
-            if (observed_value > record->maximum_observed_14) {
-                record->maximum_observed_14 = observed_value;
+            ++record->update_count;
+            if (observed_value > record->maximum_observed) {
+                record->maximum_observed = observed_value;
             }
             return;
         }

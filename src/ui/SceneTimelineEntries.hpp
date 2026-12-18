@@ -6,15 +6,15 @@
 
 namespace th105 {
 struct SceneInterpolationEntry24 {
-    int object_id_00;
+    int object_id;
     unsigned int start_04;
-    unsigned int end_08;
+    unsigned int end;
     union {
         unsigned int uint_0c;
         float float_0c;
         unsigned char byte_0c;
     } target;
-    int easing_10;
+    int easing;
     int type_14;
 };
 

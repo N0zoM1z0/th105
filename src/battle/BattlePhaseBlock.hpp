@@ -18,26 +18,26 @@ struct BattlePhaseBlock {
     void parse_scenario_event_row_4591d0(void *destination);
     void load_story_ending_page();
 
-    String28 character_name_000;
-    String28 secondary_name_01c;
-    CsvReader reader_038;
-    CScenarioData script_068;
+    String28 character_name;
+    String28 secondary_name;
+    CsvReader reader;
+    CScenarioData script;
     void *selected_input_58c;
     int selected_column_590;
-    signed char page_index_594;
-    signed char story_character_595;
+    signed char page_index;
+    signed char story_character;
     unsigned char reserved_596[2];
-    std::list<int> source_values_598;
-    std::list<int> destination_values_5a4;
+    std::list<int> source_values;
+    std::list<int> destination_values;
 };
 
 typedef char BattlePhaseBlockSize[sizeof(BattlePhaseBlock) == 0x5b0 ? 1 : -1];
 typedef char BattlePhaseBlockOffsets[
-    offsetof(BattlePhaseBlock, reader_038) == 0x38 &&
-    offsetof(BattlePhaseBlock, script_068) == 0x68 &&
+    offsetof(BattlePhaseBlock, reader) == 0x38 &&
+    offsetof(BattlePhaseBlock, script) == 0x68 &&
     offsetof(BattlePhaseBlock, selected_column_590) == 0x590 &&
-    offsetof(BattlePhaseBlock, source_values_598) == 0x598 &&
-    offsetof(BattlePhaseBlock, destination_values_5a4) == 0x5a4 ? 1 : -1];
+    offsetof(BattlePhaseBlock, source_values) == 0x598 &&
+    offsetof(BattlePhaseBlock, destination_values) == 0x5a4 ? 1 : -1];
 
 extern BattlePhaseBlock *g_battle_phase_block;
 

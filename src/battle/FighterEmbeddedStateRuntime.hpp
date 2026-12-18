@@ -17,11 +17,11 @@ struct FighterEmbeddedState3d0Runtime {
     unsigned char reserved_000[4];
     FighterEmbeddedColorView color_004;
     unsigned char reserved_008[0x90];
-    int side_098;
+    int side;
     int state_09c;
     int counter_0a0;
     float position_0a4;
-    unsigned char alpha_0a8;
+    unsigned char alpha;
 
     void step_4652f0();
     void phase_4653f0();

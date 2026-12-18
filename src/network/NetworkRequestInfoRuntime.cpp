@@ -8,7 +8,7 @@ struct CNetworkServerRequestView {
     void send_request_info();
 
     unsigned char reserved_000[0x3b4];
-    NetworkWinsockSendClientView send_3b4;
+    NetworkWinsockSendClientView send;
     unsigned char buffer_5b4[0x20];
 };
 
@@ -16,7 +16,7 @@ void CNetworkServerRequestView::send_request_info()
 {
     NetworkRequestInfo8 request;
     NetworkRequestInfo8 *packet = &request;
-    send_3b4.send_server(
+    send.send_server(
         0, buffer_5b4, packet->serialize(buffer_5b4), 0x20, 0);
 }
 
@@ -24,7 +24,7 @@ struct CNetworkClientRequestView {
     void send_request_info();
 
     unsigned char reserved_000[0x3b4];
-    NetworkWinsockSendClientView send_3b4;
+    NetworkWinsockSendClientView send;
     unsigned char buffer_5b4[0x50];
 };
 
@@ -32,7 +32,7 @@ void CNetworkClientRequestView::send_request_info()
 {
     NetworkRequestInfo8 request;
     NetworkRequestInfo8 *packet = &request;
-    send_3b4.send_client(
+    send.send_client(
         buffer_5b4, packet->serialize(buffer_5b4), 0x50, 0);
 }
 

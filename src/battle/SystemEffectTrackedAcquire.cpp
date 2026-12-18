@@ -15,7 +15,7 @@ static SystemEffectObject *acquire_system_effect(CHandleManagerEx<SystemEffectOb
 template<>
 SystemEffectObject *TObjectManagerBase<SystemEffectObject,SystemEffectObjectBase>::acquire_and_link_object()
 {
-    SystemEffectObject *object=acquire_system_effect(&handle_pool_04);
-    reinterpret_cast<SystemEffectTrackedManagerView *>(this)->linked_objects_54.push_back(object);
+    SystemEffectObject *object=acquire_system_effect(&handle_pool);
+    reinterpret_cast<SystemEffectTrackedManagerView *>(this)->linked_objects.push_back(object);
     return object;
 }

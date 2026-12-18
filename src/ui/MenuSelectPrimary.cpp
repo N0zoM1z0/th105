@@ -14,13 +14,13 @@ void __cdecl install_menu_object(void *object);
 
 bool CMenuSelect::update_primary_selection()
 {
-    guides_74[0].visible = true;
+    guides[0].visible = true;
     HoldCounters *input = &g_active_menu_input->hold;
 
-    if (cursor_5c.update())
+    if (cursor.update())
         dispatch_indexed_event(0x27);
 
-    UiDesignObject **item = items_3c;
+    UiDesignObject **item = items;
     int count = 8;
     do {
         (*item)->set_color(0xFFFFFFFF);
@@ -32,21 +32,21 @@ bool CMenuSelect::update_primary_selection()
         dispatch_indexed_event(0x28);
         reserved_05 = 0;
 
-        switch (cursor_5c.selection) {
+        switch (cursor.selection) {
         case 0:
             state_04 = 1;
-            active_player_70 = 0;
+            active_player = 0;
             break;
         case 1:
             state_04 = 1;
-            active_player_70 = 1;
+            active_player = 1;
             break;
         case 2:
         {
             Menu *menu =
                 new CProfileCharacterSelect(get_player_slot_record(0));
             install_menu_object(menu);
-            active_player_70 = 0;
+            active_player = 0;
             break;
         }
         case 3:
@@ -54,7 +54,7 @@ bool CMenuSelect::update_primary_selection()
             Menu *menu =
                 new CProfileCharacterSelect(get_player_slot_record(1));
             install_menu_object(menu);
-            active_player_70 = 1;
+            active_player = 1;
             break;
         }
         case 4:

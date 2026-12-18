@@ -6,8 +6,8 @@
 SystemEffectObjectBase::~SystemEffectObjectBase()
 {
     th105::g_title_resource_manager.release_title_resource_handle(
-        resource_handle_138);
-    resource_handle_138 = 0;
+        resource_handle);
+    resource_handle = 0;
 }
 
 void SystemEffectObject::reset_state()

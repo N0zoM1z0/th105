@@ -10,7 +10,7 @@ typedef char ScenarioFontConfigViewSize[
     sizeof(ScenarioEffectConfig128) == sizeof(TextFontConfig128) ? 1 : -1];
 typedef char ScenarioFontConfigColorOffset[
     offsetof(ScenarioEffectConfig128, color_100) ==
-    offsetof(TextFontConfig128, colors_100) ? 1 : -1];
+    offsetof(TextFontConfig128, colors) ? 1 : -1];
 typedef char ScenarioFontConfigHeightOffset[
     offsetof(ScenarioEffectConfig128, count_108) ==
     offsetof(TextFontConfig128, height_108) ? 1 : -1];

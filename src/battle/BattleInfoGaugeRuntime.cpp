@@ -113,10 +113,10 @@ void BattleInfoRecordF8::bind_fighter_46fa90(Fighter *fighter)
             record->fighter_18)->card_gauge;
         release_gauge(group88);
         group88->gauge_a0 = new TGageValue<short *>(value88, 0.0f, 500.0f);
-        if (record->owned_effect_d8[i] != 0) {
+        if (record->owned_effect[i] != 0) {
             --*reinterpret_cast<int *>(
-                reinterpret_cast<unsigned char *>(record->owned_effect_d8[i]) + 0x158);
-            record->owned_effect_d8[i] = 0;
+                reinterpret_cast<unsigned char *>(record->owned_effect[i]) + 0x158);
+            record->owned_effect[i] = 0;
         }
     }
 
@@ -141,21 +141,21 @@ typedef char TGageValueShortPtrSize[sizeof(TGageValue<short *>) == 0x10 ? 1 : -1
 void StoryInfoRecord80::bind_story_values_471a80()
 {
     StoryInfoRecord80 *record=this;
-    FighterGaugeView *values=reinterpret_cast<FighterGaugeView *>(record->story_fighter_1c);
-    record->story_health_08=values->health;
+    FighterGaugeView *values=reinterpret_cast<FighterGaugeView *>(record->story_fighter);
+    record->story_health=values->health;
     record->gauge_0c=values->health_bar_target;
     GaugeBindingView *primary=&reinterpret_cast<GaugeUiObjectView *>(record->secondary_20)->binding_18;
     float primary_span=static_cast<float>(values->max_health);
     release_gauge(primary);
-    primary->gauge_a0=new TGageValue<int *>(&record->story_health_08,0.0f,primary_span);
+    primary->gauge_a0=new TGageValue<int *>(&record->story_health,0.0f,primary_span);
 
     GaugeBindingView *secondary=&reinterpret_cast<GaugeUiObjectView *>(record->group_24[0])->binding_18;
-    float secondary_span=static_cast<float>(reinterpret_cast<FighterGaugeView *>(record->story_fighter_1c)->max_health);
+    float secondary_span=static_cast<float>(reinterpret_cast<FighterGaugeView *>(record->story_fighter)->max_health);
     release_gauge(secondary);
     secondary->gauge_a0=new TGageValue<int *>(&record->gauge_0c,0.0f,secondary_span);
 
-    reinterpret_cast<CNumber *>(reinterpret_cast<unsigned char *>(record->group_60[4])+0x18)->bind_value(&record->story_progress_10);
-    reinterpret_cast<CNumber *>(reinterpret_cast<unsigned char *>(record->group_74[0])+0x18)->bind_value(&record->story_progress_10);
+    reinterpret_cast<CNumber *>(reinterpret_cast<unsigned char *>(record->group_60[4])+0x18)->bind_value(&record->story_progress);
+    reinterpret_cast<CNumber *>(reinterpret_cast<unsigned char *>(record->group_74[0])+0x18)->bind_value(&record->story_progress);
 }
 
 } // namespace th105

@@ -10,8 +10,8 @@ struct PracticeSceneView {
     Fighter *fighters_0c[2];
 };
 struct PracticeBattlePolicyView {
-    int unknown_00,restore_04,mode_lock_08,guard_0c;
-    int mode_10,spirit_14,input_18,unknown_1c,guard_policy_20;
+    int unknown_00,restore,mode_lock,guard;
+    int mode_10,spirit_14,input_18,unknown_1c,guard_policy;
     void update_428260();
 };
 struct PracticePlayerSlotView {
@@ -29,18 +29,18 @@ void PracticeBattlePolicyView::update_428260()
         g_scene_renderer->fighters_0c[1]
     };
     if (get_game_mode()==GAME_MODE_PRACTICE) {
-        switch(guard_policy_20) {
-        case 0: guard_0c=1; break;
-        case 1: guard_0c=0; break;
-        case 2: guard_0c=1; break;
-        case 3: guard_0c=1; break;
+        switch(guard_policy) {
+        case 0: guard=1; break;
+        case 1: guard=0; break;
+        case 2: guard=1; break;
+        case 3: guard=1; break;
         case 4:
             if(static_cast<unsigned char>(is_state_13c_in_96_c7(fighters[1])))
-                guard_0c=0;
+                guard=0;
             else if(is_state_13c_in_32_95(fighters[1]))
-                guard_0c=1;
+                guard=1;
             else if(is_state_13c_below_32(fighters[0]) && is_state_13c_below_32(fighters[1]))
-                guard_0c=0;
+                guard=0;
             break;
         }
         if(is_state_13c_below_32(fighters[0])) {
@@ -80,8 +80,8 @@ void PracticeBattlePolicyView::update_428260()
         } else fighters[1]->input_binding=0;
         return;
     }
-    if(mode_lock_08!=0)g_weather_timer=999;
-    if(restore_04==1) {
+    if(mode_lock!=0)g_weather_timer=999;
+    if(restore==1) {
         for(int i=0;i<2;++i) {
             Fighter *fighter=fighters[i];
             if(!is_state_13c_in_32_95(fighter))

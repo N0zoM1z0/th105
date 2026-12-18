@@ -47,23 +47,23 @@ CSelectScenario::CSelectScenario()
         color_174.set_texture(texture_170, 0, 0, width, 64);
     }
 
-    preview_data_2b8 = &get_player_slot_record(0)->sprite_004;
+    preview_data = &get_player_slot_record(0)->sprite_004;
 
-    scenario_ids_2c.clear();
+    scenario_ids.clear();
     long scenario_id = 0;
     do {
         ScoreData *score = get_score_data();
-        if (score->primary_available_1c[scenario_id] != 0)
-            scenario_ids_2c.push_back(static_cast<int>(scenario_id));
+        if (score->primary_available[scenario_id] != 0)
+            scenario_ids.push_back(static_cast<int>(scenario_id));
         ++scenario_id;
     } while (scenario_id < 15);
-    scenario_count_3c = scenario_ids_2c.size();
+    scenario_count = scenario_ids.size();
 
     reinterpret_cast<SelectDesignVirtualCallView *>(&design_2e4)
         ->load_10(select_design_path);
-    design_2e4.bind_object(&selection_data_2b0, 200);
-    design_2e4.bind_object_alt(&scenario_data_2b4, 300);
-    scenario_data_2b4->enabled = true;
+    design_2e4.bind_object(&selection_data, 200);
+    design_2e4.bind_object_alt(&scenario_data, 300);
+    scenario_data->enabled = true;
 
     int index = 0;
     do {
@@ -80,11 +80,11 @@ CSelectScenario::CSelectScenario()
         ++index;
     } while (index < 4);
 
-    preview_alpha_340 = 0.0f;
-    transition_33c = 0.0f;
+    preview_alpha = 0.0f;
+    transition = 0.0f;
     timer_338 = 0;
-    guide_344.load(92);
-    guide_344.visible = true;
+    guide.load(92);
+    guide.visible = true;
 }
 
 } // namespace th105

@@ -16,12 +16,12 @@ public:
 
 private:
     unsigned char reserved_000[0x3c];
-    std::deque<short> controls_03c;
+    std::deque<short> controls;
 };
 
 void NetworkReplayBufferView::reset_428b70()
 {
-    controls_03c.clear();
+    controls.clear();
 }
 
 } // namespace th105

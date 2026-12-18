@@ -38,8 +38,8 @@ ObjectType *TObjectManagerBase<ObjectType, BaseObjectType>::acquire_and_link_obj
 {
     typedef EffectManagerTrackedState<ObjectType, BaseObjectType> ManagerView;
     ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    ObjectType *object = acquire_effect_for_tracked_object(&handle_pool_04);
-    manager->linked_objects_54.push_back(
+    ObjectType *object = acquire_effect_for_tracked_object(&handle_pool);
+    manager->linked_objects.push_back(
         reinterpret_cast<BaseObjectType *>(object));
     return object;
 }
@@ -50,12 +50,12 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::preallocate_object_pool(
 {
     typedef EffectManagerTrackedState<ObjectType, BaseObjectType> ManagerView;
     ManagerView *const manager = reinterpret_cast<ManagerView *>(this);
-    if (manager->linked_objects_54.size() < target_count) {
+    if (manager->linked_objects.size() < target_count) {
         do {
-            manager->linked_objects_54.push_back(
+            manager->linked_objects.push_back(
                 acquire_effect_for_tracked_list<ObjectType, BaseObjectType>(
-                    &handle_pool_04));
-        } while (manager->linked_objects_54.size() < target_count);
+                    &handle_pool));
+        } while (manager->linked_objects.size() < target_count);
     }
     release_all_tracked_objects();
 }

@@ -17,27 +17,27 @@ void BG16::slot_08()
         (static_cast<double>(lookup_orientation_sine(2 * state_64)) + 6.0) *
         static_cast<double>(0.1f));
 
-    sprites_b_34[2].reset_transform();
+    sprites_b[2].reset_transform();
     {
-        CSpriteEx &sprite = sprites_b_34[2];
+        CSpriteEx &sprite = sprites_b[2];
         sprite.scale_x(2.0f);
         sprite.scale_y(vertical_scale);
         sprite.scale_z(1.0f);
     }
-    sprites_b_34[2].translate(value_44, value_48, 0.1f);
-    g_battle_background_layout.place_sprite(&sprites_b_34[2], 1.0f, 1.0f);
-    sprites_b_34[2].finalize_render();
+    sprites_b[2].translate(value_44, value_48, 0.1f);
+    g_battle_background_layout.place_sprite(&sprites_b[2], 1.0f, 1.0f);
+    sprites_b[2].finalize_render();
 
-    sprites_b_34[2].reset_transform();
+    sprites_b[2].reset_transform();
     {
-        CSpriteEx &sprite = sprites_b_34[2];
+        CSpriteEx &sprite = sprites_b[2];
         sprite.scale_x(-2.0f);
         sprite.scale_y(vertical_scale);
         sprite.scale_z(1.0f);
     }
-    sprites_b_34[2].translate(value_44, value_48, 0.1f);
-    g_battle_background_layout.place_sprite(&sprites_b_34[2], 1.0f, 1.0f);
-    sprites_b_34[2].finalize_render();
+    sprites_b[2].translate(value_44, value_48, 0.1f);
+    g_battle_background_layout.place_sprite(&sprites_b[2], 1.0f, 1.0f);
+    sprites_b[2].finalize_render();
 
     g_render_mode_manager.set_sampler_state(0, 1, 1);
     g_render_mode_manager.set_mode(1);

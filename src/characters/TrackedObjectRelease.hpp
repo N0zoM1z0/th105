@@ -8,9 +8,9 @@ namespace th105 {
 
 template <typename ObjectType, typename BaseObjectType>
 struct TrackedObjectReleaseView {
-    void *manager_vptr_00;
+    void *manager_vptr;
     CHandleManagerEx<ObjectType> pool_04;
-    std::list<BaseObjectType *> linked_objects_54;
+    std::list<BaseObjectType *> linked_objects;
 };
 
 } // namespace th105
@@ -21,10 +21,10 @@ void TObjectManagerBase<ObjectType, BaseObjectType>::release_all_tracked_objects
     typedef std::list<BaseObjectType *> ObjectList;
     typedef th105::TrackedObjectReleaseView<ObjectType, BaseObjectType> ManagerView;
     ManagerView *manager = reinterpret_cast<ManagerView *>(this);
-    for (typename ObjectList::iterator current = manager->linked_objects_54.begin();
-         current != manager->linked_objects_54.end(); ++current) {
+    for (typename ObjectList::iterator current = manager->linked_objects.begin();
+         current != manager->linked_objects.end(); ++current) {
         const unsigned &handle_token = (*current)->pool_handle;
-        handle_pool_04.release_handle(handle_token);
+        handle_pool.release_handle(handle_token);
     }
-    manager->linked_objects_54.clear();
+    manager->linked_objects.clear();
 }

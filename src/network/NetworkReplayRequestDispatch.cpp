@@ -48,7 +48,7 @@ void DispatchOwner::dispatch(unsigned channel, const NetworkRequestReplay10 *req
         packet.tail_036=tail0;
         packet.tail_037=tail1;
         packet.tail_038=tail_value;
-        packet.sequence_03c=tag;
+        packet.sequence=tag;
         NetworkPacketBase8 *view=&packet;
         sender.send(channel,buffer,view->serialize(buffer),0,0);
         ack_lock.leave();
@@ -56,7 +56,7 @@ void DispatchOwner::dispatch(unsigned channel, const NetworkRequestReplay10 *req
         ReplayPacket28 packet;
         packet.sequence_008=request->value_008;
         packet.tag_010=tag;
-        packet.metadata_00c=replay_metadata;
+        packet.metadata=replay_metadata;
         replay_lock.enter();
         for (unsigned i=request->value_008; i<request->value_008+60 && i<history.size(); ++i) {
             packet.values_014.push_front(history[i]);

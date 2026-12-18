@@ -58,7 +58,7 @@ bool CMenuContinue::update()
         wsprintfA(
             message,
             continue_count_prompt_format,
-            owner->remaining_continues_a0);
+            owner->remaining_continues);
         show_profile_message(message, true);
         state_04 = 11;
         break;
@@ -71,8 +71,8 @@ bool CMenuContinue::update()
             install_menu_object(new CMenuEnd(owner));
             break;
         case 3:
-            --owner->remaining_continues_a0;
-            owner->active_a4 = 1;
+            --owner->remaining_continues;
+            owner->active = 1;
             state_04 = 12;
             break;
         }
@@ -93,7 +93,7 @@ bool CMenuContinue::update()
 
 void CMenuContinue::render()
 {
-    design_08.render();
+    design.render();
     render_profile_menu_footer();
 }
 
@@ -101,7 +101,7 @@ bool CMenuEnd::update()
 {
     ContinueOwnerRuntimeView *owner =
         static_cast<ContinueOwnerRuntimeView *>(owner_3c);
-    if (owner != 0 && owner->end_pending_84 != 0)
+    if (owner != 0 && owner->end_pending != 0)
         return true;
 
     switch (static_cast<signed char>(state_04)) {
@@ -113,7 +113,7 @@ bool CMenuEnd::update()
         dispatch_indexed_event(0x28);
         if (get_session_setup_option() != 1)
             goto complete;
-        if (get_game_config()->continue_flag_71 != 0) {
+        if (get_game_config()->continue_flag != 0) {
             refresh_continue_network_state();
             goto complete;
         }
@@ -152,7 +152,7 @@ bool CMenuEnd::update()
 
 complete:
     if (owner != 0)
-        owner->end_pending_84 = 1;
+        owner->end_pending = 1;
     else
         g_scene_mode = 2;
     return true;
@@ -160,7 +160,7 @@ complete:
 
 void CMenuEnd::render()
 {
-    design_08.render();
+    design.render();
     render_profile_tiles();
     render_profile_menu_footer();
 }

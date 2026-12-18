@@ -12,15 +12,15 @@ using namespace th105;
 CLoading::CLoading()
 {
     unsigned loaded;
-    texture_04.value = *g_title_resource_manager.load_texture(
+    texture.value = *g_title_resource_manager.load_texture(
         &loaded, "data/scene/logo/0002.bmp", 0, 0);
-    sprite_08.set_texture(texture_04, 0, 0, 128, 32);
+    sprite_08.set_texture(texture, 0, 0, 128, 32);
     start_async_engine_scene_load(3);
 }
 
 CLoading::~CLoading()
 {
-    g_title_resource_manager.release_title_resource_handle(texture_04.value);
+    g_title_resource_manager.release_title_resource_handle(texture.value);
 }
 
 int CLoading::update()

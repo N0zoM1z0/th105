@@ -23,25 +23,25 @@ struct MatchSetup {
         unsigned char fighter_option_05;
         unsigned char fighter_category_06;
         unsigned char unknown_07;
-        std::deque<unsigned short> deck_08;
-        void *transition_link_1c;
+        std::deque<unsigned short> deck;
+        void *transition_link;
     };
 
     int difficulty;
-    signed char stage_04;
-    signed char bgm_id_05;
+    signed char stage;
+    signed char bgm_id;
     unsigned char unknown_06[2];
-    Side sides_08[2];
+    Side sides[2];
     unsigned seed_48;
-    unsigned char random_4c[3];
+    unsigned char random[3];
 };
 
 typedef char MatchSetupSide_size_must_be_0x20[
     sizeof(MatchSetup::Side) == 0x20 ? 1 : -1];
 typedef char MatchSetup_deck_starts_at_0x08[
-    offsetof(MatchSetup::Side, deck_08) == 0x08 ? 1 : -1];
+    offsetof(MatchSetup::Side, deck) == 0x08 ? 1 : -1];
 typedef char MatchSetup_random_starts_at_0x4c[
-    offsetof(MatchSetup, random_4c) == 0x4c ? 1 : -1];
+    offsetof(MatchSetup, random) == 0x4c ? 1 : -1];
 typedef char MatchSetup_size_must_be_0x50[
     sizeof(MatchSetup) == 0x50 ? 1 : -1];
 

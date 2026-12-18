@@ -19,8 +19,8 @@ extern "C" const char ending_staffroll_path[];
 void Ending::on_scene_enter(int)
 {
     g_battle_phase_block->load_story_ending_page();
-    cluster_04.register_builtin_commands();
-    cluster_04.load_script(ending_staffroll_path);
+    cluster.register_builtin_commands();
+    cluster.load_script(ending_staffroll_path);
 }
 
 class NetworkSessionSceneControl {
@@ -43,18 +43,18 @@ NetworkSessionSceneControl *__cdecl get_network_session();
 
 Ending::Ending()
 {
-    cluster_04.flag_91 = 1;
-    cluster_04.flag_90 = 0;
-    cluster_04.flag_92 = 0;
-    cluster_04.ending_alpha_93 = 0;
+    cluster.flag_91 = 1;
+    cluster.flag_90 = 0;
+    cluster.flag_92 = 0;
+    cluster.ending_alpha = 0;
 }
 
 CLoadingWatch::CLoadingWatch()
 {
     unsigned loaded;
-    texture_04.value = *g_title_resource_manager.load_texture(
+    texture.value = *g_title_resource_manager.load_texture(
         &loaded, "data/scene/logo/0002.bmp", 0, 0);
-    sprite_08.set_texture(texture_04, 0, 0, 128, 32);
+    sprite_08.set_texture(texture, 0, 0, 128, 32);
     state_a0 = 0;
     get_network_session()->request_scene(3);
 }
@@ -68,16 +68,16 @@ typedef char CTile_size[sizeof(CTile) == 0xA4 ? 1 : -1];
 
 Opening::Opening()
 {
-    cluster_08.register_builtin_commands();
-    cluster_08.load_script("data/scene/opening/opening.txt");
-    active_9c = 1;
+    cluster.register_builtin_commands();
+    cluster.load_script("data/scene/opening/opening.txt");
+    active = 1;
 }
 
 int Opening::update()
 {
-    if (cluster_08.update_451400()) {
+    if (cluster.update_451400()) {
         return (get_combined_menu_input_counters()[2] - 1) ? 1 : 2;
     }
-    fade_04->color_04 = 0xFFFFFF;
+    fade->color = 0xFFFFFF;
     return 2;
 }

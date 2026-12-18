@@ -41,9 +41,9 @@ static __forceinline unsigned char *bytes(void *manager)
 
 void CInfoManagerNormal::update_info()
 {
-    InfoLongRecord154Runtime *long_record = long_records_1d4;
-    InfoShortRecord34Runtime *short_record = short_records_16c;
-    BattleInfoRecordF8 *battle_record = records_498;
+    InfoLongRecord154Runtime *long_record = long_records;
+    InfoShortRecord34Runtime *short_record = short_records;
+    BattleInfoRecordF8 *battle_record = records;
     for (int count = 2; count != 0; --count) {
         battle_record->update_runtime_46ff30();
         short_record->update_46ac30();
@@ -70,8 +70,8 @@ void CInfoManagerStory::update_info()
     record_498.update_runtime_46ff30();
     record_590.update_story_471930();
 
-    InfoLongRecord154Runtime *long_record = long_records_1d4;
-    InfoShortRecord34Runtime *short_record = short_records_16c;
+    InfoLongRecord154Runtime *long_record = long_records;
+    InfoShortRecord34Runtime *short_record = short_records;
     for (int count = 2; count != 0; --count) {
         short_record->update_46ac30();
         long_record->update_4327c0();
@@ -110,12 +110,12 @@ void CInfoManagerStory::render_info()
     InfoEffectRuntimeView *effect =
         reinterpret_cast<InfoEffectRuntimeView *>(bytes(this) + 0x04);
     effect->set_phase(2);
-    short_records_16c[0].render_46a800();
-    short_records_16c[1].render_46a800();
+    short_records[0].render_46a800();
+    short_records[1].render_46a800();
     record_498.render_470710(shift);
     record_590.render(shift);
-    long_records_1d4[0].render_4325c0();
-    long_records_1d4[1].render_4325c0();
+    long_records[0].render_4325c0();
+    long_records[1].render_4325c0();
     effect->set_phase(1);
     effect->set_phase(0);
 }

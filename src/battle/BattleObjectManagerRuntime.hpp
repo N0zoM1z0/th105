@@ -22,10 +22,10 @@ struct BattleOwnedObject {
 };
 
 struct BattleRenderVertex36 {
-    float screen_x_00;
-    float screen_y_04;
+    float screen_x;
+    float screen_y;
     float z_08;
-    float reciprocal_w_0c;
+    float reciprocal_w;
     unsigned color_10;
     float x_14;
     float y_18;
@@ -36,32 +36,32 @@ typedef char BattleRenderVertex36_size[sizeof(BattleRenderVertex36) == 0x24 ? 1 
 typedef char BattleRenderVertex36_color_offset[offsetof(BattleRenderVertex36, color_10) == 0x10 ? 1 : -1];
 
 struct BattleObjectManager {
-    std::list<BattleRenderRequest> render_requests_00;
-    unsigned char running_0c;
+    std::list<BattleRenderRequest> render_requests;
+    unsigned char running;
     unsigned char reserved_0d[3];
-    BattleThreadHandle worker_a_10;
-    BattleThreadHandle worker_b_18;
-    HANDLE event_a_20;
-    HANDLE event_b_24;
-    std::list<BackgroundBase *> renderers_28;
-    std::list<BackgroundBase *> owned_34;
-    BattleBaseEffect effect_40;
-    BattleRenderVertex36 vertices_48[4];
-    DesignTextureHandle textures_d8[2];
+    BattleThreadHandle worker_a;
+    BattleThreadHandle worker_b;
+    HANDLE event_a;
+    HANDLE event_b;
+    std::list<BackgroundBase *> renderers;
+    std::list<BackgroundBase *> owned;
+    BattleBaseEffect effect;
+    BattleRenderVertex36 vertices[4];
+    DesignTextureHandle textures[2];
     float drift_e0;
     float drift_e4;
     float drift_e8;
     float drift_ec;
     unsigned char reserved_f0[0x08];
-    unsigned char effect_level_f8;
+    unsigned char effect_level;
     unsigned char reserved_f9[0x03];
-    int effect_level_delta_fc;
-    float background_x_100;
-    float background_y_104;
-    float background_z_108;
-    float background_offset_x_10c;
-    float background_offset_y_110;
-    unsigned runtime_tick_114;
+    int effect_level_delta;
+    float background_x;
+    float background_y;
+    float background_z;
+    float background_offset_x;
+    float background_offset_y;
+    unsigned runtime_tick;
 
     BattleObjectManager();
     ~BattleObjectManager();
@@ -80,32 +80,32 @@ struct BattleObjectManager {
 };
 
 typedef char BattleObjectManager_vertices_offset[
-    offsetof(BattleObjectManager, vertices_48) == 0x48 ? 1 : -1];
+    offsetof(BattleObjectManager, vertices) == 0x48 ? 1 : -1];
 typedef char BattleObjectManager_size_must_be_0x118[
     sizeof(BattleObjectManager) == 0x118 ? 1 : -1];
 typedef char BattleObjectManager_running_offset_must_be_0x0c[
-    offsetof(BattleObjectManager, running_0c) == 0x0c ? 1 : -1];
+    offsetof(BattleObjectManager, running) == 0x0c ? 1 : -1];
 typedef char BattleObjectManager_worker_a_offset_must_be_0x10[
-    offsetof(BattleObjectManager, worker_a_10) == 0x10 ? 1 : -1];
+    offsetof(BattleObjectManager, worker_a) == 0x10 ? 1 : -1];
 typedef char BattleObjectManager_event_a_offset_must_be_0x20[
-    offsetof(BattleObjectManager, event_a_20) == 0x20 ? 1 : -1];
+    offsetof(BattleObjectManager, event_a) == 0x20 ? 1 : -1];
 typedef char BattleObjectManager_renderers_offset_must_be_0x28[
-    offsetof(BattleObjectManager, renderers_28) == 0x28 ? 1 : -1];
+    offsetof(BattleObjectManager, renderers) == 0x28 ? 1 : -1];
 typedef char BattleObjectManager_owned_offset_must_be_0x34[
-    offsetof(BattleObjectManager, owned_34) == 0x34 ? 1 : -1];
+    offsetof(BattleObjectManager, owned) == 0x34 ? 1 : -1];
 typedef char BattleObjectManager_effect_offset_must_be_0x40[
-    offsetof(BattleObjectManager, effect_40) == 0x40 ? 1 : -1];
+    offsetof(BattleObjectManager, effect) == 0x40 ? 1 : -1];
 typedef char BattleObjectManager_textures_offset_must_be_0xd8[
-    offsetof(BattleObjectManager, textures_d8) == 0xd8 ? 1 : -1];
+    offsetof(BattleObjectManager, textures) == 0xd8 ? 1 : -1];
 
 typedef char BattleObjectManager_drift_offset_must_be_0xe0[
     offsetof(BattleObjectManager, drift_e0) == 0xe0 ? 1 : -1];
 typedef char BattleObjectManager_effect_level_offset_must_be_0xf8[
-    offsetof(BattleObjectManager, effect_level_f8) == 0xf8 ? 1 : -1];
+    offsetof(BattleObjectManager, effect_level) == 0xf8 ? 1 : -1];
 typedef char BattleObjectManager_background_x_offset_must_be_0x100[
-    offsetof(BattleObjectManager, background_x_100) == 0x100 ? 1 : -1];
+    offsetof(BattleObjectManager, background_x) == 0x100 ? 1 : -1];
 typedef char BattleObjectManager_runtime_tick_offset_must_be_0x114[
-    offsetof(BattleObjectManager, runtime_tick_114) == 0x114 ? 1 : -1];
+    offsetof(BattleObjectManager, runtime_tick) == 0x114 ? 1 : -1];
 
 extern BattleObjectManager *g_battle_object_manager;
 extern const unsigned char battle_object_effect_blob_6c2db8[0x4d0];

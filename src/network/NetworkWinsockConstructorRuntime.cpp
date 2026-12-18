@@ -18,15 +18,15 @@ NetworkThreadHandleCtorView::~NetworkThreadHandleCtorView()
 NetworkWinsockState314CtorView::NetworkWinsockState314CtorView()
 {
     callback_080 = 0;
-    heap_buffer_078 = 0;
-    port_07c = 0;
+    heap_buffer = 0;
+    port = 0;
 }
 
 NetworkWinsockState314CtorView::~NetworkWinsockState314CtorView()
 {
-    if (heap_buffer_078 != 0) {
-        delete[] heap_buffer_078;
-        heap_buffer_078 = 0;
+    if (heap_buffer != 0) {
+        delete[] heap_buffer;
+        heap_buffer = 0;
     }
 }
 
@@ -42,13 +42,13 @@ typedef char NetworkPendingTreeSize[sizeof(NetworkPendingTree0C)==0x0c?1:-1];
 typedef char NetworkWinsockState314CtorView_size[
     sizeof(NetworkWinsockState314CtorView) == 0x314 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_heap_offset[
-    offsetof(NetworkWinsockState314CtorView, heap_buffer_078) == 0x78 ? 1 : -1];
+    offsetof(NetworkWinsockState314CtorView, heap_buffer) == 0x78 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_records_offset[
-    offsetof(NetworkWinsockState314CtorView, records_108) == 0x108 ? 1 : -1];
+    offsetof(NetworkWinsockState314CtorView, records) == 0x108 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_endpoint_offset[
     offsetof(NetworkWinsockState314CtorView, endpoints_14c) == 0x14c ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_pending_tokens_offset[
-    offsetof(NetworkWinsockState314CtorView, pending_tokens_168) == 0x168 ? 1 : -1];
+    offsetof(NetworkWinsockState314CtorView, pending_tokens) == 0x168 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_event_offset[
     offsetof(NetworkWinsockState314CtorView, event_1e0) == 0x1e0 ? 1 : -1];
 typedef char NetworkWinsockState314CtorView_final_critical_offset[

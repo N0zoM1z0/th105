@@ -6,10 +6,10 @@
 namespace th105 {
 struct ReplayInputPacketView {
  unsigned char prefix_00[8];
- unsigned sequence_08,metadata_0c;
- unsigned char tag_10;
+ unsigned sequence,metadata;
+ unsigned char tag;
  unsigned char padding_11[3];
- std::deque<short> values_14;
+ std::deque<short> values;
 };
 struct ReplayInputSinkView { void append(unsigned short); };
 class ReplayConsumerView {
@@ -19,36 +19,36 @@ public:
  virtual void slot18();virtual void slot1c();virtual void slot20();
  virtual void slot24();virtual void slot28();virtual void reject(int);
  unsigned char gap_004[0xd8];
- CriticalSectionWrapper lock_0dc;
+ CriticalSectionWrapper lock;
  unsigned char gap_0f8[0x5bc];
- ReplayInputSinkView *sink_6b4;
- unsigned char tag_6b8;
+ ReplayInputSinkView *sink;
+ unsigned char tag;
  unsigned char gap_6b9[3];
- unsigned sequence_6bc,metadata_6c0,unused_6c4;
- std::deque<unsigned short> values_6c8;
+ unsigned sequence,metadata,unused_6c4;
+ std::deque<unsigned short> values;
  void consume(ReplayInputPacketView *packet);
 };
 typedef char ConsumerSize[sizeof(ReplayConsumerView)==0x6dc?1:-1];
-typedef char ConsumerLock[offsetof(ReplayConsumerView,lock_0dc)==0xdc?1:-1];
-typedef char ConsumerSink[offsetof(ReplayConsumerView,sink_6b4)==0x6b4?1:-1];
+typedef char ConsumerLock[offsetof(ReplayConsumerView,lock)==0xdc?1:-1];
+typedef char ConsumerSink[offsetof(ReplayConsumerView,sink)==0x6b4?1:-1];
 void ReplayConsumerView::consume(ReplayInputPacketView *packet)
 {
- if(packet->tag_10!=tag_6b8) {
+ if(packet->tag!=tag) {
   reject(3);
   return;
  }
- unsigned count=packet->sequence_08-sequence_6bc;
- metadata_6c0=packet->metadata_0c;
- if(count<=packet->values_14.size()) {
-  sequence_6bc=packet->sequence_08;
+ unsigned count=packet->sequence-sequence;
+ metadata=packet->metadata;
+ if(count<=packet->values.size()) {
+  sequence=packet->sequence;
   while(count) {
    --count;
-   lock_0dc.enter();
+   lock.enter();
    unsigned short value=static_cast<unsigned short>(
-    packet->values_14[count]);
-   values_6c8.push_back(value);
-   lock_0dc.leave();
-   sink_6b4->append(value);
+    packet->values[count]);
+   values.push_back(value);
+   lock.leave();
+   sink->append(value);
   }
  }
 }

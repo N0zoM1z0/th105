@@ -7,13 +7,13 @@ unsigned int ScenePacket0C::serialize(void *buffer)
 {
     unsigned char *out = static_cast<unsigned char *>(buffer);
     out[0] = 1;
-    out[1] = payload_008[0];
+    out[1] = payload[0];
     return 2;
 }
 
 void ScenePacket0C::parse(const unsigned char *in)
 {
-    payload_008[0] = in[1];
+    payload[0] = in[1];
 }
 
 unsigned int SceneAckPacket0C::serialize(void *buffer)
@@ -35,7 +35,7 @@ unsigned int NetworkDelayPacket12::serialize(void *buffer)
 {
     unsigned char *out = static_cast<unsigned char *>(buffer);
     out[0] = 7;
-    out[1] = delay_008;
+    out[1] = delay;
     return 2;
 }
 

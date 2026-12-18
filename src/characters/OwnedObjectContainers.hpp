@@ -9,7 +9,7 @@ namespace th105 {
 struct PointerBlockDeque20 {
     unsigned opaque_00;
     void ***map_04;
-    unsigned map_size_08;
+    unsigned map_size;
     unsigned offset_0c;
     unsigned size_10;
 

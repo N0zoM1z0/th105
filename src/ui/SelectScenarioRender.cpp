@@ -19,9 +19,9 @@ bool CSelectScenario::render()
 
     for (int item = 0; item < 7; ++item) {
         unsigned int scenario_index =
-            (scenario_count_3c + item - 3 + player_cursor_2bc.selection) %
-            scenario_count_3c;
-        float offset = static_cast<float>(item - 3) + transition_33c;
+            (scenario_count + item - 3 + player_cursor.selection) %
+            scenario_count;
+        float offset = static_cast<float>(item - 3) + transition;
         offset = static_cast<float>(offset * 80.0);
         double alpha = 255.0 - static_cast<float>(fabs(offset));
         if (alpha < 0.0)
@@ -30,21 +30,21 @@ bool CSelectScenario::render()
             (static_cast<unsigned int>(static_cast<unsigned char>(alpha)) << 24) | 0xFFFFFF;
         color_174.set_color(color);
 
-        std::vector<int> &ids = scenario_ids_2c;
+        std::vector<int> &ids = scenario_ids;
         color_174.render(
-            static_cast<UiDesignObject *>(selection_data_2b0)->x,
-            static_cast<UiDesignObject *>(selection_data_2b0)->y + offset,
+            static_cast<UiDesignObject *>(selection_data)->x,
+            static_cast<UiDesignObject *>(selection_data)->y + offset,
             0, ids[scenario_index]);
 
-        if ((get_score_data()->event_columns_08[ids[scenario_index]] &
-                (1 << match_setup_08->difficulty)) != 0) {
+        if ((get_score_data()->event_columns[ids[scenario_index]] &
+                (1 << match_setup->difficulty)) != 0) {
             color_dc.set_color(color);
             color_dc.render(
                 design_100->x, design_100->y + offset);
         }
     }
 
-    double alpha = (1.0 - static_cast<float>(fabs(transition_33c))) * 255.0;
+    double alpha = (1.0 - static_cast<float>(fabs(transition))) * 255.0;
     if (alpha < 0.0)
         alpha = 0.0;
     unsigned int color =
@@ -53,12 +53,12 @@ bool CSelectScenario::render()
     design_500[2]->set_color(color);
     design_2e4.render();
 
-    UiDesignObject *scenario = static_cast<UiDesignObject *>(scenario_data_2b4);
-    preview_data_2b8->render(
+    UiDesignObject *scenario = static_cast<UiDesignObject *>(scenario_data);
+    preview_data->render(
         scenario->x + 88.0, scenario->y + 10.0);
 
     g_render_mode_manager.set_mode(1);
-    guide_344.render();
+    guide.render();
     g_render_mode_manager.finish_frame();
     return true;
 }

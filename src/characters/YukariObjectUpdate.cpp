@@ -1278,15 +1278,15 @@ void YukariObjectUpdateView::update_action_state()
                 STEP();
                 if (spawn_params[0] == 0.0) {
                     position_y = 0;
-                    if (facing != 0 && position_x >= g_global_battle_setup_state.viewport_right_64) {
-                        position_x = g_global_battle_setup_state.viewport_right_64;
+                    if (facing != 0 && position_x >= g_global_battle_setup_state.viewport_right) {
+                        position_x = g_global_battle_setup_state.viewport_right;
                         spawn_params[0] = -90;
                         remaining_hits = 1;
                         collision_result = 0;
                         ++work_short_0;
                     }
-                    if (facing == -1 && position_x <= g_global_battle_setup_state.viewport_left_5c) {
-                        position_x = g_global_battle_setup_state.viewport_left_5c;
+                    if (facing == -1 && position_x <= g_global_battle_setup_state.viewport_left) {
+                        position_x = g_global_battle_setup_state.viewport_left;
                         spawn_params[0] = -90;
                         remaining_hits = 1;
                         collision_result = 0;
@@ -1294,10 +1294,10 @@ void YukariObjectUpdateView::update_action_state()
                     }
                 }
                 if (spawn_params[0] == -90.0f) {
-                    if (facing != 0) position_x = g_global_battle_setup_state.viewport_right_64;
-                    if (facing == -1) position_x = g_global_battle_setup_state.viewport_left_5c;
-                    if (position_y >= g_global_battle_setup_state.viewport_top_60) {
-                        position_y = g_global_battle_setup_state.viewport_top_60;
+                    if (facing != 0) position_x = g_global_battle_setup_state.viewport_right;
+                    if (facing == -1) position_x = g_global_battle_setup_state.viewport_left;
+                    if (position_y >= g_global_battle_setup_state.viewport_top) {
+                        position_y = g_global_battle_setup_state.viewport_top;
                         spawn_params[0] = 180;
                         remaining_hits = 1;
                         collision_result = 0;
@@ -1305,16 +1305,16 @@ void YukariObjectUpdateView::update_action_state()
                     }
                 }
                 if (spawn_params[0] == 180.0f) {
-                    position_y = g_global_battle_setup_state.viewport_top_60;
-                    if (facing == -1 && position_x >= g_global_battle_setup_state.viewport_right_64) {
-                        position_x = g_global_battle_setup_state.viewport_right_64;
+                    position_y = g_global_battle_setup_state.viewport_top;
+                    if (facing == -1 && position_x >= g_global_battle_setup_state.viewport_right) {
+                        position_x = g_global_battle_setup_state.viewport_right;
                         spawn_params[0] = 90;
                         remaining_hits = 1;
                         collision_result = 0;
                         ++work_short_0;
                     }
-                    if (facing == 1 && position_x <= g_global_battle_setup_state.viewport_left_5c) {
-                        position_x = g_global_battle_setup_state.viewport_left_5c;
+                    if (facing == 1 && position_x <= g_global_battle_setup_state.viewport_left) {
+                        position_x = g_global_battle_setup_state.viewport_left;
                         spawn_params[0] = 90;
                         remaining_hits = 1;
                         collision_result = 0;
@@ -1322,8 +1322,8 @@ void YukariObjectUpdateView::update_action_state()
                     }
                 }
                 if (spawn_params[0] == 90.0f) {
-                    if (facing == -1) position_x = g_global_battle_setup_state.viewport_right_64;
-                    if (facing == 1) position_x = g_global_battle_setup_state.viewport_left_5c;
+                    if (facing == -1) position_x = g_global_battle_setup_state.viewport_right;
+                    if (facing == 1) position_x = g_global_battle_setup_state.viewport_left;
                     if (position_y <= 0.0) {
                         position_y = 0;
                         spawn_params[0] = 0;
@@ -1470,7 +1470,7 @@ void YukariObjectUpdateView::update_action_state()
         case 1:
         case 2:
             {
-                if ((facing*velocity_x > 0.0 && position_x >= g_global_battle_setup_state.viewport_right_64) || (facing*velocity_x < 0.0 && position_x <= g_global_battle_setup_state.viewport_left_5c)) {
+                if ((facing*velocity_x > 0.0 && position_x >= g_global_battle_setup_state.viewport_right) || (facing*velocity_x < 0.0 && position_x <= g_global_battle_setup_state.viewport_left)) {
                     velocity_x = -velocity_x;
                     owner_character->dispatch_character_wave_handle(57);
                 }
@@ -1535,34 +1535,34 @@ void YukariObjectUpdateView::update_action_state()
                 PACKET(p168, RND(360), RND(30)*D(0.1f)+2.0, 1);
                 SPAWN(855, 1, p168);
             }
-            if (position_x >= g_global_battle_setup_state.viewport_right_64 && spawn_params[0] == 0.0) {
+            if (position_x >= g_global_battle_setup_state.viewport_right && spawn_params[0] == 0.0) {
                 PACKET(p360, 90, 6, 3);
                 p360[3] = 1;
-                spawn_unparented(855, g_global_battle_setup_state.viewport_right_64, position_y, 1, 1, reinterpret_cast<const unsigned*>(p360), 4);
+                spawn_unparented(855, g_global_battle_setup_state.viewport_right, position_y, 1, 1, reinterpret_cast<const unsigned*>(p360), 4);
                 p360[0] = -90;
-                spawn_unparented(855, g_global_battle_setup_state.viewport_right_64, position_y, 1, 1, reinterpret_cast<const unsigned*>(p360), 4);
+                spawn_unparented(855, g_global_battle_setup_state.viewport_right, position_y, 1, 1, reinterpret_cast<const unsigned*>(p360), 4);
                 {
                     retire();
                     return;
                 }
             }
-            if (position_x <= g_global_battle_setup_state.viewport_left_5c && spawn_params[0] == 180.0f) {
+            if (position_x <= g_global_battle_setup_state.viewport_left && spawn_params[0] == 180.0f) {
                 PACKET(p344, 90, 6, 3);
                 p344[3] = -1;
-                spawn_unparented(855, g_global_battle_setup_state.viewport_left_5c, position_y, 1, 1, reinterpret_cast<const unsigned*>(p344), 4);
+                spawn_unparented(855, g_global_battle_setup_state.viewport_left, position_y, 1, 1, reinterpret_cast<const unsigned*>(p344), 4);
                 p344[0] = -90;
-                spawn_unparented(855, g_global_battle_setup_state.viewport_left_5c, position_y, 1, 1, reinterpret_cast<const unsigned*>(p344), 4);
+                spawn_unparented(855, g_global_battle_setup_state.viewport_left, position_y, 1, 1, reinterpret_cast<const unsigned*>(p344), 4);
                 {
                     retire();
                     return;
                 }
             }
-            if (position_y >= g_global_battle_setup_state.viewport_top_60 && spawn_params[0] == -90.0f) {
+            if (position_y >= g_global_battle_setup_state.viewport_top && spawn_params[0] == -90.0f) {
                 PACKET(p328, 0, 6, 3);
                 p328[3] = 2;
-                spawn_unparented(855, position_x, g_global_battle_setup_state.viewport_top_60, 1, 1, reinterpret_cast<const unsigned*>(p328), 4);
+                spawn_unparented(855, position_x, g_global_battle_setup_state.viewport_top, 1, 1, reinterpret_cast<const unsigned*>(p328), 4);
                 p328[0] = 180;
-                spawn_unparented(855, position_x, g_global_battle_setup_state.viewport_top_60, 1, 1, reinterpret_cast<const unsigned*>(p328), 4);
+                spawn_unparented(855, position_x, g_global_battle_setup_state.viewport_top, 1, 1, reinterpret_cast<const unsigned*>(p328), 4);
                 {
                     retire();
                     return;
@@ -1609,38 +1609,38 @@ void YukariObjectUpdateView::update_action_state()
             }
             if (spawn_params[3] == -2.0f) {
                 position_y = 0;
-                if (position_x >= g_global_battle_setup_state.viewport_right_64 && velocity_x > 0.0) {
-                    position_x = g_global_battle_setup_state.viewport_right_64;
+                if (position_x >= g_global_battle_setup_state.viewport_right && velocity_x > 0.0) {
+                    position_x = g_global_battle_setup_state.viewport_right;
                     velocity_x = -velocity_x;
                     remaining_hits = 1;
                     collision_result = 0;
                 }
-                if (position_x <= g_global_battle_setup_state.viewport_left_5c && velocity_x < 0.0) {
-                    position_x = g_global_battle_setup_state.viewport_left_5c;
+                if (position_x <= g_global_battle_setup_state.viewport_left && velocity_x < 0.0) {
+                    position_x = g_global_battle_setup_state.viewport_left;
                     velocity_x = -velocity_x;
                     remaining_hits = 1;
                     collision_result = 0;
                 }
             }
             if (spawn_params[3] == 2.0f) {
-                position_y = g_global_battle_setup_state.viewport_top_60;
-                if (position_x >= g_global_battle_setup_state.viewport_right_64 && velocity_x > 0.0) {
-                    position_x = g_global_battle_setup_state.viewport_right_64;
+                position_y = g_global_battle_setup_state.viewport_top;
+                if (position_x >= g_global_battle_setup_state.viewport_right && velocity_x > 0.0) {
+                    position_x = g_global_battle_setup_state.viewport_right;
                     velocity_x = -velocity_x;
                     remaining_hits = 1;
                     collision_result = 0;
                 }
-                if (position_x <= g_global_battle_setup_state.viewport_left_5c && velocity_x < 0.0) {
-                    position_x = g_global_battle_setup_state.viewport_left_5c;
+                if (position_x <= g_global_battle_setup_state.viewport_left && velocity_x < 0.0) {
+                    position_x = g_global_battle_setup_state.viewport_left;
                     velocity_x = -velocity_x;
                     remaining_hits = 1;
                     collision_result = 0;
                 }
             }
             if (spawn_params[3] == 1.0) {
-                position_x = g_global_battle_setup_state.viewport_right_64;
-                if (position_y >= g_global_battle_setup_state.viewport_top_60 && velocity_y > 0.0) {
-                    position_y = g_global_battle_setup_state.viewport_top_60;
+                position_x = g_global_battle_setup_state.viewport_right;
+                if (position_y >= g_global_battle_setup_state.viewport_top && velocity_y > 0.0) {
+                    position_y = g_global_battle_setup_state.viewport_top;
                     velocity_y = -velocity_y;
                     remaining_hits = 1;
                     collision_result = 0;
@@ -1653,9 +1653,9 @@ void YukariObjectUpdateView::update_action_state()
                 }
             }
             if (spawn_params[3] == -1.0f) {
-                position_x = g_global_battle_setup_state.viewport_left_5c;
-                if (position_y >= g_global_battle_setup_state.viewport_top_60 && velocity_y > 0.0) {
-                    position_y = g_global_battle_setup_state.viewport_top_60;
+                position_x = g_global_battle_setup_state.viewport_left;
+                if (position_y >= g_global_battle_setup_state.viewport_top && velocity_y > 0.0) {
+                    position_y = g_global_battle_setup_state.viewport_top;
                     velocity_y = -velocity_y;
                     remaining_hits = 1;
                     collision_result = 0;
@@ -1674,9 +1674,9 @@ void YukariObjectUpdateView::update_action_state()
             FADE(15, 15);
             {
                 if (spawn_params[0] == 0.0) position_y = 0;
-                if (spawn_params[0] == 180.0f) position_y = g_global_battle_setup_state.viewport_top_60;
-                if (spawn_params[0] == -90.0f) position_x = g_global_battle_setup_state.viewport_right_64;
-                if (spawn_params[0] == 90.0f) position_x = g_global_battle_setup_state.viewport_left_5c;
+                if (spawn_params[0] == 180.0f) position_y = g_global_battle_setup_state.viewport_top;
+                if (spawn_params[0] == -90.0f) position_x = g_global_battle_setup_state.viewport_right;
+                if (spawn_params[0] == 90.0f) position_x = g_global_battle_setup_state.viewport_left;
             }
             break;
         }

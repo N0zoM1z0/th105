@@ -3,7 +3,7 @@
 namespace th105 {
 
 struct NetworkReplayNamesView {
-    void *vtable_00;
+    void *vtable;
     char player0_name_04[0x20];
     char player1_name_24[0x20];
 };

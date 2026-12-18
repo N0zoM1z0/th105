@@ -3,8 +3,8 @@
 
 void CDesignBase::set_color(unsigned int color)
 {
-    for (std::list<CDesignObjectBase *>::iterator it = objects_14.begin();
-         it != objects_14.end(); ++it) {
+    for (std::list<CDesignObjectBase *>::iterator it = objects.begin();
+         it != objects.end(); ++it) {
         (*it)->set_color(color);
     }
 }

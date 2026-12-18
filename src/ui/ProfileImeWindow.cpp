@@ -20,7 +20,7 @@ extern "C" __declspec(dllimport) int __stdcall GetWindowRect(HWND__ *window, Ime
 
 void initialize_ime_window_state()
 {
-    g_profile_menu_controller.ime_context_000 = ImmGetContext(g_bootstrap_window);
+    g_profile_menu_controller.ime_context = ImmGetContext(g_bootstrap_window);
     ImeRect16 rect;
     ImeCandidateForm32 form;
     form.index = 0;
@@ -30,7 +30,7 @@ void initialize_ime_window_state()
     form.area.top = 0;
     form.area.right = rect.right - rect.left;
     form.area.bottom = rect.bottom - rect.top;
-    ImmSetCandidateWindow(g_profile_menu_controller.ime_context_000, &form);
+    ImmSetCandidateWindow(g_profile_menu_controller.ime_context, &form);
 }
 
 typedef char ImeCandidateSize[sizeof(ImeCandidateForm32) == 32 ? 1 : -1];

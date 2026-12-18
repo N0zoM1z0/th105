@@ -16,8 +16,8 @@ namespace th105 {
 
 void run_bgm_playback_worker()
 {
-    while (g_bgm_service.running_18) {
-        WaitForSingleObject(g_bgm_service.playback_event_10, 16);
+    while (g_bgm_service.running) {
+        WaitForSingleObject(g_bgm_service.playback_event, 16);
         EnterCriticalSection(&g_bgm_service.lock_1c.critical_section_04);
         std::list<BgmHandleResult>::iterator current =
             g_bgm_service.active_88.begin();
@@ -27,7 +27,7 @@ void run_bgm_playback_worker()
             if (stream && stream->update()) {
                 g_bgm_service.retired_a0.push_back(*current);
                 current = g_bgm_service.active_88.erase(current);
-                SetEvent(g_bgm_service.loading_event_14);
+                SetEvent(g_bgm_service.loading_event);
             } else {
                 ++current;
             }
@@ -36,9 +36,9 @@ void run_bgm_playback_worker()
     }
 }
 
-typedef char BgmWorkerPlaybackEvent[offsetof(BgmLoadServiceView, playback_event_10) == 0x10 ? 1 : -1];
-typedef char BgmWorkerLoadingEvent[offsetof(BgmLoadServiceView, loading_event_14) == 0x14 ? 1 : -1];
-typedef char BgmWorkerRunning[offsetof(BgmLoadServiceView, running_18) == 0x18 ? 1 : -1];
+typedef char BgmWorkerPlaybackEvent[offsetof(BgmLoadServiceView, playback_event) == 0x10 ? 1 : -1];
+typedef char BgmWorkerLoadingEvent[offsetof(BgmLoadServiceView, loading_event) == 0x14 ? 1 : -1];
+typedef char BgmWorkerRunning[offsetof(BgmLoadServiceView, running) == 0x18 ? 1 : -1];
 typedef char BgmWorkerLock[offsetof(BgmLoadServiceView, lock_1c) +
     offsetof(CriticalSectionWrapper, critical_section_04) == 0x20 ? 1 : -1];
 typedef char BgmWorkerManager[offsetof(BgmLoadServiceView, manager_38) == 0x38 ? 1 : -1];

@@ -29,7 +29,7 @@ struct CBattleManager : CBattleManagerBase {
     unsigned char reserved_74[0x10];
     int state_84;
     int phase_88;
-    CScenarioData phase_object_8c;
+    CScenarioData phase_object;
     unsigned char transition_5b0;
 
     // Current call sites preserve ECX=this for these linked helpers even where
@@ -51,6 +51,6 @@ typedef char BattleManagerTransition[offsetof(CBattleManager, transition_5b0) ==
 typedef char CBattleManager_phase_offset_must_be_0x88[
     offsetof(CBattleManager, phase_88) == 0x88 ? 1 : -1];
 typedef char CBattleManager_phase_object_offset_must_be_0x8c[
-    offsetof(CBattleManager, phase_object_8c) == 0x8c ? 1 : -1];
+    offsetof(CBattleManager, phase_object) == 0x8c ? 1 : -1];
 
 } // namespace th105

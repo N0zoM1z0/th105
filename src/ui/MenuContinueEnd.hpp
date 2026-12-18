@@ -14,7 +14,7 @@ public:
 
 private:
     unsigned char state_04;
-    CDesignBase design_08;
+    CDesignBase design;
     void *owner_3c;
 };
 
@@ -30,7 +30,7 @@ private:
     void hide_profile_message_43f8d0();
 
     unsigned char state_04;
-    CDesignBase design_08;
+    CDesignBase design;
     void *owner_3c;
     unsigned char reserved_40[4];
 };

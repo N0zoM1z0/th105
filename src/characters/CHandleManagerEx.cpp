@@ -6,9 +6,9 @@
 
 template <typename ObjectType>
 CHandleManagerEx<ObjectType>::CHandleManagerEx()
-    : slots_04(), generations_14(), free_slots_24(), lock_34()
+    : slots_04(), generations(), free_slots(), lock_34()
 {
-    generation_counter_30 = 0;
+    generation_counter = 0;
 }
 
 
@@ -39,13 +39,13 @@ void CHandleManagerEx<ObjectType>::release_handle(unsigned handle_token)
     lock_34.enter();
     const unsigned index =
         reinterpret_cast<CHandleManagerObjectHandle32 *>(&handle_token)->slot;
-    if (generations_14[index] ==
+    if (generations[index] ==
         reinterpret_cast<CHandleManagerObjectHandle32 *>(
             &handle_token)->generation) {
-        generations_14[index] = 0;
+        generations[index] = 0;
         slots_04.at(index)->~ObjectType();
         handle_token = index;
-        free_slots_24.push_back(handle_token);
+        free_slots.push_back(handle_token);
     }
     lock_34.leave();
 }

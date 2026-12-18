@@ -84,7 +84,7 @@ void CharacterObjectManager<FighterType, ObjectType>::replace_parent_each(
 template <typename FighterType, typename ObjectType>
 th105::CollisionList &CharacterObjectManager<FighterType, ObjectType>::objects()
 {
-    return this->linked_objects_54;
+    return this->linked_objects;
 }
 
 typedef char CharacterObjectManagerAlice_size_must_be_0x68[

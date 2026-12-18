@@ -8,9 +8,9 @@ unsigned char *CompositeTextureUploadState::blend_intermediate_text_surface(
     const unsigned *source,
     unsigned *destination)
 {
-    const int width = static_cast<int>(surface_width_14c);
-    const int height = static_cast<int>(surface_height_148);
-    const int pitch = surface_pitch_dwords_150;
+    const int width = static_cast<int>(surface_width);
+    const int height = static_cast<int>(surface_height);
+    const int pitch = surface_pitch_dwords;
     const unsigned char *source_row =
         reinterpret_cast<const unsigned char *>(source + pitch);
     unsigned char *destination_row =
@@ -61,14 +61,14 @@ void CompositeTextureUploadState::render_composite_text(const char *text)
     int length = static_cast<int>(strlen(text));
     unsigned *intermediate = 0;
 
-    if (render_via_intermediate_11d != 0) {
+    if (render_via_intermediate != 0) {
         intermediate = new unsigned[
-            surface_height_148 * surface_pitch_dwords_150];
+            surface_height * surface_pitch_dwords];
         memset(
             intermediate,
             0,
-            4 * surface_height_148 * surface_pitch_dwords_150);
-        surface_base_140 = intermediate;
+            4 * surface_height * surface_pitch_dwords);
+        surface_base = intermediate;
     }
 
     begin_text_render();
@@ -102,10 +102,10 @@ void CompositeTextureUploadState::render_composite_text(const char *text)
 
     end_text_render();
 
-    if (render_via_intermediate_11d != 0) {
+    if (render_via_intermediate != 0) {
         blend_intermediate_text_surface(
             intermediate,
-            static_cast<unsigned *>(surface_cursor_144));
+            static_cast<unsigned *>(surface_cursor));
         delete[] intermediate;
     }
 }

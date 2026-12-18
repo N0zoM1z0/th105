@@ -13,7 +13,7 @@ public:
     virtual bool render();
     virtual void on_scene_enter(int previous_scene);
 
-    DesignTextureHandle texture_04;
+    DesignTextureHandle texture;
     CSprite sprite_08;
     unsigned short timer_9c;
     int state_a0;

@@ -4,13 +4,13 @@
 namespace th105 {
 
 struct WaveFormatExStorage20 {
-    unsigned short format_tag_00;
-    unsigned short channels_02;
-    unsigned int samples_per_second_04;
-    unsigned int average_bytes_per_second_08;
-    unsigned short block_align_0c;
-    unsigned short bits_per_sample_0e;
-    unsigned short extra_size_10;
+    unsigned short format_tag;
+    unsigned short channels;
+    unsigned int samples_per_second;
+    unsigned int average_bytes_per_second;
+    unsigned short block_align;
+    unsigned short bits_per_sample;
+    unsigned short extra_size;
     unsigned short padding_12;
 };
 

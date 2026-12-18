@@ -66,10 +66,10 @@ long __stdcall populate_text_texture(TextTexture9 **texture,
         status = (*texture)->LockRect(0, &locked, 0, 0);
         if (status == 0) {
             memset(locked.bits, 0, 4 * height * width);
-            font->surface_base_140 = font->surface_cursor_144 = locked.bits;
-            font->surface_pitch_dwords_150 = locked.pitch / 4;
-            font->surface_width_14c = width;
-            font->surface_height_148 = height;
+            font->surface_base = font->surface_cursor = locked.bits;
+            font->surface_pitch_dwords = locked.pitch / 4;
+            font->surface_width = width;
+            font->surface_height = height;
             font->render_text(text, width_out, height_out);
             (*texture)->UnlockRect(0);
         }
@@ -84,14 +84,14 @@ TextureHandleResult TitleResourceManager::create_text_texture(const char *text,
 {
     ResourceHandleToken token;
     memset(&token, 0, sizeof token);
-    IDirect3DTexture9 **cell = tokens_00.acquire(token);
+    IDirect3DTexture9 **cell = tokens.acquire(token);
     *cell = 0;
     if (populate_text_texture(reinterpret_cast<TextTexture9 **>(cell), text,
             static_cast<TextTextureFontView *>(const_cast<void *>(config)), width, height,
             width_out, height_out) < 0) {
         unsigned packed;
         memcpy(&packed, &token, sizeof packed);
-        tokens_00.release(packed);
+        tokens.release(packed);
         return TextureHandleResult();
     }
     TextureHandleResult result;

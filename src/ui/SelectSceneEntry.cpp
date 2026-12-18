@@ -30,18 +30,18 @@ static void bind_cursor(MenuCursorState *cursor,CInputManager *input,int count,b
 
 void CSelect::on_scene_enter(int previous_scene)
 {
-    setup_00c=get_match_setup();
+    setup=get_match_setup();
     if(previous_scene!=2)play_bgm(title_bgm_path);
     fields_090[0]=1;
     fields_090[1]=(get_game_mode()!=0 && get_game_mode()!=GAME_MODE_VS_COM) ? 1 : 0;
-    MenuCursorState (*cursors)[2]=character_cursors_100;
+    MenuCursorState (*cursors)[2]=character_cursors;
     for(int side=0;side<2;++side) {
-        inputs_010[side]=get_selected_input(side);
-        if(inputs_010[side]) {
-            CInputManager *input=inputs_010[side];
+        inputs[side]=get_selected_input(side);
+        if(inputs[side]) {
+            CInputManager *input=inputs[side];
             input_018.sources.push_back(input);
         }
-        CInputManager *bound=inputs_010[side];
+        CInputManager *bound=inputs[side];
         bind_cursor(&cursors[side][0],bound,4,false);
         bind_cursor(&cursors[side][1],bound,4,true);
     }
@@ -50,19 +50,19 @@ void CSelect::on_scene_enter(int previous_scene)
     primary->enabled=fields_090[0];
     reinterpret_cast<SelectEntryUiEnabledView *>(slots_604[1])->enabled=fields_090[1] &
         (get_game_mode()!=GAME_MODE_VS_PLAYER && get_game_mode()!=GAME_MODE_PRACTICE);
-    bind_cursor(&stage_cursor_195c,&input_018,choice_count_094,true);
-    bind_cursor(&variant_cursor_1970,&input_018,2,false);
+    bind_cursor(&stage_cursor,&input_018,choice_count,true);
+    bind_cursor(&variant_cursor,&input_018,2,false);
     fields_7f8[0]=0;
     fields_7f8[1]=0;
     state_008=0;
     for(int side=0;side<2;++side) {
-        if(setup_00c->random_4c[side]) {
+        if(setup->random[side]) {
             cursors[side][0].selection=3;
             cursors[side][1].selection=3;
-            setup_00c->sides_08[side].character_key_00=15;
+            setup->sides[side].character_key_00=15;
         } else {
             for(int index=0;index<15;++index) {
-                if(setup_00c->sides_08[side].character_key_00==select_character_ids_61c8[index]) {
+                if(setup->sides[side].character_key_00==select_character_ids_61c8[index]) {
                     cursors[side][0].selection=index%4;
                     cursors[side][1].selection=index/4;
                     break;
@@ -70,20 +70,20 @@ void CSelect::on_scene_enter(int previous_scene)
             }
         }
     }
-    if(!setup_00c->random_4c[2]) {
-        for(int i=0;i<choice_count_094;++i) {
-            if(choices_098[i]==setup_00c->stage_04) {
-                stage_cursor_195c.selection=i;
+    if(!setup->random[2]) {
+        for(int i=0;i<choice_count;++i) {
+            if(choices[i]==setup->stage) {
+                stage_cursor.selection=i;
                 break;
             }
         }
-        if(variants_0a8[stage_cursor_195c.selection]!=setup_00c->bgm_id_05 &&
-           select_ids_6288[stage_cursor_195c.selection]>=0)
-            variant_cursor_1970.selection=1;
+        if(variants[stage_cursor.selection]!=setup->bgm_id &&
+           select_ids_6288[stage_cursor.selection]>=0)
+            variant_cursor.selection=1;
     }
-    reinterpret_cast<SelectEntryUiEnabledView *>(slots_2cb8[2])->enabled=extras_0b8[stage_cursor_195c.selection]>=0;
-    setup_00c->difficulty=get_game_config()->difficulty;
-    bind_character(0,setup_00c->sides_08[0].character_key_00);
-    bind_character(1,setup_00c->sides_08[1].character_key_00);
+    reinterpret_cast<SelectEntryUiEnabledView *>(slots_2cb8[2])->enabled=extras[stage_cursor.selection]>=0;
+    setup->difficulty=get_game_config()->difficulty;
+    bind_character(0,setup->sides[0].character_key_00);
+    bind_character(1,setup->sides[1].character_key_00);
 }
 }

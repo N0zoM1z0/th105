@@ -42,7 +42,7 @@ void BattleController::advance_round_resolution_470360()
     unsigned char advanced_terminal_delay = 0;
 
     if (fighter_0c->terminal_pending != 0) {
-        transition_flag_91 = 1;
+        transition_flag = 1;
         if (fighter_0c->terminal_delay <= 0) {
             fighter_0c->terminal_finalize = 1;
             fighter_10->finalize_sequence_entry_45bb10(0);
@@ -57,28 +57,28 @@ void BattleController::advance_round_resolution_470360()
     if (fighter_10->terminal_pending != 0) {
         if (fighter_10->post_advance_value > 0) {
             if (fighter_10->statistic_enable_655 == 0 ||
-                transition_flag_91 != 0) {
+                transition_flag != 0) {
                 fighter_10->statistic_enable_655 = 0;
-                --tally_third_9c;
+                --tally_third;
             }
             if (fighter_10->statistic_candidate == 0) {
-                --tally_second_98;
+                --tally_second;
             }
         }
-        transition_flag_91 = 0;
+        transition_flag = 0;
 
         if (fighter_10->consume_spell_sequence_entry() != 0) {
-            post_sequence_context_8c->update_after_sequence_consume_4712b0();
+            post_sequence_context->update_after_sequence_consume_4712b0();
             dispatch_round_phase_34(3);
             return;
         }
 
         if (fighter_0c->round_damage > 5000) {
-            outcome_band_94 = -3;
+            outcome_band = -3;
         } else if (fighter_0c->round_damage > 2500) {
-            outcome_band_94 = -2;
+            outcome_band = -2;
         } else if (fighter_0c->round_damage > 0) {
-            outcome_band_94 = -1;
+            outcome_band = -1;
         }
 
         fighter_10->terminal_finalize = 1;
@@ -87,7 +87,7 @@ void BattleController::advance_round_resolution_470360()
                 reinterpret_cast<unsigned char *>(g_battle_phase_block) +
                 0x3f8)
                 ->add_clamped_counts_4531a0(
-                    outcome_band_94, tally_second_98, tally_third_9c);
+                    outcome_band, tally_second, tally_third);
         }
         fighter_0c->terminal_pending = 0;
         fighter_0c->terminal_finalize = 0;

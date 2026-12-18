@@ -13,15 +13,15 @@ namespace th105 {
 bool CProfileMenu::update_primary()
 {
     HoldCounters *input = &g_active_menu_input->hold;
-    guides_5a4[0].visible = true;
+    guides[0].visible = true;
 
-    if (cursor_39c.update())
+    if (cursor.update())
         dispatch_indexed_event(0x27);
 
     if (input->buttons[0] == 1) {
         dispatch_indexed_event(0x28);
-        substate_344 = 0;
-        switch (cursor_39c.selection) {
+        substate = 0;
+        switch (cursor.selection) {
         case 0:
             state_340 = 2;
             break;
@@ -30,7 +30,7 @@ bool CProfileMenu::update_primary()
             break;
         case 2:
             state_340 = 1;
-            label_37c->enabled = true;
+            label->enabled = true;
             g_profile_menu_controller.set_mode(1);
             break;
         case 3:

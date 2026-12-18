@@ -36,24 +36,24 @@ public:
 
     unsigned char reserved_004[0x44];
     CriticalSectionWrapper critical_048;
-    ScenePacket0C scene_packets_064[2];
+    ScenePacket0C scene_packets[2];
     unsigned char reserved_07c[0x14];
-    InputPacket24 input_packet_090;
-    std::deque<short> queues_0b4[2];
+    InputPacket24 input_packet;
+    std::deque<short> queues[2];
     CriticalSectionWrapper critical_0dc;
     NetworkInputEndpoint7C endpoints_0f8[2];
-    unsigned char input_records_1f0[0x1c];
-    NetworkQueuePair48 queue_pair_20c;
+    unsigned char input_records[0x1c];
+    NetworkQueuePair48 queue_pair;
     unsigned char reserved_254[0x08];
     CriticalSectionWrapper critical_25c;
-    DesignTextureHandle texture_278;
-    ::CSprite sprites_27c[2];
+    DesignTextureHandle texture;
+    ::CSprite sprites[2];
     unsigned char state_3a4;
     unsigned char reserved_3a5[7];
     unsigned int state_3ac;
-    unsigned int score_value_3b0;
+    unsigned int score_value;
     NetworkWinsockState314CtorView socket_3b4;
-    std::deque<short> replay_values_6c8;
+    std::deque<short> replay_values;
 };
 
 // Callback implementations in the secondary table receive the interface at
@@ -83,7 +83,7 @@ public:
         const unsigned char *payload, int size, void **reply, unsigned short *reply_size);
 
 private:
-    unsigned char server_tail_6e4[8];
+    unsigned char server_tail[8];
 };
 
 class CNetworkClient : public CNetworkBase, public INetworkUDPEventProc {
@@ -116,10 +116,10 @@ public:
 typedef char NetworkBaseSize[sizeof(CNetworkBase) == 0x6dc ? 1 : -1];
 typedef char NetworkServerSize[sizeof(CNetworkServer) == 0x6ec ? 1 : -1];
 typedef char NetworkClientSize[sizeof(CNetworkClient) == 0x6e4 ? 1 : -1];
-typedef char NetworkTextureOffset[offsetof(CNetworkBase, texture_278) == 0x278 ? 1 : -1];
+typedef char NetworkTextureOffset[offsetof(CNetworkBase, texture) == 0x278 ? 1 : -1];
 typedef char NetworkSocketOffset[offsetof(CNetworkBase, socket_3b4) == 0x3b4 ? 1 : -1];
 typedef char NetworkEndpointOffset[offsetof(CNetworkBase, endpoints_0f8) == 0xf8 ? 1 : -1];
-typedef char NetworkQueueOffset[offsetof(CNetworkBase, queue_pair_20c) == 0x20c ? 1 : -1];
+typedef char NetworkQueueOffset[offsetof(CNetworkBase, queue_pair) == 0x20c ? 1 : -1];
 
 extern CNetworkBase *g_network_session;
 

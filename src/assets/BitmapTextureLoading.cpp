@@ -29,7 +29,7 @@ void __stdcall TextureFileLoading::upload(const CBitmapData *bitmap, void *bits,
     void *destination = bits;
     unsigned word_stride;
     unsigned dword_stride;
-    if(bitmap->explicit_size_14) {
+    if(bitmap->explicit_size) {
         switch(format) {
         case 8: {
             word_stride = pitch / 2;

@@ -2629,8 +2629,8 @@ void TenshiObjectUpdateView::update_action_state()
     case 997:
         switch (sequence_index) {
         case 0:
-            if (position_x > g_global_battle_setup_state.viewport_right_64 && facing*velocity_x > 0.0) velocity_x *= -1.0;
-            if (position_x < g_global_battle_setup_state.viewport_left_5c && facing*velocity_x < 0.0) velocity_x *= -1.0;
+            if (position_x > g_global_battle_setup_state.viewport_right && facing*velocity_x > 0.0) velocity_x *= -1.0;
+            if (position_x < g_global_battle_setup_state.viewport_left && facing*velocity_x < 0.0) velocity_x *= -1.0;
             velocity_y -= 0.25;
             center_x = 3;
             center_y = 45;

@@ -57,15 +57,15 @@ int CBattleManagerStory::run_pipeline_and_transition_472d80()
 
 int CBattleManagerStory::run_reset_pipeline_472dc0()
 {
-    if (info_8c->counter_494 != 0)
-        --info_8c->counter_494;
+    if (info->counter_494 != 0)
+        --info->counter_494;
     pre_reset_slot_40();
     reset_fighter_fields_6bc_728_view();
     run_global_action_owned_phase_view();
     resolve_fighter_body_collision();
     run_global_position_status_timer_phase_view();
     run_post_update_callbacks_view();
-    if (pending_08 != 0)
+    if (pending != 0)
         transition_slot_34(2);
     return 0;
 }
@@ -85,10 +85,10 @@ int CBattleManagerStory::run_120_frame_pipeline_472e10()
         break;
     }
 
-    unsigned frame = frame_counter_04;
+    unsigned frame = frame_counter;
     if (frame >= threshold || (static_cast<unsigned char>(frame) & 3) == 0) {
         pre_reset_slot_40();
-        if (mode_90 == 2 && frame_counter_04 > threshold)
+        if (mode_90 == 2 && frame_counter > threshold)
             reset_fighter_fields_6b4_728_view();
 
         unsigned char was_pending = fighter_0c->terminal_pending;
@@ -109,10 +109,10 @@ int CBattleManagerStory::run_120_frame_pipeline_472e10()
 
 int CBattleManagerStory::run_180_frame_pipeline_472ea0()
 {
-    unsigned frame = frame_counter_04;
+    unsigned frame = frame_counter;
     if (frame > 180 || (static_cast<unsigned char>(frame) & 3) == 0) {
         pre_reset_slot_40();
-        if (frame_counter_04 >= 180)
+        if (frame_counter >= 180)
             reset_fighter_fields_6b4_728_view();
         run_global_action_owned_phase_view();
         reinterpret_cast<CollisionContext *>(this)->run_attack_projectile_collision_phase();
@@ -121,7 +121,7 @@ int CBattleManagerStory::run_180_frame_pipeline_472ea0()
     }
 
     run_post_update_callbacks_view();
-    if (frame_counter_04 > 300) {
+    if (frame_counter > 300) {
         if (get_session_setup_option() == 2) {
             if (fighter_0c->terminal_finalize == 0) {
                 BattlePhaseStoryView *phase =
@@ -146,8 +146,8 @@ int CBattleManagerStory::run_info_phase_pipeline_472f10()
 {
     reset_fighter_fields_6b4_728_view();
 
-    if (info_8c->counter_494 < 30)
-        ++info_8c->counter_494;
+    if (info->counter_494 < 30)
+        ++info->counter_494;
 
     if (g_battle_phase_block->run_scenario_step() <= 0) {
         if (fighter_0c->terminal_finalize != 0) {

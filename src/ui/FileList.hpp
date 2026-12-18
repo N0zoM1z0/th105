@@ -32,12 +32,12 @@ public:
     std::string *current_directory();
 
 protected:
-    std::deque<std::string> rows_004;
+    std::deque<std::string> rows;
     std::deque<unsigned char> flags_018;
-    std::deque<unsigned int> handles_02c;
-    std::deque<CTile> render_items_040;
+    std::deque<unsigned int> handles;
+    std::deque<CTile> render_items;
     std::string path_054;
-    std::string filter_070;
+    std::string filter;
     std::string directory_08c;
     int field_a8;
     int field_ac;

@@ -18,11 +18,11 @@ struct AudioSchedulerState {
     ~AudioSchedulerState();
 
     CriticalSectionWrapper critical_section_00;
-    BattleThreadHandle thread_1c;
-    int tick_interval_24;
-    int wait_adjustment_28;
+    BattleThreadHandle thread;
+    int tick_interval;
+    int wait_adjustment;
     ListenerHandles listeners_2c;
-    unsigned char running_38;
+    unsigned char running;
 };
 
 extern AudioSchedulerState g_audio_scheduler_state;

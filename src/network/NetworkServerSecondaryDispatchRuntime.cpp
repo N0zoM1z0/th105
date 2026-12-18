@@ -61,7 +61,7 @@ public:
     virtual void dispatch_packet(
         unsigned int context, const unsigned char *packet, int unused);
 
-    int secondary_state_004;
+    int secondary_state;
 
 private:
     NetworkServerPrimarySecondaryDispatchView *owner()

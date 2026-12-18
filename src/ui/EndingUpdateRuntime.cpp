@@ -11,31 +11,31 @@ extern "C" int g_scene_mode;
 
 int Ending::update()
 {
-    if (cluster_04.flag_92 && cluster_04.ending_alpha_93 < 0xff)
-        cluster_04.ending_alpha_93 += 15;
+    if (cluster.flag_92 && cluster.ending_alpha < 0xff)
+        cluster.ending_alpha += 15;
 
     if (has_ui_selection_state_changed())
         return g_scene_mode == 22 ? 20 : 2;
 
-    if (cluster_04.flag_91) {
+    if (cluster.flag_91) {
         if (!g_battle_phase_block->run_scenario_step())
-            cluster_04.flag_91 = 0;
-        if (g_battle_phase_block->script_068.field_514)
-            cluster_04.flag_90 = 1;
+            cluster.flag_91 = 0;
+        if (g_battle_phase_block->script.field_514)
+            cluster.flag_90 = 1;
     }
 
-    if (cluster_04.flag_90) {
-        if (!cluster_04.update_451400())
-            cluster_04.flag_90 = 0;
-        if (cluster_04.field_8c && cluster_04.flag_91)
-            g_battle_phase_block->script_068.state_50c = 0;
+    if (cluster.flag_90) {
+        if (!cluster.update_451400())
+            cluster.flag_90 = 0;
+        if (cluster.field_8c && cluster.flag_91)
+            g_battle_phase_block->script.state_50c = 0;
     }
 
-    if (!cluster_04.flag_91) {
+    if (!cluster.flag_91) {
         if (get_combined_menu_input_counters()[4] == 1 ||
             is_menu_initial_press(1, false, false, false)) {
-            cluster_04.flag_92 = 1;
-            if (cluster_04.flag_90)
+            cluster.flag_92 = 1;
+            if (cluster.flag_90)
                 fade_bgm(1000, 0);
             install_menu_object(new CMenuEnd(0));
         }

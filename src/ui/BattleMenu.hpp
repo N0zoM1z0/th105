@@ -20,10 +20,10 @@ private:
     int confirmation_result();
 
     signed char state_04;
-    CDesignBase design_08;
-    UiDesignObject *items_3c[5];
+    CDesignBase design;
+    UiDesignObject *items[5];
     MenuCursorState cursor_50;
-    std::vector<int> menu_entries_64;
+    std::vector<int> menu_entries;
     CBattleManagerBase *owner_74;
 };
 

@@ -27,15 +27,15 @@ struct OggStreamSource : FileReaderOwner {
 struct BgmStreamRuntime {
     std::string name_00;
     int state_1c;
-    bool active_20;
+    bool active;
     BgmBufferRuntime buffer_24;
     OggStreamSource source_30;
-    unsigned cursor_1340, previous_cursor_1344, eof_cursor_1348;
-    unsigned scheduled_134c, transition_1350;
+    unsigned cursor, previous_cursor, eof_cursor;
+    unsigned scheduled, transition_1350;
     int duration_1354;
     float gain_1358,start_135c,target_1360,master_1364;
     unsigned char flag_1368;
-    BgmStreamRuntime *next_136c,*previous_1370;
+    BgmStreamRuntime *next,*previous;
     unsigned unknown_1374;
     BgmStreamRuntime();
     ~BgmStreamRuntime();

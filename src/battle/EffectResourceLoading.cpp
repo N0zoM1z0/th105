@@ -59,8 +59,8 @@ void IEffectManager::load_effect_resource(const char *path)
             EffectResourceGroup *previous = &effect_member<std::deque<EffectResourceGroup> >(this, 0x74).back();
             effect_member<std::deque<EffectResourceGroup> >(this, 0x74).push_back(EffectResourceGroup());
             current = &effect_member<std::deque<EffectResourceGroup> >(this, 0x74).back();
-            previous->next_1c = current;
-            current->next_1c = chain_root;
+            previous->next = current;
+            current->next = chain_root;
             current->previous_18 = previous;
             break;
         }
@@ -80,54 +80,54 @@ void IEffectManager::load_effect_resource(const char *path)
             effect_member<std::deque<EffectResourceGroup> >(this, 0x74).push_back(EffectResourceGroup());
             current = &effect_member<std::deque<EffectResourceGroup> >(this, 0x74).back();
             current->previous_18 = 0;
-            current->next_1c = current;
+            current->next = current;
             chain_root = current;
             effect_member<std::map<int, EffectResourceGroup *> >(this, 0x88).insert(std::pair<int, EffectResourceGroup *>(key, current));
             break;
         }
         }
-        read_file_buffer(file.reader, &current->suppress_wrap_signal_14, 1);
+        read_file_buffer(file.reader, &current->suppress_wrap_signal, 1);
         int frame_count;
         read_file_buffer(file.reader, &frame_count, 4);
-        current->frames_04.assign(frame_count, FrameData());
+        current->frames.assign(frame_count, FrameData());
         for (int frame_index = 0; frame_index < frame_count; ++frame_index) {
-            FrameData &frame = current->frames_04[frame_index];
+            FrameData &frame = current->frames[frame_index];
             int texture_index;
             read_file_buffer(file.reader, &texture_index, 4);
-            frame.texture_index_bits_0a = static_cast<short>(texture_index);
-            read_file_buffer(file.reader, &frame.texture_x_bits_0c, 2);
-            read_file_buffer(file.reader, &frame.texture_y_bits_0e, 2);
-            read_file_buffer(file.reader, &frame.texture_width_bits_10, 2);
-            read_file_buffer(file.reader, &frame.texture_height_bits_12, 2);
-            read_file_buffer(file.reader, &frame.pivot_x_bits_04, 2);
-            read_file_buffer(file.reader, &frame.pivot_y_bits_06, 2);
-            read_file_buffer(file.reader, &frame.duration_bits_08, 2);
-            read_file_buffer(file.reader, &frame.tag_14, 1);
-            if (frame.tag_14 == 2) {
-                frame.optional_mode_payload_18 = new PatOptionalModePayload20;
+            frame.texture_index_bits = static_cast<short>(texture_index);
+            read_file_buffer(file.reader, &frame.texture_x_bits, 2);
+            read_file_buffer(file.reader, &frame.texture_y_bits, 2);
+            read_file_buffer(file.reader, &frame.texture_width_bits, 2);
+            read_file_buffer(file.reader, &frame.texture_height_bits, 2);
+            read_file_buffer(file.reader, &frame.pivot_x_bits, 2);
+            read_file_buffer(file.reader, &frame.pivot_y_bits, 2);
+            read_file_buffer(file.reader, &frame.duration_bits, 2);
+            read_file_buffer(file.reader, &frame.tag, 1);
+            if (frame.tag == 2) {
+                frame.optional_mode_payload = new PatOptionalModePayload20;
                 short mode;
                 read_file_buffer(file.reader, &mode, 2);
                 switch (mode) {
-                case 0: frame.optional_mode_payload_18->mode_00 = 1; break;
-                case 1: frame.optional_mode_payload_18->mode_00 = 2; break;
-                case 2: frame.optional_mode_payload_18->mode_00 = 3; break;
+                case 0: frame.optional_mode_payload->mode_00 = 1; break;
+                case 1: frame.optional_mode_payload->mode_00 = 2; break;
+                case 2: frame.optional_mode_payload->mode_00 = 3; break;
                 }
-                read_file_buffer(file.reader, &frame.optional_mode_payload_18->bytes_04[3], 1);
-                read_file_buffer(file.reader, &frame.optional_mode_payload_18->bytes_04[2], 1);
-                read_file_buffer(file.reader, &frame.optional_mode_payload_18->bytes_04[1], 1);
-                read_file_buffer(file.reader, &frame.optional_mode_payload_18->bytes_04[0], 1);
+                read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[3], 1);
+                read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[2], 1);
+                read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[1], 1);
+                read_file_buffer(file.reader, &frame.optional_mode_payload->bytes_04[0], 1);
                 short value;
                 read_file_buffer(file.reader, &value, 2);
                 const float shared_scale = static_cast<float>(static_cast<double>(value) / 100.0);
-                frame.optional_mode_payload_18->shared_scale_08 = shared_scale;
-                frame.optional_mode_payload_18->shared_scale_0c = frame.optional_mode_payload_18->shared_scale_08;
-                frame.optional_mode_payload_18->shared_scale_10 = frame.optional_mode_payload_18->shared_scale_0c;
+                frame.optional_mode_payload->shared_scale_08 = shared_scale;
+                frame.optional_mode_payload->shared_scale_0c = frame.optional_mode_payload->shared_scale_08;
+                frame.optional_mode_payload->shared_scale_10 = frame.optional_mode_payload->shared_scale_0c;
                 read_file_buffer(file.reader, &value, 2);
-                frame.optional_mode_payload_18->scale_14 = static_cast<float>(value);
+                frame.optional_mode_payload->scale_14 = static_cast<float>(value);
                 read_file_buffer(file.reader, &value, 2);
-                frame.optional_mode_payload_18->scale_18 = static_cast<float>(value);
+                frame.optional_mode_payload->scale_18 = static_cast<float>(value);
                 read_file_buffer(file.reader, &value, 2);
-                frame.optional_mode_payload_18->scale_1c = static_cast<float>(value);
+                frame.optional_mode_payload->scale_1c = static_cast<float>(value);
             }
         }
     }

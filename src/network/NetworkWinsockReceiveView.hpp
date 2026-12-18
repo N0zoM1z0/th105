@@ -22,15 +22,15 @@ struct NetworkReceiveWorker8 {
         return false;
     }
     void *handle_00;
-    unsigned long thread_id_04;
+    unsigned long thread_id;
 };
 
 struct NetworkReceivePeer20 {
     NetworkReceiveAddress16 endpoint_00;
     int slot_10;
-    unsigned int probe_count_14;
+    unsigned int probe_count;
     unsigned int response_code_18;
-    unsigned int reported_value_1c;
+    unsigned int reported_value;
 };
 typedef std::multimap<unsigned int, NetworkReceivePeer20 *> NetworkReceivePeerMap;
 
@@ -47,32 +47,32 @@ public:
     unsigned char unreviewed_026[2];
     unsigned int socket_028;
     unsigned char unreviewed_02c[0x10];
-    NetworkReceiveAddress16 published_endpoint_03c;
-    NetworkReceiveAddress16 previous_endpoint_04c;
+    NetworkReceiveAddress16 published_endpoint;
+    NetworkReceiveAddress16 previous_endpoint;
     unsigned char unreviewed_05c[0x18];
     unsigned char running_074;
     unsigned char unreviewed_075[3];
-    unsigned char *request_data_078;
-    unsigned short request_size_07c;
+    unsigned char *request_data;
+    unsigned short request_size;
     unsigned char unreviewed_07e[2];
     INetworkUDPEventProc *callback_080;
     CriticalSectionWrapper callback_lock_084;
-    NetworkReceiveAddress16 connection_endpoint_0a0;
+    NetworkReceiveAddress16 connection_endpoint;
     unsigned char unreviewed_0b0[0x10];
-    NetworkReceiveAddress16 primary_endpoint_0c0;
+    NetworkReceiveAddress16 primary_endpoint;
     unsigned char unreviewed_0d0[4];
-    unsigned int probe_count_0d4;
+    unsigned int probe_count;
     unsigned char unreviewed_0d8[4];
-    unsigned int reported_value_0dc;
+    unsigned int reported_value;
     CriticalSectionWrapper endpoint_lock_0e0;
     NetworkReceivePeerMap peers_0fc;
-    std::vector<NetworkReceivePeer20> peer_records_108;
-    unsigned int active_count_118;
-    unsigned int peer_limit_11c;
+    std::vector<NetworkReceivePeer20> peer_records;
+    unsigned int active_count;
+    unsigned int peer_limit;
     CriticalSectionWrapper peer_lock_120;
-    NetworkReceiveWorker8 connection_worker_13c;
+    NetworkReceiveWorker8 connection_worker;
     unsigned int state_144;
-    unsigned int marker_148;
+    unsigned int marker;
     std::vector<NetworkReceiveAddress16> endpoints_14c;
 };
 
@@ -80,7 +80,7 @@ struct NetworkConnectionHandoff10 {
     NetworkWinsockReceiveView *owner_00;
     unsigned short size_04;
     const void *data_08;
-    int copied_0c;
+    int copied;
 };
 extern "C" unsigned long __stdcall network_winsock_connection_thread(void *parameter);
 

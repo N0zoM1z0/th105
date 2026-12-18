@@ -21,7 +21,7 @@ PackageFileIndexNode::PackageFileIndexNode(
     archive_index_04 = archive_index;
     size_08 = size;
     offset_0c.value = offset;
-    next_10 = 0;
+    next = 0;
 }
 
 PackageFileIndexNode::PackageFileIndexNode(const PackageFileIndexNode &other)
@@ -32,15 +32,15 @@ PackageFileIndexNode::PackageFileIndexNode(const PackageFileIndexNode &other)
     archive_index_04 = other.archive_index_04;
     size_08 = other.size_08;
     offset_0c = other.offset_0c;
-    next_10 = other.next_10;
+    next = other.next;
 }
 
 PackageFileIndexNode::~PackageFileIndexNode()
 {
     if (path_00 != 0)
         delete[] path_00;
-    if (next_10 != 0)
-        delete next_10;
+    if (next != 0)
+        delete next;
 }
 
 

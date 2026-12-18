@@ -15,9 +15,9 @@ static __forceinline bool update_existing_package_entry(PackageFileIndexNode *&n
     const char *path, unsigned archive_index, unsigned size, unsigned offset)
 {
     while (_stricmp(node->path_00, path) != 0) {
-        if (node->next_10 == 0)
+        if (node->next == 0)
             return false;
-        node = node->next_10;
+        node = node->next;
     }
     node->archive_index_04 = archive_index;
     node->size_08 = size;
@@ -34,9 +34,9 @@ void __stdcall register_package_file_entry(
         reinterpret_cast<const unsigned char *>(path),
         static_cast<int>(strlen(path)));
     const PackagePath source = {path};
-    PackageEntryMap::iterator entry = g_package_archive_store.entries_2c.find(hash);
-    if (entry == g_package_archive_store.entries_2c.end()) {
-        g_package_archive_store.entries_2c.insert(std::pair<unsigned int, PackageFileIndexNode>(
+    PackageEntryMap::iterator entry = g_package_archive_store.entries.find(hash);
+    if (entry == g_package_archive_store.entries.end()) {
+        g_package_archive_store.entries.insert(std::pair<unsigned int, PackageFileIndexNode>(
             hash, PackageFileIndexNode(source, archive_index, size, offset)));
         return;
     }
@@ -44,7 +44,7 @@ void __stdcall register_package_file_entry(
     PackageFileIndexNode *node = &entry->second;
     if (update_existing_package_entry(node, path, archive_index, size, offset))
         return;
-    node->next_10 = new PackageFileIndexNode(source, archive_index, size, offset);
+    node->next = new PackageFileIndexNode(source, archive_index, size, offset);
 }
 #pragma optimize("", on)
 

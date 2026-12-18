@@ -15,7 +15,7 @@ void FighterEmbeddedState3d0Runtime::step_4652f0()
         float position =
             (lookup_orientation_sine(3 * counter_0a0) - 1.0f) * 480.0f - 64.0f;
         position_0a4 = position;
-        if (side_098 == 1)
+        if (side == 1)
             position_0a4 = 640.0f - position;
         if (counter_0a0 == 30)
             state_09c = 1;
@@ -26,12 +26,12 @@ void FighterEmbeddedState3d0Runtime::step_4652f0()
             state_09c = 2;
         break;
     case 2:
-        if (alpha_0a8 != 0)
-            alpha_0a8 -= 2;
+        if (alpha != 0)
+            alpha -= 2;
         else
             state_09c = -1;
         color_004.set_color(
-            (static_cast<unsigned>(alpha_0a8) << 24) | 0x00ffffffu);
+            (static_cast<unsigned>(alpha) << 24) | 0x00ffffffu);
         break;
     }
 

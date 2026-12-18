@@ -12,9 +12,9 @@ struct AnimationSpriteFrameView {
     void apply_current_frame();
     void prepare_select_transform();
 
-    void *primary_vptr_000;
+    void *primary_vptr;
     AnimationSpriteState sprite_state;
-    std::vector<unsigned> *texture_handles_130;
+    std::vector<unsigned> *texture_handles;
     unsigned char unknown_134[0x1c];
     FrameData *frame_150;
 };
@@ -22,7 +22,7 @@ struct AnimationSpriteFrameView {
 typedef char AnimationSpriteFrameView_sprite_offset_must_be_0x04[
     offsetof(AnimationSpriteFrameView, sprite_state) == 0x04 ? 1 : -1];
 typedef char AnimationSpriteFrameView_handles_offset_must_be_0x130[
-    offsetof(AnimationSpriteFrameView, texture_handles_130) == 0x130 ? 1 : -1];
+    offsetof(AnimationSpriteFrameView, texture_handles) == 0x130 ? 1 : -1];
 typedef char AnimationSpriteFrameView_frame_offset_must_be_0x150[
     offsetof(AnimationSpriteFrameView, frame_150) == 0x150 ? 1 : -1];
 

@@ -12,16 +12,16 @@ void __cdecl fade_bgm(int duration, int target);
 int CSelect::update_stage_420560()
 {
     input_018.update_player_input_counters_from_raw();
-    if (extras_0b8[stage_cursor_195c.selection] >= 0) {
+    if (extras[stage_cursor.selection] >= 0) {
         slots_2cb8[2]->enabled = true;
-        if (variant_cursor_1970.update())
+        if (variant_cursor.update())
             dispatch_indexed_event(39);
     } else {
         slots_2cb8[2]->enabled = false;
     }
-    if (stage_cursor_195c.update()) {
+    if (stage_cursor.update()) {
         dispatch_indexed_event(39);
-        variant_cursor_1970.selection = 0;
+        variant_cursor.selection = 0;
         field_2d7c = 10;
         if (input_018.counters[1] > 0) {
             field_2d80 = static_cast<float>(field_2d80 + 1.0);
@@ -33,40 +33,40 @@ int CSelect::update_stage_420560()
         return 3;
     }
     if (input_018.counters[2] == 1) {
-        if (stage_cursor_195c.selection)
-            setup_00c->random_4c[2] = 0;
+        if (stage_cursor.selection)
+            setup->random[2] = 0;
         else
-            setup_00c->random_4c[2] = 1;
+            setup->random[2] = 1;
         for (int i = 0; i < 2; ++i) {
-            if (setup_00c->sides_08[i].character_key_00 == 15) {
-                if (locked_093)
-                    setup_00c->sides_08[i].character_key_00 = selector_random_roll(13);
+            if (setup->sides[i].character_key_00 == 15) {
+                if (locked)
+                    setup->sides[i].character_key_00 = selector_random_roll(13);
                 else
-                    setup_00c->sides_08[i].character_key_00 = selector_random_roll(15);
-                setup_00c->random_4c[i] = 1;
+                    setup->sides[i].character_key_00 = selector_random_roll(15);
+                setup->random[i] = 1;
             } else {
-                setup_00c->random_4c[i] = 0;
+                setup->random[i] = 0;
             }
         }
-        if (stage_cursor_195c.selection) {
-            setup_00c->stage_04 = static_cast<signed char>(choices_098[stage_cursor_195c.selection]);
-            if (variant_cursor_1970.selection)
-                setup_00c->bgm_id_05 = static_cast<signed char>(extras_0b8[stage_cursor_195c.selection]);
+        if (stage_cursor.selection) {
+            setup->stage = static_cast<signed char>(choices[stage_cursor.selection]);
+            if (variant_cursor.selection)
+                setup->bgm_id = static_cast<signed char>(extras[stage_cursor.selection]);
             else
-                setup_00c->bgm_id_05 = static_cast<signed char>(variants_0a8[stage_cursor_195c.selection]);
+                setup->bgm_id = static_cast<signed char>(variants[stage_cursor.selection]);
         } else {
-            unsigned index = selector_random_roll(choice_count_094 - 1) + 1;
-            setup_00c->stage_04 = static_cast<signed char>(choices_098[index]);
-            setup_00c->bgm_id_05 = static_cast<signed char>(variants_0a8[index]);
-            if (extras_0b8[index] >= 0 && selector_random_roll(2))
-                setup_00c->bgm_id_05 = static_cast<signed char>(extras_0b8[index]);
+            unsigned index = selector_random_roll(choice_count - 1) + 1;
+            setup->stage = static_cast<signed char>(choices[index]);
+            setup->bgm_id = static_cast<signed char>(variants[index]);
+            if (extras[index] >= 0 && selector_random_roll(2))
+                setup->bgm_id = static_cast<signed char>(extras[index]);
         }
-        if (setup_00c->sides_08[0].character_key_00 == 6 || setup_00c->sides_08[1].character_key_00 == 6) {
-            if (setup_00c->stage_04 != 14 && setup_00c->stage_04 != 16) {
+        if (setup->sides[0].character_key_00 == 6 || setup->sides[1].character_key_00 == 6) {
+            if (setup->stage != 14 && setup->stage != 16) {
                 if (selector_random_roll(2))
-                    setup_00c->stage_04 = 14;
+                    setup->stage = 14;
                 else
-                    setup_00c->stage_04 = 16;
+                    setup->stage = 16;
             }
         }
         dispatch_indexed_event(40);

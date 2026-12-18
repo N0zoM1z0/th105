@@ -101,11 +101,11 @@ public:
     void apply_scenario(int scenario_id);
 
 private:
-    MatchSetup *match_setup_08;
+    MatchSetup *match_setup;
     CInputManager *input_0c;
-    std::string scenario_name_10;
-    std::vector<int> scenario_ids_2c;
-    int scenario_count_3c;
+    std::string scenario_name;
+    std::vector<int> scenario_ids;
+    int scenario_count;
     DesignTextureHandle texture_40;
     CSprite color_44;
     DesignTextureHandle texture_d8;
@@ -114,19 +114,19 @@ private:
     CTile color_174;
     DesignTextureHandle texture_218;
     CSprite color_21c;
-    UiDesignObject *selection_data_2b0;
-    UiDesignObject *scenario_data_2b4;
-    CSprite *preview_data_2b8;
-    MenuCursorState player_cursor_2bc;
-    MenuCursorState scenario_cursor_2d0;
+    UiDesignObject *selection_data;
+    UiDesignObject *scenario_data;
+    CSprite *preview_data;
+    MenuCursorState player_cursor;
+    MenuCursorState scenario_cursor;
     TitleDesignResource design_2e4;
     UiDesignObject *design_500[3];
     UiDesignObject *design_100;
     UiDesignObject *design_600[4];
     unsigned int timer_338;
-    float transition_33c;
-    float preview_alpha_340;
-    GuideOverlay guide_344;
+    float transition;
+    float preview_alpha;
+    GuideOverlay guide;
 };
 
 

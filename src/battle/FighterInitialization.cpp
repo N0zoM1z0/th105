@@ -26,8 +26,8 @@ typedef std::deque<FighterSequenceSlot> FighterSequenceDeque;
 typedef char FighterSequenceDeque_size[
     sizeof(FighterSequenceDeque) == sizeof(FighterSequenceController) ? 1 : -1];
 typedef char FighterSelectionCount_offset[
-    offsetof(Fighter, spell_lookup_4f0) + offsetof(SpellDataOwner, selection_ids_34) +
-        offsetof(ShortDeque8, live_count_10) == 0x534 ? 1 : -1];
+    offsetof(Fighter, spell_lookup_4f0) + offsetof(SpellDataOwner, selection_ids) +
+        offsetof(ShortDeque8, live_count) == 0x534 ? 1 : -1];
 
 struct OwnedManagerInitializationView {
     virtual void slot_00();
@@ -36,7 +36,7 @@ struct OwnedManagerInitializationView {
 };
 
 struct FighterPhaseSubobject710 {
-    std::deque<short> history_00;
+    std::deque<short> history;
 };
 
 typedef char FighterAnimation_action_offset[
@@ -95,7 +95,7 @@ void __fastcall initialize_fighter_phase_631e0(Fighter *fighter)
     unsigned short packed_input = packed;
     reinterpret_cast<FighterPhaseSubobject710 *>(
         reinterpret_cast<unsigned char *>(fighter) + 0x710)
-        ->history_00.assign(
+        ->history.assign(
             0x5a,
             reinterpret_cast<short const &>(packed_input));
 }
@@ -222,7 +222,7 @@ void Fighter::initialize_fighter_battle_state()
         SpellDataOwner *lookup = &spell_lookup_4f0;
         lookup->set_sequence_mode(0);
         hand_size = static_cast<signed char>(
-            spell_lookup_4f0.selection_ids_34.size());
+            spell_lookup_4f0.selection_ids.size());
         hand_count = 0;
         reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
         for (int i = 0; i < hand_size; ++i) {

@@ -12,16 +12,16 @@ bool CProfileKeyConfig::capture_key_input()
         if (key != 148 && g_direct_input_backend.is_raw_key_down(static_cast<unsigned char>(key))) {
             active = true;
             if (state_328 == 0 && count_324 < 11) {
-                if (character_2ec != -1) {
-                    for (int i = 0; i < 11; ++i) keys_2f0[i] = -1;
+                if (character != -1) {
+                    for (int i = 0; i < 11; ++i) keys[i] = -1;
                     count_324 = 0;
-                    character_2ec = -1;
+                    character = -1;
                 }
                 bool duplicate = false;
                 for (int i = 0; i < count_324; ++i)
-                    if (keys_2f0[i] == key) duplicate = true;
+                    if (keys[i] == key) duplicate = true;
                 if (!duplicate) {
-                    keys_2f0[count_324] = key;
+                    keys[count_324] = key;
                     ++count_324;
                     dispatch_indexed_event(40);
                 }
@@ -35,18 +35,18 @@ bool CProfileKeyConfig::capture_key_input()
                 if (g_direct_input_backend.get_gamepad_state(pad)->buttons[button]) {
                     active = true;
                     if (state_328 == 0 && count_324 < 11) {
-                        if (character_2ec < 0 || count_324 < 4) {
-                            for (int i = 0; i < 11; ++i) keys_2f0[i] = -1;
-                            character_2ec = static_cast<signed char>(pad);
+                        if (character < 0 || count_324 < 4) {
+                            for (int i = 0; i < 11; ++i) keys[i] = -1;
+                            character = static_cast<signed char>(pad);
                             count_324 = 4;
                             dispatch_indexed_event(40);
                             break;
                         }
                         bool duplicate = false;
                         for (int i = 4; i < count_324; ++i)
-                            if (keys_2f0[i] == button) duplicate = true;
+                            if (keys[i] == button) duplicate = true;
                         if (!duplicate) {
-                            keys_2f0[count_324] = button;
+                            keys[count_324] = button;
                             ++count_324;
                             dispatch_indexed_event(40);
                             if (count_324 - 4 >= g_direct_input_backend.get_gamepad_button_count(pad))
@@ -57,11 +57,11 @@ bool CProfileKeyConfig::capture_key_input()
             }
         } else {
             active = true;
-            if (state_328 == 0 && (character_2ec < 0 || count_324 < 4)) {
-                character_2ec = static_cast<signed char>(pad);
+            if (state_328 == 0 && (character < 0 || count_324 < 4)) {
+                character = static_cast<signed char>(pad);
                 count_324 = 4;
                 dispatch_indexed_event(40);
-                for (int i = 4; i < 11; ++i) keys_2f0[i] = -1;
+                for (int i = 4; i < 11; ++i) keys[i] = -1;
             }
         }
     }

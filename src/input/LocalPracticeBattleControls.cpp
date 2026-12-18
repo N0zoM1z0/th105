@@ -7,11 +7,11 @@ namespace th105 {
 struct CNetworkBase;
 CNetworkBase *get_network_session();
 struct LocalPracticeSettingsView {
-    int unknown_00,restore_04,mode_lock_08;
+    int unknown_00,restore,mode_lock;
 };
 struct LocalPracticeSceneView {
     unsigned char unknown_00[0x0c];
-    Fighter *first_0c,*second_10;
+    Fighter *first,*second;
 };
 extern LocalPracticeSceneView *g_scene_renderer;
 extern short g_weather_timer;
@@ -23,41 +23,41 @@ void BattleInputGate::update_local_practice_battle_controls_427190()
     LocalPracticeSettingsView *settings=reinterpret_cast<LocalPracticeSettingsView *>(this);
     if(get_game_mode()==GAME_MODE_VS_PLAYER || get_game_mode()==GAME_MODE_NETWORK_SERVER) {
         if(is_menu_initial_press(65,0,0,0)) {
-            settings->mode_lock_08=0;
+            settings->mode_lock=0;
             g_weather_timer=0;
             reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather(16,1);
         }
         if(is_menu_initial_press(64,0,0,0)) {
-            settings->mode_lock_08=1;
+            settings->mode_lock=1;
             reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather((g_weather+13)%14,1);
         }
         if(is_menu_initial_press(63,0,0,0)) {
-            settings->mode_lock_08=1;
+            settings->mode_lock=1;
             reinterpret_cast<PairEmbeddedModeView *>(this)->set_weather((g_weather+1)%14,1);
         }
         if(is_menu_initial_press(59,0,0,0))
-            settings->restore_04=(settings->restore_04+1)%2;
+            settings->restore=(settings->restore+1)%2;
     }
     if(get_game_mode()==GAME_MODE_VS_PLAYER ||
        get_game_mode()==GAME_MODE_NETWORK_SERVER ||
        get_game_mode()==GAME_MODE_PRACTICE) {
-        if(is_state_13c_in_32_95(g_scene_renderer->first_0c) ||
-           is_state_13c_in_32_95(g_scene_renderer->second_10))
+        if(is_state_13c_in_32_95(g_scene_renderer->first) ||
+           is_state_13c_in_32_95(g_scene_renderer->second))
             return;
         if(is_menu_initial_press(61,0,0,0)) {
             int count=5;
             do {
-                g_scene_renderer->first_0c->advance_fighter_sequence_55c();
-                g_scene_renderer->second_10->advance_fighter_sequence_55c();
+                g_scene_renderer->first->advance_fighter_sequence_55c();
+                g_scene_renderer->second->advance_fighter_sequence_55c();
             }while(--count!=0);
-            g_scene_renderer->first_0c->spell_lookup_4f0.set_sequence_mode(1);
-            g_scene_renderer->second_10->spell_lookup_4f0.set_sequence_mode(1);
+            g_scene_renderer->first->spell_lookup_4f0.set_sequence_mode(1);
+            g_scene_renderer->second->spell_lookup_4f0.set_sequence_mode(1);
         }
         if(is_menu_initial_press(60,0,0,0)) {
             int count=5;
             do {
-                g_scene_renderer->first_0c->prepare_next_spell_sequence_entry();
-                g_scene_renderer->second_10->prepare_next_spell_sequence_entry();
+                g_scene_renderer->first->prepare_next_spell_sequence_entry();
+                g_scene_renderer->second->prepare_next_spell_sequence_entry();
             }while(--count!=0);
         }
     }

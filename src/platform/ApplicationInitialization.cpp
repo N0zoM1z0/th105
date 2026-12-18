@@ -3,8 +3,8 @@
 namespace th105 {
 ApplicationState::ApplicationState()
 {
-    previous_scene_07c = 0;
-    pending_scene_080 = 0;
-    running_04c = true;
+    previous_scene = 0;
+    pending_scene = 0;
+    running = true;
 }
 } // namespace th105

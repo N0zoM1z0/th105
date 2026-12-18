@@ -6,18 +6,18 @@ namespace th105 {
 
 struct CompositeTextureUploadState {
     unsigned char unknown_000[0x11d];
-    unsigned char render_via_intermediate_11d;
+    unsigned char render_via_intermediate;
     unsigned char unknown_11e[0x22];
-    void *surface_base_140;
-    void *surface_cursor_144;
-    unsigned surface_height_148;
-    unsigned surface_width_14c;
-    int surface_pitch_dwords_150;
-    unsigned *active_color_154;
-    unsigned *base_color_158;
-    void *transient_list_15c;
-    unsigned transient_count_160;
-    unsigned fallback_color_164;
+    void *surface_base;
+    void *surface_cursor;
+    unsigned surface_height;
+    unsigned surface_width;
+    int surface_pitch_dwords;
+    unsigned *active_color;
+    unsigned *base_color;
+    void *transient_list;
+    unsigned transient_count;
+    unsigned fallback_color;
 
     // These source-facing members preserve the recovered ownership and call
     // graph.  The linked target lowers begin/end through ESI, draw/blend

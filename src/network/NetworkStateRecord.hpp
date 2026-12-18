@@ -11,7 +11,7 @@ struct NetworkStateSide20 {
     unsigned char byte_05;
     unsigned char byte_06;
     unsigned char reserved_07;
-    std::deque<short> queue_08;
+    std::deque<short> queue;
     unsigned int peer_1c;
 };
 
@@ -20,10 +20,10 @@ struct NetworkStateRecord4C {
     unsigned char byte_004;
     unsigned char byte_005;
     unsigned char reserved_006[2];
-    NetworkStateSide20 sides_008[2];
+    NetworkStateSide20 sides[2];
     unsigned int value_048;
 };
 typedef char NetworkStateSideExtent[sizeof(NetworkStateSide20)==0x20?1:-1];
 typedef char NetworkStateRecordExtent[sizeof(NetworkStateRecord4C)==0x4c?1:-1];
-typedef char NetworkStateRecordSides[offsetof(NetworkStateRecord4C,sides_008)==0x08?1:-1];
+typedef char NetworkStateRecordSides[offsetof(NetworkStateRecord4C,sides)==0x08?1:-1];
 } // namespace th105

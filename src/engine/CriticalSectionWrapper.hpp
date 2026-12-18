@@ -7,12 +7,12 @@ namespace th105 {
 // Win32 x86 RTL_CRITICAL_SECTION layout used by the target's imported
 // EnterCriticalSection/LeaveCriticalSection calls.
 struct Win32CriticalSection24 {
-    void *debug_info_00;
-    long lock_count_04;
-    long recursion_count_08;
-    void *owning_thread_0c;
-    void *lock_semaphore_10;
-    unsigned spin_count_14;
+    void *debug_info;
+    long lock_count;
+    long recursion_count;
+    void *owning_thread;
+    void *lock_semaphore;
+    unsigned spin_count;
 };
 
 extern "C" __declspec(dllimport) void __stdcall InitializeCriticalSection(

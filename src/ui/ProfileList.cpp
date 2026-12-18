@@ -16,7 +16,7 @@ CProfileList::CProfileList()
 void CProfileList::populate()
 {
     CFileList::populate();
-    if (rows_004.size() == 0) {
+    if (rows.size() == 0) {
         create_default_profile_for_list();
         CFileList::populate();
     }

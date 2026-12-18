@@ -16,23 +16,23 @@ namespace th105 {
 
 struct CsvReaderRuntimeInit {
     unsigned unknown_00;
-    void *row_map_04;
-    unsigned row_map_capacity_08;
-    unsigned row_start_0c;
-    unsigned row_count_10;
-    unsigned outer_iterator_aux_14;
-    CsvReaderRuntimeInit *outer_iterator_owner_18;
-    unsigned outer_row_position_1c;
-    unsigned inner_iterator_aux_20;
-    void *current_row_24;
-    unsigned current_field_position_28;
-    unsigned char parser_comment_2c;
-    unsigned char parser_quote_2d;
+    void *row_map;
+    unsigned row_map_capacity;
+    unsigned row_start;
+    unsigned row_count;
+    unsigned outer_iterator_aux;
+    CsvReaderRuntimeInit *outer_iterator_owner;
+    unsigned outer_row_position;
+    unsigned inner_iterator_aux;
+    void *current_row;
+    unsigned current_field_position;
+    unsigned char parser_comment;
+    unsigned char parser_quote;
 
     CsvReaderRuntimeInit()
-        : row_map_04(0), row_map_capacity_08(0), row_start_0c(0), row_count_10(0),
-          outer_iterator_aux_14(0), outer_iterator_owner_18(0), outer_row_position_1c(0),
-          inner_iterator_aux_20(0), current_row_24(0), current_field_position_28(0)
+        : row_map(0), row_map_capacity(0), row_start(0), row_count(0),
+          outer_iterator_aux(0), outer_iterator_owner(0), outer_row_position(0),
+          inner_iterator_aux(0), current_row(0), current_field_position(0)
     {}
     ~CsvReaderRuntimeInit() throw() { clear_rows(); }
     bool load(const char *path);
@@ -51,11 +51,11 @@ extern unsigned char g_battle_stage;
 
 void EventEffectStateData::initialize_effect_runtime()
 {
-    emitter_48.load_effect_resource_and_preallocate(
+    emitter.load_effect_resource_and_preallocate(
         "data/weather/effect/effect.pat", 0);
 
     resources_08.assign(17, 0);
-    sprites_18.assign(17, CEffectSprite());
+    sprites.assign(17, CEffectSprite());
 
     for (int i = 0; i < 17; ++i) {
         char path[260];
@@ -63,7 +63,7 @@ void EventEffectStateData::initialize_effect_runtime()
         unsigned width;
         unsigned height;
         resources_08[i] = reinterpret_cast<EventTextureLoadView *>(&g_title_resource_manager)->load_texture(path, &width, &height).value;
-        sprites_18[i].set_texture_options(
+        sprites[i].set_texture_options(
                 resources_08[i], 0, 0, width, height, width >> 1, height);
     }
 
@@ -76,21 +76,21 @@ void EventEffectStateData::initialize_effect_runtime()
         row.assign(17, 0);
         for (int i = 0; i <= 16; ++i)
             row[i] = static_cast<unsigned char>(reader.next_int());
-        stage_rows_3c.insert(
+        stage_rows.insert(
             std::pair<signed char, std::vector<unsigned char> >(key, row));
         if (!reader.advance_row())
             break;
     }
 
-    emitter_48.release_all_tracked_objects();
-    current_stage_04 = -2;
-    current_event_id_00 = 16;
+    emitter.release_all_tracked_objects();
+    current_stage = -2;
+    current_event_id = 16;
     g_event_runtime_state = 16;
     g_event_runtime_zero = 0;
-    background_entries_28.clear();
+    background_entries.clear();
     publish_stage_state_469d50(g_battle_stage);
-    runtime_x_dc = 0.0f;
-    runtime_y_e0 = 0.0f;
-    runtime_z_e4 = 0.0f;
+    runtime_x = 0.0f;
+    runtime_y = 0.0f;
+    runtime_z = 0.0f;
 }
 }

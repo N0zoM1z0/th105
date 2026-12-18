@@ -21,69 +21,69 @@ void CBattleManagerArcade::finalize_arcade_round_473110()
 
     const int character = opponent_progress_5b4().opponents_00.front();
     MatchSetup *setup = get_match_setup();
-    setup->sides_08[1].character_key_00 = character;
-    if (setup->sides_08[0].character_key_00 == character)
-        setup->sides_08[1].fighter_option_05 =
-            setup->sides_08[0].fighter_option_05 == 0;
+    setup->sides[1].character_key_00 = character;
+    if (setup->sides[0].character_key_00 == character)
+        setup->sides[1].fighter_option_05 =
+            setup->sides[0].fighter_option_05 == 0;
     else
-        setup->sides_08[1].fighter_option_05 = 0;
+        setup->sides[1].fighter_option_05 = 0;
 
     if ((get_score_data()->flags_04 & 0x100) != 0) {
-        if (setup->sides_08[0].character_key_00 == 6)
-            setup->stage_04 = selector_random_roll(2) ? 14 : 16;
+        if (setup->sides[0].character_key_00 == 6)
+            setup->stage = selector_random_roll(2) ? 14 : 16;
         else
-            setup->stage_04 = get_stage_for_character(character);
-        setup->bgm_id_05 = get_bgm_for_character(character);
+            setup->stage = get_stage_for_character(character);
+        setup->bgm_id = get_bgm_for_character(character);
     } else {
-        switch (opponent_progress_5b4().round_0c) {
+        switch (opponent_progress_5b4().round) {
         case 0:
         case 1:
-            setup->stage_04 = 0;
-            setup->bgm_id_05 = 0;
+            setup->stage = 0;
+            setup->bgm_id = 0;
             break;
         case 2:
         case 3:
-            setup->stage_04 = 1;
-            setup->bgm_id_05 = 1;
+            setup->stage = 1;
+            setup->bgm_id = 1;
             break;
         case 4:
         case 5:
-            setup->stage_04 = 2;
-            setup->bgm_id_05 = 2;
+            setup->stage = 2;
+            setup->bgm_id = 2;
             break;
         case 6:
-            setup->stage_04 = 3;
-            setup->bgm_id_05 = 3;
+            setup->stage = 3;
+            setup->bgm_id = 3;
             break;
         case 7:
-            setup->stage_04 = 4;
-            setup->bgm_id_05 = 4;
+            setup->stage = 4;
+            setup->bgm_id = 4;
             break;
         case 8:
-            setup->stage_04 = 5;
-            setup->bgm_id_05 = 5;
+            setup->stage = 5;
+            setup->bgm_id = 5;
             break;
         default:
             break;
         }
 
-        if (setup->sides_08[0].character_key_00 == 6 ||
-            setup->sides_08[1].character_key_00 == 6)
-            setup->stage_04 = 16;
+        if (setup->sides[0].character_key_00 == 6 ||
+            setup->sides[1].character_key_00 == 6)
+            setup->stage = 16;
     }
 
     get_player_slot_record(1)->load_default_deck(
-        &setup->sides_08[1].deck_08, character);
+        &setup->sides[1].deck, character);
     start_async_engine_scene_load(4);
 }
 
 void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
 {
-    setup->sides_08[1].fighter_option_05 = 0;
+    setup->sides[1].fighter_option_05 = 0;
 
     std::deque<int> available;
     for (int character = 0; character < 13; ++character) {
-        if (character != setup->sides_08[0].character_key_00) {
+        if (character != setup->sides[0].character_key_00) {
             int value = character;
             available.push_back(value);
         }
@@ -99,33 +99,33 @@ void CBattleManagerArcade::prepare_battle_setup_472110(MatchSetup *setup)
         available.erase(available.begin() + index);
     }
 
-    if (get_score_data()->secondary_available_30[13])
+    if (get_score_data()->secondary_available[13])
         opponents.push_back(13);
-    if (get_score_data()->secondary_available_30[14])
+    if (get_score_data()->secondary_available[14])
         opponents.push_back(14);
 
-    setup->sides_08[1].character_key_00 = opponents.front();
+    setup->sides[1].character_key_00 = opponents.front();
     opponents.erase(opponents.begin());
 
     get_player_slot_record(1)->load_default_deck(
-        &setup->sides_08[1].deck_08, setup->sides_08[1].character_key_00);
+        &setup->sides[1].deck, setup->sides[1].character_key_00);
 
     if ((get_score_data()->flags_04 & 0x100) != 0) {
-        if (setup->sides_08[0].character_key_00 == 6) {
-            setup->stage_04 = static_cast<signed char>(
+        if (setup->sides[0].character_key_00 == 6) {
+            setup->stage = static_cast<signed char>(
                 selector_random_roll(2) ? 14 : 16);
         } else {
-            setup->stage_04 = static_cast<signed char>(
-                get_stage_for_character(setup->sides_08[1].character_key_00));
+            setup->stage = static_cast<signed char>(
+                get_stage_for_character(setup->sides[1].character_key_00));
         }
-        setup->bgm_id_05 = static_cast<signed char>(
-            get_bgm_for_character(setup->sides_08[1].character_key_00));
+        setup->bgm_id = static_cast<signed char>(
+            get_bgm_for_character(setup->sides[1].character_key_00));
     } else {
-        setup->stage_04 = 0;
-        setup->bgm_id_05 = 0;
-        if (setup->sides_08[0].character_key_00 == 6 ||
-            setup->sides_08[1].character_key_00 == 6) {
-            setup->stage_04 = 16;
+        setup->stage = 0;
+        setup->bgm_id = 0;
+        if (setup->sides[0].character_key_00 == 6 ||
+            setup->sides[1].character_key_00 == 6) {
+            setup->stage = 16;
         }
     }
 

@@ -25,10 +25,10 @@ int BattleController::dispatch_battle_state_frame_470940()
         if (!input->poll_synchronized_input_4708b0()) {
             do {
                 if (phase_88 == 0) {
-                    ++frame_counter_04;
+                    ++frame_counter;
                     run_phase_0_470940();
                 } else if (phase_88 == 5) {
-                    ++frame_counter_04;
+                    ++frame_counter;
                     run_phase_5_470940();
                 } else {
                     goto dispatch_once;
@@ -42,7 +42,7 @@ int BattleController::dispatch_battle_state_frame_470940()
 dispatch_once:
     int retries = 0;
     do {
-        ++frame_counter_04;
+        ++frame_counter;
         switch (phase_88) {
         case 0: return run_phase_0_470940();
         case 1: return run_phase_1_470940();

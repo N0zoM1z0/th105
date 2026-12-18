@@ -8,15 +8,15 @@ namespace th105 {
 // The Arcade constructor at 0x00438D80 constructs this list at +0x5b4.
 struct ArcadeOpponentProgress {
     std::list<int> opponents_00;
-    unsigned int round_0c;
-    unsigned char fade_pending_10;
+    unsigned int round;
+    unsigned char fade_pending;
     unsigned char unknown_11[3];
 };
 
 typedef char ArcadeOpponentProgress_round_offset[
-    offsetof(ArcadeOpponentProgress, round_0c) == 0x0c ? 1 : -1];
+    offsetof(ArcadeOpponentProgress, round) == 0x0c ? 1 : -1];
 typedef char ArcadeOpponentProgress_fade_offset[
-    offsetof(ArcadeOpponentProgress, fade_pending_10) == 0x10 ? 1 : -1];
+    offsetof(ArcadeOpponentProgress, fade_pending) == 0x10 ? 1 : -1];
 typedef char ArcadeOpponentProgress_extent[
     sizeof(ArcadeOpponentProgress) == 0x14 ? 1 : -1];
 
@@ -39,7 +39,7 @@ struct CBattleManagerArcade : CBattleManager {
 
     __forceinline unsigned char &fade_transition_pending_5c4()
     {
-        return opponent_progress_5b4().fade_pending_10;
+        return opponent_progress_5b4().fade_pending;
     }
 };
 

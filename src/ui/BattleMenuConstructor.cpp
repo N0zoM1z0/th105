@@ -14,39 +14,39 @@ namespace th105 {
 CMenuBattle::CMenuBattle(CBattleManagerBase *owner)
  : owner_74(owner)
 {
- menu_entries_64.clear();
+ menu_entries.clear();
  if(get_game_mode()==0 || get_game_mode()==1 || get_game_mode()==2) {
-  design_08.load(battle_menu_story_path);
-  menu_entries_64.push_back(0);
-  menu_entries_64.push_back(1);
-  menu_entries_64.push_back(3);
-  menu_entries_64.push_back(4);
-  for(unsigned i=0;i<menu_entries_64.size();++i) {
-   design_08.bind_object_alt(&items_3c[i],100+10*i);
-   items_3c[i]->enabled=true;
+  design.load(battle_menu_story_path);
+  menu_entries.push_back(0);
+  menu_entries.push_back(1);
+  menu_entries.push_back(3);
+  menu_entries.push_back(4);
+  for(unsigned i=0;i<menu_entries.size();++i) {
+   design.bind_object_alt(&items[i],100+10*i);
+   items[i]->enabled=true;
   }
  } else if(get_game_mode()==7) {
-  design_08.load(battle_menu_practice_path);
-  menu_entries_64.push_back(0);
-  menu_entries_64.push_back(1);
-  menu_entries_64.push_back(4);
-  for(unsigned i=0;i<menu_entries_64.size();++i) {
-   design_08.bind_object_alt(&items_3c[i],100+10*i);
-   items_3c[i]->enabled=true;
+  design.load(battle_menu_practice_path);
+  menu_entries.push_back(0);
+  menu_entries.push_back(1);
+  menu_entries.push_back(4);
+  for(unsigned i=0;i<menu_entries.size();++i) {
+   design.bind_object_alt(&items[i],100+10*i);
+   items[i]->enabled=true;
   }
  } else {
-  design_08.load(battle_menu_normal_path);
-  menu_entries_64.push_back(0);
-  menu_entries_64.push_back(1);
-  menu_entries_64.push_back(2);
-  menu_entries_64.push_back(3);
-  menu_entries_64.push_back(4);
-  for(unsigned i=0;i<menu_entries_64.size();++i) {
-   design_08.bind_object_alt(&items_3c[i],100+10*i);
-   items_3c[i]->enabled=true;
+  design.load(battle_menu_normal_path);
+  menu_entries.push_back(0);
+  menu_entries.push_back(1);
+  menu_entries.push_back(2);
+  menu_entries.push_back(3);
+  menu_entries.push_back(4);
+  for(unsigned i=0;i<menu_entries.size();++i) {
+   design.bind_object_alt(&items[i],100+10*i);
+   items[i]->enabled=true;
   }
  }
- cursor_50.bind_vertical(g_active_menu_input,menu_entries_64.size(),0);
+ cursor_50.bind_vertical(g_active_menu_input,menu_entries.size(),0);
  state_04=0;
 }
 }

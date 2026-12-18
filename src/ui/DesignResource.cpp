@@ -6,7 +6,7 @@ void TitleDesignResource::bind_object(
     UiDesignObject **result, int object_id)
 {
     unsigned int key = object_id;
-    UiDesignTree *tree = &object_tree_20;
+    UiDesignTree *tree = &object_tree;
     UiDesignTreeIterator found = tree->find(&key);
     UiDesignTreeNode *head = tree->head;
     UiDesignTree *owner = found.owner;
@@ -29,7 +29,7 @@ void TitleDesignResource::bind_object_alt(
     UiDesignObject **result, int object_id)
 {
     unsigned int key = object_id;
-    UiDesignTree *tree = &object_tree_20;
+    UiDesignTree *tree = &object_tree;
     UiDesignTreeIterator found = tree->find(&key);
     UiDesignTreeNode *head = tree->head;
     UiDesignTree *owner = found.owner;

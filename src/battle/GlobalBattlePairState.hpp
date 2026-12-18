@@ -15,7 +15,7 @@ struct GlobalBattlePairState {
     float mirrored_14;
     float mirrored_18;
     float mirrored_1c;
-    float scale_20;
+    float scale;
     float target_24;
     float target_28;
     unsigned char enabled_2c;
@@ -31,12 +31,12 @@ struct GlobalBattlePairState {
     float *second_x_48;
     float *first_y_4c;
     float *second_y_50;
-    float midpoint_x_54;
-    float midpoint_y_58;
-    float viewport_left_5c;
-    float viewport_top_60;
-    float viewport_right_64;
-    float viewport_bottom_68;
+    float midpoint_x;
+    float midpoint_y;
+    float viewport_left;
+    float viewport_top;
+    float viewport_right;
+    float viewport_bottom;
 
     void update_first();
     void update_second();
@@ -56,7 +56,7 @@ typedef char BattlePair_first_x_44[offsetof(GlobalBattlePairState,first_x_44)==0
 typedef char BattlePair_second_x_48[offsetof(GlobalBattlePairState,second_x_48)==0x48?1:-1];
 typedef char BattlePair_first_y_4c[offsetof(GlobalBattlePairState,first_y_4c)==0x4c?1:-1];
 typedef char BattlePair_second_y_50[offsetof(GlobalBattlePairState,second_y_50)==0x50?1:-1];
-typedef char BattlePair_viewport_left_5c[offsetof(GlobalBattlePairState,viewport_left_5c)==0x5c?1:-1];
+typedef char BattlePair_viewport_left_5c[offsetof(GlobalBattlePairState,viewport_left)==0x5c?1:-1];
 typedef char BattlePair_size[sizeof(GlobalBattlePairState)==0x6c?1:-1];
 
 extern GlobalBattlePairState g_global_battle_setup_state;

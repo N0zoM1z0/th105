@@ -88,8 +88,8 @@ void CollisionPhase::run_attack_projectile_collision_phase()
             int player=(*it)->owner_16c->player_index;
             // Group A can produce fighter-hit candidates; Group B also
             // participates in the object collision passes.
-            int group_a_count=(*it)->frame_158->group_a_collision_boxes_68.size();
-            int group_b_count=(*it)->frame_158->group_b_collision_boxes_58.size();
+            int group_a_count=(*it)->frame_158->group_a_collision_boxes.size();
+            int group_b_count=(*it)->frame_158->group_b_collision_boxes.size();
             if ((*it)->extension_194!=0) {
                 ++group_a_count;
                 if (((*it)->frame_158->flags_4c & 0x1000000)!=0)

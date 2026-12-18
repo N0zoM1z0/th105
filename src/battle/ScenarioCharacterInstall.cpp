@@ -25,14 +25,14 @@ void CScenarioData::install_character(
     entry.flag_0b5 = red;
     entry.flag_0b6 = green;
     entry.flag_0b7 = blue;
-    s.text_entries_32c.insert(std::pair<std::string, ScenarioTextEntryDC>(name, entry));
-    ScenarioEffectConfig128 *config = &s.effect_config_1fc;
+    s.text_entries.insert(std::pair<std::string, ScenarioTextEntryDC>(name, entry));
+    ScenarioEffectConfig128 *config = &s.effect_config;
     config->color_100[0] = 0xff;
     config->color_100[2] = 0xff;
     config->color_100[4] = 0xff;
     config->color_100[1] = entry.flag_0b5;
     config->color_100[3] = entry.flag_0b6;
     config->color_100[5] = entry.flag_0b7;
-    scenario_font_owner(s.effect_owner_068).configure(scenario_font_config(config));
+    scenario_font_owner(s.effect_owner).configure(scenario_font_config(config));
 }
 } // namespace th105

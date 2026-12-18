@@ -33,16 +33,16 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
         sizeof(std::deque<unsigned>) == sizeof(DwordDeque4) ? 1 : -1];
     struct OwningCsvReader : CsvReader {
         OwningCsvReader() {
-            row_map_04 = 0;
-            row_map_capacity_08 = 0;
-            row_start_0c = 0;
-            row_count_10 = 0;
-            outer_iterator_aux_14 = 0;
-            outer_iterator_owner_18 = 0;
-            outer_row_position_1c = 0;
-            inner_iterator_aux_20 = 0;
-            current_row_24 = 0;
-            current_field_position_28 = 0;
+            row_map = 0;
+            row_map_capacity = 0;
+            row_start = 0;
+            row_count = 0;
+            outer_iterator_aux = 0;
+            outer_iterator_owner = 0;
+            outer_row_position = 0;
+            inner_iterator_aux = 0;
+            current_row = 0;
+            current_field_position = 0;
         }
     } reader;
     reader.load(path);
@@ -60,9 +60,9 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
         SpellRecordView parsed;
         const int key = reader.next_int();
         reader.next_string(&parsed.name_00);
-        parsed.selector_1c = static_cast<signed char>(reader.next_int());
+        parsed.selector = static_cast<signed char>(reader.next_int());
         parsed.value_1e = static_cast<short>(reader.next_int());
-        reader.next_string(&parsed.description_20);
+        reader.next_string(&parsed.description);
         parsed.value_3c = static_cast<short>(reader.next_int());
         parsed.value_3e = static_cast<short>(reader.next_int());
 
@@ -84,7 +84,7 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
                         card_path,
                         &g_spell_texture_load_state,
                         &g_spell_texture_upload_state));
-                parsed.card_texture_handle_44 = handles->back();
+                parsed.card_texture_handle = handles->back();
                 composite_paths.append(parsed.name_00 + "<br>");
                 parsed.value_48 = 16 * batch_count++;
 
@@ -104,7 +104,7 @@ void SpellDataOwner::parse_spell_csv_via_325b0(
 
                 RecordMap::reverse_iterator current = records->rbegin();
                 for (int index = 0; index < batch_count; ++index)
-                    (current++)->second.batch_texture_handle_40 =
+                    (current++)->second.batch_texture_handle =
                         composite_handle;
                 composite_paths.assign("", 0u);
                 batch_count = 0;

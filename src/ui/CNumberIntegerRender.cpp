@@ -19,7 +19,7 @@ void CNumber::render(
 
     // Keeping this as a source local (rather than mutating x) lets VC8 reuse
     // the dead value-argument slot exactly as the shipped body does.
-    float current_x = x - scale_0c * glyph_width_04;
+    float current_x = x - scale * glyph_width;
     if (digits > 0) {
         do {
             int glyph = value % 10;
@@ -27,7 +27,7 @@ void CNumber::render(
                 current_x, y, glyph % columns_14, glyph / columns_14);
             --digits;
             value /= 10;
-            current_x -= (spacing_08 + glyph_width_04) * scale_0c;
+            current_x -= (spacing_08 + glyph_width) * scale;
         } while (digits > 0);
     } else {
         while (value >= 0) {
@@ -38,7 +38,7 @@ void CNumber::render(
                 value = -1;
             else
                 value /= 10;
-            current_x -= (spacing_08 + glyph_width_04) * scale_0c;
+            current_x -= (spacing_08 + glyph_width) * scale;
         }
     }
 

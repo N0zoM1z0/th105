@@ -25,28 +25,28 @@ CMenuReplay::CMenuReplay()
 {
     g_scene_mode = 22;
     g_next_scene_mode = 3;
-    design_bc.load(menu_replay_design_path);
+    design.load(menu_replay_design_path);
 
     int index = 0;
     do {
-        design_bc.bind_object_alt(&items_f0[index], index + 100);
-        items_f0[index]->enabled = true;
+        design.bind_object_alt(&items[index], index + 100);
+        items[index]->enabled = true;
         ++index;
     } while (index < 3);
 
-    bind_replay_vertical_cursor(&mode_cursor_fc, g_active_menu_input, 3, 0);
-    file_cursor_110.selection = 0;
+    bind_replay_vertical_cursor(&mode_cursor, g_active_menu_input, 3, 0);
+    file_cursor.selection = 0;
     refresh_file_list();
 
     state_04 = 0;
-    guides_124[0].load(5);
-    guides_124[1].load(11);
+    guides[0].load(5);
+    guides[1].load(11);
 }
 
 CMenuReplay::~CMenuReplay()
 {
-    replay_list_08.shutdown();
-    design_bc.virtual_cleanup();
+    replay_list.shutdown();
+    design.virtual_cleanup();
 }
 
 void CMenuReplay::unknown_menu_method()

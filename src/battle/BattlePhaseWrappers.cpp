@@ -26,16 +26,16 @@ struct PostUpdateContextView;
 typedef void (__thiscall *PostUpdateCallback)(PostUpdateContextView *context);
 
 struct PostUpdateContextView {
-    PostUpdateCallback *vtable_00;
+    PostUpdateCallback *vtable;
     unsigned unknown_04;
-    unsigned clear_08;
+    unsigned clear;
 };
 
 struct InfoManagerVirtualView;
 typedef void (__thiscall *InfoManagerCallback)(InfoManagerVirtualView *manager);
 
 struct InfoManagerVirtualView {
-    InfoManagerCallback *vtable_00;
+    InfoManagerCallback *vtable;
 };
 
 } // namespace
@@ -44,12 +44,12 @@ void __fastcall run_post_update_callbacks_and_global_state(void *raw_context)
 {
     PostUpdateContextView *context =
         static_cast<PostUpdateContextView *>(raw_context);
-    context->vtable_00[15](context);
-    context->clear_08 = 0;
+    context->vtable[15](context);
+    context->clear = 0;
 
     InfoManagerVirtualView *manager =
         reinterpret_cast<InfoManagerVirtualView *>(g_info_manager);
-    manager->vtable_00[4](manager);
+    manager->vtable[4](manager);
 
     update_global_battle_setup_state_first(g_global_battle_setup_state);
     update_global_battle_setup_state_second(g_global_battle_setup_state);

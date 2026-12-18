@@ -11,9 +11,9 @@ struct MatchNetworkDeckView {
     unsigned char reserved_000[0x1f0];
     unsigned char deck_1f0[8];
     unsigned char deck_1f8[8];
-    int *selected_source_200;
+    int *selected_source;
     unsigned char reserved_204[4];
-    int selected_value_208;
+    int selected_value;
 };
 
 struct CNetworkBase;
@@ -31,79 +31,79 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
     const GameMode mode = g_game_mode;
     const unsigned char one = 1;
 
-    g_match_setup.sides_08[0].fighter_option_04 = 0;
-    g_match_setup.sides_08[1].fighter_option_04 = one;
-    g_match_setup.sides_08[0].fighter_category_06 = one;
-    g_match_setup.sides_08[1].fighter_category_06 =
+    g_match_setup.sides[0].fighter_option_04 = 0;
+    g_match_setup.sides[1].fighter_option_04 = one;
+    g_match_setup.sides[0].fighter_category_06 = one;
+    g_match_setup.sides[1].fighter_category_06 =
         mode == GAME_MODE_PRACTICE ? 3 : 1;
 
-    const int deck_index = g_match_setup.sides_08[0].character_key_00;
-    if (deck_index == g_match_setup.sides_08[1].character_key_00 &&
-        g_match_setup.sides_08[0].fighter_option_05 == g_match_setup.sides_08[1].fighter_option_05) {
-        g_match_setup.sides_08[1].fighter_option_05 =
+    const int deck_index = g_match_setup.sides[0].character_key_00;
+    if (deck_index == g_match_setup.sides[1].character_key_00 &&
+        g_match_setup.sides[0].fighter_option_05 == g_match_setup.sides[1].fighter_option_05) {
+        g_match_setup.sides[1].fighter_option_05 =
             static_cast<unsigned char>(
-                one - g_match_setup.sides_08[0].fighter_option_05);
+                one - g_match_setup.sides[0].fighter_option_05);
     }
 
     switch (mode) {
     case GAME_MODE_VS_PLAYER:
     case GAME_MODE_PRACTICE:
         g_player_slot_records[0].copy_deck(
-            &g_match_setup.sides_08[0].deck_08, deck_index);
+            &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[1].load_default_deck(
-            &g_match_setup.sides_08[1].deck_08,
-            g_match_setup.sides_08[1].character_key_00);
+            &g_match_setup.sides[1].deck,
+            g_match_setup.sides[1].character_key_00);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        g_match_setup.sides_08[0].transition_link_1c =
-            &g_player_slot_records[0].input_owner_138;
-        g_match_setup.sides_08[1].transition_link_1c = 0;
+        g_match_setup.sides[0].transition_link =
+            &g_player_slot_records[0].input_owner;
+        g_match_setup.sides[1].transition_link = 0;
         break;
 
     case GAME_MODE_VS_COM:
         g_player_slot_records[0].copy_deck(
-            &g_match_setup.sides_08[0].deck_08, deck_index);
+            &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        g_match_setup.sides_08[0].transition_link_1c =
-            &g_player_slot_records[0].input_owner_138;
-        g_match_setup.sides_08[1].transition_link_1c = 0;
+        g_match_setup.sides[0].transition_link =
+            &g_player_slot_records[0].input_owner;
+        g_match_setup.sides[1].transition_link = 0;
         break;
 
     case GAME_MODE_NETWORK_CLIENT:
         g_player_slot_records[0].copy_deck(
-            &g_match_setup.sides_08[0].deck_08, deck_index);
+            &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        match_network_decks()->selected_value_208 =
-            *match_network_decks()->selected_source_200;
-        g_match_setup.sides_08[0].transition_link_1c =
+        match_network_decks()->selected_value =
+            *match_network_decks()->selected_source;
+        g_match_setup.sides[0].transition_link =
             match_network_decks()->deck_1f0;
-        g_match_setup.sides_08[1].transition_link_1c =
+        g_match_setup.sides[1].transition_link =
             match_network_decks()->deck_1f8;
         break;
 
     case GAME_MODE_NETWORK_WATCH:
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        match_network_decks()->selected_value_208 =
-            *match_network_decks()->selected_source_200;
-        g_match_setup.sides_08[0].transition_link_1c =
+        match_network_decks()->selected_value =
+            *match_network_decks()->selected_source;
+        g_match_setup.sides[0].transition_link =
             match_network_decks()->deck_1f0;
-        g_match_setup.sides_08[1].transition_link_1c =
+        g_match_setup.sides[1].transition_link =
             match_network_decks()->deck_1f8;
         break;
 
     case GAME_MODE_NETWORK_SERVER:
         g_player_slot_records[0].copy_deck(
-            &g_match_setup.sides_08[0].deck_08, deck_index);
+            &g_match_setup.sides[0].deck, deck_index);
         g_player_slot_records[1].copy_deck(
-            &g_match_setup.sides_08[1].deck_08,
-            g_match_setup.sides_08[1].character_key_00);
+            &g_match_setup.sides[1].deck,
+            g_match_setup.sides[1].character_key_00);
         g_player_slot_records[0].select_deck(
             g_selected_input_sources[0]);
-        g_match_setup.sides_08[0].transition_link_1c =
-            &g_player_slot_records[0].input_owner_138;
+        g_match_setup.sides[0].transition_link =
+            &g_player_slot_records[0].input_owner;
         if ((unsigned char)*reinterpret_cast<const unsigned short *>(g_selected_input_sources) == 0xff &&
             (unsigned char)(*reinterpret_cast<const unsigned short *>(g_selected_input_sources) >> 8) == 0xfe) {
             g_player_slot_records[1].select_deck(-1);
@@ -111,8 +111,8 @@ unsigned __cdecl prepare_match_runtime_by_mode(int)
             g_player_slot_records[1].select_deck(
                 static_cast<signed char>(*reinterpret_cast<const unsigned short *>(g_selected_input_sources) >> 8));
         }
-        g_match_setup.sides_08[1].transition_link_1c =
-            &g_player_slot_records[1].input_owner_138;
+        g_match_setup.sides[1].transition_link =
+            &g_player_slot_records[1].input_owner;
         break;
 
     default:

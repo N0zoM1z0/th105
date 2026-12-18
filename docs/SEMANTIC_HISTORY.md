@@ -474,3 +474,20 @@ offset from the name when a base-class subobject lays itself out from zero.
 
 Oracles: every game function body is unchanged; the affected units outside
 the game link replay exact.
+
+### Offset suffixes on descriptive member names — 2026-12-18
+
+Question: which offset suffixes only repeat what the layout already says?
+
+954 data members whose stem was already a role (`request_data_078`,
+`connection_worker_13c`, `swap_chain_024`, `outcome_band_94`, packet fields
+such as `opcode_00`) lost the suffix. `scripts/semantic/drop_offset_suffix.py`
+renames a member only when its stem is not a generic storage word, no class
+declaring it has another member of that stem, and the stem does not already
+occur unqualified in a file that uses it. The fighter, object, effect and
+auxiliary-sprite families were left out: their members get the canonical
+per-offset names instead. The names themselves are the earlier sessions'
+evidence-backed choices and were not re-derived in this pass.
+
+Oracles: every game function body is unchanged; the 89 affected units
+outside the game link replay exact.

@@ -8,7 +8,7 @@ namespace th105 {
 
 RenderModeManager::RenderModeManager() : state_0c()
 {
-    state_0c.state_23_14 = 4; // D3DCMP_LESSEQUAL
+    state_0c.state_23 = 4; // D3DCMP_LESSEQUAL
 }
 
 RenderModeManager g_render_mode_manager;
@@ -27,7 +27,7 @@ bool RenderModeManager::begin_frame()
 
 void RenderModeManager::finish_frame()
 {
-    device_04->EndScene();
+    device->EndScene();
     LeaveCriticalSection(
         &g_d3d_backend.critical_section_000.critical_section_04);
 }
@@ -35,12 +35,12 @@ void RenderModeManager::finish_frame()
 void RenderModeManager::prepare_frame()
 {
     g_d3d_backend.device_020->Clear(
-        0, 0, 3, clear_color_30, 1.0f, 0);
+        0, 0, 3, clear_color, 1.0f, 0);
 }
 
 void RenderModeManager::set_state_22(int mode)
 {
-    if (state_0c.state_22_08 == mode)
+    if (state_0c.state_22 == mode)
         return;
     switch (mode) {
     case 1:
@@ -53,7 +53,7 @@ void RenderModeManager::set_state_22(int mode)
         g_d3d_backend.device_020->SetRenderState(22, 3);
         break;
     }
-    state_0c.state_22_08 = mode;
+    state_0c.state_22 = mode;
 }
 
 int RenderModeManager::apply_render_mode(int mode, unsigned char flag)
@@ -77,7 +77,7 @@ int RenderModeManager::apply_render_mode(int mode, unsigned char flag)
             if (state_0c.gate_14_11)
                 g_d3d_backend.device_020->SetRenderState(14, 1);
             g_d3d_backend.device_020->SetRenderState(
-                23, state_0c.state_23_14);
+                23, state_0c.state_23);
             result = g_d3d_backend.device_020->SetRenderState(52, 0);
         }
         break;
@@ -94,7 +94,7 @@ int RenderModeManager::apply_render_mode(int mode, unsigned char flag)
         if (state_0c.gate_14_11)
             g_d3d_backend.device_020->SetRenderState(14, 1);
         g_d3d_backend.device_020->SetRenderState(
-            23, state_0c.state_23_14);
+            23, state_0c.state_23);
         g_d3d_backend.device_020->SetRenderState(56, 5);
         result = g_d3d_backend.device_020->SetRenderState(57, flag);
         break;
@@ -103,7 +103,7 @@ int RenderModeManager::apply_render_mode(int mode, unsigned char flag)
         break;
     }
 
-    state_0c.current_mode_0c = mode;
+    state_0c.current_mode = mode;
     state_0c.mode_flag_1a = flag;
     return result;
 }
@@ -112,26 +112,26 @@ void RenderModeManager::on_device_reset()
 {
     for (int i = 0; i < 8; ++i) {
         g_d3d_backend.device_020->SetTexture(i, 0);
-        g_title_resource_manager.cached_handles_64[i] = 0;
+        g_title_resource_manager.cached_handles[i] = 0;
     }
 
     RenderModeState28 saved = state_0c;
     memset(&state_0c, 0, sizeof(state_0c));
-    reset_flag_2a = 0;
+    reset_flag = 0;
 
     set_pair_state(saved.pair_first_18, saved.pair_second_19);
-    device_04->SetRenderState(7, saved.gate_7_10);
-    device_04->SetRenderState(14, saved.gate_14_11);
+    device->SetRenderState(7, saved.gate_7_10);
+    device->SetRenderState(14, saved.gate_14_11);
     state_0c.gate_7_10 = saved.gate_7_10;
     state_0c.gate_14_11 = saved.gate_14_11;
-    device_04->SetRenderState(23, saved.state_23_14);
-    state_0c.state_23_14 = saved.state_23_14;
+    device->SetRenderState(23, saved.state_23);
+    state_0c.state_23 = saved.state_23;
 
-    set_mode(saved.sampler_mode_04);
-    set_blend_mode(saved.blend_mode_00);
+    set_mode(saved.sampler_mode);
+    set_blend_mode(saved.blend_mode);
 
-    if (state_0c.state_22_08 != saved.state_22_08) {
-        switch (saved.state_22_08) {
+    if (state_0c.state_22 != saved.state_22) {
+        switch (saved.state_22) {
         case 1:
             g_d3d_backend.device_020->SetRenderState(22, 1);
             break;
@@ -142,11 +142,11 @@ void RenderModeManager::on_device_reset()
             g_d3d_backend.device_020->SetRenderState(22, 3);
             break;
         }
-        state_0c.state_22_08 = saved.state_22_08;
+        state_0c.state_22 = saved.state_22;
     }
 
-    device_04->SetRenderState(58, 255);
-    device_04->Clear(0, 0, 4, 0, 1.0f, 0);
+    device->SetRenderState(58, 255);
+    device->Clear(0, 0, 4, 0, 1.0f, 0);
 }
 
 } // namespace th105

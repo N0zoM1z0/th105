@@ -12,7 +12,7 @@ PackageArchiveStore::~PackageArchiveStore()
 {
     // The target clears both containers and count before member destruction.
     names_1c.clear();
-    entries_2c.clear();
+    entries.clear();
     count_38 = 0;
 }
 

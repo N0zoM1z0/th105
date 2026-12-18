@@ -9,12 +9,12 @@ void __cdecl install_menu_object(void *object);
 
 bool CProfileMenu::update_state_two()
 {
-    guides_5a4[4].visible = true;
+    guides[4].visible = true;
     switch (select_profile(&string_518, &string_534)) {
     case 1: {
         const char *profile_path = string_518.c_str();
         PlayerSlotRecord *player =
-            reinterpret_cast<PlayerSlotRecord *>(&base_data_004);
+            reinterpret_cast<PlayerSlotRecord *>(&base_data);
         if (player->load_profile(profile_path)) {
             player->set_profile_color(160, 160, 255);
             CProfileCharacterSelect *menu =
@@ -33,12 +33,12 @@ bool CProfileMenu::update_state_two()
 
 bool CProfileMenu::update_state_three()
 {
-    guides_5a4[4].visible = true;
+    guides[4].visible = true;
     switch (select_profile(&string_518, &string_534)) {
     case 1: {
         const char *profile_path = string_518.c_str();
         PlayerSlotRecord *player =
-            reinterpret_cast<PlayerSlotRecord *>(&base_data_004);
+            reinterpret_cast<PlayerSlotRecord *>(&base_data);
         if (player->load_profile(profile_path)) {
             dispatch_indexed_event(0x28);
             player->set_profile_color(160, 160, 255);

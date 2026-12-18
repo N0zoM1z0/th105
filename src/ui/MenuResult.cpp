@@ -14,45 +14,45 @@ extern "C" th105::CInputManager *g_active_menu_input;
 namespace th105 {
 
 CMenuResult::CMenuResult()
-    : texture_004(0)
+    : texture(0)
 {
     g_scene_mode = 22;
-    design_1050.load(menu_result_design_path);
-    design_1050.bind_object_alt(&selection_1084, 100);
-    selection_1084->enabled = true;
+    design.load(menu_result_design_path);
+    design.bind_object_alt(&selection, 100);
+    selection->enabled = true;
 
-    available_characters_09c.clear();
+    available_characters.clear();
     int character = 0;
     do {
-        if (get_score_data()->primary_available_1c[character] != 0)
-            available_characters_09c.push_back(static_cast<long>(character));
+        if (get_score_data()->primary_available[character] != 0)
+            available_characters.push_back(static_cast<long>(character));
         ++character;
     } while (character < 15);
 
-    character_count_0ac = available_characters_09c.size();
-    selected_character_0c4 = available_characters_09c[0];
+    character_count = available_characters.size();
+    selected_character = available_characters[0];
 
-    int count = character_count_0ac;
+    int count = character_count;
     if (g_active_menu_input != 0)
-        character_cursor_0b0.input_counter = &g_active_menu_input->hold.horizontal;
+        character_cursor.input_counter = &g_active_menu_input->hold.horizontal;
     else
-        character_cursor_0b0.input_counter = 0;
-    character_cursor_0b0.item_count = count;
-    character_cursor_0b0.selection = 0;
-    character_cursor_0b0.window_start = 0;
-    character_cursor_0b0.page_size = 0;
+        character_cursor.input_counter = 0;
+    character_cursor.item_count = count;
+    character_cursor.selection = 0;
+    character_cursor.window_start = 0;
+    character_cursor.page_size = 0;
 
-    std::memset(initialized_1040, 0, sizeof(initialized_1040));
-    guide_10a0.load(11);
-    guide_10a0.visible = true;
+    std::memset(initialized, 0, sizeof(initialized));
+    guide.load(11);
+    guide.visible = true;
     refresh_selected_character();
 }
 
 CMenuResult::~CMenuResult()
 {
-    g_title_resource_manager.release_title_resource_handle(texture_004);
+    g_title_resource_manager.release_title_resource_handle(texture);
 
-    ResultList *list = results_0c8;
+    ResultList *list = results;
     int count = 15;
     do {
         list->shutdown();
@@ -60,42 +60,42 @@ CMenuResult::~CMenuResult()
         --count;
     } while (count != 0);
 
-    design_1050.virtual_cleanup();
+    design.virtual_cleanup();
 }
 
 bool CMenuResult::update()
 {
-    if (results_0c8[selected_character_0c4].item_count() == 0)
+    if (results[selected_character].item_count() == 0)
         return false;
     return update_active();
 }
 
 void CMenuResult::render()
 {
-    if (texture_004 != 0)
-        character_sprite_008.render(-64.0f, 0.0f);
+    if (texture != 0)
+        character_sprite.render(-64.0f, 0.0f);
 
-    const float x = selection_1084->x + 128.0f;
-    const float y = selection_1084->y;
+    const float x = selection->x + 128.0f;
+    const float y = selection->y;
     render_cursor(
         x,
         y + static_cast<float>(
-                result_cursor_108c.selection - result_cursor_108c.window_start) *
+                result_cursor.selection - result_cursor.window_start) *
                 16.0f,
         512.0f);
 
     unsigned int row = 0;
     do {
-        unsigned int index = result_cursor_108c.window_start + row;
-        results_0c8[selected_character_0c4].render_item(
+        unsigned int index = result_cursor.window_start + row;
+        results[selected_character].render_item(
             x,
             y + static_cast<float>(row) * 16.0f,
             index);
         ++row;
     } while (row < 16);
 
-    design_1050.render();
-    guide_10a0.render();
+    design.render();
+    guide.render();
 }
 
 } // namespace th105
