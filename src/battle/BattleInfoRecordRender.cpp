@@ -22,7 +22,7 @@ void BattleInfoRecordF8::render_470710(float shift)
         return;
 
     g_render_mode_manager.set_blend_mode(1);
-    int index = fighter_18->state_55a - 1;
+    int index = fighter_18->hand_count - 1;
     if (index < 0)
         return;
 

@@ -90,9 +90,9 @@ public:
     unsigned char terminal_finalize_4eb;
     unsigned char byte_4ec;
     unsigned char reserved_4ed[0x6b];
-    short counter_558;
-    signed char state_55a;
-    signed char state_55b;
+    short card_gauge;
+    signed char hand_count;
+    signed char hand_size;
     CommonNativeSequenceDeque sequence_controller_55c;
     unsigned char reserved_570[0x13c];
     float peer_component_6ac;
@@ -738,7 +738,7 @@ finish_common_action:
           && sequence_index == 2
           && !terminal_finalize_4eb )
         {
-          if ( state_55a > 0
+          if ( hand_count > 0
             && state_72c == 2
             && sequence_controller_55c[0].record_id_00 >= 248 )
           {
@@ -1144,7 +1144,7 @@ LABEL_357:
         if ( sequence_index == 1 )
         {
           v45 = sequence_time % 15;
-          counter_558 += 15;
+          card_gauge += 15;
           if ( !v45 )
             emit_fighter_effect_433cc0(153, position_x, position_y, static_cast<unsigned char>(facing), 1);
           if ( !(sequence_time % 10) )

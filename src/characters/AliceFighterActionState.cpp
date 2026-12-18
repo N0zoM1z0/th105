@@ -20,8 +20,8 @@ public:
  void dispatch_indexed_event_member(unsigned);
  void dispatch_character_wave_handle(unsigned);
  void emit_fighter_effect_433cc0(int,float,float,unsigned char,int);
- void adjust_counter_482(short,int);
- int add_phase_scaled_counter_558(int);
+ void consume_spirit(short,int);
+ int charge_card_gauge(int);
  void face_opponent_and_flip_horizontal_velocity();
  int spawn_owned_object_via_manager(int,float,float,signed char,int,const void *,int);
  void publish_texture_state(signed char,short);
@@ -210,8 +210,8 @@ namespace th105 {
 #define GATE(x) try_dispatch_directional_action_208_210(x)
 #define EVENT(x) dispatch_indexed_event_member(x)
 #define WAVE(x) dispatch_character_wave_handle(x)
-#define ADJUST(x,y) adjust_counter_482(x,y)
-#define SCALE(x) add_phase_scaled_counter_558(x)
+#define ADJUST(x,y) consume_spirit(x,y)
+#define SCALE(x) charge_card_gauge(x)
 #define EFFECT(n,x,y,d,z) emit_fighter_effect_433cc0(n,x,y,d,z)
 #define SPAWN(n,x,y,d,z,p,c) spawn_owned_object_via_manager(n,x,y,d,z,p,c)
 void AliceFighterActionStateView::dispatch_action_state()
@@ -742,8 +742,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
                     field_73c = static_cast<float>(field_73c + static_cast<double>(0.3f));
                     if (field_73c > 12.0f) field_73c = 12.0f;
-                    if (weather == 0) adjust_counter_482(5, 1);
-                    else adjust_counter_482(10, 1);
+                    if (weather == 0) consume_spirit(5, 1);
+                    else consume_spirit(10, 1);
                     rotation_z = -field_740;
                     if (velocity_x < 0.0) rotation_z = 180.0 - field_740;
                     if (velocity_x < 0.0 && sequence_index == 1) select_sequence(3);
@@ -1593,8 +1593,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(2);
             collision_result = 1;
-            adjust_counter_482(200, 45);
-            add_phase_scaled_counter_558(30);
+            consume_spirit(200, 45);
+            charge_card_gauge(30);
         }
         if (!static_cast<unsigned>(sequence_time)
             && !static_cast<unsigned short>(frame_timer)
@@ -1630,9 +1630,9 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 90.0),
                 facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(2);
-            adjust_counter_482(200, 45);
+            consume_spirit(200, 45);
             collision_result = 1;
-            add_phase_scaled_counter_558(30);
+            charge_card_gauge(30);
         }
         return;
     }
@@ -1752,8 +1752,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 108.0),
                 facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(2);
-            adjust_counter_482(200, 60);
-            add_phase_scaled_counter_558(30);
+            consume_spirit(200, 60);
+            charge_card_gauge(30);
             collision_result = 1;
             return;
         }
@@ -1800,8 +1800,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 3);
             dispatch_character_wave_handle(2);
             collision_result = 1;
-            adjust_counter_482(200, 60);
-            add_phase_scaled_counter_558(30);
+            consume_spirit(200, 60);
+            charge_card_gauge(30);
             return;
         }
         if (!static_cast<unsigned>(sequence_time)
@@ -1853,8 +1853,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     3);
                 dispatch_character_wave_handle(2);
                 collision_result = 1;
-                adjust_counter_482(200, 60);
-                add_phase_scaled_counter_558(30);
+                consume_spirit(200, 60);
+                charge_card_gauge(30);
                 return;
             }
             if (!static_cast<unsigned short>(frame_timer) && static_cast<unsigned short>(frame_index) == 10)
@@ -1987,8 +1987,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 100.0),
                 facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(3);
-            adjust_counter_482(200, 120);
-            add_phase_scaled_counter_558(30);
+            consume_spirit(200, 120);
+            charge_card_gauge(30);
         }
         return;
     }
@@ -2012,8 +2012,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 100.0),
                 facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(3);
-            adjust_counter_482(200, 120);
-            add_phase_scaled_counter_558(30);
+            consume_spirit(200, 120);
+            charge_card_gauge(30);
         }
         return;
     }
@@ -2038,8 +2038,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 100.0),
                 facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(10);
-            adjust_counter_482(200, 120);
-            add_phase_scaled_counter_558(30);
+            consume_spirit(200, 120);
+            charge_card_gauge(30);
         }
         return;
     }
@@ -2063,8 +2063,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                 static_cast<float>(position_y + 100.0),
                 facing_value, 1, spawn_payload, 3);
             dispatch_character_wave_handle(10);
-            adjust_counter_482(200, 120);
-            add_phase_scaled_counter_558(30);
+            consume_spirit(200, 120);
+            charge_card_gauge(30);
         }
         return;
     }
@@ -2104,8 +2104,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     static_cast<float>(position_y + 104.0),
                     facing_value, 1, spawn_payload, 3);
                 dispatch_character_wave_handle(10);
-                adjust_counter_482(200, 120);
-                add_phase_scaled_counter_558(30);
+                consume_spirit(200, 120);
+                charge_card_gauge(30);
             }
         }
         if (!static_cast<unsigned>(sequence_time)
@@ -2150,8 +2150,8 @@ case 5: RESOLVE();velocity_x=-6.0;break;
                     static_cast<float>(position_y + 104.0),
                     facing_value, 1, spawn_payload, 3);
                 dispatch_character_wave_handle(10);
-                adjust_counter_482(200, 120);
-                add_phase_scaled_counter_558(30);
+                consume_spirit(200, 120);
+                charge_card_gauge(30);
             }
         }
         if (!static_cast<unsigned>(sequence_time)

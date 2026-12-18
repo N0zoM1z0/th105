@@ -30,7 +30,7 @@ unsigned char Fighter::rotate_front_spell_sequence_entry_to_back()
         cards.push_back(card);
         unsigned char updated_count = static_cast<unsigned char>(
             sequence_controller_55c.live_count_10);
-        state_55a = static_cast<signed char>(updated_count);
+        hand_count = static_cast<signed char>(updated_count);
         return updated_count;
     }
     return static_cast<unsigned char>(count);

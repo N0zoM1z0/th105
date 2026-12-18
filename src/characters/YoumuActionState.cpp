@@ -40,9 +40,9 @@ public:
     int configure_render_history(int countdown, signed char period, int color_mask);
     void publish_texture_state(signed char texture_index, short duration);
     int spawn_owned_object_via_manager(int object_id, float x, float y, signed char direction, signed char draw_layer, const void *payload, int payload_count);
-    void adjust_counter_482(short amount, int floor_value);
+    void consume_spirit(short amount, int floor_value);
     void advance_secondary_event_effect_cycle();
-    int add_phase_scaled_counter_558(int value);
+    int charge_card_gauge(int value);
     void face_opponent_and_flip_horizontal_velocity();
     unsigned char try_dispatch_directional_action_208_210(int option);
     void copy_action_word_176_to_174();
@@ -125,7 +125,7 @@ public:
     unsigned char pad_4b0[0x8];
     int weather;
     unsigned char pad_4bc[0x14];
-    float field_4d0;
+    float card_gain_multiplier;
     unsigned char pad_4d4[0x134];
     signed char byte_608;
     unsigned char pad_609[0x4c];
@@ -202,7 +202,7 @@ YOUMU_OFFSET(YoumuActionStateView, word_4a8, 0x4a8);
 YOUMU_OFFSET(YoumuActionStateView, word_4ac, 0x4ac);
 YOUMU_OFFSET(YoumuActionStateView, word_4ae, 0x4ae);
 YOUMU_OFFSET(YoumuActionStateView, weather, 0x4b8);
-YOUMU_OFFSET(YoumuActionStateView, field_4d0, 0x4d0);
+YOUMU_OFFSET(YoumuActionStateView, card_gain_multiplier, 0x4d0);
 YOUMU_OFFSET(YoumuActionStateView, byte_608, 0x608);
 YOUMU_OFFSET(YoumuActionStateView, byte_655, 0x655);
 YOUMU_OFFSET(YoumuActionStateView, field_6b4, 0x6b4);
@@ -437,7 +437,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     if (word_7ea > 0)
     {
         if (word_7ec > 0)
-            field_4d0 = 0.0;
+            card_gain_multiplier = 0.0;
         --word_7ea;
         if (health <= 0 || opponent->health <= 0)
             word_7ea = 0;
@@ -1093,8 +1093,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 velocity_x = lookup_orientation_cosine_quantized_abs(field_740) * field_73c;
                 velocity_y = lookup_orientation_sine_quantized_abs(field_740) * field_73c;
                 if (position_y > 680.0 && velocity_y > 0.0) velocity_y = 0.0f;
-                if (weather == 0) adjust_counter_482(6, 1);
-                else adjust_counter_482(12, 1);
+                if (weather == 0) consume_spirit(6, 1);
+                else consume_spirit(12, 1);
                 field_12c = -field_740;
                 if (velocity_x < 0.0) field_12c = 180.0 - field_740;
                 if (velocity_x < 0.0 && sequence_index == 1) select_sequence(3);
@@ -2020,8 +2020,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     LABEL_778:
         if ( !frame_timer && frame_index == 3 )
         {
-            adjust_counter_482(200, 45);
-            add_phase_scaled_counter_558(50);
+            consume_spirit(200, 45);
+            charge_card_gauge(50);
             v495[0] = 35.0;
             v495[1] = 40.0;
             v495[2] = 0.0;
@@ -2051,8 +2051,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     LABEL_790:
         if ( !frame_timer && frame_index == 4 )
         {
-            adjust_counter_482(200, 45);
-            add_phase_scaled_counter_558(50);
+            consume_spirit(200, 45);
+            charge_card_gauge(50);
             v492[0] = -35.0;
             v492[1] = 40.0;
             v492[2] = 0.0;
@@ -2082,8 +2082,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
     LABEL_802:
         if ( !frame_timer && frame_index == 4 )
         {
-            adjust_counter_482(200, 45);
-            add_phase_scaled_counter_558(50);
+            consume_spirit(200, 45);
+            charge_card_gauge(50);
             v493[0] = -120.0;
             v493[1] = 30.0;
             v493[2] = 0.0;
@@ -2121,8 +2121,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
-            adjust_counter_482(200, 45);
-            add_phase_scaled_counter_558(50);
+            consume_spirit(200, 45);
+            charge_card_gauge(50);
             v494[0] = 70.0;
             v494[1] = 30.0;
             v494[2] = 0.0;
@@ -2162,8 +2162,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
-            adjust_counter_482(200, 45);
-            add_phase_scaled_counter_558(50);
+            consume_spirit(200, 45);
+            charge_card_gauge(50);
             v496[0] = 70.0;
             v496[1] = 30.0;
             v496[2] = 0.0;
@@ -2211,10 +2211,10 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             set_action_and_finalize(0);
         if ( sequence_entry(1) )
         {
-            add_phase_scaled_counter_558(50);
+            charge_card_gauge(50);
             byte_7e5 = 1;
             word_7e6 = 1;
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
         }
         return;
     case 411:
@@ -2225,10 +2225,10 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             set_action_and_finalize(0);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
-            add_phase_scaled_counter_558(50);
+            charge_card_gauge(50);
             byte_7e5 = 1;
             word_7e6 = 2;
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
         }
         return;
     case 412:
@@ -2237,10 +2237,10 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             set_action_and_finalize(0);
         if ( !sequence_index && !frame_timer && frame_index == 5 )
         {
-            add_phase_scaled_counter_558(50);
+            charge_card_gauge(50);
             byte_7e5 = 1;
             word_7e6 = 3;
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
         }
         return;
     case 414:
@@ -2265,10 +2265,10 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             set_action_and_finalize(0);
         if ( sequence_entry(1) )
         {
-            add_phase_scaled_counter_558(50);
+            charge_card_gauge(50);
             byte_7e5 = 1;
             word_7e6 = 1;
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
         }
         v73 = sequence_time;
         if ( v73 || frame_timer || frame_index || sequence_index != 4 )
@@ -2313,10 +2313,10 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             set_action_and_finalize(0);
         if ( !sequence_index && !frame_timer && frame_index == 4 )
         {
-            add_phase_scaled_counter_558(50);
+            charge_card_gauge(50);
             byte_7e5 = 1;
             word_7e6 = 2;
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
         }
         if ( sequence_time
             || frame_timer
@@ -2351,10 +2351,10 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             set_action_and_finalize(0);
         if ( sequence_entry(1) )
         {
-            add_phase_scaled_counter_558(50);
+            charge_card_gauge(50);
             byte_7e5 = 1;
             word_7e6 = 3;
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
         }
         v73 = sequence_time;
         if ( !v73 && !frame_timer && !frame_index && sequence_index == 4 )
@@ -2404,8 +2404,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             position_y,
             (unsigned char)facing,
             -1);
-        adjust_counter_482(200, 120);
-        add_phase_scaled_counter_558(50);
+        consume_spirit(200, 120);
+        charge_card_gauge(50);
         return;
     case 501:
         resolve_stage_surface_landing_transition();
@@ -2429,8 +2429,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             position_y,
             (unsigned char)facing,
             -1);
-        adjust_counter_482(200, 120);
-        add_phase_scaled_counter_558(50);
+        consume_spirit(200, 120);
+        charge_card_gauge(50);
         return;
     case 505:
         resolve_stage_surface_landing_transition();
@@ -2458,8 +2458,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             position_y,
             (unsigned char)facing,
             -1);
-        adjust_counter_482(200, 120);
-        add_phase_scaled_counter_558(50);
+        consume_spirit(200, 120);
+        charge_card_gauge(50);
         return;
     case 506:
         resolve_stage_surface_landing_transition();
@@ -2487,8 +2487,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             position_y,
             (unsigned char)facing,
             -1);
-        adjust_counter_482(200, 120);
-        add_phase_scaled_counter_558(50);
+        consume_spirit(200, 120);
+        charge_card_gauge(50);
         return;
     case 510:
     case 511:
@@ -2497,7 +2497,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         if ( sequence_index == 1 || sequence_index == 2 )
         {
             if ( !word_730 )
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
             if ( word_730 % 4 == 0 )
             {
                 dispatch_character_wave_handle(0xDu);
@@ -2560,8 +2560,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         }
         if ( sequence_entry(1) )
         {
-            adjust_counter_482(200, 120);
-            add_phase_scaled_counter_558(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(4u);
             velocity_x = 15.0;
             velocity_y = 15.0;
@@ -2585,8 +2585,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             goto LABEL_1020;
         if ( !sequence_index )
         {
-            adjust_counter_482(200, 120);
-            add_phase_scaled_counter_558(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
             velocity_x = 15.0;
             v85 = (unsigned char)facing;
             v331 = (double)(200 * (char)v85) + position_x;
@@ -2698,8 +2698,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             if ( !frame_timer && frame_index == 2 )
             {
-                adjust_counter_482(200, 120);
-                add_phase_scaled_counter_558(25);
+                consume_spirit(200, 120);
+                charge_card_gauge(25);
                 if ( !(unsigned char)is_y_at_or_below_stage_surface(reinterpret_cast<void *>(opponent)) )
                     remaining_hits = 0;
             }
@@ -2802,8 +2802,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             if ( !frame_timer && frame_index == 2 )
             {
-                adjust_counter_482(200, 120);
-                add_phase_scaled_counter_558(25);
+                consume_spirit(200, 120);
+                charge_card_gauge(25);
                 if ( !(unsigned char)is_y_at_or_below_stage_surface(reinterpret_cast<void *>(opponent)) )
                     remaining_hits = 0;
             }
@@ -2934,8 +2934,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             if ( !frame_timer && frame_index == 2 )
             {
-                adjust_counter_482(200, 120);
-                add_phase_scaled_counter_558(30);
+                consume_spirit(200, 120);
+                charge_card_gauge(30);
                 dispatch_character_wave_handle(0xAu);
             }
             if ( collision_result == 3 )
@@ -2999,8 +2999,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                 if (frame_index >= 6) velocity_x -= 0.5;
                 if (velocity_x < 0.0f) velocity_x = 0.0f;
                 if (!frame_timer && frame_index == 4) {
-                    adjust_counter_482(200, 120);
-                    add_phase_scaled_counter_558(25);
+                    consume_spirit(200, 120);
+                    charge_card_gauge(25);
                     v477[0] = 0.0f; v477[1] = 0.0f; v477[2] = 0.0f;
                     spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, v477, 3);
                     velocity_x = 12.5f;
@@ -3017,7 +3017,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, v484, 3);
                     velocity_x = 12.5f;
                     emit_fighter_effect_433cc0(127, position_x, position_y, facing, -1);
-                    add_phase_scaled_counter_558(25);
+                    charge_card_gauge(25);
                     dispatch_character_wave_handle(5);
                 }
             }
@@ -3036,7 +3036,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     }
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
-                        add_phase_scaled_counter_558(25);
+                        charge_card_gauge(25);
                         v479[0] = 0.0f; v479[1] = 0.0f; v479[2] = 2.0f;
                         spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, v479, 3);
                     }
@@ -3058,7 +3058,7 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
                     }
                     if (!frame_timer && frame_index == 7) {
                         dispatch_character_wave_handle(6);
-                        add_phase_scaled_counter_558(25);
+                        charge_card_gauge(25);
                         v485[0] = 0.0f; v485[1] = 0.0f; v485[2] = 2.0f;
                         spawn_owned_object_via_manager(812, position_x, position_y, facing, 1, v485, 3);
                     }
@@ -3095,8 +3095,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             {
                 if ( frame_index == 5 )
                 {
-                    adjust_counter_482(200, 120);
-                    add_phase_scaled_counter_558(50);
+                    consume_spirit(200, 120);
+                    charge_card_gauge(50);
                     velocity_x = 30.0;
                     dispatch_character_wave_handle(9u);
                     v490[0] = 0.0;
@@ -3154,8 +3154,8 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             {
                 if ( frame_index == 5 )
                 {
-                    adjust_counter_482(200, 120);
-                    add_phase_scaled_counter_558(50);
+                    consume_spirit(200, 120);
+                    charge_card_gauge(50);
                     velocity_x = 30.0;
                     dispatch_character_wave_handle(9u);
                     v491[0] = 0.0;
@@ -3190,9 +3190,9 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
             {
                 byte_7e5 = 1;
                 word_7e6 = 4;
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 collision_result = 1;
-                add_phase_scaled_counter_558(50);
+                charge_card_gauge(50);
             }
         }
         return;
@@ -3208,9 +3208,9 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             byte_7e5 = 1;
             word_7e6 = 5;
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_phase_scaled_counter_558(50);
+            charge_card_gauge(50);
         }
         return;
     case 570:
@@ -3224,9 +3224,9 @@ void YoumuActionStateView::dispatch_action_state_vslot28()
         {
             byte_7e5 = 1;
             word_7e6 = 6;
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_phase_scaled_counter_558(50);
+            charge_card_gauge(50);
         }
         return;
     case 600:

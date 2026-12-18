@@ -48,9 +48,9 @@ public:
     CharacterSpriteResource98 resource_3d0;
     unsigned char reserved_468[0x88];
     CharacterSpellResources spell_data_4f0;
-    short counter_558;
-    signed char state_55a;
-    signed char state_55b;
+    short card_gauge;
+    signed char hand_count;
+    signed char hand_size;
     std::deque<FighterSequenceSlot> sequence_55c;
     CSprite sprite_570;
     unsigned char scalar_table_604[0x20];

@@ -2,7 +2,7 @@
 
 namespace th105 {
 
-void Fighter::adjust_counter_482(short amount, int floor_value)
+void Fighter::consume_spirit(short amount, int floor_value)
 {
     spirit -= amount;
     if (spirit < 0) {

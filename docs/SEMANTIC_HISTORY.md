@@ -265,3 +265,28 @@ differently. The original declares these slots as scalar members.
 Result: reverted. The slots keep scalar declarations; their names remain
 open (each action gives them its own meaning). `compare_game_code.py` now
 also masks calls in code that follows an embedded switch table.
+
+### Card gauge, hand and spirit orbs — 2026-12-18
+
+Question: what do +0x558, +0x55A, +0x55B, +0x4D0 and the spirit helpers do?
+
+Observed:
+- `Fighter::add_card_gauge` (0x0045CED0) adds to +0x558 capped at 500 while
+  +0x55A is below +0x55B, at two thirds of the amount two short of +0x55B and
+  half one short. `reduce_card_gauge` (0x0045D510) subtracts, and when the
+  gauge is short it takes 500 back with one entry of the deque at +0x55C
+  (advancing it) or clears the gauge. `charge_card_gauge` (0x00478DF0) adds
+  the value times +0x4D0, halved with four or more entries and times 0.66
+  with three. Initialization sets +0x55B to the selected card count.
+- `consume_spirit` (0x0046BF30, formerly `adjust_counter_482`) spends spirit
+  and sets the regeneration delay; `crush_spirit_orbs` (formerly
+  `consume_counter_484_steps`) lowers the maximum spirit by 200 per step and
+  clamps the spirit to it, and continuity restores it by 200 over time.
+
+Names: `card_gauge`, `hand_count`, `hand_size`, `card_gain_multiplier`,
+`max_spirit` (the Fighter overlay's last unnamed spirit field),
+`add_card_gauge`, `reduce_card_gauge`, `charge_card_gauge`,
+`consume_spirit`, `crush_spirit_orbs`.
+
+Oracles: every game function body is unchanged; the 39 affected units
+outside the game link replay exact.

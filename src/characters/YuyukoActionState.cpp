@@ -573,7 +573,7 @@ case 400:{
         if(word_730>0) {
             ++word_730;
             if(!sequence_index) {if(word_730%10==1 && word_732<3){
-        collision_result=1;phase_counter(10);float p[3];
+        collision_result=1;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
             p[0]=static_cast<float>(word_734+(word_732+3)*n*5-static_cast<float>(10*(word_732+3)));
             p[1]=1.0f;p[2]=static_cast<float>(word_732);spawn_offset(800,60,160.0,p,3);
@@ -582,7 +582,7 @@ case 400:{
         dispatch_character_wave_handle(1);++word_732;
     }}
             else if(word_730%10==1 && word_732<4){
-        collision_result=1;phase_counter(10);float p[3];
+        collision_result=1;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
             p[0]=static_cast<float>(word_734+(word_732+2)*n*5-static_cast<float>(10*(word_732+2)));
             p[1]=1.0f;p[2]=static_cast<float>(word_732);spawn_offset(800,60,160.0,p,3);
@@ -607,7 +607,7 @@ case 401:{
         if(word_730>0) {
             ++word_730;
             if(!sequence_index) {if(word_730%10==1 && word_732<3){
-        collision_result=1;phase_counter(10);float p[3];
+        collision_result=1;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
             p[0]=static_cast<float>(word_734+(word_732+3)*n*5-static_cast<float>(10*(word_732+3)));
             p[1]=1.0f;p[2]=static_cast<float>(word_732);spawn_offset(800,60,160.0,p,3);
@@ -616,7 +616,7 @@ case 401:{
         dispatch_character_wave_handle(1);++word_732;
     }}
             else if(word_730%10==1 && word_732<3){
-        collision_result=1;phase_counter(10);float p[3];
+        collision_result=1;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
             p[0]=static_cast<float>(word_734+(word_732+2)*n*5-static_cast<float>(10*(word_732+2)));
             p[1]=1.0f;p[2]=static_cast<float>(word_732);spawn_offset(800,60,160.0,p,3);
@@ -649,7 +649,7 @@ case 402:
         ++word_732;
     }
     if(advance())set_action_and_finalize(0);
-    if(!frame_timer){if(frame_index==2)velocity_x=-15.0f;if(!frame_timer && frame_index==3){collision_result=1;counter(200,45);phase_counter(50);word_730=1;dispatch_character_wave_handle(1);}}return;
+    if(!frame_timer){if(frame_index==2)velocity_x=-15.0f;if(!frame_timer && frame_index==3){collision_result=1;counter(200,45);charge_card_gauge(50);word_730=1;dispatch_character_wave_handle(1);}}return;
 case 404:{
         if(sequence_index==2)landing();if(!field_6c0)byte_750=0;
         velocity_y-=acceleration_y;
@@ -661,7 +661,7 @@ case 404:{
         if(word_730>0) {
             ++word_730;
             if(!sequence_index) {if(word_730%10==1 && word_732<3){
-        collision_result=1;phase_counter(10);float p[3];
+        collision_result=1;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
             p[0]=static_cast<float>(word_734+(word_732+3)*n*5-static_cast<float>(10*(word_732+3)));
             p[1]=1.0f;p[2]=static_cast<float>(word_732);spawn_offset(800,60,160.0,p,3);
@@ -670,7 +670,7 @@ case 404:{
         dispatch_character_wave_handle(1);++word_732;
     }}
             else if(word_730%10==1 && word_732<4){
-        collision_result=1;phase_counter(10);float p[3];
+        collision_result=1;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
             p[0]=static_cast<float>(word_734+(word_732+2)*n*5-static_cast<float>(10*(word_732+2)));
             p[1]=1.0f;p[2]=static_cast<float>(word_732);spawn_offset(800,60,160.0,p,3);
@@ -705,7 +705,7 @@ case 406:{
         if(word_730>0) {
             ++word_730;
             if(!sequence_index) {if(word_730%10==1 && word_732<3){
-        collision_result=1;phase_counter(10);float p[3];
+        collision_result=1;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
             p[0]=static_cast<float>(word_734+(word_732+3)*n*5-static_cast<float>(10*(word_732+3)));
             p[1]=1.0f;p[2]=static_cast<float>(word_732);spawn_offset(800,60,160.0,p,3);
@@ -714,7 +714,7 @@ case 406:{
         dispatch_character_wave_handle(1);++word_732;
     }}
             else if(word_730%10==1 && word_732<4){
-        collision_result=1;phase_counter(10);float p[3];
+        collision_result=1;charge_card_gauge(10);float p[3];
         for(n=0;n<5;++n) {
             p[0]=static_cast<float>(word_734+(word_732+2)*n*5-static_cast<float>(10*(word_732+2)));
             p[1]=1.0f;p[2]=static_cast<float>(word_732);spawn_offset(800,60,160.0,p,3);
@@ -750,11 +750,11 @@ case 409: {
 case 410:
     landing();if(!field_6c4)byte_750=0;
     if(!sequence_index && word_730==1) {
-        if(word_732%5==0 && word_734<=5){dispatch_character_wave_handle(2);collision_result=1;phase_counter(10);float p[3]={static_cast<float>(-135-10*word_734),8.0f,1.0f};spawn_offset(801,57,200.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,57,200.0,p,3);++word_734;}
+        if(word_732%5==0 && word_734<=5){dispatch_character_wave_handle(2);collision_result=1;charge_card_gauge(10);float p[3]={static_cast<float>(-135-10*word_734),8.0f,1.0f};spawn_offset(801,57,200.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,57,200.0,p,3);++word_734;}
         ++word_732;
     }
     if(sequence_index==1 && word_730==1) {
-        if(word_732%3==0 && word_734<=8){dispatch_character_wave_handle(2);collision_result=1;phase_counter(10);float p[3]={static_cast<float>(-120-7*word_734),8.0f,1.0f};spawn_offset(801,57,200.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,57,200.0,p,3);++word_734;}
+        if(word_732%3==0 && word_734<=8){dispatch_character_wave_handle(2);collision_result=1;charge_card_gauge(10);float p[3]={static_cast<float>(-120-7*word_734),8.0f,1.0f};spawn_offset(801,57,200.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,57,200.0,p,3);++word_734;}
         ++word_732;
     }
     if(advance())set_action_and_finalize(0);
@@ -764,8 +764,8 @@ case 410:
 case 411:
     landing();if(!field_6c4)byte_750=0;if(advance())set_action_and_finalize(0);
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(0);return;}
-    if(!sequence_index && !frame_timer && frame_index==6){phase_counter(50);dispatch_character_wave_handle(3);collision_result=1;counter(200,60);float p[3]={0.0f,15.0f,3.0f};spawn_offset(801,120,150.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,120,150.0,p,3);}
-    if(sequence_index==1 && !frame_timer && frame_index==4){phase_counter(50);dispatch_character_wave_handle(3);collision_result=1;counter(200,60);float p[3]={0.0f,15.0f,3.0f};spawn_offset(801,120,150.0,p,3);}return;
+    if(!sequence_index && !frame_timer && frame_index==6){charge_card_gauge(50);dispatch_character_wave_handle(3);collision_result=1;counter(200,60);float p[3]={0.0f,15.0f,3.0f};spawn_offset(801,120,150.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,120,150.0,p,3);}
+    if(sequence_index==1 && !frame_timer && frame_index==4){charge_card_gauge(50);dispatch_character_wave_handle(3);collision_result=1;counter(200,60);float p[3]={0.0f,15.0f,3.0f};spawn_offset(801,120,150.0,p,3);}return;
 case 412:
     if(!sequence_index || sequence_index==5)landing();
     if(sequence_index>=1 && sequence_index<=4){velocity_y-=acceleration_y;if(static_cast<unsigned char>(crossed())){zero_motion();position_y=yuyuko_surface(this);select_sequence(5);return;}}
@@ -776,7 +776,7 @@ case 412:
             if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)) {
                 float p[3];
                 for(float n=0.0f;n<6.0f;n=static_cast<float>(n+1.0)) {p[0]=static_cast<float>(n*60.0);p[1]=6.0f;p[2]=1.0f;circle801(p);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;circle801(p);}
-                velocity_y=static_cast<float>(velocity_y*0.25);counter(200,60);phase_counter(30);dispatch_character_wave_handle(3);acceleration_y=0.0f;collision_result=1;
+                velocity_y=static_cast<float>(velocity_y*0.25);counter(200,60);charge_card_gauge(30);dispatch_character_wave_handle(3);acceleration_y=0.0f;collision_result=1;
             }
             if((!sequence_time && !frame_timer && !frame_index && sequence_index==3))acceleration_y=0.3f;
         }
@@ -792,7 +792,7 @@ case 414:{
         if(!field_6c4)byte_750=0;
         if(!sequence_index && word_730==1) {
             if(word_732%5==0 && word_734<=5) {
-                dispatch_character_wave_handle(2);collision_result=1;phase_counter(10);
+                dispatch_character_wave_handle(2);collision_result=1;charge_card_gauge(10);
                 float p[3]={static_cast<float>(-135-10*word_734),8.0f,1.0f};
                 spawn_offset(801,57,200.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,57,200.0,p,3);++word_734;
             }
@@ -800,7 +800,7 @@ case 414:{
         }
         if(sequence_index==1 && word_730==1) {
             if(word_732%3==0 && word_734<=10) {
-                dispatch_character_wave_handle(2);collision_result=1;phase_counter(10);
+                dispatch_character_wave_handle(2);collision_result=1;charge_card_gauge(10);
                 float p[3]={static_cast<float>(-120-7*word_734),8.0f,1.0f};
                 spawn_offset(801,57,200.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,57,200.0,p,3);++word_734;
             }
@@ -832,11 +832,11 @@ case 415:
     if(advance())set_action_and_finalize(0);
     if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(9);return;}
     if(!sequence_index) {
-        if(!frame_timer && frame_index==6){phase_counter(50);dispatch_character_wave_handle(3);collision_result=1;counter(200,60);float p[3]={0.0f,15.0f,3.0f};spawn_offset(801,120,150.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,120,150.0,p,3);}
+        if(!frame_timer && frame_index==6){charge_card_gauge(50);dispatch_character_wave_handle(3);collision_result=1;counter(200,60);float p[3]={0.0f,15.0f,3.0f};spawn_offset(801,120,150.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,120,150.0,p,3);}
         if(!frame_timer && frame_index==15)acceleration_y=0.5f;
     }
     if(sequence_index==1) {
-        if(!frame_timer && frame_index==4){phase_counter(50);dispatch_character_wave_handle(3);collision_result=1;counter(200,60);float p[3]={0.0f,15.0f,3.0f};spawn_offset(801,120,150.0,p,3);}
+        if(!frame_timer && frame_index==4){charge_card_gauge(50);dispatch_character_wave_handle(3);collision_result=1;counter(200,60);float p[3]={0.0f,15.0f,3.0f};spawn_offset(801,120,150.0,p,3);}
         if(!frame_timer && frame_index==13)acceleration_y=0.5f;
     }return;
 case 416:{
@@ -850,7 +850,7 @@ case 416:{
         if(!field_6c4)byte_750=0;
         if(!sequence_index && word_730==1) {
             if(word_732%5==0 && word_734<=5) {
-                dispatch_character_wave_handle(2);collision_result=1;phase_counter(10);
+                dispatch_character_wave_handle(2);collision_result=1;charge_card_gauge(10);
                 float p[3]={static_cast<float>(10*(word_734+12)),8.0f,1.0f};
                 spawn_offset(801,57,200.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,57,200.0,p,3);++word_734;
             }
@@ -858,7 +858,7 @@ case 416:{
         }
         if(sequence_index==1 && word_730==1) {
             if(word_732%3==0 && word_734<=10) {
-                dispatch_character_wave_handle(2);collision_result=1;phase_counter(10);
+                dispatch_character_wave_handle(2);collision_result=1;charge_card_gauge(10);
                 float p[3]={static_cast<float>(7*(-30-word_734)),8.0f,1.0f};
                 spawn_offset(801,57,200.0,p,3);p[0]=0.0f;p[1]=0.0f;p[2]=0.0f;spawn_offset(801,57,200.0,p,3);++word_734;
             }
@@ -869,11 +869,11 @@ case 416:{
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==2)){set_action_and_finalize(9);return;}
         if(!sequence_index) {
             if(!frame_timer && frame_index==5 && byte_750){effect(62,position_x,static_cast<float>(position_y+155.0),static_cast<unsigned char>(facing),1);next_sequence_block();}
-            if(!frame_timer && frame_index==7){word_730=1;counter(200,60);phase_counter(30);}
+            if(!frame_timer && frame_index==7){word_730=1;counter(200,60);charge_card_gauge(30);}
             if(!frame_timer && frame_index==15)acceleration_y=0.5f;
         }
         if(sequence_index==1) {
-            if(!frame_timer && frame_index==3){word_730=1;counter(200,60);phase_counter(30);}
+            if(!frame_timer && frame_index==3){word_730=1;counter(200,60);charge_card_gauge(30);}
             if(!frame_timer && frame_index==13)acceleration_y=0.5f;
         }
 
@@ -1000,7 +1000,7 @@ case 510:{
         landing();skill_index=8;if(word_730==1)arc812_emit(16.0f,12.0,16.0);
         if(advance())set_action_and_finalize(0);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(0);return;}
-        if(!sequence_index && !frame_timer && frame_index==3){phase_counter(50);counter(200,120);dispatch_character_wave_handle(10);word_730=1;}
+        if(!sequence_index && !frame_timer && frame_index==3){charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(10);word_730=1;}
 
     return;
 }
@@ -1008,7 +1008,7 @@ case 511:{
         landing();skill_index=8;if(word_730==1)arc812_emit(30.0f,10.0,20.0);
         if(advance())set_action_and_finalize(0);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(0);return;}
-        if(!sequence_index && !frame_timer && frame_index==3){phase_counter(50);counter(200,120);dispatch_character_wave_handle(10);word_730=1;}
+        if(!sequence_index && !frame_timer && frame_index==3){charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(10);word_730=1;}
 
     return;
 }
@@ -1020,7 +1020,7 @@ case 512:{
         skill_index=8;if(word_730==1)arc812_emit(16.0f,12.0,16.0);
         if(advance())set_action_and_finalize(0);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(9);return;}
-        if(!sequence_index){if(!frame_timer && frame_index==3){phase_counter(50);counter(200,120);dispatch_character_wave_handle(10);word_730=1;}if(!frame_timer && frame_index==11)acceleration_y=0.5f;}
+        if(!sequence_index){if(!frame_timer && frame_index==3){charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(10);word_730=1;}if(!frame_timer && frame_index==11)acceleration_y=0.5f;}
 
     return;
 }
@@ -1032,7 +1032,7 @@ case 513:{
         skill_index=8;if(word_730==1)arc812_emit(30.0f,10.0,20.0);
         if(advance())set_action_and_finalize(0);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(9);return;}
-        if(!sequence_index){if(!frame_timer && frame_index==3){phase_counter(50);counter(200,120);dispatch_character_wave_handle(10);word_730=1;}if(!frame_timer && frame_index==11)acceleration_y=0.5f;}
+        if(!sequence_index){if(!frame_timer && frame_index==3){charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(10);word_730=1;}if(!frame_timer && frame_index==11)acceleration_y=0.5f;}
 
     return;
 }
@@ -1064,10 +1064,10 @@ case 523:{
 }
 case 525:
     landing();skill_index=5;if(advance())set_action_and_finalize(0);if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(0);return;}
-    if(!sequence_index && !frame_timer && frame_index==6){collision_result=1;float p[3]={0.0f,20.0f,12.0f};spawn_offset(816,95,145.0,p,3);p[2]=1.0f;dispatch_character_wave_handle(16);phase_counter(50);counter(200,120);}return;
+    if(!sequence_index && !frame_timer && frame_index==6){collision_result=1;float p[3]={0.0f,20.0f,12.0f};spawn_offset(816,95,145.0,p,3);p[2]=1.0f;dispatch_character_wave_handle(16);charge_card_gauge(50);counter(200,120);}return;
 case 526:
     landing();skill_index=5;if(advance())set_action_and_finalize(0);if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(0);return;}
-    if(!sequence_index && !frame_timer && frame_index==6){collision_result=1;float p[3]={0.0f,20.0f,12.0f};spawn_offset(816,95,145.0,p,3);p[2]=1.0f;dispatch_character_wave_handle(16);phase_counter(50);counter(200,120);}return;
+    if(!sequence_index && !frame_timer && frame_index==6){collision_result=1;float p[3]={0.0f,20.0f,12.0f};spawn_offset(816,95,145.0,p,3);p[2]=1.0f;dispatch_character_wave_handle(16);charge_card_gauge(50);counter(200,120);}return;
 case 540:
     landing();skill_index=2;if(!field_6c0)byte_750=0;if(advance())set_action_and_finalize(0);if((!sequence_time && !frame_timer && !frame_index && sequence_index==1))ring820(4.0f);return;
 case 541:
@@ -1076,7 +1076,7 @@ case 545:{
         landing();skill_index=6;if(!field_6c0)byte_750=0;
         if(advance())set_action_and_finalize(0);
         if(!sequence_time && !frame_timer && !frame_index && sequence_index==1) {
-            phase_counter(50);counter(200,120);dispatch_character_wave_handle(18);collision_result=1;
+            charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(18);collision_result=1;
             float p[3]={0.0f,10.0f,0.0f};spawn_offset(821,55,180.0,p,3);
         }
         if(sequence_index==1){int time=sequence_time;if((time>=24 && !byte_750) || time>=20*(byte_60a+3))next_sequence_block();}
@@ -1087,7 +1087,7 @@ case 546:{
         landing();skill_index=6;if(!field_6c4)byte_750=0;
         if(advance())set_action_and_finalize(0);
         if(!sequence_time && !frame_timer && !frame_index && sequence_index==1) {
-            phase_counter(50);counter(200,120);dispatch_character_wave_handle(18);collision_result=1;
+            charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(18);collision_result=1;
             float p[3]={-90.0f,10.0f,0.0f};spawn_offset(821,55,180.0,p,3);
         }
         if(sequence_index==1){int time=sequence_time;if((time>=24 && !byte_750) || time>=20*(byte_60a+3))next_sequence_block();}
@@ -1110,7 +1110,7 @@ case 560:{
         if(sequence_index==2){decelerate(0.5,false);if(frame_index<=4 && sequence_time%4==0){float p[3]={0.0f,0.0f,0.0f};spawn_offset(825,56,127.0,p,3);}}
         if(advance())set_action_and_finalize(0);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)) {
-            velocity_x=15.0f;counter(200,120);phase_counter(50);dispatch_character_wave_handle(14);
+            velocity_x=15.0f;counter(200,120);charge_card_gauge(50);dispatch_character_wave_handle(14);
             effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
         }
         if(sequence_index==2 && !frame_timer && frame_index==2)dispatch_character_wave_handle(11);
@@ -1133,7 +1133,7 @@ case 561:{
         if(sequence_index==2){decelerate(0.5,false);if(frame_index<=4 && sequence_time%4==0){float p[3]={0.0f,0.0f,0.0f};spawn_offset(825,56,127.0,p,3);}}
         if(advance())set_action_and_finalize(0);
         if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)) {
-            velocity_x=15.0f;dispatch_character_wave_handle(14);counter(200,120);phase_counter(50);
+            velocity_x=15.0f;dispatch_character_wave_handle(14);counter(200,120);charge_card_gauge(50);
             effect(127,position_x,position_y,static_cast<unsigned char>(facing),-1);
         }
         if(sequence_index==2 && !frame_timer && frame_index==2)dispatch_character_wave_handle(11);
@@ -1147,7 +1147,7 @@ case 562: {
     if(sequence_index<2 && !field_6c4)byte_750=0;
     if(word_730>0 && (sequence_index==2 || sequence_index==3)) {
         if(word_730%4==1) {
-            phase_counter(10);collision_result=1;
+            charge_card_gauge(10);collision_result=1;
             float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(signed_facing()));
             word_734=static_cast<short>(-static_cast<short>(static_cast<int>(yuyuko_atan(peer()->position_y-position_y,dx))));
             if(word_734<-10)word_734=-10;if(word_734>10)word_734=10;
@@ -1174,7 +1174,7 @@ case 565:{
         if(advance())set_action_and_finalize(0);
         if(!frame_timer) {
             if(frame_index==1)velocity_x=-20.0f;
-            if(!frame_timer && frame_index==2){dispatch_character_wave_handle(17);counter(200,120);phase_counter(50);petal826(45,26.0);}
+            if(!frame_timer && frame_index==2){dispatch_character_wave_handle(17);counter(200,120);charge_card_gauge(50);petal826(45,26.0);}
             if(!frame_timer && frame_index==3)petal826(58,217.0);
             if(!frame_timer && frame_index==4)petal826(5,266.0);
             if(!frame_timer && frame_index==5)petal826(-64,234.0);
@@ -1189,7 +1189,7 @@ case 566:{
         if(advance())set_action_and_finalize(0);
         if(!frame_timer) {
             if(frame_index==1)velocity_x=-20.0f;
-            if(!frame_timer && frame_index==2){dispatch_character_wave_handle(17);counter(200,120);phase_counter(50);petal826(45,26.0);}
+            if(!frame_timer && frame_index==2){dispatch_character_wave_handle(17);counter(200,120);charge_card_gauge(50);petal826(45,26.0);}
             if(!frame_timer && frame_index==3)petal826(58,217.0);
             if(!frame_timer && frame_index==4)petal826(5,266.0);
             if(!frame_timer && frame_index==5)petal826(-64,234.0);
@@ -1203,7 +1203,7 @@ case 567:
     skill_index=7;velocity_x=static_cast<float>(velocity_x+0.5);if(velocity_x>0.0f)velocity_x=0.0f;
     if(advance())set_action_and_finalize(0);if((!sequence_time && !frame_timer && !frame_index && sequence_index==1)){set_action_and_finalize(9);return;}
     if(!sequence_index) {
-        if(!frame_timer && frame_index==2){velocity_x=-20.0f;velocity_y=10.0f;acceleration_y=0.35f;dispatch_character_wave_handle(17);counter(200,120);phase_counter(50);petal826(80,40.0);}
+        if(!frame_timer && frame_index==2){velocity_x=-20.0f;velocity_y=10.0f;acceleration_y=0.35f;dispatch_character_wave_handle(17);counter(200,120);charge_card_gauge(50);petal826(80,40.0);}
         if(!frame_timer && frame_index==3)petal826(95,230.0);
         if(!frame_timer && frame_index==4)petal826(20,290.0);
         if(!frame_timer && frame_index==5)petal826(-80,250.0);

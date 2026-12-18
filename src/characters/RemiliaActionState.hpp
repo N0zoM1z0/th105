@@ -40,7 +40,7 @@ public:
     int spawn(int, float, float, signed char, signed char, const void *, int);
     void effect(int, float, float, unsigned char, int);
     void counter(short, int);
-    int phase_counter(int);
+    int charge_card_gauge(int);
     void texture(signed char, short);
     void finalize(int);
     void copy_health();
@@ -236,7 +236,7 @@ public:
     __forceinline void shot800(float low, float high, int count, int range, double bias, double speed, int x, double y, bool air) {
         collision_result = 1; aim800(low, high); counter(200, 45);
         if (air) { velocity_x = -4.0f; velocity_y = 9.0f; acceleration_y = 0.65f; }
-        phase_counter(30); dispatch_character_wave_handle(0); fan800(count, range, bias, speed, x, y);
+        charge_card_gauge(30); dispatch_character_wave_handle(0); fan800(count, range, bias, speed, x, y);
     }
     __forceinline void air800(float low, float high, int x, double y) {
         if (sequence_index == 2) landing();
@@ -255,7 +255,7 @@ public:
         float p[3] = {angle, speed, 0.0f}; spawn_offset(801, x, y, p, 3); dispatch_character_wave_handle(1);
     }
     __forceinline void start801(int x, double y, float angle) {
-        collision_result = 1; counter(200, 60); phase_counter(50); packet801(angle, 12.0f, x, y);
+        collision_result = 1; counter(200, 60); charge_card_gauge(50); packet801(angle, 12.0f, x, y);
     }
     __forceinline void ring810() {
         float p[3]; p[2] = 0.0f; p[1] = 30.0f;
@@ -265,7 +265,7 @@ public:
         float p[3] = {0.0f, 0.0f, mode}; spawn(811, position_x, position_y, facing, 1, p, 3);
     }
     __forceinline void ring815(float speed, bool charged) {
-        dispatch_character_wave_handle(11); collision_result = 1; counter(200, 120); phase_counter(50);
+        dispatch_character_wave_handle(11); collision_result = 1; counter(200, 120); charge_card_gauge(50);
         switch (byte_605) { case 0: field_740 = charged ? 5.0f : 3.0f; break; case 1: case 2: case 3: field_740 = charged ? 6.0f : 4.0f; break; case 4: field_740 = charged ? 7.0f : 5.0f; break; }
         float p[4]; for (float n = 0.0f; static_cast<double>(n) < field_740; n = static_cast<float>(n + 1.0)) { p[0] = static_cast<float>(360.0 * n / field_740); p[1] = speed; p[2] = 0.0f; p[3] = static_cast<float>(n * 5.0 + 60.0); spawn_offset(815, 40, 102.0, p, 4); }
         p[2] = 2.0f; spawn_offset(815, 40, 102.0, p, 3); p[2] = 3.0f; spawn_offset(815, 40, 102.0, p, 3);
@@ -281,10 +281,10 @@ public:
     __forceinline void ground816(int &control) {
         landing(); skill_index = 5; if (!control) byte_750 = 0;
         if (sequence_index == 2 && (sequence_time >= 10 * (byte_609 + 1) || !byte_750)) { next_sequence_block(); return; }
-        if (advance()) set_action_and_finalize(0); if (entry(1)) { float p[4] = {0.0f, 0.0f, 0.0f, 0.0f}; spawn_offset(816, 20, 100.0, p, 4); p[2] = 1.0f; spawn_offset(816, 20, 100.0, p, 4); dispatch_character_wave_handle(16); counter(200, 120); phase_counter(50); }
+        if (advance()) set_action_and_finalize(0); if (entry(1)) { float p[4] = {0.0f, 0.0f, 0.0f, 0.0f}; spawn_offset(816, 20, 100.0, p, 4); p[2] = 1.0f; spawn_offset(816, 20, 100.0, p, 4); dispatch_character_wave_handle(16); counter(200, 120); charge_card_gauge(50); }
     }
     __forceinline void fan817(double offset, bool charged) {
-        collision_result = 1; counter(200, 120); dispatch_character_wave_handle(20); phase_counter(50); aim800(-15.0f, 0.0f);
+        collision_result = 1; counter(200, 120); dispatch_character_wave_handle(20); charge_card_gauge(50); aim800(-15.0f, 0.0f);
         float p[3];
         if (charged) {
             for (float n = 0.0f; n < 6.0f; n = static_cast<float>(n + 1.0)) {
@@ -314,7 +314,7 @@ public:
     }
     __forceinline void ground821(float angle) {
         landing(); skill_index = 6; if (advance()) set_action_and_finalize(0);
-        if (!sequence_index && !frame_timer && frame_index == 2) { phase_counter(50); counter(200, 120); collision_result = 1; float p[3] = {angle, 20.0f, 4.0f}; if (byte_60a <= 3) p[2] = 3.0f; if (byte_60a <= 1) p[2] = 0.0f; spawn_offset(821, 110, 227.0, p, 3);
+        if (!sequence_index && !frame_timer && frame_index == 2) { charge_card_gauge(50); counter(200, 120); collision_result = 1; float p[3] = {angle, 20.0f, 4.0f}; if (byte_60a <= 3) p[2] = 3.0f; if (byte_60a <= 1) p[2] = 0.0f; spawn_offset(821, 110, 227.0, p, 3);
             p[0] = 0.0f; p[1] = 0.5f; p[2] = 2.0f; spawn(821, static_cast<float>(80 * facing + static_cast<double>(position_x)), position_y, facing, -1, p, 3); dispatch_character_wave_handle(23); }
     }
     __forceinline void diving826(float vx) {
@@ -346,7 +346,7 @@ public:
         skill_index = 7; if (advance()) set_action_and_finalize(0);
         if (entry(1)) { counter(200, 120); dispatch_character_wave_handle(13); velocity_x = vx; velocity_y = static_cast<float>((700.0 - position_y) * static_cast<double>(0.05f)); }
         if (entry(2)) zero_motion();
-        if (entry(3)) { float p[3] = {0.0f, 0.0f, 2.0f}; spawn(826, position_x, position_y, facing, 1, p, 3); velocity_y = -50.0f; phase_counter(50); }
+        if (entry(3)) { float p[3] = {0.0f, 0.0f, 2.0f}; spawn(826, position_x, position_y, facing, 1, p, 3); velocity_y = -50.0f; charge_card_gauge(50); }
     }
     __forceinline void spell_flash(int xoff, double height, int outcome) {
         pending_time_stop = 40; event(23);

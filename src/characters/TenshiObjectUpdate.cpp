@@ -2390,7 +2390,7 @@ void TenshiObjectUpdateView::update_action_state()
                         fill_x = static_cast<float>(sequence_index*160);
                         surface_130.fill_stage_surface_range(fill_x, 159.0+fill_x, 0);
                         velocity_y = position_y = 0;
-                        if (owner_character->byte_55a == 1) {
+                        if (owner_character->hand_count == 1) {
                             if (*owner_character->slots_55c.subscript(0) >= 16 && *owner_character->slots_55c.subscript(0) <= 19 && g_battle_stage == 5) {
                                 word_36c = 1;
                                 return;

@@ -848,8 +848,8 @@ LINK_ALIASES = (
      '?resolve_attack_candidate_against_fighter@CollisionContext@th105@@QAEXPAUAttackCandidate@2@PAUFighter@2@@Z'),  # 0x0046DA10
     ('?resolve_group_b_object_clash@ClashContext@th105@@QAEXPAX0@Z',
      '?resolve_group_b_object_clash@CollisionContext@th105@@QAEXPAUCollisionObject@2@0@Z'),  # 0x0046CA80
-    ('?apply_deferred_counter_558@PhaseFighter@th105@@QAEXF@Z',
-     '?apply_deferred_counter_558@Fighter@th105@@QAEXF@Z'),  # 0x0045D510
+    ('?reduce_card_gauge@PhaseFighter@th105@@QAEXF@Z',
+     '?reduce_card_gauge@Fighter@th105@@QAEXF@Z'),  # 0x0045D510
     ('?process_fighter_transient_status@th105@@YIXPAX@Z',
      '?process_fighter_transient_status@th105@@YIXPAUFighter@1@@Z'),  # 0x0045E3D0
     ('?step@FighterEmbeddedState3d0@th105@@QAEXXZ',
@@ -1947,28 +1947,28 @@ LINK_ALIASES = (
         '?update_common_action_state@ReimuActionStatePreludeView@th105@@QAEXXZ',
         '?update_common_action_state@YoumuActionStateView@th105@@QAEXXZ',
     )),
-    *((view, '?add_scaled_counter@FighterScaledCounterView@th105@@QAEHH@Z') for view in (  # 0x00478DF0
-        '?add_phase_scaled_counter_558@AliceFighterActionStateView@th105@@QAEHH@Z',
-        '?add_phase_scaled_counter_558@IkuActionStateView@th105@@QAEHH@Z',
-        '?add_phase_scaled_counter_558@YoumuActionStateView@th105@@QAEHH@Z',
-        '?add_scaled_counter@ReimuActionStatePreludeView@th105@@QAEHH@Z',
-        '?phase_counter@AyaActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@KomachiActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@MarisaActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@PatchouliActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@RemiliaActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@SakuyaActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@SuikaActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@TenshiActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@UdongeActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@YukariActionStateView@th105@@QAEHH@Z',
-        '?phase_counter@YuyukoActionStateView@th105@@QAEHH@Z',
+    *((view, '?charge_card_gauge@FighterScaledCounterView@th105@@QAEHH@Z') for view in (  # 0x00478DF0
+        '?charge_card_gauge@AliceFighterActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@IkuActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@YoumuActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@ReimuActionStatePreludeView@th105@@QAEHH@Z',
+        '?charge_card_gauge@AyaActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@KomachiActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@MarisaActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@PatchouliActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@RemiliaActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@SakuyaActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@SuikaActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@TenshiActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@UdongeActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@YukariActionStateView@th105@@QAEHH@Z',
+        '?charge_card_gauge@YuyukoActionStateView@th105@@QAEHH@Z',
     )),
-    *((view, '?adjust_counter_482@Fighter@th105@@QAEXFH@Z') for view in (  # 0x0046BF30
-        '?adjust_counter_482@AliceFighterActionStateView@th105@@QAEXFH@Z',
-        '?adjust_counter_482@IkuActionStateView@th105@@QAEXFH@Z',
-        '?adjust_counter_482@ReimuActionStatePreludeView@th105@@QAEXFH@Z',
-        '?adjust_counter_482@YoumuActionStateView@th105@@QAEXFH@Z',
+    *((view, '?consume_spirit@Fighter@th105@@QAEXFH@Z') for view in (  # 0x0046BF30
+        '?consume_spirit@AliceFighterActionStateView@th105@@QAEXFH@Z',
+        '?consume_spirit@IkuActionStateView@th105@@QAEXFH@Z',
+        '?consume_spirit@ReimuActionStatePreludeView@th105@@QAEXFH@Z',
+        '?consume_spirit@YoumuActionStateView@th105@@QAEXFH@Z',
         '?counter@AyaActionStateView@th105@@QAEXFH@Z',
         '?counter@KomachiActionStateView@th105@@QAEXFH@Z',
         '?counter@MarisaActionStateView@th105@@QAEXFH@Z',
@@ -2295,7 +2295,7 @@ LINK_ALIASES = (
     ('?sakuya_state_13c_in_32_95@th105@@YI_NPAVSakuyaActionStateView@1@@Z',
      '?is_state_13c_in_32_95@th105@@YI_NPAUFighter@1@@Z'),  # 0x0045E0E0
     ('?consume_steps@SuikaActionStateView@th105@@QAEXC@Z',
-     '?consume_counter_484_steps@Fighter@th105@@QAEXD@Z'),  # 0x0045B260
+     '?crush_spirit_orbs@Fighter@th105@@QAEXD@Z'),  # 0x0045B260
     ('?suika_sine_int@th105@@YAMH@Z',
      '?lookup_orientation_sine@th105@@YAMH@Z'),  # 0x00406480
     ('?tenshi_bgm_volume@th105@@YAXHH@Z',
@@ -2318,8 +2318,8 @@ LINK_ALIASES = (
      '?reset_action_visual_state@UdongeActionVisualStateView@th105@@QAEHXZ'),  # 0x005D06D0
     ('?udonge_tangent@th105@@YAMM@Z',
      '?lookup_orientation_tangent@th105@@YAMM@Z'),  # 0x00406430
-    ('?apply_deferred_counter_558@UdongeUpdateOwnerView@th105@@QAEXF@Z',
-     '?apply_deferred_counter_558@Fighter@th105@@QAEXF@Z'),  # 0x0045D510
+    ('?reduce_card_gauge@UdongeUpdateOwnerView@th105@@QAEXF@Z',
+     '?reduce_card_gauge@Fighter@th105@@QAEXF@Z'),  # 0x0045D510
     ('?configure_render_history@YoumuActionStateView@th105@@QAEHHCH@Z',
      '?configure_render_history@FighterRenderHistoryConfigView@th105@@QAEHHCH@Z'),  # 0x0045E920
     ('?apply_owner_record@YoumuObjectUpdateView@th105@@QAEEI@Z',

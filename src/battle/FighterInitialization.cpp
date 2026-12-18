@@ -168,8 +168,8 @@ void Fighter::initialize_fighter_battle_state()
     store_byte(this, 0x47f, 0);
     store_byte(this, 0x480, 0);
     store_word(this, 0x4b4, 0);
-    counter_558 = 0;
-    unknown_484 = 1000;
+    card_gauge = 0;
+    max_spirit = 1000;
     spirit = 1000;
     spirit_regen_delay = 0;
     combo_rate = 1.0f;
@@ -185,7 +185,7 @@ void Fighter::initialize_fighter_battle_state()
     gate_4e4 = 0;
     source_modifier_4cc = 1.0f;
     unknown_4e5 = 0;
-    factor_4d0 = 1.0f;
+    card_gain_multiplier = 1.0f;
     gate_4e6 = 0;
     unknown_4e7 = 0;
     factor_4d4 = 0.0f;
@@ -221,11 +221,11 @@ void Fighter::initialize_fighter_battle_state()
     if (state_72c == 2) {
         SpellDataOwner *lookup = &spell_lookup_4f0;
         lookup->set_sequence_mode(0);
-        state_55b = static_cast<signed char>(
+        hand_size = static_cast<signed char>(
             spell_lookup_4f0.selection_ids_34.size());
-        state_55a = 0;
+        hand_count = 0;
         reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
-        for (int i = 0; i < state_55b; ++i) {
+        for (int i = 0; i < hand_size; ++i) {
             prepare_next_spell_sequence_entry();
         }
 
@@ -255,8 +255,8 @@ void Fighter::initialize_fighter_battle_state()
     }
 
     spell_lookup_4f0.set_sequence_mode(1);
-    state_55b = 5;
-    state_55a = 0;
+    hand_size = 5;
+    hand_count = 0;
     reinterpret_cast<FighterSequenceDeque *>(&sequence_controller_55c)->clear();
     store_byte(this, 0x6a2, 0);
     statistic_candidate_64c = -1;

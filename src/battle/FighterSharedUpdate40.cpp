@@ -54,7 +54,7 @@ struct FighterSharedUpdate40View {
     float threshold_scale_4c4;
     float source_modifier_4c8;
     float source_modifier_4cc;
-    float factor_4d0;
+    float card_gain_multiplier;
     float factor_4d4;
     float scale_4d8;
     unsigned char unknown_4dc[8];
@@ -218,7 +218,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
         state_flags_754[4] = 1;
     }
 
-    factor_4d0 = 1.0f;
+    card_gain_multiplier = 1.0f;
     gate_4e4 = 0;
     attack_multiplier = 1.0f;
     unknown_4e5 = 0;
@@ -241,7 +241,7 @@ void FighterSharedUpdate40View::update_shared_state_40()
         return;
 
     case 2:
-        factor_4d0 = 2.0f;
+        card_gain_multiplier = 2.0f;
         return;
 
     case 3:

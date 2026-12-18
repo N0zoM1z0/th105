@@ -45,7 +45,7 @@ void PracticeBattlePolicyView::update_428260()
         }
         if(is_state_13c_below_32(fighters[0])) {
             fighters[0]->health=fighters[0]->max_health;
-            fighters[0]->unknown_484=1000;
+            fighters[0]->max_spirit=1000;
             fighters[0]->spirit=1000;
             fighters[0]->spirit_regen_delay=0;
             fighters[0]->accumulated_counter_488=0;
@@ -55,7 +55,7 @@ void PracticeBattlePolicyView::update_428260()
             int spirit=g_battle_input_gate->spirit_14*1000/5;
             if(fighters[1]->spirit<spirit)spirit=fighters[1]->spirit;
             fighters[1]->spirit=static_cast<short>(spirit);
-            fighters[1]->unknown_484=1000;
+            fighters[1]->max_spirit=1000;
             fighters[1]->accumulated_counter_488=0;
         }
         int mode;
@@ -87,7 +87,7 @@ void PracticeBattlePolicyView::update_428260()
             if(!is_state_13c_in_32_95(fighter))
                 fighter->health=fighter->max_health;
             if(is_state_13c_below_32(fighter)) {
-                fighter->unknown_484=1000;
+                fighter->max_spirit=1000;
                 fighter->spirit=1000;
                 fighter->spirit_regen_delay=0;
                 fighter->accumulated_counter_488=0;

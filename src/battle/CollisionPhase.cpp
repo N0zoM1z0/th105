@@ -43,7 +43,7 @@ struct PhaseFighter {
     unsigned char state_4e9, state_4ea;
     unsigned char unknown_4eb[0x16d];
     PhaseManager *manager_658;
-    void apply_deferred_counter_558(short amount);
+    void reduce_card_gauge(short amount);
     void add_health(short amount);
 };
 struct CollisionPhase {
@@ -129,7 +129,7 @@ void CollisionPhase::run_attack_projectile_collision_phase()
         if (deferred_74[slot]!=0 && fighters[slot]->health>0)
             fighters[slot]->add_health(static_cast<short>(deferred_74[slot]));
         if (deferred_7c[slot]!=0)
-            fighters[slot]->apply_deferred_counter_558(static_cast<short>(deferred_7c[slot]));
+            fighters[slot]->reduce_card_gauge(static_cast<short>(deferred_7c[slot]));
     }
 
 }

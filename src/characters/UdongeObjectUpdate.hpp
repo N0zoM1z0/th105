@@ -20,7 +20,7 @@ public:
     virtual int set_action(short action);
 
     void dispatch_character_wave_handle(unsigned index);
-    void apply_deferred_counter_558(short value);
+    void reduce_card_gauge(short value);
 
     unsigned char pad_004[0xe8];
     float position_x;

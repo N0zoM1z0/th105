@@ -26,7 +26,7 @@ void Fighter::dispatch_indexed_sequence_window_45c8b0(
 {
     (void)outcome;
 
-    if (state_55a == 0)
+    if (hand_count == 0)
         return;
 
     FighterSequenceDeque &sequence =
@@ -60,7 +60,7 @@ void Fighter::dispatch_indexed_sequence_window_45c8b0(
         iterator = sequence.erase(iterator);
     }
 
-    state_55a = static_cast<signed char>(sequence_controller_55c.live_count_10);
+    hand_count = static_cast<signed char>(sequence_controller_55c.live_count_10);
 }
 
 } // namespace th105

@@ -44,7 +44,7 @@ public:
     unsigned char unknown_480[0xa];
     short pending_time_stop;
     unsigned char unknown_48c[0xce];
-    signed char field_55a;
+    signed char hand_count;
     unsigned char unknown_55b[0xc9];
     // Four card rows share the alternatives in each column.
     signed char skill_levels_624[4][4];
@@ -112,7 +112,7 @@ typedef char CheckCommonActionEntryView_field_47f[
 typedef char CheckCommonActionEntryView_field_48a[
     offsetof(CommonActionEntryView, pending_time_stop) == 0x48a ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_55a[
-    offsetof(CommonActionEntryView, field_55a) == 0x55a ? 1 : -1];
+    offsetof(CommonActionEntryView, hand_count) == 0x55a ? 1 : -1];
 typedef char CheckCommonActionEntryView_skill_levels_624[
     offsetof(CommonActionEntryView, skill_levels_624) == 0x624 ? 1 : -1];
 typedef char CheckCommonActionEntryView_field_6b4[

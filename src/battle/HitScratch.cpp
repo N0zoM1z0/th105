@@ -34,23 +34,23 @@ void CollisionContext::reset_hit_exchange_scratch(
     ].reset_info_manager_indexed_entry();
 }
 
-void Fighter::consume_counter_484_steps(char count)
+void Fighter::crush_spirit_orbs(char count)
 {
     int requested_steps = static_cast<int>(count);
     int completed_steps = 0;
 
     if (requested_steps > 0) {
         do {
-            if (unknown_484 <= 0) {
+            if (max_spirit <= 0) {
                 return;
             }
 
-            unknown_484 -= 200;
-            if (unknown_484 < 0) {
-                unknown_484 = 0;
+            max_spirit -= 200;
+            if (max_spirit < 0) {
+                max_spirit = 0;
             }
 
-            spirit = unknown_484;
+            spirit = max_spirit;
             spirit_regen_delay = 0;
 
             InfoManagerCounterView *manager =
@@ -59,7 +59,7 @@ void Fighter::consume_counter_484_steps(char count)
                 manager,
                 1,
                 player_index,
-                unknown_484 / 200);
+                max_spirit / 200);
 
             ++completed_steps;
         } while (completed_steps < requested_steps);

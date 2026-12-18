@@ -1856,9 +1856,9 @@ void ReimuActionStatePreludeView::run_action_dispatch_root()
             if (field_73c > 10.0f)
                 field_73c = 10.0f;
             if (weather == 0)
-                adjust_counter_482(5, 1);
+                consume_spirit(5, 1);
             else
-                adjust_counter_482(10, 1);
+                consume_spirit(10, 1);
             rotation_z = -field_740;
             if (velocity_x < 0.0f)
                 rotation_z = static_cast<float>(180.0 - field_740);
@@ -2734,11 +2734,11 @@ reimu_action_320_advance:
                 if (word_730 % 3 == 1 && word_732 < 5) {
                     collision_result = 1;
                     if (aerial)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     if (word_732 == 0)
-                        adjust_counter_482(200, 45);
+                        consume_spirit(200, 45);
                     if (400 == 401)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     const int x_offset = 400 == 400 ? 114
                         : 400 == 401 ? 90 : 400 == 404 ? 83 : 67;
                     const double y_offset = 400 == 400 ? 96.0
@@ -2746,7 +2746,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((word_732 - 2) * 5 + word_734), 15.0f, 0.0f};
                     if (400 == 400)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     spawn_owned_object_via_manager(800,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
@@ -2758,11 +2758,11 @@ reimu_action_320_advance:
                 if (word_730 % 3 == 1 && word_732 < 5) {
                     collision_result = 1;
                     if (aerial)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     if (word_732 == 0)
-                        adjust_counter_482(200, 45);
+                        consume_spirit(200, 45);
                     if (400 == 401)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     const int x_offset = 400 == 400 ? 114
                         : 400 == 401 ? 90 : 400 == 404 ? 83 : 67;
                     const double y_offset = 400 == 400 ? 96.0
@@ -2770,7 +2770,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((word_732 - 2) * 5 + word_734), 15.0f, 0.0f};
                     if (400 == 400)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     { int count = 0; do {
                         parameters[0] = static_cast<float>(
                             random_receiver_004()->selector_random_range(0, 30) + word_734 - 15);
@@ -2875,11 +2875,11 @@ reimu_action_320_advance:
                 if (word_730 % 3 == 1 && word_732 < 5) {
                     collision_result = 1;
                     if (aerial)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     if (word_732 == 0)
-                        adjust_counter_482(200, 45);
+                        consume_spirit(200, 45);
                     if (401 == 401)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     const int x_offset = 401 == 400 ? 114
                         : 401 == 401 ? 90 : 401 == 404 ? 83 : 67;
                     const double y_offset = 401 == 400 ? 96.0
@@ -2887,7 +2887,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((word_732 - 2) * 5 + word_734), 15.0f, 0.0f};
                     if (401 == 400)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     spawn_owned_object_via_manager(800,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
@@ -2899,11 +2899,11 @@ reimu_action_320_advance:
                 if (word_730 % 3 == 1 && word_732 < 5) {
                     collision_result = 1;
                     if (aerial)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     if (word_732 == 0)
-                        adjust_counter_482(200, 45);
+                        consume_spirit(200, 45);
                     if (401 == 401)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     const int x_offset = 401 == 400 ? 114
                         : 401 == 401 ? 90 : 401 == 404 ? 83 : 67;
                     const double y_offset = 401 == 400 ? 96.0
@@ -2911,7 +2911,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((word_732 - 2) * 5 + word_734), 15.0f, 0.0f};
                     if (401 == 400)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     { int count = 0; do {
                         parameters[0] = static_cast<float>(
                             random_receiver_004()->selector_random_range(0, 30) + word_734 - 15);
@@ -3008,7 +3008,7 @@ reimu_action_320_advance:
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 2) {
             collision_result = 1;
-            add_scaled_counter(30);
+            charge_card_gauge(30);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(807,
                 static_cast<float>(static_cast<float>(facing * 94) + position_x),
@@ -3018,7 +3018,7 @@ reimu_action_320_advance:
                 static_cast<float>(static_cast<float>(facing * 94) + position_x),
                 position_y, static_cast<unsigned char>(facing), 1, parameters, 3);
             dispatch_character_wave_handle(1);
-            adjust_counter_482(200, 45);
+            consume_spirit(200, 45);
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 4)
@@ -3048,11 +3048,11 @@ reimu_action_320_advance:
                 if (word_730 % 3 == 1 && word_732 < 5) {
                     collision_result = 1;
                     if (aerial)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     if (word_732 == 0)
-                        adjust_counter_482(200, 45);
+                        consume_spirit(200, 45);
                     if (404 == 401)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     const int x_offset = 404 == 400 ? 114
                         : 404 == 401 ? 90 : 404 == 404 ? 83 : 67;
                     const double y_offset = 404 == 400 ? 96.0
@@ -3060,7 +3060,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((word_732 - 2) * 5 + word_734), 15.0f, 0.0f};
                     if (404 == 400)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     spawn_owned_object_via_manager(800,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
@@ -3072,11 +3072,11 @@ reimu_action_320_advance:
                 if (word_730 % 3 == 1 && word_732 < 5) {
                     collision_result = 1;
                     if (aerial)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     if (word_732 == 0)
-                        adjust_counter_482(200, 45);
+                        consume_spirit(200, 45);
                     if (404 == 401)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     const int x_offset = 404 == 400 ? 114
                         : 404 == 401 ? 90 : 404 == 404 ? 83 : 67;
                     const double y_offset = 404 == 400 ? 96.0
@@ -3084,7 +3084,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((word_732 - 2) * 5 + word_734), 15.0f, 0.0f};
                     if (404 == 400)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     { int count = 0; do {
                         parameters[0] = static_cast<float>(
                             random_receiver_004()->selector_random_range(0, 30) + word_734 - 15);
@@ -3189,11 +3189,11 @@ reimu_action_320_advance:
                 if (word_730 % 3 == 1 && word_732 < 5) {
                     collision_result = 1;
                     if (aerial)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     if (word_732 == 0)
-                        adjust_counter_482(200, 45);
+                        consume_spirit(200, 45);
                     if (406 == 401)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     const int x_offset = 406 == 400 ? 114
                         : 406 == 401 ? 90 : 406 == 404 ? 83 : 67;
                     const double y_offset = 406 == 400 ? 96.0
@@ -3201,7 +3201,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((word_732 - 2) * 5 + word_734), 15.0f, 0.0f};
                     if (406 == 400)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     spawn_owned_object_via_manager(800,
                         static_cast<float>(static_cast<float>(facing * x_offset) + position_x),
                         static_cast<float>(position_y + y_offset),
@@ -3213,11 +3213,11 @@ reimu_action_320_advance:
                 if (word_730 % 3 == 1 && word_732 < 5) {
                     collision_result = 1;
                     if (aerial)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     if (word_732 == 0)
-                        adjust_counter_482(200, 45);
+                        consume_spirit(200, 45);
                     if (406 == 401)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     const int x_offset = 406 == 400 ? 114
                         : 406 == 401 ? 90 : 406 == 404 ? 83 : 67;
                     const double y_offset = 406 == 400 ? 96.0
@@ -3225,7 +3225,7 @@ reimu_action_320_advance:
                     float parameters[3] = {
                         static_cast<float>((word_732 - 2) * 5 + word_734), 15.0f, 0.0f};
                     if (406 == 400)
-                        add_scaled_counter(10);
+                        charge_card_gauge(10);
                     { int count = 0; do {
                         parameters[0] = static_cast<float>(
                             random_receiver_004()->selector_random_range(0, 30) + word_734 - 15);
@@ -3395,7 +3395,7 @@ reimu_action_320_advance:
 reimu_action410_frame3_done:
         if (frame_timer_value == 0 && frame_index == (aerial ? 5 : 8)) {
                 if (aerial)
-                    add_scaled_counter(50);
+                    charge_card_gauge(50);
                 const float delta_x = static_cast<float>(
                     (static_cast<double>(opponent->position_x) - position_x) * facing);
                 const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
@@ -3406,11 +3406,11 @@ reimu_action410_frame3_done:
                 if (word_734 > 10)
                     word_734 = 10;
                 dispatch_character_wave_handle(2);
-                adjust_counter_482(200, 60);
+                consume_spirit(200, 60);
                 collision_result = 1;
                 const float parameters[4] = {static_cast<float>(word_734), 10.0f, 1.0f, 0.0f};
                 if (!aerial)
-                    add_scaled_counter(50);
+                    charge_card_gauge(50);
                 spawn_owned_object_via_manager(801,
                     static_cast<float>(static_cast<float>(facing * (aerial ? 62 : 48)) + position_x),
                     static_cast<float>(position_y + (aerial ? 108.0 : 100.0)),
@@ -3424,7 +3424,7 @@ reimu_action410_after_frame_gates:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             if (aerial)
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             const float delta_x = static_cast<float>(
                 (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
@@ -3435,11 +3435,11 @@ reimu_action410_after_frame_gates:
             if (word_734 > 10)
                 word_734 = 10;
             dispatch_character_wave_handle(2);
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
             collision_result = 1;
             const float parameters[4] = {static_cast<float>(word_734), 10.0f, 1.0f, 1.0f};
             if (!aerial)
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             spawn_owned_object_via_manager(801,
                 static_cast<float>(static_cast<float>(facing * (aerial ? 62 : 48)) + position_x),
                 static_cast<float>(position_y + (aerial ? 108.0 : 100.0)),
@@ -3459,9 +3459,9 @@ reimu_action410_after_frame_gates:
             return;
         }
         if (sequence_index == 0 && frame_index == 5 && frame_timer == 0) {
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(3);
             float parameters[3] = {0.0f, 0.0f, 0.0f};
             spawn_owned_object_via_manager(808, position_x, position_y,
@@ -3516,7 +3516,7 @@ reimu_action414_set_action9_exit:
             }
             if (frame_timer == 0 && frame_index == (aerial ? 5 : 8)) {
                 if (aerial)
-                    add_scaled_counter(50);
+                    charge_card_gauge(50);
                 const float delta_x = static_cast<float>(
                     (static_cast<double>(opponent->position_x) - position_x) * facing);
                 const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
@@ -3527,11 +3527,11 @@ reimu_action414_set_action9_exit:
                 if (word_734 > 10)
                     word_734 = 10;
                 dispatch_character_wave_handle(2);
-                adjust_counter_482(200, 60);
+                consume_spirit(200, 60);
                 collision_result = 1;
                 const float parameters[4] = {static_cast<float>(word_734), 10.0f, 1.0f, 0.0f};
                 if (!aerial)
-                    add_scaled_counter(50);
+                    charge_card_gauge(50);
                 spawn_owned_object_via_manager(801,
                     static_cast<float>(static_cast<float>(facing * (aerial ? 62 : 48)) + position_x),
                     static_cast<float>(position_y + (aerial ? 108.0 : 100.0)),
@@ -3545,7 +3545,7 @@ reimu_action414_set_action9_exit:
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
             if (aerial)
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             const float delta_x = static_cast<float>(
                 (static_cast<double>(opponent->position_x) - position_x) * facing);
             const short angle = static_cast<short>(static_cast<int>(atan2_degrees(
@@ -3556,11 +3556,11 @@ reimu_action414_set_action9_exit:
             if (word_734 > 10)
                 word_734 = 10;
             dispatch_character_wave_handle(2);
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
             collision_result = 1;
             const float parameters[4] = {static_cast<float>(word_734), 10.0f, 1.0f, 1.0f};
             if (!aerial)
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             spawn_owned_object_via_manager(801,
                 static_cast<float>(static_cast<float>(facing * (aerial ? 62 : 48)) + position_x),
                 static_cast<float>(position_y + (aerial ? 108.0 : 100.0)),
@@ -3609,9 +3609,9 @@ reimu_action416_frame_threshold_check:
             acceleration_y = 0.6f;
             field_744 = 45.0f;
             dispatch_character_wave_handle(2);
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             const float parameters[4] = {field_744, 10.0f, 1.0f, 0.0f};
             spawn_owned_object_via_manager(801,
                 static_cast<float>(static_cast<float>(facing * 55) + position_x),
@@ -3629,9 +3629,9 @@ reimu_action416_after_frame_threshold:
             acceleration_y = 0.6f;
             field_744 = 45.0f;
             dispatch_character_wave_handle(2);
-            adjust_counter_482(200, 60);
+            consume_spirit(200, 60);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             const float parameters[4] = {field_744, 10.0f, 1.0f, 1.0f};
             spawn_owned_object_via_manager(801,
                 static_cast<float>(static_cast<float>(facing * 55) + position_x),
@@ -3705,9 +3705,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -3969,9 +3969,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -4233,9 +4233,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -4497,9 +4497,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -4761,9 +4761,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -5025,9 +5025,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -5291,9 +5291,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? frame_one : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -5557,9 +5557,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? frame_one : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -5821,9 +5821,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -6085,9 +6085,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? 1 : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -6351,9 +6351,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? frame_one : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -6617,9 +6617,9 @@ reimu_action416_gravity:
         }
         if (sequence_index == 2 && frame_timer == 0
                 && frame_index == (aerial ? frame_one : 2)) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             dispatch_character_wave_handle(wide ? 20 : 4);
             const int x_offset = aerial ? 50 : 114;
             const double y_offset = aerial ? 108.0 : 96.0;
@@ -6872,9 +6872,9 @@ reimu_action416_gravity:
             }
         }
         if (sequence_index == 3 && sequence_time == 0) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             const int x_offset = aerial ? 43 : 114;
             const double y_offset = aerial ? 107.0 : 96.0;
             float parameters[3] = {0.0f, fast ? 25.0f : 12.0f, 0.0f};
@@ -6941,9 +6941,9 @@ reimu_action416_gravity:
             }
         }
         if (sequence_index == 3 && sequence_time == 0) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             const int x_offset = aerial ? 43 : 114;
             const double y_offset = aerial ? 107.0 : 96.0;
             float parameters[3] = {0.0f, fast ? 25.0f : 12.0f, 0.0f};
@@ -7010,9 +7010,9 @@ reimu_action416_gravity:
             }
         }
         if (sequence_index == 3 && sequence_time == 0) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             const int x_offset = aerial ? 43 : 114;
             const double y_offset = aerial ? 107.0 : 96.0;
             float parameters[3] = {0.0f, fast ? 25.0f : 12.0f, 0.0f};
@@ -7079,9 +7079,9 @@ reimu_action416_gravity:
             }
         }
         if (sequence_index == 3 && sequence_time == 0) {
-            adjust_counter_482(200, 120);
+            consume_spirit(200, 120);
             collision_result = 1;
-            add_scaled_counter(50);
+            charge_card_gauge(50);
             const int x_offset = aerial ? 43 : 114;
             const double y_offset = aerial ? 107.0 : 96.0;
             float parameters[3] = {0.0f, fast ? 25.0f : 12.0f, 0.0f};
@@ -7140,8 +7140,8 @@ reimu_action416_gravity:
         if (advance_frame_and_dispatch())
             set_action(0);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
             collision_result = 1;
             float parameters[3];
             if (525 == 525) {
@@ -7196,8 +7196,8 @@ reimu_action416_gravity:
         if (advance_frame_and_dispatch())
             set_action(0);
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 7) {
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
             collision_result = 1;
             float parameters[3];
             if (526 == 525) {
@@ -7252,8 +7252,8 @@ reimu_action416_gravity:
             set_action(530 == 530 ? 0 : 2);
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
             collision_result = 1;
             const float parameters[3] = {0.0f, 530 == 530 ? 0.0f : 20.0f,
                 530 == 530 ? 0.0f : 9.0f};
@@ -7277,8 +7277,8 @@ reimu_action416_gravity:
             set_action(531 == 530 ? 0 : 2);
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
             collision_result = 1;
             const float parameters[3] = {0.0f, 531 == 530 ? 0.0f : 20.0f,
                 531 == 530 ? 0.0f : 9.0f};
@@ -7399,7 +7399,7 @@ reimu_action416_gravity:
         if (540 == 540) {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 position_x = static_cast<float>(opponent->position_x - facing * 180);
                 position_y = 200.0f;
                 velocity_x = 6.0f;
@@ -7409,23 +7409,23 @@ reimu_action416_gravity:
             if (sequence_index == 2 && frame_index == 7 && frame_timer == 0) {
                 velocity_x = 7.5f;
                 velocity_y = -24.0f;
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             }
         } else if (540 == 541) {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 1) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 position_x = static_cast<float>(facing * 100 + position_x);
                 position_y = 50.0f;
                 velocity_x = 15.0f;
                 velocity_y = 6.0f;
                 dispatch_character_wave_handle(6);
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             }
         } else {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 if (540 == 546)
                     position_x = static_cast<float>(position_x - facing * 320);
                 position_y = static_cast<float>(position_y + 100.0);
@@ -7442,7 +7442,7 @@ reimu_action416_gravity:
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 3) {
                 dispatch_character_wave_handle(14);
-                add_scaled_counter(50);
+                charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
                     if (byte_60a >= 4 && i <= 4) {
@@ -7594,7 +7594,7 @@ reimu_action416_gravity:
         if (541 == 540) {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 position_x = static_cast<float>(opponent->position_x - facing * 180);
                 position_y = 200.0f;
                 velocity_x = 6.0f;
@@ -7604,23 +7604,23 @@ reimu_action416_gravity:
             if (sequence_index == 2 && frame_index == 7 && frame_timer == 0) {
                 velocity_x = 7.5f;
                 velocity_y = -24.0f;
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             }
         } else if (541 == 541) {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 1) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 position_x = static_cast<float>(facing * 100 + position_x);
                 position_y = 50.0f;
                 velocity_x = 15.0f;
                 velocity_y = 6.0f;
                 dispatch_character_wave_handle(6);
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             }
         } else {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 if (541 == 546)
                     position_x = static_cast<float>(position_x - facing * 320);
                 position_y = static_cast<float>(position_y + 100.0);
@@ -7637,7 +7637,7 @@ reimu_action416_gravity:
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 3) {
                 dispatch_character_wave_handle(14);
-                add_scaled_counter(50);
+                charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
                     if (byte_60a >= 4 && i <= 4) {
@@ -7789,7 +7789,7 @@ reimu_action416_gravity:
         if (545 == 540) {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 position_x = static_cast<float>(opponent->position_x - facing * 180);
                 position_y = 200.0f;
                 velocity_x = 6.0f;
@@ -7799,23 +7799,23 @@ reimu_action416_gravity:
             if (sequence_index == 2 && frame_index == 7 && frame_timer == 0) {
                 velocity_x = 7.5f;
                 velocity_y = -24.0f;
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             }
         } else if (545 == 541) {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 1) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 position_x = static_cast<float>(facing * 100 + position_x);
                 position_y = 50.0f;
                 velocity_x = 15.0f;
                 velocity_y = 6.0f;
                 dispatch_character_wave_handle(6);
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             }
         } else {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 if (545 == 546)
                     position_x = static_cast<float>(position_x - facing * 320);
                 position_y = static_cast<float>(position_y + 100.0);
@@ -7832,7 +7832,7 @@ reimu_action416_gravity:
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 3) {
                 dispatch_character_wave_handle(14);
-                add_scaled_counter(50);
+                charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
                     if (byte_60a >= 4 && i <= 4) {
@@ -7984,7 +7984,7 @@ reimu_action416_gravity:
         if (546 == 540) {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 position_x = static_cast<float>(opponent->position_x - facing * 180);
                 position_y = 200.0f;
                 velocity_x = 6.0f;
@@ -7994,23 +7994,23 @@ reimu_action416_gravity:
             if (sequence_index == 2 && frame_index == 7 && frame_timer == 0) {
                 velocity_x = 7.5f;
                 velocity_y = -24.0f;
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             }
         } else if (546 == 541) {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 1) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 position_x = static_cast<float>(facing * 100 + position_x);
                 position_y = 50.0f;
                 velocity_x = 15.0f;
                 velocity_y = 6.0f;
                 dispatch_character_wave_handle(6);
-                add_scaled_counter(50);
+                charge_card_gauge(50);
             }
         } else {
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 2) {
-                adjust_counter_482(200, 120);
+                consume_spirit(200, 120);
                 if (546 == 546)
                     position_x = static_cast<float>(position_x - facing * 320);
                 position_y = static_cast<float>(position_y + 100.0);
@@ -8027,7 +8027,7 @@ reimu_action416_gravity:
             if (sequence_time == 0 && frame_timer == 0
                     && frame_index == 0 && sequence_index == 3) {
                 dispatch_character_wave_handle(14);
-                add_scaled_counter(50);
+                charge_card_gauge(50);
                 float parameters[3];
                 for (int i = 0; i <= 5; ++i) {
                     if (byte_60a >= 4 && i <= 4) {
@@ -8157,8 +8157,8 @@ reimu_action416_gravity:
             acceleration_y = 0.5f;
         }
         if (sequence_index == 0 && frame_timer == 0 && frame_index == 3) {
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
         }
         return;
         case 560:
@@ -8184,8 +8184,8 @@ reimu_action416_gravity:
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
             velocity_x = 4.5f;
             velocity_y = 14.0f;
             acceleration_y = 0.75f;
@@ -8216,8 +8216,8 @@ reimu_action416_gravity:
         }
         if (sequence_time == 0 && frame_timer == 0
                 && frame_index == 0 && sequence_index == 1) {
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
             velocity_x = 4.5f;
             velocity_y = 22.5f;
             acceleration_y = 0.75f;
@@ -8280,8 +8280,8 @@ reimu_action416_gravity:
             velocity_x = 12.5f;
             velocity_y = 4.0f;
             acceleration_y = 0.9f;
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
                 && byte_750 != 0 && byte_60b >= 4) {
@@ -8371,8 +8371,8 @@ reimu_action416_gravity:
             velocity_x = 12.5f;
             velocity_y = 4.0f;
             acceleration_y = 0.9f;
-            adjust_counter_482(200, 120);
-            add_scaled_counter(50);
+            consume_spirit(200, 120);
+            charge_card_gauge(50);
         }
         if (sequence_index == 4 && frame_timer == 0 && frame_index == 4
                 && byte_750 != 0 && byte_60b >= 4) {

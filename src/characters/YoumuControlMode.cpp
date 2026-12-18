@@ -46,8 +46,8 @@ public:
     unsigned char unknown_13e[0x32];
     YoumuControlPeerView *opponent;
     unsigned char unknown_174[0x3e6];
-    signed char sequence_state_55a;
-    signed char sequence_state_55b;
+    signed char hand_count;
+    signed char hand_size;
     FighterSequenceController sequence_controller_55c;
     unsigned char unknown_570[0x144];
     int control_6b4;
@@ -111,7 +111,7 @@ void YoumuControlModeView::update_control_mode()
         policy_counter_764 = 0;
     }
 
-    if (sequence_state_55a >= 1) {
+    if (hand_count >= 1) {
         const short record_id = sequence_controller_55c.entry_at_checked(0)->record_id_00;
         switch (record_id) {
     case 0:

@@ -57,7 +57,7 @@ struct FighterGaugeView {
     short group24_values_482[3];
     short group38_value_488;
     unsigned char reserved_48a[0xce];
-    short group88_value_558;
+    short card_gauge;
 };
 
 static void release_gauge(GaugeBindingView *object)
@@ -110,7 +110,7 @@ void BattleInfoRecordF8::bind_fighter_46fa90(Fighter *fighter)
         GaugeBindingView *group88 =
             &reinterpret_cast<GaugeUiObjectView *>(record->group_88[i])->binding_18;
         short *value88 = &reinterpret_cast<FighterGaugeView *>(
-            record->fighter_18)->group88_value_558;
+            record->fighter_18)->card_gauge;
         release_gauge(group88);
         group88->gauge_a0 = new TGageValue<short *>(value88, 0.0f, 500.0f);
         if (record->owned_effect_d8[i] != 0) {

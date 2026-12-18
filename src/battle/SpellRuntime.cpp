@@ -21,7 +21,7 @@ static inline std::deque<FighterSequenceSlot> &sequence_queue(Fighter *fighter)
 
 bool Fighter::is_front_sequence_entry_ready_55a(signed char index)
 {
-    if (state_55a <= index) {
+    if (hand_count <= index) {
         return false;
     }
 
@@ -32,7 +32,7 @@ bool Fighter::is_front_sequence_entry_ready_55a(signed char index)
         ? 1
         : sequence_queue(this)[index].field_02 -
               (weather == 2);
-    return state_55a >= required;
+    return hand_count >= required;
 }
 
 void Fighter::advance_fighter_sequence_55c()
@@ -41,8 +41,8 @@ void Fighter::advance_fighter_sequence_55c()
         std::deque<FighterSequenceSlot> &controller = sequence_queue(this);
         controller.front();
         controller.pop_front();
-        state_55a = static_cast<signed char>(sequence_queue(this).size());
-        if (state_55a == 0) {
+        hand_count = static_cast<signed char>(sequence_queue(this).size());
+        if (hand_count == 0) {
             return;
         }
 
@@ -63,7 +63,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
     if (state_72c != 2) {
         return 0;
     }
-    if (state_55a <= 0) {
+    if (hand_count <= 0) {
         return 0;
     }
 
@@ -86,7 +86,7 @@ unsigned char Fighter::consume_spell_sequence_entry()
     }
 
     advance_fighter_sequence_55c();
-    if (state_55a > 0) {
+    if (hand_count > 0) {
         SpellRecordView *record =
             spell_lookup_4f0.find_local_then_common_spell_record(
                 static_cast<short>(sequence_queue(this)[0].record_id_00));
@@ -117,10 +117,10 @@ extern unsigned g_spell_texture_upload_state;
 
 void Fighter::prepare_next_spell_sequence_entry()
 {
-    if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&sequence_controller_55c)->size()) >= state_55b ||
+    if (static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&sequence_controller_55c)->size()) >= hand_size ||
         spell_lookup_4f0.selection_ids_34.size() == 0)
         return;
-    counter_558=0;
+    card_gauge=0;
     FighterSequenceSlot sequence_record;
     SpellDataOwner *lookup = &spell_lookup_4f0;
     sequence_record.record_id_00=lookup->select_spell_record_id();
@@ -134,7 +134,7 @@ void Fighter::prepare_next_spell_sequence_entry()
             g_spell_texture_load_state,g_spell_texture_upload_state);
     reinterpret_cast<std::deque<FighterSequenceSlot> *>(
         &sequence_controller_55c)->push_back(sequence_record);
-    state_55a=static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&sequence_controller_55c)->size());
+    hand_count=static_cast<signed char>(reinterpret_cast<std::deque<FighterSequenceSlot> *>(&sequence_controller_55c)->size());
 }
 
 } // namespace th105

@@ -35,7 +35,7 @@ public:
     void effect(int,float,float,unsigned char,int);
     int spawn(int,float,float,signed char,int,const void *,int);
     void counter(short,int);
-    int phase_counter(int);
+    int charge_card_gauge(int);
     void flip();
     unsigned char directional(int);
     void texture(signed char,short);
@@ -121,7 +121,7 @@ public:
         effect(62,x,y,direction,1);next_sequence_block();
     }
     __forceinline void fan800_emit(int xoff,double height,double spread) {
-        collision_result=1;phase_counter(10);
+        collision_result=1;charge_card_gauge(10);
         float p[3]={static_cast<float>(-15*word_732+static_cast<double>(field_744)+spread),12.0f,0.0f};
         spawn_offset(800,xoff,height,p,3);dispatch_character_wave_handle(0);++word_732;
     }
@@ -170,7 +170,7 @@ public:
         }
     }
     __forceinline void pair801_emit(int bound,double center,int xoff,double height) {
-        collision_result=1;phase_counter(5);
+        collision_result=1;charge_card_gauge(5);
         float p[3]={static_cast<float>(static_cast<float>(patchouli_random(bound))-center),25.0f,6.0f};
         spawn_offset(801,xoff,height,p,3);p[2]=7.0f;spawn_offset(801,xoff,height,p,3);
         dispatch_character_wave_handle(2);++word_732;

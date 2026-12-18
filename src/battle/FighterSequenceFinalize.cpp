@@ -8,7 +8,7 @@ namespace th105 {
 
 void Fighter::finalize_sequence_entry_45bb10(int outcome)
 {
-    if (state_55a == 0) {
+    if (hand_count == 0) {
         return;
     }
 

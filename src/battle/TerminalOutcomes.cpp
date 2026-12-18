@@ -7,7 +7,7 @@ void CollisionContext::apply_terminal_outcome(
     Fighter *fighter)
 {
     AttackCandidateFrame *frame = candidate->prepared_frame_1a4;
-    fighter->consume_counter_484_steps(1);
+    fighter->crush_spirit_orbs(1);
     reset_hit_exchange_scratch(candidate->owner_16c, fighter);
 
     candidate->collision_result = 2;
@@ -20,7 +20,7 @@ void CollisionContext::apply_terminal_outcome(
     fighter->hit_velocity_y = frame->response_40;
     fighter->untech_time = 0x4000;
 
-    candidate->owner_16c->adjust_capped_counter_558(frame->amount_34);
+    candidate->owner_16c->add_card_gauge(frame->amount_34);
 
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
         deferred_7c[fighter->player_index] +=

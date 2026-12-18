@@ -23,7 +23,7 @@ void SuikaControlModeView::update_control_mode()
     }
     if (current_action<=199) { field_76c=0; field_764=0; }
     if (current_action>=50 && current_action<=149 && color_alpha!=255) color_alpha=255;
-    if (field_55a<1) return;
+    if (hand_count<1) return;
     switch (FRONT) {
     case 0: case 1: case 2: case 3:
         if (field_76a==0 && READY) { set_action(770); field_76a=1; return; }

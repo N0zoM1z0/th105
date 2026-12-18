@@ -57,7 +57,7 @@ public:
     int collision_result;
     signed char remaining_hits;
     unsigned char unknown_185[0x3d5];
-    signed char field_55a;
+    signed char hand_count;
     unsigned char unknown_55b[0x159];
     int field_6b4;
     int field_6b8;
@@ -90,7 +90,7 @@ typedef char SuikaControlModeView_offset_13e[offsetof(SuikaControlModeView, sequ
 typedef char SuikaControlModeView_offset_170[offsetof(SuikaControlModeView, opponent) == 0x170 ? 1 : -1];
 typedef char SuikaControlModeView_offset_180[offsetof(SuikaControlModeView, collision_result) == 0x180 ? 1 : -1];
 typedef char SuikaControlModeView_offset_184[offsetof(SuikaControlModeView, remaining_hits) == 0x184 ? 1 : -1];
-typedef char SuikaControlModeView_offset_55a[offsetof(SuikaControlModeView, field_55a) == 0x55a ? 1 : -1];
+typedef char SuikaControlModeView_offset_55a[offsetof(SuikaControlModeView, hand_count) == 0x55a ? 1 : -1];
 typedef char SuikaControlModeView_offset_6b4[offsetof(SuikaControlModeView, field_6b4) == 0x6b4 ? 1 : -1];
 typedef char SuikaControlModeView_offset_6b8[offsetof(SuikaControlModeView, field_6b8) == 0x6b8 ? 1 : -1];
 typedef char SuikaControlModeView_offset_6bc[offsetof(SuikaControlModeView, field_6bc) == 0x6bc ? 1 : -1];

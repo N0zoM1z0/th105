@@ -100,7 +100,7 @@ void __fastcall process_fighter_transient_status(Fighter *fighter)
 
 void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
 {
-    short const counter = fighter->unknown_484;
+    short const counter = fighter->max_spirit;
     if (counter < 1000) {
         short const accumulated = fighter->accumulated_counter_488;
         if (accumulated < 4800) {
@@ -132,7 +132,7 @@ void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
                     2,
                     fighter->player_index,
                     counter / 200);
-                fighter->unknown_484 += 200;
+                fighter->max_spirit += 200;
                 fighter->accumulated_counter_488 = 0;
             }
         }
@@ -148,8 +148,8 @@ void __fastcall update_fighter_counter_thresholds(Fighter *fighter)
     } else {
         fighter->spirit += 6;
     }
-    if (fighter->unknown_484 < fighter->spirit) {
-        fighter->spirit = fighter->unknown_484;
+    if (fighter->max_spirit < fighter->spirit) {
+        fighter->spirit = fighter->max_spirit;
     }
 }
 
@@ -224,18 +224,18 @@ void __fastcall decrement_fighter_timers_and_cleanup(void *raw_fighter)
     }
 
     signed char threshold_state = 5;
-    if (fighter->counter_558 >= 500 &&
-        fighter->state_55a < threshold_state &&
+    if (fighter->card_gauge >= 500 &&
+        fighter->hand_count < threshold_state &&
         fighter->state_72c != 2) {
         fighter->prepare_next_spell_sequence_entry();
         reinterpret_cast<FighterIndexedEventDispatchView *>(fighter)
             ->dispatch_action_indexed_event(0x24);
-        fighter->counter_558 = 0;
+        fighter->card_gauge = 0;
         update_fighter_counter_thresholds(fighter);
         return;
     }
-    if (fighter->state_55a >= threshold_state) {
-        fighter->counter_558 = 0;
+    if (fighter->hand_count >= threshold_state) {
+        fighter->card_gauge = 0;
     }
 
     update_fighter_counter_thresholds(fighter);

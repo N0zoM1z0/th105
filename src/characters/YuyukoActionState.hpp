@@ -35,7 +35,7 @@ public:
     void effect(int,float,float,unsigned char,int);
     int spawn(int,float,float,signed char,int,const void *,int);
     void counter(short,int);
-    int phase_counter(int);
+    int charge_card_gauge(int);
     void flip();
     unsigned char directional(int);
     void texture(signed char,short);
@@ -145,11 +145,11 @@ public:
         if(byte_604>=4)spread810_loop(p,base,6);
         else if(byte_604>=1)spread810_loop(p,base,5);
         else spread810_loop(p,base,4);
-        phase_counter(50);counter(200,120);dispatch_character_wave_handle(10);
+        charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(10);
     }
     __forceinline void shot811(float angle) {
         float p[3];p[1]=6.0f;p[2]=12.0f;p[0]=angle;
-        spawn_offset(811,38,177.0,p,3);phase_counter(50);counter(200,120);dispatch_character_wave_handle(6);
+        spawn_offset(811,38,177.0,p,3);charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(6);
     }
 
     __forceinline void arc812_emit(float limit,double angle_scale,double speed_scale) {
@@ -167,12 +167,12 @@ public:
     __forceinline void spread815(int step,double bias,bool ground_first) {
         collision_result=1;float p[3]={0.0f,0.0f,0.0f};spawn_offset(815,95,150.0,p,3);p[2]=1.0f;
         for(int n=0;n<step*5;n+=step){p[0]=static_cast<float>(n-bias);spawn_offset(815,95,150.0,p,3);}
-        if(ground_first){phase_counter(50);dispatch_character_wave_handle(12);}else{dispatch_character_wave_handle(12);phase_counter(50);}
+        if(ground_first){charge_card_gauge(50);dispatch_character_wave_handle(12);}else{dispatch_character_wave_handle(12);charge_card_gauge(50);}
         counter(200,120);
     }
 
     __forceinline void ring820(float mode) {
-        phase_counter(50);counter(200,120);dispatch_character_wave_handle(13);collision_result=1;
+        charge_card_gauge(50);counter(200,120);dispatch_character_wave_handle(13);collision_result=1;
         float p[3];int n=0;
         for(int angle=0;angle<360;++n,angle+=60) {
             p[0]=static_cast<float>(angle);p[1]=300.0f;p[2]=mode;

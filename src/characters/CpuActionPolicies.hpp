@@ -21,8 +21,8 @@ struct CpuActionPolicyView {
     unsigned char unknown_174[0x0c];
     unsigned collision_result;
     unsigned char unknown_184[0x3d6];
-    signed char sequence_state_55a;
-    signed char sequence_state_55b;
+    signed char hand_count;
+    signed char hand_size;
     unsigned char sequence_controller_55c[0x158];
     int control_6b4;
     int control_6b8;

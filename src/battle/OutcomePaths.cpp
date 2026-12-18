@@ -77,8 +77,8 @@ bool CollisionContext::try_outcome_path_a(
     fighter->hit_velocity_y = frame->response_40;
     const short adjusted_amount = static_cast<short>(
         static_cast<short>(frame->amount_34) *
-        candidate->owner_16c->factor_4d0);
-    candidate->owner_16c->adjust_capped_counter_558(adjusted_amount);
+        candidate->owner_16c->card_gain_multiplier);
+    candidate->owner_16c->add_card_gauge(adjusted_amount);
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
         deferred_7c[fighter->player_index] += static_cast<short>(
             (adjusted_amount / 2) * candidate->owner_16c->scale_4d8);
@@ -139,9 +139,9 @@ bool CollisionContext::try_outcome_path_b(
     fighter->hit_stop = frame->result_30;
     fighter->hit_velocity_x = frame->response_3c;
     fighter->hit_velocity_y = frame->response_40;
-    candidate->owner_16c->adjust_capped_counter_558(static_cast<short>(
+    candidate->owner_16c->add_card_gauge(static_cast<short>(
         static_cast<short>(frame->amount_34) *
-        candidate->owner_16c->factor_4d0));
+        candidate->owner_16c->card_gain_multiplier));
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
         deferred_7c[fighter->player_index] += static_cast<short>(
             (static_cast<short>(frame->amount_34) / 2) *

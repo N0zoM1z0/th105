@@ -152,15 +152,15 @@ action_decided:
 
     // Native low-16-bit resource quantity is distinct from hit_quantity.
     short resource_amount = static_cast<short>(
-        candidate->owner_16c->factor_4d0 *
+        candidate->owner_16c->card_gain_multiplier *
             frame->owner_capped_counter_quantity_32);
-    candidate->owner_16c->adjust_capped_counter_558(static_cast<unsigned short>(resource_amount));
+    candidate->owner_16c->add_card_gauge(static_cast<unsigned short>(resource_amount));
     if (candidate->owner_16c->scale_4d8 > 0.0f) {
         float resource_quantity = static_cast<float>(resource_amount);
         deferred_7c[fighter->player_index] += static_cast<short>(
             resource_quantity * candidate->owner_16c->scale_4d8);
     } else {
-        fighter->adjust_capped_counter_558(hit_quantity / 20);
+        fighter->add_card_gauge(hit_quantity / 20);
     }
 
     ++candidate->owner_16c->combo_hits;

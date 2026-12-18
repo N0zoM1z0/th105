@@ -64,9 +64,9 @@ void BattleInfoRecordF8::update_runtime_46ff30()
 #define UPDATE_GAUGE_ROW(I, UPPER, LOWER)                                    \
     group_24[I]->enabled = fighter_18->spirit < (UPPER);                \
     group_4c[I]->enabled = !group_24[I]->enabled;                            \
-    group_60[I]->enabled = fighter_18->unknown_484 > (LOWER);                \
+    group_60[I]->enabled = fighter_18->max_spirit > (LOWER);                \
     group_74[I]->enabled = !group_60[I]->enabled;                            \
-    group_38[I]->enabled = fighter_18->unknown_484 == (LOWER)
+    group_38[I]->enabled = fighter_18->max_spirit == (LOWER)
 
     UPDATE_GAUGE_ROW(0, 200, 0);
     UPDATE_GAUGE_ROW(1, 400, 200);
@@ -76,7 +76,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
 #undef UPDATE_GAUGE_ROW
 
     Fighter *status_fighter = fighter_18;
-    const int state_index = status_fighter->state_55a;
+    const int state_index = status_fighter->hand_count;
     const int total = state_index +
         reinterpret_cast<FighterGaugeCountView *>(status_fighter)->count_534;
 
@@ -96,7 +96,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
     }
 
 #define UPDATE_CURRENT_ROW(I)                                                \
-    group_88[I]->enabled = fighter_18->state_55a == (I) && total > (I)
+    group_88[I]->enabled = fighter_18->hand_count == (I) && total > (I)
     group_88[0]->enabled = state_index == 0 && total > 0;
     UPDATE_CURRENT_ROW(1);
     UPDATE_CURRENT_ROW(2);
@@ -106,7 +106,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
 
     int visible_count = 0;
     Fighter *const sequence_fighter = fighter_18;
-    if (sequence_fighter->state_55a != 0) {
+    if (sequence_fighter->hand_count != 0) {
         typedef std::deque<FighterSequenceSlot> NativeSequenceDeque;
         const NativeSequenceDeque *sequence = reinterpret_cast<const NativeSequenceDeque *>(
             &sequence_fighter->sequence_controller_55c);
@@ -131,7 +131,7 @@ void BattleInfoRecordF8::update_runtime_46ff30()
     UPDATE_EFFECT_ROW(4);
 #undef UPDATE_EFFECT_ROW
 
-    if (visible_count > fighter_18->state_55a || visible_count <= 0) {
+    if (visible_count > fighter_18->hand_count || visible_count <= 0) {
         release_effect(owned_effect_d8[0]);
         release_effect(owned_effect_d8[1]);
         release_effect(owned_effect_d8[2]);

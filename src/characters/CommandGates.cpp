@@ -73,7 +73,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
     if ((field_int(this, 0x724) & 0x20) == 0 ||
         field_byte(this, 0x75a) != 0 ||
         current_action < 150 || current_action > 157 ||
-        (unknown_484 < 200 && weather != 0)) {
+        (max_spirit < 200 && weather != 0)) {
         return 0;
     }
 
@@ -86,7 +86,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
                 initialize_fighter_phase_631e0(this);
                 set_fighter_action(this, 222);
                 if (weather != 0) {
-                    consume_counter_484_steps(1);
+                    crush_spirit_orbs(1);
                     return 1;
                 }
                 goto positive_success;
@@ -98,7 +98,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_220_224()
         initialize_fighter_phase_631e0(this);
         set_fighter_action(this, 220);
         if (weather != 0) {
-            consume_counter_484_steps(1);
+            crush_spirit_orbs(1);
         }
 positive_success:
         return 1;
@@ -113,7 +113,7 @@ positive_success:
     }
 
     if (weather != 0) {
-        consume_counter_484_steps(1);
+        crush_spirit_orbs(1);
     }
     return 1;
 }
@@ -123,14 +123,14 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
     if ((field_int(this, 0x724) & 0x20) != 0 &&
         field_byte(this, 0x75a) == 0 &&
         current_action == 158 &&
-        (unknown_484 >= 200 || weather == 0)) {
+        (max_spirit >= 200 || weather == 0)) {
         int const product =
             static_cast<signed char>(facing) * field_6b4;
         if (product > 0) {
             initialize_fighter_phase_631e0(this);
             set_fighter_action(this, 226);
             if (weather != 0) {
-                consume_counter_484_steps(1);
+                crush_spirit_orbs(1);
             }
             return 1;
         }
@@ -138,7 +138,7 @@ unsigned char Fighter::try_dispatch_flagged_gate_actions_225_226()
         initialize_fighter_phase_631e0(this);
         set_fighter_action(this, 225);
         if (weather != 0) {
-            consume_counter_484_steps(1);
+            crush_spirit_orbs(1);
         }
         return 1;
     }

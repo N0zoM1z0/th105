@@ -62,8 +62,8 @@ public:
     bool try_run_checked_movement_attack_action();
     // Remaining low-table actions and direct action300.
     bool try_run_checked_late_low_action();
-    void adjust_counter_482(short amount, int floor_value);
-    int add_scaled_counter(int value);
+    void consume_spirit(short amount, int floor_value);
+    int charge_card_gauge(int value);
     void dispatch_character_wave_handle(unsigned int index);
     unsigned char try_dispatch_directional_action_208_210(int option);
     unsigned char is_at_stage_surface();
@@ -137,10 +137,10 @@ public:
     unsigned char reserved_4b0[8];
     int weather;
     unsigned char reserved_4bc[0x14];
-    float scale_4d0;
+    float card_gain_multiplier;
     unsigned char reserved_4d4[0x84];
-    short counter_558;
-    signed char phase_55a;
+    short card_gauge;
+    signed char hand_count;
     unsigned char reserved_55b[0xae];
     signed char byte_609;
     signed char byte_60a;
@@ -206,7 +206,7 @@ typedef char ReimuVisual_offsets[(offsetof(ReimuActionStatePreludeView, color_bl
 typedef char ReimuLateMid_offset[(offsetof(ReimuActionStatePreludeView, byte_609) == 0x609) ? 1 : -1];
 typedef char ReimuCharge_offsets[(offsetof(ReimuActionStatePreludeView, skill_index) == 0x17c) ? 1 : -1];
 typedef char ReimuShot_offsets[(offsetof(ReimuActionStatePreludeView, field_6c4) == 0x6c4 && offsetof(ReimuActionStatePreludeView, field_744) == 0x744) ? 1 : -1];
-typedef char ReimuProjectile_offsets[(offsetof(ReimuActionStatePreludeView, byte_47f) == 0x47f && offsetof(ReimuActionStatePreludeView, scale_4d0) == 0x4d0 && offsetof(ReimuActionStatePreludeView, counter_558) == 0x558 && offsetof(ReimuActionStatePreludeView, phase_55a) == 0x55a && offsetof(ReimuActionStatePreludeView, field_6c0) == 0x6c0 && offsetof(ReimuActionStatePreludeView, word_738) == 0x738 && offsetof(ReimuPreludePeerView, position_y) == 0xf0) ? 1 : -1];
+typedef char ReimuProjectile_offsets[(offsetof(ReimuActionStatePreludeView, byte_47f) == 0x47f && offsetof(ReimuActionStatePreludeView, card_gain_multiplier) == 0x4d0 && offsetof(ReimuActionStatePreludeView, card_gauge) == 0x558 && offsetof(ReimuActionStatePreludeView, hand_count) == 0x55a && offsetof(ReimuActionStatePreludeView, field_6c0) == 0x6c0 && offsetof(ReimuActionStatePreludeView, word_738) == 0x738 && offsetof(ReimuPreludePeerView, position_y) == 0xf0) ? 1 : -1];
 typedef char ReimuMid_input_offsets[(offsetof(ReimuActionStatePreludeView, field_6bc) == 0x6bc && offsetof(ReimuActionStatePreludeView, byte_750) == 0x750) ? 1 : -1];
 typedef char ReimuPrelude_effect_offset[(offsetof(ReimuActionStatePreludeView, byte_751) == 0x751) ? 1 : -1];
 typedef char ReimuPrelude_initial_words_offset[(offsetof(ReimuActionStatePreludeView, word_7a0) == 0x7a0 && offsetof(ReimuActionStatePreludeView, word_7a2) == 0x7a2) ? 1 : -1];

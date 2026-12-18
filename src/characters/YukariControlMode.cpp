@@ -32,7 +32,7 @@ void YukariControlModeView::update_control_mode()
         word_76c = 0;
         word_764 = 0;
     }
-    if (sequence_state_55a < 1)
+    if (hand_count < 1)
         return;
 
     switch (FRONT) {

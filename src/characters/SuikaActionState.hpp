@@ -48,7 +48,7 @@ public:
     int spawn(int, float, float, signed char, int, const void *, int);
     void effect(int, float, float, unsigned char, int);
     void counter(short, int);
-    int phase_counter(int);
+    int charge_card_gauge(int);
     void texture(signed char, short);
     void finalize(int);
     void copy_health();
@@ -159,7 +159,7 @@ public:
     __forceinline void shot808_burst(bool air, bool phase) {
         if (word_730 > 0 && (sequence_index == 2 || sequence_index == 3)) {
             if (word_730 % 4 == 1) {
-                if (phase) phase_counter(10);
+                if (phase) charge_card_gauge(10);
                 collision_result = 1; aim_short(-10, 10); dispatch_character_wave_handle(9);
                 if (!air) effect(129, position_x, position_y, facing, -1);
                 if (air ? word_738 == 1 : byte_750 == 1) {

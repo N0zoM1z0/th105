@@ -44,7 +44,7 @@ public:
     int spawn(int,float,float,signed char,int,const void *,int);
     void effect(int,float,float,unsigned char,int);
     void counter(short,int);
-    int phase_counter(int);
+    int charge_card_gauge(int);
     void texture(signed char,short);
     void finalize(int);
     void copy_health();
@@ -183,7 +183,7 @@ public:
         if(field_744<low)field_744=low;if(field_744>high)field_744=high;
     }
     __forceinline void start800(float low,float high,bool early_flag) {
-        phase_counter(30);if(early_flag)word_730=1;aim(low,high);word_730=1;counter(200,45);
+        charge_card_gauge(30);if(early_flag)word_730=1;aim(low,high);word_730=1;counter(200,45);
     }
     __forceinline void stream800(int limit,double bias,int x,double y,bool reverse,bool narrow) {
         if(word_732%2==0 && word_734<limit){
@@ -219,13 +219,13 @@ public:
         }
     }
     __forceinline void fan801(double spread,double second,float second_speed,double xoff,double yoff,bool charged,float low,float high) {
-        phase_counter(50);dispatch_character_wave_handle(2);collision_result=1;counter(200,60);aim(low,high);
+        charge_card_gauge(50);dispatch_character_wave_handle(2);collision_result=1;counter(200,60);aim(low,high);
         float p[3]={static_cast<float>(field_744+spread),20.0f,2.0f};emit801(p,xoff,yoff);
         p[0]=static_cast<float>(field_744-spread);emit801(p,xoff,yoff);
         if(charged){p[0]=static_cast<float>(field_744+second);p[1]=second_speed;p[2]=2.0f;emit801(p,xoff,yoff);p[0]=static_cast<float>(field_744-second);emit801(p,xoff,yoff);}
     }
 
-    __forceinline void skill_cost(int wave) {counter(200,120);phase_counter(50);dispatch_character_wave_handle(wave);}
+    __forceinline void skill_cost(int wave) {counter(200,120);charge_card_gauge(50);dispatch_character_wave_handle(wave);}
     __forceinline void shot811(float mode,float extra) {
         float p[3]={0.0f,0.0f,mode};spawn(811,position_x,position_y,ufacing(),1,p,3);
         if(byte_608>=4){p[2]=extra;spawn(811,position_x,position_y,ufacing(),1,p,3);}skill_cost(16);
@@ -245,7 +245,7 @@ public:
             }
         }
         if(advance())set_action_and_finalize(0);
-        if(!frame_timer && frame_index==10){word_730=1;dispatch_character_wave_handle(12);counter(200,120);phase_counter(50);}
+        if(!frame_timer && frame_index==10){word_730=1;dispatch_character_wave_handle(12);counter(200,120);charge_card_gauge(50);}
     }
     __forceinline bool sweep817(float mode,double speed,int timeout) {
         if(remaining_hits>0 && collision_result && ++word_730>=5){collision_result=0;word_730=0;}
@@ -256,7 +256,7 @@ public:
         }
         if(sequence_time>=timeout){next_sequence_block();return true;}return false;
     }
-    __forceinline void sweep_entry() {effect(127,position_x,position_y,ufacing(),-1);dispatch_character_wave_handle(18);counter(200,120);phase_counter(50);}
+    __forceinline void sweep_entry() {effect(127,position_x,position_y,ufacing(),-1);dispatch_character_wave_handle(18);counter(200,120);charge_card_gauge(50);}
 
     __forceinline void pair821(float mode) {
         float p[3]={mode,10.0f,0.0f};spawn(821,static_cast<float>(200*signed_facing()+static_cast<double>(position_x)),position_y,ufacing(),1,p,3);
@@ -294,7 +294,7 @@ public:
         if(sequence_index==2){field_73c=static_cast<float>(field_73c-static_cast<double>(0.4f));if(field_73c<0.0f)field_73c=0.0f;field_6ac=field_73c;if(facing==peer()->facing)field_6ac=-field_73c;}
         if(advance())set_action_and_finalize(0);
         if(entry(1)){dispatch_character_wave_handle(20);collision_result=1;}if(entry(3))set_action_and_finalize(0);
-        if(!sequence_index && !frame_timer && frame_index==5){counter(200,120);phase_counter(50);}
+        if(!sequence_index && !frame_timer && frame_index==5){counter(200,120);charge_card_gauge(50);}
         if(sequence_index==2 && !frame_timer && frame_index==3){dispatch_character_wave_handle(16);
             for(int angle=0;angle<360;angle+=60){float p[3]={static_cast<float>(static_cast<double>(static_cast<float>(komachi_random(30)))+(static_cast<double>(angle)+30.0)),10.0f,2.0f};spawn_ring817(p,120);}
         }
@@ -314,9 +314,9 @@ public:
         if(advance())set_action_and_finalize(0);if(entry(1)){set_action_and_finalize(0);return;}
         if(!sequence_index){
             if(!frame_timer && frame_index==3 && byte_750){charge(10,135.0);return;}
-            if(!frame_timer && frame_index==5){word_730=1;counter(200,120);phase_counter(50);aim(-20.0f,10.0f);}
+            if(!frame_timer && frame_index==5){word_730=1;counter(200,120);charge_card_gauge(50);aim(-20.0f,10.0f);}
         }
-        if(sequence_index==1 && !frame_timer && frame_index==2){word_730=1;counter(200,120);phase_counter(50);aim(-20.0f,10.0f);}
+        if(sequence_index==1 && !frame_timer && frame_index==2){word_730=1;counter(200,120);charge_card_gauge(50);aim(-20.0f,10.0f);}
     }
     __forceinline void aim_short() {
         float dx=static_cast<float>((peer()->position_x-position_x)*static_cast<double>(facing));
@@ -335,9 +335,9 @@ public:
         if(advance())set_action_and_finalize(0);if(entry(1))set_action_and_finalize(0);
         if(!sequence_index){
             if(!frame_timer && frame_index==3 && byte_750){charge(10,135.0);return;}
-            if(!frame_timer && frame_index==4){word_730=1;counter(200,120);phase_counter(50);}
+            if(!frame_timer && frame_index==4){word_730=1;counter(200,120);charge_card_gauge(50);}
         }
-        if(sequence_index==1 && !frame_timer && frame_index==2){word_730=1;counter(200,120);phase_counter(50);}
+        if(sequence_index==1 && !frame_timer && frame_index==2){word_730=1;counter(200,120);charge_card_gauge(50);}
     }
 
     __forceinline void spell_flash(int xoff,double height,int outcome) {
@@ -413,7 +413,7 @@ public:
     unsigned char unknown_4b0[0x8];
     int weather;
     unsigned char unknown_4bc[0x9e];
-    signed char byte_55a;
+    signed char hand_count;
     unsigned char unknown_55b;
     std::deque<FighterSequenceSlot> cards_55c;
     unsigned char unknown_570[0x95];
@@ -503,7 +503,7 @@ typedef char check_komachi_word_4a8[offsetof(KomachiActionStateView,word_4a8)==0
 typedef char check_komachi_word_4ac[offsetof(KomachiActionStateView,word_4ac)==0x4ac?1:-1];
 typedef char check_komachi_word_4ae[offsetof(KomachiActionStateView,word_4ae)==0x4ae?1:-1];
 typedef char check_komachi_field_4b8[offsetof(KomachiActionStateView,weather)==0x4b8?1:-1];
-typedef char check_komachi_byte_55a[offsetof(KomachiActionStateView,byte_55a)==0x55a?1:-1];
+typedef char check_komachi_byte_55a[offsetof(KomachiActionStateView,hand_count)==0x55a?1:-1];
 typedef char check_komachi_cards_55c[offsetof(KomachiActionStateView,cards_55c)==0x55c?1:-1];
 typedef char check_komachi_byte_605[offsetof(KomachiActionStateView,byte_605)==0x605?1:-1];
 typedef char check_komachi_byte_606[offsetof(KomachiActionStateView,byte_606)==0x606?1:-1];

@@ -63,7 +63,7 @@ struct TenshiUpdateFighterView {
     unsigned char pad_176[0x10];
     short hit_stop;
     unsigned char pad_188[0x3d2];
-    signed char byte_55a;
+    signed char hand_count;
     unsigned char pad_55b[0x1];
     TenshiSequenceSlotsView slots_55c;
     unsigned char pad_560[0xa4];
@@ -228,7 +228,7 @@ TENSHI_UPD_CHECK(TenshiUpdateFighterView, sequence_index, 0x13e);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, frame_index, 0x140);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, health, 0x174);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, hit_stop, 0x186);
-TENSHI_UPD_CHECK(TenshiUpdateFighterView, byte_55a, 0x55a);
+TENSHI_UPD_CHECK(TenshiUpdateFighterView, hand_count, 0x55a);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, slots_55c, 0x55c);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, byte_604, 0x604);
 TENSHI_UPD_CHECK(TenshiUpdateFighterView, byte_606, 0x606);

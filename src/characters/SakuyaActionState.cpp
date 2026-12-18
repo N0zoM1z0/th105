@@ -62,7 +62,7 @@ namespace th105 {
         void texture(signed char,short);
         void counter(short,int);
         void secondary_cycle();
-        int phase_counter(int);
+        int charge_card_gauge(int);
         void flip();
         unsigned char directional(int);
         void common_update();
@@ -1336,7 +1336,7 @@ namespace th105 {
                                 request[2]=0.0f;
                                 KNIFE(request,40.0,125.0,0.0);
                             }
-                            phase_counter(10);
+                            charge_card_gauge(10);
                             dispatch_character_wave_handle(0);
                             ++word_734;
                         }
@@ -1350,7 +1350,7 @@ namespace th105 {
                             request[2]=0.0f;
                             KNIFE(request,40.0,125.0,0.0);
                         }
-                        phase_counter(10);
+                        charge_card_gauge(10);
                         dispatch_character_wave_handle(0);
                         ++word_734;
                     }
@@ -1393,7 +1393,7 @@ namespace th105 {
                         dispatch_character_wave_handle(0);
                         counter(200,60);
                         collision_result=1;
-                        phase_counter(50);
+                        charge_card_gauge(50);
                         for(int i=0,y=0;y<100;++i,y+=20) {
                             float request[3];
                             request[0]=2.0-i;
@@ -1407,7 +1407,7 @@ namespace th105 {
                     dispatch_character_wave_handle(0);
                     counter(200,60);
                     collision_result=1;
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     for(int i=0,y=0;y<105;++i,y+=15) {
                         float request[3];
                         request[0]=3.0-i;
@@ -1433,7 +1433,7 @@ namespace th105 {
                                 request[2]=0.0f;
                                 KNIFE(request,70.0,75.0,50.0);
                             }
-                            phase_counter(10);
+                            charge_card_gauge(10);
                             dispatch_character_wave_handle(0);
                             ++word_734;
                         }
@@ -1447,7 +1447,7 @@ namespace th105 {
                             request[2]=0.0f;
                             KNIFE(request,40.0,125.0,0.0);
                         }
-                        phase_counter(10);
+                        charge_card_gauge(10);
                         dispatch_character_wave_handle(0);
                         ++word_734;
                     }
@@ -1487,7 +1487,7 @@ namespace th105 {
                                 request[2]=0.0f;
                                 KNIFE(request,80.0,100.0,0.0);
                             }
-                            phase_counter(10);
+                            charge_card_gauge(10);
                             dispatch_character_wave_handle(0);
                             ++word_734;
                         }
@@ -1501,7 +1501,7 @@ namespace th105 {
                             request[2]=0.0f;
                             KNIFE(request,80.0,100.0,0.0);
                         }
-                        phase_counter(10);
+                        charge_card_gauge(10);
                         dispatch_character_wave_handle(0);
                         ++word_734;
                     }
@@ -1559,7 +1559,7 @@ namespace th105 {
                                 request[2]=0.0f;
                                 KNIFE(request,80.0,100.0,0.0);
                             }
-                            phase_counter(10);
+                            charge_card_gauge(10);
                             dispatch_character_wave_handle(0);
                             ++word_734;
                         }
@@ -1573,7 +1573,7 @@ namespace th105 {
                             request[2]=0.0f;
                             KNIFE(request,80.0,100.0,0.0);
                         }
-                        phase_counter(10);
+                        charge_card_gauge(10);
                         dispatch_character_wave_handle(0);
                         ++word_734;
                     }
@@ -1631,7 +1631,7 @@ namespace th105 {
                                 request[2]=0.0f;
                                 KNIFE(request,80.0,100.0,0.0);
                             }
-                            phase_counter(10);
+                            charge_card_gauge(10);
                             dispatch_character_wave_handle(0);
                             ++word_734;
                         }
@@ -1645,7 +1645,7 @@ namespace th105 {
                             request[2]=0.0f;
                             KNIFE(request,80.0,100.0,0.0);
                         }
-                        phase_counter(10);
+                        charge_card_gauge(10);
                         dispatch_character_wave_handle(0);
                         ++word_734;
                     }
@@ -1733,13 +1733,13 @@ namespace th105 {
                     word_730=1;
                     counter(200,60);
                     collision_result=1;
-                    phase_counter(50);
+                    charge_card_gauge(50);
                 }
                 if(FRAME(1,7)) {
                     dispatch_character_wave_handle(1);
                     counter(200,60);
                     collision_result=1;
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     for(float i=0.0f;i<7.0;i+=1.0) {
                         float request[3];
                         request[0]=3.0-i;
@@ -1769,7 +1769,7 @@ namespace th105 {
                         dispatch_character_wave_handle(2);
                         counter(200,60);
                         collision_result=1;
-                        phase_counter(50);
+                        charge_card_gauge(50);
                         for(float i=0.0f;i<5.0f;i+=1.0) {
                             float request[3];
                             request[0]=2.0-i;
@@ -1783,7 +1783,7 @@ namespace th105 {
                     dispatch_character_wave_handle(2);
                     counter(200,60);
                     collision_result=1;
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     for(float i=0.0f;i<7.0;i+=1.0) {
                         float request[3];
                         request[0]=3.0-i;
@@ -1805,7 +1805,7 @@ namespace th105 {
                 dispatch_character_wave_handle(2);
                 collision_result=1;
                 counter(200,60);
-                phase_counter(50);
+                charge_card_gauge(50);
                 for(float i=0.0f;i<5.0f;i+=1.0) {
                     float request[3];
                     request[0]=0.0f;
@@ -1854,7 +1854,7 @@ namespace th105 {
                         word_730=1;
                         counter(200,60);
                         collision_result=1;
-                        phase_counter(50);
+                        charge_card_gauge(50);
                     }
                     if(!frame_timer&&frame_index==7)acceleration_y=0.5f;
                 }
@@ -1863,7 +1863,7 @@ namespace th105 {
                     word_730=1;
                     counter(200,60);
                     collision_result=1;
-                    phase_counter(50);
+                    charge_card_gauge(50);
                 }
                 if(!frame_timer&&frame_index==4)acceleration_y=0.5f;
                 return;
@@ -1899,7 +1899,7 @@ namespace th105 {
                             dispatch_character_wave_handle(2);
                             counter(200,60);
                             collision_result=1;
-                            phase_counter(50);
+                            charge_card_gauge(50);
                             for(float i=0.0f;i<5.0f;i+=1.0) {
                                 float request[3];
                                 request[0]=2.0-i;
@@ -1916,7 +1916,7 @@ namespace th105 {
                     dispatch_character_wave_handle(2);
                     counter(200,60);
                     collision_result=1;
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     for(float i=0.0f;i<7.0;i+=1.0) {
                         float request[3];
                         request[0]=3.0-i;
@@ -1959,7 +1959,7 @@ namespace th105 {
                         dispatch_character_wave_handle(2);
                         counter(200,60);
                         collision_result=1;
-                        phase_counter(50);
+                        charge_card_gauge(50);
                         for(float i=0.0f;i<5.0f;i+=1.0) {
                             float request[3];
                             request[0]=60.0-i*2.0;
@@ -1976,7 +1976,7 @@ namespace th105 {
                     dispatch_character_wave_handle(2);
                     counter(200,60);
                     collision_result=1;
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     for(float i=0.0f;i<7.0;i+=1.0) {
                         float request[3];
                         request[0]=60.0-i*2.0;
@@ -2044,7 +2044,7 @@ namespace th105 {
                 effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 counter(200,120);
                 dispatch_character_wave_handle(10);
-                phase_counter(50);
+                charge_card_gauge(50);
                 field_73c=22.0;
                 acceleration_y=0.6f;
                 MOTION->set_oriented_components(-50.0f,field_73c);
@@ -2089,7 +2089,7 @@ namespace th105 {
                 }
                 effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 counter(200,120);
-                phase_counter(50);
+                charge_card_gauge(50);
                 dispatch_character_wave_handle(10);
                 field_73c=30.0;
                 acceleration_y=0.6f;
@@ -2136,7 +2136,7 @@ namespace th105 {
                 }
                 if(static_cast<unsigned char>(crossed()))effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 counter(200,120);
-                phase_counter(50);
+                charge_card_gauge(50);
                 dispatch_character_wave_handle(10);
                 acceleration_y=0.6f;
                 return;
@@ -2181,7 +2181,7 @@ namespace th105 {
                 }
                 if(static_cast<unsigned char>(crossed()))effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 counter(200,120);
-                phase_counter(50);
+                charge_card_gauge(50);
                 dispatch_character_wave_handle(10);
                 acceleration_y=0.6f;
                 return;
@@ -2217,7 +2217,7 @@ namespace th105 {
                 spawn(815,position_x,position_y+118.0,static_cast<unsigned char>(facing),1,request,3);
                 effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 counter(200,120);
-                phase_counter(50);
+                charge_card_gauge(50);
                 dispatch_character_wave_handle(14);
                 return;
             }
@@ -2252,7 +2252,7 @@ namespace th105 {
                 spawn(815,position_x,position_y+118.0,static_cast<unsigned char>(facing),1,request,3);
                 effect(128,200*facing+position_x,position_y,static_cast<unsigned char>(facing),-1);
                 counter(200,120);
-                phase_counter(50);
+                charge_card_gauge(50);
                 dispatch_character_wave_handle(14);
                 return;
             }
@@ -2310,14 +2310,14 @@ namespace th105 {
                         word_730=1;
                         dispatch_character_wave_handle(11);
                         counter(200,120);
-                        phase_counter(50);
+                        charge_card_gauge(50);
                     }
                 }
                 if(FRAME(1,2)) {
                     word_730=2;
                     dispatch_character_wave_handle(11);
                     counter(200,120);
-                    phase_counter(50);
+                    charge_card_gauge(50);
                 }
                 return;
             }
@@ -2375,14 +2375,14 @@ namespace th105 {
                         word_730=1;
                         dispatch_character_wave_handle(11);
                         counter(200,120);
-                        phase_counter(50);
+                        charge_card_gauge(50);
                     }
                 }
                 if(FRAME(1,2)) {
                     word_730=2;
                     dispatch_character_wave_handle(11);
                     counter(200,120);
-                    phase_counter(50);
+                    charge_card_gauge(50);
                 }
                 return;
             }
@@ -2409,7 +2409,7 @@ namespace th105 {
                         spawn(816,(sakuya_cosine(-request[0])*70.0-20.0)*facing+position_x,sakuya_sine(45.0f)*70.0+position_y+100.0,static_cast<unsigned char>(facing),1,request,4);
                         dispatch_character_wave_handle(11);
                         counter(200,120);
-                        phase_counter(50);
+                        charge_card_gauge(50);
                     }
                 }
                 if(FRAME(1,2)) {
@@ -2419,7 +2419,7 @@ namespace th105 {
                     spawn(816,(sakuya_cosine(-request[0])*70.0-20.0)*facing+position_x,sakuya_sine(45.0f)*70.0+position_y+100.0,static_cast<unsigned char>(facing),1,request,4);
                     dispatch_character_wave_handle(11);
                     counter(200,120);
-                    phase_counter(50);
+                    charge_card_gauge(50);
                 }
                 return;
             }
@@ -2446,7 +2446,7 @@ namespace th105 {
                         spawn(816,(sakuya_cosine(-request[0])*70.0+15.0)*facing+position_x,sakuya_sine(135.0f)*70.0+position_y+100.0,static_cast<unsigned char>(facing),1,request,4);
                         dispatch_character_wave_handle(11);
                         counter(200,120);
-                        phase_counter(50);
+                        charge_card_gauge(50);
                     }
                 }
                 if(FRAME(1,2)) {
@@ -2456,7 +2456,7 @@ namespace th105 {
                     spawn(816,(sakuya_cosine(-request[0])*70.0+15.0)*facing+position_x,sakuya_sine(135.0f)*70.0+position_y+100.0,static_cast<unsigned char>(facing),1,request,4);
                     dispatch_character_wave_handle(11);
                     counter(200,120);
-                    phase_counter(50);
+                    charge_card_gauge(50);
                 }
                 return;
             }
@@ -2471,7 +2471,7 @@ namespace th105 {
                     return;
                 }
                 if(FRAME(0,7)) {
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     counter(200,120);
                     collision_result=1;
                     float request[3];
@@ -2537,7 +2537,7 @@ namespace th105 {
                     return;
                 }
                 if(FRAME(0,7)) {
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     counter(200,120);
                     collision_result=1;
                     float request[3];
@@ -2611,7 +2611,7 @@ namespace th105 {
                 }
                 if(sequence_index||frame_timer)return;
                 if(frame_index==5) {
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     counter(200,120);
                     collision_result=1;
                     float request[3];
@@ -2682,7 +2682,7 @@ namespace th105 {
                 }
                 if(sequence_index||frame_timer)return;
                 if(frame_index==5) {
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     counter(200,120);
                     collision_result=1;
                     float request[3];
@@ -2741,7 +2741,7 @@ namespace th105 {
                 if(!field_6c0)byte_750=0;
                 ADVANCE_TO(0);
                 if(!ENTRY(1))return;
-                phase_counter(50);
+                charge_card_gauge(50);
                 counter(200,120);
                 collision_result=1;
                 float request[3]= {
@@ -2799,7 +2799,7 @@ namespace th105 {
                 if(!field_6c0)byte_750=0;
                 ADVANCE_TO(0);
                 if(!ENTRY(1))return;
-                phase_counter(50);
+                charge_card_gauge(50);
                 counter(200,120);
                 collision_result=1;
                 float request[3]= {
@@ -2880,7 +2880,7 @@ namespace th105 {
                 velocity_x=-10.0;
                 velocity_y=5.0;
                 acceleration_y=0.5f;
-                phase_counter(50);
+                charge_card_gauge(50);
                 counter(200,120);
                 collision_result=1;
                 float request[3]= {
@@ -2953,7 +2953,7 @@ namespace th105 {
                 velocity_x=-10.0;
                 velocity_y=5.0;
                 acceleration_y=0.5f;
-                phase_counter(50);
+                charge_card_gauge(50);
                 counter(200,120);
                 collision_result=1;
                 float request[3]= {
@@ -3060,7 +3060,7 @@ namespace th105 {
                         spawn(813,position_x,position_y,static_cast<unsigned char>(facing),1,request,3);
                     }
                     if(ENTRY(1)) {
-                        phase_counter(50);
+                        charge_card_gauge(50);
                         counter(200,120);
                         for(float i=0.0f;i<6.0f;i+=1.0) {
                             float request[3]= {
@@ -3121,7 +3121,7 @@ namespace th105 {
                         spawn(813,position_x,position_y,static_cast<unsigned char>(facing),1,request,3);
                     }
                     if(ENTRY(1)) {
-                        phase_counter(50);
+                        charge_card_gauge(50);
                         counter(200,120);
                         for(float i=0.0f;i<6.0f;i+=1.0) {
                             float request[3]= {
@@ -3150,7 +3150,7 @@ namespace th105 {
                 if(sequence_index<2&&!field_6c4)byte_750=0;
                 if(word_730>0&&(sequence_index==2||sequence_index==3)) {
                     if(word_730%4==1) {
-                        phase_counter(10);
+                        charge_card_gauge(10);
                         collision_result=1;
                         {
                             float dx=(opponent->position_x-position_x)*facing;
@@ -3236,7 +3236,7 @@ namespace th105 {
                     position_y=sakuya_surface(this);
                 }
                 if((sequence_index==0&&frame_timer==0&&frame_index==4)) {
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     counter(200,120);
                 }
                 return;
@@ -3278,7 +3278,7 @@ namespace th105 {
                     position_y=sakuya_surface(this);
                 }
                 if((sequence_index==0&&frame_timer==0&&frame_index==4)) {
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     counter(200,120);
                 }
                 return;
@@ -3307,7 +3307,7 @@ namespace th105 {
                     dispatch_character_wave_handle(29);
                     collision_result=1;
                     counter(200,60);
-                    phase_counter(50);
+                    charge_card_gauge(50);
                     float request[3]= {
                         0.0f,0.0f,0.0f
                     };

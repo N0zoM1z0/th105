@@ -25,7 +25,7 @@ void CollisionContext::apply_forwarded_quantity_to_pair(
             candidate->calculate_forwarded_quantity() * applied_quantity);
     }
 
-    fighter->adjust_capped_counter_558(
+    fighter->add_card_gauge(
         static_cast<short>(applied_quantity / 20));
     candidate->owner_16c->combo_hits += forwarded_counter_delta;
     candidate->owner_16c->combo_rate =

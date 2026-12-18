@@ -210,7 +210,7 @@ notes = "TH105 1.06a cross-version raw-identity candidate promoted only after fr
 
 [[units.cross-v106a-fighter-state.functions]]
 address = "0x0046BF30"
-symbol_base = "adjust_counter_482"
+symbol_base = "consume_spirit"
 
 [units.cross-v106a-hit-geometry]
 kind = "probe"
@@ -498,7 +498,7 @@ notes = "TH105 1.06a cross-version exact candidate-outcome helper with current-t
 address = "0x0046C7F0"
 symbol_base = "try_candidate_flag_outcome"
 rel32_targets = [
-  "Fighter_adjust_counter_482=0x0046BF30",
+  "Fighter_consume_spirit=0x0046BF30",
   "CollisionContext_emit_effect_at_collision_center=0x0046B650",
   "CollisionContext_reset_collision_extents=0x0046B6C0",
 ]
@@ -2032,7 +2032,7 @@ address = "0x00493B40"
 symbol_base = "try_dispatch_flagged_gate_actions_220_224"
 rel32_targets = [
   "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
-  "?consume_counter_484_steps@Fighter@th105@@QAEXD@Z=0x0045B260",
+  "?crush_spirit_orbs@Fighter@th105@@QAEXD@Z=0x0045B260",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
@@ -2040,7 +2040,7 @@ address = "0x00493C50"
 symbol_base = "try_dispatch_flagged_gate_actions_225_226"
 rel32_targets = [
   "?initialize_fighter_phase_631e0@th105@@YIXPAUFighter@1@@Z=0x00464200",
-  "?consume_counter_484_steps@Fighter@th105@@QAEXD@Z=0x0045B260",
+  "?crush_spirit_orbs@Fighter@th105@@QAEXD@Z=0x0045B260",
 ]
 
 [[units.cross-v106a-command-gates-family.functions]]
@@ -2092,9 +2092,9 @@ notes = "TH105 1.06a terminal outcome recovered by whole-corpus ranking; all non
 address = "0x0046C6E0"
 symbol_base = "apply_terminal_outcome"
 rel32_targets = [
-  "?consume_counter_484_steps@Fighter@th105@@QAEXD@Z=0x0045B260",
+  "?crush_spirit_orbs@Fighter@th105@@QAEXD@Z=0x0045B260",
   "?reset_hit_exchange_scratch@CollisionContext@th105@@QAEXPAUFighter@2@0@Z=0x0046B350",
-  "?adjust_capped_counter_558@Fighter@th105@@QAEXF@Z=0x0045CED0",
+  "?add_card_gauge@Fighter@th105@@QAEXF@Z=0x0045CED0",
   "__ftol2_sse=0x0068A1A0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAUFighter@1@@Z=0x0045E070",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
@@ -2449,7 +2449,7 @@ notes = "Whole-corpus retained-source recovery of deferred counter handling; cur
 
 [[units.cross-v106a-deferred-counter.functions]]
 address = "0x0045D510"
-symbol_base = "apply_deferred_counter_558"
+symbol_base = "reduce_card_gauge"
 rel32_targets = [
   "?emit_fighter_effect_433cc0@Fighter@th105@@QAEXHMMHH@Z=0x00435240",
   "?advance_fighter_sequence_55c@Fighter@th105@@QAEXXZ=0x0045D040",
@@ -2458,7 +2458,7 @@ dir32_targets = ["__real@4059000000000000=__real@4059000000000000"]
 
 [[units.cross-v106a-deferred-counter.functions]]
 address = "0x0045CED0"
-symbol_base = "?adjust_capped_counter_558@Fighter@th105@@QAEXF@Z"
+symbol_base = "?add_card_gauge@Fighter@th105@@QAEXF@Z"
 
 [units.cross-v106a-hit-exchange-reset]
 kind = "probe"
@@ -3351,7 +3351,7 @@ notes = "TH105 1.06a fighter counter-step boundary recovery. Historical 138-byte
 
 [[units.cross-v106a-hit-counter-consume.functions]]
 address = "0x0045B260"
-symbol_base = "consume_counter_484_steps"
+symbol_base = "crush_spirit_orbs"
 dir32_targets = ["?g_info_manager@th105@@3PAUInfoManager@1@A=?g_info_manager@th105@@3PAUInfoManager@1@A"]
 
 [units.cross-v106a-title-menu-wave]
@@ -11107,7 +11107,7 @@ rel32_targets = [
   "__ftol2_sse=0x0068A1A0",
   "Fighter_select_outcome_path_from_frame_flags=0x0045E120",
   "CollisionContext_apply_terminal_outcome=0x0046C6E0",
-  "Fighter_adjust_capped_counter_558=0x0045CED0",
+  "Fighter_add_card_gauge=0x0045CED0",
   "update_fighter_facing_from_other_x=0x0045E070",
   "dispatch_indexed_event=0x0043B1A0",
   "CollisionContext_emit_effect_at_collision_center=0x0046B650",
@@ -17624,7 +17624,7 @@ notes = "Two current shared Fighter primitives on the bounded giant-root call gr
 
 [[units.gpt-web-fighter-giant-shared-primitives.functions]]
 address = "0x00478DF0"
-symbol_base = "?add_scaled_counter@FighterScaledCounterView@th105@@QAEHH@Z"
+symbol_base = "?charge_card_gauge@FighterScaledCounterView@th105@@QAEHH@Z"
 rel32_targets = ["__ftol2_sse=0x0068A1A0"]
 dir32_targets = [
   "__real@3fe0000000000000=__real@3fe0000000000000",
@@ -17647,8 +17647,8 @@ notes = "Exact canonical JP 1.06a Youmu action-state root: 37692 callable / 3881
 address = "0x00530200"
 symbol_base = "?dispatch_action_state_vslot28@YoumuActionStateView@th105@@QAEXXZ"
 rel32_targets = [
-  "?add_phase_scaled_counter_558@YoumuActionStateView@th105@@QAEHH@Z=0x00478DF0",
-  "?adjust_counter_482@YoumuActionStateView@th105@@QAEXFH@Z=0x0046BF30",
+  "?charge_card_gauge@YoumuActionStateView@th105@@QAEHH@Z=0x00478DF0",
+  "?consume_spirit@YoumuActionStateView@th105@@QAEXFH@Z=0x0046BF30",
   "?advance_frame_and_dispatch@YoumuActionStateView@th105@@QAEEXZ=0x004351C0",
   "?advance_secondary_event_effect_cycle@YoumuActionStateView@th105@@QAEXXZ=0x00473F90",
   "?configure_render_history@YoumuActionStateView@th105@@QAEHHCH@Z=0x0045E920",
@@ -19526,8 +19526,8 @@ address = "0x00620920"
 symbol_base = "?dispatch_action_state_vslot28@IkuActionStateView@th105@@QAEXXZ"
 rel32_targets = [
   "?absolute_scalar_float@th105@@YAMM@Z=0x00406330",
-  "?add_phase_scaled_counter_558@IkuActionStateView@th105@@QAEHH@Z=0x00478DF0",
-  "?adjust_counter_482@IkuActionStateView@th105@@QAEXFH@Z=0x0046BF30",
+  "?charge_card_gauge@IkuActionStateView@th105@@QAEHH@Z=0x00478DF0",
+  "?consume_spirit@IkuActionStateView@th105@@QAEXFH@Z=0x0046BF30",
   "?advance_frame_and_dispatch@IkuActionStateView@th105@@QAEEXZ=0x004351C0",
   "?advance_secondary_event_effect_cycle@IkuActionStateView@th105@@QAEXXZ=0x00473F90",
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",
@@ -19935,7 +19935,7 @@ rel32_targets = [
   "?dispatch_family1_object_clashes@CollisionPhase@th105@@QAEXXZ=0x0046DD40",
   "?dispatch_family2_against_family1@CollisionPhase@th105@@QAEXXZ=0x0046DB30",
   "?resolve_attack_candidate_against_fighter@CollisionPhase@th105@@QAEXPAXPAUPhaseFighter@2@@Z=0x0046DA10",
-  "?apply_deferred_counter_558@PhaseFighter@th105@@QAEXF@Z=0x0045D510",
+  "?reduce_card_gauge@PhaseFighter@th105@@QAEXF@Z=0x0045D510",
 ]
 
 [units.gpt-web-family1-object-clashes]
@@ -23982,10 +23982,10 @@ rel32_targets = [
     "AliceFighterActionStateView_emit_fighter_effect_433cc0=0x00435240",
     "AliceFighterActionStateView_dispatch_indexed_event_member=0x004359F0",
     "AliceFighterActionStateView_face_opponent_and_flip_horizontal_velocity=0x00478E60",
-    "AliceFighterActionStateView_adjust_counter_482=0x0046BF30",
+    "AliceFighterActionStateView_consume_spirit=0x0046BF30",
     "AliceFighterActionStateView_try_dispatch_directional_action_208_210=0x00478EE0",
     "AliceFighterActionStateView_dispatch_character_wave_handle=0x0045C030",
-    "AliceFighterActionStateView_add_phase_scaled_counter_558=0x00478DF0",
+    "AliceFighterActionStateView_charge_card_gauge=0x00478DF0",
     "AliceFighterActionStateView_publish_texture_state=0x0045F560",
     "AliceFighterActionStateView_dispatch_indexed_sequence_window_45c8b0=0x0045DEB0",
     "AliceFighterActionStateView_advance_secondary_event_effect_cycle=0x00473F90",
@@ -25130,7 +25130,7 @@ rel32_targets = [
     "?directional@TenshiActionStateView@th105@@QAEEH@Z=0x00478EE0",
     "?tenshi_random@th105@@YAIH@Z=0x004067D0",
     "?tenshi_atan@th105@@YAMMM@Z=0x00406540",
-    "?phase_counter@TenshiActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@TenshiActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?texture@TenshiActionStateView@th105@@QAEXCF@Z=0x0045F560",
     "?sequence_window@TenshiActionStateView@th105@@QAEXCHH@Z=0x0045DEB0",
     "?secondary_cycle@TenshiActionStateView@th105@@QAEXXZ=0x00473F90",
@@ -25197,7 +25197,7 @@ rel32_targets = [
     "?reset@PatchouliActionScratch@th105@@QAEXXZ=0x00435110",
     "?directional@PatchouliActionStateView@th105@@QAEEH@Z=0x00478EE0",
     "?dispatch_character_wave_handle@PatchouliActionStateView@th105@@QAEXI@Z=0x0045C030",
-    "?phase_counter@PatchouliActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@PatchouliActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?patchouli_atan@th105@@YAMMM@Z=0x00406540",
     "?layout@PatchouliActionStateView@th105@@QAEXM@Z=0x004359D0",
     "?texture@PatchouliActionStateView@th105@@QAEXCF@Z=0x0045F560",
@@ -25252,7 +25252,7 @@ rel32_targets = [
     "?reset@YuyukoActionScratch@th105@@QAEXXZ=0x00435110",
     "?directional@YuyukoActionStateView@th105@@QAEEH@Z=0x00478EE0",
     "?dispatch_character_wave_handle@YuyukoActionStateView@th105@@QAEXI@Z=0x0045C030",
-    "?phase_counter@YuyukoActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@YuyukoActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?yuyuko_atan@th105@@YAMMM@Z=0x00406540",
     "?yuyuko_random@th105@@YAIH@Z=0x004067D0",
     "?texture@YuyukoActionStateView@th105@@QAEXCF@Z=0x0045F560",
@@ -25313,7 +25313,7 @@ rel32_targets = [
     "?yukari_sine@th105@@YAMM@Z=0x00406360",
     "?counter@YukariActionStateView@th105@@QAEXFH@Z=0x0046BF30",
     "?directional@YukariActionStateView@th105@@QAEEH@Z=0x00478EE0",
-    "?phase_counter@YukariActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@YukariActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?yukari_atan@th105@@YAMMM@Z=0x00406540",
     "?sqrt_float_value@th105@@YAMM@Z=0x00478DD0",
     "?absolute_scalar_float@th105@@YAMM@Z=0x00406330",
@@ -25377,7 +25377,7 @@ rel32_targets = [
     "?remilia_sine@th105@@YAMM@Z=0x00406360",
     "?directional@RemiliaActionStateView@th105@@QAEEH@Z=0x00478EE0",
     "?remilia_atan@th105@@YAMMM@Z=0x00406540",
-    "?phase_counter@RemiliaActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@RemiliaActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?dispatch_character_wave_handle@RemiliaActionStateView@th105@@QAEXI@Z=0x0045C030",
     "?remilia_random@th105@@YAIH@Z=0x004067D0",
     "?initialize_fighter_phase_631e0@th105@@YIHPAVRemiliaActionStateView@1@@Z=0x00464200",
@@ -25452,7 +25452,7 @@ rel32_targets = [
     "?komachi_random@th105@@YAIH@Z=0x004067D0",
     "?spawn@KomachiActionStateView@th105@@QAEHHMMCHPBXH@Z=0x00465190",
     "?dispatch_character_wave_handle@KomachiActionStateView@th105@@QAEXI@Z=0x0045C030",
-    "?phase_counter@KomachiActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@KomachiActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?komachi_atan@th105@@YAMMM@Z=0x00406540",
     "?texture@KomachiActionStateView@th105@@QAEXCF@Z=0x0045F560",
     "?sequence_window@KomachiActionStateView@th105@@QAEXCHH@Z=0x0045DEB0",
@@ -25514,7 +25514,7 @@ rel32_targets = [
     "?reset@MarisaActionScratch@th105@@QAEXXZ=0x00435110",
     "?directional@MarisaActionStateView@th105@@QAEEH@Z=0x00478EE0",
     "?dispatch_character_wave_handle@MarisaActionStateView@th105@@QAEXI@Z=0x0045C030",
-    "?phase_counter@MarisaActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@MarisaActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?marisa_atan@th105@@YAMMM@Z=0x00406540",
     "?texture@MarisaActionStateView@th105@@QAEXCF@Z=0x0045F560",
     "?sequence_window@MarisaActionStateView@th105@@QAEXCHH@Z=0x0045DEB0",
@@ -25575,7 +25575,7 @@ rel32_targets = [
     "?dispatch_character_wave_handle@SuikaActionStateView@th105@@QAEXI@Z=0x0045C030",
     "?spawn@SuikaActionStateView@th105@@QAEHHMMCHPBXH@Z=0x00465190",
     "?layout@SuikaActionStateView@th105@@QAEXM@Z=0x004359D0",
-    "?phase_counter@SuikaActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@SuikaActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?suika_atan@th105@@YAMMM@Z=0x00406540",
     "?suika_random@th105@@YAIH@Z=0x004067D0",
     "?texture@SuikaActionStateView@th105@@QAEXCF@Z=0x0045F560",
@@ -25659,7 +25659,7 @@ rel32_targets = [
     "?directional@UdongeActionStateView@th105@@QAEEH@Z=0x00478EE0",
     "?dispatch_character_wave_handle@UdongeActionStateView@th105@@QAEXI@Z=0x0045C030",
     "?udonge_atan@th105@@YAMMM@Z=0x00406540",
-    "?phase_counter@UdongeActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@UdongeActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?udonge_tangent@th105@@YAMM@Z=0x00406430",
     "?texture@UdongeActionStateView@th105@@QAEXCF@Z=0x0045F560",
     "?sequence_window@UdongeActionStateView@th105@@QAEXCHH@Z=0x0045DEB0",
@@ -26705,7 +26705,7 @@ rel32_targets = [
     "?publish_bounds_descriptor@UdongeObjectUpdateView@th105@@QAEXHHHHFFF@Z=0x004FC710",
     "?position_relative_to_owner@UdongeObjectUpdateView@th105@@QAEPAVUdongeUpdateOwnerView@2@HH@Z=0x005B0400",
     "?spawn_parented@UdongeObjectUpdateView@th105@@QAEPAXHMMCCPBXH@Z=0x004FCA60",
-    "?apply_deferred_counter_558@UdongeUpdateOwnerView@th105@@QAEXF@Z=0x0045D510",
+    "?reduce_card_gauge@UdongeUpdateOwnerView@th105@@QAEXF@Z=0x0045D510",
     "?update_ping_pong_motion@UdongeObjectUpdateView@th105@@QAEXXZ=0x0053CBC0",
 ]
 dir32_targets = [
@@ -27538,7 +27538,7 @@ rel32_targets = [
     "?aya_absolute@th105@@YAMM@Z=0x00406330",
     "?layout@AyaActionStateView@th105@@QAEXM@Z=0x004359D0",
     "?aya_atan@th105@@YAMMM@Z=0x00406540",
-    "?phase_counter@AyaActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@AyaActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?dispatch_character_wave_handle@AyaActionStateView@th105@@QAEXI@Z=0x0045C030",
     "?set_oriented_components@AyaActionScratch@th105@@QAEXMM@Z=0x00435160",
     "?directional@AyaActionStateView@th105@@QAEEH@Z=0x00478EE0",
@@ -27741,7 +27741,7 @@ rel32_targets = [
     "?sakuya_absolute@th105@@YAMM@Z=0x00406330",
     "?layout@SakuyaActionStateView@th105@@QAEXM@Z=0x004359D0",
     "?sakuya_atan@th105@@YAMMM@Z=0x00406540",
-    "?phase_counter@SakuyaActionStateView@th105@@QAEHH@Z=0x00478DF0",
+    "?charge_card_gauge@SakuyaActionStateView@th105@@QAEHH@Z=0x00478DF0",
     "?dispatch_character_wave_handle@SakuyaActionStateView@th105@@QAEXI@Z=0x0045C030",
     "?set_oriented_components@SakuyaActionScratch@th105@@QAEXMM@Z=0x00435160",
     "?directional@SakuyaActionStateView@th105@@QAEEH@Z=0x00478EE0",
@@ -28156,7 +28156,7 @@ rel32_targets = [
   "?is_y_at_or_below_stage_surface@th105@@YIHPAUFighter@1@@Z=0x00435DC0",
   "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
   "?calculate_descriptor_scaled_quantity_1c@AttackCandidate@th105@@QAEHXZ=0x0045C0B0",
-  "?adjust_capped_counter_558@Fighter@th105@@QAEXF@Z=0x0045CED0",
+  "?add_card_gauge@Fighter@th105@@QAEXF@Z=0x0045CED0",
   "?update_fighter_facing_from_other_x@th105@@YI_NPAUFighter@1@@Z=0x0045E070",
   "?reset_collision_extents@CollisionContext@th105@@QAEXXZ=0x0046B6C0",
   "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
@@ -32798,7 +32798,7 @@ rel32_targets = [
  "?is_state_13c_in_32_95@th105@@YI_NPAUFighter@1@@Z=0x0045E0E0",
  "?reset_hit_exchange_scratch@CollisionContext@th105@@QAEXPAUFighter@2@0@Z=0x0046B350",
  "?calculate_forwarded_quantity@AttackCandidate@th105@@QAEMXZ=0x0045B4A0",
- "?adjust_capped_counter_558@Fighter@th105@@QAEXF@Z=0x0045CED0",
+ "?add_card_gauge@Fighter@th105@@QAEXF@Z=0x0045CED0",
  "__ftol2_sse=0x0068A1A0",
 ]
 dir32_targets = ["__real@408f400000000000=__real@408f400000000000"]
@@ -32819,7 +32819,7 @@ rel32_targets = [
  "?reset_hit_exchange_scratch@CollisionContext@th105@@QAEXPAUFighter@2@0@Z=0x0046B350",
  "?calculate_descriptor_scaled_quantity_20@AttackCandidate@th105@@QAEHXZ=0x0045C0E0",
  "__ftol2_sse=0x0068A1A0",
- "?adjust_capped_counter_558@Fighter@th105@@QAEXF@Z=0x0045CED0",
+ "?add_card_gauge@Fighter@th105@@QAEXF@Z=0x0045CED0",
  "?update_fighter_facing_from_other_x@th105@@YI_NPAUFighter@1@@Z=0x0045E070",
  "?dispatch_indexed_event@th105@@YAXI@Z=0x0043B1A0",
  "?emit_effect_at_collision_center@CollisionContext@th105@@QAEXFE@Z=0x0046B650",
@@ -33756,8 +33756,8 @@ notes = "Exact VC8 SP1 comparison of Reimu Fighter +0x28 action-state root 0x004
 address = "0x00478FA0"
 symbol_base = "?run_action_dispatch_root@ReimuActionStatePreludeView@th105@@QAEXXZ"
 rel32_targets = [
-  "?add_scaled_counter@ReimuActionStatePreludeView@th105@@QAEHH@Z=0x00478DF0",
-  "?adjust_counter_482@ReimuActionStatePreludeView@th105@@QAEXFH@Z=0x0046BF30",
+  "?charge_card_gauge@ReimuActionStatePreludeView@th105@@QAEHH@Z=0x00478DF0",
+  "?consume_spirit@ReimuActionStatePreludeView@th105@@QAEXFH@Z=0x0046BF30",
   "?advance_frame_and_dispatch@ReimuActionStatePreludeView@th105@@QAEEXZ=0x004351C0",
   "?advance_secondary_event_effect_cycle@ReimuActionStatePreludeView@th105@@QAEXXZ=0x00473F90",
   "?atan2_degrees@th105@@YAMMM@Z=0x00406540",

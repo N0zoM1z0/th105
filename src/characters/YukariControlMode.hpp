@@ -66,7 +66,7 @@ public:
     short health;
     short max_health;
     unsigned char pad_178[0x3e2];
-    signed char sequence_state_55a;
+    signed char hand_count;
     unsigned char pad_55b[0x1];
     unsigned char sequence_55c[0x14];
     unsigned char pad_570[0x144];
@@ -119,7 +119,7 @@ YUKARI_CTRL_CHECK(YukariControlModeView, owner_fighter, 0x168);
 YUKARI_CTRL_CHECK(YukariControlModeView, opponent, 0x170);
 YUKARI_CTRL_CHECK(YukariControlModeView, health, 0x174);
 YUKARI_CTRL_CHECK(YukariControlModeView, max_health, 0x176);
-YUKARI_CTRL_CHECK(YukariControlModeView, sequence_state_55a, 0x55a);
+YUKARI_CTRL_CHECK(YukariControlModeView, hand_count, 0x55a);
 YUKARI_CTRL_CHECK(YukariControlModeView, sequence_55c, 0x55c);
 YUKARI_CTRL_CHECK(YukariControlModeView, control_6b4, 0x6b4);
 YUKARI_CTRL_CHECK(YukariControlModeView, command_724, 0x724);

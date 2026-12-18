@@ -189,7 +189,7 @@ struct Fighter {
     short value_47c;
     unsigned char unknown_47e[0x04];
     short spirit;
-    short unknown_484;
+    short max_spirit;
     short spirit_regen_delay;
     short accumulated_counter_488;
     unsigned short pending_time_stop;
@@ -218,7 +218,7 @@ struct Fighter {
     float threshold_scale_4c4;
     float source_modifier_4c8;
     float source_modifier_4cc;
-    float factor_4d0;
+    float card_gain_multiplier;
     float factor_4d4;
     float scale_4d8;
     float x_scale_4dc;
@@ -235,9 +235,9 @@ struct Fighter {
     unsigned char gate_4ed;
     unsigned char unknown_4ee[0x02];
     SpellDataOwner spell_lookup_4f0;
-    short counter_558;
-    signed char state_55a;
-    signed char state_55b;
+    short card_gauge;
+    signed char hand_count;
+    signed char hand_size;
     FighterSequenceController sequence_controller_55c;
     unsigned char unknown_570[0x94];
     signed char scalar_modifier_table_604[0x20];
@@ -280,9 +280,9 @@ struct Fighter {
     int field_728;
     signed char state_72c;
 
-    void adjust_counter_482(short amount, int floor_value);
-    void adjust_capped_counter_558(short amount);
-    void apply_deferred_counter_558(short amount);
+    void consume_spirit(short amount, int floor_value);
+    void add_card_gauge(short amount);
+    void reduce_card_gauge(short amount);
     void emit_fighter_effect_433cc0(
         int effect_code,
         float x,
@@ -306,7 +306,7 @@ struct Fighter {
     void load_pat_data_and_palette_resources();
     void load_indexed_character_wave_resources();
     void initialize_fighter_spell_resources();
-    void consume_counter_484_steps(char count);
+    void crush_spirit_orbs(char count);
     unsigned char try_dispatch_signed_gate_actions_208_210();
     unsigned char try_dispatch_flagged_gate_actions_220_224();
     unsigned char try_dispatch_flagged_gate_actions_225_226();
@@ -342,7 +342,7 @@ struct Fighter {
 typedef char Fighter_spell_owner_layout[
     sizeof(SpellDataOwner) == 0x68 &&
     offsetof(Fighter, spell_lookup_4f0) == 0x4f0 &&
-    offsetof(Fighter, counter_558) == 0x558 &&
+    offsetof(Fighter, card_gauge) == 0x558 &&
     offsetof(Fighter, sequence_controller_55c) == 0x55c ? 1 : -1];
 
 bool __fastcall update_fighter_facing_from_other_x(Fighter *fighter);

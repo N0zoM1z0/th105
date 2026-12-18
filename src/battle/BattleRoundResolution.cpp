@@ -21,7 +21,7 @@ void BattleController::publish_fighter_terminal_effect_470300(Fighter *fighter)
 
     fighter->terminal_pending_4e9 = 2;
     if (fighter->state_72c == 2) {
-        if (fighter->state_55a > one) {
+        if (fighter->hand_count > one) {
             reinterpret_cast<CollisionContext *>(this)
                 ->emit_effect_at_collision_center(64, fighter->facing);
             return;

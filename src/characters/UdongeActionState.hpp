@@ -39,7 +39,7 @@ public:
     int spawn(int, float, float, signed char, int, const void *, int);
     void effect(int, float, float, unsigned char, int);
     void counter(short, int);
-    int phase_counter(int);
+    int charge_card_gauge(int);
     void texture(signed char, short);
     void finalize(int);
     void copy_health();
@@ -128,7 +128,7 @@ public:
         p[0] = static_cast<float>(field_744 - 5.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
         p[0] = static_cast<float>(field_744 + 10.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
         p[0] = static_cast<float>(field_744 - 10.0); p[2] = 4.0f; spawn_offset(800, xoff, height, p, 3);
-        phase_counter(10);
+        charge_card_gauge(10);
     }
     __forceinline void aim_short(short lo, short hi) {
         float dx = static_cast<float>((opponent->position_x - position_x) * static_cast<signed char>(facing));
@@ -141,8 +141,8 @@ public:
         spawn_offset(801, xoff, height, p, 3); p[2] = 4.0f; spawn_offset(801, xoff, height, p, 3);
         p[0] = static_cast<float>(word_734 + (charged ? 45.0 : 15.0)); p[2] = charged ? 9.0f : 8.0f; spawn_offset(801, xoff, height, p, 3);
         p[0] = static_cast<float>(word_734 - (charged ? 45.0 : 15.0)); p[2] = charged ? 9.0f : 8.0f; spawn_offset(801, xoff, height, p, 3);
-        if (air) { dispatch_character_wave_handle(3); velocity_x = -6.0f; velocity_y = 5.0f; acceleration_y = 0.6f; phase_counter(50); }
-        else { phase_counter(50); dispatch_character_wave_handle(3); }
+        if (air) { dispatch_character_wave_handle(3); velocity_x = -6.0f; velocity_y = 5.0f; acceleration_y = 0.6f; charge_card_gauge(50); }
+        else { charge_card_gauge(50); dispatch_character_wave_handle(3); }
     }
     __forceinline void expand_cone() {
         if (field_73c > 0.0f) {
@@ -171,7 +171,7 @@ public:
     }
     __forceinline void begin_beams826(bool diagonal) {
         word_730 = 0; field_73c = 0.0f; field_740 = 40.0f;
-        dispatch_character_wave_handle(19); counter(200, 120); phase_counter(50); collision_result = 1;
+        dispatch_character_wave_handle(19); counter(200, 120); charge_card_gauge(50); collision_result = 1;
         float p[3];
         if (diagonal) {
             p[0] = -45.0f; p[1] = 0.0f; p[2] = 1.0f; beam_pair826(p);

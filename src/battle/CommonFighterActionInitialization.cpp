@@ -437,7 +437,7 @@ void CommonActionEntryView::initialize_common_action_entry()
         emit_effect(71, position_x, static_cast<float>(position_y + 100.0), DIR, 1);
         field_730 = 0;
         field_732 = 0;
-        if (field_55a>0) {
+        if (hand_count>0) {
             field_738 = (*reinterpret_cast<std::deque<FighterSequenceSlot> *>(reinterpret_cast<unsigned char *>(this) + 0x55c))[0].record_id_00;
             collision_result = 1;
             zero_motion();

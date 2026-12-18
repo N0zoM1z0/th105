@@ -71,7 +71,7 @@ public:
     void effect(int,float,float,unsigned char,int);
     int spawn(int,float,float,signed char,int,const void *,int);
     void counter(short,int);
-    int phase_counter(int);
+    int charge_card_gauge(int);
     void flip();
     unsigned char directional(int);
     void texture(signed char,short);
@@ -142,7 +142,7 @@ public:
         spawn(821,position_x,static_cast<float>(position_y+200.0),static_cast<unsigned char>(facing),1,p,3);
         p[1]=-1.0f;p[2]=1.0f;
         spawn(821,position_x,static_cast<float>(position_y-100.0),static_cast<unsigned char>(facing),1,p,3);
-        counter(200,120);phase_counter(50);
+        counter(200,120);charge_card_gauge(50);
     }
 
     __forceinline void burst848(int offset,float mode) {
@@ -265,7 +265,7 @@ public:
     unsigned char byte_4eb;
     unsigned char byte_4ec;
     unsigned char unknown_4ed[0x6d];
-    unsigned char byte_55a;
+    unsigned char hand_count;
     unsigned char unknown_55b[0x1];
     std::deque<FighterSequenceSlot> cards_55c;
     unsigned char unknown_570[0x95];
@@ -365,7 +365,7 @@ typedef char check_field_4c4[offsetof(TenshiActionStateView,field_4c4)==0x4c4?1:
 typedef char check_byte_4e9[offsetof(TenshiActionStateView,byte_4e9)==0x4e9?1:-1];
 typedef char check_byte_4eb[offsetof(TenshiActionStateView,byte_4eb)==0x4eb?1:-1];
 typedef char check_byte_4ec[offsetof(TenshiActionStateView,byte_4ec)==0x4ec?1:-1];
-typedef char check_byte_55a[offsetof(TenshiActionStateView,byte_55a)==0x55a?1:-1];
+typedef char check_byte_55a[offsetof(TenshiActionStateView,hand_count)==0x55a?1:-1];
 typedef char check_cards_55c[offsetof(TenshiActionStateView,cards_55c)==0x55c?1:-1];
 typedef char check_byte_605[offsetof(TenshiActionStateView,byte_605)==0x605?1:-1];
 typedef char check_byte_607[offsetof(TenshiActionStateView,byte_607)==0x607?1:-1];

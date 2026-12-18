@@ -21,7 +21,7 @@ bool CollisionContext::try_candidate_flag_outcome(
         if (fighter->spirit < 4) {
             return false;
         }
-        fighter->adjust_counter_482(4, 30);
+        fighter->consume_spirit(4, 30);
     }
     candidate->collision_result = 6;
     candidate->remaining_hits = candidate->prepared_remaining_hits - 1;
